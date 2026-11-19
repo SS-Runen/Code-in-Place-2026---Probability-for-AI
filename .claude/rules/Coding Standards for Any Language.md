@@ -5,7 +5,7 @@ alwaysApply: false
 
 ## Pure Functions
 Whenever possible, write pure functions. Pure function will output the same data and result in the same changes no matter the state of the application, code file, or repository provided that the same input is supplied. Any variables or objects defined outside the function and never explicitly targeted by the function should be unaffected by the pure function. A pure function should not be affected by objects or variables defined outside the function and not explicitly referred to, invoked, or called within the function. When run or running, a pure function has no side-effects, i.e., effects on code outside the function. You may check these links and read the webpages to find information on pure vs. impure functions:
-- [Pure vs Impure Functions in Functional Programming – What's the Difference?]([https://- www.freecodecamp.org/news/pure-function-vs-impure-function/](https://www.freecodecamp.org/news/pure-function-vs-impure-function/))
+- [Pure vs Impure Functions in Functional Programming – What's the Difference?](https://www.freecodecamp.org/news/pure-function-vs-impure-function/)
 - [Keeping Components Pure](https://react.dev/learn/keeping-components-pure)
 
 ## Compute, Network, and Data Resource Management
