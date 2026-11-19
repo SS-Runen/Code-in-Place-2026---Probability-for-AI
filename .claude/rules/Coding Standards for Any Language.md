@@ -1,0 +1,19 @@
+---
+description: These instructions apply to any software or code files, tracked or untracked, regardless of language, e.g. bash scripts, Julia, C, C++, C#, TypeScript, SQL, PostgreSQL, NoSQL, etc.
+alwaysApply: false
+---
+
+## Pure Functions
+Whenever possible, write pure functions. Pure function will output the same data and result in the same changes no matter the state of the application, code file, or repository provided that the same input is supplied. Any variables or objects defined outside the function and never explicitly targeted by the function should be unaffected by the pure function. A pure function should not be affected by objects or variables defined outside the function and not explicitly referred to, invoked, or called within the function. When run or running, a pure function has no side-effects, i.e., effects on code outside the function. You may check these links and read the webpages to find information on pure vs. impure functions:
+- [Pure vs Impure Functions in Functional Programming – What's the Difference?](https://- www.freecodecamp.org/news/pure-function-vs-impure-function/)
+[Keeping Components Pure](https://react.dev/learn/keeping-components-pure)
+
+## Compute, Network, and Data Resource Management
+Never implicitly or explicitly create or manipulate unbounded arbitrarily-sized large or long objects in non-peristent volatile memory (RAM, SRAM, VRAM, etc.) For neural networks or similar machine-learning projects that require large objects in memory by nature, always code bounded or predictably-sized objects.
+
+Never implicitly or explicitly generate or run processes that create unbounded large objects in memory. For large objects or data streams, assess appropriate compute resource management techniques to apply. Assess what needs to be done to avoid arbitrary, ambiguously targeted, or uncontrolled compute resource manipulation or allocation. This includes but is not limited to: assessing or implementing the need for bounding, streaming, chunking, rate limits, data pipelines, explicit parallelization, batch processing, explicit memory allocation, explicit size limits, heuristic or deterministic pre-operation data size or resource need analysis combined with enforcement of deterministically or heuristically calculated limits, etc.
+
+## Formatting, Code Length, Aesthetic Standards, Human Readability Standards
+Never enforce non-functional formatting or purely aesthetic rules without explicit user consent through a prompt, user answer to a question, user response to a user-interaction tool, or other explicit user action. In case of contradiction by a possibly user-made rule or by rule files, stop for a few minutes to ask before continuing work. Before you stop, set a wait timeout of five minutes so that if no user response arrives, you continue work. You and all AI models or agents within your scope or repsonsibility also continue work, but without enforcing purely aesthetic rules or code formatting rules that have no functional effect.
+
+Do not constrain the size of scripts or the number of characters in them. There is no limit on the length of code lines, comments, doc-strings, files, or printed output lines. Do not spend time keeping scripts small, splitting lines to fit a width, or rewrapping text, and do not write tests, gates, or review checks that enforce such limits. A comment or doc-string may be as long as it needs to be to stay complete, accurate, truthful, and concise. What matters instead is performance: speed, memory consumption, and accuracy of results, with tests and gates that check that estimates land within their tolerances. The bounds on compute and memory still apply. Refer to the section on compute, network, and data resource management (Compute, Network, and Data Resource Management) or similar sections for further details.
