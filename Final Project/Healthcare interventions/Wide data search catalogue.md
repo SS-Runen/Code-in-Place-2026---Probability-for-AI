@@ -4,6 +4,8 @@ Final project, Probability for AI. Search run on 2026-11-19 by the AI (Claude) a
 
 Policy idea being explored (the student's): would a "healthy habits only" coverage policy, similar to a "careful drivers only" car insurance policy, give equal or better health outcomes while lowering cost or raising access?
 
+This is the one file that describes data sources that exist. Data that is on disk is described in `Data downloads/Download manifest.md`, and the training and test copies in `Data pipeline/README.md`.
+
 ## 1. How to read this file
 
 - No data file was downloaded or opened. Everything here comes from web pages, registry or repository records, or search summaries.
@@ -295,26 +297,11 @@ Pages that refused automated access and matter for the shortlist:
 | openICPSR packages (E116192, E116330, E113268) | Access conditions |
 | NBER Oregon data page | The codebook and variable list |
 
-Downloads that would let the files be checked (each goes in its own sub-folder of `Data downloads`, with a row in the manifest):
-
-| File | From |
-|---|---|
-| `aim3trial_final.tab` and its data dictionary | https://doi.org/10.7910/DVN/PXCL0W |
-| Illinois wellness repository (CSV, codebooks) | https://github.com/reifjulian/illinois-wellness-data |
-| `2009-0213_data.zip` (CARES) | https://www.aeaweb.org/aej/app/data/2009-0213_data.zip |
-| Anderson et al. zip | https://doi.org/10.7910/DVN/T2HN28 |
-| Oregon public use data zip | https://www.nber.org/research/data/oregon-health-insurance-experiment-data |
-| NHANES `COT_J.xpt`, `BIOPRO_J.xpt`, `NHANES_2017_2018_MORT_2019_PUBLIC.dat` | NHANES site and the FTP folder |
+All downloads that this section first listed were made on 2026-11-19, by the AI or by the student; the manifest lists them with their sources.
 
 ## 13. Updates after files were opened (2026-11-19)
 
-Details and counts are in `Data downloads/Download manifest.md`. These replace the marks above for the same facts.
-
-- **Chamie (Uganda), Illinois, NHANES 2017–2018:** downloaded and opened; published counts and group sizes reproduced.
-- **CARES (Philippines):** opened. 122 of 1,090 people offered the contract took it up. Urine-test passes at 6 months: 71, 109 and 76 in the three groups, with many people not found at follow-up.
-- **"In It To Quit" (U.S. Medicaid):** opened. 311 people in four groups; the file has urine tests at 2 and 6 months, not 12.
-- **Oregon:** opened. The contents are now confirmed: measured blood pressure, cholesterol, haemoglobin A1C and body mass index for about 12,200 people, self-reported smoking, out-of-pocket costs, money owed, unmet need for care because of cost, enrolment records, and deaths in 2008 and 2009.
-- **Illinois:** the six public files appear to have no identifier linking a person across files.
+What the downloaded files contain is described in one place only: `Data downloads/Download manifest.md`. Where that file and the marks in sections 3 to 6 differ, the manifest is right, because it rests on the opened files.
 
 ### Singapore Ministry of Health pages (suggested by the student)
 
@@ -445,3 +432,56 @@ Pages 2 to 14 of the MOH resources listing remain unread: the paging happens ins
 | Insurance cost, Singapore | data.gov.sg yearly totals; MOH bill-size files | Open; country totals only |
 | Insurance cost, Philippines | PhilHealth PDFs; national health accounts | No person-level open data confirmed |
 | Charging or excluding by habit | U.S. tobacco surcharge studies; none elsewhere | No open person-level data beyond BRFSS |
+
+## 16. First search, merged from `Data sources explored.md` (2026-11-19)
+
+The first, narrower search of 2026-11-19 was kept in a file of its own, `Data sources explored.md`. That file was merged into this one and removed. Kept here are the three parts that this catalogue did not already hold: the correction to the starting premise, the reading of the four starter sites, and the reference list of the first search. Its other parts (open sources, sources that are not open, data sets that intersect, options) described sources that sections 3 to 8 cover with later and fuller information, so they were dropped as duplicates. Nothing in this section was downloaded at the time; what was downloaded later is in `Data downloads/Download manifest.md`.
+
+### 16.1 A correction to the starting premise
+
+A measured chemical proves exposure, not cause. Cotinine (the nicotine marker) stays raised for only about 20 hours after exposure to tobacco smoke, so it measures recent exposure, not a lifetime of it ([Australian Bureau of Statistics, 2013](https://abs.gov.au/ausstats/abs@.nsf/Lookup/12A59D96A7020D6ACA257CBA001A4FCF?opendocument=)). The causal link comes from the study design: a randomised trial, or a cohort that is measured first and followed afterwards. The strongest sources below combine a laboratory measurement with one of those designs.
+
+### 16.2 The four starter sites
+
+| Site | What it is | Result |
+|---|---|---|
+| CDC, Preventing Chronic Disease article | Area-level study of chronic disease prevalence by zip code area, built on modelled survey estimates (CDC PLACES, from BRFSS) | Read. No laboratory measurements. Cross-sectional and area-level ([Benavidez et al., 2024](https://www.cdc.gov/pcd/issues/2024/23_0267.htm)). |
+| NCI CDAS, PLCO lung dataset | Cancer screening trial, about 155,000 participants, 13 years of follow-up | Read. Not an open download: a project must be approved and data transfer agreements completed. Data dictionaries are public ([National Cancer Institute, n.d.](https://cdas.cancer.gov/datasets/plco/21/)). |
+| PSA Data Archive, NDHS catalog | Philippine National Demographic and Health Survey microdata | Page refused automated access (HTTP 403). Search results show survey years 1998, 2003, 2008, 2013, 2017 and 2022, with 2003 and 2013 marked as public use files ([Philippine Statistics Authority, n.d.-a](https://psada.psa.gov.ph/catalog/NDHS)). Not confirmed: the access tier of the other years; whether any laboratory measurements exist. |
+| PSA OpenSTAT API documentation | Philippine official statistics tables | Page refused automated access (HTTP 403). Search results show tables of registered deaths by age group, sex, region and cause for 2023 and 2024, with CSV and API access under an open licence that asks for source attribution ([Philippine Statistics Authority, n.d.-b](https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__VS__DE/?tablelist=true)). These are counts per region, not per person. The API request format was not confirmed. |
+
+### 16.3 References of the first search
+
+The author lists marked "et al." and the volume, page and article numbers for White et al. and Yun et al. come from the AI's memory or partial search results, not from the pages themselves. Check them before citing.
+
+Australian Bureau of Statistics. (n.d.). *Microdata: National Health Measures Survey*. https://www.abs.gov.au/statistics/microdata-tablebuilder/available-microdata-tablebuilder/national-health-measures-survey
+
+Australian Bureau of Statistics. (2013). *Australian Health Survey: Users' guide, 2011–13* (Cat. No. 4363.0.55.001). https://abs.gov.au/ausstats/abs@.nsf/Lookup/12A59D96A7020D6ACA257CBA001A4FCF?opendocument=
+
+Benavidez, G. A., Zahnd, W. E., Hung, P., & Eberth, J. M. (2024). Chronic disease prevalence in the US: Sociodemographic and geographic variations by zip code tabulation area. *Preventing Chronic Disease, 21*, Article 230267. https://www.cdc.gov/pcd/issues/2024/23_0267.htm
+
+Food and Nutrition Research Institute. (n.d.). *Philippines Expanded National Nutrition Survey: 2018, 2019, & 2021: Clinical and health survey metadata documentation*. Department of Science and Technology. https://enutrition.fnri.dost.gov.ph/download.php?path=uploads%2F2018-19-21_Metadata_Documentation_CLINICAL.pdf&type=puf
+
+Giné, X., Karlan, D., & Zinman, J. (2010). *Replication data for: Put your money where your butt is: A commitment contract for smoking cessation* [Data set]. American Economic Association. https://www.aeaweb.org/aej/app/data/2009-0213_data.zip
+
+National Bureau of Economic Research. (n.d.). *Oregon Health Insurance Experiment data*. https://www.nber.org/research/data/oregon-health-insurance-experiment-data
+
+National Cancer Institute. (n.d.). *PLCO: Lung datasets*. Cancer Data Access System. https://cdas.cancer.gov/datasets/plco/21/
+
+National Center for Health Statistics. (n.d.). *Public-use linked mortality files*. Centers for Disease Control and Prevention. https://www.cdc.gov/nchs/data-linkage/mortality-public.htm
+
+National Heart, Lung, and Blood Institute. (n.d.). *Lung Health Study (LHS)*. BioLINCC. https://biolincc.nhlbi.nih.gov/studies/LHS/
+
+Notley, C., et al. (2025). Incentives for smoking cessation. *Cochrane Database of Systematic Reviews*, Article CD004307. https://doi.org/10.1002/14651858.CD004307.pub7
+
+Philippine Statistics Authority. (n.d.-a). *National Demographic and Health Survey*. PSA Data Archive. https://psada.psa.gov.ph/catalog/NDHS
+
+Philippine Statistics Authority. (n.d.-b). *Deaths*. OpenSTAT. https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__VS__DE/?tablelist=true
+
+UK Data Service. (n.d.). *Health Survey for England, 2021*. https://datacatalogue.ukdataservice.ac.uk/studies/study/9319
+
+White, J. S., Dow, W. H., & Rungruanghiranya, S. (2013). Commitment contracts and team incentives: A randomized controlled trial for smoking cessation in Thailand. *American Journal of Preventive Medicine, 45*(5), 533–542. https://doi.org/10.1016/j.amepre.2013.06.020
+
+World Health Organization. (n.d.). *Alcohol-attributable fractions (%), by cause of death, by country*. Global Health Observatory. https://www.who.int/data/gho/data/indicators/indicator-details/GHO/alcohol-attributable-fractions-all-cause-deaths-(-)
+
+Yun, S., et al. (2022). The Korea National Health and Nutrition Examination Survey data linked cause of death data. *Epidemiology and Health, 44*, Article e2022021. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9117103/

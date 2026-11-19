@@ -1,0 +1,26 @@
+PASS | U1 | canon_int: whole numbers in any stored form give the same text; other values are refused | cases=5 wrong=0 refused=3 of 3
+PASS | U2 | n_test_units equals n x share rounded half up, computed with exact fractions | shares=5 n=0..20000 values that differ=0
+PASS | U3 | unit_key is the SHA-256 of 'salt|dataset|unit' and changes with each of the three | equal to hashlib=True distinct keys after one change each=3
+PASS | U4 | rows_per_chunk keeps rows x columns within MAX_CHUNK_CELLS (one row at least) | column counts tried=6 above the limit=0 limit=1000000
+PASS | U5 | check_limits passes at the limits and stops one above them | at limit passes=True one row above stops=True one column above stops=True
+PASS | U6 | promote_types gives the common stored type; cast_chunk applies it and leaves its input unchanged | int8+float32=float32 int32+float64=float64 cast=float32 input still=int8
+PASS | U7 | difference_summary locates a difference and prints no data value | messages checked=4 contain a cell value=False
+PASS | U8 | classify_file gives the expected tag for one path of each kind | paths=8 wrong=0
+PASS | U9 | assign_units leaves its input unchanged, repeats its output, and takes n/5 test units per stratum | input unchanged=True outputs equal=True units=50 test units=10
+PASS | D1 | the pipeline and loader code holds no random import, no hash() call, no unseeded generator and no clock read outside the two time stamps | files scanned=3 findings=0
+PASS | D1s | the scanner of D1 reports each of six planted uses in made-up source text | planted=6 reported=6
+PASS | D2 | the split seed text is written once in the code, and the build record holds the same seed and test share | files holding the text={'split_pipeline.py': 1} build record equal=True test share recorded=1/5
+PASS | D3 | assign_units reproduces every stored unit table from shuffled and repeated rows under different global random states | datasets=9 runs=36 runs that differ=0
+PASS | D4 | another seed text gives a different split with the same sizes; the number of units that change side is within 10% of 2 x 0.2 x 0.8 x units | units=66385 changed side=21320 expected about=21243 same test size=True
+PASS | D5 | analysis_rng gives the same numbers for the same purpose whatever the global random state, other numbers for another purpose, and refuses an empty purpose | same purpose equal=True other purpose equal=False empty purpose refused=True
+PASS | D6 | builds in separate processes under four Python hash seeds give byte-identical files, equal to the files of the project build | hash seeds=0,1,2,4294967295 builds without a failed check=4 files per build=30 all equal=True equal to project build=True
+PASS | B1 | every chunk read from three large table files holds at most MAX_CHUNK_CELLS cells, and the chunks add up to all rows | files=3 chunks=35 largest chunk cells=999900 limit=1000000 all rows seen=True
+PASS | B2 | a file above the row limit, a line above the line limit and a dataset above the dataset limit each stop the pipeline | row limit stops=True line limit stops=True dataset limit stops=True
+PASS | B3 | the largest current file and dataset are inside the limits | most rows in a file=74922 limit=500000 | most columns=647 limit=5000 | most rows in a dataset=519569 limit=1000000
+PASS | B4 | a full verify run passes and its peak memory is within the stated budget | exit=0 peak memory=400 MB budget=1024 MB
+PASS | L1 | load_training refuses a table one cell above max_cells and loads it at the limit | rows=8924 columns=17 refused one below=True loaded shape=(8924, 17)
+PASS | L2 | iter_training gives chunks within the asked size that together equal load_training | chunks=8 largest chunk cells=19992 asked limit=20000 equal to whole table=True
+PASS | L3 | the two text formats (fixed width, comma separated) read the same whole and in chunks, with the recorded shape | fixed-width shape=(7403, 8) equal=True | csv shape=(16091, 46) equal=True
+PASS | L4 | load_test refuses every dataset that has no entry in the opening log | datasets=9 refused=9 entries in the opening log=0
+INFO | L5 | training copies above the default size limit of load_training (to be read with iter_training) | copies=0 names=[]
+results | total=24 passed=24 failed=0

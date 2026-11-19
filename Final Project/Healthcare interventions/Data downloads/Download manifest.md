@@ -2,6 +2,12 @@
 
 Final project, Probability for AI. One row per downloaded file.
 
+## Training and test copies
+
+On 2026-11-19 the files in this folder were hashed and 36 data files were copied into training and test sets in `../Data splits`. The rule, the checks and the limits are in `../Data pipeline/README.md`. Every file of this folder has a tag in `../Data splits/file_tags.csv` and a SHA-256 in `../Data splits/originals.sha256`. The pipeline only reads this folder. This manifest is the one file here that is not hashed, because it changes.
+
+Analysis code does not open this folder: the files here hold the test rows as well.
+
 ## How files are placed and tagged
 
 - Each download goes in its own sub-folder of this folder, named after the source.
@@ -47,7 +53,26 @@ The student gave the URL for each. Sizes and file counts were measured by the AI
 | 7 | `113767-V1/` | 9 files: six `.dta` data files in `Smoking-Cessation--CARES----edited/data---edited/`, one `.do` script, a README PDF, `LICENSE.txt` | openICPSR project 113767, American Economic Association; Giné, Karlan and Zinman (CARES, Philippines) | https://www.openicpsr.org/openicpsr/project/113767/version/V1/view?path=/openicpsr/113767/fcr:versions/V1&type=project | From `LICENSE.txt`: Creative Commons Attribution 4.0 for data, Modified BSD for code; copyright 2010 American Economic Association |
 | 8 | `oregon_puf/` | 85 files in `OHIE_Public_Use_Files/` (nine `.dta` data files, twelve PDF guides and codebooks, Stata replication code), plus 29 files in `__MACOSX/` that the archive tool adds and that hold no data | National Bureau of Economic Research; Oregon Health Insurance Experiment | https://www.nber.org/research/data/oregon-health-insurance-experiment-data | NBER terms accepted by the student: no identifying or contacting subjects, no commercial use, cite the data |
 
+| 11 | `Kenya malaria subsidy (Harvard Dataverse)/` (downloaded as two folders, `dataverse_files/` and `dataverse_files (1)/`, merged by the AI on 2026-11-19 at the student's request) | 13 files after the merge; see below | Harvard Dataverse; Cohen, Dupas and Schaner (Kenya malaria drug subsidy trial) | https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/EQJPZT | CC0 1.0 according to the Dataverse record (checked by the AI earlier through the Dataverse API) |
+
 None of the Stata scripts or add-on files in these folders was run.
+
+**Comparison of the two Kenya folders** (SHA-256 of every file, computed on 2026-11-19)
+
+- Ten files have the same name in both folders, and each pair is byte-for-byte identical: the six data files (`ACT_*_FINAL_pub.dta`) and the four Stata scripts (`.do`).
+- Only in `dataverse_files/`: the sub-folder `Price Subsidies Dataverse/` with `adofiles.zip` (four Stata add-on files) and `Price Subsidies Dataverse Files.zip`.
+- Only in `dataverse_files (1)/`: `Price Subsidies Readme.pdf`.
+- `Price Subsidies Dataverse Files.zip` holds the same six data files, the same four scripts and the same Readme PDF (each identical to the loose copy), plus the four add-on files. So that one archive alone contains everything in both folders.
+- The Dataverse record lists 13 files; all 13 are present across the two folders.
+- Nothing was moved, merged or deleted in that comparison step.
+
+**Merge of the two Kenya folders** (2026-11-19, at the student's request)
+
+- `dataverse_files/` was renamed `Kenya malaria subsidy (Harvard Dataverse)/`.
+- `Price Subsidies Readme.pdf` was moved into it from `dataverse_files (1)/`.
+- Each of the ten remaining files in `dataverse_files (1)/` was compared byte for byte with its copy in the merged folder; all ten were identical, and only then deleted. The empty folder was removed.
+- Check: the set of SHA-256 hashes of all files was the same before the merge (13 different contents in 23 files) and after it (13 different contents in 13 files). No content was lost.
+- The merged folder holds the six data files, four Stata scripts, the Readme PDF, and the sub-folder `Price Subsidies Dataverse/` with `adofiles.zip` and `Price Subsidies Dataverse Files.zip`. That last archive still repeats the data, scripts and Readme inside it; it was kept because it is an original download.
 
 ## What each file contains (after opening)
 
@@ -79,7 +104,7 @@ Opened on 2026-11-19 with pandas in the student's Python environment (`.venv-3.1
 - `MORTSTAT`: 5,664 assumed alive, 145 assumed deceased.
 - Longest follow-up from the exam (`PERMTH_EXM`): 37 months.
 - Joined to file 2 on `SEQN`: 5,168 eligible adults have a cotinine value, and 115 of them are recorded as deceased.
-- Column positions used to read the file: `SEQN` 1–6, `ELIGSTAT` 15, `MORTSTAT` 16, `UCOD_LEADING` 17–19, `PERMTH_INT` 43–45, `PERMTH_EXM` 46–48. These positions are from the AI's memory of the NCHS read-in program and fit the file; they were not checked against the codebook in this step.
+- Column positions used to read the file: `SEQN` 1–6, `ELIGSTAT` 15, `MORTSTAT` 16, `UCOD_LEADING` 17–19, `PERMTH_INT` 43–45, `PERMTH_EXM` 46–48. These positions were first taken from the AI's memory. On 2026-11-19 they were compared with the NCHS read-in program `R_ReadInProgramAllSurveys.R` (read through the fetch tool) and are the same; that program also has `DIABETES` at 20 and `HYPERTEN` at 21.
 
 **File 5, Illinois Workplace Wellness Study** (CSV and Stata copies of six datasets, with codebooks)
 
@@ -92,6 +117,7 @@ Opened on 2026-11-19 with pandas in the student's Python environment (`.venv-3.1
 - `marathon.csv` (9 columns): marathon participation.
 - The six files cannot be linked to each other. The repository's `documentation/README.md` says so: "The datasets include a limited number of demographic variables and cannot be linked" (read on 2026-11-19). One person's measured health therefore cannot be matched to that person's claims.
 - That README counts "five datasets" but lists six; six files are present.
+- The CSV files are not exact copies of the Stata files: same rows, columns and missing cells, but values differ by up to a relative 3.3e-05 in `biometrics` (4.8e-07 in `claims`, 5.0e-07 in `firm_admin`, none in the other three). The Stata files are the ones copied into the training and test sets (found on 2026-11-19).
 - Only the first 45 column names of each file were read. The codebooks were not read.
 
 **Folder 6, "In It To Quit"** (`I2Q_Tables_Data.dta`)
@@ -113,6 +139,7 @@ Opened on 2026-11-19 with pandas in the student's Python environment (`.venv-3.1
 - `cares6m.combined3_preanalysis.dta`: 2,653 rows, 254 columns; not compared with the `combined4` file.
 - `cares_deposit.dta` (3,405 rows), `cared_deposit_formerge.dta` (3,282 rows), `cares_deposit_final.dta` (2,210 rows): deposit records (amounts, dates, balances).
 - Baseline survey answers include cigarettes per day and wanting to quit.
+- `caresid` is not a person number on its own: numbering restarted in a second recruitment batch, so 803 values are on two rows in the 6-month files and 366 in the 1-year file. Together with `old_new` it differs on every row. All 2,000 people of the 1-year file are among the 2,653 of the 6-month files (found on 2026-11-19 while building the split).
 - Many people were not found at follow-up, so a model must state how missing tests are treated.
 - The replication script builds sampling weights by recruitment phase before it makes the paper's tables. The counts above are unweighted.
 
@@ -152,13 +179,53 @@ Opened on 2026-11-19 with pandas in the student's Python environment (`.venv-3.1
 - The English questionnaire is a `.doc` file and the codebooks are in Spanish. Neither was read, so the spending variables were not identified in this step.
 - From `README.txt`: the published analysis used multiple imputation for missing answers.
 
+**Folder 11, Kenya malaria drug subsidy trial** (six Stata files; read before the merge from `dataverse_files/`, now `Kenya malaria subsidy (Harvard Dataverse)/`)
+
+- `ACT_AllMain_FINAL_pub.dta`: 2,789 rows (one per household, `householdid`), 81 columns.
+  - `coartemprice` (the randomly assigned price of the malaria drug, in Kenyan shillings): 40 for 722 households, 60 for 945, 100 for 942, 500 for 180.
+  - Rapid diagnostic test vouchers (`rdt_any`): 1,625 households received one, 1,164 did not; among those who did, free (490), at 15 shillings (685), or at 15 shillings with a rebate (450).
+  - `sought_treat` (sought treatment at a drug shop with vouchers, from shop logs): 1,139 yes.
+  - `rdt_pos` (first rapid test positive): 606 positive, 264 negative, missing for 1,919.
+  - Voucher use by age group, baseline household answers.
+- `ACT_IllLvlMainWithMalProbs_FINAL_pub.dta`: 7,051 rows (illness episodes), 106 columns: where care was sought, tests taken, drugs taken.
+- `ACT_PharmLogPos_FINAL_pub.dta`: 11,156 rows of shop log records.
+- `ACT_HHFollowUp_All_FINAL_pub.dta`: 3,032 rows with symptoms and test results. 254 of its 2,660 household numbers are not in the main file (found on 2026-11-19).
+- `ACT_BaselineMal_FINAL_pub.dta`: 4,281 rows of baseline malaria episodes with drug cost (`antimal_cost`).
+- `ACT_NonProjectTxns_FINAL_pub.dta`: 2,118 rows of other drug purchases.
+- Which price is the unsubsidised one, and what the outcome definitions are, is in the Readme PDF, which was not read.
+
+## Numbers computed from whole files before the split
+
+These numbers were computed on 2026-11-19 from whole original files, before the training and test copies existed. They matter for the locked test sets: a total for a whole file is the training total plus the test total (see `../Data pipeline/README.md`, section 6).
+
+| Dataset | Computed from the whole file |
+|---|---|
+| Uganda | retested at both visits, by arm (33/180, 89/172, 28/172); deposits made (24/172) |
+| In It To Quit | passed the urine test at 2 and at 6 months, by arm |
+| CARES | take-up, found at follow-up, took the test, passed the test, by group, at 6 and 12 months |
+| RAND extract | averages of spending, doctor visits, hospital admissions and the general health index by coinsurance rate; the manifest shows the visit averages only |
+| Oregon | group sizes; 596 deaths in total; people with a blood-pressure measurement by lottery group; smoking status in total; one table of smoking status by lottery group, which appeared only in tool output and is not repeated anywhere |
+| NHANES | 145 deaths among 5,809 eligible adults; 115 deaths among the 5,168 eligible adults with a cotinine value; longest follow-up 37 months |
+| Seguro Popular | group sizes; households with health insurance at follow-up in total, not by group |
+| Kenya | arm sizes; totals, not by price, of households that sought treatment, voucher use by age group, tests used, first tests positive |
+| Illinois | group sizes only |
+
+For most files, the number of filled cells per column was also computed, and for the Uganda file the number of different values per column.
+
+
+## Findings made while building the split
+
+Findings about CARES, Illinois, Kenya and the NHANES column positions are written with those files above. Three more:
+
+- **Oregon.** 66,385 households. Lottery result and household size on the list are the same for all members of every household. The share of people selected is 34.5%, 57.2% and 88.6% for 1, 2 and 3 household members on the list, which fits the starting guide's statement that selection was random only given that number.
+- **RAND extract.** The extract has no family number. People with the same site, plan, family income and the two family-level offers (`mdeoff`, `pioff`) form 1,898 family-like groups for 5,912 people. A published description of a related analysis file speaks of "about 2,000 households" for more than 5,800 people; that figure was reported by a search subagent and not re-read. Only one person whose family size is above 1 in every year is alone in a group.
+- **Seguro Popular.** 100 clusters in 50 pairs, each pair with one treated cluster. The treatment column of the household file equals the pair list for all 32,515 households. `cluster_T2` differs from `cluster` on every row (another coding) and is not used.
+
 ## Not downloaded
 
-| File | From | Why not |
-|---|---|---|
-| Kenya malaria drug subsidy data (Cohen, Dupas, Schaner) | https://doi.org/10.7910/DVN/EQJPZT | The Dataverse server requires a guestbook response, a form with the downloader's details. The student can fill it in and download in the browser. |
+Earlier failed attempt by the AI, for the record: the Kenya dataset needs a Dataverse guestbook response; the student downloaded it (folder 11).
 
-Nothing else from the shortlist is outstanding. Earlier failed attempts by the AI, for the record:
+Nothing from the shortlist is outstanding. Earlier failed attempts by the AI, for the record:
 
 | File | What happened |
 |---|---|

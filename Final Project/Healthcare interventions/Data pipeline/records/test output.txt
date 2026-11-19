@@ -1,0 +1,96 @@
+PASS | I1 | uganda_hiv_retesting | side of every unit equals a separate computation of the rule | units=524 strata=3 keys that differ=0 sides that differ=0
+PASS | I1 | nhanes_2017_2018 | side of every unit equals a separate computation of the rule | units=9254 strata=3 keys that differ=0 sides that differ=0
+PASS | I1 | illinois_wellness | side of every unit equals a separate computation of the rule | units=4834 strata=1 keys that differ=0 sides that differ=0
+PASS | I1 | in_it_to_quit | side of every unit equals a separate computation of the rule | units=311 strata=4 keys that differ=0 sides that differ=0
+PASS | I1 | cares_philippines | side of every unit equals a separate computation of the rule | units=2770 strata=4 keys that differ=0 sides that differ=0
+PASS | I1 | oregon_health_insurance | side of every unit equals a separate computation of the rule | units=66385 strata=6 keys that differ=0 sides that differ=0
+PASS | I1 | rand_hie_extract | side of every unit equals a separate computation of the rule | units=1898 strata=18 keys that differ=0 sides that differ=0
+PASS | I1 | seguro_popular_mexico | side of every unit equals a separate computation of the rule | units=160 strata=2 keys that differ=0 sides that differ=0
+PASS | I1 | kenya_malaria_subsidy | side of every unit equals a separate computation of the rule | units=4443 strata=9 keys that differ=0 sides that differ=0
+PASS | I2 | uganda_hiv_retesting | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=1 rows=524 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | nhanes_2017_2018 | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=3 rows=23591 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | illinois_wellness | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=6 rows=29004 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | in_it_to_quit | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=1 rows=311 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | cares_philippines | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=6 rows=16203 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | oregon_health_insurance | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=9 rows=519569 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | rand_hie_extract | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=1 rows=20190 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | seguro_popular_mexico | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=3 rows=32825 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | kenya_malaria_subsidy | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=6 rows=30427 rows that disagree=0 rows numbered otherwise=0
+PASS | I3 | uganda_hiv_retesting/aim3trial_final.csv | both copies hold, line for line, the text written for their rows of the original | rows=524 columns=261
+PASS | I3 | nhanes_2017_2018/COT_J.csv | both copies hold, line for line, the text written for their rows of the original | rows=7936 columns=5
+PASS | I3 | nhanes_2017_2018/BIOPRO_J.csv | both copies hold, line for line, the text written for their rows of the original | rows=6401 columns=41
+PASS | I3 | illinois_wellness/biometrics.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=97
+PASS | I3 | illinois_wellness/claims.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=58
+PASS | I3 | illinois_wellness/firm_admin.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=27
+PASS | I3 | illinois_wellness/marathon.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=9
+PASS | I3 | illinois_wellness/online_surveys.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=93
+PASS | I3 | illinois_wellness/participation.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=21
+PASS | I3 | in_it_to_quit/I2Q_Tables_Data.csv | both copies hold, line for line, the text written for their rows of the original | rows=311 columns=27
+PASS | I3 | cares_philippines/cares6m.combined4_preanalysis.csv | both copies hold, line for line, the text written for their rows of the original | rows=2653 columns=256
+PASS | I3 | cares_philippines/cares6m.combined3_preanalysis.csv | both copies hold, line for line, the text written for their rows of the original | rows=2653 columns=254
+PASS | I3 | cares_philippines/cares1yr_preanalysis.csv | both copies hold, line for line, the text written for their rows of the original | rows=2000 columns=268
+PASS | I3 | cares_philippines/cares_deposit.csv | both copies hold, line for line, the text written for their rows of the original | rows=3405 columns=17
+PASS | I3 | cares_philippines/cared_deposit_formerge.csv | both copies hold, line for line, the text written for their rows of the original | rows=3282 columns=20
+PASS | I3 | cares_philippines/cares_deposit_final.csv | both copies hold, line for line, the text written for their rows of the original | rows=2210 columns=16
+PASS | I3 | oregon_health_insurance/oregonhie_descriptive_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=22
+PASS | I3 | oregon_health_insurance/oregonhie_stateprograms_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=36
+PASS | I3 | oregon_health_insurance/oregonhie_survey0m_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=123
+PASS | I3 | oregon_health_insurance/oregonhie_survey6m_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=133
+PASS | I3 | oregon_health_insurance/oregonhie_survey12m_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=150
+PASS | I3 | oregon_health_insurance/oregonhie_inperson_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=20745 columns=89
+PASS | I3 | oregon_health_insurance/oregonhie_ed_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=24646 columns=88
+PASS | I3 | oregon_health_insurance/oregonhie_patterns_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=24646 columns=35
+PASS | I3 | oregon_health_insurance/oregon_voting_vars.csv | both copies hold, line for line, the text written for their rows of the original | rows=74922 columns=135
+PASS | I3 | seguro_popular_mexico/ALL.csv | both copies hold, line for line, the text written for their rows of the original | rows=32515 columns=647
+PASS | I3 | seguro_popular_mexico/clustmatchlist.csv | both copies hold, line for line, the text written for their rows of the original | rows=100 columns=18
+PASS | I3 | seguro_popular_mexico/combined6statesfinal.csv | both copies hold, line for line, the text written for their rows of the original | rows=210 columns=117
+PASS | I3 | kenya_malaria_subsidy/ACT_AllMain_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=2789 columns=81
+PASS | I3 | kenya_malaria_subsidy/ACT_BaselineMal_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=4281 columns=21
+PASS | I3 | kenya_malaria_subsidy/ACT_HHFollowUp_All_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=3032 columns=27
+PASS | I3 | kenya_malaria_subsidy/ACT_IllLvlMainWithMalProbs_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=7051 columns=106
+PASS | I3 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=11156 columns=17
+PASS | I3 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=2118 columns=16
+PASS | I4 | uganda_hiv_retesting | assignment from rows in shuffled order equals the stored unit table | rows=524 units=524
+PASS | I4 | nhanes_2017_2018 | assignment from rows in shuffled order equals the stored unit table | rows=23591 units=9254
+PASS | I4 | illinois_wellness | assignment from rows in shuffled order equals the stored unit table | rows=29004 units=4834
+PASS | I4 | in_it_to_quit | assignment from rows in shuffled order equals the stored unit table | rows=311 units=311
+PASS | I4 | cares_philippines | assignment from rows in shuffled order equals the stored unit table | rows=16203 units=2770
+PASS | I4 | oregon_health_insurance | assignment from rows in shuffled order equals the stored unit table | rows=519569 units=66385
+PASS | I4 | rand_hie_extract | assignment from rows in shuffled order equals the stored unit table | rows=20190 units=1898
+PASS | I4 | seguro_popular_mexico | assignment from rows in shuffled order equals the stored unit table | rows=32825 units=160
+PASS | I4 | kenya_malaria_subsidy | assignment from rows in shuffled order equals the stored unit table | rows=30427 units=4443
+PASS | P0 | sandbox | baseline command exits with status 0 | exit=0
+PASS | P0 | sandbox | build command exits with status 0 and no failed check | exit=0 failed=[]
+PASS | P1 | sandbox, undamaged | verify passes before any damage | exit=0 checks=42 failed=[]
+DETECTED | M01 | original Stata file: one bit changed | exit=1 | failed checks=O1,O4 | must fail=O1 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M02 | original fixed-width file: one mortality status changed | exit=1 | failed checks=O1,O2,O4,S2 | must fail=O1,S2 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M03 | original text file: one spending value changed | exit=1 | failed checks=O1,O2,O4,S2 | must fail=O1,S2 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M04 | original text file: the plan of one row changed | exit=1 | failed checks=A,O1,O2,O4,S2,S5 | must fail=A,O1 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M05 | original file removed | exit=1 | failed checks=O1,O4 | must fail=O1 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M06 | data file added to the originals without a tag | exit=1 | failed checks=O3 | must fail=O3 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M07 | baseline: one recorded hash changed | exit=1 | failed checks=O1,O4 | must fail=O1 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M08 | training copy: one number changed | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=S1 | part 1 failed=I3 | part 1 must fail=I3
+DETECTED | M09 | test copy: one number changed | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=S1 | part 1 failed=- | part 1 must fail=-
+DETECTED | M10 | training copy: one row removed | exit=1 | failed checks=S1,S2,S6 | must fail=S1,S2,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M11 | training copy: one row repeated | exit=1 | failed checks=S1,S2,S6 | must fail=S1,S2,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M12 | training copy: two rows swapped | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=S1 | part 1 failed=- | part 1 must fail=-
+DETECTED | M13 | one row moved from the test copy to the training copy | exit=1 | failed checks=S1,S2,S6 | must fail=S1,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M14 | fixed-width test copy: one mortality status changed | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=S1 | part 1 failed=- | part 1 must fail=-
+DETECTED | M15 | text training copy: header changed | exit=1 | failed checks=S1,S2,S6 | must fail=S2,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M16 | text training copy: two rows swapped | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=S1 | part 1 failed=- | part 1 must fail=-
+DETECTED | M17 | copy file removed | exit=1 | failed checks=S1,S2,S6 | must fail=S1,S2,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M18 | file added to the test folder | exit=1 | failed checks=S7 | must fail=S7 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M19 | missing-code file: one code changed | exit=1 | failed checks=S2m,S6 | must fail=S2m,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M20 | schema: stored type of one column changed | exit=1 | failed checks=S2,S6 | must fail=S2,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M21 | unit table: side of one unit changed | exit=1 | failed checks=S4,S5,S6 | must fail=S4,S5,S6 | must pass=- | part 1 failed=I1,I2,I4 | part 1 must fail=I1,I2
+DETECTED | M22 | unit table: one key changed | exit=1 | failed checks=S5,S6 | must fail=S5,S6 | must pass=- | part 1 failed=I1,I4 | part 1 must fail=I1
+DETECTED | M23 | row map: side of one row changed | exit=1 | failed checks=S1,S2,S5,S6 | must fail=S1,S5,S6 | must pass=- | part 1 failed=I2,I3 | part 1 must fail=I2
+DETECTED | M24 | row map: unit of one row changed to the next row's unit | exit=1 | failed checks=S5,S6 | must fail=S5,S6 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M25 | copy changed and its recorded hash changed to match | exit=1 | failed checks=S2 | must fail=S2 | must pass=S1,S6 | part 1 failed=- | part 1 must fail=-
+DETECTED | M26 | one unit moved to the other side in every file, recorded hashes changed to match | exit=1 | failed checks=S4,S5 | must fail=S4,S5 | must pass=S1,S2,S3,S6 | part 1 failed=I1,I4 | part 1 must fail=I1
+DETECTED | M27 | row map of one file of a three-file dataset: side of one person changed | exit=1 | failed checks=S1,S2,S3,S5,S6 | must fail=S3,S5,S6 | must pass=- | part 1 failed=I2,I3 | part 1 must fail=I2
+DETECTED | M28 | original Stata file cut in half | exit=1 | failed checks=E,O1,O4 | must fail=E,O1 | must pass=- | part 1 failed=- | part 1 must fail=-
+DETECTED | M29 | build record: the seed text of the split changed | exit=1 | failed checks=S0,S5 | must fail=S0,S5 | must pass=- | part 1 failed=I1,I4 | part 1 must fail=I1
+PASS | P2 | sandbox, restored | verify passes again after the last damage was undone | exit=0 failed=[]
+mutations | total=29 detected=29 missed=0
+results | total=94 passed=94 failed=0

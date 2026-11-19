@@ -1,0 +1,20 @@
+{
+ "split_version": 1,
+ "salt": "healthcare-interventions-split-v1",
+ "test_fraction": "1/5",
+ "built_at": "2026-11-19 14:37",
+ "datasets": [
+  "uganda_hiv_retesting",
+  "nhanes_2017_2018",
+  "illinois_wellness",
+  "in_it_to_quit",
+  "cares_philippines",
+  "oregon_health_insurance",
+  "rand_hie_extract",
+  "seguro_popular_mexico",
+  "kenya_malaria_subsidy"
+ ],
+ "python": "3.14.10",
+ "pandas": "3.1.1",
+ "numpy": "2.5.4"
+}
