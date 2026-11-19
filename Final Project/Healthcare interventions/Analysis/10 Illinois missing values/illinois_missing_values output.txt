@@ -1,0 +1,29 @@
+=== 1 share of each group with a value
+1 | Systolic blood pressure, mm Hg | 1131 2646 42.7 | 477 1221 39.1 | 3.7
+2 | High blood pressure, percent | 1131 2646 42.7 | 477 1221 39.1 | 3.7
+3 | Monthly spending, dollars | 1763 2638 66.8 | 816 1229 66.4 | 0.4
+4 | Any spending, percent | 1763 2638 66.8 | 816 1229 66.4 | 0.4
+5 | Any primary-care visit, percent | 1763 2638 66.8 | 816 1229 66.4 | 0.4
+6 | Current smoker, percent | 1928 2656 72.6 | 919 1211 75.9 | -3.3
+=== 2 starting characteristics among rows with a value, percent: eligible | control | difference
+biometrics.csv systolic_2017 | male | 38.7 | 40.9 | -2.2
+biometrics.csv systolic_2017 | age50 | 31.3 | 31.0 | 0.3
+biometrics.csv systolic_2017 | age37_49 | 37.5 | 38.6 | -1.1
+biometrics.csv systolic_2017 | white | 83.5 | 83.4 | 0.0
+claims.csv spend_0816_0717 | male | 43.4 | 44.4 | -1.0
+claims.csv spend_0816_0717 | age50 | 31.8 | 33.2 | -1.4
+claims.csv spend_0816_0717 | age37_49 | 36.1 | 34.9 | 1.1
+claims.csv spend_0816_0717 | white | 84.5 | 84.3 | 0.2
+online_surveys.csv cursmk_0717 | male | 39.3 | 41.7 | -2.4
+online_surveys.csv cursmk_0717 | age50 | 31.0 | 32.1 | -1.1
+online_surveys.csv cursmk_0717 | age37_49 | 33.7 | 34.9 | -1.2
+online_surveys.csv cursmk_0717 | white | 84.2 | 84.4 | -0.2
+=== 3 the measure before the programme
+1 | Systolic blood pressure, mm Hg | before present 1530 0 | cannot be calculated: one group has no row with both values | cannot be calculated: one group has no row with both values
+2 | High blood pressure, percent | before present 1530 0 | cannot be calculated: one group has no row with both values | cannot be calculated: one group has no row with both values
+3 | Monthly spending, dollars | before present 1749 818 | -41.01 (1,717 and 802) | -9.93 (1,717 and 802)
+4 | Any spending, percent | before present 1749 818 | -0.45 (1,717 and 802) | -0.17 (1,717 and 802)
+5 | Any primary-care visit, percent | before present 1747 817 | -3.38 (1,717 and 802) | +3.04 (1,717 and 802)
+6 | Current smoker, percent | before present 2655 1211 | -1.25 (1,928 and 919) | -0.75 (1,928 and 919)
+=== 4 monthly spending weighted by the share of months with coverage
+eligible 582.73 | control 583.72 | difference -1.0 | rows 1763 816 | unweighted difference -51.62

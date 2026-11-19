@@ -1,0 +1,257 @@
+=== A1 uganda_hiv_retesting aim3trial_final.csv
+rows 420
+1 = Control      144
+2 = Incentive    138
+3 = Deposit      138
+1 = Male      242
+2 = Female    178
+                count  missing      mean   min      25%      50%      75%       max
+ageyrs          420.0      0.0     26.46  18.0     22.0     25.0     30.0      52.0
+numhivtests     420.0      0.0      1.16   0.0      1.0      1.0      2.0       2.0
+moneymade1week  420.0      0.0  61340.14  -8.0  30000.0  50000.0  80000.0  300000.0
+travelcost      420.0      0.0   1871.43   0.0   1000.0   1000.0   2000.0   12000.0
+0 = No     394
+1 = Yes     26
+0 = No     144
+1 = Yes    276
+outcome columns, present/missing only
+              present  missing
+Mo3retest         420        0
+Mo6retest         420        0
+Mo3Mo6retest      420        0
+=== A2 in_it_to_quit I2Q_Tables_Data.csv
+rows 249
+0.0 = Control           82
+1.0 = Rewards Only      86
+2.0 = Commitment        34
+3.0 = Pre-commitment    47
+                     count  missing   mean   min   25%   50%   75%    max
+a_age                249.0      0.0  45.10  19.0  36.0  46.0  54.0   77.0
+b_smk_quit_times     234.0     15.0   8.67   0.0   0.0   1.0   3.0  365.0
+female               249.0      0.0   0.57   0.0   0.0   1.0   1.0    1.0
+married              247.0      2.0   0.11   0.0   0.0   0.0   0.0    1.0
+hh_income_0to10      215.0     34.0   0.55   0.0   0.0   1.0   1.0    1.0
+hh_income_10to30     215.0     34.0   0.33   0.0   0.0   0.0   1.0    1.0
+hh_income_30to50     215.0     34.0   0.06   0.0   0.0   0.0   0.0    1.0
+hh_income_50to       215.0     34.0   0.06   0.0   0.0   0.0   0.0    1.0
+educ_high            246.0      3.0   0.69   0.0   0.0   1.0   1.0    1.0
+b_cig20perday        242.0      7.0   0.03   0.0   0.0   0.0   0.0    1.0
+b_fager_test_low     249.0      0.0   0.09   0.0   0.0   0.0   0.0    1.0
+b_fager_test_lowmod  249.0      0.0   0.28   0.0   0.0   0.0   1.0    1.0
+b_fager_test_mod     249.0      0.0   0.29   0.0   0.0   0.0   1.0    1.0
+b_fager_test_high    249.0      0.0   0.16   0.0   0.0   0.0   0.0    1.0
+quit_more_year       248.0      1.0   0.19   0.0   0.0   0.0   0.0    1.0
+outcome columns, present/missing only
+               present  missing
+urine_2m_pass      249        0
+urine_6m_pass      249        0
+=== A3 cares_philippines cares6m.combined4_preanalysis.csv
+rows 2123
+group3
+0    634
+1    872
+2    617
+old_new
+        647
+new    1476
+no_analysis
+0.0    1474
+1.0       2
+NaN     647
+              count  missing   mean    min    25%   50%    75%    max
+age          2111.0     12.0  36.61  18.00  25.00  35.0   46.0   86.0
+female       2123.0      0.0   0.06   0.00   0.00   0.0    0.0    1.0
+perday       2119.0      4.0  14.37   0.43   6.00  10.0   20.0   80.0
+perweek         6.0   2117.0  84.67   3.00  13.75  70.0  137.5  210.0
+everyday     2123.0      0.0   1.00   1.00   1.00   1.0    1.0    1.0
+tried_quit   2122.0      1.0   0.48   0.00   0.00   0.0    1.0    1.0
+want_quit    2122.0      1.0   0.71   0.00   0.00   1.0    1.0    1.0
+so_addicted  2122.0      1.0   0.52   0.00   0.00   1.0    1.0    1.0
+outcome and follow-up columns, present/missing only
+            present  missing
+found          2123        0
+tooktest       1299      824
+passedtest     1237      886
+=== B oregon_health_insurance inperson + descriptive
+inperson rows 16466 unique person_id 16466 descriptive rows 59937 unique person_id 59937
+merged rows 16466 without descriptive row 0
+in_data_inp
+1.0    16466
+sample_resp_inp
+0.0    6734
+1.0    9732
+responded rows 9732 households 8706
+design: lottery selection x household size on list, responders
+treatment      0     1   All
+numhh_list                  
+1           3770  3606  7376
+2            911  1430  2341
+3              2    13    15
+All         4683  5049  9732
+starting characteristics, responders
+                            count  missing     mean      min     25%      50%      75%      max
+age_inp                    9732.0      0.0    40.82    20.00    31.0    41.00    50.00    71.00
+birthyear_list             9732.0      0.0  1968.48  1946.00  1959.0  1969.00  1979.00  1988.00
+female_list                9732.0      0.0     0.57     0.00     0.0     1.00     1.00     1.00
+english_list               9732.0      0.0     0.90     0.00     1.0     1.00     1.00     1.00
+zip_msa_list               9732.0      0.0     1.00     0.00     1.0     1.00     1.00     1.00
+weight_total_inp           9732.0      0.0     1.24     0.68     1.0     1.08     1.21    13.63
+hbp_dx_pre_lottery_inp     9732.0      0.0     0.18     0.00     0.0     0.00     0.00     1.00
+dia_dx_pre_lottery_inp     9732.0      0.0     0.07     0.00     0.0     0.00     0.00     1.00
+chl_dx_pre_lottery_inp     9732.0      0.0     0.13     0.00     0.0     0.00     0.00     1.00
+dep_dx_pre_lottery_inp     9732.0      0.0     0.34     0.00     0.0     0.00     1.00     1.00
+ast_dx_pre_lottery_inp     9732.0      0.0     0.19     0.00     0.0     0.00     0.00     1.00
+emp_dx_pre_lottery_inp     9732.0      0.0     0.02     0.00     0.0     0.00     0.00     1.00
+ami_dx_pre_lottery_inp     9732.0      0.0     0.02     0.00     0.0     0.00     0.00     1.00
+chf_dx_pre_lottery_inp     9732.0      0.0     0.01     0.00     0.0     0.00     0.00     1.00
+cancer_dx_pre_lottery_inp  9732.0      0.0     0.04     0.00     0.0     0.00     0.00     1.00
+kid_dx_pre_lottery_inp     9732.0      0.0     0.02     0.00     0.0     0.00     0.00     1.00
+0.0 = Male                   4196
+1.0 = Female                 5534
+2.0 = Transgender: M to F       1
+3.0 = Transgender F to M        1
+1.0 = Less than HS             2007
+2.0 = HS diploma or GED        4385
+3.0 = Post HS, not 4-year      2209
+4.0 = 4 year degree or more    1128
+missing                           3
+habit column (measured after the lottery), all groups together
+0.0 = 0: Every day     3261
+1.0 = 1: Some days      924
+2.0 = 2: Not at all    5546
+missing                   1
+outcome columns, present/missing only, responders
+                         present  missing
+bp_sar_inp                  9702       30
+bp_dar_inp                  9702       30
+a1c_inp                     9659       73
+chl_inp                     9683       49
+hdl_inp                     9681       51
+bmi_inp                     9684       48
+cvd_risk_point_inp          7494     2238
+phqtot_inp                  9677       55
+health_last12_inp           9728        4
+ins_any_inp                 9716       16
+tot_med_spend_other_inp     9698       34
+any_oop_spending_inp        9705       27
+doc_num_incl_probe_inp      9715       17
+responders with blood pressure and smoking answer 9701
+=== C1 kenya_malaria_subsidy ACT_AllMain_FINAL_pub.csv
+rows 2231 unique householdid 2231
+design: price x any RDT voucher
+rdt_any         0     1   All
+coartemprice                 
+40            262   315   577
+60            261   495   756
+100           264   490   754
+500           144     0   144
+All           931  1300  2231
+checklistonly
+0    2231
+                 count  missing    mean    min    25%    50%     75%      max
+head_fem        2231.0      0.0    0.90   0.00   1.00   1.00    1.00     1.00
+B_head_age      2117.0    114.0   38.63  15.00  27.00  35.00   49.00    92.00
+head_edu        2220.0     11.0    5.50   0.00   2.00   6.00    8.00    16.00
+head_lit        2225.0      6.0    0.62   0.00   0.00   1.00    1.00     1.00
+B_hh_size       2231.0      0.0    5.34   1.00   4.00   5.00    7.00    18.00
+head_acres      1791.0    440.0    2.22   0.00   0.75   1.50    3.00    45.00
+B_dist_km       2230.0      1.0    1.68   0.03   1.00   1.52    2.14     4.00
+dist_clinic     2227.0      4.0    6.60   1.13   4.62   7.10    8.52    11.49
+num_bednets     2226.0      5.0    1.77   0.00   1.00   2.00    3.00    10.00
+B_heard_act     2219.0     12.0    0.42   0.00   0.00   0.00    1.00     1.00
+B_mal_episode   2231.0      0.0    0.68   0.00   0.00   1.00    1.00     1.00
+B_mal_ct        2231.0      0.0    1.19   0.00   0.00   1.00    2.00     9.00
+B_antimal_cost  1043.0   1188.0  127.44   0.00  30.00  60.00  150.00  4500.00
+outcome columns, present/missing only
+                present  missing
+sought_treat       2231        0
+used_act           2231        0
+used_rdt           2231        0
+num_actv            917     1314
+rdt_pos             694     1537
+E_tabJ_illness     2097      134
+=== C2 rand_hie_extract RandHIE.csv
+columns ['rownames', 'plan', 'site', 'coins', 'tookphys', 'year', 'zper', 'black', 'income', 'xage', 'female', 'educdec', 'time', 'outpdol', 'drugdol', 'suppdol', 'mentdol', 'inpdol', 'meddol', 'totadm', 'inpmis', 'mentvis', 'mdvis', 'notmdvis', 'num', 'mhi', 'disea', 'physlm', 'ghindx', 'mdeoff', 'pioff', 'child', 'fchild', 'lfam', 'lpi', 'idp', 'logc', 'fmde', 'hlthg', 'hlthf', 'hlthp', 'xghindx', 'linc', 'lnum', 'lnmeddol', 'binexp']
+rows 16091 persons (zper) 4700
+persons with more than one coins value 0 with more than one plan 0
+persons by coinsurance percent
+coins
+0      2555
+25      919
+50      316
+95      679
+100     231
+person-years by coinsurance percent
+coins
+0      8618
+25     3237
+50     1150
+95     2203
+100     883
+persons by number of years
+years
+1     217
+2     206
+3    2929
+4      65
+5    1283
+persons by site
+site
+1     904
+2    1026
+3     575
+4     723
+5     632
+6     840
+           count  missing     mean  min      25%      50%       75%       max
+xage     16091.0      0.0    25.75  0.0    11.58    24.07     37.49     64.28
+female   16091.0      0.0     0.52  0.0     0.00     1.00      1.00      1.00
+black    16091.0      0.0     0.18  0.0     0.00     0.00      0.00      1.00
+income   16091.0      0.0  7995.44  0.0  5291.50  7957.77  10488.56  29237.54
+educdec  16087.0      4.0    11.95  0.0    11.00    12.00     13.00     24.00
+child    16091.0      0.0     0.40  0.0     0.00     0.00      1.00      1.00
+fchild   16091.0      0.0     0.20  0.0     0.00     0.00      0.00      1.00
+lfam     16091.0      0.0     1.25  0.0     1.10     1.39      1.61      2.48
+hlthg    16091.0      0.0     0.36  0.0     0.00     0.00      1.00      1.00
+hlthf    16091.0      0.0     0.08  0.0     0.00     0.00      0.00      1.00
+hlthp    16091.0      0.0     0.02  0.0     0.00     0.00      0.00      1.00
+physlm   16091.0      0.0     0.13  0.0     0.00     0.00      0.00      1.00
+disea    16091.0      0.0    11.28  0.0     6.90    10.58     13.73     58.60
+missing values per column (columns with any)
+educdec        4
+ghindx      4112
+mdeoff         5
+pioff          5
+lnmeddol    3492
+=== D nhanes_2017_2018
+mortality rows 7403 cotinine rows 6340
+eligstat
+eligstat
+1    4647
+2    2718
+3      38
+eligible adults 4647 with cotinine value 4123
+         count  missing   mean   min   25%   50%  75%    max
+LBXCOT  4123.0    524.0  54.71  0.01  0.01  0.03  2.9  924.0
+cotinine quantiles
+0.10      0.011
+0.25      0.011
+0.50      0.032
+0.60      0.067
+0.70      0.338
+0.75      2.905
+0.80     49.060
+0.90    248.800
+0.95    349.000
+0.99    549.560
+cotinine above 10 ng/mL 971 at or below 3152
+comment code LBDCOTLC
+LBDCOTLC
+5.397605e-79    2720
+1.000000e+00    1403
+NaN              524
+outcome columns, present/missing only
+            present  missing
+mortstat       4647        0
+permth_int     4647        0
+permth_exm     4401      246

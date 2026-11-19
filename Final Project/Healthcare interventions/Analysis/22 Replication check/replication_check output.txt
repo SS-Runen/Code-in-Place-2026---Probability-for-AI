@@ -1,0 +1,33 @@
+software | python=3.14.10 numpy=2.5.4 pandas=3.1.1 scipy=1.18.1
+training copies present | datasets=9 | cares_philippines, illinois_wellness, in_it_to_quit, kenya_malaria_subsidy, nhanes_2017_2018, oregon_health_insurance, rand_hie_extract, seguro_popular_mexico, uganda_hiv_retesting
+SAME | 01 training descriptions/describe_training.py | printed text equal to saved output=yes bytes=11258 | files in its folder=4 changed by the run=0
+SAME | 01 training descriptions/recount_plain_text.py | printed text equal to saved output=yes bytes=906 | files in its folder=4 changed by the run=0
+SAME | 02 Oregon column list/make_oregon_column_list.py | printed text=no saved output to compare with | files in its folder=2 changed by the run=0
+SAME | 03 Effectiveness measures/list_effectiveness_measures.py | printed text equal to saved output=yes bytes=11409 | files in its folder=7 changed by the run=0
+SAME | 03 Effectiveness measures/recount_plain_text.py | printed text equal to saved output=yes bytes=3654 | files in its folder=7 changed by the run=0
+SAME | 04 Scoring amounts/score_for_amounts_check.py | printed text equal to saved output=yes bytes=864 | files in its folder=2 changed by the run=0
+SAME | 05 Oregon spending cap/spending_cap_check.py | printed text equal to saved output=yes bytes=645 | files in its folder=2 changed by the run=0
+SAME | 06 First guesses form check/guess_form_check.py | printed text equal to saved output=yes bytes=3718 | files in its folder=4 changed by the run=0
+SAME | 06 First guesses form check/restated_guess_form_check.py | printed text equal to saved output=yes bytes=3032 | files in its folder=4 changed by the run=0
+SAME | 07 Money bands/money_bands.py | printed text equal to saved output=yes bytes=286 | files in its folder=2 changed by the run=0
+SAME | 08 Plain first comparison/plain_comparison.py | printed text equal to saved output=yes bytes=1606 | files in its folder=5 changed by the run=0
+SAME | 08 Plain first comparison/recount_plain_text.py | printed text equal to saved output=yes bytes=539 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/oregon_size_and_weights.py | printed text equal to saved output=yes bytes=1462 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/recount_plain_text.py | printed text equal to saved output=yes bytes=255 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/illinois_missing_values.py | printed text equal to saved output=yes bytes=2245 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/recount_plain_text.py | printed text equal to saved output=yes bytes=342 | files in its folder=5 changed by the run=0
+SAME | 11 Chance check/chance_check.py | printed text equal to saved output=yes bytes=2306 | files in its folder=3 changed by the run=0
+SAME | 12 Per person or summary/per_person_or_summary.py | printed text equal to saved output=yes bytes=1413 | files in its folder=2 changed by the run=0
+SAME | 13 Story check/story_check.py | printed text equal to saved output=yes bytes=3202 | files in its folder=2 changed by the run=0
+SAME | 14 Reward gap and scoring/reward_gap_and_scoring.py | printed text equal to saved output=yes bytes=2416 | files in its folder=2 changed by the run=0
+SAME | 15 Draft test rule/draft_test_rule.py | printed text equal to saved output=yes bytes=2501 | files in its folder=3 changed by the run=0
+SAME | 16 Three questions on the draft/three_questions.py | printed text equal to saved output=yes bytes=1704 | files in its folder=2 changed by the run=0
+SAME | 17 Spread cannot be optimised from one difference/one_difference.py | printed text equal to saved output=yes bytes=267 | files in its folder=2 changed by the run=0
+SAME | 18 Illinois revisions from the paper/illinois_revisions.py | printed text equal to saved output=yes bytes=1224 | files in its folder=3 changed by the run=0
+SAME | 19 Adopted versions/adopted_versions.py | printed text equal to saved output=yes bytes=3832 | files in its folder=3 changed by the run=0
+SAME | 20 How the adjustment and redraws work/adjustment_and_redraws.py | printed text equal to saved output=yes bytes=4023 | files in its folder=2 changed by the run=0
+SAME | 21 Method audit/method_audit.py | printed text equal to saved output=yes bytes=3453 | files in its folder=2 changed by the run=0
+SAME | 22 Replication check/reference_results.py | printed text equal to saved output=yes bytes=5197 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/redraw_tolerance.py | printed text equal to saved output=yes bytes=1814 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/oregon_regression_version.py | printed text equal to saved output=yes bytes=744 | files in its folder=12 changed by the run=0
+scripts | listed=30 same=30 different=0 not run=0 failed=0

@@ -468,14 +468,17 @@ def resolve_uganda(ctx: Context) -> dict:
 
 
 def resolve_nhanes(ctx: Context) -> dict:
-    """Unit: person (SEQN), the same side in all three files. Strata: mortality-linkage eligibility."""
-    mort, cot, bio = ctx.ds.files
+    """Unit: person (SEQN), the same side in all files. Strata: mortality-linkage eligibility.
+
+    The first file of the dataset is the mortality file; every other file is a table with a SEQN column.
+    """
+    mort, *tables = ctx.ds.files
     m = ctx.keys(mort, ["seqn", "eligstat"])
     seq = m.seqn.map(canon_int)
     ctx.check("mortality file: SEQN differs on every line", seq.is_unique, f"lines={len(seq)} distinct={seq.nunique()}")
     elig = dict(zip(seq, m.eligstat))
     out = {mort.rel: _frame(seq, "eligstat=" + m.eligstat)}
-    for f in (cot, bio):
+    for f in tables:
         s = ctx.keys(f, ["SEQN"]).SEQN.map(canon_int)
         ctx.check(f"{f.out_name}: SEQN differs on every row", s.is_unique, f"rows={len(s)} distinct={s.nunique()}")
         missing = int((~s.isin(list(elig))).sum())
@@ -673,9 +676,10 @@ DATASETS: tuple[Dataset, ...] = (
             unit="participant (studyid)", strata="trial arm (studygroup)",
             files=(_stata("aim3trial_final.dta"),), resolve=resolve_uganda),
     Dataset("nhanes_2017_2018", "NHANES 2017-2018 (CDC NCHS)",
-            unit="person (SEQN), same side in all three files", strata="mortality-linkage eligibility (ELIGSTAT)",
+            unit="person (SEQN), same side in all four files", strata="mortality-linkage eligibility (ELIGSTAT)",
             files=(DataFile("NHANES_2017_2018_MORT_2019_PUBLIC.dat", "fixed_text", "NHANES_2017_2018_MORT_2019_PUBLIC.dat"),
-                   DataFile("COT_J.xpt", "xport", "COT_J.csv"), DataFile("BIOPRO_J.xpt", "xport", "BIOPRO_J.csv")),
+                   DataFile("COT_J.xpt", "xport", "COT_J.csv"), DataFile("BIOPRO_J.xpt", "xport", "BIOPRO_J.csv"),
+                   DataFile("DEMO_J.xpt", "xport", "DEMO_J.csv")),   # added 2026-11-19 after the first build; see README section 11
             resolve=resolve_nhanes),
     Dataset("illinois_wellness", "Illinois Workplace Wellness Study (GitHub)",
             unit="row number, same row numbers in all six files", strata="none",

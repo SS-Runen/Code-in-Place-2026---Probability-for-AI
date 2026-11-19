@@ -1,0 +1,7 @@
+row | outcome | adopted: difference | standard error | one weighted line with indicator variables: change | standard error clustered by household | persons | households | gap between the two differences, in adopted standard errors | second standard error as percent of the first
+7 | bp_sar_inp | 0.09 | 0.379 | 0.09 | 0.376 | 9702 | 8680 | 0.01 | 99
+8 | high_bp | -0.48 | 1.124 | -0.51 | 1.098 | 9702 | 8680 | -0.03 | 98
+9 | tot_med_spend_other_inp | -68.4 | 43.718 | -69.0 | 43.471 | 9698 | 8678 | -0.01 | 99
+10 | any_oop_spending_inp | -3.8 | 1.091 | -3.77 | 1.11 | 9705 | 8683 | 0.03 | 102
+11 | needmet_med_inp | 3.39 | 1.075 | 3.41 | 1.079 | 9723 | 8699 | 0.02 | 100
+12 | chl_chk_inp | 4.03 | 1.052 | 4.06 | 1.042 | 9065 | 8150 | 0.03 | 99

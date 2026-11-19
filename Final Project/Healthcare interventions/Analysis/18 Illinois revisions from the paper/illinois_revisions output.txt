@@ -1,0 +1,13 @@
+=== 1 design counts, training copies
+eligible | completed the first-year health risk assessment (it follows the screening) | percent 56.2 | rows 2635
+eligible | completed a fall activity, first year | percent 26.9 | rows 2635
+eligible | completed a spring activity, first year | percent 22.1 | rows 2635
+rows with a spending value, share of all rows, percent 66.7
+answered the 2017 follow-up survey (smoking question) | eligible | percent 72.6
+answered the 2017 follow-up survey (smoking question) | control | percent 75.9
+=== 2 rows 3 to 6: plain difference and difference adjusted for the value before the programme, on the same rows
+row | outcome | rows eligible, control | plain difference | its standard error | in standard errors | adjusted difference | its standard error | in standard errors | adjusted standard error as percent of plain
+3 | Monthly spending, dollars, weighted | 1717 802 | 0.82 | 57.111 | 0.01 | 21.2 | 47.629 | 0.45 | 83
+4 | Any spending, points | 1717 802 | -0.62 | 1.227 | -0.51 | -0.46 | 1.127 | -0.41 | 92
+5 | Any primary-care visit, points | 1717 802 | -0.34 | 2.002 | -0.17 | 0.77 | 1.891 | 0.41 | 94
+6 | Current smoker, points | 1928 919 | -2.0 | 0.987 | -2.03 | -0.95 | 0.535 | -1.78 | 54

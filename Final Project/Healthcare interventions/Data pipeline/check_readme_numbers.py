@@ -10,6 +10,7 @@ whose sizes are limited by the limits of split_pipeline.py.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -93,7 +94,7 @@ check(f"{len(codes)} cells with `.r`, all in `b_smk_quit_times`" in README and {
 
 # README sections 2 and 8: generated files and the checks of a verify run.
 generated = rows(SPLITS / "split_files.csv")
-check(f"the same {len(generated)} generated files" in README and f"all {len(generated)} generated files OK" in README and f"1 ({len(generated)} files)" in README,
+check(f"({len(generated)} in all)" in README and f"all {len(generated)} generated files OK" in README and f"1 ({len(generated)} files)" in README,
       "README sections 2 and 8: number of generated files", str(len(generated)))
 check(f"all {len(tags)} original files and" in README and f"1 ({len(tags)} files)" in README, "README section 8: number of original files", str(len(tags)))
 run_checks = Counter(m.group(1) for m in re.finditer(r"^(?:PASS|FAIL) \| (\w+) \|", verify_out, flags=re.M))
@@ -104,7 +105,7 @@ total = sum(run_checks.values())
 failed = len(re.findall(r"^FAIL \|", verify_out, flags=re.M))
 check(f"`verify`: {total - failed} of {total} checks passed" in README and failed == 0, "README section 8: verify result", f"{total - failed} of {total}")
 built = len(re.findall(r"^\| (?:PASS|FAIL) \|", SUMMARY, flags=re.M))
-check(f"The build of 14:37 ran {built}" in README, "README section 8: checks run at build time", str(built))
+check(f"The build of {json.loads((SPLITS / 'build_info.json').read_text(encoding='utf-8'))['built_at'][-5:]} ran {built}" in README, "README section 8: checks run at build time", str(built))
 
 # README section 8: results of the saved test runs.
 tests_out = (RECORDS / "test output.txt").read_text(encoding="utf-8")

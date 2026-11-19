@@ -1,0 +1,23 @@
+=== 1 Illinois: share of each group that completed a rewarded step (training copies)
+participation.csv | screening2016_c | eligible: rows with a value 2635 of 2635 | percent yes 57.7 | control: rows with a value 0 of 1232
+participation.csv | hra_c_yr1 | eligible: rows with a value 2635 of 2635 | percent yes 56.2 | control: rows with a value 0 of 1232
+participation.csv | activity_f_c_yr1 | eligible: rows with a value 2635 of 2635 | percent yes 26.9 | control: rows with a value 0 of 1232
+participation.csv | activity_s_c_yr1 | eligible: rows with a value 2635 of 2635 | percent yes 22.1 | control: rows with a value 0 of 1232
+participation.csv | hra_c_yr2 | eligible: rows with a value 2625 of 2635 | percent yes 38.7 | control: rows with a value 1230 of 1232
+participation.csv | activity_f_c_yr2 | eligible: rows with a value 2635 of 2635 | percent yes 13.0 | control: rows with a value 0 of 1232
+participation.csv | activity_s_c_yr2 | eligible: rows with a value 2635 of 2635 | percent yes 10.4 | control: rows with a value 0 of 1232
+claims.csv | completed_screening_nomiss_2016 | eligible: rows with a value 2638 | percent yes 57.4 | control: rows with a value 1229 | percent yes 0.0
+claims.csv | hra_c_yr1 | eligible: rows with a value 2638 | percent yes 55.9 | control: rows with a value 0 | percent yes no value
+=== 2 Illinois systolic blood pressure: two ways of judging a per-person normal story
+fitted story | control average 124.656 | change for the eligible -0.915 | spread 13.994 | rows 1608
+spread used in the story | likelihood score (a) | sampled error (b), first set of draws | second set of draws | what the theory gives for (b)
+the fitted spread | 13.994 | -2833.6 | 19.66 | 19.65 | 19.79
+half the fitted spread | 6.997 | -3397.0 | 15.31 | 15.65 | 15.65
+a spread of almost zero | 0.01 | -683773912.0 | 13.99 | 13.99 | 13.99
+twice the fitted spread | 27.988 | -3055.8 | 30.87 | 31.76 | 31.29
+error of predicting each person's group average, with no drawing 13.994
+control average that minimises the squared error, searched on a grid of 0.01 124.66 | control average from the likelihood 124.66
+=== reading results off the story
+change in mm Hg: it is the fitted parameter itself -0.915
+control | chance of systolic at or above 130 from the story, percent 35.1 | share observed, percent 35.8
+eligible | chance of systolic at or above 130 from the story, percent 32.7 | share observed, percent 36.6

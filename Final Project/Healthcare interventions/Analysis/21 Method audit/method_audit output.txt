@@ -1,0 +1,52 @@
+=== 1 Illinois: with one constant per assignment stratum, against the adopted version
+row | outcome | adopted difference | adopted standard error | with strata: difference | standard error | strata | smallest stratum, rows
+1 | Systolic blood pressure, mm Hg | -0.92 | 0.793 | -0.59 | 0.738 | 69 | 3
+2 | High blood pressure, points | -0.27 | 2.703 | 0.86 | 2.632 | 69 | 3
+3 | Monthly spending, dollars | 21.2 | 47.629 | 25.91 | 48.418 | 69 | 7
+4 | Any spending, points | -0.46 | 1.127 | -0.44 | 1.135 | 69 | 7
+5 | Any primary-care visit, points | 0.77 | 1.891 | 0.45 | 1.957 | 69 | 7
+the survey file has no stratum number, so row 6 cannot be checked this way
+=== 2 Illinois yes-or-no outcomes: one straight line against comparing people with the same earlier answer
+row | outcome | one line: difference, standard error | same earlier answer: difference, standard error
+4 | Any spending, points | -0.46 1.127 | -0.46 1.151
+5 | Any primary-care visit, points | 0.77 1.891 | 0.71 1.917
+6 | Current smoker, points | -0.95 0.535 | -0.92 0.503
+=== 3 Illinois monthly spending: other ways of adjusting
+one slope (adopted) | difference 21.2 | standard error 47.63
+a slope for each group | difference 22.91 | standard error 46.02
+one slope, values capped at the 99th percentile | caps: later 6439 earlier 4892 | difference 21.33 | standard error 34.34
+people at or above the later cap 26 of 2519 | their share of all later dollars, percent 17.7 | eligible among them 16 | control among them 10
+=== 4 Illinois blood pressure: bounds if the extra attendance of the eligible were selective
+came to the 2017 screening | eligible (1131, 2646) 42.7 percent | control (477, 1221) 39.1 percent | share of eligible attendees to trim, percent 8.6
+row 1 | plain difference -0.92 | if the extra attendees had the highest values -3.28 | if they had the lowest values 1.26 | rows trimmed 97
+row 2 | plain difference -0.27 | if the extra attendees had the highest values -4.96 | if they had the lowest values 4.42 | rows trimmed 97
+=== 5 Illinois smoking: who answered the 2017 survey
+group | smoked before | rows | answered in 2017, percent
+eligible | yes | 174 | 60.9
+eligible | no | 2481 | 73.4
+control | yes | 85 | 72.9
+control | no | 1126 | 76.1
+eligible | smoked before, all rows, percent 6.55 | among those who answered in 2017 5.5
+control | smoked before, all rows, percent 7.02 | among those who answered in 2017 6.75
+=== 6 Oregon: three-person households joined with two-person households
+row | outcome | adopted (three cells) | joined (two cells) | standard error joined
+7 | Systolic blood pressure, mm Hg | 0.09 | 0.09 | 0.369
+8 | High blood pressure, points | -0.48 | -0.51 | 1.108
+9 | Out-of-pocket spending, dollars a year | -68.4 | -69.06 | 43.393
+10 | Any out-of-pocket spending, points | -3.8 | -3.76 | 1.113
+11 | Got all needed care, points | 3.39 | 3.43 | 1.099
+12 | Cholesterol checked, points | 4.03 | 4.05 | 1.057
+=== 7 smallest true difference these data would usually show (2.8 standard errors: found 4 times in 5 at the 1.96 level)
+row | in the training copy | in a test set a quarter of the size | per person who took part or gained coverage, training copy
+1 | 2.22 | 4.44 | 3.95
+2 | 7.57 | 15.14 | 13.47
+3 | 133.36 | 266.72 | 237.3
+4 | 3.16 | 6.31 | 5.61
+5 | 5.29 | 10.59 | 9.42
+6 | 1.5 | 3.0 | 2.67
+7 | 1.06 | 2.12 | 4.46
+8 | 3.15 | 6.3 | 13.22
+9 | 122.41 | 244.82 | 514.33
+10 | 3.05 | 6.11 | 12.83
+11 | 3.01 | 6.02 | 12.64
+12 | 2.95 | 5.89 | 12.38

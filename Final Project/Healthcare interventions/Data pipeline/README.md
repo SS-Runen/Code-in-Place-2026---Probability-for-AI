@@ -2,7 +2,9 @@
 
 Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19.
 
-**Status.** The student asked for the data to be organised into training and test sets, as copies, before any numeric analysis. The AI chose the split rule described here and built the sets at 14:37 on 2026-11-19. Which data is locked away as the test set is the student's decision: the student has not yet accepted or changed this rule. Section 11 says how it can be changed and until when.
+**Status.** The student asked for the data to be organised into training and test sets, as copies, before any numeric analysis. The AI chose the split rule described here and built the sets at 14:37 on 2026-11-19. Which data is locked away as the test set is the student's decision: the student accepted this split as the locked test sets later that day (decision record, entry 40). Section 11 says how a split can be changed, and why this one no longer can be without loss.
+
+A short summary of this file, and the steps by which another person can rebuild the copies from their own download and compare them with this project's, are in `../Methods and replication guide.md` (sections 6 and 7).
 
 No data here is invented or simulated. Every row of every copy is a row of a downloaded file.
 
@@ -11,6 +13,9 @@ No data here is invented or simulated. Every row of every copy is a row of a dow
 ```
 Healthcare interventions/
 ├── Data downloads/            the original files; the pipeline only reads them
+├── Methods and replication guide.md   variables, calculations, assumptions, a summary of this pipeline, steps to repeat the work
+├── requirements.txt           the three packages the code imports, with the versions used
+├── Analysis/                  scripts that read the training copies, with their saved output (not made by the pipeline)
 ├── Data pipeline/             this folder: code and this description
 │   ├── split_pipeline.py      baseline, build, verify
 │   ├── health_data.py         the one way analysis code reads data (training copies), and seeded random generators for analysis
@@ -44,7 +49,7 @@ A **unit** is the smallest group of rows that must stay together, for example al
 
 What follows from the rule:
 
-- The split can be reproduced exactly from the original files. A second build on 2026-11-19 gave the same 155 generated files, byte for byte.
+- The split can be reproduced exactly from the original files. A second build on 2026-11-19 gave the same 155 generated files, byte for byte. A third complete build at 15:34, made when `DEMO_J.xpt` was added (section 11), again gave those 155 files byte for byte, plus the four files of `DEMO_J` (159 in all).
 - The side of a unit does not depend on the order of rows or files (check I4).
 - Apart from the unit id and the stratum, no data value enters the rule. No outcome is read to form the split.
 - The split is fixed by a hash, not drawn with a random number generator. A different text in place of `healthcare-interventions-split-v1` (the "salt", which is the seed of the split) gives a different split. Section 12 says how this is tested.
@@ -54,7 +59,7 @@ What follows from the rule:
 | Dataset (folder name in `Data splits`) | Unit | Why this unit | Strata | Units: training / test |
 |---|---|---|---|---|
 | `uganda_hiv_retesting` | participant (`studyid`) | the trial randomised individuals | trial arm | 420 / 104 |
-| `nhanes_2017_2018` | person (`SEQN`) | one person has rows in three files | eligibility for mortality follow-up | 7,403 / 1,851 |
+| `nhanes_2017_2018` | person (`SEQN`) | one person has rows in four files | eligibility for mortality follow-up | 7,403 / 1,851 |
 | `illinois_wellness` | row number | the files have no identifier | none | 3,867 / 967 |
 | `in_it_to_quit` | row number | one participant per row, no identifier | trial arm | 249 / 62 |
 | `cares_philippines` | person (`old_new`, `caresid`) | one person has rows in up to six files | trial arm | 2,217 / 553 |
@@ -65,7 +70,7 @@ What follows from the rule:
 
 Details that the table leaves out:
 
-- **Illinois.** The same row numbers are test rows in all six files. The study's documentation says the files cannot be linked to each other. The pipeline does not compare the files with each other and does not test whether they list people in the same order.
+- **Illinois.** The same row numbers are test rows in all six files. The study's documentation says the files cannot be linked to each other. The pipeline does not compare the files with each other and does not test whether they list people in the same order. An analysis step on 2026-11-19 found that they do not: the training rows of the six files hold different numbers of eligible people (manifest, Illinois section). So each Illinois file has a test set of its own, made of other people than the test rows of the other files.
 - **CARES.** `caresid` alone repeats, because numbering restarted in a second recruitment batch; `old_new` tells the batches apart. Deposit records are tied to a person through the account number `cid`. 117 accounts appear only in the deposit files; each is its own unit.
 - **Oregon.** All nine files follow the household of the person, including the voting file.
 - **RAND extract.** A family-like group is all people with the same site, plan, family income and the two family-level offer amounts (`mdeoff`, `pioff`). There are 1,898 such groups for 5,912 people. This is an approximation of families that cannot be verified from the extract (section 10).
@@ -90,7 +95,7 @@ Alternatives that were not taken, each a possible choice for the student:
 - **Text files** (`RandHIE.csv` and the NHANES mortality file) are copied line by line, byte for byte. The header line of `RandHIE.csv` is in both copies.
 - **No column is added or removed.** The original row number of each copied row is in the row map, in the order of the copy.
 
-36 of the 384 original files are split. Every original file has a tag in `file_tags.csv`; the number of files per tag is in `Data splits/Split summary.md`.
+37 of the 386 original files are split. Every original file has a tag in `file_tags.csv`; the number of files per tag is in `Data splits/Split summary.md`.
 
 ## 5. What "locked" means here, and what it does not mean
 
@@ -115,14 +120,18 @@ What this means for the test sets:
 
 Computed from the **training copies** so far (2026-11-19, after the build): row counts; arm, group and price sizes; numbers of people found at follow-up and with a recorded test result (CARES); numbers of people with a measured or answered value for seven variables of the Oregon in-person file and two of its 12-month survey; and, for NHANES adults, numbers with a cotinine value and with a recorded mortality status. No outcome value was computed.
 
+Added later on 2026-11-19 (`Analysis/03 Effectiveness measures/`): for 573 columns of eight datasets, the number of training rows with a filled cell, and the sizes of the study groups. No value, average or share of an outcome column was computed. One caution applies to such counts. A cell that is filled only for people who did something (came back for a visit, opened an account, took a test) makes the count of filled cells an outcome count. For 20 columns this is the case in a way that matters: only one study group can have the value, or being filled is the main outcome itself (12 columns of the Uganda file, 5 of CARES, 3 of Kenya). The AI computed and saw these 20 counts; they are written as "withheld" in the documents. The saved output of the earlier description step (`Analysis/01 training descriptions/`) holds one count of this kind, for the Kenya column `rdt_pos`.
+
+From the evening of 2026-11-19 on, outcomes are compared between study groups in the training copies, by order of the student, after the student's first guesses were recorded (`Analysis/08 Plain first comparison/` and later folders; decision record from entry 75). The test copies stay unread.
+
 ## 7. How to run
 
-From inside the `Data pipeline` folder. The `-I` flag stops Python from importing code from the current folder or the data folders.
+From inside the `Data pipeline` folder. The `-I` flag stops Python from importing code from the current folder or the data folders. In the commands, `python` stands for a Python with the packages of `../requirements.txt` (Python 3.14.10, numpy 2.5.4, pandas 3.1.1); on the student's computer that is the Python of the virtual environment `.venv-3.14`.
 
 Check everything again (about one minute):
 
 ```bash
-/home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I split_pipeline.py verify
+python -I split_pipeline.py verify
 ```
 
 Check the original files with a standard tool, independent of this code:
@@ -134,25 +143,25 @@ cd "../Data downloads" && sha256sum -c --quiet "../Data splits/originals.sha256"
 Run the tests of the checks (the sandbox folder must be new or empty and outside the project):
 
 ```bash
-/home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I test_split_checks.py --sandbox /tmp/split-test-sandbox
+python -I test_split_checks.py --sandbox /tmp/split-test-sandbox
 ```
 
 Run the tests of the functions (purity, seeds, memory bounds, loader), with another new or empty sandbox folder:
 
 ```bash
-/home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I test_pipeline_functions.py --sandbox /tmp/function-test-sandbox
+python -I test_pipeline_functions.py --sandbox /tmp/function-test-sandbox
 ```
 
 Compare the numbers written in this file and in the manifest with the generated files and saved outputs:
 
 ```bash
-/home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I check_readme_numbers.py
+python -I check_readme_numbers.py
 ```
 
 See which test sets are locked:
 
 ```bash
-/home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I open_test_set.py --list
+python -I open_test_set.py --list
 ```
 
 Read a training copy in a notebook:
@@ -173,18 +182,18 @@ rng = hd.analysis_rng("bootstrap of the Oregon score")   # every random step nam
 | Id | Claim tested | Checks in a verify run |
 |---|---|---|
 | S0 | the seed text, test share and split version recorded at build equal the constants of the code | 1 |
-| O1 | every original file has the SHA-256 recorded in `originals.sha256` | 1 (384 files) |
+| O1 | every original file has the SHA-256 recorded in `originals.sha256` | 1 (386 files) |
 | O2 | files that were hashed when they arrived still have that hash (first 16 hex digits) | 1 (20 files) |
 | O3 | every data file among the originals has a tag | 1 |
 | O4 | the originals still have their recorded hashes after the checks have run | 1 |
-| A | assumptions about keys, for example "`studyid` differs on every row" | 51 |
-| S1 | rows(training) + rows(test) = rows(original), for every data file | 36 |
-| S2 | the two copies, put back in the original order, equal the original cell by cell, with the stored types of the original (text files: line by line, byte for byte) | 36 |
+| A | assumptions about keys, for example "`studyid` differs on every row" | 53 |
+| S1 | rows(training) + rows(test) = rows(original), for every data file | 37 |
+| S2 | the two copies, put back in the original order, equal the original cell by cell, with the stored types of the original (text files: line by line, byte for byte) | 37 |
 | S2m | the extended missing codes in the copies equal those in the original | 1 |
 | S3 | no unit has rows on both sides, across all files of its dataset | 9 |
 | S4 | test units per stratum = units/5, rounded half up | 9 |
 | S5 | the stored unit tables and row maps equal a fresh computation from the originals | 9 |
-| S6 | every generated file has the SHA-256 recorded at build | 1 (155 files) |
+| S6 | every generated file has the SHA-256 recorded at build | 1 (159 files) |
 | S7 | the generated folders hold no file other than the recorded ones | 1 |
 | E | reported in place of a crash when a file cannot be read | 0 |
 
@@ -194,7 +203,7 @@ rng = hd.analysis_rng("bootstrap of the Oregon score")   # every random step nam
 |---|---|---|
 | I1 | the side of every unit equals a separate computation of the rule, written without pandas and without the pipeline's functions | 9 |
 | I2 | every row of every row map has the stratum and side of its unit, and rows are numbered 1..n | 9 |
-| I3 | each CSV copy holds, line for line, the text written for its rows of the original | 34 |
+| I3 | each CSV copy holds, line for line, the text written for its rows of the original | 35 |
 | I4 | the assignment from rows in shuffled order equals the stored unit table | 9 |
 | M01–M29 | 29 kinds of damage, each applied alone to a sandbox copy of four datasets, must make `verify` fail with the expected check | 29 |
 
@@ -207,14 +216,14 @@ rng = hd.analysis_rng("bootstrap of the Oregon score")   # every random step nam
 | B | bounds on memory (section 13) | 4 |
 | L | the loader: size limit, chunked reading equal to whole reading for all three copy formats, the lock on the test copies | 4 |
 
-Results on 2026-11-19, on the build in this project:
+Results on 2026-11-19, on the build in this project, after the file `DEMO_J.xpt` was added (section 11):
 
-- `verify`: 158 of 158 checks passed. The build of 14:37 ran 157; check S0 was added afterwards.
+- `verify`: 162 of 162 checks passed. The build of 15:34 ran 162. Before `DEMO_J.xpt` was added there were 158 checks; the first build of 14:37 ran 157, and check S0 was added afterwards.
 - The code was then rewritten to read, write and compare in bounded chunks (section 13). A build with the rewritten code, in a scratch folder, gave the same 155 generated files byte for byte, so the existing copies were kept.
-- Independent recomputation: 61 of 61 passed.
+- Independent recomputation: 62 of 62 passed.
 - Damages: 29 of 29 detected. Each of the ids S0, O1 to O4, A, E, S1 to S7, S2m and I1 to I4 was seen to fail under at least one damage. I4 has no damage designed for it; it failed under four damages to the unit table or the build record.
 - Function tests: 24 of 24 passed.
-- `sha256sum -c`: all 384 original files and all 155 generated files OK.
+- `sha256sum -c`: all 386 original files and all 159 generated files OK.
 - `sort` and `comm` on the two text files: the lines of the two copies together are the lines of the original, and no line is in both copies.
 
 The damage test earned its place during the rewrite: the first chunked version of S2 no longer noticed a wrong column type in a schema file, damage M20 showed it, and S2 was corrected.
@@ -243,13 +252,33 @@ Building the split showed several things about the files (how people are numbere
 
 A split can be changed safely only **before** the training copies are analysed. After that, rows that were looked at as training rows could become test rows.
 
-So far only the size counts named at the end of section 6 were computed from the training copies. To change the rule now:
+This split can no longer be changed without that loss: outcomes have been compared between study groups in the training copies since the evening of 2026-11-19 (section 6, last paragraph). The steps below are how a rule is changed while that is still safe, for example for data that is added later:
 
 1. Decide the change: the test share (`TEST_NUM`, `TEST_DEN`), the salt (`SALT`), or a dataset's unit or strata (`DATASETS`) in `split_pipeline.py`.
 2. Remove the folder `Data splits`. The pipeline never deletes or overwrites, so this is done by hand, and only on the student's word.
 3. Run `baseline`, then `build`, then the tests.
 
 Adding a new dataset later does not change the sides of existing units: the rule looks at one dataset at a time.
+
+### Adding a file to an existing dataset (done once, for `DEMO_J.xpt`)
+
+A new file of an existing dataset also leaves every existing unit on its side, as long as its rows belong to units that are already in the unit table. The side of a unit depends only on the salt, the dataset name and the unit's identifier.
+
+The NHANES demographics file `DEMO_J.xpt` (age, sex, survey weights) was added on 2026-11-19, after the student had accepted the split and before any model was fitted. The student downloaded it. The steps:
+
+1. `verify` on the existing state: every check passed except O3, which reported the one new file without a tag.
+2. `DEMO_J.xpt` was added to the file list of `nhanes_2017_2018` in `DATASETS`. The split rule, salt and share were not touched.
+3. `baseline --add-new` appended the hash of the new file to `originals.sha256`. The 384 recorded lines stayed as they were.
+4. A complete build was run in an empty scratch folder outside the project. All 155 files of the existing build were in it with the same path, row count, size and SHA-256. It held four more files: the training copy, the test copy, the row map and the schema of `DEMO_J`. The NHANES unit table was byte-identical, because all 9,254 `SEQN` values of `DEMO_J` are in the mortality file.
+5. The four new files were copied into `Data splits` with exclusive creation, and their hashes were compared with the scratch build. No existing data file was written to.
+6. Four record files were replaced by those of the scratch build: `split_files.csv`, `file_tags.csv`, `build_info.json` and `Split summary.md`. Their earlier versions are in git commit `ad1fb62`. The test-set opening log was not touched.
+7. `verify` and all tests were run again on the project folder (results in section 8).
+
+The build time in `build_info.json` is therefore the time of the scratch build (15:34), although 155 of the 159 generated files were written at 14:37.
+
+### Adding a document that is not data (done once, for the Illinois paper)
+
+On 2026-11-19 the student downloaded the published paper of the Illinois study as a PDF. It is documentation, not data, so nothing is split. The steps: the file was moved into its own sub-folder of `Data downloads`; `baseline --add-new` appended its hash to `originals.sha256` (386 lines now); `file_tags.csv` was regenerated with the pipeline's own `tag_files` function, which added exactly one line and changed none; `verify` passed 162 of 162 afterwards.
 
 ## 12. Randomness: where it is set, and how it is kept out of the data handling
 
@@ -283,7 +312,7 @@ The rule followed: no object of unbounded size is created in memory; sizes are w
 - **Sizes come first.** Rows and columns are read from the file header (or counted by streaming a text file) before any data is read. A file or dataset above a limit stops the pipeline.
 - **The loader has its own limit.** `health_data.load_training` returns one whole table, so it first works out rows x columns from the build records and refuses a table above 25,000,000 cells (`MAX_LOAD_CELLS`, about 200 MB of numbers) unless a larger limit is passed on purpose. `health_data.iter_training` reads any copy in chunks. No current training copy is above the default limit.
 
-Measured on 2026-11-19: a full `verify` run of all nine datasets peaks at 400 MB, against a stated budget of 1,024 MB (check B4). Most of it is the key tables of the largest dataset, 519,569 rows over nine files. The largest file has 74,922 rows and the widest 647 columns (check B3).
+Measured on 2026-11-19: a full `verify` run of all nine datasets peaks at 387 MB, against a stated budget of 1,024 MB (check B4). Most of it is the key tables of the largest dataset, 519,569 rows over nine files. The largest file has 74,922 rows and the widest 647 columns (check B3).
 
 How it is tested (`test_pipeline_functions.py`):
 

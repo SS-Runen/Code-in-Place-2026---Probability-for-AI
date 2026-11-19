@@ -1,0 +1,13 @@
+row | dataset | outcome | unit | n lever | lever | n comparison | comparison | difference | relative change percent | band | category | guess chance percent | guessed size
+1 | Illinois | Systolic blood pressure | mm Hg | 1131 | 123.74 | 477 | 124.66 | -0.92 | -0.7 | 5.0 | same | 25 | -20.0
+2 | Illinois | High blood pressure (130/80+) | percent | 1131 | 50.04 | 477 | 50.31 | -0.27 | -0.5 | 5.0 | same | 40 | none
+3 | Illinois | Average monthly spending | dollars a month | 1763 | 565.84 | 816 | 617.46 | -51.62 | -8.4 | 58.22 | same | 20 | -300.0
+4 | Illinois | Any medical spending | percent | 1763 | 89.39 | 816 | 90.2 | -0.8 | -0.9 | 5.0 | same | 50 | none
+5 | Illinois | Any primary-care visit | percent | 1763 | 36.13 | 816 | 36.4 | -0.27 | -0.7 | 5.0 | same | 0 | none
+6 | Illinois | Current smoker | percent | 1928 | 5.29 | 919 | 7.29 | -2.0 | -27.4 | 5.0 | same | 90 | none
+7 | Oregon | Systolic blood pressure | mm Hg | 5035 | 118.95 | 4667 | 118.92 | 0.03 | 0.0 | 5.0 | same | 25 | -20.0
+8 | Oregon | High blood pressure (130/80+) | percent | 5035 | 36.8 | 4667 | 38.25 | -1.44 | -3.8 | 5.0 | same | 40 | none
+9 | Oregon | Out-of-pocket spending | dollars a year | 5036 | 551.38 | 4662 | 657.42 | -106.04 | -16.1 | 61.32 | lower | 90 | -300.0
+10 | Oregon | Any out-of-pocket spending | percent | 5038 | 55.18 | 4667 | 59.48 | -4.3 | -7.2 | 5.0 | same | 9 | none
+11 | Oregon | Got all needed medical care | percent | 5046 | 64.96 | 4677 | 61.0 | 3.96 | 6.5 | 5.0 | same | 50 | none
+12 | Oregon | Cholesterol checked | percent | 4692 | 31.03 | 4373 | 27.17 | 3.86 | 14.2 | 5.0 | same | 50 | none

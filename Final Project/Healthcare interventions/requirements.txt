@@ -1,0 +1,6 @@
+# Packages the pipeline and the analysis scripts import, at the versions they were run with
+# on 2026-11-19 (Python 3.14.10, Linux). Nothing else outside Python's standard library is used.
+# Listed for people who repeat the work; see "Methods and replication guide.md", section 7.1.
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1

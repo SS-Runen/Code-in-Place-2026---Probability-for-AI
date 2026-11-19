@@ -17,6 +17,10 @@ nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/BIOPRO_J.xpt,,row map,row_maps/nhan
 nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/BIOPRO_J.xpt,,schema,schemas/nhanes_2017_2018/BIOPRO_J.csv.schema.json,0,4271,f8dc03c8e66249b820b4cfb871efe8cddf410b6ff9bc991f8f801e4923cb861e
 nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/BIOPRO_J.xpt,training,data copy,training/nhanes_2017_2018/BIOPRO_J.csv,5130,1256230,e91bc89c784fd5a22b9f0adfa21890d03f5ebaea6d1965e308ec56288189185e
 nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/BIOPRO_J.xpt,test,data copy,test (locked)/nhanes_2017_2018/BIOPRO_J.csv,1271,317330,52009074bcdefad20d9f1175c6186fb29b2b7e56f3aa1748015b04d1bb3be138
+nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/DEMO_J.xpt,,row map,row_maps/nhanes_2017_2018/DEMO_J.csv.rows.csv,9254,281351,962ed6da07c3205afc899f03b021412cda158842b909c7d46f2669f66cf1d311
+nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/DEMO_J.xpt,,schema,schemas/nhanes_2017_2018/DEMO_J.csv.schema.json,0,4839,06e5fdb5de5c90f30995b038cc9b7f367ba8fe6c3c8b6a6bf62dd06147bc7a68
+nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/DEMO_J.xpt,training,data copy,training/nhanes_2017_2018/DEMO_J.csv,7403,1723493,5909d63c8e1b0f4624ac8f6e7866a6f7004934cfd4124208c84eaa1a3d78e33b
+nhanes_2017_2018,NHANES 2017-2018 (CDC NCHS)/DEMO_J.xpt,test,data copy,test (locked)/nhanes_2017_2018/DEMO_J.csv,1851,430626,1a14b7c7b0168d1a1ec5949e9d63431d1b68200d9401c770277f79bede41fcf8
 illinois_wellness,,,unit table,units/illinois_wellness.units.csv,4834,439786,f63bf149da45c01f3c81af643b39ac349716953f1e2bc87b8b04ed16b528bb78
 illinois_wellness,Illinois Workplace Wellness Study (GitHub)/reifjulian-illinois-wellness-data-d94e43c/data/stata/biometrics.dta,,row map,row_maps/illinois_wellness/biometrics.csv.rows.csv,4834,148637,a1dad91b5d2bee490e11de36af162b5e5b5b5d41fdc1df9733d001c0d7f34908
 illinois_wellness,Illinois Workplace Wellness Study (GitHub)/reifjulian-illinois-wellness-data-d94e43c/data/stata/biometrics.dta,,schema,schemas/illinois_wellness/biometrics.csv.schema.json,0,17577,5008b1a4156afb16e92670988cc8fb12577ffb7ae7e3957df620c7d7f9767084

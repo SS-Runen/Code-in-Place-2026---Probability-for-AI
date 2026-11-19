@@ -1,0 +1,36 @@
+=== A do the three chances add to 100
+row 1 | sum 90 | chances of exactly 0: none | scaled to 100: (77.8, 16.7, 5.6)
+row 2 | sum 100 | chances of exactly 0: none 
+row 3 | sum 100 | chances of exactly 0: ['higher'] 
+row 4 | sum 100 | chances of exactly 0: ['higher'] 
+row 5 | sum 100 | chances of exactly 0: ['same'] 
+row 6 | sum 100 | chances of exactly 0: none 
+row 7 | sum 90 | chances of exactly 0: none | scaled to 100: (77.8, 16.7, 5.6)
+row 8 | sum 100 | chances of exactly 0: none 
+row 9 | sum 100 | chances of exactly 0: none 
+row 10 | sum 100 | chances of exactly 0: none 
+row 11 | sum 100 | chances of exactly 0: ['lower'] 
+row 12 | sum 100 | chances of exactly 0: ['lower'] 
+=== B score of a guess when the thing it gave 0 percent happens
+log10 of 0 has no finite value: the score falls without limit as the chance goes to 0
+chance given 0.1 | score -1.0
+chance given 0.01 | score -2.0
+chance given 0.001 | score -3.0
+=== C row 9, Oregon: a gap of 300 dollars a year between the averages
+implied average, drawn 469 | not drawn 769 | largest gap the overall average allows 1274
+=== D row 3, Illinois: a gap of 300 dollars a month between the averages (the overall average is not known to the AI)
+share of rows in the control group, percent 31.8
+the eligible group's average would be the overall average minus 95.3 | the control group's would be the overall average plus 204.7
+the guess is possible only if the overall average is at least 95.3 dollars a month
+=== E if two groups truly do not differ: chance that the observed difference of a yes-or-no outcome still falls beyond a band
+Oregon in-person responders | share 0.5 | band, points 2.0 | beyond the band on one given side, percent 2.4 | on either side, percent 4.9
+Oregon in-person responders | share 0.5 | band, points 3.0 | beyond the band on one given side, percent 0.2 | on either side, percent 0.3
+Oregon in-person responders | share 0.85 | band, points 2.0 | beyond the band on one given side, percent 0.3 | on either side, percent 0.6
+Oregon in-person responders | share 0.85 | band, points 3.0 | beyond the band on one given side, percent 0.0 | on either side, percent 0.0
+Illinois claims file, if every row had a value | share 0.5 | band, points 2.0 | beyond the band on one given side, percent 12.3 | on either side, percent 24.7
+Illinois claims file, if every row had a value | share 0.5 | band, points 3.0 | beyond the band on one given side, percent 4.1 | on either side, percent 8.2
+Illinois claims file, if every row had a value | share 0.85 | band, points 2.0 | beyond the band on one given side, percent 5.2 | on either side, percent 10.5
+Illinois claims file, if every row had a value | share 0.85 | band, points 3.0 | beyond the band on one given side, percent 0.7 | on either side, percent 1.5
+=== F the same for blood pressure with a band of 2 mm Hg, using a made-up spread of 18 mm Hg
+Oregon in-person responders | chance on either side, percent 0.0
+Illinois, 1,608 measured rows split like the two groups | chance on either side, percent 3.8

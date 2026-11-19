@@ -1,7 +1,7 @@
 PASS | S0 | build record | salt, test share and split version recorded at build equal the constants of the code | salt equal=True test share recorded=1/5 code=1/5 version recorded=1 code=1
-PASS | O1 | all original files | SHA-256 equals the recorded baseline | files in baseline=384 equal=384 changed=0 missing=0 new since baseline=0
+PASS | O1 | all original files | SHA-256 equals the recorded baseline | files in baseline=386 equal=386 changed=0 missing=0 new since baseline=0
 PASS | O2 | files hashed when they arrived | first 16 hex digits of SHA-256 equal the value recorded at download | files=20 equal=20 different=0
-PASS | O3 | all original files | every data file has a tag | files=384 unclassified data files=0
+PASS | O3 | all original files | every data file has a tag | files=386 unclassified data files=0
 PASS | A | uganda_hiv_retesting | studyid differs on every row | rows=524 distinct=524
 PASS | A | uganda_hiv_retesting | studygroup is present on every row | missing=0
 PASS | S5 | uganda_hiv_retesting | stored unit table and row maps equal a fresh computation from the originals | units=524 files=1 unit table equal=True row maps equal=True
@@ -14,7 +14,9 @@ PASS | A | nhanes_2017_2018 | COT_J.csv: SEQN differs on every row | rows=7936 d
 PASS | A | nhanes_2017_2018 | COT_J.csv: every SEQN is in the mortality file | not found=0
 PASS | A | nhanes_2017_2018 | BIOPRO_J.csv: SEQN differs on every row | rows=6401 distinct=6401
 PASS | A | nhanes_2017_2018 | BIOPRO_J.csv: every SEQN is in the mortality file | not found=0
-PASS | S5 | nhanes_2017_2018 | stored unit table and row maps equal a fresh computation from the originals | units=9254 files=3 unit table equal=True row maps equal=True
+PASS | A | nhanes_2017_2018 | DEMO_J.csv: SEQN differs on every row | rows=9254 distinct=9254
+PASS | A | nhanes_2017_2018 | DEMO_J.csv: every SEQN is in the mortality file | not found=0
+PASS | S5 | nhanes_2017_2018 | stored unit table and row maps equal a fresh computation from the originals | units=9254 files=4 unit table equal=True row maps equal=True
 PASS | S3 | nhanes_2017_2018 | no unit has rows on both sides, across all files of the dataset | units=9254 on both sides=0 rows without a side=0
 PASS | S4 | nhanes_2017_2018 | test units per stratum = units/5 rounded half up | strata=3 units=9254 test units=1851 strata with another count=0
 PASS | S1 | nhanes_2017_2018/NHANES_2017_2018_MORT_2019_PUBLIC.dat | rows(training) + rows(test) = rows(original) | 7403 + 1851 = 9254; original 9254
@@ -23,6 +25,8 @@ PASS | S1 | nhanes_2017_2018/COT_J.csv | rows(training) + rows(test) = rows(orig
 PASS | S2 | nhanes_2017_2018/COT_J.csv | copies put back in the original order equal the original, cell by cell | rows=7936 columns=5 cells=39680
 PASS | S1 | nhanes_2017_2018/BIOPRO_J.csv | rows(training) + rows(test) = rows(original) | 5130 + 1271 = 6401; original 6401
 PASS | S2 | nhanes_2017_2018/BIOPRO_J.csv | copies put back in the original order equal the original, cell by cell | rows=6401 columns=41 cells=262441
+PASS | S1 | nhanes_2017_2018/DEMO_J.csv | rows(training) + rows(test) = rows(original) | 7403 + 1851 = 9254; original 9254
+PASS | S2 | nhanes_2017_2018/DEMO_J.csv | copies put back in the original order equal the original, cell by cell | rows=9254 columns=46 cells=425684
 PASS | A | illinois_wellness | every file has the same number of rows | row counts=[4834]
 PASS | S5 | illinois_wellness | stored unit table and row maps equal a fresh computation from the originals | units=4834 files=6 unit table equal=True row maps equal=True
 PASS | S3 | illinois_wellness | no unit has rows on both sides, across all files of the dataset | units=4834 on both sides=0 rows without a side=0
@@ -153,8 +157,8 @@ PASS | S1 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | rows(training)
 PASS | S2 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=11156 columns=17 cells=189652
 PASS | S1 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 1688 + 430 = 2118; original 2118
 PASS | S2 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=2118 columns=16 cells=33888
-PASS | S6 | all generated files (copies, row maps, unit tables, schemas) | SHA-256 equals the value recorded at build | files=155 equal=155 different or missing=0
+PASS | S6 | all generated files (copies, row maps, unit tables, schemas) | SHA-256 equals the value recorded at build | files=159 equal=159 different or missing=0
 PASS | S7 | training, test, unit, row-map and schema folders | no file other than the recorded ones | unexpected files=0
-PASS | O4 | all original files | SHA-256 still equals the baseline after the checks have run | files in baseline=384 changed or missing=0
-state | test sets opened (log entries)=0 | built at=2026-11-19 14:37
-checks | total=158 passed=158 failed=0
+PASS | O4 | all original files | SHA-256 still equals the baseline after the checks have run | files in baseline=386 changed or missing=0
+state | test sets opened (log entries)=0 | built at=2026-11-19 15:34
+checks | total=162 passed=162 failed=0

@@ -1,0 +1,10 @@
+responders with a value 9698
+exactly 0 | rows 4149 | percent of rows 42.8 | percent of all dollars 0.0
+1 to 100 | rows 1010 | percent of rows 10.4 | percent of all dollars 0.9
+101 to 500 | rows 2114 | percent of rows 21.8 | percent of all dollars 10.2
+501 to 999 | rows 979 | percent of rows 10.1 | percent of all dollars 12.0
+exactly 1000 | rows 36 | percent of rows 0.4 | percent of all dollars 0.6
+above 1000 | rows 1410 | percent of rows 14.5 | percent of all dollars 76.4
+at or above 1000 | percent of rows 14.9 | percent of all dollars 77.0
+largest value as percent of all dollars 1.58
+average divided by median of the non-zero values 2.5

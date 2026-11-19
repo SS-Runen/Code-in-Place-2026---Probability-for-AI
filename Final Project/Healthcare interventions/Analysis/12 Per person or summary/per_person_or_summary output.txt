@@ -1,0 +1,19 @@
+=== 1 yes-or-no outcome: Illinois, current smoker one year later
+rows 2847 | control 919 | eligible 1928
+per-person search   | a -2.5429 | b -0.342 | score -277.514
+from the two shares | a -2.5429 | b -0.342 | score -277.514
+score from four counts only -277.514
+the same change on three scales | points -2.0 | relative to control, percent -27.4 | odds ratio 0.71
+=== 2 amount: Illinois, systolic blood pressure one year later, mm Hg
+rows 1608 | control 477 | eligible 1131
+per-person search         | m 124.656 | d -0.915 | s 13.994 | score -2833.576
+from averages and spread  | m 124.656 | d -0.915 | s 13.994 | score -2833.576
+score from the row count and the spread only -2833.576
+=== 3 twice the standard error of the blood pressure difference, mm Hg
+counting the noise of both groups 1.6 | treating the control average as a fixed number 0.8 | the second as a share of the first, percent 50
+=== 4 score on the rows the story was fitted to: with an effect minus without
+current smoker | with -277.514 | without -278.452 | difference 0.937
+blood pressure | with -2833.576 | without -2833.887 | difference 0.312
+=== 5 Oregon out-of-pocket spending, all groups together, dollars a year
+rows 9698 | average 602.36 | spread 2104.19
+a normal curve with that average and spread puts this share below zero, percent 38.7 | share of people actually below zero, percent 0.0 | share actually at exactly zero, percent 42.8

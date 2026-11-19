@@ -1,0 +1,574 @@
+dataset,file,column,family,how,when,label_in_file,note_by_ai,training_rows,present,present_withheld_because,cells_holding_only_a_dot
+uganda_hiv_retesting,aim3trial_final.csv,studygroup,lever,design,design,,"1 = control, 2 = incentive, 3 = deposit",420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,BLdeposit,taken up,record,after,Made deposit at BL?,,420,138,,0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3deposit_total,taken up,record,after,Did pt. make a deposit at Mo 3 (ALL deposit arm),,420,138,,0
+uganda_hiv_retesting,aim3trial_final.csv,acceptdeposit,taken up,reported,after,Accepts deposit at BL?,,420,138,,0
+uganda_hiv_retesting,aim3trial_final.csv,willingtodeposit,taken up,reported,after,,,420,282,,0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3deposit3mo,taken up,reported,after,Made a deposit at 3 months?,,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6deposit6mo,taken up,reported,after,Willing to make a deposit at 6 months?,,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,deposittoday,cost,record,after,,no label in the file; the names suggest the amount deposited and the amount refunded on the day,420,,"filled only for people who made a deposit, which only the deposit group could do",0
+uganda_hiv_retesting,aim3trial_final.csv,refundtoday,cost,record,after,,no label in the file; the names suggest the amount deposited and the amount refunded on the day,420,,"filled only for people who made a deposit, which only the deposit group could do",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3retest,habit,record,after,Retested at Mo 3?,the rewarded action; also use of a preventive service (access),420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6retest,habit,record,after,Retested at Mo 6?,the rewarded action; also use of a preventive service (access),420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3Mo6retest,habit,record,after,Retested at BOTH 3mo&6mo?,the rewarded action; also use of a preventive service (access),420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3hivtestagain,habit,reported,after,would you have retested today if not in the study?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"filled only for people who came back at that visit, so the count is the number who retested",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3noincentive,habit,reported,after,would you have retested today if no incentive?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3withinterest,habit,reported,after,Did the deposit & interest motivate you?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo3notdeposited,habit,reported,after,Would you have tested today if you hadn't deposited?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6hivtestagain,habit,reported,after,would you have retested today if not in the study?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"filled only for people who came back at that visit, so the count is the number who retested",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6noincentive,habit,reported,after,would you have retested today if no incentive?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6withinterest,habit,reported,after,Did the deposit & interest motivate you?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,Mo6notdeposited,habit,reported,after,Would you have tested today if you hadn't deposited?,the person's own view of what they would have done without the lever; useful only for inferring,420,,"asked in one study group, of people who came back, so the count is an outcome count for that group",0
+uganda_hiv_retesting,aim3trial_final.csv,travelcost,cost,reported,before,,no label in the file; the names suggest travel cost and money made in one week,420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,moneymade1week,cost,reported,before,,no label in the file; the names suggest travel cost and money made in one week,420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,costoftravel,access,reported,before,,no label in the file; listed among concerns about HIV testing,420,6,,0
+uganda_hiv_retesting,aim3trial_final.csv,missingwork,access,reported,before,,no label in the file; listed among concerns about HIV testing,420,6,,0
+uganda_hiv_retesting,aim3trial_final.csv,smoke,habit,reported,before,,starting habits; most have no label in the file,420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,currentlysmoke,habit,reported,before,,starting habits; most have no label in the file,420,26,,0
+uganda_hiv_retesting,aim3trial_final.csv,nuwcigarettes,habit,reported,before,,starting habits; most have no label in the file,420,19,,0
+uganda_hiv_retesting,aim3trial_final.csv,consumealcohol,habit,reported,before,,starting habits; most have no label in the file,420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,numdrinks,habit,reported,before,,starting habits; most have no label in the file,420,276,,0
+uganda_hiv_retesting,aim3trial_final.csv,numhivtests,habit,reported,before,# HIV tests in last 12mo,starting habits; most have no label in the file,420,420,,0
+uganda_hiv_retesting,aim3trial_final.csv,hivtest_12month,habit,reported,before,,starting habits; most have no label in the file,420,420,,0
+in_it_to_quit,I2Q_Tables_Data.csv,treatment,lever,design,design,Treatment Assignment,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,any_treat,lever,design,design,Any Treatment,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,urine_2m_pass,habit,test,after,Passed Urine Test at 2m,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,urine_6m_pass,habit,test,after,Passed Urine Test at 6m,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,d_total_counsel,access,record,after,Total Support Counselling Sessions Attended,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,d_total_RX,access,record,after,Total Support Perscriptions Given,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_smk_quit_times,habit,reported,before,Quit attempts in last year,,249,234,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_cig20perday,habit,reported,before,Smoking more than 20 cigarettes a day,,249,242,,0
+in_it_to_quit,I2Q_Tables_Data.csv,quit_more_year,habit,reported,before,Has quit 1 year or more since started smoking,,249,248,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_fager_test_low,habit,reported,before,Low dependence,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_fager_test_lowmod,habit,reported,before,Low to moderate dependence,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_fager_test_mod,habit,reported,before,Moderate dependence,,249,249,,0
+in_it_to_quit,I2Q_Tables_Data.csv,b_fager_test_high,habit,reported,before,High dependence,,249,249,,0
+cares_philippines,cares1yr_preanalysis.csv,group3,lever,design,design,treatment assignments for 3-group analysis (dc/no-dc together),,1599,1599,,0
+cares_philippines,cares1yr_preanalysis.csv,takeup,taken up,record,after,Did this respondent take up CARES?,,1599,1599,,0
+cares_philippines,cares1yr_preanalysis.csv,passedtest_1yr,habit,test,after,"Passed test?                 Y = yes,         N = no",stored as text Y or N,1599,934,,0
+cares_philippines,cares1yr_preanalysis.csv,tooktest_1yr,habit,test,after,"Took test?      Y = yes,         N = no",stored as text Y or N,1599,976,,0
+cares_philippines,cares1yr_preanalysis.csv,found_1yr,habit,record,after,Found?  Y=yes; N= no,stored as text Y or N,1599,1597,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,group3,lever,design,design,treatment assignments for 3-group analysis (dc/no-dc together),"group3: 0 = control, 1 = offered CARES, 2 = cue cards (the label set in the file is shifted by one; see the manifest)",2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,finalgroup,lever,design,design,treatment assignments for 4-group analysis (dc/no-dc separate),"group3: 0 = control, 1 = offered CARES, 2 = cue cards (the label set in the file is shifted by one; see the manifest)",2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,treatment_dc,lever,design,design,1 if final CARES offer included deposit collection.,"group3: 0 = control, 1 = offered CARES, 2 = cue cards (the label set in the file is shifted by one; see the manifest)",2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,treatment_nodc,lever,design,design,1 if final CARES offer did not include collection.,"group3: 0 = control, 1 = offered CARES, 2 = cue cards (the label set in the file is shifted by one; see the manifest)",2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,takeup,taken up,record,after,Did this respondent take up CARES?,,2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,takeup_cue,taken up,record,after,accepted cue cards,,2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,realclient_droppedout,taken up,record,after,Did this CARES client drop out?,,2123,,"filled only for people who opened a CARES account, which only the group offered CARES could do",0
+cares_philippines,cares6m.combined4_preanalysis.csv,balance,cost,record,after,CARES balance as of July 2007.,money the person put at stake,2123,,"filled only for people who opened a CARES account, which only the group offered CARES could do",0
+cares_philippines,cares6m.combined4_preanalysis.csv,balance_062607,cost,record,after,CARES account balance as of 6/26/2007.,money the person put at stake,2123,,"filled only for people who opened a CARES account, which only the group offered CARES could do",0
+cares_philippines,cares6m.combined4_preanalysis.csv,amountofsavings,cost,record,after,Amount of savings,money the person put at stake,2123,,"filled only for people who opened a CARES account, which only the group offered CARES could do",0
+cares_philippines,cares6m.combined4_preanalysis.csv,initianldeposit,cost,record,after,,money the person put at stake,2123,,"filled only for people who opened a CARES account, which only the group offered CARES could do",0
+cares_philippines,cares6m.combined4_preanalysis.csv,passedtest,habit,test,after,indicator for the respondents passing urine test,,2123,1237,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,tooktest,habit,test,after,indicator for the respondents taking urine test,,2123,1299,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,realclient_passedtest,habit,test,after,Did this CARES client pass his/her urine test?,,2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,cuescontr_passedtest,habit,test,after,Passed test for urine follow-up within 6-week window?,,2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,pre_passedtest_urine,habit,test,after,Passed urine test in pre-April follow-up with urine test?,,2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,found,habit,record,after,indicator for the respondents found for the follow-up test,whether the person was found for the follow-up test; a model must say how people not found are treated,2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,pre_smokeseveryday_selfreport1,habit,reported,after,Claimed to smoke every day in the pre-April follow-up with self report?,,2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,pre_smokeseveryday_both,habit,reported,after,Claimed to smoke every day in pre-April follow-up with urine *and* self-report?,,2123,647,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,perday,habit,reported,before,Number of sticks smoked per day.,actuallyquit_6mos is the person's own forecast of quitting,2123,2119,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,everyday,habit,reported,before,Do you smoke everyday? (Drop those who do not.),actuallyquit_6mos is the person's own forecast of quitting,2123,2123,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,tried_quit,habit,reported,before,"In the past 12 months, have you tried to stop smoking?",actuallyquit_6mos is the person's own forecast of quitting,2123,2122,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,want_quit,habit,reported,before,Do you want to quit smoking sometime in your life?,actuallyquit_6mos is the person's own forecast of quitting,2123,2122,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,so_addicted,habit,reported,before,Are you so addicted that you will need some sort of help to quit smoking?,actuallyquit_6mos is the person's own forecast of quitting,2123,2122,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,actuallyquit_6mos,habit,reported,before,Will you actually quit smoking in the next 6 months?,actuallyquit_6mos is the person's own forecast of quitting,2123,1238,,0
+cares_philippines,cares6m.combined4_preanalysis.csv,smellsmoke,habit,record,before,Does this respondent smell like smoke?,interviewer's observation,2123,2123,,0
+illinois_wellness,biometrics.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,biometrics.csv,Strata_biometrics,lever,design,design,Strata ID used for random treatment assignment,,3867,3867,,0
+illinois_wellness,biometrics.csv,bmi_2017,health,test,after,Body Mass Index = weight / ((height/100)^2) (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,bmi_2018,health,test,after,Body Mass Index = weight / ((height/100)^2) (2018),,3867,1406,,0
+illinois_wellness,biometrics.csv,bmi_2016,health,test,before,Body Mass Index = weight / ((height/100)^2) (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,systolic_2017,health,test,after,Systolic blood pressure (mm Hg) (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,systolic_2018,health,test,after,Systolic blood pressure (mm Hg) (2018),,3867,1405,,0
+illinois_wellness,biometrics.csv,systolic_2016,health,test,before,Systolic blood pressure (mm Hg) (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,diastolic_2017,health,test,after,Diastolic blood pressure (mm Hg) (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,diastolic_2018,health,test,after,Diastolic blood pressure (mm Hg) (2018),,3867,1405,,0
+illinois_wellness,biometrics.csv,diastolic_2016,health,test,before,Diastolic blood pressure (mm Hg) (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,glucose_2017,health,test,after,Glucose (mg/dL) (2017),,3867,1604,,0
+illinois_wellness,biometrics.csv,glucose_2018,health,test,after,Glucose (mg/dL) (2018),,3867,1406,,0
+illinois_wellness,biometrics.csv,glucose_2016,health,test,before,Glucose (mg/dL) (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,tc_2017,health,test,after,Total cholesterol (mg/dL) (2017),,3867,1601,,0
+illinois_wellness,biometrics.csv,tc_2018,health,test,after,Total cholesterol (mg/dL) (2018),,3867,1394,,0
+illinois_wellness,biometrics.csv,tc_2016,health,test,before,Total cholesterol (mg/dL) (2016),,3867,1493,,0
+illinois_wellness,biometrics.csv,hdl_2017,health,test,after,HDL cholesterol (mg/dL) (2017),,3867,1598,,0
+illinois_wellness,biometrics.csv,hdl_2018,health,test,after,HDL cholesterol (mg/dL) (2018),,3867,1400,,0
+illinois_wellness,biometrics.csv,hdl_2016,health,test,before,HDL cholesterol (mg/dL) (2016),,3867,1511,,0
+illinois_wellness,biometrics.csv,ldl_2017,health,test,after,LDL cholesterol = TC - HDL - TRG/5 (2017),,3867,1548,,0
+illinois_wellness,biometrics.csv,ldl_2018,health,test,after,LDL cholesterol = TC - HDL - TRG/5 (2018),,3867,1336,,0
+illinois_wellness,biometrics.csv,ldl_2016,health,test,before,LDL cholesterol = TC - HDL - TRG/5 (2016),,3867,1307,,0
+illinois_wellness,biometrics.csv,trg_2017,health,test,after,Triglycerides (mg/dL) (2017),,3867,1564,,0
+illinois_wellness,biometrics.csv,trg_2018,health,test,after,Triglycerides (mg/dL) (2018),,3867,1350,,0
+illinois_wellness,biometrics.csv,trg_2016,health,test,before,Triglycerides (mg/dL) (2016),,3867,1345,,0
+illinois_wellness,biometrics.csv,waist_2017,health,test,after,Waist circumference (cm) (2017),,3867,1607,,0
+illinois_wellness,biometrics.csv,waist_2018,health,test,after,Waist circumference (cm) (2018),,3867,1401,,0
+illinois_wellness,biometrics.csv,waist_2016,health,test,before,Waist circumference (cm) (2016),,3867,1529,,0
+illinois_wellness,biometrics.csv,weight_2017,health,test,after,Weight (kg) (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,weight_2018,health,test,after,Weight (kg) (2018),,3867,1406,,0
+illinois_wellness,biometrics.csv,weight_2016,health,test,before,Weight (kg) (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,high_bmi_2017,health,test,after,BMI >= 30 (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,high_bmi_2018,health,test,after,BMI >= 30 (2018),,3867,1406,,0
+illinois_wellness,biometrics.csv,high_bmi_2016,health,test,before,BMI >= 30 (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,high_bp_2017,health,test,after,Blood pressure >= 130/80 (2017),,3867,1608,,0
+illinois_wellness,biometrics.csv,high_bp_2018,health,test,after,Blood pressure >= 130/80 (2018),,3867,1405,,0
+illinois_wellness,biometrics.csv,high_bp_2016,health,test,before,Blood pressure >= 130/80 (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,high_chol_2017,health,test,after,LDL >= 100 mg/dL (2017),,3867,1548,,0
+illinois_wellness,biometrics.csv,high_chol_2018,health,test,after,LDL >= 100 mg/dL (2018),,3867,1336,,0
+illinois_wellness,biometrics.csv,high_chol_2016,health,test,before,LDL >= 100 mg/dL (2016),,3867,1307,,0
+illinois_wellness,biometrics.csv,high_gluc_2017,health,test,after,Glucose >= 100 mg/dL (2017),,3867,1604,,0
+illinois_wellness,biometrics.csv,high_gluc_2018,health,test,after,Glucose >= 100 mg/dL (2018),,3867,1406,,0
+illinois_wellness,biometrics.csv,high_gluc_2016,health,test,before,Glucose >= 100 mg/dL (2016),,3867,1530,,0
+illinois_wellness,biometrics.csv,tobacco_none_2017,habit,reported,after,Does not use tobacco of any form/kind (excludes e-cigs) (2017),,3867,1593,,0
+illinois_wellness,biometrics.csv,tobacco_none_2018,habit,reported,after,Does not use tobacco of any form/kind (excludes e-cigs) (2018),,3867,1400,,0
+illinois_wellness,biometrics.csv,tobacco_none_2016,habit,reported,before,Does not use tobacco of any form/kind (excludes e-cigs) (2016),,3867,1523,,0
+illinois_wellness,biometrics.csv,activity_any_2017,habit,reported,after,Engage in physical activity 1 or more times per week (2017),,3867,1593,,0
+illinois_wellness,biometrics.csv,activity_any_2018,habit,reported,after,Engage in physical activity 1 or more times per week (2018),,3867,1399,,0
+illinois_wellness,biometrics.csv,activity_any_2016,habit,reported,before,Engage in physical activity 1 or more times per week (2016),,3867,1518,,0
+illinois_wellness,biometrics.csv,activity_more_2017,habit,reported,after,Engage in physical activity 3 or more times per week (2017),,3867,1593,,0
+illinois_wellness,biometrics.csv,activity_more_2018,habit,reported,after,Engage in physical activity 3 or more times per week (2018),,3867,1399,,0
+illinois_wellness,biometrics.csv,activity_more_2016,habit,reported,before,Engage in physical activity 3 or more times per week (2016),,3867,1518,,0
+illinois_wellness,biometrics.csv,anxiety_never_2017,health,reported,after,"Feel tense, anxious, or depressed never/rarely (2017)",,3867,1593,,0
+illinois_wellness,biometrics.csv,anxiety_never_2018,health,reported,after,"Feel tense, anxious, or depressed never/rarely (2018)",,3867,1400,,0
+illinois_wellness,biometrics.csv,anxiety_never_2016,health,reported,before,"Feel tense, anxious, or depressed never/rarely (2016)",,3867,1522,,0
+illinois_wellness,biometrics.csv,has_pcp_2017,access,reported,after,Has a primary physician (2017),,3867,1591,,0
+illinois_wellness,biometrics.csv,has_pcp_2018,access,reported,after,Has a primary physician (2018),,3867,1400,,0
+illinois_wellness,biometrics.csv,has_pcp_2016,access,reported,before,Has a primary physician (2016),,3867,1517,,0
+illinois_wellness,claims.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,claims.csv,Strata_claims,lever,design,design,Strata ID used for random treatment assignment,,3867,3867,,0
+illinois_wellness,claims.csv,spend_0816_0717,cost,record,after,"Avg monthly spending, 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,spend_0816_0119,cost,record,after,"Avg monthly spending, 8/16 - 1/19",,3867,2640,,0
+illinois_wellness,claims.csv,spendHosp_0816_0717,cost,record,after,"Avg monthly spending (hospital care), 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,spendHosp_0816_0119,cost,record,after,"Avg monthly spending (hospital care), 8/16 - 1/19",,3867,2640,,0
+illinois_wellness,claims.csv,spendOff_0816_0717,cost,record,after,"Avg monthly spending (office care), 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,spendOff_0816_0119,cost,record,after,"Avg monthly spending (office care), 8/16 - 1/19",,3867,2640,,0
+illinois_wellness,claims.csv,spendRx_0816_0717,cost,record,after,"Avg monthly spending (Rx), 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,spendRx_0816_0119,cost,record,after,"Avg monthly spending (Rx), 8/16 - 1/19",,3867,2640,,0
+illinois_wellness,claims.csv,nonzero_spend_0816_0717,cost,record,after,"Non-zero spending, 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,nonzero_spend_0816_0119,cost,record,after,"Non-zero spending, 8/16 - 1/19",,3867,2640,,0
+illinois_wellness,claims.csv,spend_0715_0716,cost,record,before,"Avg monthly spending, 7/15 - 7/16",,3867,2567,,0
+illinois_wellness,claims.csv,spendHosp_0715_0716,cost,record,before,"Avg monthly spending (hospital care), 7/15 - 7/16",,3867,2567,,0
+illinois_wellness,claims.csv,spendOff_0715_0716,cost,record,before,"Avg monthly spending (office care), 7/15 - 7/16",,3867,2567,,0
+illinois_wellness,claims.csv,spendRx_0715_0716,cost,record,before,"Avg monthly spending (Rx), 7/15 - 7/16",,3867,2567,,0
+illinois_wellness,claims.csv,nonzero_spend_0715_0716,cost,record,before,"Non-zero spending, 7/15 - 7/16",,3867,2567,,0
+illinois_wellness,claims.csv,pcp_any_visits_0816_0717,access,record,after,"Any claims with PCP, 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,pcp_any_visits_0816_0718,access,record,after,"Any claims with PCP, 8/16 - 7/18",,3867,2634,,0
+illinois_wellness,claims.csv,pcp_total_visits_0816_0717,access,record,after,"Total claims with PCP, 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,pcp_total_visits_0816_0718,access,record,after,"Total claims with PCP, 8/16 - 7/18",,3867,2634,,0
+illinois_wellness,claims.csv,pos_office_outpatient_0816_0717,access,record,after,"Office, outpatient, and preventive services (#days w/ >=1 claim), 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,pos_office_outpatient_0816_0718,access,record,after,"Office, outpatient, and preventive services (#days w/ >=1 claim), 8/16 - 7/18",,3867,2634,,0
+illinois_wellness,claims.csv,pos_er_critical_0816_0717,access,record,after,"Emergency department and critical care services (#days w/ >=1 claim), 8/16 - 7/1",,3867,2579,,0
+illinois_wellness,claims.csv,pos_er_critical_0816_0718,access,record,after,"Emergency department and critical care services (#days w/ >=1 claim), 8/16 - 7/1",,3867,2634,,0
+illinois_wellness,claims.csv,pos_hospital_0816_0717,access,record,after,"Hospital inpatient and observation services (#days w/ >=1 claim), 8/16 - 7/17",,3867,2579,,0
+illinois_wellness,claims.csv,pos_hospital_0816_0718,access,record,after,"Hospital inpatient and observation services (#days w/ >=1 claim), 8/16 - 7/18",,3867,2634,,0
+illinois_wellness,claims.csv,pcp_any_visits_1015_0716,access,record,before,"Any claims with PCP, 10/15 - 7/16",,3867,2564,,0
+illinois_wellness,claims.csv,pcp_total_visits_1015_0716,access,record,before,"Total claims with PCP, 10/15 - 7/16",,3867,2564,,0
+illinois_wellness,claims.csv,pos_office_outpatient_1015_0716,access,record,before,"Office, outpatient, and preventive services (#days w/ >=1 claim), 10/15 - 7/16",,3867,2564,,0
+illinois_wellness,claims.csv,pos_er_critical_1015_0716,access,record,before,"Emergency department and critical care services (#days w/ >=1 claim), 10/15 - 7/",,3867,2564,,0
+illinois_wellness,claims.csv,pos_hospital_1015_0716,access,record,before,"Hospital inpatient and observation services (#days w/ >=1 claim), 10/15 - 7/16",,3867,2564,,0
+illinois_wellness,claims.csv,diabetes_0816_0717,health,record,after,"Had diabetes diagnosis, 8/16 - 7/17",a diagnosis written on an insurance claim,3867,2579,,0
+illinois_wellness,claims.csv,diabetes_0816_0718,health,record,after,"Had diabetes diagnosis, 8/16 - 7/18",a diagnosis written on an insurance claim,3867,2634,,0
+illinois_wellness,claims.csv,hypertension_0816_0717,health,record,after,"Had hypertension diagnosis, 8/16 - 7/17",a diagnosis written on an insurance claim,3867,2579,,0
+illinois_wellness,claims.csv,hypertension_0816_0718,health,record,after,"Had hypertension diagnosis, 8/16 - 7/18",a diagnosis written on an insurance claim,3867,2634,,0
+illinois_wellness,claims.csv,hyperlipidemia_0816_0717,health,record,after,"Had hyperlipidemia diagnosis, 8/16 - 7/17",a diagnosis written on an insurance claim,3867,2579,,0
+illinois_wellness,claims.csv,hyperlipidemia_0816_0718,health,record,after,"Had hyperlipidemia diagnosis, 8/16 - 7/18",a diagnosis written on an insurance claim,3867,2634,,0
+illinois_wellness,claims.csv,diabetes_1015_0716,health,record,before,"Had diabetes diagnosis, 10/15 - 7/16",a diagnosis written on an insurance claim,3867,2564,,0
+illinois_wellness,claims.csv,hypertension_1015_0716,health,record,before,"Had hypertension diagnosis, 10/15 - 7/16",a diagnosis written on an insurance claim,3867,2564,,0
+illinois_wellness,claims.csv,hyperlipidemia_1015_0716,health,record,before,"Had hyperlipidemia diagnosis, 10/15 - 7/16",a diagnosis written on an insurance claim,3867,2564,,0
+illinois_wellness,claims.csv,covg_0816_0717,feature,record,after,"Fraction months w/ health coverage, 8/16 - 7/17",share of months with health coverage; the documentation uses it as a weight for spending,3867,3867,,0
+illinois_wellness,claims.csv,covg_0816_0119,feature,record,after,"Fraction months w/ health coverage, 8/16 - 1/19",share of months with health coverage; the documentation uses it as a weight for spending,3867,3867,,0
+illinois_wellness,firm_admin.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,firm_admin.csv,gym_0816_0717,habit,record,after,"Campus rec visits (days/year), 8/16 - 7/17",,3867,3867,,0
+illinois_wellness,firm_admin.csv,gym_0816_0119,habit,record,after,"Campus rec visits (days/year), 8/16 - 1/19",,3867,3867,,0
+illinois_wellness,firm_admin.csv,gym_0815_0716,habit,record,before,"Campus rec visits (days/year), 8/15 - 7/16",,3867,3867,,0
+illinois_wellness,firm_admin.csv,sickleave_0816_0717,work,record,after,"Sick leave (days/year), 8/16 - 7/17",,3867,3867,,0
+illinois_wellness,firm_admin.csv,sickleave_0816_0119,work,record,after,"Sick leave (days/year), 8/16 - 1/19, assumes 0 for non-CS for 8/18-1/19.",,3867,3867,,0
+illinois_wellness,firm_admin.csv,terminated_0717,work,record,after,Not employed as of 8/15/17 = 1-employed_0717,,3867,3867,,0
+illinois_wellness,firm_admin.csv,terminated_0119,work,record,after,Not employed as of 1/31/19 = 1-employed_0119,,3867,3867,,0
+illinois_wellness,firm_admin.csv,promotion_0616_0717,work,record,after,Promotion between 6/16 and 7/17,,3867,3297,,0
+illinois_wellness,firm_admin.csv,promotion_0616_0119,work,record,after,Promotion between 6/16 and 1/19,,3867,2894,,0
+illinois_wellness,firm_admin.csv,sickleave_0815_0716,work,record,before,"Sick leave (days/year), 8/15 - 7/16",,3867,3867,,0
+illinois_wellness,firm_admin.csv,prod_index_yr1,work,mixed,after,"Year 1 productivity index, based on 2017 svy and 07/17 admin vars",,3867,2627,,0
+illinois_wellness,firm_admin.csv,prod_index_yr2,work,mixed,after,"Year 2 productivity index, based on 2018 svy and 01/19 admin vars",,3867,2297,,0
+illinois_wellness,firm_admin.csv,prod_index_yr0,work,mixed,before,"Baseline productivity index, based on svy and admin vars",,3867,3802,,0
+illinois_wellness,marathon.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,marathon.csv,marathon_2017,habit,record,after,IL Marathon participant in 2017,,3867,3867,,0
+illinois_wellness,marathon.csv,marathon_2018,habit,record,after,IL Marathon participant in 2018,,3867,3867,,0
+illinois_wellness,marathon.csv,marathon_2014_2016,habit,record,before,IL Marathon participant anytime 2014-2016,,3867,3867,,0
+illinois_wellness,online_surveys.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,online_surveys.csv,cursmk_0717,habit,reported,after,Current smoker (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,cursmk_0718,habit,reported,after,Current smoker (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,cursmk_0716,habit,reported,before,Current smoker (2016),,3867,3866,,0
+illinois_wellness,online_surveys.csv,othersmk_0717,habit,reported,after,Other (non-cigarette) tobacco use (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,othersmk_0718,habit,reported,after,Other (non-cigarette) tobacco use (2018),,3867,2410,,0
+illinois_wellness,online_surveys.csv,othersmk_0716,habit,reported,before,Other (non-cigarette) tobacco use (2016),,3867,3866,,0
+illinois_wellness,online_surveys.csv,formsmk_0717,habit,reported,after,Former smoker (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,formsmk_0718,habit,reported,after,Former smoker (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,formsmk_0716,habit,reported,before,Former smoker (2016),,3867,3866,,0
+illinois_wellness,online_surveys.csv,drink_0717,habit,reported,after,Drinker (2017),,3867,2845,,0
+illinois_wellness,online_surveys.csv,drink_0718,habit,reported,after,Drinker (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,drink_0716,habit,reported,before,Drinker (2016),,3867,3863,,0
+illinois_wellness,online_surveys.csv,drinkhvy_0717,habit,reported,after,Heavy drinker (2017),,3867,2843,,0
+illinois_wellness,online_surveys.csv,drinkhvy_0718,habit,reported,after,Heavy drinker (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,drinkhvy_0716,habit,reported,before,Heavy drinker (2016),,3867,3862,,0
+illinois_wellness,online_surveys.csv,active_0717,habit,reported,after,Physically active (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,active_0718,habit,reported,after,Physically active (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,active_0716,habit,reported,before,Physically active (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,active_try_0717,habit,reported,after,Trying to be more active (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,active_try_0718,habit,reported,after,Trying to be more active (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,active_try_0716,habit,reported,before,Trying to be more active (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,health1_0717,health,reported,after,Health is excellent or very good (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,health1_0718,health,reported,after,Health is excellent or very good (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,health1_0716,health,reported,before,Health is excellent or very good (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,health2_0717,health,reported,after,Health is not poor (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,health2_0718,health,reported,after,Health is not poor (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,health2_0716,health,reported,before,Health is not poor (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,chronic_0717,health,reported,after,Has at least 1 chronic condition (2017),,3867,2846,,0
+illinois_wellness,online_surveys.csv,chronic_0718,health,reported,after,Has at least 1 chronic condition (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,chronic_0716,health,reported,before,Has at least 1 chronic condition (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,problems_0717,health,reported,after,Problems with physical activities or pain (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,problems_0718,health,reported,after,Problems with physical activities or pain (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,problems_0716,health,reported,before,Problems with physical activities or pain (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,energy_0717,health,reported,after,Lots of energy (2017),,3867,2846,,0
+illinois_wellness,online_surveys.csv,energy_0718,health,reported,after,Lots of energy (2018),,3867,2411,,0
+illinois_wellness,online_surveys.csv,energy_0716,health,reported,before,Lots of energy (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,ehealth_0717,health,reported,after,Emotional health (2017),,3867,2846,,0
+illinois_wellness,online_surveys.csv,ehealth_0718,health,reported,after,Emotional health (2018),,3867,2410,,0
+illinois_wellness,online_surveys.csv,ehealth_0716,health,reported,before,Emotional health (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,overweight_0717,health,reported,after,Overweight status (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,overweight_0718,health,reported,after,Overweight status (2018),,3867,2411,,0
+illinois_wellness,online_surveys.csv,overweight_0716,health,reported,before,Overweight status (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,badhealth_0717,health,reported,after,"High blood pressure, cholesterol, or glucose (2017)",,3867,2847,,0
+illinois_wellness,online_surveys.csv,badhealth_0718,health,reported,after,"High blood pressure, cholesterol, or glucose (2018)",,3867,2411,,0
+illinois_wellness,online_surveys.csv,badhealth_0716,health,reported,before,"High blood pressure, cholesterol, or glucose (2016)",,3867,3867,,0
+illinois_wellness,online_surveys.csv,sickdays_0717,health,reported,after,Sick days in past 12 months (baseline survey) (2017),,3867,2845,,0
+illinois_wellness,online_surveys.csv,sickdays_0718,health,reported,after,Sick days in past 12 months (baseline survey) (2018),,3867,2410,,0
+illinois_wellness,online_surveys.csv,sickdays_0716,health,reported,before,Sick days in past 12 months (baseline survey) (2016),,3867,3862,,0
+illinois_wellness,online_surveys.csv,physician_0717,access,reported,after,Physician or ER utilization (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,physician_0718,access,reported,after,Physician or ER utilization (2018),,3867,2411,,0
+illinois_wellness,online_surveys.csv,physician_0716,access,reported,before,Physician or ER utilization (2016),,3867,3866,,0
+illinois_wellness,online_surveys.csv,hospital_0717,access,reported,after,Hospital utilization (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,hospital_0718,access,reported,after,Hospital utilization (2018),,3867,2411,,0
+illinois_wellness,online_surveys.csv,hospital_0716,access,reported,before,Hospital utilization (2016),,3867,3866,,0
+illinois_wellness,online_surveys.csv,druguse_0717,access,reported,after,Taking 1+ prescription/OTC drugs (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,druguse_0718,access,reported,after,Taking 1+ prescription/OTC drugs (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,druguse_0716,access,reported,before,Taking 1+ prescription/OTC drugs (2016),,3867,3863,,0
+illinois_wellness,online_surveys.csv,everscreen_0717,access,reported,after,Had at least 1 previous health screening (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,everscreen_0718,access,reported,after,Had at least 1 previous health screening (2018),,3867,2412,,0
+illinois_wellness,online_surveys.csv,everscreen_0716,access,reported,before,Had at least 1 previous health screening (2016),,3867,3867,,0
+illinois_wellness,online_surveys.csv,productive_0717,work,reported,after,Feel very productive at work (2017),,3867,2847,,0
+illinois_wellness,online_surveys.csv,productive_0718,work,reported,after,Feel very productive at work (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,presenteeism_0717,work,reported,after,"SPS-6 (Stanford Presenteeism Scale, range 6-30) (2017)",,3867,2847,,0
+illinois_wellness,online_surveys.csv,presenteeism_0718,work,reported,after,"SPS-6 (Stanford Presenteeism Scale, range 6-30) (2018)",,3867,2412,,0
+illinois_wellness,online_surveys.csv,jobsatisf1_0717,work,reported,after,Very satisfied with job (2017),,3867,2845,,0
+illinois_wellness,online_surveys.csv,jobsatisf1_0718,work,reported,after,Very satisfied with job (2018),,3867,2409,,0
+illinois_wellness,online_surveys.csv,happywork_0717,work,reported,after,Happier at work than last year (2017),,3867,2842,,0
+illinois_wellness,online_surveys.csv,happywork_0718,work,reported,after,Happier at work than last year (2018),,3867,2405,,0
+illinois_wellness,participation.csv,treat,lever,design,design,"0=control, 1=treat",,3867,3867,,0
+illinois_wellness,participation.csv,screening2016_c,taken up,record,after,Completed biometric screening,,3867,2635,,0
+illinois_wellness,participation.csv,hra_c_yr1,taken up,record,after,Completed 2016 Wellsource HRA,,3867,2635,,0
+illinois_wellness,participation.csv,hra_c_yr2,taken up,record,after,Completed 2017 Wellsource HRA,,3867,3855,,0
+illinois_wellness,participation.csv,activity_f_c_yr1,taken up,record,after,Completed Fall 2016 activity,,3867,2635,,0
+illinois_wellness,participation.csv,activity_s_c_yr1,taken up,record,after,Completed Spring 2017 activity,,3867,2635,,0
+illinois_wellness,participation.csv,activity_f_c_yr2,taken up,record,after,Completed Fall 2017 activity,,3867,2635,,0
+illinois_wellness,participation.csv,activity_s_c_yr2,taken up,record,after,Completed Spring 2018 activity,,3867,2635,,0
+illinois_wellness,participation.csv,screening2017_c,habit,record,after,Completed 2017 follow-up screening,taking a health screening one and two years later,3867,3867,,0
+illinois_wellness,participation.csv,screening2018_c,habit,record,after,Completed 2018 follow-up screening,taking a health screening one and two years later,3867,3867,,0
+illinois_wellness,participation.csv,male,feature,design,before,Male indicator (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,age50,feature,design,before,Ages 50 and over (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,age37_49,feature,design,before,Ages 37-49 (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,white,feature,design,before,HR race is white (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,salaryQ1,feature,design,before,Bottom quartile of study participant salary (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,salaryQ2,feature,design,before,Second quartile of study participant salary (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,salaryQ3,feature,design,before,Third quartile of study participant salary (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,salaryQ4,feature,design,before,Top quartile of study participant salary (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,CS,feature,design,before,Civil Service (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,faculty,feature,design,before,Faculty (strata var),the variables the random assignment was balanced on,3867,3867,,0
+illinois_wellness,participation.csv,AP,feature,design,before,Academic Professional (strata var),the variables the random assignment was balanced on,3867,3867,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,treatment,lever,design,design,Selected in the lottery,"numhh_list: the chance of being drawn depends on it, so every comparison must account for it",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,numhh_list,lever,design,design,Number of people in household on lottery list,"numhh_list: the chance of being drawn depends on it, so every comparison must account for it",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,draw_lottery,lever,design,design,"Lottery draw for those selected, 'matched' draw for those not (see User Guide)","numhh_list: the chance of being drawn depends on it, so every comparison must account for it",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,applied_app,taken up,record,after,Submitted an application to OHP,,59937,23837,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,approved_app,taken up,record,after,Application approved,,59937,23837,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,postn_death,health,record,after,Death post notification date (2008 and 2009): Oregon Vital Statistics data,,59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,birthyear_list,feature,record,before,Birth year: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,female_list,feature,record,before,Female: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,english_list,feature,record,before,Individual requested english-language materials: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,self_list,feature,record,before,Individual signed him or herself up for the lottery list,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,first_day_list,feature,record,before,Signed up for lottery list on first day: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,have_phone_list,feature,record,before,Gave a phone number on lottery sign up: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,pobox_list,feature,record,before,Gave a PO Box as an address: lottery list data,"known from the lottery list, so the lottery cannot have changed them",59937,59937,,0
+oregon_health_insurance,oregonhie_descriptive_vars.csv,zip_msa_list,feature,record,before,Zip code from lottery list is a metropolitan statistical area,"known from the lottery list, so the lottery cannot have changed them",59937,59936,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_visit_ed,access,record,after,Any ED visit in the study period,,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_visit_cens_ed,access,record,after,Number of ED visits in the study period (Censored),,19675,19653,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_hosp_ed,access,record,after,Any ED visit resulting in a hospitalization in the study period,,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_hosp_cens_ed,access,record,after,Number of ED visits resulting in a hospitalization in the study period (Censored,,19675,19673,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_out_ed,access,record,after,Any Outpatient ED visit in the study period,,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_out_cens_ed,access,record,after,Number of Outpatient ED visits in the study period (Censored),,19675,19654,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_visit_pre_ed,access,record,before,"Any ED visit, pre-randomization",,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_visit_pre_cens_ed,access,record,before,"Number of of ED visits, pre-randomization (Censored)",,19675,19664,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_hosp_pre_ed,access,record,before,"Any ED visit resulting in a hospitalization, pre-randomization",,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_hosp_pre_cens_ed,access,record,before,"Number of ED visits resulting in a hospitalization, pre-randomization (Censored)",,19675,19673,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_ne_ed,quality,record,after,Number of non-emergent ED visits in the study period (see codebook),emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19663,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_epct_ed,quality,record,after,Number of primary care treatable ED visits in the study period (see codebook),emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19657,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_edcnpa_ed,quality,record,after,"Number of emergent, preventable ED visits in the study period (see codebook)",emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19672,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_edcnnp_ed,quality,record,after,"Number of emergent, non-preventable ED visits in the study period (see codebook)",emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19666,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_acsc_ed,quality,record,after,Any ambulatory case sensitive ED visit in the study period,emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_chron_ed,quality,record,after,"Any ED visit for chronic condition, study period",emergency visits sorted by whether earlier or ordinary care could have dealt with them,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_ne_pre_ed,quality,record,before,"Number of non-emergent ED visits, pre-randomization(see codebook)",,19675,19668,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_epct_pre_ed,quality,record,before,"Number of primary care treatable ED visits, pre-randomization (see codebook)",,19675,19665,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_edcnpa_pre_ed,quality,record,before,"Number of emergent, preventable ED visits, pre-randomization (see codebook)",,19675,19672,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,num_edcnnp_pre_ed,quality,record,before,"Number of emergent, non-preventable ED visits, pre-randomization (see codebook)",,19675,19667,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_acsc_pre_ed,quality,record,before,"Any ambulatory case sensitive ED visit, pre-randomization",,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,any_chron_pre_ed,quality,record,before,"Any ED visit for chronic condition, pre-randomization",,19675,19675,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,charg_tot_ed,cost,record,after,Sum of total charges in the study period,"charges billed by hospitals, not what was paid",19675,19663,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,ed_charg_tot_ed,cost,record,after,Sum of total ED charges in the study period,"charges billed by hospitals, not what was paid",19675,19659,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,charg_tot_pre_ed,cost,record,before,"Sum of total charges, pre-randomization","charges billed by hospitals, not what was paid",19675,19668,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,ed_charg_tot_pre_ed,cost,record,before,"Sum of total ED charges, pre-randomization","charges billed by hospitals, not what was paid",19675,19661,,0
+oregon_health_insurance,oregonhie_ed_vars.csv,sample_ed,feature,design,design,Individual residing in a zip code included in the ED study,only people in the postal areas of the emergency-department study,19675,19675,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ins_any_inp,taken up,reported,after,Has any medical insurance at time of interview,,16466,9716,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ins_ohp_inp,taken up,reported,after,Has OHP insurance,,16466,9716,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ins_private_inp,taken up,reported,after,Has private insurance (either employer provided or privately purchased),,16466,9716,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,bp_sar_inp,health,test,after,"Systolic blood pressure, average of three consecutive readings",,16466,9702,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,bp_dar_inp,health,test,after,"Diastolic blood pressure, average of three consecutive readings",,16466,9702,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,chl_inp,health,test,after,Total cholesterol (dried blood spot test),,16466,9683,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hdl_inp,health,test,after,HDL cholesterol (dried blood spot test),,16466,9681,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,a1c_inp,health,test,after,Hemoglobin A1C (dried blood spot test),,16466,9659,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,bmi_inp,health,test,after,Body Mass Index,,16466,9684,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,cvd_risk_point_inp,health,mixed,after,"Cardiovascular Risk, Framingham risk score","Framingham score, calculated from measured and reported values",16466,7494,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,health_last12_inp,health,reported,after,General health in last 12 months,,16466,9728,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,health_change_inp,health,reported,after,Health status compared to 12 months ago,,16466,9729,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,sf4_inp,health,reported,after,"Level of bodily pain, last 4 weeks",,16466,9729,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,phqtot_inp,health,reported,after,PHQ total severity score,,16466,9677,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,pcs8_score_inp,health,reported,after,SF-8 physical component score,,16466,9710,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,mcs8_score_inp,health,reported,after,SF-8 mental component score,,16466,9710,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,happiness_inp,health,reported,after,Happiness,,16466,9715,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ast_dx_pre_lottery_inp,health,reported,before,"Diagnosed with asthma before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,dia_dx_pre_lottery_inp,health,reported,before,"Diagnosed with diabetes before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hbp_dx_pre_lottery_inp,health,reported,before,"Diagnosed with hypertension before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,chl_dx_pre_lottery_inp,health,reported,before,"Diagnosed with high cholesterol before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ami_dx_pre_lottery_inp,health,reported,before,"Diagnosed with heart attack before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,chf_dx_pre_lottery_inp,health,reported,before,"Diagnosed with congestive heart failure before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,emp_dx_pre_lottery_inp,health,reported,before,"Diagnosed with emphysema/COPD before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,kid_dx_pre_lottery_inp,health,reported,before,"Diagnosed with kidney failure before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,cancer_dx_pre_lottery_inp,health,reported,before,"Diagnosed with cancer before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,dep_dx_pre_lottery_inp,health,reported,before,"Diagnosed with depression before the lottery (March 10th, 2008)",asked at the visit about the time before the lottery,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,smk_curr_inp,habit,reported,after,Current smoking,"asked after the lottery, so coverage may have changed it",16466,9731,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,tot_med_spend_other_inp,cost,reported,after,Total medical spending,,16466,9698,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,any_oop_spending_inp,cost,reported,after,Any out of pocket medical spending,,16466,9705,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,owe_inp,cost,reported,after,Currently owe money for health care expenses,,16466,9640,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,borrow_inp,cost,reported,after,"Last 12 months, borrowed money/skipped other bills to pay health care bills",,16466,9723,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,catastrophic_exp_inp,cost,mixed,after,Catastrophic exp: tot spending > 30% hh income,,16466,9391,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,usual_clinic_inp,access,reported,after,Indicated that usual place of care is a doctor's office,,16466,9724,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,needmet_med_inp,access,reported,after,Got all needed medical care (see codebook),,16466,9723,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,needmet_ment_inp,access,reported,after,Got all needed mental health care (see codebook),,16466,9706,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,needmet_rx_inp,access,reported,after,Got all needed prescription medications (see codebook),,16466,9724,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,doc_any_incl_probe_inp,access,reported,after,Any doctor visits in the past 12 months,,16466,9715,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,doc_num_incl_probe_inp,access,reported,after,Number of doctor visits in the past 12 months,,16466,9715,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ed_any_incl_probe_inp,access,reported,after,Any ED visits in the past 12 months,,16466,9715,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,ed_num_incl_probe_inp,access,reported,after,Number of ER visits in the past 12 months,,16466,9715,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,surg_any_incl_probe_inp,access,reported,after,Any ED visits in the past 12 months,,16466,9714,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,surg_num_incl_probe_inp,access,reported,after,Number of outpatient surgery visits in the past 12 months,,16466,9714,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hosp_any_incl_probe_inp,access,reported,after,Any hospitalizations in the past 12 months,,16466,9716,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hosp_num_incl_probe_inp,access,reported,after,Number of hospitalizations in the past 12 months,,16466,9716,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,rx_any_mod_inp,access,reported,after,"Currently taking any prescription medications (modified, see codebook)",,16466,9730,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,rx_num_mod_inp,access,reported,after,"Number of prescription medications currently taking (modified, see codebook)",,16466,9484,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,med_qual_inp,quality,reported,after,Quality of medical care,"rated quality, and preventive checks received",16466,9665,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,chl_chk_inp,quality,reported,after,Had cholesterol checked in the last 12 months,"rated quality, and preventive checks received",16466,9065,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,pap_chk_inp,quality,reported,after,Had a pap smear in the last 12 months (if female),"rated quality, and preventive checks received",16466,5339,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,mam_chk_inp,quality,reported,after,Had a mammogram in the last 12 months (if female and aged 40+),"rated quality, and preventive checks received",16466,2702,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,fobt_chk_inp,quality,reported,after,Had blood stool test in the last 12 months (if aged 50+),"rated quality, and preventive checks received",16466,2654,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,col_chk_inp,quality,reported,after,Had colonoscopy in the last 12 months (if aged 50+),"rated quality, and preventive checks received",16466,2656,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,psa_chk_inp,quality,reported,after,Had a blood test for prostate cancer in last 12 months (if male and aged 50+),"rated quality, and preventive checks received",16466,1097,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,did_flu_inp,quality,reported,after,Had a flu shot in the last 12 months (if aged 50+),"rated quality, and preventive checks received",16466,2661,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,dia_dx_post_lottery_inp,quality,reported,after,"Diagnosed with diabetes after the lottery (March 10th, 2008)",a disease found after the lottery: a sign that care detects disease,16466,9699,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hbp_dx_post_lottery_inp,quality,reported,after,"Diagnosed with hypertension after the lottery (March 10th, 2008)",a disease found after the lottery: a sign that care detects disease,16466,9512,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,chl_dx_post_lottery_inp,quality,reported,after,"Diagnosed with high cholesterol after the lottery (March 10th, 2008)",a disease found after the lottery: a sign that care detects disease,16466,9468,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,dep_dx_post_lottery_inp,quality,reported,after,"Diagnosed with depression after the lottery (March 10th, 2008)",a disease found after the lottery: a sign that care detects disease,16466,9621,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,hbp_diure_med_inp,quality,record,after,Taking any medication for high blood pressure (ETC code),medicines recorded at the visit: a sign that a disease is being treated,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,antihyperlip_med_inp,quality,record,after,Taking at least one high cholesterol medication (ETC code),medicines recorded at the visit: a sign that a disease is being treated,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,diabetes_med_inp,quality,record,after,Taking at least one diabetes medication (ETC code),medicines recorded at the visit: a sign that a disease is being treated,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,antidep_med_inp,quality,record,after,Taking at least one antidepressant (ETC code),medicines recorded at the visit: a sign that a disease is being treated,16466,9732,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,weight_total_inp,feature,design,after,"Total weight in inperson survey (study end date: OCT 13, 2010)","survey weight, and whether the person responded",16466,16466,,0
+oregon_health_insurance,oregonhie_inperson_vars.csv,sample_resp_inp,feature,design,after,Responded to in-person survey,"survey weight, and whether the person responded",16466,16466,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_ever_inperson,taken up,record,after,Ever enrolled in Medicaid from 10mar2008 until in-person interview date,whether and how long the person was actually covered by Medicaid,59937,16466,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_ever_firstn_30sep2009,taken up,record,after,Ever enrolled in Medicaid from 1st not. date (10mar2008) to 30sep2009,whether and how long the person was actually covered by Medicaid,59937,59937,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_mo_inperson,taken up,record,after,Number of months on Medicaid from 10mar2008 until in-person interview date,whether and how long the person was actually covered by Medicaid,59937,16466,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_mo_firstn_30sep2009,taken up,record,after,Num. of months on Medicaid from 1st not. date (10mar2008) to 30sep2009,whether and how long the person was actually covered by Medicaid,59937,59937,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_end_inperson,taken up,record,after,Enrolled in Medicaid on in-person interview date,whether and how long the person was actually covered by Medicaid,59937,16466,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_end_30sep2009,taken up,record,after,Enrolled in Medicaid on 30sep2009,whether and how long the person was actually covered by Medicaid,59937,59937,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_at_12m,taken up,record,after,Enrolled in Medicaid at 12m survey return,whether and how long the person was actually covered by Medicaid,59937,46684,,0
+oregon_health_insurance,oregonhie_stateprograms_vars.csv,ohp_all_mo_12m,taken up,record,after,Number of month on Medicaid during 6 months prior to 12m survey return,whether and how long the person was actually covered by Medicaid,59937,46684,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,ins_any_12m,taken up,reported,after,Currently have any type of insurance,,59937,18708,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,ins_ohp_12m,taken up,reported,after,Currently have OHP insurance,,59937,18708,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,ins_months_12m,taken up,reported,after,For how many of the last 6 months did you have insurance?,,59937,18785,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,usual_place_12m,access,reported,after,Have usual place of care,,59937,18702,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,usual_clinic_12m,access,reported,after,Usual place of care is clinic,,59937,17281,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,usual_doc_12m,access,reported,after,Have personal doctor,,59937,18823,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,need_med_12m,access,reported,after,Needed medical care in the last six months,,59937,18809,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,needmet_med_12m,access,reported,after,"Got all needed medical care in last 6 months, or no med care needed (original)",,59937,18362,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,needmet_rx_12m,access,reported,after,"Got all needed prescriptions in last 6 months, or no rx needed (original)",,59937,18287,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,needmet_dent_12m,access,reported,after,"Got all needed dental care in last 6 months, or no dental care needed (original)",,59937,18523,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,reason_care_cost_12m,access,reported,after,Went without care (most recent): cost too much,,59937,6424,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,reason_care_ins_12m,access,reported,after,Went without care (most recent): no insurance,,59937,6424,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,reason_care_apt_12m,access,reported,after,Went without care (most recent): couldn't get an appointment,,59937,6424,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,reason_rx_cost_12m,access,reported,after,Went without prescription medication (most recent): cost too much,,59937,4710,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,doc_any_12m,access,reported,after,Any primary care visits,,59937,18818,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,doc_num_mod_12m,access,reported,after,"Num prim. care visits, truncated at 2*99th%ile",,59937,18777,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,er_any_12m,access,reported,after,Any ER visits,,59937,18840,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,er_num_mod_12m,access,reported,after,"Num of ER visits, truncated at 2*99th%ile",,59937,18813,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,hosp_any_12m,access,reported,after,Any hospital visits,,59937,18879,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,hosp_num_mod_12m,access,reported,after,"Number hospital visits, truncated at 2*99th%ile",,59937,18849,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,rx_any_12m,access,reported,after,Currently taking any prescription medications,,59937,14685,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,rx_num_mod_12m,access,reported,after,"Number of prescription meds currently taking, truncated at 2*99th percentile",,59937,14676,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,med_qual_12m,quality,reported,after,Quality of medical care recieved in past 6 months,,59937,18699,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,med_qual_bin_12m,quality,reported,after,Quality of medical care recieved in past 6 months (bins),,59937,13022,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,chl_chk_12m,quality,reported,after,Ever had cholesterol checked,,59937,18724,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,dia_chk_12m,quality,reported,after,Ever had diabetes checked,,59937,18713,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,mam_chk_12m,quality,reported,after,Ever had a mammogram,,59937,11146,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,pap_chk_12m,quality,reported,after,Ever had a pap smear,,59937,11135,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,smk_quit_12m,quality,reported,after,Advised by a health professional to quit smoking,,59937,7924,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,er_noner_12m,quality,reported,after,Used ER for non-ER care,,59937,18853,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,dia_rx_12m,quality,reported,after,"Last six months, have you taken medication for: Diabetes/Sugar diabetes",,59937,15610,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,hbp_rx_12m,quality,reported,after,"Last six months, have you taken medication for: High blood pressure",,59937,16126,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,chl_rx_12m,quality,reported,after,"Last six months, have you taken medication for: High Cholesterol",,59937,15678,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,dep_rx_12m,quality,reported,after,"Last six months, have you taken medication for: Depression or Anxiety",,59937,16271,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,ast_rx_12m,quality,reported,after,"Last six months, have you taken medication for: Asthma",,59937,15551,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_any_oop_12m,cost,reported,after,Any out of pocket costs for medical care in the past 6 months,,59937,18759,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_tot_oop_12m,cost,reported,after,"Total out of pocket costs for medical care, last 6 months",,59937,18199,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_doc_oop_12m,cost,reported,after,"Out of pocket costs for doctors visits, clinics or health centers, past 6 months",,59937,17160,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_er_oop_12m,cost,reported,after,"Out of pocket costs for emergency room or overnight hospital care, past 6 months",,59937,16702,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_rx_oop_12m,cost,reported,after,"Out of pocket costs for prescription medicine, past 6 months",,59937,17159,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_oth_oop_12m,cost,reported,after,"Out of pocket costs for other medical care, past 6 months",,59937,16312,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_any_owe_12m,cost,reported,after,Currently owe money for medical expenses,,59937,18775,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_tot_owe_12m,cost,reported,after,Total amount currently owed for medical expenses,,59937,15391,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_borrow_12m,cost,reported,after,Borrowed money/skipped bills to pay health care bills in last 6 months?,,59937,18746,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,cost_refused_12m,cost,reported,after,Have you been refused care because you owed money for a past treatment?,,59937,18066,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,health_gen_12m,health,reported,after,Overall health,,59937,18717,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,health_gen_bin_12m,health,reported,after,Overall health (bins),,59937,18717,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,health_chg_12m,health,reported,after,How has your health changed: past 6 months,,59937,18764,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,baddays_phys_12m,health,reported,after,Number of days (out of past 30) when physical health not good,,59937,17132,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,baddays_ment_12m,health,reported,after,Number of days (out of past 30) when mental health not good,,59937,17281,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,baddays_tot_12m,health,reported,after,Number of days (out of past 30) when poor health impaired regular activities,,59937,17508,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,health_work_12m,health,reported,after,"Physical, mental or emotional problem currently limits ability to work",,59937,18672,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,dep_interest_12m,health,reported,after,How often have you been disinterested in doing things (past 2 weeks),,59937,18674,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,dep_sad_12m,health,reported,after,"How often have you felt down, depressed, hopeless (past 2 weeks)",,59937,18716,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,happiness_12m,health,reported,after,Current overall happiness,,59937,18753,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,smk_ever_12m,habit,reported,after,Have you smoked at least 100 cigarettes in your entire life?,,59937,18634,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,smk_curr_12m,habit,reported,after,Do you currently smoke cigarettes?,,59937,18507,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,smk_avg_mod_12m,habit,reported,after,"Average number of cigarettes smoked per day, truncated at 2*99th%ile",,59937,16230,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,physical_act_12m,habit,reported,after,"Physical activity, compared to those same age",,59937,18646,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,weight_12m,feature,design,after,Final 12-month weights,"survey weight, and whether the person responded",59937,46684,,0
+oregon_health_insurance,oregonhie_survey12m_vars.csv,sample_12m_resp,feature,design,after,12 Month Mail Survey Responder,"survey weight, and whether the person responded",59937,59937,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,coartemprice,lever,design,design,RCT arm: assigned ACT price during study period,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,rdt_any,lever,design,design,RCT arm: received RDT vouchers,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,rdt_free,lever,design,design,RCT arm: received free RDT vouchers,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,rdt_15,lever,design,design,RCT arm: received RDT vouchers at 15Ksh,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,rdt_15r,lever,design,design,RCT arm: received RDT vouchers at 15Ksh with 15 Ksh rebate on ACT price if +ve,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,ex_post,lever,design,design,RCT arm: sampled for ex-post RDT,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,totstrata,lever,design,design,Randomization stratum,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,sought_treat,access,record,after,from pharma logs: sought treatment at chemist with vouchers,from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_act,access,record,after,"admin data: used ACT voucher, 1st log entry for the hh (before endline)",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_rdt,access,record,after,"admin data: used RDT voucher, 1st log entry for the hh (before endline)",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,num_actv,access,record,after,Admin data: number of ACT vouchers redeemed over entire course of study,from shop logs: what the household did with its vouchers,2231,917,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_act_adult,access,record,after,"admin data: used ACT voucher for adult (>14), 1st log entry for the hh (before e",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_act_teen,access,record,after,"admin data: used ACT voucher for teen (10-14), 1st log entry for the hh (before ",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_act_kid,access,record,after,"admin data: used ACT voucher for child (5-9), 1st log entry for the hh (before e",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,used_act_baby,access,record,after,"admin data: used ACT voucher for baby (<=4), 1st log entry for the hh (before en",from shop logs: what the household did with its vouchers,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,rdt_pos,quality,test,after,from pharma logs: 1st RDT positive,whether the person treated really had malaria: the measure of whether the drug reaches the right people,2231,,"filled only for households that used a test voucher, which only the voucher groups could do",0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,LOG_mal_prob21,quality,mixed,after,"predicted malaria proba. (based on symptoms in pharma log), 1st log entry for hh",a malaria chance predicted by the study team from symptoms,2231,913,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,E_tabJ_illness,health,reported,after,from endline: any illness episode reported at endline,,2231,2097,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,B_mal_episode,health,reported,before,baseline table C: any malaria episode in hh,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,B_mal_ct,health,reported,before,baseline table C: total malaria episodes in hh,,2231,2231,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,B_antimal_cost,cost,reported,before,from baseline: average cost across malaria episodes for which cost provided,,2231,1043,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,base_mtest,access,reported,before,from baseline: someone took either RDT or microscopy test in past month,"B_dist_km and dist_clinic are distances, measured by the study",2231,2193,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,B_heard_act,access,reported,before,from baseline: heard of ACTs,"B_dist_km and dist_clinic are distances, measured by the study",2231,2219,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,B_dist_km,access,reported,before,distance (km) from household to study chemist,"B_dist_km and dist_clinic are distances, measured by the study",2231,2230,,0
+kenya_malaria_subsidy,ACT_AllMain_FINAL_pub.csv,dist_clinic,access,reported,before,distance to closest health center,"B_dist_km and dist_clinic are distances, measured by the study",2231,2227,,0
+kenya_malaria_subsidy,ACT_BaselineMal_FINAL_pub.csv,took_act,access,reported,before,Took ACT,,3364,2650,,0
+kenya_malaria_subsidy,ACT_BaselineMal_FINAL_pub.csv,no_antimal,access,reported,before,No Antimalarial Taken,,3364,2650,,0
+kenya_malaria_subsidy,ACT_BaselineMal_FINAL_pub.csv,drugs_public,access,reported,before,got_drugs==1 | got_drugs==2,,3364,3364,,0
+kenya_malaria_subsidy,ACT_BaselineMal_FINAL_pub.csv,drugs_chemist,access,reported,before,got_drugs==3,,3364,3364,,0
+kenya_malaria_subsidy,ACT_BaselineMal_FINAL_pub.csv,antimal_cost,cost,reported,before,from baseline: average cost across malaria episodes for which antimalarial taken,,3364,2265,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,coartemprice,lever,design,design,RCT arm: assigned ACT price during study period,,5608,5608,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,rdt_any,lever,design,design,RCT arm: received RDT vouchers,,5608,5608,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,care_chem,access,reported,after,J5: went to chemist,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,care_hc,access,reported,after,J5: went to facility (J5<=23),one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,care_nothing,access,reported,after,J5: did nothing,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_maltest,access,reported,after,J7: took malaria test,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_rdt,access,reported,after,J7: took RDT test,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_micro,access,reported,after,J7: took microscopy test,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_act,access,reported,after,episode treated with an ACT,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_antimal,access,reported,after,episode treated with any antimalarial,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_act_hc,access,reported,after,Used an ACT obtained at Health center,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_act_chem,access,reported,after,Used an ACT obtained at chemist,one row per illness episode reported at the end,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,used_act_v,access,record,after,used an ACT voucher for this episode,,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_antibio,quality,reported,after,episode treated with antibiotic,,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,took_subst,quality,reported,after,Used a substandard malaria drug,,5608,5495,,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,used_act_pos,quality,test,after,used ACT and ex-post RDT was positive,,5608,,filled only for the group sampled for a test after treatment,0
+kenya_malaria_subsidy,ACT_IllLvlMainWithMalProbs_FINAL_pub.csv,mal_prob,quality,mixed,after,"Predicted probability WITH FEVER, WITH AGE (INTERAC 14)",,5608,5219,,0
+kenya_malaria_subsidy,ACT_NonProjectTxns_FINAL_pub.csv,price_antimal,cost,record,after,price paid for antimalarial,other malaria drugs bought at shops; no household number in this file,1688,1644,,0
+kenya_malaria_subsidy,ACT_NonProjectTxns_FINAL_pub.csv,c3c_med1_total_cost,cost,record,after,Total amount paid for medication 1,other malaria drugs bought at shops; no household number in this file,1688,1683,,0
+kenya_malaria_subsidy,ACT_NonProjectTxns_FINAL_pub.csv,c3d_med1_full_dose,quality,record,after,"Did patient buy full dose? 1=yes, 2=no",whether a full dose was bought,1688,1685,,16
+kenya_malaria_subsidy,ACT_PharmLogPos_FINAL_pub.csv,used_act,access,record,after,"admin data: used ACT voucher, 1st log entry for the hh (before endline)",one row per shop visit with a voucher,8924,8924,,0
+kenya_malaria_subsidy,ACT_PharmLogPos_FINAL_pub.csv,used_rdt,access,record,after,admin data: used RDT voucher (before endline),one row per shop visit with a voucher,8924,8924,,0
+kenya_malaria_subsidy,ACT_PharmLogPos_FINAL_pub.csv,rdt_pos,quality,test,after,admin data: tested RDT positive,,8924,,filled only for shop visits where a test voucher was used,0
+rand_hie_extract,RandHIE.csv,plan,lever,design,design,,plan number; coinsurance rate; individual deductible plan; maximum expenditure offer; participation incentive payment,16091,16091,,0
+rand_hie_extract,RandHIE.csv,coins,lever,design,design,,plan number; coinsurance rate; individual deductible plan; maximum expenditure offer; participation incentive payment,16091,16091,,0
+rand_hie_extract,RandHIE.csv,idp,lever,design,design,,plan number; coinsurance rate; individual deductible plan; maximum expenditure offer; participation incentive payment,16091,16091,,0
+rand_hie_extract,RandHIE.csv,mdeoff,lever,design,design,,plan number; coinsurance rate; individual deductible plan; maximum expenditure offer; participation incentive payment,16091,16086,,0
+rand_hie_extract,RandHIE.csv,pioff,lever,design,design,,plan number; coinsurance rate; individual deductible plan; maximum expenditure offer; participation incentive payment,16091,16086,,0
+rand_hie_extract,RandHIE.csv,meddol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,outpdol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,drugdol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,suppdol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,mentdol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,inpdol,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,binexp,cost,record,after,,"covered expenses: all medical, outpatient, drugs, supplies, psychotherapy, inpatient; binexp = 1 if any medical expense",16091,16091,,0
+rand_hie_extract,RandHIE.csv,mdvis,access,record,after,,"visits to physicians, to other providers, psychotherapy visits, hospital admissions, per year",16091,16091,,0
+rand_hie_extract,RandHIE.csv,notmdvis,access,record,after,,"visits to physicians, to other providers, psychotherapy visits, hospital admissions, per year",16091,16091,,0
+rand_hie_extract,RandHIE.csv,mentvis,access,record,after,,"visits to physicians, to other providers, psychotherapy visits, hospital admissions, per year",16091,16091,,0
+rand_hie_extract,RandHIE.csv,totadm,access,record,after,,"visits to physicians, to other providers, psychotherapy visits, hospital admissions, per year",16091,16091,,0
+rand_hie_extract,RandHIE.csv,ghindx,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,11979,,0
+rand_hie_extract,RandHIE.csv,mhi,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,disea,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,physlm,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,hlthg,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,hlthf,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,hlthp,health,reported,unknown,,"general health index, mental health index, number of chronic diseases, physical limitation, self-rated health; one value per person, the same in every study year (checked in the output); the documentation does not say when it was taken",16091,16091,,0
+rand_hie_extract,RandHIE.csv,xage,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,female,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,black,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,income,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,educdec,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16087,,0
+rand_hie_extract,RandHIE.csv,num,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,site,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,year,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+rand_hie_extract,RandHIE.csv,tookphys,feature,record,before,,"age, sex, race of household head, family income, education of household head, family size, site, study year, took the baseline physical",16091,16091,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSATSI,health,test,after,Alanine Aminotransferase (ALT) (U/L),,5130,4708,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSASSI,health,test,after,Aspartate Aminotransferase (AST) (U/L),,5130,4690,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSGTSI,health,test,after,Gamma Glutamyl Transferase (GGT) (IU/L),,5130,4708,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSAPSI,health,test,after,Alkaline Phosphatase (ALP) (IU/L),,5130,4709,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSGL,health,test,after,"Glucose, refrigerated serum (mg/dL)",,5130,4707,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSCH,health,test,after,"Cholesterol, refrigerated serum (mg/dL)",,5130,4709,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSTR,health,test,after,"Triglycerides, refrig serum (mg/dL)",,5130,4707,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSCR,health,test,after,"Creatinine, refrigerated serum (mg/dL)",,5130,4709,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSBU,health,test,after,Blood Urea Nitrogen (mg/dL),,5130,4707,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSUA,health,test,after,Uric acid (mg/dL),,5130,4707,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSAL,health,test,after,"Albumin, refrigerated serum (g/dL)",,5130,4711,,0
+nhanes_2017_2018,BIOPRO_J.csv,LBXSTB,health,test,after,Total Bilirubin (mg/dL),,5130,4709,,0
+nhanes_2017_2018,COT_J.csv,LBXCOT,habit,test,after,"Cotinine, Serum (ng/mL)",nicotine markers in blood; 'after' has no meaning here because there is no lever,6340,5668,,0
+nhanes_2017_2018,COT_J.csv,LBXHCT,habit,test,after,"Hydroxycotinine, Serum (ng/mL)",nicotine markers in blood; 'after' has no meaning here because there is no lever,6340,5668,,0
+nhanes_2017_2018,DEMO_J.csv,RIDAGEYR,feature,record,before,Age in years at screening,,7403,7403,,0
+nhanes_2017_2018,DEMO_J.csv,RIAGENDR,feature,record,before,Gender,,7403,7403,,0
+nhanes_2017_2018,DEMO_J.csv,RIDRETH3,feature,record,before,Race/Hispanic origin w/ NH Asian,,7403,7403,,0
+nhanes_2017_2018,DEMO_J.csv,DMDEDUC2,feature,record,before,Education level - Adults 20+,,7403,4457,,0
+nhanes_2017_2018,DEMO_J.csv,INDFMPIR,feature,record,before,Ratio of family income to poverty,,7403,6402,,0
+nhanes_2017_2018,DEMO_J.csv,WTMEC2YR,feature,record,before,Full sample 2 year MEC exam weight,,7403,7403,,0
+nhanes_2017_2018,DEMO_J.csv,SDMVPSU,feature,record,before,Masked variance pseudo-PSU,,7403,7403,,0
+nhanes_2017_2018,DEMO_J.csv,SDMVSTRA,feature,record,before,Masked variance pseudo-stratum,,7403,7403,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,mortstat,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,4647,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,ucod_leading,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,113,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,permth_exm,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,4401,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,permth_int,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,4647,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,diabetes,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,113,,0
+nhanes_2017_2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,hyperten,health,record,after,,"alive or dead, leading cause, months of follow-up, diabetes or high blood pressure named on the death record",7403,113,,0

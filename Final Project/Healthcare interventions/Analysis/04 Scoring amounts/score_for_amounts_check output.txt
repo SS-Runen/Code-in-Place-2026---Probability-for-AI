@@ -1,0 +1,15 @@
+=== 1 density score of one value, story A, in two units
+mm Hg -1.671691 | cm Hg -0.671691 | difference 1.0 | log10 of the unit ratio 1.0
+=== 2 interval score of the same value, story A, in two units
+mm Hg -1.671736 | cm Hg -1.671736 | difference 0.0 | probability 0.021294
+=== 3 story B minus story A for the same value
+density score, mm Hg 0.072382 | density score, cm Hg 0.072382 | interval score, mm Hg 0.072356
+=== 4 share above a cut-off when the whole curve shifts
+shift of the mean 0.0 | share above the cut-off, percent 18.88
+shift of the mean -2.0 | share above the cut-off, percent 15.87
+shift of the mean -5.0 | share above the cut-off, percent 11.97
+=== 5 chance of at least one false alarm among k independent outcomes, each with a 1 in 20 chance
+outcomes 1 | percent 5.0
+outcomes 4 | percent 18.5
+outcomes 8 | percent 33.7
+outcomes 12 | percent 46.0

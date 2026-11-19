@@ -1,0 +1,28 @@
+=== 1 check of the size rule inside the training copy: 500 random splits of 80 to 20
+row | outcome | spread of the gap between the two parts, in standard errors (rule says 2.5) | gaps inside the range the rule predicts for 95 percent, percent
+1 | Illinois systolic blood pressure, mm Hg | 2.49 | 94.4
+2 | Illinois high blood pressure, points | 2.57 | 94.4
+3 | Illinois monthly spending, dollars | 2.65 | 94.4
+4 | Illinois any spending, points | 2.54 | 94.0
+5 | Illinois any primary-care visit, points | 2.51 | 96.6
+6 | Illinois current smoker, points | 2.65 | 93.8
+7 | Oregon systolic blood pressure, mm Hg | 2.6 | 94.2
+8 | Oregon high blood pressure, points | 2.41 | 97.0
+9 | Oregon out-of-pocket spending, dollars a year | 2.44 | 96.4
+10 | Oregon any out-of-pocket spending, points | 2.46 | 96.2
+11 | Oregon got all needed care, points | 2.51 | 95.6
+12 | Oregon cholesterol checked, points | 2.7 | 92.6
+=== 2 what the draft predicts for the locked test set
+row | outcome | training difference | standard error | predicted 95 percent range of the test difference | band | story effect: lower, same, higher, percent | story no effect: lower, same, higher, percent
+1 | Illinois systolic blood pressure, mm Hg | -0.92 | 0.793 | -4.39 to 2.56 | 5.0 | 1.1 98.9 0.0 | 0.1 99.8 0.1
+2 | Illinois high blood pressure, points | -0.27 | 2.703 | -12.12 to 11.58 | 5.0 | 21.7 59.1 19.2 | 17.8 64.5 17.8
+3 | Illinois monthly spending, dollars | -1.0 | 56.006 | -246.45 to 244.46 | 58.3 | 32.4 35.8 31.8 | 30.1 39.7 30.1
+4 | Illinois any spending, points | -0.8 | 1.275 | -6.39 to 4.79 | 5.0 | 7.1 90.9 2.1 | 2.5 95.0 2.5
+5 | Illinois any primary-care visit, points | -0.27 | 2.075 | -9.36 to 8.83 | 5.0 | 15.4 71.8 12.8 | 11.4 77.2 11.4
+6 | Illinois current smoker, points | -2.0 | 0.993 | -6.35 to 2.35 | 5.0 | 8.8 91.1 0.1 | 0.6 98.8 0.6
+7 | Oregon systolic blood pressure, mm Hg | 0.09 | 0.379 | -1.57 to 1.74 | 5.0 | 0.0 100.0 0.0 | 0.0 100.0 0.0
+8 | Oregon high blood pressure, points | -0.48 | 1.124 | -5.4 to 4.45 | 5.0 | 3.6 94.9 1.5 | 1.3 97.4 1.3
+9 | Oregon out-of-pocket spending, dollars a year | -68.4 | 43.718 | -260.0 to 123.21 | 61.32 | 52.9 37.9 9.2 | 24.2 51.7 24.2
+10 | Oregon any out-of-pocket spending, points | -3.8 | 1.091 | -8.58 to 0.98 | 5.0 | 31.1 68.8 0.0 | 1.1 97.8 1.1
+11 | Oregon got all needed care, points | 3.39 | 1.075 | -1.32 to 8.1 | 5.0 | 0.0 74.8 25.2 | 1.0 98.0 1.0
+12 | Oregon cholesterol checked, points | 4.03 | 1.052 | -0.58 to 8.64 | 5.0 | 0.0 66.0 34.0 | 0.9 98.2 0.9

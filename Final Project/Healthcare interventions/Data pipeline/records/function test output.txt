@@ -13,11 +13,11 @@ PASS | D2 | the split seed text is written once in the code, and the build recor
 PASS | D3 | assign_units reproduces every stored unit table from shuffled and repeated rows under different global random states | datasets=9 runs=36 runs that differ=0
 PASS | D4 | another seed text gives a different split with the same sizes; the number of units that change side is within 10% of 2 x 0.2 x 0.8 x units | units=66385 changed side=21320 expected about=21243 same test size=True
 PASS | D5 | analysis_rng gives the same numbers for the same purpose whatever the global random state, other numbers for another purpose, and refuses an empty purpose | same purpose equal=True other purpose equal=False empty purpose refused=True
-PASS | D6 | builds in separate processes under four Python hash seeds give byte-identical files, equal to the files of the project build | hash seeds=0,1,2,4294967295 builds without a failed check=4 files per build=30 all equal=True equal to project build=True
+PASS | D6 | builds in separate processes under four Python hash seeds give byte-identical files, equal to the files of the project build | hash seeds=0,1,2,4294967295 builds without a failed check=4 files per build=34 all equal=True equal to project build=True
 PASS | B1 | every chunk read from three large table files holds at most MAX_CHUNK_CELLS cells, and the chunks add up to all rows | files=3 chunks=35 largest chunk cells=999900 limit=1000000 all rows seen=True
 PASS | B2 | a file above the row limit, a line above the line limit and a dataset above the dataset limit each stop the pipeline | row limit stops=True line limit stops=True dataset limit stops=True
 PASS | B3 | the largest current file and dataset are inside the limits | most rows in a file=74922 limit=500000 | most columns=647 limit=5000 | most rows in a dataset=519569 limit=1000000
-PASS | B4 | a full verify run passes and its peak memory is within the stated budget | exit=0 peak memory=400 MB budget=1024 MB
+PASS | B4 | a full verify run passes and its peak memory is within the stated budget | exit=0 peak memory=387 MB budget=1024 MB
 PASS | L1 | load_training refuses a table one cell above max_cells and loads it at the limit | rows=8924 columns=17 refused one below=True loaded shape=(8924, 17)
 PASS | L2 | iter_training gives chunks within the asked size that together equal load_training | chunks=8 largest chunk cells=19992 asked limit=20000 equal to whole table=True
 PASS | L3 | the two text formats (fixed width, comma separated) read the same whole and in chunks, with the recorded shape | fixed-width shape=(7403, 8) equal=True | csv shape=(16091, 46) equal=True

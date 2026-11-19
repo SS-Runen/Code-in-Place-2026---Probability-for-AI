@@ -464,6 +464,8 @@ Food and Nutrition Research Institute. (n.d.). *Philippines Expanded National Nu
 
 Giné, X., Karlan, D., & Zinman, J. (2010). *Replication data for: Put your money where your butt is: A commitment contract for smoking cessation* [Data set]. American Economic Association. https://www.aeaweb.org/aej/app/data/2009-0213_data.zip
 
+Jones, D., Molitor, D., & Reif, J. (2019). What do workplace wellness programs do? Evidence from the Illinois Workplace Wellness Study. *The Quarterly Journal of Economics, 134*(4), 1747–1791. https://doi.org/10.1093/qje/qjz023
+
 National Bureau of Economic Research. (n.d.). *Oregon Health Insurance Experiment data*. https://www.nber.org/research/data/oregon-health-insurance-experiment-data
 
 National Cancer Institute. (n.d.). *PLCO: Lung datasets*. Cancer Data Access System. https://cdas.cancer.gov/datasets/plco/21/

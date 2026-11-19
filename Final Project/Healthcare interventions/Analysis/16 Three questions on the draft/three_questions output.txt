@@ -1,0 +1,16 @@
+=== 1 the standard error of the difference: each group is measured around its own average
+eligible | rows 1131 | average 123.741 | spread around its own average 13.532 | standard error of its average 0.402
+control  | rows 477 | average 124.656 | spread around its own average 15.06 | standard error of its average 0.69
+difference -0.915 | standard error of the difference by formula, root of the two squared 0.798
+the same with one shared spread for both groups (what 'no difference' would allow) 0.764
+by redrawing: spread of the 2,000 redrawn differences 0.793 | their average -0.914 | the observed difference -0.915
+if the control average were taken as a known population average: standard error 0.402 | difference in such standard errors -2.27 | with the noise of both groups -1.15
+=== 2 two different spreads
+across people (how much one person differs from another), mm Hg 14.0 | across repetitions (how much the difference of averages would move), mm Hg 0.79
+=== 3 the square root of five
+square root of 5 2.2361 | number of standard deviations that hold 95 percent of a normal curve 1.96
+share of a normal curve within the square root of 5 standard deviations, percent 97.47
+variance of the training difference, in squared standard errors 1 | variance of a test set a quarter of the size 4 | sum 5 | its root 2.236
+half-width of the predicted 95 percent range, in training standard errors: 1.96 x root 5 = 4.38
+rows of test copy over rows of training copy | Illinois 0.2501 | Oregon in-person file 0.2599 | factor for the test standard error: Illinois 2.0 | Oregon 1.962
+the 80-to-20 check of folder 15, restated in standard errors of the larger part (rule: root 5 = 2.236): observed 2.16 to 2.41

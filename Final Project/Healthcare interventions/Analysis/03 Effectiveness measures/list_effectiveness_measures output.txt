@@ -1,0 +1,86 @@
+=== 1 list
+measures listed 573 found in the files 573 not found 0
+listed text columns with cells that hold only a dot (counted as present) [(('kenya_malaria_subsidy', 'ACT_NonProjectTxns_FINAL_pub.csv', 'c3d_med1_full_dose'), 16)]
+counts withheld (see measures.WITHHOLD) 20
+listed columns that are empty in the training copy 0 []
+=== 2 measures per dataset and family (all, after the lever from record or test, after the lever reported or mixed, before the lever, timing unknown)
+uganda_hiv_retesting {'habit': (18, 3, 8, 7, 0), 'health': (0, 0, 0, 0, 0), 'cost': (4, 2, 0, 2, 0), 'access': (2, 0, 0, 2, 0), 'quality': (0, 0, 0, 0, 0), 'work': (0, 0, 0, 0, 0)}
+in_it_to_quit {'habit': (9, 2, 0, 7, 0), 'health': (0, 0, 0, 0, 0), 'cost': (0, 0, 0, 0, 0), 'access': (2, 2, 0, 0, 0), 'quality': (0, 0, 0, 0, 0), 'work': (0, 0, 0, 0, 0)}
+cares_philippines {'habit': (18, 9, 2, 7, 0), 'health': (0, 0, 0, 0, 0), 'cost': (4, 4, 0, 0, 0), 'access': (0, 0, 0, 0, 0), 'quality': (0, 0, 0, 0, 0), 'work': (0, 0, 0, 0, 0)}
+illinois_wellness {'habit': (38, 6, 20, 12, 0), 'health': (81, 34, 20, 27, 0), 'cost': (15, 10, 0, 5, 0), 'access': (30, 10, 10, 10, 0), 'quality': (0, 0, 0, 0, 0), 'work': (18, 6, 10, 2, 0)}
+oregon_health_insurance {'habit': (5, 0, 5, 0, 0), 'health': (35, 7, 18, 10, 0), 'cost': (19, 2, 15, 2, 0), 'access': (43, 6, 33, 4, 0), 'quality': (41, 10, 25, 6, 0), 'work': (0, 0, 0, 0, 0)}
+kenya_malaria_subsidy {'habit': (0, 0, 0, 0, 0), 'health': (3, 0, 1, 2, 0), 'cost': (4, 2, 0, 2, 0), 'access': (29, 11, 10, 8, 0), 'quality': (8, 4, 4, 0, 0), 'work': (0, 0, 0, 0, 0)}
+rand_hie_extract {'habit': (0, 0, 0, 0, 0), 'health': (7, 0, 0, 0, 7), 'cost': (7, 7, 0, 0, 0), 'access': (4, 4, 0, 0, 0), 'quality': (0, 0, 0, 0, 0), 'work': (0, 0, 0, 0, 0)}
+nhanes_2017_2018 {'habit': (2, 2, 0, 0, 0), 'health': (18, 18, 0, 0, 0), 'cost': (0, 0, 0, 0, 0), 'access': (0, 0, 0, 0, 0), 'quality': (0, 0, 0, 0, 0), 'work': (0, 0, 0, 0, 0)}
+=== 3 group sizes, training copies
+illinois: the six files have the same group sizes in their training rows False
+oregon: in-person responders without a row in the descriptive file 0
+uganda [(('1',), 144), (('2',), 138), (('3',), 138)] total 420
+i2q [(('0',), 82), (('1',), 86), (('2',), 34), (('3',), 47)] total 249
+cares6m [(('0',), 634), (('1',), 872), (('2',), 617)] total 2123
+cares6m_new_forms [(('0',), 508), (('1',), 457), (('2',), 511)] total 1476
+cares1yr [(('0',), 498), (('1',), 617), (('2',), 484)] total 1599
+illinois participation.csv [(('0',), 1232), (('1',), 2635)] total 3867
+illinois biometrics.csv [(('0',), 1221), (('1',), 2646)] total 3867
+illinois claims.csv [(('0',), 1229), (('1',), 2638)] total 3867
+illinois firm_admin.csv [(('0',), 1224), (('1',), 2643)] total 3867
+illinois marathon.csv [(('0',), 1224), (('1',), 2643)] total 3867
+illinois online_surveys.csv [(('0',), 1211), (('1',), 2656)] total 3867
+oregon_persons [(('0', '1'), 30159), (('0', '2'), 5896), (('0', '3'), 15), (('1', '1'), 15863), (('1', '2'), 7894), (('1', '3'), 110)] total 59937
+oregon_inperson_responders [(('0', '1'), 3770), (('0', '2'), 911), (('0', '3'), 2), (('1', '1'), 3606), (('1', '2'), 1430), (('1', '3'), 13)] total 9732
+kenya [(('100', '0'), 264), (('100', '1'), 490), (('40', '0'), 262), (('40', '1'), 315), (('500', '0'), 144), (('60', '0'), 261), (('60', '1'), 495)] total 2231
+rand_person_years [(('0',), 8618), (('100',), 883), (('25',), 3237), (('50',), 1150), (('95',), 2203)] total 16091
+rand_persons [(('0',), 2555), (('100',), 231), (('25',), 919), (('50',), 316), (('95',), 679)] total 4700
+nhanes [(('1',), 4647), (('2',), 2718), (('3',), 38)] total 7403
+=== 3 group sizes, locked test sets, from the tags (unit tables and row maps); no test copy read
+uganda [(('studygroup=1', 'test'), 36), (('studygroup=1', 'training'), 144), (('studygroup=2', 'test'), 34), (('studygroup=2', 'training'), 138), (('studygroup=3', 'test'), 34), (('studygroup=3', 'training'), 138)]
+i2q [(('treatment=0', 'test'), 21), (('treatment=0', 'training'), 82), (('treatment=1', 'test'), 21), (('treatment=1', 'training'), 86), (('treatment=2', 'test'), 8), (('treatment=2', 'training'), 34), (('treatment=3', 'test'), 12), (('treatment=3', 'training'), 47)]
+cares [(('deposit account not in the survey files', 'test'), 23), (('deposit account not in the survey files', 'training'), 94), (('group3=0', 'test'), 158), (('group3=0', 'training'), 634), (('group3=1', 'test'), 218), (('group3=1', 'training'), 872), (('group3=2', 'test'), 154), (('group3=2', 'training'), 617)]
+illinois [(('all rows', 'test'), 967), (('all rows', 'training'), 3867)]
+oregon_households [(('treatment=0|numhh_list=1', 'test'), 7540), (('treatment=0|numhh_list=1', 'training'), 30159), (('treatment=0|numhh_list=2', 'test'), 754), (('treatment=0|numhh_list=2', 'training'), 3014), (('treatment=0|numhh_list=3', 'test'), 1), (('treatment=0|numhh_list=3', 'training'), 5), (('treatment=1|numhh_list=1', 'test'), 3966), (('treatment=1|numhh_list=1', 'training'), 15863), (('treatment=1|numhh_list=2', 'test'), 1007), (('treatment=1|numhh_list=2', 'training'), 4028), (('treatment=1|numhh_list=3', 'test'), 10), (('treatment=1|numhh_list=3', 'training'), 38)]
+kenya [(('household not in the main file', 'test'), 51), (('household not in the main file', 'training'), 203), (('price=100|rdt_any=0', 'test'), 66), (('price=100|rdt_any=0', 'training'), 264), (('price=100|rdt_any=1', 'test'), 122), (('price=100|rdt_any=1', 'training'), 490), (('price=40|rdt_any=0', 'test'), 66), (('price=40|rdt_any=0', 'training'), 262), (('price=40|rdt_any=1', 'test'), 79), (('price=40|rdt_any=1', 'training'), 315), (('price=500|rdt_any=0', 'test'), 36), (('price=500|rdt_any=0', 'training'), 144), (('price=60|rdt_any=0', 'test'), 65), (('price=60|rdt_any=0', 'training'), 261), (('price=60|rdt_any=1', 'test'), 124), (('price=60|rdt_any=1', 'training'), 495), (('purchases outside the project', 'test'), 280), (('purchases outside the project', 'training'), 1120)]
+rand_family_groups [(('plan=1', 'test'), 7), (('plan=1', 'training'), 29), (('plan=10', 'test'), 17), (('plan=10', 'training'), 67), (('plan=11', 'test'), 119), (('plan=11', 'training'), 478), (('plan=13', 'test'), 77), (('plan=13', 'training'), 310), (('plan=14', 'test'), 17), (('plan=14', 'training'), 69), (('plan=15', 'test'), 16), (('plan=15', 'training'), 66), (('plan=16', 'test'), 21), (('plan=16', 'training'), 82), (('plan=17', 'test'), 12), (('plan=17', 'training'), 47), (('plan=18', 'test'), 13), (('plan=18', 'training'), 51), (('plan=19', 'test'), 9), (('plan=19', 'training'), 35), (('plan=2', 'test'), 6), (('plan=2', 'training'), 26), (('plan=3', 'test'), 6), (('plan=3', 'training'), 23), (('plan=4', 'test'), 7), (('plan=4', 'training'), 26), (('plan=5', 'test'), 15), (('plan=5', 'training'), 61), (('plan=6', 'test'), 15), (('plan=6', 'training'), 60), (('plan=7', 'test'), 14), (('plan=7', 'training'), 54), (('plan=8', 'test'), 5), (('plan=8', 'training'), 21), (('plan=9', 'test'), 3), (('plan=9', 'training'), 14)]
+nhanes [(('eligstat=1', 'test'), 1162), (('eligstat=1', 'training'), 4647), (('eligstat=2', 'test'), 680), (('eligstat=2', 'training'), 2718), (('eligstat=3', 'test'), 9), (('eligstat=3', 'training'), 38)]
+oregon_persons [(('treatment=0|numhh_list=1', 'test'), 7540), (('treatment=0|numhh_list=1', 'training'), 30159), (('treatment=0|numhh_list=2', 'test'), 1475), (('treatment=0|numhh_list=2', 'training'), 5896), (('treatment=0|numhh_list=3', 'test'), 3), (('treatment=0|numhh_list=3', 'training'), 15), (('treatment=1|numhh_list=1', 'test'), 3966), (('treatment=1|numhh_list=1', 'training'), 15863), (('treatment=1|numhh_list=2', 'test'), 1971), (('treatment=1|numhh_list=2', 'training'), 7894), (('treatment=1|numhh_list=3', 'test'), 30), (('treatment=1|numhh_list=3', 'training'), 110)]
+cares6m_rows [(('group3=0', 'test'), 158), (('group3=0', 'training'), 634), (('group3=1', 'test'), 218), (('group3=1', 'training'), 872), (('group3=2', 'test'), 154), (('group3=2', 'training'), 617)]
+kenya_main_rows [(('price=100|rdt_any=0', 'test'), 66), (('price=100|rdt_any=0', 'training'), 264), (('price=100|rdt_any=1', 'test'), 122), (('price=100|rdt_any=1', 'training'), 490), (('price=40|rdt_any=0', 'test'), 66), (('price=40|rdt_any=0', 'training'), 262), (('price=40|rdt_any=1', 'test'), 79), (('price=40|rdt_any=1', 'training'), 315), (('price=500|rdt_any=0', 'test'), 36), (('price=500|rdt_any=0', 'training'), 144), (('price=60|rdt_any=0', 'test'), 65), (('price=60|rdt_any=0', 'training'), 261), (('price=60|rdt_any=1', 'test'), 124), (('price=60|rdt_any=1', 'training'), 495)]
+illinois test rows by subtraction from the manifest's whole-file sizes participation.csv {1: 665, 0: 302} sum 967 test rows in the unit table 967
+illinois test rows by subtraction from the manifest's whole-file sizes biometrics.csv {1: 654, 0: 313} sum 967 test rows in the unit table 967
+illinois test rows by subtraction from the manifest's whole-file sizes claims.csv {1: 662, 0: 305} sum 967 test rows in the unit table 967
+illinois test rows by subtraction from the manifest's whole-file sizes firm_admin.csv {1: 657, 0: 310} sum 967 test rows in the unit table 967
+illinois test rows by subtraction from the manifest's whole-file sizes marathon.csv {1: 657, 0: 310} sum 967 test rows in the unit table 967
+illinois test rows by subtraction from the manifest's whole-file sizes online_surveys.csv {1: 644, 0: 323} sum 967 test rows in the unit table 967
+=== 4 smallest difference that stands out from chance (2 x worst-case standard error), percentage points
+Uganda | incentive against control | training 138 144 11.9 | test 34 36 23.9
+Uganda | deposit against control | training 138 144 11.9 | test 34 36 23.9
+Uganda | incentive against deposit | training 138 138 12.0 | test 34 34 24.3
+In It To Quit | rewards only against usual care | training 86 82 15.4 | test 21 21 30.9
+In It To Quit | all three incentive groups against usual care | training 167 82 13.5 | test 41 21 26.8
+In It To Quit | two commitment groups against rewards only | training 81 86 15.5 | test 20 21 31.2
+CARES, 6 months | offered CARES against control | training 872 634 5.2 | test 218 158 10.4
+CARES, 6 months | cue cards against control | training 617 634 5.7 | test 154 158 11.3
+Illinois, claims file | eligible against control | training 2638 1229 3.5 | test 662 305 6.9
+Illinois, biometrics file | eligible against control | training 2646 1221 3.5 | test 654 313 6.9
+Oregon, all persons | drawn against not drawn | training 23867 36070 0.8 | test 5967 9018 1.7
+Oregon, in-person responders | drawn against not drawn | training 5049 4683 2.0 | test None None not computed
+Kenya | price 40 against price 500 | training 577 144 9.3 | test 145 36 18.6
+Kenya | price 40 against price 100 | training 577 754 5.5 | test 145 188 11.1
+Kenya | any test voucher against none, prices 40 to 100 | training 1300 787 4.5 | test None None not computed
+RAND, persons | free care against 95 percent | training 2555 679 4.3 | test None None not computed
+RAND, persons | free care against 25 percent | training 2555 919 3.8 | test None None not computed
+=== 5 RAND: persons whose value changes from one study year to another
+persons 4700 with more than one row 4483
+ghindx 0
+mhi 0
+disea 0
+physlm 0
+hlthg 0
+hlthf 0
+hlthp 0
+xage 4483
+income 0
+meddol 4182
+mdvis 3915
+=== written
+Effectiveness measures by dataset.md lines 998
+effectiveness_measures.csv rows 573

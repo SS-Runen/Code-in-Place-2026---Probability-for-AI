@@ -8,7 +8,7 @@ PASS | I1 | rand_hie_extract | side of every unit equals a separate computation 
 PASS | I1 | seguro_popular_mexico | side of every unit equals a separate computation of the rule | units=160 strata=2 keys that differ=0 sides that differ=0
 PASS | I1 | kenya_malaria_subsidy | side of every unit equals a separate computation of the rule | units=4443 strata=9 keys that differ=0 sides that differ=0
 PASS | I2 | uganda_hiv_retesting | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=1 rows=524 rows that disagree=0 rows numbered otherwise=0
-PASS | I2 | nhanes_2017_2018 | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=3 rows=23591 rows that disagree=0 rows numbered otherwise=0
+PASS | I2 | nhanes_2017_2018 | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=4 rows=32845 rows that disagree=0 rows numbered otherwise=0
 PASS | I2 | illinois_wellness | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=6 rows=29004 rows that disagree=0 rows numbered otherwise=0
 PASS | I2 | in_it_to_quit | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=1 rows=311 rows that disagree=0 rows numbered otherwise=0
 PASS | I2 | cares_philippines | every row of every row map has the stratum and side of its unit; rows are numbered 1..n | row maps=6 rows=16203 rows that disagree=0 rows numbered otherwise=0
@@ -19,6 +19,7 @@ PASS | I2 | kenya_malaria_subsidy | every row of every row map has the stratum a
 PASS | I3 | uganda_hiv_retesting/aim3trial_final.csv | both copies hold, line for line, the text written for their rows of the original | rows=524 columns=261
 PASS | I3 | nhanes_2017_2018/COT_J.csv | both copies hold, line for line, the text written for their rows of the original | rows=7936 columns=5
 PASS | I3 | nhanes_2017_2018/BIOPRO_J.csv | both copies hold, line for line, the text written for their rows of the original | rows=6401 columns=41
+PASS | I3 | nhanes_2017_2018/DEMO_J.csv | both copies hold, line for line, the text written for their rows of the original | rows=9254 columns=46
 PASS | I3 | illinois_wellness/biometrics.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=97
 PASS | I3 | illinois_wellness/claims.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=58
 PASS | I3 | illinois_wellness/firm_admin.csv | both copies hold, line for line, the text written for their rows of the original | rows=4834 columns=27
@@ -51,7 +52,7 @@ PASS | I3 | kenya_malaria_subsidy/ACT_IllLvlMainWithMalProbs_FINAL_pub.csv | bot
 PASS | I3 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=11156 columns=17
 PASS | I3 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | both copies hold, line for line, the text written for their rows of the original | rows=2118 columns=16
 PASS | I4 | uganda_hiv_retesting | assignment from rows in shuffled order equals the stored unit table | rows=524 units=524
-PASS | I4 | nhanes_2017_2018 | assignment from rows in shuffled order equals the stored unit table | rows=23591 units=9254
+PASS | I4 | nhanes_2017_2018 | assignment from rows in shuffled order equals the stored unit table | rows=32845 units=9254
 PASS | I4 | illinois_wellness | assignment from rows in shuffled order equals the stored unit table | rows=29004 units=4834
 PASS | I4 | in_it_to_quit | assignment from rows in shuffled order equals the stored unit table | rows=311 units=311
 PASS | I4 | cares_philippines | assignment from rows in shuffled order equals the stored unit table | rows=16203 units=2770
@@ -61,7 +62,7 @@ PASS | I4 | seguro_popular_mexico | assignment from rows in shuffled order equal
 PASS | I4 | kenya_malaria_subsidy | assignment from rows in shuffled order equals the stored unit table | rows=30427 units=4443
 PASS | P0 | sandbox | baseline command exits with status 0 | exit=0
 PASS | P0 | sandbox | build command exits with status 0 and no failed check | exit=0 failed=[]
-PASS | P1 | sandbox, undamaged | verify passes before any damage | exit=0 checks=42 failed=[]
+PASS | P1 | sandbox, undamaged | verify passes before any damage | exit=0 checks=46 failed=[]
 DETECTED | M01 | original Stata file: one bit changed | exit=1 | failed checks=O1,O4 | must fail=O1 | must pass=- | part 1 failed=- | part 1 must fail=-
 DETECTED | M02 | original fixed-width file: one mortality status changed | exit=1 | failed checks=O1,O2,O4,S2 | must fail=O1,S2 | must pass=- | part 1 failed=- | part 1 must fail=-
 DETECTED | M03 | original text file: one spending value changed | exit=1 | failed checks=O1,O2,O4,S2 | must fail=O1,S2 | must pass=- | part 1 failed=- | part 1 must fail=-
@@ -93,4 +94,4 @@ DETECTED | M28 | original Stata file cut in half | exit=1 | failed checks=E,O1,O
 DETECTED | M29 | build record: the seed text of the split changed | exit=1 | failed checks=S0,S5 | must fail=S0,S5 | must pass=- | part 1 failed=I1,I4 | part 1 must fail=I1
 PASS | P2 | sandbox, restored | verify passes again after the last damage was undone | exit=0 failed=[]
 mutations | total=29 detected=29 missed=0
-results | total=94 passed=94 failed=0
+results | total=95 passed=95 failed=0

@@ -2,7 +2,7 @@
  "split_version": 1,
  "salt": "healthcare-interventions-split-v1",
  "test_fraction": "1/5",
- "built_at": "2026-11-19 14:37",
+ "built_at": "2026-11-19 15:34",
  "datasets": [
   "uganda_hiv_retesting",
   "nhanes_2017_2018",
@@ -14,6 +14,14 @@
   "seguro_popular_mexico",
   "kenya_malaria_subsidy"
  ],
+ "limits": {
+  "max_chunk_cells": 1000000,
+  "max_rows_per_file": 500000,
+  "max_rows_per_dataset": 1000000,
+  "max_columns": 5000,
+  "max_line_bytes": 1000000,
+  "max_original_files": 50000
+ },
  "python": "3.14.10",
  "pandas": "3.1.1",
  "numpy": "2.5.4"

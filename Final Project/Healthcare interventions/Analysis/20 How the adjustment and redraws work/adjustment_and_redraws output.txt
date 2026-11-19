@@ -1,0 +1,45 @@
+=== 1 the fitted line for each adjusted outcome:  later value = start + change x eligible + slope x earlier value
+row | outcome | rows eligible, control | earlier average eligible, control | later average eligible, control | plain difference | slope (closed form) | slope (solver) | start | change = adjusted difference (closed form) | (solver) | slope inside eligible only | inside control only | link between earlier and later value (correlation)
+3 | Monthly spending, dollars, weighted | 1717 802 | 475.227 505.679 | 586.112 585.296 | 0.816 | 0.6693 | 0.6693 | 246.848 | 21.197 | 21.197 | 0.6182 | 0.7745 | 0.515
+    check: plain difference - slope x (difference of the earlier averages) = 0.816 - 0.6693 x -30.452 = 21.197
+4 | Any spending, points | 1717 802 | 88.701 89.152 | 90.274 90.898 | -0.624 | 0.3534 | 0.3534 | 59.396 | -0.465 | -0.465 | 0.3436 | 0.3749 | 0.379
+    check: plain difference - slope x (difference of the earlier averages) = -0.624 - 0.3534 x -0.451 = -0.465
+5 | Any primary-care visit, points | 1717 802 | 31.159 34.539 | 36.692 37.032 | -0.341 | 0.3295 | 0.3295 | 25.651 | 0.773 | 0.773 | 0.3467 | 0.2946 | 0.319
+    check: plain difference - slope x (difference of the earlier averages) = -0.341 - 0.3295 x -3.38 = 0.773
+6 | Current smoker, points | 1928 919 | 5.498 6.746 | 5.29 7.291 | -2.0 | 0.841 | 0.841 | 1.617 | -0.95 | -0.95 | 0.8125 | 0.8904 | 0.839
+    check: plain difference - slope x (difference of the earlier averages) = -2.0 - 0.841 x -1.249 = -0.95
+=== 2 standard error of the adjusted difference, two ways
+row | from the 2,000 redraws | from the formula for a fitted line | average of the redrawn differences | the difference itself
+3 | 47.629 | 46.795 | 24.473 | 21.197
+4 | 1.127 | 1.143 | -0.449 | -0.465
+5 | 1.891 | 1.969 | 0.803 | 0.773
+6 | 0.535 | 0.531 | -0.949 | -0.95
+=== 3 settings of the redraws
+redraws per outcome 2000 | made in batches of 100 | the same numbers in chance_check.py: 2000 100
+how exact a spread from 2,000 redraws is: about plus or minus 1.6 percent of the standard error
+seed text of the project: healthcare-interventions-analysis-v1
+row 1 | purpose: chance check 2026-11-19, row 1, plain | seed number 5043459260513509529
+row 2 | purpose: chance check 2026-11-19, row 2, plain | seed number 14642264317693943576
+row 3 | purpose: illinois revisions 2026-11-19, row 3 | seed number 8307405914003110983
+row 4 | purpose: illinois revisions 2026-11-19, row 4 | seed number 15353710785264855219
+row 5 | purpose: illinois revisions 2026-11-19, row 5 | seed number 9044528701919660870
+row 6 | purpose: illinois revisions 2026-11-19, row 6 | seed number 9125528717316148000
+row 7 | purpose: chance check 2026-11-19, row 7, weighted, within household size | seed number 17460299911506033122
+row 8 | purpose: chance check 2026-11-19, row 8, weighted, within household size | seed number 2682432738122522775
+row 9 | purpose: chance check 2026-11-19, row 9, weighted, within household size | seed number 12914250318779328464
+row 10 | purpose: chance check 2026-11-19, row 10, weighted, within household size | seed number 14279870344186500395
+row 11 | purpose: chance check 2026-11-19, row 11, weighted, within household size | seed number 17714329258677704453
+row 12 | purpose: chance check 2026-11-19, row 12, weighted, within household size | seed number 15366619813884359792
+units redrawn (lever group, control group; Oregon: households, summed over household sizes)
+row 1 | 1131 477 | cells 1 | [(1131, 477)]
+row 2 | 1131 477 | cells 1 | [(1131, 477)]
+row 7 | 4394 4286 | cells 3 | [(3594, 3758), (794, 527), (6, 1)]
+row 8 | 4394 4286 | cells 3 | [(3594, 3758), (794, 527), (6, 1)]
+row 9 | 4397 4281 | cells 3 | [(3597, 3751), (794, 529), (6, 1)]
+row 10 | 4398 4285 | cells 3 | [(3598, 3755), (794, 529), (6, 1)]
+row 11 | 4404 4295 | cells 3 | [(3604, 3765), (794, 529), (6, 1)]
+row 12 | 4123 4027 | cells 3 | [(3338, 3509), (779, 517), (6, 1)]
+row 3 | 1717 802 | cells 1
+row 4 | 1717 802 | cells 1
+row 5 | 1717 802 | cells 1
+row 6 | 1928 919 | cells 1
