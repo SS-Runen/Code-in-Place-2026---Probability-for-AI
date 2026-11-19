@@ -2,6 +2,8 @@
 
 Final project, Probability for AI. Search done by the AI (Claude) on 2026-11-19 at the student's request.
 
+> This file is the first, narrower search. The later wide search is in `Wide data search catalogue.md`, which supersedes this file where they differ. One correction from it: the Cochrane 2025 review included 48 studies and pooled 39 of them (18,303 participants) for its main result, risk ratio 1.52 (95% CI 1.33 to 1.74).
+
 ## Scope and limits of this file
 
 - Nothing was downloaded. No data file was opened. Every statement below comes from a web page that was read, or from a search-result summary of a page.
