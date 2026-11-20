@@ -1,9 +1,11 @@
 """The twelve reference results of the training copies in machine-readable form (2026-11-19).
 
 Made so that another person, or their AI agent, can compare their own calculation with this project's, number by
-number. The calculation is the one of `19 Adopted versions/adopted_versions.py`: the same functions and the same
-seeds, gathered in adopted_jobs.py. This script adds no method; it writes the results with more decimals and with
-the columns, group sizes and seeds beside them.
+number. The calculation is gathered in adopted_jobs.py. For rows 1 to 6 it is the one of
+`19 Adopted versions/adopted_versions.py`, with the same functions and the same seeds. For rows 7 to 12 households with
+three names on the lottery list are left out since 2026-11-20 (student, decision record, entry 138), with new seeds;
+folder 19 still includes them. This script adds no method; it writes the results with more decimals and with the
+columns, group sizes and seeds beside them, and prints which household sizes were left out.
 Writes reference_results.csv beside this file (replacing the earlier one) and prints the same rows.
 Training copies only, through health_data; no test copy is read.
 """
@@ -49,7 +51,8 @@ def result_row(job: dict) -> dict:
 
 
 def main() -> None:
-    rows = [result_row(job) for job in aj.jobs()]
+    jobs = aj.jobs()
+    rows = [result_row(job) for job in jobs]
     with open(HERE / "reference_results.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
@@ -59,6 +62,11 @@ def main() -> None:
         print(" | ".join(str(r[f]) for f in FIELDS))
     print("rows", len(rows), "| smallest group of persons behind a number of this table", min(min(r["persons_lever_group"], r["persons_control_group"]) for r in rows))
     print("seed text of the project |", hd.ANALYSIS_SEED_TEXT)
+    print("household sizes left out of rows 7 to 12 (names on the lottery list) |", " ".join(str(size) for size in aj.EXCLUDED_HOUSEHOLD_SIZES))
+    print("row | household size left out | households there: lever group, control group | persons there: lever group, control group")
+    for job in jobs:
+        for item in job["excluded"]:
+            print(job["row"], "|", item["size"], "|", item["units"][0], item["units"][1], "|", item["persons"][0], item["persons"][1])
 
 
 if __name__ == "__main__":

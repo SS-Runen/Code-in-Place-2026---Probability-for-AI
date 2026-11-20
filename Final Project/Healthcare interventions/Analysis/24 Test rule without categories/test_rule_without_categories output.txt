@@ -1,0 +1,113 @@
+=== 1 the two stories' curves for the test difference
+row | outcome | unit | training difference | standard error | story no effect: centre | spread | 95 percent range | story effect: centre | spread | 95 percent range
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | -0.915 | 0.793 | 0.00 | 1.586 | -3.11 to 3.11 | -0.915 | 1.773 | -4.39 to 2.56
+2 | Illinois high blood pressure, points | points | -0.270 | 2.703 | 0.00 | 5.407 | -10.60 to 10.60 | -0.270 | 6.045 | -12.12 to 11.58
+3 | Illinois monthly spending, dollars | dollars a month | 21.197 | 47.629 | 0.00 | 95.258 | -186.71 to 186.71 | 21.197 | 106.502 | -187.55 to 229.94
+4 | Illinois any spending, points | points | -0.465 | 1.127 | 0.00 | 2.254 | -4.42 to 4.42 | -0.465 | 2.520 | -5.40 to 4.47
+5 | Illinois any primary-care visit, points | points | 0.773 | 1.891 | 0.00 | 3.781 | -7.41 to 7.41 | 0.773 | 4.227 | -7.51 to 9.06
+6 | Illinois current smoker, points | points | -0.950 | 0.535 | 0.00 | 1.070 | -2.10 to 2.10 | -0.950 | 1.197 | -3.30 to 1.40
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 0.092 | 0.374 | 0.00 | 0.749 | -1.47 to 1.47 | 0.092 | 0.837 | -1.55 to 1.73
+8 | Oregon high blood pressure, points | points | -0.522 | 1.141 | 0.00 | 2.282 | -4.47 to 4.47 | -0.522 | 2.551 | -5.52 to 4.48
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | -68.787 | 43.390 | 0.00 | 86.780 | -170.09 to 170.09 | -68.787 | 97.023 | -258.95 to 121.38
+10 | Oregon any out-of-pocket spending, points | points | -3.728 | 1.114 | 0.00 | 2.229 | -4.37 to 4.37 | -3.728 | 2.492 | -8.61 to 1.16
+11 | Oregon got all needed care, points | points | 3.417 | 1.069 | 0.00 | 2.138 | -4.19 to 4.19 | 3.417 | 2.391 | -1.27 to 8.10
+12 | Oregon cholesterol checked, points | points | 4.088 | 1.025 | 0.00 | 2.051 | -4.02 to 4.02 | 4.088 | 2.293 | -0.41 to 8.58
+=== 2 at the size of a test set: is the curve still a normal curve? 20000 redraws of a quarter of the units per outcome
+row | outcome | spread of the quarter-size differences | 2.0 x the training standard error | first as percent of second | skew | extra tail weight | further than 1.96 spreads from the training difference, percent (normal curve: 5.0) | further than 3 spreads, percent (normal curve: 0.27) | count further than 3 spreads (normal curve: about 54)
+1 | Illinois systolic blood pressure, mm Hg | 1.612 | 1.586 | 101.6 | -0.07 | -0.04 | 5.2 | 0.29 | 57
+2 | Illinois high blood pressure, points | 5.418 | 5.407 | 100.2 | -0.04 | -0.01 | 5.1 | 0.27 | 54
+3 | Illinois monthly spending, dollars | 91.848 | 95.258 | 96.4 | 0.06 | 0.19 | 4.5 | 0.27 | 54
+4 | Illinois any spending, points | 2.270 | 2.254 | 100.7 | 0.06 | 0.01 | 5.3 | 0.32 | 63
+5 | Illinois any primary-care visit, points | 3.939 | 3.781 | 104.2 | 0.00 | -0.08 | 6.1 | 0.36 | 72
+6 | Illinois current smoker, points | 1.051 | 1.070 | 98.2 | -0.16 | 0.11 | 4.7 | 0.24 | 49
+7 | Oregon systolic blood pressure, mm Hg | 0.755 | 0.749 | 100.8 | 0.00 | 0.07 | 5.3 | 0.36 | 72
+8 | Oregon high blood pressure, points | 2.193 | 2.282 | 96.1 | -0.00 | -0.03 | 4.2 | 0.16 | 32
+9 | Oregon out-of-pocket spending, dollars a year | 86.684 | 86.780 | 99.9 | -0.04 | 0.24 | 5.2 | 0.45 | 89
+10 | Oregon any out-of-pocket spending, points | 2.204 | 2.229 | 98.9 | -0.01 | 0.01 | 4.6 | 0.29 | 57
+11 | Oregon got all needed care, points | 2.149 | 2.138 | 100.5 | 0.00 | 0.01 | 5.2 | 0.29 | 58
+12 | Oregon cholesterol checked, points | 2.089 | 2.051 | 101.9 | -0.03 | -0.02 | 5.3 | 0.38 | 75
+=== 3 how the outcomes of one file move together: 2000 joint redraws per file
+file | units redrawn: lever group, control group | rows or households used by at least one outcome | check: differences from the common units equal the reference differences
+Illinois biometrics.csv | 1131 477 | 1608 (used by every outcome of the file: 1608) | True
+Illinois claims.csv | 1717 802 | 2519 (used by every outcome of the file: 2519) | True
+Oregon in-person file | 4400 4299 households | 8699 households with 9717 persons | True
+Oregon: cases in which a redraw left an outcome without weight in one group of a household size | 0 | of 24000
+row | outcome | standard error from the joint redraws | reference standard error | joint as percent of reference
+1 | Illinois systolic blood pressure, mm Hg | 0.802 | 0.793 | 101.2
+2 | Illinois high blood pressure, points | 2.674 | 2.703 | 98.9
+3 | Illinois monthly spending, dollars | 45.614 | 47.629 | 95.8
+4 | Illinois any spending, points | 1.157 | 1.127 | 102.6
+5 | Illinois any primary-care visit, points | 1.930 | 1.891 | 102.1
+7 | Oregon systolic blood pressure, mm Hg | 0.380 | 0.374 | 101.5
+8 | Oregon high blood pressure, points | 1.094 | 1.141 | 95.9
+9 | Oregon out-of-pocket spending, dollars a year | 44.105 | 43.390 | 101.6
+10 | Oregon any out-of-pocket spending, points | 1.127 | 1.114 | 101.1
+11 | Oregon got all needed care, points | 1.065 | 1.069 | 99.6
+12 | Oregon cholesterol checked, points | 1.042 | 1.025 | 101.6
+correlation between the redrawn differences of two outcomes of the same file (1.00 would be: they always move together)
+rows | outcomes | correlation
+1 and 2 | Illinois systolic blood pressure, mm Hg and Illinois high blood pressure, points | 0.669
+3 and 4 | Illinois monthly spending, dollars and Illinois any spending, points | 0.127
+3 and 5 | Illinois monthly spending, dollars and Illinois any primary-care visit, points | 0.053
+4 and 5 | Illinois any spending, points and Illinois any primary-care visit, points | 0.197
+7 and 8 | Oregon systolic blood pressure, mm Hg and Oregon high blood pressure, points | 0.704
+7 and 9 | Oregon systolic blood pressure, mm Hg and Oregon out-of-pocket spending, dollars a year | -0.023
+7 and 10 | Oregon systolic blood pressure, mm Hg and Oregon any out-of-pocket spending, points | -0.041
+7 and 11 | Oregon systolic blood pressure, mm Hg and Oregon got all needed care, points | -0.008
+7 and 12 | Oregon systolic blood pressure, mm Hg and Oregon cholesterol checked, points | 0.070
+8 and 9 | Oregon high blood pressure, points and Oregon out-of-pocket spending, dollars a year | -0.001
+8 and 10 | Oregon high blood pressure, points and Oregon any out-of-pocket spending, points | -0.039
+8 and 11 | Oregon high blood pressure, points and Oregon got all needed care, points | 0.004
+8 and 12 | Oregon high blood pressure, points and Oregon cholesterol checked, points | 0.072
+9 and 10 | Oregon out-of-pocket spending, dollars a year and Oregon any out-of-pocket spending, points | 0.303
+9 and 11 | Oregon out-of-pocket spending, dollars a year and Oregon got all needed care, points | -0.121
+9 and 12 | Oregon out-of-pocket spending, dollars a year and Oregon cholesterol checked, points | 0.122
+10 and 11 | Oregon any out-of-pocket spending, points and Oregon got all needed care, points | -0.046
+10 and 12 | Oregon any out-of-pocket spending, points and Oregon cholesterol checked, points | 0.245
+11 and 12 | Oregon got all needed care, points and Oregon cholesterol checked, points | 0.041
+not measured | row 6 (Illinois online_surveys.csv) with rows 1 to 5, and rows 1, 2 with rows 3 to 5: the Illinois files may not be linked; taken as 0 | every Illinois row with every Oregon row: other people, 0
+=== 4 what the test set can tell, per outcome (exact formulas)
+row | outcome | training difference in standard errors | expected gap if no effect is true | expected gap if effect is true | chance the gap points to no effect if no effect is true, percent | chance the gap points to effect if effect is true, percent
+1 | Illinois systolic blood pressure, mm Hg | -1.15 | -0.063 | 0.078 | 68.4 | 53.5
+2 | Illinois high blood pressure, points | -0.10 | -0.005 | 0.006 | 71.0 | 34.6
+3 | Illinois monthly spending, dollars | 0.45 | -0.014 | 0.017 | 70.3 | 39.2
+4 | Illinois any spending, points | -0.41 | -0.012 | 0.015 | 70.5 | 38.5
+5 | Illinois any primary-care visit, points | 0.41 | -0.012 | 0.015 | 70.5 | 38.4
+6 | Illinois current smoker, points | -1.78 | -0.142 | 0.177 | 71.1 | 61.6
+7 | Oregon systolic blood pressure, mm Hg | 0.25 | -0.008 | 0.009 | 71.2 | 35.6
+8 | Oregon high blood pressure, points | -0.46 | -0.014 | 0.017 | 70.2 | 39.5
+9 | Oregon out-of-pocket spending, dollars a year | -1.59 | -0.114 | 0.142 | 70.1 | 59.3
+10 | Oregon any out-of-pocket spending, points | -3.35 | -0.491 | 0.613 | 80.6 | 76.5
+11 | Oregon got all needed care, points | 3.20 | -0.449 | 0.560 | 79.7 | 75.3
+12 | Oregon cholesterol checked, points | 3.99 | -0.695 | 0.869 | 84.2 | 81.2
+sum of the expected gaps | all twelve | if no effect is true -2.020 | if effect is true 2.519
+sum of the expected gaps | Illinois, rows 1 to 6 | if no effect is true -0.249 | if effect is true 0.308
+sum of the expected gaps | Oregon, rows 7 to 12 | if no effect is true -1.771 | if effect is true 2.211
+=== 5 the twelve outcomes together: 200000 simulated sets of test differences per story (random numbers, not data), drawn with the correlations of part 3
+story that is true | outcomes | way of combining | average gap | gaps that point to the true story, percent | gaps of 1 or more in favour of the true story, percent | gaps of 1 or more in favour of the wrong story, percent
+no effect | all twelve | sum of the single gaps | -2.018 | 95.2 | 81.2 | 0.8
+no effect | all twelve | joint gap | -2.278 | 95.9 | 84.5 | 0.7
+no effect | Illinois, rows 1 to 6 | sum of the single gaps | -0.249 | 74.6 | 1.3 | 0.8
+no effect | Illinois, rows 1 to 6 | joint gap | -0.290 | 75.7 | 3.5 | 0.8
+no effect | Oregon, rows 7 to 12 | sum of the single gaps | -1.769 | 94.3 | 76.7 | 0.9
+no effect | Oregon, rows 7 to 12 | joint gap | -1.988 | 94.9 | 80.2 | 0.9
+effect | all twelve | sum of the single gaps | 2.510 | 94.5 | 82.4 | 1.0
+effect | all twelve | joint gap | 2.832 | 95.3 | 85.3 | 1.0
+effect | Illinois, rows 1 to 6 | sum of the single gaps | 0.308 | 67.4 | 12.2 | 0.1
+effect | Illinois, rows 1 to 6 | joint gap | 0.358 | 69.7 | 14.9 | 0.3
+effect | Oregon, rows 7 to 12 | sum of the single gaps | 2.202 | 93.4 | 78.3 | 1.2
+effect | Oregon, rows 7 to 12 | joint gap | 2.474 | 94.0 | 81.4 | 1.2
+=== 6 for the second round of guesses: the spread the test difference has by chance alone
+row | outcome | unit | spread by chance alone (2.0 x the training standard error)
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 1.586
+2 | Illinois high blood pressure, points | points | 5.407
+3 | Illinois monthly spending, dollars | dollars a month | 95.258
+4 | Illinois any spending, points | points | 2.254
+5 | Illinois any primary-care visit, points | points | 3.781
+6 | Illinois current smoker, points | points | 1.070
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 0.749
+8 | Oregon high blood pressure, points | points | 2.282
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 86.780
+10 | Oregon any out-of-pocket spending, points | points | 2.229
+11 | Oregon got all needed care, points | points | 2.138
+12 | Oregon cholesterol checked, points | points | 2.051

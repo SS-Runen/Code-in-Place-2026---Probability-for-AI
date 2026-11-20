@@ -1,12 +1,16 @@
 # AI notes
 
-Short running list for the healthcare variant, state of 2026-11-19. The full
+Short running list for the healthcare variant, state of 2026-11-20. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 120), is `AI use and decision record.md` in this folder (`Healthcare
+to 145), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
 AI tool: Claude Code (model Claude Fable 5.2), working in this folder.
+
+Data left out of the analysis: Oregon households with three names on the lottery
+list, by the student's decision (138, 140, 142). What, why and how many is in
+`Data left out of the analysis.md` in this folder.
 
 ## What the student did or decided
 
@@ -28,22 +32,46 @@ AI tool: Claude Code (model Claude Fable 5.2), working in this folder.
 - Required that the project can be repeated and checked by other people with AI agents, and asked for the variables, calculations, assumptions and a pipeline summary in writing (117).
 - Ordered the commit of the files needed for compliance checking and replication, and the move of the healthcare trackers into `Healthcare interventions`, so that a second project can sit in a folder beside it (119).
 - Decided that the project is a PDF writeup, not a website, and told the AI to revert what was specific to the website check (114).
+- Decided that no numbers are withheld from the published files, after the AI's review of numbers that rest on very few people (123).
+- Asked whether the bands for "about the same" can be set by a better method, or are needed at all, and told the AI to look in the studies, in guidance of health bodies and in the data (123, 124).
+- Decided that the test score uses the difference itself, not three categories; the bands stay as reference lines only (126).
+- Decided on the AI's rewritten draft of the test rule (128): the bands are neither tested nor adjusted; the gaps of the twelve outcomes are not combined; no line for a clear result yet, because thresholds and guesses are to be set from data; the first guesses are compared with the results in words. Judged the first guesses, made without data analysis, to be of very low value.
+- Wrote their own description of the two stories and of the method, and asked the AI to check it for gaps (128).
+- Decided to keep the redraws as the scripts make them, each study group from itself, and ordered the description to be corrected instead (130).
+- **Accepted the test rule without categories** (130): two stories per outcome, scored by log10 of the height of each curve at the test difference, compared by a gap; no total, and at that point no line for a clear result.
+- Asked why redraws were chosen, what they assume, why each group is redrawn from itself and which group gives which number, and ordered the questions and the AI's findings to be recorded (130).
+- **Set lines at 5% for a clear result** (134): one for the difference between the groups, one for the gap between the two stories' scores; "by chance" means if the story "no effect" is true. Ordered the AI to go on to the next steps.
+- Decided that a result counts as clear only when both lines are crossed (136), and confirmed it after a correction by the AI (138).
+- **Decided that households with three names on the lottery list are left out of the Oregon comparisons**, with no change to any downloaded file (138). Will give the AI instructions for the second round of guesses; nothing is run on the test side until all preliminaries are finished (138).
+- Asked how many three-name households lie on the test side, gave a rule for when they are left out, and asked what the AI had meant by "group" (140).
+- Decided that these households stay left out of both sides, and ordered a note for reviewers in a helper file that is committed (142).
 
 ## What the AI did
 
 - Searched for datasets and wrote the catalogue; downloaded the files that needed no terms.
-- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 22 folders) and ran them on the training copies only.
+- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 29 folders) and ran them on the training copies only.
 - Offered options for each decision above, and reviewed the student's guesses and story for errors and gaps (65, 67, 92).
 - Filled gaps in the method and reported them for confirmation: 2,000 seeded redraws for the standard errors, one shared slope for the adjustment, how Oregon's household sizes are combined (104, 106).
-- Drafted a completed story and a rule for scoring on the test set. The student has not accepted either.
+- Drafted a completed story and a rule for scoring on the test set. The student did not accept those first versions. After the student's decision of entry 126 the AI rewrote the rule so that it scores the test difference itself, as formulas with tests, and checked two of its assumptions on the training copies (`Analysis/24 Test rule without categories/`, 127). The student changed three of its parts (128) and then accepted it (130).
 - Filled `AI-NOTES.md` and `SOURCES.md` (110); set the nvm default to Node.js 26.13, added `.nvmrc`, and reran the course's website checker on the example site (112). After entry 114 it deleted `.nvmrc` and took the website wording out of this file and `SOURCES.md`; the nvm default stayed at 26.13, as the student had answered "Keep the default" (115).
 - Wrote `Methods and replication guide.md` and tools that rerun and compare every result (`Analysis/22 Replication check/`); had a second AI agent recalculate the twelve results from the guide alone, with the same digits (118).
 - Moved this file, `SOURCES.md` and the decision record into `Healthcare interventions` and committed the code, saved outputs, records and guide; no data was committed (120).
+- Reviewed all tracked files for numbers that rest on very few people, with two other AI agents as independent readers; listed the places and withheld nothing (122).
+- Reviewed the bands: read the studies' documents and published guidance, calculated what the training copies offer (`Analysis/23 Band yardsticks/`), had the numbers recalculated by another AI agent, and changed no band (125).
+- Checked the student's description of the method against the scripts: listed twelve gaps or ambiguities and eight points in which a paragraph of the student's notes differs from the scripts, and calculated what the description would give at those points (`Analysis/25 Check of the description of the method/`, 129). Changed no result and set no rule.
+- Answered the student's questions on the redraws with numbers (`Analysis/26 Which group gives which number/`), had three rows recalculated by a second AI agent, wrote the corrected description of the two stories and of the method into the decision record at the student's order, and marked the test rule as accepted in the files (131). Changed no result and no method.
+- Replaced one paragraph of the student's course notebook with the corrected description, on the student's order (132, 133).
+- Calculated the lines at 5% and saved them before any test set is opened (`Analysis/27 Lines at 5 percent/`), had them recalculated by a second AI agent, and wrote the program that applies the accepted rule (`Analysis/28 Program for the test rule/`); rehearsed it on the training copies only (135). Filled gaps the student has not ruled on: which chances the lines use, no joint verdict from the two lines, and a household size that lacks one of the two study groups.
+- Built the student's decision that both lines must be crossed into the formulas and the program, and corrected a wrong sentence of its own about that rule (137).
+- Left the three-name households out of rows 7 to 12 by one rule in the code, calculated the reference results of those rows, the lines and every dependent number again, and had the new results recalculated by a second AI agent from the guide alone (139). Changed no data file.
+- Counted the three-name households on both sides from the split's record files, without reading the test copy, and calculated what including them does on the training copy (`Analysis/29 Three-name households/`, 141). Found that the test side of the interview file holds no not-drawn three-name household. Changed nothing in the method.
+- Wrote the note for reviewers, `Data left out of the analysis.md`, and pointed to it from the guide and from `SOURCES.md` (143).
+- Committed the work of entries 121 to 144 on `main` at the student's request (144, 145). No data was committed and nothing was pushed by the AI.
 - Made mistakes, which it corrected and recorded; they are listed under "Mistakes of the AI" in the full record.
 
 ## Not done yet
 
-- The student has not accepted a test rule or made the second round of guesses.
+- The second round of guesses waits for the student's instructions on what to calculate (138).
 - No test set has been opened.
-- The commit of entry 120 is not published (pushed) by the AI. Before publishing, the saved outputs need a look for numbers that rest on very few people (118, 120).
+- The commit of entry 120 was pushed on 2026-11-19 at 23:13, not by the AI. The repository is not readable without signing in (checked in 122).
 - No writeup, thumbnail or video exists. The starter bundle's website files and its thumbnail folder are no longer in `Final Project`; the AI did not remove them.

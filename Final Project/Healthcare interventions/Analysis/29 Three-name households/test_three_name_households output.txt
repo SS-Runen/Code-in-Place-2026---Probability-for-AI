@@ -1,0 +1,6 @@
+PASS | T1 | a stratum text is read into its two numbers, in either order | got={'treatment': 1, 'numhh_list': 3}
+PASS | T2 | rows and households are counted per household size, lottery result and side; a combination without a row is absent, which the script prints as 0 | unit table={(1, 0, 'test'): (1, 1), (3, 0, 'training'): (1, 1), (3, 1, 'test'): (1, 1), (3, 1, 'training'): (2, 2)} row map={(3, 0, 'training'): (1, 1), (3, 1, 'test'): (2, 1), (3, 1, 'training'): (4, 2)}
+PASS | T3 | the single control unit of a cell replaced by each donor in turn: every difference equals the project's function applied to the cells with that unit swapped in, and the unit put in its own place gives the difference of the cells as they are | donors=15 largest difference=2.22e-16
+PASS | T4 | a cell whose control group holds more than one unit, a donor without weight, no donor at all and sums and weights of unequal length are refused | refused=4 of 4
+PASS | T5 | the formula's change and standard error, with no household size left out, with one and with two left out, equal the project's line function applied to rows picked by hand; 2 made-up outcomes x 3 cases | largest difference=0.00e+00
+tests | total=5 passed=5 failed=0

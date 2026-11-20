@@ -46,8 +46,9 @@ SEVEN = ("uganda_hiv_retesting", "in_it_to_quit", "cares_philippines", "kenya_ma
 EIGHT = SEVEN + (ILL,)
 BOTH = (ILL, ORE)
 
-# (folder, script, training copies it reads). Not in the table: two modules that other scripts import and that are not
-# run on their own ("03 Effectiveness measures/measures.py" and "22 Replication check/adopted_jobs.py"), this file,
+# (folder, script, training copies it reads). Not in the table: four modules that other scripts import and that are not
+# run on their own ("03 Effectiveness measures/measures.py", "22 Replication check/adopted_jobs.py",
+# "24 Test rule without categories/score_rule.py" and "27 Lines at 5 percent/threshold_rule.py"), this file,
 # and the two tools of this folder that take arguments (compare_split_records.py and test_replication_tools.py).
 SCRIPTS = (
     ("01 training descriptions", "describe_training.py", SEVEN),
@@ -80,6 +81,19 @@ SCRIPTS = (
     ("22 Replication check", "reference_results.py", BOTH),
     ("22 Replication check", "redraw_tolerance.py", BOTH),
     ("22 Replication check", "oregon_regression_version.py", BOTH),
+    ("23 Band yardsticks", "band_yardsticks.py", BOTH),
+    ("24 Test rule without categories", "test_score_rule.py", ()),
+    ("24 Test rule without categories", "test_rule_without_categories.py", BOTH),
+    ("25 Check of the description of the method", "test_description_check.py", ()),
+    ("25 Check of the description of the method", "description_check.py", BOTH),
+    ("26 Which group gives which number", "test_which_group.py", ()),
+    ("26 Which group gives which number", "which_group.py", BOTH),
+    ("27 Lines at 5 percent", "test_threshold_rule.py", ()),
+    ("27 Lines at 5 percent", "thresholds.py", BOTH),
+    ("28 Program for the test rule", "test_apply_test_rule.py", ()),
+    ("28 Program for the test rule", "apply_test_rule.py", BOTH),   # without arguments: the rehearsal on the training copies
+    ("29 Three-name households", "test_three_name_households.py", ()),
+    ("29 Three-name households", "three_name_households.py", BOTH),   # also reads two record files of the split: the unit table and one row map (no outcome)
 )
 
 

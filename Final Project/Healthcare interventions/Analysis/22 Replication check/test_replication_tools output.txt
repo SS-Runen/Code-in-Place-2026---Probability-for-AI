@@ -1,7 +1,7 @@
 PASS | T1 | baseline, build and verify end without a failed check, from fifteen data files | data files=15 exit status baseline=0 build=0 verify=0 | checks | total=63 passed=63 failed=0
 PASS | T2 | the rebuilt copies have the SHA-256 the project recorded | exit status=0 | generated files, hashed again | files=62 with the project's SHA-256=62 other content or missing=0
-PASS | T3 | no script is DIFFERENT or FAILED, and the only scripts not run are those that read the seven other datasets | exit status=0 | scripts | listed=30 same=26 different=0 not run=4 failed=0
+PASS | T3 | no script is DIFFERENT or FAILED, and the only scripts not run are those that read the seven other datasets | exit status=0 | scripts | listed=43 same=39 different=0 not run=4 failed=0
 PASS | T4 | one changed digit in a saved output is reported, for that script alone | exit status=1 scripts reported DIFFERENT=1
-PASS | T5a | one changed value in a training copy changes the results, and the check reports it | exit status=1 scripts reported DIFFERENT=12
+PASS | T5a | one changed value in a training copy changes the results, and the check reports it | exit status=1 scripts reported DIFFERENT=18
 PASS | T5b | the comparison of hashes names the changed copy, and only it | exit status=1 files named=1
 tests | total=6 passed=6 failed=0 | sandbox deleted=True

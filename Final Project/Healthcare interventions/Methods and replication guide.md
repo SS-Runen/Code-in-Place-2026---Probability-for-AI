@@ -4,13 +4,14 @@ Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19 at t
 
 **What this file is for.** Another person, with or without an AI agent, should be able to repeat every number of this project's training analysis and then say "the same" or "not the same". The file lists the variables, the calculations, the assumptions, the data pipeline, the steps to repeat the work, and the numbers to compare with.
 
-**Who decided what.** The student decided the question, the twelve outcomes, the bands and the version of each comparison. The AI wrote all code and filled gaps in the method; the student confirmed those gap-fills with cautions attached (entry 116). Numbers in brackets such as "(entry 86)" point to `AI use and decision record.md` in this folder.
+**Who decided what.** The student decided the question, the twelve outcomes, the bands, the version of each comparison, that the test score uses the difference itself and not a category (entry 126), that the gaps of the twelve outcomes are not combined (entry 128), that the redraws stay as the scripts make them (entry 130), and that households with three names on the lottery list are left out of the Oregon comparisons (entry 138). The student accepted the rule for the test sets in entry 130 and set lines at 5% for a clear result in entry 134, after having set none in entry 128. The AI wrote all code and filled gaps in the method; the student confirmed those gap-fills with cautions attached (entry 116). Numbers in brackets such as "(entry 86)" point to `AI use and decision record.md` in this folder.
 
-**State of the project on 2026-11-19.**
+**State of the project on 2026-11-20.**
 
 - The training copies have been analysed. No test set has been opened.
-- The rule for scoring on the test sets is a draft by the AI. The student has not accepted it (section 9).
-- All data is real. Nothing is simulated.
+- **Data left out.** In the Oregon study, households with three names on the lottery list are left out of outcomes 7 to 12, on the training copy and on a test copy alike, by the student's decision (entries 138, 140 and 142). No data file was changed. A note for reviewers, with the reasons, the counts and what difference it makes, is `Data left out of the analysis.md` in this folder.
+- The student decided on 2026-11-20 that the test score uses the difference itself, not three categories (entry 126). The AI wrote the rule for scoring on the test sets as a draft. On the same day the student decided that the twelve gaps are not combined, that no line for a clear result was set at that point, that the bands are neither tested nor adjusted, and that the first guesses are compared with the results in words (entry 128), **and then accepted the rule** and decided that the redraws stay as the scripts make them (entry 130; section 9). The student then set lines at 5% for a clear result (entry 134), and the AI wrote the program that applies the rule and rehearsed it on the training copies only (entry 135). The student decided that a result counts as clear only when both lines are crossed (entry 136), and that households with three names on the lottery list are left out of rows 7 to 12 (entry 138); the reference results of rows 7 to 12, the lines and every number that follows from them were calculated again (entry 139).
+- All data is real. No data is simulated. Random numbers are used in two ways, each labelled where it happens: to redraw real rows for the standard errors, and, in `Analysis/14 Reward gap and scoring/`, `Analysis/24 Test rule without categories/`, `Analysis/25 Check of the description of the method/`, `Analysis/26 Which group gives which number/`, `Analysis/27 Lines at 5 percent/` and `Analysis/28 Program for the test rule/`, as simulated values that test a rule, a formula or a program. The simulated values are not saved.
 
 **What other people can get.** The code, the saved outputs, the hash records and this guide were committed to git on 2026-11-19 (decision record, entry 120). The data itself is never committed. Other people can follow section 7 once the student has published that commit; publishing is the student's step, and the AI did not check whether the repository on GitHub can be read by others.
 
@@ -62,7 +63,7 @@ The independent variable is the yes-or-no column that says which group chance pu
 
 ### 2.2 Dependent variables: the twelve outcomes
 
-All twelve have equal standing (entry 60). "Points" means percentage points. The rows with a value are counts of the training copies.
+All twelve have equal standing (entry 60). "Points" means percentage points. The rows used are counts of the training copies; for rows 7 to 12 they are the rows of households with one or two names on the lottery list (section 2.4).
 
 | # | Study | Outcome | Unit | Training copy | Column | How the value is obtained | Rows used: lever, control |
 |---|---|---|---|---|---|---|---|
@@ -72,12 +73,12 @@ All twelve have equal standing (entry 60). "Points" means percentage points. The
 | 4 | Illinois | Any medical spending, same months | points | `claims.csv` | `nonzero_spend_0816_0717` | Stored 0 or 1, multiplied by 100 | 1,717, 802 |
 | 5 | Illinois | Any visit to a primary-care doctor, same months | points | `claims.csv` | `pcp_any_visits_0816_0717` | As stored (0 or 100) | 1,717, 802 |
 | 6 | Illinois | Current smoker in the 2017 survey | points | `online_surveys.csv` | `cursmk_0717` | Stored 0 or 1, multiplied by 100 | 1,928, 919 |
-| 7 | Oregon | Systolic blood pressure at the interview (average of three readings) | mm Hg | `oregonhie_inperson_vars.csv` | `bp_sar_inp` | As stored | 5,035, 4,667 |
-| 8 | Oregon | High blood pressure (130/80 or above) at the interview | points | same | calculated | 100 if `bp_sar_inp` ≥ 130 or `bp_dar_inp` ≥ 80, else 0; only where both readings exist | 5,035, 4,667 |
-| 9 | Oregon | Out-of-pocket medical spending in the 12 months before the interview | dollars a year | same | `tot_med_spend_other_inp` | As stored | 5,036, 4,662 |
-| 10 | Oregon | Any out-of-pocket medical spending | points | same | `any_oop_spending_inp` | Stored 0 or 1, multiplied by 100 | 5,038, 4,667 |
-| 11 | Oregon | Got all needed medical care | points | same | `needmet_med_inp` | Stored 0 or 1, multiplied by 100 | 5,046, 4,677 |
-| 12 | Oregon | Cholesterol checked in the last 12 months | points | same | `chl_chk_inp` | Stored 0 or 1, multiplied by 100 | 4,692, 4,373 |
+| 7 | Oregon | Systolic blood pressure at the interview (average of three readings) | mm Hg | `oregonhie_inperson_vars.csv` | `bp_sar_inp` | As stored | 5,022, 4,665 |
+| 8 | Oregon | High blood pressure (130/80 or above) at the interview | points | same | calculated | 100 if `bp_sar_inp` ≥ 130 or `bp_dar_inp` ≥ 80, else 0; only where both readings exist | 5,022, 4,665 |
+| 9 | Oregon | Out-of-pocket medical spending in the 12 months before the interview | dollars a year | same | `tot_med_spend_other_inp` | As stored | 5,023, 4,660 |
+| 10 | Oregon | Any out-of-pocket medical spending | points | same | `any_oop_spending_inp` | Stored 0 or 1, multiplied by 100 | 5,025, 4,665 |
+| 11 | Oregon | Got all needed medical care | points | same | `needmet_med_inp` | Stored 0 or 1, multiplied by 100 | 5,034, 4,675 |
+| 12 | Oregon | Cholesterol checked in the last 12 months | points | same | `chl_chk_inp` | Stored 0 or 1, multiplied by 100 | 4,679, 4,371 |
 
 Notes on single outcomes:
 
@@ -97,7 +98,7 @@ Notes on single outcomes:
 | `weight_total_inp` | `oregonhie_inperson_vars.csv` | Survey weight of the interview | 7 to 12 |
 | `person_id` | both Oregon files | Joins the interview file to the descriptive file, one row to one row | 7 to 12 |
 | `household_id` | `oregonhie_descriptive_vars.csv` | The unit that was drawn; the unit of the redraws | 7 to 12 |
-| `numhh_list` | `oregonhie_descriptive_vars.csv` | Number of household members on the lottery list (1, 2 or 3); comparisons are made inside each value | 7 to 12 |
+| `numhh_list` | `oregonhie_descriptive_vars.csv` | Number of household members on the lottery list (1, 2 or 3); comparisons are made inside the values 1 and 2, and rows with the value 3 are not used (section 2.4) | 7 to 12 |
 | `bp_dar_inp` | `oregonhie_inperson_vars.csv` | Diastolic blood pressure, for the flag of outcome 8 | 8 |
 
 The Illinois blood pressure outcomes have no earlier value that could be used: the control group was not screened in 2016.
@@ -109,7 +110,9 @@ The Illinois blood pressure outcomes have no earlier value that could be used: t
 - **Number type.** Every value is turned into a 64-bit decimal number before anything is multiplied or summed. Several columns are stored as 32-bit numbers, among them the Oregon weights, the Illinois spending columns and the Oregon identifiers `person_id` and `household_id` (whole numbers small enough to be stored exactly).
 - **No other column is used.** Age, sex and other characteristics do not enter. Neither do the Illinois assignment strata (section 5, C6).
 - **Illinois files stand alone.** The six Illinois files cannot be linked to each other and list people in different orders. Each outcome is calculated inside its own file.
+- **Names for the loader.** `health_data.load_training("illinois_wellness", file)` and `health_data.load_training("oregon_health_insurance", file)` give the training copies named in sections 2.2 and 2.3. In the three Illinois copies used here and in the Oregon descriptive copy, every row has a lever value of 0 or 1.
 - **Oregon households.** A household's group and list size are the `treatment` and `numhh_list` of its members. In the training copy no household has two values of either.
+- **Oregon: households with three names on the list are left out** (student, entries 138 and 142; note for reviewers: `Data left out of the analysis.md`). A row whose `numhh_list` is 3 is not used in rows 7 to 12. In the training copy these are, among the rows with a value and a weight, 13 persons of 6 drawn households and 2 persons of 1 not-drawn household (12 and 2 persons for row 11). The rows stay in the training copy and in the downloaded files: they are left out where the comparisons are put together (`adopted_jobs.jobs`), so the same rule holds for any copy the calculation is given. On the test side the interview file holds 12 persons of 4 drawn three-name households and no not-drawn one, so no difference could be calculated inside that size on a test copy in any case; this was counted from the split's unit table and row map, which hold no outcome, without reading the test copy (`Analysis/29 Three-name households/`, entry 141). Scripts written before the decision that build the Oregon comparison themselves (`Analysis/09` to `Analysis/21`) still include these households; their Oregon numbers differ a little from the reference results (decision record, entry 139).
 - **Oregon join.** All 16,466 rows of the interview training copy find their row in the descriptive training copy. All 16,466 have a weight; 5,569 weights are exactly 0, and none of those rows has an outcome value.
 
 ## 3. The calculations
@@ -120,7 +123,7 @@ Three versions are used. Which outcome gets which version was decided by the stu
 |---|---|---|
 | 1, 2 | Plain difference | No earlier value exists for the control group |
 | 3 to 6 | Adjusted for the earlier value; row 3 also weighted by months of coverage | The file holds the same measure from before the programme (entry 103). Average spending is measured with less noise for people with more covered months (entry 81) |
-| 7 to 12 | Survey weights, inside each household size | The provider's guide requires both (entry 86) |
+| 7 to 12 | Survey weights, inside each household size; households with three names on the list left out | The provider's guide requires weights and household size (entry 86). The student left the three-name households out (entry 138) |
 
 ### 3.1 Plain difference (rows 1 and 2)
 
@@ -154,9 +157,9 @@ The slope is one number for both groups, fitted inside the groups. For row 3 the
 
 ### 3.3 Survey weights, inside each household size (rows 7 to 12)
 
-Plain words: a household with two names on the list was more likely to be drawn than a household with one. So drawn and not-drawn people are compared only with people of the same list size, and the three comparisons are then combined. The survey weight makes the people who were interviewed stand for all who were sampled.
+Plain words: a household with two names on the list was more likely to be drawn than a household with one. So drawn and not-drawn people are compared only with people of the same list size, and the comparisons of the list sizes are then combined. Two list sizes are used, one name and two names; households with three names are left out (section 2.4). The survey weight makes the people who were interviewed stand for all who were sampled.
 
-`y` is the outcome, `w` the weight `weight_total_inp`, `c` the list size (1, 2, 3), `g` the group:
+`y` is the outcome, `w` the weight `weight_total_inp`, `c` the list size (1 or 2), `g` the group:
 
 ```
 for each list size c and each group g:
@@ -182,16 +185,66 @@ The settings were chosen by the AI and confirmed by the student (entries 104, 10
 - **What is recalculated.** The whole calculation of section 3.1, 3.2 or 3.3. For rows 3 to 6 the slope is fitted again on every redraw. For rows 7 to 12 the weights that combine the list sizes are those of the redraw.
 - **Standard error** = standard deviation of the 2,000 recalculated differences, with 1,999 in the denominator.
 
+**Two other ways of redrawing, calculated for comparison only (decision record, entries 128 and 129).** The student's own description of the method names redraws "from the control group". `Analysis/25 Check of the description of the method/` therefore calculates the spread of each difference twice more: with both groups drawn from the units of the control group only, and with both groups drawn from all units pooled. Both build "no effect" in. Neither replaces the way above, and the reference results are unchanged. **The student decided to keep the way above, each group redrawn from itself (entry 130).**
+
+**Why this method, what it assumes, and why each group is redrawn from itself** (asked by the student in entry 130; numbers in `Analysis/26 Which group gives which number/`).
+
+*Why redraws.* The student ordered a check of how far chance could move each difference (entry 84) and named no method. The AI chose redraws (entry 85) and recorded the choice, not its reasons. The reasons below were written on 2026-11-20, after the fact.
+
+1. One method fits all twelve comparisons. They are calculated in three ways (sections 3.1 to 3.3). A formula for the standard error exists for each way, but it is a different formula each time (section 4.2 names them). A redraw only repeats the calculation that gave the difference, whatever it is.
+2. It needs no assumption about the shape of the persons' values. Spending is far from a normal curve: 42.8% of the Oregon rows and 10.4% of the Illinois rows are exactly zero, and a few values are very large (entry 92). A yes-or-no outcome holds only 0 and 100.
+3. It can follow how the studies drew people. In Oregon whole households were drawn, inside list sizes, so whole households are redrawn, inside list sizes.
+4. It gives all 2,000 recalculated differences, not only their spread. That made it possible to check the student's story that a difference follows a normal curve (section 5, D4).
+5. It can be checked against the formulas, and was: the two agree within 4.2% for every outcome (section 4.2).
+
+Against it: it is not on the course's list of taught tools, it adds a chance error of its own (about 1.6% of each standard error with 2,000 redraws), and it needs a seed to be repeatable.
+
+*What the redraws assume* (section 5 gives what each check found).
+
+- The persons (Illinois) or households (Oregon) in the training copy stand for the people the study could have drawn: drawing again from them is taken as a stand-in for drawing new people (D2). This is the core of the method, and it cannot be checked from the data. It is weakest where few units carry much of a number: 26 of 2,519 persons hold 17.7% of the Illinois dollars (C3).
+- Units do not influence each other (D1; not checked).
+- Group sizes are fixed numbers, and in Oregon the numbers of households per list size and group (D5).
+- The weights are taken as given (A3).
+- Rows without a value are left out before the redraws, so the standard error holds no uncertainty about who has a value (B1 to B3).
+- The groups used for the random assignment in Illinois are not used (C6).
+- Every cell that is redrawn holds many units. (Until 2026-11-20 the Oregon comparison held a cell with a single not-drawn household, which cannot vary in a redraw: the households with three names on the list. They are left out since entry 138, section 5, C5. The smallest of the four Oregon cells now holds 517 households.)
+- 2,000 redraws are enough (D3).
+
+The redraws do not assume that a difference follows a normal curve. That is the student's story, and it was checked on the redrawn differences (D4). They also do not assume that the offer has no effect.
+
+*Why each group is redrawn from itself, and not both from the control group.*
+
+1. A difference is made of two numbers, one from each group. Each would come out differently with other people, and by how much depends on that group's own values and size. So the standard error has a part from each group. Folder 26 measures each part as the spread of the difference when only that group is redrawn (20,000 redraws). For Illinois blood pressure the parts are 0.403 mm Hg (lever group, 1,131 persons) and 0.691 (control group, 477 persons). The root of the sum of their squares is 0.800; redrawing both groups gives 0.801. Over the twelve outcomes that root is 98.7% to 101.6% of the spread with both groups redrawn.
+2. Drawing both groups from the control group keeps the control group's part and replaces the lever group's part by one calculated from the control group's values. That is right only if the offer changes nothing about the values, their spread included. It is the story "no effect", built into the measurement. The standard error is also used where "no effect" cannot be taken for granted: for the 95% range, for the difference in standard errors, and for the story "effect".
+3. In numbers: the lever group's part from the control group's units is between 77.1% (row 3, Illinois spending: 24.19 against 31.37 dollars) and 109.7% (row 1: 0.442 against 0.403 mm Hg) of the part from its own units. The standard error as a whole then moves by −10.6% to +5.0% (folder 25).
+4. The control group is the smaller group in Illinois, and it already gives 54.4% to 74.6% of the squared standard error there (52.0% to 56.8% in Oregon). Drawing both groups from it would leave the lever group's values out of the standard error altogether.
+
+*Which group gives which number.*
+
+| Number | From the lever group | From the control group | From both groups together | From no group |
+|---|---|---|---|---|
+| Difference on the training copy, which is also the centre of the story "effect" (section 9) | Its average or share (rows 3 to 6: its later and its earlier average; rows 7 to 12: its weighted average per list size) | The same, from its own rows | | |
+| Rows 3 to 6: the slope | | | One slope, fitted inside both groups | |
+| Rows 7 to 12: the shares of the list sizes | | | The summed weights of both groups | |
+| Standard error | Its part: its own units, redrawn from itself | Its part: its own units, redrawn from itself | Both groups are redrawn in the same redraw | 2,000 redraws, seeded |
+| Centre of the story "no effect" | | | | Zero, because the story says so |
+| Spread of "no effect": 2 standard errors | | | The standard error | The 2: the test copy holds about a quarter as many units |
+| Spread of "effect": √5 standard errors | | | The standard error | The √5: 4 for the test copy plus 1 for the training difference's own uncertainty |
+| Difference on a test copy | Its rows of the test copy | Its rows of the test copy | Slope and shares, calculated again on the test rows | |
+| Spread between people, reported beside a result | | | All rows used, both groups together, training copy (folder 23) | |
+
+No curve is fitted to the values of persons in either group. The only normal curves of the test rule are the two for the difference. The numbers of each group for all twelve outcomes are in `Analysis/26 Which group gives which number/Which group gives which number.md`.
+
 The exact order of the random draws matters only for getting the same digits as the project. With `rng = numpy.random.default_rng(seed number)` (section 3.6):
 
 ```
 repeat 20 times (each time 100 redraws):
     Illinois:  i1 = rng.integers(0, n1, size=(100, n1))      # positions in the lever group
                i0 = rng.integers(0, n0, size=(100, n0))      # positions in the control group
-    Oregon:    for list size 1, then 2, then 3:
+    Oregon:    for list size 1, then 2:
                    i1 = rng.integers(0, h1, size=(100, h1))  # positions among the drawn households of that size
                    i0 = rng.integers(0, h0, size=(100, h0))  # positions among the not-drawn households of that size
-               (all six tables of positions are drawn before any difference is calculated)
+               (all four tables of positions are drawn before any difference is calculated)
     each of the 100 lines of positions gives one recalculated difference
 ```
 
@@ -204,6 +257,8 @@ difference in standard errors = difference / standard error
 ```
 
 The student set a band for "about the same" for each outcome (entries 68 to 72): 5 mm Hg for blood pressure, 5 points for every yes-or-no outcome, $58.30 a month for Illinois spending and $61.32 a year for Oregon spending. The two dollar bands are 10% of an overall average: $583.04, the weighted average of the 2,579 Illinois training rows with a value, and $613.20, the average printed in the Oregon codebook for the whole sample.
+
+**Bands are reference lines only (decision record, entries 123 to 126).** On 2026-11-20 the student asked whether the bands can be set by a better method, or are needed at all. `Analysis/23 Band yardsticks/` holds what the training copies offer (level, spread between people, what the test set can tell apart, who was reached, gaps between known groups, and the twelve differences stated without a band) and what the studies' documents and published guidance say. The student then decided that the test score uses the difference itself, not a category (entry 126). No band was changed. The bands and the category stay in the reference results as reference lines; no score is calculated from a category. The student also decided that the bands are neither tested nor adjusted (entry 128). The rule without categories, written by the AI as a draft, is in `Analysis/24 Test rule without categories/` and in the decision record ("Parts 6 to 10, second version"); the student accepted it in entry 130.
 
 ```
 category = "same"    if the difference lies inside the band, the edges included
@@ -227,12 +282,12 @@ seed number = first 16 hexadecimal digits of SHA-256("healthcare-interventions-a
 | 4 | `illinois revisions 2026-11-19, row 4` | 15353710785264855219 |
 | 5 | `illinois revisions 2026-11-19, row 5` | 9044528701919660870 |
 | 6 | `illinois revisions 2026-11-19, row 6` | 9125528717316148000 |
-| 7 | `chance check 2026-11-19, row 7, weighted, within household size` | 17460299911506033122 |
-| 8 | `chance check 2026-11-19, row 8, weighted, within household size` | 2682432738122522775 |
-| 9 | `chance check 2026-11-19, row 9, weighted, within household size` | 12914250318779328464 |
-| 10 | `chance check 2026-11-19, row 10, weighted, within household size` | 14279870344186500395 |
-| 11 | `chance check 2026-11-19, row 11, weighted, within household size` | 17714329258677704453 |
-| 12 | `chance check 2026-11-19, row 12, weighted, within household size` | 15366619813884359792 |
+| 7 | `adopted versions 2026-11-20, row 7, weighted, within household size, households with 1 or 2 names on the list` | 11167581995012509969 |
+| 8 | `adopted versions 2026-11-20, row 8, weighted, within household size, households with 1 or 2 names on the list` | 7324033171403026638 |
+| 9 | `adopted versions 2026-11-20, row 9, weighted, within household size, households with 1 or 2 names on the list` | 13027166990321412780 |
+| 10 | `adopted versions 2026-11-20, row 10, weighted, within household size, households with 1 or 2 names on the list` | 11747452425088918169 |
+| 11 | `adopted versions 2026-11-20, row 11, weighted, within household size, households with 1 or 2 names on the list` | 12480909123053138094 |
+| 12 | `adopted versions 2026-11-20, row 12, weighted, within household size, households with 1 or 2 names on the list` | 8950103328137921362 |
 
 ### 3.7 Where the code is
 
@@ -240,15 +295,24 @@ seed number = first 16 hexadecimal digits of SHA-256("healthcare-interventions-a
 |---|---|---|
 | Rows 1, 2 and 7 to 12: values, cells, difference, redraws | `11 Chance check/chance_check.py` | `build_jobs`, `oregon_table`, `cell`, `combined`, `redraw`, `yes_no` |
 | Rows 3 to 6: values, adjusted difference, redraws | `18 Illinois revisions from the paper/illinois_revisions.py` | `adjusted_jobs`, `sums`, `differences`, `redraw_both` |
-| The twelve results in one table | `19 Adopted versions/adopted_versions.py` | |
+| The twelve results in one table, state of 2026-11-19 (its rows 7 to 12 include the three-name households) | `19 Adopted versions/adopted_versions.py` | |
+| The twelve comparisons as data for every later script, with the rule that leaves out three-name households | `22 Replication check/adopted_jobs.py` | `jobs`, `oregon_layout`, `difference`, `redraws`, `slope` |
 | The twelve results with more decimals, as a file a program can read | `22 Replication check/reference_results.py`, which writes `reference_results.csv` | |
+| Numbers a band could be tied to (it sets no band and changes no result) | `23 Band yardsticks/band_yardsticks.py` | `illinois_tables`, `oregon_tables`, `take_up`, `h_change` |
+| Rule for the test set without categories (accepted by the student, entry 130): the formulas, and their tests | `24 Test rule without categories/score_rule.py`, `test_score_rule.py` | `log10_height`, `stories`, `gap`, `joint_gap`, `expected_gap`, `chance_gap_above_zero`, `guess_score_gap` |
+| What that rule predicts, and checks of its assumptions on the training copies | `24 Test rule without categories/test_rule_without_categories.py` | `quarter_redraws`, `illinois_block`, `oregon_block`, `redraw_illinois`, `redraw_oregon` |
+| The student's description of the method beside the scripts: three ways of redrawing, the chance under "no effect", and what a 5% line could tell (it sets no rule and changes no result); and its tests | `25 Check of the description of the method/description_check.py`, `test_description_check.py` | `null_source`, `null_redraws`, `chance_at_least`, `chance_beyond_line`, `share_at_least` |
+| Which group gives which number of a difference and of its standard error (it sets no rule and changes no result); and its tests | `26 Which group gives which number/which_group.py`, `test_which_group.py` | `cell_numbers`, `line_numbers`, `part_redraws`, `places`, `root_of_squares`, `share_of_square` |
+| The lines at 5% set by the student: the formulas, their tests, and the twelve outcomes' lines saved as `thresholds.csv` | `27 Lines at 5 percent/threshold_rule.py`, `test_threshold_rule.py`, `thresholds.py` | `difference_line`, `chance_difference`, `gap_parabola`, `gap_region`, `gap_line`, `chance_gap_at_least`, `clear_region`, `chances_of_crossing` |
+| The program that applies the accepted rule to one side of the split (rehearsal on the training copies; the test side only after the student has opened it); and its tests | `28 Program for the test rule/apply_test_rule.py`, `test_apply_test_rule.py` | `usable`, `side_results`, `outcome_report`, `inner_masks`, `part_loader`, `read_guesses`, `test_run` |
+| Households with three names on the lottery list: how many there are on each side, and what including them does on the training copy (it sets no rule and changes no result); and its tests. It reads two record files of the split, the unit table and one row map, which hold no outcome | `29 Three-name households/three_name_households.py`, `test_three_name_households.py` | `design_counts`, `substituted_differences`, `clustered` |
 | Reading the data, and the seeds | `Data pipeline/health_data.py` | `load_training`, `analysis_seed`, `analysis_rng` |
 
 ## 4. Reference results
 
 ### 4.1 The twelve results on the training copies
 
-From `Analysis/22 Replication check/reference_results.csv`. The first twelve lines of section 1 of `Analysis/19 Adopted versions/adopted_versions output.txt` show the same numbers with fewer decimals.
+From `Analysis/22 Replication check/reference_results.csv`. Rows 7 to 12 are the results without households that have three names on the lottery list (student, entry 138; calculated on 2026-11-20). The first six lines of section 1 of `Analysis/19 Adopted versions/adopted_versions output.txt` show rows 1 to 6 with fewer decimals; its rows 7 to 12 still include the three-name households.
 
 | # | Outcome | Persons: lever, control | Units redrawn: lever, control | Difference | Standard error | In standard errors | Slope | Category |
 |---|---|---|---|---|---|---|---|---|
@@ -258,12 +322,29 @@ From `Analysis/22 Replication check/reference_results.csv`. The first twelve lin
 | 4 | Illinois any spending, points | 1,717, 802 | 1,717, 802 | −0.464697 | 1.126984 | −0.4123 | 0.353353 | same |
 | 5 | Illinois any primary-care visit, points | 1,717, 802 | 1,717, 802 | +0.773182 | 1.890570 | +0.4090 | 0.329530 | same |
 | 6 | Illinois current smoker, points | 1,928, 919 | 1,928, 919 | −0.950033 | 0.535176 | −1.7752 | 0.841018 | same |
-| 7 | Oregon systolic blood pressure, mm Hg | 5,035, 4,667 | 4,394, 4,286 households | +0.085063 | 0.378675 | +0.2246 | | same |
-| 8 | Oregon high blood pressure, points | 5,035, 4,667 | 4,394, 4,286 households | −0.476258 | 1.124120 | −0.4237 | | same |
-| 9 | Oregon out-of-pocket spending, dollars a year | 5,036, 4,662 | 4,397, 4,281 households | −68.398909 | 43.718346 | −1.5645 | | lower |
-| 10 | Oregon any out-of-pocket spending, points | 5,038, 4,667 | 4,398, 4,285 households | −3.800574 | 1.090553 | −3.4850 | | same |
-| 11 | Oregon got all needed care, points | 5,046, 4,677 | 4,404, 4,295 households | +3.391116 | 1.074613 | +3.1557 | | same |
-| 12 | Oregon cholesterol checked, points | 4,692, 4,373 | 4,123, 4,027 households | +4.028299 | 1.052487 | +3.8274 | | same |
+| 7 | Oregon systolic blood pressure, mm Hg | 5,022, 4,665 | 4,388, 4,285 households | +0.091874 | 0.374288 | +0.2455 | | same |
+| 8 | Oregon high blood pressure, points | 5,022, 4,665 | 4,388, 4,285 households | −0.522367 | 1.140839 | −0.4579 | | same |
+| 9 | Oregon out-of-pocket spending, dollars a year | 5,023, 4,660 | 4,391, 4,280 households | −68.787061 | 43.389921 | −1.5853 | | lower |
+| 10 | Oregon any out-of-pocket spending, points | 5,025, 4,665 | 4,392, 4,284 households | −3.727850 | 1.114295 | −3.3455 | | same |
+| 11 | Oregon got all needed care, points | 5,034, 4,675 | 4,398, 4,294 households | +3.417405 | 1.069148 | +3.1964 | | same |
+| 12 | Oregon cholesterol checked, points | 4,679, 4,371 | 4,117, 4,026 households | +4.087716 | 1.025337 | +3.9867 | | same |
+
+**The same results without a category** (decision of entry 126). From `Analysis/23 Band yardsticks/band_yardsticks output.txt`, parts 1 and 5. The 95% range is the difference plus and minus 1.959964 standard errors (the number usually rounded to 1.96). The spread between people is the standard deviation of the outcome over the rows used, all study groups together and with the weights of the comparison; it has no chance error from redraws.
+
+| # | Outcome | 95% range of the difference | In standard errors | Spread between people | Difference in spreads between people |
+|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | −2.47 to 0.64 | −1.15 | 14.00 | −0.065 |
+| 2 | Illinois high blood pressure, points | −5.57 to 5.03 | −0.10 | 50.00 | −0.005 |
+| 3 | Illinois monthly spending, dollars | −72.15 to 114.55 | 0.45 | 1404.15 | 0.015 |
+| 4 | Illinois any spending, points | −2.67 to 1.74 | −0.41 | 29.36 | −0.016 |
+| 5 | Illinois any primary-care visit, points | −2.93 to 4.48 | 0.41 | 48.23 | 0.016 |
+| 6 | Illinois current smoker, points | −2.00 to 0.10 | −1.78 | 23.63 | −0.040 |
+| 7 | Oregon systolic blood pressure, mm Hg | −0.64 to 0.83 | 0.25 | 16.42 | 0.006 |
+| 8 | Oregon high blood pressure, points | −2.76 to 1.71 | −0.46 | 48.43 | −0.011 |
+| 9 | Oregon out-of-pocket spending, dollars a year | −153.83 to 16.26 | −1.59 | 2080.56 | −0.033 |
+| 10 | Oregon any out-of-pocket spending, points | −5.91 to −1.54 | −3.35 | 49.46 | −0.075 |
+| 11 | Oregon got all needed care, points | 1.32 to 5.51 | 3.20 | 48.36 | 0.071 |
+| 12 | Oregon cholesterol checked, points | 2.08 to 6.10 | 3.99 | 45.22 | 0.090 |
 
 These are numbers of the training copies. The AI reports them without saying what they mean; what they mean is the student's decision.
 
@@ -284,7 +365,7 @@ Check for row 3: 0.816 − 0.6693 × (475.227 − 505.679) = 0.816 + 20.381 = 21
 
 **Rows 7 to 12, by list size** (`Analysis/09 Oregon household size and weights/` and folder 20):
 
-| # | Rows, size 1: drawn, not drawn | Rows, size 2 | Rows, size 3 | Households per size: (drawn, not drawn) | Weighted difference, size 1 | Size 2 |
+| # | Rows, size 1: drawn, not drawn | Rows, size 2 | Rows, size 3 (left out) | Households per size: (drawn, not drawn); the third is left out | Weighted difference, size 1 | Size 2 |
 |---|---|---|---|---|---|---|
 | 7 | 3,594, 3,758 | 1,428, 907 | 13, 2 | (3,594, 3,758), (794, 527), (6, 1) | +0.07 | +0.17 |
 | 8 | 3,594, 3,758 | 1,428, 907 | 13, 2 | (3,594, 3,758), (794, 527), (6, 1) | −0.96 | +0.82 |
@@ -293,7 +374,7 @@ Check for row 3: 0.816 − 0.6693 × (475.227 − 505.679) = 0.816 + 20.381 = 21
 | 11 | 3,604, 3,765 | 1,430, 910 | 12, 2 | (3,604, 3,765), (794, 529), (6, 1) | +4.30 | +0.72 |
 | 12 | 3,338, 3,509 | 1,341, 862 | 13, 2 | (3,338, 3,509), (779, 517), (6, 1) | +3.50 | +5.86 |
 
-The differences of size 3 are left out of this table, because that cell holds two not-drawn people (section 9).
+Size 3 is not used in the comparison (student, entry 138; section 2.4). Its counts are shown so that the rows left out can be checked. The weighted differences of sizes 1 and 2 are those of folders 09 and 20; they do not depend on size 3.
 
 **Standard errors from formulas, without redraws**, for comparison:
 
@@ -305,14 +386,14 @@ The differences of size 3 are left out of this table, because that cell holds tw
 | 4 | 1.127 | 1.143 | same |
 | 5 | 1.891 | 1.969 | same |
 | 6 | 0.535 | 0.531 | same |
-| 7 | 0.379 | 0.376 | One weighted line with indicator variables for list size, households treated as units |
-| 8 | 1.124 | 1.098 | same |
-| 9 | 43.718 | 43.471 | same |
-| 10 | 1.091 | 1.110 | same |
-| 11 | 1.075 | 1.079 | same |
-| 12 | 1.052 | 1.042 | same |
+| 7 | 0.374 | 0.376 | One weighted line with an indicator variable for list size, households treated as units |
+| 8 | 1.141 | 1.098 | same |
+| 9 | 43.390 | 43.496 | same |
+| 10 | 1.114 | 1.110 | same |
+| 11 | 1.069 | 1.080 | same |
+| 12 | 1.025 | 1.042 | same |
 
-Sources: `Analysis/11 Chance check/` (rows 1 and 2; its output prints twice the standard error), folder 20 (rows 3 to 6), `Analysis/22 Replication check/oregon_regression_version.py` (rows 7 to 12). For rows 7 to 12 the formula belongs to a slightly different calculation, whose differences are +0.09, −0.51, −69.00, −3.77, +3.41 and +4.06 (section 5, C4).
+Sources: `Analysis/11 Chance check/` (rows 1 and 2; its output prints twice the standard error), folder 20 (rows 3 to 6), `Analysis/22 Replication check/oregon_regression_version.py` (rows 7 to 12). For rows 7 to 12 the formula belongs to a slightly different calculation, whose differences are +0.09, −0.53, −69.17, −3.74, +3.42 and +4.08 (section 5, C4).
 
 ### 4.3 How close a repeat must be
 
@@ -322,12 +403,12 @@ Sources: `Analysis/11 Chance check/` (rows 1 and 2; its output prints twice the 
 | Difference, slope | Within 0.0001 of the reference | A difference uses no random number. Sums taken in another order differ only far beyond the sixth decimal |
 | Category | Equal | It follows from the difference and the band |
 | Standard error, same seed, same order of draws, numpy 2.5.4 | Equal to the six decimals shown | Seeded: on the student's computer every rerun gave the same digits |
-| Standard error, other random numbers (another seed, program or numpy version) | Within 7% of the reference | See below |
+| Standard error, other random numbers (another seed, program or numpy version) | Within 8% of the reference | See below |
 | Difference in standard errors | Follows from the two numbers above | |
 
-**How the 7% was found** (`Analysis/22 Replication check/redraw_tolerance.py`). A spread estimated from 2,000 draws is itself uncertain by about 1.6% (formula: 1 / √(2 × 1,999)). Two such estimates differ by about 2.2%. The script recalculated every standard error with 20 other seeds, 240 in all: 198 were within 3% of the reference, 234 within 5%, all 240 within 7%; the largest distance was 6.71% (row 5: its reference value is 1.891, and the 20 others range from 1.890 to 2.017). A standard error more than 10% away from the reference is therefore a real disagreement and not chance.
+**How the 8% was found** (`Analysis/22 Replication check/redraw_tolerance.py`). A spread estimated from 2,000 draws is itself uncertain by about 1.6% (formula: 1 / √(2 × 1,999)). Two such estimates differ by about 2.2%. The script recalculated every standard error with 20 other seeds, 240 in all: 189 were within 3% of the reference, 232 within 5%, 239 within 7%, all 240 within 8%; the largest distance was 7.21% (row 8: its reference value is 1.141, and the 20 others range from 1.059 to 1.137). Before the Oregon rows were calculated again without three-name households (entry 139), the rule was 7%, with a largest distance of 6.71% (row 5). A standard error more than 10% away from the reference is therefore a real disagreement and not chance.
 
-With the 20 other seeds, the differences in standard errors of rows 10, 11 and 12 ranged from −3.35 to −3.52, +3.06 to +3.23 and +3.74 to +4.02. Row 6 ranged from −1.75 to −1.83. All other rows stayed between −1.64 and +0.47.
+With the 20 other seeds, the differences in standard errors of rows 10, 11 and 12 ranged from −3.29 to −3.47, +3.07 to +3.27 and +3.84 to +4.03. Row 6 ranged from −1.75 to −1.83. All other rows stayed between −1.62 and +0.47.
 
 ## 5. Assumptions, and what the checks found
 
@@ -357,10 +438,11 @@ Each line names an assumption, who made it, and what a check on the training cop
 | C1 | One straight line with one slope describes how the later value follows the earlier one | AI, confirmed (116) | For the yes-or-no outcomes: compare people with the same earlier answer (folder 21, part 2). For spending: one slope per group (part 3) | Differences −0.46, +0.71 and −0.92 against −0.46, +0.77 and −0.95. Spending +22.91 against +21.20 |
 | C2 | Row 3: the weight of the later months is used for the earlier value too | AI | None | Not checked. The study's paper says its spending comparisons are weighted by covered months; it does not say more in the part the AI read |
 | C3 | Row 3: extreme dollar values are kept | AI, confirmed with a caution (116) | Values capped at the 99th percentile (folder 21, part 3) | 26 of 2,519 people hold 17.7% of the later dollars. Capped: +21.33, standard error 34.34, against +21.20 and 47.63 |
-| C4 | Oregon: list sizes are combined by their share of the summed weights. The provider's guide names "indicator variables or another approach" | Student chose "weighted, within size" (86); the combining rule is the AI's | One weighted line with indicator variables (folder 22) | Differences within 0.03 standard errors of the adopted ones; standard errors between 98% and 102% of the adopted ones |
-| C5 | Oregon: the three-name households stay a cell of their own, although it holds one not-drawn household | AI, confirmed (116) | Three-name households joined to two-name households (folder 21, part 6) | Largest change: −69.06 against −68.40 dollars |
+| C4 | Oregon: list sizes are combined by their share of the summed weights. The provider's guide names "indicator variables or another approach" | Student chose "weighted, within size" (86); the combining rule is the AI's | One weighted line with indicator variables (folder 22) | Differences within 0.01 standard errors of the adopted ones; standard errors between 96% and 102% of the adopted ones (both versions without three-name households) |
+| C5 | Oregon: households with three names on the list are left out of rows 7 to 12. Until 2026-11-20 they were a cell of their own, which held one not-drawn household (AI, confirmed in entry 116) | Student (entry 138) | The six differences with and without them (decision record, entry 139). An earlier check joined them to the two-name households (folder 21, part 6) | With them: +0.085, −0.476, −68.40, −3.801, +3.391 and +4.028. Without them: +0.092, −0.522, −68.79, −3.728, +3.417 and +4.088. Including them shifts the six differences by −0.065 to +0.040 standard errors. By a formula without random numbers, leaving them out changes the six standard errors by +0.02% to +0.06% (folder 29, part 3); the reference standard errors moved by −2.6% to +2.2%, because their redraws use other random numbers. With them, the comparison inside that size rests on one not-drawn household, and no standard error of the project measures how far the result depends on which household that is: with each not-drawn two-name household put in its place in turn, the difference moves with a spread of 0.039 to 0.054 standard errors (folder 29, part 4; the two-name households stand in for three-name ones, an assumption of the AI) |
 | C6 | Illinois: the groups used for the random assignment (strata) are left out | AI. Not chosen by the student (116) | One constant per stratum, 69 strata (folder 21, part 1) | Rows 1 to 5 become −0.59, +0.86, +25.91, −0.44 and +0.45; standard errors between 6.9% smaller (row 1) and 3.5% larger (row 5). The survey file has no stratum number, so row 6 cannot be checked |
 | C7 | A share is compared in points, not as a ratio or as odds | Student's guesses and bands are in points (66 to 72) | Folder 12 | For row 6 the same change is −2.0 points, −27.4% of the control share, or an odds ratio of 0.71 (plain version) |
+| C8 | A fallback: if one of the two remaining household sizes lacks one of the two study groups in a copy, that size is left out and the other one stands alone | AI (entry 135); the student answered for the three-name size by leaving it out altogether (entry 138) | Made-up tables with such a size (folder 28, tests T2 and T3) | Not expected to happen: on the whole lottery list the test side holds 754 not-drawn and 1,007 drawn two-name households, and in the interview file 227 and 324 (folder 29, part 1). On the training copies nothing is left out by the fallback |
 
 ### D. About the standard error
 
@@ -369,13 +451,15 @@ Each line names an assumption, who made it, and what a check on the training cop
 | D1 | Persons (Illinois) and households (Oregon) do not influence each other | None | Not checked |
 | D2 | The people in the training copy stand for the people the study could have drawn | None; this is what the redraws rest on | Not checked |
 | D3 | 2,000 redraws are enough | Other seeds (folder 22); formulas without redraws (section 4.2) | Section 4.3. Formula and redraws differ by at most 4.2% (row 5: 1.969 against 1.891) |
-| D4 | The difference follows a normal curve (the student's story, entry 91) | Shape of the 2,000 redrawn differences (folders 13 and 19) | Between 94.2% and 95.6% of them lie within 1.96 standard errors; the skew is between −0.10 and +0.10 |
+| D4 | The difference follows a normal curve (the student's story, entry 91) | Shape of the 2,000 redrawn differences (folders 13 and 19, which include the three-name households in rows 7 to 12) | Between 94.2% and 95.6% of them lie within 1.96 standard errors; the skew is between −0.10 and +0.10 |
 | D5 | Group sizes are fixed numbers | None | By design of the redraws |
+| D6 | Each study group is redrawn from itself (section 3.4; chosen by the AI in entry 85, and part of the method the student confirmed in entry 116). The student's description of 2026-11-20 names the control group as the source | Both groups drawn from the control group only, and from all units pooled; 20,000 redraws each (folder 25) | The spread from the control group only is 89.4% to 105.0% of the reference standard error, the spread from pooled units 95.7% to 106.4%. Largest gap: Illinois monthly spending, 42.56 and 50.70 dollars against 47.63. **Kept by the student's decision of entry 130: each group from itself.** The standard error split by group is in folder 26 (section 3.4) |
+| D7 | If there is no effect, the difference of a test copy follows a normal curve around zero with a spread of 2 standard errors (the story "no effect"; the lines at 5% rest on it) | 20,000 redraws of a quarter of the units per outcome, moved to centre zero (folder 27, part 4) | The difference line is crossed in 4.2% to 6.1% of them and the gap line in 4.5% to 5.8%; 5.0% is expected. The Oregon in-person test copy holds 26% as many rows as the training copy, which gives a factor of 1.96 instead of 2 |
 
 ### E. About what the numbers can mean
 
 - **E1.** A difference is the effect of being offered, not of taking part. A per-participant figure needs one more assumption (that the offer changes nothing for those who do not take part) and divides by 0.562 (Illinois) or 0.238 (Oregon). It is not among the twelve results.
-- **E2.** The twelve standard errors are each for one outcome alone. Looking at twelve outcomes at once makes a large value by chance more likely. The draft of section 9 names levels for this; they are not accepted.
+- **E2.** The twelve standard errors are each for one outcome alone. Looking at twelve outcomes at once makes a large value by chance more likely. The first draft of the rule named levels for this (1.96 for one outcome, 2.87 for twelve); the accepted rule held no line until the student set lines at 5% in entry 134 (section 9). With these lines and no effect in any outcome, at least one of the twelve difference lines is crossed in 44.1% of cases, at least one gap line in 45.1%, and at least one of the 24 lines in 58.0% (folder 27, part 6). With the student's rule that both lines must be crossed (entry 136), at least one of the twelve results comes out clear by chance in 27.0% of cases. Nothing is done about this so far; whether anything is done is the student's decision. If each of the twelve were checked against a 5% line, at least one would cross it by chance in 44.1% of cases when there is no effect in any of them (46.0% if the twelve were separate pieces of evidence; folder 25).
 - **E3.** A small difference in standard errors does not show that there is no effect. Folder 21, part 7 lists the smallest true difference that each outcome would usually show.
 - **E4.** The whole sample of every dataset was seen in aggregate before the split, in documents and in download checks (download manifest, "Numbers computed from whole files before the split"). For Illinois the numbers computed were group sizes only. In the study's paper and codebooks the AI also saw statements about the whole Illinois sample, and in the Oregon codebook whole-sample figures of the spending column; it did not pass them on to the student (decision record, entries 58, 100 and 102).
 
@@ -498,9 +582,9 @@ From inside `Healthcare interventions`:
 python -I -B "Analysis/22 Replication check/replication_check.py"
 ```
 
-It runs each of the 30 analysis scripts in a new process and compares what the script prints, byte for byte, with the output saved beside it. It also reports any file that a script rewrote with other content. One line per script: `SAME`, `DIFFERENT`, `NOT RUN` or `FAILED`.
+It runs each of the 43 analysis scripts in a new process and compares what the script prints, byte for byte, with the output saved beside it. It also reports any file that a script rewrote with other content. One line per script: `SAME`, `DIFFERENT`, `NOT RUN` or `FAILED`.
 
-What you should see with the two datasets of section 7.2: `scripts | listed=30 same=26 different=0 not run=4 failed=0`. The four scripts that are not run are in the folders `01 training descriptions` and `03 Effectiveness measures`; they read the seven datasets that the question does not use. With all nine datasets: `same=30`. The run takes about one minute.
+What you should see with the two datasets of section 7.2: `scripts | listed=43 same=39 different=0 not run=4 failed=0`. The four scripts that are not run are in the folders `01 training descriptions` and `03 Effectiveness measures`; they read the seven datasets that the question does not use. With all nine datasets: `same=43`. The run takes about two minutes.
 
 Two warnings. The scripts overwrite their own tables, so run this in a clone or after a commit. And the scripts with redraws print the same digits only with the same numpy version.
 
@@ -512,7 +596,7 @@ This is the strongest test, because it does not trust the project's code.
 2. Program sections 2 and 3 without reading the project's scripts.
 3. Compare your twelve results with section 4.1 or with `reference_results.csv`, by the rules of section 4.3.
 
-Stata, R or any other program can be used. In that case the standard errors will come from other random numbers, and the 7% rule applies.
+Stata, R or any other program can be used. In that case the standard errors will come from other random numbers, and the 8% rule applies.
 
 ### 7.5 What counts as "not the same", and what to send
 
@@ -529,35 +613,53 @@ Please send the student the step, the command, the lines that differ and your so
 
 ## 8. What was tested about this guide
 
-All on 2026-11-19, on the student's computer. The saved outputs are in `Analysis/22 Replication check/`.
+All on 2026-11-19, on the student's computer. The saved outputs are in `Analysis/22 Replication check/`. The first two tests were repeated on 2026-11-20, after the scripts of `23 Band yardsticks`, `24 Test rule without categories`, `25 Check of the description of the method` `26 Which group gives which number`, `27 Lines at 5 percent`, `28 Program for the test rule` and `29 Three-name households` had been added to the table of scripts: all 43 scripts ended as `SAME`, and the rehearsal in a sandbox passed 6 of 6 tests. The saved outputs are those of 2026-11-20.
 
-- **Every analysis script was run again** by `replication_check.py`: every script printed its saved output again, and no script changed a file (`replication_check output.txt`).
+- **Every analysis script was run again** by `replication_check.py`: every script that has a saved output printed it again, and no script changed a file (`replication_check output.txt`). One script, `02 Oregon column list/make_oregon_column_list.py`, has no saved output; it is compared by the table it writes.
 - **The steps of sections 7.2 and 7.3 were rehearsed in a sandbox** that held only the fifteen data files, the code and the project's hash records (`test_replication_tools.py`, 6 of 6 tests passed). The rebuilt copies had the recorded SHA-256 in 62 of 62 files. Then two deliberate damages were applied in the sandbox: one changed digit in a saved output, and one changed value in a training copy. Both were reported. The sandbox was deleted afterwards.
 - **The split rule was programmed a second time** for Illinois, with nothing but a hash function: all 4,834 sides equal the stored table.
 - **The standard errors were recalculated with 240 other seeds** (section 4.3).
 - **The Oregon results were recalculated in the standard-software version** (section 5, C4).
 
-- **A second AI agent recalculated the twelve results from this guide alone** (section 7.4). It was a model of another size (Claude Sonnet), started by the project's AI. It was given sections 2 and 3 without section 3.7, with no reference result, and was told not to open the Analysis folder. It wrote its own code and read the training copies through the loader. The project's AI compared its file with `reference_results.csv`: all 96 fields (counts, differences, slopes, standard errors and categories of the twelve rows) are equal, digit for digit. The agent listed the points where it had to guess; four of them led to additions in section 2.4 (the scale of the earlier values, the number type, the group of a household, the stored type of the identifiers). Limits of this test: the agent ran on the same computer with the same Python and numpy, it saw the counts of section 2.2, and its code and report are not kept in the project.
+- **A second AI agent recalculated the twelve results from this guide alone** (section 7.4). It was a model of another size (Claude Sonnet), started by the project's AI. It was given sections 2 and 3 without section 3.7, with no reference result, and was told not to open the Analysis folder. It wrote its own code and read the training copies through the loader. The project's AI compared its file with `reference_results.csv`: all 96 fields (counts, differences, slopes, standard errors and categories of the twelve rows) are equal, digit for digit. The agent listed the points where it had to guess; four of them led to additions in section 2.4 (the scale of the earlier values, the number type, the group of a household, the stored type of the identifiers). Limits of this test: the agent ran on the same computer with the same Python and numpy, it saw the counts of section 2.2, and its code and report are not kept in the project. For rows 7 to 12 this was the version that included the three-name households.
+- **A second AI agent recalculated rows 7 to 12 from sections 2 and 3 of this guide alone, after the three-name households had been left out** (2026-11-20, decision record, entry 139). It was a Claude Sonnet model started by the project's AI, told to read sections 2 and 3 without section 3.7 and no file of the Analysis folder, and given no result. All 48 fields of its six rows (rows used, units redrawn, difference, standard error, difference in standard errors, seed number) equal `reference_results.csv`, digit for digit. The project's AI ran the agent's script again and got the same numbers. The agent named ten places where it had to choose and one sentence of section 3.4 that was out of date; that sentence was corrected, and the names for the loader were added to section 2.4. Limits: same computer, same Python and numpy; it saw the counts of section 2.2; its code is not kept in the project.
+- **A second AI agent recalculated the split of the standard error by group** for rows 1, 3 and 9 (2026-11-20, decision record, entry 131). It was a Claude Sonnet model started by the project's AI, given a written description of the three comparisons and of four ways of redrawing, and told not to open the Analysis folder. Its three differences equal the reference to 3 decimals, its counts of units are equal, and its twelve spreads differ from those of `which_group.py` by at most 2.0% (row 3, both groups redrawn: 46.11 against 47.04). The project's AI ran the agent's script again and got the numbers the agent had reported. Limits: same computer, same Python and numpy; nine of the twelve rows were not recalculated; row 9 was recalculated in the version that included the three-name households; its code is not kept in the project.
+- **A second AI agent recalculated the lines at 5%** (2026-11-20, decision record, entry 135). It was a Claude Sonnet model started by the project's AI, given the twelve pairs d and s, the two curves and the definition of the two lines, and told to read no project file. Its twelve difference lines, gap lines, edges and crossing chances agree with `thresholds.csv` and with `thresholds output.txt` to the digits it reported (4 or 5 decimals). The project's AI ran the agent's script again and got the same numbers. After the Oregon rows had been calculated again (entry 139), the project's AI gave the agent's script the six new pairs: it gives the new lines of `thresholds.csv` to the digits it prints. Limits: same computer, same Python, numpy and scipy; its code is not kept in the project.
 
 Not tested: another computer, another operating system, another version of Python or of the packages, and the two download addresses of section 7.1 after the student's first download.
 
 ## 9. What is open, and limits
 
-- **No result on test data exists.** Method on a test copy, confirmed by the student (entry 116): the same calculation, with the slope fitted on the test rows. The rule for scoring is a draft by the AI (decision record, "Draft of a completed story"; numbers in `Analysis/15 Draft test rule/` and `Analysis/19 Adopted versions/`). It is not accepted and is not part of this guide's reference results.
+- **No result on test data exists.** Method on a test copy, confirmed by the student (entry 116): the same calculation, with the slope fitted on the test rows. The AI wrote the rule for scoring as a draft. Its first version scored three categories (decision record, "Draft of a completed story"; numbers in `Analysis/15 Draft test rule/` and `Analysis/19 Adopted versions/`). After the student's decision of entry 126 the AI rewrote it to score the test difference itself (same section, "Parts 6 to 10, second version"; numbers in `Analysis/24 Test rule without categories/`). By the student's decisions of entry 128 the gaps of the twelve outcomes are not combined and the first guesses are compared with the results in words; no line for a clear result was set at that point (lines at 5% followed in entry 134, below). **The student accepted the second version on 2026-11-20 (entry 130)**, after the AI's check of the student's own description of the method (entry 129; `Analysis/25 Check of the description of the method/`), and decided that the redraws stay as the scripts make them. The accepted rule in short: for each outcome, with d the training difference and s its standard error, the story "no effect" is a normal curve around 0 with a spread of 2 s for the test difference, and the story "effect" a normal curve around d with a spread of √5 s; the score of a curve is log10 of its height at the test difference; the gap is the score of "effect" minus the score of "no effect". The rule is not part of this guide's reference results. Open: the rule for a household size without one of the two groups, the student's second round of guesses, and the opening of the test sets.
+- **The lines at 5%** (decision of the student, entry 134; formulas and gap-fills by the AI, entry 135; `Analysis/27 Lines at 5 percent/`). "By chance" is read as: if the story "no effect" is true. Two lines per outcome, both for the difference D found in a test copy, both fixed before any test set is opened and saved in `thresholds.csv`:
+
+  ```
+  z = 1.959964                                   (a normal curve holds 5% beyond z spreads, both sides together)
+  difference line = z × 2 × s                    D counts as beyond the line if |D| > difference line
+  gap(D) = log10 height of the curve of "effect" at D − log10 height of the curve of "no effect" at D
+         = lowest + a × (D − vertex)² / ln 10    with a = [1/(2 s)² − 1/(5 s²)] / 2 and vertex = −4 d
+  gap line = the gap g for which  P(gap ≥ g) = 5%  if D follows the curve of "no effect"
+  ```
+
+  The gap line has no closed formula unless d = 0; it is found by halving (`threshold_rule.gap_line`). Because the gap is a parabola in D, a gap line is also a pair of edges for D. They are not the edges of the difference line: the gap line listens to the direction of the training difference. For ten outcomes it is in practice reached on the side of the training difference only, at 3.29 to 3.30 training standard errors from zero (the difference line lies at 3.92). The twelve gap lines lie between +0.12 and +0.54. If "no effect" is true, each line is crossed in 5% of cases and at least one of the two in 6.1% to 7.5%. For the training copy's own difference the line is z × s; rows 10, 11 and 12 lie beyond it. **By the student's decision of entry 136 a result counts as clear only when both lines are crossed**; the program prints both lines and that verdict. Both lines are crossed where D lies at or beyond two edges (`threshold_rule.clear_region`): on the side of the training difference the edge is the difference line, on the other side the far edge of the gap line. If "no effect" is true, a clear result comes up in 2.50% to 3.90% of cases per outcome: 2.50% on the side of the training difference, and on the other side 0.00% to 0.05% for ten outcomes, 1.40% for row 2 and 0.38% for row 7 (`thresholds.py`, part 7).
+- **The program for the test copies** (`Analysis/28 Program for the test rule/apply_test_rule.py`, entry 135). `python -I -B apply_test_rule.py` runs a rehearsal on the training copies only: it repeats the reference results, and it runs the whole procedure on an inner split of the training copies, whose numbers are not results. `python -I -B apply_test_rule.py --side test` is the run on the locked test copies. It stops without reading them until both datasets have a line in the opening log, which only the student writes, with `Data pipeline/open_test_set.py`. It reads d and s from `reference_results.csv` and the lines from `thresholds.csv`, and prints the SHA-256 of both. To run the same calculation on other rows, `chance_check.build_jobs`, `chance_check.oregon_table`, `illinois_revisions.adjusted_jobs` and `adopted_jobs.jobs` take the loader as a parameter since 2026-11-20; its default is the loader of the training copies, and no earlier output changed.
+- **Household sizes that are left out.** Households with three names on the lottery list are left out of rows 7 to 12 by the student's decision of entry 138, on the training copies and on a test copy alike (section 2.4). The student confirmed in entry 142 that they are left out of both sides. The program prints the households it left out. On the test side the interview file holds no not-drawn three-name household (section 2.4), so a study group is missing in that size in any case. A fallback by the AI remains (section 5, C8): a remaining household size that lacks one of the two study groups in a copy is left out as well.
+- **The bands are reference lines only** (section 3.5; decision record, entries 125 and 126). The student decided that the test score uses the difference itself. By entry 128 the bands are neither tested nor adjusted. Whether a band is shown beside a result in the writeup, and with which value, is not decided.
 - **The student's second round of guesses is not made yet.** It comes before any test set is opened. A request to people who repeat the work before then: please do not send the student any number of the test rows. (This request is the AI's suggestion; the student has not ruled on it.)
-- **Numbers that rest on very few people.** Some saved outputs hold such numbers. The Oregon cell of three-name households has 13 drawn and 2 not-drawn rows in the training copy, and `Analysis/09 Oregon household size and weights/` shows differences for it. Other saved outputs print a smallest or a largest value of a column, which is a value of a single person; examples are in `Analysis/01 training descriptions/`, `Analysis/05 Oregon spending cap/` and `Analysis/13 Story check/`. The AI has not gone through all saved outputs for such numbers. The project's rule for the writeup is that only numbers over groups of people go in. Whether these outputs are published with the code is the student's decision, and it is open.
+- **Numbers that rest on very few people.** The tracked files were reviewed for such numbers on 2026-11-19 (decision record, entry 122, which lists all places). The main ones: `Analysis/09 Oregon household size and weights/` shows differences for the Oregon cell of three-name households, in which one group has fewer than 5 people, and for three yes-or-no outcomes the number of those people who answered yes can be worked out from the printed difference. `Analysis/01 training descriptions/` prints the smallest and the largest value of 72 columns; of these 144 values, 23 are held by exactly one training row and 104 by 20 or more rows. `Analysis/05 Oregon spending cap/`, `Analysis/09` and `Analysis/13 Story check/` each print a largest value or its share. Section 4.2 of this guide gives the sizes of the three-name cell. **The student decided on 2026-11-20 that no numbers are withheld from the published files (entry 123)**, so all of these places stay as they are. The line of `SOURCES.md` on the writeup (only numbers over groups of people go in) was not changed by that decision.
 - **A misreading of a Stata file by pandas would not be detected**, because the copies are compared with what pandas reads. Two partial cross-checks exist (`Data pipeline/README.md`, section 10).
 - **The reference standard errors carry their own chance error** of about 1.6% each (section 4.3).
-- **Methods outside the course's list.** The redraws, the adjustment for the earlier value, the survey weights and the bounds by trimming were not taught in the course. They are explained in plain words in sections 3 and 5. Which of them the two-page writeup can hold is the student's decision.
+- **Methods outside the course's list.** The redraws, the adjustment for the earlier value, the survey weights and the bounds by trimming were not taught in the course. They are explained in plain words in sections 3 and 5. Which of them the two-page writeup can hold is the student's decision. Redraws from the control group only or from pooled units, and a check against a 5% line (folder 25), are not on the course's list either; they were calculated for comparison and are not part of the method.
 - **Platform.** The commands are written for a Unix shell. One test script of the pipeline (`test_pipeline_functions.py`) uses a module that exists only on Unix. Nothing was tried on Windows or macOS.
 
 ## 10. Notes for an AI agent that helps with a repeat
 
 1. The person accepts the data providers' terms. You do not create accounts, sign in or accept terms.
-2. Read data only through `health_data.load_training` or `health_data.iter_training`. Do not open `Data downloads` or `Data splits/test (locked)` from analysis code.
+2. Read data only through `health_data.load_training` or `health_data.iter_training`. Do not open `Data downloads` or `Data splits/test (locked)` from analysis code. The unit tables and row maps in `Data splits` are records of the split and hold no data value; `Analysis/29` reads two of them to count households.
 3. Print and report only numbers over groups of people: averages, shares, counts of groups. Never print a row, and never a value of a single person.
 4. Do not try to link the six Illinois files to each other, and do not try to find out who a person is.
 5. Run Python with `-I -B`. Install nothing without asking the person.
 6. Take every random number from a named seed, so that your own run can be repeated.
 7. Report a difference as you find it, with the command and the lines. Do not change code or settings until the numbers match.
-8. The decision record, the catalogue and the manifest name what the project's AI saw of whole-sample figures. If you see such a figure in a codebook or a paper, say so in your report.
+8. Do not run `apply_test_rule.py --side test`, and do not write into `Data splits/test_set_opening_log.csv`. Opening a test set is the person's own decision, made once with `Data pipeline/open_test_set.py`.
+9. The decision record, the catalogue and the manifest name what the project's AI saw of whole-sample figures. If you see such a figure in a codebook or a paper, say so in your report.

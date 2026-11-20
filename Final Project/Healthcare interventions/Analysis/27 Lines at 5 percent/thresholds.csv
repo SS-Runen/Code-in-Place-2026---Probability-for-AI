@@ -1,0 +1,13 @@
+row,outcome,unit,training_difference,standard_error,level,z,line_training_difference,line_test_difference,gap_line,gap_line_test_difference_low,gap_line_test_difference_high
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,0.050000,1.959964,1.554295,3.108589,0.340977,-2.608810,9.930786
+2,"Illinois high blood pressure, points",points,-0.270257,2.703435,0.050000,1.959964,5.298635,10.597270,0.122837,-9.724737,11.886793
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,0.050000,1.959964,93.351340,186.702680,0.188263,-326.545716,156.967308
+4,"Illinois any spending, points",points,-0.464697,1.126984,0.050000,1.959964,2.208848,4.417696,0.180497,-3.718094,7.435670
+5,"Illinois any primary-care visit, points",points,0.773182,1.890570,0.050000,1.959964,3.705449,7.410898,0.179700,-12.423603,6.238147
+6,"Illinois current smoker, points",points,-0.950033,0.535176,0.050000,1.959964,1.048926,2.097851,0.439428,-1.760572,9.360836
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,0.050000,1.959964,0.733591,1.467182,0.143775,-1.995113,1.260121
+8,"Oregon high blood pressure, points",points,-0.522367,1.140839,0.050000,1.959964,2.236003,4.472007,0.191319,-3.758608,7.937544
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,0.050000,1.959964,85.042682,170.085365,0.412887,-142.740138,693.036626
+10,"Oregon any out-of-pocket spending, points",points,-3.727850,1.114295,0.050000,1.959964,2.183978,4.367956,0.538911,-3.665704,33.488504
+11,"Oregon got all needed care, points",points,3.417405,1.069148,0.050000,1.959964,2.095492,4.190983,0.538668,-30.856424,3.517184
+12,"Oregon cholesterol checked, points",points,4.087716,1.025337,0.050000,1.959964,2.009624,4.019247,0.517948,-36.074787,3.373059

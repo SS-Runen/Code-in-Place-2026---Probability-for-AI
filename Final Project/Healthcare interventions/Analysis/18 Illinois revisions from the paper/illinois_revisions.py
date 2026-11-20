@@ -1,6 +1,7 @@
 """Revisions of the Illinois analysis prompted by the study's paper (Jones, Molitor and Reif, 2019), 2026-11-19.
 
-Training copies only, through health_data; no test copy is read.
+Training copies only, through health_data; no test copy is read. (Since 2026-11-20 adjusted_jobs takes the function that
+loads a copy as a parameter, with health_data.load_training as its default; see the note in chance_check.py.)
     1. Counts the paper states for the whole sample, recounted on the training copies (not expected to be equal,
        because the training copies hold four fifths of the people).
     2. The paper's comparisons can include the value of the outcome from before the programme as a control.
@@ -46,10 +47,10 @@ def differences(groups: dict, idx: dict | None) -> tuple:
     return plain, plain - (sxy / sxx) * (mean_x[1] - mean_x[0])
 
 
-def adjusted_jobs() -> list:
-    """Rows 3 to 6: (row, label, {group: (values after, values before, weights)}), on rows that have both values."""
-    claims = hd.load_training("illinois_wellness", "claims.csv")
-    surv = hd.load_training("illinois_wellness", "online_surveys.csv")
+def adjusted_jobs(load=hd.load_training) -> list:
+    """Rows 3 to 6: (row, label, {group: (values after, values before, weights)}), on rows that have both values. load(dataset, name) gives a copy; default: the training copies."""
+    claims = load("illinois_wellness", "claims.csv")
+    surv = load("illinois_wellness", "online_surveys.csv")
     jobs = [(3, "Monthly spending, dollars, weighted", claims, "spend_0816_0717", "spend_0715_0716", "covg_0816_0717", False),
             (4, "Any spending, points", claims, "nonzero_spend_0816_0717", "nonzero_spend_0715_0716", None, True),
             (5, "Any primary-care visit, points", claims, "pcp_any_visits_0816_0717", "pcp_any_visits_1015_0716", None, True),

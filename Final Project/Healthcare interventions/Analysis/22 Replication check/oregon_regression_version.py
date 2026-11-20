@@ -9,10 +9,12 @@ software will more likely fit one weighted line with indicator variables. This s
 that the two can be laid side by side. It is a comparison, not a change of the adopted method.
 
 The standard-software version, for each of the six Oregon outcomes, on the same rows:
-    outcome = start + change x drawn + a x (two on the list) + b x (three on the list), fitted by least squares
+    outcome = start + change x drawn + a x (two on the list), fitted by least squares
     with the weight weight_total_inp; "change" is reported. Its standard error lets the people of one household be
     alike ("clustered by household"): the usual sandwich formula with the small-sample factor
-    G/(G-1) x (N-1)/(N-K), for G households, N persons and K = 4 fitted numbers.
+    G/(G-1) x (N-1)/(N-K), for G households, N persons and K = 3 fitted numbers.
+Households with three names on the list are left out, as in the adopted version since 2026-11-20 (student, decision
+record, entry 138). Until then both versions included them, and the line had a third indicator.
 Training copies only, through health_data; no test copy is read. No random number is used.
 """
 from __future__ import annotations
@@ -49,9 +51,10 @@ def main() -> None:
     for row, col, is_yes_no in OUTCOMES:
         v = cc.yes_no(inp[col]) if is_yes_no else inp[col].astype("float64")
         w = inp.weight_total_inp.astype("float64")
-        keep = v.notna() & w.notna()
+        keep = v.notna() & w.notna() & ~inp.numhh_list.isin(aj.EXCLUDED_HOUSEHOLD_SIZES)
         k = inp[keep]
-        X = np.column_stack([np.ones(len(k)), k.treatment.to_numpy(dtype="float64"), (k.numhh_list == 2).to_numpy(dtype="float64"), (k.numhh_list == 3).to_numpy(dtype="float64")])
+        sizes = sorted(k.numhh_list.unique())   # one indicator for every household size but the smallest
+        X = np.column_stack([np.ones(len(k)), k.treatment.to_numpy(dtype="float64")] + [(k.numhh_list == size).to_numpy(dtype="float64") for size in sizes[1:]])
         coef, se = weighted_line(v[keep].to_numpy(), X, w[keep].to_numpy(), k.household_id.to_numpy())
         d, s = adopted[row]
         print(row, "|", col, "|", round(d, 2), "|", round(s, 3), "|", round(float(coef[1]), 2), "|", round(float(se[1]), 3), "|", len(k), "|", int(k.household_id.nunique()), "|",

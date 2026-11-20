@@ -1,0 +1,13 @@
+PASS | T1 | height of the standard normal curve at its centre | log10 height=-0.3990899342 second way=-0.3990899342
+PASS | T2 | log10 height equals the library's normal curve at 72 made-up points | largest difference=4.55e-13
+PASS | T3 | gap when the training and the test difference are both zero | gap=-0.0484550065 log10(2/sqrt 5)=-0.0484550065
+PASS | T4 | mirror image: all signs turned gives the same gap | gap=0.2149484515 mirrored=0.2149484515
+PASS | T5 | another unit of the outcome changes a score but not a gap | gap=0.2149484515 in the other unit=0.2149484515 score shift=0.8633228601 log10 of the factor=0.8633228601
+PASS | T6 | joint gap without correlation equals the sum of the single gaps | joint=0.2159103516 sum=0.2159103516
+PASS | T7 | joint gap with correlation equals the library's joint normal curves | joint=0.9268458784 second way=0.9268458784
+PASS | T8 | expected gap equals the numerical integral, 4 made-up outcomes, both stories | largest difference=3.57e-16
+PASS | T9 | chance of a gap above zero equals the share among 2,000,000 simulated values, 3 made-up outcomes, both stories | largest difference=0.00063 simulated/formula=0.2906/0.2908 0.3454/0.3448 0.1855/0.1856 0.7763/0.7762 0.3031/0.3028 0.5826/0.5827
+PASS | T10 | a guess equal to a story has a gap of zero against that story | gap=0.00e+00
+PASS | T11 | a spread of zero, a negative standard error, a wrong table of correlations and an unknown story are refused | refused=4 of 4
+PASS | T12 | worked example: training difference 4, standard error 1, test difference 3 | gap=0.396697 from the two heights=0.396697 heights effect=0.161434 no effect=0.064759
+tests | total=12 passed=12 failed=0

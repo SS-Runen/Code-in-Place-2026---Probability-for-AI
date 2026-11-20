@@ -2,6 +2,8 @@
 
 Made by `adopted_versions.py` on the training copies. Difference = lever group minus control group. No test copy was read.
 
+**State of 2026-11-19.** Rows 7 to 12 include the households with three names on the lottery list. Since the student's decision of entry 138 (2026-11-20) the reference results leave them out; the current numbers are in `22 Replication check/reference_results.csv`.
+
 | # | Outcome | Version | Difference | Standard error | In standard errors | 95% of redraws | Band | Falls in |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Illinois systolic blood pressure, mm Hg | plain | -0.92 | 0.79 | -1.15 | -2.51 to +0.64 | 5 | same |

@@ -39,7 +39,7 @@ def main() -> None:
               round(100 * float(others.std(ddof=1)) / reference, 2), "|", round(float(np.abs(relative).max()), 2), "|", round(d / reference, 2), "|", round(d / float(others.max()), 2), "|", round(d / float(others.min()), 2))
     a = np.abs(np.array(all_relative))
     print("all outcomes together | standard errors recalculated", len(a), "| largest distance from the reference, percent", round(worst, 2),
-          "| within 3 percent", int((a <= 3).sum()), "| within 5 percent", int((a <= 5).sum()), "| within 7 percent", int((a <= 7).sum()))
+          "| within 3 percent", int((a <= 3).sum()), "| within 5 percent", int((a <= 5).sum()), "| within 7 percent", int((a <= 7).sum()), "| within 8 percent", int((a <= 8).sum()))
 
 
 if __name__ == "__main__":

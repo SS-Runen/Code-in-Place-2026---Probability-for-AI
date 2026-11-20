@@ -3,7 +3,7 @@
 List every dataset and outside source here: its name, where you got it (a
 link), and its license. Your agent should add to this as you go.
 
-State of 2026-11-19. This file covers the healthcare variant of the project.
+State of 2026-11-19, with a note on data left out added on 2026-11-20. This file covers the healthcare variant of the project.
 Full details of every download (file sizes, hashes, who downloaded what and
 when) are in `Data downloads/Download manifest.md`. This file lies in the folder
 `Healthcare interventions` since entry 120; paths are written from there.
@@ -20,6 +20,12 @@ another person can repeat the work from their own download, is in
 
 Under the terms above, only numbers computed over groups of people
 (averages, shares, counts of groups) may go into the writeup.
+
+Not every row of these data is used. In the Oregon data, households with
+three names on the lottery list are left out of the analysis by the
+student's decision (2026-11-20), and a row is unused where a value it needs
+is missing. What is left out, why, and how many households and rows it
+concerns is in `Data left out of the analysis.md`. No data file was changed.
 
 ## Example data of the starter bundle (not part of the project)
 

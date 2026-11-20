@@ -1,0 +1,12 @@
+PASS | T1 | cells: shares, levels and difference equal a calculation by hand, and the difference equals the project's function | shares=[0.5, 0.5] lever=3.7500 control=3.0000 difference=0.7500 project=0.7500 by hand=0.5, 0.5, 3.75, 3.0, 0.75
+PASS | T2 | adjusted comparison: slope and difference equal a least-squares solver, the averages equal a calculation by hand, plain + adjustment = difference | slope=1.835910 solver=1.835910 difference=3.019025 solver=3.019025 project=3.019025
+PASS | T3 | nothing redrawn: every recalculated difference is the difference of the data as they are | redraws=200 largest distance from the plain difference=0.00e+00
+PASS | T4 | one group redrawn: the spread equals that group's spread between units / square root of its size | lever: redraws=0.7100 formula=0.7109 | control: redraws=0.6182 formula=0.6160
+PASS | T5 | both groups redrawn: the spread equals the formula for two separate groups, and the root of the two parts' squares | redraws=0.9378 formula=0.9406 root of the parts=0.9414
+PASS | T6 | lever group's place drawn from the control group's units: the spread equals the control group's spread between units / square root of the lever group's size | redraws=0.3878 formula=0.3896 ratio to the lever group's own part=0.5463 ratio of the two spreads between units=0.5481
+PASS | T7 | adjusted comparison: when the later value follows the earlier one exactly with one slope and the lever group is shifted by 5, every redraw gives 5, whichever group is redrawn | largest distance from 5=2.49e-14
+PASS | T8 | the numbers of units held in the two places are counted per cell, and an unknown kind is refused | cells=[(3, 2), (2, 3)] groups=[(5, 4)]
+PASS | T9 | redraws that are no multiple of the batch, an unknown place, a wrong count of size pairs, a held place of another size, a size of zero and two parts of zero are refused | refused=6 of 6
+PASS | T10 | the same purpose text gives the same redraws, another purpose text gives others | equal with the same purpose=True equal with another purpose=False
+PASS | T11 | root of two squares and share of a square, made-up parts 3 and 4 | root=5.0000 share=0.3600 by hand=5.0000, 0.3600
+tests | total=11 passed=11 failed=0

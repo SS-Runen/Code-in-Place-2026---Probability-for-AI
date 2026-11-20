@@ -7,6 +7,11 @@ For each: the difference (lever group minus control group), its standard error f
 difference in standard errors, how close the redraws are to a normal curve, and the share of redraws in each of the
 student's categories. Then what the draft test rule would predict for the locked test set, and a check of that
 rule's size factor for the four adjusted rows. Training copies only, through health_data; no test copy is read.
+
+Note of 2026-11-20: the Oregon rows 7 to 12 of this script include the households with three names on the lottery
+list. By the student's decision of entry 138 the reference results leave them out since then
+(`22 Replication check/adopted_jobs.py` and `reference_results.csv`). This script and its saved output stay as the
+record of the state of 2026-11-19.
 """
 from __future__ import annotations
 
@@ -53,6 +58,7 @@ entries.sort(key=lambda e: e[0])
 print("=== 1 training copies, adopted versions")
 print("row | outcome | version | difference | standard error | in standard errors | 95 percent of redraws | skew | redraws within 1.96 standard errors, percent | band | redraws lower, same, higher, percent | falls in | chance the first guess gave it, percent")
 T1 = ["# The twelve differences in the adopted versions", "", "Made by `adopted_versions.py` on the training copies. Difference = lever group minus control group. No test copy was read.", "",
+      "**State of 2026-11-19.** Rows 7 to 12 include the households with three names on the lottery list. Since the student's decision of entry 138 (2026-11-20) the reference results leave them out; the current numbers are in `22 Replication check/reference_results.csv`.", "",
       "| # | Outcome | Version | Difference | Standard error | In standard errors | 95% of redraws | Band | Falls in |", "|---|---|---|---|---|---|---|---|---|"]
 T2 = ["", "## What the draft test rule would predict for the locked test set", "",
       "A draft by the AI, not accepted by the student. \"Effect\": normal curve around the training difference, spread √5 standard errors. \"No effect\": around 0, spread 2 standard errors.", "",

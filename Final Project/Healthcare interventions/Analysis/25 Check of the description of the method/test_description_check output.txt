@@ -1,0 +1,14 @@
+PASS | T1 | share to the left of z and two-sided chance equal the library's normal curve at 7 made-up points | largest difference=1.11e-16
+PASS | T2 | chance beyond a line equals the library's normal curve at 48 made-up points, and is 5 percent for a curve around 0 at Z95 spreads | largest difference=1.11e-16 at Z95=0.05000000
+PASS | T3 | chance beyond a line equals the share among 2,000,000 simulated values, 2 made-up cases | largest difference=0.00024 simulated/formula=0.1583/0.1581 0.4233/0.4233
+PASS | T4 | cells: the control-only source holds the control units in both places, the pooled source all units, and the sizes stay those of the real groups | units control only=2 pooled=5 sizes=[(3, 2)]
+PASS | T5 | groups: the same for the comparisons that are adjusted for an earlier value | units control only=2 pooled=6 sizes=[(4, 2)]
+PASS | T6 | control group only: with one control unit in a cell, or equal control values, every redrawn difference is exactly 0, whatever the lever group holds | redraws=200 largest absolute difference=0.0
+PASS | T7 | control group only: the spread of the redrawn differences equals the formula from the control group's spread and the two real group sizes | redraws=0.9844 formula=0.9882 ratio=0.9961 average=-0.0106
+PASS | T8 | both groups pooled: the spread equals the formula from the spread of all units together | redraws=1.2740 formula=1.2736 ratio=1.0004 average=-0.0065
+PASS | T9 | adjusted comparison, control group only: when the later value follows the earlier one exactly in the control group, every redrawn adjusted difference is 0 | redraws=300 largest absolute difference=4.44e-15
+PASS | T10 | two sets of 2,000 from the control group: the spread equals the formula for sets of that size | redraws=0.2886 formula=0.2893 ratio=0.9976
+PASS | T11 | the same purpose text gives the same redraws, another purpose text gives others | equal with the same purpose=True equal with another purpose=False
+PASS | T12 | an unknown source, redraws that are no multiple of the batch, a wrong count of size pairs, a spread of zero and a negative line are refused | refused=5 of 5
+PASS | T13 | share of redrawn differences at least as far from zero as a given difference, 6 made-up values | share=0.5000 by hand=0.5000
+tests | total=13 passed=13 failed=0

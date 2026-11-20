@@ -1,0 +1,82 @@
+=== 1 where the project's own redraws centre (each study group redrawn from itself, 2000 redraws, the project's seeds)
+row | outcome | units drawn per redraw: lever group, control group | training difference | average of the redrawn differences | spread of the redrawn differences = standard error | average minus training difference, in standard errors | difference and standard error equal reference_results.csv to 6 decimals
+1 | Illinois systolic blood pressure, mm Hg | 1131 477 | -0.915 | -0.914 | 0.793 | 0.002 | True
+2 | Illinois high blood pressure, points | 1131 477 | -0.270 | -0.378 | 2.703 | -0.040 | True
+3 | Illinois monthly spending, dollars | 1717 802 | 21.197 | 24.473 | 47.629 | 0.069 | True
+4 | Illinois any spending, points | 1717 802 | -0.465 | -0.449 | 1.127 | 0.014 | True
+5 | Illinois any primary-care visit, points | 1717 802 | 0.773 | 0.803 | 1.891 | 0.016 | True
+6 | Illinois current smoker, points | 1928 919 | -0.950 | -0.949 | 0.535 | 0.002 | True
+7 | Oregon systolic blood pressure, mm Hg | 4388 4285 | 0.092 | 0.091 | 0.374 | -0.003 | True
+8 | Oregon high blood pressure, points | 4388 4285 | -0.522 | -0.532 | 1.141 | -0.009 | True
+9 | Oregon out-of-pocket spending, dollars a year | 4391 4280 | -68.787 | -69.047 | 43.390 | -0.006 | True
+10 | Oregon any out-of-pocket spending, points | 4392 4284 | -3.728 | -3.705 | 1.114 | 0.021 | True
+11 | Oregon got all needed care, points | 4398 4294 | 3.417 | 3.434 | 1.069 | 0.015 | True
+12 | Oregon cholesterol checked, points | 4117 4026 | 4.088 | 4.081 | 1.025 | -0.006 | True
+=== 2 three ways of redrawing: each group from itself (the scripts), control group only (the description), both groups pooled; 20000 redraws for the second and the third way
+row | outcome | units to draw from: control group only, both groups pooled | standard error, each group from itself | control group only: average of the redrawn differences | their spread | spread as percent of the standard error | both groups pooled: average | spread | spread as percent of the standard error
+1 | Illinois systolic blood pressure, mm Hg | 477 1608 | 0.793 | -0.002 | 0.815 | 102.8 | -0.004 | 0.772 | 97.3
+2 | Illinois high blood pressure, points | 477 1608 | 2.703 | 0.029 | 2.724 | 100.8 | -0.003 | 2.714 | 100.4
+3 | Illinois monthly spending, dollars | 802 2519 | 47.629 | 0.210 | 42.564 | 89.4 | 0.439 | 50.699 | 106.4
+4 | Illinois any spending, points | 802 2519 | 1.127 | 0.010 | 1.124 | 99.7 | -0.005 | 1.171 | 103.9
+5 | Illinois any primary-care visit, points | 802 2519 | 1.891 | 0.008 | 1.973 | 104.4 | -0.016 | 1.958 | 103.6
+6 | Illinois current smoker, points | 919 2847 | 0.535 | -0.001 | 0.535 | 99.9 | 0.004 | 0.514 | 96.1
+7 | Oregon systolic blood pressure, mm Hg | 4285 8673 | 0.374 | -0.002 | 0.393 | 105.0 | 0.000 | 0.377 | 100.8
+8 | Oregon high blood pressure, points | 4285 8673 | 1.141 | -0.010 | 1.117 | 97.9 | 0.009 | 1.092 | 95.7
+9 | Oregon out-of-pocket spending, dollars a year | 4280 8671 | 43.390 | -0.301 | 44.925 | 103.5 | -0.132 | 44.435 | 102.4
+10 | Oregon any out-of-pocket spending, points | 4284 8676 | 1.114 | -0.001 | 1.130 | 101.4 | 0.018 | 1.103 | 99.0
+11 | Oregon got all needed care, points | 4294 8692 | 1.069 | 0.007 | 1.110 | 103.9 | -0.000 | 1.090 | 101.9
+12 | Oregon cholesterol checked, points | 4026 8143 | 1.025 | -0.004 | 1.051 | 102.5 | -0.001 | 1.050 | 102.5
+check by a formula, for the two plain differences (rows 1 and 2): spread of the source's values (denominator: number of values) x square root of (1 / lever size + 1 / control size)
+row | outcome | control group only: formula, redraws | both groups pooled: formula, redraws
+1 | Illinois systolic blood pressure, mm Hg | 0.821 0.815 | 0.764 0.772
+2 | Illinois high blood pressure, points | 2.730 2.724 | 2.730 2.714
+Oregon, households per household size that the comparison uses, drawn and not drawn; and the household sizes left out of it (student, entry 138), with their households drawn and not drawn
+row | outcome | sizes used: names on the list, households drawn, not drawn | sizes left out: names on the list, households drawn, not drawn
+7 | Oregon systolic blood pressure, mm Hg | 1: 3594 3758; 2: 794 527 | 3: 6 1
+8 | Oregon high blood pressure, points | 1: 3594 3758; 2: 794 527 | 3: 6 1
+9 | Oregon out-of-pocket spending, dollars a year | 1: 3597 3751; 2: 794 529 | 3: 6 1
+10 | Oregon any out-of-pocket spending, points | 1: 3598 3755; 2: 794 529 | 3: 6 1
+11 | Oregon got all needed care, points | 1: 3604 3765; 2: 794 529 | 3: 6 1
+12 | Oregon cholesterol checked, points | 1: 3338 3509; 2: 779 517 | 3: 6 1
+=== 3 the literal reading: two sets of 2000 persons, both drawn with replacement from the control group; 2000 redraws; Illinois only
+row | outcome | persons of the real groups: lever, control | spread of the difference between two sets of 2000 | standard error, each group from itself | first as percent of second
+1 | Illinois systolic blood pressure, mm Hg | 1131 477 | 0.473 | 0.793 | 59.7
+2 | Illinois high blood pressure, points | 1131 477 | 1.590 | 2.703 | 58.8
+3 | Illinois monthly spending, dollars | 1717 802 | 30.910 | 47.629 | 64.9
+4 | Illinois any spending, points | 1717 802 | 0.827 | 1.127 | 73.4
+5 | Illinois any primary-care visit, points | 1717 802 | 1.489 | 1.891 | 78.8
+6 | Illinois current smoker, points | 1928 919 | 0.435 | 0.535 | 81.2
+=== 4 the chance, if there is no effect, of a difference at least as far from zero as the training difference
+row | outcome | training difference | in standard errors | from the normal curve around 0 with the standard error, percent | counted among the 20000 redraws from the control group only: count, percent | counted among the redraws from both groups pooled: count, percent
+1 | Illinois systolic blood pressure, mm Hg | -0.915 | -1.15 | 24.845 | 5238 26.190 | 4694 23.470
+2 | Illinois high blood pressure, points | -0.270 | -0.10 | 92.037 | 18362 91.810 | 18372 91.860
+3 | Illinois monthly spending, dollars | 21.197 | 0.45 | 65.628 | 12295 61.475 | 13402 67.010
+4 | Illinois any spending, points | -0.465 | -0.41 | 68.009 | 13709 68.545 | 13868 69.340
+5 | Illinois any primary-care visit, points | 0.773 | 0.41 | 68.256 | 13874 69.370 | 13909 69.545
+6 | Illinois current smoker, points | -0.950 | -1.78 | 7.587 | 1562 7.810 | 1283 6.415
+7 | Oregon systolic blood pressure, mm Hg | 0.092 | 0.25 | 80.610 | 16262 81.310 | 16145 80.725
+8 | Oregon high blood pressure, points | -0.522 | -0.46 | 64.704 | 12822 64.110 | 12667 63.335
+9 | Oregon out-of-pocket spending, dollars a year | -68.787 | -1.59 | 11.289 | 2502 12.510 | 2366 11.830
+10 | Oregon any out-of-pocket spending, points | -3.728 | -3.35 | 0.082 | 25 0.125 | 14 0.070
+11 | Oregon got all needed care, points | 3.417 | 3.20 | 0.139 | 31 0.155 | 38 0.190
+12 | Oregon cholesterol checked, points | 4.088 | 3.99 | 0.007 | 1 0.005 | 1 0.005
+=== 5 a line at 5 percent on a locked test set (exact formulas): chance that the test difference lies further from zero than 1.959964 of its own standard errors, taken as 2.0 x the training standard error
+row | outcome | training difference in standard errors | if no effect is true, percent | if the true difference equals the training difference exactly, percent | if the story effect of the draft rule is true, percent
+1 | Illinois systolic blood pressure, mm Hg | -1.15 | 5.0 | 8.9 | 12.0
+2 | Illinois high blood pressure, points | -0.10 | 5.0 | 5.0 | 8.0
+3 | Illinois monthly spending, dollars | 0.45 | 5.0 | 5.6 | 8.6
+4 | Illinois any spending, points | -0.41 | 5.0 | 5.5 | 8.5
+5 | Illinois any primary-care visit, points | 0.41 | 5.0 | 5.5 | 8.5
+6 | Illinois current smoker, points | -1.78 | 5.0 | 14.4 | 17.4
+7 | Oregon systolic blood pressure, mm Hg | 0.25 | 5.0 | 5.2 | 8.1
+8 | Oregon high blood pressure, points | -0.46 | 5.0 | 5.6 | 8.6
+9 | Oregon out-of-pocket spending, dollars a year | -1.59 | 5.0 | 12.5 | 15.5
+10 | Oregon any out-of-pocket spending, points | -3.35 | 5.0 | 38.7 | 39.9
+11 | Oregon got all needed care, points | 3.20 | 5.0 | 35.9 | 37.4
+12 | Oregon cholesterol checked, points | 3.99 | 5.0 | 51.3 | 51.2
+=== 6 twelve outcomes, each checked at 5 percent: chance that at least one comes out below 5 percent if there is no effect in any of them
+way | chance, percent
+exact, if the twelve were separate pieces of evidence: 1 - 0.95^12 | 45.96
+check: correlations as in folder 24 | rows 1 and 2: 0.669 | rows 7 and 8: 0.704
+with the correlations between outcomes of one file, 200000 simulated sets (random numbers, not data) | 44.07
+exact, the six outcomes of one study alone, if separate: 1 - 0.95^6 | 26.49
