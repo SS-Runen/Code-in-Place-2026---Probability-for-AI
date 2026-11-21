@@ -94,6 +94,7 @@ SCRIPTS = (
     ("28 Program for the test rule", "apply_test_rule.py", BOTH),   # without arguments: the rehearsal on the training copies
     ("29 Three-name households", "test_three_name_households.py", ()),
     ("29 Three-name households", "three_name_households.py", BOTH),   # also reads two record files of the split: the unit table and one row map (no outcome)
+    ("30 Idempotence of the functions", "function_idempotence.py", BOTH),   # also hashes the training copies it reads
 )
 
 

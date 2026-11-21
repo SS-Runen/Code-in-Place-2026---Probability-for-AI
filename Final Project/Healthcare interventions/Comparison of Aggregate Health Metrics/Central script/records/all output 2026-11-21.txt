@@ -1,0 +1,378 @@
+software | python=3.14.10 numpy=2.5.4 pandas=3.1.1 scipy=1.18.1
+method folder | /home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics
+originals | recorded in originals.sha256=386 present=386 absent=0 bytes of the present ones=295727266
+split folder | copies present | generated files recorded=159
+split folder | built at=2026-11-19 15:34
+data copies | cares_philippines | training | files recorded=6 present=6 rows=13111 bytes recorded=4096300 bytes on disk=4096300
+data copies | cares_philippines | test | files recorded=6 present=6 rows=3092 bytes recorded=1012623 bytes on disk=1012623
+data copies | illinois_wellness | training | files recorded=6 present=6 rows=23202 bytes recorded=3695418 bytes on disk=3695418
+data copies | illinois_wellness | test | files recorded=6 present=6 rows=5802 bytes recorded=929470 bytes on disk=929470
+data copies | in_it_to_quit | training | files recorded=1 present=1 rows=249 bytes recorded=26021 bytes on disk=26021
+data copies | in_it_to_quit | test | files recorded=1 present=1 rows=62 bytes recorded=6693 bytes on disk=6693
+data copies | kenya_malaria_subsidy | training | files recorded=6 present=6 rows=24247 bytes recorded=2985945 bytes on disk=2985945
+data copies | kenya_malaria_subsidy | test | files recorded=6 present=6 rows=6180 bytes recorded=768793 bytes on disk=768793
+data copies | nhanes_2017_2018 | training | files recorded=4 present=4 rows=26276 bytes recorded=3621130 bytes on disk=3621130
+data copies | nhanes_2017_2018 | test | files recorded=4 present=4 rows=6569 bytes recorded=908737 bytes on disk=908737
+data copies | oregon_health_insurance | training | files recorded=9 present=9 rows=415438 bytes recorded=85602433 bytes on disk=85602433
+data copies | oregon_health_insurance | test | files recorded=9 present=9 rows=104131 bytes recorded=21506760 bytes on disk=21506760
+data copies | rand_hie_extract | training | files recorded=1 present=1 rows=16091 bytes recorded=4870374 bytes on disk=4870374
+data copies | rand_hie_extract | test | files recorded=1 present=1 rows=4099 bytes recorded=1235808 bytes on disk=1235808
+data copies | seguro_popular_mexico | training | files recorded=3 present=3 rows=26605 bytes recorded=54371510 bytes on disk=54371510
+data copies | seguro_popular_mexico | test | files recorded=3 present=3 rows=6220 bytes recorded=12571489 bytes on disk=12571489
+data copies | uganda_hiv_retesting | training | files recorded=1 present=1 rows=420 bytes recorded=328565 bytes on disk=328565
+data copies | uganda_hiv_retesting | test | files recorded=1 present=1 rows=104 bytes recorded=84636 bytes on disk=84636
+test set | uganda_hiv_retesting | locked
+test set | nhanes_2017_2018 | locked
+test set | illinois_wellness | locked
+test set | in_it_to_quit | locked
+test set | cares_philippines | locked
+test set | oregon_health_insurance | locked
+test set | rand_hie_extract | locked
+test set | seguro_popular_mexico | locked
+test set | kenya_malaria_subsidy | locked
+analysis scripts | listed=44 with a saved output=43
+record of data file characteristics | lines=552 changed=2026-11-21 09:04 | Central script/records/data file characteristics.csv
+pipeline-tests | not run | no --sandbox was given
+fingerprint before | files=688
+datasets in use (read by the chain 'adopted') | 2 | illinois_wellness, oregon_health_insurance
+PASS | S0 | build record | salt, test share and split version recorded at build equal the constants of the code | salt equal=True test share recorded=1/5 code=1/5 version recorded=1 code=1
+PASS | O1 | all original files | SHA-256 equals the recorded baseline | files in baseline=386 equal=386 changed=0 missing=0 new since baseline=0
+PASS | O2 | files hashed when they arrived | first 16 hex digits of SHA-256 equal the value recorded at download | files=20 equal=20 different=0
+PASS | O3 | all original files | every data file has a tag | files=386 unclassified data files=0
+PASS | A | uganda_hiv_retesting | studyid differs on every row | rows=524 distinct=524
+PASS | A | uganda_hiv_retesting | studygroup is present on every row | missing=0
+PASS | S5 | uganda_hiv_retesting | stored unit table and row maps equal a fresh computation from the originals | units=524 files=1 unit table equal=True row maps equal=True
+PASS | S3 | uganda_hiv_retesting | no unit has rows on both sides, across all files of the dataset | units=524 on both sides=0 rows without a side=0
+PASS | S4 | uganda_hiv_retesting | test units per stratum = units/5 rounded half up | strata=3 units=524 test units=104 strata with another count=0
+PASS | S1 | uganda_hiv_retesting/aim3trial_final.csv | rows(training) + rows(test) = rows(original) | 420 + 104 = 524; original 524
+PASS | S2 | uganda_hiv_retesting/aim3trial_final.csv | copies put back in the original order equal the original, cell by cell | rows=524 columns=261 cells=136764
+PASS | A | nhanes_2017_2018 | mortality file: SEQN differs on every line | lines=9254 distinct=9254
+PASS | A | nhanes_2017_2018 | COT_J.csv: SEQN differs on every row | rows=7936 distinct=7936
+PASS | A | nhanes_2017_2018 | COT_J.csv: every SEQN is in the mortality file | not found=0
+PASS | A | nhanes_2017_2018 | BIOPRO_J.csv: SEQN differs on every row | rows=6401 distinct=6401
+PASS | A | nhanes_2017_2018 | BIOPRO_J.csv: every SEQN is in the mortality file | not found=0
+PASS | A | nhanes_2017_2018 | DEMO_J.csv: SEQN differs on every row | rows=9254 distinct=9254
+PASS | A | nhanes_2017_2018 | DEMO_J.csv: every SEQN is in the mortality file | not found=0
+PASS | S5 | nhanes_2017_2018 | stored unit table and row maps equal a fresh computation from the originals | units=9254 files=4 unit table equal=True row maps equal=True
+PASS | S3 | nhanes_2017_2018 | no unit has rows on both sides, across all files of the dataset | units=9254 on both sides=0 rows without a side=0
+PASS | S4 | nhanes_2017_2018 | test units per stratum = units/5 rounded half up | strata=3 units=9254 test units=1851 strata with another count=0
+PASS | S1 | nhanes_2017_2018/NHANES_2017_2018_MORT_2019_PUBLIC.dat | rows(training) + rows(test) = rows(original) | 7403 + 1851 = 9254; original 9254
+PASS | S2 | nhanes_2017_2018/NHANES_2017_2018_MORT_2019_PUBLIC.dat | every line of the copies is the same bytes as the original line | lines=9254 header lines=0
+PASS | S1 | nhanes_2017_2018/COT_J.csv | rows(training) + rows(test) = rows(original) | 6340 + 1596 = 7936; original 7936
+PASS | S2 | nhanes_2017_2018/COT_J.csv | copies put back in the original order equal the original, cell by cell | rows=7936 columns=5 cells=39680
+PASS | S1 | nhanes_2017_2018/BIOPRO_J.csv | rows(training) + rows(test) = rows(original) | 5130 + 1271 = 6401; original 6401
+PASS | S2 | nhanes_2017_2018/BIOPRO_J.csv | copies put back in the original order equal the original, cell by cell | rows=6401 columns=41 cells=262441
+PASS | S1 | nhanes_2017_2018/DEMO_J.csv | rows(training) + rows(test) = rows(original) | 7403 + 1851 = 9254; original 9254
+PASS | S2 | nhanes_2017_2018/DEMO_J.csv | copies put back in the original order equal the original, cell by cell | rows=9254 columns=46 cells=425684
+PASS | A | illinois_wellness | every file has the same number of rows | row counts=[4834]
+PASS | S5 | illinois_wellness | stored unit table and row maps equal a fresh computation from the originals | units=4834 files=6 unit table equal=True row maps equal=True
+PASS | S3 | illinois_wellness | no unit has rows on both sides, across all files of the dataset | units=4834 on both sides=0 rows without a side=0
+PASS | S4 | illinois_wellness | test units per stratum = units/5 rounded half up | strata=1 units=4834 test units=967 strata with another count=0
+PASS | S1 | illinois_wellness/biometrics.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/biometrics.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=97 cells=468898
+PASS | S1 | illinois_wellness/claims.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/claims.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=58 cells=280372
+PASS | S1 | illinois_wellness/firm_admin.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/firm_admin.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=27 cells=130518
+PASS | S1 | illinois_wellness/marathon.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/marathon.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=9 cells=43506
+PASS | S1 | illinois_wellness/online_surveys.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/online_surveys.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=93 cells=449562
+PASS | S1 | illinois_wellness/participation.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/participation.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=21 cells=101514
+PASS | A | in_it_to_quit | I2Q_Tables_Data.csv: treatment is present on every row | rows=311 missing=0
+PASS | S5 | in_it_to_quit | stored unit table and row maps equal a fresh computation from the originals | units=311 files=1 unit table equal=True row maps equal=True
+PASS | S3 | in_it_to_quit | no unit has rows on both sides, across all files of the dataset | units=311 on both sides=0 rows without a side=0
+PASS | S4 | in_it_to_quit | test units per stratum = units/5 rounded half up | strata=4 units=311 test units=62 strata with another count=0
+PASS | S1 | in_it_to_quit/I2Q_Tables_Data.csv | rows(training) + rows(test) = rows(original) | 249 + 62 = 311; original 311
+PASS | S2 | in_it_to_quit/I2Q_Tables_Data.csv | copies put back in the original order equal the original, cell by cell | rows=311 columns=27 cells=8397
+PASS | S2m | in_it_to_quit/I2Q_Tables_Data.csv | extended missing codes (.a to .z) in the copies equal the original | cells in original=19 in copies=19
+PASS | A | cares_philippines | 6-month file (combined4): (old_new, caresid) differs on every row | rows=2653 distinct=2653
+PASS | A | cares_philippines | 6-month file (combined4): account number cid differs on every row that has one | rows with cid=127 distinct=127
+PASS | A | cares_philippines | cares6m.combined3_preanalysis.csv: (old_new, caresid) differs on every row | rows=2653 distinct=2653
+PASS | A | cares_philippines | cares6m.combined3_preanalysis.csv: every person is in the 6-month file (combined4) | not found=0
+PASS | A | cares_philippines | cares6m.combined3_preanalysis.csv: group3 equals the 6-month file (combined4) for every person | different=0
+PASS | A | cares_philippines | cares6m.combined3_preanalysis.csv: cid points to the same person as in the 6-month file (combined4) | rows with cid=127 different=0
+PASS | A | cares_philippines | cares1yr_preanalysis.csv: (old_new, caresid) differs on every row | rows=2000 distinct=2000
+PASS | A | cares_philippines | cares1yr_preanalysis.csv: every person is in the 6-month file (combined4) | not found=0
+PASS | A | cares_philippines | cares1yr_preanalysis.csv: group3 equals the 6-month file (combined4) for every person | different=0
+PASS | A | cares_philippines | cares1yr_preanalysis.csv: cid points to the same person as in the 6-month file (combined4) | rows with cid=85 different=0
+PASS | A | cares_philippines | cares_deposit.csv: cid is present on every row | rows=3405 missing=0
+PASS | A | cares_philippines | cared_deposit_formerge.csv: cid is present on every row | rows=3282 missing=0
+PASS | A | cares_philippines | cares_deposit_final.csv: cid is present on every row | rows=2210 missing=0
+PASS | S5 | cares_philippines | stored unit table and row maps equal a fresh computation from the originals | units=2770 files=6 unit table equal=True row maps equal=True
+PASS | S3 | cares_philippines | no unit has rows on both sides, across all files of the dataset | units=2770 on both sides=0 rows without a side=0
+PASS | S4 | cares_philippines | test units per stratum = units/5 rounded half up | strata=4 units=2770 test units=553 strata with another count=0
+PASS | S1 | cares_philippines/cares6m.combined4_preanalysis.csv | rows(training) + rows(test) = rows(original) | 2123 + 530 = 2653; original 2653
+PASS | S2 | cares_philippines/cares6m.combined4_preanalysis.csv | copies put back in the original order equal the original, cell by cell | rows=2653 columns=256 cells=679168
+PASS | S1 | cares_philippines/cares6m.combined3_preanalysis.csv | rows(training) + rows(test) = rows(original) | 2123 + 530 = 2653; original 2653
+PASS | S2 | cares_philippines/cares6m.combined3_preanalysis.csv | copies put back in the original order equal the original, cell by cell | rows=2653 columns=254 cells=673862
+PASS | S1 | cares_philippines/cares1yr_preanalysis.csv | rows(training) + rows(test) = rows(original) | 1599 + 401 = 2000; original 2000
+PASS | S2 | cares_philippines/cares1yr_preanalysis.csv | copies put back in the original order equal the original, cell by cell | rows=2000 columns=268 cells=536000
+PASS | S1 | cares_philippines/cares_deposit.csv | rows(training) + rows(test) = rows(original) | 2811 + 594 = 3405; original 3405
+PASS | S2 | cares_philippines/cares_deposit.csv | copies put back in the original order equal the original, cell by cell | rows=3405 columns=17 cells=57885
+PASS | S1 | cares_philippines/cared_deposit_formerge.csv | rows(training) + rows(test) = rows(original) | 2713 + 569 = 3282; original 3282
+PASS | S2 | cares_philippines/cared_deposit_formerge.csv | copies put back in the original order equal the original, cell by cell | rows=3282 columns=20 cells=65640
+PASS | S1 | cares_philippines/cares_deposit_final.csv | rows(training) + rows(test) = rows(original) | 1742 + 468 = 2210; original 2210
+PASS | S2 | cares_philippines/cares_deposit_final.csv | copies put back in the original order equal the original, cell by cell | rows=2210 columns=16 cells=35360
+PASS | A | oregon_health_insurance | descriptive file: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | lottery result is the same for all members of a household | households=66385 with two results=0
+PASS | A | oregon_health_insurance | numhh_list is the same for all members of a household | households=66385 with two values=0
+PASS | A | oregon_health_insurance | oregonhie_stateprograms_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_stateprograms_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey0m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey0m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey6m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey6m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey12m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey12m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_inperson_vars.csv: person_id differs on every row | rows=20745 distinct=20745
+PASS | A | oregon_health_insurance | oregonhie_inperson_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_ed_vars.csv: person_id differs on every row | rows=24646 distinct=24646
+PASS | A | oregon_health_insurance | oregonhie_ed_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_patterns_vars.csv: person_id differs on every row | rows=24646 distinct=24646
+PASS | A | oregon_health_insurance | oregonhie_patterns_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregon_voting_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregon_voting_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | S5 | oregon_health_insurance | stored unit table and row maps equal a fresh computation from the originals | units=66385 files=9 unit table equal=True row maps equal=True
+PASS | S3 | oregon_health_insurance | no unit has rows on both sides, across all files of the dataset | units=66385 on both sides=0 rows without a side=0
+PASS | S4 | oregon_health_insurance | test units per stratum = units/5 rounded half up | strata=6 units=66385 test units=13278 strata with another count=0
+PASS | S1 | oregon_health_insurance/oregonhie_descriptive_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_descriptive_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=22 cells=1648284
+PASS | S1 | oregon_health_insurance/oregonhie_stateprograms_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_stateprograms_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=36 cells=2697192
+PASS | S1 | oregon_health_insurance/oregonhie_survey0m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey0m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=123 cells=9215406
+PASS | S1 | oregon_health_insurance/oregonhie_survey6m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey6m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=133 cells=9964626
+PASS | S1 | oregon_health_insurance/oregonhie_survey12m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey12m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=150 cells=11238300
+PASS | S1 | oregon_health_insurance/oregonhie_inperson_vars.csv | rows(training) + rows(test) = rows(original) | 16466 + 4279 = 20745; original 20745
+PASS | S2 | oregon_health_insurance/oregonhie_inperson_vars.csv | copies put back in the original order equal the original, cell by cell | rows=20745 columns=89 cells=1846305
+PASS | S1 | oregon_health_insurance/oregonhie_ed_vars.csv | rows(training) + rows(test) = rows(original) | 19675 + 4971 = 24646; original 24646
+PASS | S2 | oregon_health_insurance/oregonhie_ed_vars.csv | copies put back in the original order equal the original, cell by cell | rows=24646 columns=88 cells=2168848
+PASS | S1 | oregon_health_insurance/oregonhie_patterns_vars.csv | rows(training) + rows(test) = rows(original) | 19675 + 4971 = 24646; original 24646
+PASS | S2 | oregon_health_insurance/oregonhie_patterns_vars.csv | copies put back in the original order equal the original, cell by cell | rows=24646 columns=35 cells=862610
+PASS | S1 | oregon_health_insurance/oregon_voting_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregon_voting_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=135 cells=10114470
+PASS | A | rand_hie_extract | every person (zper) falls in exactly one family-like group | persons=5912 in two groups=0 groups=1898
+PASS | A | rand_hie_extract | (zper, year) differs on every row | rows=20190
+PASS | S5 | rand_hie_extract | stored unit table and row maps equal a fresh computation from the originals | units=1898 files=1 unit table equal=True row maps equal=True
+PASS | S3 | rand_hie_extract | no unit has rows on both sides, across all files of the dataset | units=1898 on both sides=0 rows without a side=0
+PASS | S4 | rand_hie_extract | test units per stratum = units/5 rounded half up | strata=18 units=1898 test units=379 strata with another count=0
+PASS | S1 | rand_hie_extract/RandHIE.csv | rows(training) + rows(test) = rows(original) | 16091 + 4099 = 20190; original 20190
+PASS | S2 | rand_hie_extract/RandHIE.csv | every line of the copies is the same bytes as the original line | lines=20190 header lines=1
+PASS | A | seguro_popular_mexico | pair list: cluster differs on every row | rows=100 distinct=100
+PASS | A | seguro_popular_mexico | pair list: every pair has two clusters, one of them treated | pairs=50
+PASS | A | seguro_popular_mexico | ALL.csv: every household's cluster is in the pair list | households=32515 not found=0
+PASS | A | seguro_popular_mexico | ALL.csv: treatment equals the pair list for every household | different=0
+PASS | A | seguro_popular_mexico | combined6statesfinal.csv: cluster differs on every row | rows=210 distinct=210
+PASS | S5 | seguro_popular_mexico | stored unit table and row maps equal a fresh computation from the originals | units=160 files=3 unit table equal=True row maps equal=True
+PASS | S3 | seguro_popular_mexico | no unit has rows on both sides, across all files of the dataset | units=160 on both sides=0 rows without a side=0
+PASS | S4 | seguro_popular_mexico | test units per stratum = units/5 rounded half up | strata=2 units=160 test units=32 strata with another count=0
+PASS | S1 | seguro_popular_mexico/ALL.csv | rows(training) + rows(test) = rows(original) | 26357 + 6158 = 32515; original 32515
+PASS | S2 | seguro_popular_mexico/ALL.csv | copies put back in the original order equal the original, cell by cell | rows=32515 columns=647 cells=21037205
+PASS | S1 | seguro_popular_mexico/clustmatchlist.csv | rows(training) + rows(test) = rows(original) | 80 + 20 = 100; original 100
+PASS | S2 | seguro_popular_mexico/clustmatchlist.csv | copies put back in the original order equal the original, cell by cell | rows=100 columns=18 cells=1800
+PASS | S1 | seguro_popular_mexico/combined6statesfinal.csv | rows(training) + rows(test) = rows(original) | 168 + 42 = 210; original 210
+PASS | S2 | seguro_popular_mexico/combined6statesfinal.csv | copies put back in the original order equal the original, cell by cell | rows=210 columns=117 cells=24570
+PASS | A | kenya_malaria_subsidy | main file: householdid differs on every row | rows=2789 distinct=2789
+PASS | A | kenya_malaria_subsidy | ACT_BaselineMal_FINAL_pub.csv: price equals the main file on every row | rows=4281 different=0
+PASS | A | kenya_malaria_subsidy | ACT_IllLvlMainWithMalProbs_FINAL_pub.csv: price equals the main file on every row | rows=7051 different=0
+PASS | S5 | kenya_malaria_subsidy | stored unit table and row maps equal a fresh computation from the originals | units=4443 files=6 unit table equal=True row maps equal=True
+PASS | S3 | kenya_malaria_subsidy | no unit has rows on both sides, across all files of the dataset | units=4443 on both sides=0 rows without a side=0
+PASS | S4 | kenya_malaria_subsidy | test units per stratum = units/5 rounded half up | strata=9 units=4443 test units=889 strata with another count=0
+PASS | S1 | kenya_malaria_subsidy/ACT_AllMain_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 2231 + 558 = 2789; original 2789
+PASS | S2 | kenya_malaria_subsidy/ACT_AllMain_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=2789 columns=81 cells=225909
+PASS | S1 | kenya_malaria_subsidy/ACT_BaselineMal_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 3364 + 917 = 4281; original 4281
+PASS | S2 | kenya_malaria_subsidy/ACT_BaselineMal_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=4281 columns=21 cells=89901
+PASS | S1 | kenya_malaria_subsidy/ACT_HHFollowUp_All_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 2432 + 600 = 3032; original 3032
+PASS | S2 | kenya_malaria_subsidy/ACT_HHFollowUp_All_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=3032 columns=27 cells=81864
+PASS | S1 | kenya_malaria_subsidy/ACT_IllLvlMainWithMalProbs_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 5608 + 1443 = 7051; original 7051
+PASS | S2 | kenya_malaria_subsidy/ACT_IllLvlMainWithMalProbs_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=7051 columns=106 cells=747406
+PASS | S1 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 8924 + 2232 = 11156; original 11156
+PASS | S2 | kenya_malaria_subsidy/ACT_PharmLogPos_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=11156 columns=17 cells=189652
+PASS | S1 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | rows(training) + rows(test) = rows(original) | 1688 + 430 = 2118; original 2118
+PASS | S2 | kenya_malaria_subsidy/ACT_NonProjectTxns_FINAL_pub.csv | copies put back in the original order equal the original, cell by cell | rows=2118 columns=16 cells=33888
+PASS | S6 | all generated files (copies, row maps, unit tables, schemas) | SHA-256 equals the value recorded at build | files=159 equal=159 different or missing=0
+PASS | S7 | training, test, unit, row-map and schema folders | no file other than the recorded ones | unexpected files=0
+PASS | O4 | all original files | SHA-256 still equals the baseline after the checks have run | files in baseline=386 changed or missing=0
+state | test sets opened (log entries)=0 | built at=2026-11-19 15:34
+checks | total=162 passed=162 failed=0
+after verify | compared with the state before the first part
+fingerprints | files before=688 after=688 new=0 gone=0 other content=0
+baseline | created | files=386
+PASS | O1 | all original files | SHA-256 equals the recorded baseline | files in baseline=386 equal=386 changed=0 missing=0 new since baseline=0
+PASS | O2 | files hashed when they arrived | first 16 hex digits of SHA-256 equal the value recorded at download | files=20 equal=20 different=0
+PASS | O3 | all original files | every data file has a tag | files=386 unclassified data files=0
+built | illinois_wellness | files=6
+built | oregon_health_insurance | files=9
+PASS | S0 | build record | salt, test share and split version recorded at build equal the constants of the code | salt equal=True test share recorded=1/5 code=1/5 version recorded=1 code=1
+PASS | O1 | all original files | SHA-256 equals the recorded baseline | files in baseline=386 equal=386 changed=0 missing=0 new since baseline=0
+PASS | O2 | files hashed when they arrived | first 16 hex digits of SHA-256 equal the value recorded at download | files=20 equal=20 different=0
+PASS | O3 | all original files | every data file has a tag | files=386 unclassified data files=0
+PASS | A | illinois_wellness | every file has the same number of rows | row counts=[4834]
+PASS | S5 | illinois_wellness | stored unit table and row maps equal a fresh computation from the originals | units=4834 files=6 unit table equal=True row maps equal=True
+PASS | S3 | illinois_wellness | no unit has rows on both sides, across all files of the dataset | units=4834 on both sides=0 rows without a side=0
+PASS | S4 | illinois_wellness | test units per stratum = units/5 rounded half up | strata=1 units=4834 test units=967 strata with another count=0
+PASS | S1 | illinois_wellness/biometrics.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/biometrics.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=97 cells=468898
+PASS | S1 | illinois_wellness/claims.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/claims.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=58 cells=280372
+PASS | S1 | illinois_wellness/firm_admin.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/firm_admin.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=27 cells=130518
+PASS | S1 | illinois_wellness/marathon.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/marathon.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=9 cells=43506
+PASS | S1 | illinois_wellness/online_surveys.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/online_surveys.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=93 cells=449562
+PASS | S1 | illinois_wellness/participation.csv | rows(training) + rows(test) = rows(original) | 3867 + 967 = 4834; original 4834
+PASS | S2 | illinois_wellness/participation.csv | copies put back in the original order equal the original, cell by cell | rows=4834 columns=21 cells=101514
+PASS | A | oregon_health_insurance | descriptive file: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | lottery result is the same for all members of a household | households=66385 with two results=0
+PASS | A | oregon_health_insurance | numhh_list is the same for all members of a household | households=66385 with two values=0
+PASS | A | oregon_health_insurance | oregonhie_stateprograms_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_stateprograms_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey0m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey0m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey6m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey6m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_survey12m_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregonhie_survey12m_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_inperson_vars.csv: person_id differs on every row | rows=20745 distinct=20745
+PASS | A | oregon_health_insurance | oregonhie_inperson_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_ed_vars.csv: person_id differs on every row | rows=24646 distinct=24646
+PASS | A | oregon_health_insurance | oregonhie_ed_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregonhie_patterns_vars.csv: person_id differs on every row | rows=24646 distinct=24646
+PASS | A | oregon_health_insurance | oregonhie_patterns_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | A | oregon_health_insurance | oregon_voting_vars.csv: person_id differs on every row | rows=74922 distinct=74922
+PASS | A | oregon_health_insurance | oregon_voting_vars.csv: every person_id is in the descriptive file | not found=0
+PASS | S5 | oregon_health_insurance | stored unit table and row maps equal a fresh computation from the originals | units=66385 files=9 unit table equal=True row maps equal=True
+PASS | S3 | oregon_health_insurance | no unit has rows on both sides, across all files of the dataset | units=66385 on both sides=0 rows without a side=0
+PASS | S4 | oregon_health_insurance | test units per stratum = units/5 rounded half up | strata=6 units=66385 test units=13278 strata with another count=0
+PASS | S1 | oregon_health_insurance/oregonhie_descriptive_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_descriptive_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=22 cells=1648284
+PASS | S1 | oregon_health_insurance/oregonhie_stateprograms_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_stateprograms_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=36 cells=2697192
+PASS | S1 | oregon_health_insurance/oregonhie_survey0m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey0m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=123 cells=9215406
+PASS | S1 | oregon_health_insurance/oregonhie_survey6m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey6m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=133 cells=9964626
+PASS | S1 | oregon_health_insurance/oregonhie_survey12m_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregonhie_survey12m_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=150 cells=11238300
+PASS | S1 | oregon_health_insurance/oregonhie_inperson_vars.csv | rows(training) + rows(test) = rows(original) | 16466 + 4279 = 20745; original 20745
+PASS | S2 | oregon_health_insurance/oregonhie_inperson_vars.csv | copies put back in the original order equal the original, cell by cell | rows=20745 columns=89 cells=1846305
+PASS | S1 | oregon_health_insurance/oregonhie_ed_vars.csv | rows(training) + rows(test) = rows(original) | 19675 + 4971 = 24646; original 24646
+PASS | S2 | oregon_health_insurance/oregonhie_ed_vars.csv | copies put back in the original order equal the original, cell by cell | rows=24646 columns=88 cells=2168848
+PASS | S1 | oregon_health_insurance/oregonhie_patterns_vars.csv | rows(training) + rows(test) = rows(original) | 19675 + 4971 = 24646; original 24646
+PASS | S2 | oregon_health_insurance/oregonhie_patterns_vars.csv | copies put back in the original order equal the original, cell by cell | rows=24646 columns=35 cells=862610
+PASS | S1 | oregon_health_insurance/oregon_voting_vars.csv | rows(training) + rows(test) = rows(original) | 59937 + 14985 = 74922; original 74922
+PASS | S2 | oregon_health_insurance/oregon_voting_vars.csv | copies put back in the original order equal the original, cell by cell | rows=74922 columns=135 cells=10114470
+PASS | S6 | all generated files (copies, row maps, unit tables, schemas) | SHA-256 equals the value recorded at build | files=62 equal=62 different or missing=0
+PASS | S7 | training, test, unit, row-map and schema folders | no file other than the recorded ones | unexpected files=0
+PASS | O4 | all original files | SHA-256 still equals the baseline after the checks have run | files in baseline=386 changed or missing=0
+checks | total=63 passed=63 failed=0
+datasets in the build | 2 | illinois_wellness, oregon_health_insurance
+generated files, records | in the build=62 in the project for these datasets=62 only in the build=0 only in the project=0 records that differ=0
+generated files, hashed again | files=62 with the project's SHA-256=62 other content or missing=0
+original files | in the build's baseline=386 also recorded by the project=386 of them with the same SHA-256=386 with another SHA-256=0 not recorded by the project=0
+data copies among the generated files | 30 | training=15 test=15
+result | SAME
+second build | datasets=illinois_wellness,oregon_health_insurance | exit status baseline=0 build=0 comparison=0 | temporary folder deleted=True
+after the second build | compared with the state before the first part
+fingerprints | files before=688 after=688 new=0 gone=0 other content=0
+SAME | 01 training descriptions/describe_training.py | printed text equal to saved output=yes bytes=11258 | files in its folder=4 changed by the run=0
+SAME | 01 training descriptions/recount_plain_text.py | printed text equal to saved output=yes bytes=906 | files in its folder=4 changed by the run=0
+SAME | 02 Oregon column list/make_oregon_column_list.py | printed text=no saved output to compare with | files in its folder=2 changed by the run=0
+SAME | 03 Effectiveness measures/list_effectiveness_measures.py | printed text equal to saved output=yes bytes=11409 | files in its folder=7 changed by the run=0
+SAME | 03 Effectiveness measures/recount_plain_text.py | printed text equal to saved output=yes bytes=3654 | files in its folder=7 changed by the run=0
+SAME | 04 Scoring amounts/score_for_amounts_check.py | printed text equal to saved output=yes bytes=864 | files in its folder=2 changed by the run=0
+SAME | 05 Oregon spending cap/spending_cap_check.py | printed text equal to saved output=yes bytes=645 | files in its folder=2 changed by the run=0
+SAME | 06 First guesses form check/guess_form_check.py | printed text equal to saved output=yes bytes=3718 | files in its folder=4 changed by the run=0
+SAME | 06 First guesses form check/restated_guess_form_check.py | printed text equal to saved output=yes bytes=3032 | files in its folder=4 changed by the run=0
+SAME | 07 Money bands/money_bands.py | printed text equal to saved output=yes bytes=286 | files in its folder=2 changed by the run=0
+SAME | 08 Plain first comparison/plain_comparison.py | printed text equal to saved output=yes bytes=1606 | files in its folder=5 changed by the run=0
+SAME | 08 Plain first comparison/recount_plain_text.py | printed text equal to saved output=yes bytes=539 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/oregon_size_and_weights.py | printed text equal to saved output=yes bytes=1462 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/recount_plain_text.py | printed text equal to saved output=yes bytes=255 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/illinois_missing_values.py | printed text equal to saved output=yes bytes=2245 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/recount_plain_text.py | printed text equal to saved output=yes bytes=342 | files in its folder=5 changed by the run=0
+SAME | 11 Chance check/chance_check.py | printed text equal to saved output=yes bytes=2306 | files in its folder=3 changed by the run=0
+SAME | 12 Per person or summary/per_person_or_summary.py | printed text equal to saved output=yes bytes=1413 | files in its folder=2 changed by the run=0
+SAME | 13 Story check/story_check.py | printed text equal to saved output=yes bytes=3202 | files in its folder=2 changed by the run=0
+SAME | 14 Reward gap and scoring/reward_gap_and_scoring.py | printed text equal to saved output=yes bytes=2416 | files in its folder=2 changed by the run=0
+SAME | 15 Draft test rule/draft_test_rule.py | printed text equal to saved output=yes bytes=2501 | files in its folder=3 changed by the run=0
+SAME | 16 Three questions on the draft/three_questions.py | printed text equal to saved output=yes bytes=1704 | files in its folder=2 changed by the run=0
+SAME | 17 Spread cannot be optimised from one difference/one_difference.py | printed text equal to saved output=yes bytes=267 | files in its folder=2 changed by the run=0
+SAME | 18 Illinois revisions from the paper/illinois_revisions.py | printed text equal to saved output=yes bytes=1224 | files in its folder=3 changed by the run=0
+SAME | 19 Adopted versions/adopted_versions.py | printed text equal to saved output=yes bytes=3832 | files in its folder=3 changed by the run=0
+SAME | 20 How the adjustment and redraws work/adjustment_and_redraws.py | printed text equal to saved output=yes bytes=4023 | files in its folder=2 changed by the run=0
+SAME | 21 Method audit/method_audit.py | printed text equal to saved output=yes bytes=3453 | files in its folder=2 changed by the run=0
+SAME | 22 Replication check/reference_results.py | printed text equal to saved output=yes bytes=6035 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/redraw_tolerance.py | printed text equal to saved output=yes bytes=1835 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/oregon_regression_version.py | printed text equal to saved output=yes bytes=748 | files in its folder=12 changed by the run=0
+SAME | 23 Band yardsticks/band_yardsticks.py | printed text equal to saved output=yes bytes=13268 | files in its folder=4 changed by the run=0
+SAME | 24 Test rule without categories/test_score_rule.py | printed text equal to saved output=yes bytes=1681 | files in its folder=6 changed by the run=0
+SAME | 24 Test rule without categories/test_rule_without_categories.py | printed text equal to saved output=yes bytes=10929 | files in its folder=6 changed by the run=0
+SAME | 25 Check of the description of the method/test_description_check.py | printed text equal to saved output=yes bytes=2295 | files in its folder=5 changed by the run=0
+SAME | 25 Check of the description of the method/description_check.py | printed text equal to saved output=yes bytes=8569 | files in its folder=5 changed by the run=0
+SAME | 26 Which group gives which number/test_which_group.py | printed text equal to saved output=yes bytes=2211 | files in its folder=5 changed by the run=0
+SAME | 26 Which group gives which number/which_group.py | printed text equal to saved output=yes bytes=6892 | files in its folder=5 changed by the run=0
+SAME | 27 Lines at 5 percent/test_threshold_rule.py | printed text equal to saved output=yes bytes=3143 | files in its folder=7 changed by the run=0
+SAME | 27 Lines at 5 percent/thresholds.py | printed text equal to saved output=yes bytes=9841 | files in its folder=7 changed by the run=0
+SAME | 28 Program for the test rule/test_apply_test_rule.py | printed text equal to saved output=yes bytes=2765 | files in its folder=5 changed by the run=0
+SAME | 28 Program for the test rule/apply_test_rule.py | printed text equal to saved output=yes bytes=6481 | files in its folder=5 changed by the run=0
+SAME | 29 Three-name households/test_three_name_households.py | printed text equal to saved output=yes bytes=1220 | files in its folder=5 changed by the run=0
+SAME | 29 Three-name households/three_name_households.py | printed text equal to saved output=yes bytes=6061 | files in its folder=5 changed by the run=0
+SAME | 30 Idempotence of the functions/function_idempotence.py | printed text equal to saved output=yes bytes=2305 | files in its folder=2 changed by the run=0
+scripts | listed=44 same=44 different=0 not run=0 failed=0
+after run 1 of 2 of the scripts | compared with the state before the first part
+fingerprints | files before=688 after=688 new=0 gone=0 other content=0
+SAME | 01 training descriptions/describe_training.py | printed text equal to saved output=yes bytes=11258 | files in its folder=4 changed by the run=0
+SAME | 01 training descriptions/recount_plain_text.py | printed text equal to saved output=yes bytes=906 | files in its folder=4 changed by the run=0
+SAME | 02 Oregon column list/make_oregon_column_list.py | printed text=no saved output to compare with | files in its folder=2 changed by the run=0
+SAME | 03 Effectiveness measures/list_effectiveness_measures.py | printed text equal to saved output=yes bytes=11409 | files in its folder=7 changed by the run=0
+SAME | 03 Effectiveness measures/recount_plain_text.py | printed text equal to saved output=yes bytes=3654 | files in its folder=7 changed by the run=0
+SAME | 04 Scoring amounts/score_for_amounts_check.py | printed text equal to saved output=yes bytes=864 | files in its folder=2 changed by the run=0
+SAME | 05 Oregon spending cap/spending_cap_check.py | printed text equal to saved output=yes bytes=645 | files in its folder=2 changed by the run=0
+SAME | 06 First guesses form check/guess_form_check.py | printed text equal to saved output=yes bytes=3718 | files in its folder=4 changed by the run=0
+SAME | 06 First guesses form check/restated_guess_form_check.py | printed text equal to saved output=yes bytes=3032 | files in its folder=4 changed by the run=0
+SAME | 07 Money bands/money_bands.py | printed text equal to saved output=yes bytes=286 | files in its folder=2 changed by the run=0
+SAME | 08 Plain first comparison/plain_comparison.py | printed text equal to saved output=yes bytes=1606 | files in its folder=5 changed by the run=0
+SAME | 08 Plain first comparison/recount_plain_text.py | printed text equal to saved output=yes bytes=539 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/oregon_size_and_weights.py | printed text equal to saved output=yes bytes=1462 | files in its folder=5 changed by the run=0
+SAME | 09 Oregon household size and weights/recount_plain_text.py | printed text equal to saved output=yes bytes=255 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/illinois_missing_values.py | printed text equal to saved output=yes bytes=2245 | files in its folder=5 changed by the run=0
+SAME | 10 Illinois missing values/recount_plain_text.py | printed text equal to saved output=yes bytes=342 | files in its folder=5 changed by the run=0
+SAME | 11 Chance check/chance_check.py | printed text equal to saved output=yes bytes=2306 | files in its folder=3 changed by the run=0
+SAME | 12 Per person or summary/per_person_or_summary.py | printed text equal to saved output=yes bytes=1413 | files in its folder=2 changed by the run=0
+SAME | 13 Story check/story_check.py | printed text equal to saved output=yes bytes=3202 | files in its folder=2 changed by the run=0
+SAME | 14 Reward gap and scoring/reward_gap_and_scoring.py | printed text equal to saved output=yes bytes=2416 | files in its folder=2 changed by the run=0
+SAME | 15 Draft test rule/draft_test_rule.py | printed text equal to saved output=yes bytes=2501 | files in its folder=3 changed by the run=0
+SAME | 16 Three questions on the draft/three_questions.py | printed text equal to saved output=yes bytes=1704 | files in its folder=2 changed by the run=0
+SAME | 17 Spread cannot be optimised from one difference/one_difference.py | printed text equal to saved output=yes bytes=267 | files in its folder=2 changed by the run=0
+SAME | 18 Illinois revisions from the paper/illinois_revisions.py | printed text equal to saved output=yes bytes=1224 | files in its folder=3 changed by the run=0
+SAME | 19 Adopted versions/adopted_versions.py | printed text equal to saved output=yes bytes=3832 | files in its folder=3 changed by the run=0
+SAME | 20 How the adjustment and redraws work/adjustment_and_redraws.py | printed text equal to saved output=yes bytes=4023 | files in its folder=2 changed by the run=0
+SAME | 21 Method audit/method_audit.py | printed text equal to saved output=yes bytes=3453 | files in its folder=2 changed by the run=0
+SAME | 22 Replication check/reference_results.py | printed text equal to saved output=yes bytes=6035 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/redraw_tolerance.py | printed text equal to saved output=yes bytes=1835 | files in its folder=12 changed by the run=0
+SAME | 22 Replication check/oregon_regression_version.py | printed text equal to saved output=yes bytes=748 | files in its folder=12 changed by the run=0
+SAME | 23 Band yardsticks/band_yardsticks.py | printed text equal to saved output=yes bytes=13268 | files in its folder=4 changed by the run=0
+SAME | 24 Test rule without categories/test_score_rule.py | printed text equal to saved output=yes bytes=1681 | files in its folder=6 changed by the run=0
+SAME | 24 Test rule without categories/test_rule_without_categories.py | printed text equal to saved output=yes bytes=10929 | files in its folder=6 changed by the run=0
+SAME | 25 Check of the description of the method/test_description_check.py | printed text equal to saved output=yes bytes=2295 | files in its folder=5 changed by the run=0
+SAME | 25 Check of the description of the method/description_check.py | printed text equal to saved output=yes bytes=8569 | files in its folder=5 changed by the run=0
+SAME | 26 Which group gives which number/test_which_group.py | printed text equal to saved output=yes bytes=2211 | files in its folder=5 changed by the run=0
+SAME | 26 Which group gives which number/which_group.py | printed text equal to saved output=yes bytes=6892 | files in its folder=5 changed by the run=0
+SAME | 27 Lines at 5 percent/test_threshold_rule.py | printed text equal to saved output=yes bytes=3143 | files in its folder=7 changed by the run=0
+SAME | 27 Lines at 5 percent/thresholds.py | printed text equal to saved output=yes bytes=9841 | files in its folder=7 changed by the run=0
+SAME | 28 Program for the test rule/test_apply_test_rule.py | printed text equal to saved output=yes bytes=2765 | files in its folder=5 changed by the run=0
+SAME | 28 Program for the test rule/apply_test_rule.py | printed text equal to saved output=yes bytes=6481 | files in its folder=5 changed by the run=0
+SAME | 29 Three-name households/test_three_name_households.py | printed text equal to saved output=yes bytes=1220 | files in its folder=5 changed by the run=0
+SAME | 29 Three-name households/three_name_households.py | printed text equal to saved output=yes bytes=6061 | files in its folder=5 changed by the run=0
+SAME | 30 Idempotence of the functions/function_idempotence.py | printed text equal to saved output=yes bytes=2305 | files in its folder=2 changed by the run=0
+scripts | listed=44 same=44 different=0 not run=0 failed=0
+after run 2 of 2 of the scripts | compared with the state before the first part
+fingerprints | files before=688 after=688 new=0 gone=0 other content=0
+idempotence | no result differs and no file changed
+all | exit status status=0 idempotence=0

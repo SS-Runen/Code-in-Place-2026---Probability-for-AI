@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 SPLITS = HERE.parent / "Data splits"
 RECORDS = HERE / "records"
 README = (HERE / "README.md").read_text(encoding="utf-8")
-MANIFEST = (HERE.parent / "Data downloads" / "Download manifest.md").read_text(encoding="utf-8")
+MANIFEST = (HERE.parent.parent / "Data downloads" / "Download manifest.md").read_text(encoding="utf-8")
 SUMMARY = (SPLITS / "Split summary.md").read_text(encoding="utf-8")
 RESULTS: list[bool] = []
 

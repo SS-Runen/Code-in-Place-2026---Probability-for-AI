@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DOWNLOADS = HERE.parent / "Data downloads"
+DOWNLOADS = HERE.parent.parent / "Data downloads"   # the originals lie beside the method folder, shared by all analysis methods
 SPLITS = HERE.parent / "Data splits"
 MEMORY_BUDGET_MB = 1024   # stated budget for one full run of "verify" on all datasets
 

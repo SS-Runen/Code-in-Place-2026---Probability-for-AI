@@ -9,7 +9,8 @@ when) are in `Data downloads/Download manifest.md`. This file lies in the folder
 `Healthcare interventions` since entry 120; paths are written from there.
 Which columns of the data are used, how every number is calculated, and how
 another person can repeat the work from their own download, is in
-`Methods and replication guide.md`.
+`Comparison of Aggregate Health Metrics/Methods and replication guide.md`
+(moved there on 2026-11-21).
 
 ## Data used in the analysis
 
@@ -25,7 +26,8 @@ Not every row of these data is used. In the Oregon data, households with
 three names on the lottery list are left out of the analysis by the
 student's decision (2026-11-20), and a row is unused where a value it needs
 is missing. What is left out, why, and how many households and rows it
-concerns is in `Data left out of the analysis.md`. No data file was changed.
+concerns is in
+`Comparison of Aggregate Health Metrics/Data left out of the analysis.md`. No data file was changed.
 
 ## Example data of the starter bundle (not part of the project)
 

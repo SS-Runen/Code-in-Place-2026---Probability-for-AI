@@ -34,7 +34,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 PIPELINE = HERE / "split_pipeline.py"
-DOWNLOADS = HERE.parent / "Data downloads"
+DOWNLOADS = HERE.parent.parent / "Data downloads"   # the originals lie beside the method folder, shared by all analysis methods
 SPLITS = HERE.parent / "Data splits"
 SIDE_DIR = {"training": "training", "test": "test (locked)"}
 CHUNK_CELLS = 1_000_000           # cells of the original held in memory at a time in I3

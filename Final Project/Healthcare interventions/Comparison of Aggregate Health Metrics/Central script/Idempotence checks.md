@@ -1,0 +1,68 @@
+# Idempotence checks of this method: purpose, scope and rules
+
+Method "Comparison of Aggregate Health Metrics", final project, Probability for AI. Written by the AI (Claude) on 2026-11-21 at the student's order (decision record, entry 148). The student ordered the checks and set the rule of scope in section 3. The AI chose the mechanisms in section 4.
+
+This file is for anyone, a person or an AI agent, who has to decide how to check idempotence here, or whether a change calls for more checks.
+
+## 1. What "idempotent" means here
+
+A step is idempotent when doing it again changes nothing: the second run gives the same output as the first, byte for byte, and leaves every file and every input as it was.
+
+Three properties are checked. A step may fail any one of them alone.
+
+| Property | Meaning | An example of a failure |
+|---|---|---|
+| Same output | The same input gives the same output on every call or run. | A function that draws random numbers without a fixed seed. |
+| Nothing else changes | The step changes no input, no data file and no file other than its own products. | A function that sorts the table it was given in place. |
+| No hidden input | The output does not depend on what ran before, on the order of steps, on the clock or on a global setting. | A script whose numbers change when another script ran first. |
+
+## 2. Purpose
+
+- **A result must depend only on three things:** the downloaded files, the code, and the written decisions. If a step is not idempotent, something else decides the numbers as well, and nobody knows what.
+- **Replication needs it.** Another person who runs the work again and sees a different number must be able to conclude that the data or the code differ. That conclusion is only valid if a repeated run on the same data and code cannot differ.
+- **Partial runs need it.** The central script runs single segments and single steps. That is only safe if a step gives the same result alone as inside a full run, and if running it twice does no harm.
+- **The locked test sets need it.** The side of each unit must come out the same in every build. Otherwise a unit could be training data in one build and test data in another.
+
+## 3. Scope: which data the checks cover
+
+**The rule, set by the student:** the checks cover the data that the analysis uses. Extending them to datasets that no result uses is a waste of time and effort. Extending them because the analysis was extended to more data is mandatory.
+
+**How the rule is carried out:**
+- The datasets in use are the datasets read by the chain of steps behind the present results. That chain is named in `aggregate_comparison.py` (`RESULT_CHAIN`, now the steps 22, 27 and 28), and what each step reads is written in the table `SCRIPTS` of `Analysis/22 Replication check/replication_check.py`.
+- The central script works the list out from that table (function `scope`). On 2026-11-21 it gives two datasets: `illinois_wellness` and `oregon_health_insurance`.
+- The function checks (step 30) record which training copies the twelve comparisons ask the loader for, and check those. On 2026-11-21 these are five files.
+- So when the chain starts to read another dataset or file, the checks cover it without a further change. Nobody has to remember to extend them.
+- The project holds copies of seven more datasets, which no result uses. They are not rebuilt by these checks. The existing tests of the pipeline code use four of them as small test material (`Data pipeline/test_pipeline_functions.py`, test D6); that is a test of the code, not of this method's data.
+
+## 4. The mechanisms
+
+| Level | What is checked | Where | How to run it |
+|---|---|---|---|
+| Functions of the analysis | Each function behind the twelve results is called twice: same output bit for bit, input unchanged, global random state untouched; the twelve are also calculated in reverse order; the training copies keep their SHA-256. The check first shows that it catches made-up functions that break each rule. | `Analysis/30 Idempotence of the functions/function_idempotence.py` | `aggregate_comparison.py analysis --group functions` |
+| Functions of the data pipeline | The pure functions give the same output and leave their input unchanged; units come out on the same side from rows in shuffled order; builds under four Python hash seeds give the same bytes. | `Data pipeline/test_pipeline_functions.py` (groups U and D) | `aggregate_comparison.py pipeline-tests --sandbox <new folder>` |
+| One script | What it prints equals its saved output byte for byte; every file of its folder has the same SHA-256 after the run as before. | `replication_check.run_one` | `aggregate_comparison.py analysis` |
+| The data pipeline as a whole | The datasets in use are built a second time in a temporary folder outside the project. Every generated file (training copy, test copy, row map, unit table, schema) is compared by SHA-256 with the project's. The folder is then deleted. | `aggregate_comparison.py`, function `rebuild_and_compare` | `aggregate_comparison.py idempotence` |
+| Everything as a whole | Size and SHA-256 of every file of the method folder and of the downloads are taken before the first part and compared after `verify`, after the second build and after each run of the scripts. | `aggregate_comparison.py`, function `idempotence` | `aggregate_comparison.py idempotence` |
+
+`aggregate_comparison.py all` holds the last two lines.
+
+**Why a second build elsewhere, and not a second build in place.** The pipeline refuses to overwrite an existing copy. That rule protects the copies, so it stays. A build in another folder, compared file by file with the first, shows the same thing without touching the first.
+
+**Why hashes.** Two files with the same SHA-256 hold the same bytes. So equal hashes show that every row, every value and every summary statistic of two files are equal, without anyone reading a value. This matters for the test copies, which stay unread.
+
+## 5. Rules for whoever changes the method
+
+1. **A new function that the results pass through** gets a line in step 30: called twice, with the three properties of section 1.
+2. **A new analysis script** gets a line in the table `SCRIPTS`, with the datasets it reads, and a saved output. It is then covered at the level of one script and of the whole.
+3. **A new dataset or file that the results use** needs no change to the checks if rule 2 was followed. Run `aggregate_comparison.py idempotence` once and read the line "datasets in use": the new dataset must be named there. If it is not, the table `SCRIPTS` or `RESULT_CHAIN` is incomplete, and that is the thing to correct.
+4. **Do not extend the second build to datasets that no result uses.** It costs time and shows nothing about the results.
+5. **A step that must write the time or another changing value** (the build record does) writes it to a record file that is not among the compared files, and says so. It never writes it into a data file or a result.
+6. **A random step** takes its numbers from `health_data.analysis_rng("<purpose>")` and from nowhere else.
+7. **If a check fails, the failure is reported with its lines.** Nobody loosens a check, replaces a saved output or deletes a record to make it pass before the cause is known.
+
+## 6. What these checks do not show
+
+- They do not show that the method is right. A wrong calculation can be perfectly repeatable.
+- All runs were made on one computer with one version of Python, numpy, pandas and scipy. Another numpy version may draw other random numbers from the same seed (`Methods and replication guide.md`, section 7).
+- The record `build_info.json` holds the time of a build and differs between two builds by design. It is not among the compared generated files.
+- The second build reads the downloads and writes copies, test rows included, into a temporary folder. The files are hashed and no value is read. The folder is deleted when the comparison ends.

@@ -1,0 +1,16 @@
+PASS | T1 | a request without steps and limits names every row, in the table's order | rows=6 of 6
+PASS | T2 | a folder number names all scripts of that folder and no folder whose number only begins with it; number/script names one script; a leading zero is allowed | rows=['01/a.py', '01/b.py', '11/d.py']
+PASS | T3 | lowest and highest folder number bound the rows, alone and together with steps | rows=2
+PASS | T4 | a step that matches no row is refused, also when another step of the request matches | refused=3 of 3
+PASS | T5 | two fingerprints: new, gone and changed files are named; equal fingerprints give nothing | new=[('b', 'z')] gone=[('b', 'x')] changed=[('a', 'y')]
+PASS | T6 | a fingerprint holds size and SHA-256 of each file (the two published SHA-256 of 'abc' and of nothing), leaves cache folders out and ignores an absent folder | files=2
+PASS | T7 | a written record reads back as the same fingerprint; a data copy carries its rows and columns, a row map its rows, another file neither | lines=7
+PASS | T8 | the description of the copies gives files, rows and bytes per side; a copy with one changed value and the same size is found by its hash, and only it | lines=8
+PASS | T9 | the three states of a split folder are told apart, and a dataset is opened exactly when the opening log names it | states=['copies present', 'empty', 'records only']
+PASS | T10 | extraction: existing copies are described and skipped; records without copies, an existing rebuild folder and a rebuild folder inside the project stop it; no file is written in any of the four cases | exit status=(0, 2, 2, 2) files unchanged=True
+PASS | T11 | without the typed flag --student-decision nothing is opened, with or without a dataset and a reason, and the opening log keeps its SHA-256 | exit status=(2, 2) log unchanged=True
+PASS | T12 | every script of the table and every script a segment starts exists at the place the central script uses; every named group names existing steps | scripts in the table=44 missing=0 segment targets=7 absent=0 segments=10
+PASS | T13 | a folder counts as outside the project unless it is the project folder, lies in it (the downloads folder included) or contains it | cases right=6 of 6
+PASS | T15 | the datasets in use are worked out from the script table: those the named steps read and no other; a step added to the table that reads a further dataset widens them; for the chain behind the present results they are the two studies of the question | made-up cases right=4 of 4 datasets in use=('illinois_wellness', 'oregon_health_insurance')
+PASS | T14 | a request for a step that does not exist stops with status 2 before any script is started | exit status=2
+tests | total=15 passed=15 failed=0

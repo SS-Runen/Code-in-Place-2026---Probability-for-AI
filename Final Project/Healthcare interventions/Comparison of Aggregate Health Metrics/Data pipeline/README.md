@@ -13,8 +13,12 @@ No data here is invented or simulated. Every row of every copy is a row of a dow
 ```
 Healthcare interventions/
 ├── Data downloads/            the original files; the pipeline only reads them
-├── Methods and replication guide.md   variables, calculations, assumptions, a summary of this pipeline, steps to repeat the work
 ├── requirements.txt           the three packages the code imports, with the versions used
+└── Comparison of Aggregate Health Metrics/   everything of this analysis method (since 2026-11-21; the folders below lay directly in `Healthcare interventions` before)
+
+Comparison of Aggregate Health Metrics/
+├── aggregate_comparison.py    the central script: runs the pipeline, its checks and the analysis from one place
+├── Methods and replication guide.md   variables, calculations, assumptions, a summary of this pipeline, steps to repeat the work
 ├── Analysis/                  scripts that read the training copies, with their saved output (not made by the pipeline)
 ├── Data pipeline/             this folder: code and this description
 │   ├── split_pipeline.py      baseline, build, verify
@@ -126,7 +130,7 @@ From the evening of 2026-11-19 on, outcomes are compared between study groups in
 
 ## 7. How to run
 
-From inside the `Data pipeline` folder. The `-I` flag stops Python from importing code from the current folder or the data folders. In the commands, `python` stands for a Python with the packages of `../requirements.txt` (Python 3.14.10, numpy 2.5.4, pandas 3.1.1); on the student's computer that is the Python of the virtual environment `.venv-3.14`.
+From inside the `Data pipeline` folder. The `-I` flag stops Python from importing code from the current folder or the data folders. In the commands, `python` stands for a Python with the packages of `../../requirements.txt` (Python 3.14.10, numpy 2.5.4, pandas 3.1.1); on the student's computer that is the Python of the virtual environment `.venv-3.14`.
 
 Check everything again (about one minute):
 
@@ -137,7 +141,7 @@ python -I split_pipeline.py verify
 Check the original files with a standard tool, independent of this code:
 
 ```bash
-cd "../Data downloads" && sha256sum -c --quiet "../Data splits/originals.sha256"
+cd "../../Data downloads" && sha256sum -c --quiet "../Comparison of Aggregate Health Metrics/Data splits/originals.sha256"
 ```
 
 Run the tests of the checks (the sandbox folder must be new or empty and outside the project):
@@ -168,7 +172,7 @@ Read a training copy in a notebook:
 
 ```python
 import sys
-sys.path.append("Final Project/Healthcare interventions/Data pipeline")  # path from the repository root
+sys.path.append("Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Data pipeline")  # path from the repository root
 import health_data as hd
 df = hd.load_training("oregon_health_insurance", "oregonhie_inperson_vars.csv")
 variable_labels, value_labels = hd.labels("oregon_health_insurance", "oregonhie_inperson_vars.csv")

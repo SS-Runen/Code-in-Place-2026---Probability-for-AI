@@ -1,6 +1,6 @@
 # Data left out of the analysis (healthcare variant)
 
-Final project, Probability for AI. Written by the AI (Claude) on 2026-11-20 at the student's order (decision record, entry 142): a reviewer should know which data the results do not use, without reading code and without running anything. The student decided what is left out. The AI wrote this note and the code that applies the rule. Numbers in brackets such as "(entry 138)" point to `AI use and decision record.md` in this folder.
+Final project, Probability for AI. Written by the AI (Claude) on 2026-11-20 at the student's order (decision record, entry 142): a reviewer should know which data the results do not use, without reading code and without running anything. The student decided what is left out. The AI wrote this note and the code that applies the rule. Numbers in brackets such as "(entry 138)" point to `AI use and decision record.md`, which lies one folder up, in `Healthcare interventions/`. Since 2026-11-21 this note lies in the folder of the analysis method it belongs to; paths in it are written from that folder.
 
 ## In short
 

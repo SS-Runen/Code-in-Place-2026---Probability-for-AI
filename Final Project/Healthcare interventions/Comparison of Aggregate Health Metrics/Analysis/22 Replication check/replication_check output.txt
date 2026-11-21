@@ -43,4 +43,5 @@ SAME | 28 Program for the test rule/test_apply_test_rule.py | printed text equal
 SAME | 28 Program for the test rule/apply_test_rule.py | printed text equal to saved output=yes bytes=6481 | files in its folder=5 changed by the run=0
 SAME | 29 Three-name households/test_three_name_households.py | printed text equal to saved output=yes bytes=1220 | files in its folder=5 changed by the run=0
 SAME | 29 Three-name households/three_name_households.py | printed text equal to saved output=yes bytes=6061 | files in its folder=5 changed by the run=0
-scripts | listed=43 same=43 different=0 not run=0 failed=0
+SAME | 30 Idempotence of the functions/function_idempotence.py | printed text equal to saved output=yes bytes=2305 | files in its folder=2 changed by the run=0
+scripts | listed=44 same=44 different=0 not run=0 failed=0

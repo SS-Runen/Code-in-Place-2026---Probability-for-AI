@@ -1,8 +1,8 @@
 # AI notes
 
-Short running list for the healthcare variant, state of 2026-11-20. The full
+Short running list for the healthcare variant, state of 2026-11-21. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 145), is `AI use and decision record.md` in this folder (`Healthcare
+to 149), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
@@ -10,7 +10,12 @@ AI tool: Claude Code (model Claude Fable 5.2), working in this folder.
 
 Data left out of the analysis: Oregon households with three names on the lottery
 list, by the student's decision (138, 140, 142). What, why and how many is in
-`Data left out of the analysis.md` in this folder.
+`Comparison of Aggregate Health Metrics/Data left out of the analysis.md`.
+
+Since 2026-11-21 (147) everything of the present analysis method lies in the
+folder `Comparison of Aggregate Health Metrics`: `Analysis/`, `Data pipeline/`,
+`Data splits/`, the guide, the note and the central script. Paths below that
+begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 
 ## What the student did or decided
 
@@ -45,11 +50,13 @@ list, by the student's decision (138, 140, 142). What, why and how many is in
 - **Decided that households with three names on the lottery list are left out of the Oregon comparisons**, with no change to any downloaded file (138). Will give the AI instructions for the second round of guesses; nothing is run on the test side until all preliminaries are finished (138).
 - Asked how many three-name households lie on the test side, gave a rule for when they are left out, and asked what the AI had meant by "group" (140).
 - Decided that these households stay left out of both sides, and ordered a note for reviewers in a helper file that is committed (142).
+- Ordered one central script for the present method, separated from future methods, with checks that the rearrangement changes no result; chose the folder layout (146).
+- Ordered idempotence checks at the level of functions and as a whole, and set their scope: the data the analysis uses, no more, and more when the analysis uses more (148).
 
 ## What the AI did
 
 - Searched for datasets and wrote the catalogue; downloaded the files that needed no terms.
-- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 29 folders) and ran them on the training copies only.
+- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 30 folders) and ran them on the training copies only.
 - Offered options for each decision above, and reviewed the student's guesses and story for errors and gaps (65, 67, 92).
 - Filled gaps in the method and reported them for confirmation: 2,000 seeded redraws for the standard errors, one shared slope for the adjustment, how Oregon's household sizes are combined (104, 106).
 - Drafted a completed story and a rule for scoring on the test set. The student did not accept those first versions. After the student's decision of entry 126 the AI rewrote the rule so that it scores the test difference itself, as formulas with tests, and checked two of its assumptions on the training copies (`Analysis/24 Test rule without categories/`, 127). The student changed three of its parts (128) and then accepted it (130).
@@ -67,6 +74,8 @@ list, by the student's decision (138, 140, 142). What, why and how many is in
 - Counted the three-name households on both sides from the split's record files, without reading the test copy, and calculated what including them does on the training copy (`Analysis/29 Three-name households/`, 141). Found that the test side of the interview file holds no not-drawn three-name household. Changed nothing in the method.
 - Wrote the note for reviewers, `Data left out of the analysis.md`, and pointed to it from the guide and from `SOURCES.md` (143).
 - Committed the work of entries 121 to 144 on `main` at the student's request (144, 145). No data was committed and nothing was pushed by the AI.
+- Moved the method into its own folder and wrote the central script `aggregate_comparison.py`, a controller that runs the existing scripts in segments or end to end and describes what is on disk; no analysis script was edited and no result changed (147).
+- Added the idempotence checks (`Analysis/30 Idempotence of the functions/`, the segment `idempotence`, `Central script/Idempotence checks.md`) and ran everything end to end: every check passed, 44 of 44 scripts gave their saved output twice, and no file changed (149). Committed on `main`; nothing pushed.
 - Made mistakes, which it corrected and recorded; they are listed under "Mistakes of the AI" in the full record.
 
 ## Not done yet

@@ -31,7 +31,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parent.parent                      # the folder "Healthcare interventions"
+METHOD = HERE.parent.parent                       # the folder of this analysis method
+PROJECT = METHOD.parent                           # the folder "Healthcare interventions", which holds "Data downloads"
 ILL = "Illinois Workplace Wellness Study (GitHub)/reifjulian-illinois-wellness-data-d94e43c/data/stata"
 ORE = "oregon_puf/OHIE_Public_Use_Files/OHIE_Data"
 VOTE = "oregon_puf/OHIE_Public_Use_Files/OHIE_QJPS_Voting_Replication_Data_Code/Data"
@@ -68,21 +69,22 @@ def main() -> int:
         raise SystemExit("STOP: the sandbox folder exists already; name a folder that does not exist")
     if sandbox == PROJECT or PROJECT in sandbox.parents or sandbox in PROJECT.parents:
         raise SystemExit("STOP: the sandbox must lie outside the project")
-    root = sandbox / "Healthcare interventions"
+    top = sandbox / "Healthcare interventions"
+    root = top / METHOD.name                      # the method folder of the sandbox; the originals lie beside it, as in the project
     logs = sandbox / "logs"
     results = []
     try:
         logs.mkdir(parents=True)
         for rel in DATA_FILES:
-            (root / "Data downloads" / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(PROJECT / "Data downloads" / rel, root / "Data downloads" / rel)
-        (root / "Data pipeline").mkdir()
-        for p in sorted((PROJECT / "Data pipeline").glob("*.py")):
+            (top / "Data downloads" / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(PROJECT / "Data downloads" / rel, top / "Data downloads" / rel)
+        (root / "Data pipeline").mkdir(parents=True)
+        for p in sorted((METHOD / "Data pipeline").glob("*.py")):
             shutil.copyfile(p, root / "Data pipeline" / p.name)
-        shutil.copytree(PROJECT / "Analysis", root / "Analysis")
+        shutil.copytree(METHOD / "Analysis", root / "Analysis")
         (root / "Data splits (project records)").mkdir()
         for name in RECORDS:
-            shutil.copyfile(PROJECT / "Data splits" / name, root / "Data splits (project records)" / name)
+            shutil.copyfile(METHOD / "Data splits" / name, root / "Data splits (project records)" / name)
         pipeline, tools = root / "Data pipeline", root / "Analysis" / "22 Replication check"
 
         # T1 baseline, build of the two datasets, verify

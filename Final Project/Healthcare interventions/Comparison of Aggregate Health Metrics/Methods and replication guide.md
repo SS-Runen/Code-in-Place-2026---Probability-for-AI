@@ -2,6 +2,8 @@
 
 Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19 at the student's request (decision record, entries 117 and 118).
 
+**Where this file lies.** Since 2026-11-21 this guide lies in the folder `Healthcare interventions/Comparison of Aggregate Health Metrics/`, which holds everything of this analysis method: the central script `aggregate_comparison.py`, the folders `Analysis`, `Data pipeline`, `Data splits` and `Central script`, and the note on data left out. Paths in this guide are written from that folder. The decision record (`AI use and decision record.md`), `AI-NOTES.md`, `SOURCES.md`, `requirements.txt`, `Analysis methods.md` and the folder `Data downloads` lie one folder up, in `Healthcare interventions/`. The move changed no result (section 8).
+
 **What this file is for.** Another person, with or without an AI agent, should be able to repeat every number of this project's training analysis and then say "the same" or "not the same". The file lists the variables, the calculations, the assumptions, the data pipeline, the steps to repeat the work, and the numbers to compare with.
 
 **Who decided what.** The student decided the question, the twelve outcomes, the bands, the version of each comparison, that the test score uses the difference itself and not a category (entry 126), that the gaps of the twelve outcomes are not combined (entry 128), that the redraws stay as the scripts make them (entry 130), and that households with three names on the lottery list are left out of the Oregon comparisons (entry 138). The student accepted the rule for the test sets in entry 130 and set lines at 5% for a clear result in entry 134, after having set none in entry 128. The AI wrote all code and filled gaps in the method; the student confirmed those gap-fills with cautions attached (entry 116). Numbers in brackets such as "(entry 86)" point to `AI use and decision record.md` in this folder.
@@ -9,6 +11,7 @@ Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19 at t
 **State of the project on 2026-11-20.**
 
 - The training copies have been analysed. No test set has been opened.
+- **One central script runs every part of this method** (since 2026-11-21, decision record, entries 146 to 149): `aggregate_comparison.py`, described in section 7.6. The commands of sections 7.2 and 7.3 still work as written.
 - **Data left out.** In the Oregon study, households with three names on the lottery list are left out of outcomes 7 to 12, on the training copy and on a test copy alike, by the student's decision (entries 138, 140 and 142). No data file was changed. A note for reviewers, with the reasons, the counts and what difference it makes, is `Data left out of the analysis.md` in this folder.
 - The student decided on 2026-11-20 that the test score uses the difference itself, not three categories (entry 126). The AI wrote the rule for scoring on the test sets as a draft. On the same day the student decided that the twelve gaps are not combined, that no line for a clear result was set at that point, that the bands are neither tested nor adjusted, and that the first guesses are compared with the results in words (entry 128), **and then accepted the rule** and decided that the redraws stay as the scripts make them (entry 130; section 9). The student then set lines at 5% for a clear result (entry 134), and the AI wrote the program that applies the rule and rehearsed it on the training copies only (entry 135). The student decided that a result counts as clear only when both lines are crossed (entry 136), and that households with three names on the lottery list are left out of rows 7 to 12 (entry 138); the reference results of rows 7 to 12, the lines and every number that follows from them were calculated again (entry 139).
 - All data is real. No data is simulated. Random numbers are used in two ways, each labelled where it happens: to redraw real rows for the standard errors, and, in `Analysis/14 Reward gap and scoring/`, `Analysis/24 Test rule without categories/`, `Analysis/25 Check of the description of the method/`, `Analysis/26 Which group gives which number/`, `Analysis/27 Lines at 5 percent/` and `Analysis/28 Program for the test rule/`, as simulated values that test a rule, a formula or a program. The simulated values are not saved.
@@ -306,7 +309,9 @@ seed number = first 16 hexadecimal digits of SHA-256("healthcare-interventions-a
 | The lines at 5% set by the student: the formulas, their tests, and the twelve outcomes' lines saved as `thresholds.csv` | `27 Lines at 5 percent/threshold_rule.py`, `test_threshold_rule.py`, `thresholds.py` | `difference_line`, `chance_difference`, `gap_parabola`, `gap_region`, `gap_line`, `chance_gap_at_least`, `clear_region`, `chances_of_crossing` |
 | The program that applies the accepted rule to one side of the split (rehearsal on the training copies; the test side only after the student has opened it); and its tests | `28 Program for the test rule/apply_test_rule.py`, `test_apply_test_rule.py` | `usable`, `side_results`, `outcome_report`, `inner_masks`, `part_loader`, `read_guesses`, `test_run` |
 | Households with three names on the lottery list: how many there are on each side, and what including them does on the training copy (it sets no rule and changes no result); and its tests. It reads two record files of the split, the unit table and one row map, which hold no outcome | `29 Three-name households/three_name_households.py`, `test_three_name_households.py` | `design_counts`, `substituted_differences`, `clustered` |
+| Idempotence of the functions behind the twelve results: each called twice, same output bit for bit, input and files unchanged, order of calls without effect (it sets no rule and changes no result) | `30 Idempotence of the functions/function_idempotence.py` | `repeat_check`, `same`, `arrays_of`, `digest` |
 | Reading the data, and the seeds | `Data pipeline/health_data.py` | `load_training`, `analysis_seed`, `analysis_rng` |
+| The central script: maps a request to the code above and holds no analysis; its helper for describing and hashing files; their tests | `aggregate_comparison.py`, `Central script/disk_state.py`, `Central script/test_aggregate_comparison.py`, `Central script/test_central_script_sandbox.py` (these four are not in `Analysis/`) | `select`, `scope`, `run_scripts`, `rebuild_and_compare`, `idempotence`; `fingerprint`, `compare_fingerprints`, `copies_lines` |
 
 ## 4. Reference results
 
@@ -537,7 +542,7 @@ The proof that you hold the same data is the SHA-256 of each file:
 
 The twelve results use four of these files: `biometrics`, `claims`, `online_surveys` and the two Oregon files `descriptive` and `inperson`. The pipeline needs all fifteen, because it splits a dataset as a whole.
 
-**The software.** Python 3.14.10 with numpy 2.5.4, pandas 3.1.1 and scipy 1.18.1 (`requirements.txt`), on Linux. Nothing else outside Python's standard library is used. Other versions were not tried. The pipeline reads the labels of the Stata files through internals of pandas 3.1.1, and another numpy version may draw other random numbers from the same seed.
+**The software.** Python 3.14.10 with numpy 2.5.4, pandas 3.1.1 and scipy 1.18.1 (`../requirements.txt`, one folder up), on Linux. Nothing else outside Python's standard library is used. Other versions were not tried. The pipeline reads the labels of the Stata files through internals of pandas 3.1.1, and another numpy version may draw other random numbers from the same seed.
 
 **The code.** This repository, once the student has published the Analysis folder (see the top of this file).
 
@@ -547,12 +552,12 @@ In all commands, `python` stands for that Python. The flag `-I` stops Python fro
 
 Tested in a sandbox on 2026-11-19 with exactly these fifteen files (section 8).
 
-1. In your clone, rename the folder `Healthcare interventions/Data splits` to `Data splits (project records)`. It holds the project's hash records. The pipeline never overwrites, so it needs an empty place.
+1. In your clone, rename the folder `Healthcare interventions/Comparison of Aggregate Health Metrics/Data splits` to `Data splits (project records)`. It holds the project's hash records. The pipeline never overwrites, so it needs an empty place.
 2. Put the fifteen files at these places under `Healthcare interventions/Data downloads/`, and nothing else beside them:
    - `Illinois Workplace Wellness Study (GitHub)/reifjulian-illinois-wellness-data-d94e43c/data/stata/` (six files)
    - `oregon_puf/OHIE_Public_Use_Files/OHIE_Data/` (eight files)
    - `oregon_puf/OHIE_Public_Use_Files/OHIE_QJPS_Voting_Replication_Data_Code/Data/` (`oregon_voting_vars.dta`)
-3. From inside `Healthcare interventions/Data pipeline`, run these four commands.
+3. From inside `Healthcare interventions/Comparison of Aggregate Health Metrics/Data pipeline`, run these four commands. (Or, from inside `Healthcare interventions/Comparison of Aggregate Health Metrics`, run the one command `python -I -B aggregate_comparison.py extract --only illinois_wellness,oregon_health_insurance`, which runs the baseline, the build with its checks, and the comparison; section 7.6.)
 
 ```bash
 python -I -B split_pipeline.py baseline
@@ -576,17 +581,35 @@ If other files lie in the downloads folder, a check may fail. A zip file named `
 
 ### 7.3 Run the project's scripts again
 
-From inside `Healthcare interventions`:
+From inside `Healthcare interventions/Comparison of Aggregate Health Metrics`:
 
 ```bash
 python -I -B "Analysis/22 Replication check/replication_check.py"
 ```
 
-It runs each of the 43 analysis scripts in a new process and compares what the script prints, byte for byte, with the output saved beside it. It also reports any file that a script rewrote with other content. One line per script: `SAME`, `DIFFERENT`, `NOT RUN` or `FAILED`.
+It runs each of the 44 analysis scripts in a new process and compares what the script prints, byte for byte, with the output saved beside it. It also reports any file that a script rewrote with other content. One line per script: `SAME`, `DIFFERENT`, `NOT RUN` or `FAILED`.
 
-What you should see with the two datasets of section 7.2: `scripts | listed=43 same=39 different=0 not run=4 failed=0`. The four scripts that are not run are in the folders `01 training descriptions` and `03 Effectiveness measures`; they read the seven datasets that the question does not use. With all nine datasets: `same=43`. The run takes about two minutes.
+What you should see with the two datasets of section 7.2: `scripts | listed=44 same=40 different=0 not run=4 failed=0`. The four scripts that are not run are in the folders `01 training descriptions` and `03 Effectiveness measures`; they read the seven datasets that the question does not use. With all nine datasets: `same=44`. The same run through the central script is `python -I -B aggregate_comparison.py analysis` (section 7.6). The run takes about two minutes.
 
 Two warnings. The scripts overwrite their own tables, so run this in a clone or after a commit. And the scripts with redraws print the same digits only with the same numpy version.
+
+### 7.6 The central script
+
+Added on 2026-11-21 (decision record, entries 146 to 149). `aggregate_comparison.py` lies in `Healthcare interventions/Comparison of Aggregate Health Metrics`. It is a controller: it maps a request to the scripts described above, starts each in its own folder in a new Python process with `-I -B`, and holds no analysis. Run it from inside that folder.
+
+| Command (after `python -I -B aggregate_comparison.py`) | What it does |
+|---|---|
+| (nothing) or `status` | Describes what is on disk and runs nothing: original files present, copies per dataset and side with files, rows and bytes, which test sets are locked, saved outputs. `--files` gives one line per file with rows, columns, size, date and recorded SHA-256; `--hash` hashes the files now and compares. |
+| `verify` | The data integrity checks of `split_pipeline.py verify`. |
+| `extract` | Training and test copies from the downloads. Where copies exist it describes them and skips: the pipeline never overwrites. Where nothing exists it runs the baseline and the build, and compares with `Data splits (project records)` if that folder exists. `--rebuild-into <new folder outside the project>` builds a second time there and compares file by file. `--only` names datasets. |
+| `pipeline-tests --sandbox <new folder>` | The tests of the pipeline code. |
+| `analysis` | Runs the analysis scripts and compares, as `replication_check.py` does. `--list` lists the steps; `--steps 22,27/thresholds.py`, `--from 22 --to 28` and `--group adopted` (steps 22, 27, 28: the chain behind the present results) or `--group functions` (step 30) choose steps. |
+| `idempotence` | `verify`; a second build of the datasets in use in a temporary folder, compared by SHA-256 with the copies and then deleted; the scripts twice (`--runs`); and a comparison of size and SHA-256 of every file of the method and of the downloads after each part with the state before. Purpose, scope and rules: `Central script/Idempotence checks.md`. |
+| `fingerprint` | Compares the data files (downloads and split folder) with the record `Central script/records/data file characteristics.csv`: path, bytes, SHA-256, and rows and columns of the copies. `--write` makes the record. |
+| `all` | `status`, `pipeline-tests` if `--sandbox` is given, `idempotence`. Under twelve minutes on the student's computer with all nine datasets present (2026-11-21). |
+| `open-test-set`, `final-test` | For the student only (section 10, note 8). `open-test-set` refuses without the typed flag `--student-decision`; `final-test` stops by itself while a test set is locked. |
+
+The script list is not repeated in the central script: it is the table `SCRIPTS` of `replication_check.py`. A new script is one new line there. Exit status 0 means that nothing differed; 1 that something differed or failed; 2 that the script decided not to run, with the reason in a line that begins with `decision |`.
 
 ### 7.4 Recalculate with your own code
 
@@ -625,6 +648,7 @@ All on 2026-11-19, on the student's computer. The saved outputs are in `Analysis
 - **A second AI agent recalculated rows 7 to 12 from sections 2 and 3 of this guide alone, after the three-name households had been left out** (2026-11-20, decision record, entry 139). It was a Claude Sonnet model started by the project's AI, told to read sections 2 and 3 without section 3.7 and no file of the Analysis folder, and given no result. All 48 fields of its six rows (rows used, units redrawn, difference, standard error, difference in standard errors, seed number) equal `reference_results.csv`, digit for digit. The project's AI ran the agent's script again and got the same numbers. The agent named ten places where it had to choose and one sentence of section 3.4 that was out of date; that sentence was corrected, and the names for the loader were added to section 2.4. Limits: same computer, same Python and numpy; it saw the counts of section 2.2; its code is not kept in the project.
 - **A second AI agent recalculated the split of the standard error by group** for rows 1, 3 and 9 (2026-11-20, decision record, entry 131). It was a Claude Sonnet model started by the project's AI, given a written description of the three comparisons and of four ways of redrawing, and told not to open the Analysis folder. Its three differences equal the reference to 3 decimals, its counts of units are equal, and its twelve spreads differ from those of `which_group.py` by at most 2.0% (row 3, both groups redrawn: 46.11 against 47.04). The project's AI ran the agent's script again and got the numbers the agent had reported. Limits: same computer, same Python and numpy; nine of the twelve rows were not recalculated; row 9 was recalculated in the version that included the three-name households; its code is not kept in the project.
 - **A second AI agent recalculated the lines at 5%** (2026-11-20, decision record, entry 135). It was a Claude Sonnet model started by the project's AI, given the twelve pairs d and s, the two curves and the definition of the two lines, and told to read no project file. Its twelve difference lines, gap lines, edges and crossing chances agree with `thresholds.csv` and with `thresholds output.txt` to the digits it reported (4 or 5 decimals). The project's AI ran the agent's script again and got the same numbers. After the Oregon rows had been calculated again (entry 139), the project's AI gave the agent's script the six new pairs: it gives the new lines of `thresholds.csv` to the digits it prints. Limits: same computer, same Python, numpy and scipy; its code is not kept in the project.
+- **The move into the method folder and the central script were tested on 2026-11-21** (decision record, entries 147 and 149). Size and SHA-256 of 684 files were taken before the move: 679 had the same SHA-256 at the new place and 5 were the files of code edited for the new place of `Data downloads`. `verify`, the number check of the pipeline README and the replication check printed, byte for byte, the same text after the move as before. The record `Central script/records/data file characteristics.csv` (386 original files and 166 files of the split folder, written from the hashes taken before the move) was compared with the files after all runs: 552 of 552 equal. Run directly, `replication_check.py` ended with 44 of 44 scripts `SAME` (step 30 added). Run through the central script (`all`): 162 of 162 checks; a second build of the two datasets in use gave 62 of 62 generated files with the project's SHA-256; both runs of the 44 scripts ended `SAME`; 688 files were unchanged after each of the four parts; and the result lines equalled those of the direct run (`Central script/records/all output 2026-11-21.txt`). The function checks of step 30 passed 9 of 9, the tests of the central script on made-up tables 15 of 15, its sandbox test 10 of 10 (`Central script/test_central_script_sandbox output.txt`), and the rehearsal of sections 7.2 and 7.3 in the new layout 6 of 6.
 
 Not tested: another computer, another operating system, another version of Python or of the packages, and the two download addresses of section 7.1 after the student's first download.
 
@@ -661,5 +685,5 @@ Not tested: another computer, another operating system, another version of Pytho
 5. Run Python with `-I -B`. Install nothing without asking the person.
 6. Take every random number from a named seed, so that your own run can be repeated.
 7. Report a difference as you find it, with the command and the lines. Do not change code or settings until the numbers match.
-8. Do not run `apply_test_rule.py --side test`, and do not write into `Data splits/test_set_opening_log.csv`. Opening a test set is the person's own decision, made once with `Data pipeline/open_test_set.py`.
+8. Do not run `apply_test_rule.py --side test` or `aggregate_comparison.py final-test`, do not run `aggregate_comparison.py open-test-set --student-decision`, and do not write into `Data splits/test_set_opening_log.csv`. Opening a test set is the person's own decision, made once with `Data pipeline/open_test_set.py`.
 9. The decision record, the catalogue and the manifest name what the project's AI saw of whole-sample figures. If you see such a figure in a codebook or a paper, say so in your report.

@@ -70,7 +70,7 @@ MAX_ORIGINAL_FILES = 50_000      # files under the originals folder
 HASH_BLOCK_BYTES = 1 << 20       # bytes read at a time when hashing a file
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DOWNLOADS = HERE.parent / "Data downloads"
+DEFAULT_DOWNLOADS = HERE.parent.parent / "Data downloads"   # the originals lie beside the method folder, shared by all analysis methods
 DEFAULT_SPLITS = HERE.parent / "Data splits"
 
 # First 16 hex digits of the SHA-256 recorded when each file arrived (download manifest and merge check).

@@ -29,7 +29,7 @@ Rule: analysis code reads data only through this module. It does not open "Data 
 because the original files hold the test rows as well.
 
 Use from a notebook:
-    import sys; sys.path.append("<path to>/Healthcare interventions/Data pipeline")
+    import sys; sys.path.append("<path to>/Healthcare interventions/Comparison of Aggregate Health Metrics/Data pipeline")
     import health_data as hd
     df = hd.load_training("oregon_health_insurance", "oregonhie_inperson_vars.csv")
 """
