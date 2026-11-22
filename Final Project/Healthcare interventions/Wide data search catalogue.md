@@ -4,7 +4,7 @@ Final project, Probability for AI. Search run on 2026-11-19 by the AI (Claude) a
 
 Policy idea being explored (the student's): would a "healthy habits only" coverage policy, similar to a "careful drivers only" car insurance policy, give equal or better health outcomes while lowering cost or raising access?
 
-This is the one file that describes data sources that exist. Data that is on disk is described in `Data downloads/Download manifest.md`, and the training and test copies in `Data pipeline/README.md`.
+This is the one file that describes data sources that exist. Data that is on disk is described in `Data downloads/Download manifest.md`, and the training and test copies in `Comparison of Aggregate Health Metrics/Data pipeline/README.md` (at `Data pipeline/README.md` until 2026-11-21).
 
 ## 1. How to read this file
 
@@ -425,11 +425,13 @@ Pages 2 to 14 of the MOH resources listing remain unread: the paging happens ins
 
 | Gap | Best source found | Status |
 |---|---|---|
-| Effect of making people pay out of pocket | RAND experiment (randomised coinsurance); Oregon (covered against not covered, on disk) | RAND teaching extract is open; the full files need an ICPSR account |
-| Payment rules for one disease or drug | Kenya malaria subsidy (open data); MI FREEE, ACCESS, CLEAN Meds (counts only) | Kenya data open, not downloaded |
-| Out-of-pocket spending under free insurance | Seguro Popular (open data) | Open, not downloaded; authors ask to be contacted before use |
+| Effect of making people pay out of pocket | RAND experiment (randomised coinsurance); Oregon (covered against not covered, on disk) | RAND teaching extract is open and on disk since 2026-11-19 (manifest, file 9); the full files need an ICPSR account |
+| Payment rules for one disease or drug | Kenya malaria subsidy (open data); MI FREEE, ACCESS, CLEAN Meds (counts only) | Kenya data open; on disk since 2026-11-19 (manifest, folder 11) |
+| Out-of-pocket spending under free insurance | Seguro Popular (open data) | Open; on disk since 2026-11-19 (manifest, file 10); authors ask to be contacted before use |
 | Insurance cost per person | Oregon survey (on disk); Illinois claims (on disk, cannot be linked to biometrics) | On disk |
 | Insurance cost, Singapore | data.gov.sg yearly totals; MOH bill-size files | Open; country totals only |
+
+The status column was brought up to date on 2026-11-22 (decision record, entry 158): when this section was written, the RAND extract, the Kenya files and the Seguro Popular files had not been downloaded yet. All three are on disk and have training and test copies. No result of the project uses them.
 | Insurance cost, Philippines | PhilHealth PDFs; national health accounts | No person-level open data confirmed |
 | Charging or excluding by habit | U.S. tobacco surcharge studies; none elsewhere | No open person-level data beyond BRFSS |
 

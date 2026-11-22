@@ -17,6 +17,8 @@ One place from which the parts of this method are run, one at a time or from end
     python -I -B aggregate_comparison.py idempotence          verify, a second build of the data in use, every script twice; no file may change
     python -I -B aggregate_comparison.py fingerprint --compare
     python -I -B aggregate_comparison.py all
+    python -I -B aggregate_comparison.py final-test           the test side (only after the student's opening): the accepted rule and the checks of the test side, compared with their saved outputs
+    python -I -B aggregate_comparison.py final-test --write   the same, and what the two programs print is saved as their saved outputs of the test side
 
 This file is a controller. It holds no analysis and no data handling: each segment below passes the request on to
 code that exists elsewhere in this folder, and every script is started in its own folder, in a new Python process
@@ -31,7 +33,14 @@ beside that folder, which it only reads. It imports nothing from another method'
 
 The test sets: "open-test-set" and "final-test" exist for the student. Opening a test set is the student's decision;
 "open-test-set" refuses unless the flag --student-decision is typed. "final-test" stops by itself while a test set
-is locked. No other segment reads a value of a test copy ("verify", "fingerprint" and "idempotence" hash the files).
+is locked. It runs the programs of the table TEST_SIDE on the test copies: the accepted rule, then the checks of the
+test side. With --write their printed text is saved beside them; without it the text is compared with the saved
+output and SAME or DIFFERENT is printed (the lines that name the time and reason of an opening are left out of the
+comparison, because they differ for another person's opening). "idempotence" repeats that run and comparison after
+its other parts, but only when the test sets of the datasets in use are opened and the saved outputs exist (added
+2026-11-22: the idempotence checks cover the data the results use, and from the opening on that includes the test
+copies). No other segment reads a value of a test copy ("verify", "fingerprint" and the fingerprints of
+"idempotence" hash the files).
 """
 from __future__ import annotations
 
@@ -54,6 +63,11 @@ sys.path[:0] = [str(HELPERS), str(TOOLS)]
 import disk_state as ds            # descriptions and fingerprints of what is on disk
 import replication_check as rc     # the table of analysis scripts, and the function that runs one and compares
 
+# What "final-test" runs on the test copies, in this order: (folder, script, name of its saved output of the test side). Each is started with "--side test".
+TEST_SIDE = ((TEST_RULE, "apply_test_rule.py", "apply_test_rule test side output.txt"),
+             (ANALYSIS / "31 Checks on the test side", "test_side_checks.py", "test_side_checks test side output.txt"))
+OPENING_LINE = "opening logged |"          # a line of a test-side output that names the time and the reason of an opening; left out when two outputs are compared
+
 GROUPS = {"adopted": ("22", "27", "28"),   # the chain behind the present results: reference results, lines at 5%, program for the test rule
           "functions": ("30",)}            # the idempotence checks of the functions behind the results
 RESULT_CHAIN = "adopted"                   # the datasets that this chain reads are the datasets in use: the scope of the idempotence checks of the data pipeline
@@ -65,9 +79,28 @@ def run(arguments: list[str], folder: Path) -> int:
     return subprocess.run([sys.executable, "-I", "-B", *arguments], cwd=folder).returncode
 
 
+def run_captured(arguments: list[str], folder: Path) -> tuple[int, str]:
+    """Start a script like run() and return (exit status, printed text). Used for the test-side programs, whose text is a few hundred lines."""
+    sys.stdout.flush()
+    done = subprocess.run([sys.executable, "-I", "-B", *arguments], cwd=folder, stdout=subprocess.PIPE, text=True, encoding="utf-8")
+    return done.returncode, done.stdout
+
+
+def comparable(text: str) -> list[str]:
+    """The lines of a test-side output that must come out the same in every run and for every person: all but the lines of the opening log. Pure."""
+    return [line for line in text.splitlines() if not line.startswith(OPENING_LINE)]
+
+
 def emit(lines) -> None:
     for line in lines:
         print(line, flush=True)
+
+
+def test_side_lines():
+    """One line per program of the test side: whether its saved output of the test side exists."""
+    for folder, script, saved_name in TEST_SIDE:
+        saved = folder / saved_name
+        yield f"test side | {folder.name}/{script} --side test | saved output: " + (f"bytes={saved.stat().st_size} changed={ds.changed_at(saved)}" if saved.is_file() else "none")
 
 
 def outside_project(folder: Path) -> bool:
@@ -126,6 +159,7 @@ def status(a) -> int:
     emit(ds.originals_lines(DOWNLOADS, SPLITS, a.hash))
     emit(ds.copies_lines(SPLITS, a.hash, a.files))
     emit(ds.lock_lines(SPLITS))
+    emit(test_side_lines())
     emit(ds.outputs_lines(ANALYSIS, rc.SCRIPTS, a.hash, a.files))
     print(f"record of data file characteristics | {'lines=' + str(len(ds.read_fingerprint(RECORD))) + ' changed=' + ds.changed_at(RECORD) if RECORD.is_file() else 'absent'} | {RECORD.relative_to(HERE)}")
     return 0
@@ -215,6 +249,8 @@ def idempotence(a) -> int:
 
     Data pipeline: verify, then a second build of the datasets in use, compared with the existing copies.
     Analysis: the chosen scripts (default: all, the function checks of step 30 among them), a.runs times.
+    Test side: the programs of TEST_SIDE, a.runs times, compared with their saved outputs; only when the test sets of
+    the datasets in use are opened and those saved outputs exist.
     Around every part: a fingerprint (size and SHA-256) of every file of the method folder and of the downloads.
     """
     rows, worst = chosen(a), 0
@@ -236,6 +272,14 @@ def idempotence(a) -> int:
     worst = max(worst, rebuild_and_compare(datasets), unchanged("after the second build"))
     for i in range(1, a.runs + 1):
         worst = max(worst, run_scripts(rows), unchanged(f"after run {i} of {a.runs} of the scripts"))
+    opened = set(ds.opened_datasets(SPLITS))
+    if not all(dataset in opened for dataset in datasets):
+        print("test side | not run | a test set of the datasets in use is locked, so no result uses a test copy")
+    elif not all((folder / saved_name).is_file() for folder, _, saved_name in TEST_SIDE):
+        print("test side | not run | the test sets are opened but the test side has no saved output yet; 'final-test --write' saves one")
+    else:
+        for i in range(1, a.runs + 1):
+            worst = max(worst, test_side(False, False, False), unchanged(f"after run {i} of {a.runs} on the test copies"))
     print("idempotence | " + ("no result differs and no file changed" if worst == 0 else "A RESULT DIFFERS OR A FILE CHANGED"))
     return worst
 
@@ -268,9 +312,40 @@ def open_test_set(a) -> int:
     return run(["open_test_set.py", "--dataset", a.dataset, "--reason", a.reason], PIPELINE)
 
 
+def test_side(write: bool, replace: bool, show: bool) -> int:
+    """Run the programs of TEST_SIDE on the test copies; save what they print (write) or compare it with the saved outputs.
+
+    show: print the programs' own text as well as the result lines. While a test set is locked the first program stops
+    with status 2 without reading a test copy, and nothing is saved or compared. A saved output is never replaced
+    unless replace is given. Exit status: the worst of the programs' own and 1 for a text that differs from the saved one.
+    """
+    if write and not replace and any((folder / saved_name).exists() for folder, _, saved_name in TEST_SIDE):
+        print("decision | stop | a saved output of the test side exists; --replace writes it anew")
+        return 2
+    worst = 0
+    for folder, script, saved_name in TEST_SIDE:
+        status, text = run_captured([script, "--side", "test"], folder)
+        if show or status == 2:
+            print(text, end="", flush=True)
+        if status == 2:
+            return 2
+        saved, label = folder / saved_name, f"{folder.name}/{script} --side test"
+        if write:
+            saved.write_text(text, encoding="utf-8")
+            print(f"saved | {label} | exit status={status} bytes={saved.stat().st_size} | {saved.relative_to(HERE)}", flush=True)
+        elif saved.is_file():
+            equal = comparable(text) == comparable(saved.read_text(encoding="utf-8"))
+            print(f"{'SAME' if equal else 'DIFFERENT'} | {label} | exit status={status} | printed text compared with the saved output, the lines of the opening log left out", flush=True)
+            worst = max(worst, 0 if equal else 1)
+        else:
+            print(f"no saved output to compare with | {label} | exit status={status} | 'final-test --write' saves one", flush=True)
+        worst = max(worst, status)
+    return worst
+
+
 def final_test(a) -> int:
     emit(ds.lock_lines(SPLITS))
-    return run(["apply_test_rule.py", "--side", "test"], TEST_RULE)
+    return test_side(a.write, a.replace, True)
 
 
 def everything(a) -> int:
@@ -291,11 +366,11 @@ SEGMENTS = {
     "extract": (extract, "training and test copies from the downloads; never rewrites existing copies"),
     "pipeline-tests": (pipeline_tests, "tests of the pipeline code, in a sandbox"),
     "analysis": (analysis, "run analysis scripts and compare with the saved outputs"),
-    "idempotence": (idempotence, "verify, a second build of the datasets in use, the scripts several times; no result may differ and no file may change"),
+    "idempotence": (idempotence, "verify, a second build of the datasets in use, the scripts several times, and the test side once it is opened and saved; no result may differ and no file may change"),
     "fingerprint": (fingerprint, "write or compare the record of data file characteristics"),
     "all": (everything, "status, pipeline-tests (with --sandbox), idempotence (which holds verify, a second build and the analysis)"),
     "open-test-set": (open_test_set, "the student's opening of a locked test set"),
-    "final-test": (final_test, "the accepted test rule on the test copies; stops while a test set is locked"),
+    "final-test": (final_test, "the accepted test rule and the checks of the test side, on the test copies; stops while a test set is locked; --write saves what they print, otherwise it is compared with the saved outputs"),
 }
 
 
@@ -314,8 +389,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", default="", help="extract: comma-separated dataset names")
     ap.add_argument("--rebuild-into", type=Path, help="extract: a new folder outside the project for a second build")
     ap.add_argument("--sandbox", type=Path, help="pipeline-tests: a new folder outside the project")
-    ap.add_argument("--write", action="store_true", help="fingerprint: write the record")
-    ap.add_argument("--replace", action="store_true", help="fingerprint --write: replace an existing record")
+    ap.add_argument("--write", action="store_true", help="fingerprint: write the record; final-test: save what the test-side programs print as their saved outputs")
+    ap.add_argument("--replace", action="store_true", help="fingerprint --write, final-test --write: replace what exists")
     ap.add_argument("--dataset", help="open-test-set: name of the dataset")
     ap.add_argument("--reason", help="open-test-set: the reason, in words")
     ap.add_argument("--student-decision", action="store_true", help="open-test-set: typed by the student; without it nothing is opened")

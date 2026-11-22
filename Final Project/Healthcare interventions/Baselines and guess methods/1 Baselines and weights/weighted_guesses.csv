@@ -1,0 +1,85 @@
+row,outcome,unit,training_difference,standard_error,how_the_weight_was_set,start_value,weight,centre,spread,average_gap_against_baseline_1_if_no_effect_is_true,average_gap_against_baseline_1_if_effect_is_true,average_gap_against_baseline_1_if_the_guess_is_true,average_gap_against_baseline_2_if_no_effect_is_true,average_gap_against_baseline_2_if_effect_is_true,average_gap_against_baseline_2_if_the_guess_is_true
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,weight set by hand,0.000000,0.000000,0.000000,1.586044,0.000000,0.000000,0.000000,0.062874,-0.078142,0.062874
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,weight set by hand,0.000000,0.250000,-0.228812,1.634857,-0.004645,0.036831,0.004927,0.058229,-0.041312,0.035258
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,weight set by hand,0.000000,0.500000,-0.457624,1.682254,-0.017518,0.060824,0.019645,0.045356,-0.017318,0.015626
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,weight set by hand,0.000000,0.750000,-0.686435,1.728351,-0.037283,0.074046,0.044073,0.025591,-0.004096,0.003896
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,weight set by hand,0.000000,1.000000,-0.915247,1.773251,-0.062874,0.078142,0.078142,0.000000,0.000000,0.000000
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,weight set by hand,0.000000,0.000000,0.000000,5.406870,0.000000,0.000000,0.000000,0.005460,-0.006374,0.005460
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,weight set by hand,0.000000,0.250000,-0.067564,5.573274,-0.000423,0.003058,0.000441,0.005037,-0.003317,0.002963
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,weight set by hand,0.000000,0.500000,-0.135129,5.734852,-0.001569,0.005005,0.001703,0.003890,-0.001369,0.001273
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,weight set by hand,0.000000,0.750000,-0.202693,5.892000,-0.003287,0.006055,0.003703,0.002172,-0.000319,0.000308
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,weight set by hand,0.000000,1.000000,-0.270257,6.045064,-0.005460,0.006374,0.006374,0.000000,0.000000,0.000000
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,weight set by hand,0.000000,0.000000,0.000000,95.258220,0.000000,0.000000,0.000000,0.013628,-0.016584,0.013628
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,weight set by hand,0.000000,0.250000,5.299325,98.189926,-0.001024,0.007862,0.001079,0.012604,-0.008722,0.007557
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,weight set by hand,0.000000,0.500000,10.598650,101.036600,-0.003838,0.012946,0.004255,0.009789,-0.003638,0.003315
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,weight set by hand,0.000000,0.750000,15.897976,103.805239,-0.008124,0.015728,0.009447,0.005504,-0.000857,0.000818
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,weight set by hand,0.000000,1.000000,21.197301,106.501928,-0.013628,0.016584,0.016584,0.000000,0.000000,0.000000
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,weight set by hand,0.000000,0.000000,0.000000,2.253968,0.000000,0.000000,0.000000,0.012410,-0.015062,0.012410
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,weight set by hand,0.000000,0.250000,-0.116174,2.323337,-0.000934,0.007146,0.000984,0.011475,-0.007916,0.006872
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,weight set by hand,0.000000,0.500000,-0.232349,2.390694,-0.003500,0.011762,0.003875,0.008910,-0.003300,0.003010
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,weight set by hand,0.000000,0.750000,-0.348523,2.456205,-0.007402,0.014285,0.008590,0.005007,-0.000776,0.000742
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,weight set by hand,0.000000,1.000000,-0.464697,2.520013,-0.012410,0.015062,0.015062,0.000000,0.000000,0.000000
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,weight set by hand,0.000000,0.000000,0.000000,3.781140,0.000000,0.000000,0.000000,0.012289,-0.014912,0.012289
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,weight set by hand,0.000000,0.250000,0.193296,3.897510,-0.000925,0.007075,0.000975,0.011364,-0.007836,0.006804
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,weight set by hand,0.000000,0.500000,0.386591,4.010505,-0.003467,0.011645,0.003837,0.008823,-0.003266,0.002980
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,weight set by hand,0.000000,0.750000,0.579886,4.120402,-0.007331,0.014143,0.008506,0.004958,-0.000768,0.000735
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,weight set by hand,0.000000,1.000000,0.773182,4.227443,-0.012289,0.014912,0.014912,0.000000,0.000000,0.000000
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,weight set by hand,0.000000,0.000000,0.000000,1.070352,0.000000,0.000000,0.000000,0.141883,-0.176904,0.141883
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,weight set by hand,0.000000,0.250000,-0.237508,1.103294,-0.010454,0.083307,0.011099,0.131429,-0.093597,0.079701
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,weight set by hand,0.000000,0.500000,-0.475017,1.135280,-0.039465,0.137639,0.044335,0.102418,-0.039265,0.035378
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,weight set by hand,0.000000,0.750000,-0.712525,1.166389,-0.084064,0.167609,0.099626,0.057819,-0.009294,0.008834
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,weight set by hand,0.000000,1.000000,-0.950033,1.196690,-0.141883,0.176904,0.176904,0.000000,0.000000,0.000000
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,weight set by hand,0.000000,0.000000,0.000000,0.748576,0.000000,0.000000,0.000000,0.007642,-0.009103,0.007642
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,weight set by hand,0.000000,0.250000,0.022968,0.771614,-0.000584,0.004341,0.000612,0.007059,-0.004761,0.004190
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,weight set by hand,0.000000,0.500000,0.045937,0.793985,-0.002176,0.007127,0.002385,0.005467,-0.001976,0.001818
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,weight set by hand,0.000000,0.750000,0.068905,0.815742,-0.004580,0.008640,0.005238,0.003063,-0.000463,0.000444
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,weight set by hand,0.000000,1.000000,0.091874,0.836933,-0.007642,0.009103,0.009103,0.000000,0.000000,0.000000
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,weight set by hand,0.000000,0.000000,0.000000,2.281678,0.000000,0.000000,0.000000,0.014131,-0.017213,0.014131
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,weight set by hand,0.000000,0.250000,-0.130592,2.351900,-0.001061,0.008158,0.001119,0.013070,-0.009055,0.007840
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,weight set by hand,0.000000,0.500000,-0.261184,2.420085,-0.003978,0.013435,0.004413,0.010153,-0.003778,0.003440
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,weight set by hand,0.000000,0.750000,-0.391775,2.486401,-0.008422,0.016324,0.009800,0.005709,-0.000890,0.000850
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,weight set by hand,0.000000,1.000000,-0.522367,2.550994,-0.014131,0.017213,0.017213,0.000000,0.000000,0.000000
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,weight set by hand,0.000000,0.000000,0.000000,86.779842,0.000000,0.000000,0.000000,0.114175,-0.142268,0.114175
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,weight set by hand,0.000000,0.250000,-17.196765,89.450614,-0.008417,0.067008,0.008935,0.105758,-0.075261,0.064115
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,weight set by hand,0.000000,0.500000,-34.393530,92.043922,-0.031768,0.110700,0.035676,0.082407,-0.031568,0.028451
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,weight set by hand,0.000000,0.750000,-51.590296,94.566140,-0.067658,0.134797,0.080144,0.046516,-0.007471,0.007103
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,weight set by hand,0.000000,1.000000,-68.787061,97.022813,-0.114175,0.142268,0.142268,0.000000,0.000000,0.000000
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,weight set by hand,0.000000,0.000000,0.000000,2.228590,0.000000,0.000000,0.000000,0.491098,-0.613422,0.491098
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,weight set by hand,0.000000,0.250000,-0.931963,2.297178,-0.036132,0.288727,0.038382,0.454966,-0.324695,0.276134
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,weight set by hand,0.000000,0.500000,-1.863925,2.363777,-0.136469,0.477153,0.153465,0.354629,-0.136269,0.122682
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,weight set by hand,0.000000,0.750000,-2.795888,2.428550,-0.290836,0.581153,0.345168,0.200261,-0.032269,0.030660
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,weight set by hand,0.000000,1.000000,-3.727850,2.491639,-0.491098,0.613422,0.613422,0.000000,0.000000,0.000000
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,weight set by hand,0.000000,0.000000,0.000000,2.138296,0.000000,0.000000,0.000000,0.448738,-0.560472,0.448738
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,weight set by hand,0.000000,0.250000,0.854351,2.204105,-0.033017,0.263810,0.035072,0.415721,-0.296663,0.252307
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,weight set by hand,0.000000,0.500000,1.708703,2.268005,-0.124702,0.435970,0.140227,0.324036,-0.124502,0.112092
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,weight set by hand,0.000000,0.750000,2.563054,2.330154,-0.265755,0.530990,0.315384,0.182983,-0.029482,0.028013
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,weight set by hand,0.000000,1.000000,3.417405,2.390688,-0.448738,0.560472,0.560472,0.000000,0.000000,0.000000
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,weight set by hand,0.000000,0.000000,0.000000,2.050674,0.000000,0.000000,0.000000,0.695285,-0.868656,0.695285
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,weight set by hand,0.000000,0.250000,1.021929,2.113786,-0.051145,0.408837,0.054334,0.644140,-0.459819,0.390989
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,weight set by hand,0.000000,0.500000,2.043858,2.175068,-0.193188,0.675669,0.217273,0.502098,-0.192988,0.173729
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,weight set by hand,0.000000,0.750000,3.065787,2.234670,-0.411737,0.822954,0.488737,0.283548,-0.045702,0.043422
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,weight set by hand,0.000000,1.000000,4.087716,2.292723,-0.695285,0.868656,0.868656,0.000000,0.000000,0.000000
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,"rule of thumb, one outcome",0.000000,0.249253,-0.228128,1.634713,-0.004618,0.036741,0.004897,0.058256,-0.041401,0.035329
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.915247,0.793022,"rule of thumb, whole study",0.000000,0.000000,0.000000,1.586044,0.000000,0.000000,0.000000,0.062874,-0.078142,0.062874
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,"rule of thumb, one outcome",0.000000,0.000000,0.000000,5.406870,0.000000,0.000000,0.000000,0.005460,-0.006374,0.005460
+2,"Illinois high blood pressure, points",percentage points,-0.270257,2.703435,"rule of thumb, whole study",0.000000,0.000000,0.000000,5.406870,0.000000,0.000000,0.000000,0.005460,-0.006374,0.005460
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,"rule of thumb, one outcome",0.000000,0.000000,0.000000,95.258220,0.000000,0.000000,0.000000,0.013628,-0.016584,0.013628
+3,"Illinois monthly spending, dollars",dollars a month,21.197301,47.629110,"rule of thumb, whole study",0.000000,0.000000,0.000000,95.258220,0.000000,0.000000,0.000000,0.013628,-0.016584,0.013628
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,"rule of thumb, one outcome",0.000000,0.000000,0.000000,2.253968,0.000000,0.000000,0.000000,0.012410,-0.015062,0.012410
+4,"Illinois any spending, points",percentage points,-0.464697,1.126984,"rule of thumb, whole study",0.000000,0.000000,0.000000,2.253968,0.000000,0.000000,0.000000,0.012410,-0.015062,0.012410
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,"rule of thumb, one outcome",0.000000,0.000000,0.000000,3.781140,0.000000,0.000000,0.000000,0.012289,-0.014912,0.012289
+5,"Illinois any primary-care visit, points",percentage points,0.773182,1.890570,"rule of thumb, whole study",0.000000,0.000000,0.000000,3.781140,0.000000,0.000000,0.000000,0.012289,-0.014912,0.012289
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,"rule of thumb, one outcome",0.000000,0.682667,-0.648556,1.158092,-0.070662,0.161711,0.082568,0.071221,-0.015193,0.014238
+6,"Illinois current smoker, points",percentage points,-0.950033,0.535176,"rule of thumb, whole study",0.000000,0.000000,0.000000,1.070352,0.000000,0.000000,0.000000,0.141883,-0.176904,0.141883
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,"rule of thumb, one outcome",0.000000,0.000000,0.000000,0.748576,0.000000,0.000000,0.000000,0.007642,-0.009103,0.007642
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.091874,0.374288,"rule of thumb, whole study",0.000000,0.850322,0.078122,0.824311,-0.005737,0.008941,0.006671,0.001905,-0.000162,0.000158
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,"rule of thumb, one outcome",0.000000,0.000000,0.000000,2.281678,0.000000,0.000000,0.000000,0.014131,-0.017213,0.014131
+8,"Oregon high blood pressure, points",percentage points,-0.522367,1.140839,"rule of thumb, whole study",0.000000,0.850322,-0.444180,2.512521,-0.010573,0.016902,0.012535,0.003557,-0.000312,0.000303
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,"rule of thumb, one outcome",0.000000,0.602109,-41.417303,93.082343,-0.045030,0.122726,0.051701,0.069145,-0.019542,0.018007
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-68.787061,43.389921,"rule of thumb, whole study",0.000000,0.850322,-58.491152,95.559561,-0.085142,0.139646,0.102956,0.029033,-0.002622,0.002545
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,"rule of thumb, one outcome",0.000000,0.910652,-3.394775,2.469277,-0.414699,0.609436,0.508764,0.076399,-0.003986,0.003915
+10,"Oregon any out-of-pocket spending, points",percentage points,-3.727850,1.114295,"rule of thumb, whole study",0.000000,0.850322,-3.169873,2.454062,-0.366086,0.602095,0.443623,0.125012,-0.011327,0.010989
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,"rule of thumb, one outcome",0.000000,0.902123,3.082918,2.367173,-0.372515,0.556094,0.456192,0.076223,-0.004378,0.004293
+11,"Oregon got all needed care, points",percentage points,3.417405,1.069148,"rule of thumb, whole study",0.000000,0.850322,2.905895,2.354632,-0.334512,0.550124,0.405337,0.114226,-0.010349,0.010040
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,"rule of thumb, one outcome",0.000000,0.937082,3.830527,2.278252,-0.618347,0.865872,0.762833,0.076938,-0.002785,0.002750
+12,"Oregon cholesterol checked, points",percentage points,4.087716,1.025337,"rule of thumb, whole study",0.000000,0.850322,3.475875,2.258145,-0.518279,0.852614,0.628169,0.177006,-0.016043,0.015564

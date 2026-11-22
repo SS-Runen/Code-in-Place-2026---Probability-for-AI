@@ -1,0 +1,59 @@
+=== 1 the bars per outcome, on the persons the adopted comparison uses, with its weights
+row | outcome | unit | persons | units dealt into folds | bar | predictions the bar holds | RMSE, fitted and scored on the same persons | RMSE, 5 folds | score per person, fitted and scored on the same persons | score per person, 5 folds
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 1608 | 1608 | everyone | 1 | 14.0001 | 14.0361 | -1.76237 | -1.76504
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 1608 | 1608 | own group | 2 | 13.9938 | 14.0338 | -1.76112 | -1.76488
+2 | Illinois high blood pressure, points | percentage points | 1608 | 1608 | everyone | 1 | 49.9998 | 50.0323 | -2.31521 | -2.31549
+2 | Illinois high blood pressure, points | percentage points | 1608 | 1608 | own group | 2 | 49.9997 | 50.0492 | -2.31520 | -2.31564
+3 | Illinois monthly spending, dollars | dollars a month | 2519 | 2519 | everyone | 1 | 1404.1474 | 1404.4501 | -3.76365 | -3.78288
+3 | Illinois monthly spending, dollars | dollars a month | 2519 | 2519 | own group | 2 | 1404.1474 | 1404.6462 | -3.76362 | -3.80193
+4 | Illinois any spending, points | percentage points | 2519 | 2519 | everyone | 1 | 29.3596 | 29.3698 | -2.08399 | -2.08471
+4 | Illinois any spending, points | percentage points | 2519 | 2519 | own group | 2 | 29.3581 | 29.3840 | -2.08388 | -2.08573
+5 | Illinois any primary-care visit, points | percentage points | 2519 | 2519 | everyone | 1 | 48.2262 | 48.2383 | -2.29952 | -2.29965
+5 | Illinois any primary-care visit, points | percentage points | 2519 | 2519 | own group | 2 | 48.2260 | 48.2830 | -2.29952 | -2.30010
+6 | Illinois current smoker, points | percentage points | 2847 | 2847 | everyone | 1 | 23.6299 | 23.6354 | -1.98970 | -1.99053
+6 | Illinois current smoker, points | percentage points | 2847 | 2847 | own group | 2 | 23.6114 | 23.6348 | -1.98716 | -1.98992
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 9687 | 8673 | everyone | 1 | 16.4232 | 16.4252 | -1.83169 | -1.83198
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 9687 | 8673 | own group | 2 | 16.4232 | 16.4272 | -1.83160 | -1.83201
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 9687 | 8673 | list size | 2 | 16.4173 | 16.4214 | -1.83089 | -1.83134
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 9687 | 8673 | own group and list size | 4 | 16.4172 | 16.4247 | -1.83079 | -1.83151
+8 | Oregon high blood pressure, points | percentage points | 9687 | 8673 | everyone | 1 | 48.4345 | 48.4479 | -2.30139 | -2.30153
+8 | Oregon high blood pressure, points | percentage points | 9687 | 8673 | own group | 2 | 48.4317 | 48.4646 | -2.30136 | -2.30170
+8 | Oregon high blood pressure, points | percentage points | 9687 | 8673 | list size | 2 | 48.3087 | 48.3245 | -2.30005 | -2.30022
+8 | Oregon high blood pressure, points | percentage points | 9687 | 8673 | own group and list size | 4 | 48.3065 | 48.3565 | -2.30003 | -2.30056
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 9683 | 8671 | everyone | 1 | 2080.5566 | 2080.8205 | -3.93442 | -3.97380
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 9683 | 8671 | own group | 2 | 2080.2156 | 2080.5584 | -3.93231 | -3.97300
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 9683 | 8671 | list size | 2 | 2080.0824 | 2080.3943 | -3.93256 | -3.97418
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 9683 | 8671 | own group and list size | 4 | 2079.3216 | 2079.8351 | -3.91944 | -3.96544
+10 | Oregon any out-of-pocket spending, points | percentage points | 9690 | 8676 | everyone | 1 | 49.4589 | 49.4598 | -2.31048 | -2.31049
+10 | Oregon any out-of-pocket spending, points | percentage points | 9690 | 8676 | own group | 2 | 49.4207 | 49.4359 | -2.31013 | -2.31027
+10 | Oregon any out-of-pocket spending, points | percentage points | 9690 | 8676 | list size | 2 | 49.4459 | 49.4654 | -2.31036 | -2.31054
+10 | Oregon any out-of-pocket spending, points | percentage points | 9690 | 8676 | own group and list size | 4 | 49.4003 | 49.4388 | -2.30994 | -2.31029
+11 | Oregon got all needed care, points | percentage points | 9709 | 8692 | everyone | 1 | 48.3568 | 48.3635 | -2.30069 | -2.30076
+11 | Oregon got all needed care, points | percentage points | 9709 | 8692 | own group | 2 | 48.3176 | 48.3319 | -2.30029 | -2.30045
+11 | Oregon got all needed care, points | percentage points | 9709 | 8692 | list size | 2 | 48.2473 | 48.2636 | -2.29952 | -2.29973
+11 | Oregon got all needed care, points | percentage points | 9709 | 8692 | own group and list size | 4 | 48.2110 | 48.2508 | -2.29917 | -2.29965
+12 | Oregon cholesterol checked, points | percentage points | 9050 | 8143 | everyone | 1 | 45.2223 | 45.2307 | -2.27159 | -2.27171
+12 | Oregon cholesterol checked, points | percentage points | 9050 | 8143 | own group | 2 | 45.1851 | 45.2017 | -2.27107 | -2.27129
+12 | Oregon cholesterol checked, points | percentage points | 9050 | 8143 | list size | 2 | 45.1434 | 45.1603 | -2.27042 | -2.27070
+12 | Oregon cholesterol checked, points | percentage points | 9050 | 8143 | own group and list size | 4 | 45.0946 | 45.1262 | -2.26965 | -2.27014
+=== 2 the bar "own group" against the bar "everyone"; for Oregon also the bar "own group and list size" against the bar "list size"
+row | outcome | plain difference of the two group averages on these persons (weights as in the comparison; not the adopted difference for rows 3 to 12) | RMSE own group minus RMSE everyone, as percent of RMSE everyone: same persons | 5 folds | score own group minus score everyone, per person: same persons | 5 folds | Oregon, own group and list size against list size, 5 folds: RMSE percent | score per person
+1 | Illinois systolic blood pressure, mm Hg | -0.915 | -0.0446 | -0.0169 | 0.001247 | 0.000164 | not applicable | not applicable
+2 | Illinois high blood pressure, points | -0.270 | -0.0003 | 0.0338 | 0.000001 | -0.000147 | not applicable | not applicable
+3 | Illinois monthly spending, dollars | 0.816 | -0.0000 | 0.0140 | 0.000033 | -0.019046 | not applicable | not applicable
+4 | Illinois any spending, points | -0.624 | -0.0049 | 0.0485 | 0.000104 | -0.001021 | not applicable | not applicable
+5 | Illinois any primary-care visit, points | -0.341 | -0.0005 | 0.0927 | 0.000003 | -0.000458 | not applicable | not applicable
+6 | Illinois current smoker, points | -2.000 | -0.0783 | -0.0025 | 0.002537 | 0.000614 | not applicable | not applicable
+7 | Oregon systolic blood pressure, mm Hg | 0.025 | -0.0000 | 0.0122 | 0.000097 | -0.000032 | 0.0203 | -0.000173
+8 | Oregon high blood pressure, points | -1.045 | -0.0058 | 0.0344 | 0.000029 | -0.000171 | 0.0662 | -0.000348
+9 | Oregon out-of-pocket spending, dollars a year | -75.344 | -0.0164 | -0.0126 | 0.002111 | 0.000806 | -0.0269 | 0.008742
+10 | Oregon any out-of-pocket spending, points | -3.884 | -0.0771 | -0.0484 | 0.000350 | 0.000217 | -0.0538 | 0.000249
+11 | Oregon got all needed care, points | 3.891 | -0.0810 | -0.0654 | 0.000401 | 0.000312 | -0.0266 | 0.000078
+12 | Oregon cholesterol checked, points | 3.670 | -0.0823 | -0.0641 | 0.000517 | 0.000419 | -0.0754 | 0.000553
+=== 3 checks
+PASS | P1 | each table holds the persons of the adopted comparison: same number of persons, same sum of weights, same sum of weight x value (band_yardsticks.same_rows) | outcomes=12 of 12
+PASS | P2 | the RMSE of the bar everyone, on the same persons, is the spread between people of folder 23 (band_yardsticks.wsd), and equals its saved output to 2 decimals | largest difference=0.0e+00 outcomes equal to the saved output=12 of 12
+PASS | P3 | squared RMSE everyone - squared RMSE own group = share x (1 - share) x (plain difference)^2, with the lever group's share of the summed weights | outcomes=12 largest difference as a fraction of the squared RMSE=8.7e-16
+PASS | P4 | on the persons it was fitted on, the bar own group never has a larger RMSE than the bar everyone | outcomes=12 of 12
+PASS | P5 | the score for many values at once equals score_rule.log10_height | points=120 largest difference=0.0e+00
+checks | total=5 passed=5 failed=0

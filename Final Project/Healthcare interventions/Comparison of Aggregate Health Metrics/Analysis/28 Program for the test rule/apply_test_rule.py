@@ -31,7 +31,12 @@ What is calculated for each of the twelve outcomes, on the rows of the side (par
       against each story.
 For the test side, d and s are read from "22 Replication check/reference_results.csv" and the lines from
 "27 Lines at 5 percent/thresholds.csv". The program stops if the lines in that file differ from the formulas applied
-to d and s. It prints the SHA-256 of both files.
+to d and s. It prints the SHA-256 of both files and of the guesses file.
+Since 2026-11-22 (decision record, entry 160) the guesses file is read before any test copy, so that a faulty guesses
+file stops the run before the test copies are read; before that it was read after the whole calculation, and a fault
+in it would have lost the report. And an outcome whose standard error on the side is zero (every unit of the side
+has the same value) is reported with "nan" as its difference in standard errors; before, it stopped the whole report
+with a division by zero. Neither change alters a number of a run that went through before.
 
 Household sizes that are left out of the Oregon comparison.
     (1) By the student's decision of entry 138: households with three names on the lottery list are left out of
@@ -55,6 +60,9 @@ The rehearsal (no argument). Training copies only.
        training part". Illinois: persons, per file, strata = the two study groups. Oregon: households, strata =
        lottery result x names on the list. Then everything the test run will do is done with these two parts:
        d and s from the inner training part, the lines from those, D from the inner test part.
+       (The project's own split differs from this inner split for Illinois: it has no strata there, and it puts the
+       same row numbers of all six files on the test side. For a rehearsal that makes no difference: it only has
+       to give the program two parts that it may read.)
        ITS NUMBERS ARE NOT RESULTS OF THE PROJECT. They show that the program runs from end to end on data it may
        read. The inner training part is smaller than the training copy, so its d and s differ from the reference
        results, and the spread between people is still that of the whole training copy. The student's guesses file
@@ -163,7 +171,7 @@ def outcome_report(D: float, se_side: float, d: float, s: float, spread_people: 
     z = th.z_two_sided()
     st = sr.stories(d, s)
     g = sr.gap(D, d, s)
-    return {"low": D - z * se_side, "high": D + z * se_side, "in standard errors": D / se_side, "in spreads": D / spread_people,
+    return {"low": D - z * se_side, "high": D + z * se_side, "in standard errors": D / se_side if se_side > 0 else math.nan, "in spreads": D / spread_people,
             "score no effect": sr.log10_height(D, *st["no effect"]), "score effect": sr.log10_height(D, *st["effect"]), "gap": g,
             "chance difference": th.chance_difference(D, s), "beyond difference line": abs(D) > lines["difference"],
             "chance gap": th.chance_gap_at_least(g, d, s, "no effect"), "gap at or above line": g >= lines["gap"],
@@ -315,11 +323,16 @@ def test_run() -> int:
         if round(lines[row]["difference"], 6) != round(float(stored[row]["line_test_difference"]), 6) or round(lines[row]["gap"], 6) != round(float(stored[row]["gap_line"]), 6):
             print("stopped | the lines of thresholds.csv differ from the formulas for row", row, "| no test copy was read")
             return 1
-    print("record files | reference_results.csv sha256", sha256(REFERENCE), "| thresholds.csv sha256", sha256(LINES))
+    try:
+        guesses = read_guesses(GUESSES)   # before any test copy is read: a faulty guesses file stops the run here
+    except (ValueError, KeyError) as error:
+        print("stopped | the guesses file cannot be used:", error, "| no test copy was read")
+        return 1
+    print("record files | reference_results.csv sha256", sha256(REFERENCE), "| thresholds.csv sha256", sha256(LINES), "| second_round_guesses.csv sha256", sha256(GUESSES))
     for _, line in hd.opening_log().iterrows():
         print("opening logged |", line.opened_at, "|", line.dataset, "|", line.reason)
     print("=== the accepted rule on the test copies")
-    print_report(side_results(hd.load_test, "test copies"), d, s, lines, spreads_between_people(), read_guesses(GUESSES))
+    print_report(side_results(hd.load_test, "test copies"), d, s, lines, spreads_between_people(), guesses)
     return 0
 
 

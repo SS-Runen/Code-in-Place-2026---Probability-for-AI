@@ -32,6 +32,7 @@ Three properties are checked. A step may fail any one of them alone.
 - The central script works the list out from that table (function `scope`). On 2026-11-21 it gives two datasets: `illinois_wellness` and `oregon_health_insurance`.
 - The function checks (step 30) record which training copies the twelve comparisons ask the loader for, and check those. On 2026-11-21 these are five files.
 - So when the chain starts to read another dataset or file, the checks cover it without a further change. Nobody has to remember to extend them.
+- **The test copies (added 2026-11-22, decision record, entries 159 and 160).** Until a test set is opened, no result uses a test copy, and the checks only hash the test copies. From the opening on, the results of the test side use the test copies of the datasets in use, so by the student's rule the checks cover them: the functions on the test rows (`Analysis/31 Checks on the test side/`, checks K4 to K6) and the run on the test copies as a whole (`aggregate_comparison.py idempotence`, last part). The central script decides this from the opening log and from the saved outputs of the test side; nobody has to switch it on. The test sets of the seven datasets that no result uses stay locked and are not read.
 - The project holds copies of seven more datasets, which no result uses. They are not rebuilt by these checks. The existing tests of the pipeline code use four of them as small test material (`Data pipeline/test_pipeline_functions.py`, test D6); that is a test of the code, not of this method's data.
 
 ## 4. The mechanisms
@@ -43,8 +44,10 @@ Three properties are checked. A step may fail any one of them alone.
 | One script | What it prints equals its saved output byte for byte; every file of its folder has the same SHA-256 after the run as before. | `replication_check.run_one` | `aggregate_comparison.py analysis` |
 | The data pipeline as a whole | The datasets in use are built a second time in a temporary folder outside the project. Every generated file (training copy, test copy, row map, unit table, schema) is compared by SHA-256 with the project's. The folder is then deleted. | `aggregate_comparison.py`, function `rebuild_and_compare` | `aggregate_comparison.py idempotence` |
 | Everything as a whole | Size and SHA-256 of every file of the method folder and of the downloads are taken before the first part and compared after `verify`, after the second build and after each run of the scripts. | `aggregate_comparison.py`, function `idempotence` | `aggregate_comparison.py idempotence` |
+| Functions on the rows of the test side (since 2026-11-22; rehearsed on an inner split of the training copies, run on the test copies only after the student's opening) | The program's function `side_results` is called twice and with the twelve outcomes in reverse order: same output bit for bit, global random state untouched. The loader of the test copies gives the same table on a second call. The test copies keep the SHA-256 recorded at the build. | `Analysis/31 Checks on the test side/test_side_checks.py` (checks K4, K5, K6) | `aggregate_comparison.py analysis --steps 31` (rehearsal); `aggregate_comparison.py final-test` (test side) |
+| The run on the test copies as a whole (since 2026-11-22; only when the test sets of the datasets in use are opened and the saved outputs of the test side exist) | The two programs of the test side are run again (`--runs` times). What each prints is compared with its saved output, the lines of the opening log left out. Size and SHA-256 of every file of the method folder and of the downloads are compared after each run with the state before the first part. | `aggregate_comparison.py`, functions `test_side` and `idempotence` | `aggregate_comparison.py idempotence` |
 
-`aggregate_comparison.py all` holds the last two lines.
+`aggregate_comparison.py all` holds the lines "The data pipeline as a whole", "Everything as a whole" and "The run on the test copies as a whole".
 
 **Why a second build elsewhere, and not a second build in place.** The pipeline refuses to overwrite an existing copy. That rule protects the copies, so it stays. A build in another folder, compared file by file with the first, shows the same thing without touching the first.
 
@@ -58,7 +61,8 @@ Three properties are checked. A step may fail any one of them alone.
 4. **Do not extend the second build to datasets that no result uses.** It costs time and shows nothing about the results.
 5. **A step that must write the time or another changing value** (the build record does) writes it to a record file that is not among the compared files, and says so. It never writes it into a data file or a result.
 6. **A random step** takes its numbers from `health_data.analysis_rng("<purpose>")` and from nowhere else.
-7. **If a check fails, the failure is reported with its lines.** Nobody loosens a check, replaces a saved output or deletes a record to make it pass before the cause is known.
+7. **A program that runs on the test copies** gets a line in the table `TEST_SIDE` of `aggregate_comparison.py` and a mode `--side test` that stops, without reading a test copy, while a test set is locked. Its printed text is saved once with `final-test --write` and compared from then on. It is not put into the table `SCRIPTS` in that mode, because a person who repeats the work has not opened a test set; a rehearsal on the training copies can be put there, as steps 28 and 31 do.
+8. **If a check fails, the failure is reported with its lines.** Nobody loosens a check, replaces a saved output or deletes a record to make it pass before the cause is known.
 
 ## 6. What these checks do not show
 

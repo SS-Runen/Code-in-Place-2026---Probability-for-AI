@@ -8,4 +8,6 @@ PASS | T7 | the datasets without a line in the opening log are named | got=(['a'
 PASS | T8 | with one of the two datasets not in the opening log the test run stops with status 2, names the locked dataset and asks the test loader for nothing | status=2 calls of the test loader=0
 PASS | T9 | with both datasets in a stand-in opening log and made-up tables behind a stand-in test loader, the test run goes through: two tables of twelve rows, six lines for the size left out by decision and six for the size left out by the fallback, the hashes of the two record files, and the difference of row 1 equals the second calculation | status=0 table rows=24 files asked from the stand-in loader=5 row 1 difference=-1.401 second calculation=-1.401
 PASS | T10 | a loader that refuses access stops the calculation with that refusal; nothing is replaced by a default | refused=True
-tests | total=10 passed=10 failed=0
+PASS | T11 | with both datasets in a stand-in opening log and a half-filled guesses file, the test run stops with status 1 and says why before it asks the test loader for anything | status=1 calls of the test loader=0
+PASS | T12 | an outcome whose standard error on the side is zero is reported without stopping: its difference in standard errors is not a number, every other reported number is finite, and no line counts as crossed for a difference of zero; with a standard error above zero the division is as before | in standard errors=nan other numbers finite=8 of 8
+tests | total=12 passed=12 failed=0

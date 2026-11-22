@@ -1,8 +1,8 @@
 # AI notes
 
-Short running list for the healthcare variant, state of 2026-11-21. The full
+Short running list for the healthcare variant, state of 2026-11-22. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 149), is `AI use and decision record.md` in this folder (`Healthcare
+to 162), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
@@ -52,6 +52,13 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - Decided that these households stay left out of both sides, and ordered a note for reviewers in a helper file that is committed (142).
 - Ordered one central script for the present method, separated from future methods, with checks that the rearrangement changes no result; chose the folder layout (146).
 - Ordered idempotence checks at the level of functions and as a whole, and set their scope: the data the analysis uses, no more, and more when the analysis uses more (148).
+- Described a baseline (no effect, each outcome alone, a normal curve for chance), asked for a list of baselines and guess methods, and ruled that some analysis comes before every guess, also a preliminary one (150).
+- Ordered all the calculations the AI had listed, with the results in untracked files and with no change to the analysis pipeline: new code imports the pipeline's functions (152).
+- Downloaded the report of the Accelerated Benefits Demonstration, which the AI could not fetch, and saved it in `Data downloads` (154).
+- After a restart of the computer, ordered a check of what was really done, from the files and records that exist, and then the baselines calculated on the pipeline's own data without a change to its scripts (156).
+- Ordered a search of the rule files, memory notes, reviews and plan files for outdated or contradictory statements, the latest standing rules to be established, and the helper files to be brought into line (157).
+- **Ordered the end of the work on this method** (159): the report stays in `Data downloads` for now; the baseline results are recorded; a last check of the methods against the goals, with repairs; the whole pipeline is run; then the AI may open the test sets of the two studies and check the methods and the pipeline on the held-out data.
+- **Decided, before any test set was opened, that their own baseline ("no effect") is their second-round guess**, told the AI to write it into the form and to mark what the baseline does not cover, and ordered everything to be committed before the opening (161).
 
 ## What the AI did
 
@@ -76,11 +83,20 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - Committed the work of entries 121 to 144 on `main` at the student's request (144, 145). No data was committed and nothing was pushed by the AI.
 - Moved the method into its own folder and wrote the central script `aggregate_comparison.py`, a controller that runs the existing scripts in segments or end to end and describes what is on disk; no analysis script was edited and no result changed (147).
 - Added the idempotence checks (`Analysis/30 Idempotence of the functions/`, the segment `idempotence`, `Central script/Idempotence checks.md`) and ran everything end to end: every check passed, 44 of 44 scripts gave their saved output twice, and no file changed (149). Committed on `main`; nothing pushed.
+- Found that the student's baseline is the story "no effect" of the accepted rule and that its numbers exist; named four conditions for it; offered four baselines and one weighted guess method, with outside sources; ran no analysis on data (151).
+- Ran the calculations for the second round of guesses in an untracked folder beside the method folder, `Baselines and guess methods/`: the table of weights, the before-programme differences of Illinois rows 3 to 6, a search for other randomised trials with start values from it, two bars per person for the planned methods, and a simulated check of the formulas. Every script ran twice with the same output, 27 of 27 of their checks passed, and no file of the pipeline or of the downloads changed (690 of 690 by SHA-256). Chose nothing (153).
+- Read the report the student had downloaded and turned its numbers into start values for the Oregon outcomes 11 and 12, with two gap-fills (a conversion to the effect of an offer, and a standard error from shares and group sizes). The work was cut off before its output was saved and before it was recorded; that was put right the next day (155, 158).
+- After the restart: checked every calculation against its saved output (four of five reproduced exactly; the fifth was the one cut off), put the actions in order from the session's log and the files' dates, and found the scratch folder with the fetched source texts empty. Calculated baselines 1 and 2 on the training copies themselves with imported pipeline functions, reproducing the pipeline's numbers, and wrote each baseline as a sheet in the form of the second round. Catalogued the rule files, memory notes, reviews and the plan file, corrected outdated statements in helper files and in its own notes, and wrote the standing rules into one list in the record (158). Changed no file of the pipeline and chose nothing.
+- Before the opening (160): checked the methods against the goals, with a second AI agent as an independent reviewer of the code that runs on the test copies. No place was found where the calculation departs from the accepted rule. Repaired three defects of robustness in the program for the test rule and one test tool that left a cache folder; wrote checks for the test side whose content and pass marks were fixed in advance (`Analysis/31 Checks on the test side/`); made the central script save the output of the run on the test copies and compare later runs with it; ran the whole pipeline (every check passed, 45 of 45 scripts the same in both runs, no file changed); and recorded the baseline results with their hashes (`Baselines and guess methods/Recorded before the test.sha256`).
+- Wrote the student's baseline into the form of the second round at the student's instruction: centre 0 and spread 2 s for all twelve outcomes, the curve of the story "no effect". The baseline's words name no number for the spread; the note `Analysis/28 Program for the test rule/How the form of the second round was filled.md` says where each number comes from and marks three outcomes whose training difference lies beyond the 5% line (162).
 - Made mistakes, which it corrected and recorded; they are listed under "Mistakes of the AI" in the full record.
 
 ## Not done yet
 
-- The second round of guesses waits for the student's instructions on what to calculate (138).
-- No test set has been opened.
+- The second round of guesses is made (161, 162): the student's baseline, "no effect". The other baselines, weights and start values of entries 151, 153, 155 and 158 were not chosen; they are scored beside it after the opening, each outcome by itself.
+- The folder `Baselines and guess methods/` was untracked until 2026-11-22 by the student's order (152). It is committed together with this file, at the student's order (161), before any test set was opened.
+- The report of the Accelerated Benefits Demonstration lies in `Data downloads`, where the student saved it (154). It is not entered in the download manifest or in the pipeline's record of original files, so the pipeline's own fingerprint check reports one unrecorded file. Where it is kept and whether it is recorded is the student's decision.
+- The course's instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `PROMPT.md`, `README.md`) are no longer in `Final Project`. They were last seen there on 2026-11-19 at 22:58; the AI did not remove them. `AI-POLICY.md`, `writeup/` and `video/` are there. What those files asked for is recorded in entries 110, 115 and 120 of the record.
+- No test set has been opened at the time of this commit. The student ordered the opening of the test sets of the two studies and the run on them (159); the AI carries that out after this commit.
 - The commit of entry 120 was pushed on 2026-11-19 at 23:13, not by the AI. The repository is not readable without signing in (checked in 122).
 - No writeup, thumbnail or video exists. The starter bundle's website files and its thumbnail folder are no longer in `Final Project`; the AI did not remove them.

@@ -1,0 +1,62 @@
+# What stood before the test: SHA-256 of files, written by the AI on 2026-11-22 10:48 (decision record, entries 159 to 162).
+# This list replaces a first one, written on 2026-11-22 08:14 (its SHA-256: fc04cb2bc3739c3ad9e6dc0755c925f352abb5e2324987e8907c53cca55934cb, named in entry 160).
+# Between the two lists the student decided that their own baseline is their second-round guess (10:40, entry 161), the AI wrote it into the form
+# second_round_guesses.csv (10:44), and the notes and scripts that had said that the form was empty were brought into line. Nothing else changed.
+# At the moment of this list the log of test-set openings held its heading and no opening; its SHA-256 is in part 2.
+# Part 1: every file of the folder 'Baselines and guess methods', paths from that folder. Left out: this list, README.md, and the saved output of
+#         the rehearsal of script 7, which prints the SHA-256 of this list and is therefore written after it.
+# Part 2: the files of the analysis pipeline that fix the run on the test copies, paths from that folder too (they begin with ../).
+# One line per file: SHA-256, two spaces, path. Lines that begin with # are comments.
+# Part 1
+682a9a9d309c67cbb42c90d006504f63a02471f8183e87ddf98cc2505f0927b0  1 Baselines and weights/Baselines and weights.md
+b700f6d5add26180c6c5e4a7a15b8bd89740f89af0df601e4be625fc3e5b654f  1 Baselines and weights/baselines_and_weights output.txt
+667a09be6b8148160f33c0201674bbcaf6c6804f4f362d1f66557894eaa2537a  1 Baselines and weights/baselines_and_weights.py
+0234b10f8c0247228dedbfe5fb0142aadcd95c590f9bc71c5e6954f6bb221577  1 Baselines and weights/weighted_guesses.csv
+46f52cd7251032c50b8993dd859e7f24de149442bbf1faa5de20d03537f2d9fc  2 Before-programme differences/Before-programme differences.md
+8eb6c47d48787bd163977160ad38087144ff62060997b36753489ba18b926191  2 Before-programme differences/before_programme output.txt
+8f6f38ce3462c16c024b7f50a0c98abd711b52b08be441a06a1a7ed528521927  2 Before-programme differences/before_programme.py
+882a5acc3c204389656c336305ee70232aa323618f710c9a27e4d10a4a94ccc3  3 Earlier trials/Earlier trials.md
+150f9322173d3513f8955f8b7bd0582fd05734a007a70cb0717fe5b7d4b4d905  3 Earlier trials/Start values from other trials.md
+9515bb77717018e81301fd6f5bdbbd865cba42fbbf8e9abe396459a1ae94063a  3 Earlier trials/earlier_trials.csv
+4320e85c03ba8dca47dc71609a6dc2fdda2a88efeee98527d318bc7d65423020  3 Earlier trials/start_values.csv
+4c136eb310053c70c84c426a22cb1f00c6744eba1b42bf9e5d15c6275a8f0695  3 Earlier trials/start_values_from_other_trials output.txt
+9c4cf7300ac287465bf9b7b8216f712379712ec27b09086ef1869a3a17dfb611  3 Earlier trials/start_values_from_other_trials.py
+fb02bd721c48e874dc7963cee891b94bcf64bdf1a8bcb4c01076191908f3b209  4 Per-person bars/Per-person bars.md
+9ba013da51b7def1a9066fdd073568e69843d2034ce8f8ff90ea3fcfa7ce2a87  4 Per-person bars/per_person_bars output.txt
+d31446319147ca42608b475749e0e6003bec256b00168be49aa64cf737b85288  4 Per-person bars/per_person_bars.py
+979dcb9b151f5c893cc96c6f22870e42c3aed8fc62858544d95547cd0455e25d  5 Weighted guess formula check (simulated)/formula_check output.txt
+e7d879f27f239b115c986ba6d9ca497817000ec56415d49ed60b7cca732564bc  5 Weighted guess formula check (simulated)/formula_check.py
+4c6895781e7bcf2336e8a44f39f87766baa05273e6d62992f301f6bf1a540401  6 Baselines on the training copies/Baselines on the training copies.md
+02c1a2c3656cf3b0170f1af8fe5a4cdcecf4176788ed93b120559b0436073e89  6 Baselines on the training copies/baselines_on_training_copies output.txt
+16450885734884ef710752bd4eefc21ae1c9a05b595f81cfb9ee9cfe491f9c35  6 Baselines on the training copies/baselines_on_training_copies.py
+5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926  6 Baselines on the training copies/guess sheets/baseline 1 no effect.csv
+a2c783790096ff67fe2411d0e4c1c8c9795a2c7974e2e04397deaccdd6d68961  6 Baselines on the training copies/guess sheets/baseline 2 training difference carried over.csv
+01f8576bd384b668a89a6ae9b3d880ff82e592f420d01f8fd124c3260b28f0ca  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.25.csv
+5d71c73634ea7a7fd87d9bb8e806cbc60b6d1a1780f0ad7786b30eb829818cf3  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.5.csv
+cedacda6c76dc3b141dd3ea0de1f53d211f18e0510fe5bbd9729ba47e9f5821d  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.75.csv
+a26c3a091a3528076832e5af0cb3af80560e0642c9ab27a3b605cdd93c546741  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight by the rule for one outcome.csv
+340e01b77d333125ddd86883dc444ac11c2be978f1c257c22a94a9b190b42831  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight by the rule for the whole study.csv
+c8e9ed91b87a3ae80b9c6fbe8508025d28ca58149cfd853a0502d457d61b0ce4  7 Baselines scored on the test differences/score_on_test_differences.py
+06d66f516a4ec163eba32831ed61d36e0edb99b259e5ba6c3a10454f34397e27  guess_formulas.py
+9dd52f6fbae399c3ca0eb136869b73f6e141253114ab2e2309def1eae645b18e  pipeline_access.py
+f16c09630ea80377876e2b78b6092e399a99003f07fb5c50700d4adbba863616  run_all.py
+# Part 2
+29146bafd7da238cdc2c91a276182fdd99366733a74139f738efb9d4256cb508  ../Comparison of Aggregate Health Metrics/Analysis/22 Replication check/reference_results.csv
+d970580f7aad4294e2cb79e179a4913c397d8278514f08feb711b0f1d88d493e  ../Comparison of Aggregate Health Metrics/Analysis/27 Lines at 5 percent/thresholds.csv
+5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926  ../Comparison of Aggregate Health Metrics/Analysis/28 Program for the test rule/second_round_guesses.csv
+08921e048b4a07036d0f7a56ecef6f6f3c10fc42b5990967cd53fe66cb74254c  ../Comparison of Aggregate Health Metrics/Analysis/28 Program for the test rule/How the form of the second round was filled.md
+c1f58f435f4dd5b6756d5ecf966191ef947567f3e4912776a62e1f18e7eafc12  ../Comparison of Aggregate Health Metrics/Analysis/28 Program for the test rule/apply_test_rule.py
+52ff509f1ac39e00dcfdcfc7d85831939cccc859ec7a8a24c25b1c46ffa2a122  ../Comparison of Aggregate Health Metrics/Analysis/31 Checks on the test side/test_side_checks.py
+25e4ab6f39acea5104624209138af7ff8e99e00429c1c65c2802509a798a3abd  ../Comparison of Aggregate Health Metrics/Analysis/22 Replication check/adopted_jobs.py
+b0ea94af6f68b9301a1c35db8257b309bf3e2a43ca324c917a586849fcb194c4  ../Comparison of Aggregate Health Metrics/Analysis/11 Chance check/chance_check.py
+75c250dea23c6a79e76f8079b0eb87afe0bbac78aa160c87ffbfe971c7f05114  ../Comparison of Aggregate Health Metrics/Analysis/18 Illinois revisions from the paper/illinois_revisions.py
+dbed287afa0daa321b77a945eb6733ad02d897c26bf028c5b92b304ff91e99b6  ../Comparison of Aggregate Health Metrics/Analysis/24 Test rule without categories/score_rule.py
+2d30c280a94e1ef848aea4cd3a6b23be955345a3ba8c6c85342281e71c263b58  ../Comparison of Aggregate Health Metrics/Analysis/27 Lines at 5 percent/threshold_rule.py
+801ddd5bdeebf4daaa3d2157310e36aac09bad5ff97eb25c553e02db36781191  ../Comparison of Aggregate Health Metrics/Analysis/23 Band yardsticks/band_yardsticks.py
+de6ce14f6938a69914bc858b7bbc5516e779d97bd49febe7741f8482fa53accd  ../Comparison of Aggregate Health Metrics/Analysis/25 Check of the description of the method/description_check.py
+67dff393e28617262db315f4e4ba7e014745f7152fe0e8f4ec0a49b20420f223  ../Comparison of Aggregate Health Metrics/Analysis/24 Test rule without categories/test_rule_without_categories.py
+344dbc74aa7dcd9c83f3f9d4038c239fe2eff141f965df4f22205cdf7a50245d  ../Comparison of Aggregate Health Metrics/Data pipeline/health_data.py
+9eeb937e453e4edfe84259b3d01793baf5b38f8e5ffe1fe739f7b117ee976174  ../Comparison of Aggregate Health Metrics/Data pipeline/open_test_set.py
+a45335478eb673751ca32a34d76e8ef4e98d1c87ea8fd4cd852d85af2e5467c7  ../Comparison of Aggregate Health Metrics/aggregate_comparison.py
+14a61b41e511c259c7883dc3ba9ae0a639e753e91580d8ae208bcd02bb3ebafd  ../Comparison of Aggregate Health Metrics/Data splits/test_set_opening_log.csv
+a553570f9292f66fcadf537db4b23203c67cbdde044bab88ef53107783511815  ../Comparison of Aggregate Health Metrics/Data splits/split_files.csv

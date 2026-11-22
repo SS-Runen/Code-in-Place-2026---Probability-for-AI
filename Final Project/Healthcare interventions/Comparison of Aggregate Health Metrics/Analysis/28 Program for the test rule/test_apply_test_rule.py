@@ -4,7 +4,8 @@ No data file of the project is read: neither a training copy nor a test copy. Th
 are simulated (seeded, labelled as simulated, not saved): random numbers in the column layout of the real files, not
 measurements. The numbers in the other tests are made up for the tests. T8 and T9 replace, for the length of the
 test, the functions that read the opening log, the test copies, the spread between people and the guesses file by
-stand-ins, and put the real ones back.
+stand-ins, and put the real ones back. T11 and T12 were added on 2026-11-22 (decision record, entry 160): T11 puts a
+made-up, half-filled guesses file in the place of the real one for the length of the test.
 Exit status 1 if a test fails.
 """
 from __future__ import annotations
@@ -260,6 +261,34 @@ report(ok and abs(float(first[6]) - round(want[1], 3)) < 1e-9, "T9",
 def no_access(dataset: str, name: str):
     raise PermissionError("stand-in: locked")
 report(refuses(lambda: atr.side_results(no_access, "test of the program, T10"), PermissionError), "T10", "a loader that refuses access stops the calculation with that refusal; nothing is replaced by a default", "refused=True")
+
+# T11  (stand-ins for the opening log and the test loader; a made-up guesses file that is half filled)
+real_path = atr.GUESSES
+calls = []
+with tempfile.TemporaryDirectory() as tmp:
+    faulty = Path(tmp) / "guesses.csv"
+    faulty.write_text("row,outcome,unit,centre,spread\n" + "".join(f"{row},o,u,{'1' if row < 12 else ''},{'2' if row < 12 else ''}\n" for row in range(1, 13)), encoding="utf-8")
+    try:
+        hd.opening_log = lambda: pd.DataFrame({"opened_at": ["2000-01-01 00:00", "2000-01-01 00:01"], "dataset": [ILL, ORE], "reason": ["stand-in for a test", "stand-in for a test"]})
+        hd.load_test = lambda dataset, name: calls.append((dataset, name)) or tables[(dataset, name)].copy()
+        atr.GUESSES = faulty
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            status = atr.test_run()
+    finally:
+        hd.opening_log, hd.load_test, atr.GUESSES = real_log, real_load_test, real_path
+text11 = out.getvalue()
+report(status == 1 and calls == [] and "stopped | the guesses file cannot be used:" in text11 and "no test copy was read" in text11 and "=== the accepted rule" not in text11 and atr.GUESSES == real_path and hd.load_test is real_load_test, "T11",
+       "with both datasets in a stand-in opening log and a half-filled guesses file, the test run stops with status 1 and says why before it asks the test loader for anything", f"status={status} calls of the test loader={len(calls)}")
+
+# T12
+lines12 = atr.lines_for(1.9, 0.6)
+o12 = atr.outcome_report(0.0, 0.0, 1.9, 0.6, 14.0, lines12)
+usual = atr.outcome_report(2.4, 1.1, 1.9, 0.6, 14.0, lines12)
+others = [v for k, v in o12.items() if isinstance(v, float) and k != "in standard errors"]
+report(math.isnan(o12["in standard errors"]) and o12["low"] == o12["high"] == 0.0 and all(math.isfinite(v) for v in others) and o12["clear"] is False and abs(usual["in standard errors"] - 2.4 / 1.1) < 1e-12, "T12",
+       "an outcome whose standard error on the side is zero is reported without stopping: its difference in standard errors is not a number, every other reported number is finite, and no line counts as crossed for a difference of zero; with a standard error above zero the division is as before",
+       f"in standard errors={o12['in standard errors']} other numbers finite={sum(math.isfinite(v) for v in others)} of {len(others)}")
 
 print(f"tests | total={len(RESULTS)} passed={sum(RESULTS)} failed={len(RESULTS) - sum(RESULTS)}")
 sys.exit(0 if all(RESULTS) else 1)

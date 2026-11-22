@@ -1,0 +1,27 @@
+=== 1 differences before the programme, lever group minus control group, in standard errors
+row | outcome | unit | earlier value: column, what it covers | version | persons: lever group, control group | earlier average, lever group | control group | difference | its standard error, 2000 redraws | difference in standard errors | chance, if the true difference is zero, of a difference at least this far from zero, percent
+3 | Illinois monthly spending, dollars | dollars a month | spend_0715_0716, 7/15 to 7/16, dollars a month | A rows the method uses, weights of the adopted comparison | 1717 802 | 475.227 | 505.679 | -30.452 | 47.118 | -0.65 | 51.8
+3 | Illinois monthly spending, dollars | dollars a month | spend_0715_0716, 7/15 to 7/16, dollars a month | B every person with an earlier value, weighted by covg_0715_0716 | 1749 818 | 479.381 | 535.270 | -55.889 | 50.522 | -1.11 | 26.9
+4 | Illinois any spending, points | percentage points | nonzero_spend_0715_0716, 7/15 to 7/16 | A rows the method uses, no weights | 1717 802 | 88.701 | 89.152 | -0.451 | 1.382 | -0.33 | 74.4
+4 | Illinois any spending, points | percentage points | nonzero_spend_0715_0716, 7/15 to 7/16 | B every person with an earlier value, no weights | 1749 818 | 88.336 | 88.998 | -0.661 | 1.326 | -0.50 | 61.8
+5 | Illinois any primary-care visit, points | percentage points | pcp_any_visits_1015_0716, 10/15 to 7/16 | A rows the method uses, no weights | 1717 802 | 31.159 | 34.539 | -3.380 | 2.021 | -1.67 | 9.4
+5 | Illinois any primary-care visit, points | percentage points | pcp_any_visits_1015_0716, 10/15 to 7/16 | B every person with an earlier value, no weights | 1747 817 | 31.139 | 35.006 | -3.867 | 2.063 | -1.87 | 6.1
+6 | Illinois current smoker, points | percentage points | cursmk_0716, survey of 2016 | A rows the method uses, no weights | 1928 919 | 5.498 | 6.746 | -1.249 | 0.978 | -1.28 | 20.2
+6 | Illinois current smoker, points | percentage points | cursmk_0716, survey of 2016 | B every person with an earlier value, no weights | 2655 1211 | 6.554 | 7.019 | -0.465 | 0.865 | -0.54 | 59.0
+row | outcome | persons of the training copy: lever group, control group | with an earlier value (version B), percent of the lever group | of the control group
+3 | Illinois monthly spending, dollars | 2638 1229 | 66.3 | 66.6
+4 | Illinois any spending, points | 2638 1229 | 66.3 | 66.6
+5 | Illinois any primary-care visit, points | 2638 1229 | 66.2 | 66.5
+6 | Illinois current smoker, points | 2656 1211 | 100.0 | 100.0
+=== 2 beside them: the differences AFTER the programme began, same rows as version A (the project's own seeds: the numbers of folder 18 and of the reference results)
+row | outcome | plain difference of the later averages | its standard error | in standard errors | slope on the earlier value | adjusted difference (the adopted result) | its standard error | in standard errors
+3 | Illinois monthly spending, dollars | 0.816 | 57.111 | 0.01 | 0.6693 | 21.197 | 47.629 | 0.45
+4 | Illinois any spending, points | -0.624 | 1.227 | -0.51 | 0.3534 | -0.465 | 1.127 | -0.41
+5 | Illinois any primary-care visit, points | -0.341 | 2.002 | -0.17 | 0.3295 | 0.773 | 1.891 | 0.41
+6 | Illinois current smoker, points | -2.000 | 0.987 | -2.03 | 0.8410 | -0.950 | 0.535 | -1.78
+=== 3 checks
+PASS | B1 | version A's difference equals the difference of the earlier averages printed in the saved output of folder 26, part 1 (each printed with 3 decimals) | rows=4 largest difference=0.0005
+PASS | B2 | plain later difference - slope x (version A's difference) = the adjusted difference | rows=4 largest difference=2.2e-16
+PASS | B3 | the adjusted difference and its standard error of part 2 equal reference_results.csv to 6 decimals | rows equal=4 of 4
+PASS | B4 | version A uses the persons of the adopted comparison | rows with equal counts=4 of 4
+checks | total=4 passed=4 failed=0

@@ -1,0 +1,53 @@
+=== rehearsal on the training copies only. NOT RESULTS OF THE PROJECT: the side is the inner test part of folder 28; d and s come from the inner training part
+PASS | K0 | the comparison bit for bit calls equal numbers equal and tells apart a number of another type, a number one step away, a list from a tuple, a longer dictionary and an array of another type (made-up numbers) | cases right=7 of 7
+PASS | K1 | the second calculation on the whole training copies gives the twelve saved reference differences | rows equal=12 of 12 largest distance=4.81e-07
+PASS | K2 | with the three-name households kept, the second calculation gives other numbers for rows 7 to 12 and the same for rows 1 to 6, so the comparison would notice a household size that was not left out | rows with another number=[7, 8, 9, 10, 11, 12]
+PASS | K4 | side_results on the inner test part: a second call gives the same output bit for bit although the global random state was set to another value in between; the twelve outcomes in reverse order give the same; the global random state is untouched | outcomes=12 second call equal=True reverse order equal=True global random state untouched=True
+PASS | K3 | the second calculation on the inner test part gives the program's twelve differences | rows equal=12 of 12 largest distance=3.98e-13
+PASS | K5 | the loader of the inner test part gives the same table on a second call, and a table that was changed after loading does not change what the next call gives | tables asked for by the twelve comparisons=5 (illinois_wellness/biometrics.csv, illinois_wellness/claims.csv, illinois_wellness/online_surveys.csv, oregon_health_insurance/oregonhie_descriptive_vars.csv, oregon_health_insurance/oregonhie_inperson_vars.csv) equal on a second call=5 unaffected by a changed table=5
+PASS | K9 | every number the program reports is a finite number, every standard error is above zero, and the report of an outcome is the same on a second call | numbers checked=132 finite=132 standard errors above zero=12 of 12 reports equal on a second call=12
+=== N1 the spread of the difference of the inner test part next to the factor 2 of the accepted rule (no line set)
+row | outcome | units of the training side: lever group, control group | units of this side: lever group, control group | factor from the counts of units alone | training standard error s | standard error measured on this side | measured, in training standard errors | the rule's factor
+1 | Illinois systolic blood pressure, mm Hg | 906 372 | 225 105 | 1.919 | 0.888 | 1.775 | 1.999 | 2.0
+2 | Illinois high blood pressure, points | 906 372 | 225 105 | 1.919 | 3.013 | 5.868 | 1.947 | 2.0
+3 | Illinois monthly spending, dollars | 1377 651 | 340 151 | 2.056 | 54.664 | 94.048 | 1.720 | 2.0
+4 | Illinois any spending, points | 1377 651 | 340 151 | 2.056 | 1.237 | 2.690 | 2.175 | 2.0
+5 | Illinois any primary-care visit, points | 1377 651 | 340 151 | 2.056 | 2.209 | 4.445 | 2.012 | 2.0
+6 | Illinois current smoker, points | 1537 741 | 391 178 | 2.022 | 0.613 | 1.049 | 1.713 | 2.0
+7 | Oregon systolic blood pressure, mm Hg | 3533 3484 | 855 801 | 2.060 | 0.416 | 0.929 | 2.236 | 2.0
+8 | Oregon high blood pressure, points | 3533 3484 | 855 801 | 2.060 | 1.222 | 2.523 | 2.065 | 2.0
+9 | Oregon out-of-pocket spending, dollars a year | 3536 3482 | 855 798 | 2.062 | 48.881 | 84.317 | 1.725 | 2.0
+10 | Oregon any out-of-pocket spending, points | 3537 3485 | 855 799 | 2.062 | 1.242 | 2.575 | 2.073 | 2.0
+11 | Oregon got all needed care, points | 3541 3493 | 857 801 | 2.061 | 1.175 | 2.436 | 2.074 | 2.0
+12 | Oregon cholesterol checked, points | 3310 3271 | 807 755 | 2.054 | 1.168 | 2.347 | 2.009 | 2.0
+=== N2 the shape of the 2,000 redrawn differences of the inner test part (a normal curve: 95.0 percent and skew 0; no line set)
+row | outcome | share within 1.959964 standard errors of the difference, percent | skew
+1 | Illinois systolic blood pressure, mm Hg | 95.2 | -0.08
+2 | Illinois high blood pressure, points | 94.5 | -0.08
+3 | Illinois monthly spending, dollars | 94.7 | -0.11
+4 | Illinois any spending, points | 95.1 | 0.07
+5 | Illinois any primary-care visit, points | 94.8 | 0.04
+6 | Illinois current smoker, points | 95.2 | -0.49
+7 | Oregon systolic blood pressure, mm Hg | 95.0 | 0.01
+8 | Oregon high blood pressure, points | 94.9 | -0.04
+9 | Oregon out-of-pocket spending, dollars a year | 95.0 | 0.11
+10 | Oregon any out-of-pocket spending, points | 94.9 | -0.03
+11 | Oregon got all needed care, points | 94.6 | 0.05
+12 | Oregon cholesterol checked, points | 94.8 | -0.12
+=== N3 where the difference of the inner test part lies on each story's curve (each outcome by itself; nothing is added up; no line set beyond the two lines of the rule)
+row | outcome | training difference d | difference of this side D | D in spreads of no effect, D / (2 s) | inside the middle 95 percent of no effect | D from the centre of effect in its spreads, (D - d) / (root 5 x s) | inside the middle 95 percent of effect
+1 | Illinois systolic blood pressure, mm Hg | -1.815 | 2.570 | 1.45 | yes | 2.21 | no
+2 | Illinois high blood pressure, points | -2.496 | 8.063 | 1.34 | yes | 1.57 | yes
+3 | Illinois monthly spending, dollars | 42.094 | -61.460 | -0.56 | yes | -0.85 | yes
+4 | Illinois any spending, points | -0.210 | -1.656 | -0.67 | yes | -0.52 | yes
+5 | Illinois any primary-care visit, points | 0.339 | 2.827 | 0.64 | yes | 0.50 | yes
+6 | Illinois current smoker, points | -0.657 | -2.209 | -1.80 | yes | -1.13 | yes
+7 | Oregon systolic blood pressure, mm Hg | -0.164 | 1.128 | 1.36 | yes | 1.39 | yes
+8 | Oregon high blood pressure, points | -0.997 | 1.332 | 0.55 | yes | 0.85 | yes
+9 | Oregon out-of-pocket spending, dollars a year | -62.613 | -95.501 | -0.98 | yes | -0.30 | yes
+10 | Oregon any out-of-pocket spending, points | -3.371 | -5.275 | -2.12 | no | -0.69 | yes
+11 | Oregon got all needed care, points | 3.238 | 4.220 | 1.80 | yes | 0.37 | yes
+12 | Oregon cholesterol checked, points | 4.440 | 2.653 | 1.14 | yes | -0.68 | yes
+household sizes left out by the student's decision, lines | 6 | further household sizes left out because one study group holds no unit or no weight there, lines | 0
+K6, K7, K8 | not part of the rehearsal | they are checks of the test copies
+checks | total=7 passed=7 failed=0

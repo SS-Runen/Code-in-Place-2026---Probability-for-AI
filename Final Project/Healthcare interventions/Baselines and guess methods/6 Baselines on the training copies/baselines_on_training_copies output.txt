@@ -1,0 +1,69 @@
+=== 1 the data: the training copies that the twelve comparisons ask for
+dataset | training copy | SHA-256 now, first 16 characters | equal to the SHA-256 recorded when the copy was built
+illinois_wellness | biometrics.csv | f772f6758674c229 | yes
+illinois_wellness | claims.csv | 689e25e401a8c302 | yes
+illinois_wellness | online_surveys.csv | 6e22940b305e4270 | yes
+oregon_health_insurance | oregonhie_descriptive_vars.csv | 95933b1e3457d23d | yes
+oregon_health_insurance | oregonhie_inperson_vars.csv | 0dd8ba1f2513febf | yes
+=== 2 the twelve differences and standard errors, calculated from those copies with the pipeline's functions and seeds
+row | outcome | version | persons: lever group, control group | units redrawn: lever group, control group | difference d, lever group minus control group | standard error s, 2000 redraws | d in standard errors | both equal reference_results.csv to 6 decimals
+1 | Illinois systolic blood pressure, mm Hg | plain | 1131 477 | 1131 477 | -0.915247 | 0.793022 | -1.15 | yes
+2 | Illinois high blood pressure, points | plain | 1131 477 | 1131 477 | -0.270257 | 2.703435 | -0.10 | yes
+3 | Illinois monthly spending, dollars | adjusted for the value before, weighted by months of coverage | 1717 802 | 1717 802 | 21.197301 | 47.629110 | 0.45 | yes
+4 | Illinois any spending, points | adjusted for the value before | 1717 802 | 1717 802 | -0.464697 | 1.126984 | -0.41 | yes
+5 | Illinois any primary-care visit, points | adjusted for the value before | 1717 802 | 1717 802 | 0.773182 | 1.890570 | 0.41 | yes
+6 | Illinois current smoker, points | adjusted for the value before | 1928 919 | 1928 919 | -0.950033 | 0.535176 | -1.78 | yes
+7 | Oregon systolic blood pressure, mm Hg | weighted, within household size, households with 1 or 2 names on the list | 5022 4665 | 4388 4285 | 0.091874 | 0.374288 | 0.25 | yes
+8 | Oregon high blood pressure, points | weighted, within household size, households with 1 or 2 names on the list | 5022 4665 | 4388 4285 | -0.522367 | 1.140839 | -0.46 | yes
+9 | Oregon out-of-pocket spending, dollars a year | weighted, within household size, households with 1 or 2 names on the list | 5023 4660 | 4391 4280 | -68.787061 | 43.389921 | -1.59 | yes
+10 | Oregon any out-of-pocket spending, points | weighted, within household size, households with 1 or 2 names on the list | 5025 4665 | 4392 4284 | -3.727850 | 1.114295 | -3.35 | yes
+11 | Oregon got all needed care, points | weighted, within household size, households with 1 or 2 names on the list | 5034 4675 | 4398 4294 | 3.417405 | 1.069148 | 3.20 | yes
+12 | Oregon cholesterol checked, points | weighted, within household size, households with 1 or 2 names on the list | 4679 4371 | 4117 4026 | 4.087716 | 1.025337 | 3.99 | yes
+=== 3 baseline 1, no effect, on the training copies: the chance of a difference at least as far from zero as the one found; 20000 redraws per source
+row | outcome | training difference | in standard errors | chance from the normal curve around zero, percent | redraws with both groups drawn from the control group only: count at least as far from zero, percent | redraws with both groups drawn from both groups pooled: count, percent
+1 | Illinois systolic blood pressure, mm Hg | -0.915 | -1.15 | 24.845 | 5238 26.190 | 4694 23.470
+2 | Illinois high blood pressure, points | -0.270 | -0.10 | 92.037 | 18362 91.810 | 18372 91.860
+3 | Illinois monthly spending, dollars | 21.197 | 0.45 | 65.628 | 12295 61.475 | 13402 67.010
+4 | Illinois any spending, points | -0.465 | -0.41 | 68.009 | 13709 68.545 | 13868 69.340
+5 | Illinois any primary-care visit, points | 0.773 | 0.41 | 68.256 | 13874 69.370 | 13909 69.545
+6 | Illinois current smoker, points | -0.950 | -1.78 | 7.587 | 1562 7.810 | 1283 6.415
+7 | Oregon systolic blood pressure, mm Hg | 0.092 | 0.25 | 80.610 | 16262 81.310 | 16145 80.725
+8 | Oregon high blood pressure, points | -0.522 | -0.46 | 64.704 | 12822 64.110 | 12667 63.335
+9 | Oregon out-of-pocket spending, dollars a year | -68.787 | -1.59 | 11.289 | 2502 12.510 | 2366 11.830
+10 | Oregon any out-of-pocket spending, points | -3.728 | -3.35 | 0.082 | 25 0.125 | 14 0.070
+11 | Oregon got all needed care, points | 3.417 | 3.20 | 0.139 | 31 0.155 | 38 0.190
+12 | Oregon cholesterol checked, points | 4.088 | 3.99 | 0.007 | 1 0.005 | 1 0.005
+=== 4 both baselines as curves for the difference the test copy will show, and the student's lines at 5 percent (from d and s as saved with six decimals, as the pipeline's program for the test copies takes them)
+row | outcome | baseline 1, no effect: centre | spread | a test difference further from zero than this is passed in 5 percent of cases if there is no effect (difference line) | baseline 2, training difference carried over: centre | spread | gap line (score of effect minus score of no effect, reached in 5 percent of cases if there is no effect) | the same two lines from the unrounded d and s: difference line | gap line
+1 | Illinois systolic blood pressure, mm Hg | 0.000000 | 1.586044 | 3.108589 | -0.915247 | 1.773251 | 0.340977 | 3.1085876 | 0.3409774
+2 | Illinois high blood pressure, points | 0.000000 | 5.406870 | 10.597270 | -0.270257 | 6.045064 | 0.122837 | 10.5972697 | 0.1228365
+3 | Illinois monthly spending, dollars | 0.000000 | 95.258220 | 186.702680 | 21.197301 | 106.501928 | 0.188263 | 186.7026808 | 0.1882628
+4 | Illinois any spending, points | 0.000000 | 2.253968 | 4.417696 | -0.464697 | 2.520013 | 0.180497 | 4.4176959 | 0.1804967
+5 | Illinois any primary-care visit, points | 0.000000 | 3.781140 | 7.410898 | 0.773182 | 4.227443 | 0.179700 | 7.4108975 | 0.1797005
+6 | Illinois current smoker, points | 0.000000 | 1.070352 | 2.097851 | -0.950033 | 1.196690 | 0.439428 | 2.0978530 | 0.4394278
+7 | Oregon systolic blood pressure, mm Hg | 0.000000 | 0.748576 | 1.467182 | 0.091874 | 0.836933 | 0.143775 | 1.4671802 | 0.1437745
+8 | Oregon high blood pressure, points | 0.000000 | 2.281678 | 4.472007 | -0.522367 | 2.550994 | 0.191319 | 4.4720082 | 0.1913192
+9 | Oregon out-of-pocket spending, dollars a year | 0.000000 | 86.779842 | 170.085365 | -68.787061 | 97.022813 | 0.412887 | 170.0853643 | 0.4128870
+10 | Oregon any out-of-pocket spending, points | 0.000000 | 2.228590 | 4.367956 | -3.727850 | 2.491639 | 0.538911 | 4.3679545 | 0.5389112
+11 | Oregon got all needed care, points | 0.000000 | 2.138296 | 4.190983 | 3.417405 | 2.390688 | 0.538668 | 4.1909823 | 0.5386680
+12 | Oregon cholesterol checked, points | 0.000000 | 2.050674 | 4.019247 | 4.087716 | 2.292723 | 0.517948 | 4.0192483 | 0.5179481
+=== 5 guess sheets in the form of the second round (not the student's guesses), each read back with the pipeline's reader
+sheet | lines | read back by apply_test_rule.read_guesses with the same centre and spread in every line | example, row 12: centre, spread
+baseline 1 no effect.csv | 12 | yes | 0.000 2.051
+baseline 2 training difference carried over.csv | 12 | yes | 4.088 2.293
+weighted guess, start value 0, weight 0.25.csv | 12 | yes | 1.022 2.114
+weighted guess, start value 0, weight 0.5.csv | 12 | yes | 2.044 2.175
+weighted guess, start value 0, weight 0.75.csv | 12 | yes | 3.066 2.235
+weighted guess, start value 0, weight by the rule for one outcome.csv | 12 | yes | 3.831 2.278
+weighted guess, start value 0, weight by the rule for the whole study.csv | 12 | yes | 3.476 2.258
+=== 6 checks
+PASS | T1 | every training copy that the comparisons read has the SHA-256 recorded when the copies were built: the data are those of the pipeline, unchanged | training copies=5 of 5
+PASS | T2 | difference and standard error calculated here equal the pipeline's saved reference results to 6 decimals | outcomes=12 of 12
+PASS | T3 | the chances of part 3 (normal curve, and the two counts among redraws) equal the pipeline's saved output of folder 25, part 4, character for character | outcomes=12 of 12
+PASS | T4 | the two lines at 5 percent, calculated from d and s as saved with six decimals, equal thresholds.csv, the lines as the student set them, to 6 decimals | outcomes=12 of 12
+PASS | T4b | the same lines calculated from the unrounded d and s differ from them by less than 0.00001 (difference line: of a standard error; gap line: of a score unit); the rounding of the saved table to six decimals is the whole difference | outcomes=12 largest difference=4.9e-06
+PASS | T5 | every guess sheet is accepted by the pipeline's reader of the form and gives back the numbers written | sheets=7 of 7
+PASS | T6 | the student's own form, second_round_guesses.csv, has the same SHA-256 after this run as before it: this script wrote nothing into it | sha256 5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926
+PASS | T8 | the student's form, filled in on 2026-11-22 at the student's instruction (the student's baseline is the second-round guess), holds in every line the centre and the spread of the sheet baseline 1 no effect | lines equal=12 of 12
+PASS | T7 | the training copies have the same SHA-256 after all calculations as before | training copies=5 of 5
+checks | total=9 passed=9 failed=0

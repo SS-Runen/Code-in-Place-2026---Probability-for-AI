@@ -1,8 +1,10 @@
 """Tests of the central script aggregate_comparison.py and of disk_state.py (2026-11-21).
 
-No data file is read. The folders and files in T6 to T10 are made up for the tests, in a temporary folder outside the
-project that is deleted at the end. T11 hashes one record file of the project (the opening log, which holds no data)
-to show that it is not written to. T12 only looks whether files exist. Exit status 1 if a test fails.
+No data file is read. The folders and files in T6 to T10 and in T17 are made up for the tests, in a temporary folder
+outside the project that is deleted at the end. T11 hashes one record file of the project (the opening log, which
+holds no data) to show that it is not written to. T12 only looks whether files exist. T16 and T17 (added 2026-11-22)
+test the saving and comparing of the test-side outputs on made-up text and on a made-up program that reads nothing.
+Exit status 1 if a test fails.
 """
 from __future__ import annotations
 
@@ -173,6 +175,57 @@ real = ac.scope(rc.SCRIPTS, ac.GROUPS[ac.RESULT_CHAIN])
 report(got == [("x",), ("x", "y"), (), ("x", "y", "z")] and real == ("illinois_wellness", "oregon_health_insurance"), "T15",
        "the datasets in use are worked out from the script table: those the named steps read and no other; a step added to the table that reads a further dataset widens them; for the chain behind the present results they are the two studies of the question",
        f"made-up cases right={sum(g == e for g, e in zip(got, [('x',), ('x', 'y'), (), ('x', 'y', 'z')]))} of 4 datasets in use={real}")
+
+# T16  which lines of a test-side output are compared
+made_up = "state | a | opened\nopening logged | 2000-01-01 00:00 | a | one reason\nrow | 1.5\n opening logged | not at the start of the line\n"
+other_opening = made_up.replace("2000-01-01 00:00 | a | one reason", "2001-02-03 04:05 | a | another reason")
+report(ac.comparable(made_up) == ["state | a | opened", "row | 1.5", " opening logged | not at the start of the line"] and ac.comparable(made_up) == ac.comparable(other_opening)
+       and ac.comparable(made_up) != ac.comparable(made_up.replace("1.5", "1.6")) and ac.comparable("") == [], "T16",
+       "two test-side outputs count as equal when only the time and the reason of an opening differ, and as different when a number differs; a line is left out only if it begins with the words of the opening log",
+       f"lines compared={len(ac.comparable(made_up))} of {len(made_up.splitlines())}")
+
+# T17  the test side: saving, comparing, refusing, on a made-up program that reads nothing
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    program = "import sys\nfrom pathlib import Path\nstatus = int(Path('status.txt').read_text())\nif status == 2:\n    print('state | made up | locked')\n    sys.exit(2)\nprint('opening logged | ' + Path('opening.txt').read_text())\nprint('row | 1 | made-up number | 2.500')\nsys.exit(status)\n"
+    for name in ("first", "second"):
+        (tmp / name).mkdir()
+        (tmp / name / "made_up.py").write_text(program, encoding="utf-8")
+        (tmp / name / "status.txt").write_text("0", encoding="utf-8")
+        (tmp / name / "opening.txt").write_text("one time | one reason", encoding="utf-8")
+    saved_table, saved_here = ac.TEST_SIDE, ac.HERE
+    try:
+        ac.TEST_SIDE, ac.HERE = ((tmp / "first", "made_up.py", "saved first.txt"), (tmp / "second", "made_up.py", "saved second.txt")), tmp
+        files = lambda: sorted(p.name for p in tmp.rglob("saved *.txt"))
+        s1, text1 = printed(lambda: ac.test_side(False, False, True))                       # nothing saved yet: runs, compares nothing
+        none_yet = files() == []
+        s2, text2 = printed(lambda: ac.test_side(True, False, False))                       # saves
+        saved_text = (tmp / "first" / "saved first.txt").read_text(encoding="utf-8")
+        s3, text3 = printed(lambda: ac.test_side(False, False, False))                      # compares: the same
+        for name in ("first", "second"):
+            (tmp / name / "opening.txt").write_text("another time | another reason", encoding="utf-8")
+        s4, text4 = printed(lambda: ac.test_side(False, False, False))                      # another opening: still the same
+        s5, text5 = printed(lambda: ac.test_side(True, False, False))                       # a second save without --replace is refused ...
+        kept = (tmp / "first" / "saved first.txt").read_text(encoding="utf-8") == saved_text   # ... and the saved output is as it was
+        (tmp / "second" / "saved second.txt").write_text((tmp / "second" / "saved second.txt").read_text(encoding="utf-8").replace("2.500", "2.501"), encoding="utf-8")
+        s6, text6 = printed(lambda: ac.test_side(False, False, False))                      # one digit of the second saved output changed
+        (tmp / "second" / "status.txt").write_text("1", encoding="utf-8")
+        s7, text7 = printed(lambda: ac.test_side(True, True, False))                        # --replace saves anew; the second program ends with status 1
+        replaced = "another time" in (tmp / "first" / "saved first.txt").read_text(encoding="utf-8") and "2.500" in (tmp / "second" / "saved second.txt").read_text(encoding="utf-8")
+        (tmp / "first" / "status.txt").write_text("2", encoding="utf-8")
+        before = ds.fingerprint({"t": tmp})
+        s8, text8 = printed(lambda: ac.test_side(True, True, False))                        # the first program says "locked": nothing is run further, saved or replaced
+        untouched = ds.fingerprint({"t": tmp}) == before
+    finally:
+        ac.TEST_SIDE, ac.HERE = saved_table, saved_here
+    ok = (s1 == 0 and none_yet and text1.count("no saved output to compare with |") == 2 and "row | 1 | made-up number | 2.500" in text1
+          and s2 == 0 and text2.count("saved |") == 2 and "made-up number" not in text2 and saved_text == "opening logged | one time | one reason\nrow | 1 | made-up number | 2.500\n"
+          and s3 == 0 and text3.count("SAME |") == 2 and s4 == 0 and text4.count("SAME |") == 2
+          and s5 == 2 and text5.startswith("decision | stop |") and kept
+          and s6 == 1 and text6.count("SAME |") == 1 and text6.count("DIFFERENT |") == 1 and "second/made_up.py" in [ln for ln in text6.splitlines() if ln.startswith("DIFFERENT |")][0]
+          and s7 == 1 and replaced and s8 == 2 and "state | made up | locked" in text8 and "saved |" not in text8 and untouched)
+    report(ok, "T17", "the test side on a made-up program: without a saved output it runs and compares nothing; --write saves the printed text; a later run is SAME, also after another opening; a second --write without --replace is refused and changes nothing; one changed digit is reported for that program alone; --replace saves anew; "
+           "a program that says a test set is locked stops everything with status 2 and no file is written", f"exit status={(s1, s2, s3, s4, s5, s6, s7, s8)} saved outputs={len(files())}")
 
 # T14
 s, text = printed(lambda: ac.main(["analysis", "--steps", "999"]))

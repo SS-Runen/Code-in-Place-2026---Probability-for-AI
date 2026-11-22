@@ -156,14 +156,14 @@ SANDBOX_DATASETS = {
 
 
 def pipeline(command: str, dl: Path, sp: Path, *extra: str) -> tuple[int, set[str], str]:
-    r = subprocess.run([sys.executable, "-I", str(PIPELINE), command, "--downloads", str(dl), "--splits", str(sp), *extra],
+    r = subprocess.run([sys.executable, "-I", "-B", str(PIPELINE), command, "--downloads", str(dl), "--splits", str(sp), *extra],   # -B since 2026-11-22: without it this left a cache folder in the pipeline folder
                        capture_output=True, text=True)
     failed = {line.split(" | ")[1] for line in r.stdout.splitlines() if line.startswith("FAIL")}
     return r.returncode, failed, r.stdout + r.stderr
 
 
 def part1_failures(dl: Path, sp: Path) -> set[str]:
-    r = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--part", "1", "--downloads", str(dl), "--splits", str(sp)],
+    r = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve()), "--part", "1", "--downloads", str(dl), "--splits", str(sp)],
                        capture_output=True, text=True)
     return {line.split(" | ")[1] for line in r.stdout.splitlines() if line.startswith("FAIL")}
 

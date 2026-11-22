@@ -95,6 +95,7 @@ SCRIPTS = (
     ("29 Three-name households", "test_three_name_households.py", ()),
     ("29 Three-name households", "three_name_households.py", BOTH),   # also reads two record files of the split: the unit table and one row map (no outcome)
     ("30 Idempotence of the functions", "function_idempotence.py", BOTH),   # also hashes the training copies it reads
+    ("31 Checks on the test side", "test_side_checks.py", BOTH),   # without arguments: the rehearsal on the training copies
 )
 
 

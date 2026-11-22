@@ -1,0 +1,13 @@
+row,outcome,unit,centre,spread
+1,"Illinois systolic blood pressure, mm Hg",mm Hg,-0.228812,1.634857
+2,"Illinois high blood pressure, points",points,-0.067564,5.573274
+3,"Illinois monthly spending, dollars",dollars a month,5.299325,98.189926
+4,"Illinois any spending, points",points,-0.116174,2.323337
+5,"Illinois any primary-care visit, points",points,0.193296,3.897510
+6,"Illinois current smoker, points",points,-0.237508,1.103294
+7,"Oregon systolic blood pressure, mm Hg",mm Hg,0.022968,0.771614
+8,"Oregon high blood pressure, points",points,-0.130592,2.351900
+9,"Oregon out-of-pocket spending, dollars a year",dollars a year,-17.196765,89.450614
+10,"Oregon any out-of-pocket spending, points",points,-0.931963,2.297178
+11,"Oregon got all needed care, points",points,0.854351,2.204105
+12,"Oregon cholesterol checked, points",points,1.021929,2.113786

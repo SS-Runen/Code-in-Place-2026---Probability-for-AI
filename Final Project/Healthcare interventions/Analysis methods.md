@@ -1,6 +1,6 @@
 # Analysis methods of this project, and how they are kept apart
 
-Final project, Probability for AI, healthcare variant. Written by the AI (Claude) on 2026-11-21 at the student's order (decision record, entry 146). The student decided that each analysis method gets its own folder and its own central script, so that a method neither affects another nor is affected by it. The AI proposed three folder layouts; the student chose the one described here.
+Final project, Probability for AI, healthcare variant. Written by the AI (Claude) on 2026-11-21 at the student's order (decision record, entry 146). The student decided that each analysis method gets its own folder and its own central script, so that a method neither affects another nor is affected by it. The AI proposed three folder layouts; the student chose the one described here. Brought up to date on 2026-11-22 at the student's order (entry 157): the folder for calculations that support the student's guesses, and rule 6.
 
 ## 1. The methods
 
@@ -20,6 +20,8 @@ Healthcare interventions/
   requirements.txt                     the Python packages
   Wide data search catalogue.md        the search for datasets
   Data downloads/                      the downloaded original files; shared by all methods; never changed
+  Baselines and guess methods/         calculations for the student's guesses; not a method and not part of
+                                       any method's pipeline; untracked until 2026-11-22 (entry 152), committed at the student's order of entry 161
   Comparison of Aggregate Health Metrics/
     aggregate_comparison.py            the central script of this method
     Central script/                    its helper, its tests and its records
@@ -39,6 +41,7 @@ Until 2026-11-21 the folders `Analysis`, `Data pipeline` and `Data splits` and t
 3. **A method's code uses no path into another method's folder** and imports nothing from it. A method that wants code of another method copies the file into its own folder and says so in its documents.
 4. **Each method has one central script** in its own folder. It maps a request to that method's code and to nothing else.
 5. **The project-wide documents stay at the top:** the decision record, `AI-NOTES.md`, `SOURCES.md` and this file.
+6. **Calculations that support a guess or a baseline are not a method.** They lie in a folder of their own beside the method folders (now `Baselines and guess methods/`). They may import a method's functions and read its saved results and its training copies. They change no file of a method's folder, no script of a method depends on them, and they are not listed in a method's replication check. The student's order (decision record, entry 152): "Calculate the baselines without affecting the analysis pipeline, e.g., import functions from the analysis pipeline if that is appropriate instead of modifying pipeline function outputs to serve both the baseline and end-to-end analysis." Rule 3 is about two methods; it does not forbid these imports.
 
 How rule 3 is tested for the present method: the sandbox test of its central script puts a made-up folder of another method beside it, with files of the same names that would stop any program importing them, and the results come out the same (`Comparison of Aggregate Health Metrics/Central script/test_central_script_sandbox.py`, test C7).
 
