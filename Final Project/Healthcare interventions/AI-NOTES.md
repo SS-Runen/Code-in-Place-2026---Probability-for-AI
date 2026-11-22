@@ -2,7 +2,7 @@
 
 Short running list for the healthcare variant, state of 2026-11-22. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 171), is `AI use and decision record.md` in this folder (`Healthcare
+to 172), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
@@ -102,7 +102,7 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - Checked the run on the test copies: 10 of 10 checks fixed in advance passed; a second AI agent recalculated the twelve test differences from the guide alone and got the same numbers to six decimals; the run printed its saved output again in every repeat; the whole pipeline was run again with the test side included (163).
 - Scored every baseline and guess sheet that was on record before the opening on the test differences, each outcome by itself (`Baselines and guess methods/7 Baselines scored on the test differences/`) (163).
 - Wrote that report (168): `Comparison of Aggregate Health Metrics/Report on the analysis and its results.ipynb`, untracked. It marks every part as the student's decision, a number of the programs, a number the AI calculated new, or a proposal of the AI. Its conclusions and confidences are proposals; the student has accepted none.
-- At the student's orders (169, 170): cloned the repository into a new folder outside the project and repeated the work there with copies of the fifteen data files of the two studies. The split came out with the recorded SHA-256; the analysis scripts, the run on the test copies and the baseline scripts printed their saved outputs. Repaired the one defect this showed, in the central script: it now says in one line that the tests of the pipeline need all nine datasets, where it had let them stop with a Python error, and `all` no longer lets a part that was not run hide a part that failed. Wrote `README.md` for reviewers; corrected statements in the record's summary, the guide and these notes that were out of date; and committed the files that a repeat and a review need, without data and without the report notebook (171). No result changed.
+- At the student's orders (169, 170): cloned the repository into a new folder outside the project and repeated the work there with copies of the fifteen data files of the two studies. The split came out with the recorded SHA-256; the analysis scripts, the run on the test copies and the baseline scripts printed their saved outputs. Repaired the one defect this showed, in the central script: it now says in one line that the tests of the pipeline need all nine datasets, where it had let them stop with a Python error, and `all` no longer lets a part that was not run hide a part that failed. Wrote `README.md` for reviewers; corrected statements in the record's summary, the guide and these notes that were out of date; and committed the files that a repeat and a review need, without data and without the report notebook (171; commit `305aadc`, 172). No result changed.
 - Made mistakes, which it corrected and recorded; they are listed under "Mistakes of the AI" in the full record.
 
 ## Not done yet

@@ -51,7 +51,7 @@ It says where each thing is. It holds facts and pointers. **It is not the writeu
 
 ## 4. Use of AI
 
-The course's policy asks which AI tools were used, for what, and which parts are the student's own work. This is the short answer; [AI-NOTES.md](AI-NOTES.md) is the running list, and the decision record is the full account: it begins with a summary for graders, numbers every step (entries 1 to 171 on the day this file was written) and quotes the student's words.
+The course's policy asks which AI tools were used, for what, and which parts are the student's own work. This is the short answer; [AI-NOTES.md](AI-NOTES.md) is the running list, and the decision record is the full account: it begins with a summary for graders, numbers every step and quotes the student's words.
 
 **AI tools.** Claude (model Claude Fable 5.2), used through Claude Code. That AI started other AI agents (Claude Sonnet models) as independent checkers, and used its tools for searching and fetching web pages. The record names these uses where they happened.
 
