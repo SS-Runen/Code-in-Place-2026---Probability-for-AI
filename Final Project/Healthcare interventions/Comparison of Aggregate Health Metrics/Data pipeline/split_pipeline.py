@@ -6,6 +6,18 @@ Commands
     build      write training and test copies, row maps, unit tables, schemas and file tags
     verify     run every check again; exit status 1 if any check fails
 
+A hash mismatch warns and does not stop for good (decision record, entries 174 and 176; added 2026-11-22)
+    The build first compares every original file with its recorded SHA-256 (checks O1 and O2). Where a file differs,
+    the build prints a warning and asks for the person's confirmation: a question that is answered by typing yes or
+    no (confirmation.py beside this file). On yes it builds the copies from the files as they are now, and its own
+    checks then report the mismatch in the build's summary. On no, and where no answer can be read (a run without a
+    terminal), it ends with exit status 2 and has written nothing. No option answers the question ahead. Before the
+    question, each original file that differs is described in a line that begins with "confirmation context": its
+    recorded SHA-256, its SHA-256 now, its size and date, and its rows and columns as they are now (decision record,
+    entry 177: the checks include the summaries of the files). A failed
+    check of the originals that is not about a hash (O3, a data file without a tag) stops the build as before.
+    "verify" only reports: it prints a FAIL line and stops nothing.
+
 Safeguards built into the code
     - Originals are opened for reading only.
     - Every output path is checked to lie inside the splits folder and outside the originals folder.
@@ -39,6 +51,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import importlib.util
 import json
 import math
 import sys
@@ -860,6 +873,62 @@ def check_originals(downloads: Path, splits: Path, rep: Report) -> dict[str, str
     return now
 
 
+HASH_CHECKS = ("O1", "O2")   # the checks of the originals that compare a SHA-256; a failure of one of them is a hash mismatch
+MAX_DESCRIBED = 50            # original files described, one line each, before the build asks whether it goes on
+
+
+def original_incidents(base: dict[str, str], now: dict[str, str], at_download: dict[str, str]) -> list[tuple[str, str, str]]:
+    """The original files that a hash check finds fault with, in the order of their paths: (path, what is recorded, what is found now). Pure.
+
+    base: {path: SHA-256} of the recorded baseline. now: {path: SHA-256} of the files as they are. at_download: {path: first hex digits
+    of the SHA-256} recorded when a file arrived. A file is named once, by the baseline where that differs (check O1), otherwise by the
+    value of the download (check O2).
+    """
+    out = []
+    for rel in sorted(set(base) | set(at_download)):
+        if rel in base and rel not in now:
+            out.append((rel, f"SHA-256 recorded {base[rel]}", "absent now"))
+        elif rel in base and now[rel] != base[rel]:
+            out.append((rel, f"SHA-256 recorded {base[rel]}", f"SHA-256 now {now[rel]}"))
+        elif rel in at_download and rel in now and not now[rel].startswith(at_download[rel]):
+            out.append((rel, f"SHA-256 recorded at the download begins {at_download[rel]}", f"SHA-256 now {now[rel]}"))
+    return out
+
+
+def describe_originals(downloads: Path, incidents: list[tuple[str, str, str]], tell: Callable) -> None:
+    """One line per original file that differs (at most MAX_DESCRIBED), for the person who is asked: what is recorded, what is found now, and of the file as it is now its size, its date and, where it is a data file of a dataset, its rows and columns."""
+    kinds = {f"{ds.folder}/{f.rel}": f.kind for ds in DATASETS for f in ds.files}
+    for rel, recorded, found in incidents[:MAX_DESCRIBED]:
+        path, facts = downloads / rel, ""
+        if path.is_file():
+            facts = f" | bytes now={path.stat().st_size} changed={dt.datetime.fromtimestamp(path.stat().st_mtime).strftime('%Y-%m-%d %H:%M')}"
+            if rel in kinds:
+                try:
+                    rows, columns = table_shape(path, kinds[rel])
+                    facts += f" rows now={rows} columns now={columns}"
+                except (Exception, SystemExit) as problem:     # a file with other bytes may not be readable as the table it was
+                    facts += f" rows and columns now=not readable as a table ({type(problem).__name__})"
+        tell(f"confirmation context | original file | {rel} | {recorded} | {found}{facts}")
+    if len(incidents) > MAX_DESCRIBED:
+        tell(f"confirmation context | original files | {len(incidents) - MAX_DESCRIBED} more differ and are not described here; 'verify' gives the numbers")
+
+
+def originals_decision(failed: tuple[str, ...], go_on: bool) -> str:
+    """What the build does after the checks of the originals. Pure.
+
+    failed: the ids of the checks that failed. go_on: whether the person has answered yes to the question whether
+    the build goes on after a hash mismatch.
+    Returns "build" if no check failed, or if only hash checks failed and the person said yes; "confirm" if only
+    hash checks failed and the person has not said yes (the build then asks, and writes nothing unless the answer
+    is yes); "stop" if a check failed that is not about a hash.
+    """
+    if not failed:
+        return "build"
+    if any(check_id not in HASH_CHECKS for check_id in failed):
+        return "stop"
+    return "build" if go_on else "confirm"
+
+
 def copy_paths(splits: Path, ds: Dataset, f: DataFile) -> dict[str, Path]:
     return {s: splits / SIDE_DIR[s] / ds.name / f.out_name for s in (TRAIN, TEST)}
 
@@ -1177,8 +1246,14 @@ def write_dataset(out: Output, downloads: Path, ds: Dataset, originals: dict[str
     return records
 
 
-def cmd_build(downloads: Path, splits: Path, only: list[str] | None) -> int:
-    """Build all generated files, then run every check. Stops if any output already exists."""
+def cmd_build(downloads: Path, splits: Path, only: list[str] | None, confirm: Callable | None = None, tell: Callable | None = None) -> int:
+    """Build all generated files, then run every check. Stops if any output already exists.
+
+    A hash mismatch of an original file does not stop the build for good: it is a warning, and the build asks the
+    person whether it goes on. confirm is the function that asks: (what, yes, no) -> True only for the answer yes;
+    None means that nobody can be asked, which counts as no. Without a yes the build returns 2 and has written nothing.
+    tell is the function that prints the lines which describe the differing files before the question; None means print.
+    """
     out = Output(splits, downloads)
     if not (splits / "originals.sha256").exists():
         raise SystemExit("STOP: no baseline; run the baseline command first")
@@ -1187,8 +1262,22 @@ def cmd_build(downloads: Path, splits: Path, only: list[str] | None) -> int:
             raise SystemExit(f"STOP: {sub} already exists in the splits folder; the pipeline never overwrites")
     pre = Report()
     originals = check_originals(downloads, splits, pre)
-    if pre.failed:
+    failed = tuple(check_id for ok, check_id, *_ in pre.rows if not ok)
+    decision = originals_decision(failed, False)
+    mismatched = [check_id for check_id in failed if check_id in HASH_CHECKS]
+    if mismatched:
+        print(f"warning | hash mismatch | original files do not have their recorded SHA-256 (checks {', '.join(mismatched)}; the FAIL lines above give the numbers) | "
+              + ("the build stops because of another failed check" if decision == "stop" else "the build goes on only with the person's confirmation, which is asked for now"), flush=True)
+    if decision == "stop":
         raise SystemExit("STOP: a check on the originals failed (see the FAIL line above)")
+    if decision == "confirm":
+        describe_originals(downloads, original_incidents(read_baseline(splits / "originals.sha256"), originals, HASHES_RECORDED_AT_DOWNLOAD), tell or (lambda line: print(line, flush=True)))
+        approved = bool(confirm) and confirm("the build would make the training and test copies from original files that do not have their recorded SHA-256",
+                                             "the copies are made from the files as they are now, and the checks of the build report the mismatch", "nothing is built")
+        if originals_decision(failed, approved) != "build":
+            print("decision | not built | the hash mismatch of the original files was not confirmed, so nothing was written", flush=True)
+            return 2
+        print("decision | build | the person confirmed: the copies are made from the original files as they are now", flush=True)
     selected = [d for d in DATASETS if not only or d.name in only]
     records = []
     for ds in selected:
@@ -1270,6 +1359,14 @@ def summary_markdown(splits: Path, info: dict, rep: Report) -> str:
     return "\n".join(parts)
 
 
+def confirmation_module():
+    """The file confirmation.py beside this file, loaded by its path as a module (the import path is left as it is). It holds the question that the build asks."""
+    spec = importlib.util.spec_from_file_location("confirmation", HERE / "confirmation.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", choices=["baseline", "build", "verify"])
@@ -1282,7 +1379,8 @@ def main() -> int:
     if a.command == "baseline":
         return cmd_baseline(downloads, splits, a.add_new)
     if a.command == "build":
-        return cmd_build(downloads, splits, [x for x in a.only.split(",") if x] or None)
+        module = confirmation_module()
+        return cmd_build(downloads, splits, [x for x in a.only.split(",") if x] or None, module.ask, module.teller())
     return cmd_verify(downloads, splits)
 
 

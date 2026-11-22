@@ -24,7 +24,8 @@ The modules of the pipeline that the scripts of this folder import, all unchange
     apply_test_rule        Analysis/28 Program for the test rule           read_guesses: the reader of the form of the second round. Scripts 1 to 6 call nothing that loads a test copy.
                                                                            Script 7 (added 2026-11-22, written before any test set was opened) calls side_results with the pipeline's
                                                                            test loader, which refuses the test copies until the student's opening of both studies is logged.
-run_all.py also imports disk_state of the central script (fingerprint, compare_fingerprints, difference_lines).
+run_all.py also imports disk_state of the central script (fingerprint, compare_fingerprints, difference_lines), and
+hashes_in_force.py imports it for hash_incident_lines (the lines that name the files which differ from a list of hashes).
 """
 from __future__ import annotations
 

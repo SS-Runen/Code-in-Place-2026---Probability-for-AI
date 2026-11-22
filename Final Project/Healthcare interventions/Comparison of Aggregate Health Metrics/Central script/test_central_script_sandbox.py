@@ -19,13 +19,35 @@ the project's record files in a folder named "Data splits (project records)". Th
          equals the copies and no file changed.
     C9   Damage 1: one digit of a saved output is changed. The central script reports that script, and only it.
     C10  Damage 2: one value of a training copy is changed. status --hash counts one file with another SHA-256, verify
-         fails, and the analysis reports scripts as DIFFERENT.
+         fails, and the analysis reports scripts as DIFFERENT. The scripts of the chain write their tables from the
+         damaged copy, which gives earlier tables other content; the central script asks whether that may stand, no
+         answer can be read, and the earlier tables are put back (since 2026-11-22; decision record, entry 176): no
+         file of the Analysis folder differs afterwards from before the damage. The copy is then put back from a
+         copy made before.
+    C11  A hash mismatch of an original file does not stop the build for good (added 2026-11-22; decision record,
+         entries 174 and 176). In a second split folder a baseline is recorded and one hex digit of one recorded
+         SHA-256 is changed. The build prints a warning and asks. Without an answer, and after the typed answer no,
+         it writes nothing and ends with status 2; after the typed answer yes it builds every file, and its own
+         checks report the mismatch (O1 and O4, the two comparisons of the original files with the baseline) and
+         nothing else.
+    C12  A hash mismatch of a file of code warns and stops nothing. The list of hashes in force is written in the
+         sandbox; a comment line is added to one file that the chain 'adopted' imports; the chain prints a warning
+         that names the file, runs in full and gives the results of C6, and 'hashes' names the file. With the file
+         put back, no warning is printed.
+    C13  Earlier output is overwritten only after a typed yes (added 2026-11-22; decision record, entry 176). One
+         table of the sandbox is given other content than its script writes. The central script runs the script and
+         asks: without an answer and after the answer no, the table has its earlier content again; after the answer
+         yes it has the content the script wrote; a further run asks nothing. The list of hashes in force is not
+         replaced without a yes either.
+The answers are typed by this test: it gives each program it starts a made-up input, which is empty unless a test
+names an answer, so no program waits for a person.
 The damaged files are corrupted copies made for this test; they exist only in the sandbox. The sandbox holds copies of
 the original data, test rows included, so it is deleted when the test ends. This file is test code, not analysis: it
 copies and hashes files and reads no value from them, except that damage 2 reads the sandbox's training copy of one
 file to change one cell. It prints no data value.
 Memory: files are copied and hashed by streaming; logs are read line by line; the one table read whole (damage 2) is
-refused above MAX_DAMAGE_BYTES.
+refused above MAX_DAMAGE_BYTES; C11 and C12 read two small texts whole (the recorded hashes of the sandbox's fifteen
+original files, and one file of code).
 """
 from __future__ import annotations
 
@@ -55,10 +77,13 @@ TIMEOUT_SECONDS = 1800
 MAX_DAMAGE_BYTES = 64_000_000
 
 
-def run(args: list[str], cwd: Path, log: Path) -> int:
-    """Run a Python script in a new process (-I -B); what it prints goes to the file log. Returns the exit status."""
+def run(args: list[str], cwd: Path, log: Path, typed: str = "") -> int:
+    """Run a Python script in a new process (-I -B); what it prints goes to the file log. Returns the exit status.
+
+    typed: what the program finds on its standard input, as if a person had typed it; after it the input ends. The default is no input at all, so a question of the program is never waited on.
+    """
     with open(log, "wb") as fh:
-        return subprocess.run([sys.executable, "-I", "-B", *args], cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, timeout=TIMEOUT_SECONDS).returncode
+        return subprocess.run([sys.executable, "-I", "-B", *args], cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, timeout=TIMEOUT_SECONDS, input=typed.encode("utf-8")).returncode
 
 
 def lines_starting(log: Path, starts: tuple[str, ...] | str) -> list[str]:
@@ -102,7 +127,7 @@ def main() -> int:
         (root / "Data splits (project records)").mkdir()
         for name in RECORDS:
             shutil.copyfile(METHOD / "Data splits" / name, root / "Data splits (project records)" / name)
-        central = lambda arguments, log: run(["aggregate_comparison.py", *arguments], root, logs / log)
+        central = lambda arguments, log, typed="": run(["aggregate_comparison.py", *arguments], root, logs / log, typed)
         outside = lambda: ds.fingerprint({"downloads": top / "Data downloads", "other method": top / "Another method (made up)"})
         splits_state = lambda: ds.fingerprint({"splits": root / "Data splits"})
         outside_at_start = outside()
@@ -190,6 +215,8 @@ def main() -> int:
         copy = root / "Data splits" / "training" / "illinois_wellness" / "biometrics.csv"
         if copy.stat().st_size > MAX_DAMAGE_BYTES:
             raise SystemExit(f"STOP: {copy.name} is above {MAX_DAMAGE_BYTES} bytes")
+        shutil.copyfile(copy, sandbox / "the training copy before the damage.csv")
+        analysis_before = ds.fingerprint({"Analysis": root / "Analysis"})
         with open(copy, encoding="utf-8", newline="") as fh:
             rows = list(csv.reader(fh))
         col = rows[0].index("systolic_2017")
@@ -202,9 +229,94 @@ def main() -> int:
         s2 = central(["verify"], "c10 verify.txt")
         s3 = central(["analysis", "--group", "adopted"], "c10 analysis.txt")
         different = lines_starting(logs / "c10 analysis.txt", "DIFFERENT |")
-        results.append(report(hashed.endswith("with another SHA-256 than recorded=1") and s2 == 1 and s3 == 1 and any("22 Replication check/reference_results.py" in ln for ln in different), "C10",
-                              "one changed value in a training copy: the description counts one file with another SHA-256, verify fails, and the analysis reports scripts as DIFFERENT",
-                              f"exit status status={s1} verify={s2} analysis={s3} scripts reported DIFFERENT={len(different)} | {hashed}"))
+        asked, put_back = lines_starting(logs / "c10 analysis.txt", "confirmation needed |"), lines_starting(logs / "c10 analysis.txt", "earlier output put back |")
+        tables_back = ds.fingerprint({"Analysis": root / "Analysis"}) == analysis_before
+        results.append(report(hashed.endswith("with another SHA-256 than recorded=1") and s2 == 1 and s3 == 1 and any("22 Replication check/reference_results.py" in ln for ln in different)
+                              and len(asked) >= 1 and len(put_back) == len(asked) and all(ln.endswith("=yes") for ln in put_back) and tables_back, "C10",
+                              "one changed value in a training copy: the description counts one file with another SHA-256, verify fails, and the analysis reports scripts as DIFFERENT; "
+                              "where a script wrote a table with other content from the damaged copy, a confirmation was asked for, no answer could be read, and the earlier table was put back: no file of the Analysis folder differs from before the damage",
+                              f"exit status status={s1} verify={s2} analysis={s3} scripts reported DIFFERENT={len(different)} questions put={len(asked)} earlier tables put back after them={len(put_back)} Analysis folder as before the damage={tables_back} | {hashed}"))
+        shutil.copyfile(sandbox / "the training copy before the damage.csv", copy)   # the damaged copy is replaced by the copy made before the damage
+
+        # C11 a hash mismatch of an original file: the build warns and asks; only after the typed answer yes it builds, and then in full
+        pipeline, second = root / "Data pipeline", sandbox / "split with a changed record"
+        place = ["--splits", str(second)]
+        s0 = run(["split_pipeline.py", "baseline", *place], pipeline, logs / "c11 baseline.txt")
+        recorded = (second / "originals.sha256").read_text(encoding="utf-8")
+        (second / "originals.sha256").write_text(("0" if recorded[0] != "0" else "1") + recorded[1:], encoding="utf-8")   # the first hex digit of the first recorded SHA-256
+        s1 = run(["split_pipeline.py", "build", *place, "--only", "illinois_wellness"], pipeline, logs / "c11 not confirmed.txt")
+        s1b = run(["split_pipeline.py", "build", *place, "--only", "illinois_wellness"], pipeline, logs / "c11 denied.txt", "no\n")
+        nothing_built = not (second / "build_info.json").exists() and not any((second / name).exists() for name in ds.GENERATED)
+        warned_1 = lines_starting(logs / "c11 not confirmed.txt", "warning | hash mismatch")
+        questions = [lines_starting(logs / name, "confirmation needed |") for name in ("c11 not confirmed.txt", "c11 denied.txt")]
+        endings = [(lines_starting(logs / name, "confirmation |") or ["no line"])[-1] for name in ("c11 not confirmed.txt", "c11 denied.txt")]
+        s2 = run(["split_pipeline.py", "build", *place, "--only", "illinois_wellness"], pipeline, logs / "c11 confirmed.txt", "yes\n")
+        warned_2 = lines_starting(logs / "c11 confirmed.txt", "warning | hash mismatch")
+        failed = sorted({ln.split(" | ")[1] for ln in lines_starting(logs / "c11 confirmed.txt", "FAIL |")})
+        copies = sum(1 for r in ds.read_records(second) if r["role"] == "data copy" and (second / r["path"]).is_file())
+        results.append(report(s0 == 0 and s1 == 2 and s1b == 2 and nothing_built and len(warned_1) == 1 and "the build goes on only with the person's confirmation" in warned_1[0]
+                              and [len(q) for q in questions] == [1, 1] and "no input could be read" in endings[0] and endings[1].endswith("answer read=no | denied")
+                              and all(lines_starting(logs / name, "decision | not built |") for name in ("c11 not confirmed.txt", "c11 denied.txt"))
+                              and s2 == 1 and len(warned_2) == 1 and len(lines_starting(logs / "c11 confirmed.txt", "decision | build | the person confirmed")) == 1
+                              and lines_starting(logs / "c11 confirmed.txt", "built |") == ["built | illinois_wellness | files=6"] and failed == ["O1", "O4"] and copies == 12, "C11",
+                              "an original file that does not have its recorded SHA-256: the build warns and asks; without an answer and after the typed answer no it writes nothing and ends with status 2; "
+                              "after the typed answer yes it builds every file, and its own checks report the mismatch (O1 before the build's checks of the copies, O4 after them) and no other failure",
+                              f"exit status without an answer={s1} after no={s1b} files written without a yes={0 if nothing_built else 'SOME'} exit status after yes={s2} checks that failed={failed} data copies written={copies} | {(lines_starting(logs / 'c11 confirmed.txt', 'checks |') or ['no line'])[-1]}"))
+
+        # C12 a hash mismatch of a file of code: a warning, and the chain runs in full with the same results
+        s0, s1 = central(["hashes", "--write"], "c12 write.txt"), central(["hashes"], "c12 compare.txt")
+        target = root / "Analysis" / "27 Lines at 5 percent" / "threshold_rule.py"
+        original = target.read_text(encoding="utf-8")
+        target.write_text(original + "# a line added by the test: it changes the SHA-256 of this file and nothing that the file does\n", encoding="utf-8")
+        s2 = central(["analysis", "--group", "adopted"], "c12 run.txt")
+        warned = lines_starting(logs / "c12 run.txt", "warning | hash mismatch")
+        s3 = central(["hashes"], "c12 compare changed.txt")
+        target.write_text(original, encoding="utf-8")
+        s4 = central(["analysis", "--group", "adopted"], "c12 run put back.txt")
+        results.append(report(s0 == 0 and s1 == 0 and s2 == 0 and lines_starting(logs / "c12 run.txt", RESULT_WORDS) == adopted and len(warned) == 2 and "Analysis/27 Lines at 5 percent/threshold_rule.py" in warned[0] and "the run goes on" in warned[1]
+                              and s3 == 1 and lines_starting(logs / "c12 compare changed.txt", "    other content |") == ["    other content | Analysis/27 Lines at 5 percent/threshold_rule.py"]
+                              and s4 == 0 and lines_starting(logs / "c12 run put back.txt", RESULT_WORDS) == adopted and lines_starting(logs / "c12 run put back.txt", "warning |") == [], "C12",
+                              "a file of code that does not have its SHA-256 of the list of hashes in force: the chain 'adopted' prints a warning that names the file, runs in full and gives the same results line for line; 'hashes' names the file; with the file put back no warning is printed",
+                              f"exit status list written={s0} compared={s1} run with the changed file={s2} warning lines={len(warned)} 'hashes' with the changed file={s3} run with the file put back={s4} | {(lines_starting(logs / 'c12 compare.txt', 'hashes in force |') or ['no line'])[0]}"))
+        # C13 earlier output is overwritten only after a typed yes: a table that has other content than its script writes, and the list of hashes in force
+        table = root / "Analysis" / "08 Plain first comparison" / "Plain first comparison.md"
+        written_by_the_script = table.read_bytes()
+        earlier = written_by_the_script + b"\nA line added by the test: with it this table has other content than its script writes.\n"
+        table.write_bytes(earlier)
+        step = ["analysis", "--steps", "8/plain_comparison.py"]
+        s1 = central(step, "c13 no input.txt")
+        kept_1 = table.read_bytes() == earlier
+        s2 = central(step, "c13 no.txt", "no\n")
+        kept_2 = table.read_bytes() == earlier
+        s3 = central(step, "c13 yes.txt", "perhaps\nyes\n")
+        replaced = table.read_bytes() == written_by_the_script
+        s4 = central(step, "c13 again.txt")
+        count = lambda log, start: len(lines_starting(logs / log, start))
+        asked = lines_starting(logs / "c13 no input.txt", "confirmation needed |")
+        runs = (s1 == 1 and s2 == 1 and s3 == 1 and s4 == 0 and kept_1 and kept_2 and replaced
+                and len(asked) == 1 and "08 Plain first comparison/plain_comparison.py has given earlier output other content" in asked[0] and "files=1: Plain first comparison.md" in asked[0]
+                and any("no input could be read" in ln for ln in lines_starting(logs / "c13 no input.txt", "confirmation |")) and count("c13 no input.txt", "earlier output put back |") == 1 and count("c13 no input.txt", "DIFFERENT |") == 1
+                and any(ln.endswith("answer read=no | denied") for ln in lines_starting(logs / "c13 no.txt", "confirmation |")) and count("c13 no.txt", "earlier output put back |") == 1
+                and sum("not an answer" in ln for ln in lines_starting(logs / "c13 yes.txt", "confirmation |")) == 1 and any(ln.endswith("| approved") for ln in lines_starting(logs / "c13 yes.txt", "confirmation |")) and count("c13 yes.txt", "earlier output put back |") == 0
+                and count("c13 again.txt", "SAME |") == 1 and count("c13 again.txt", "confirmation") == 0)
+        list_path = root / "Central script" / "records" / "hashes in force.sha256"
+        l0 = central(["hashes", "--write"], "c13 list unchanged.txt")                    # the files are as the list of C12 says: nothing to write, no question
+        first = ds.sha256_file(list_path)
+        target = root / "Analysis" / "27 Lines at 5 percent" / "threshold_rule.py"
+        target.write_text(target.read_text(encoding="utf-8") + "# a line added by the test: it changes the SHA-256 of this file and nothing that the file does\n", encoding="utf-8")
+        l1 = central(["hashes", "--write"], "c13 list no input.txt")
+        l2 = central(["hashes", "--write"], "c13 list no.txt", "n\n")
+        list_kept = ds.sha256_file(list_path) == first
+        l3 = central(["hashes", "--write"], "c13 list yes.txt", "YES\n")
+        l4 = central(["hashes"], "c13 list compare.txt")
+        lists = (l0 == 0 and count("c13 list unchanged.txt", "confirmation") == 0 and count("c13 list unchanged.txt", "list unchanged") == 1 and l1 == 2 and l2 == 2 and list_kept
+                 and count("c13 list no input.txt", "confirmation needed | the list of hashes in force exists with other content") == 1 and count("c13 list no input.txt", "list NOT written") == 1 and count("c13 list no.txt", "list NOT written") == 1
+                 and l3 == 0 and ds.sha256_file(list_path) != first and count("c13 list yes.txt", "list written anew after the person's yes") == 1 and l4 == 0)
+        results.append(report(runs and lists, "C13",
+                              "earlier output is overwritten only after a typed yes. A table that has other content than its script writes: the central script runs the script, names the table and asks; without an answer and after the answer no the table has its earlier content again; "
+                              "after a line that is no answer and then the answer yes it has the content the script wrote; a further run writes the same content and asks nothing. The list of hashes in force: writing it from unchanged files writes nothing and asks nothing; "
+                              "once a file differs, without an answer and after the answer no the list is as it was, with status 2, and after the answer yes it is written anew and no file differs from it",
+                              f"exit status of the four runs={(s1, s2, s3, s4)} table kept without an answer={kept_1} after no={kept_2} replaced after yes={replaced} | exit status of the writings of the list={(l0, l1, l2, l3)} list kept without a yes={list_kept} comparison after the yes={l4}"))
     finally:
         shutil.rmtree(sandbox, ignore_errors=True)   # the sandbox was created by this run (it did not exist before) and holds copies of the original data
     print(f"tests | total={len(results)} passed={sum(results)} failed={len(results) - sum(results)} | sandbox deleted={not sandbox.exists()}")

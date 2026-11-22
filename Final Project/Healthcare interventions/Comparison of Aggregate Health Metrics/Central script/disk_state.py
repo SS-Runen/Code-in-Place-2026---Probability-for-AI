@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -83,6 +84,14 @@ def split_state(splits: Path) -> str:
     if any((splits / name).is_dir() for name in GENERATED):
         return "copies present"
     return "records only" if (splits / "build_info.json").is_file() or (splits / "originals.sha256").is_file() else "empty"
+
+
+def only_record_of_originals(splits: Path) -> bool:
+    """True if a split folder holds exactly one file, originals.sha256, and nothing else: the record that a request for extraction wrote before a build that then wrote nothing.
+
+    Such a folder is not the project's set of record files (those are six files, build_info.json among them), so a build can go on in it.
+    """
+    return splits.is_dir() and [p.relative_to(splits).as_posix() for p in splits.rglob("*") if p.is_file()] == ["originals.sha256"]
 
 
 def columns_of(splits: Path, record: dict) -> str:
@@ -169,14 +178,18 @@ def outputs_lines(analysis: Path, scripts, with_hash: bool, per_file: bool) -> I
     yield f"analysis scripts | listed={len(scripts)} with a saved output={present}"
 
 
-def fingerprint(roots: dict[str, Path]) -> dict[tuple[str, str], tuple[int, str]]:
-    """{(root name, relative path): (bytes, SHA-256)} of every file under the given folders, cache folders left out."""
-    out = {}
+def fingerprint(roots: dict[str, Path], left_out: tuple[tuple[str, str], ...] = ()) -> dict[tuple[str, str], tuple[int, str]]:
+    """{(root name, relative path): (bytes, SHA-256)} of every file under the given folders, cache folders left out.
+
+    left_out: (root name, relative path) of single files that are not hashed and not compared: the documents that no program writes
+    (the student's order of 2026-11-23, decision record, entry 186: "The hash checks should always skip them.").
+    """
+    out, skipped = {}, set(left_out)
     for name, root in roots.items():
         if not root.is_dir():
             continue
         for p in sorted(root.rglob("*")):
-            if p.is_file() and "__pycache__" not in p.parts:
+            if p.is_file() and "__pycache__" not in p.parts and (name, p.relative_to(root).as_posix()) not in skipped:
                 if len(out) >= MAX_FILES:
                     raise SystemExit(f"STOP: more than {MAX_FILES} files in the fingerprint")
                 out[(name, p.relative_to(root).as_posix())] = (p.stat().st_size, sha256_file(p))
@@ -197,16 +210,23 @@ def difference_lines(before: dict, after: dict, limit: int = 50) -> Iterator[str
             yield f"    {label} | {root} | {rel}"
 
 
-def write_fingerprint(path: Path, fp: dict, splits_root: str, splits: Path) -> int:
-    """Write a fingerprint as a table; rows and columns are added for the data copies. Returns the number of lines."""
+def fingerprint_text(fp: dict, splits_root: str, splits: Path) -> str:
+    """A fingerprint as the text of a table (at most MAX_FILES lines); rows and columns are added for the data copies, from the split's records."""
     known = {r["path"]: r for r in read_records(splits)}
+    out = io.StringIO(newline="")
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(FINGERPRINT_COLUMNS)
+    for (root, rel), (size, digest) in sorted(fp.items()):
+        r = known.get(rel) if root == splits_root else None
+        w.writerow([root, rel, size, digest, r["rows"] if r else "", columns_of(splits, r) if r and r["role"] == "data copy" else ""])
+    return out.getvalue()
+
+
+def write_fingerprint(path: Path, fp: dict, splits_root: str, splits: Path) -> int:
+    """Write a fingerprint as a table, over a file that exists; the caller decides whether that may be done (the central script asks the person first). Returns the number of lines."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, lineterminator="\n")
-        w.writerow(FINGERPRINT_COLUMNS)
-        for (root, rel), (size, digest) in sorted(fp.items()):
-            r = known.get(rel) if root == splits_root else None
-            w.writerow([root, rel, size, digest, r["rows"] if r else "", columns_of(splits, r) if r and r["role"] == "data copy" else ""])
+        fh.write(fingerprint_text(fp, splits_root, splits))
     return len(fp)
 
 
@@ -219,3 +239,109 @@ def read_fingerprint(path: Path) -> dict[tuple[str, str], tuple[int, str]]:
                 raise SystemExit(f"STOP: more than {MAX_FILES} lines in {path}")
             out[(row["root"], row["path"])] = (int(row["bytes"]), row["sha256"])
     return out
+
+
+# The list of hashes in force (added 2026-11-22; decision record, entries 173 to 175): a list in the form of sha256sum.
+# A difference between a file and its listed SHA-256 is an incident that is reported with a warning. It stops nothing.
+
+def hashes_of(root: Path, folders: tuple[str, ...], files: tuple[str, ...], left_out: tuple[str, ...] = ()) -> dict[str, str]:
+    """{path from root: SHA-256} of every file under the named folders of root, and of the named files of root.
+
+    Paths are written with forward slashes. Cache folders are left out, and so is every path that is one of left_out
+    or lies under one of them. A folder or file that does not exist gives nothing.
+    """
+    out = {}
+    for folder in folders:
+        if not (root / folder).is_dir():
+            continue
+        for p in (root / folder).rglob("*"):
+            rel = p.relative_to(root).as_posix()
+            if p.is_file() and "__pycache__" not in p.parts and not any(rel == x or rel.startswith(x + "/") for x in left_out):
+                if len(out) >= MAX_FILES:
+                    raise SystemExit(f"STOP: more than {MAX_FILES} files under {root}")
+                out[rel] = sha256_file(p)
+    for name in files:
+        if (root / name).is_file():
+            out[name] = sha256_file(root / name)
+    return out
+
+
+# Commentary of this method: the documents under its checked folders that no program writes; they are edited directly, by the student or by the AI. Paths from the method folder.
+# The student's orders (decision record, entries 181, 182 and 186): "The file checks should only apply to analysis steps, not to metadata or commentary." and "The hash checks should always skip them."
+# A document that a script of the analysis writes is a result and is not named here. The unit test T25 checks that these four are all the documents under the checked folders which no program writes.
+COMMENTARY = ("Central script/Idempotence checks.md", "Data pipeline/README.md", "Analysis/23 Band yardsticks/Published yardsticks and study documents.md", "Analysis/28 Program for the test rule/How the form of the second round was filled.md")
+
+
+def left_out_under(folder: str, left_out: tuple[str, ...]) -> tuple[str, ...]:
+    """Those of the left-out paths that lie under a folder, written from that folder. Pure."""
+    return tuple(name[len(folder) + 1:] for name in left_out if name.startswith(folder + "/"))
+
+
+def left_out_files(root: Path, left_out: tuple[str, ...]) -> list[str]:
+    """The paths of left_out that are files under root, in the order given: the single files that hashes_of leaves out by name. A folder that is left out is not among them, and neither is a name that does not exist."""
+    return [name for name in left_out if (root / name).is_file()]
+
+
+def read_hash_list(path: Path) -> dict[str, str]:
+    """{path: SHA-256} of a list in the form of sha256sum (SHA-256, two spaces, path). Lines that begin with # and empty lines are left out. A list that does not exist gives {}."""
+    out = {}
+    if path.is_file():
+        with open(path, encoding="utf-8") as fh:
+            for i, line in enumerate(fh):
+                if i >= MAX_RECORDS:
+                    raise SystemExit(f"STOP: more than {MAX_RECORDS} lines in {path}")
+                line = line.rstrip("\n")
+                if line and not line.startswith("#"):
+                    out[line[66:]] = line[:64]
+    return out
+
+
+def hash_list_text(heading: tuple[str, ...], hashes: dict[str, str]) -> str:
+    """The text of a list of hashes: the heading lines as comments, then one line per file, in the order of the paths. Pure. The text holds no date."""
+    return "".join(f"# {line}\n" for line in heading) + "".join(f"{hashes[path]}  {path}\n" for path in sorted(hashes))
+
+
+def no_longer_checked(root: Path, absent: list[str]) -> list[str]:
+    """Those of the listed paths which are not among the checked files now and which exist as files under root, in the order given.
+
+    The list names such a file, and the rule of what is checked has left it out since the list was written. It is not gone, so it is not called absent. The other paths of absent are files that are gone.
+    """
+    return [path for path in absent if (root / path).is_file()]
+
+
+def hash_incident_lines(listed: dict[str, str], now: dict[str, str], limit: int = 50, kept: tuple[str, ...] | list[str] = ()) -> Iterator[str]:
+    """The comparison of files with a list of hashes as lines, for a person who is asked whether the list may be written anew: one line of totals, then at most limit files of each kind, each with the SHA-256 that is compared. Pure.
+
+    kept: those of the listed paths that are not among now and that exist as files all the same (no_longer_checked). They are told apart from the paths that are gone; the line of totals counts them only where there is one.
+    """
+    other, absent, unlisted = hash_incidents(listed, now)
+    gone, still = [path for path in absent if path not in kept], [path for path in absent if path in kept]
+    yield f"files listed={len(listed)} with the listed SHA-256={len(listed) - len(other) - len(absent)} other content={len(other)} absent={len(gone)}" + (f" listed and no longer checked={len(still)}" if still else "") + f" | files not in the list={len(unlisted)}"
+    for path in other[:limit]:
+        yield f"other content | {path} | SHA-256 listed {listed[path]} | SHA-256 now {now[path]}"
+    for path in gone[:limit]:
+        yield f"listed and absent now | {path} | SHA-256 listed {listed[path]}"
+    for path in still[:limit]:
+        yield f"listed, and no longer among the checked files (the file exists) | {path} | SHA-256 listed {listed[path]}"
+    for path in unlisted[:limit]:
+        yield f"not in the list | {path} | SHA-256 now {now[path]}"
+
+
+def fingerprint_incident_lines(recorded: dict, now: dict, limit: int = 50) -> Iterator[str]:
+    """The comparison of two fingerprints as lines, for a person who is asked whether the record may be written anew: one line of totals, then at most limit files of each kind, each with the bytes and the SHA-256 that are compared. Pure."""
+    new, gone, changed = compare_fingerprints(recorded, now)
+    yield f"files recorded={len(recorded)} now={len(now)} new={len(new)} gone={len(gone)} other content={len(changed)}"
+    for root, rel in changed[:limit]:
+        yield f"other content | {root} | {rel} | recorded bytes={recorded[(root, rel)][0]} sha256={recorded[(root, rel)][1]} | now bytes={now[(root, rel)][0]} sha256={now[(root, rel)][1]}"
+    for root, rel in gone[:limit]:
+        yield f"recorded and gone now | {root} | {rel} | recorded bytes={recorded[(root, rel)][0]} sha256={recorded[(root, rel)][1]}"
+    for root, rel in new[:limit]:
+        yield f"not in the record | {root} | {rel} | now bytes={now[(root, rel)][0]} sha256={now[(root, rel)][1]}"
+
+
+def hash_incidents(listed: dict[str, str], now: dict[str, str]) -> tuple[list[str], list[str], list[str]]:
+    """(paths whose SHA-256 now is not the listed one, listed paths that are not among now, paths that are not listed), each sorted. Pure.
+
+    A listed path that is not among now is a file that is gone, or a file that is no longer among the checked files; no_longer_checked tells the two apart.
+    """
+    return (sorted(p for p in listed if p in now and now[p] != listed[p]), sorted(p for p in listed if p not in now), sorted(p for p in now if p not in listed))

@@ -1,0 +1,52 @@
+# Hashes in force of the folder "Baselines and guess methods": SHA-256 of its files, as they were when this list was last written.
+# Written by:  python -I -B hashes_in_force.py --write   (decision record, entries 173 to 177). Where this list exists with other content, that command asks before it replaces it.
+# The student's orders of 2026-11-22: "Once the pipeline has no detectable errors, you may treat the hashes of the tracked files you monitor using hashes as the authoritative or preferred hashes."
+# And: "Treat hash mismatches as incidents that should trigger a warning. You may require user input to confirm whether the pipeline should continue or not, but do not treat hash mismatches as unconditional blockers against running any function of the research pipeline or the whole pipeline."
+# So this list stops nothing. run_all.py warns of a file below that has another SHA-256, and then runs everything as it would have.
+# Another list lies beside this one and says another thing: "Recorded before the test.sha256" says what the files were on 2026-11-22 at 10:48, before a test set was opened. It is not changed.
+# Where a file below has another SHA-256 than in that earlier list, a comment line above it says so, and README.md of this folder gives the reason.
+# The list is written anew after a change, as the last step: first every edit of a listed file is finished, then every check of every part passes on those final files (the student's order of 2026-11-22, decision record, entry 183).
+# README.md names the checks, and says when the list was last written. The list holds no date.
+# Not listed, by the student's order of 2026-11-22 ("The file checks should only apply to analysis steps, not to metadata or commentary."; decision record, entries 181 and 182): the document that no program writes, which is edited directly: 3 Earlier trials/Earlier trials.md.
+# A change of that document, or of README.md, gives no warning. A document that a script writes is a result and is listed.
+# Listed: every file of this folder except README.md, the two lists and the document named above. Paths are written from this folder. To compare without this script, from this folder:
+#     sha256sum -c "Hashes in force.sha256"
+682a9a9d309c67cbb42c90d006504f63a02471f8183e87ddf98cc2505f0927b0  1 Baselines and weights/Baselines and weights.md
+b700f6d5add26180c6c5e4a7a15b8bd89740f89af0df601e4be625fc3e5b654f  1 Baselines and weights/baselines_and_weights output.txt
+667a09be6b8148160f33c0201674bbcaf6c6804f4f362d1f66557894eaa2537a  1 Baselines and weights/baselines_and_weights.py
+0234b10f8c0247228dedbfe5fb0142aadcd95c590f9bc71c5e6954f6bb221577  1 Baselines and weights/weighted_guesses.csv
+46f52cd7251032c50b8993dd859e7f24de149442bbf1faa5de20d03537f2d9fc  2 Before-programme differences/Before-programme differences.md
+8eb6c47d48787bd163977160ad38087144ff62060997b36753489ba18b926191  2 Before-programme differences/before_programme output.txt
+8f6f38ce3462c16c024b7f50a0c98abd711b52b08be441a06a1a7ed528521927  2 Before-programme differences/before_programme.py
+150f9322173d3513f8955f8b7bd0582fd05734a007a70cb0717fe5b7d4b4d905  3 Earlier trials/Start values from other trials.md
+9515bb77717018e81301fd6f5bdbbd865cba42fbbf8e9abe396459a1ae94063a  3 Earlier trials/earlier_trials.csv
+4320e85c03ba8dca47dc71609a6dc2fdda2a88efeee98527d318bc7d65423020  3 Earlier trials/start_values.csv
+4c136eb310053c70c84c426a22cb1f00c6744eba1b42bf9e5d15c6275a8f0695  3 Earlier trials/start_values_from_other_trials output.txt
+9c4cf7300ac287465bf9b7b8216f712379712ec27b09086ef1869a3a17dfb611  3 Earlier trials/start_values_from_other_trials.py
+fb02bd721c48e874dc7963cee891b94bcf64bdf1a8bcb4c01076191908f3b209  4 Per-person bars/Per-person bars.md
+9ba013da51b7def1a9066fdd073568e69843d2034ce8f8ff90ea3fcfa7ce2a87  4 Per-person bars/per_person_bars output.txt
+d31446319147ca42608b475749e0e6003bec256b00168be49aa64cf737b85288  4 Per-person bars/per_person_bars.py
+979dcb9b151f5c893cc96c6f22870e42c3aed8fc62858544d95547cd0455e25d  5 Weighted guess formula check (simulated)/formula_check output.txt
+e7d879f27f239b115c986ba6d9ca497817000ec56415d49ed60b7cca732564bc  5 Weighted guess formula check (simulated)/formula_check.py
+4c6895781e7bcf2336e8a44f39f87766baa05273e6d62992f301f6bf1a540401  6 Baselines on the training copies/Baselines on the training copies.md
+02c1a2c3656cf3b0170f1af8fe5a4cdcecf4176788ed93b120559b0436073e89  6 Baselines on the training copies/baselines_on_training_copies output.txt
+16450885734884ef710752bd4eefc21ae1c9a05b595f81cfb9ee9cfe491f9c35  6 Baselines on the training copies/baselines_on_training_copies.py
+5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926  6 Baselines on the training copies/guess sheets/baseline 1 no effect.csv
+a2c783790096ff67fe2411d0e4c1c8c9795a2c7974e2e04397deaccdd6d68961  6 Baselines on the training copies/guess sheets/baseline 2 training difference carried over.csv
+01f8576bd384b668a89a6ae9b3d880ff82e592f420d01f8fd124c3260b28f0ca  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.25.csv
+5d71c73634ea7a7fd87d9bb8e806cbc60b6d1a1780f0ad7786b30eb829818cf3  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.5.csv
+cedacda6c76dc3b141dd3ea0de1f53d211f18e0510fe5bbd9729ba47e9f5821d  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight 0.75.csv
+a26c3a091a3528076832e5af0cb3af80560e0642c9ab27a3b605cdd93c546741  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight by the rule for one outcome.csv
+340e01b77d333125ddd86883dc444ac11c2be978f1c257c22a94a9b190b42831  6 Baselines on the training copies/guess sheets/weighted guess, start value 0, weight by the rule for the whole study.csv
+ce3417ecad22be7b51b37c3de61ee2340c84668931ac24049e7e1cf84f55a491  7 Baselines scored on the test differences/score_on_test_differences output.txt
+af2da552ba05f363677bc9536820031c2da73d2f8d470048326d79e106deec70  7 Baselines scored on the test differences/score_on_test_differences rehearsal output.txt
+c8e9ed91b87a3ae80b9c6fbe8508025d28ca58149cfd853a0502d457d61b0ce4  7 Baselines scored on the test differences/score_on_test_differences.py
+498919595b3901685821ef0a5fc2b0b1d46cd97cea44aaef5c5715fac06745ea  7 Baselines scored on the test differences/scores_on_the_test_differences.csv
+06d66f516a4ec163eba32831ed61d36e0edb99b259e5ba6c3a10454f34397e27  guess_formulas.py
+6e972708f875c7dafa885337f0f28c08bd670566174b4be767334b5f4040ea51  hashes_in_force.py
+# the next file has another SHA-256 than before the test, which was 9dd52f6fbae399c3ca0eb136869b73f6e141253114ab2e2309def1eae645b18e
+5304091043b1dab024964855b77343a9fb7947de463c98852f65b9600af2695e  pipeline_access.py
+# the next file has another SHA-256 than before the test, which was f16c09630ea80377876e2b78b6092e399a99003f07fb5c50700d4adbba863616
+b5db9eee7fe2dc6773d0d02ef2e986f0a881a4d0a64c9b07052c097c28c213fc  run_all.py
+54941ba8216b019b455c2ea8d2b131eb26d56669632a96e3745afe702e59a464  test_confirmations output.txt
+a769c3e2ff701872a49670750c9f07f4a69c7030f565b3e1391ef284b67c2aa8  test_confirmations.py

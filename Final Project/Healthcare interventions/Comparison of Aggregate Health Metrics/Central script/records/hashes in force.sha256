@@ -1,0 +1,149 @@
+# Hashes in force of the method "Comparison of Aggregate Health Metrics": SHA-256 of its files of code and of results, as they were when this list was last written.
+# Written by:  python -I -B aggregate_comparison.py hashes --write   (decision record, entries 173 to 178). Where this list exists with other content, that command asks before it replaces it.
+# The student's orders of 2026-11-22: "Once the pipeline has no detectable errors, you may treat the hashes of the tracked files you monitor using hashes as the authoritative or preferred hashes."
+# And: "Treat hash mismatches as incidents that should trigger a warning. You may require user input to confirm whether the pipeline should continue or not, but do not treat hash mismatches as unconditional blockers against running any function of the research pipeline or the whole pipeline."
+# So this list stops nothing. When the central script starts a part of the pipeline and a file below has another SHA-256, it prints a warning that names the file, and the run goes on.
+# The list is written anew after a change, as the last step: first every edit of a listed file is finished, then every check of every part passes on those final files (the student's order of 2026-11-22, decision record, entry 183; Methods and replication guide.md, section 7.6).
+# It holds no date: written twice from unchanged files it has the same bytes.
+# Listed: every file under Analysis, Data pipeline and Central script, and aggregate_comparison.py; without Central script/records, where this list lies, and without the documents that the next line names. Paths are written from the method folder.
+# Not listed, by the student's order of 2026-11-22 ("The file checks should only apply to analysis steps, not to metadata or commentary."; decision record, entries 181 and 182): the documents that no program writes, which are edited directly: Central script/Idempotence checks.md; Data pipeline/README.md; Analysis/23 Band yardsticks/Published yardsticks and study documents.md; Analysis/28 Program for the test rule/How the form of the second round was filled.md.
+# A change of one of those documents gives no warning. A document that a script writes is a result and is listed.
+# What the files were before the test sets were opened is recorded in another list, outside this folder, which is never changed (README.md of the project folder names it).
+# To compare without the central script, from the method folder:  sha256sum -c "Central script/records/hashes in force.sha256"
+acf1ee5932b53e943e382830723eeb1960f389ab1194e6436ef4671e15aabdfa  Analysis/01 training descriptions/describe_training output.txt
+5568ca7fe6e8a7b6ba7821762ec821b6d96b4baaf563bf14618392ca6024488b  Analysis/01 training descriptions/describe_training.py
+2038f77d4a5ed535158429f621a131c38dc0e4768012b470c3a1d8c9a55d6d1f  Analysis/01 training descriptions/recount_plain_text output.txt
+038a55757a81218cb1dc1cf45faaa1c1aeefe718e6068f139ddff56ba5da926c  Analysis/01 training descriptions/recount_plain_text.py
+2215402f3503ead150c03f12399d320ac949376abe4126d3c7c0957065738d9d  Analysis/02 Oregon column list/Oregon training copies - column list.md
+a082d3e54c75861f650a8c2110fa962b8d5973de21a7ab4030e1693e6117f3b9  Analysis/02 Oregon column list/make_oregon_column_list.py
+d1e42c50c87c09b91b3c3efd1298c9a5ac9e56784959c4cf1b6318b9e4d9a0f7  Analysis/03 Effectiveness measures/Effectiveness measures by dataset.md
+b152f5b74428669f487e3938a1db9a6a43e7b5e20cbf38fb8c1b0aed4d663c18  Analysis/03 Effectiveness measures/effectiveness_measures.csv
+ab899930ca438a5a6a4c5a4f5bf7ec15f0edb83127eb5be2880cea791c2717a1  Analysis/03 Effectiveness measures/list_effectiveness_measures output.txt
+a1402b9e870737d0c95f2fa4bdb0e52c42ba4811e17e5538cdd5ae0ecd21369f  Analysis/03 Effectiveness measures/list_effectiveness_measures.py
+ee1fc6246c53a05a89fdff792030ecc0547bcdb55b4c546b447b82bf75b66845  Analysis/03 Effectiveness measures/measures.py
+7b4d0bd6e53217bd457bb9db1466b71f688c9216d78a24a98ce9e7bcd3a9257e  Analysis/03 Effectiveness measures/recount_plain_text output.txt
+65ffc4a1e31a68b9c16cf4c58ca956ff6701bfef6d4772833d89ab4091788c5f  Analysis/03 Effectiveness measures/recount_plain_text.py
+f090f77464b11c5e429582d3747f1f0aa02e3021cba67e2909eb234e4270b038  Analysis/04 Scoring amounts/score_for_amounts_check output.txt
+d694a5acd8f5c941966c06f1e2085d960671a8bdcd420a110e86108ba4a072c3  Analysis/04 Scoring amounts/score_for_amounts_check.py
+3f55a8273a2e1c8a974f782a1927d38e78ef52defc8def79e4c9c35116820ff7  Analysis/05 Oregon spending cap/spending_cap_check output.txt
+9c50c49614bfe4319952a310ba3ccad7ad593948c151664b89eb372d174d6433  Analysis/05 Oregon spending cap/spending_cap_check.py
+e1e20c6a2d97f331d41412f65a90f22a905f58f156f341eb718d8332ed483985  Analysis/06 First guesses form check/guess_form_check output.txt
+0bd10725c7fbda139522fc2a7f42e5793c338869ca6a6c0cc4a89415a12eaeea  Analysis/06 First guesses form check/guess_form_check.py
+22837a394ecbc99971489a57e50e2e91ddcc1238e9f06a7c50fdd8f7bc4e221e  Analysis/06 First guesses form check/restated_guess_form_check output.txt
+7e3a2fdbb3d979f2e568518ebeec33455804c424d95727e32adf0c784805c97a  Analysis/06 First guesses form check/restated_guess_form_check.py
+0647c2405c826ef8ee3b71eff1a993b4f0e0241689f59181b06cbff2304b0610  Analysis/07 Money bands/money_bands output.txt
+e929cb012c70931798358a7f65597c49b7d37b58b3616d6360484f0dda0ad1c2  Analysis/07 Money bands/money_bands.py
+73bc3e2b3bb9e31b70e5c9a56732958ba4ec0424af2b1fc26ddac59bc5b2de13  Analysis/08 Plain first comparison/Plain first comparison.md
+fb940e799f0e42876ee0eb15a6e508c4befdc52de04a2f4e34057debf82f75e8  Analysis/08 Plain first comparison/plain_comparison output.txt
+8355568214a0427ddf377b49f58168759c3b840712fdaa4eb0401aa4249eba20  Analysis/08 Plain first comparison/plain_comparison.py
+4403f2a514d4d15416d68e80bf8891128402ea6b895d2844c46f3320c86a43be  Analysis/08 Plain first comparison/recount_plain_text output.txt
+93680683861b8a97b103d09f936266f28769f8d8ca61ac9981cdece431945600  Analysis/08 Plain first comparison/recount_plain_text.py
+466216c2af29e79d88b1f8cf1954543d82cbf62ec9f6618f4237f8984ac57a25  Analysis/09 Oregon household size and weights/Oregon household size and weights.md
+c7f59b8050778845457b302202ed2d380749d5b93d27e5ebbbfd1a54665c4354  Analysis/09 Oregon household size and weights/oregon_size_and_weights output.txt
+49d5c177fec2a0190d5f97fcf64d1d2117e91f813dcffa359e4f5cd8d19db75a  Analysis/09 Oregon household size and weights/oregon_size_and_weights.py
+9037d29e3866873ef42fc829404acb48b2f1eb2a1314bb4d0094ec26e253dcf5  Analysis/09 Oregon household size and weights/recount_plain_text output.txt
+032f16fa954fe5055691b326f9746d239e3f8fbab1356b9e0ab5a9ceac8fc6c8  Analysis/09 Oregon household size and weights/recount_plain_text.py
+c43a8e178e2ec3b59f0f5866e515c02215de52188618210bcabe9150c9ce05e8  Analysis/10 Illinois missing values/Illinois missing values.md
+609228b2e5c84b03f345cd09ced08a6ff97c7c214d0872f453ccc4c68620d6f2  Analysis/10 Illinois missing values/illinois_missing_values output.txt
+48e3c9a9fd7a6fd566b4004fd6994f658599568c620a5eb88aec3d7b71fd96c6  Analysis/10 Illinois missing values/illinois_missing_values.py
+e2873862def2839301c25d1f5079d67ec1946c11ab71ece23d9571ea967ec3f8  Analysis/10 Illinois missing values/recount_plain_text output.txt
+45c2c8c5ee3465ad5b8f3345b2dc0a728b7ea2db009eb6311f1851614864d548  Analysis/10 Illinois missing values/recount_plain_text.py
+6b0e28d6dacb09bb755f6adc70e0221544d22510a4961502e0f5d92e4b508bc5  Analysis/11 Chance check/Chance check.md
+51395a1901c8ac04b9d0e11a72d23e0a92ff6f6a6e6fa118e30a43607851a47e  Analysis/11 Chance check/chance_check output.txt
+b0ea94af6f68b9301a1c35db8257b309bf3e2a43ca324c917a586849fcb194c4  Analysis/11 Chance check/chance_check.py
+96d3beb04d66bc60588f07cc9c2c3b96d1dc22af3656f59ac754181b960b811b  Analysis/12 Per person or summary/per_person_or_summary output.txt
+57405be31b6bdd77f96ccc9b647cbfdf2563d7292c662741ba4caa4665432723  Analysis/12 Per person or summary/per_person_or_summary.py
+416db2a6baa6a9dccb3b1eba5f396ae767f896b83956707eab8102a0cb2d6e77  Analysis/13 Story check/story_check output.txt
+dda9ddace4f314fd9a6858bbcb4b2f2c790e755283cf02bcba4eaca5bd87718e  Analysis/13 Story check/story_check.py
+1b9759aa232a8ecd738419615fb02cd748b9dba31611f9793aec2ffb44092e3f  Analysis/14 Reward gap and scoring/reward_gap_and_scoring output.txt
+7953012884fcc27e7721bee398261ec7e410bccb8168858ce92ef69269476a92  Analysis/14 Reward gap and scoring/reward_gap_and_scoring.py
+2c94bdaac9c14b54100faf0e770c00575c16d68e568ab7ea2a6394a74c490369  Analysis/15 Draft test rule/Draft test rule.md
+1c16db425977fb5d192cadf5e8a86549286eaeab38c1e372e2db6e2711f6498c  Analysis/15 Draft test rule/draft_test_rule output.txt
+de8eaae17cb21a6860ec7ffc78caadbbb2040d732ba346fc5f2fe571c78d6803  Analysis/15 Draft test rule/draft_test_rule.py
+9f7743cc5c56e5933906b150a62e83b987835d8953a8e4b95ed9ae8a26716f4c  Analysis/16 Three questions on the draft/three_questions output.txt
+d4d7e3c68f211ca28d835f1435ad696b3db7d8af2294b65c8b524d18bd375137  Analysis/16 Three questions on the draft/three_questions.py
+76344e888f0cb04b270bcfeece74f7a25dc98934a67c1566503ab49602b04557  Analysis/17 Spread cannot be optimised from one difference/one_difference output.txt
+39ba59aa58e190bbc620b47b22c76b6bd4d179ee16caa4e3e1804c1bfc6256fd  Analysis/17 Spread cannot be optimised from one difference/one_difference.py
+8627916c36c1aa9d3cb3420b72e380fd2c967e05d89557bb5a4b0c452ef88f29  Analysis/18 Illinois revisions from the paper/Illinois adjusted differences.md
+bcc7aaa981c9634f582bdb41b79af517f6635e0f28d68ef7b0022e378b249370  Analysis/18 Illinois revisions from the paper/illinois_revisions output.txt
+75c250dea23c6a79e76f8079b0eb87afe0bbac78aa160c87ffbfe971c7f05114  Analysis/18 Illinois revisions from the paper/illinois_revisions.py
+edec407018f9c6b38f83be24ec5f6e883550ed73350b654fa446c29390a63ad2  Analysis/19 Adopted versions/Adopted versions.md
+5ac430e5a284dcd9890dca071d7c48ed7db51d5c264a6e95127409c17c0f6798  Analysis/19 Adopted versions/adopted_versions output.txt
+241f6b004ccee46f98114b2f6d257b168a6cedc8c683343ae8a3d5b82ed8fe87  Analysis/19 Adopted versions/adopted_versions.py
+57091d99edbfafc32bfd42a66f36a1d8e97d575dc9624abf2f8c03dff66632ae  Analysis/20 How the adjustment and redraws work/adjustment_and_redraws output.txt
+1ed32249c4c990c6e783df69d02bf0ed423116e84091c3e4b1742cca40b0250b  Analysis/20 How the adjustment and redraws work/adjustment_and_redraws.py
+53ffd434caf015ad4130564d9c040837f2ac6597aeb62a9f19e797fe559bd6ac  Analysis/21 Method audit/method_audit output.txt
+7ada2ffd8982341730e5dbfec13e7f751c6e7d7f49aaebd8bfb8951accd63860  Analysis/21 Method audit/method_audit.py
+25e4ab6f39acea5104624209138af7ff8e99e00429c1c65c2802509a798a3abd  Analysis/22 Replication check/adopted_jobs.py
+80365134ce791125579806acc7814efb56320504697a3442ce6fa8e929e235bd  Analysis/22 Replication check/compare_split_records.py
+1778651d750665677b9d86922e0b8d99cf057cc49142766198aca4cb93d03864  Analysis/22 Replication check/oregon_regression_version output.txt
+cf486a9eb78ef44d5dcd707b8544f1a56be1b34c9fe0da8638aa02429c919ef0  Analysis/22 Replication check/oregon_regression_version.py
+cef9b63cede2c69cd38430b12d166799d9490f9ddd87f3587840d6a3915df25d  Analysis/22 Replication check/redraw_tolerance output.txt
+d29e668e7b572516117581ed22098e7ee143c302317b38b01c7830b246a82f5f  Analysis/22 Replication check/redraw_tolerance.py
+a245013dab329aa8de73bb559bec01fdda462d2feff47fb5ceae93df6a59937f  Analysis/22 Replication check/reference_results output.txt
+29146bafd7da238cdc2c91a276182fdd99366733a74139f738efb9d4256cb508  Analysis/22 Replication check/reference_results.csv
+9c07f67af1e1dac75a30e4e8ba44251f5d9c9e8ba3ce0a0df151a87fb9206ff5  Analysis/22 Replication check/reference_results.py
+4ad2296f76f67b6121678105327855eb97cd687b060759762f93bd1233ee01a5  Analysis/22 Replication check/replication_check output.txt
+76436661e3beb5a59751eb79025edc46b5db7db2498ee8a4479c8151af65cf35  Analysis/22 Replication check/replication_check.py
+fe140a89b9c706b2133b2740f0cded87543d10db5570cc875b51fb7dad9dec11  Analysis/22 Replication check/test_replication_tools output.txt
+2c216e21600274a22dce97b2dc4749ab817f680d926b423273e6acb3eb5240b9  Analysis/22 Replication check/test_replication_tools.py
+a6e5b96cac384547141100adb91acbebb7dd707b80125e218aa18745a68319b0  Analysis/23 Band yardsticks/Band yardsticks from the data.md
+24926f4a83ef28c5ae074f1c0ea517fede87ba8409b39ce9a083ec5f97c75c14  Analysis/23 Band yardsticks/band_yardsticks output.txt
+801ddd5bdeebf4daaa3d2157310e36aac09bad5ff97eb25c553e02db36781191  Analysis/23 Band yardsticks/band_yardsticks.py
+c5c96cf7c9f3a723eb1f8ec7eafca47c24214a6588ec640a016c3106eb37a161  Analysis/24 Test rule without categories/Draft test rule without categories.md
+dbed287afa0daa321b77a945eb6733ad02d897c26bf028c5b92b304ff91e99b6  Analysis/24 Test rule without categories/score_rule.py
+c8397745af8e2a38a76db61e7d1001ca93f35555bac4692fa7dab096f26d7c09  Analysis/24 Test rule without categories/test_rule_without_categories output.txt
+67dff393e28617262db315f4e4ba7e014745f7152fe0e8f4ec0a49b20420f223  Analysis/24 Test rule without categories/test_rule_without_categories.py
+c6a211291d2a9640c6907fce81f7b5339727e85c7a07a97001c28f7077bd9c40  Analysis/24 Test rule without categories/test_score_rule output.txt
+c02bb8714247f05b1b8036271e3cd01721e52abce7e45889700f10b48e240c3e  Analysis/24 Test rule without categories/test_score_rule.py
+5374ac58568778dfa0d086d73c55a8ef72b982282d543cf10395326145e94531  Analysis/25 Check of the description of the method/Description check.md
+baa19d8bc5b0b5a5a78b386bfd933f99ac0047f372a425d4c6bd6f8f24c56879  Analysis/25 Check of the description of the method/description_check output.txt
+de6ce14f6938a69914bc858b7bbc5516e779d97bd49febe7741f8482fa53accd  Analysis/25 Check of the description of the method/description_check.py
+f334c214abcb8e2d8cf74079f8e4de47ad75cb0e214f3df3387f55e3b9ce5ee6  Analysis/25 Check of the description of the method/test_description_check output.txt
+bc50f6d0e16eb381c5c48cf2bb50766b1d164ba95762f65159312796cb54ab60  Analysis/25 Check of the description of the method/test_description_check.py
+6007a18450915bcfea3e49f09b91b73cd22ac6197745217f793f8d33c5bf58c0  Analysis/26 Which group gives which number/Which group gives which number.md
+0130e772f5093ef8415ad2532169555be999b7b32c749a1e7dd89d0be5c2770a  Analysis/26 Which group gives which number/test_which_group output.txt
+98b6f0f6ece2b23c32ce369ffba11ff4599b89c0f0d2190a542da6464d97a62c  Analysis/26 Which group gives which number/test_which_group.py
+f08e1c8ebe1f73f189cde98c51a48184a070e96ffce7a7af008c9844a8f5c473  Analysis/26 Which group gives which number/which_group output.txt
+539e9fa6d63fdad09f8bbf8655c4fccd6389f200b6f8f49fab32417fc00bae5d  Analysis/26 Which group gives which number/which_group.py
+7a1deec268412c40fed1d91ea2c8cb2f25566048ba26d8fe3323d0f937cfbe2a  Analysis/27 Lines at 5 percent/Lines at 5 percent.md
+ac34de751eba75641c026bba1a9be2b1d9ce5b6086bb012c8e9b56a10353ec1d  Analysis/27 Lines at 5 percent/test_threshold_rule output.txt
+b24229a06ded1a364950d88b63c7cbbf0567afc0e5892df711a0a8e3d3b08c62  Analysis/27 Lines at 5 percent/test_threshold_rule.py
+2d30c280a94e1ef848aea4cd3a6b23be955345a3ba8c6c85342281e71c263b58  Analysis/27 Lines at 5 percent/threshold_rule.py
+ca0e5d4d2672685caee1c653b16719291728000a2fdc3c307f56981ff1852c24  Analysis/27 Lines at 5 percent/thresholds output.txt
+d970580f7aad4294e2cb79e179a4913c397d8278514f08feb711b0f1d88d493e  Analysis/27 Lines at 5 percent/thresholds.csv
+58b998883878434532d4ed0fa33800c4f8f631779d80d5f3b5807eeafb6aeca9  Analysis/27 Lines at 5 percent/thresholds.py
+406913ec377bf06dacde6bdd4de24362f96150d3ea7a29d184e69a60c9a60d57  Analysis/28 Program for the test rule/apply_test_rule output.txt
+b21c51e5aa4477b09329f52867bdcca952e8152ee62c5e970a494bb769d69400  Analysis/28 Program for the test rule/apply_test_rule test side output.txt
+c1f58f435f4dd5b6756d5ecf966191ef947567f3e4912776a62e1f18e7eafc12  Analysis/28 Program for the test rule/apply_test_rule.py
+5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926  Analysis/28 Program for the test rule/second_round_guesses.csv
+41c5bc1186166614dc4711778a60d3ffdc40616792d01418ff6115eb721d0794  Analysis/28 Program for the test rule/test_apply_test_rule output.txt
+3285bef6a955d7b82a95265dc6568720389e5efc9041fe3028ae8029a01fd225  Analysis/28 Program for the test rule/test_apply_test_rule.py
+96e17d6f5ac0325232f14468ea5cb2983e26b19cff03d11d44bb6902a67e410f  Analysis/29 Three-name households/Three-name households.md
+c8cf2a3beaa1990f1236c8e96a2f34b9a5504cd7a444beac87ed3c1b07c3299c  Analysis/29 Three-name households/test_three_name_households output.txt
+4fc8d545db49063b03829789efee56f1a51445a766e8b616c2907f044fcbf450  Analysis/29 Three-name households/test_three_name_households.py
+f319abb3c97f4fc34f7ebb45bcb2dc1603f0a9a6d136eb5eaf7be0ba45502abc  Analysis/29 Three-name households/three_name_households output.txt
+98db9836873a188675a7f279d6770a4b0fb20e2c06cac907230f49559f73f4a6  Analysis/29 Three-name households/three_name_households.py
+3894e5469a7150dd1ff2b3716008733ec302811b2eb3bb251454b53b56ae05d7  Analysis/30 Idempotence of the functions/function_idempotence output.txt
+2fb7431dd1fa64a4f35166f9874cad6ac2f4aa06b8dc88bb840e6b486a52067a  Analysis/30 Idempotence of the functions/function_idempotence.py
+36fd53525db5d1549bb6761836c9f4a53095be37325cf2b631335ea2dfba2c8d  Analysis/31 Checks on the test side/test_side_checks output.txt
+865450959c0e1b4cf817681ec6cc7860c690434101af3f28c55103ec3a39e7ab  Analysis/31 Checks on the test side/test_side_checks test side output.txt
+52ff509f1ac39e00dcfdcfc7d85831939cccc859ec7a8a24c25b1c46ffa2a122  Analysis/31 Checks on the test side/test_side_checks.py
+2f99d103340ce476df8476e873734ec58c5c8161ec429e24d42efc51df29ea1f  Central script/disk_state.py
+4e88641e7dd7ef3c4a294882a87f1c1fb92f51e998922e1bfbf7b1378f087d07  Central script/test_aggregate_comparison output.txt
+39c9e1a25fa999c2e29ece07ac0a3432023b7bf92cfe47c824717b0470b193d8  Central script/test_aggregate_comparison.py
+5f47c8db9e31b3448a635b66d25cd76da631eaf87234be8a9b527e6c349c55f6  Central script/test_central_script_sandbox output.txt
+95b692b2347a59d8f04fda2f7ddcc7d3642494b355aa1a17188d3eb50f7df66b  Central script/test_central_script_sandbox.py
+7cae762f512d4d0a73d9d94a67d0986c196f35153f9459de2bf5efff31a9c265  Central script/test_repeat_from_clone.py
+35ffde675129b609f6be9922128300feb449b7c65352d34ad68c29e985976c8c  Data pipeline/check_readme_numbers.py
+8c5f7c603d0833cd4f977e2b23865a68272722bb705b34f8a4718d6019002510  Data pipeline/confirmation.py
+344dbc74aa7dcd9c83f3f9d4038c239fe2eff141f965df4f22205cdf7a50245d  Data pipeline/health_data.py
+9eeb937e453e4edfe84259b3d01793baf5b38f8e5ffe1fe739f7b117ee976174  Data pipeline/open_test_set.py
+9e041a5507e515770e7a962f40445b85f554b29aabee6b0cb04e9a38d69d5ed9  Data pipeline/records/README number check output.txt
+a09f1cedee5133d7e379906a732275a1ff3a17f2b78201a3784e5fb6550cf1d1  Data pipeline/records/function test output.txt
+41d9e3e6496317ebe2927ab71975d0913e970f4ed3db6590b24b3aff0d586b55  Data pipeline/records/test output.txt
+948de370d937d307b96f7b3c6b5704e2f58ce1411fe5469a1b42830733001393  Data pipeline/records/verify output.txt
+4a1055d9acf11c986631abe555bd407ea3ed7648b4f1e09fb3f0f09653e44506  Data pipeline/split_pipeline.py
+8804d9b8714686399578b7e31468967793ee0bb369533746da637819ff8326f2  Data pipeline/test_pipeline_functions.py
+1fa9438aa3bca38cb86e999ae553e75095143c361224152f64fe001073491d0d  Data pipeline/test_split_checks.py
+8dca604be42a925cba4e6a91bb80cc66c98247549e2c7480b70e06f34adec6c9  aggregate_comparison.py

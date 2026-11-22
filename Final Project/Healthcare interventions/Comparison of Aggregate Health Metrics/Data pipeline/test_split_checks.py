@@ -157,7 +157,7 @@ SANDBOX_DATASETS = {
 
 def pipeline(command: str, dl: Path, sp: Path, *extra: str) -> tuple[int, set[str], str]:
     r = subprocess.run([sys.executable, "-I", "-B", str(PIPELINE), command, "--downloads", str(dl), "--splits", str(sp), *extra],   # -B since 2026-11-22: without it this left a cache folder in the pipeline folder
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)   # no input since 2026-11-22: a question of the build counts as denied at once and nothing waits for a person who could not see it
     failed = {line.split(" | ")[1] for line in r.stdout.splitlines() if line.startswith("FAIL")}
     return r.returncode, failed, r.stdout + r.stderr
 

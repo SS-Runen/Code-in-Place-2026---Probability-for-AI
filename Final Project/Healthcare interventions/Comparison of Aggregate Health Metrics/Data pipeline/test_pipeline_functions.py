@@ -277,7 +277,7 @@ def determinism_tests(sp, hd, sandbox: Path | None) -> None:
         # -s -P -B without -E: the hash seed variable must reach the child process
         cmd = [sys.executable, "-s", "-P", "-B", str(HERE / "split_pipeline.py")]
         ok = subprocess.run(cmd + ["baseline", "--downloads", str(dl), "--splits", str(out)], env=env, capture_output=True, text=True).returncode == 0
-        ok = ok and subprocess.run(cmd + ["build", "--downloads", str(dl), "--splits", str(out), "--only", ",".join(names)], env=env, capture_output=True, text=True).returncode == 0
+        ok = ok and subprocess.run(cmd + ["build", "--downloads", str(dl), "--splits", str(out), "--only", ",".join(names)], env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL).returncode == 0   # no input since 2026-11-22: a question of the build counts as denied at once
         with open(out / "split_files.csv", encoding="utf-8", newline="") as fh:
             records.append((ok, [(r["path"], r["sha256"]) for r in csv.DictReader(fh)]))
     with open(SPLITS / "split_files.csv", encoding="utf-8", newline="") as fh:

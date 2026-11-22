@@ -47,7 +47,7 @@ MAX_DAMAGE_BYTES = 64_000_000
 def run(args: list[str], cwd: Path, log: Path) -> int:
     """Run a Python script in a new process (-I -B); what it prints goes to the file log. Returns the exit status."""
     with open(log, "wb") as fh:
-        return subprocess.run([sys.executable, "-I", "-B", *args], cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, timeout=TIMEOUT_SECONDS).returncode
+        return subprocess.run([sys.executable, "-I", "-B", *args], cwd=cwd, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT, timeout=TIMEOUT_SECONDS).returncode   # no input since 2026-11-22: a question of a program counts as denied at once and nothing waits for a person who could not see it
 
 
 def lines_starting(log: Path, start: str) -> list[str]:
