@@ -8,7 +8,7 @@ Final project, Probability for AI. Written by the AI (Claude) on 2026-11-20 at t
 - **Nothing is left out of the six Illinois results (outcomes 1 to 6) by a decision.**
 - **Apart from that decision, a row is unused only where a value it needs is missing** (section 5).
 - **No data file was changed.** The households are still in the downloaded files and in the training and test copies. They are left out at the moment the comparisons are calculated.
-- **The test sets are locked.** No result on test data exists yet. The program that will calculate those results applies the same rule.
+- **The test sets of the two studies were opened on 2026-11-22**, by the student's decision (decision record, entries 159 to 163). The program applied the same rule to the test copies: in each of the six Oregon rows it left out 1 drawn household with three names on the list, and no not-drawn one (`Methods and replication guide.md`, section 11). This note was written while the test sets were locked; where it says below that the test copy was not read, that holds for the time of writing (2026-11-20).
 
 ## 1. What is left out, and who decided it
 

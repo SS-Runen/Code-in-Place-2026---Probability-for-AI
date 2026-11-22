@@ -2,11 +2,17 @@
 
 Short running list for the healthcare variant, state of 2026-11-22. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 162), is `AI use and decision record.md` in this folder (`Healthcare
+to 171), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
-AI tool: Claude Code (model Claude Fable 5.2), working in this folder.
+AI tool: Claude Code (model Claude Fable 5.2), working in this folder. It started
+other AI agents (Claude Sonnet models) as independent checkers and used its tools
+for searching and fetching web pages; the record names these uses where they
+happened (for example 118, 122, 125, 131, 135, 139, 160 and 163).
+
+For reviewers: `README.md` in this folder says where each thing is, what is not
+in the repository and why, and how to check the numbers.
 
 Data left out of the analysis: Oregon households with three names on the lottery
 list, by the student's decision (138, 140, 142). What, why and how many is in
@@ -59,11 +65,14 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - Ordered a search of the rule files, memory notes, reviews and plan files for outdated or contradictory statements, the latest standing rules to be established, and the helper files to be brought into line (157).
 - **Ordered the end of the work on this method** (159): the report stays in `Data downloads` for now; the baseline results are recorded; a last check of the methods against the goals, with repairs; the whole pipeline is run; then the AI may open the test sets of the two studies and check the methods and the pipeline on the held-out data.
 - **Decided, before any test set was opened, that their own baseline ("no effect") is their second-round guess**, told the AI to write it into the form and to mark what the baseline does not cover, and ordered everything to be committed before the opening (161).
+- Confirmed, after the opening and after seeing the results, that the spread of that guess (2 s, which their baseline does not name and the AI had taken from the accepted rule) stands as written (165).
+- Ordered a report by the AI as an untracked notebook in the method folder, and said that they write the writeup themselves and ask the AI for proposals (167).
+- Ordered the commit of all files that a person who clones the repository needs to check and repeat the pipeline and the baselines, without the report notebook, and added that it holds what reviewers of the project may need; after that step the AI waits for a prompt before any commit or push (169, 170).
 
 ## What the AI did
 
 - Searched for datasets and wrote the catalogue; downloaded the files that needed no terms.
-- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 30 folders) and ran them on the training copies only.
+- Wrote the split pipeline, its tests and its documentation; wrote every analysis script (`Analysis/`, 31 folders) and ran them on the training copies only, until the student's opening of 2026-11-22 (163).
 - Offered options for each decision above, and reviewed the student's guesses and story for errors and gaps (65, 67, 92).
 - Filled gaps in the method and reported them for confirmation: 2,000 seeded redraws for the standard errors, one shared slope for the adjustment, how Oregon's household sizes are combined (104, 106).
 - Drafted a completed story and a rule for scoring on the test set. The student did not accept those first versions. After the student's decision of entry 126 the AI rewrote the rule so that it scores the test difference itself, as formulas with tests, and checked two of its assumptions on the training copies (`Analysis/24 Test rule without categories/`, 127). The student changed three of its parts (128) and then accepted it (130).
@@ -89,6 +98,11 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - After the restart: checked every calculation against its saved output (four of five reproduced exactly; the fifth was the one cut off), put the actions in order from the session's log and the files' dates, and found the scratch folder with the fetched source texts empty. Calculated baselines 1 and 2 on the training copies themselves with imported pipeline functions, reproducing the pipeline's numbers, and wrote each baseline as a sheet in the form of the second round. Catalogued the rule files, memory notes, reviews and the plan file, corrected outdated statements in helper files and in its own notes, and wrote the standing rules into one list in the record (158). Changed no file of the pipeline and chose nothing.
 - Before the opening (160): checked the methods against the goals, with a second AI agent as an independent reviewer of the code that runs on the test copies. No place was found where the calculation departs from the accepted rule. Repaired three defects of robustness in the program for the test rule and one test tool that left a cache folder; wrote checks for the test side whose content and pass marks were fixed in advance (`Analysis/31 Checks on the test side/`); made the central script save the output of the run on the test copies and compare later runs with it; ran the whole pipeline (every check passed, 45 of 45 scripts the same in both runs, no file changed); and recorded the baseline results with their hashes (`Baselines and guess methods/Recorded before the test.sha256`).
 - Wrote the student's baseline into the form of the second round at the student's instruction: centre 0 and spread 2 s for all twelve outcomes, the curve of the story "no effect". The baseline's words name no number for the spread; the note `Analysis/28 Program for the test rule/How the form of the second round was filled.md` says where each number comes from and marks three outcomes whose training difference lies beyond the 5% line (162).
+- Committed the state before the opening at the student's order (commit `bed51a9`, 2026-11-22 10:50; no data; not pushed by the AI; by the local record of git it was pushed at 11:09 the same day, after the opening of 10:51), then opened the test sets of the Illinois and Oregon studies at the student's order of entry 159 (10:51; the log says who decided and who typed), and ran the accepted rule and the checks fixed in advance on the test copies (163). The twelve results, the scores, the two lines and the verdict the student's rule gives are in section 11 of the guide; the AI reports them and draws no conclusion from them.
+- Checked the run on the test copies: 10 of 10 checks fixed in advance passed; a second AI agent recalculated the twelve test differences from the guide alone and got the same numbers to six decimals; the run printed its saved output again in every repeat; the whole pipeline was run again with the test side included (163).
+- Scored every baseline and guess sheet that was on record before the opening on the test differences, each outcome by itself (`Baselines and guess methods/7 Baselines scored on the test differences/`) (163).
+- Wrote that report (168): `Comparison of Aggregate Health Metrics/Report on the analysis and its results.ipynb`, untracked. It marks every part as the student's decision, a number of the programs, a number the AI calculated new, or a proposal of the AI. Its conclusions and confidences are proposals; the student has accepted none.
+- At the student's orders (169, 170): cloned the repository into a new folder outside the project and repeated the work there with copies of the fifteen data files of the two studies. The split came out with the recorded SHA-256; the analysis scripts, the run on the test copies and the baseline scripts printed their saved outputs. Repaired the one defect this showed, in the central script: it now says in one line that the tests of the pipeline need all nine datasets, where it had let them stop with a Python error, and `all` no longer lets a part that was not run hide a part that failed. Wrote `README.md` for reviewers; corrected statements in the record's summary, the guide and these notes that were out of date; and committed the files that a repeat and a review need, without data and without the report notebook (171). No result changed.
 - Made mistakes, which it corrected and recorded; they are listed under "Mistakes of the AI" in the full record.
 
 ## Not done yet
@@ -97,6 +111,9 @@ begin with `Analysis/` are inside that folder. See `Analysis methods.md`.
 - The folder `Baselines and guess methods/` was untracked until 2026-11-22 by the student's order (152). It is committed together with this file, at the student's order (161), before any test set was opened.
 - The report of the Accelerated Benefits Demonstration lies in `Data downloads`, where the student saved it (154). It is not entered in the download manifest or in the pipeline's record of original files, so the pipeline's own fingerprint check reports one unrecorded file. Where it is kept and whether it is recorded is the student's decision.
 - The course's instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `PROMPT.md`, `README.md`) are no longer in `Final Project`. They were last seen there on 2026-11-19 at 22:58; the AI did not remove them. `AI-POLICY.md`, `writeup/` and `video/` are there. What those files asked for is recorded in entries 110, 115 and 120 of the record.
-- No test set has been opened at the time of this commit. The student ordered the opening of the test sets of the two studies and the run on them (159); the AI carries that out after this commit.
-- The commit of entry 120 was pushed on 2026-11-19 at 23:13, not by the AI. The repository is not readable without signing in (checked in 122).
+- The test sets of the two studies were opened on 2026-11-22 at 10:51, after commit `bed51a9` (163). The test sets of the seven other datasets are locked.
+- What the test results mean has not been stated by the student. The AI's report of entry 168 holds proposals for it, at the student's order; they are not the student's conclusions. The report also sets the first guesses beside the results in words, as a proposal; the student's own comparison (128) has not been made.
+- The work since commit `bed51a9` (the opening log, the saved outputs of the test side, section 11 of the guide, the scores of the baselines, the notes, the repair of the central script and `README.md`) is committed together with this file, at the student's order (169, 170). Not committed, by rule or by order: the data, the downloaded paper and report, the course's own files, and the AI's report notebook.
+- A repeat from a fresh clone was tested on the student's computer only (171). Another computer, another operating system and other versions of Python or of the packages were not tried.
+- The commit of entry 120 was pushed on 2026-11-19 at 23:13, not by the AI. The repository is not readable without signing in (checked in 122). By the local record of git every commit up to `bed51a9` was pushed, none of them by the AI; the AI did not check again whether the repository can be read by other people.
 - No writeup, thumbnail or video exists. The starter bundle's website files and its thumbnail folder are no longer in `Final Project`; the AI did not remove them.

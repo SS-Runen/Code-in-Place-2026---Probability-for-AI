@@ -1,0 +1,202 @@
+state | illinois_wellness | opened
+state | oregon_health_insurance | opened
+=== 1 the differences of the test copies that these scores use (from the pipeline's function; the pipeline's saved output is the result of record)
+row | outcome | unit | training difference d | training standard error s | difference of this side D
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | -0.915 | 0.793 | -1.555
+2 | Illinois high blood pressure, points | percentage points | -0.270 | 2.703 | -2.286
+3 | Illinois monthly spending, dollars | dollars a month | 21.197 | 47.629 | 65.027
+4 | Illinois any spending, points | percentage points | -0.465 | 1.127 | 0.862
+5 | Illinois any primary-care visit, points | percentage points | 0.773 | 1.891 | -3.101
+6 | Illinois current smoker, points | percentage points | -0.950 | 0.535 | -1.188
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 0.092 | 0.374 | -0.412
+8 | Oregon high blood pressure, points | percentage points | -0.522 | 1.141 | -5.465
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | -68.787 | 43.390 | -42.883
+10 | Oregon any out-of-pocket spending, points | percentage points | -3.728 | 1.114 | -3.309
+11 | Oregon got all needed care, points | percentage points | 3.417 | 1.069 | 0.075
+12 | Oregon cholesterol checked, points | percentage points | 4.088 | 1.025 | 1.498
+=== 2 the seven guess sheets recorded before the opening, each outcome by itself (the sheet baseline 1 holds the numbers of the student's form; the other six are not the student's guesses)
+sheet | baseline 1 no effect
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | 0.000 | 1.586 | -1.555 | -0.98 | yes | -0.8082 | 0.0000 | -0.1320
+2 | Illinois high blood pressure, points | 0.000 | 5.407 | -2.286 | -0.42 | yes | -1.1709 | 0.0000 | 0.0338
+3 | Illinois monthly spending, dollars | 0.000 | 95.258 | 65.027 | 0.68 | yes | -2.4792 | 0.0000 | -0.0160
+4 | Illinois any spending, points | 0.000 | 2.254 | 0.862 | 0.38 | yes | -0.7838 | 0.0000 | 0.0769
+5 | Illinois any primary-care visit, points | 0.000 | 3.781 | -3.101 | -0.82 | yes | -1.1228 | 0.0000 | 0.0848
+6 | Illinois current smoker, points | 0.000 | 1.070 | -1.188 | -1.11 | yes | -0.6960 | 0.0000 | -0.2104
+7 | Oregon systolic blood pressure, mm Hg | 0.000 | 0.749 | -0.412 | -0.55 | yes | -0.3392 | 0.0000 | 0.0614
+8 | Oregon high blood pressure, points | 0.000 | 2.282 | -5.465 | -2.39 | no | -2.0029 | 0.0000 | -0.3821
+9 | Oregon out-of-pocket spending, dollars a year | 0.000 | 86.780 | -42.883 | -0.49 | yes | -2.3905 | 0.0000 | 0.0109
+10 | Oregon any out-of-pocket spending, points | 0.000 | 2.229 | -3.309 | -1.48 | yes | -1.2260 | 0.0000 | -0.4243
+11 | Oregon got all needed care, points | 0.000 | 2.138 | 0.075 | 0.04 | yes | -0.7294 | 0.0000 | 0.4727
+12 | Oregon cholesterol checked, points | 0.000 | 2.051 | 1.498 | 0.73 | yes | -0.8268 | 0.0000 | 0.2097
+sheet | baseline 2 training difference carried over
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.915 | 1.773 | -1.555 | -0.36 | yes | -0.6761 | 0.1320 | 0.0000
+2 | Illinois high blood pressure, points | -0.270 | 6.045 | -2.286 | -0.33 | yes | -1.2046 | -0.0338 | 0.0000
+3 | Illinois monthly spending, dollars | 21.197 | 106.502 | 65.027 | 0.41 | yes | -2.4632 | 0.0160 | -0.0000
+4 | Illinois any spending, points | -0.465 | 2.520 | 0.862 | 0.53 | yes | -0.8607 | -0.0769 | -0.0000
+5 | Illinois any primary-care visit, points | 0.773 | 4.227 | -3.101 | -0.92 | yes | -1.2075 | -0.0848 | 0.0000
+6 | Illinois current smoker, points | -0.950 | 1.197 | -1.188 | -0.20 | yes | -0.4856 | 0.2104 | -0.0000
+7 | Oregon systolic blood pressure, mm Hg | 0.092 | 0.837 | -0.412 | -0.60 | yes | -0.4006 | -0.0614 | 0.0000
+8 | Oregon high blood pressure, points | -0.522 | 2.551 | -5.465 | -1.94 | yes | -1.6208 | 0.3821 | 0.0000
+9 | Oregon out-of-pocket spending, dollars a year | -68.787 | 97.023 | -42.883 | 0.27 | yes | -2.4014 | -0.0109 | -0.0000
+10 | Oregon any out-of-pocket spending, points | -3.728 | 2.492 | -3.309 | 0.17 | yes | -0.8017 | 0.4243 | 0.0000
+11 | Oregon got all needed care, points | 3.417 | 2.391 | 0.075 | -1.40 | yes | -1.2021 | -0.4727 | 0.0000
+12 | Oregon cholesterol checked, points | 4.088 | 2.293 | 1.498 | -1.13 | yes | -1.0365 | -0.2097 | -0.0000
+sheet | weighted guess, start value 0, weight 0.25
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.229 | 1.635 | -1.555 | -0.81 | yes | -0.7555 | 0.0527 | -0.0794
+2 | Illinois high blood pressure, points | -0.068 | 5.573 | -2.286 | -0.40 | yes | -1.1796 | -0.0088 | 0.0250
+3 | Illinois monthly spending, dollars | 5.299 | 98.190 | 65.027 | 0.61 | yes | -2.4715 | 0.0077 | -0.0083
+4 | Illinois any spending, points | -0.116 | 2.323 | 0.862 | 0.42 | yes | -0.8037 | -0.0199 | 0.0570
+5 | Illinois any primary-care visit, points | 0.193 | 3.898 | -3.101 | -0.85 | yes | -1.1450 | -0.0222 | 0.0625
+6 | Illinois current smoker, points | -0.238 | 1.103 | -1.188 | -0.86 | yes | -0.6029 | 0.0932 | -0.1172
+7 | Oregon systolic blood pressure, mm Hg | 0.023 | 0.772 | -0.412 | -0.56 | yes | -0.3556 | -0.0164 | 0.0450
+8 | Oregon high blood pressure, points | -0.131 | 2.352 | -5.465 | -2.27 | no | -1.8874 | 0.1155 | -0.2666
+9 | Oregon out-of-pocket spending, dollars a year | -17.197 | 89.451 | -42.883 | -0.29 | yes | -2.3686 | 0.0220 | 0.0329
+10 | Oregon any out-of-pocket spending, points | -0.932 | 2.297 | -3.309 | -1.03 | yes | -0.9929 | 0.2331 | -0.1912
+11 | Oregon got all needed care, points | 0.854 | 2.204 | 0.075 | -0.35 | yes | -0.7695 | -0.0401 | 0.4326
+12 | Oregon cholesterol checked, points | 1.022 | 2.114 | 1.498 | 0.23 | yes | -0.7352 | 0.0917 | 0.3013
+sheet | weighted guess, start value 0, weight 0.5
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.458 | 1.682 | -1.555 | -0.65 | yes | -0.7174 | 0.0908 | -0.0413
+2 | Illinois high blood pressure, points | -0.135 | 5.735 | -2.286 | -0.38 | yes | -1.1882 | -0.0173 | 0.0165
+3 | Illinois monthly spending, dollars | 10.599 | 101.037 | 65.027 | 0.54 | yes | -2.4666 | 0.0126 | -0.0034
+4 | Illinois any spending, points | -0.232 | 2.391 | 0.862 | 0.46 | yes | -0.8231 | -0.0393 | 0.0376
+5 | Illinois any primary-care visit, points | 0.387 | 4.011 | -3.101 | -0.87 | yes | -1.1665 | -0.0437 | 0.0410
+6 | Illinois current smoker, points | -0.475 | 1.135 | -1.188 | -0.63 | yes | -0.5398 | 0.1562 | -0.0541
+7 | Oregon systolic blood pressure, mm Hg | 0.046 | 0.794 | -0.412 | -0.58 | yes | -0.3712 | -0.0320 | 0.0294
+8 | Oregon high blood pressure, points | -0.261 | 2.420 | -5.465 | -2.15 | no | -1.7868 | 0.2161 | -0.1659
+9 | Oregon out-of-pocket spending, dollars a year | -34.394 | 92.044 | -42.883 | -0.09 | yes | -2.3649 | 0.0256 | 0.0365
+10 | Oregon any out-of-pocket spending, points | -1.864 | 2.364 | -3.309 | -0.61 | yes | -0.8539 | 0.3721 | -0.0522
+11 | Oregon got all needed care, points | 1.709 | 2.268 | 0.075 | -0.72 | yes | -0.8674 | -0.1380 | 0.3347
+12 | Oregon cholesterol checked, points | 2.044 | 2.175 | 1.498 | -0.25 | yes | -0.7502 | 0.0766 | 0.2863
+sheet | weighted guess, start value 0, weight 0.75
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.686 | 1.728 | -1.555 | -0.50 | yes | -0.6916 | 0.1166 | -0.0154
+2 | Illinois high blood pressure, points | -0.203 | 5.892 | -2.286 | -0.35 | yes | -1.1965 | -0.0256 | 0.0081
+3 | Illinois monthly spending, dollars | 15.898 | 103.805 | 65.027 | 0.47 | yes | -2.4639 | 0.0152 | -0.0007
+4 | Illinois any spending, points | -0.349 | 2.456 | 0.862 | 0.49 | yes | -0.8421 | -0.0583 | 0.0186
+5 | Illinois any primary-care visit, points | 0.580 | 4.120 | -3.101 | -0.89 | yes | -1.1873 | -0.0646 | 0.0202
+6 | Illinois current smoker, points | -0.713 | 1.166 | -1.188 | -0.41 | yes | -0.5020 | 0.1940 | -0.0163
+7 | Oregon systolic blood pressure, mm Hg | 0.069 | 0.816 | -0.412 | -0.59 | yes | -0.3862 | -0.0470 | 0.0144
+8 | Oregon high blood pressure, points | -0.392 | 2.486 | -5.465 | -2.04 | no | -1.6985 | 0.3044 | -0.0777
+9 | Oregon out-of-pocket spending, dollars a year | -51.590 | 94.566 | -42.883 | 0.09 | yes | -2.3767 | 0.0139 | 0.0248
+10 | Oregon any out-of-pocket spending, points | -2.796 | 2.429 | -3.309 | -0.21 | yes | -0.7941 | 0.4318 | 0.0076
+11 | Oregon got all needed care, points | 2.563 | 2.330 | 0.075 | -1.07 | yes | -1.0141 | -0.2847 | 0.1880
+12 | Oregon cholesterol checked, points | 3.066 | 2.235 | 1.498 | -0.70 | yes | -0.8552 | -0.0283 | 0.1813
+sheet | weighted guess, start value 0, weight by the rule for one outcome
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.228 | 1.635 | -1.555 | -0.81 | yes | -0.7556 | 0.0525 | -0.0795
+2 | Illinois high blood pressure, points | 0.000 | 5.407 | -2.286 | -0.42 | yes | -1.1709 | 0.0000 | 0.0338
+3 | Illinois monthly spending, dollars | 0.000 | 95.258 | 65.027 | 0.68 | yes | -2.4792 | 0.0000 | -0.0160
+4 | Illinois any spending, points | 0.000 | 2.254 | 0.862 | 0.38 | yes | -0.7838 | 0.0000 | 0.0769
+5 | Illinois any primary-care visit, points | 0.000 | 3.781 | -3.101 | -0.82 | yes | -1.1228 | 0.0000 | 0.0848
+6 | Illinois current smoker, points | -0.649 | 1.158 | -1.188 | -0.47 | yes | -0.5099 | 0.1861 | -0.0243
+7 | Oregon systolic blood pressure, mm Hg | 0.000 | 0.749 | -0.412 | -0.55 | yes | -0.3392 | 0.0000 | 0.0614
+8 | Oregon high blood pressure, points | 0.000 | 2.282 | -5.465 | -2.39 | no | -2.0029 | 0.0000 | -0.3821
+9 | Oregon out-of-pocket spending, dollars a year | -41.417 | 93.082 | -42.883 | -0.02 | yes | -2.3680 | 0.0225 | 0.0334
+10 | Oregon any out-of-pocket spending, points | -3.395 | 2.469 | -3.309 | 0.03 | yes | -0.7919 | 0.4340 | 0.0098
+11 | Oregon got all needed care, points | 3.083 | 2.367 | 0.075 | -1.27 | yes | -1.1240 | -0.3945 | 0.0781
+12 | Oregon cholesterol checked, points | 3.831 | 2.278 | 1.498 | -1.02 | yes | -0.9843 | -0.1575 | 0.0522
+sheet | weighted guess, start value 0, weight by the rule for the whole study
+row | outcome | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | 0.000 | 1.586 | -1.555 | -0.98 | yes | -0.8082 | 0.0000 | -0.1320
+2 | Illinois high blood pressure, points | 0.000 | 5.407 | -2.286 | -0.42 | yes | -1.1709 | 0.0000 | 0.0338
+3 | Illinois monthly spending, dollars | 0.000 | 95.258 | 65.027 | 0.68 | yes | -2.4792 | 0.0000 | -0.0160
+4 | Illinois any spending, points | 0.000 | 2.254 | 0.862 | 0.38 | yes | -0.7838 | 0.0000 | 0.0769
+5 | Illinois any primary-care visit, points | 0.000 | 3.781 | -3.101 | -0.82 | yes | -1.1228 | 0.0000 | 0.0848
+6 | Illinois current smoker, points | 0.000 | 1.070 | -1.188 | -1.11 | yes | -0.6960 | 0.0000 | -0.2104
+7 | Oregon systolic blood pressure, mm Hg | 0.078 | 0.824 | -0.412 | -0.59 | yes | -0.3920 | -0.0528 | 0.0085
+8 | Oregon high blood pressure, points | -0.444 | 2.513 | -5.465 | -2.00 | no | -1.6662 | 0.3367 | -0.0453
+9 | Oregon out-of-pocket spending, dollars a year | -58.491 | 95.560 | -42.883 | 0.16 | yes | -2.3852 | 0.0054 | 0.0163
+10 | Oregon any out-of-pocket spending, points | -3.170 | 2.454 | -3.309 | -0.06 | yes | -0.7897 | 0.4363 | 0.0120
+11 | Oregon got all needed care, points | 2.906 | 2.355 | 0.075 | -1.20 | yes | -1.0849 | -0.3555 | 0.1172
+12 | Oregon cholesterol checked, points | 3.476 | 2.258 | 1.498 | -0.88 | yes | -0.9194 | -0.0926 | 0.1171
+=== 3 the curves from other trials recorded before the opening (start values alone = baseline 3, and the weighted guesses built on them), each outcome by itself
+row | outcome | source | where in the source | variant | tau, in standard errors of the start value | curve | centre | spread | test difference D | D from the centre, in spreads | inside the middle 95 percent | score (log10 height at D) | score minus score of no effect | score minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2019) | Table 3, row Systolic, effect of availability | as published | 1 | start value alone | 0.200 | 1.872 | -1.555 | -0.94 | yes | -0.8623 | -0.0541 | -0.1861
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2019) | Table 3, row Systolic, effect of availability | as published | 1 | weighted guess | -0.482 | 1.703 | -1.555 | -0.63 | yes | -0.7165 | 0.0916 | -0.0404
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2019) | Table 3, row Systolic, effect of availability | as published | 2 | start value alone | 0.200 | 2.545 | -1.555 | -0.69 | yes | -0.9080 | -0.0998 | -0.2319
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2019) | Table 3, row Systolic, effect of availability | as published | 2 | weighted guess | -0.762 | 1.749 | -1.555 | -0.45 | yes | -0.6864 | 0.1217 | -0.0103
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2021) | Exhibit 2, row Blood pressure, systolic, intention to treat | as published | 1 | start value alone | -1.100 | 1.796 | -1.555 | -0.25 | yes | -0.6673 | 0.1409 | 0.0089
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2021) | Exhibit 2, row Blood pressure, systolic, intention to treat | as published | 1 | weighted guess | -1.002 | 1.688 | -1.555 | -0.33 | yes | -0.6497 | 0.1584 | 0.0264
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2021) | Exhibit 2, row Blood pressure, systolic, intention to treat | as published | 2 | start value alone | -1.100 | 2.313 | -1.555 | -0.20 | yes | -0.7717 | 0.0365 | -0.0956
+1 | Illinois systolic blood pressure, mm Hg | Song and Baicker (2021) | Exhibit 2, row Blood pressure, systolic, intention to treat | as published | 2 | weighted guess | -0.949 | 1.741 | -1.555 | -0.35 | yes | -0.6662 | 0.1420 | 0.0100
+1 | Illinois systolic blood pressure, mm Hg | Penalvo et al. (2021) | abstract, Findings | as published | 1 | start value alone | -2.030 | 1.688 | -1.555 | 0.28 | yes | -0.6438 | 0.1644 | 0.0324
+1 | Illinois systolic blood pressure, mm Hg | Penalvo et al. (2021) | abstract, Findings | as published | 1 | weighted guess | -1.642 | 1.654 | -1.555 | 0.05 | yes | -0.6181 | 0.1901 | 0.0580
+1 | Illinois systolic blood pressure, mm Hg | Penalvo et al. (2021) | abstract, Findings | as published | 2 | start value alone | -2.030 | 1.964 | -1.555 | 0.24 | yes | -0.7049 | 0.1033 | -0.0288
+1 | Illinois systolic blood pressure, mm Hg | Penalvo et al. (2021) | abstract, Findings | as published | 2 | weighted guess | -1.271 | 1.716 | -1.555 | -0.17 | yes | -0.6395 | 0.1687 | 0.0366
+2 | Illinois high blood pressure, points | Song and Baicker (2019) | Table 3, row Hypertension (systolic BP 140 or above, or diastolic BP 90 or above) | as published | 1 | start value alone | 2.700 | 6.000 | -2.286 | -0.83 | yes | -1.3272 | -0.1564 | -0.1226
+2 | Illinois high blood pressure, points | Song and Baicker (2019) | Table 3, row Hypertension (systolic BP 140 or above, or diastolic BP 90 or above) | as published | 1 | weighted guess | 1.272 | 5.723 | -2.286 | -0.62 | yes | -1.2406 | -0.0698 | -0.0360
+2 | Illinois high blood pressure, points | Song and Baicker (2019) | Table 3, row Hypertension (systolic BP 140 or above, or diastolic BP 90 or above) | as published | 2 | start value alone | 2.700 | 7.505 | -2.286 | -0.66 | yes | -1.3703 | -0.1994 | -0.1656
+2 | Illinois high blood pressure, points | Song and Baicker (2019) | Table 3, row Hypertension (systolic BP 140 or above, or diastolic BP 90 or above) | as published | 2 | weighted guess | 0.361 | 5.915 | -2.286 | -0.45 | yes | -1.2146 | -0.0437 | -0.0099
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | as published | 1 | start value alone | -35.464 | 101.741 | 65.027 | 0.99 | yes | -2.6184 | -0.1392 | -0.1552
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | as published | 1 | weighted guess | -15.056 | 99.455 | 65.027 | 0.81 | yes | -2.5375 | -0.0583 | -0.0743
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | as published | 2 | start value alone | -35.464 | 119.090 | 65.027 | 0.84 | yes | -2.6296 | -0.1504 | -0.1664
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | as published | 2 | weighted guess | 3.773 | 103.175 | 65.027 | 0.59 | yes | -2.4892 | -0.0100 | -0.0260
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | scaled to this project's control-group level | 1 | start value alone | -63.011 | 114.480 | 65.027 | 1.12 | yes | -2.7294 | -0.2503 | -0.2662
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | scaled to this project's control-group level | 1 | weighted guess | -9.124 | 102.595 | 65.027 | 0.72 | yes | -2.5237 | -0.0445 | -0.0604
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | scaled to this project's control-group level | 2 | start value alone | -63.011 | 158.747 | 65.027 | 0.81 | yes | -2.7411 | -0.2619 | -0.2778
+3 | Illinois monthly spending, dollars | Song and Baicker (2019) | Table 4, Medical spending, row Total, intention to treat | scaled to this project's control-group level | 2 | weighted guess | 10.812 | 105.180 | 65.027 | 0.52 | yes | -2.4787 | 0.0005 | -0.0155
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | as published | 1 | start value alone | -24.825 | 102.704 | 65.027 | 0.87 | yes | -2.5769 | -0.0977 | -0.1137
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | as published | 1 | weighted guess | -6.699 | 99.838 | 65.027 | 0.72 | yes | -2.5105 | -0.0313 | -0.0472
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | as published | 2 | start value alone | -24.825 | 122.354 | 65.027 | 0.73 | yes | -2.6038 | -0.1246 | -0.1406
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | as published | 2 | weighted guess | 8.410 | 103.501 | 65.027 | 0.55 | yes | -2.4790 | 0.0002 | -0.0158
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | scaled to this project's control-group level | 1 | start value alone | -36.317 | 110.584 | 65.027 | 0.92 | yes | -2.6252 | -0.1460 | -0.1619
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | scaled to this project's control-group level | 1 | weighted guess | -2.861 | 101.950 | 65.027 | 0.67 | yes | -2.5038 | -0.0246 | -0.0405
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | scaled to this project's control-group level | 2 | start value alone | -36.317 | 147.286 | 65.027 | 0.69 | yes | -2.6701 | -0.1909 | -0.2068
+3 | Illinois monthly spending, dollars | Song and Baicker (2021) | Exhibit 3, Medical spending, row Total spending, intention to treat | scaled to this project's control-group level | 2 | weighted guess | 12.433 | 104.867 | 65.027 | 0.50 | yes | -2.4743 | 0.0048 | -0.0111
+5 | Illinois any primary-care visit, points | Song and Baicker (2019) | Table 2, row Any physician visit in last 12 mo | as published | 1 | start value alone | -0.600 | 4.477 | -3.101 | -0.56 | yes | -1.1179 | 0.0049 | 0.0897
+5 | Illinois any primary-care visit, points | Song and Baicker (2019) | Table 2, row Any physician visit in last 12 mo | as published | 1 | weighted guess | 0.247 | 4.062 | -3.101 | -0.82 | yes | -1.1553 | -0.0326 | 0.0522
+5 | Illinois any primary-care visit, points | Song and Baicker (2019) | Table 2, row Any physician visit in last 12 mo | as published | 2 | start value alone | -0.600 | 6.107 | -3.101 | -0.41 | yes | -1.2214 | -0.0986 | -0.0138
+5 | Illinois any primary-care visit, points | Song and Baicker (2019) | Table 2, row Any physician visit in last 12 mo | as published | 2 | weighted guess | 0.589 | 4.170 | -3.101 | -0.88 | yes | -1.1892 | -0.0665 | 0.0183
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | as published | 1 | start value alone | -6.900 | 3.243 | -1.188 | 1.76 | yes | -1.5837 | -0.8877 | -1.0981
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | as published | 1 | weighted guess | -1.126 | 1.193 | -1.188 | -0.05 | yes | -0.4764 | 0.2197 | 0.0093
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | as published | 2 | start value alone | -6.900 | 6.215 | -1.188 | 0.92 | yes | -1.3760 | -0.6799 | -0.8903
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | as published | 2 | weighted guess | -0.995 | 1.196 | -1.188 | -0.16 | yes | -0.4824 | 0.2136 | 0.0033
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | scaled to this project's control-group level | 1 | start value alone | -2.045 | 1.403 | -1.188 | 0.61 | yes | -0.6272 | 0.0688 | -0.1416
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | scaled to this project's control-group level | 1 | weighted guess | -1.233 | 1.165 | -1.188 | 0.04 | yes | -0.4659 | 0.2301 | 0.0198
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | scaled to this project's control-group level | 2 | start value alone | -2.045 | 2.107 | -1.188 | 0.41 | yes | -0.7587 | -0.0626 | -0.2730
+6 | Illinois current smoker, points | Song and Baicker (2019) | Table 2, row Smoker | scaled to this project's control-group level | 2 | weighted guess | -1.038 | 1.187 | -1.188 | -0.13 | yes | -0.4770 | 0.2190 | 0.0086
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | as published | 1 | start value alone | -1.610 | 2.028 | -1.188 | 0.21 | yes | -0.7155 | -0.0194 | -0.2298
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | as published | 1 | weighted guess | -1.008 | 1.186 | -1.188 | -0.15 | yes | -0.4782 | 0.2178 | 0.0075
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | as published | 2 | start value alone | -1.610 | 3.606 | -1.188 | 0.12 | yes | -0.9591 | -0.2631 | -0.4735
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | as published | 2 | weighted guess | -0.966 | 1.194 | -1.188 | -0.19 | yes | -0.4836 | 0.2125 | 0.0021
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | scaled to this project's control-group level | 1 | start value alone | -0.799 | 1.369 | -1.188 | -0.28 | yes | -0.5531 | 0.1429 | -0.0675
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | scaled to this project's control-group level | 1 | weighted guess | -0.907 | 1.162 | -1.188 | -0.24 | yes | -0.4771 | 0.2189 | 0.0085
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | scaled to this project's control-group level | 2 | start value alone | -0.799 | 2.016 | -1.188 | -0.19 | yes | -0.7116 | -0.0156 | -0.2260
+6 | Illinois current smoker, points | Song and Baicker (2021) | Exhibit 1, Tobacco use, row Smoker, intention to treat | scaled to this project's control-group level | 2 | weighted guess | -0.936 | 1.186 | -1.188 | -0.21 | yes | -0.4829 | 0.2131 | 0.0027
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage | 1 | start value alone | 7.947 | 2.574 | 0.075 | -3.06 | no | -2.8399 | -2.1105 | -1.6379
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage | 1 | weighted guess | 5.036 | 2.304 | 0.075 | -2.15 | no | -1.7686 | -1.0392 | -0.5665
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage | 2 | start value alone | 7.947 | 3.577 | 0.075 | -2.20 | no | -2.0043 | -1.2749 | -0.8022
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage | 2 | weighted guess | 3.970 | 2.361 | 0.075 | -1.65 | yes | -1.3632 | -0.6338 | -0.1611
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | start value alone | 4.411 | 2.282 | 0.075 | -1.90 | yes | -1.5417 | -0.8123 | -0.3396
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | weighted guess | 4.057 | 2.232 | 0.075 | -1.78 | yes | -1.4391 | -0.7097 | -0.2370
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | start value alone | 4.411 | 2.666 | 0.075 | -1.63 | yes | -1.3995 | -0.6701 | -0.1974
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Any unmet medical need, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | weighted guess | 3.726 | 2.315 | 0.075 | -1.58 | yes | -1.3039 | -0.5744 | -0.1018
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage | 1 | start value alone | 9.377 | 2.553 | 0.075 | -3.64 | no | -3.6888 | -2.9594 | -2.4867
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage | 1 | weighted guess | 5.623 | 2.301 | 0.075 | -2.41 | no | -2.0238 | -1.2943 | -0.8217
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage | 2 | start value alone | 9.377 | 3.515 | 0.075 | -2.65 | no | -2.4657 | -1.7363 | -1.2636
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage | 2 | weighted guess | 4.181 | 2.360 | 0.075 | -1.74 | yes | -1.4292 | -0.6998 | -0.2271
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | start value alone | 6.770 | 2.364 | 0.075 | -2.83 | no | -2.5149 | -1.7854 | -1.3128
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | weighted guess | 5.194 | 2.260 | 0.075 | -2.26 | no | -1.8668 | -1.1374 | -0.6647
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | start value alone | 6.770 | 2.938 | 0.075 | -2.28 | no | -1.9950 | -1.2655 | -0.7929
+11 | Oregon got all needed care, points | Michalopoulos et al. (2011) | Table 5.2, row Did not get medical care, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | weighted guess | 4.154 | 2.338 | 0.075 | -1.75 | yes | -1.4292 | -0.6998 | -0.2271
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage | 1 | start value alone | 5.772 | 2.514 | 1.498 | -1.70 | yes | -1.4272 | -0.6004 | -0.3907
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage | 1 | weighted guess | 4.647 | 2.215 | 1.498 | -1.42 | yes | -1.1834 | -0.3566 | -0.1469
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage | 2 | start value alone | 5.772 | 3.558 | 1.498 | -1.20 | yes | -1.2637 | -0.4368 | -0.2272
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage | 2 | weighted guess | 4.274 | 2.267 | 1.498 | -1.22 | yes | -1.0802 | -0.2533 | -0.0436
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | start value alone | 3.157 | 2.199 | 1.498 | -0.75 | yes | -0.8649 | -0.0380 | 0.1716
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 1 | weighted guess | 3.506 | 2.145 | 1.498 | -0.94 | yes | -0.9209 | -0.0940 | 0.1157
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | start value alone | 3.157 | 2.595 | 1.498 | -0.64 | yes | -0.9019 | -0.0751 | 0.1346
+12 | Oregon cholesterol checked, points | Michalopoulos et al. (2011) | Table 5.1, row Had a diagnostic test, AB-Control | per person covered, times this project's gain in coverage, and scaled to this project's control-group level | 2 | weighted guess | 3.814 | 2.224 | 1.498 | -1.04 | yes | -0.9818 | -0.1549 | 0.0547
+curves from other trials scored | 76 | outcomes they exist for | [1, 2, 3, 5, 6, 11, 12]
+table | scores_on_the_test_differences.csv | lines | 161
+=== 4 checks
+PASS | S1 | the seven guess sheets, the table of start values and this script have the SHA-256 recorded before the opening | files=9 with the recorded SHA-256=9 | list: Recorded before the test.sha256 sha256 d14d349fbe378e694c844121c4f00d99098fa3e434f2e1c6d00dabbea9a10c97
+PASS | S2 | the twelve differences used here equal those printed in the pipeline's saved output for the test copies, to its three decimals | rows equal=12 of 12 | apply_test_rule test side output.txt
+PASS | S3 | the sheet baseline 1 scores as the story no effect and the sheet baseline 2 as the story effect, up to the six decimals of the sheets; the gap of baseline 2 against no effect equals the gap in the pipeline's saved output, to its four decimals | largest distance: baseline 1 from no effect=0.0e+00 baseline 2 from effect=2.1e-07 | gaps equal to the pipeline's=12 of 12
+PASS | S4 | every score equals a second calculation with the library's normal curve | curves=160 largest distance=8.9e-16
+PASS | S5 | the student's form of the second round has the same SHA-256 after this run as before it: this script wrote nothing into it | sha256 5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926 | holds numbers=yes
+checks | total=5 passed=5 failed=0

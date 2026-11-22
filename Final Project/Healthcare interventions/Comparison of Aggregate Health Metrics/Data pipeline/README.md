@@ -162,6 +162,8 @@ Compare the numbers written in this file and in the manifest with the generated 
 python -I check_readme_numbers.py
 ```
 
+These three test tools need every dataset of the pipeline, as downloaded files and as copies in the split folder. The first two copy the downloads of four small datasets (`uganda_hiv_retesting`, `in_it_to_quit`, `nhanes_2017_2018`, `rand_hie_extract`) into their sandbox, and the third compares numbers of every dataset. Where a dataset is absent, for example in a repeat that holds only the two datasets the analysis uses, each of them stops with a Python error about a folder or a dataset it does not find, after the tests that need no further dataset have passed. Started through the central script (from the method folder, one folder up: `python -I -B aggregate_comparison.py pipeline-tests --sandbox <new folder>`), nothing is started in that case and one line names the absent datasets. Noted on 2026-11-22, after a repeat from a fresh clone of the repository.
+
 See which test sets are locked:
 
 ```bash

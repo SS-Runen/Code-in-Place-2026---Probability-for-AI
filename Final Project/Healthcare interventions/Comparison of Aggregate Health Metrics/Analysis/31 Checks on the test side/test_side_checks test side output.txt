@@ -1,0 +1,57 @@
+state | illinois_wellness | opened
+state | oregon_health_insurance | opened
+=== checks on the test copies
+PASS | K0 | the comparison bit for bit calls equal numbers equal and tells apart a number of another type, a number one step away, a list from a tuple, a longer dictionary and an array of another type (made-up numbers) | cases right=7 of 7
+PASS | K1 | the second calculation on the whole training copies gives the twelve saved reference differences | rows equal=12 of 12 largest distance=4.81e-07
+PASS | K2 | with the three-name households kept, the second calculation gives other numbers for rows 7 to 12 and the same for rows 1 to 6, so the comparison would notice a household size that was not left out | rows with another number=[7, 8, 9, 10, 11, 12]
+PASS | K4 | side_results on the test copies: a second call gives the same output bit for bit although the global random state was set to another value in between; the twelve outcomes in reverse order give the same; the global random state is untouched | outcomes=12 second call equal=True reverse order equal=True global random state untouched=True
+PASS | K3 | the second calculation on the test copies gives the program's twelve differences | rows equal=12 of 12 largest distance=1.85e-13
+PASS | K5 | the loader of the test copies gives the same table on a second call, and a table that was changed after loading does not change what the next call gives | tables asked for by the twelve comparisons=5 (illinois_wellness/biometrics.csv, illinois_wellness/claims.csv, illinois_wellness/online_surveys.csv, oregon_health_insurance/oregonhie_descriptive_vars.csv, oregon_health_insurance/oregonhie_inperson_vars.csv) equal on a second call=5 unaffected by a changed table=5
+PASS | K6 | the test copies that the twelve comparisons ask for have, before and after all calls, the SHA-256 recorded when they were built, the recorded number of rows, and the columns and stored types of their training copies | test copies=5 SHA-256 equal before and after=5 equal to the record=5 rows as recorded=5 columns and types as the training copy=5
+PASS | K7 | Oregon: no person and no household of the descriptive test copy is in the descriptive training copy; every person of the interview test copy is in the descriptive test copy and none is in the interview training copy | persons on both sides=0 households on both sides=0 interviewed persons missing from the descriptive test copy=0 interviewed persons on both sides=0
+PASS | K8 | the program leaves out household size 3 and no other size by the student's decision, in rows 7 to 12 only, and names no more such households than the row map of the interview file records for the test side | sizes left out by decision=[3] most households named in one row: drawn, not drawn=1 0 recorded for the test side: drawn, not drawn=4 0
+PASS | K9 | every number the program reports is a finite number, every standard error is above zero, and the report of an outcome is the same on a second call | numbers checked=132 finite=132 standard errors above zero=12 of 12 reports equal on a second call=12
+=== N1 the spread of the difference of the test copies next to the factor 2 of the accepted rule (no line set)
+row | outcome | units of the training side: lever group, control group | units of this side: lever group, control group | factor from the counts of units alone | training standard error s | standard error measured on this side | measured, in training standard errors | the rule's factor
+1 | Illinois systolic blood pressure, mm Hg | 1131 477 | 278 118 | 2.012 | 0.793 | 1.576 | 1.988 | 2.0
+2 | Illinois high blood pressure, points | 1131 477 | 278 118 | 2.012 | 2.703 | 5.429 | 2.008 | 2.0
+3 | Illinois monthly spending, dollars | 1717 802 | 433 213 | 1.957 | 47.629 | 82.786 | 1.738 | 2.0
+4 | Illinois any spending, points | 1717 802 | 433 213 | 1.957 | 1.127 | 2.033 | 1.804 | 2.0
+5 | Illinois any primary-care visit, points | 1717 802 | 432 213 | 1.958 | 1.891 | 3.817 | 2.019 | 2.0
+6 | Illinois current smoker, points | 1928 919 | 482 237 | 1.979 | 0.535 | 1.308 | 2.443 | 2.0
+7 | Oregon systolic blood pressure, mm Hg | 4388 4285 | 1169 1058 | 1.976 | 0.374 | 0.768 | 2.052 | 2.0
+8 | Oregon high blood pressure, points | 4388 4285 | 1169 1058 | 1.976 | 1.141 | 2.224 | 1.949 | 2.0
+9 | Oregon out-of-pocket spending, dollars a year | 4391 4280 | 1167 1060 | 1.975 | 43.390 | 79.999 | 1.844 | 2.0
+10 | Oregon any out-of-pocket spending, points | 4392 4284 | 1167 1060 | 1.976 | 1.114 | 2.161 | 1.939 | 2.0
+11 | Oregon got all needed care, points | 4398 4294 | 1169 1062 | 1.976 | 1.069 | 2.105 | 1.969 | 2.0
+12 | Oregon cholesterol checked, points | 4117 4026 | 1091 1000 | 1.975 | 1.025 | 2.110 | 2.058 | 2.0
+=== N2 the shape of the 2,000 redrawn differences of the test copies (a normal curve: 95.0 percent and skew 0; no line set)
+row | outcome | share within 1.959964 standard errors of the difference, percent | skew
+1 | Illinois systolic blood pressure, mm Hg | 95.2 | 0.01
+2 | Illinois high blood pressure, points | 95.0 | 0.02
+3 | Illinois monthly spending, dollars | 94.9 | 0.00
+4 | Illinois any spending, points | 94.7 | 0.10
+5 | Illinois any primary-care visit, points | 95.3 | -0.10
+6 | Illinois current smoker, points | 95.8 | -0.12
+7 | Oregon systolic blood pressure, mm Hg | 94.8 | -0.02
+8 | Oregon high blood pressure, points | 95.2 | -0.08
+9 | Oregon out-of-pocket spending, dollars a year | 94.8 | -0.26
+10 | Oregon any out-of-pocket spending, points | 95.0 | 0.06
+11 | Oregon got all needed care, points | 95.3 | -0.05
+12 | Oregon cholesterol checked, points | 95.2 | -0.00
+=== N3 where the difference of the test copies lies on each story's curve (each outcome by itself; nothing is added up; no line set beyond the two lines of the rule)
+row | outcome | training difference d | difference of this side D | D in spreads of no effect, D / (2 s) | inside the middle 95 percent of no effect | D from the centre of effect in its spreads, (D - d) / (root 5 x s) | inside the middle 95 percent of effect
+1 | Illinois systolic blood pressure, mm Hg | -0.915 | -1.555 | -0.98 | yes | -0.36 | yes
+2 | Illinois high blood pressure, points | -0.270 | -2.286 | -0.42 | yes | -0.33 | yes
+3 | Illinois monthly spending, dollars | 21.197 | 65.027 | 0.68 | yes | 0.41 | yes
+4 | Illinois any spending, points | -0.465 | 0.862 | 0.38 | yes | 0.53 | yes
+5 | Illinois any primary-care visit, points | 0.773 | -3.101 | -0.82 | yes | -0.92 | yes
+6 | Illinois current smoker, points | -0.950 | -1.188 | -1.11 | yes | -0.20 | yes
+7 | Oregon systolic blood pressure, mm Hg | 0.092 | -0.412 | -0.55 | yes | -0.60 | yes
+8 | Oregon high blood pressure, points | -0.522 | -5.465 | -2.39 | no | -1.94 | yes
+9 | Oregon out-of-pocket spending, dollars a year | -68.787 | -42.883 | -0.49 | yes | 0.27 | yes
+10 | Oregon any out-of-pocket spending, points | -3.728 | -3.309 | -1.48 | yes | 0.17 | yes
+11 | Oregon got all needed care, points | 3.417 | 0.075 | 0.04 | yes | -1.40 | yes
+12 | Oregon cholesterol checked, points | 4.088 | 1.498 | 0.73 | yes | -1.13 | yes
+household sizes left out by the student's decision, lines | 6 | further household sizes left out because one study group holds no unit or no weight there, lines | 0
+checks | total=10 passed=10 failed=0

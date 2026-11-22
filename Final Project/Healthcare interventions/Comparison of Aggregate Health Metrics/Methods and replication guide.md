@@ -10,14 +10,16 @@ Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19 at t
 
 **State of the project on 2026-11-20.**
 
-- The training copies have been analysed. No test set has been opened.
+- The training copies have been analysed. Until 2026-11-22, 10:51, no test set had been opened.
+- **The test sets of the two studies were opened on 2026-11-22 at 10:51, and the accepted rule was applied to them** (decision record, entries 159 to 163). The student decided the opening and ordered the AI to carry it out. The results are in section 11. The test sets of the seven datasets that no result uses stay locked.
+- **A repeat from a fresh clone of the repository was tested on 2026-11-22** (decision record, entries 169 to 171; section 8). One defect it showed was repaired in the central script: the tests of the pipeline need all nine datasets and are no longer started where one is absent (section 7.6). A file for reviewers lies one folder up: `../README.md`.
 - **State on 2026-11-22, before the opening** (decision record, entries 159 to 162). The student ordered a last check of the methods against the goals, the run of the whole pipeline, and then the opening of the test sets of the two studies. The check, the repairs it led to and the runs are in entry 160 and in section 8. The student decided that their own baseline, "no effect", is their second-round guess, and the AI wrote it into the form at the student's instruction (section 9). The commit that holds this sentence was made before any test set was opened: `Data splits/test_set_opening_log.csv` in that commit holds its heading and no opening.
 - **One central script runs every part of this method** (since 2026-11-21, decision record, entries 146 to 149): `aggregate_comparison.py`, described in section 7.6. The commands of sections 7.2 and 7.3 still work as written.
 - **Data left out.** In the Oregon study, households with three names on the lottery list are left out of outcomes 7 to 12, on the training copy and on a test copy alike, by the student's decision (entries 138, 140 and 142). No data file was changed. A note for reviewers, with the reasons, the counts and what difference it makes, is `Data left out of the analysis.md` in this folder.
 - The student decided on 2026-11-20 that the test score uses the difference itself, not three categories (entry 126). The AI wrote the rule for scoring on the test sets as a draft. On the same day the student decided that the twelve gaps are not combined, that no line for a clear result was set at that point, that the bands are neither tested nor adjusted, and that the first guesses are compared with the results in words (entry 128), **and then accepted the rule** and decided that the redraws stay as the scripts make them (entry 130; section 9). The student then set lines at 5% for a clear result (entry 134), and the AI wrote the program that applies the rule and rehearsed it on the training copies only (entry 135). The student decided that a result counts as clear only when both lines are crossed (entry 136), and that households with three names on the lottery list are left out of rows 7 to 12 (entry 138); the reference results of rows 7 to 12, the lines and every number that follows from them were calculated again (entry 139).
 - All data is real. No data is simulated. Random numbers are used in two ways, each labelled where it happens: to redraw real rows for the standard errors, and, in `Analysis/14 Reward gap and scoring/`, `Analysis/24 Test rule without categories/`, `Analysis/25 Check of the description of the method/`, `Analysis/26 Which group gives which number/`, `Analysis/27 Lines at 5 percent/` and `Analysis/28 Program for the test rule/`, as simulated values that test a rule, a formula or a program. The simulated values are not saved.
 
-**What other people can get.** The code, the saved outputs, the hash records and this guide were committed to git on 2026-11-19 (decision record, entry 120). The data itself is never committed. Other people can follow section 7 once the student has published that commit; publishing is the student's step, and the AI did not check whether the repository on GitHub can be read by others.
+**What other people can get.** The code, the saved outputs, the hash records and this guide were first committed to git on 2026-11-19 (decision record, entry 120). The state before the test sets were opened is commit `bed51a9` (2026-11-22, 10:50). The results on the test copies, their saved outputs and the documents that describe them were committed on 2026-11-22 at the student's order of entry 169, after a repeat from a fresh clone of the repository had been tested (section 8). Not committed are the data itself, the paper and the report the student downloaded, and the report notebook that the AI wrote in entry 168 (the student's order). `../README.md`, one folder up, tells a reviewer where each thing is and what is not in the repository. Publishing (a push to GitHub) is the student's step; the AI pushes nothing, and it did not check on 2026-11-22 whether the repository on GitHub can be read by others.
 
 ## Contents
 
@@ -31,6 +33,7 @@ Final project, Probability for AI. Written by the AI (Claude) on 2026-11-19 at t
 8. What was tested about this guide
 9. What is open, and limits
 10. Notes for an AI agent that helps with a repeat
+11. Results on the test copies (2026-11-22)
 
 ## 1. What is compared
 
@@ -546,13 +549,13 @@ The twelve results use four of these files: `biometrics`, `claims`, `online_surv
 
 **The software.** Python 3.14.10 with numpy 2.5.4, pandas 3.1.1 and scipy 1.18.1 (`../requirements.txt`, one folder up), on Linux. Nothing else outside Python's standard library is used. Other versions were not tried. The pipeline reads the labels of the Stata files through internals of pandas 3.1.1, and another numpy version may draw other random numbers from the same seed.
 
-**The code.** This repository, once the student has published the Analysis folder (see the top of this file).
+**The code.** This repository. Publishing it is the student's step (see the top of this file).
 
 In all commands, `python` stands for that Python. The flag `-I` stops Python from importing code from the current folder or the data folders; `-B` stops it from writing cache files.
 
 ### 7.2 Rebuild the copies and compare them with the project's
 
-Tested in a sandbox on 2026-11-19 with exactly these fifteen files (section 8).
+Tested in a sandbox on 2026-11-19 with exactly these fifteen files, and on 2026-11-22 in a fresh clone of the repository (section 8).
 
 1. In your clone, rename the folder `Healthcare interventions/Comparison of Aggregate Health Metrics/Data splits` to `Data splits (project records)`. It holds the project's hash records. The pipeline never overwrites, so it needs an empty place.
 2. Put the fifteen files at these places under `Healthcare interventions/Data downloads/`, and nothing else beside them:
@@ -604,14 +607,14 @@ Added on 2026-11-21 (decision record, entries 146 to 149). `aggregate_comparison
 | (nothing) or `status` | Describes what is on disk and runs nothing: original files present, copies per dataset and side with files, rows and bytes, which test sets are locked, saved outputs. `--files` gives one line per file with rows, columns, size, date and recorded SHA-256; `--hash` hashes the files now and compares. |
 | `verify` | The data integrity checks of `split_pipeline.py verify`. |
 | `extract` | Training and test copies from the downloads. Where copies exist it describes them and skips: the pipeline never overwrites. Where nothing exists it runs the baseline and the build, and compares with `Data splits (project records)` if that folder exists. `--rebuild-into <new folder outside the project>` builds a second time there and compares file by file. `--only` names datasets. |
-| `pipeline-tests --sandbox <new folder>` | The tests of the pipeline code. |
+| `pipeline-tests --sandbox <new folder>` | The tests of the pipeline code. They need all nine datasets, as downloaded files and as copies: two of the three tools copy four small datasets (`uganda_hiv_retesting`, `in_it_to_quit`, `nhanes_2017_2018`, `rand_hie_extract`) into the sandbox and damage them there, and the third compares the numbers of the pipeline's documents for every dataset. Where a dataset is absent, as in a repeat with the two datasets of section 7.2, the segment starts nothing, names the absent datasets in one line that begins with `decision`, and ends with status 2 (since 2026-11-22; until then the three tools stopped there with a Python error). The tests do not delete the sandbox: it holds copies of original data, test rows included, so delete it when you are done. |
 | `analysis` | Runs the analysis scripts and compares, as `replication_check.py` does. `--list` lists the steps; `--steps 22,27/thresholds.py`, `--from 22 --to 28` and `--group adopted` (steps 22, 27, 28: the chain behind the present results) or `--group functions` (step 30) choose steps. |
 | `idempotence` | `verify`; a second build of the datasets in use in a temporary folder, compared by SHA-256 with the copies and then deleted; the scripts twice (`--runs`); since 2026-11-22 also the programs of the test side twice, compared with their saved outputs, but only when the test sets of the datasets in use are opened and those saved outputs exist (otherwise one line says that the test side was not run); and a comparison of size and SHA-256 of every file of the method and of the downloads after each part with the state before. Purpose, scope and rules: `Central script/Idempotence checks.md`. |
-| `fingerprint` | Compares the data files (downloads and split folder) with the record `Central script/records/data file characteristics.csv`: path, bytes, SHA-256, and rows and columns of the copies. `--write` makes the record. |
-| `all` | `status`, `pipeline-tests` if `--sandbox` is given, `idempotence`. Under twelve minutes on the student's computer with all nine datasets present (2026-11-21). |
-| `open-test-set`, `final-test` | For the student only (section 10, note 8). `open-test-set` refuses without the typed flag `--student-decision`; `final-test` stops by itself while a test set is locked. Since 2026-11-22 `final-test` runs two programs on the test copies, in this order: the accepted rule (`Analysis/28 Program for the test rule/apply_test_rule.py --side test`) and the checks of the test side (`Analysis/31 Checks on the test side/test_side_checks.py --side test`). `final-test --write` saves what each prints beside it (`apply_test_rule test side output.txt`, `test_side_checks test side output.txt`) and refuses to replace a saved output unless `--replace` is given. Without `--write` the printed text is compared with the saved output and `SAME` or `DIFFERENT` is printed; the lines that begin with `opening logged |` are left out of the comparison, because they hold the time and the reason of an opening and differ for another person's opening. |
+| `fingerprint` | Compares the data files (downloads and split folder) with the record `Central script/records/data file characteristics.csv`: path, bytes, SHA-256, and rows and columns of the copies. `--write` makes the record. With only the two datasets of section 7.2 this comparison ends with status 1, and that is expected: the record describes the student's disk with all nine datasets, so the files of the seven other datasets are reported as gone (468 lines in the test of 2026-11-22) and the six record files of the split folder as other content. The proof for a repeat is the comparison of section 7.2, not this one. |
+| `all` | `status`, `pipeline-tests` if `--sandbox` is given, `idempotence`. Under twelve minutes on the student's computer with all nine datasets present (2026-11-21). With only the two datasets of section 7.2, give no `--sandbox`: in the test of 2026-11-22 the run then ended with status 0 in 6 minutes. With `--sandbox` it ended with status 2 there, because the tests of the pipeline were not run. |
+| `open-test-set`, `final-test` | For the student only (section 10, note 8). `open-test-set` refuses without the typed flag `--student-decision`; `final-test` stops by itself while a test set is locked. Since 2026-11-22 `final-test` runs two programs on the test copies, in this order: the accepted rule (`Analysis/28 Program for the test rule/apply_test_rule.py --side test`) and the checks of the test side (`Analysis/31 Checks on the test side/test_side_checks.py --side test`). `final-test --write` saves what each prints beside it (`apply_test_rule test side output.txt`, `test_side_checks test side output.txt`) and refuses to replace a saved output unless `--replace` is given. Without `--write` the printed text is compared with the saved output and `SAME` or `DIFFERENT` is printed; the lines that begin with the words `opening logged` are left out of the comparison, because they hold the time and the reason of an opening and differ for another person's opening. |
 
-The script list is not repeated in the central script: it is the table `SCRIPTS` of `replication_check.py`. A new script is one new line there. Exit status 0 means that nothing differed; 1 that something differed or failed; 2 that the script decided not to run, with the reason in a line that begins with `decision |`.
+The script list is not repeated in the central script: it is the table `SCRIPTS` of `replication_check.py`. A new script is one new line there. Exit status 0 means that nothing differed; 1 that something differed or failed; 2 that the script decided not to run, with the reason in a line that begins with `decision |`. In `all`, a part that differed or failed decides the status (1) also when another part was not run (since 2026-11-22; before, the highest number counted).
 
 ### 7.4 Recalculate with your own code
 
@@ -654,11 +657,28 @@ All on 2026-11-19, on the student's computer. The saved outputs are in `Analysis
 
 - **The last check before the opening, 2026-11-22** (decision record, entry 160). A second AI agent (Claude Sonnet, started by the project's AI, told nothing of the project's AI's own findings, forbidden to read a test copy) reviewed the code that runs on the test copies against the written rule, with its own calculations on made-up tables and on the training copies. It found no place where the calculation departs from the rule: its own calculation of the twelve differences agrees with `reference_results.csv` (12 of 12, to 0.00001) and its formulas for the two lines with `thresholds.csv` (12 of 12). It found three defects of robustness in `apply_test_rule.py`, which were repaired (section 9). Its scripts are not kept in the project. Then, with step 31 and the changes to the central script in place: `aggregate_comparison.py all` with a sandbox ended with exit status 0 (`verify` 162 of 162; second build 62 of 62 files with the project's SHA-256; both runs of the 45 scripts `SAME`; 693 of 693 files unchanged after each of the four parts; the test side reported as not run because the test sets were locked; `Central script/records/all output 2026-11-22 before the opening.txt`). The tests of the pipeline detected 29 of 29 deliberate damages; the replication check started by hand ended with 45 of 45 `SAME`; the rehearsal of sections 7.2 and 7.3 passed 6 of 6; the tests of the central script passed 17 of 17 on made-up tables and 10 of 10 in a sandbox; the tests of `apply_test_rule.py` passed 12 of 12; the rehearsal of step 31 passed 7 of 7. The fingerprint comparison found all 552 recorded data files unchanged and one file that is not recorded, a report the student downloaded on 2026-11-21 and ordered to be kept in `Data downloads` (entries 154 and 159).
 
+- **After the opening, 2026-11-22** (decision record, entries 163 and 164; the results are in section 11). The run on the test copies printed its saved output again in every repeat: `final-test` three more times after the run that saved it, and twice inside `aggregate_comparison.py all`. That run of `all` with a sandbox ended with exit status 0: the tests of the pipeline passed (29 of 29 deliberate damages detected; the loader refuses the 7 datasets without an opening and reads the 2 that have one); `verify` 162 of 162; second build 62 of 62 files with the project's SHA-256; both runs of the 45 scripts `SAME`; both runs of the two programs of the test side `SAME`; 697 of 697 files unchanged after each of the six parts (`Central script/records/all output 2026-11-22 after the opening.txt`). The replication check started by hand ended with 45 of 45 `SAME`; the rehearsal of sections 7.2 and 7.3 passed 6 of 6; the tests of the central script passed 17 of 17 on made-up tables and 10 of 10 in a sandbox; the tests of `apply_test_rule.py` passed 12 of 12. Of the 51 files whose SHA-256 was listed before the opening (`Baselines and guess methods/Recorded before the test.sha256`), 50 were unchanged after all of this; the one with other content is the log of openings, which the opening wrote. The fingerprint comparison with the record of 2026-11-21 reports two differences and therefore ends with status 1: the report the student keeps in `Data downloads`, which is not recorded, and the log of openings. The record was left as it is, so that a person who starts with locked test sets finds their own log equal to it. This paragraph was written after those runs. Two more changes to the method folder followed at 12:28 on the same day, both for the student's confirmation of the spread of the second-round guess (entry 165): one sentence in section 9 of this guide, and two changed lines in the note on the form. Since then the note is the second of the 51 listed files with other content; the form itself is unchanged (SHA-256 `5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926`). After these changes steps 28 and 31 and the run on the test copies were compared with their saved outputs again: all `SAME`.
+
+- **A repeat from a fresh clone of the repository, 2026-11-22** (decision record, entries 169 to 171). The student ordered the commit of everything that a person needs who clones the repository to check and repeat the work. To find out what that is, the project's AI cloned the repository (commit `bed51a9`) into a new folder outside the project, on the student's computer, copied into the clone the files that were to be committed, put copies of the fifteen data files of section 7.1 at the places of section 7.2, and followed this guide. The clone held no copy of the split and no file that git does not track. What it printed:
+  - Section 7.2 (`extract` for the two studies): 63 of 63 checks; 62 of 62 generated files with the project's SHA-256; 15 of 15 original files with the same SHA-256; `result | SAME`.
+  - Section 7.3: `scripts | listed=45 same=41 different=0 not run=4 failed=0`. `verify`: 63 of 63.
+  - Section 11.8: while the clone's test sets were locked, `final-test` read no test copy and ended with status 2. After an opening in the clone's own log (its reason says that it is a rehearsal; the project's log was not touched), `final-test` printed `SAME` for both programs, and the checks of the test side passed 10 of 10.
+  - `Baselines and guess methods/run_all.py`: 7 of 7 scripts the same in both runs, 43 of 43 checks.
+  - The tests of the central script: 19 of 19 on made-up tables and 10 of 10 in a sandbox. The rehearsal of sections 7.2 and 7.3 in a sandbox: 6 of 6. Each printed its saved output byte for byte.
+  - `all` without a sandbox: status 0 in 6 minutes; both runs of the scripts with 41 `SAME` and 4 not run, both runs on the test copies `SAME`, 235 of 235 files unchanged after each part.
+  - Git in the clone showed no tracked file of `Analysis`, `Data pipeline`, `Central script` or `Baselines and guess methods` as changed by the runs, and no cache folder was left.
+
+  **One defect was found and repaired.** With only the two datasets, `all --sandbox` had ended with status 1: the three test tools of the pipeline need datasets that the clone did not hold, and they stopped with a Python error. Section 7.6 now says what they need; the central script names the absent datasets in one line and starts nothing; and `all` lets a part that failed decide before a part that was not run (two new tests, T18 and T19 of `Central script/test_aggregate_comparison.py`). After the repair `aggregate_comparison.py all` with a sandbox was run in the project, with all nine datasets: status 0 in 9 minutes. Its 490 lines of results (every line of a check, of a script and of a total) are those of the record of the run after the opening, with 699 files in place of 697 and with one measured number that differs from run to run: the peak memory of a `verify` run, 383 MB against 386 MB (the limit is 1,024 MB).
+
+  **The central script is one of the 51 files whose SHA-256 was listed before the test.** 48 of the 51 have the listed SHA-256 now; the three with other content are the log of openings, the note on the form and the central script. The functions of the central script that run and compare the test side are as in commit `bed51a9`, and `final-test` printed `SAME` for both programs after the change.
+
+  Limits: the same computer, the same Python and packages; the data files were copies of the student's downloads, not new downloads; a repeat with all nine datasets was not made from a clone. The clone, with its copies of the data, was a scratch folder and is not kept.
+
 Not tested: another computer, another operating system, another version of Python or of the packages, and the two download addresses of section 7.1 after the student's first download.
 
 ## 9. What is open, and limits
 
-- **No result on test data exists.** Method on a test copy, confirmed by the student (entry 116): the same calculation, with the slope fitted on the test rows. The AI wrote the rule for scoring as a draft. Its first version scored three categories (decision record, "Draft of a completed story"; numbers in `Analysis/15 Draft test rule/` and `Analysis/19 Adopted versions/`). After the student's decision of entry 126 the AI rewrote it to score the test difference itself (same section, "Parts 6 to 10, second version"; numbers in `Analysis/24 Test rule without categories/`). By the student's decisions of entry 128 the gaps of the twelve outcomes are not combined and the first guesses are compared with the results in words; no line for a clear result was set at that point (lines at 5% followed in entry 134, below). **The student accepted the second version on 2026-11-20 (entry 130)**, after the AI's check of the student's own description of the method (entry 129; `Analysis/25 Check of the description of the method/`), and decided that the redraws stay as the scripts make them. The accepted rule in short: for each outcome, with d the training difference and s its standard error, the story "no effect" is a normal curve around 0 with a spread of 2 s for the test difference, and the story "effect" a normal curve around d with a spread of √5 s; the score of a curve is log10 of its height at the test difference; the gap is the score of "effect" minus the score of "no effect". The rule is not part of this guide's reference results. Open on 2026-11-22, before the opening: the opening of the test sets and the run on them, which the student ordered in entry 159. (The rule for a household size without one of the two groups is the fallback of section 5, C8; the student's second round of guesses was made on 2026-11-22, see below.)
+- **Results on test data exist since 2026-11-22 (section 11).** The rest of this point is the history of the rule. Method on a test copy, confirmed by the student (entry 116): the same calculation, with the slope fitted on the test rows. The AI wrote the rule for scoring as a draft. Its first version scored three categories (decision record, "Draft of a completed story"; numbers in `Analysis/15 Draft test rule/` and `Analysis/19 Adopted versions/`). After the student's decision of entry 126 the AI rewrote it to score the test difference itself (same section, "Parts 6 to 10, second version"; numbers in `Analysis/24 Test rule without categories/`). By the student's decisions of entry 128 the gaps of the twelve outcomes are not combined and the first guesses are compared with the results in words; no line for a clear result was set at that point (lines at 5% followed in entry 134, below). **The student accepted the second version on 2026-11-20 (entry 130)**, after the AI's check of the student's own description of the method (entry 129; `Analysis/25 Check of the description of the method/`), and decided that the redraws stay as the scripts make them. The accepted rule in short: for each outcome, with d the training difference and s its standard error, the story "no effect" is a normal curve around 0 with a spread of 2 s for the test difference, and the story "effect" a normal curve around d with a spread of √5 s; the score of a curve is log10 of its height at the test difference; the gap is the score of "effect" minus the score of "no effect". The rule is not part of this guide's reference results. Open on 2026-11-22, before the opening: the opening of the test sets and the run on them, which the student ordered in entry 159; both were carried out at 10:51 on that day (section 11). Open after it: what the results mean, which is the student's to say. (The rule for a household size without one of the two groups is the fallback of section 5, C8; the student's second round of guesses was made on 2026-11-22, see below.)
 - **The lines at 5%** (decision of the student, entry 134; formulas and gap-fills by the AI, entry 135; `Analysis/27 Lines at 5 percent/`). "By chance" is read as: if the story "no effect" is true. Two lines per outcome, both for the difference D found in a test copy, both fixed before any test set is opened and saved in `thresholds.csv`:
 
   ```
@@ -673,7 +693,7 @@ Not tested: another computer, another operating system, another version of Pytho
 - **The program for the test copies** (`Analysis/28 Program for the test rule/apply_test_rule.py`, entry 135). `python -I -B apply_test_rule.py` runs a rehearsal on the training copies only: it repeats the reference results, and it runs the whole procedure on an inner split of the training copies, whose numbers are not results. `python -I -B apply_test_rule.py --side test` is the run on the locked test copies. It stops without reading them until both datasets have a line in the opening log, which only the student writes, with `Data pipeline/open_test_set.py`. It reads d and s from `reference_results.csv` and the lines from `thresholds.csv`, and prints the SHA-256 of both and of the guesses file. Three repairs were made on 2026-11-22, before any test set was opened, after a review of this program by a second AI agent (decision record, entry 160): the guesses file is read before any test copy, so that a faulty guesses file stops the run before the test copies are read (before, it was read after the whole calculation and a fault in it would have lost the report); an outcome whose standard error on the side is zero is reported with `nan` instead of stopping the report with a division by zero; and the text at the top of the file says where the inner split of the rehearsal differs from the project's own split of Illinois. None of them alters a number of a run that went through before: the rehearsal prints its saved output byte for byte. To run the same calculation on other rows, `chance_check.build_jobs`, `chance_check.oregon_table`, `illinois_revisions.adjusted_jobs` and `adopted_jobs.jobs` take the loader as a parameter since 2026-11-20; its default is the loader of the training copies, and no earlier output changed.
 - **Household sizes that are left out.** Households with three names on the lottery list are left out of rows 7 to 12 by the student's decision of entry 138, on the training copies and on a test copy alike (section 2.4). The student confirmed in entry 142 that they are left out of both sides. The program prints the households it left out. On the test side the interview file holds no not-drawn three-name household (section 2.4), so a study group is missing in that size in any case. A fallback by the AI remains (section 5, C8): a remaining household size that lacks one of the two study groups in a copy is left out as well.
 - **The bands are reference lines only** (section 3.5; decision record, entries 125 and 126). The student decided that the test score uses the difference itself. By entry 128 the bands are neither tested nor adjusted. Whether a band is shown beside a result in the writeup, and with which value, is not decided.
-- **The student's second round of guesses was made on 2026-11-22, before any test set was opened** (decision record, entries 161 and 162). It is the student's own baseline of entry 150: no difference between the two groups, each outcome by itself, a normal curve for chance. Written into the form `Analysis/28 Program for the test rule/second_round_guesses.csv` it is centre 0 and spread 2 s for every outcome, which is the curve of the story "no effect". The AI wrote the numbers at the student's instruction. The baseline's words name no number for the spread; the 2 s is the size of chance alone for a test copy under the accepted rule. `Analysis/28 Program for the test rule/How the form of the second round was filled.md` says where each number comes from, and marks the three outcomes (10, 11 and 12) whose training difference lies beyond the student's 5% line for a training copy's own difference. Because the student's curve is the curve of "no effect", the program prints a gap of 0 between the two, and between the student's curve and "effect" the gap of the rule with the sign turned.
+- **The student's second round of guesses was made on 2026-11-22, before any test set was opened** (decision record, entries 161 and 162). It is the student's own baseline of entry 150: no difference between the two groups, each outcome by itself, a normal curve for chance. Written into the form `Analysis/28 Program for the test rule/second_round_guesses.csv` it is centre 0 and spread 2 s for every outcome, which is the curve of the story "no effect". The AI wrote the numbers at the student's instruction. The baseline's words name no number for the spread; the 2 s is the size of chance alone for a test copy under the accepted rule. The student confirmed that spread on 2026-11-22 at 12:27, after the opening and after seeing the results (entry 165); the number had been in the form since 10:44 and was not changed. `Analysis/28 Program for the test rule/How the form of the second round was filled.md` says where each number comes from, and marks the three outcomes (10, 11 and 12) whose training difference lies beyond the student's 5% line for a training copy's own difference. Because the student's curve is the curve of "no effect", the program prints a gap of 0 between the two, and between the student's curve and "effect" the gap of the rule with the sign turned.
 - **Numbers that rest on very few people.** The tracked files were reviewed for such numbers on 2026-11-19 (decision record, entry 122, which lists all places). The main ones: `Analysis/09 Oregon household size and weights/` shows differences for the Oregon cell of three-name households, in which one group has fewer than 5 people, and for three yes-or-no outcomes the number of those people who answered yes can be worked out from the printed difference. `Analysis/01 training descriptions/` prints the smallest and the largest value of 72 columns; of these 144 values, 23 are held by exactly one training row and 104 by 20 or more rows. `Analysis/05 Oregon spending cap/`, `Analysis/09` and `Analysis/13 Story check/` each print a largest value or its share. Section 4.2 of this guide gives the sizes of the three-name cell. **The student decided on 2026-11-20 that no numbers are withheld from the published files (entry 123)**, so all of these places stay as they are. The line of `SOURCES.md` on the writeup (only numbers over groups of people go in) was not changed by that decision.
 - **A misreading of a Stata file by pandas would not be detected**, because the copies are compared with what pandas reads. Two partial cross-checks exist (`Data pipeline/README.md`, section 10).
 - **The reference standard errors carry their own chance error** of about 1.6% each (section 4.3).
@@ -689,5 +709,163 @@ Not tested: another computer, another operating system, another version of Pytho
 5. Run Python with `-I -B`. Install nothing without asking the person.
 6. Take every random number from a named seed, so that your own run can be repeated.
 7. Report a difference as you find it, with the command and the lines. Do not change code or settings until the numbers match.
-8. Do not run `apply_test_rule.py --side test` or `aggregate_comparison.py final-test`, do not run `aggregate_comparison.py open-test-set --student-decision`, and do not write into `Data splits/test_set_opening_log.csv`. Opening a test set is the person's own decision, made once with `Data pipeline/open_test_set.py`.
+8. Do not run `apply_test_rule.py --side test` or `aggregate_comparison.py final-test`, do not run `aggregate_comparison.py open-test-set --student-decision`, and do not write into `Data splits/test_set_opening_log.csv`, unless the person you help has decided the opening and tells you in their own words to carry it out. Opening a test set is the person's own decision, made once. (In this project the student decided it on 2026-11-22 and ordered the project's AI to type the commands; the log of openings says so in its reason, and the student's words are in entry 159 of the decision record.)
 9. The decision record, the catalogue and the manifest name what the project's AI saw of whole-sample figures. If you see such a figure in a codebook or a paper, say so in your report.
+
+## 11. Results on the test copies (2026-11-22)
+
+Written by the AI on 2026-11-22 from the saved outputs of the run (decision record, entries 159 to 163). The numbers are what the programs printed. **What they mean is the student's decision and is not written here.**
+
+### 11.1 What happened, in order
+
+| Time on 2026-11-22 | What |
+|---|---|
+| 07:49 | The student ordered a last check of the methods against the goals, the run of the whole pipeline, and then the opening: "I permit you to view the test set and to check the research methods and pipeline using the held-out test data." (entry 159) |
+| 07:54 to 08:44 | The check, the repairs and additions it led to, and the whole pipeline run with every test set locked (entry 160; section 8) |
+| 10:40 | The student decided that their own baseline, "no effect", is their second-round guess, and that everything is committed before the opening (entry 161) |
+| 10:44 | The AI wrote that guess into the form, at the student's instruction (entry 162; section 9) |
+| 10:50 | Commit `bed51a9`: the state before the opening. In it the log of openings holds its heading and no opening |
+| 10:51 | The AI opened the test sets of `illinois_wellness` and `oregon_health_insurance` at the student's order (`aggregate_comparison.py open-test-set`, twice). The log says who decided and who typed. The test sets of the seven datasets that no result uses stay locked |
+| 10:51 | `aggregate_comparison.py final-test --write`: the accepted rule (`Analysis/28 Program for the test rule/apply_test_rule.py --side test`) and the checks fixed in advance (`Analysis/31 Checks on the test side/test_side_checks.py --side test`), on the test copies. What they printed is saved beside them as `apply_test_rule test side output.txt` and `test_side_checks test side output.txt` |
+
+The reference results d and s, the two lines per outcome and the form of guesses that this run used have the SHA-256 printed at the top of the saved output; they are the files of commit `bed51a9`.
+
+### 11.2 The twelve differences on the test copies
+
+D is the difference on the test copy, lever group minus control group, by the same calculation as on the training copy (for rows 3 to 6 the slope is fitted on the test rows; for rows 7 to 12 the shares of the household sizes are those of the test rows). Its standard error comes from 2,000 seeded redraws of the test units.
+
+| # | Outcome | Units on the test side: lever group, control group | Training difference d | Training standard error s | Test difference D | Standard error of D | 95% range of D | D in its own standard errors |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | 278, 118 | −0.915 | 0.793 | −1.555 | 1.576 | −4.645 to +1.535 | −0.99 |
+| 2 | Illinois high blood pressure, points | 278, 118 | −0.270 | 2.703 | −2.286 | 5.429 | −12.927 to +8.354 | −0.42 |
+| 3 | Illinois monthly spending, dollars | 433, 213 | +21.197 | 47.629 | +65.027 | 82.786 | −97.229 to +227.284 | +0.79 |
+| 4 | Illinois any spending, points | 433, 213 | −0.465 | 1.127 | +0.862 | 2.033 | −3.122 to +4.847 | +0.42 |
+| 5 | Illinois any primary-care visit, points | 432, 213 | +0.773 | 1.891 | −3.101 | 3.817 | −10.582 to +4.380 | −0.81 |
+| 6 | Illinois current smoker, points | 482, 237 | −0.950 | 0.535 | −1.188 | 1.308 | −3.751 to +1.375 | −0.91 |
+| 7 | Oregon systolic blood pressure, mm Hg | 1169, 1058 | +0.092 | 0.374 | −0.412 | 0.768 | −1.917 to +1.093 | −0.54 |
+| 8 | Oregon high blood pressure, points | 1169, 1058 | −0.522 | 1.141 | −5.465 | 2.224 | −9.823 to −1.106 | −2.46 |
+| 9 | Oregon out-of-pocket spending, dollars a year | 1167, 1060 | −68.787 | 43.390 | −42.883 | 79.999 | −199.678 to +113.912 | −0.54 |
+| 10 | Oregon any out-of-pocket spending, points | 1167, 1060 | −3.728 | 1.114 | −3.309 | 2.161 | −7.545 to +0.926 | −1.53 |
+| 11 | Oregon got all needed care, points | 1169, 1062 | +3.417 | 1.069 | +0.075 | 2.105 | −4.052 to +4.201 | +0.04 |
+| 12 | Oregon cholesterol checked, points | 1091, 1000 | +4.088 | 1.025 | +1.498 | 2.110 | −2.639 to +5.634 | +0.71 |
+
+### 11.3 The accepted rule applied: scores, gap, the two lines at 5%
+
+Score = log10 of the height of a story's curve at D. Gap = score of "effect" minus score of "no effect". Both chances are calculated on the curve of the story "no effect" (spread 2 s). A result counts as clear only when both lines are crossed (the student's decision of entry 136).
+
+| # | Outcome | Score of "no effect" | Score of "effect" | Gap | Chance, if "no effect", of a difference at least this far from zero | Difference line | D beyond it | Chance, if "no effect", of a gap at least this large | Gap line | Gap at or above it | Clear result: both lines crossed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | −0.8082 | −0.6761 | +0.1320 | 32.684% | 3.109 | no | 16.342% | +0.3410 | no | no |
+| 2 | Illinois high blood pressure, points | −1.1709 | −1.2046 | −0.0338 | 67.240% | 10.597 | no | 54.153% | +0.1228 | no | no |
+| 3 | Illinois monthly spending, dollars | −2.4792 | −2.4632 | +0.0160 | 49.483% | 186.703 | no | 25.431% | +0.1883 | no | no |
+| 4 | Illinois any spending, points | −0.7838 | −0.8607 | −0.0769 | 70.205% | 4.418 | no | 75.159% | +0.1805 | no | no |
+| 5 | Illinois any primary-care visit, points | −1.1228 | −1.2075 | −0.0848 | 41.214% | 7.411 | no | 99.875% | +0.1797 | no | no |
+| 6 | Illinois current smoker, points | −0.6960 | −0.4856 | +0.2104 | 26.712% | 2.098 | no | 13.356% | +0.4394 | no | no |
+| 7 | Oregon systolic blood pressure, mm Hg | −0.3392 | −0.4006 | −0.0614 | 58.187% | 1.467 | no | 95.777% | +0.1438 | no | no |
+| 8 | Oregon high blood pressure, points | −2.0029 | −1.6208 | +0.3821 | 1.662% | 4.472 | yes | 0.832% | +0.1913 | yes | **yes** |
+| 9 | Oregon out-of-pocket spending, dollars a year | −2.3905 | −2.4014 | −0.0109 | 62.120% | 170.085 | no | 31.060% | +0.4129 | no | no |
+| 10 | Oregon any out-of-pocket spending, points | −1.2260 | −0.8017 | +0.4243 | 13.755% | 4.368 | no | 6.878% | +0.5389 | no | no |
+| 11 | Oregon got all needed care, points | −0.7294 | −1.2021 | −0.4727 | 97.207% | 4.191 | no | 48.603% | +0.5387 | no | no |
+| 12 | Oregon cholesterol checked, points | −0.8268 | −1.0365 | −0.2097 | 46.511% | 4.019 | no | 23.256% | +0.5179 | no | no |
+
+The program's last column says "yes" for outcome 8 and "no" for the other 11.
+
+Household sizes: by the student's decision households with three names on the lottery list are left out of rows 7 to 12. On the test side the program left out, in each of these six rows, 1 drawn household of that size and no not-drawn one. No further household size had to be left out.
+
+### 11.4 The student's second-round guess
+
+The student's curve is centre 0 and spread 2 s for every outcome (section 9). It is the curve of the story "no effect", so its score minus the score of "no effect" is 0.0000 in all twelve rows, and its score minus the score of "effect" is the gap of section 11.3 with the sign turned:
+
+| # | Outcome | Centre | Spread | Score of the student's curve minus score of "no effect" | minus score of "effect" |
+|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | 0.000 | 1.586 | 0.0000 | −0.1320 |
+| 2 | Illinois high blood pressure, points | 0.000 | 5.407 | 0.0000 | +0.0338 |
+| 3 | Illinois monthly spending, dollars | 0.000 | 95.258 | 0.0000 | −0.0160 |
+| 4 | Illinois any spending, points | 0.000 | 2.254 | 0.0000 | +0.0769 |
+| 5 | Illinois any primary-care visit, points | 0.000 | 3.781 | 0.0000 | +0.0848 |
+| 6 | Illinois current smoker, points | 0.000 | 1.070 | 0.0000 | −0.2104 |
+| 7 | Oregon systolic blood pressure, mm Hg | 0.000 | 0.749 | 0.0000 | +0.0614 |
+| 8 | Oregon high blood pressure, points | 0.000 | 2.282 | 0.0000 | −0.3821 |
+| 9 | Oregon out-of-pocket spending, dollars a year | 0.000 | 86.780 | 0.0000 | +0.0109 |
+| 10 | Oregon any out-of-pocket spending, points | 0.000 | 2.229 | 0.0000 | −0.4243 |
+| 11 | Oregon got all needed care, points | 0.000 | 2.138 | 0.0000 | +0.4727 |
+| 12 | Oregon cholesterol checked, points | 0.000 | 2.051 | 0.0000 | +0.2097 |
+
+### 11.5 The checks on the test copies that were fixed in advance
+
+`Analysis/31 Checks on the test side/test_side_checks test side output.txt`: 10 of 10 checks passed. In short:
+
+- **A second calculation with other formulas** (plain averages; a weighted least-squares fit for rows 3 to 6; persons summed per household size for rows 7 to 12) gives the program's twelve test differences; the largest distance is 1.85e-13. The same second calculation gives the reference results on the training copies.
+- **The program's function, called a second time and with the outcomes in reverse order,** gives the same output bit for bit; the global random state of numpy is untouched.
+- **The loader** gives the same tables on a second call.
+- **The five test copies that the comparisons read** have the SHA-256 recorded at the build before and after all calls, the recorded number of rows, and the columns and stored types of their training copies.
+- **No Oregon person and no Oregon household is on both sides,** and every interviewed person of the test side is in the descriptive file of the test side. (Illinois has no identifier column; `verify` checks its units on the split's row maps.)
+- **Three-name households:** the program names 1 drawn and 0 not-drawn households of that size per row; the split's row map records 4 drawn and 0 not-drawn ones for the test side of the interview file.
+- **Every reported number is finite**, and every standard error is above zero.
+
+Numbers without a verdict, printed for the student to read. The first table sets the spread measured on the test side beside the factor 2 of the accepted rule. The verdicts of section 11.3 use 2 s, not the measured standard error.
+
+| # | Outcome | Units, training side: lever, control | Units, test side: lever, control | Factor from the counts of units alone | Training standard error s | Standard error measured on the test side | Measured, in training standard errors | The rule's factor |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | 1131, 477 | 278, 118 | 2.012 | 0.793 | 1.576 | 1.988 | 2.0 |
+| 2 | Illinois high blood pressure, points | 1131, 477 | 278, 118 | 2.012 | 2.703 | 5.429 | 2.008 | 2.0 |
+| 3 | Illinois monthly spending, dollars | 1717, 802 | 433, 213 | 1.957 | 47.629 | 82.786 | 1.738 | 2.0 |
+| 4 | Illinois any spending, points | 1717, 802 | 433, 213 | 1.957 | 1.127 | 2.033 | 1.804 | 2.0 |
+| 5 | Illinois any primary-care visit, points | 1717, 802 | 432, 213 | 1.958 | 1.891 | 3.817 | 2.019 | 2.0 |
+| 6 | Illinois current smoker, points | 1928, 919 | 482, 237 | 1.979 | 0.535 | 1.308 | 2.443 | 2.0 |
+| 7 | Oregon systolic blood pressure, mm Hg | 4388, 4285 | 1169, 1058 | 1.976 | 0.374 | 0.768 | 2.052 | 2.0 |
+| 8 | Oregon high blood pressure, points | 4388, 4285 | 1169, 1058 | 1.976 | 1.141 | 2.224 | 1.949 | 2.0 |
+| 9 | Oregon out-of-pocket spending, dollars a year | 4391, 4280 | 1167, 1060 | 1.975 | 43.390 | 79.999 | 1.844 | 2.0 |
+| 10 | Oregon any out-of-pocket spending, points | 4392, 4284 | 1167, 1060 | 1.976 | 1.114 | 2.161 | 1.939 | 2.0 |
+| 11 | Oregon got all needed care, points | 4398, 4294 | 1169, 1062 | 1.976 | 1.069 | 2.105 | 1.969 | 2.0 |
+| 12 | Oregon cholesterol checked, points | 4117, 4026 | 1091, 1000 | 1.975 | 1.025 | 2.110 | 2.058 | 2.0 |
+
+| # | Outcome | Share of the 2,000 redrawn test differences within 1.959964 standard errors of D (a normal curve: 95.0%) | Skew (a normal curve: 0) | D in spreads of "no effect", D / (2 s) | Inside the middle 95% of "no effect" | D from the centre of "effect" in its spreads, (D − d) / (√5 s) | Inside the middle 95% of "effect" |
+|---|---|---|---|---|---|---|---|
+| 1 | Illinois systolic blood pressure, mm Hg | 95.2% | 0.01 | −0.98 | yes | −0.36 | yes |
+| 2 | Illinois high blood pressure, points | 95.0% | 0.02 | −0.42 | yes | −0.33 | yes |
+| 3 | Illinois monthly spending, dollars | 94.9% | 0.00 | +0.68 | yes | +0.41 | yes |
+| 4 | Illinois any spending, points | 94.7% | 0.10 | +0.38 | yes | +0.53 | yes |
+| 5 | Illinois any primary-care visit, points | 95.3% | −0.10 | −0.82 | yes | −0.92 | yes |
+| 6 | Illinois current smoker, points | 95.8% | −0.12 | −1.11 | yes | −0.20 | yes |
+| 7 | Oregon systolic blood pressure, mm Hg | 94.8% | −0.02 | −0.55 | yes | −0.60 | yes |
+| 8 | Oregon high blood pressure, points | 95.2% | −0.08 | −2.39 | no | −1.94 | yes |
+| 9 | Oregon out-of-pocket spending, dollars a year | 94.8% | −0.26 | −0.49 | yes | +0.27 | yes |
+| 10 | Oregon any out-of-pocket spending, points | 95.0% | 0.06 | −1.48 | yes | +0.17 | yes |
+| 11 | Oregon got all needed care, points | 95.3% | −0.05 | +0.04 | yes | −1.40 | yes |
+| 12 | Oregon cholesterol checked, points | 95.2% | −0.00 | +0.73 | yes | −1.13 | yes |
+
+### 11.6 A second AI agent recalculated the twelve test differences
+
+Done on 2026-11-22 after the opening (decision record, entry 163). The agent was a Claude Sonnet model started by the project's AI. It was told to read sections 2 and 3 of this guide without section 3.7 and the first lines of `Data pipeline/health_data.py`, to read the test copies through the loader, and to open no other file of the project. It was given no result. It wrote its own code.
+
+- **Differences:** all twelve equal the program's to six decimals.
+- **Units:** equal in 12 of 12 rows.
+- **Standard errors,** from the agent's own seeds: between 96.0% and 103.6% of the program's.
+- The project's AI ran the agent's script again and got the numbers the agent had reported.
+- The agent named ten places where it had to choose: its seeds; the scale of the stored yes-or-no values, which it looked up in the test copies; rows with missing values; rows with a weight of zero; how the two Oregon files are joined; and the order of its draws.
+
+Limits: same computer, same Python and numpy; the agent's code is not kept in the project.
+
+### 11.7 The baselines recorded before the test, scored on these differences
+
+This is not part of the method. `Baselines and guess methods/7 Baselines scored on the test differences/` scores every curve that was on record before the opening on the twelve test differences, each outcome by itself and with nothing added up: the seven guess sheets, of which the sheet "baseline 1" holds the numbers of the student's guess, and 76 curves from other trials for the outcomes 1, 2, 3, 5, 6, 11 and 12. Its 5 checks passed; among them, that the files it scores have the SHA-256 recorded before the opening, and that its twelve test differences are those of section 11.2.
+
+### 11.8 How another person can repeat the test side
+
+1. Repeat the training side first (section 7). Your split must give the project's SHA-256 for every generated file.
+2. Opening a test set is your own decision, made once (section 10, note 8): `python -I -B aggregate_comparison.py open-test-set --dataset illinois_wellness --reason "<your reason>" --student-decision`, and the same for `oregon_health_insurance`.
+3. `python -I -B aggregate_comparison.py final-test`. You should see two lines that begin with `SAME`: what the two programs print for you is compared with the project's saved outputs, and the lines that hold the time and the reason of an opening are left out of the comparison.
+4. With your own code: sections 2 and 3 on the test copies, loaded with `health_data.load_test`; compare with section 11.2 by the rules of section 4.3.
+
+Steps 1 to 3 were followed on 2026-11-22 in a fresh clone of the repository (section 8): with the clone's own opening, `final-test` printed two lines that begin with `SAME`.
+
+### 11.9 Facts written down before the opening that bear on reading these numbers
+
+None of these is a conclusion. All were in the record before any test set was opened (entry 160, point 3).
+
+- **Twelve outcomes, each with its own lines at 5%.** If "no effect" is true for all twelve, at least one clear result comes up in 27.66% of cases if the twelve were separate pieces of evidence, and in 27.01% with the correlations measured inside the files (`Analysis/27 Lines at 5 percent/thresholds output.txt`, part 6). The twelve gaps are not combined (the student's decision of entry 128).
+- **What a test copy can show.** If the true difference equals the training difference, a clear result comes up in 3.6% to 14.2% of cases for the outcomes 1 to 9, and in 38.7%, 35.9% and 51.3% for the outcomes 10, 11 and 12 (same output, part 7).
+- **Outcomes of one file are not separate pieces of evidence.** In redraws of the training copy the difference of the blood pressure average and the difference of the share with high blood pressure moved together with a correlation of about 0.7, in Illinois (rows 1 and 2) and in Oregon (rows 7 and 8) (decision record, part 8 of the rule).
+- **The verdict uses the story's spread, 2 s,** not the standard error measured on the test side. Section 11.5 shows both.
+- **The first guesses** of the student (entries 64 and 66) are compared with the results in words, by the student (entry 128). That comparison is not made here.

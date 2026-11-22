@@ -1,0 +1,53 @@
+state | illinois_wellness | opened
+state | oregon_health_insurance | opened
+record files | reference_results.csv sha256 29146bafd7da238cdc2c91a276182fdd99366733a74139f738efb9d4256cb508 | thresholds.csv sha256 d970580f7aad4294e2cb79e179a4913c397d8278514f08feb711b0f1d88d493e | second_round_guesses.csv sha256 5389f80d65bdfbc5162d1af83f28e39ebd4fb0ea1a32e201f99e9f167c792926
+opening logged | 2026-11-22 10:51 | illinois_wellness | Final test of the accepted rule (decision record, entries 159 to 163). The student decided the opening on 2026-11-22 at 07:49 and ordered the AI (Claude) to carry it out, in these words: "I permit you to view the test set and to check the research methods and pipeline using the held-out test data." The command was typed by the AI at that order, not by the student. The second-round guess was in the form and the state was committed (bed51a9) before this opening.
+opening logged | 2026-11-22 10:51 | oregon_health_insurance | Final test of the accepted rule (decision record, entries 159 to 163). The student decided the opening on 2026-11-22 at 07:49 and ordered the AI (Claude) to carry it out, in these words: "I permit you to view the test set and to check the research methods and pipeline using the held-out test data." The command was typed by the AI at that order, not by the student. The second-round guess was in the form and the state was committed (bed51a9) before this opening.
+=== the accepted rule on the test copies
+row | outcome | unit | units of this side: lever group, control group | training difference d | training standard error s | difference of this side D | its standard error, 2000 redraws of this side's units | 95 percent range | D in its own standard errors | D in spreads between people
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 278 118 | -0.915 | 0.793 | -1.555 | 1.576 | -4.645 to 1.535 | -0.99 | -0.1111
+2 | Illinois high blood pressure, points | points | 278 118 | -0.270 | 2.703 | -2.286 | 5.429 | -12.927 to 8.354 | -0.42 | -0.0457
+3 | Illinois monthly spending, dollars | dollars a month | 433 213 | 21.197 | 47.629 | 65.027 | 82.786 | -97.229 to 227.284 | 0.79 | 0.0463
+4 | Illinois any spending, points | points | 433 213 | -0.465 | 1.127 | 0.862 | 2.033 | -3.122 to 4.847 | 0.42 | 0.0294
+5 | Illinois any primary-care visit, points | points | 432 213 | 0.773 | 1.891 | -3.101 | 3.817 | -10.582 to 4.380 | -0.81 | -0.0643
+6 | Illinois current smoker, points | points | 482 237 | -0.950 | 0.535 | -1.188 | 1.308 | -3.751 to 1.375 | -0.91 | -0.0503
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 1169 1058 | 0.092 | 0.374 | -0.412 | 0.768 | -1.917 to 1.093 | -0.54 | -0.0251
+8 | Oregon high blood pressure, points | points | 1169 1058 | -0.522 | 1.141 | -5.465 | 2.224 | -9.823 to -1.106 | -2.46 | -0.1128
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 1167 1060 | -68.787 | 43.390 | -42.883 | 79.999 | -199.678 to 113.912 | -0.54 | -0.0206
+10 | Oregon any out-of-pocket spending, points | points | 1167 1060 | -3.728 | 1.114 | -3.309 | 2.161 | -7.545 to 0.926 | -1.53 | -0.0669
+11 | Oregon got all needed care, points | points | 1169 1062 | 3.417 | 1.069 | 0.075 | 2.105 | -4.052 to 4.201 | 0.04 | 0.0015
+12 | Oregon cholesterol checked, points | points | 1091 1000 | 4.088 | 1.025 | 1.498 | 2.110 | -2.639 to 5.634 | 0.71 | 0.0331
+row | outcome | score of no effect | score of effect | gap | chance, if no effect, of a difference at least this far from zero, percent | difference line | beyond the difference line | chance, if no effect, of a gap at least this large, percent | gap line | gap at or above the gap line | clear result: both lines crossed
+1 | Illinois systolic blood pressure, mm Hg | -0.8082 | -0.6761 | 0.1320 | 32.684 | 3.109 | no | 16.342 | 0.3410 | no | no
+2 | Illinois high blood pressure, points | -1.1709 | -1.2046 | -0.0338 | 67.240 | 10.597 | no | 54.153 | 0.1228 | no | no
+3 | Illinois monthly spending, dollars | -2.4792 | -2.4632 | 0.0160 | 49.483 | 186.703 | no | 25.431 | 0.1883 | no | no
+4 | Illinois any spending, points | -0.7838 | -0.8607 | -0.0769 | 70.205 | 4.418 | no | 75.159 | 0.1805 | no | no
+5 | Illinois any primary-care visit, points | -1.1228 | -1.2075 | -0.0848 | 41.214 | 7.411 | no | 99.875 | 0.1797 | no | no
+6 | Illinois current smoker, points | -0.6960 | -0.4856 | 0.2104 | 26.712 | 2.098 | no | 13.356 | 0.4394 | no | no
+7 | Oregon systolic blood pressure, mm Hg | -0.3392 | -0.4006 | -0.0614 | 58.187 | 1.467 | no | 95.777 | 0.1438 | no | no
+8 | Oregon high blood pressure, points | -2.0029 | -1.6208 | 0.3821 | 1.662 | 4.472 | yes | 0.832 | 0.1913 | yes | yes
+9 | Oregon out-of-pocket spending, dollars a year | -2.3905 | -2.4014 | -0.0109 | 62.120 | 170.085 | no | 31.060 | 0.4129 | no | no
+10 | Oregon any out-of-pocket spending, points | -1.2260 | -0.8017 | 0.4243 | 13.755 | 4.368 | no | 6.878 | 0.5389 | no | no
+11 | Oregon got all needed care, points | -0.7294 | -1.2021 | -0.4727 | 97.207 | 4.191 | no | 48.603 | 0.5387 | no | no
+12 | Oregon cholesterol checked, points | -0.8268 | -1.0365 | -0.2097 | 46.511 | 4.019 | no | 23.256 | 0.5179 | no | no
+household sizes left out by the student's decision of entry 138 (three names on the lottery list) | 6
+left out by decision | row 7 | Oregon systolic blood pressure, mm Hg | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 8 | Oregon high blood pressure, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 9 | Oregon out-of-pocket spending, dollars a year | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 10 | Oregon any out-of-pocket spending, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 11 | Oregon got all needed care, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 12 | Oregon cholesterol checked, points | household size 3 | households there: lever group, control group | 1 0
+further household sizes left out because one study group holds no unit or no weight there | 0
+row | outcome | the student's centre | the student's spread | score of the student's curve minus score of no effect | minus score of effect
+1 | Illinois systolic blood pressure, mm Hg | 0.000 | 1.586 | 0.0000 | -0.1320
+2 | Illinois high blood pressure, points | 0.000 | 5.407 | 0.0000 | 0.0338
+3 | Illinois monthly spending, dollars | 0.000 | 95.258 | 0.0000 | -0.0160
+4 | Illinois any spending, points | 0.000 | 2.254 | 0.0000 | 0.0769
+5 | Illinois any primary-care visit, points | 0.000 | 3.781 | 0.0000 | 0.0848
+6 | Illinois current smoker, points | 0.000 | 1.070 | 0.0000 | -0.2104
+7 | Oregon systolic blood pressure, mm Hg | 0.000 | 0.749 | 0.0000 | 0.0614
+8 | Oregon high blood pressure, points | 0.000 | 2.282 | 0.0000 | -0.3821
+9 | Oregon out-of-pocket spending, dollars a year | 0.000 | 86.780 | 0.0000 | 0.0109
+10 | Oregon any out-of-pocket spending, points | 0.000 | 2.229 | 0.0000 | -0.4243
+11 | Oregon got all needed care, points | 0.000 | 2.138 | 0.0000 | 0.4727
+12 | Oregon cholesterol checked, points | 0.000 | 2.051 | 0.0000 | 0.2097

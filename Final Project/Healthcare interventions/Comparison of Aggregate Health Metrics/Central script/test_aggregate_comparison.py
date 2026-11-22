@@ -4,6 +4,9 @@ No data file is read. The folders and files in T6 to T10 and in T17 are made up 
 outside the project that is deleted at the end. T11 hashes one record file of the project (the opening log, which
 holds no data) to show that it is not written to. T12 only looks whether files exist. T16 and T17 (added 2026-11-22)
 test the saving and comparing of the test-side outputs on made-up text and on a made-up program that reads nothing.
+T18 and T19 (added 2026-11-22, after a repeat from a fresh clone) test, on made-up folders and made-up parts, that the
+tests of the pipeline are not started where a dataset they need is absent, and how "all" forms its exit status; T18
+also loads the pipeline's table of datasets from "Data pipeline/split_pipeline.py", which opens no data file.
 Exit status 1 if a test fails.
 """
 from __future__ import annotations
@@ -226,6 +229,63 @@ with tempfile.TemporaryDirectory() as tmp:
           and s7 == 1 and replaced and s8 == 2 and "state | made up | locked" in text8 and "saved |" not in text8 and untouched)
     report(ok, "T17", "the test side on a made-up program: without a saved output it runs and compares nothing; --write saves the printed text; a later run is SAME, also after another opening; a second --write without --replace is refused and changes nothing; one changed digit is reported for that program alone; --replace saves anew; "
            "a program that says a test set is locked stops everything with status 2 and no file is written", f"exit status={(s1, s2, s3, s4, s5, s6, s7, s8)} saved outputs={len(files())}")
+
+# T18  the tests of the pipeline are not started where a dataset they need is absent (added 2026-11-22); made-up folders, no tool is started
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    made_up = (("one", "Folder One"), ("two", "Folder Two"), ("three", "Folder Three"))
+    (tmp / "downloads" / "Folder One").mkdir(parents=True)
+    (tmp / "downloads" / "Folder Three").mkdir()
+    (tmp / "downloads" / "Folder Two").write_text("a file of that name is not a folder of downloads", encoding="utf-8")
+    cases = [ac.lacking(made_up, tmp / "downloads", {"one", "three"}), ac.lacking(made_up, tmp / "downloads", {"one", "two", "three", "four"}), ac.lacking(made_up, tmp / "nothing", set()), ac.lacking((), tmp / "nothing", {"one"})]
+    expected = [(("two",), ("two",)), (("two",), ()), (("one", "two", "three"), ("one", "two", "three")), ((), ())]
+    splits = tmp / "splits"
+    splits.mkdir()
+    with open(splits / "split_files.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["dataset", "source_file", "split", "role", "path", "rows", "bytes", "sha256"])
+        w.writerow(["one", "src.dta", "training", "data copy", "training/one/t.csv", 1, 1, "made up"])
+    (tmp / "exists already").mkdir()
+    saved = (ac.SPLITS, ac.DOWNLOADS, ac.pipeline_datasets)
+    try:
+        ac.SPLITS, ac.DOWNLOADS, ac.pipeline_datasets = splits, tmp / "downloads", lambda: made_up
+        before = ds.fingerprint({"t": tmp})
+        s1, text1 = printed(lambda: ac.pipeline_tests(ac.argparse.Namespace(sandbox=tmp / "sandbox")))     # datasets absent, a sandbox named
+        s2, text2 = printed(lambda: ac.pipeline_tests(ac.argparse.Namespace(sandbox=None)))                # datasets absent, no sandbox named: the absent datasets are named first
+        ac.pipeline_datasets = lambda: made_up[:1]                                                           # a table whose one dataset is present and built
+        s3, text3 = printed(lambda: ac.pipeline_tests(ac.argparse.Namespace(sandbox=None)))                # nothing absent: now the sandbox is asked for
+        s4, text4 = printed(lambda: ac.pipeline_tests(ac.argparse.Namespace(sandbox=tmp / "exists already")))
+        untouched = ds.fingerprint({"t": tmp}) == before and not (tmp / "sandbox").exists()
+    finally:
+        ac.SPLITS, ac.DOWNLOADS, ac.pipeline_datasets = saved
+    loaded_before = "split_pipeline" in sys.modules
+    real = ac.pipeline_datasets()
+    names = [name for name, _ in real]
+    ok = (cases == expected and (s1, s2, s3, s4) == (2, 2, 2, 2) and untouched
+          and text1.startswith("decision | not run | the tests of the pipeline need every dataset") and "datasets in the table=3" in text1 and "downloads absent=1: two" in text1 and "without copies=2: two, three" in text1
+          and text2 == text1 and text3.startswith("decision | not run | the tests of the pipeline need --sandbox") and text4.startswith("decision | stop | the sandbox must not exist yet")
+          and len(set(names)) == len(names) and {"illinois_wellness", "oregon_health_insurance"} <= set(names) and all(folder and "/" not in folder for _, folder in real)
+          and ("split_pipeline" in sys.modules) == loaded_before)
+    report(ok, "T18", "the tests of the pipeline: a dataset of the pipeline's table without a folder of downloads or without copies is named, in the table's order, and then nothing is started and nothing is written, with or without a sandbox; "
+           "with every dataset present the sandbox is asked for, and an existing sandbox is refused; the pipeline's real table is read without leaving a loaded module behind",
+           f"made-up cases right={sum(c == e for c, e in zip(cases, expected))} of {len(expected)} exit status={(s1, s2, s3, s4)} files unchanged={untouched} datasets in the pipeline's table={len(real)}")
+
+# T19  one exit status for the parts of "all" (added 2026-11-22): a part that differed or failed goes before a part that was not run
+cases = [((0, 0, 0), 0), ((0, 2, 0), 2), ((0, 0, 2), 2), ((0, 1, 0), 1), ((0, 2, 1), 1), ((0, 1, 2), 1), ((2,), 2), ((), 0), ((0, 3), 1), ((2, -9), 1)]
+right = [ac.combined(given) == wanted for given, wanted in cases]
+saved = (ac.status, ac.pipeline_tests, ac.idempotence)
+try:
+    ac.status, ac.pipeline_tests, ac.idempotence = (lambda a: 0), (lambda a: 2), (lambda a: 1)
+    s1, text1 = printed(lambda: ac.everything(ac.argparse.Namespace(sandbox=Path("made up"))))
+    ac.idempotence = lambda a: 0
+    s2, text2 = printed(lambda: ac.everything(ac.argparse.Namespace(sandbox=Path("made up"))))
+    s3, text3 = printed(lambda: ac.everything(ac.argparse.Namespace(sandbox=None)))
+finally:
+    ac.status, ac.pipeline_tests, ac.idempotence = saved
+report(all(right) and (s1, s2, s3) == (1, 2, 0) and text1 == "all | exit status status=0 pipeline-tests=2 idempotence=1\n" and text2 == "all | exit status status=0 pipeline-tests=2 idempotence=0\n"
+       and text3 == "pipeline-tests | not run | no --sandbox was given\nall | exit status status=0 idempotence=0\n", "T19",
+       "the exit status of several parts is 1 if a part differed or failed, otherwise 2 if a part decided not to run, otherwise 0; 'all' with made-up parts gives 1 when one part was not run and another failed, 2 when one part was not run and nothing failed, and 0 when the tests of the pipeline were not asked for",
+       f"cases right={sum(right)} of {len(cases)} exit status of 'all'={(s1, s2, s3)}")
 
 # T14
 s, text = printed(lambda: ac.main(["analysis", "--steps", "999"]))

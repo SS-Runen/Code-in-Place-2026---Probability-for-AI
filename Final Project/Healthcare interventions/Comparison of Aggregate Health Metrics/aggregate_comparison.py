@@ -41,10 +41,18 @@ its other parts, but only when the test sets of the datasets in use are opened a
 2026-11-22: the idempotence checks cover the data the results use, and from the opening on that includes the test
 copies). No other segment reads a value of a test copy ("verify", "fingerprint" and the fingerprints of
 "idempotence" hash the files).
+
+The tests of the pipeline ("pipeline-tests") need every dataset of the pipeline's table, as downloaded files and as
+copies: two of the three tools copy four small datasets into the sandbox and damage them there, and the third compares
+the numbers of the pipeline's documents for all datasets. Where a dataset is absent the segment starts nothing and says
+so in one line (added 2026-11-22, after a repeat from a fresh clone that held the two datasets in use: there the three
+tools had stopped with a Python error). In "all", a part that differed or failed decides the exit status also when
+another part was not run.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -203,7 +211,50 @@ def extract(a) -> int:
     return max(state)
 
 
+def pipeline_datasets() -> tuple[tuple[str, str], ...]:
+    """(name, folder under the downloads folder) of every dataset in the table DATASETS of "Data pipeline/split_pipeline.py".
+
+    That file is loaded by its path to read the table: its definitions are made, none of its commands (baseline, build,
+    verify) is run, no data file is opened, and the list of loaded modules is left as it was.
+    """
+    name = "split_pipeline"
+    spec = importlib.util.spec_from_file_location(name, PIPELINE / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    absent, earlier = name not in sys.modules, sys.modules.get(name)
+    sys.modules[name] = module             # the data classes of that file look their module up under this name while the file is loaded
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if absent:
+            del sys.modules[name]
+        else:
+            sys.modules[name] = earlier
+    return tuple((dataset.name, dataset.folder) for dataset in module.DATASETS)
+
+
+def lacking(table, downloads: Path, built) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Which datasets of the pipeline's table the tests of the pipeline would not find, each list in the table's order.
+
+    table: (name, folder under the downloads folder) per dataset. built: the names of the datasets that have generated files in the split folder.
+    Returns (names whose folder is not in the downloads folder, names that are not built). Looks only at whether folders exist; reads no file.
+    """
+    return tuple(name for name, folder in table if not (downloads / folder).is_dir()), tuple(name for name, _ in table if name not in built)
+
+
+def combined(statuses) -> int:
+    """One exit status for several parts. 1 if a part differed or failed (any status other than 0 and 2); otherwise 2 if a part decided not to run; otherwise 0. Pure."""
+    statuses = tuple(statuses)
+    return 1 if any(status not in (0, 2) for status in statuses) else 2 if 2 in statuses else 0
+
+
 def pipeline_tests(a) -> int:
+    table = pipeline_datasets()
+    no_download, no_copies = lacking(table, DOWNLOADS, {record["dataset"] for record in ds.read_records(SPLITS)})
+    if no_download or no_copies:
+        print(f"decision | not run | the tests of the pipeline need every dataset of the pipeline's table, as downloaded files and as copies | datasets in the table={len(table)} | "
+              f"downloads absent={len(no_download)}: {', '.join(no_download) or 'none'} | without copies={len(no_copies)}: {', '.join(no_copies) or 'none'} | "
+              "a repeat with the datasets in use does not need these tests (Methods and replication guide.md, section 7.6)")
+        return 2
     if not a.sandbox:
         print("decision | not run | the tests of the pipeline need --sandbox <a new folder outside the project>; they copy original data there")
         return 2
@@ -356,7 +407,7 @@ def everything(a) -> int:
         print("pipeline-tests | not run | no --sandbox was given")
     state["idempotence"] = idempotence(a)
     print("all | exit status " + " ".join(f"{name}={s}" for name, s in state.items()))
-    return max(state.values())
+    return combined(state.values())
 
 
 # segment name: (function, one line of help). The request of the user is mapped to a function here and nowhere else.
@@ -364,7 +415,7 @@ SEGMENTS = {
     "status": (status, "what is on disk; runs nothing"),
     "verify": (verify, "data integrity checks of the split pipeline"),
     "extract": (extract, "training and test copies from the downloads; never rewrites existing copies"),
-    "pipeline-tests": (pipeline_tests, "tests of the pipeline code, in a sandbox"),
+    "pipeline-tests": (pipeline_tests, "tests of the pipeline code, in a sandbox; they need every dataset of the pipeline's table and are not started where one is absent"),
     "analysis": (analysis, "run analysis scripts and compare with the saved outputs"),
     "idempotence": (idempotence, "verify, a second build of the datasets in use, the scripts several times, and the test side once it is opened and saved; no result may differ and no file may change"),
     "fingerprint": (fingerprint, "write or compare the record of data file characteristics"),

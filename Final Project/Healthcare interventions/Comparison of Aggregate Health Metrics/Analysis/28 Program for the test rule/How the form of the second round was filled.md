@@ -1,6 +1,6 @@
 # How the form of the second round of guesses was filled
 
-Final project, Probability for AI, healthcare variant. Written by the AI (Claude) on 2026-11-22 (decision record, entries 161 and 162). The decision is the student's. The AI wrote the numbers into the form at the student's instruction and names below where each number comes from.
+Final project, Probability for AI, healthcare variant. Written by the AI (Claude) on 2026-11-22 (decision record, entries 161 and 162; the student's confirmation of the spread, entry 165, was added the same day). The decision is the student's. The AI wrote the numbers into the form at the student's instruction and names below where each number comes from.
 
 **The form** is `second_round_guesses.csv` in this folder. It was filled on 2026-11-22 at 10:44, before any test set was opened: at that time the log of test-set openings held its heading and no opening.
 
@@ -24,7 +24,7 @@ The form asks, for each of the twelve outcomes, for a centre and a spread: the s
 |---|---|---|
 | Centre, all twelve outcomes | 0 | The baseline's first sentence: no difference between the two groups. |
 | Shape | a normal curve | The baseline's own assumption. A centre and a spread mean a normal curve in this form. |
-| Spread, each outcome | 2 × s, with s the standard error of the training difference | **The baseline's words name no number for the spread.** The number is the size of chance alone for a test copy: s as measured on the training copy by the redraws the student kept in entry 130, times 2 because a test copy holds a quarter as many units (part 6 of the accepted rule). The AI had written the student's baseline into the form in this way in entry 151 and in the record's section on the form ("centre 0 and the spread by chance alone"), and calculated it as "baseline 1" in entries 153 and 158. The student may correct it. |
+| Spread, each outcome | 2 × s, with s the standard error of the training difference | **The baseline's words name no number for the spread.** The number is the size of chance alone for a test copy: s as measured on the training copy by the redraws the student kept in entry 130, times 2 because a test copy holds a quarter as many units (part 6 of the accepted rule). The AI had written the student's baseline into the form in this way in entry 151 and in the record's section on the form ("centre 0 and the spread by chance alone"), and calculated it as "baseline 1" in entries 153 and 158. **The student confirmed this spread on 2026-11-22 at 12:27 ("Yes, it stands", entry 165).** That confirmation came after the test sets had been opened (10:51) and after the student had been shown the results; the number itself was written into the form before the opening and was not changed. |
 
 **No entry had to be marked as not covered.** The baseline gives a centre for every outcome and, with the two things named in the last line of the table, a spread for every outcome.
 
