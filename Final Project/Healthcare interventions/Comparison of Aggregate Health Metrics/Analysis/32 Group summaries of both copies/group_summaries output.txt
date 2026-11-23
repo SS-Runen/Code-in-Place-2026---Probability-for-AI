@@ -1,0 +1,35 @@
+=== the two group summaries behind each difference, on the training copies
+row | outcome | unit | units of this side: lever group, control group | summary of the lever group | summary of the control group | lever group minus control group | adjustment for the earlier value (0 where the adopted version has none) | difference = lever minus control + adjustment | rebuilt from the group numbers, equal to the adopted calculation on these rows | equal to reference_results.csv to 6 decimals
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 1131 477 | 123.741 | 124.656 | -0.915 | 0.000 | -0.915 | True | True
+2 | Illinois high blood pressure, points | points | 1131 477 | 50.044 | 50.314 | -0.270 | 0.000 | -0.270 | True | True
+3 | Illinois monthly spending, dollars | dollars a month | 1717 802 | 586.112 | 585.296 | 0.816 | 20.381 | 21.197 | True | True
+4 | Illinois any spending, points | points | 1717 802 | 90.274 | 90.898 | -0.624 | 0.159 | -0.465 | True | True
+5 | Illinois any primary-care visit, points | points | 1717 802 | 36.692 | 37.032 | -0.341 | 1.114 | 0.773 | True | True
+6 | Illinois current smoker, points | points | 1928 919 | 5.290 | 7.291 | -2.000 | 1.050 | -0.950 | True | True
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 4388 4285 | 119.104 | 119.012 | 0.092 | 0.000 | 0.092 | True | True
+8 | Oregon high blood pressure, points | points | 4388 4285 | 37.292 | 37.815 | -0.522 | 0.000 | -0.522 | True | True
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 4391 4280 | 564.491 | 633.279 | -68.787 | 0.000 | -68.787 | True | True
+10 | Oregon any out-of-pocket spending, points | points | 4392 4284 | 55.370 | 59.097 | -3.728 | 0.000 | -3.728 | True | True
+11 | Oregon got all needed care, points | points | 4398 4294 | 64.504 | 61.087 | 3.417 | 0.000 | 3.417 | True | True
+12 | Oregon cholesterol checked, points | points | 4117 4026 | 30.720 | 26.633 | 4.088 | 0.000 | 4.088 | True | True
+row | outcome | earlier average of the lever group | earlier average of the control group | slope fitted inside both groups | adjustment = - slope x (lever group's earlier average - control group's)
+3 | Illinois monthly spending, dollars | 475.227 | 505.679 | 0.6693 | 20.381
+4 | Illinois any spending, points | 88.701 | 89.152 | 0.3534 | 0.159
+5 | Illinois any primary-care visit, points | 31.159 | 34.539 | 0.3295 | 1.114
+6 | Illinois current smoker, points | 5.498 | 6.746 | 0.8410 | 1.050
+row | outcome | household sizes used (names on the lottery list) and their shares of the summed weights of both groups, percent
+7 | Oregon systolic blood pressure, mm Hg | 1: 75.28 2: 24.72
+8 | Oregon high blood pressure, points | 1: 75.28 2: 24.72
+9 | Oregon out-of-pocket spending, dollars a year | 1: 75.27 2: 24.73
+10 | Oregon any out-of-pocket spending, points | 1: 75.26 2: 24.74
+11 | Oregon got all needed care, points | 1: 75.30 2: 24.70
+12 | Oregon cholesterol checked, points | 1: 74.97 2: 25.03
+household sizes left out by the student's decision of entry 138 (three names on the lottery list) | 6
+left out by decision | row 7 | Oregon systolic blood pressure, mm Hg | household size 3 | households there: lever group, control group | 6 1
+left out by decision | row 8 | Oregon high blood pressure, points | household size 3 | households there: lever group, control group | 6 1
+left out by decision | row 9 | Oregon out-of-pocket spending, dollars a year | household size 3 | households there: lever group, control group | 6 1
+left out by decision | row 10 | Oregon any out-of-pocket spending, points | household size 3 | households there: lever group, control group | 6 1
+left out by decision | row 11 | Oregon got all needed care, points | household size 3 | households there: lever group, control group | 6 1
+left out by decision | row 12 | Oregon cholesterol checked, points | household size 3 | households there: lever group, control group | 6 1
+further household sizes left out because one study group holds no unit or no weight there | 0
+checks | outcomes=12 | rebuilt difference equal to the adopted calculation=12 | compared with a saved number=12 equal=12

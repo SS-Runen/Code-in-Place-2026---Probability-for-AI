@@ -45,4 +45,6 @@ SAME | 29 Three-name households/test_three_name_households.py | printed text equ
 SAME | 29 Three-name households/three_name_households.py | printed text equal to saved output=yes bytes=6061 | files in its folder=5 changed by the run=0
 SAME | 30 Idempotence of the functions/function_idempotence.py | printed text equal to saved output=yes bytes=2305 | files in its folder=2 changed by the run=0
 SAME | 31 Checks on the test side/test_side_checks.py | printed text equal to saved output=yes bytes=6291 | files in its folder=3 changed by the run=0
-scripts | listed=45 same=45 different=0 not run=0 failed=0
+SAME | 32 Group summaries of both copies/test_group_summaries.py | printed text equal to saved output=yes bytes=3884 | files in its folder=5 changed by the run=0
+SAME | 32 Group summaries of both copies/group_summaries.py | printed text equal to saved output=yes bytes=4111 | files in its folder=5 changed by the run=0
+scripts | listed=47 same=47 different=0 not run=0 failed=0

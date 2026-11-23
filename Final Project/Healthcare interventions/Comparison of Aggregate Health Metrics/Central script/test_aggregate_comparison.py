@@ -199,10 +199,10 @@ report((s1, s2) == (2, 2) and "decision | not run" in text1 and "decision | not 
 # T12
 missing = [f"{folder}/{script}" for folder, script, _ in rc.SCRIPTS if not (ac.ANALYSIS / folder / script).is_file()]
 group_ok = all(ac.select(rc.SCRIPTS, steps) for steps in ac.GROUPS.values())
-targets = [ac.PIPELINE / n for n in ("split_pipeline.py", "open_test_set.py", "test_split_checks.py", "test_pipeline_functions.py", "check_readme_numbers.py")] + [ac.TOOLS / "compare_split_records.py", ac.TEST_RULE / "apply_test_rule.py", ac.HELPERS / "test_repeat_from_clone.py", ac.PIPELINE / "confirmation.py"]
+targets = [ac.PIPELINE / n for n in ("split_pipeline.py", "open_test_set.py", "test_split_checks.py", "test_pipeline_functions.py", "check_readme_numbers.py")] + [ac.TOOLS / "compare_split_records.py", ac.HELPERS / "test_repeat_from_clone.py", ac.PIPELINE / "confirmation.py"] + [folder / script for folder, script, _ in ac.TEST_SIDE]   # the last: every program of the test side (since 2026-11-23; until then only the program of the rule was looked for)
 absent = [p.name for p in targets if not p.is_file()]
 report(not missing and group_ok and not absent and all(callable(f) for f, _ in ac.SEGMENTS.values()), "T12",
-       "every script of the table and every script a segment starts exists at the place the central script uses; every named group names existing steps", f"scripts in the table={len(rc.SCRIPTS)} missing={len(missing)} segment targets={len(targets)} absent={len(absent)} segments={len(ac.SEGMENTS)}")
+       "every script of the table and every script a segment starts exists at the place the central script uses; every named group names existing steps", f"scripts in the table={len(rc.SCRIPTS)} missing={len(missing)} segment targets={len(targets)} of them programs of the test side={len(ac.TEST_SIDE)} absent={len(absent)} segments={len(ac.SEGMENTS)}")
 
 # T13
 r = [ac.outside_project(Path("/tmp/somewhere")), not ac.outside_project(ac.HERE), not ac.outside_project(ac.HERE.parent), not ac.outside_project(ac.HERE.parent.parent), not ac.outside_project(ac.HERE / "x" / "y"), not ac.outside_project(ac.DOWNLOADS / "x")]

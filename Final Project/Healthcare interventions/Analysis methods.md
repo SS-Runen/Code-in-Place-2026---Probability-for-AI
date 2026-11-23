@@ -7,8 +7,8 @@ Final project, Probability for AI, healthcare variant. Written by the AI (Claude
 | Method | Folder | Central script | State |
 |---|---|---|---|
 | Comparison of Aggregate Health Metrics | `Comparison of Aggregate Health Metrics/` | `aggregate_comparison.py` in that folder | In use. Training results exist. The test sets of its two studies were opened on 2026-11-22 by the student's decision, and the results on the test copies exist (guide, section 11). |
-| Per-person model with parameters fitted sample by sample | none yet | none yet | Planned by the student. Nothing exists. |
-| Neural network | none yet | none yet | Planned by the student, without details so far. Nothing exists. |
+| Per-person model with parameters fitted sample by sample | none | none | Not made. The student had planned it and decided on 2026-11-23 to end the analysis without it (decision record, entry 210). Nothing exists. On the same day the student said they want to be more open to reopening the analysis (entry 216); nothing is decided. |
+| Neural network | none | none | Not made, by the same decision (entry 210). Nothing exists. |
 
 ## 2. What lies where
 
@@ -30,7 +30,7 @@ Healthcare interventions/
     Data left out of the analysis.md   which data the results do not use
     Data pipeline/                     makes the training and test copies and checks them
     Data splits/                       the copies and their records
-    Analysis/                          the analysis scripts, numbered 01 to 31, with their saved outputs
+    Analysis/                          the analysis scripts, numbered 01 to 32, with their saved outputs
     Report on the analysis and its results.ipynb
                                        a report written by the AI at the student's order (entries 167 and 168);
                                        not tracked by git, by the student's order; not part of the pipeline

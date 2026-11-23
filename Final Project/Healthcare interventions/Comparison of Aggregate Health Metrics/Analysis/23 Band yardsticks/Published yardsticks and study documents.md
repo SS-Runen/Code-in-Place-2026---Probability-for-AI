@@ -83,7 +83,7 @@ Present bands: 5 mm Hg, 5 points, $58.30 a month, $61.32 a year (entries 68 to 8
 
 - Neither study states a band, or a smallest difference that matters, for any of the twelve outcomes in the documents read.
 - No published smallest important difference was found for the eight yes-or-no outcomes. The method of the health department is general; it was not written for these outcomes.
-- The supplements of both Illinois papers and of the Oregon paper were not read.
+- The supplements of both Illinois papers and of the Oregon paper were not read. (That is the state of 2026-11-20. On 2026-11-23, at the student's question, the AI read parts of the online appendix of Jones, Molitor and Reif (2019) and two result tables of Reif and others (2020); decision record, entries 192 and 193. Nothing else in this document was changed, and it still gives no result of the two studies.)
 - The search was made on one day by the AI. A source not listed here was not looked at.
 
 ## 5. References

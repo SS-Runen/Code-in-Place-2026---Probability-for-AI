@@ -96,6 +96,8 @@ SCRIPTS = (
     ("29 Three-name households", "three_name_households.py", BOTH),   # also reads two record files of the split: the unit table and one row map (no outcome)
     ("30 Idempotence of the functions", "function_idempotence.py", BOTH),   # also hashes the training copies it reads
     ("31 Checks on the test side", "test_side_checks.py", BOTH),   # without arguments: the rehearsal on the training copies
+    ("32 Group summaries of both copies", "test_group_summaries.py", ()),
+    ("32 Group summaries of both copies", "group_summaries.py", BOTH),   # without arguments: the training copies; added 2026-11-23 (decision record, entries 198 and 199)
 )
 
 

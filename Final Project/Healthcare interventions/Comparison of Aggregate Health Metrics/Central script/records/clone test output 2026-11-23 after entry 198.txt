@@ -1,0 +1,43 @@
+What the test of a repeat from a clone printed in its run of 2026-11-23, after the method's list of hashes in force had been written anew at 13:56 (decision record, entries 198 and 199). The run took the working folder's state: --uncommitted, six untracked files by --add (the five files of the new folder "Analysis/32 Group summaries of both copies" and the record of the run of all), and run_all.py and test_confirmations.py by --then. The last commit as it is was not tested by itself in this step. The lines are what the tool printed, with the start, the exit status and the end.
+
+start 13:57:19
+clone | commit=dddfed920d1309995ab7d76a114c725671aa6915 | tracked files of the project folder=215 | uncommitted changes of the working folder: copied over=13 removed=0 | files added by name=6
+    copied over | Final Project/Healthcare interventions/AI use and decision record.md
+    copied over | Final Project/Healthcare interventions/AI-NOTES.md
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/22 Replication check/replication_check output.txt
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/22 Replication check/replication_check.py
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/22 Replication check/test_replication_tools output.txt
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/23 Band yardsticks/Published yardsticks and study documents.md
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Central script/records/hashes in force.sha256
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Central script/test_aggregate_comparison output.txt
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Central script/test_aggregate_comparison.py
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Central script/test_central_script_sandbox output.txt
+    copied over | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/aggregate_comparison.py
+    copied over | Final Project/Healthcare interventions/README.md
+    copied over | Final Project/Healthcare interventions/SOURCES.md
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/32 Group summaries of both copies/group_summaries.py
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/32 Group summaries of both copies/test_group_summaries.py
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/32 Group summaries of both copies/group_summaries output.txt
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/32 Group summaries of both copies/group_summaries test side output.txt
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Analysis/32 Group summaries of both copies/test_group_summaries output.txt
+    added by name | Final Project/Healthcare interventions/Comparison of Aggregate Health Metrics/Central script/records/all output 2026-11-23 after entry 198.txt
+data | datasets in use=2: illinois_wellness, oregon_health_insurance | original files copied into the clone=15 bytes=88887965
+PASS | K1 | before the data files were copied, the clone's project folder held the files that git tracks and no other file, and its split folder held record files and no copies | files in the clone's project folder=215 tracked=215 only on disk=0 only tracked=0 split folder: records only
+PASS | K2 | extraction, asked for at once, starts nothing and names the folder that has to be renamed | exit status=2 lines that stop=1
+PASS | K3 | after the rename, extraction builds the copies of the datasets in use, and every generated file has the SHA-256 the project recorded | exit status=0 | generated files, hashed again | files=62 with the project's SHA-256=62 other content or missing=0
+PASS | K4 | verify ends without a failed check | exit status=0 | checks | total=63 passed=63 failed=0
+PASS | K5 | no analysis script is DIFFERENT or FAILED, and the scripts not run are exactly those that read a dataset the clone does not hold | exit status=0 scripts not run=4 expected not run=4 | scripts | listed=47 same=43 different=0 not run=4 failed=0
+PASS | K6 | while the clone's test sets are locked, the run on the test copies stops with status 2 and the clone's log holds no opening | exit status=2 openings in the clone's log=0
+PASS | K7 | the opening is logged in the clone's own log, once for each dataset in use, and the log of the project has the same SHA-256 before and after | exit status=[0, 0] openings in the clone's log=2 log of the project unchanged=True
+    logged in the clone | 2026-11-23 14:00,illinois_wellness,"rehearsal in a throwaway clone by test_repeat_from_clone.py (decision record, entry 173); no decision to open: the opening it rests on is in the log of the folder the test was started from"
+    logged in the clone | 2026-11-23 14:00,oregon_health_insurance,"rehearsal in a throwaway clone by test_repeat_from_clone.py (decision record, entry 173); no decision to open: the opening it rests on is in the log of the folder the test was started from"
+PASS | K8 | the run on the clone's test copies prints the saved outputs of the test side again, for every program of the test side | exit status=0 programs of the test side=3 SAME=3 DIFFERENT=0
+PASS | K9 | 'all' ends with status 0 in the clone: verify, a second build, every script twice and, where the clone's test sets were opened, the test side twice; no result differs and no file changed | exit status=0 | fingerprints | files before=252 after=252 new=0 gone=0 other content=0
+PASS | K10.1 | the script named with --then ends with status 0 in the clone: Baselines and guess methods/run_all.py | exit status=0 | result | everything the same
+PASS | K10.2 | the script named with --then ends with status 0 in the clone: Baselines and guess methods/test_confirmations.py | exit status=0 | no line that begins with result
+hash warnings | lines that begin with 'warning | hash mismatch' in what the clone's steps printed=0
+PASS | K11 | after the steps, every file of the clone outside its data folders has the content it had before them, none was added or removed, and no cache folder exists | files before=214 after=214 new=0 gone=0 other content=0 cache folders=0
+PASS | K12 | no file of the project's downloads folder and of its split folder, the log of openings among them, changed during the test | files before=553 after=553 new=0 gone=0 other content=0
+tests | total=13 passed=13 failed=0 parts not run=0 | sandbox deleted=True
+exit status=0
+end 14:07:36

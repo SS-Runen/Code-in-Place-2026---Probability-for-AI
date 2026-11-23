@@ -1,0 +1,37 @@
+state | illinois_wellness | opened
+state | oregon_health_insurance | opened
+=== the two group summaries behind each difference, on the test copies
+row | outcome | unit | units of this side: lever group, control group | summary of the lever group | summary of the control group | lever group minus control group | adjustment for the earlier value (0 where the adopted version has none) | difference = lever minus control + adjustment | rebuilt from the group numbers, equal to the adopted calculation on these rows | equal to the difference D in the saved output of the test side of folder 28, to 3 decimals
+1 | Illinois systolic blood pressure, mm Hg | mm Hg | 278 118 | 124.191 | 125.746 | -1.555 | 0.000 | -1.555 | True | True
+2 | Illinois high blood pressure, points | points | 278 118 | 48.561 | 50.847 | -2.286 | 0.000 | -2.286 | True | True
+3 | Illinois monthly spending, dollars | dollars a month | 433 213 | 570.024 | 514.795 | 55.230 | 9.798 | 65.027 | True | True
+4 | Illinois any spending, points | points | 433 213 | 92.610 | 92.958 | -0.348 | 1.210 | 0.862 | True | True
+5 | Illinois any primary-care visit, points | points | 432 213 | 35.880 | 38.967 | -3.088 | -0.014 | -3.101 | True | True
+6 | Illinois current smoker, points | points | 482 237 | 4.979 | 8.439 | -3.460 | 2.272 | -1.188 | True | True
+7 | Oregon systolic blood pressure, mm Hg | mm Hg | 1169 1058 | 119.689 | 120.102 | -0.412 | 0.000 | -0.412 | True | True
+8 | Oregon high blood pressure, points | points | 1169 1058 | 37.369 | 42.833 | -5.465 | 0.000 | -5.465 | True | True
+9 | Oregon out-of-pocket spending, dollars a year | dollars a year | 1167 1060 | 592.886 | 635.768 | -42.883 | 0.000 | -42.883 | True | True
+10 | Oregon any out-of-pocket spending, points | points | 1167 1060 | 53.632 | 56.941 | -3.309 | 0.000 | -3.309 | True | True
+11 | Oregon got all needed care, points | points | 1169 1062 | 62.574 | 62.499 | 0.075 | 0.000 | 0.075 | True | True
+12 | Oregon cholesterol checked, points | points | 1091 1000 | 29.658 | 28.160 | 1.498 | 0.000 | 1.498 | True | True
+row | outcome | earlier average of the lever group | earlier average of the control group | slope fitted inside both groups | adjustment = - slope x (lever group's earlier average - control group's)
+3 | Illinois monthly spending, dollars | 441.725 | 463.206 | 0.4561 | 9.798
+4 | Illinois any spending, points | 89.145 | 93.427 | 0.2827 | 1.210
+5 | Illinois any primary-care visit, points | 30.556 | 30.516 | 0.3458 | -0.014
+6 | Illinois current smoker, points | 5.394 | 8.439 | 0.7462 | 2.272
+row | outcome | household sizes used (names on the lottery list) and their shares of the summed weights of both groups, percent
+7 | Oregon systolic blood pressure, mm Hg | 1: 74.12 2: 25.88
+8 | Oregon high blood pressure, points | 1: 74.12 2: 25.88
+9 | Oregon out-of-pocket spending, dollars a year | 1: 73.96 2: 26.04
+10 | Oregon any out-of-pocket spending, points | 1: 73.94 2: 26.06
+11 | Oregon got all needed care, points | 1: 73.97 2: 26.03
+12 | Oregon cholesterol checked, points | 1: 74.48 2: 25.52
+household sizes left out by the student's decision of entry 138 (three names on the lottery list) | 6
+left out by decision | row 7 | Oregon systolic blood pressure, mm Hg | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 8 | Oregon high blood pressure, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 9 | Oregon out-of-pocket spending, dollars a year | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 10 | Oregon any out-of-pocket spending, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 11 | Oregon got all needed care, points | household size 3 | households there: lever group, control group | 1 0
+left out by decision | row 12 | Oregon cholesterol checked, points | household size 3 | households there: lever group, control group | 1 0
+further household sizes left out because one study group holds no unit or no weight there | 0
+checks | outcomes=12 | rebuilt difference equal to the adopted calculation=12 | compared with a saved number=12 equal=12

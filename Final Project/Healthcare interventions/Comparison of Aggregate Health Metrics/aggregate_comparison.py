@@ -19,8 +19,8 @@ One place from which the parts of this method are run, one at a time or from end
     python -I -B aggregate_comparison.py hashes               the files of code and of results against the list of hashes in force
     python -I -B aggregate_comparison.py hashes --write               write that list anew from the files as they are, after the checks have passed (it asks before it replaces a list with other content)
     python -I -B aggregate_comparison.py all
-    python -I -B aggregate_comparison.py final-test           the test side (only after the student's opening): the accepted rule and the checks of the test side, compared with their saved outputs
-    python -I -B aggregate_comparison.py final-test --write   the same, and what the two programs print is saved as their saved outputs of the test side (it asks before it replaces one with other content)
+    python -I -B aggregate_comparison.py final-test           the test side (only after the student's opening): the accepted rule, the checks of the test side and the group summaries behind each difference, compared with their saved outputs
+    python -I -B aggregate_comparison.py final-test --write   the same, and what the programs print is saved as their saved outputs of the test side (it asks before it replaces one with other content)
     python -I -B aggregate_comparison.py clone-test --sandbox /tmp/clone-test     a repeat in a fresh clone of the repository, as committed
     python -I -B aggregate_comparison.py clone-test --sandbox /tmp/clone-test --uncommitted --add "Central script/a new file.py" --then "../Baselines and guess methods/run_all.py"
     python -I -B aggregate_comparison.py clone-test --sandbox /tmp/clone-test --training-side-only     the same repeat without an opening and without the test side
@@ -39,7 +39,8 @@ beside that folder, which it only reads. It imports nothing from another method'
 The test sets: "open-test-set" and "final-test" exist for the student. Opening a test set is the student's decision;
 "open-test-set" refuses unless the flag --student-decision is typed. "final-test" stops by itself while a test set
 is locked. It runs the programs of the table TEST_SIDE on the test copies: the accepted rule, then the checks of the
-test side. With --write their printed text is saved beside them (a saved output with other content is replaced only
+test side, then the two group summaries behind each difference (the third was added on 2026-11-23 at the student's decision
+of entry 198 of the decision record: "Yes, calculate"; it sets no rule and changes no result). With --write their printed text is saved beside them (a saved output with other content is replaced only
 after the person's yes; the text of a program that ended with a status other than 0 is not saved); without it the text is compared with the saved
 output and SAME or DIFFERENT is printed (the lines that name the time and reason of an opening are left out of the
 comparison, because they differ for another person's opening). "idempotence" repeats that run and comparison after
@@ -184,7 +185,8 @@ confirmation = module_at(PIPELINE / "confirmation.py", "confirmation")   # the q
 
 # What "final-test" runs on the test copies, in this order: (folder, script, name of its saved output of the test side). Each is started with "--side test".
 TEST_SIDE = ((TEST_RULE, "apply_test_rule.py", "apply_test_rule test side output.txt"),
-             (ANALYSIS / "31 Checks on the test side", "test_side_checks.py", "test_side_checks test side output.txt"))
+             (ANALYSIS / "31 Checks on the test side", "test_side_checks.py", "test_side_checks test side output.txt"),
+             (ANALYSIS / "32 Group summaries of both copies", "group_summaries.py", "group_summaries test side output.txt"))   # the third compares its differences with the saved output of the first, so it stands after it
 OPENING_LINE = "opening logged |"          # a line of a test-side output that names the time and the reason of an opening; left out when two outputs are compared
 MAX_PRINTED = 5_000_000                    # characters of a program's printed text that are read into memory (the saved outputs of the test side hold a few thousand)
 
@@ -703,7 +705,7 @@ SEGMENTS = {
     "hashes": (hashes, "compare the files of code and of results with the list of hashes in force, or write that list anew (--write; it asks before it replaces a list with other content); a difference is reported with a warning and stops nothing"),
     "all": (everything, "status, pipeline-tests (with --sandbox), idempotence (which holds verify, a second build and the analysis)"),
     "open-test-set": (open_test_set, "the student's opening of a locked test set"),
-    "final-test": (final_test, "the accepted test rule and the checks of the test side, on the test copies; stops while a test set is locked; --write saves what they print, otherwise it is compared with the saved outputs"),
+    "final-test": (final_test, "the accepted test rule, the checks of the test side and the group summaries behind each difference, on the test copies; stops while a test set is locked; --write saves what they print, otherwise it is compared with the saved outputs"),
     "clone-test": (clone_test, "a repeat in a fresh clone of the repository, in a sandbox that is deleted at the end: build, verify, analysis, the test side with an opening in the clone's own log, and all; needs git; not a part of all"),
 }
 
