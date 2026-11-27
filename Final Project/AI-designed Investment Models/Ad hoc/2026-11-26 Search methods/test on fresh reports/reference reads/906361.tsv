@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	292,855	positive	units	CAD	2016-01-31		1030	Statements of Financial Position
+total_liabilities_and_equity	found	292,855	positive	units	CAD	2016-01-31		1042	Statements of Financial Position closing total
+equity	found	56,098	negative	units	CAD	2016-01-31		1041	Total equity (deficit) printed in brackets; no non-controlling interests
+physical_assets	found	621	positive	units	CAD	2016-01-31		1027	Equipment net (only PP&E-type line); the balance sheet also shows exploration and evaluation assets (mineral property costs) 284,341 at row 1028
+revenue	found	0	positive	units	CAD	2016-01-31	12	410	Statement of comprehensive loss has no revenue line; MD&A table row 410 prints Revenue Nil for 2016; period is fiscal year ended January 31, 2016
+interest_or_investment_income	not disclosed				CAD	2016-01-31	12		Income statement shows only interest expense (2,235, row 1058); no interest or investment income line
+net_income	found	154,778	negative	units	CAD	2016-01-31	12	1067	Net and comprehensive loss, printed in brackets; no non-controlling interests
+cash_from_operations	found	162,537	negative	units	CAD	2016-01-31	12	1100	Net cash flows used in operating activities, printed in brackets
+capital_expenditure	found	7,000	negative	units	CAD	2016-01-31	12	1102	Exploration and evaluation expenditures (printed in brackets), the only investing outflow; no purchase of equipment shown
+shares	found	44,633,171	positive	units	CAD	2016-01-31		41	Common shares outstanding as of the close of the period covered by the annual report (cover page); single class; currency column is not applicable to shares

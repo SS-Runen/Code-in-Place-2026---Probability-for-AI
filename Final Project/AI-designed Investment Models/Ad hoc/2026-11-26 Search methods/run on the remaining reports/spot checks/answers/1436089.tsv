@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Statement of operations rows 249-264 read: only revenue 499, expenses and net loss; no interest or investment income line; zero search hits
+net_income	found	18,111	negative	units	USD	2010-05-31	12	264	Net (Loss) in statements of operations, year ended May 31 2010; ties to cash flow row 305 and equity statement row 292; no scale stated so units
+cash_from_operations	found	17,853	negative	units	USD	2010-05-31	12	309	Net Cash (Used) by Operating Activities, year ended May 31 2010; the independent reader's 63,515 is the cumulative since-inception column; ties to cash change 7,925 to 871 via rows 318-320
+capital_expenditure	found	0	positive	units	USD	2010-05-31	12	311	Investing activities rows 310-313: Video Production and Web site Construction printed as a dash for FY2010 (4,500 and 3,250 in FY2009); no cash paid for fixed assets in the latest year

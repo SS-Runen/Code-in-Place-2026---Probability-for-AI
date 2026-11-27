@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear								The text (rows 1 to 1028, read in full except rows 200 to 419) holds no primary balance sheet; Item 18 (row 982) says the statements are in Exhibits 15.5, 15.6, 15.7 (not in the text); the independent reader's pick of 1 at row 128 is a table-of-contents page number; Exhibit 15.7 (Crown LNG Holding AS consolidated statements) or 15.5/15.6 would settle it
+total_liabilities_and_equity	unclear								No primary balance sheet in the text; the pick of 1 at row 131 is a table-of-contents page number; Exhibit 15.7 would settle it
+equity	unclear								Only the unaudited pro forma capitalization table at rows 461 to 491 shows Total equity 218,362 thousands as of 2023-12-31 (row 475); that is a pro forma table, not a primary statement, so the programs' pick is not taken; Exhibit 15.7 or 15.1 would settle it
+physical_assets	unclear								No primary balance sheet in the text; row 138 is a table-of-contents entry and Item 4.D (rows 596 to 599) only refers to the Proxy Statement/Prospectus; Exhibit 15.7 would settle it
+revenue	unclear								No income statement in the text; the two hit rows (523 and 655) are not revenue lines; Exhibit 15.7 would settle it
+interest_or_investment_income	unclear								No income statement in the text; Exhibit 15.7 would settle it
+net_income	unclear								No income statement in the text; Exhibit 15.7 would settle it
+cash_from_operations	unclear								No cash flow statement in the text; hit row 356 is narrative about a capital contribution; Exhibit 15.7 would settle it
+capital_expenditure	unclear								No cash flow statement in the text; Exhibit 15.7 would settle it

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	314,968	positive	thousands	USD	2010-01-31	12	1136	Consolidated Statements of Income, Revenues, fiscal 2010 column (rows 1132-1157)
+net_income	found	71,368	positive	thousands	USD	2010-01-31	12	1157	Net income line of consolidated income statement; equals income from continuing operations (row 1155) and ties to cash flow row 1226
+cash_from_operations	found	111,347	positive	thousands	USD	2010-01-31	12	1244	Net cash provided by operating activities, consolidated cash flow statement, fiscal 2010; first line row 1226 net income 71,368 ties to income statement
+capital_expenditure	found	3,195	negative	thousands	USD	2010-01-31	12	1246	Purchases of property and equipment, printed in brackets, fiscal 2010 column of cash flow statement

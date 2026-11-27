@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	128,821	positive	millions	EUR	2009-12-31		4523	Consolidated Statement of Financial Position, Total assets, Daimler AG (20-F, IFRS)
+total_liabilities_and_equity	found	128,821	positive	millions	EUR	2009-12-31		4550	Total equity and liabilities
+equity	found	31,827	positive	millions	EUR	2009-12-31		4532	Total equity including minority interest 1,566 (row 4531); equity attributable to shareholders of Daimler AG is 30,261 (row 4530)
+physical_assets	found	15,965	positive	millions	EUR	2009-12-31		4506	Property, plant and equipment (Note 10); equipment on operating leases 18,532 (row 4507) is a separate line and not included
+revenue	found	78,924	positive	millions	EUR	2009-12-31	12	4445	Consolidated Statement of Income (Loss), Revenue, year ended December 31 2009
+interest_or_investment_income	unclear	465	positive	millions	EUR	2009-12-31	12	5436	Face of the income statement shows only the net line Interest income (expense), net of 785 printed in brackets (row 4456); the gross line Interest and similar income 465 appears only in Note 7
+net_income	found	2,640	negative	millions	EUR	2009-12-31	12	4463	Profit (loss) attributable to shareholders of Daimler AG, printed in brackets; total net profit (loss) incl. minority interest is 2,644 in brackets (row 4461)
+cash_from_operations	found	10,961	positive	millions	EUR	2009-12-31	12	4614	Cash provided by (used for) operating activities, consolidated, year 2009
+capital_expenditure	found	2,423	negative	millions	EUR	2009-12-31	12	4615	Additions to property, plant and equipment printed in brackets; other line: Additions to intangible assets 1,422 in brackets (row 4616)
+shares	found	1,024,066,951	positive	units	EUR	2009-12-31		48	Cover page: Ordinary Shares, no par value, outstanding as of December 31 2009; single class; currency not applicable

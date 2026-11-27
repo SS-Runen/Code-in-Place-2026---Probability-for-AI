@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 76-97 (cash, receivable, prepaid expenses only; no property, plant or equipment line); no hit rows for this item
+revenue	found	6,750	positive	units	USD	2012-06-30	3	105	Royalty income is the only income line of the statement of operations (row 105), three months ended June 30 2012 (six months also 6,750); 10-Q, statement does not state a scale
+interest_or_investment_income	not disclosed								Read statement of operations rows 101-113; no interest, investment or dividend income line; no hit rows for this item
+net_income	found	10,430	negative	units	USD	2012-06-30	3	109	Net loss for three months ended June 30 2012 printed in brackets; six months is (27,135) at row 109 and ties to cash flow row 136
+capital_expenditure	not disclosed								Read cash flow statement rows 131-153; only operating activities shown, no investing section or purchase of property; no hit rows for this item

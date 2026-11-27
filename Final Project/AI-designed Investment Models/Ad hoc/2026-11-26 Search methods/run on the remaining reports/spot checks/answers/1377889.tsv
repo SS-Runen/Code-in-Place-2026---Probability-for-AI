@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	159,013	positive	units	USD	2009-09-30	12	783	TOTAL REVENUES, year ended 2009-09-30 (third column); the 89,915 picked is the three-month column; statement states no scale, so units; $ in a U.S. (Delaware) company's report
+interest_or_investment_income	not disclosed							778	Statement of operations (rows 778-813) shows only interest expense (row 807) and no interest, investment or dividend income line; the imputed-interest rows are equity entries not income
+net_income	found	378,171	negative	units	USD	2009-09-30	12	809	NET LOSS, year ended 2009-09-30 (third column, in brackets); the 237,878 picked is the three-month column; ties to row 868 of the cash flow statement
+cash_from_operations	found	15,411	negative	units	USD	2009-09-30	12	881	NET CASH USED IN OPERATING ACTIVITIES, year ended 2009-09-30 (in brackets); starts from net loss 378,171 (row 868) as in the income statement
+capital_expenditure	found	7,670	negative	units	USD	2009-09-30	12	883	Purchase of Property and Equipment, cash flow statement, investing activities (in brackets); the 9,170 of row 520 is a text figure, not the statement

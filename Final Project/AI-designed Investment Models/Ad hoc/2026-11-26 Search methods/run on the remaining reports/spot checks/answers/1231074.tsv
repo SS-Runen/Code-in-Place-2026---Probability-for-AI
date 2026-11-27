@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2011-03-31		87	No total assets line; the only asset line is Total current assets printed as a dash (row 87), the whole asset side; MD&A row 309 says total asset value of $0
+total_liabilities_and_equity	found	0	positive	units	USD	2011-03-31		97	printed as a dash; balance sheet rows 81-97 read
+equity	found	0	positive	units	USD	2011-03-31		96	Total stockholders' equity printed as a dash; common stock 2,000 + paid-in capital 15,700 less deficit (17,700) shown above it
+physical_assets	not disclosed								No property, plant or equipment line; balance sheet rows 85-97 read (assets: only total current assets, a dash)
+revenue	found	0	positive	units	USD	2011-03-31	3	110	Revenue printed as a dash for the three months ended March 31, 2011 (first column)
+interest_or_investment_income	not disclosed								No interest or investment income line in the statement of operations rows 102-114; hit row 330 is only a forward-looking MD&A sentence
+net_income	found	1,250	negative	units	USD	2011-03-31	3	114	Net loss $(1,250) for the three months ended March 31, 2011 (first column); nine months is (6,450)
+cash_from_operations	found	0	positive	units	USD	2011-03-31	9	140	Net cash provided by(used in) operating activities printed as a dash for the nine months ended March 31, 2011 (first column); cash flow statement rows 124-147 read
+capital_expenditure	not disclosed								No capital expenditure line; investing activities (row 142) shows only a dash total; statement rows 124-147 read

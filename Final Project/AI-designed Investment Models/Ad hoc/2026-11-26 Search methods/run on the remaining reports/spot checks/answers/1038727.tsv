@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Consolidated balance sheet (rows 4144-4172) has no property, plant and equipment line; PPE of 17 appears only inside note 16 Prepayments, accrued income and other assets (row 6472); row 4102 Premises and equipment is an expense line
+revenue	not disclosed								bank holding company; no total revenue line; legitimate missing item (entry 344); income statement rows 4088-4113 print Total income (row 4100) only, not taken as revenue
+interest_or_investment_income	found	51	positive	millions	EUR	2016-12-31	12	4092	Interest receivable line of the consolidated income statement; net interest income (70) at row 4094 is the net figure and was not taken
+net_income	found	23	positive	millions	EUR	2016-12-31	12	4113	Profit for the year; attributable to controlling interests also 23 (row 4115); ties to row 4125 and the equity statement
+cash_from_operations	found	2,696	positive	millions	EUR	2016-12-31	12	4252	Net cash flows from operating activities after tax paid; includes discontinued operations (row 4243 adds their profit before tax); 2,752 at row 4250 is before tax
+capital_expenditure	not disclosed								Cash flow statement rows 4237-4268 has no line for cash paid for property, plant and equipment; investing lines are securities, disposals and other divestment/(investment) 5 (row 4257)

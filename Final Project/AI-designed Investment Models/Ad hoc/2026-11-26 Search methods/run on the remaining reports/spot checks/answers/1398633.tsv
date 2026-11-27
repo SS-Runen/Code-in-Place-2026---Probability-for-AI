@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	158	positive	units	USD	2010-04-30		162	Balance sheet (rows 155-179) of Polar Wireless Corp. fka Barricode; only asset is cash; ties to total liabilities and equity at row 179
+total_liabilities_and_equity	found	158	positive	units	USD	2010-04-30		179	Balance sheet closing total; equals total assets (row 162)
+equity	found	80,061	negative	units	USD	2010-04-30		178	Total Stockholders' Equity (Deficit) printed in brackets; 158 - 80,219 liabilities (row 168) = -80,061
+physical_assets	not disclosed								Balance sheet rows 158-179 read: only Cash and Total Current Assets, no property or equipment line; no investing section in cash flow rows 229-248
+revenue	found	0	positive	units	USD	2010-04-30	12	188	REVENUE printed as a dash in the statement of operations (rows 185-197); MD&A row 129 says no revenues earned
+interest_or_investment_income	not disclosed								Statement of operations rows 185-197 read: no interest or investment income line
+net_income	found	27,163	negative	units	USD	2010-04-30	12	195	NET LOSS printed in brackets; equals first line of cash flow statement (row 233)
+capital_expenditure	not disclosed								Cash flow statement rows 229-248 read: only operating and financing activities, no capital expenditure line

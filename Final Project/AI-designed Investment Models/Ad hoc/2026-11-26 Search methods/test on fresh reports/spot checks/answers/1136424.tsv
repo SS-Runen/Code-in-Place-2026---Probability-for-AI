@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	9,600,592	positive	units	USD	2009-12-31	12	1999	Line NET SALES in consolidated statements of operations
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		No interest or investment income line; only interest expense and net financing expense
+net_income	found	979,968	negative	units	USD	2009-12-31	12	2017	NET INCOME (LOSS) printed in brackets

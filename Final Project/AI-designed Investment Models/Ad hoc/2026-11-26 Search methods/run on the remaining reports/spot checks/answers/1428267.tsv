@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Mineral exploration company; read the statement of loss and comprehensive loss (rows 1294-1319) and found no revenue line; row 252 says no sales revenues in the 3 most recent fiscal years; the row 95 dash is from a selected-data table, not the statement
+capital_expenditure	found	21,524	negative	units	CAD	2015-06-30	12	1370	Additions to property and equipment in investing activities of the cash flow statement (rows 1348-1389); the larger line of additions to exploration and evaluation assets (384,451, row 1372) is not property and equipment; ties to the property and equipment note and to row 234

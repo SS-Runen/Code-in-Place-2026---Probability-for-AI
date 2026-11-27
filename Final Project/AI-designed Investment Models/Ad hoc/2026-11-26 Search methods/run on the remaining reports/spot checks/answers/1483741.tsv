@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	3,677,988	positive	thousands	CAD	2010-12-31	12	2070	Total revenues, consolidated statement of income (rows 2067-2070); products 3,253,632 plus services 424,356; statement header says thousands of Canadian dollars
+interest_or_investment_income	found	324	negative	thousands	CAD	2010-12-31	12	2091	Line Income under Interest expense (income), printed in brackets as a reduction of interest expense (rows 2089-2092); it is the only interest income line of the income statement
+net_income	found	155	positive	thousands	CAD	2010-12-31	12	2099	Net income (loss) 155 for 2010; ties to the first line of the cash flow statement (row 2125) and to the comprehensive income statement (row 2111); no owners/non-controlling split shown
+cash_from_operations	found	51,660	positive	thousands	CAD	2010-12-31	12	2140	Net cash provided by operating activities, consolidated statement of cash flows; no discontinued operations line
+capital_expenditure	found	61,682	negative	thousands	CAD	2010-12-31	12	2142	Purchase of property, plant and equipment, printed in brackets; main capital expenditure line of the cash flow statement

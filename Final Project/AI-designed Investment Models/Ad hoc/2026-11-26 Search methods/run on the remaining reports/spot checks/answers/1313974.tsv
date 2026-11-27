@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	5,225,781	positive	units	CAD	2012-05-31		2641	Balance sheet line Mining interests (Note 6), the only non-current asset line (exploration company; no separate property, plant and equipment line); total assets 5,501,613 ties to liabilities 107,262 plus equity 5,394,351
+revenue	not disclosed							2670	Statement of loss and comprehensive loss (rows 2670-2685) has no revenue line: only general and administration, interest income and flow-through premium; note 1 says the company has not earned revenue and the selected data show revenue Nil (rows 461, 1377); no number taken
+interest_or_investment_income	found	578	positive	units	CAD	2012-05-31	12	2683	Interest income line of the statement of loss and comprehensive loss, year ended May 31, 2012 (prior year 2,678)
+net_income	found	248,817	negative	units	CAD	2012-05-31	12	2685	Net loss and comprehensive loss for the year; equals first line of cash flow statement (row 2742)
+capital_expenditure	found	657,024	negative	units	CAD	2012-05-31	12	2752	Mineral property expenditures in investing activities of the cash flow statement; the only investing outflow line

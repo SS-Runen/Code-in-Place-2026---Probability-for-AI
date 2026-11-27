@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed			units		2008-12-31		284	No property or fixed asset line; total assets printed as a dash (cash nil); mineral claim of 22,500 was impaired in 2008
+revenue	found	0	positive	units	USD	2008-12-31	12	306	printed as a dash
+interest_or_investment_income	not disclosed			units		2008-12-31	12	306	No interest or investment income line in the statement of operations
+net_income	found	48,694	negative	units	USD	2008-12-31	12	312	Net loss for year 2008 printed in brackets
+cash_from_operations	found	63,344	negative	units	USD	2008-12-31	12	347	Net cash used in operating activities; as printed (listed adjustments sum to 62,344 from the net loss, so the printed total does not tie by 1,000)
+capital_expenditure	found	22,500	positive	units	USD	2008-12-31	12	349	Purchase of mineral claim, printed without brackets in investing activities

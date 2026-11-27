@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,059,255	positive	thousands	CAD	2010-08-31		892	Unlabelled closing total of the assets section of the consolidated balance sheet (rows 872-892); statement says thousands of Canadian dollars
+total_liabilities_and_equity	found	2,059,255	positive	thousands	CAD	2010-08-31		907	Unlabelled closing total after shareholders' equity; ties to total assets and to total liabilities 1,085,252 plus non-controlling interest 18,055 plus equity 955,948
+equity	found	955,948	positive	thousands	CAD	2010-08-31		906	Total shareholders' equity; non-controlling interest 18,055 (row 900) is shown outside the equity total on this balance sheet and is not included in the printed total
+physical_assets	found	161,585	positive	thousands	CAD	2010-08-31		887	Property, plant and equipment (note 5) as one line on the balance sheet
+revenue	found	836,221	positive	thousands	CAD	2010-08-31	12	919	Revenues line of the consolidated statement of income, year ended 2010-08-31
+interest_or_investment_income	not disclosed							919	Income statement rows 917-931 show no interest or investment income line; interest income 1,268 appears only in a note (row 1415) and in the cash flow supplement (row 1737)
+net_income	found	126,734	positive	thousands	CAD	2010-08-31	12	931	Net income for the year, after non-controlling interest 5,884; ties to first line of cash flow statement (row 986)
+cash_from_operations	found	144,066	positive	thousands	CAD	2010-08-31	12	1002	Cash provided by operating activities, cash flow statement year ended 2010-08-31
+capital_expenditure	found	83,049	negative	thousands	CAD	2010-08-31	12	1004	Additions to property, plant and equipment, printed in brackets

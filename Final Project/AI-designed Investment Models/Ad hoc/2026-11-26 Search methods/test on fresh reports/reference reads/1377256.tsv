@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	10,187,373	positive	units	USD	2010-12-31		761
+total_liabilities_and_equity	found	10,187,373	positive	units	USD	2010-12-31		781	Total Liabilities and Shareholders' Deficiency
+equity	found	6,627,503	negative	units	USD	2010-12-31		780	Total Shareholders' Deficiency, printed in brackets
+physical_assets	found	1,153,116	positive	units	USD	2010-12-31		759	Property, plant and equipment, net
+revenue	found	21,272,234	positive	units	USD	2010-12-31	12	788	Net revenue
+interest_or_investment_income	found	22,516	positive	units	USD	2010-12-31	12	796	Interest income
+net_income	found	4,010,747	positive	units	USD	2010-12-31	12	801	Net income/(loss)
+cash_from_operations	found	3,964,901	positive	units	USD	2010-12-31	12	827	Net cash provided by operating activities
+capital_expenditure	found	851,791	negative	units	USD	2010-12-31	12	831	Cash paid for property and equipment; other line: cash paid for land use right (3,792,591) at row 832
+shares	found	12,023,679	positive	units	USD	2011-05-02		35	Common stock outstanding on the cover; the balance sheet shows 10,613,679 at 2010-12-31; scale is count of shares, not currency

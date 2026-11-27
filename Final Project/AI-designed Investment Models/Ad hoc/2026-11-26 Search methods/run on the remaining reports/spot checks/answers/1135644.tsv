@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	101,936	positive	millions	EUR	2013-09-30		6034	Consolidated Statements of Financial Position, 9/30/13 column
+total_liabilities_and_equity	found	101,936	positive	millions	EUR	2013-09-30		6061	Ties to total assets
+equity	found	28,625	positive	millions	EUR	2013-09-30		6060	Total equity including non-controlling interests 514; shareholders of Siemens AG 28,111
+physical_assets	found	9,815	positive	millions	EUR	2013-09-30		6028	Property, plant and equipment, note 17, one line on balance sheet
+revenue	found	75,882	positive	millions	EUR	2013-09-30	12	5960	Consolidated Statements of Income, fiscal 2013
+interest_or_investment_income	found	948	positive	millions	EUR	2013-09-30	12	5968	Interest income line of the income statement
+net_income	found	4,284	positive	millions	EUR	2013-09-30	12	5978	Attributable to shareholders of Siemens AG; total net income 4,409 (row 5975) incl. non-controlling interests 126
+cash_from_operations	found	7,340	positive	millions	EUR	2013-09-30	12	6097	Continuing and discontinued operations total (continuing only 7,126 at row 6095); net income 4,409 on row 6077 ties
+capital_expenditure	found	1,869	negative	millions	EUR	2013-09-30	12	6099	Additions to intangible assets and property, plant and equipment; printed in brackets

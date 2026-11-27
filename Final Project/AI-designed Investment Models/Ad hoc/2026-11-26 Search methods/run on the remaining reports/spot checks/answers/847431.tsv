@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	217,495,491	positive	units	USD	2009-12-31	12	4354	Total revenues, consolidated statements of operations, year 2009; statement states no scale
+interest_or_investment_income	found	41,667,912	positive	units	USD	2009-12-31	12	4348	Net investment income (loss), 2009 column; statement states no scale
+net_income	found	45,463,283	positive	units	USD	2009-12-31	12	4366	Net income, 2009; ties to cash flow row 4423 and equity statement; row 4356 pick is net losses incurred expense line (wrong)

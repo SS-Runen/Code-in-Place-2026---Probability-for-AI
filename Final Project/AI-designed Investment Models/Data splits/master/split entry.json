@@ -1,0 +1,14 @@
+{
+ "split": "master",
+ "made": "2026-11-25T18:55:48",
+ "unit": "company_number",
+ "stratum": "industry_division",
+ "share": "1/5",
+ "seed_text": "2026-11-25_six_forty_four",
+ "units_table": "Processed data/Company list/companies.tsv",
+ "units_table_sha256": "d69a2abac429a6b5ead45f8da262f22a7c423d19b8f121a29d5e5061aacaeb4b",
+ "units": 21317,
+ "test_units": 4264,
+ "units_file_sha256": "07cd151515aa9f1c939b1250ebb39e1298dcadc1cf4819cd520fc8c08bd69672",
+ "decided_by": "the student; decision record, entries 33, 126, 127, 143 and 153"
+}

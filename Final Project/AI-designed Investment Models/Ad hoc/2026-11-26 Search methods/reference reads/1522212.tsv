@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2011-09-30		69
+total_liabilities_and_equity	not disclosed				USD	2011-09-30			The balance sheet prints no closing total of liabilities and equity; it ends with Total Stockholders' Equity of 2,000 (row 84) and shows no liabilities
+equity	found	2,000	positive	units	USD	2011-09-30		84	Total Stockholders' Equity
+physical_assets	not disclosed					2011-09-30			The only asset on the balance sheet is cash; no property, plant or equipment line
+revenue	not disclosed				USD	2011-09-30	3		No revenue line in the statement of operations; row 347 says the company has not generated revenues
+interest_or_investment_income	not disclosed				USD	2011-09-30	3		No such line in the statement of operations
+net_income	found	0	positive	units	USD	2011-09-30	3	99	Three months column printed as a dash; the period from inception 2011-04-20 to 2011-09-30 shows net loss (750)
+cash_from_operations	found	750	negative	units	USD	2011-09-30	5	121	Period is from inception 2011-04-20 to 2011-09-30 (about 5 months); printed as (750), net cash used in operating activities
+capital_expenditure	not disclosed				USD	2011-09-30	5		No capital expenditure line in the cash flow statement
+shares	found	20,000,000	positive	units		2011-09-30		49	Common Stock, par value $0.0001; only one class

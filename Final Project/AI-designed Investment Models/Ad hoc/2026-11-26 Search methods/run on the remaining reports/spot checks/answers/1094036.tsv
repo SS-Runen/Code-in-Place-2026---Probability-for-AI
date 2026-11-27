@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	35,802	positive	thousands	USD	2011-12-31		1338	FY2011 consolidated statement of financial position (F-4); programs picked 63,370 from the IFRS transition note (Jan 1 2010 Canadian GAAP) and 7,929 (user funds 2010 transition); ties to total liabilities 11,264 plus equity 24,538
+total_liabilities_and_equity	found	35,802	positive	thousands	USD	2011-12-31		1355	Total equity and liabilities in the FY2011 statement of financial position; equals total assets row 1338
+physical_assets	found	1,759	positive	thousands	USD	2011-12-31		1328	Property, plant and equipment net in the FY2011 statement of financial position; programs picked 7,774 from the Jan 1 2010 transition note; note 14 capital assets also 1,759
+interest_or_investment_income	found	194	positive	thousands	USD	2011-12-31	12	1965	Interest income 2011 in note 16; the income statement row 1375 shows Finance income 194 (same number); cash flow shows interest received 194; programs' 80 is the 2010 figure
+net_income	found	6,057	positive	thousands	USD	2011-12-31	12	1383	Profit attributable to shareholders of CryptoLogic (owners part); total profit 6,455 at row 1381; programs' picks were other years or the transition note

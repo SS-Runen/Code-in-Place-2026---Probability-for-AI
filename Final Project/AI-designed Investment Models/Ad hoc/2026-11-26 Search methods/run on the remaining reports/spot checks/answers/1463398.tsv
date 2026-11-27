@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,575,283	positive	thousands	RMB	2009-12-31		3128	Consolidated balance sheet RMB'000 column 2009 (USD column 230,780 not used)
+total_liabilities_and_equity	found	1,575,283	positive	thousands	RMB	2009-12-31		3155	Ties to total assets
+equity	found	1,192,260	positive	thousands	RMB	2009-12-31		3153	Total equity including noncontrolling interests 6,008; owners' part 1,186,252
+physical_assets	found	699,181	positive	thousands	RMB	2009-12-31		3121	Property, plant and equipment, net; ties to note row 3641
+revenue	found	820,295	positive	thousands	RMB	2009-12-31	12	3167	Sales 2009 (942,487 is 2008 as adjusted)
+interest_or_investment_income	found	2,296	positive	thousands	RMB	2009-12-31	12	3178	Interest income 2009
+net_income	found	172,431	positive	thousands	RMB	2009-12-31	12	3188	Net income attributable to Chemspec International Limited shareholders; total net income 177,152 at row 3186
+cash_from_operations	found	209,252	positive	thousands	RMB	2009-12-31	12	3270	Net cash provided by operating activities; starts from net income 177,152 which ties to income statement
+capital_expenditure	found	227,749	negative	thousands	RMB	2009-12-31	12	3272	Capital expenditures including interest capitalized, printed in brackets

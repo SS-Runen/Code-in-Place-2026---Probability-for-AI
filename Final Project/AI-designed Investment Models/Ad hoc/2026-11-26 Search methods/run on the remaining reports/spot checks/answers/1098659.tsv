@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,977,729	positive	thousands	USD	2009-12-31		4390	Consolidated balance sheet of Mediacom Communications Corporation, rows 4371-4411; ties to total liabilities and equity (row 4410); the independent reader's 299,761 is operating income (row 4426)
+total_liabilities_and_equity	found	3,977,729	positive	thousands	USD	2009-12-31		4410	Consolidated balance sheet closing total; equals total assets
+physical_assets	found	1,478,489	positive	thousands	USD	2009-12-31		4383	Property, plant and equipment, net, single line of the consolidated balance sheet; same figure in note 5 (row 5314)
+interest_or_investment_income	not disclosed								Income statement rows 4416-4439 read: only Interest expense, net (row 4427) is shown, no interest, investment or dividend income line; hit file has no rows for this item
+cash_from_operations	found	335,298	positive	thousands	USD	2009-12-31	12	4501	Net cash flows provided by operating activities, consolidated cash flow statement; first line net income 744,067 ties to income statement row 4434
+capital_expenditure	found	236,695	negative	thousands	USD	2009-12-31	12	4503	Capital expenditures, printed in brackets, main cash paid for property, plant and equipment line (investing activities)

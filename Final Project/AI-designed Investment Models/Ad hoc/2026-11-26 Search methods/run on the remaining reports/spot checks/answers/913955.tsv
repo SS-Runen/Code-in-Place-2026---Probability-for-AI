@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	449,651	positive	thousands	CAD	2012-12-31		2030	Balance Sheets of Aurizon Mines Ltd. (expressed in thousands of Canadian dollars); TOTAL ASSETS row 2030
+total_liabilities_and_equity	found	449,651	positive	thousands	CAD	2012-12-31		2048	Same balance sheet; ties to total assets
+equity	found	364,527	positive	thousands	CAD	2012-12-31		2047	Total shareholders' equity row 2047; no non-controlling interests (company has no subsidiaries); 85,124 + 364,527 = 449,651
+physical_assets	found	204,451	positive	thousands	CAD	2012-12-31		2026	Property, plant and equipment (note 9) as one line; mineral properties 5,285 is a separate line (row 2027) and not included
+revenue	found	223,558	positive	thousands	CAD	2012-12-31	12	2061	Statements of Comprehensive Income, Revenue line, year ended 2012-12-31
+interest_or_investment_income	found	2,236	positive	thousands	CAD	2012-12-31	12	2069	Finance income line (note 18: interest income on cash and short-term investments 2,236)
+net_income	found	31,807	positive	thousands	CAD	2012-12-31	12	2074	NET PROFIT; equals first line of cash flow statement row 2125; no non-controlling interests
+cash_from_operations	found	62,372	positive	thousands	CAD	2012-12-31	12	2136	Net cash provided by operating activities; no discontinued operations shown
+capital_expenditure	found	75,037	negative	thousands	CAD	2012-12-31	12	2138	Investing activities, Property, plant and equipment printed in brackets; mineral properties (650) is a separate line

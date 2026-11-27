@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	20,272	positive	thousands	USD	2009-12-31		3385	Consolidated balance sheet (rows 3377-3407): Total real estate (land 5,682 plus buildings and improvements net 14,590) printed as one line; total assets 27,587 equals total liabilities and partners' capital 27,587; "$" taken as USD (U.S. partnership)
+revenue	found	3,879	positive	thousands	USD	2009-12-31	12	3416	Consolidated statements of operations (rows 3412-3434): Rental revenue is the only revenue line, no separate total revenue line; net income 165 ties to cash flow first line (row 3466); "$" taken as USD (U.S. partnership)

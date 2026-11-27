@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	4,424,533	positive	units	USD	2010-06-30		486
+total_liabilities_and_equity	found	4,424,533	positive	units	USD	2010-06-30		504
+equity	found	2,067,814	positive	units	USD	2010-06-30		503	Total stockholders' equity
+physical_assets	found	2,315,009	positive	units	USD	2010-06-30		484	Property and equipment, net
+revenue	found	3,594,810	positive	units	USD	2010-06-30	12	511	Line named Sales
+interest_or_investment_income	not disclosed				USD			517	Income statement shows only Other income (expenses) of (32), no interest or investment income line
+net_income	found	5,416,808	negative	units	USD	2010-06-30	12	520	Net loss printed in brackets; MD&A text at row 254 gives a different figure but the statements were taken
+cash_from_operations	found	121,528	negative	units	USD	2010-06-30	12	567	Net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2010-06-30	12	569	Acquisition of property and equipment printed as a dash for 2010 (printed as a dash)
+shares	found	29,976,923	positive	units	USD	2010-10-13		33	Common stock; only one class

@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	2,208,801	positive	units	USD	2008-12-31	12	1416	Line named Sales in the consolidated statements of operations (rows 1413-1438); no scale stated so units
+interest_or_investment_income	not disclosed								Read statements of operations rows 1413-1438 and cash flow rows 1473-1510: only Interest expense (562,540) and Other income (1,774,388, write-off of indebtedness) are shown; no interest or investment income line; the search found no hit rows

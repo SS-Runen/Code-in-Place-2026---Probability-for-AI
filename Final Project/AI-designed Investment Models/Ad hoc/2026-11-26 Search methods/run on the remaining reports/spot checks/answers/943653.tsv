@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-09-30		55	Total line of the asset side printed as "$ -" (a dash); all asset lines are dashes; 10-Q of SIPP Industries Inc. for the quarter ended 2010-09-30; rows 39-72 read
+total_liabilities_and_equity	found	0	positive	units	USD	2010-09-30		71	Closing total printed as "$ -" (a dash); ties to total assets 0; rows 56-71 read
+equity	found	0	positive	units	USD	2010-09-30		70	Total shareholders' equity line printed as "-" (a dash); statement of shareholders' equity row 139 shows total $0; common stock 44,857 and additional paid in capital -44,857 offset
+physical_assets	found	0	positive	units	USD	2010-09-30		53	FIXED ASSETS - NBV printed as "-" (a dash)
+interest_or_investment_income	not disclosed								No interest, investment or dividend income line in the income statement (rows 75-97 read; only sales, cost of sales, expenses and an "OTHER INCOME & EXPENSES" line printed as a dash)
+capital_expenditure	not disclosed								Cash flow statement line "Capital expenditures" at row 111 has no number printed (blank, not even a dash); rows 100-127 read

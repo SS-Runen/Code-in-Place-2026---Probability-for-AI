@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,467,884	positive	thousands	USD	2009-12-31		2750	Consolidated Balance Sheets
+total_liabilities_and_equity	found	2,467,884	positive	thousands	USD	2009-12-31		2778	equals total assets
+equity	found	1,059,203	positive	thousands	USD	2009-12-31		2777	Total equity including noncontrolling interest 5,137; Sybase stockholders' equity 1,054,066
+physical_assets	found	67,863	positive	thousands	USD	2009-12-31		2744	Property, equipment and improvements, net
+revenue	found	1,170,569	positive	thousands	USD	2009-12-31	12	2790	Total revenues, consolidated statements of operations
+interest_or_investment_income	found	7,902	positive	thousands	USD	2009-12-31	12	2802	Interest income line
+net_income	found	164,017	positive	thousands	USD	2009-12-31	12	2811	Net income attributable to Sybase, Inc. (owners' part); total net income incl. noncontrolling interest 164,059 at row 2809; ties to cash flow first line
+cash_from_operations	found	384,100	positive	thousands	USD	2009-12-31	12	2899	Net cash provided by operating activities; no discontinued operations line
+capital_expenditure	found	34,201	negative	thousands	USD	2009-12-31	12	2906	Purchases of property, equipment and improvements; capitalized software 46,211 at row 2907 not taken

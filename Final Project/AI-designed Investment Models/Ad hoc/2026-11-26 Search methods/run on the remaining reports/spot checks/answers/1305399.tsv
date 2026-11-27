@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,107,057	positive	thousands	USD	2010-12-31		2542	Consolidated Balance Sheets (rows 2526-2559); the pick of row 1258 (1,099,429) was not read and is not the balance sheet
+total_liabilities_and_equity	found	1,107,057	positive	thousands	USD	2010-12-31		2558	Consolidated Balance Sheets; ties to total assets at row 2542
+equity	found	55,335	positive	thousands	USD	2010-12-31		2557	Total stockholders' equity, consolidated balance sheet; ties to row 2640 statement of changes in equity
+revenue	not disclosed								Bank holding company; income statement rows 2563-2609 read: no total revenue line; legitimate missing item (entry 344)

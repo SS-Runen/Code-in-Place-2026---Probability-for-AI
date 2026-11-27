@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,250,168	positive	units	USD	2010-03-31	12	1857	Contract Revenues on consolidated statements of operations; statement states no scale; programs' pick of 0 at row 3079 is discontinued operations (wrong)
+interest_or_investment_income	not disclosed				USD	2010-03-31	12		Consolidated statement of operations has no interest income line (only interest expense at row 1871); the 1 at row 3082 is interest income (expense) net inside discontinued operations note only

@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	8,274,393	positive	units	CAD	2012-09-30		2119	Consolidated Statements of Financial Position, Total Assets; ties to total liabilities and equity
+total_liabilities_and_equity	found	8,274,393	positive	units	CAD	2012-09-30		2143	Total Liabilities and Shareholders' Equity; equals total assets
+equity	found	1,568,451	positive	units	CAD	2012-09-30		2142	Total Shareholders' equity; ties to the statement of changes in equity row 2269
+physical_assets	found	6,301,847	positive	units	CAD	2012-09-30		2117	Property, plant and equipment (note 8) net; separate line for discontinued plant is a dash for 2012
+revenue	found	466,154	positive	units	CAD	2012-09-30	12	2158	Revenues subtotal (charter yacht income 444,421 plus interest income 21,733); the unlabelled total line
+net_income	found	166,157	negative	units	CAD	2012-09-30	12	2186	(Loss) / profit for the year (166,157); equals first line of cash flow statement row 2201 and total comprehensive loss row 2268
+capital_expenditure	found	0	positive	units	CAD	2012-09-30	12	2225	Purchase of tangible assets printed as a dash for 2012 (29,640 for 2011); no other purchase of PPE line in investing activities

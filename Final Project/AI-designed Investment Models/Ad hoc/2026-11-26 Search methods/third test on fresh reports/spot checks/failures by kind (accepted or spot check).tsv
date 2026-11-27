@@ -1,0 +1,325 @@
+cik	item	method	kind_of_outcome	detail	row_of_the_method	row_of_the_reference	note_of_the_reference
+354699	total_assets	accepted or spot check	same		1611	1611	"Balance sheet ""Total assets""; statements state no scale."
+354699	total_liabilities_and_equity	accepted or spot check	same		1637	1637	"""Total liabilities and shareholders' deficit""."
+354699	equity	accepted or spot check	same		1636	1636	"""Total shareholders' deficit"" printed in brackets; non controlling interest is a dash for 2009, so it equals the Advance Nanotech stockholders' deficit (row 163"
+354699	physical_assets	accepted or spot check	same		1606	1606	"""Property, plant and equipment, net""; a separate line for discontinued operations (row 1607) is blank for 2009 and 265,365 is printed in the 2008 column only (n"
+354699	revenue	accepted or spot check	same		1652	1652	"""Total revenue, net"" printed as a dash for the year ended 2009."
+354699	interest_or_investment_income	accepted or spot check	same		1661	1661	"""Interest income"" in Other income (expense); year ended December 31, 2009."
+354699	net_income	accepted or spot check	same		1676	1676	"""NET INCOME (LOSS) ATTRIBUTABLE TO ADVANCE NANOTECH, INC."" (part attributable to owners); the total including non controlling interest, ""Net income (loss)"", is "
+354699	cash_from_operations	accepted or spot check	other row, reference row was a candidate	before by under 50 rows	1845	1847	"""Net cash provided by (used in) operating activities"", year ended 2009, including discontinued operations; the continuing-operations line is 3,478,247 (row 1845"
+354699	capital_expenditure	accepted or spot check	same		1851	1851	"""Purchase of property, plant and equipment"" printed in brackets; another investing line, ""Development of patent technology"" 76,666 (row 1852), not taken."
+862022	total_assets	accepted or spot check	same		1049	1049	Statements of Assets, Liabilities and Trust Corpus (modified cash basis); total printed without a label under the two asset lines
+862022	total_liabilities_and_equity	accepted or spot check	same		1054	1054	Closing total of Liabilities and Trust Corpus
+862022	equity	accepted or spot check	same		1053	1053	Trust corpus (the trust's equity line); no non-controlling interests
+862022	physical_assets	accepted or spot check	same		1048	1048	Net profits interests in oil and gas properties - net (accumulated amortization 173,380,675 stated in row 1136)
+862022	revenue	accepted or spot check	same		1061	1061	Total income of the Statements of Distributable Income (net profits income 5,317,931 in row 1059 plus interest income 7,028); the statement has no line named re
+862022	interest_or_investment_income	accepted or spot check	same		1060	1060	Interest income (a)(b)
+862022	net_income	accepted or spot check	same		1064	1064	Distributable income, the bottom line of the Statements of Distributable Income; the trust has no line named net income
+862022	cash_from_operations	accepted or spot check	both none			0	Read the whole report: no cash flow statement exists (modified cash basis; the primary statements are assets/liabilities/corpus, distributable income, changes i
+862022	capital_expenditure	accepted or spot check	both none			0	No cash flow statement and no capital expenditure line; development costs of the underlying properties (row 1212) are deducted in computing net profits income a
+893739	total_assets	accepted or spot check	same		1330	1330	Consolidated Statements of Assets and Liabilities
+893739	total_liabilities_and_equity	accepted or spot check	both none			1330	The balance sheet prints no closing total of liabilities plus net assets; only Total liabilities (2,366,458) and Net assets (72,255,610) are printed
+893739	equity	accepted or spot check	same		1338	1338	Net assets (investment company; no separate non-controlling interest shown)
+893739	physical_assets	accepted or spot check	no value, reference row was no candidate			2309	Not a balance sheet line; Note 2 says property and equipment are included in Other assets and carried at this amount, cost less accumulated depreciation of 436,
+893739	revenue	accepted or spot check	same		1362	1362	Total investment income
+893739	interest_or_investment_income	accepted or spot check	value where the reference has none		1362	1355	Income statement shows four separate interest lines (unaffiliated 16,947 at row 1356; non-controlled affiliated 360,960 at row 1357; controlled affiliated 290,6
+893739	net_income	accepted or spot check	same		587	1399	Net decrease in net assets resulting from operations (printed in brackets); the statement has no line called net income
+893739	cash_from_operations	accepted or spot check	same		1444	1444	Net cash provided by operating activities
+893739	capital_expenditure	accepted or spot check	same		1446	1446	Purchase of fixed assets, printed in brackets
+907687	total_assets	accepted or spot check	same		2646	3867	Consolidated balance sheet total, unlabeled line under Other assets, net
+907687	total_liabilities_and_equity	accepted or spot check	same		3890	3890	Closing total line of the consolidated balance sheet, unlabeled line under Total shareholders' equity
+907687	equity	accepted or spot check	same		2647	3889	Total shareholders' equity; no non-controlling interests shown
+907687	physical_assets	accepted or spot check	same		3863	3863	Property and equipment, net
+907687	revenue	accepted or spot check	same		3901	3901	Net revenues; fiscal 2009 of 52 weeks
+907687	interest_or_investment_income	accepted or spot check	same		3910	3910	Line is 'Interest income and other, net' (net of expense, includes other items); no separate pure interest income line on the income statement
+907687	net_income	accepted or spot check	same		3913	3913	Net loss printed in brackets; no non-controlling interests shown
+907687	cash_from_operations	accepted or spot check	same		3988	3988	Net cash provided by operating activities; MD&A text at row 3086 prints 8,271 but the cash flow statement prints 8,272
+907687	capital_expenditure	accepted or spot check	same		3990	3990	Purchases of property and equipment, printed in brackets; no other such lines
+1029786	total_assets	accepted or spot check	same		4870	4870	Consolidated Balance Sheets (F-5), Total assets
+1029786	total_liabilities_and_equity	accepted or spot check	same		4891	4891	Total liabilities and equity
+1029786	equity	accepted or spot check	same		4890	4890	Total equity including noncontrolling interest 350.6; total shareholder's equity alone is 4,812.2 (row 4888)
+1029786	physical_assets	accepted or spot check	both none				Balance sheet (rows 4854-4892) has no property, plant and equipment or fixed assets line; insurance company. Real estate is only inside other investments and sh
+1029786	revenue	accepted or spot check	same		4825	4825	Consolidated Statements of Income (Loss), Total revenues
+1029786	interest_or_investment_income	accepted or spot check	same		4821	4821	Net investment income line of the income statement; gross investment income is 2,073.9 in note (row 6621)
+1029786	net_income	accepted or spot check	same		4843	4843	Net income attributable to NFS (owners); total net income including noncontrolling interest is 298.0 (row 4841)
+1029786	cash_from_operations	accepted or spot check	same		4957	4957	Net cash provided by operating activities
+1029786	capital_expenditure	accepted or spot check	both none				Cash flow statement (rows 4936-4984) has no purchases of property, plant and equipment line; investing lines are purchases of securities and mortgage loans only
+1053947	total_assets	accepted or spot check	same		1783	1783	Consolidated balance sheet (F-3); Mexican pesos (Ps.), in thousands.
+1053947	total_liabilities_and_equity	accepted or spot check	same		1809	1809	Consolidated balance sheet (F-3); Total Liabilities and Equity.
+1053947	equity	accepted or spot check	same		1808	1808	Total Equity including non-controlling interest of 1,520,600 (row 1807 shows total shareholders' equity of 16,563,646 for the owners only).
+1053947	physical_assets	accepted or spot check	same		1778	1778	Property, plant and equipment, net (balance sheet line, note 11).
+1053947	revenue	accepted or spot check	same		1819	1819	Net sales, consolidated income statement for the year ended 2014-12-31; continuing operations (wheat flour and Venezuela shown as discontinued).
+1053947	interest_or_investment_income	accepted or spot check	no value, reference row was a candidate			3516	Not a line of the income statement itself (the income statement shows only 'Comprehensive financing cost, net', row 1825); the Interest income line is in note 2
+1053947	net_income	accepted or spot check	same		1832	1832	Attributable to shareholders (owners); consolidated net income including non-controlling interest is 4,456,780 (row 1830); includes income from discontinued ope
+1053947	cash_from_operations	accepted or spot check	same		1963	1963	Net cash flows from operating activities, year 2014; includes 350,646 from discontinued operations (row 1961).
+1053947	capital_expenditure	accepted or spot check	same		1965	1965	Acquisitions of property, plant and equipment (printed in brackets). Other lines: Acquisition of intangible assets (17,126) row 1969; Acquisition of subsidiarie
+1067318	total_assets	accepted or spot check	same		4523	4523	Consolidated Statement of Financial Position, Total assets, Daimler AG (20-F, IFRS)
+1067318	total_liabilities_and_equity	accepted or spot check	same		4550	4550	Total equity and liabilities
+1067318	equity	accepted or spot check	same		4532	4532	Total equity including minority interest 1,566 (row 4531); equity attributable to shareholders of Daimler AG is 30,261 (row 4530)
+1067318	physical_assets	accepted or spot check	same		4506	4506	Property, plant and equipment (Note 10); equipment on operating leases 18,532 (row 4507) is a separate line and not included
+1067318	revenue	accepted or spot check	same		4445	4445	Consolidated Statement of Income (Loss), Revenue, year ended December 31 2009
+1067318	interest_or_investment_income	accepted or spot check	value where the reference has none		4456	5436	Face of the income statement shows only the net line Interest income (expense), net of 785 printed in brackets (row 4456); the gross line Interest and similar i
+1067318	net_income	accepted or spot check	same		4463	4463	Profit (loss) attributable to shareholders of Daimler AG, printed in brackets; total net profit (loss) incl. minority interest is 2,644 in brackets (row 4461)
+1067318	cash_from_operations	accepted or spot check	same		4614	4614	Cash provided by (used for) operating activities, consolidated, year 2009
+1067318	capital_expenditure	accepted or spot check	same		4615	4615	Additions to property, plant and equipment printed in brackets; other line: Additions to intangible assets 1,422 in brackets (row 4616)
+1079996	total_assets	accepted or spot check	same		1364	1364	Balance sheet, Total Assets
+1079996	total_liabilities_and_equity	accepted or spot check	same		1377	1377	Total liabilities and stockholders equity
+1079996	equity	accepted or spot check	same		1376	1376	Total stockholders' equity; no non-controlling interests shown
+1079996	physical_assets	accepted or spot check	same		1360	1360	Furniture, equipment and computer software at cost, less accumulated depreciation
+1079996	revenue	accepted or spot check	same		1388	1388	Commissions and fees (only revenue line; total revenue)
+1079996	interest_or_investment_income	accepted or spot check	same		1398	1398	Interest income
+1079996	net_income	accepted or spot check	same		1402	1402	Net income (loss) for the year; includes 15,605,553 gain on sale of assets
+1079996	cash_from_operations	accepted or spot check	same		1453	1453	Net cash (used in) provided by operating activities, printed in brackets
+1079996	capital_expenditure	accepted or spot check	same		1461	1461	Purchase of furniture, equipment and computer software, printed in brackets; the only such line
+1081188	total_assets	accepted or spot check	same		731	731	printed as $0 (Total Assets)
+1081188	total_liabilities_and_equity	accepted or spot check	same		745	745	printed as $0 (Total Liabilities and Stockholders' Equity (Deficit))
+1081188	equity	accepted or spot check	same		744	744	Total stockholders' equity (deficit) printed in brackets
+1081188	physical_assets	accepted or spot check	both none			731	no property, plant or equipment line; balance sheet shows only cash of $0
+1081188	revenue	accepted or spot check	same		765	765	printed as $0 for year ended January 31, 2004
+1081188	interest_or_investment_income	accepted or spot check	both none			766	no interest or investment income line in the statement of operations
+1081188	net_income	accepted or spot check	same		769	769	Net income (loss) printed in brackets; year ended January 31, 2004
+1081188	cash_from_operations	accepted or spot check	same		830	830	printed as 0 for year ended January 31, 2004
+1081188	capital_expenditure	accepted or spot check	both none			832	no capital expenditure line; investing activities show only a dash row and a total of 0
+1096841	total_assets	accepted or spot check	same		709	709	Case Financial, Inc. 10-K for the year ended 2009-09-30; consolidated balance sheet
+1096841	total_liabilities_and_equity	accepted or spot check	same		727	726	
+1096841	equity	accepted or spot check	same		725	725	Total stockholders' equity (deficit), printed in brackets
+1096841	physical_assets	accepted or spot check	no value, reference row was no candidate			1209	The balance sheet has no property and equipment line; Note 4 shows gross 20,239 less accumulated depreciation (20,239) giving net $ 0
+1096841	revenue	accepted or spot check	same		736	735	Net Revenue printed as a dash; the statement of operations is headed Unaudited in the text but is within the audited financial statements; discontinued operatio
+1096841	interest_or_investment_income	accepted or spot check	same		746	746	Interest income printed as a dash for 2009 (10,270 in 2008)
+1096841	net_income	accepted or spot check	same		754	754	Net income (loss), printed in brackets
+1096841	cash_from_operations	accepted or spot check	same		798	800	Net cash (used by) provided by operating activities, printed in brackets
+1096841	capital_expenditure	accepted or spot check	both none			802	No purchase of property and equipment line; investing activities printed as a dash
+1099980	total_assets	accepted or spot check	same		1301	1301	Consolidated balance sheet, printed in whole dollars
+1099980	total_liabilities_and_equity	accepted or spot check	same		1322	1322	
+1099980	equity	accepted or spot check	same		1321	1321	Total Stockholders' Equity (Deficit), printed in brackets; no non-controlling interest shown
+1099980	physical_assets	accepted or spot check	same		1296	1296	"Line ""Bank premises and equipment, net"""
+1099980	revenue	accepted or spot check	both none			1335	The income statement has no total revenue line; it shows Total Interest Income 39,984,527 (row 1335) and Total Noninterest Income 2,161,223 (row 1352); nothing 
+1099980	interest_or_investment_income	accepted or spot check	same		1335	1335	"Line ""Total Interest Income"""
+1099980	net_income	accepted or spot check	same		1365	1365	"Line ""Net (Loss) Income"", printed in brackets"
+1099980	cash_from_operations	accepted or spot check	same		1440	1440	"Line ""Net Cash Provided By Operating Activities"""
+1099980	capital_expenditure	accepted or spot check	same		1454	1454	"Line ""Purchase of property and equipment"", printed in brackets"
+1103993	total_assets	accepted or spot check	same		1810	1810	Consolidated balance sheet, December 31, 2009 column (statements state no scale)
+1103993	total_liabilities_and_equity	accepted or spot check	same		1841	1841	Closing total of liabilities and stockholders' equity (deficiency); the balance sheet shows conditionally redeemable Series B preferred stock of 250,000 between
+1103993	equity	accepted or spot check	same		1840	1840	Total stockholders' equity (deficiency), printed in brackets; excludes the 250,000 conditionally redeemable Series B preferred stock shown outside equity; no no
+1103993	physical_assets	accepted or spot check	same		1805	1805	"Line ""Equipment, net of accumulated depreciation""; the only property-type line"
+1103993	revenue	accepted or spot check	same		1859	1859	Total revenues of casino games, product sales and other, year ended December 31, 2009
+1103993	interest_or_investment_income	accepted or spot check	same		1874	1874	"Line ""Interest income and other"" printed in brackets; it is a combined interest and other line and is a net expense in 2009"
+1103993	net_income	accepted or spot check	same		1875	1875	Net loss, printed in brackets; net loss attributed to common stockholders after preferred dividends is (5,742,764) in row 1877
+1103993	cash_from_operations	accepted or spot check	same		1966	1966	Net cash used in operating activities, printed in brackets
+1103993	capital_expenditure	accepted or spot check	same		1968	1968	"Line ""Purchase of property and equipment"", printed in brackets; other related line: capitalization of engineering costs (631,899) in operating activities, row 1"
+1266605	total_assets	accepted or spot check	same		101	101	Condensed consolidated balance sheet of CCH II, LLC; successor column March 31, 2010.
+1266605	total_liabilities_and_equity	accepted or spot check	same		116	116	Total liabilities and members' equity.
+1266605	equity	accepted or spot check	same		115	115	Total members' equity including noncontrolling interest of 234; CCH II member's equity alone is 1,442 (row 113/114).
+1266605	physical_assets	accepted or spot check	same		95	95	Property, plant and equipment, net of accumulated depreciation.
+1266605	revenue	accepted or spot check	same		127	127	REVENUES, three months ended March 31, 2010 (successor).
+1266605	interest_or_investment_income	accepted or spot check	both none				Income statement shows only 'Interest expense, net' (204) at row 136; no separate interest or investment income line.
+1266605	net_income	accepted or spot check	same		144	144	Net income - CCH II member (part attributable to the owner); consolidated net income including noncontrolling interest is 37 (row 142).
+1266605	cash_from_operations	accepted or spot check	same		168	168	Net cash flows from operating activities, three months ended March 31, 2010.
+1266605	capital_expenditure	accepted or spot check	same		170	170	Purchases of property, plant and equipment, printed (310); other related line: change in accrued expenses related to capital expenditures (15) at row 171.
+1290729	total_assets	accepted or spot check	same		1446	1446	Consolidated balance sheet of Rio Holdings, Inc. and subsidiary (F-4)
+1290729	total_liabilities_and_equity	accepted or spot check	same		1477	1477	Total liabilities and stockholders' equity (F-4)
+1290729	equity	accepted or spot check	same		1476	1476	Total stockholders' equity; no non-controlling interest line shown
+1290729	physical_assets	accepted or spot check	same		1440	1440	Property, plant and equipment, net printed as a dash for 2009 (223,034 for 2008); Grande Operating was deconsolidated on 2009-09-14
+1290729	revenue	accepted or spot check	same		1486	1486	Operating revenues, year 2009 (includes Grande Operating only through 2009-09-13; none afterwards)
+1290729	interest_or_investment_income	accepted or spot check	same		1497	1497	Interest income line in other income (expense)
+1290729	net_income	accepted or spot check	same		1505	1505	Net income (loss) for 2009; no owner/non-controlling split shown
+1290729	cash_from_operations	accepted or spot check	same		1557	1557	Net cash provided by operating activities
+1290729	capital_expenditure	accepted or spot check	same		1559	1559	Purchases of property, plant and equipment, printed in brackets in the cash flow statement; the MD&A table at row 669 shows 13,769 for the same line, a differen
+1296785	total_assets	accepted or spot check	same		106	106	Seneca Gaming Corporation 10-Q; balance sheet at June 30, 2010
+1296785	total_liabilities_and_equity	accepted or spot check	same		124	124	Line is named Total liabilities and capital
+1296785	equity	accepted or spot check	same		123	123	No total-capital line on the balance sheet; the only capital line is Retained earnings; same figure as Ending capital balance in row 161; wholly owned by the Se
+1296785	physical_assets	accepted or spot check	same		103	103	Line Property and equipment, net
+1296785	revenue	accepted or spot check	same		143	143	Net revenues, three months ended June 30, 2010; gross revenue 166,671 (row 141) is before promotional allowances; nine months net revenues 426,228
+1296785	interest_or_investment_income	accepted or spot check	same		156	156	Interest income, three months; nine months 54
+1296785	net_income	accepted or spot check	same		158	158	Net income (loss), three months ended June 30, 2010; nine months 52,511
+1296785	cash_from_operations	accepted or spot check	same		186	186	Net cash provided by operating activities, nine months (the cash flow statement shows only nine months)
+1296785	capital_expenditure	accepted or spot check	same		188	188	Purchases of property and equipment, nine months; other investing line: Land acquisition costs (612) row 191
+1317405	total_assets	accepted or spot check	same		2686	2686	Balance sheet of Ready Mix, Inc.; no scale statement printed, so units
+1317405	total_liabilities_and_equity	accepted or spot check	same		2704	2704	
+1317405	equity	accepted or spot check	same		2703	2703	Total stockholders' equity; no non-controlling interests shown
+1317405	physical_assets	accepted or spot check	same		2683	2683	Property and equipment, net
+1317405	revenue	accepted or spot check	same		2717	2717	Total revenue (revenue 26,994,749 plus related parties 10,201)
+1317405	interest_or_investment_income	accepted or spot check	same		2725	2725	Interest income
+1317405	net_income	accepted or spot check	same		2731	2731	Net income (loss) printed in brackets
+1317405	cash_from_operations	accepted or spot check	same		2775	2775	Net cash provided by (used in) operating activities, printed in brackets
+1317405	capital_expenditure	accepted or spot check	same		2777	2777	Purchase of property and equipment, printed in brackets; only such line
+1328798	total_assets	accepted or spot check	same		3663	3663	Consolidated balance sheet. The unaudited five-year record (row 9772) prints 5,271 and is not a primary statement.
+1328798	total_liabilities_and_equity	accepted or spot check	both none				The balance sheet is in net-assets form: it prints Total liabilities (4,248), Net assets 1,025 and Total equity 1,025, but no closing line of liabilities plus e
+1328798	equity	accepted or spot check	same		3692	3692	Total equity including non-controlling interests of 11; equity attributable to equity holders of the parent is 1,014 (row 3690).
+1328798	physical_assets	accepted or spot check	same		3645	3646	Property, plant and equipment on the balance sheet, net book value (note 11).
+1328798	revenue	accepted or spot check	same		3584	3584	Total revenue of continuing operations, Total column of the consolidated income statement.
+1328798	interest_or_investment_income	accepted or spot check	same		3590	3590	Financial income line of the income statement. Note 7 (row 4741) shows interest income on bank deposits 9, other interest and similar income 2, foreign exchange
+1328798	net_income	accepted or spot check	same		3600	3600	Loss attributable to equity holders of the parent, printed (518 ). Total loss for the year including non-controlling interests is (514) (row 3599).
+1328798	cash_from_operations	accepted or spot check	same		3787	3787	Net cash flow from operating activities, after tax paid of (32). Cash generated from operations before tax is 170 (row 3785).
+1328798	capital_expenditure	accepted or spot check	same		3791	3791	Purchase of property, plant and equipment, printed (16 ). Other line: purchase of intangible assets (10) (row 3792).
+1329184	total_assets	accepted or spot check	same		115	115	Consolidated balance sheet, unaudited
+1329184	total_liabilities_and_equity	accepted or spot check	same		133	133	
+1329184	equity	accepted or spot check	same		132	132	Total stockholders' equity (deficit) printed in brackets
+1329184	physical_assets	accepted or spot check	same		109	109	Line 'Property and equipment, net' printed as a dash; land 728 (row 110) and mineral rights 1,000 (row 111) are separate lines
+1329184	revenue	accepted or spot check	same		171	171	Revenues printed as a dash; three months ended 2009-12-31 (six months also a dash)
+1329184	interest_or_investment_income	accepted or spot check	both none			181	Income statement shows only 'Interest, net' as an expense (76) in brackets, no interest income line
+1329184	net_income	accepted or spot check	same		186	186	Net loss three months; six months net loss is 4,923
+1329184	cash_from_operations	accepted or spot check	same		226	226	Net cash (used in) operating activities, six months
+1329184	capital_expenditure	accepted or spot check	same		228	228	Purchase of property and equipment printed as a dash for the six months; cumulative column (3,794) not used
+1329605	total_assets	accepted or spot check	same		779	779	Consolidated balance sheet, no scale stated so units
+1329605	total_liabilities_and_equity	accepted or spot check	same		811	811	
+1329605	equity	accepted or spot check	same		810	810	Total stockholders' equity; no non-controlling interest shown
+1329605	physical_assets	accepted or spot check	same		777	777	Property and equipment, net (oil and gas properties full cost, land, equipment less accumulated DD&A and impairment)
+1329605	revenue	accepted or spot check	same		818	818	Oil and gas sales, continuing operations; Maverick discontinued operations revenue excluded from the statement
+1329605	interest_or_investment_income	accepted or spot check	same		829	829	Interest income, continuing operations
+1329605	net_income	accepted or spot check	same		841	841	Net loss after discontinued operations (loss before discontinued operations 3,193,389 at row 840); no non-controlling interest shown
+1329605	cash_from_operations	accepted or spot check	same		892	892	Cash provided by (used in) operating activities, total including discontinued operations; continuing operations only 4,610,998 at row 890
+1329605	capital_expenditure	accepted or spot check	same		894	894	Purchases of property and equipment, printed in brackets
+1340752	total_assets	accepted or spot check	same		2774	2774	Consolidated balance sheet; statement shows whole dollars with no scale statement
+1340752	total_liabilities_and_equity	accepted or spot check	same		2792	2792	Line printed as Total liabilities and stockholders' (deficit)
+1340752	equity	accepted or spot check	same		2791	2791	Total stockholders' deficit printed in brackets; no non-controlling interests shown
+1340752	physical_assets	accepted or spot check	same		2770	2769	Property and equipment - net
+1340752	revenue	accepted or spot check	same		2806	2806	Total revenues, year ended 2009-12-31
+1340752	interest_or_investment_income	accepted or spot check	same		2815	2815	Interest income under Other (expense) income
+1340752	net_income	accepted or spot check	same		2819	2819	Net loss printed in brackets; the loss attributable to common stockholders is the same figure (row 2821)
+1340752	cash_from_operations	accepted or spot check	same		2895	2895	Net cash used in operating activities, printed in brackets
+1340752	capital_expenditure	accepted or spot check	same		2899	2899	Purchase of property and equipment, printed in brackets; no other capex line
+1350071	total_assets	accepted or spot check	same		87	87	printed as a dash
+1350071	total_liabilities_and_equity	accepted or spot check	same		110	110	printed as a dash
+1350071	equity	accepted or spot check	same		108	108	total stockholders' equity printed in brackets (deficit)
+1350071	physical_assets	accepted or spot check	both none				balance sheet has only prepaid expenses as current asset and no property or equipment line
+1350071	revenue	accepted or spot check	same		125	125	printed as a dash; three months ended March 31, 2010
+1350071	interest_or_investment_income	accepted or spot check	both none				income statement shows no interest or investment income line
+1350071	net_income	accepted or spot check	same		147	147	net loss for the three months ended March 31, 2010
+1350071	cash_from_operations	accepted or spot check	same		184	184	nine months ended March 31, 2010 (cash flow statement shows nine months only); label on row 183
+1350071	capital_expenditure	accepted or spot check	both none				cash flow statement has no purchase of property or equipment line
+1365554	total_assets	accepted or spot check	same		1409	1409	Unlabeled total line under current assets (cash, amounts receivable, prepaid expenses); statements stated in U.S. dollars
+1365554	total_liabilities_and_equity	accepted or spot check	same		1423	1423	Closing line of the balance sheet, unlabeled
+1365554	equity	accepted or spot check	same		1422	1422	Stockholders' (deficiency) equity total, unlabeled line printed in brackets; also stated as stockholders' deficiency of $93,097 in Note 1 (row 1552)
+1365554	physical_assets	accepted or spot check	both none				No property, plant and equipment or similar line on the balance sheet; assets are only cash, amounts receivable and prepaid expenses; mineral property costs are
+1365554	revenue	accepted or spot check	same		1445	1445	Revenue line printed as a dash for the year ended April 30, 2010
+1365554	interest_or_investment_income	accepted or spot check	both none			12	
+1365554	net_income	accepted or spot check	same		1456	1457	Net Loss For The Period, printed in brackets; no non-controlling interests
+1365554	cash_from_operations	accepted or spot check	same		1487	1487	Unlabeled subtotal at the end of the Operating Activities block, printed in brackets under the heading Cash Flows (Used In) Provided By
+1365554	capital_expenditure	accepted or spot check	both none			12	
+1367001	total_assets	accepted or spot check	same		1882	1882	Consolidated balance sheet
+1367001	total_liabilities_and_equity	accepted or spot check	same		1903	1903	Total liabilities and stockholders' (deficit) equity
+1367001	equity	accepted or spot check	same		1902	1902	Total stockholders' (deficit) equity, printed in brackets; no non-controlling interest shown
+1367001	physical_assets	accepted or spot check	same		1878	1878	Property and equipment, net
+1367001	revenue	accepted or spot check	same		1916	1916	Total revenues, year ended 2009-12-31
+1367001	interest_or_investment_income	accepted or spot check	both none				Income statement shows interest expense only; only 'Other income, net' of 1,496 (row 1930) which is not stated as interest income
+1367001	net_income	accepted or spot check	same		1934	1934	NET LOSS, printed in brackets; before preferred dividends (net loss attributable to common 5,340,773 at row 1936)
+1367001	cash_from_operations	accepted or spot check	same		2000	2000	Net cash used in operating activities, printed in brackets
+1367001	capital_expenditure	accepted or spot check	same		2002	2002	Acquisition of equipment, printed in brackets; no other capex line
+1368192	total_assets	accepted or spot check	same		5922	5922	Consolidated balance sheet, TOTAL ASSETS
+1368192	total_liabilities_and_equity	accepted or spot check	same		5946	5946	Consolidated balance sheet, TOTAL LIABILITIES AND SHAREHOLDERS' EQUITY
+1368192	equity	accepted or spot check	same		5945	5945	Total Shareholders' Equity; no non-controlling interest shown
+1368192	physical_assets	accepted or spot check	same		5917	5917	PROPERTY, PLANT AND EQUIPMENT, NET line; a separate line PROPERTY, PLANT AND EQUIPMENT, IDLE 1,808,401 is at row 5918; Note 8 total net property and equipment i
+1368192	revenue	accepted or spot check	same		5959	5959	Line SALES of consolidated statement of income; fiscal year ended December 25, 2010
+1368192	interest_or_investment_income	accepted or spot check	both none				Income statement shows only Interest expense (325,969) at row 5970 and no interest or investment income line; MD&A row 3388 speaks of interest expense net of in
+1368192	net_income	accepted or spot check	same		5979	5979	NET INCOME; no non-controlling interest shown
+1368192	cash_from_operations	accepted or spot check	same		6057	6057	Net cash provided by operating activities, fiscal year ended December 25, 2010
+1368192	capital_expenditure	accepted or spot check	same		6059	6059	Purchase of fixed assets, printed in brackets; no other capital expenditure line in investing activities
+1403788	total_assets	accepted or spot check	no value, reference row was no candidate			701	Balance sheet prints no separate total assets line; Cash is the only asset (current assets: Cash). MD&A row 521 states assets equal $7,144 comprised exclusively
+1403788	total_liabilities_and_equity	accepted or spot check	same		712	712	"Closing unlabeled total line ""$ 7,144 $ 20,069"" under the equity section."
+1403788	equity	accepted or spot check	same		711	711	Total Stockholders' Equity (Deficit) printed in brackets.
+1403788	physical_assets	accepted or spot check	both none				Balance sheet shows only Cash; no property, plant and equipment or similar line.
+1403788	revenue	accepted or spot check	same		726	726	Revenue printed as a dash for the year ended December 31, 2010.
+1403788	interest_or_investment_income	accepted or spot check	both none				No interest or investment income line in the statement of operations.
+1403788	net_income	accepted or spot check	same		731	731	NET (LOSS) printed in brackets; no non-controlling interests.
+1403788	cash_from_operations	accepted or spot check	same		536	780	Net Cash (Used In) Operating Activities printed in brackets.
+1403788	capital_expenditure	accepted or spot check	both none				No capital expenditure line in the cash flow statement; MD&A row 537 shows investing activities as a dash.
+1403997	total_assets	accepted or spot check	same		125	125	
+1403997	total_liabilities_and_equity	accepted or spot check	same		140	140	
+1403997	equity	accepted or spot check	same		139	139	Total stockholders' equity (deficit) printed in brackets
+1403997	physical_assets	accepted or spot check	same		123	123	Fixed assets net of accumulated depreciation of $27,975
+1403997	revenue	accepted or spot check	same		151	151	printed as a dash; three months ended January 31, 2010
+1403997	interest_or_investment_income	accepted or spot check	same		159	159	Line is 'Interest income (expense)' printed in brackets for three months; six months is (5,332)
+1403997	net_income	accepted or spot check	same		164	164	Net loss, three months; six months is (350,804)
+1403997	cash_from_operations	accepted or spot check	same		190	190	Net cash used in operating activities, six months (cash flow statement shows six months only)
+1403997	capital_expenditure	accepted or spot check	same		192	192	Acquisitions of fixed assets, printed as a dash for six months
+1407007	total_assets	accepted or spot check	same		1660	1660	Consolidated Statements of Financial Position, Exhibit 99.2
+1407007	total_liabilities_and_equity	accepted or spot check	same		1680	1680	Total Liabilities and Equity
+1407007	equity	accepted or spot check	same		1679	1679	Total Equity; no non-controlling interests shown
+1407007	physical_assets	accepted or spot check	same		1656	1656	Plant and equipment, net (note 13); mineral properties and development costs, net 497,995 (row 1657) is a separate balance sheet line and is not included
+1407007	revenue	accepted or spot check	same		1690	1690	Sales
+1407007	interest_or_investment_income	accepted or spot check	value where the reference has none		1702	1702	The income statement shows no interest or dividend income line; its only related line is Investment and other income (loss) (1,396) printed as a net loss (row 1
+1407007	net_income	accepted or spot check	same		1706	1706	Net income; no non-controlling interests shown
+1407007	cash_from_operations	accepted or spot check	same		1740	1740	Net cash provided by operating activities
+1407007	capital_expenditure	accepted or spot check	same		1751	1751	Purchase of plant and equipment printed in brackets; other investing line: Mineral property expenditures (13,252) row 1752
+1411460	total_assets	accepted or spot check	same		581	581	printed as a dash
+1411460	total_liabilities_and_equity	accepted or spot check	same		595	595	printed as a dash
+1411460	equity	accepted or spot check	same		594	594	total shareholders' equity (deficit) printed in brackets
+1411460	physical_assets	accepted or spot check	both none				balance sheet shows only cash (a dash at 2009-08-31); no property, plant or equipment line
+1411460	revenue	accepted or spot check	same		603	603	printed as a dash; fiscal year ended 2009-08-31
+1411460	interest_or_investment_income	accepted or spot check	same		612	612	line Interest income under Other Income (Expense)
+1411460	net_income	accepted or spot check	same		616	616	Net (Loss) printed in brackets
+1411460	cash_from_operations	accepted or spot check	same		633	633	printed in brackets on the line Net cash provided by operation activities
+1411460	capital_expenditure	accepted or spot check	both none				cash flow statement has no capital expenditure line; investing activities section shows only dashes (row 635)
+1414937	total_assets	accepted or spot check	same		3223	3223	Consolidated balance sheet of UCI Holdco, Inc.
+1414937	total_liabilities_and_equity	accepted or spot check	same		3246	3246	Line is named Total liabilities and equity (deficit)
+1414937	equity	accepted or spot check	same		3245	3245	Total equity (deficit) including noncontrolling interest of 1,810; the part of UCI Holdco, Inc. shareholders alone is 9,154 (row 3243)
+1414937	physical_assets	accepted or spot check	same		3217	3217	Property, plant and equipment, net
+1414937	revenue	accepted or spot check	same		3258	3258	Net sales, consolidated income statement
+1414937	interest_or_investment_income	accepted or spot check	both none				Income statement shows only Interest expense, net (60,469) in row 3270, a net expense; no separate interest or investment income line
+1414937	net_income	accepted or spot check	same		3279	3279	Net income attributable to UCI Holdco, Inc. (the owners); total net income including noncontrolling interest is 8,522 (row 3277)
+1414937	cash_from_operations	accepted or spot check	same		3312	3312	Net cash provided by operating activities
+1414937	capital_expenditure	accepted or spot check	same		3316	3316	Capital expenditures printed in brackets; the only purchase-of-PP&E line
+1431656	total_assets	accepted or spot check	same		1513	1513	Consolidated balance sheet; row number is the first number on the line of the text file
+1431656	total_liabilities_and_equity	accepted or spot check	same		1541	1541	Total liabilities and stockholders' equity
+1431656	equity	accepted or spot check	same		1540	1540	Total stockholders' equity including noncontrolling interests of 6,520; the part for NCO Group, Inc. stockholders alone is 80,406 (row 1538)
+1431656	physical_assets	accepted or spot check	same		1504	1504	Property and equipment, net
+1431656	revenue	accepted or spot check	same		1554	1554	Total revenues, year ended December 31, 2010
+1431656	interest_or_investment_income	accepted or spot check	same		1565	1565	Line 'Interest and investment income' under other income (expense)
+1431656	net_income	accepted or spot check	same		1573	1573	Net loss attributable to NCO Group, Inc. (owners' part); total net loss including noncontrolling interests is 155,713 (row 1571)
+1431656	cash_from_operations	accepted or spot check	same		1656	1656	Net cash provided by operating activities
+1431656	capital_expenditure	accepted or spot check	same		1661	1661	Purchases of property and equipment, printed in brackets; other investing lines (purchases of accounts receivable 12,709) not taken
+1445193	total_assets	accepted or spot check	both none			169	The balance sheet has no asset lines and no total assets line; only liabilities and deficit are shown. Total liabilities and stockholder's deficit is printed as
+1445193	total_liabilities_and_equity	accepted or spot check	same		169	169	Printed as a dash.
+1445193	equity	accepted or spot check	same		168	168	Total Stockholder's Deficit, printed in brackets.
+1445193	physical_assets	accepted or spot check	both none			169	No property or fixed asset line; the company has no assets.
+1445193	revenue	accepted or spot check	both none			34	No revenue line in the statement of operations; cover page says revenues for the most recent fiscal year: None.
+1445193	interest_or_investment_income	accepted or spot check	both none			178	No interest or investment income line in the statement of operations.
+1445193	net_income	accepted or spot check	same		179	179	Net loss, printed in brackets.
+1445193	cash_from_operations	accepted or spot check	same		207	207	Net Cash Used In Operating Activities, printed in brackets.
+1445193	capital_expenditure	accepted or spot check	both none			207	No investing activities in the cash flow statement.
+1463243	total_assets	accepted or spot check	same		64	64	
+1463243	total_liabilities_and_equity	accepted or spot check	same		78	78	
+1463243	equity	accepted or spot check	same		77	77	Total stockholder's equity printed in brackets (deficit)
+1463243	physical_assets	accepted or spot check	both none				Balance sheet shows only cash; no property, plant or equipment line
+1463243	revenue	accepted or spot check	both none				No revenue line in the statement of operations; notes say no revenues since inception (rows 161, 208)
+1463243	interest_or_investment_income	accepted or spot check	both none				Only interest expense - related party (237, row 94) is shown; no interest income line
+1463243	net_income	accepted or spot check	same		95	95	Net earnings (loss) for three months ending March 31, 2011
+1463243	cash_from_operations	accepted or spot check	same		142	143	Net cash provided by (used in) operating activities, three months ending March 31, 2011 (number is on row 143, label starts on row 142)
+1463243	capital_expenditure	accepted or spot check	both none				No investing activities or capital expenditure line in the cash flow statement
+1466057	total_assets	accepted or spot check	same		338	338	printed as a dash
+1466057	total_liabilities_and_equity	accepted or spot check	same		349	349	printed as a dash
+1466057	equity	accepted or spot check	same		348	348	total shareholders' deficit printed in brackets on an unlabeled line
+1466057	physical_assets	accepted or spot check	both none				
+1466057	revenue	accepted or spot check	same		360	360	printed as a dash
+1466057	interest_or_investment_income	accepted or spot check	both none				
+1466057	net_income	accepted or spot check	same		363	363	net loss printed in brackets
+1466057	cash_from_operations	accepted or spot check	same		380	380	net cash used in operating activities printed in brackets
+1466057	capital_expenditure	accepted or spot check	both none				
+1476678	total_assets	accepted or spot check	same		172	172	Printed as $ 0 (shell company with no assets)
+1476678	total_liabilities_and_equity	accepted or spot check	same		184	184	Printed as $ 0
+1476678	equity	accepted or spot check	same		183	183	Total Stockholders' Deficit printed in brackets
+1476678	physical_assets	accepted or spot check	both none				No property or equipment line; the company has no assets (rows 125 and 172)
+1476678	revenue	accepted or spot check	both none				No revenue line in the statement of operations; text states no revenues since inception (row 127)
+1476678	interest_or_investment_income	accepted or spot check	both none				No such line in the statement of operations
+1476678	net_income	accepted or spot check	same		193	193	Net Loss printed in brackets; period is August 14 2009 (inception) to December 31 2009, about 4.5 months
+1476678	cash_from_operations	accepted or spot check	same		219	219	Net Cash from Operations printed as 0; same inception period of about 4.5 months
+1476678	capital_expenditure	accepted or spot check	both none				No investing activities or capital expenditure line in the cash flow statement (row 126 says none)
+1610837	total_assets	accepted or spot check	same		477	477	Total assets printed as $ 0
+1610837	total_liabilities_and_equity	accepted or spot check	same		500	500	Printed as a dash
+1610837	equity	accepted or spot check	same		497	497	Total stockholders' deficit printed as 0 (accumulated deficit (657) offset by paid-in capital 657)
+1610837	physical_assets	accepted or spot check	both none			477	Balance sheet shows only cash; no property, plant or equipment line
+1610837	revenue	accepted or spot check	same		511	511	Printed as a dash; period is May 20, 2014 (inception) to December 31, 2014, about 7 months (stated as a period from inception, not as a month count)
+1610837	interest_or_investment_income	accepted or spot check	both none				Income statement shows no interest or investment income line
+1610837	net_income	accepted or spot check	same		522	522	Net loss $ (657); period May 20, 2014 (inception) to December 31, 2014, about 7 months
+1610837	cash_from_operations	accepted or spot check	same		570	570	Net cash used in operating activities printed as 0; period inception to December 31, 2014
+1610837	capital_expenditure	accepted or spot check	both none				Cash flow statement has no capital expenditure line
+1637417	total_assets	accepted or spot check	same		1595	1595	Consolidated Balance Sheets, Total assets
+1637417	total_liabilities_and_equity	accepted or spot check	same		1620	1620	Total liabilities and stockholders' equity
+1637417	equity	accepted or spot check	same		1619	1619	Total stockholders' equity; no non-controlling interests shown
+1637417	physical_assets	accepted or spot check	both none				Registrant is a BDC; balance sheet has no property, plant and equipment line (assets are investments at fair value, cash, receivables); item 2 says it owns no r
+1637417	revenue	accepted or spot check	same		1649	1649	Total investment income, year ended 2017-12-31
+1637417	interest_or_investment_income	accepted or spot check	same		1646	1646	Interest income line of the statement of operations; paid-in-kind interest income 32 (row 1647) and fee income 3,692 (row 1648) are separate lines
+1637417	net_income	accepted or spot check	same		1674	1674	Net increase (decrease) in net assets resulting from operations (bottom line); net investment income is 6,149 (row 1667)
+1637417	cash_from_operations	accepted or spot check	same		1764	1764	Net cash provided by (used in) operating activities, printed in brackets
+1637417	capital_expenditure	accepted or spot check	both none				No capital expenditure line in the cash flow statement; the only investing-type line is Purchases of investments (271,224) row 1743, which is portfolio investme

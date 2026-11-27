@@ -1,0 +1,267 @@
+
+##### 312258 | physical_assets | other row, reference row was a candidate | SPOT CHECK
+method | 14292 | units | row 2389
+reference | found | 9,476,618 | positive | units | row 2391 | Vessels and vessel components, net (the main fixed assets line); a separate line Property and equipment, net 14,292 is at row 2389
+   2387	Total current assets 6,105,301 2,242,072
+   2388	NONCURRENT ASSETS:
+   2389	Property and equipment, net 14,292 19,899
+   2390	Deferred dry-docking fee 214,341 —
+   2391	Vessels and vessel components, net 9,476,618 21,396,533
+   2392	Note receivable from sale of vessel, net of current portion 3,851,292 —
+   2393	Security deposits 1,552 14,061
+
+##### 801904 | revenue | value where the reference has none | SPOT CHECK
+method | 2951853 | units | row 394
+reference | unclear | 2,951,853 | positive | units | row 394 | Income statement table missing from the file (rows 693-695). Figure taken from the MD&A summary table net revenues; the MD&A text (rows 178, 403) prints 2,951,319 instead.
+   392	The following summary table presents a comparison of our results of operations for the fiscal years ended December 31, 2008 and 2009 with respect to certain key financial measures. The comparisons illustrated in the table are 
+   393	2008 2009
+   394	Net revenues $ 667,581 $ 2,951,853
+   395	Cost of revenues 965,419 2,508,384
+   396	Gross profit (loss) (297,838) 443,469
+
+##### 801904 | net_income | value where the reference has none | SPOT CHECK
+method | -109356 | units | row 401
+reference | unclear | 109,356 | negative | units | row 401 | Income statement table missing from the file. Figure from the MD&A summary table net loss, printed (109,356 with the closing bracket missing; also stated as net loss of $109,356 in row 410.
+   399	Depreciation and amortization expenses 54,310 80,529
+   400	Other income (expense) - (89,470)
+   401	Net loss (373,477) (109,356
+   402	Year Ended December 31, 2009 Compared to the Year Ended December 31, 2008
+   403	Net Revenues. Sales for the year ended December 31, 2009 were $2,951,319 compared to sales of $667,581 for the year ended December 31, 2008. Sales increased 442 percent over the prior year due to more as more filter lines were
+
+##### 801904 | cash_from_operations | value where the reference has none | SPOT CHECK
+method | -1386535 | units | row 416
+reference | unclear | 1,386,535 | negative | units | row 416 | Cash flow statement table missing from the file (rows 703-704). Figure from the MD&A cash flow table, printed in brackets as net cash (used by) operating activities; also row 420.
+   414	The following table sets forth our consolidated cash flows for the fiscal years ended December 31, 2008 and 2009.
+   415	2008 2009
+   416	Net cash (used by) operating activities $ (717,680) $ (1,386,535)
+   417	Net cash (used by) investing activities $ (223,000) $ (98,529)
+   418	Net cash provided by financing activities $ 1,170,809 $ 1,834,371
+
+##### 802595 | cash_from_operations | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 59,616 | negative | units | row 839 | line "Gross cash used in operations"; the statement has no line named net cash from operating activities
+   837	(Inc)Dec PFEM Warrants owned (939) 0 0
+   838	Increase(Decrease) in income taxes payable (25) 25 (25)
+   839	Gross cash used in operations (59,616) (177,992) (157,125)
+   840	Cash flow from Financing:
+   841	Net cash provided in financing: 0 (8,210) 638
+
+##### 906361 | revenue | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 0 | positive | units | row 410 | Statement of comprehensive loss has no revenue line; MD&A table row 410 prints Revenue Nil for 2016; period is fiscal year ended January 31, 2016
+   408	The following table summarizes the results of operations from our audited financial statements presented in accordance with IFRS for the fiscal years ended January 31:
+   409	2016 2015 2014
+   410	Revenue $ Nil $ Nil $ Nil
+   411	Expenses
+   412	Amortization and accretion $ 267 $ 380 $ 543
+
+##### 912875 | interest_or_investment_income | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 19 | positive | units | row 2350 | Income statement line is "Other income (expense), net" 19; MD&A row 1282 says interest income was $19 for 2009
+   2348	Loss from operations (9,546,495 ) (9,352,098 ) (54,638,790 )
+   2349	Other income (expense):
+   2350	Other income (expense), net 19 813 104,296
+   2351	Interest expense (6,417,726 ) (3,292,448 ) (13,707,307 )
+   2352	Loss on debt extinguishment, net — (1,485,558 ) (1,485,558 )
+
+##### 1019654 | total_assets | column | ACCEPTED
+method | 440560 | not stated | row 103
+reference | found | 363,012 | positive | units | row 103 | Balance sheet header lists March 31, 2010 before June 30, 2009 but the figures run the other way: the second column is March 31, 2010 (cash 388 equals the cash flow statement's closing cash; accumulated depreciation 72,525 equals inception-to-date depreciation; shares 932,751,988 labelled 2010). The
+   101	Accumulated depreciation (39,889 ) (72,525 )
+   102	395,260 362,624
+   103	Total Assets $ 440,560 $ 363,012
+   104	LIABILITIES & STOCKHOLDERS' EQUITY
+   105	Current liabilities
+
+##### 1019654 | total_liabilities_and_equity | column | ACCEPTED
+method | 440560 | not stated | row 130
+reference | found | 363,012 | positive | units | row 130 | Second column, see total_assets note.
+   128	accum. during the development stage) (26,525,793 ) (35,539,745 )
+   129	Total Stockholders' Equity (3,590,100 ) (3,664,902 )
+   130	Total Liabilities and Stockholders' Equity $ 440,560 $ 363,012
+   131	The accompanying notes are an integral part of
+   132	the consolidated financial statements
+
+##### 1019654 | equity | column | ACCEPTED
+method | -3590100 | not stated | row 129
+reference | found | 3,664,902 | negative | units | row 129 | Printed in brackets as total stockholders' equity (deficit); second column, see total_assets note. No non-controlling interest shown.
+   127	Accumulated deficit (including $23,254,537
+   128	accum. during the development stage) (26,525,793 ) (35,539,745 )
+   129	Total Stockholders' Equity (3,590,100 ) (3,664,902 )
+   130	Total Liabilities and Stockholders' Equity $ 440,560 $ 363,012
+   131	The accompanying notes are an integral part of
+
+##### 1019654 | physical_assets | other row, reference row was no candidate | ACCEPTED
+method | 435149 | not stated | row 100
+reference | found | 362,624 | positive | units | row 102 | Fixed assets 435,149 less accumulated depreciation 72,525 (rows 101 and 102 hold gross and accumulated depreciation); net line printed without a label at row 102; second column.
+   98	Cash $ 45,300 $ 388
+   99	Total current assets 45,300 388
+   100	Fixed assets 435,149 435,149
+   101	Accumulated depreciation (39,889 ) (72,525 )
+   102	395,260 362,624
+   103	Total Assets $ 440,560 $ 363,012
+   104	LIABILITIES & STOCKHOLDERS' EQUITY
+
+##### 1085069 | revenue | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 0 | positive | units | row 163 | Income statement has no revenue line; row 163 states the company had no revenue in 2010 and 2009
+   161	The Company has adopted all recently issued accounting pronouncements. The adoption of the accounting pronouncements, including those not yet effective, is not anticipated to have a material effect on the financial position or
+   162	Financial Condition and Results of Operations
+   163	The Company had no revenue during the calendar years ended December 31, 2010 and 2009.
+   164	The Company had no gross profit during fiscal years 2010 and 2009. General and administrative expenses were $1,414,583 and $1,698,829 for the years ended December 31, 2010 and 2009 respectively. Principal general and administr
+   165	Research and development expenses were $499,486 and $533,086 for the calendar years ended December 31, 2010 and 2009, respectively for costs incurred in its Hydra Fuel Cell and American Hydrogen subsidiaries relating to the de
+
+##### 1095330 | total_assets | scale | ACCEPTED
+method | 226808 | not stated | row 3112
+reference | found | 226,808 | positive | thousands | row 3112 | consolidated balance sheet
+   3110	Long-term investments 15,147 15,147
+   3111	Deferred tax and other assets 3,529 3,901
+   3112	Total assets $ 226,808 $ 227,585
+   3113	LIABILITIES AND STOCKHOLDERS’ EQUITY
+   3114	Current liabilities:
+
+##### 1095330 | total_liabilities_and_equity | scale | ACCEPTED
+method | 226808 | not stated | row 3136
+reference | found | 226,808 | positive | thousands | row 3136 | consolidated balance sheet
+   3134	Accumulated deficits (59,385 ) (58,247 )
+   3135	Total stockholders' equity 156,734 152,083
+   3136	Total liabilities and stockholders’ equity $ 226,808 $ 227,585
+   3137	The
+   3138	accompanying notes are an integral part of these consolidated financial
+
+##### 1095330 | equity | scale | ACCEPTED
+method | 156734 | not stated | row 3135
+reference | found | 156,734 | positive | thousands | row 3135 | total stockholders' equity
+   3133	Accumulated other comprehensive gain 2,591 2,606
+   3134	Accumulated deficits (59,385 ) (58,247 )
+   3135	Total stockholders' equity 156,734 152,083
+   3136	Total liabilities and stockholders’ equity $ 226,808 $ 227,585
+   3137	The
+
+##### 1095330 | physical_assets | scale | ACCEPTED
+method | 17032 | not stated | row 3107
+reference | found | 17,032 | positive | thousands | row 3107 | Property, plant and equipment, net
+   3105	Other current assets 5,586 6,351
+   3106	Total current assets 110,810 96,843
+   3107	Property, plant and equipment, net 17,032 18,447
+   3108	Goodwill 39,640 39,979
+   3109	Intangible assets, net 40,650 53,268
+
+##### 1095330 | revenue | scale | ACCEPTED
+method | 150446 | not stated | row 3153
+reference | found | 150,446 | positive | thousands | row 3153 | total revenue
+   3151	Product 23,888 25,033 34,898
+   3152	License fees, content and royalties 56,016 59,120 31,140
+   3153	Total revenue 150,446 159,045 125,072
+   3154	Costs of revenue:
+   3155	Cost of service 26,012 21,094 8,995
+
+##### 1095330 | interest_or_investment_income | value where the reference has none | ACCEPTED
+method | -229 | not stated | row 3172
+reference | unclear | 229 | negative | thousands | row 3172 | income statement has only the combined line "Interest and other income (expense), net" printed (229); interest income alone (about $61,000) is stated only in MD&A text row 2704
+   3170	Gain from sale of equity interest in Ilypsa, Inc. - 4,939 40,826
+   3171	Loss from sale of IntegrityBio business (2,009 ) - -
+   3172	Interest and other income (expense), net (229 ) 135 5,694
+   3173	Income before income tax benefit (expense) and equity loss (6,285 ) (111,789 ) 29,796
+   3174	Income tax benefit (expense) 5,147 5,173 (10,698 )
+
+##### 1095330 | net_income | scale | ACCEPTED
+method | -1138 | not stated | row 3176
+reference | found | 1,138 | negative | thousands | row 3176 | net income (loss) printed in brackets; no non-controlling interest shown
+   3174	Income tax benefit (expense) 5,147 5,173 (10,698 )
+   3175	Equity in loss from investment in Visyx Technologies Inc. - - (314 )
+   3176	Net income (loss) $ (1,138 ) $ (106,616 ) $ 18,784
+   3177	Basic net income (loss) per share $ (0.03 ) $ (3.16 ) $ 0.57
+   3178	Diluted net income (loss) per share $ (0.03 ) $ (3.16 ) $ 0.56
+
+##### 1130126 | physical_assets | value where the reference has none | ACCEPTED
+method | 97097 | not stated | row 459
+reference | not disclosed |  |  | units | row 457 | no single line or total: balance sheet shows Leased Mineral Reserves net 5,165,469 (row 457), Mine development net printed as a dash (row 458), Equipment net 97,097 (row 459)
+   455	Total current assets 8,283 127,763
+   456	Other assets:
+   457	Leased Mineral Reserves, net (Note 5) 5,165,469 5,187,317
+   458	Mine development, net - 113,207
+   459	Equipment, net (Note 6) 97,097 133,184
+   460	Deposits 94,823 48,986
+   461	Total assets $ 5,365,672 $ 5,610,457
+
+##### 1130126 | revenue | other row, reference row was no candidate | ACCEPTED
+method | 33 | not stated | row 369
+reference | found | 2,405,276 | positive | units | row 495 | line "Coal revenues"
+   367	Asset Impairment
+   368	If facts and circumstances suggest that a long-lived asset may be impaired, the carrying value is reviewed. If the review indicates that the value of the asset will not be recoverable, as determined based on projected undiscou
+   369	Revenue Recognition
+   370	33
+   371	Coal sales revenues are sales to customers of coal produced at our operations. We recognize revenue from coal sales at the time title passes to the customer. Under the typical terms of sale, title and risk of loss transfer to 
+   493	For the twelve months ended December 31,
+   494	2010 2009
+   495	Coal revenues $ 2,405,276 $ 1,612,357
+   496	Production costs (3,114,283 ) (2,441,756 )
+   497	Gross loss (709,007 ) (829,399 )
+
+##### 1295456 | total_assets | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 8,436 | positive | units | row 260 | Primary balance sheet is not in the text (statement pages are empty, only footers F-2 to F-5); value taken from MD&A sentence on total assets
+   258	Net loss for the year ended November 30, 2012 was $52,918 compared with $27,437 for the year ended November 30, 2011. The overall increase in net loss of $25,481 was attributed to the costs associated with programming and the 
+   259	Liquidity and Capital Resources
+   260	As of November 30, 2012 and 2011, the Company’s total assets were $8,436and $1,375, respectively. The increase in total assets is attributed to loans received for the continued development of the Company's products.
+   261	As of November 30, 2012 and 2011, the Company had total liabilities of $88,979 and $29,000, respectively. The increase in total liabilities was attributed to increases in advances of $59,979 as the Company did not have suffici
+   262	As of November 30, 2012 and 2011, the Company had a working capital deficit of $80,543and $27,625, respectively. The increase in working capital deficit was attributed tothe costs associated with the preparation and filing of 
+
+##### 1295456 | net_income | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 52,918 | negative | units | row 258 | Net loss from MD&A sentence; statement of operations itself is missing from the text
+   256	Operating Expenses and Net Loss
+   257	Operating expenses for the year ended November 30, 2012was $52,918 compared with $27,437 for the year ended November 30, 2011. The increase in operating expenditures was attributed to the costs associated with programming and 
+   258	Net loss for the year ended November 30, 2012 was $52,918 compared with $27,437 for the year ended November 30, 2011. The overall increase in net loss of $25,481 was attributed to the costs associated with programming and the 
+   259	Liquidity and Capital Resources
+   260	As of November 30, 2012 and 2011, the Company’s total assets were $8,436and $1,375, respectively. The increase in total assets is attributed to loans received for the continued development of the Company's products.
+
+##### 1295456 | cash_from_operations | no value, reference row was a candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 52,918 | negative | units | row 250 | Printed in brackets in the MD&A cash flow table; also row 264 says used; cash flow statement itself is missing from the text
+   248	For the years ended November 30,
+   249	2012 2011
+   250	Cash flows used in operating activities $ (52,918) $ (27,987)
+   251	Cash flows from financing activities 59,979 29,000
+   252	Net increase in cash $ 7,061 $ 1,013
+
+##### 1343257 | physical_assets | value where the reference has none | ACCEPTED
+method | 2029970 | not stated | row 1046
+reference | not disclosed |  | positive | units | row 1046 | Balance sheet shows only parts and no total: oil and gas properties net 2,029,970 (row 1046) and other property, plant and equipment net 187,443 (row 1047)
+   1044	Accounts receivable 2,702 -
+   1045	Total Current Assets 6,601 -
+   1046	Oil and gas properties, net of impairment and depletion 2,029,970
+   1047	Other property, plant, and equipment, net 187,443 -
+   1048	Total Assets $ 2,224,014 $ -
+
+##### 1343257 | capital_expenditure | value where the reference has none | SPOT CHECK
+method | 0 | units | row 1135
+reference | not disclosed |  | positive | units | row 1135 | Investing activities line printed as a dash for 2010; property was acquired by assumption of debts (non-cash, rows 1146 and 1147)
+   1133	Cash flows provided by operating activities 32,650 (5,000 )
+   1134	Investing Activities
+   1135	Cash flows used in investing activities - -
+   1136	Financing Activities
+   1137	Payments on note payable (16,228 ) -
+
+##### 1660078 | revenue | other row, reference row was a candidate | ACCEPTED
+method | 1238466148 | thousands | row 4873
+reference | found | 1,303,115,188 | positive | thousands | row 4875 | Revenues and Other Operating Income (total); the line Revenues alone is 1,238,466,148 (row 4873) plus other operating income 64,649,040 (row 4874)
+   4871	(In thousands of Chilean pesos)
+   4872	Note 2015 2014 2013
+   4873	Revenues 23 1,238,466,148 1,154,414,240 997,632,514
+   4874	Other operating income 23 64,649,040 61,145,248 59,762,114
+   4875	Revenues and Other Operating Income 1,303,115,188 1,215,559,488 1,057,394,628
+   4876	Raw materials and consumables used 24 (481,747,189 ) (369,241,528 ) (335,977,638 )
+   4877	Contribution Margin 821,367,999 846,317,960 721,416,990
+
+##### 1660078 | net_income | other row, reference row was no candidate | ACCEPTED
+method | 411175543 | thousands | row 4891
+reference | found | 180,532,061 | positive | thousands | row 4893 | Net profit attributable to Parent Company (owners); total NET PROFIT 411,175,543 (row 4891) includes non-controlling interests 230,643,482
+   4889	Profit before income taxes 667,424,799 693,958,987 546,252,374
+   4890	Income tax expense 29 (256,249,256 ) (204,051,052 ) (167,912,189 )
+   4891	NET PROFIT 411,175,543 489,907,935 378,340,185
+   4892	Net profit attributable to
+   4893	Parent Company 180,532,061 220,154,609 180,783,612
+   4894	Non-controlling interests 22 230,643,482 269,753,326 197,556,573
+   4895	NET PROFIT 411,175,543 489,907,935 378,340,185

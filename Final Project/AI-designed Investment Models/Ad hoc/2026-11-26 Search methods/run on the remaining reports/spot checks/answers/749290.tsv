@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	15,244,000	positive	units	USD	2010-03-31	12	475	Statements of Operations; printed in full dollars, no scale words
+net_income	found	1,157,000	positive	units	USD	2010-03-31	12	485	Statements of Operations; printed in full dollars, no scale words
+capital_expenditure	found	220,000	negative	units	USD	2010-03-31	12	533	Property, plant and equipment purchases in cash flow statement; printed in brackets

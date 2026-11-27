@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	180,000	positive	units	USD	2016-12-31		339	Balance sheet line Land is the only long-term asset (Total Long-Term Assets 180,000 at row 340 equals it); total assets 180,012 at row 341 = cash 12 + land; ties to total liabilities and equity row 360.
+interest_or_investment_income	not disclosed							363	Read the Statements of Operations rows 363-377: only Revenues, Administrative Expenses, Other income (printed as a dash, not interest income) and Interest (expense); no interest or investment income line.
+capital_expenditure	found	0	positive	units	USD	2016-12-31	12	407	Cash flow investing line Decrease (increase) Real Estate is printed as a dash for 2016 (net investing activities also a dash, row 408); no other capex line; the only physical asset is land.

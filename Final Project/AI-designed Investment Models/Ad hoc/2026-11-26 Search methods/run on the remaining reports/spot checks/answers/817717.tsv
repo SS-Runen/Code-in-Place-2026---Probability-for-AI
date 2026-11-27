@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	100	positive	units	USD	2009-12-31		605	Balance sheet rows 594-633 read; TOTAL ASSETS line; only asset is cash 100; development stage shell (Cabinet Acquisition Corporation)
+total_liabilities_and_equity	found	100	positive	units	USD	2009-12-31		631	Closing line printed as TOTAL LIABILITIES AND STOCKHOLDERS' DEFICIT (rows 630-631); ties to total assets 100 (liabilities 6,939 plus deficit (6,839))
+equity	found	6,839	negative	units	USD	2009-12-31		628	Total Stockholders' Deficit printed in brackets; ties: 6,939 liabilities minus 6,839 = 100
+physical_assets	not disclosed								Balance sheet rows 594-633 read: only cash 100 is an asset, no property, plant or equipment line; no search hits for this item
+revenue	found	0	positive	units	USD	2009-12-31	12	647	Statement of operations row 647 line named Income printed as a dash for the year ended 2009; development stage company with no operations
+interest_or_investment_income	not disclosed								Statement of operations rows 637-655 read: no interest or investment income line
+net_income	found	6,556	negative	units	USD	2009-12-31	12	654	NET LOSS in brackets; ties to cash flow row 738 net loss (6,556); the 2008 column of the cash flow statement shows (2,500) against (2,000) in the income statement, not relevant to the latest year
+capital_expenditure	not disclosed								Cash flow statement rows 727-771 read: investing activities printed as dashes (row 748), no line for cash paid for property or equipment

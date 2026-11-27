@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	49,187	positive	thousands	USD	2009-12-31		1569	Consolidated balance sheet
+total_liabilities_and_equity	found	49,187	positive	thousands	USD	2009-12-31		1590	Total liabilities and stockholders' equity
+equity	found	36,073	positive	thousands	USD	2009-12-31		1589	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	3,290	positive	thousands	USD	2009-12-31		1565	Property, plant and equipment, net
+revenue	found	45,058	positive	thousands	USD	2009-12-31	12	1606	Total revenue, year ended
+interest_or_investment_income	found	173	positive	thousands	USD	2009-12-31	12	1626	Interest income line under Other income (expense)
+net_income	found	504	positive	thousands	USD	2009-12-31	12	1632	Net income (no non-controlling interest shown)
+cash_from_operations	found	6,698	negative	thousands	USD	2009-12-31	12	1715	Net cash provided by (used in) operating activities, printed in brackets
+capital_expenditure	found	1,416	negative	thousands	USD	2009-12-31	12	1719	Additions to property, plant and equipment, printed in brackets; other related lines: proceeds from sale of equipment 773 (row 1720), patent application costs (255) (row 1723)
+shares	found	3,874,579	positive	units	USD	2010-02-26		77	Common stock, $0.001 par value, outstanding as of February 26, 2010, from cover page; currency is not applicable to shares (USD is the par value currency); one class only

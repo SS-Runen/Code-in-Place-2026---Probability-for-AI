@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	15,381	positive	units	USD	2010-06-30		176	Balance sheet June 30 2010 (10-Q, 9 months of fiscal year); other column 230,476 is June 30 2009; ties to EX-27 TOTAL-ASSETS 15,381
+total_liabilities_and_equity	found	15,381	positive	units	USD	2010-06-30		193	Closing total on rows 192-193 (label continues over two rows); equals total assets
+equity	found	15,381	positive	units	USD	2010-06-30		191	Total Stockholders' Equity; total liabilities 0 (row 184); no non-controlling interest
+physical_assets	found	0	positive	units	USD	2010-06-30		174	Balance sheet line Equipment printed as 0 (June 2009: 642), shown under Investments; EX-27 PP&E 19,252 less depreciation 19,252 = 0; no separate PP&E total
+revenue	found	27,473	negative	units	USD	2010-06-30	3	212	Total Operating Income, three months ended June 30 2010 printed (27,473) (interest 0 plus other income (27,473)); nine-month figure (23,161); no line named revenue or net sales; the quarter is taken as the instruction says
+interest_or_investment_income	found	0	positive	units	USD	2010-06-30	3	210	Interest line, three months ended June 30 2010 printed as $ 0 (nine months 2,928)
+net_income	found	55,091	negative	units	USD	2010-06-30	3	220	Net Income (Loss), three months ended June 30 2010, printed (55,091); nine months (128,688); equals Income (Loss) from Operations, taxes 0
+cash_from_operations	found	102,222	negative	units	USD	2010-06-30	9	240	Net Cash Provided (Used) by Operating Activities, nine months ended June 30 2010, printed $(102,222); label starts on row 239; cash flow statement shows nine months only; cash end of period 15,381 ties to balance sheet
+capital_expenditure	found	0	positive	units	USD	2010-06-30	9	249	Purchase of Equipment printed $ 0 (listed under financing activities); Purchase and Sale of Real Estate (net) 6,527 on row 244 is a net real estate line, not property and equipment, not taken

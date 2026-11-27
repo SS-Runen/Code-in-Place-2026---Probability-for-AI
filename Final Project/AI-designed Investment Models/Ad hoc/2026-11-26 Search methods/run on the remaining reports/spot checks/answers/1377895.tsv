@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-09-30		1294	printed as a dash; balance sheet (rows 1288-1306) shows only Cash, also a dash; scale not stated so units
+total_liabilities_and_equity	found	0	positive	units	USD	2010-09-30		1306	printed as a dash; total liabilities 31,371 plus total stockholder's deficiency (31,371) gives nil, ties to total assets
+equity	found	31,371	negative	units	USD	2010-09-30		1305	total stockholder's deficiency printed in brackets; ties to deficit accumulated (72,766) plus paid-in capital 41,295 plus common stock 100
+physical_assets	not disclosed								balance sheet rows 1292-1306 shows only Cash; no property, plant or equipment line
+revenue	found	0	positive	units	USD	2010-09-30	12	1323	REVENUES printed as a dash for the year ended 2010-09-30 in the statement of operations
+interest_or_investment_income	not disclosed								statement of operations rows 1316-1327 shows only revenues and general and administration expenses; no interest or investment income line (imputed interest appears only in equity statement)
+net_income	found	12,875	negative	units	USD	2010-09-30	12	1325	NET LOSS in brackets; equals first line of cash flow statement row 1373
+cash_from_operations	found	10,675	negative	units	USD	2010-09-30	12	1378	NET CASH USED IN OPERATING ACTIVITIES in brackets; ties to net loss (12,875) plus 2,200 change in payables
+capital_expenditure	not disclosed								cash flow statement rows 1366-1388 has no investing activities section; no capital expenditure line

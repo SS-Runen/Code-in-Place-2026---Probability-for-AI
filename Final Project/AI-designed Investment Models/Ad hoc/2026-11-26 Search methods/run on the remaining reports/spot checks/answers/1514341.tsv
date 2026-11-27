@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	59,188,089	positive	units	CAD	2014-10-31		350	Exploration and evaluation assets [note 6] on the consolidated balance sheet; no PP&E line shown; statements presented in Canadian dollars (note 2); total assets 70,053,537 ties
+revenue	found	0	positive	units	CAD	2014-10-31	12	1749	No revenue line in the statement of comprehensive loss; MD&A selected data prints Revenues as a dash for the year ended 2014-10-31; note 1 says no significant revenue earned
+interest_or_investment_income	found	118,240	positive	units	CAD	2014-10-31	12	382	Finance income line of the consolidated statement of comprehensive loss
+capital_expenditure	found	8,950,014	negative	units	CAD	2014-10-31	12	438	Investment in exploration and evaluation assets [note 6] in investing activities; printed in brackets; the only property-type cash outlay line

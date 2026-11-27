@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	409,468,641	positive	units	USD	2009-12-31		1417	Consolidated Balance Sheets (rows 1399-1438); rows 919 and 2471 are selected data and parent-only statements; statement prints whole dollars with no scale words; ties to row 1438
+total_liabilities_and_equity	found	409,468,641	positive	units	USD	2009-12-31		1438	Consolidated Balance Sheets; equals total assets
+equity	found	17,907,817	positive	units	USD	2009-12-31		1437	Total stockholders' equity, consolidated; no non-controlling interest line; ties to statement of changes in equity row 1522; 391,560,824 + 17,907,817 = 409,468,641
+physical_assets	found	5,933,648	positive	units	USD	2009-12-31		1412	Premises and equipment, net, one line of the consolidated balance sheet
+revenue	not disclosed								bank holding company; no total revenue line; legitimate missing item (entry 344); read income statement rows 1444-1483
+interest_or_investment_income	found	20,039,835	positive	units	USD	2009-12-31	12	1455	Total interest income of the consolidated Statements of Operations for 2009
+net_income	found	14,076,278	negative	units	USD	2009-12-31	12	1481	Net loss, consolidated Statements of Operations; same as first line of cash flow statement row 1533; row 1154 is a table in thousands
+cash_from_operations	found	4,751,112	positive	units	USD	2009-12-31	12	1548	Net cash provided by operating activities, consolidated cash flow statement; no discontinued operations line; ending cash 33,866,904 equals cash and due 2,152,039 plus interest-bearing deposits 31,714,865
+capital_expenditure	found	94,917	positive	units	USD	2009-12-31	12	1559	Purchases of premises and equipment printed without brackets for 2009 (2008 is (148,907)); sign as printed, odd for a purchase line; row 1557 additions to other real estate (510,630) is not property and equipment

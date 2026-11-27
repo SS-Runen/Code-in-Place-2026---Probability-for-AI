@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,560,640	positive	units	USD	2012-12-31		1710	Statements of Assets, Liabilities and Trust Corpus (F-4); 2012 column; the 13,578,463 pick is the 2011 column
+total_liabilities_and_equity	found	7,560,640	positive	units	USD	2012-12-31		1715	Total Liabilities and Trust Corpus, 2012 column; ties to total assets
+physical_assets	found	6,555,338	positive	units	USD	2012-12-31		1709	Net Profits Interests in Gas Properties 93,162,180 less accumulated amortization (86,606,842); unlabelled net subtotal for 2012; the 11,980,213 pick is the 2011 column
+revenue	found	4,972,722	positive	units	USD	2012-12-31	12	1728	Royalty Income, Statements of Distributable Income (F-5), 2012 column; trust has no line named total revenue
+interest_or_investment_income	found	61	positive	units	USD	2012-12-31	12	1735	Interest Income line of the Statements of Distributable Income, 2012 column
+net_income	found	2,658,927	positive	units	USD	2012-12-31	12	1737	Distributable Income, the bottom line before distribution lines of the Statements of Distributable Income; trust has no line named net income (modified cash basis, not GAAP)
+cash_from_operations	not disclosed								No cash flow statement; the primary statements are assets liabilities and trust corpus, distributable income, changes in trust corpus (rows 1701 to 1759 read)
+capital_expenditure	not disclosed								No cash flow statement and no capital expenditure line in the statements (rows 1701 to 1759 read); hit rows 402 and 833 are risk text only

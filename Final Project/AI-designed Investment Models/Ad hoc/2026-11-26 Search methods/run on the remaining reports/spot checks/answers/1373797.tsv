@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 1088-1106 shows only cash (total assets 260); no property, plant or equipment line; the license (2,839,000) was fully impaired in 2009 (row 1120); read rows 1080-1280
+interest_or_investment_income	not disclosed								Statements of operations rows 1111-1131 show no interest or investment income line (revenues printed as a dash); read rows 1080-1280
+net_income	found	2,865,056	negative	units	USD	2009-12-31	12	1125	NET (LOSS) in the statements of operations; ties to net loss in cash flow statement row 1163 and equity statement row 1151; the program picks (rows 618, 1125) agree
+capital_expenditure	not disclosed								Cash flow statement rows 1157-1184: investing activities section (row 1170) has no lines; no purchase of property, plant or equipment; operating cash used (24,642) at row 1169

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	456,019,352	positive	units	USD	2009-12-31		1124	Habersham Bancorp consolidated balance sheet (heading row 1106); the 498,575,458 picks are from a table in the discussion; row 1886 is the parent-only balance sheet
+total_liabilities_and_equity	found	456,019,352	positive	units	USD	2009-12-31		1149	Ties to total assets (row 1124); consolidated balance sheet
+equity	found	17,075,233	positive	units	USD	2009-12-31		1148	Total stockholders' equity on the consolidated balance sheet; ties to row 1245 of the equity statement; 35,857,523 at row 468 is an average balance
+physical_assets	found	12,606,349	positive	units	USD	2009-12-31		1117	Premises and equipment, net, consolidated balance sheet; other real estate (row 1120) and bank property held for sale (row 1118) are separate lines not taken
+revenue	not disclosed								Bank holding company; income statement rows 1153 to 1203 print no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	20,386,271	positive	units	USD	2009-12-31	12	1163	Total interest income, year ended 2009, consolidated statement of operations
+net_income	found	26,128,234	negative	units	USD	2009-12-31	12	1197	Net (loss) earnings in brackets; ties to cash flow statement row 1253; no non-controlling interest shown
+cash_from_operations	found	2,610,653	negative	units	USD	2009-12-31	12	1278	Net cash (used in) provided by operating activities, brackets; no discontinued operations line
+capital_expenditure	found	123,270	negative	units	USD	2009-12-31	12	1292	Purchases of premises and equipment, in brackets, investing activities

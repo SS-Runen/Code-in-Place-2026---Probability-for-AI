@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2013-12-31		559	Balance sheet of Trail Run Acquisition Corporation, rows 552-579; scale not stated so units; ties to row 578
+total_liabilities_and_equity	found	2,000	positive	units	USD	2013-12-31		578	Total Liabilities and stockholders' equity; 400 + 1,600 = 2,000 ties to total assets
+equity	found	1,600	positive	units	USD	2013-12-31		576	Total stockholders' equity (no non-controlling interests); equity statement row 626 agrees
+physical_assets	not disclosed								Balance sheet rows 552-579 read: only cash (row 557) as asset, no property or equipment line; hit rows for this item: none
+revenue	found	0	positive	units	USD	2013-12-31	6	590	Revenue printed as a dash; period July 9 2013 (inception) to Dec 31 2013, about 5.7 months so 6 given as nearest whole; statement rows 585-606
+interest_or_investment_income	not disclosed								Statement of operations rows 585-606 read: no interest or investment income line; hit rows for this item: none

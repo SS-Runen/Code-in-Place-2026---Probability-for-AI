@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,382,475	positive	thousands	USD	2010-12-31		2467	Consolidated balance sheet of General Nutrition Centers, Inc.
+total_liabilities_and_equity	found	2,382,475	positive	thousands	USD	2010-12-31		2487	Ties to total assets
+equity	found	796,393	positive	thousands	USD	2010-12-31		2486	Total stockholder's equity; ties to equity statement balance at 2010-12-31
+physical_assets	found	193,428	positive	thousands	USD	2010-12-31		2462	Property, plant and equipment, net (Note 8)
+revenue	found	1,822,396	positive	thousands	USD	2010-12-31	12	2503	Statement of operations, year ended 2010-12-31
+interest_or_investment_income	found	505	negative	thousands	USD	2010-12-31	12	3288	Income statement shows only Interest expense net 65,529 (row 2512); the interest income line is in Note 12 interest table printed in brackets as an offset to expense
+net_income	found	98,173	positive	thousands	USD	2010-12-31	12	2515	Ties to first line of cash flow statement and equity statement
+cash_from_operations	found	141,715	positive	thousands	USD	2010-12-31	12	2591	Net cash provided by operating activities; no discontinued operations line
+capital_expenditure	found	32,522	negative	thousands	USD	2010-12-31	12	2593	Capital expenditures printed in brackets

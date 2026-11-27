@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed			units	USD	2010-05-31		292	Balance sheet shows only cash; no property, plant or equipment line
+interest_or_investment_income	not disclosed			units	USD	2010-05-31	12	316	Statement of operations shows no interest or investment income line
+net_income	found	32,513	negative	units	USD	2010-05-31	12	325	NET LOSS in the consolidated statement of operations; no scale stated
+cash_from_operations	found	11,947	positive	units	USD	2010-05-31	12	366	NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES; no scale stated
+capital_expenditure	unclear	5,000	negative	units	USD	2010-05-31	12	368	Acquisition of mineral properties (5,000) is printed in a column that appears to be the inception-to-date column; the year 2010 and 2009 columns are blank for this line; the programs' pick of 5,000 may not be the year 2010 value

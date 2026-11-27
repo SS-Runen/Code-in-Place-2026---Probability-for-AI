@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,744,395	positive	thousands	USD	2009-12-31		2556	Consolidated balance sheet of First State Bancorporation, rows 2529-2578; the 3,188,084 pick is a 5-year table of average balances in the management discussion
+total_liabilities_and_equity	found	2,744,395	positive	thousands	USD	2009-12-31		2577	Ties to total assets (row 2556); 3,188,084 pick was average balance table
+equity	found	47,031	positive	thousands	USD	2009-12-31		2575	Total stockholders' equity on the balance sheet; total liabilities 2,697,364 plus 47,031 equals 2,744,395; 120,951 pick was average equity in a selected data table
+physical_assets	found	34,583	positive	thousands	USD	2009-12-31		2548	Premises and equipment net of accumulated depreciation, one line of the balance sheet (row 2548); other real estate owned (46,503) not taken
+revenue	not disclosed								Bank holding company; income statement rows 2585-2635 shows total interest income and total non-interest income but no total revenue line; legitimate missing item (entry 344)

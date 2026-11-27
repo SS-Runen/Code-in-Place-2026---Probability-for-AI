@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2009-12-31	12	488	Line "INCOME:" printed as a dash for 2009 in the consolidated statement of operations (exploration stage company, no revenue); printed as a dash; read rows 485-521
+interest_or_investment_income	found	17,617	positive	units	USD	2009-12-31	12	511	Line "Dividend and interest income" in Other income/(expense) of the consolidated statement of operations, year ended 2009; no scale stated so units

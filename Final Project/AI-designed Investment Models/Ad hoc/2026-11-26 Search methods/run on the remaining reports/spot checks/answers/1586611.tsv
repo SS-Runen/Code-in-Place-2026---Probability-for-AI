@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2013-12-31		551	Balance sheet rows 544-572; scale not stated so units; ties to row 570 (2,000)
+total_liabilities_and_equity	found	2,000	positive	units	USD	2013-12-31		570	Total Liabilities and stockholders' equity; ties to total assets
+equity	found	1,600	positive	units	USD	2013-12-31		568	Total stockholders' equity; 400 liabilities (row 557) + 1,600 = 2,000; matches row 618 in the equity statement
+physical_assets	not disclosed								Balance sheet rows 544-572 read: only asset is cash 2,000 (row 549); no property, plant and equipment line there or in note rows 662-753
+revenue	found	0	positive	units	USD	2013-12-31	5	582	Printed as a dash; shell company; period July 9, 2013 (inception) to Dec 31, 2013 (about 5.7 months, months given as 5); statement of operations rows 577-598
+interest_or_investment_income	not disclosed								Statement of operations rows 577-598 read: no interest or investment income line; no hit rows in search file

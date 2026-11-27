@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read income statement rows 1377-1405 (consolidated statements of operations): only "Interest expense, net 468" (row 1390), no interest, investment or dividend income line; search hits had 0 rows.
+cash_from_operations	found	3,916	negative	thousands	USD	2011-01-01	12	1459	Net cash (used in) provided by operating activities, total including discontinued operations (entry 302 ruling); continuing operations alone is (1,457) at row 1455 and discontinued (2,459) at row 1458; consolidated cash flow statement rows 1429-1481.

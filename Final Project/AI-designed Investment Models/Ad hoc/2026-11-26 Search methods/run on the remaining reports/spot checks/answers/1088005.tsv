@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2010-09-30	12	659	Printed as a dash for the year ended 2010-09-30 in the consolidated statement of operations (continuing operations; 98,852 in 2009). Row 1011 Net Sales is a held-for-sale table, not the primary statement. No scale stated; US$ in the equity statement.
+interest_or_investment_income	not disclosed								Read statement of operations rows 655-692 and the cash flow rows 719-772: only interest expense (row 668) is shown, no interest, investment or dividend income line.
+net_income	found	10,086,421	negative	units	USD	2010-09-30	12	683	NET LOSS in brackets, total of continuing (290,683) and discontinued (9,795,738) operations; ties to equity statement row 711. No scale stated.
+cash_from_operations	found	319,434	negative	units	USD	2010-09-30	12	746	Net Cash Used in Operating Activities, total including discontinued operations (continuing 319,053 at row 737 plus discontinued 381 at row 745). No scale stated.
+capital_expenditure	found	0	positive	units	USD	2010-09-30	12	749	Acquisition of plant and equipment printed as a dash for 2010 (2,059 in 2009). No scale stated.

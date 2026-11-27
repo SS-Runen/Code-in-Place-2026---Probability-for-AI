@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	163,933	positive	thousands	USD	2010-12-31		537	Consolidated Balance Sheets (North Penn Bancorp) TOTAL ASSETS; ties to total liabilities and equity (144,361 + 19,572); 160,666 of the programs is an average-balance table
+total_liabilities_and_equity	found	163,933	positive	thousands	USD	2010-12-31		556	Consolidated Balance Sheets TOTAL LIABILITIES AND STOCKHOLDERS' EQUITY; equals total assets row 537
+equity	found	19,572	positive	thousands	USD	2010-12-31		555	Consolidated Balance Sheets TOTAL STOCKHOLDERS' EQUITY; matches equity statement closing balance row 625; no non-controlling interests shown
+physical_assets	found	3,811	positive	thousands	USD	2010-12-31		530	Balance sheet line Bank premises and equipment, net; matches Note 7 premises and equipment, net row 1033
+revenue	not disclosed								Bank holding company; income statement rows 560-600 read: no total revenue line; legitimate missing item (entry 344); total interest income 7,808 (row 566) and total other income 472 not taken as revenue

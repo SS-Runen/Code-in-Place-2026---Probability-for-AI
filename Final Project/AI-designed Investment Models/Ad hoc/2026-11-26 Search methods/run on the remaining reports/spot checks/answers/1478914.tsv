@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-11-30		193	Total Assets printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2010-11-30		205	Total Liabilities and Stockholder's Deficit printed as a dash
+equity	found	44,921	negative	units	USD	2010-11-30		204	Total Stockholder's Deficit printed in brackets
+physical_assets	not disclosed								No property or fixed asset line; company has no assets
+revenue	not disclosed								No revenue line; only general and administrative expenses; notes say no revenue since inception
+interest_or_investment_income	not disclosed								No such line in statement of operations
+net_income	found	29,389	negative	units	USD	2010-11-30	12	214	Net loss for year ended 2010-11-30 printed in brackets
+capital_expenditure	not disclosed								No investing activities in cash flow statement

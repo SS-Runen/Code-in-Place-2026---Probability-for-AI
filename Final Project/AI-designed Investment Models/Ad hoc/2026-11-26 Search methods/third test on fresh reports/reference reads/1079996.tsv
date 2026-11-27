@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	33,104,525	positive	units	USD	2009-12-31		1364	Balance sheet, Total Assets
+total_liabilities_and_equity	found	33,104,525	positive	units	USD	2009-12-31		1377	Total liabilities and stockholders equity
+equity	found	30,630,978	positive	units	USD	2009-12-31		1376	Total stockholders' equity; no non-controlling interests shown
+physical_assets	found	967,718	positive	units	USD	2009-12-31		1360	Furniture, equipment and computer software at cost, less accumulated depreciation
+revenue	found	14,650,203	positive	units	USD	2009-12-31	12	1388	Commissions and fees (only revenue line; total revenue)
+interest_or_investment_income	found	281,259	positive	units	USD	2009-12-31	12	1398	Interest income
+net_income	found	14,172,959	positive	units	USD	2009-12-31	12	1402	Net income (loss) for the year; includes 15,605,553 gain on sale of assets
+cash_from_operations	found	95,834	negative	units	USD	2009-12-31	12	1453	Net cash (used in) provided by operating activities, printed in brackets
+capital_expenditure	found	85,530	negative	units	USD	2009-12-31	12	1461	Purchase of furniture, equipment and computer software, printed in brackets; the only such line
+shares	found	6,764,358	positive	units	USD	2010-02-26		82	Cover page, common stock $.003 par value; only one class; currency column not applicable to shares

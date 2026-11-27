@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	160,779,898	positive	units	USD	2009-12-31		1799	Consolidated Balance Sheets, Bancinsurance Corporation; no scale stated, so units; ties to row 1836
+total_liabilities_and_equity	found	160,779,898	positive	units	USD	2009-12-31		1836	equals total assets at row 1799; total liabilities 116,408,179 (row 1823) plus equity 44,371,719 (row 1835)
+equity	found	44,371,719	positive	units	USD	2009-12-31		1835	Total shareholders' equity, consolidated balance sheet; matches statement of shareholders' equity closing balance (row 1864)
+physical_assets	not disclosed							1799	No property and equipment line on the consolidated balance sheet (rows 1779-1799 read); the line sits inside other assets 1,071,642; note at rows 2260-2261 gives 461,272 for property, equipment, computer software and leasehold improvements, not a balance sheet line
+interest_or_investment_income	found	4,047,706	positive	units	USD	2009-12-31	12	1748	Net investment income, consolidated statement of income, year ended 2009-12-31; no scale stated, so units

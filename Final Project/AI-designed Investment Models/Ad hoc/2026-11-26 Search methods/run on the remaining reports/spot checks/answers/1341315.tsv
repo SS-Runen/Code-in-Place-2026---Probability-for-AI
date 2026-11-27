@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	5,300	positive	thousands	USD	2009-11-30		76	Oil and gas properties (full cost) net of accumulated DD&A, unlabeled subtotal line; Property and Equipment of 11 (row 69) is a separate small line
+interest_or_investment_income	not disclosed								No interest or investment income line in the statement of operations; only interest expense on loans
+cash_from_operations	found	339	positive	thousands	USD	2009-11-30	6	157	Net Cash provided by Operating Activities including discontinued operations (continuing operations is 377 in the accumulated column); six-month column
+capital_expenditure	found	677	negative	thousands	USD	2009-11-30	6	161	Oil and gas property expenditures, main capex line in the six-month column; Acquisition of property and equipment printed as a dash (0) for the six months (row 159)

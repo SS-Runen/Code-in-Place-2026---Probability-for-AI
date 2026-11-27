@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed					2015-12-31		1309	Statement of loss (rows 1309-1325) starts with research and development expenses; no revenue or net sales line; pre-revenue biotech (note 1 row 1427 says no revenues expected); read rows 1270-1430 and the hit rows 187, 242, 1427, 1429
+interest_or_investment_income	unclear	156	positive	thousands	USD	2015-12-31	12	1316	Income statement has only the line Financing income 156 (row 1316), which mixes interest income 126 and net foreign exchange income 30 (note 16A, rows 1949-1951); no separate interest line on the statement; the programs' 126 comes from the note, not the statement
+net_income	found	21,103	negative	thousands	USD	2015-12-31	12	1321	Loss for the year; ties to first line of cash flow statement row 1381 and equity statement row 1338; no non-controlling interests
+cash_from_operations	found	19,580	negative	thousands	USD	2015-12-31	12	1397	Net cash used in operating activities, 2015 column; MD&A row 535 shows 19,583 (rounding in selected data), statement value used
+capital_expenditure	found	12	negative	thousands	USD	2015-12-31	12	1399	Purchase of property and equipment, 2015 column

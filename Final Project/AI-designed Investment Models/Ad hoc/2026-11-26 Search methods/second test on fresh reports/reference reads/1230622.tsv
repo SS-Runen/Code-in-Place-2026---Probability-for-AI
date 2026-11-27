@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	780,328	positive	units	CAD	2009-12-31		2517	Row number is the number printed at the start of the line. Statements are in Canadian dollars (row 144-145); balance sheet header states no scale.
+total_liabilities_and_equity	found	780,328	positive	units	CAD	2009-12-31		2538	Total liabilities and stockholders' equity (deficit).
+equity	found	88,483	negative	units	CAD	2009-12-31		2537	Total stockholders' equity (deficit), printed in brackets. Text in row 1577 states $(159,731), which differs from the balance sheet; balance sheet value taken.
+physical_assets	found	743,261	positive	units	CAD	2009-12-31		2513	Property, plant and equipment (Note 7), net.
+revenue	found	10,167	positive	units	CAD	2009-12-31	12	2550	Revenue line of the statement of operations.
+interest_or_investment_income	not disclosed						12		Statement of operations shows interest expense (30,987) only and no interest, investment or dividend income line; note 6 mentions a term deposit bearing 2.65% but no income amount.
+net_income	found	1,101,073	negative	units	CAD	2009-12-31	12	2567	Net loss, printed in brackets; no owner/non-owner split shown.
+cash_from_operations	found	96,737	negative	units	CAD	2009-12-31	12	2628	Cash provided (used) by operating activities, total incl. discontinued operations; continuing operations only is (209,193) at row 2626.
+capital_expenditure	found	0	positive	units	CAD	2009-12-31	12	2630	Purchase of property, plant and equipment printed as a dash for 2009 (printed as a dash).
+shares	found	207,594,302	positive	units	CAD	2009-12-31		61	Class A common shares outstanding on the cover page as at December 31, 2009; no other class stated. Currency column not applicable to shares (CAD is the reporting currency).

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,345,500	positive	thousands	MXN	2012-12-31		2514	consolidated statement of financial position; Mexican pesos (Ps) in thousands; patterns pick 7345.5 is the same figure in millions
+total_liabilities_and_equity	found	7,345,500	positive	thousands	MXN	2012-12-31		2534	ties to total assets; the independent reader's 2732147 is non-current debt at 2011-01-01 (wrong)
+equity	found	3,130,361	positive	thousands	MXN	2012-12-31		2533	total equity including non-controlling interest 4; owners' part 3,130,357 at row 2531
+physical_assets	found	4,942,209	positive	thousands	MXN	2012-12-31		2509	property plant and equipment net; independent reader's -352871 is a deferred tax temporary difference (wrong)
+revenue	found	4,634,331	positive	thousands	MXN	2012-12-31	12	2545	income statement Revenues; pick 707 is wrong
+interest_or_investment_income	found	215,753	positive	thousands	MXN	2012-12-31	12	2551	Finance income line (Note 23, may include exchange gains); 9,007 is the 2011 column
+net_income	found	641,012	positive	thousands	MXN	2012-12-31	12	2559	owners' part equals consolidated 641,012 (row 2557)
+cash_from_operations	found	1,589,338	positive	thousands	MXN	2012-12-31	12	2632	net cash generated from operating activities
+capital_expenditure	found	889,178	negative	thousands	MXN	2012-12-31	12	2635	acquisitions of property plant and equipment, printed in brackets; intangibles 160,040 separate

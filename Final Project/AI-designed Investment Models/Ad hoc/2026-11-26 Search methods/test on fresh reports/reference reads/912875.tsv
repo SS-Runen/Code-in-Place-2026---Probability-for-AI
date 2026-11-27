@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	10,908,898	positive	units	USD	2009-12-31		2297
+total_liabilities_and_equity	found	10,908,898	positive	units	USD	2009-12-31		2322
+equity	found	14,423,299	negative	units	USD	2009-12-31		2321	Total shareholders' deficit including non-controlling interest of (104,260); Wits Basin shareholders' deficit alone is (14,319,039) at row 2319
+physical_assets	found	1,536,408	positive	units	USD	2009-12-31		2291	Property, plant and equipment, net; mineral properties and development costs of 5,660,726 are a separate line (row 2292) and not included
+revenue	found	0	positive	units	USD	2009-12-31	12	2336	printed as a dash
+interest_or_investment_income	found	19	positive	units	USD	2009-12-31	12	2350	Income statement line is "Other income (expense), net" 19; MD&A row 1282 says interest income was $19 for 2009
+net_income	found	15,378,918	negative	units	USD	2009-12-31	12	2363	Net loss attributable to Wits Basin (owners); loss after discontinued operations including non-controlling interest is (15,404,863) at row 2361
+cash_from_operations	found	1,964,522	negative	units	USD	2009-12-31	12	2505	Net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	2507	Purchases of property and equipment, printed as a dash for 2009 (28,106 for 2008); other investing lines: purchase of Bates-Hunter Mine (dash for 2009), advance to partially-owned equity affiliate (390,000)
+shares	found	169,112,367	positive	units	USD	2010-04-13		88	Common stock outstanding as of April 13, 2010; only class of voting stock; currency column is not applicable for shares

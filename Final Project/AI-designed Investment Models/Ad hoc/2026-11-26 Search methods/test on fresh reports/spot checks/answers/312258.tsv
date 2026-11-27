@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	19,663,396	positive	units	USD	2009-12-31		2394	consolidated balance sheet F-3
+total_liabilities_and_equity	found	19,663,396	positive	units	USD	2009-12-31		2408	consolidated balance sheet F-3
+equity	found	19,423,705	positive	units	USD	2009-12-31		2407	total shareholders' equity; no non-controlling interest shown
+physical_assets	found	14,292	positive	units	USD	2009-12-31		2389	Property and equipment, net as one line; vessels and vessel components net 9,476,618 (row 2391) is a separate line
+revenue	found	5,150,144	positive	units	USD	2009-12-31	12	2417	income statement F-4
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		no interest or investment income line in the income statement; only interest expense
+net_income	found	3,835,825	negative	units	USD	2009-12-31	12	2431	net loss
+cash_from_operations	found	237,510	positive	units	USD	2009-12-31	12	2479	net cash provided by operating activities
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	2489	Purchase of property and equipment printed as a dash for 2009 (22,007 in 2008); other 2009 investing: payment of dry-docking fee (229,651) row 2486

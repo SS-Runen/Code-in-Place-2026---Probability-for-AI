@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	6,282,000	positive	units	USD	2010-12-31		529	Real estate facilities net of accumulated depreciation (subtotal line after Less accumulated depreciation); buildings and land at cost 25,073,000 in row 527
+interest_or_investment_income	not disclosed				USD	2010-12-31	12		Income statement (rows 549-552) shows only Rental income and Other income; 379 in row 686 is STOR-Re's net investment income in a note, not the Partnership's
+net_income	found	6,299,000	positive	units	USD	2010-12-31	12	559	Partnership net income; the limited partners' share is 4,652,000 in row 561 but this is a partnership with no owners-attributable split of the kind described
+cash_from_operations	found	6,546,000	positive	units	USD	2010-12-31	12	600	Net cash provided by operating activities
+capital_expenditure	found	406,000	negative	units	USD	2010-12-31	12	602	Additions to real estate facilities

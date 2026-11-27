@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,178	positive	units	USD	2009-12-31		397	balance sheet at 2009-12-31; ties to liabilities and equity; the independent reader's 2009 was a year, not the amount
+total_liabilities_and_equity	found	3,178	positive	units	USD	2009-12-31		409	balance sheet closing total; equals total assets
+equity	found	2,933	positive	units	USD	2009-12-31		408	Total Stockholders' Equity; ties to the statement of stockholders' equity at row 472
+physical_assets	not disclosed							395	balance sheet rows 391-409 show only cash as an asset; no property, plant or equipment line
+interest_or_investment_income	not disclosed							422	statement of operations rows 414-438 shows no interest or investment income line
+cash_from_operations	found	10,493	negative	units	USD	2009-12-31	12	496	Net Cash Used in Operating Activities for the year 2009; net loss at row 488 ties through the adjustment at row 493
+capital_expenditure	not disclosed							498	cash flow statement rows 478-523 has no line for purchase of property or equipment; investing activities printed as a dash only

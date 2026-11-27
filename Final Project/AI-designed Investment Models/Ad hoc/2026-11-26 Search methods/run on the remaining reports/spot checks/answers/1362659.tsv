@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	177,654	positive	units	USD	2009-12-31		1162	Unlabeled total line after Patents, net on the balance sheet (F-2); ties to total liabilities and stockholders' deficit; the program pick 21420 is cash, not total assets
+total_liabilities_and_equity	found	177,654	positive	units	USD	2009-12-31		1179	Unlabeled closing total line under Total stockholders' deficit (3,208,412); equals total assets 177,654; the program pick 21420 is cash, not this total
+physical_assets	found	4,933	positive	units	USD	2009-12-31		1159	Property and equipment, net on the balance sheet
+revenue	found	0	positive	units	USD	2009-12-31	12	1193	Contract revenue printed as a dash for 2009 on the statement of operations; row 763 text says no revenue from any source in 2009
+interest_or_investment_income	found	2,168	negative	units	USD	2009-12-31	12	1209	Line Interest income and other printed (2,168) for 2009 (275,375 in 2008)
+net_income	found	34,285	positive	units	USD	2009-12-31	12	1213	Line is labeled Net loss and printed 34,285 without brackets, but loss before tax (98,794) plus sale of tax losses 133,079 gives +34,285 and the accumulated deficit fell from 105,099,479 to 105,065,194, so it is net income; same figure opens the cash flow statement (row 1251)
+cash_from_operations	found	375,384	negative	units	USD	2009-12-31	12	1264	Net cash used in operating activities (375,384); cash ties: 329,863 - 308,443 = 21,420
+capital_expenditure	found	844	negative	units	USD	2009-12-31	12	1266	Cash paid for property and equipment (844); patent costs (7,215) at row 1267 not taken

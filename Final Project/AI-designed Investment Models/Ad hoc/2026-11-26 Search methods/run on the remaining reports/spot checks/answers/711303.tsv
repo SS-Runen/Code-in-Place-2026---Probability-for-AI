@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 63-67 read: only parts printed (royalty interest 380,905,000 gross, less accumulated amortization 380,905,000, total assets 1,597,023); no net line for the royalty interest (net is nil by subtraction, not printed as a line)
+revenue	found	0	positive	units	USD	2010-09-30	3	51	Three months ended 2010-09-30; Royalty income printed as a dash (first income line of the statement of distributable income, a royalty trust; no line named total revenue); settlement proceeds also a dash in the three months
+interest_or_investment_income	found	47	positive	units	USD	2010-09-30	3	53	Interest income, three months ended 2010-09-30 (nine months 728)
+net_income	found	0	positive	units	USD	2010-09-30	3	56	Distributable income, three months ended 2010-09-30, printed as a dash (nine months 8,373,314); trust has no net income line
+cash_from_operations	not disclosed								No statement of cash flows in this 10-Q; statements read: distributable income, assets liabilities and trust corpus, changes in trust corpus (rows 47-97); search-hit file lists no cash flow rows
+capital_expenditure	not disclosed								No statement of cash flows; hit rows 633, 691, 702 are lines of the projection tables (Capital expenditures @ 90% shown as dashes), not cash paid in a primary statement

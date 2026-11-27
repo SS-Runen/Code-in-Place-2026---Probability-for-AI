@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	1,299.1	positive	millions	USD	2009-12-31		2861	consolidated balance sheet rows 2831-2862: TOTAL STOCKHOLDERS' EQUITY; no non-controlling interest line; total assets 5,495.2 equals total liabilities and equity 5,495.2; ties to statement of stockholders' equity row 2908
+physical_assets	found	473.4	positive	millions	USD	2009-12-31		2843	one line PROPERTY, PLANT, AND EQUIPMENT on the consolidated balance sheet
+interest_or_investment_income	found	7.9	positive	millions	USD	2009-12-31	12	2820	no separate income line on the statement of earnings; printed only inside the parenthetical of the interest expense line: net of interest income of $7.9 for 2009 (2008 $38.4; 2007 $19.8); interest expense net is 83.8; use only if a parenthetical counts as a line
+cash_from_operations	found	485.6	positive	millions	USD	2009-12-31	12	2937	consolidated statement of cash flows rows 2914-2958: CASH FLOW FROM OPERATING ACTIVITIES; starts at net earnings 132.5 which ties to row 2824; no discontinued operations line; ending cash 1,083.2 ties to balance sheet
+capital_expenditure	found	63.1	negative	millions	USD	2009-12-31	12	2939	consolidated statement of cash flows: Capital expenditures (63.1) printed in brackets

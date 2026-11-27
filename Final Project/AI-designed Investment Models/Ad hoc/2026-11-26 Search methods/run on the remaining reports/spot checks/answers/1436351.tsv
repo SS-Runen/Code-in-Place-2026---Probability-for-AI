@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	43,312,163	positive	units	USD	2009-12-31	12	6363	REVENUES line of the consolidated statements of operations (rows 6359-6363); statement states no scale so units; USD from the $ sign of a U.S. company
+cash_from_operations	found	582,018	negative	units	USD	2009-12-31	12	6484	NET CASH USED IN OPERATING ACTIVITIES, printed in brackets; total line, no separate continuing-operations line; net loss 6,868,509 at row 6455 ties to the income statement row 6396
+capital_expenditure	found	382,918	negative	units	USD	2009-12-31	12	6488	Acquisitions of property and equipment, printed in brackets; main capex line of investing activities; rows 6450-6490 read

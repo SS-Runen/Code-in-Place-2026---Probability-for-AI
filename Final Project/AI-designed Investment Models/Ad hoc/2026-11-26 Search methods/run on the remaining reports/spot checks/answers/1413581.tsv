@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 849-876: only line of assets is Cash (total assets 0); no property, plant and equipment line; hit rows 185, 186, 635, 644 are not statement rows
+revenue	found	0	positive	units	USD	2009-12-31	12	887	Revenues printed as $ 0 for year ended 2009-12-31; development stage company; statement of operations rows 884-898
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	893	Interest income printed as 0 for year 2009 (2 only in the inception-to-date column)
+net_income	found	8,335	negative	units	USD	2009-12-31	12	894	Net loss $ (8,335 ) for year 2009; equals first line of cash flow statement at row 933
+cash_from_operations	found	5,390	negative	units	USD	2009-12-31	12	938	Net cash used in operating activities $ (5,390 ) for year 2009; label at row 937, number on row 938; ties: -8,335 + 2,945 = -5,390
+capital_expenditure	not disclosed								Cash flow statement rows 929-954 read: investing activities total printed as $ 0 with no capital expenditure line; no property, plant and equipment on the balance sheet

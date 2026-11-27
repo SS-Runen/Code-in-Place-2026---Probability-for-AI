@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	40,636,730	positive	thousands	MXN	2014-12-31		1783	Consolidated balance sheet (F-3); Mexican pesos (Ps.), in thousands.
+total_liabilities_and_equity	found	40,636,730	positive	thousands	MXN	2014-12-31		1809	Consolidated balance sheet (F-3); Total Liabilities and Equity.
+equity	found	18,084,246	positive	thousands	MXN	2014-12-31		1808	Total Equity including non-controlling interest of 1,520,600 (row 1807 shows total shareholders' equity of 16,563,646 for the owners only).
+physical_assets	found	17,814,336	positive	thousands	MXN	2014-12-31		1778	Property, plant and equipment, net (balance sheet line, note 11).
+revenue	found	49,935,328	positive	thousands	MXN	2014-12-31	12	1819	Net sales, consolidated income statement for the year ended 2014-12-31; continuing operations (wheat flour and Venezuela shown as discontinued).
+interest_or_investment_income	found	35,552	positive	thousands	MXN	2014-12-31	12	3516	Not a line of the income statement itself (the income statement shows only 'Comprehensive financing cost, net', row 1825); the Interest income line is in note 24 (row 3516). Cash flow statement also shows interest income adjustment of (13,273) in row 1946 and Interests collected 13,273 in row 1971.
+net_income	found	4,287,310	positive	thousands	MXN	2014-12-31	12	1832	Attributable to shareholders (owners); consolidated net income including non-controlling interest is 4,456,780 (row 1830); includes income from discontinued operations of 598,852.
+cash_from_operations	found	6,730,000	positive	thousands	MXN	2014-12-31	12	1963	Net cash flows from operating activities, year 2014; includes 350,646 from discontinued operations (row 1961).
+capital_expenditure	found	1,597,298	negative	thousands	MXN	2014-12-31	12	1965	Acquisitions of property, plant and equipment (printed in brackets). Other lines: Acquisition of intangible assets (17,126) row 1969; Acquisition of subsidiaries, net of cash acquired (122,081) row 1968.
+shares	found	432,749,079	positive	units	unclear	2014-12-31		40	Cover page: 432,749,079 Series B Common Shares, without par value, outstanding as of the close of the period covered (single class listed on the cover). Share count has no currency; the value is a count of shares.

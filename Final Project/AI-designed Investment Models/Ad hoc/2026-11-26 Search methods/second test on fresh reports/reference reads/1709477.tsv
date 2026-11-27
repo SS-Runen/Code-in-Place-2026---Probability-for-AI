@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2017-12-31		555	printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		576	printed as a dash
+equity	found	2,000	negative	units	USD	2017-12-31		573	total stockholders' deficit
+physical_assets	not disclosed				USD	2017-12-31			no property, plant or equipment line on the balance sheet (only cash and accrued liabilities)
+revenue	found	0	positive	units	USD	2017-12-31	7	588	printed as a dash; period May 17, 2017 (inception) to December 31, 2017, about 7 months
+interest_or_investment_income	not disclosed				USD	2017-12-31	7		no interest or investment income line in the statement of operations
+net_income	found	4,312	negative	units	USD	2017-12-31	7	598	net loss; period May 17, 2017 (inception) to December 31, 2017, about 7 months
+cash_from_operations	found	0	positive	units	USD	2017-12-31	7	646	printed as a dash; net cash (used in) operating activities; period from inception, about 7 months
+capital_expenditure	not disclosed				USD	2017-12-31	7		no investing activities or capital expenditure line in the cash flow statement
+shares	found	20,000,000	positive	units	USD	2018-03-20		75	common stock, par value $0.0001; only one class; currency column is the par value currency, shares have no currency

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,654,203	positive	thousands	USD	2009-12-31		3486	Consolidated balance sheet Dec 31 2009
+total_liabilities_and_equity	found	6,654,203	positive	thousands	USD	2009-12-31		3510	Consolidated balance sheet Dec 31 2009
+equity	found	969,060	positive	thousands	USD	2009-12-31		3509	Total equity including noncontrolling interest 939
+physical_assets	found	55,268	positive	thousands	USD	2009-12-31		3480	Furniture, equipment and leasehold improvements net as one balance sheet line; program pick 42873 at row 4960 not from the balance sheet
+revenue	found	662,759	positive	thousands	USD	2009-12-31	12	3528	Total operating revenues
+interest_or_investment_income	not disclosed			thousands	USD	2009-12-31	12		Income statement shows only Net interest expense (280,584) and Other income/(expense); no interest or investment income line
+net_income	found	101,354	negative	thousands	USD	2009-12-31	12	3550	Net loss attributable to Nuveen Investments (owners); total net income 35,572 at row 3548 includes noncontrolling interests
+cash_from_operations	found	64,043	negative	thousands	USD	2009-12-31	12	3670	Net cash provided by/(used in) operating activities, printed in brackets
+capital_expenditure	found	10,815	negative	thousands	USD	2009-12-31	12	3691	Purchase of office property and equipment, printed in brackets

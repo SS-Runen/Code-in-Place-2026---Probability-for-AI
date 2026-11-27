@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	660	positive	units	USD	2010-03-31		54	Column headers of the balance sheet (row 48) read Mar. 31 2010 first then Sept. 30 2009, but the second column (660) is the March 31 2010 value: row 199 says total assets of $660 at March 31 2010, and cash flow row 152 ends at 660. First column 3,099 is Sept. 30 2009.
+total_liabilities_and_equity	found	660	positive	units	USD	2010-03-31		71	Same column reasoning as total_assets.
+equity	found	660	positive	units	USD	2010-03-31		69	Total Stockholders' Equity; same column reasoning.
+physical_assets	not disclosed			units	USD	2010-03-31			Balance sheet has only cash; no property and equipment line.
+revenue	found	0	positive	units	USD	2010-03-31	3	92	Printed as a dash. Three months ended Mar. 31 2010 taken as the second of the two three-month columns (header order 2009, 2010).
+interest_or_investment_income	found	1	positive	units	USD	2010-03-31	3	98	Interest income; three-month column for 2010 (second three-month column; first is 3).
+net_income	found	3,035	negative	units	USD	2010-03-31	3	102	Net income (loss) printed in brackets; three months ended Mar. 31 2010 (second three-month column; first is 1,680).
+cash_from_operations	found	6,439	negative	units	USD	2010-03-31	6	127	Six months ended Mar. 31 2010 (second column); printed in brackets.
+capital_expenditure	not disclosed			units	USD	2010-03-31	6		Investing activities printed as dashes (rows 129-131); no capital expenditure line.
+shares	found	3,000,000	positive	units		2010-03-31		30	Shares of common stock issued and outstanding as of March 31 2010; cover states no scale.

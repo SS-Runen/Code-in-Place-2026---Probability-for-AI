@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,163,235	positive	units	USD	2009-12-31		1812	Unlabeled total line under the consolidated balance sheet (rows 1801-1812); ties to total liabilities and equity
+total_liabilities_and_equity	found	1,163,235	positive	units	USD	2009-12-31		1835	Closing unlabeled total of the consolidated balance sheet; total liabilities 4,223,074 (row 1827) plus deficiency (3,059,839) equals it
+equity	found	3,059,839	negative	units	USD	2009-12-31		1834	Total deficiency in stockholders' equity, printed in brackets; also in statement of deficiency row 1943
+physical_assets	not disclosed								Consolidated balance sheet rows 1801-1812 shows no property, plant and equipment line (only cash, receivables, inventory, financing costs); the 61,807 at row 3114 is in a held-for-sale note, not on the balance sheet
+revenue	found	238,518	positive	units	USD	2009-12-31	12	1842	REVENUE line of the consolidated statement of operations (rows 1839-1868), year ended 2009-12-31
+interest_or_investment_income	not disclosed								Statement of operations rows 1839-1868 shows only Interest expense, net (914,325) at row 1852 and no interest or investment income line
+net_income	found	2,680,423	negative	units	USD	2009-12-31	12	1857	NET INCOME (LOSS) in brackets; no discontinued operations in 2009; ties to first line of cash flow statement row 1952
+cash_from_operations	found	482,562	negative	units	USD	2009-12-31	12	1971	Net cash used in operating activities, in brackets; discontinued operations line (row 1970) is a dash for 2009 so total includes it
+capital_expenditure	not disclosed								Cash flow statement rows 1948-1993 shows no purchase of property, plant and equipment; investing activities total is a dash for 2009 (row 1974)

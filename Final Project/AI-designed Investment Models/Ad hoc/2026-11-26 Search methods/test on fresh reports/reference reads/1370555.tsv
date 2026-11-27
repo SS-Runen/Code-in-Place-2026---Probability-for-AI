@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	583,113	positive	units	USD	2010-03-31		118
+total_liabilities_and_equity	found	583,113	positive	units	USD	2010-03-31		138	row label reads TOTAL LIABILITIES AND STOCKHOLDERS' DEFICIT
+equity	found	3,327,952	negative	units	USD	2010-03-31		137	TOTAL STOCKHOLDERS' DEFICIT printed in brackets; no non-controlling interests shown
+physical_assets	found	1,058	positive	units	USD	2010-03-31		115	Fixed assets, net
+revenue	found	200,065	positive	units	USD	2010-03-31	3	156	Total Revenues, three months ended March 31, 2010; nine months is 731,120
+interest_or_investment_income	not disclosed			units	USD	2010-03-31	3		read whole report; income statement shows interest expense only (row 167), no interest, investment or dividend income line
+net_income	found	55,641	negative	units	USD	2010-03-31	3	174	Net income (loss) applicable to common shareholders, three months, printed in brackets; nine months is 2,737,127
+cash_from_operations	found	111,471	negative	units	USD	2010-03-31	9	230	Net cash used in operating activities, nine months; printed in brackets
+capital_expenditure	found	1,058	negative	units	USD	2010-03-31	9	232	Equipment purchases and leasehold improvements, nine months; printed in brackets; no other such line
+shares	found	97,125,063	positive	units	USD	2010-05-21		60	common stock, par value $0.001; only one class; unit is shares (currency column not applicable)

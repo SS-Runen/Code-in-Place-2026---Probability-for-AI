@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	2,790,736	positive	units	USD	2009-12-31	12	929	Total revenues on the consolidated statements of operations (rows 919-929); 3,195,768 (row 932) is total cost of revenues, not revenue
+interest_or_investment_income	not disclosed								Read income statement rows 919-957: no interest or investment income line; row 942 is Interest expense (net of interest income) 762,570 and the income is not shown separately; row 1059 is a non-cash disclosure, not income
+net_income	found	6,316,328	negative	units	USD	2009-12-31	12	953	Owners part: Net Loss attributable to City Capital Corporation; total net loss incl. non-controlling interest is (6,681,612) at row 951; ties to first line of cash flow statement (row 994)
+cash_from_operations	found	3,084,439	negative	units	USD	2009-12-31	12	1027	Net cash used in operating activities, consolidated cash flow statement rows 990-1027; no separate continuing/discontinued split of the total
+capital_expenditure	found	494,458	negative	units	USD	2009-12-31	12	1034	Purchase of equipment (printed in brackets) in investing activities; the program pick (916,341, row 1030) is Acquisition of business, net of equipment purchased, a business acquisition line not a PP&E purchase

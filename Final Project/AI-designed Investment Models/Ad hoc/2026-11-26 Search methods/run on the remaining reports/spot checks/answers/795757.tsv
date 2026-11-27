@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,555	positive	thousands	USD	2009-12-31		1610	Consolidated balance sheet total (unlabeled line after assets held for sale); ties to row 1625 total liabilities and partners' deficit
+total_liabilities_and_equity	found	6,555	positive	thousands	USD	2009-12-31		1625	Closing total of Liabilities and Partners' Deficit in the consolidated balance sheet
+equity	found	2,933	negative	thousands	USD	2009-12-31		1624	Total partners' deficit printed in brackets (general partners (906) plus limited partners (2,027)); no non-controlling interest shown at 2009
+physical_assets	found	6,285	positive	thousands	USD	2009-12-31		1609	Investment property net of accumulated depreciation 6,556 (12,841 gross, row 1607); balance sheet is headed as assets held for sale
+revenue	found	2,361	positive	thousands	USD	2009-12-31	12	1655	Total revenues from the Consolidated Statements of Discontinued Operations (rental 2,072 plus other 289); continuing operations line is printed as a dash; no separate continuing-operations revenue
+interest_or_investment_income	not disclosed								Read statements of discontinued operations rows 1640-1685 and cash flow rows 1746-1795; no interest or investment income line
+net_income	found	520	negative	thousands	USD	2009-12-31	12	1667	Net (loss) income 2009 (520); attributable to the partnership also (520) at row 1671, no noncontrolling share in 2009; cash flow statement row 1752 ties
+capital_expenditure	found	568	negative	thousands	USD	2009-12-31	12	1771	Property improvements and replacements in investing activities, printed in brackets

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	15,353,500	positive	units	USD	2010-01-31		362	Unlabeled total line under Intangible assets on the balance sheet (rows 343-379); parts sum to it; equals the closing total at row 379; statement states no scale
+total_liabilities_and_equity	found	15,353,500	positive	units	USD	2010-01-31		379	Unlabeled closing total below Total stockholders' equity 13,341,300 plus total current liabilities 2,012,200; ties to total assets; statement states no scale
+revenue	found	16,089,000	positive	units	USD	2010-01-31	12	386	Line named Sales on the Statements of Operations for the year ended January 31, 2010 (rows 383-395); statement states no scale

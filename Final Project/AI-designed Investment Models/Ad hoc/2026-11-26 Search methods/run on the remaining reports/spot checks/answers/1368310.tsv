@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	167	positive	units	USD	2010-12-31		691	No total assets line is printed; the balance sheet (rows 685-702) shows Cash $167 as the only asset; the unlabeled total at row 702 is 167 and ties to it
+total_liabilities_and_equity	found	167	positive	units	USD	2010-12-31		702	Unlabeled total line below Total Stockholders' Equity (Deficit) at row 701; ties to cash 167 at row 691 (liabilities 148,000 minus deficit 147,833)
+physical_assets	not disclosed								Balance sheet rows 685-702 shows only cash as an asset; no property or equipment line; hit row 352 is text about real estate activities and was not a balance sheet line
+interest_or_investment_income	not disclosed								Statement of operations rows 710-721 shows only REVENUE (a dash), EXPENSES and NET (LOSS); no interest or investment income line
+net_income	found	36,477	negative	units	USD	2010-12-31	12	718	NET (LOSS) in brackets for the year ended 2010-12-31; ties to net loss at row 743 and first line of cash flow statement at row 759
+cash_from_operations	found	36,477	negative	units	USD	2010-12-31	12	760	Net Cash (Used In) Operating Activities for the year 2010; cash flow statement rows 752-767; net loss is its only line; ties to cash change of (6,477) with financing 30,000
+capital_expenditure	not disclosed								Cash flow statement rows 752-767 has operating and financing activities only; no investing activities or purchase of property or equipment

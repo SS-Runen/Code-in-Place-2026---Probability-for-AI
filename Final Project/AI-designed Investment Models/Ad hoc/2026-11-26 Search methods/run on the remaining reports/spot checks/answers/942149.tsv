@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Mining exploration company; read the consolidated statements of loss and comprehensive loss (rows 3006-3040): no revenue or sales line. Only the selected-data table (row 434) prints Operating Revenue Nil; not the primary statement.
+interest_or_investment_income	found	222	positive	units	CAD	2018-08-31	12	3029	Interest income line of the consolidated statements of loss; statement says Stated in Canadian dollars, no scale word.
+net_income	found	2,172,071	negative	units	CAD	2018-08-31	12	3035	Loss for the year, printed in brackets; ties to the first line of the cash flow statement (row 3052) and the deficit roll-forward (row 3108).
+cash_from_operations	found	2,288,131	negative	units	CAD	2018-08-31	12	3065	Unlabeled total after the working capital changes, printed in brackets, under CASH FLOWS FROM OPERATING ACTIVITIES; I checked it adds up from the loss and adjustments, and with investing and financing and the FX effect it gives the printed change in cash (1,043,497).
+capital_expenditure	found	173,955	negative	units	CAD	2018-08-31	12	3067	Exploration and evaluation asset acquisitions (capitalized mineral property costs), the larger of two capex lines; the other is Equipment purchases 7,463 at row 3071. Judgment call: if only PP&E counts, take row 3071.

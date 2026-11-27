@@ -1,0 +1,132 @@
+cik	item	number	scale	year	row
+109757	total_assets	391034	not stated	2010	637
+109757	total_liabilities_and_equity	391034	not stated	2010	663
+109757	equity	-33412552	not stated	2010	662
+109757	physical_assets	76323	not stated	2010	636
+109757	revenue	0	not stated		425
+109757	cash_from_operations	-228853	not stated	2010	727
+109757	capital_expenditure	0	not stated	2010	729
+310485	revenue	6812	thousands	2009	1360
+310485	net_income	-3435	thousands	2009	1369
+310485	cash_from_operations	364	thousands	2009	1457
+737561	total_assets	47052485	not stated	2010	973
+737561	total_liabilities_and_equity	47052485	not stated	2010	998
+737561	equity	20647483	not stated	2010	997
+737561	revenue	86905329	not stated	2010	664
+737561	net_income	3135960	not stated	2010	672
+737561	cash_from_operations	7394233	not stated	2010	1062
+737561	capital_expenditure	-3000576	not stated	2010	1064
+756502	total_assets	1785009	thousands	2009	3411
+756502	total_liabilities_and_equity	1785009	thousands	2009	3436
+756502	equity	297905	thousands	2009	3435
+756502	physical_assets	4629	thousands	2009	3408
+756502	revenue	34528	thousands	2009	3358
+756502	interest_or_investment_income	807	thousands	2009	3370
+756502	cash_from_operations	-97462	thousands	2009	3514
+756502	capital_expenditure	-146996	thousands	2009	3516
+782879	interest_or_investment_income	72209	not stated	2009	277
+782879	net_income	11188578	not stated	2009	283
+830056	revenue	582	thousands	2009	1402
+830056	cash_from_operations	78	thousands	2009	1504
+855667	interest_or_investment_income	19	thousands	2009	3759
+855667	net_income	-149943	thousands		2278
+855667	cash_from_operations	16671	thousands	2009	3834
+855667	capital_expenditure	-13431	thousands	2009	3836
+1001065	total_assets	981307	not stated	2009	313
+1001065	equity	-4122513	not stated	2008	341
+1001065	physical_assets	9918	not stated	2009	311
+1001065	revenue	798486	not stated	2009	350
+1001065	net_income	-2308775	not stated	2009	366
+1001065	cash_from_operations	-515452	not stated	2009	426
+1044566	total_assets	1837734	thousands	2010	3638
+1044566	total_liabilities_and_equity	1837734	thousands	2010	3662
+1044566	equity	1068733	thousands	2010	3661
+1044566	revenue	472693	thousands	2010	3684
+1044566	cash_from_operations	142118	thousands	2010	3772
+1044566	capital_expenditure	-2054	thousands	2010	3781
+1085129	total_assets	290220	not stated	2009	1896
+1085129	total_liabilities_and_equity	290220	not stated	2009	1926
+1085129	equity	-13581782	not stated	2009	1924
+1085129	revenue	68296	not stated	2009	1941
+1085129	net_income	-5994582	not stated	2009	1968
+1085129	cash_from_operations	-201823	not stated	2009	2050
+1085129	capital_expenditure	0	not stated	2009	2053
+1094572	total_assets	8735986	not stated	2009	842
+1094572	total_liabilities_and_equity	8735986	not stated	2009	859
+1094572	equity	5918093	not stated	2009	858
+1094572	interest_or_investment_income	74	not stated	2009	881
+1094572	net_income	-5485009	not stated	2009	887
+1094572	cash_from_operations	-4590141	not stated	2009	936
+1094572	capital_expenditure	-74172	not stated	2009	938
+1101268	physical_assets	6798	thousands	2009	1965
+1101268	revenue	109166	thousands		901
+1101268	net_income	-128683	thousands		924
+1101268	cash_from_operations	-9327	thousands	2009	2077
+1101268	capital_expenditure	-6578	thousands	2009	2081
+1145238	total_assets	140681	thousands		2223
+1145238	equity	-180656	thousands		2225
+1145238	physical_assets	73315	thousands		2221
+1145238	net_income	-31802	thousands		2211
+1230622	total_assets	780328	not stated	2009	2517
+1230622	total_liabilities_and_equity	780328	not stated	2009	2538
+1230622	equity	-88483	not stated	2009	2537
+1230622	physical_assets	743261	not stated	2009	2513
+1230622	net_income	-1101073	not stated	2009	2567
+1230622	cash_from_operations	-209193	not stated	2009	2626
+1230622	capital_expenditure	0	not stated	2009	2630
+1278129	cash_from_operations	-3475	thousands	2009	2135
+1278129	capital_expenditure	0	thousands	2009	2139
+1278679	equity	478362	thousands	2010	2558
+1278679	cash_from_operations	142847	thousands	2009	1837
+1278679	capital_expenditure	-64133	thousands	2009	1839
+1320051	total_assets	240074	thousands	2009	2898
+1320051	total_liabilities_and_equity	240074	thousands	2009	2917
+1320051	equity	-148154	thousands	2009	2916
+1320051	physical_assets	28767	thousands	2009	2895
+1320051	revenue	363436	thousands	2009	2937
+1320051	net_income	-21086	thousands	2009	2952
+1320051	cash_from_operations	26752	thousands	2009	3035
+1320051	capital_expenditure	-16453	thousands	2009	3037
+1323051	equity	-126476	not stated	2010	737
+1323051	revenue	0	not stated	2010	752
+1330365	total_assets	121570	thousands	2010	100
+1330365	total_liabilities_and_equity	121570	thousands	2010	118
+1330365	equity	17611	thousands	2010	117
+1330365	interest_or_investment_income	1555	thousands	2010	134
+1330365	cash_from_operations	-25	thousands	2010	228
+1330365	capital_expenditure	-11	thousands	2010	236
+1333191	physical_assets	404928	thousands	2009	3256
+1333191	capital_expenditure	-78261	thousands	2009	3441
+1396886	total_assets	1237713	thousands	2010	1513
+1396886	total_liabilities_and_equity	1237713	thousands	2010	1541
+1396886	equity	86926	thousands	2010	1540
+1396886	physical_assets	99089	thousands	2010	1504
+1396886	revenue	1602163	thousands	2010	1554
+1411096	total_assets	542254	not stated	2010	317
+1411096	total_liabilities_and_equity	542254	not stated	2010	332
+1411096	physical_assets	122343	not stated	2010	313
+1411096	cash_from_operations	-532065	not stated	2010	416
+1411096	capital_expenditure	-148632	not stated	2010	418
+1413181	total_assets	3000	not stated	2009	510
+1413181	total_liabilities_and_equity	3000	not stated	2009	528
+1413181	equity	-69437	not stated	2009	527
+1413181	net_income	-80347	not stated	2009	544
+1422128	total_assets	2163	not stated	2009	362
+1422128	total_liabilities_and_equity	2163	not stated	2009	381
+1422128	equity	-3335784	not stated	2009	380
+1422128	interest_or_investment_income	112	not stated	2009	397
+1439570	revenue	0	not stated	2010	822
+1439570	net_income	-13470	not stated	2010	826
+1439570	cash_from_operations	-12817	not stated	2010	870
+1475958	total_assets	150	not stated	2010	452
+1475958	total_liabilities_and_equity	150	not stated	2010	466
+1475958	equity	-272600	not stated	2010	465
+1475958	revenue	0	not stated		473
+1475958	net_income	-245800	not stated		478
+1475958	cash_from_operations	-900	not stated		505
+1500108	total_assets	973440	thousands	2010	185
+1500108	total_liabilities_and_equity	973440	thousands	2010	190
+1500108	equity	792392	thousands	2010	189
+1709477	total_assets	0	not stated	2017	555
+1709477	net_income	-4312	not stated	2017	598
+1709477	cash_from_operations	0	not stated	2017	646

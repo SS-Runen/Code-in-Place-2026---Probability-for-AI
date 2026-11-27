@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	650.6	positive	millions	NOK	2010-12-31		1474	Consolidated balance sheet F-4 line 'Drilling equipment and other fixed assets'; assets under construction (184.5) is a separate line and not added; ties to note 12 total row 1907
+revenue	found	4,328.9	positive	millions	NOK	2010-12-31	12	1435	Consolidated statement of operations F-3 'Total operating revenues' (includes reimbursables 641.4)
+interest_or_investment_income	found	9.3	positive	millions	NOK	2010-12-31	12	1444	Statement of operations F-3 line 'Interest income'
+net_income	found	74.1	positive	millions	NOK	2010-12-31	12	1452	Owners' part (attributable to the parent) taken; total net income 73.7 at row 1451; ties to cash flow first line row 1513 (73.7)

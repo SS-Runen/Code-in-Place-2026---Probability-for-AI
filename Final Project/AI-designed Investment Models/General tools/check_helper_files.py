@@ -39,7 +39,7 @@ SOURCE_FIELDS = ("kind", "author", "date", "title", "publisher", "address", "acc
 NOT_INDEXED_PARTS = ("__pycache__", "Data downloads/_incoming/", "Source search/index/")
 POINTER_FILES = (RECORD, NOTES, SOURCES, INDEX, GUIDE, "Data source catalogue.md", "Measures catalogue.md", "Gemini report stock-take.md")
 # Names that the folder guide uses for a file of every model folder or data folder, not for one file at the top of the variant.
-GENERIC_NAMES = ("README.md", "Data use.md", "originals.sha256", "units.csv", "Download manifest.md", "Split register.md", "Comparison register.md", "Test set openings.csv", "reports of companies on the training side of the master split.txt", "task for a reference read.md", "task for a spot check.md", "reports to run.tsv")  # the last name stands in both sample folders of the search-method work and was written without its folder in decision record entry 291, which is not edited (rule of entry 267)
+GENERIC_NAMES = ("README.md", "Data use.md", "originals.sha256", "units.csv", "Download manifest.md", "Split register.md", "Comparison register.md", "Test set openings.csv", "reports of companies on the training side of the master split.txt", "task for a reference read.md", "task for a spot check.md", "reports to run.tsv", "add_search_hits_to_requests.py", "compare_before_after_hits.py")  # "reports to run.tsv" stands in both sample folders of the search-method work and was written without its folder in decision record entry 291; "add_search_hits_to_requests.py" is named in entry 336 as a program that is no longer on disk (written in an attempt stopped at 14:40 on 2026-11-26; see entry 338); "compare_before_after_hits.py" is named without its folder in entry 339 (a copy lies in Ad hoc/2026-11-26 Search methods/); no entry is edited (rule of entry 267)
 CHUNK_BYTES = 1024**2
 MAX_FILES = 200_000
 
@@ -54,10 +54,18 @@ def curly_quoted(text: str) -> list[str]:
     return re.findall(r"“([^“”]*)”", text)
 
 
-def quotes_not_in_evidence(record_text: str, evidence_text: str) -> list[str]:
-    """Return the curly-quoted passages of the log that do not stand word for word in the evidence."""
+# The AI's own words that an entry set in curly quotation marks by mistake (curly marks are kept for the student's words). The entries are not edited (rule of entry 267); the correction entry is named beside each.
+AI_WORDS_QUOTED_IN_ERROR = (
+    "Which change should come before the run resumes?",  # entry 335: the question of the app's next-step box; corrected in entry 338
+    "Resume unchanged",  # entry 335: a button of that box; corrected in entry 338
+)
+
+
+def quotes_not_in_evidence(record_text: str, evidence_text: str, known_errors: tuple[str, ...] = AI_WORDS_QUOTED_IN_ERROR) -> list[str]:
+    """Return the curly-quoted passages of the log that do not stand word for word in the evidence, leaving out the passages listed as the AI's words quoted in error."""
     evidence = normalise(evidence_text)
-    return [passage for passage in curly_quoted(record_text) if normalise(passage) not in evidence]
+    known = {normalise(text) for text in known_errors}
+    return [passage for passage in curly_quoted(record_text) if normalise(passage) not in evidence and normalise(passage) not in known]
 
 
 def record_rows(record_text: str) -> list[dict]:
@@ -76,10 +84,10 @@ def numbering_gaps(rows: list[dict]) -> list[int]:
 
 
 def bad_references(rows: list[dict]) -> list[tuple[int, int]]:
-    """Return (entry, named entry) for every 'rests on' number that is not an earlier entry of the record."""
+    """Return (entry, named entry) for every 'rests on' number that is not an earlier entry of the record. Dates written as YYYY-MM-DD are not entry numbers and are left out (added 2026-11-26: the cell of entry 317 holds the date of the student's message)."""
     found = []
     for row in rows:
-        for text in re.findall(r"\d+", row["rests on"]):
+        for text in re.findall(r"\d+", re.sub(r"\b\d{4}-\d{2}-\d{2}\b", " ", row["rests on"])):
             if not 1 <= int(text) < row["number"]:
                 found.append((row["number"], int(text)))
     return found

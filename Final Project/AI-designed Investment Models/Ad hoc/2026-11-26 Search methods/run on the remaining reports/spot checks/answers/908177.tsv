@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed				CAD	2010-01-31	12	893	Exploration-stage company; statement of operations (rows 891-909) has no revenue or sales line; only expenses and other income (174,098 total, not revenue)
+interest_or_investment_income	found	14,074	positive	units	CAD	2010-01-31	12	904	Interest income line under Other income; statement headed In Canadian Dollars; gain on sale of marketable securities 160,024 (row 903) is a separate line not taken
+net_income	found	4,613,015	negative	units	CAD	2010-01-31	12	907	Net loss before other comprehensive income; equals first line of cash flow statement (row 946); comprehensive loss is 4,640,872 (row 909)
+capital_expenditure	found	1,230,097	negative	units	CAD	2010-01-31	12	961	Mineral properties acquisition and exploration, main investing line; equipment purchases 6,803 (row 962) is the smaller line

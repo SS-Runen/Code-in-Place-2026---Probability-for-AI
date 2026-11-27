@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	12,816,275	positive	units	USD	2010-09-30	3	177	Quarterly report; three-month column of Revenue, net (nine-month column is 35,369,699); scale not stated so units
+interest_or_investment_income	found	3,970	positive	units	USD	2010-09-30	3	188	Interest income, three-month column (nine-month 10,584)
+net_income	found	905,037	positive	units	USD	2010-09-30	3	193	Net income, three-month column; no non-controlling interest shown (nine-month 1,367,139; row 197 available to common shareholders is after deemed dividend, not used)
+cash_from_operations	found	2,914,734	positive	units	USD	2010-09-30	9	237	Net cash provided by operating activities, nine-month period of the cash flow statement
+capital_expenditure	found	560,985	negative	units	USD	2010-09-30	9	239	Purchased fixed assets (bracketed), nine months; purchased biological assets 166,087 is a separate line at row 240

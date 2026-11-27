@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear							260	Text has only the Form 40-F cover document and exhibits 99.1 to 99.14 (certifications, consents); the audited financial statements are Document 2 incorporated by reference (rows 260-261, 534-546) and are not in the text; the Annual Information Form and MD&A are also absent; read rows 1-805, all of the file; the audited consolidated financial statements (Document 2) of Fronteer Gold Inc. for 2010 would settle it
+total_liabilities_and_equity	unclear							260	Statement not in text (Document 2 incorporated by reference, rows 260-261); read rows 1-805; the audited consolidated financial statements for 2010 would settle it
+equity	unclear							260	Statement not in text (Document 2 incorporated by reference, rows 260-261); read rows 1-805; the audited consolidated financial statements for 2010 would settle it
+physical_assets	unclear							260	Statement not in text (Document 2 incorporated by reference, rows 260-261); read rows 1-805; the audited consolidated financial statements for 2010 would settle it
+revenue	unclear							260	Income statement (Consolidated Statements of Operations and Deficit) not in text (Document 2, rows 260-261, 542); search-hit row 162 is only a risk factor heading, not revenue; the audited consolidated financial statements for 2010 would settle it
+interest_or_investment_income	unclear							260	Income statement not in text (Document 2, rows 260-261, 542); the audited consolidated financial statements for 2010 would settle it
+net_income	unclear							260	Income statement not in text (Document 2, rows 260-261, 542); the audited consolidated financial statements for 2010 would settle it
+cash_from_operations	unclear							260	Cash flow statement not in text (Document 2, rows 260-261, 543); the audited consolidated financial statements for 2010 would settle it
+capital_expenditure	unclear							260	Cash flow statement not in text (Document 2, rows 260-261, 543); the audited consolidated financial statements for 2010 would settle it

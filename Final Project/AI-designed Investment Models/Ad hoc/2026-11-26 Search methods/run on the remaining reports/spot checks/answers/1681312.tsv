@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2017-12-31		634	printed as a dash; balance sheet shows only cash of a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		657	printed as a dash; total liabilities 1,000 and deficit (1,000) net to zero, ties to total assets
+equity	found	1,000	negative	units	USD	2017-12-31		655	total stockholders' deficit (1,000); ties to equity statement row 714
+physical_assets	not disclosed			units	USD	2017-12-31		627	no property, plant and equipment line; the only asset line is cash, a dash
+revenue	found	0	positive	units	USD	2017-12-31	12	670	printed as a dash; shell company with no revenue
+interest_or_investment_income	not disclosed			units	USD	2017-12-31	12	670	statement of operations has no interest or investment income line
+capital_expenditure	not disclosed			units	USD	2017-12-31	12	726	cash flow statement has no capital expenditure line; net cash used in operating activities is a dash

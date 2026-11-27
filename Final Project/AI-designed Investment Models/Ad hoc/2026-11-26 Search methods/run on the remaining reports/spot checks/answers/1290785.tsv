@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 429-447 (only cash, total current assets, total assets; no property, plant or equipment line); row 501 is a cash flow line 'Purchase of property and equipment 0', not a balance sheet line
+interest_or_investment_income	not disclosed								Read statement of operations rows 453-467 (Net Sales, operating expenses, loss on write-down of receivables, net loss); no interest or investment income line
+cash_from_operations	found	287	negative	units	USD	2009-05-31	12	499	Net cash used in operating activities, twelve months ended May 31 2009 column; statement states no scale so units; ties to net loss row 493 through adjustments and cash change rows 506-508; same figure in MD&A row 354
+capital_expenditure	found	0	positive	units	USD	2009-05-31	12	501	Purchase of property and equipment printed as 0 for the twelve months ended May 31 2009; statement states no scale so units

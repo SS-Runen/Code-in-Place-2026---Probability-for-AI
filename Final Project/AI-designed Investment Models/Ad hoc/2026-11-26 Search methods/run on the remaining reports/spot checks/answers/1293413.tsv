@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	568,253	positive	units	USD	2010-12-31		2285	Consolidated statements of financial condition (heading row 2269); the statement text prints no scale word, so units per the rule; other tables of the report (for example row 1089) say In thousands; programs' 542,336 (row 1346) is a segment/average table and is not the statement
+total_liabilities_and_equity	found	568,253	positive	units	USD	2010-12-31		2304	Same statement; ties to total assets (row 2285); no scale word printed in the statement
+equity	found	52,260	positive	units	USD	2010-12-31		2303	Total stockholders' equity, same statement; ties to the statement of changes in equity (row 2375) and to 515,993 total liabilities (row 2293) + 52,260 = 568,253; no scale word printed in the statement
+physical_assets	found	9,612	positive	units	USD	2010-12-31		2281	Premises and equipment, net; programs' 410,442 (row 1048) is total real estate loans; no scale word printed in the statement
+revenue	not disclosed								Bank holding company; consolidated income statement (rows 2308-2349) has no total revenue line; legitimate missing item (entry 344); row 3585 Total income 141 is the parent-only statement and row 2314 total interest income is not taken as revenue

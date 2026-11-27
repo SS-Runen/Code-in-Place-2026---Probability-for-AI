@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,766,436	positive	thousands	USD	2009-12-31		4320	Santander BanCorp consolidated balance sheet (rows 4295-4346); unlabelled total after Other Assets; ties to row 4346; 7,112,754 at row 2216 is an average balance sheet
+total_liabilities_and_equity	found	6,766,436	positive	thousands	USD	2009-12-31		4346	closing unlabelled total after Total stockholders' equity; equals total assets row 4320; total liabilities 6,170,539 (row 4334) + equity 595,897 = 6,766,436
+equity	found	595,897	positive	thousands	USD	2009-12-31		4345	Total stockholders' equity, consolidated balance sheet; no non-controlling interest line shown; 569,700 at row 2229 is an average balance
+revenue	not disclosed								bank; income statement (rows 4351-4393) has no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	482,158	positive	thousands	USD	2009-12-31	12	4361	Total interest income, consolidated statements of operations for 2009 (rows 4351-4393); 351,727 at row 4367 is net interest income

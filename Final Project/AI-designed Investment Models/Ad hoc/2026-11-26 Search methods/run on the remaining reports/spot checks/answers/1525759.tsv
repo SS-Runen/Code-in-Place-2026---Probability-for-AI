@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,110,081	positive	thousands	USD	2017-12-31		1539	Consolidated Balance Sheets of FS Investment Corporation II, rows 1523-1562; ties to total liabilities and equity
+total_liabilities_and_equity	found	5,110,081	positive	thousands	USD	2017-12-31		1562	Equals total assets; total liabilities 2,257,060 plus equity 2,853,021
+equity	found	2,853,021	positive	thousands	USD	2017-12-31		1561	Total stockholders' equity (net assets); ties to net assets at end of year, row 1674
+physical_assets	not disclosed								No property, plant and equipment line on the balance sheet (investment company); read balance sheet rows 1523-1562 and the one hit row 141 (an unrelated description of an investee)
+revenue	not disclosed								Investment company (BDC); income statement rows 1582-1635 shows Total investment income (523,686 at row 1600) but no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	523,686	positive	thousands	USD	2017-12-31	12	1600	Total investment income line of the Consolidated Statements of Operations; the separate interest income line from non-controlled/unaffiliated investments is 417,336 at row 1589
+net_income	found	189,935	positive	thousands	USD	2017-12-31	12	1631	Net increase (decrease) in net assets resulting from operations; equals first line of cash flow statement (row 1698)
+cash_from_operations	found	163,002	positive	thousands	USD	2017-12-31	12	1723	Net cash provided by (used in) operating activities, cash flow statement rows 1692-1739
+capital_expenditure	not disclosed								No purchase of property and equipment in the cash flow statement rows 1692-1739 (only purchases of investments); 0 hit rows

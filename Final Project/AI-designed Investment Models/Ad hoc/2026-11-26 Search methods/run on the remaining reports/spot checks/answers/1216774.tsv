@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	823,104	positive	units	USD	2009-12-31		1347	Balance sheet rows 1326-1361; 2008 column is 1,218,676; ties to row 1360
+total_liabilities_and_equity	found	823,104	positive	units	USD	2009-12-31		1360	Total Liabilities and Shareholders' Deficit; equals total assets
+equity	found	1,915,143	negative	units	USD	2009-12-31		1359	Total Shareholders' Deficit printed in brackets; ties to row 1427 of the statement of changes; 2008 column is (1,120,913)
+physical_assets	found	821,270	positive	units	USD	2009-12-31		1346	Total Property and Equipment (oil and gas properties 301,181 plus other property net 520,089); no scale stated
+revenue	found	35,481	positive	units	USD	2009-12-31	12	1379	Total Revenue (oil 29,551 plus gas 5,930); year ended 2009-12-31
+interest_or_investment_income	not disclosed								No interest, investment or dividend income line in the statement of operations (rows 1370-1394 read)
+net_income	found	2,494,230	negative	units	USD	2009-12-31	12	1394	Net loss; ties to first line of cash flow statement row 1442
+cash_from_operations	found	136,709	negative	units	USD	2009-12-31	12	1454	Net cash used in operating activities; cash 712 less 494 equals 218 ties to balance sheet
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	1459	Purchase of furniture & fixtures and leasehold improvements printed as a dash for 2009; 2008 was (588,800); oil and gas leases purchase also a dash for 2009

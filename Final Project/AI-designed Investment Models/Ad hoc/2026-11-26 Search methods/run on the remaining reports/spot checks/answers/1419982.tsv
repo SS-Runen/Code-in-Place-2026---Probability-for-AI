@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-09-30		486	Only asset line is Cash, printed as a dash for 2010 (108 in 2009); no separate total assets line
+total_liabilities_and_equity	found	0	positive	units	USD	2010-09-30		499	Closing total printed as a dash; liabilities 21,423 less deficit 21,423 ties to 0
+physical_assets	not disclosed				USD	2010-09-30		486	Balance sheet has only Cash as an asset; no property or equipment line
+interest_or_investment_income	not disclosed				USD	2010-09-30	12	512	No interest income line; only interest expense 141 shown
+net_income	found	12,796	negative	units	USD	2010-09-30	12	515	Net loss year ended 2010-09-30; ties to first line of cash flow statement row 528
+cash_from_operations	found	17,556	negative	units	USD	2010-09-30	12	531	Net cash used in operating activities; no discontinued operations
+capital_expenditure	not disclosed				USD	2010-09-30	12	531	No investing activities section in the cash flow statement

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	9,700,928	positive	units	USD	2010-09-30		121	condensed balance sheet; independent reader pick 29 is a page number
+total_liabilities_and_equity	not disclosed				USD	2010-09-30			balance sheet prints no closing liabilities-and-equity line; total liabilities 4,654,207 (row 134) plus equity 5,046,721 (row 145) equals total assets; row 1859 is a page number
+equity	found	5,046,721	positive	units	USD	2010-09-30		145	Total Stockholders' Equity
+physical_assets	found	5,767,649	positive	units	USD	2010-09-30		119	Property and equipment, net
+revenue	found	1,089,091	positive	units	USD	2010-09-30	3	162	Total Patient Service Revenue, three months; nine months is 3,092,879; row 1126 not used
+interest_or_investment_income	found	1,001	positive	units	USD	2010-09-30	3	177	Interest income, three months; nine months 6,852
+net_income	found	41,960	positive	units	USD	2010-09-30	3	184	Net income three months; nine months is a loss of 52,057
+cash_from_operations	found	542,464	positive	units	USD	2010-09-30	9	217	Net cash provided by operating activities, nine months
+capital_expenditure	found	135,181	negative	units	USD	2010-09-30	9	219	Purchase of property and equipment, nine months, printed in brackets

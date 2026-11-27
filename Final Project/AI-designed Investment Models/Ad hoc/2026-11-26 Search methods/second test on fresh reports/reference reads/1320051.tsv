@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	240,074	positive	thousands	USD	2009-12-31		2898
+total_liabilities_and_equity	found	240,074	positive	thousands	USD	2009-12-31		2917	Printed as "Total liabilities, redeemable convertible preferred stock and stockholders' deficit"
+equity	found	148,154	negative	thousands	USD	2009-12-31		2916	Total stockholders' deficit, printed in brackets; Series A redeemable convertible preferred stock (12,820) is shown outside stockholders' deficit
+physical_assets	found	28,767	positive	thousands	USD	2009-12-31		2895	Property and equipment, net
+revenue	found	363,436	positive	thousands	USD	2009-12-31	12	2937	Total revenue
+interest_or_investment_income	not disclosed		positive	thousands	USD	2009-12-31	12		Income statement shows only "Interest and other expenses, net" 39,114 (an expense); no interest or investment income line
+net_income	found	21,086	negative	thousands	USD	2009-12-31	12	2952	Net loss; net loss available to common stockholders is (22,585) after accrued preferred dividends
+cash_from_operations	found	26,752	positive	thousands	USD	2009-12-31	12	3035	Net cash provided by operating activities
+capital_expenditure	found	16,453	negative	thousands	USD	2009-12-31	12	3037	Purchase of property and equipment and intangible assets, printed in brackets; no separate PP&E-only line
+shares	found	14,132	positive	units	unclear	2010-03-01		90	Class A Common Stock; Class B Common Stock 135,221 shares (row 91) at the same date; currency not applicable

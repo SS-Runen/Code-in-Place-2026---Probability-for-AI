@@ -1,0 +1,1146 @@
+# Sources
+
+Variant "Evaluation of AI-designed Investment Models". One block per source, written by the AI when a source is first read or named. The fields are fixed so that a script can check them and so that APA in-line citations and full references can be made from them when the student asks.
+
+**How read:** **C** = read at the source by the AI. **R** = fetched by an AI helper agent. **S** = known from a search summary only. **M** = AI memory. **G** = named in the Gemini report only. **named only** = named by the student, not read by the AI.
+
+**Dates of access** are local dates (UTC+8). A page of FRED prints its own retrieval date in U.S. Central time, which was one day earlier.
+
+**Sources that the Gemini report cites** are not listed here one by one; they are in `Gemini report stock-take.md` with mark G, and get a block here when the AI reads them.
+
+**Deleted files (added 2026-11-25).** A source block whose files were deleted carries a line "files on disk". Every row of `Data downloads/Download manifest.md` keeps its address after a deletion; `Data downloads/Deleted files.tsv` lists what was deleted, when and why.
+
+## S001
+
+- kind: AI report
+- author: Gemini Deep Research (Google), run by the student
+- date: no date in the report; the PDF was saved on 2026-11-25
+- title: Quantitative Valuation, Fundamental Durability, and Verified Public Data Architecture (1-Month to 5-Year Horizons)
+- publisher: none; a PDF made from a Google Docs document
+- address: the file `Gemini Deep Research Report.pdf` in this folder
+- accessed: 2026-11-25
+- how read: C; all 14 pages
+- terms: none stated in the file
+- first named by: the student
+- used in: decision record, entries 7 and 13; `Gemini report stock-take.md`
+- note: a second report; it speaks of a "first report" and "earlier drafts" that are not on disk, and the student's prompts are not on disk either (decision record, entry 15)
+
+## S002
+
+- kind: web page
+- author: U.S. Securities and Exchange Commission
+- date: no date read
+- title: Accessing EDGAR Data
+- publisher: SEC.gov
+- address: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 9,000 characters of the page text
+- terms: U.S. government page; its fair-access rules are part of what was read
+- first named by: the AI
+- used in: plan version 3, section 11.4; `Data source catalogue.md`
+- note: at most 10 requests a second; automated clients are asked to declare a User-Agent, and the sample holds a company name and a contact e-mail; indexes of all filings from 1994 Q3; CIK numbers are not recycled
+
+## S003
+
+- kind: web page with data files
+- author: U.S. Securities and Exchange Commission
+- date: last reviewed or updated 2026-09-30, as the page says
+- title: Financial Statement Data Sets
+- publisher: SEC.gov
+- address: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; whole page text
+- terms: the page's disclaimer was read; no licence text was read
+- first named by: the Gemini report (its reference 6)
+- used in: plan version 3, section 11.4; `Data source catalogue.md`
+- note: January 2009 to September 2026; one ZIP file a quarter; numbers "as filed"; no data file was downloaded
+
+## S004
+
+- kind: web page with data files
+- author: U.S. Securities and Exchange Commission
+- date: no date read
+- title: Financial Statement and Notes Data Sets
+- publisher: SEC.gov
+- address: https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 4,200 characters of the page text
+- terms: the page's disclaimer was read; no licence text was read
+- first named by: the Gemini report (its references 1 and 4)
+- used in: plan version 3, section 11.4; `Data source catalogue.md`
+- note: January 2009 to October 2026; monthly files that are joined into quarterly files after a year; no data file was downloaded
+
+## S005
+
+- kind: web page with data files
+- author: U.S. Securities and Exchange Commission
+- date: no date read
+- title: Form 13F Data Sets
+- publisher: SEC.gov
+- address: https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 3,200 characters of the page text
+- terms: the page's disclaimer was read; no licence text was read
+- first named by: the AI
+- used in: plan version 3, section 11.4; `Data source catalogue.md`
+- note: July 2013 to August 2026; no data file was downloaded
+
+## S006
+
+- kind: web page
+- author: U.S. Securities and Exchange Commission
+- date: last reviewed or updated 2025-04-08, as the page says
+- title: EDGAR Application Programming Interfaces (APIs)
+- publisher: SEC.gov
+- address: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; whole page text
+- terms: the page points to the SEC's Privacy and Security Policy for automated access; that policy was not read
+- first named by: the Gemini report (its reference 8)
+- used in: plan version 3, section 11.4; `Data source catalogue.md`
+- note: no key needed; only facts with a standard tag that apply to the whole filing entity; forms 10-Q, 10-K, 8-K, 20-F, 40-F, 6-K and their variants; two bulk ZIP files rebuilt nightly
+
+## S007
+
+- kind: data series page
+- author: U.S. Bureau of Economic Analysis
+- date: updated 2026-10-29, as the page says
+- title: Real Disposable Personal Income [DSPIC96]
+- publisher: FRED, Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/DSPIC96
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 1,400 characters of the page text
+- terms: not read
+- first named by: the Gemini report
+- used in: plan version 3, section 11.1
+- note: billions of chained 2017 dollars, seasonally adjusted annual rate; monthly; the chart's data run from 1959-01 to 2026-09; no data file was downloaded
+
+## S008
+
+- kind: data series page
+- author: U.S. Bureau of Economic Analysis
+- date: updated 2026-10-29, as the page says
+- title: Real Disposable Personal Income: Per Capita [A229RX0]
+- publisher: FRED, Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/A229RX0
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 1,400 characters of the page text
+- terms: not read
+- first named by: the Gemini report
+- used in: plan version 3, section 11.1
+- note: chained 2017 dollars, seasonally adjusted annual rate; monthly
+
+## S009
+
+- kind: data series page
+- author: U.S. Office of Management and Budget; Federal Reserve Bank of St. Louis
+- date: updated 2026-10-28, as the page says
+- title: Federal Debt: Total Public Debt as Percent of Gross Domestic Product [GFDEGDQ188S]
+- publisher: FRED, Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/GFDEGDQ188S
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 900 characters of the page text
+- terms: not read
+- first named by: the Gemini report
+- used in: plan version 3, section 11.1
+- note: percent of GDP, seasonally adjusted; quarterly; built by the bank from two other series
+
+## S010
+
+- kind: data series page
+- author: International Monetary Fund
+- date: updated 2026-10-01, as the page says
+- title: Household Debt to GDP for United States [HDTGPDUSQ163N]
+- publisher: FRED, Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/HDTGPDUSQ163N
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the first 1,100 characters of the page text
+- terms: the page says the data are copyrighted by the International Monetary Fund and reprinted with permission; the IMF's terms were not read
+- first named by: the Gemini report
+- used in: plan version 3, section 11.1
+- note: ratio, not seasonally adjusted; quarterly
+
+## S011
+
+- kind: software documentation
+- author: SQLite developers
+- date: no date read
+- title: SQLite FTS5 Extension
+- publisher: sqlite.org
+- address: https://www.sqlite.org/fts5.html
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passage on the function bm25()
+- terms: not read
+- first named by: the AI
+- used in: plan version 3, section 9; `Source search/How the search works.md`
+- note: the two constants of its BM25 formula are fixed at 1.2 and 0.75; the title is from the AI's memory, the passage was read
+
+## S012
+
+- kind: web page
+- author: Australian Bureau of Statistics
+- date: last updated 2023-03-01, as the page says; marked by the bureau as archived content
+- title: Basic Survey Design: Sample Design
+- publisher: abs.gov.au
+- address: https://www.abs.gov.au/websitedbs/d3310114.nsf/home/Basic+Survey+Design+-+Sample+Design
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passages on stratified sampling, its advantages and disadvantages, the number of strata and allocation
+- terms: not read
+- first named by: the AI; found by a web search limited to the student's list of preferred sites
+- used in: plan version 3, section 5
+- note: the title is formed from the page's address; the passages were read
+
+## S013
+
+- kind: software documentation
+- author: scikit-learn developers
+- date: no date; documentation of scikit-learn 1.9.1
+- title: 3.1. Cross-validation: evaluating estimator performance
+- publisher: scikit-learn.org
+- address: https://scikit-learn.org/stable/modules/cross_validation.html
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passages on stratification by class labels, on grouped data and on time series data
+- terms: the page's footer names the BSD License for scikit-learn
+- first named by: the AI
+- used in: plan version 3, section 5
+
+## S014
+
+- kind: book, online edition
+- author: Rob J Hyndman; George Athanasopoulos
+- date: third edition; the site says "Modified 20 November 2026"
+- title: Forecasting: Principles and Practice; chapter 5, The forecaster's toolbox
+- publisher: OTexts
+- address: https://otexts.com/fpp3/accuracy.html
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passage on training and test sets
+- terms: not read
+- first named by: the AI
+- used in: plan version 3, section 5
+
+## S015
+
+- kind: newsletter article
+- author: DeepLearning.AI (The Batch); the article's own author was not read
+- date: not read
+- title: not read; the address names "the problem with LLM-powered search" and "agentic doc retrieval"
+- publisher: info.deeplearning.ai
+- address: https://info.deeplearning.ai/gpt-6-cyber-versus-linux-the-problem-with-llm-powered-search-llms-edit-model-weights-agentic-doc-retrieval-1
+- accessed: not accessed by the AI
+- how read: named only; the student quoted a passage of it in the message of 2026-11-25 12:35:15
+- terms: not read
+- first named by: the student
+- used in: decision record, entry 8
+- note: the address is given here without the tracking part that followed a question mark in the student's message
+
+## S016
+
+- kind: conference paper
+- author: not read; the student's quoted passage links the word "BM25" to this address
+- date: not read
+- title: not read
+- publisher: trec.nist.gov (Text REtrieval Conference, U.S. National Institute of Standards and Technology)
+- address: https://trec.nist.gov/pubs/trec3/papers/city.ps.gz
+- accessed: not accessed by the AI
+- how read: named only
+- terms: not read
+- first named by: the student, inside the quoted passage
+- used in: decision record, entry 8
+- note: a compressed PostScript file; PostScript is a programming language, so the AI does not download it under the student's condition for downloads
+
+## S017
+
+- kind: software documentation
+- author: Microsoft
+- date: not read
+- title: not read; the address names full-text keyword search in Azure DocumentDB
+- publisher: learn.microsoft.com
+- address: http://learn.microsoft.com/en-us/azure/documentdb/full-text-search-keyword
+- accessed: not accessed by the AI
+- how read: named only
+- terms: not read
+- first named by: the student
+- used in: decision record, entry 8
+
+## S018
+
+- kind: course page
+- author: Anthropic
+- date: not read
+- title: not read; the address names "BM25 lexical search" in the course "Building with the Claude API"
+- publisher: academy.claude.com
+- address: https://academy.claude.com/courses/building-with-the-claude-api/bm25-lexical-search
+- accessed: not accessed by the AI
+- how read: named only
+- terms: not read
+- first named by: the student
+- used in: decision record, entry 8
+
+## S019
+
+- kind: software documentation
+- author: Alpha Vantage Inc.
+- date: no date read
+- title: API Documentation
+- publisher: alphavantage.co
+- address: https://www.alphavantage.co/documentation/
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passages on the listing and delisting status, on the monthly adjusted series, and the headings that carry a premium mark
+- terms: the terms page was fetched but its text could not be read by the script; not read
+- first named by: the Gemini report (as a vendor; it cites no Alpha Vantage page)
+- used in: `Data source catalogue.md`
+
+## S020
+
+- kind: web page
+- author: Alpha Vantage Inc.
+- date: no date read
+- title: Alpha Vantage Premium API Key
+- publisher: alphavantage.co
+- address: https://www.alphavantage.co/premium/
+- accessed: 2026-11-25
+- how read: C; fetched by a script; the passage on the standard usage limit and the first prices
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`
+
+## S021
+
+- kind: web page with data files
+- author: Stooq
+- date: the page says "Last update: 25 Nov 2026, 02:44 CET"
+- title: Free Historical Market Data
+- publisher: stooq.com
+- address: https://stooq.com/db/h/
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; whole page text. A script got only a notice that the site needs JavaScript to verify the browser
+- terms: the page says the data is "intended solely for personal use" and that commercial use is prohibited; the terms of service were not read
+- first named by: the Gemini report (as a vendor; it cites no Stooq page)
+- used in: `Data source catalogue.md`
+- note: no data file was downloaded
+
+## S022
+
+- kind: web page
+- author: Tiingo Inc.
+- date: copyright 2026, as the page says
+- title: Tiingo API Pricing
+- publisher: tiingo.com
+- address: https://www.tiingo.com/about/pricing
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; whole page text
+- terms: the page gives the licence of both individual plans as "Internal Use Only"; the terms of service were not read
+- first named by: the AI
+- used in: `Data source catalogue.md`
+
+## S023
+
+- kind: software documentation
+- author: Tiingo Inc.
+- date: no date read
+- title: End-of-Day (EOD) Stock Price API Documentation
+- publisher: tiingo.com
+- address: https://www.tiingo.com/documentation/end-of-day
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the 4,151 characters of text that the page showed, searched for seven words
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`
+
+## S024
+
+- kind: software documentation
+- author: Tiingo Inc.
+- date: no date read
+- title: Search API Documentation
+- publisher: tiingo.com
+- address: https://www.tiingo.com/documentation/utilities/search
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the 1,754 characters of text that the page showed
+- terms: not read
+- first named by: the Gemini report (its reference 19)
+- used in: `Data source catalogue.md`
+
+## S025
+
+- kind: web page
+- author: U.S. Securities and Exchange Commission, Division of Investment Management
+- date: one answer on the page is marked "Updated: March 6, 2026"
+- title: Frequently Asked Questions About Form 13F
+- publisher: SEC.gov
+- address: https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; seven passages of the 60,391 characters of page text
+- terms: U.S. government page
+- first named by: the AI
+- used in: `Data source catalogue.md`
+
+## S026
+
+- kind: data interface
+- author: U.S. Securities and Exchange Commission
+- date: no date; the interface is updated as filings arrive (S006)
+- title: Frames interface, fact "Entity Public Float" (taxonomy dei, unit USD)
+- publisher: data.sec.gov
+- address: https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/CY2019Q2I.json
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the description, the field names and the number of rows of six periods (the second quarter of 2010, 2012, 2015, 2019, 2022 and 2025); no value of any company was read and nothing was saved
+- terms: U.S. government data; the SEC's rules for automated access apply (S002)
+- first named by: the AI
+- used in: `Data source catalogue.md`
+
+## S027
+
+- kind: web site
+- author: The Philippine Stock Exchange, Inc.
+- date: not read
+- title: PSE EDGE
+- publisher: edge.pse.com.ph
+- address: https://edge.pse.com.ph/
+- accessed: not accessed by the AI
+- how read: named only; the student gave it on 2026-11-25 as a site for information about Philippine stocks, to be kept for later
+- terms: not read
+- first named by: the student
+- used in: `Data source catalogue.md`
+
+## S028
+
+- kind: web page
+- author: The Philippine Stock Exchange, Inc.
+- date: not read
+- title: PSE EDGE, company directory
+- publisher: edge.pse.com.ph
+- address: https://edge.pse.com.ph/companyDirectory/form.do
+- accessed: not accessed by the AI
+- how read: named only; given by the student with S027
+- terms: not read
+- first named by: the student
+- used in: `Data source catalogue.md`
+
+## S029
+
+- kind: data interface
+- author: U.S. Securities and Exchange Commission
+- date: no date; the facts read were filed on 2025-10-31
+- title: Company concept interface: facts of Apple Inc. (CIK 320193) for 24 US-GAAP tags
+- publisher: SEC.gov
+- address: https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/NetCashProvidedByUsedInOperatingActivities.json (and the same address with 23 other tag names)
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; label, description and the fiscal-2025 value of each tag, copied into `Ad hoc/2026-11-25 Measures catalogue readings/SEC Apple fiscal 2025 (read in the browser).tsv`
+- terms: U.S. government data
+- first named by: the AI
+- used in: `Measures catalogue.md`, sections 2 and 4
+- note: the labels and descriptions are those of the US-GAAP taxonomy as the interface delivers them; no file was downloaded
+
+## S030
+
+- kind: data interface
+- author: U.S. Securities and Exchange Commission
+- date: no date
+- title: Frames interface: number of filers per tag and period, 28 tags, four years
+- publisher: SEC.gov
+- address: https://data.sec.gov/api/xbrl/frames/us-gaap/NetIncomeLoss/USD/CY2024.json (and the same pattern for the other tags and periods)
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; only the count of facts of each answer was read, copied into `Ad hoc/2026-11-25 Measures catalogue readings/SEC companies per tag and year (read in the browser).tsv`
+- terms: U.S. government data
+- first named by: the AI
+- used in: `Measures catalogue.md`, section 2.1
+- note: about 110 addresses were read from one browser page with pauses between them; not repeatable by script until the student gives a contact text for the SEC
+
+## S031
+
+- kind: web page
+- author: U.S. Securities and Exchange Commission, Division of Corporation Finance
+- date: last update shown on the page: December 13, 2022
+- title: Non-GAAP Financial Measures (Compliance and Disclosure Interpretations), Question 102.07
+- publisher: SEC.gov
+- address: https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; the passage of Question 102.07 on free cash flow
+- terms: U.S. government page
+- first named by: the AI
+- used in: `Measures catalogue.md`, sections 2.2 and 6
+- note: free cash flow is "typically calculated as cash flows from operating activities ... less capital expenditures" and "does not have a uniform definition"
+
+## S032
+
+- kind: web pages
+- author: Federal Reserve Bank of St. Louis (the data come from the agencies named on each page)
+- date: no date; latest observations of 2026
+- title: FRED series pages of 32 series
+- publisher: FRED, Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/GDPC1 (and the same pattern for the other 31 ids listed in `Measures catalogue.md`, section 3.1)
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; title, units, frequency, source, earliest date in the page and latest value, copied into `Ad hoc/2026-11-25 Measures catalogue readings/FRED series (read in the browser).tsv`
+- terms: not read; each page says that its data are copyrighted and points to a notice
+- first named by: the AI; four of the ids by the Gemini report
+- used in: `Measures catalogue.md`, sections 3.1 and 7
+- note: FRED's site did not answer the download gate (time-out), so nothing was downloaded
+
+## S033
+
+- kind: data interface
+- author: World Bank
+- date: no date; fetched 2026-11-25
+- title: World Development Indicators through the Indicators interface, version 2: 14 indicators for 1990 to 2025, their definitions, and the list of countries
+- publisher: World Bank
+- address: https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD?format=json&per_page=10000&date=1990:2025 (and the same pattern for the other codes; all addresses are in `Data downloads/Download manifest.md`)
+- accessed: 2026-11-25
+- how read: C; downloaded through the gate into `Data downloads/World Bank/` (29 files)
+- terms: not read
+- first named by: the Gemini report (as a source); the AI chose the 14 codes
+- used in: `Measures catalogue.md`, section 3.2
+- note: no key needed
+
+## S034
+
+- kind: data interface
+- author: Bank for International Settlements
+- date: no date; fetched 2026-11-25
+- title: Credit to the non-financial sector (data flow WS_TC) and debt service ratios (WS_DSR), all countries
+- publisher: BIS Data Portal
+- address: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q..P.A.M.770.A?format=csv (and four more addresses, in `Data downloads/Download manifest.md`)
+- accessed: 2026-11-25
+- how read: C; downloaded through the gate into `Data downloads/BIS/` (6 files)
+- terms: not read
+- first named by: the Gemini report (as a source); the AI chose the tables
+- used in: `Measures catalogue.md`, section 3.3
+- note: no key needed
+
+## S035
+
+- kind: data interface
+- author: International Monetary Fund
+- date: no date
+- title: IMF DataMapper interface: list of 132 indicators and the data of 10 of them
+- publisher: IMF
+- address: https://www.imf.org/external/datamapper/api/v1/indicators
+- accessed: 2026-11-25
+- how read: C; in the built-in browser; copied into `Ad hoc/2026-11-25 Measures catalogue readings/IMF DataMapper indicators (read in the browser).tsv`
+- terms: not read
+- first named by: the Gemini report (as a source); the AI chose the indicators
+- used in: `Measures catalogue.md`, section 3.4
+- note: the site refused the download gate (HTTP 403), so nothing was downloaded
+
+## S036
+
+- kind: data files
+- author: Tiingo
+- date: no date; fetched 2026-11-25
+- title: List of supported tickers, and month-end prices of seven tickers
+- publisher: Tiingo
+- address: https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip and https://api.tiingo.com/tiingo/daily/<ticker>/prices
+- accessed: 2026-11-25
+- how read: C; downloaded through the gate into `Data downloads/Tiingo/` (8 files); the prices with the student's key, sent as a header
+- terms: free plan: "Internal Use Only" (S022); the student created the account
+- first named by: the Gemini report; the student gave the key
+- used in: `Measures catalogue.md`, section 4
+- note: seven of the 500 symbols of the month were used
+
+## S037
+
+- kind: web page
+- author: Tiingo
+- date: not read
+- title: Documentation: general overview
+- publisher: Tiingo
+- address: https://www.tiingo.com/documentation/general/overview
+- accessed: 2026-11-25
+- how read: named only; given by the student on 2026-11-25, not opened by the AI in this step
+- terms: not read
+- first named by: the student
+- used in: decision record, entry 50
+- note: 
+
+## S038
+
+- kind: web page
+- author: Alpha Vantage
+- date: not read
+- title: API documentation
+- publisher: Alpha Vantage
+- address: https://www.alphavantage.co/documentation/
+- accessed: 2026-11-25
+- how read: named by the student on 2026-11-25; the same page was read earlier as S019
+- terms: see S019
+- first named by: the student
+- used in: decision record, entry 50
+- note: no request with the student's key was made
+
+## S039
+
+- kind: data files
+- author: U.S. Securities and Exchange Commission
+- date: fetched 2026-11-25
+- title: Frames interface: 21 files, one per accounting tag, calendar year 2024 or its fourth-quarter end
+- publisher: U.S. Securities and Exchange Commission
+- address: https://data.sec.gov/api/xbrl/frames/us-gaap/<tag>/<unit>/<period>.json
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the contact text the student gave (C); files in `Data downloads/SEC frames/`
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI
+- used in: `Rulings on measures and what followed.md`, sections 3 and 5
+- note: the counts for three tags equal the AI's browser readings of S030
+
+## S040
+
+- kind: web interface
+- author: International Monetary Fund
+- date: read 2026-11-25
+- title: DataMapper interface: list of indicators (132) and the series GG_DEBT_GDP, CG_DEBT_GDP, GGXWDG_NGDP
+- publisher: International Monetary Fund
+- address: https://www.imf.org/external/datamapper/api/v1/indicators
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); counts computed by a short program of the AI inside the page and copied into `Ad hoc/2026-11-25 Rulings follow-up/IMF government debt (read in the browser).tsv`
+- terms: not read
+- first named by: the AI (same interface as S035)
+- used in: `Rulings on measures and what followed.md`, sections 2 and 4
+- note: the site refuses the download gate (HTTP 403); not repeatable by script
+
+## S041
+
+- kind: web page
+- author: Bank for International Settlements
+- date: last release named on the page: 14 September 2026
+- title: Credit to the non-financial sector: overview
+- publisher: Bank for International Settlements
+- address: https://data.bis.org/topics/TOTAL_CREDIT
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); the section "About" in full
+- terms: not read (the page has a question "Can I republish the BIS statistics?" that the AI did not open)
+- first named by: the AI
+- used in: `Rulings on measures and what followed.md`, section 4
+- note: 
+
+## S042
+
+- kind: web pages
+- author: Federal Reserve Bank of St. Louis (FRED); data of the U.S. Bureau of Labor Statistics and the U.S. Bureau of Economic Analysis
+- date: read 2026-11-25
+- title: 15 series pages (wages; real personal consumption expenditures) and the lists of tables of releases 53 and 54
+- publisher: Federal Reserve Bank of St. Louis
+- address: https://fred.stlouisfed.org/series/LEU0262881500Q (and the same pattern for the other ids); https://fred.stlouisfed.org/release/tables?rid=54
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); copied into `Ad hoc/2026-11-25 Rulings follow-up/FRED wage and spending series (read in the browser).tsv`
+- terms: not read
+- first named by: the AI
+- used in: `Rulings on measures and what followed.md`, sections 7 and 8
+- note: 11 series ids that the AI guessed do not exist at FRED and are not listed
+
+## S043
+
+- kind: data files
+- author: DBnomics (CEPREMAP); descriptions of data sets of Eurostat and the OECD
+- date: fetched 2026-11-25
+- title: One search result and three descriptions of Eurostat data sets (nama_10_co3_p3, nasq_10_ki, tec00113)
+- publisher: DBnomics
+- address: https://api.db.nomics.world/v22/datasets/Eurostat/nama_10_co3_p3 (and the same pattern)
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C); files in `Data downloads/DBnomics/`
+- terms: not read
+- first named by: the AI
+- used in: `Rulings on measures and what followed.md`, sections 6 and 7
+- note: a second search and the description of the OECD data set DSD_HHDASH@DF_HHDASH_INDIC timed out and were not repeated
+
+## S044
+
+- kind: data files
+- author: Alpha Vantage
+- date: fetched 2026-11-25
+- title: List of delisted symbols; monthly adjusted prices for TWTR and MON
+- publisher: Alpha Vantage
+- address: https://www.alphavantage.co/query?function=LISTING_STATUS&state=delisted&apikey=KEY_FROM_FILE (the key itself is in no record)
+- accessed: 2026-11-25
+- how read: fetched through the download gate with the student's key in the address, as the student permitted for this case (C); files in `Data downloads/Alpha Vantage/`
+- terms: not read
+- first named by: Gemini report (S001); documentation S019 and S038
+- used in: `Rulings on measures and what followed.md`, section 9
+- note: three earlier answers (two empty, one rate notice) are kept as downloaded
+- files on disk: three of this source's files deleted 2026-11-25 (two empty answers, one rate notice); the list of delisted symbols and the two price files are kept
+
+## S045
+
+- kind: web interface
+- author: Organisation for Economic Co-operation and Development
+- date: read 2026-11-25
+- title: Household indicators dashboard (data flow DSD_HHDASH@DF_HHDASH_INDIC), values for 2024
+- publisher: OECD
+- address: https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_HHDASH@DF_HHDASH_INDIC,/all?startPeriod=2024-Q1&endPeriod=2024-Q4&format=csvfilewithlabels
+- accessed: 2026-11-25
+- how read: once in the built-in browser (C); counts computed inside the page and copied by the AI into `Rulings on measures and what followed.md`, section 16
+- terms: not read
+- first named by: the AI (found through DBnomics, S043)
+- used in: `Rulings on measures and what followed.md`, section 16
+- note: the same address timed out through the download gate; a second request in the browser was refused (HTTP 403) and not retried; the meaning of the measure codes is the AI's reading
+
+## S046
+
+- kind: data files
+- author: U.S. Bureau of Economic Analysis
+- date: fetched 2026-11-25; data through September 2026
+- title: National income and product accounts: flat file of all monthly data, table register, series register
+- publisher: U.S. Bureau of Economic Analysis
+- address: https://apps.bea.gov/national/Release/TXT/NipaDataM.txt (and TablesRegister.txt, SeriesRegister.txt in the same folder)
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C); files in `Data downloads/BEA/`; the addresses were read from the Bureau's download page in the browser
+- terms: not read
+- first named by: the student (entry 77 names the BEA's monthly tables)
+- used in: `Rulings on measures and what followed.md`, section 18
+- note: 
+
+## S047
+
+- kind: web search
+- author: various; not read
+- date: searched 2026-11-25
+- title: Two web searches on free prices of companies delisted before 2010 and on Kenneth French's data library
+- publisher: not applicable
+- address: not applicable; the result pages named included eodhd.com, quantconnect.com, library.hbs.edu and mba.tuck.dartmouth.edu
+- accessed: 2026-11-25
+- how read: search summaries only (S); no source page was opened
+- terms: not applicable
+- first named by: the AI
+- used in: `Rulings on measures and what followed.md`, section 19
+- note: nothing from these summaries counts as established
+
+## S048
+
+- kind: data file
+- author: U.S. Securities and Exchange Commission
+- date: data set for April 2026; fetched 2026-11-25
+- title: Financial Statement and Notes Data Sets, 2026_04_notes.zip
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_04_notes.zip
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); read as a stream by `Ad hoc/2026-11-25 Rulings follow-up/count_revenue_by_geography.py`, nothing unpacked; file in `Data downloads/SEC notes data sets/`
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI (plan version 3, section 11.4)
+- used in: `Rulings on measures and what followed.md`, section 24
+- note: the file for February 2026 failed the gate's rule on unpacked size and waits unopened in `Data downloads/_incoming/`
+- files on disk: deleted 2026-11-25 18:47 on the student's order; the address above is still valid
+
+## S049
+
+- kind: web page (article)
+- author: Collins, E.
+- date: 2006-02-08
+- title: Five Cheap Companies that Create Value
+- publisher: Morningstar; reposted on the pages of A. Damodaran, Stern School of Business, New York University
+- address: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/articles/ROICrules.html
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); the three formula lines and the paragraphs around them
+- terms: not read
+- first named by: the AI (found by web search)
+- used in: `Rulings on measures and what followed.md`, section 31.1
+- note: a practitioner's article, not a standard or a peer-reviewed paper
+
+## S050
+
+- kind: working paper (PDF)
+- author: Livnat, J.
+- date: draft of 2003-06-12
+- title: Post-Earnings-Announcement Drift: The Role of Revenue Surprises and Earnings Persistence
+- publisher: New York University, Stern School of Business; copy in the NYU Faculty Digital Archive
+- address: https://archive.nyu.edu/bitstream/2451/27572/2/SSRN-id416302.pdf
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C); the passage "Estimation of the earnings surprise (SUE)" read as text; file in `Data downloads/Papers/`
+- terms: not read
+- first named by: the AI (found by web search)
+- used in: `Rulings on measures and what followed.md`, section 31.2
+- note: a working paper, not peer reviewed when posted; the search had been for a 2006 paper by Livnat and Mendenhall, which was not read
+- files on disk: deleted 2026-11-25 18:47 on the student's order; the address above is still valid
+
+## S051
+
+- kind: data files
+- author: U.S. Securities and Exchange Commission
+- date: fetched 2026-11-25
+- title: Company-concept interface, Apple Inc. (CIK 320193), eight tags
+- publisher: U.S. Securities and Exchange Commission
+- address: https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/<tag>.json
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); files in `Data downloads/SEC company concepts/`
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI (same interface as S029)
+- used in: `Rulings on measures and what followed.md`, section 31
+- note: 
+- files on disk: all eight files deleted 2026-11-25 18:47 on the student's order; the address pattern above is still valid
+
+## S052
+
+- kind: web page
+- author: CFA Institute
+- date: 2026 curriculum
+- title: Capital Investments and Capital Allocation (refresher reading, summary page)
+- publisher: CFA Institute
+- address: https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/capital-investments-and-capital-allocation
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); summary only
+- terms: not read
+- first named by: the AI (found by web search)
+- used in: `Rulings on measures and what followed.md`, section 31.1 (named as holding no formula)
+- note: the full reading is not on the page
+
+## S053
+
+- kind: data file
+- author: U.S. Securities and Exchange Commission
+- date: fetched or read 2026-11-25
+- title: Financial Statement Data Sets, 2026q3.zip
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); read as a stream, nothing unpacked
+- terms: not read
+- first named by: the AI (plan version 3, section 11.4)
+- used in: `Data source catalogue.md`, section 9.1, 9.3
+- note: the fair-access rule was read (S005)
+- files on disk: the files of 49 quarters were fetched and deleted again on 2026-11-25 after their lists of filings were kept in `Processed data/SEC filer labels/`; of the 18 files then kept, the 17 of the first quarters 2010 to 2026 were DELETED at 22:08 on 2026-11-25 on the student's order (decision record, entries 217 and 218) and `2026q3.zip` is kept; to read one again: fetch `https://www.sec.gov/files/dera/data/financial-statement-data-sets/` plus the file name (for example `2015q1.zip`; the full address is in its row of `Data downloads/Download manifest.md`, rows 191 to 207) through `General tools/download_gate.py` and compare the SHA-256 with the row; if the SEC has reissued the file the hash differs; every address is in the manifest
+
+## S054
+
+- kind: data files
+- author: U.S. Securities and Exchange Commission
+- date: fetched or read 2026-11-25
+- title: List of company tickers with exchanges; filing records (submissions) of Apple Inc. and Twitter, Inc.
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/files/company_tickers_exchange.json; https://data.sec.gov/submissions/CIK0000320193.json
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate (C)
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 9.2, 9.3
+- note: the two companies are the AI's choice of examples
+
+## S055
+
+- kind: data file
+- author: U.S. Securities and Exchange Commission
+- date: fetched or read 2026-11-25
+- title: EDGAR full index by form type, 2015, first quarter
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/Archives/edgar/full-index/2015/QTR1/form.gz
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate (C); read as a stream
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 9.3
+- note: one quarter only, chosen by the AI
+- files on disk: the index files of 2008 Q1 and 2009 Q1 deleted 2026-11-25 18:47 on the student's order; the 67 files from 2010 Q1 on are kept
+
+## S056
+
+- kind: web page
+- author: Federal Reserve Bank of St. Louis (ALFRED)
+- date: fetched or read 2026-11-25
+- title: Real Disposable Personal Income, list of stored versions
+- publisher: Federal Reserve Bank of St. Louis (ALFRED)
+- address: https://alfred.stlouisfed.org/series?seid=DSPIC96
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); the number of stored versions was counted inside the page and copied by the AI
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 9.5
+- note: not repeatable by script
+
+## S057
+
+- kind: data file
+- author: Bank for International Settlements
+- date: fetched or read 2026-11-25
+- title: Exchange rates against the U.S. dollar, yearly averages, all areas
+- publisher: Bank for International Settlements
+- address: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/A...A?format=csv
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C)
+- terms: not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 9.6
+- note: 
+
+## S058
+
+- kind: data file
+- author: French, K. R.
+- date: fetched or read 2026-11-25
+- title: Fama/French research data factors, monthly (CSV)
+- publisher: French, K. R.
+- address: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C)
+- terms: not read
+- first named by: Gemini report (S001)
+- used in: `Data source catalogue.md`, section 9.7
+- note: the file states that it was created using the 202609 CRSP database
+
+## S059
+
+- kind: web interface
+- author: XBRL International
+- date: fetched or read 2026-11-25
+- title: filings.xbrl.org, index of filings, first page
+- publisher: XBRL International
+- address: https://filings.xbrl.org/api/filings?page%5Bsize%5D=1
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C)
+- terms: not read
+- first named by: Gemini report (S001)
+- used in: `Data source catalogue.md`, section 9.8
+- note: only the count and the first record were read
+
+## S060
+
+- kind: data file (filing)
+- author: Lehman Brothers Holdings Inc.
+- date: filed 2008-01-29; fiscal year ended 2007-11-30
+- title: Annual report on Form 10-K, accession number 0001104659-08-005476
+- publisher: U.S. Securities and Exchange Commission (EDGAR)
+- address: https://www.sec.gov/Archives/edgar/data/806085/0001104659-08-005476.txt
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); the table "Price Range of Common Stock" read as text; found through the full index for 2008, first quarter (same interface as S055)
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 10
+- note: the company is the AI's choice
+- files on disk: deleted 2026-11-25 18:47 on the student's order; the address above is still valid
+
+## S061
+
+- kind: data files (filings)
+- author: twenty companies; list in `Ad hoc/2026-11-25 Annual-report price table trial/sample.tsv`
+- date: filed between 2008-01-29 and 2008-03-31
+- title: Twenty annual reports on Form 10-K, drawn by a keyed hash from the SEC's full index
+- publisher: U.S. Securities and Exchange Commission (EDGAR)
+- address: https://www.sec.gov/Archives/edgar/data/<company number>/<accession number>.txt; index: https://www.sec.gov/Archives/edgar/full-index/2008/QTR1/form.gz and .../2009/QTR1/form.gz
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); read by a fixed rule; ten extracts read by the AI by eye
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 11
+- note: 
+- files on disk: all twenty files deleted 2026-11-25 18:47 on the student's order; the addresses are in the manifest
+
+## S062
+
+- kind: web document
+- author: Federal Deposit Insurance Corporation
+- date: read 2026-11-25
+- title: QBP Notes to Users, second quarter 2026 (glossary of the Quarterly Banking Profile)
+- publisher: Federal Deposit Insurance Corporation
+- address: https://www.fdic.gov/quarterly-banking-profile/qbp-notes-users-second-quarter-2026.pdf
+- accessed: 2026-11-25
+- how read: fetched through the download gate (C); the glossary entries read as text; file in `Data downloads/FDIC/`
+- terms: not read
+- first named by: the AI (found by web search)
+- used in: `Banks and insurers.md`, section 9
+- note: the text of two entries was cut at a page break; the AI added `fdic.gov` to the gate's hosts; an earlier attempt to open the notes of the fourth quarter of 2024 in the browser showed the student a save dialog instead of a page
+
+## S063
+
+- kind: web document
+- author: National Association of Insurance Commissioners
+- date: read 2026-11-25
+- title: Glossary of Insurance Terms
+- publisher: National Association of Insurance Commissioners
+- address: https://content.naic.org/glossary-insurance-terms
+- accessed: 2026-11-25
+- how read: in the built-in browser (C); eight entries read; the page's cookie banner was neither accepted nor used
+- terms: not read
+- first named by: the AI (found by web search)
+- used in: `Banks and insurers.md`, section 9
+- note: the entry for the expense ratio is quoted as it stands
+
+## S064
+
+- kind: data file
+- author: U.S. Securities and Exchange Commission
+- date: fetched 2026-11-25 19:53 to 19:56; the SEC rebuilds the file nightly
+- title: Bulk file of the "company facts" interface: every tagged fact of every filer, one JSON file per company
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); 1,429,381,505 bytes; read as a stream, one company at a time, never unpacked; file in `Data downloads/SEC company facts/`
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI (plan version 3, section 11.4, as one of the SEC's two bulk files)
+- used in: `General tools/find_company_profit.py`; decision record, entry 192
+- note: 20,620 companies; 19.6 GB unpacked, so the gate's limit on unpacked size was raised for this one file by a flag, under the student's permission of entry 189
+- files on disk: kept for now; may be deleted later at the AI's discretion under entry 189, with the address above still valid
+
+## S065
+
+- kind: set of documents (complete submissions of annual and quarterly reports)
+- author: the filing companies; published by the U.S. Securities and Exchange Commission
+- date: fetched 2026-11-25 from 20:05; the reports were filed between 2010 and 2026
+- title: Reports on forms 10-K, 20-F, 40-F and 10-Q of companies without a tagged profit, one report per company
+- publisher: U.S. Securities and Exchange Commission, EDGAR
+- address: https://www.sec.gov/Archives/edgar/data/ followed by the company number and the submission's number; the address of every single file is in `Processed data/Company profit/Text search/results.tsv` (column `address`), in `Processed data/Company profit/Text search/reports to read.tsv` (column `file`), in `Data downloads/Download manifest.md`, and for the 27 files of the trial in `Ad hoc/2026-11-25 Profit search/text trial picks.tsv`
+- accessed: 2026-11-25
+- how read: fetched by script through the download gate with the student's contact text (C); searched by `General tools/search_filing_text_for_profit.py`; the rows found in the trial of 27 were read by the AI
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the AI, for the student's order of entry 189
+- used in: decision record, entries 196 and 197
+- also used (added 23:30 on 2026-11-25): reports of the same kind, fetched the same way and deleted after reading, for the follow-up of the profit text search (entry 230), for total assets, equity and cash from operations (entries 233 and 239; `Ad hoc/2026-11-25 Essential items/items in the text of the reports read.tsv`, column `address`) and for capital expenditure (entry 234; `Ad hoc/2026-11-25 Essential items/capital expenditure in the text of the reports read.tsv`, column `address`). Every file has its row in `Data downloads/Download manifest.md` and in `Data downloads/Deleted files.tsv`.
+- files on disk: none. The 27 files of the trial (names began "SEC filings/text trial") were DELETED at 22:07 on 2026-11-25 on the student's order of entry 217 (decision record, entry 218); to read one again: fetch the address in its row of `Data downloads/Download manifest.md` (rows 249 and after, names begin "SEC filings/text trial") through `General tools/download_gate.py` and compare the SHA-256 with the row and with `Data downloads/Deleted files.tsv`. The files of the full search are deleted after reading and listed in `Data downloads/Deleted files.tsv`, on the student's permission of entry 189
+
+## S066
+
+- kind: company filing
+- author: Meta Platforms, Inc.
+- date: see title
+- title: Quarterly report on form 10-Q for the quarter ended 2026-09-30
+- publisher: U.S. Securities and Exchange Commission, EDGAR
+- address: https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+- accessed: 2026-11-25
+- how read: in the built-in browser, by searching the page's text for stated words and reading the excerpts (C for the excerpts quoted in `Work in progress.md`, section 3.6; the rest of the document was not read)
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the student (decision record, entry 211)
+- used in: `Work in progress.md`, section 3.6; decision record, entry 212
+- note: test target for the search for off-balance-sheet disclosures: leases not yet commenced, non-cancelable contractual commitments, exposure to unconsolidated data center ventures
+- files on disk: none yet; to be fetched through the gate after the profit search ends
+
+
+## S067
+
+- kind: company filing
+- author: Alphabet Inc.
+- date: see title
+- title: Quarterly report on form 10-Q for the quarter ended 2026-09-30
+- publisher: U.S. Securities and Exchange Commission, EDGAR
+- address: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+- accessed: 2026-11-25
+- how read: in the built-in browser, by searching the page's text for stated words and reading the excerpts (C for the excerpts quoted in `Work in progress.md`, section 3.6; the rest of the document was not read)
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the student (decision record, entry 211)
+- used in: `Work in progress.md`, section 3.6; decision record, entry 212
+- note: test target for the search for off-balance-sheet disclosures: leases not yet commenced, revenue backlog
+- files on disk: none yet; to be fetched through the gate after the profit search ends
+
+
+## S068
+
+- kind: company filing
+- author: Space Exploration Technologies Corp.
+- date: see title
+- title: Quarterly report on form 10-Q for the quarter ended 2026-09-30
+- publisher: U.S. Securities and Exchange Commission, EDGAR
+- address: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+- accessed: 2026-11-25
+- how read: in the built-in browser, by searching the page's text for stated words and reading the excerpts (C for the excerpts quoted in `Work in progress.md`, section 3.6; the rest of the document was not read)
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the student (decision record, entry 211)
+- used in: `Work in progress.md`, section 3.6; decision record, entry 212
+- note: test target for the search for off-balance-sheet disclosures: unconditional obligations, letters of credit, backlog
+- files on disk: none yet; to be fetched through the gate after the profit search ends
+
+
+## S069
+
+- kind: company filing
+- author: Anthropic, PBC
+- date: see title
+- title: Amendment No. 3 to the registration statement on form S-1, filed 2026-11-17
+- publisher: U.S. Securities and Exchange Commission, EDGAR
+- address: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm
+- accessed: 2026-11-25
+- how read: in the built-in browser, by searching the page's text for stated words and reading the excerpts (C for the excerpts quoted in `Work in progress.md`, section 3.6; the rest of the document was not read)
+- terms: fair-access rule read (S005); other terms not read
+- first named by: the student (decision record, entry 211)
+- used in: `Work in progress.md`, section 3.6; decision record, entry 212
+- note: test target for the search for off-balance-sheet disclosures: aggregate committed spend, remaining performance obligations; no tagged numbers
+- files on disk: none yet; to be fetched through the gate after the profit search ends
+
+## S070
+
+- kind: web page
+- author: Google Cloud
+- date: last updated 2026-01-14 (as the page states)
+- title: What is full-text search?
+- publisher: Google LLC
+- address: https://cloud.google.com/discover/what-is-full-text-search?hl=en
+- accessed: 2026-11-26
+- how read: in the built-in browser, the page's text up to its list of applications (C)
+- terms: not read
+- first named by: the student (decision record, entry 261)
+- used in: `Work in progress.md`, section 2.8; decision record, entry 264
+- note: names the steps of indexing (tokenization, stemming, stop-word removal, an index from words to places) and three kinds of search: basic keyword search, fuzzy search (spelling variants), proximity search (words near each other)
+- files on disk: none
+
+## S071
+
+- kind: web page
+- author: Karl E. Mundt Library, Dakota State University
+- date: no date on the page
+- title: Information Systems & Computer Science Resources: Search Techniques
+- publisher: Dakota State University
+- address: https://library.dsu.edu/c.php?g=22496&p=133198
+- accessed: 2026-11-26
+- how read: in the built-in browser, the whole page text (C)
+- terms: not read
+- first named by: the student (decision record, entry 261)
+- used in: `Work in progress.md`, section 2.8; decision record, entry 264
+- note: Boolean operators AND, OR, NOT; phrase searching; truncation and wildcards; nesting with brackets
+- files on disk: none
+
+## S072
+
+- kind: patent application
+- author: Tang, Y., Hu, Q., & Yang, Y.
+- date: filed 2005-10-25, published 2007-08-29
+- title: Full text query and search systems and methods of use (EP1825395A2)
+- publisher: European Patent Office, shown by Google Patents
+- address: https://patents.google.com/patent/EP1825395A2/en
+- accessed: 2026-11-26
+- how read: in the built-in browser; only the abstract in the page's description field could be read, the page body did not render (C for the abstract only)
+- terms: not read
+- first named by: the student (decision record, entry 261)
+- used in: `Work in progress.md`, section 2.8; decision record, entry 264
+- note: a whole text as the query; ranking by an information-content score (Shannon information) with p-values for the chance that a hit is a random match; scoring by phrase matches and sentence similarity. The student listed it under more complicated methods, to be tried only with a measurable gain in accuracy
+- files on disk: none
+
+## S073
+
+- kind: preprint (not peer reviewed when posted)
+- author: Tamang, S., Vyas, A., & Hazarika, T.
+- date: 2026-08-06, version 2 of 2026-08-07
+- title: Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations (arXiv:2608.06305)
+- publisher: arXiv
+- address: https://arxiv.org/abs/2608.06305
+- accessed: 2026-11-26
+- how read: in the built-in browser: the abstract page whole, and from the HTML version the abstract, the section on limitations and the conclusion (C for these parts; the method and result sections were not read)
+- terms: not read
+- first named by: the student (decision record, entry 261)
+- used in: `Work in progress.md`, section 2.8; decision record, entry 264
+- note: on one 780-page government financial report: 86.8% of content lines are table rows; a figure takes its unit from a header a median of 13 lines above it; 27 to 30% of numeric chunks had no fiscal-year header at every chunk size tried. An agent with three deterministic operations (normalized lexical search, structural navigation, bounded span reads) answered 58.8% of 51 questions against 15.7% for dense retrieval; BM25 was statistically indistinguishable from the agent. The authors' limits: one document, one model, 51 questions, benchmark built by the authors and grown while the experiment ran. DOI https://doi.org/10.48550/arXiv.2608.06305
+- files on disk: none
+
+## S074
+
+- kind: web page of a statistical agency
+- author: Philippine Statistics Authority
+- date: not read
+- title: Consolidated Accounts and Income and Outlay Accounts: Data Series
+- publisher: Philippine Statistics Authority (psa.gov.ph)
+- address: https://psa.gov.ph/statistics/ca-and-income-and-outlay-accounts/data-series
+- accessed: 2026-11-27, not read: the site answered the built-in browser with HTTP 403 and a page that checks for bots, which the AI did not try to pass
+- how read: named only by the student; S for the points of the note (a web search limited to psa.gov.ph, known from its summary only)
+- terms: not read
+- first named by: the student (decision record, entry 371)
+- used in: `Data source catalogue.md`, section 15; `Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/report (written by the AI, 2026-11-27).md`
+- note: from the search summary (S, not read at the page): the accounts are released once a year; the page lists Excel files of the accounts for 2000 to 2023, and a newer release reaches 2025; the income and outlay accounts have one account for each of four institutional sectors, one of them households together with non-profit institutions serving households; the technical notes name derived indicators such as gross saving and disposable income per person. Quarterly figures stand in other products of the agency (its quarterly national accounts; its table service at openstat.psa.gov.ph), which were not opened.
+- files on disk: none
+
+## S075
+
+- kind: data interface (descriptions of data sets and lists of series; no values)
+- author: DBnomics (CEPREMAP), which republishes series of the BIS, the OECD, the IMF, Eurostat and the National Bureau of Statistics of China
+- date: read 2026-11-27; the interface gives each data set's own date of update (the IMF's International Financial Statistics as held there: 2025-08-25)
+- title: List of providers, descriptions of data sets and lists of series of 12 data sets (named in the note)
+- publisher: DBnomics
+- address: https://api.db.nomics.world/v22/providers (and, by the same pattern, /datasets/PROVIDER/DATASET, /series/PROVIDER/DATASET with a choice of dimensions, and /search)
+- accessed: 2026-11-27
+- how read: in the built-in browser (C): a script in the page read the interface's answers and counted the areas that have a series; nothing was saved to disk. What was read is copied by the AI into `Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/sources read on 2026-11-27 at DBnomics.tsv`
+- terms: not read
+- first named by: the AI (DBnomics itself is S043; the Gemini report names the BIS, the IMF and the OECD, `Gemini report stock-take.md`, section 3, rows 19, 21 and 22)
+- used in: `Data source catalogue.md`, section 15; `Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/report (written by the AI, 2026-11-27).md`
+- note: data sets read: BIS WS_LONG_CPI, WS_CBPOL, WS_EER, WS_SPP, WS_TC; OECD DSD_HHDASH@DF_HHDASH_INDIC, DSD_NAMAIN1@DF_QNA, DSD_EARNINGS@AV_AN_WAGE, DSD_STES_REVISIONS@DF_STES_REVISIONS; IMF IFS; NBS Q_A0501; Eurostat nasq_10_ki (its description is on disk since 2026-11-25). Presence was read for 36 areas, those where most of the project's companies are; for the other areas only the number of areas with a series was read. The list has 94 providers, among them statistical offices or central banks of Canada, China, the United Kingdom, Japan, Brazil, Mexico, India, Germany and France; none of the Philippines, Hong Kong, Singapore, Israel, Taiwan or Malaysia.
+- files on disk: none

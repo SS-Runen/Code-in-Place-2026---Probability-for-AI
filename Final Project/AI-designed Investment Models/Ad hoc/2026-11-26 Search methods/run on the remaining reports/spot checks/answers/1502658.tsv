@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2010-12-31		725	Balance sheet row 718 to 739; only asset is cash 2,000; ties to cash at end of period row 804
+total_liabilities_and_equity	found	2,000	positive	units	USD	2010-12-31		738	No line named total liabilities and equity; the closing total is printed as Total Stockholders' Equity (second one, row 738), no liabilities shown; equals total assets
+equity	found	2,000	positive	units	USD	2010-12-31		736	Total Stockholders' Equity 2,000 (2,000 + 1,250 - 1,250); ties to statement of equity row 779
+physical_assets	not disclosed								Read balance sheet rows 718 to 739: only cash, no property or equipment line; no hit rows for this item
+revenue	found	0	positive	units	USD	2010-12-31	5	750	Sales - net printed as a dash; period July 19 2010 (inception) to Dec 31 2010; shell company with no revenues (rows 709 and 893)
+interest_or_investment_income	not disclosed								Read statement of operations rows 743 to 763: no interest or investment income line; no hit rows for this item
+capital_expenditure	not disclosed								Read cash flow statement rows 784 to 805: only operating and financing activities, no investing section; no hit rows for this item

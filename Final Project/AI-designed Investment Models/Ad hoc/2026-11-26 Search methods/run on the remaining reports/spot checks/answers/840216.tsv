@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	249.9	positive	millions	USD	2009-12-31		2585	consolidated balance sheet, unlabeled total after Other assets, net; equals total liabilities and equity row 2609
+total_liabilities_and_equity	found	249.9	positive	millions	USD	2009-12-31		2609	unlabeled closing total under Total stockholders' equity in the consolidated balance sheet (rows 2575-2610); ties to total assets
+equity	found	33.4	positive	millions	USD	2009-12-31		2608	Total stockholders' equity, consolidated balance sheet; also ties to statement of stockholders' equity row 2737
+physical_assets	found	235.4	positive	millions	USD	2009-12-31		2582	no property, plant and equipment line on the balance sheet (rows 2575-2610); the company is a real estate developer and Real estate inventories is its only real-estate asset line, so taken as the physical asset line; classified as inventory by the company, judgement call
+interest_or_investment_income	not disclosed								income statement rows 2622-2653 shows no interest or investment income line (only interest expense row 2639 and Other expense, net row 2642); MD&A rows 2157 and 2202 mention investment interest income only in text
+net_income	found	22.4	negative	millions	USD	2009-12-31	12	2645	Net loss in the consolidated statement of operations; same as first line of cash flow statement row 2669
+cash_from_operations	found	12.3	positive	millions	USD	2009-12-31	12	2685	Cash provided by (used in) operating activities; no discontinued operations line
+capital_expenditure	found	26.9	negative	millions	USD	2009-12-31	12	2679	Investments in real estate inventories in operating activities; no property and equipment purchase line in the cash flow statement; main investment-type line, consistent with physical_assets choice

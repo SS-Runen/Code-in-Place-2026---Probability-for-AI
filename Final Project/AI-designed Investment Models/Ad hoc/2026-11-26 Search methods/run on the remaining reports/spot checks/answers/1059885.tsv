@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,975,018	positive	units	USD	2009-09-30	3	115	Quarterly 10-Q; line named Revenues (Sales 1,795,471 plus License fee income 179,547) for the three months ended 2009-09-30; statement says Stated in US Dollars; nine-month figure is 7,308,275
+interest_or_investment_income	not disclosed								Read the income statement rows 105-129 and the cash flow statement rows 132-167: no interest, investment or dividend income line (only Other income printed as a dash for 2009; interest paid printed as a dash in the supplementary cash flow information)
+net_income	found	539,940	positive	units	USD	2009-09-30	3	123	Three months ended 2009-09-30; nine-month net income is 2,195,255 (row 139); no non-controlling interest shown
+cash_from_operations	found	2,879,410	positive	units	USD	2009-09-30	9	152	Nine months ended 2009-09-30; line Net cash flows provided by/(used in) operating activities; no discontinued operations shown; statement says Stated in US Dollars
+capital_expenditure	found	76,163	negative	units	USD	2009-09-30	9	155	Nine months ended 2009-09-30; Payments to acquire property, plant and equipment printed in brackets; statement says Stated in US Dollars

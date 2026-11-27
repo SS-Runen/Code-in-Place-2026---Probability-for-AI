@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	24,407	positive	thousands	USD	2010-12-31	12	799	Net sales in the consolidated statements of operations (rows 795-822); the statement header prints year ended December 30, 2010
+interest_or_investment_income	not disclosed								Income statement rows 795-822 read: only interest expense (1,280) and other (expenses)/income, net; no interest or investment income line; no hit rows for this item
+net_income	found	47,392	negative	thousands	USD	2010-12-31	12	816	Net (loss) in the income statement; ties to the first line of the cash flow statement (row 830) and the equity statement (row 874); selected data and MD&A rows 310 and 363 print 47,395 and 47,465 (not the statement)
+capital_expenditure	not disclosed								Cash flow statement rows 825-861 read: operating and financing sections only, no investing section and no line for purchase of property, plant and equipment; PP&E note rows 981-985 not a cash flow line

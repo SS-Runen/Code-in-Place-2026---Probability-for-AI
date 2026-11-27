@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 5311-5338) shows two separate physical lines and no total: Equipment 18 (row 5323) and Resource property costs 5,454 (row 5324, mineral property); note 7 rows 5932-5940 also read; no single net PP&E line
+revenue	not disclosed								Statement of loss (rows 5355-5380) has no revenue line; exploration-stage company; selected data row 372 shows Revenue Nil and the MD&A says no source of revenue (not used as source)
+interest_or_investment_income	found	11	negative	thousands	USD	2013-04-30	12	5376	Finance income printed in brackets (11) in the statement of loss (income shown as a deduction from loss); sign taken from the brackets per the rule; the other income line (103) is not interest
+net_income	found	4,680	negative	thousands	USD	2013-04-30	12	5377	Net Loss and Comprehensive Loss for the Year (4,680); ties to cash flow first line row 5446 and to deficit change 89,815 to 94,495

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	94,512	positive	units	USD	2009-12-31		735	PROPERTY AND EQUIPMENT, NET line; the separate line OIL AND GAS PROPERTIES UNDER DEVELOPMENT, NET (row 734) is printed as a dash for 2009 (4,441,716 in 2008 after a full impairment)
+revenue	found	0	positive	units	USD	2009-12-31	12	763	TOTAL REVENUES printed as a dash for the year ended 2009
+interest_or_investment_income	not disclosed			units	USD	2009-12-31	12		No interest or investment income line in the statement of operations; only interest expense (row 777) and a realized gain on marketable securities and note receivable (row 770)
+net_income	found	13,205,361	negative	units	USD	2009-12-31	12	782	NET LOSS in brackets; equals net loss from continuing operations; no discontinued operations in 2009

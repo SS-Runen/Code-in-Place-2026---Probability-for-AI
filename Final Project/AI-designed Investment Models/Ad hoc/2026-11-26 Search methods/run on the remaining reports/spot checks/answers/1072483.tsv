@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,168	positive	millions	USD	2012-09-30		6485	Group balance sheet total assets; ties to total equity and liabilities
+total_liabilities_and_equity	found	6,168	positive	millions	USD	2012-09-30		6505	Total equity and liabilities
+equity	found	1,525	positive	millions	USD	2012-09-30		6487	Shareholders' equity; no non-controlling interest line shown
+physical_assets	found	3,157	positive	millions	USD	2012-09-30		6473	Property, plant and equipment line (plantations 555 are separate)
+revenue	found	6,347	positive	millions	USD	2012-09-30	12	6414	Sales, group income statement
+interest_or_investment_income	found	12	negative	millions	USD	2012-09-30	12	6424	Finance revenue printed in brackets (12 ) as a credit within net finance costs; cash flow shows finance revenue received 11
+net_income	found	104	positive	millions	USD	2012-09-30	12	6430	Profit for the year; no owners/non-controlling split shown
+cash_from_operations	found	411	positive	millions	USD	2012-09-30	12	6520	Cash retained from operating activities (after finance costs and tax paid); cash generated from operations 728 is before those
+capital_expenditure	found	358	positive	millions	USD	2012-09-30	12	3371	MD&A line capital expenditure to maintain and expand operations; cash flow statement row 6528 and 6529 shows 177 maintain and 181 expand (sum 358)

@@ -1,0 +1,2 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	234,545	positive	thousands	USD	2010-12-31	12	1803	Statements of Operations (rows 1799-1816), Revenues line; ties to revenue-by-product total at row 1964; balance sheet total assets 185,317 equals total liabilities and equity (rows 1775 and 1794); net income 25,285 equals cash flow first line (rows 1813 and 1841)

@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	223,755,740	positive	units	USD	2009-12-31		711	Consolidated balance sheet (heading row 692), line TOTAL; rows 1460 and 1467 (21,010,005) are the parent-company-only statements and row 263 is selected data; no scale words printed
+total_liabilities_and_equity	found	223,755,740	positive	units	USD	2009-12-31		738	Consolidated balance sheet line TOTAL after total shareholders' equity 16,844,208; ties to total assets
+revenue	not disclosed								Bank holding company; consolidated income statement rows 743-787 read: no total revenue line; legitimate missing item (entry 344); total interest and dividend income at row 754 not taken as revenue
+net_income	found	73,222	negative	units	USD	2009-12-31	12	787	Consolidated income statement NET INCOME (LOSS) printed in brackets; ties to first line of cash flow row 838 and equity statement row 828; row 1486 is parent-only
+cash_from_operations	found	805,265	positive	units	USD	2009-12-31	12	851	Consolidated cash flow statement (heading row 834) net cash provided by operating activities; row 1505 (290 used) is the parent-company-only statement
+capital_expenditure	found	89,589	negative	units	USD	2009-12-31	12	857	Consolidated cash flow statement line Additions to premises and equipment, printed in brackets

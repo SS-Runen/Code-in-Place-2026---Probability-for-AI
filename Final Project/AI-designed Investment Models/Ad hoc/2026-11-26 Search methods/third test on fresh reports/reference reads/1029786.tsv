@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	102,513.2	positive	millions	USD	2009-12-31		4870	Consolidated Balance Sheets (F-5), Total assets
+total_liabilities_and_equity	found	102,513.2	positive	millions	USD	2009-12-31		4891	Total liabilities and equity
+equity	found	5,162.8	positive	millions	USD	2009-12-31		4890	Total equity including noncontrolling interest 350.6; total shareholder's equity alone is 4,812.2 (row 4888)
+physical_assets	not disclosed								Balance sheet (rows 4854-4892) has no property, plant and equipment or fixed assets line; insurance company. Real estate is only inside other investments and shown in notes and Schedule I (real estate net 8.9 at row 8021), not as a balance sheet line
+revenue	found	4,084.5	positive	millions	USD	2009-12-31	12	4825	Consolidated Statements of Income (Loss), Total revenues
+interest_or_investment_income	found	2,015.1	positive	millions	USD	2009-12-31	12	4821	Net investment income line of the income statement; gross investment income is 2,073.9 in note (row 6621)
+net_income	found	350.3	positive	millions	USD	2009-12-31	12	4843	Net income attributable to NFS (owners); total net income including noncontrolling interest is 298.0 (row 4841)
+cash_from_operations	found	667.9	positive	millions	USD	2009-12-31	12	4957	Net cash provided by operating activities
+capital_expenditure	not disclosed								Cash flow statement (rows 4936-4984) has no purchases of property, plant and equipment line; investing lines are purchases of securities and mortgage loans only
+shares	found	100	positive	units	unclear	2010-03-01		83	Cover page: 100 shares of common stock outstanding as of March 1, 2010; single class; par value $0.01 per share so USD for par; unit of shares not currency

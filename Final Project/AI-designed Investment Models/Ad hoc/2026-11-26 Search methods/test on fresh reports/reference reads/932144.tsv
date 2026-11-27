@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	36,972	positive	units	USD	2010-04-30		89	unlabelled total line below Total Current Assets and Other Assets
+total_liabilities_and_equity	found	36,972	positive	units	USD	2010-04-30		103	closing total line, unlabelled
+equity	found	718,595	negative	units	USD	2010-04-30		102	stockholders' deficit, unlabelled total line printed in brackets
+physical_assets	not disclosed		positive	units	USD	2010-04-30		84	balance sheet has no property, plant or equipment line; only cash, prepaid expenses and Other Assets 25,609
+revenue	found	0	positive	units	USD	2010-04-30	3	111	printed as a dash; three months; nine months revenue also printed as a dash (row 129)
+interest_or_investment_income	not disclosed		positive	units	USD	2010-04-30	3	111	income statement shows no interest or investment income line
+net_income	found	14,957	negative	units	USD	2010-04-30	3	118	Net (loss) for three months; nine months net loss 109,224 (row 136)
+cash_from_operations	found	53,925	negative	units	USD	2010-04-30	9	148	net cash (used in) operating activities, nine months
+capital_expenditure	not disclosed		positive	units	USD	2010-04-30	9	150	no purchase of property line; net cash provided by investing activities printed as a dash
+shares	found	49,293,777	positive	units	USD	2010-06-14		42	one class: no par common

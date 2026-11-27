@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	92,341	positive	thousands	USD	2009-12-31	12	2332	Consolidated statements of operations, Revenues, year 2009
+interest_or_investment_income	found	22	positive	thousands	USD	2009-12-31	12	2344	Interest income line, year 2009
+net_income	found	12,228	negative	thousands	USD	2009-12-31	12	2349	Net loss printed in brackets, year 2009

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,376	positive	units	USD	2010-02-28		1568	Balance Sheets (rows 1556-1589); scale not stated so units; 4,564 is the prior year column
+total_liabilities_and_equity	found	1,376	positive	units	USD	2010-02-28		1586	Ties to total assets
+equity	found	66,896	negative	units	USD	2010-02-28		1585	Total Stockholders' Equity printed in brackets; equals total assets 1,376 less total liabilities 68,272; ties to equity statement row 1713 balance
+physical_assets	not disclosed								Read balance sheet rows 1556-1589: only cash and total assets 1,376; no property or equipment line; mining property was impaired in the prior year (row 1613) and cash paid for it appears only in cumulative column
+revenue	found	0	positive	units	USD	2010-02-28	12	1607	Statements of Operations; Revenue section shows Income printed as a dash; no revenue to date per note 1 and row 1465
+interest_or_investment_income	not disclosed								Read statement of operations rows 1597-1620: no interest or investment income line; only interest expense (rows 1617-1618) and the search hits found no such row
+net_income	found	29,502	negative	units	USD	2010-02-28	12	1619	Loss For The Period; same figure in first line of cash flow statement (row 1645)
+cash_from_operations	found	27,670	negative	units	USD	2010-02-28	12	1655	Statement prints (27,670); the listed adjustments do not sum to it and the MD&A row 1369 says 25,670 but the statement subtotal ties to cash change (-27,670 + 24,626 = -3,044) and to the cash balance
+capital_expenditure	found	0	positive	units	USD	2010-02-28	12	1657	Cash Paid for Mining Property printed as a dash for the year; only the cumulative column shows (25,253)

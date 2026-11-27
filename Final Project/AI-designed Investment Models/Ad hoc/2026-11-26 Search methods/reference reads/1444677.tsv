@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	461,200	positive	thousands	USD	2010-03-31		5529	Consolidated balance sheet (Form 20-F, F-4)
+total_liabilities_and_equity	found	461,200	positive	thousands	USD	2010-03-31		5561	Consolidated balance sheet (F-5)
+equity	found	180,692	positive	thousands	USD	2010-03-31		5560	Total shareholders' equity including noncontrolling interests of 10,142; the company's owners' part (Total equity) is 170,550 in row 5559
+physical_assets	found	20,468	positive	thousands	USD	2010-03-31		5523	Property and equipment, net
+revenue	found	854,091	positive	thousands	USD	2010-03-31	12	5469	Net revenues, year ended March 31, 2010
+interest_or_investment_income	found	714	positive	thousands	USD	2010-03-31	12	5478	Interest income line
+net_income	found	31,813	positive	thousands	USD	2010-03-31	12	5485	Net income attributable to the Company (owners); total net income including noncontrolling interests is 37,082 in row 5483
+cash_from_operations	found	3,056	positive	thousands	USD	2010-03-31	12	5637	Net cash (used in)/provided by operating activities; printed without sign, so provided
+capital_expenditure	found	5,088	negative	thousands	USD	2010-03-31	12	5641	Purchase of property and equipment, printed in brackets (5,088); no other capex line
+shares	found	52,088,493	positive	units	unclear	2010-03-31		53	Ordinary shares outstanding on cover page; only one class listed; currency not applicable to shares

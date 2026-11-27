@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	9,412	positive	units	USD	2010-09-30		747	Balance sheet total (cash only); ties to total liabilities and deficit at row 761
+total_liabilities_and_equity	found	9,412	positive	units	USD	2010-09-30		761	Closing total of the balance sheet
+equity	found	49,439	negative	units	USD	2010-09-30		760	Total stockholders' deficit printed in brackets; matches statement of stockholders' deficit row 893
+physical_assets	not disclosed						2010-09-30		No property or equipment line on the balance sheet (only cash as asset)
+revenue	not disclosed						2010-09-30	12		No revenue line in the statement of operations (exploration stage company, expenses only)
+interest_or_investment_income	not disclosed						2010-09-30	12		No interest or investment income; Other income is a dash for FY2010 (row 793); interest on loans is an expense
+cash_from_operations	found	59,499	negative	units	USD	2010-09-30	12	826	Net cash used in operating activities FY2010; net loss 97,179 at row 818 ties to the income statement row 794
+capital_expenditure	not disclosed						2010-09-30	12		No investing activities section in the cash flow statement

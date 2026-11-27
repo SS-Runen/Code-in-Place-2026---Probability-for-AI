@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-12-31		796	printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		808	printed as a dash; line "Total Liabilities and Shareholders' Deficit"
+equity	found	12,766	negative	units	USD	2010-12-31		807	total shareholders' deficit, printed in brackets on an unlabeled total line under the deficit accumulated line
+physical_assets	not disclosed		positive	units	USD	2010-12-31		796	balance sheet has only cash and equivalents (a dash); no property, plant or equipment line
+revenue	found	0	positive	units	USD	2010-12-31	12	822	printed as a dash
+interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12		income statement shows no interest or investment income line
+net_income	found	13,470	negative	units	USD	2010-12-31	12	826	Net income (loss), printed in brackets
+cash_from_operations	found	12,817	negative	units	USD	2010-12-31	12	870	Net cash used in operating activities, printed in brackets
+capital_expenditure	not disclosed		positive	units	USD	2010-12-31	12		cash flow statement has no investing activities or capital expenditure line
+shares	found	6,750,000	positive	units		2011-03-01		60	cover page: shares of Common Stock issued and outstanding on March 1, 2011; single class; currency not applicable

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,125,462	positive	units	USD	2014-12-31		137	Statement of Net Assets (liquidation basis, unaudited) rows 121-145; Total Assets; prior year 1,841,526
+total_liabilities_and_equity	not disclosed								Statement of Net Assets rows 121-145 read; no closing total of liabilities plus net assets is printed (rows 143 Total Liabilities 13,500 and 144 Net Assets In Liquidation 2,111,962, then the statement ends); no hit rows exist for this item
+equity	found	2,111,962	positive	units	USD	2014-12-31		144	Net Assets In Liquidation (the trust's note says there is no equity in a liquidating trust, so net assets is the equity equivalent); program pick 287,310 (row 134) is only equity in portfolio companies, an asset line
+physical_assets	not disclosed								Balance sheet rows 125-145 show no property or equipment line; row 96 says the Trust does not own or lease any properties or other tangible assets
+revenue	not disclosed								Liquidating trust; no line named total revenue, revenues or net sales; legitimate missing item (entry 344); the statement prints Total Income 383,155 at row 158, which includes a gain on sale of assets of 287,700, not taken as revenue
+interest_or_investment_income	found	54,715	positive	units	USD	2014-12-31	12	156	Interest Income from Portfolio Companies in Statements of Changes in Net Assets rows 152-173; other income lines: dividends 39,315 (row 154), interest on money market accounts 1,425 (row 157)
+net_income	found	283,938	positive	units	USD	2014-12-31	12	172	Net Income at the bottom of the Statements of Changes in Net Assets (liquidation basis, unaudited); total income 383,155 less total expense 99,218 ties
+cash_from_operations	not disclosed								No cash flow statement in the report; financial statements are only the Statement of Net Assets and Statements of Changes in Net Assets (rows 121-173, listed at rows 273-274); no hit rows exist
+capital_expenditure	not disclosed								No cash flow statement in the report and no purchase of property or equipment shown in rows 121-173; no hit rows exist

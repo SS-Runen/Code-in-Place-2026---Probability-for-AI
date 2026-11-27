@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2015-12-31		582	Balance sheet of Kayak Ridge Acquisition Corporation, Total assets $ 0 (cash 0); ties to total liabilities and equity 0
+total_liabilities_and_equity	found	0	positive	units	USD	2015-12-31		601	Balance sheet closing total $ 0; liabilities 750 plus deficit (750) = 0
+equity	found	750	negative	units	USD	2015-12-31		599	Total stockholders' deficit printed as (750); agrees with statement of changes in stockholders' deficit row 647
+physical_assets	not disclosed					2015-12-31		582	Shell company; balance sheet rows 575-603 show only cash and accrued liabilities, no property, plant and equipment line
+revenue	found	0	positive	units	USD	2015-12-31	7	612	Printed as a dash; period from May 21, 2015 (inception) to December 31, 2015; no revenue generated (note 2, row 780)
+interest_or_investment_income	not disclosed					2015-12-31	7	607	Statement of operations rows 607-627 has no interest, investment or dividend income line
+capital_expenditure	not disclosed					2015-12-31	7	653	Cash flow statement rows 653-683 has operating activities only, no investing activities and no capital expenditure line

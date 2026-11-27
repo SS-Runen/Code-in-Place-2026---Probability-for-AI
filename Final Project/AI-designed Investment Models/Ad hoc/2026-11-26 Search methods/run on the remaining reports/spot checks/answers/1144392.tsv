@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	336,822	positive	units	USD	2010-07-31	12	1083	Income - sales; royalties printed as a dash for 2010; total revenue 336,822 also at row 894
+interest_or_investment_income	not disclosed				USD				No interest or investment income line; only interest expense (row 1091) and other income of 45,333 not described as interest
+cash_from_operations	found	221,738	negative	units	USD	2010-07-31	12	1128	Printed in brackets; ties from net loss 1,956,432 (row 1112)
+capital_expenditure	found	0	positive	units	USD	2010-07-31	12	1136	Purchase of property and equipment printed as a dash for 2010

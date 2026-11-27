@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Bay Bridge Food and Produce Company 10-Q June 30 2014. Balance sheet rows 51-69 shows only cash and total assets (all current) 193; no property line; MD&A row 191 says it has no physical assets.
+revenue	not disclosed								Statement of operations rows 73-82 shows only operating expenses and net loss, no revenue line; rows 115 and 191 say no revenue. Not a bank or insurer.
+interest_or_investment_income	not disclosed								Statement of operations rows 73-82 shows no interest or investment income line.
+net_income	found	4,045	negative	units	USD	2014-06-30	3	81	Net loss for the three months ended June 30 2014 (quarterly report, three months taken); six months 9,385 ties to cash flow row 93 and accumulated deficit change 17,098 to 26,483.
+cash_from_operations	found	70	negative	units	USD	2014-06-30	6	98	Net cash used in operating activities, six months ended June 30 2014 (period of the cash flow statement); the second figure 2,922 is the 2013 period; ties to net decrease in cash 263 to 193.
+capital_expenditure	not disclosed								Cash flow statement rows 89-104 has only operating and financing sections, no investing activities or purchases of property.

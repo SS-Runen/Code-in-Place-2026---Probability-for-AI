@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	427,343	positive	thousands	USD	2010-12-31	12	742	Net sales, consolidated statements of operations (rows 739-764), 2010 column; ties to row 1032 segment total
+interest_or_investment_income	found	891	negative	thousands	USD	2010-12-31	12	754	Interest income printed in brackets (891 ) in the expense section of the statement of operations (income reduces expenses); 2010 column
+net_income	found	29,688	positive	thousands	USD	2010-12-31	12	761	Net income attributable to common stockholders; total net income 29,784 (row 759) less non-controlling interest 96; cash flow statement row 822 starts from 29,784 so ties

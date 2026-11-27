@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2011-12-31		939	Balance sheet rows 930-963; only asset is cash 2,000; ties to row 962 total liabilities and stockholders' equity; shell company (Roundwood Acquisition Corporation)
+total_liabilities_and_equity	found	2,000	positive	units	USD	2011-12-31		962	Printed over rows 961-962 as Total Liabilities and Stockholders' Equity; ties to total assets 2,000 (400 liabilities + 1,600 equity)
+equity	found	1,600	positive	units	USD	2011-12-31		959	Total Stockholders' Equity; ties to statement of changes in equity row 1004 (1,600)
+physical_assets	not disclosed								Balance sheet rows 930-963 shows only cash under current assets; no property, plant and equipment line; notes rows 1041-1176 read, none
+revenue	not disclosed								Shell company, not a bank or insurer; income statement rows 968-984 shows only operating expenses 1,343 and net loss; no revenue line (auditor row 920 says no revenues since inception)
+interest_or_investment_income	not disclosed								Statement of operations rows 968-984 has no interest or investment income line; cash flow rows 1010-1037 and notes read, none
+capital_expenditure	not disclosed								Statement of cash flows rows 1010-1037 has operating and financing activities only; no investing activities and no purchase of property

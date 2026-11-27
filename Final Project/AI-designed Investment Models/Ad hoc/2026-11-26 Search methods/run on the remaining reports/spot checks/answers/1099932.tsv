@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,374,096	positive	thousands	USD	2010-12-31		3286	Consolidated balance sheet; 1,364,509 at row 2174 is an average balance
+total_liabilities_and_equity	found	1,374,096	positive	thousands	USD	2010-12-31		3303	Ties to total assets
+equity	found	135,848	positive	thousands	USD	2010-12-31		3302	Total stockholders' equity; 129,282 at row 2188 is an average balance
+physical_assets	found	20,727	positive	thousands	USD	2010-12-31		3281	Premises and equipment, net
+revenue	not disclosed				USD	2010-12-31	12		Income statement has no total revenue line (total interest income 61,048 and total other income 9,003 shown separately); 64,275 at row 3444 is securities sales proceeds
+interest_or_investment_income	found	61,048	positive	thousands	USD	2010-12-31	12	3318	Total interest income
+net_income	found	8,227	positive	thousands	USD	2010-12-31	12	3347	Net income; equals first line of cash flow statement row 3421
+cash_from_operations	found	15,153	positive	thousands	USD	2010-12-31	12	3438	Net cash provided by operating activities
+capital_expenditure	found	517	negative	thousands	USD	2010-12-31	12	3440	Purchases of premises and equipment, printed in brackets

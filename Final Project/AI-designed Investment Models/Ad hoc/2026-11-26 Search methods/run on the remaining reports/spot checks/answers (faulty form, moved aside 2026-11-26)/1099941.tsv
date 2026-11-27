@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2017-10-31			1215	Balance sheet (rows about 1204-1242) shows only investments, receivables, deferred financing fees and prepaid expenses; no property or equipment line
+revenue	found	20,104,100	positive	units	USD	2017-10-31	12	1482	Total operating income in the consolidated statement of operations; statement states no scale so units; 1,137,844 is only asset-management fee income and 173687 and 85183355 are not revenue
+capital_expenditure	not disclosed				USD	2017-10-31	12	1558	Cash flow statement (rows 1532-1575) has no purchase of property or equipment line; only purchases of investments

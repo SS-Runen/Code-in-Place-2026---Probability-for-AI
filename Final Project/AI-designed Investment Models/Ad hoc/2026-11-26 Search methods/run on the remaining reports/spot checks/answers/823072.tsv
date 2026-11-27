@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1	positive	units	USD	2009-06-30		1618	consolidated balance sheet FY2009; only asset is patents at $1
+total_liabilities_and_equity	found	1	positive	units	USD	2009-06-30		1637	total liabilities and stockholders' deficit
+equity	found	4,981,441	negative	units	USD	2009-06-30		1636	unlabeled bracketed subtotal of the stockholders' deficit section; total deficit
+physical_assets	not disclosed			units	USD	2009-06-30		1618	no property plant and equipment line on the balance sheet; only patents
+revenue	found	0	positive	units	USD	2009-06-30	12	1654	printed as a dash for twelve months ended 2009-06-30
+interest_or_investment_income	found	0	positive	units	USD	2009-06-30	12	1666	interest income printed as a dash for 2009; only the cumulative column has a value
+net_income	found	458,013	positive	units	USD	2009-06-30	12	1674	net income for twelve months ended 2009-06-30
+cash_from_operations	found	192,632	negative	units	USD	2009-06-30	12	1924	net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2009-06-30	12	1929	equipment line in investing activities printed as a dash for 2009

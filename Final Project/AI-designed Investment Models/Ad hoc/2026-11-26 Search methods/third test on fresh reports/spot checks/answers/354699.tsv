@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	4,983	positive	units	USD	2009-12-31		1606	Property, plant and equipment, net line; a separate line for PP&E of discontinued operations (row 1607) shows 265,365 with no column clearly marked and was not added
+revenue	found	0	positive	units	USD	2009-12-31	12	1652	Total revenue, net printed as a dash for 2009
+interest_or_investment_income	found	51	positive	units	USD	2009-12-31	12	1661	Interest income line, year ended 2009
+net_income	found	4,676,833	positive	units	USD	2009-12-31	12	1676	Net income attributable to Advance Nanotech, Inc., year 2009; no scale stated so units

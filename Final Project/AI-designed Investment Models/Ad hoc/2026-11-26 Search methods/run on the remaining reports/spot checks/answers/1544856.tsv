@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	10,448,757,488	positive	thousands	CLP	2016-12-31		3938	Consolidated Statements of Financial Position, header ThCh$ (thousands of Chilean pesos); ties to total equity and liabilities at row 3973
+total_liabilities_and_equity	found	10,448,757,488	positive	thousands	CLP	2016-12-31		3973	Total equity and liabilities; equals total assets
+equity	found	4,084,051,735	positive	thousands	CLP	2016-12-31		3972	Total equity including non-controlling interest (-1,208,404); controlling part 4,085,260,139 at row 3970
+physical_assets	found	2,578,793,573	positive	thousands	CLP	2016-12-31		3933	Property, plant and equipment line (note 14); investment property is a separate line at row 3934 and was not added
+revenue	found	10,333,001,434	positive	thousands	CLP	2016-12-31	12	3982	Revenues from ordinary activities, continuing operations, year 2016
+interest_or_investment_income	found	14,540,360	positive	thousands	CLP	2016-12-31	12	3991	Finance income line of the income statement (no separate interest income line); interest received in cash flow is 3,277,560 at row 4112
+net_income	found	387,754,867	positive	thousands	CLP	2016-12-31	12	4000	Profit attributable to controlling shareholders; total Net Profit 387,797,470 at row 4002; first-year discontinued operations nil
+cash_from_operations	found	404,067,079	positive	thousands	CLP	2016-12-31	12	4117	Net cash flow from operating activities (total; discontinued operations printed as a dash for 2016, so equals continuing at row 4115)
+capital_expenditure	found	208,173,413	negative	thousands	CLP	2016-12-31	12	4122	Purchases of property, plant and equipment, printed in brackets; purchases of intangible assets (42,050,787) at row 4123 not included

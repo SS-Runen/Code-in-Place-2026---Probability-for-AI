@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	363,012	positive	units	USD	2010-03-31		103	Balance sheet header lists March 31, 2010 before June 30, 2009 but the figures run the other way: the second column is March 31, 2010 (cash 388 equals the cash flow statement's closing cash; accumulated depreciation 72,525 equals inception-to-date depreciation; shares 932,751,988 labelled 2010). The first column (440,560) is June 30, 2009. MD&A text row 592 gives equity of 3,590,100 negative as of March 31, 2010, which is the first column's figure, so the report contradicts itself; I followed the cash flow link.
+total_liabilities_and_equity	found	363,012	positive	units	USD	2010-03-31		130	Second column, see total_assets note.
+equity	found	3,664,902	negative	units	USD	2010-03-31		129	Printed in brackets as total stockholders' equity (deficit); second column, see total_assets note. No non-controlling interest shown.
+physical_assets	found	362,624	positive	units	USD	2010-03-31		102	Fixed assets 435,149 less accumulated depreciation 72,525 (rows 101 and 102 hold gross and accumulated depreciation); net line printed without a label at row 102; second column.
+revenue	found	0	positive	units	USD	2010-03-31	3	147	Printed as a dash for the three months ended March 31, 2010; development stage company. Statement is unaudited.
+interest_or_investment_income	not disclosed				USD			157	No interest or investment income line; only interest expense (row 157) is shown.
+net_income	found	4,135,067	negative	units	USD	2010-03-31	3	162	Printed in brackets, three months ended March 31, 2010 (second of the two three-month columns); nine months is 9,014,077 negative.
+cash_from_operations	found	348,945	negative	units	USD	2010-03-31	9	197	Nine months ended March 31, 2010; printed in brackets; the statement has no three-month column.
+capital_expenditure	found	0	positive	units	USD	2010-03-31	9	199	Line 'Fixed assets' under investing activities, printed as a dash for the nine months ended March 31, 2010 (nine months 2009 column shows 435,149 in brackets).
+shares	found	471,851,988	positive	units2010-03-31		64	Cover page: common stock, $.001 par, as of March 31, 2010. The balance sheet and MD&A state 932,751,988 shares instead. No other classes.

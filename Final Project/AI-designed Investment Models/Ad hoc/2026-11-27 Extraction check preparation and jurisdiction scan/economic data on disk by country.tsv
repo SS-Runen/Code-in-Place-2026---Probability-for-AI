@@ -1,0 +1,90 @@
+country	name	world_bank_region	world_bank_income	companies_all	companies_in_text_run	answered_spot_checks	world_bank_indicators_with_12_or_more_years	world_bank_indicators_with_any_year	world_bank_best_years	bis_credit_general_government_quarters	bis_credit_private_non_financial_quarters	bis_credit_households_quarters	bis_credit_non_financial_corporations_quarters	bis_debt_service_ratio_quarters	bis_exchange_rate_years	us_monthly_series_on_disk	eurostat_quarterly_household_income_listed	tier
+US	United States	North America	High income	14982	1253	680	14	14	16	64	64	64	64	64	16	yes	no	monthly
+(unknown)	no country known			2746	201	108	0	0	0	0	0	0	0	0	0	no	no	no country known
+CN	China	East Asia & Pacific	Upper middle income	862	102	56	12	13	16	64	64	64	64	64	16	no	no	quarterly
+CA	Canada	North America	High income	786	143	81	12	13	16	64	64	64	64	64	16	no	no	quarterly
+HK	Hong Kong SAR, China	East Asia & Pacific	High income	219	22	11	12	12	16	64	64	64	64	64	16	no	no	quarterly
+GB	United Kingdom	Europe & Central Asia	High income	200	12	5	12	14	16	64	64	64	64	64	16	no	no	quarterly
+IL	Israel	Middle East, North Africa, Afghanistan & Pakistan	High income	193	13	5	12	13	16	64	64	64	64	0	16	no	no	quarterly
+SG	Singapore	East Asia & Pacific	High income	120	4	3	13	14	16	64	64	64	64	0	16	no	no	quarterly
+KY	Cayman Islands	Latin America & Caribbean	High income	117	2	0	4	7	16	0	0	0	0	0	16	no	no	yearly
+BM	Bermuda	North America	High income	78	5	5	5	8	16	0	0	0	0	0	0	no	no	yearly
+JP	Japan	East Asia & Pacific	High income	74	8	4	12	13	16	64	64	64	64	64	16	no	no	quarterly
+BR	Brazil	Latin America & Caribbean	Upper middle income	62	8	6	14	14	16	64	64	64	64	64	16	no	no	quarterly
+IE	Ireland	Europe & Central Asia	High income	62	6	4	12	12	16	64	64	64	64	0	16	no	yes	quarterly
+AU	Australia	East Asia & Pacific	High income	61	11	6	12	14	16	64	64	64	64	64	16	no	no	quarterly
+MY	Malaysia	East Asia & Pacific	Upper middle income	56	1	1	13	14	16	64	64	64	64	64	16	no	no	quarterly
+CH	Switzerland	Europe & Central Asia	High income	52	5	3	14	14	16	64	64	64	64	64	16	no	no	quarterly
+DE	Germany	Europe & Central Asia	High income	43	5	4	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+GR	Greece	Europe & Central Asia	High income	43	6	3	12	12	16	64	64	64	64	0	16	no	no	quarterly
+TW	not a World Bank country			41	0	0	0	0	0	0	0	0	0	0	16	no	no	none
+NL	Netherlands	Europe & Central Asia	High income	39	6	1	12	13	16	64	64	64	64	64	16	no	yes	quarterly
+MX	Mexico	Latin America & Caribbean	Upper middle income	34	5	2	13	14	16	64	64	64	64	64	16	no	no	quarterly
+LU	Luxembourg	Europe & Central Asia	High income	31	1	0	12	12	16	64	64	64	64	0	16	no	no	quarterly
+FR	France	Europe & Central Asia	High income	28	4	0	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+IN	India	South Asia	Lower middle income	25	3	1	13	14	16	64	64	64	64	64	16	no	no	quarterly
+KR	Korea, Rep.	East Asia & Pacific	High income	21	3	2	14	14	16	0	64	64	64	64	16	no	no	quarterly
+AR	Argentina	Latin America & Caribbean	Upper middle income	20	4	3	12	13	16	64	64	64	64	0	16	no	no	quarterly
+ZA	South Africa	Sub-Saharan Africa	Upper middle income	17	1	1	13	14	16	64	64	64	64	64	16	no	no	quarterly
+CL	Chile	Latin America & Caribbean	High income	17	2	2	12	13	16	64	64	64	64	0	16	no	no	quarterly
+ES	Spain	Europe & Central Asia	High income	15	4	2	13	13	16	64	64	64	64	64	16	no	yes	quarterly
+PR	Puerto Rico (US)	Latin America & Caribbean	High income	14	1	1	8	9	16	0	0	0	0	0	0	no	no	yearly
+SE	Sweden	Europe & Central Asia	High income	14	1	1	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+DK	Denmark	Europe & Central Asia	High income	14	1	1	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+BE	Belgium	Europe & Central Asia	High income	13	2	1	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+IT	Italy	Europe & Central Asia	High income	13	1	0	13	13	16	64	64	64	64	64	16	no	yes	quarterly
+CY	Cyprus	Europe & Central Asia	High income	12	2	0	12	12	16	0	0	0	0	0	16	no	no	yearly
+AE	United Arab Emirates	Middle East, North Africa, Afghanistan & Pakistan	High income	12	0	0	10	13	16	0	0	0	0	0	16	no	no	yearly
+VG	British Virgin Islands	Latin America & Caribbean	High income	12	3	1	0	0	0	0	0	0	0	0	0	no	no	none
+MC	Monaco	Europe & Central Asia	High income	11	0	0	4	4	16	0	0	0	0	0	0	no	no	yearly
+CO	Colombia	Latin America & Caribbean	Upper middle income	11	1	0	14	14	16	64	64	64	64	0	16	no	no	quarterly
+PH	Philippines	East Asia & Pacific	Upper middle income	8	0	0	12	14	16	0	0	0	0	0	16	no	no	yearly
+JE	not a World Bank country			8	0	0	0	0	0	0	0	0	0	0	0	no	no	none
+ID	Indonesia	East Asia & Pacific	Upper middle income	8	1	1	13	13	16	64	64	64	64	64	16	no	no	quarterly
+DO	Dominican Republic	Latin America & Caribbean	Upper middle income	8	0	0	13	13	16	0	0	0	0	0	16	no	no	yearly
+BS	Bahamas, The	Latin America & Caribbean	High income	7	0	0	13	14	16	0	0	0	0	0	16	no	no	yearly
+PE	Peru	Latin America & Caribbean	Upper middle income	7	1	0	14	14	16	0	0	0	0	0	16	no	no	yearly
+NZ	New Zealand	East Asia & Pacific	High income	7	0	0	13	14	16	64	64	64	64	0	16	no	no	quarterly
+RU	Russian Federation	Europe & Central Asia	High income	6	1	0	14	14	16	64	64	64	64	64	16	no	no	quarterly
+GE	Georgia	Europe & Central Asia	Upper middle income	5	0	0	14	14	16	0	0	0	0	0	16	no	no	yearly
+FI	Finland	Europe & Central Asia	High income	5	2	2	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+TR	Turkiye	Europe & Central Asia	Upper middle income	5	0	0	11	13	16	64	64	64	64	64	16	no	no	quarterly
+TH	Thailand	East Asia & Pacific	Upper middle income	5	0	0	12	14	16	64	64	64	64	64	16	no	no	quarterly
+MO	Macao SAR, China	East Asia & Pacific	High income	5	0	0	12	12	16	0	0	0	0	0	16	no	no	yearly
+NO	Norway	Europe & Central Asia	High income	5	2	1	13	13	16	64	64	64	64	64	16	no	yes	quarterly
+PA	Panama	Latin America & Caribbean	High income	4	0	0	13	13	16	0	0	0	0	0	16	no	no	yearly
+UY	Uruguay	Latin America & Caribbean	High income	4	0	0	12	14	16	0	0	0	0	0	16	no	no	yearly
+VN	Viet Nam	East Asia & Pacific	Upper middle income	3	2	1	13	13	16	0	0	0	0	0	16	no	no	yearly
+HU	Hungary	Europe & Central Asia	High income	3	1	1	14	14	16	64	64	64	64	64	16	no	yes	quarterly
+KZ	Kazakhstan	Europe & Central Asia	Upper middle income	3	1	1	12	13	16	0	0	0	0	0	16	no	no	yearly
+GI	Gibraltar	Europe & Central Asia	High income	3	0	0	1	1	16	0	0	0	0	0	0	no	no	yearly
+MH	Marshall Islands	East Asia & Pacific	Upper middle income	2	0	0	8	9	16	0	0	0	0	0	0	no	no	yearly
+UA	Ukraine	Europe & Central Asia	Upper middle income	2	1	0	13	14	16	0	0	0	0	0	16	no	no	yearly
+VI	Virgin Islands (U.S.)	Latin America & Caribbean	High income	2	0	0	8	8	16	0	0	0	0	0	0	no	no	yearly
+SK	Slovak Republic	Europe & Central Asia	High income	2	1	0	12	12	16	0	0	0	0	0	16	no	no	yearly
+GG	not a World Bank country			2	0	0	0	0	0	0	0	0	0	0	0	no	no	none
+GD	Grenada	Latin America & Caribbean	Upper middle income	2	0	0	7	8	16	0	0	0	0	0	16	no	no	yearly
+IM	Isle of Man	Europe & Central Asia	High income	2	0	0	5	5	16	0	0	0	0	0	0	no	no	yearly
+TZ	Tanzania	Sub-Saharan Africa	Lower middle income	2	1	1	12	13	16	0	0	0	0	0	15	no	no	yearly
+LB	Lebanon	Middle East, North Africa, Afghanistan & Pakistan	Lower middle income	1	0	0	11	13	16	0	0	0	0	0	16	no	no	yearly
+SV	El Salvador	Latin America & Caribbean	Upper middle income	1	0	0	13	13	16	0	0	0	0	0	8	no	no	yearly
+RO	Romania	Europe & Central Asia	High income	1	0	0	13	13	16	0	0	0	0	0	16	no	yes	yearly
+MT	Malta	Middle East, North Africa, Afghanistan & Pakistan	High income	1	0	0	11	12	16	0	0	0	0	0	16	no	no	yearly
+JG	Channel Islands	Europe & Central Asia	High income	1	1	1	5	5	16	0	0	0	0	0	0	no	no	yearly
+BB	Barbados	Latin America & Caribbean	High income	1	0	0	8	11	16	0	0	0	0	0	16	no	no	yearly
+EC	Ecuador	Latin America & Caribbean	Upper middle income	1	0	0	12	12	16	0	0	0	0	0	0	no	no	yearly
+KH	Cambodia	East Asia & Pacific	Lower middle income	1	0	0	12	13	16	0	0	0	0	0	16	no	no	yearly
+PT	Portugal	Europe & Central Asia	High income	1	1	0	12	12	16	64	64	64	64	64	16	no	yes	quarterly
+AN	not a World Bank country			1	0	0	0	0	0	0	0	0	0	0	16	no	no	none
+CR	Costa Rica	Latin America & Caribbean	High income	1	0	0	13	13	16	0	0	0	0	0	16	no	no	yearly
+MD	Moldova	Europe & Central Asia	Upper middle income	1	1	0	14	14	16	0	0	0	0	0	16	no	no	yearly
+AL	Albania	Europe & Central Asia	Upper middle income	1	0	0	14	14	16	0	0	0	0	0	16	no	no	yearly
+BG	Bulgaria	Europe & Central Asia	High income	1	0	0	13	13	16	0	0	0	0	0	16	no	no	yearly
+AM	Armenia	Europe & Central Asia	Upper middle income	1	0	0	13	14	16	0	0	0	0	0	16	no	no	yearly
+CZ	Czechia	Europe & Central Asia	High income	1	0	0	13	13	16	64	64	64	64	64	16	no	yes	quarterly
+BZ	Belize	Latin America & Caribbean	Upper middle income	1	0	0	13	14	16	0	0	0	0	0	16	no	no	yearly
+ME	Montenegro	Europe & Central Asia	Upper middle income	1	0	0	13	13	16	0	0	0	0	0	16	no	no	yearly
+LV	Latvia	Europe & Central Asia	High income	1	0	0	12	12	16	0	0	0	0	0	16	no	no	yearly
+JO	Jordan	Middle East, North Africa, Afghanistan & Pakistan	Upper middle income	1	0	0	9	11	16	0	0	0	0	0	16	no	no	yearly
+GU	Guam	East Asia & Pacific	High income	1	0	0	7	7	16	0	0	0	0	0	0	no	no	yearly
+NG	Nigeria	Sub-Saharan Africa	Lower middle income	1	0	0	8	10	16	0	0	0	0	0	16	no	no	yearly

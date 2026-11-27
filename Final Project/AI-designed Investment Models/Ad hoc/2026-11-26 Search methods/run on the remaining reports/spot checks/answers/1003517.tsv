@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	44,512	positive	millions	SEK	2011-12-31		2898	Total tangible fixed assets (vessels, construction in progress, equipment, buildings and land, ports) in the consolidated balance sheet; investment properties 25,753 are a separate line and not included; 2011 SEK column (2010 column 39,433)
+revenue	found	25,935	positive	millions	SEK	2011-12-31	12	2826	Total revenues in the consolidated income statement, 2011 SEK column; Total income 27,968 also includes net gain on sales of assets and net valuation on investment properties and is not taken
+interest_or_investment_income	found	394	positive	millions	SEK	2011-12-31	12	2847	Interest income line, 2011 SEK column; dividends received 64 is a separate line
+net_income	found	2,476	positive	millions	SEK	2011-12-31	12	2856	Owners' part (Equity holders of the Parent Company) in the income statement; total profit for the year 2,526 incl. non-controlling interests 50 (row 2858); ties to cash flow first line 2,526 at row 3008; total assets 98,596 = total equity and liabilities 98,596

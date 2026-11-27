@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	15,278,591	positive	millions	JPY	2016-03-31		6643	Registrant Concordia Financial Group was formed 2016-04-01 and has no statements at 2016-03-31; the primary statements in the report are the consolidated statements of The Bank of Yokohama, Ltd. (F-3 to F-8, IFRS, millions of yen); tie total assets = total liabilities and equity holds
+total_liabilities_and_equity	found	15,278,591	positive	millions	JPY	2016-03-31		6664	Bank of Yokohama consolidated statement of financial position; liabilities 14,314,056 plus equity 964,535 equals this total
+equity	found	964,535	positive	millions	JPY	2016-03-31		6663	Total equity including non-controlling interests 4,960 (owners' part 959,575 at row 6661)
+physical_assets	found	174,086	positive	millions	JPY	2016-03-31		6638	Property and equipment line of the Bank of Yokohama consolidated statement of financial position
+revenue	not disclosed								Bank (Bank of Yokohama consolidated income statement rows 6669-6698); no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	147,662	positive	millions	JPY	2016-03-31	12	6674	Interest income line of the Bank of Yokohama consolidated income statement for the year ended 2016-03-31
+net_income	found	64,415	positive	millions	JPY	2016-03-31	12	6693	Net profit attributable to shareholders of the parent (total net profit 64,913 at row 6691); profit before tax 102,575 less tax 37,662 equals 64,913
+cash_from_operations	found	87,422	negative	millions	JPY	2016-03-31	12	6800	Net cash flows used in operating activities, printed in brackets, Bank of Yokohama consolidated cash flow statement; no discontinued operations
+capital_expenditure	found	11,507	negative	millions	JPY	2016-03-31	12	6813	Purchase of property and equipment, printed in brackets; purchase of intangible assets 3,667 at row 6815 not included

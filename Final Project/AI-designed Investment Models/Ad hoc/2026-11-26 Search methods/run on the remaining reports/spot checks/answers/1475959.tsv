@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 452-474) has no property, plant and equipment line; only cash, subscription receivable and other assets printed as a dash. Item 4D (row 257) says the company neither rents nor owns any properties.
+revenue	found	0	positive	units	USD	2010-09-30	12	481	Statement of Operations row 481 Revenues printed as a dash for the year ended 2010-09-30; selected data row 147 also shows 0.
+interest_or_investment_income	not disclosed								Statement of Operations rows 479-488 read: no interest, investment or dividend income line.
+net_income	found	245,800	negative	units	USD	2010-09-30	12	486	Net loss (245,800) in the statement of operations; ties to the first line of the cash flow statement (row 509) and to the equity statement (row 500).
+capital_expenditure	not disclosed								Cash flow statement rows 506-524 read: investing activities printed as a dash, no line for purchases of property, plant or equipment.

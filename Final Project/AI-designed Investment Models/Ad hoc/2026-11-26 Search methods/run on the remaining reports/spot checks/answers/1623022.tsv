@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2014-12-31		567	Balance sheet of Fox Valley Acquisition Corporation (shell, inception 2014-09-25); cash $ 0 and total assets $ 0
+total_liabilities_and_equity	found	0	positive	units	USD	2014-12-31		586	Total liabilities and stockholders' deficit $ 0; ties to total assets
+equity	found	0	positive	units	USD	2014-12-31		584	Total stockholders' deficit printed as 0 (common stock 2,000, discount (2,000), APIC 712, accumulated deficit (712))
+physical_assets	not disclosed								Balance sheet (rows 560-587) shows only cash as an asset; no property, plant and equipment line
+revenue	found	0	positive	units	USD	2014-12-31	3	597	Printed as a dash; period from inception 2014-09-25 to 2014-12-31 (about 3 months); statement of operations rows 592-612
+interest_or_investment_income	not disclosed								Statement of operations rows 592-612 shows no interest, investment or dividend income line
+capital_expenditure	not disclosed								Cash flow statement rows 638-660 has only operating activities and no investing section or capital expenditure line

@@ -1,0 +1,284 @@
+cik	method	item	number	scale	year	row	methods_that_agree
+109757	accepted or spot check	total_assets	391034	not stated	2010	637	accepted
+109757	accepted or spot check	total_liabilities_and_equity	391034	not stated	2010	663	accepted
+109757	accepted or spot check	equity	-33412552	not stated	2010	662	accepted
+109757	accepted or spot check	physical_assets	76323	not stated	2010	636	accepted
+109757	accepted or spot check	revenue	0	not stated		425	accepted
+109757	accepted or spot check	cash_from_operations	-228853	not stated	2010	727	accepted
+109757	accepted or spot check	capital_expenditure	0	not stated	2010	729	accepted
+310485	accepted or spot check	revenue	6812	thousands	2009	1360	accepted
+310485	accepted or spot check	net_income	-3435	thousands	2009	1369	accepted
+310485	accepted or spot check	cash_from_operations	364	thousands	2009	1457	accepted
+737561	accepted or spot check	total_assets	47052485	not stated	2010	973	accepted
+737561	accepted or spot check	total_liabilities_and_equity	47052485	not stated	2010	998	accepted
+737561	accepted or spot check	equity	20647483	not stated	2010	997	accepted
+737561	accepted or spot check	revenue	86905329	not stated	2010	664	accepted
+737561	accepted or spot check	net_income	3135960	not stated	2010	672	accepted
+737561	accepted or spot check	cash_from_operations	7394233	not stated	2010	1062	accepted
+737561	accepted or spot check	capital_expenditure	-3000576	not stated	2010	1064	accepted
+756502	accepted or spot check	total_assets	1785009	thousands	2009	3411	accepted
+756502	accepted or spot check	total_liabilities_and_equity	1785009	thousands	2009	3436	accepted
+756502	accepted or spot check	equity	297905	thousands	2009	3435	accepted
+756502	accepted or spot check	physical_assets	4629	thousands	2009	3408	accepted
+756502	accepted or spot check	revenue	34528	thousands	2009	3358	accepted
+756502	accepted or spot check	interest_or_investment_income	807	thousands	2009	3370	accepted
+756502	accepted or spot check	cash_from_operations	-97462	thousands	2009	3514	accepted
+756502	accepted or spot check	capital_expenditure	-146996	thousands	2009	3516	accepted
+782879	accepted or spot check	interest_or_investment_income	72209	not stated	2009	277	accepted
+782879	accepted or spot check	net_income	11188578	not stated	2009	283	accepted
+830056	accepted or spot check	revenue	582	thousands	2009	1402	accepted
+830056	accepted or spot check	cash_from_operations	78	thousands	2009	1504	accepted
+855667	accepted or spot check	interest_or_investment_income	19	thousands	2009	3759	accepted
+855667	accepted or spot check	net_income	-149943	thousands		2278	accepted
+855667	accepted or spot check	cash_from_operations	16671	thousands	2009	3834	accepted
+855667	accepted or spot check	capital_expenditure	-13431	thousands	2009	3836	accepted
+1001065	accepted or spot check	total_assets	981307	not stated	2009	313	accepted
+1001065	accepted or spot check	equity	-4122513	not stated	2008	341	accepted
+1001065	accepted or spot check	physical_assets	9918	not stated	2009	311	accepted
+1001065	accepted or spot check	revenue	798486	not stated	2009	350	accepted
+1001065	accepted or spot check	net_income	-2308775	not stated	2009	366	accepted
+1001065	accepted or spot check	cash_from_operations	-515452	not stated	2009	426	accepted
+1044566	accepted or spot check	total_assets	1837734	thousands	2010	3638	accepted
+1044566	accepted or spot check	total_liabilities_and_equity	1837734	thousands	2010	3662	accepted
+1044566	accepted or spot check	equity	1068733	thousands	2010	3661	accepted
+1044566	accepted or spot check	revenue	472693	thousands	2010	3684	accepted
+1044566	accepted or spot check	cash_from_operations	142118	thousands	2010	3772	accepted
+1044566	accepted or spot check	capital_expenditure	-2054	thousands	2010	3781	accepted
+1085129	accepted or spot check	total_assets	290220	not stated	2009	1896	accepted
+1085129	accepted or spot check	total_liabilities_and_equity	290220	not stated	2009	1926	accepted
+1085129	accepted or spot check	equity	-13581782	not stated	2009	1924	accepted
+1085129	accepted or spot check	revenue	68296	not stated	2009	1941	accepted
+1085129	accepted or spot check	net_income	-5994582	not stated	2009	1968	accepted
+1085129	accepted or spot check	cash_from_operations	-201823	not stated	2009	2050	accepted
+1085129	accepted or spot check	capital_expenditure	0	not stated	2009	2053	accepted
+1094572	accepted or spot check	total_assets	8735986	not stated	2009	842	accepted
+1094572	accepted or spot check	total_liabilities_and_equity	8735986	not stated	2009	859	accepted
+1094572	accepted or spot check	equity	5918093	not stated	2009	858	accepted
+1094572	accepted or spot check	interest_or_investment_income	74	not stated	2009	881	accepted
+1094572	accepted or spot check	net_income	-5485009	not stated	2009	887	accepted
+1094572	accepted or spot check	cash_from_operations	-4590141	not stated	2009	936	accepted
+1094572	accepted or spot check	capital_expenditure	-74172	not stated	2009	938	accepted
+1101268	accepted or spot check	physical_assets	6798	thousands	2009	1965	accepted
+1101268	accepted or spot check	revenue	109166	thousands		901	accepted
+1101268	accepted or spot check	net_income	-128683	thousands		924	accepted
+1101268	accepted or spot check	cash_from_operations	-9327	thousands	2009	2077	accepted
+1101268	accepted or spot check	capital_expenditure	-6578	thousands	2009	2081	accepted
+1145238	accepted or spot check	total_assets	140681	thousands		2223	accepted
+1145238	accepted or spot check	equity	-180656	thousands		2225	accepted
+1145238	accepted or spot check	physical_assets	73315	thousands		2221	accepted
+1145238	accepted or spot check	net_income	-31802	thousands		2211	accepted
+1230622	accepted or spot check	total_assets	780328	not stated	2009	2517	accepted
+1230622	accepted or spot check	total_liabilities_and_equity	780328	not stated	2009	2538	accepted
+1230622	accepted or spot check	equity	-88483	not stated	2009	2537	accepted
+1230622	accepted or spot check	physical_assets	743261	not stated	2009	2513	accepted
+1230622	accepted or spot check	net_income	-1101073	not stated	2009	2567	accepted
+1230622	accepted or spot check	cash_from_operations	-209193	not stated	2009	2626	accepted
+1230622	accepted or spot check	capital_expenditure	0	not stated	2009	2630	accepted
+1278129	accepted or spot check	cash_from_operations	-3475	thousands	2009	2135	accepted
+1278129	accepted or spot check	capital_expenditure	0	thousands	2009	2139	accepted
+1278679	accepted or spot check	equity	478362	thousands	2010	2558	accepted
+1278679	accepted or spot check	cash_from_operations	142847	thousands	2009	1837	accepted
+1278679	accepted or spot check	capital_expenditure	-64133	thousands	2009	1839	accepted
+1320051	accepted or spot check	total_assets	240074	thousands	2009	2898	accepted
+1320051	accepted or spot check	total_liabilities_and_equity	240074	thousands	2009	2917	accepted
+1320051	accepted or spot check	equity	-148154	thousands	2009	2916	accepted
+1320051	accepted or spot check	physical_assets	28767	thousands	2009	2895	accepted
+1320051	accepted or spot check	revenue	363436	thousands	2009	2937	accepted
+1320051	accepted or spot check	net_income	-21086	thousands	2009	2952	accepted
+1320051	accepted or spot check	cash_from_operations	26752	thousands	2009	3035	accepted
+1320051	accepted or spot check	capital_expenditure	-16453	thousands	2009	3037	accepted
+1323051	accepted or spot check	equity	-126476	not stated	2010	737	accepted
+1323051	accepted or spot check	revenue	0	not stated	2010	752	accepted
+1330365	accepted or spot check	total_assets	121570	thousands	2010	100	accepted
+1330365	accepted or spot check	total_liabilities_and_equity	121570	thousands	2010	118	accepted
+1330365	accepted or spot check	equity	17611	thousands	2010	117	accepted
+1330365	accepted or spot check	interest_or_investment_income	1555	thousands	2010	134	accepted
+1330365	accepted or spot check	cash_from_operations	-25	thousands	2010	228	accepted
+1330365	accepted or spot check	capital_expenditure	-11	thousands	2010	236	accepted
+1333191	accepted or spot check	physical_assets	404928	thousands	2009	3256	accepted
+1333191	accepted or spot check	capital_expenditure	-78261	thousands	2009	3441	accepted
+1396886	accepted or spot check	total_assets	1237713	thousands	2010	1513	accepted
+1396886	accepted or spot check	total_liabilities_and_equity	1237713	thousands	2010	1541	accepted
+1396886	accepted or spot check	equity	86926	thousands	2010	1540	accepted
+1396886	accepted or spot check	physical_assets	99089	thousands	2010	1504	accepted
+1396886	accepted or spot check	revenue	1602163	thousands	2010	1554	accepted
+1411096	accepted or spot check	total_assets	542254	not stated	2010	317	accepted
+1411096	accepted or spot check	total_liabilities_and_equity	542254	not stated	2010	332	accepted
+1411096	accepted or spot check	physical_assets	122343	not stated	2010	313	accepted
+1411096	accepted or spot check	cash_from_operations	-532065	not stated	2010	416	accepted
+1411096	accepted or spot check	capital_expenditure	-148632	not stated	2010	418	accepted
+1413181	accepted or spot check	total_assets	3000	not stated	2009	510	accepted
+1413181	accepted or spot check	total_liabilities_and_equity	3000	not stated	2009	528	accepted
+1413181	accepted or spot check	equity	-69437	not stated	2009	527	accepted
+1413181	accepted or spot check	net_income	-80347	not stated	2009	544	accepted
+1422128	accepted or spot check	total_assets	2163	not stated	2009	362	accepted
+1422128	accepted or spot check	total_liabilities_and_equity	2163	not stated	2009	381	accepted
+1422128	accepted or spot check	equity	-3335784	not stated	2009	380	accepted
+1422128	accepted or spot check	interest_or_investment_income	112	not stated	2009	397	accepted
+1439570	accepted or spot check	revenue	0	not stated	2010	822	accepted
+1439570	accepted or spot check	net_income	-13470	not stated	2010	826	accepted
+1439570	accepted or spot check	cash_from_operations	-12817	not stated	2010	870	accepted
+1475958	accepted or spot check	total_assets	150	not stated	2010	452	accepted
+1475958	accepted or spot check	total_liabilities_and_equity	150	not stated	2010	466	accepted
+1475958	accepted or spot check	equity	-272600	not stated	2010	465	accepted
+1475958	accepted or spot check	revenue	0	not stated		473	accepted
+1475958	accepted or spot check	net_income	-245800	not stated		478	accepted
+1475958	accepted or spot check	cash_from_operations	-900	not stated		505	accepted
+1500108	accepted or spot check	total_assets	973440	thousands	2010	185	accepted
+1500108	accepted or spot check	total_liabilities_and_equity	973440	thousands	2010	190	accepted
+1500108	accepted or spot check	equity	792392	thousands	2010	189	accepted
+1709477	accepted or spot check	total_assets	0	not stated	2017	555	accepted
+1709477	accepted or spot check	net_income	-4312	not stated	2017	598	accepted
+1709477	accepted or spot check	cash_from_operations	0	not stated	2017	646	accepted
+1001065	accepted or spot check	total_liabilities_and_equity	981307	units	2009	343	spot check
+1001065	accepted or spot check	interest_or_investment_income	0	units	2009	361	spot check
+1030219	accepted or spot check	total_assets	204043	thousands	2010	1194	spot check
+1030219	accepted or spot check	total_liabilities_and_equity	204043	thousands	2010	1211	spot check
+1030219	accepted or spot check	equity	158985	thousands	2010	1210	spot check
+1030219	accepted or spot check	physical_assets	277	thousands	2010	1193	spot check
+1030219	accepted or spot check	interest_or_investment_income	-17	thousands	2010	1158	spot check
+1030219	accepted or spot check	net_income	30859	thousands	2010	1166	spot check
+1030219	accepted or spot check	cash_from_operations	-4047	thousands	2010	1265	spot check
+1030219	accepted or spot check	capital_expenditure	-277	thousands	2010	1267	spot check
+1044566	accepted or spot check	physical_assets	15645	thousands	2010	3634	spot check
+1044566	accepted or spot check	interest_or_investment_income	53591	thousands	2010	3677	spot check
+1044566	accepted or spot check	net_income	134420	thousands	2010	3693	spot check
+1085129	accepted or spot check	physical_assets	208159	units	2009	1894	spot check
+1085129	accepted or spot check	interest_or_investment_income	0	units	2009	1939	spot check
+1094572	accepted or spot check	physical_assets	1463765	units	2009	836	spot check
+1094572	accepted or spot check	revenue	8423365	units	2009	870	spot check
+109757	accepted or spot check	net_income	-4877960	units	2010	684	spot check
+1101268	accepted or spot check	total_assets	58905	thousands	2009	1970	spot check
+1101268	accepted or spot check	total_liabilities_and_equity	58905	thousands	2009	1992	spot check
+1101268	accepted or spot check	equity	-99260	thousands	2009	1991	spot check
+1124019	accepted or spot check	total_assets	0	units	2012	987	spot check
+1124019	accepted or spot check	total_liabilities_and_equity	0	units	2012	1005	spot check
+1124019	accepted or spot check	equity	-600000	units	2012	1004	spot check
+1124019	accepted or spot check	revenue	0	units	2012	1013	spot check
+1124019	accepted or spot check	net_income	-150100	units	2012	1021	spot check
+1124019	accepted or spot check	cash_from_operations	0	units	2012	1063	spot check
+1124019	accepted or spot check	capital_expenditure	0	units	2012	1065	spot check
+1145238	accepted or spot check	total_liabilities_and_equity	140681	thousands	2010	4698	spot check
+1145238	accepted or spot check	revenue	190938	thousands	2010	4720	spot check
+1145238	accepted or spot check	cash_from_operations	5342	thousands	2010	4829	spot check
+1145238	accepted or spot check	capital_expenditure	-23483	thousands	2010	4835	spot check
+1230622	accepted or spot check	revenue	10167	units	2009	2550	spot check
+1278129	accepted or spot check	total_assets	888	thousands	2009	1991	spot check
+1278129	accepted or spot check	total_liabilities_and_equity	888	thousands	2009	2005	spot check
+1278129	accepted or spot check	equity	401	thousands	2009	2004	spot check
+1278129	accepted or spot check	physical_assets	2	thousands	2009	1990	spot check
+1278129	accepted or spot check	revenue	0	thousands	2009	2019	spot check
+1278129	accepted or spot check	interest_or_investment_income	18	thousands	2009	2025	spot check
+1278129	accepted or spot check	net_income	-3490	thousands	2009	2026	spot check
+1278129	accepted or spot check	cash_from_operations	-3475	thousands	2009	2135	spot check
+1278129	accepted or spot check	capital_expenditure	0	thousands	2009	2139	spot check
+1278679	accepted or spot check	total_assets	1306866	thousands	2010	1720	spot check
+1278679	accepted or spot check	total_liabilities_and_equity	1306866	thousands	2010	1740	spot check
+1278679	accepted or spot check	physical_assets	249665	thousands	2010	1714	spot check
+1278679	accepted or spot check	revenue	1542779	thousands	2010	1756	spot check
+1278679	accepted or spot check	net_income	69464	thousands	2010	1766	spot check
+1323051	accepted or spot check	total_liabilities_and_equity	8524	units	2010	738	spot check
+1323051	accepted or spot check	net_income	-36266	units	2010	754	spot check
+1323051	accepted or spot check	cash_from_operations	-36266	units	2010	797	spot check
+1329705	accepted or spot check	total_assets	288020	thousands	2010	2901	spot check
+1329705	accepted or spot check	equity	-220363	thousands	2010	2925	spot check
+1329705	accepted or spot check	physical_assets	139269	thousands	2010	2892	spot check
+1329705	accepted or spot check	revenue	314009	thousands	2010	2836	spot check
+1329705	accepted or spot check	interest_or_investment_income	4661	thousands	2010	2842	spot check
+1329705	accepted or spot check	net_income	-6951	thousands	2010	2847	spot check
+1329705	accepted or spot check	cash_from_operations	15888	thousands	2010	2956	spot check
+1329705	accepted or spot check	capital_expenditure	-15693	thousands	2010	2960	spot check
+1330365	accepted or spot check	physical_assets	1860	thousands	2010	94	spot check
+1330365	accepted or spot check	net_income	110	thousands	2010	174	spot check
+1333191	accepted or spot check	total_assets	1888227	thousands	2009	3260	spot check
+1333191	accepted or spot check	total_liabilities_and_equity	1888227	thousands	2009	3287	spot check
+1333191	accepted or spot check	equity	-290873	thousands	2009	3286	spot check
+1333191	accepted or spot check	physical_assets	404928	thousands	2009	3256	spot check
+1333191	accepted or spot check	revenue	3511680	thousands	2009	3301	spot check
+1333191	accepted or spot check	net_income	-51590	thousands	2009	3323	spot check
+1333191	accepted or spot check	cash_from_operations	161796	thousands	2009	3439	spot check
+1333191	accepted or spot check	capital_expenditure	-78261	thousands	2009	3441	spot check
+1359737	accepted or spot check	total_assets	2361234417.81	units	2010	4123	spot check
+1359737	accepted or spot check	total_liabilities_and_equity	2361234417.81	units	2010	4152	spot check
+1359737	accepted or spot check	equity	-894375596.32	units	2010	4151	spot check
+1359737	accepted or spot check	physical_assets	1193165763.72	units	2010	4116	spot check
+1359737	accepted or spot check	revenue	1501550051.67	units	2010	4163	spot check
+1359737	accepted or spot check	interest_or_investment_income	4540881.05	units	2010	4169	spot check
+1359737	accepted or spot check	net_income	14142799.64	units	2010	4177	spot check
+1359737	accepted or spot check	cash_from_operations	649041	thousands	2010	4227	spot check
+1359737	accepted or spot check	capital_expenditure	-248483	thousands	2010	4232	spot check
+1396886	accepted or spot check	interest_or_investment_income	540	thousands	2010	1565	spot check
+1396886	accepted or spot check	net_income	-155000	thousands	2010	1573	spot check
+1396886	accepted or spot check	cash_from_operations	43124	thousands	2010	1656	spot check
+1396886	accepted or spot check	capital_expenditure	-24313	thousands	2010	1661	spot check
+1411096	accepted or spot check	equity	-442361	units	2010	331	spot check
+1411096	accepted or spot check	revenue	205853	units	2010	343	spot check
+1411096	accepted or spot check	net_income	-1126314	units	2010	351	spot check
+1413181	accepted or spot check	cash_from_operations	-42395	units	2009	598	spot check
+1415933	accepted or spot check	total_assets	15985229	thousands	2011	2437	spot check
+1415933	accepted or spot check	total_liabilities_and_equity	15985229	thousands	2011	2437	spot check
+1415933	accepted or spot check	equity	2124120	thousands	2011	2436	spot check
+1415933	accepted or spot check	physical_assets	9317951	thousands	2011	2426	spot check
+1415933	accepted or spot check	revenue	12994486	thousands	2011	2446	spot check
+1415933	accepted or spot check	net_income	-335064	thousands	2011	2458	spot check
+1415933	accepted or spot check	cash_from_operations	625902	thousands	2011	2571	spot check
+1415933	accepted or spot check	capital_expenditure	-142994	thousands	2011	2577	spot check
+1422128	accepted or spot check	net_income	-1904847	units	2009	403	spot check
+1422128	accepted or spot check	cash_from_operations	-666514	units	2009	496	spot check
+1439570	accepted or spot check	total_assets	0	units	2010	796	spot check
+1439570	accepted or spot check	total_liabilities_and_equity	0	units	2010	808	spot check
+1439570	accepted or spot check	equity	-12766	units	2010	807	spot check
+1500108	accepted or spot check	physical_assets	85406	thousands	2010	3085	spot check
+1500108	accepted or spot check	revenue	345575	thousands	2010	3124	spot check
+1500108	accepted or spot check	interest_or_investment_income	7507	thousands	2010	3131	spot check
+1500108	accepted or spot check	net_income	56644	thousands	2010	3140	spot check
+1500108	accepted or spot check	cash_from_operations	100200	thousands	2010	3221	spot check
+1500108	accepted or spot check	capital_expenditure	-7944	thousands	2010	3227	spot check
+1709477	accepted or spot check	total_liabilities_and_equity	0	units	2017	576	spot check
+1709477	accepted or spot check	equity	-2000	units	2017	573	spot check
+1709477	accepted or spot check	revenue	0	units	2017	588	spot check
+310485	accepted or spot check	total_assets	20927	thousands	2009	1305	spot check
+310485	accepted or spot check	total_liabilities_and_equity	20927	thousands	2009	1320	spot check
+310485	accepted or spot check	equity	-24478	thousands	2009	1319	spot check
+310485	accepted or spot check	physical_assets	19841	thousands	2009	1304	spot check
+310485	accepted or spot check	capital_expenditure	-1545	thousands	2009	1460	spot check
+737561	accepted or spot check	physical_assets	14747283	units	2010	967	spot check
+756502	accepted or spot check	net_income	-215285	thousands	2009	3381	spot check
+782879	accepted or spot check	total_assets	137037311	units	2009	4776	spot check
+782879	accepted or spot check	total_liabilities_and_equity	137037311	units	2009	4793	spot check
+782879	accepted or spot check	equity	104786835	units	2009	4789	spot check
+782879	accepted or spot check	physical_assets	217227	units	2009	4774	spot check
+782879	accepted or spot check	cash_from_operations	-14367020	units	2009	4874	spot check
+782879	accepted or spot check	capital_expenditure	-8844	units	2009	4876	spot check
+805902	accepted or spot check	total_assets	3308	units	2010	321	spot check
+805902	accepted or spot check	total_liabilities_and_equity	3308	units	2010	337	spot check
+805902	accepted or spot check	equity	-39133	units	2010	336	spot check
+805902	accepted or spot check	net_income	-1329815	units	2010	351	spot check
+805902	accepted or spot check	cash_from_operations	-12138	units	2010	404	spot check
+830056	accepted or spot check	total_assets	1883	thousands	2009	1357	spot check
+830056	accepted or spot check	total_liabilities_and_equity	1883	thousands	2009	1371	spot check
+830056	accepted or spot check	equity	1793	thousands	2009	1370	spot check
+830056	accepted or spot check	physical_assets	1810	thousands	2009	1356	spot check
+830056	accepted or spot check	net_income	-163	thousands	2009	1412	spot check
+830056	accepted or spot check	capital_expenditure	-87	thousands	2009	1507	spot check
+855667	accepted or spot check	total_assets	286611	thousands	2009	3700	spot check
+855667	accepted or spot check	total_liabilities_and_equity	286611	thousands	2009	3736	spot check
+855667	accepted or spot check	equity	-162486	thousands	2009	3735	spot check
+855667	accepted or spot check	physical_assets	139268	thousands	2009	3694	spot check
+855667	accepted or spot check	revenue	332998	thousands	2009	3747	spot check
+885708	accepted or spot check	total_assets	6654203	thousands	2009	3486	spot check
+885708	accepted or spot check	total_liabilities_and_equity	6654203	thousands	2009	3510	spot check
+885708	accepted or spot check	equity	969060	thousands	2009	3509	spot check
+885708	accepted or spot check	physical_assets	55268	thousands	2009	3480	spot check
+885708	accepted or spot check	revenue	662759	thousands	2009	3528	spot check
+885708	accepted or spot check	net_income	-101354	thousands	2009	3550	spot check
+885708	accepted or spot check	cash_from_operations	-64043	thousands	2009	3670	spot check
+885708	accepted or spot check	capital_expenditure	-10815	thousands	2009	3691	spot check
+895541	accepted or spot check	total_assets	915684	thousands	2010	1528	spot check
+895541	accepted or spot check	total_liabilities_and_equity	915684	thousands	2010	1545	spot check
+895541	accepted or spot check	equity	26959	thousands	2010	1544	spot check
+895541	accepted or spot check	physical_assets	19195	thousands	2010	1524	spot check
+895541	accepted or spot check	interest_or_investment_income	46973	thousands	2010	1557	spot check
+895541	accepted or spot check	net_income	-14249	thousands	2010	1591	spot check
+895541	accepted or spot check	cash_from_operations	12143	thousands	2010	1654	spot check
+895541	accepted or spot check	capital_expenditure	-112	thousands	2010	1662	spot check

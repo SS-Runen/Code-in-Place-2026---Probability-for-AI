@@ -1,0 +1,78 @@
+home_economy	name	companies	training_side	with_profit_by_fiscal_year	report_text_path	with_a_symbol	with_5_or_more_years_of_profit_and_price	world_bank_indicators_with_12_or_more_years_of_14	bis_exchange_rate_years_of_16	us_monthly_accounts_on_disk	tier	bis quarters of 64: credit to general government	bis quarters of 64: credit to the private non-financial sector	bis quarters of 64: credit to households	bis quarters of 64: credit to non-financial corporations	bis quarters of 64: debt service ratio of the private non-financial sector	read: government debt	read: private debt	read: household income	read: output	read: consumer spending	read: wages	read: prices	read: policy rate	read: exchange rate	read: property prices	read: publication dates: output	read: publication dates: consumer spending	read: publication dates: prices	read: publication dates: wages
+US	United States	14954	11945	12495	1253	7595	5065	14	16	yes	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	month	quarter	month	year	month	month	month	quarter	editions	editions	editions	editions
+(none)	no home economy	2966	2384	268	355	326	72	0	0	no	U no home economy	0	0	0	0	0														
+CN	China	884	714	716	102	386	217	12	16	no	C private debt by the quarter and prices by the month	64	64	64	64	64	quarter	quarter	quarter				month	month	month	quarter			editions	
+CA	Canada	804	636	615	143	355	229	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+HK	Hong Kong SAR, China	216	176	181	22	102	20	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter				
+GB	United Kingdom	196	163	175	12	122	74	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IL	Israel	193	153	175	13	131	89	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions		editions
+SG	Singapore	116	100	107	4	87	14	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter		month		month	quarter				
+JP	Japan	77	60	67	8	41	17	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+BR	Brazil	66	55	57	8	42	27	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+AU	Australia	63	46	50	11	36	15	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+IE	Ireland	60	50	50	6	37	30	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+MY	Malaysia	57	46	54	1	25	8	13	16	no	C private debt by the quarter and prices by the month	64	64	64	64	64	quarter	quarter					month	month	month	quarter				
+CH	Switzerland	50	38	45	5	32	23	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+DE	Germany	43	37	37	5	21	12	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+GR	Greece	43	31	36	6	25	17	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+MX	Mexico	38	32	30	5	19	13	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+NL	Netherlands	38	31	32	6	19	16	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+TW	Taiwan (not in the World Bank's list)	38	30	38	0	22	11	0	16	no	E less than yearly series	0	0	0	0	0									month					
+LU	Luxembourg	30	24	29	1	18	12	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+FR	France	28	22	23	4	19	15	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IN	India	25	20	19	3	13	9	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter			editions	
+KR	Korea, Rep.	21	18	17	3	12	10	14	16	no	B private debt, output, spending and prices by the quarter or finer	0	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+AR	Argentina	20	14	16	4	14	14	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter		month	month	month					
+XM	euro area, member not known	19	15	19	0	15	11	0	16	no	E less than yearly series	64	64	64	64	0														
+ZA	South Africa	18	16	16	1	9	8	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+CL	Chile	17	12	15	2	7	7	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+ES	Spain	15	11	11	4	7	4	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+PR	Puerto Rico (US)	14	11	12	1	7	6	8	0	no	E less than yearly series	0	0	0	0	0														
+SE	Sweden	14	11	12	1	8	4	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+BE	Belgium	13	11	11	2	8	7	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IT	Italy	13	10	11	1	7	6	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+AE	United Arab Emirates	12	10	12	0	8	4	10	16	no	D yearly series only	0	0	0	0	0														
+DK	Denmark	12	9	11	1	5	4	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+CO	Colombia	11	9	9	1	4	3	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions		
+RU	Russian Federation	11	7	9	1	5	4	14	16	no	D yearly series only	64	64	64	64	64														
+PE	Peru	9	6	7	1	6	5	14	16	no	D yearly series only	0	0	0	0	0														
+CY	Cyprus	8	7	6	2	4	2	12	16	no	D yearly series only	0	0	0	0	0														
+DO	Dominican Republic	8	6	7	0	1	0	13	16	no	D yearly series only	0	0	0	0	0														
+ID	Indonesia	8	5	6	1	4	2	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+PH	Philippines	8	6	8	0	1	1	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month	month	month	quarter				
+NZ	New Zealand	7	6	4	0	2	0	13	16	no	D yearly series only	64	64	64	64	0														
+FI	Finland	5	5	3	2	3	1	12	16	no	D yearly series only	64	64	64	64	64														
+GE	Georgia	5	5	3	0	0	0	14	16	no	D yearly series only	0	0	0	0	0														
+MO	Macao SAR, China	5	3	5	0	2	1	12	16	no	D yearly series only	0	0	0	0	0														
+NO	Norway	5	5	3	2	2	2	13	16	no	D yearly series only	64	64	64	64	64														
+TH	Thailand	5	4	5	0	1	0	12	16	no	D yearly series only	64	64	64	64	64														
+TR	Turkiye	5	4	5	0	3	2	11	16	no	D yearly series only	64	64	64	64	64														
+UY	Uruguay	4	3	4	0	3	3	12	16	no	D yearly series only	0	0	0	0	0														
+VN	Viet Nam	4	3	1	2	1	0	13	16	no	D yearly series only	0	0	0	0	0														
+HU	Hungary	3	3	2	1	0	0	14	16	no	D yearly series only	64	64	64	64	64														
+KZ	Kazakhstan	3	3	2	1	2	0	12	16	no	D yearly series only	0	0	0	0	0														
+GD	Grenada	2	2	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0														
+SK	Slovak Republic	2	2	1	1	0	0	12	16	no	D yearly series only	0	0	0	0	0														
+TZ	Tanzania	2	1	1	1	0	0	12	15	no	D yearly series only	0	0	0	0	0														
+UA	Ukraine	2	2	1	1	0	0	13	16	no	D yearly series only	0	0	0	0	0														
+VI	Virgin Islands (U.S.)	2	1	2	0	1	1	8	0	no	E less than yearly series	0	0	0	0	0														
+AL	Albania	1	1	1	0	0	0	14	16	no	D yearly series only	0	0	0	0	0														
+AM	Armenia	1	1	1	0	1	0	13	16	no	D yearly series only	0	0	0	0	0														
+BB	Barbados	1	1	1	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0														
+BG	Bulgaria	1	1	1	0	0	0	13	16	no	D yearly series only	0	0	0	0	0														
+CR	Costa Rica	1	0	1	0	1	1	13	16	no	D yearly series only	0	0	0	0	0														
+CZ	Czechia	1	0	1	0	1	1	13	16	no	D yearly series only	64	64	64	64	64														
+EC	Ecuador	1	1	1	0	0	0	12	0	no	D yearly series only	0	0	0	0	0														
+GU	Guam	1	0	1	0	0	0	7	0	no	E less than yearly series	0	0	0	0	0														
+JG	Channel Islands	1	1	0	1	0	0	5	0	no	E less than yearly series	0	0	0	0	0														
+JO	Jordan	1	1	1	0	1	1	9	16	no	E less than yearly series	0	0	0	0	0														
+KH	Cambodia	1	1	1	0	1	0	12	16	no	D yearly series only	0	0	0	0	0														
+LB	Lebanon	1	0	1	0	0	0	11	16	no	D yearly series only	0	0	0	0	0														
+LV	Latvia	1	1	1	0	0	0	12	16	no	D yearly series only	0	0	0	0	0														
+MD	Moldova	1	0	0	1	0	0	14	16	no	D yearly series only	0	0	0	0	0														
+ME	Montenegro	1	1	1	0	1	0	13	16	no	D yearly series only	0	0	0	0	0														
+MT	Malta	1	1	1	0	1	1	11	16	no	D yearly series only	0	0	0	0	0														
+NG	Nigeria	1	1	1	0	1	0	8	16	no	E less than yearly series	0	0	0	0	0														
+PT	Portugal	1	0	0	1	0	0	12	16	no	D yearly series only	64	64	64	64	64														
+RO	Romania	1	1	1	0	0	0	13	16	no	D yearly series only	0	0	0	0	0														
+SV	El Salvador	1	1	0	0	0	0	13	8	no	D yearly series only	0	0	0	0	0														

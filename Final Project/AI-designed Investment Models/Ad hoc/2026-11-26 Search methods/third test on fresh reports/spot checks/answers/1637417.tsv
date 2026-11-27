@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	376,306	positive	thousands	USD	2017-12-31		1595	Consolidated Balance Sheets, FS Investment Corporation IV
+total_liabilities_and_equity	found	376,306	positive	thousands	USD	2017-12-31		1620	Total liabilities and stockholders' equity
+equity	found	351,537	positive	thousands	USD	2017-12-31		1619	Total stockholders' equity; no non-controlling interests
+physical_assets	not disclosed			thousands	USD	2017-12-31		1595	Investment company; balance sheet has no property, plant and equipment line
+revenue	found	20,070	positive	thousands	USD	2017-12-31	12	1649	Total investment income (investment company; no revenue or net sales line)
+interest_or_investment_income	found	16,346	positive	thousands	USD	2017-12-31	12	1646	Interest income line; total investment income is 20,070 at row 1649
+net_income	found	20,140	positive	thousands	USD	2017-12-31	12	1674	Net increase in net assets resulting from operations
+cash_from_operations	found	204,410	negative	thousands	USD	2017-12-31	12	1764	Net cash provided by (used in) operating activities, printed in brackets
+capital_expenditure	not disclosed			thousands	USD	2017-12-31		1764	No cash paid for property, plant and equipment in the cash flow statement; purchases of investments only

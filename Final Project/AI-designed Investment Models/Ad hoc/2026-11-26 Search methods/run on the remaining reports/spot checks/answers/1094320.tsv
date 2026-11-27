@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	37,095,420	positive	units	USD	2009-12-31	12	2805	Unlabeled total under the heading Revenues in the consolidated statements of operations (rows 2800-2805); equals the sum of the four revenue lines and matches the 37,095,420 in the management discussion (row 1539). Broker-dealer, but the statement prints this total of revenues.
+interest_or_investment_income	found	20,002	positive	units	USD	2009-12-31	12	2815	Line Interest income under Other income (expenses) in the consolidated statements of operations; investment banking income (row 2803, 2,297,885) is a fee line, not interest or investment income.

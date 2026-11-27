@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,152,639	positive	thousands	USD	2010-06-30		1422	Consolidated Statements of Financial Condition; 3,217,543 is an average balance in Table 14
+total_liabilities_and_equity	found	3,152,639	positive	thousands	USD	2010-06-30		1446	Ties to total assets; 3,217,543 is an average balance in Table 14
+equity	found	252,471	positive	thousands	USD	2010-06-30		1445	Total shareholders' equity on balance sheet and equity statement; 272,626 is an average balance
+revenue	unclear	157,198	positive	thousands	USD	2010-06-30	12	1457	Bank income statement has no total revenue line; 157,198 is total interest income and total noninterest income is 49,393 (row 1477); 1,717 is not a statement value
+capital_expenditure	found	2,709	negative	thousands	USD	2010-06-30	12	1599	Premises and equipment expenditures, net (printed in brackets as an outflow in investing activities)

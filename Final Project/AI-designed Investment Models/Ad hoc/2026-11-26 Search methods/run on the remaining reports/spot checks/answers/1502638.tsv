@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2010-12-31		725	Balance sheet (rows 718-739) of Alderwood Acquisition Corporation, Total Assets $ 2,000 (only asset is cash 2,000); the independent reader's 2008 at row 466 is a date in the text, not a value.
+total_liabilities_and_equity	found	2,000	positive	units	USD	2010-12-31		738	The balance sheet prints no liabilities and no line named total liabilities and equity; its closing total at row 738 is labelled Total Stockholders' Equity $ 2,000 (second such line, after row 736) and equals total assets; the independent reader's 2008 at row 477 is a date in the text.
+equity	found	2,000	positive	units	USD	2010-12-31		736	Total Stockholders' Equity $ 2,000 (common stock 2,000 + paid-in capital 1,250 - accumulated deficit 1,250); agrees with the statement of shareholders' equity at row 779.
+physical_assets	not disclosed								Balance sheet rows 718-739 read: the only asset is cash; no property, plant and equipment line; no search hits for this item.
+revenue	found	0	positive	units	USD	2010-12-31	5	750	Statement of operations (rows 743-759) line Sales - net printed as a dash for the period from July 19, 2010 (inception) to December 31, 2010 (about 5.4 months, rounded to 5); going concern note says no revenues since inception.
+interest_or_investment_income	not disclosed								Statement of operations rows 743-759 read: lines are sales, cost of sales, gross profit, operating expenses 1,250, net loss; no interest or investment income line.
+capital_expenditure	not disclosed								Cash flow statement rows 784-805 read: operating (net loss 1,250) and financing (3,250) only; no investing section and no payment for property or equipment.

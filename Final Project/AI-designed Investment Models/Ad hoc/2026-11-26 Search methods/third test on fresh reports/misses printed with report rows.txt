@@ -1,0 +1,84 @@
+
+##### 354699 | cash_from_operations | other row, reference row was a candidate | ACCEPTED
+method | 3478247 | not stated | row 1845
+reference | found | 4,380,256 | positive | units | row 1847 | Net cash provided by (used in) operating activities, year ended 2009, including discontinued operations; the continuing-operations line is 3,478,247 (row 1845).
+   1843	Decrease in grant income - (38,279 ) -
+   1844	Increase(decrease) in deferred equity compensation (61,001 ) (284,267 ) -
+   1845	Net cash provided by (used in) continuing operating activities 3,478,247 (4,271,304 ) (33,700,995 )
+   1846	Net cash provided by (used in) discontinued operating activities 902,009 (533,928 ) 1,076,499
+   1847	Net cash provided by (used in) operating activities 4,380,256 (4,805,232 ) (32,624,496 )
+   1848	CASH FLOWS FROM INVESTING ACTIVITIES:
+   1849	Gain on deconsolidation of subsidiaries (5,102,644 ) - (5,102,644 )
+
+##### 893739 | physical_assets | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 136,018 | positive | units | row 2309 | Not a balance sheet line; Note 2 says property and equipment are included in Other assets and carried at this amount, cost less accumulated depreciation of 436,043
+   2307	Funds Held in Escrow from Sale of Investment. At December 31, 2016 , and December 31, 2015 , there were funds held in escrow fair valued at $116,978 and $311,137 , respectively, relating to the sale of Molecular Imprints, Inc
+   2308	Prepaid Expenses. We include prepaid insurance premiums and deferred financing charges in "Prepaid expenses." Prepaid insurance premiums are recognized over the term of the insurance contract and are included in "Insurance ex
+   2309	Property and Equipment. Property and equipment are included in "Other assets" and are carried at $136,018 and $180,089 at December 31, 2016 , and December 31, 2015 , respectively, representing cost, less accumulated depreciat
+   2310	121
+   2311	Post-Retirement Plan Liabilities. The Company provides a Retiree Medical Benefit Plan for employees who meet certain eligibility requirements. Until it was terminated on May 5, 2011, the Company also provided an Executive Man
+
+##### 893739 | interest_or_investment_income | value where the reference has none | SPOT CHECK
+method | 1792190 | units | row 1362
+reference | unclear |  | positive | units | row 1355 | Income statement shows four separate interest lines (unaffiliated 16,947 at row 1356; non-controlled affiliated 360,960 at row 1357; controlled affiliated 290,616 at row 1358; cash and U.S. Treasury and other 4,307 at row 1359) and no single interest total, so no single line chosen
+   1353	Year Ended December 31, 2016 Year Ended December 31, 2015 Year Ended December 31, 2014
+   1354	Investment income:
+   1355	Interest from:
+   1356	Unaffiliated companies $ 16,947 $ 31,273 $ 121,345
+   1357	Non-controlled affiliated companies 360,960 358,662 91,768
+   1360	Fees for providing managerial assistance to portfolio companies 1,002,853 191,609 86,667
+   1361	Yield-enhancing fees on debt securities 116,507 87,280 52,610
+   1362	Total investment income 1,792,190 916,995 517,800
+   1363	Expenses:
+   1364	Salaries, benefits and stock-based compensation (Note 7) 2,540,762 4,221,983 4,869,716
+
+##### 1053947 | interest_or_investment_income | no value, reference row was a candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 35,552 | positive | thousands | row 3516 | Not a line of the income statement itself (the income statement shows only 'Comprehensive financing cost, net', row 1825); the Interest income line is in note 24 (row 3516). Cash flow statement also shows interest income adjustment of (13,273) in row 1946 and Interests collected 13,273 in row 1971.
+   3514	2014 2013 2012
+   3515	Interest exp ense (Note 14) Ps. (1,189,993 ) Ps. (1,105,268 ) Ps. (897,021 )
+   3516	Interest income 35,552 37,250 43,856
+   3517	Gain from derivative financial instruments (Note 20) (23,375 ) 33 ,920 55 ,352
+   3518	Gain (loss) from foreign exchange differences, net 72, 413 46 ,473 (82,577 )
+
+##### 1067318 | interest_or_investment_income | value where the reference has none | SPOT CHECK
+method | -785 | millions | row 4456
+reference | unclear | 465 | positive | millions | row 5436 | Face of the income statement shows only the net line Interest income (expense), net of 785 printed in brackets (row 4456); the gross line Interest and similar income 465 appears only in Note 7
+   4454	Other financial income (expense), net 6 (1,341 ) (2,228 ) (228 ) (1,339 ) (2,226 ) (233 ) (2 ) (2 ) 5
+   4455	Earnings before interest and taxes (EBIT) 1 (1,513 ) 2,730 8,710 (1,522 ) 2,053 8,080 9 677 630
+   4456	Interest income (expense), net 7 (785 ) 65 471 (775 ) 76 482 (10 ) (11 ) (11 )
+   4457	Profit (loss) before income taxes (2,298 ) 2,795 9,181 (2,297 ) 2,129 8,562 (1 ) 666 619
+   4458	Income tax expense (benefit) 8 (346 ) (1,091 ) (4,326 ) (350 ) (882 ) (4,101 ) 4 (209 ) (225 )
+   5434	7. Interest income (expense), net
+   5435	in millions of € 2009 2008 2007
+   5436	Interest and similar income 465 729 782
+   5437	Interest and similar expenses (971 ) (681 ) (480 )
+   5438	Expected return on pension and other plan assets 671 915 992
+
+##### 1096841 | physical_assets | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 0 | positive | units | row 1209 | The balance sheet has no property and equipment line; Note 4 shows gross 20,239 less accumulated depreciation (20,239) giving net $ 0
+   1207	20,239 20,239
+   1208	Less: Accumulated depreciation (20,239 ) (20,239 )
+   1209	$ 0 $ 0
+   1210	Note 5. -
+   1211	Notes Payable
+
+##### 1403788 | total_assets | no value, reference row was no candidate | SPOT CHECK
+method |  |  | row 
+reference | found | 7,144 | positive | units | row 701 | Balance sheet prints no separate total assets line; Cash is the only asset (current assets: Cash). MD&A row 521 states assets equal $7,144 comprised exclusively of cash.
+   699	ASSETS
+   700	CURRENT ASSETS:
+   701	Cash $ 7,144 $ 20,069
+   702	LIABILITIES AND STOCKHOLDERS' EQUITY (DEFICIT)
+   703	CURRENT LIABILITIES:
+
+##### 1407007 | interest_or_investment_income | value where the reference has none | SPOT CHECK
+method | -1396 | thousands | row 1702
+reference | not disclosed |  | positive | thousands | row 1702 | The income statement shows no interest or dividend income line; its only related line is Investment and other income (loss) (1,396) printed as a net loss (row 1702), which mixes foreign exchange loss, derivative and warrant fair value changes and other income 581 (note 26, row 2413); interest income
+   1700	Gain on investment in Sulliden 10 7,222 -
+   1701	Write-off of exploration property 13 - (7,261)
+   1702	Investment and other income (loss) 26 (1,396) (5,132)
+   1703	Income before income taxes 102,162 78,666
+   1704	Current income tax expense 16 (47,673) (44,711)

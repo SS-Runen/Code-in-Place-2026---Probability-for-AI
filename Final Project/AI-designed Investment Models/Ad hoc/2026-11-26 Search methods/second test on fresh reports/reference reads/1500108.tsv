@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	973,440	positive	thousands	RMB	2010-12-31		3089	Consolidated balance sheet; USD convenience column 147,491 not used
+total_liabilities_and_equity	found	973,440	positive	thousands	RMB	2010-12-31		3111	Total Liabilities, Redeemable Convertible Preferred Shares and Shareholders' Equity
+equity	found	792,392	positive	thousands	RMB	2010-12-31		3110	Total Shareholders' Equity; no non-controlling interest at 2010 year end
+physical_assets	found	85,406	positive	thousands	RMB	2010-12-31		3085	Property and equipment, net
+revenue	found	345,575	positive	thousands	RMB	2010-12-31	12	3124	Total net revenues, year ended 2010
+interest_or_investment_income	found	7,507	positive	thousands	RMB	2010-12-31	12	3131	Interest income; investment income line printed as a dash for 2010
+net_income	found	56,644	positive	thousands	RMB	2010-12-31	12	3140	Net income attributable to the company; equals total net income 56,644 (row 3138)
+cash_from_operations	found	100,200	positive	thousands	RMB	2010-12-31	12	3221	Net cash provided by operating activities
+capital_expenditure	found	7,944	negative	thousands	RMB	2010-12-31	12	3227	Purchase of property and equipment; printed in brackets; no other capex line
+shares	found	105,218,216	positive	units	unclear	2010-12-31		63	Cover: ordinary shares outstanding as of the close of the period covered; balance sheet (row 3105) says 103,668,861 issued and outstanding at 2010-12-31; 105,246,529 stated as of June 17 2011 (row 804); ADSs each represent four ordinary shares; only one class on cover; currency not applicable to a share count

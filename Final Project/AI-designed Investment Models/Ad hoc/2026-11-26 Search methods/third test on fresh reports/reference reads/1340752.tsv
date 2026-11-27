@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	74,606,385	positive	units	USD	2009-12-31		2774	Consolidated balance sheet; statement shows whole dollars with no scale statement
+total_liabilities_and_equity	found	74,606,385	positive	units	USD	2009-12-31		2792	Line printed as Total liabilities and stockholders' (deficit)
+equity	found	110,496,596	negative	units	USD	2009-12-31		2791	Total stockholders' deficit printed in brackets; no non-controlling interests shown
+physical_assets	found	4,044,488	positive	units	USD	2009-12-31		2769	Property and equipment - net
+revenue	found	5,495,073	positive	units	USD	2009-12-31	12	2806	Total revenues, year ended 2009-12-31
+interest_or_investment_income	found	1,069,679	positive	units	USD	2009-12-31	12	2815	Interest income under Other (expense) income
+net_income	found	66,483,757	negative	units	USD	2009-12-31	12	2819	Net loss printed in brackets; the loss attributable to common stockholders is the same figure (row 2821)
+cash_from_operations	found	40,765,541	negative	units	USD	2009-12-31	12	2895	Net cash used in operating activities, printed in brackets
+capital_expenditure	found	912,885	negative	units	USD	2009-12-31	12	2899	Purchase of property and equipment, printed in brackets; no other capex line
+shares	found	25,268,327	positive	units	USD	2010-03-12		77	Cover page: shares of Common Stock outstanding as of March 12, 2010; only one class; currency column is not applicable to shares

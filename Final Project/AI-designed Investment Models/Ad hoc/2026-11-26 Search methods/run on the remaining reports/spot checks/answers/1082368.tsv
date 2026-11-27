@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,402,343	positive	thousands	USD	2009-12-31		3383	consolidated balance sheet; 1,529,431 at row 1744 is an average balance table
+total_liabilities_and_equity	found	1,402,343	positive	thousands	USD	2009-12-31		3403	ties to total assets
+equity	found	43,836	positive	thousands	USD	2009-12-31		3402	total stockholders equity; ties to equity statement row 3491 and parent-only row 5199; 163,283 is an average
+physical_assets	found	27,282	positive	thousands	USD	2009-12-31		3376	Premises and equipment, net
+revenue	not disclosed				USD	2009-12-31	12	3421	no total revenue line in consolidated statement of operations; total interest income 71,463 (row 3421) and total noninterest income 8,869 (row 3435) are separate; 16 at row 5208 is the parent-only total income
+net_income	found	147,498	negative	thousands	USD	2009-12-31	12	3449	net loss before preferred dividends of 106; available to common 147,604 at row 3451; ties to cash flow row 3527
+cash_from_operations	found	5,864	positive	thousands	USD	2009-12-31	12	3546	net cash provided by operating activities, consolidated; -99 at row 5246 is parent-only
+capital_expenditure	found	435	negative	thousands	USD	2009-12-31	12	3556	Purchase of premises and equipment, net; 24 at row 5249 is parent-only

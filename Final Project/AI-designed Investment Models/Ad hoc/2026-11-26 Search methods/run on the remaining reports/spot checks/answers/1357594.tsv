@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 1344-1376 (only other income lines: SR&ED tax refund 379,275 and interest expense (129,069)); hit row 1412 is a cash flow adjustment (accrued interest on loans), not income
+net_income	found	2,858,373	negative	units	USD	2011-04-30	12	1366	Owners' part as printed (Net Loss attributable to Clean Power Concepts and Subsidiaries) per instruction; total NET INCOME (LOSS) is (2,659,821) at row 1364; tie fails: 2,659,821 less 14,488 gives 2,645,333 which the equity statement (row 1395) shows for owners, so printed 2,858,373 conflicts with the statements

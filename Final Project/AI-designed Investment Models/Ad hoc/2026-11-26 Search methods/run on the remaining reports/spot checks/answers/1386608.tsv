@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,305,206	positive	thousands	RMB	2009-12-31		5585	Consolidated balance sheet F-4, 2009 RMB column; an earlier column for 2008 is 1,383,098; US$ column 191,212 not used
+total_liabilities_and_equity	found	1,305,206	positive	thousands	RMB	2009-12-31		5609	Consolidated balance sheet F-4, equals total assets
+equity	found	937,591	positive	thousands	RMB	2009-12-31		5608	Unlabeled total line after non-controlling interest (nil in 2009); equals Total shareholders' equity at row 5606
+physical_assets	found	172,097	positive	thousands	RMB	2009-12-31		5575	Property, plant and equipment, net; consolidated balance sheet
+revenue	found	480,339	positive	thousands	RMB	2009-12-31	12	5620	Net revenues, year ended 2009, consolidated statements of operations F-5
+net_income	found	3,791	negative	thousands	RMB	2009-12-31	12	5647	Net loss attributable to ordinary shareholders (owners' part); total net loss 3,725 at row 5645

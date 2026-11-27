@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read consolidated balance sheet rows 2139-2174: no property, plant, equipment or fixed assets line (only cash, short-term investments, receivables, prepaid, note receivable, investment); hit rows about furniture are unrelated text
+revenue	found	578,379	positive	units	CAD	2009-12-31	12	2213	Statement of operations rows 2204-2213: REVENUE heading, interest income 108,091 plus investment income 470,288, subtotal printed without label; same as selected data row 123
+cash_from_operations	found	442,800	negative	units	CAD	2009-12-31	12	2271	Cash flow statement rows 2258-2271: total after funds provided by discontinued operations (nil in 2009) printed in brackets; same as continuing-operations subtotal at row 2269; ties: change in cash 312,752 = -442,800 + 756,500 - 948
+capital_expenditure	not disclosed								Read cash flow statement rows 2258-2287: investing activities show only note receivable and short-term investment proceeds; no purchase of property, plant or equipment; hit row 1641 is unrelated text

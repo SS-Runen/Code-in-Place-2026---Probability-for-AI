@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	355,357	positive	thousands	USD	2009-12-31		8089	Consolidated balance sheet (F-3), Total assets; ties to total liabilities and equity row 8113
+total_liabilities_and_equity	found	355,357	positive	thousands	USD	2009-12-31		8113	Consolidated balance sheet (F-3), Total liabilities and stockholders' equity
+equity	found	252,638	positive	thousands	USD	2009-12-31		8112	Total stockholders' equity including noncontrolling interest 40,180; owners' part 212,458 at row 8110
+physical_assets	found	58,617	positive	thousands	USD	2009-12-31		8084	Property, plant and equipment, net (note 8), one line on the balance sheet
+revenue	found	311,252	positive	thousands	USD	2009-12-31	12	8125	Consolidated statement of income (F-4), Revenues
+interest_or_investment_income	not disclosed								Read income statement rows 8120-8152 (F-4): only Interest costs 369, Finance costs 272 and Other income (437); no interest or investment income line; the cash flow statement shows none either
+net_income	found	16,692	negative	thousands	USD	2009-12-31	12	8145	Net (loss) income attributable to A-Power owners; total net loss incl. noncontrolling interest is (16,523) at row 8143, which is the first line of the cash flow statement
+cash_from_operations	found	64,375	positive	thousands	USD	2009-12-31	12	8243	Net cash provided by (used in) operating activities, cash flow statement F-7; no discontinued operations line
+capital_expenditure	found	23,634	negative	thousands	USD	2009-12-31	12	8247	Purchase of property, plant and equipment, printed in brackets

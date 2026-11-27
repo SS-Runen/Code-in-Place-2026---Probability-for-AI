@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	83,741	positive	thousands	USD	2010-06-30		4347	Consolidated balance sheet, F-3
+total_liabilities_and_equity	found	83,741	positive	thousands	USD	2010-06-30		4367	Total liabilities, redeemable convertible preferred stock and stockholders' equity (deficit)
+equity	found	66,871	negative	thousands	USD	2010-06-30		4366	Total stockholders' equity (deficit); redeemable convertible preferred stock of 60,110 (row 4360) is shown outside equity and is not included
+physical_assets	found	1,165	positive	thousands	USD	2010-06-30		4343	Equipment and leasehold improvements, net
+revenue	found	113,955	positive	thousands	USD	2010-06-30	12	4377	Net sales, year ended June 30, 2010
+interest_or_investment_income	not disclosed				USD	2010-06-30	12		The income statement shows only 'Interest expense, net' (10,527, row 4383); a note (rows 4594-4595) says interest income of $4,000 on cash is included within it, stated in dollars and not as an income statement line
+net_income	found	903	positive	thousands	USD	2010-06-30	12	4388	Net income, year ended June 30, 2010; net loss available to common stockholders after preferred accretion is (3,097), row 4391
+cash_from_operations	found	7,703	positive	thousands	USD	2010-06-30	12	4445	Net cash provided by operating activities
+capital_expenditure	found	273	negative	thousands	USD	2010-06-30	12	4447	Purchase of equipment and leasehold improvements, printed in brackets; only one such line
+shares	found	2,500,000	positive	units	USD	2010-10-13		69	Common stock, par value $0.01, only class on the cover; convertible preferred stock of 7,500,000 shares is not stated on the cover

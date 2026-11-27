@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2009-07-31			329	Balance sheet shows only cash and total current assets; no property, plant or equipment line
+revenue	not disclosed				USD	2009-07-31	12	350	Statement of losses starts with expenses; no revenue line; note 1 says no revenue generating activities
+interest_or_investment_income	not disclosed				USD	2009-07-31	12	352	Only interest expense (4,180) is shown; no interest or investment income line
+capital_expenditure	not disclosed				USD	2009-07-31	12	378	Cash flow statement has operating and financing sections only; no investing activities or capital expenditure

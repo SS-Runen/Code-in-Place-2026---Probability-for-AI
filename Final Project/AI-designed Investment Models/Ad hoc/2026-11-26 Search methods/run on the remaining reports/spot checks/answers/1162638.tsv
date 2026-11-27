@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	49,346	positive	thousands	USD	2010-12-31		981	Consolidated Balance Sheets (rows 969-997); rows 650/667 (48,191) are the average-balance table (Table 1), not the balance sheet
+total_liabilities_and_equity	found	49,346	positive	thousands	USD	2010-12-31		996	Consolidated Balance Sheets; ties to total assets 49,346; row 667 (48,191) is the average-balance table
+equity	found	6,661	positive	thousands	USD	2010-12-31		995	Total shareholders' equity per balance sheet; 42,685 liabilities + 6,661 = 49,346; row 666 (6,807) is an average balance; no non-controlling interest shown
+physical_assets	found	1,370	positive	thousands	USD	2010-12-31		978	Premises and equipment, net (single line of balance sheet)
+revenue	not disclosed								bank holding company; no total revenue line; legitimate missing item (entry 344); read statement of operations rows 1001-1034 (income statement shows only Total Interest and Dividend Income, Total Non-Interest Income)
+net_income	found	95	positive	thousands	USD	2010-12-31	12	1031	Net Income per Consolidated Statements of Operations; ties to cash flow row 1068 (95); no non-controlling interest; rows 1787/1791 belong to parent-only statements
+cash_from_operations	found	325	positive	thousands	USD	2010-12-31	12	1078	Net cash provided by (used in) operating activities, consolidated cash flow statement; row 1795 (55) is parent-only
+capital_expenditure	found	10	negative	thousands	USD	2010-12-31	12	1083	Purchase of property and equipment, printed in brackets (10)

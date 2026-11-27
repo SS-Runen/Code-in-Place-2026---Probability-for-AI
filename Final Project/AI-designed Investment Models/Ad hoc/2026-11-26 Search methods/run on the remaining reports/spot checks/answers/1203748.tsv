@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,366,965	positive	thousands	USD	2009-12-31		3970	consolidated balance sheet rows 3945-3999 read; ties to total liabilities and equity
+total_liabilities_and_equity	found	6,366,965	positive	thousands	USD	2009-12-31		3999	consolidated balance sheet; equals total assets
+equity	found	2,870,935	positive	thousands	USD	2009-12-31		3998	total shareholders' equity including noncontrolling interest 29,898; owners' part 2,841,037 at row 3996
+physical_assets	found	1,620,852	positive	thousands	USD	2009-12-31		3964	Property, Plant and Equipment, net on balance sheet
+net_income	found	161,716	negative	thousands	USD	2009-12-31	12	4037	owners' part (net loss attributable to Gerdau Ameristeel and subsidiaries); total net loss 164,273 at row 4035 ties to cash flow row 4089

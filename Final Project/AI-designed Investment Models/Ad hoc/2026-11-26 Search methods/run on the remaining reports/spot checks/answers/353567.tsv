@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								statement of operations rows 141-164 read: only a net line Interest expense, net (527) at row 156, no interest or investment income line
+cash_from_operations	found	2,605	negative	thousands	USD	2009-12-31	3	212	total including discontinued operations (nil in 2009 quarter, 184 in 2008); continuing line row 210 also (2,605); consolidated statement of cash flows rows 191-226
+capital_expenditure	found	1,015	negative	thousands	USD	2009-12-31	3	214	Capital expenditures line of consolidated statement of cash flows; only investing line

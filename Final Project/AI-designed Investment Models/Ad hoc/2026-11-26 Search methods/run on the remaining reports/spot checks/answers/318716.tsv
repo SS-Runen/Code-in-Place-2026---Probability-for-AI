@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,443,348	positive	units	USD	2009-12-31		1810	Consolidated balance sheet at 2009-12-31, unlabeled total line after Other assets; no scale stated so units; ties to total liabilities 10,167,691 plus deficit (4,724,343)
+total_liabilities_and_equity	found	5,443,348	positive	units	USD	2009-12-31		1839	Closing unlabeled total after Total stockholders' deficit; equals total assets at row 1810
+revenue	found	3,726,431	positive	units	USD	2009-12-31	12	1851	Contract revenues on consolidated statement of operations for year ended 2009-12-31; program pick 4,431,291 at row 2696 is unaudited pro forma net sales (note 4) and is not the primary statement

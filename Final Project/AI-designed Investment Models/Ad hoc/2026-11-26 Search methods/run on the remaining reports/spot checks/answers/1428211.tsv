@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	63,378	positive	units	USD	2009-12-31	12	655	Total Revenue of the Consolidated Statement of Operations (F-3), year 2009 column; statement states no scale; rows 614-673 read
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	669	Interest Income printed as 0 for 2009 (154 for 2008)
+net_income	found	1,387,725	negative	units	USD	2009-12-31	12	673	Net Loss printed in brackets; same figure at row 750 of the cash flow statement and row 740; no owners-only split
+cash_from_operations	found	264,394	negative	units	USD	2009-12-31	12	772	Net Cash Used In Operating Activities, 2009 column; first line of the statement (row 750) equals net loss
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	774	Payments for Equipment & Website Development printed as a dash for 2009 (219,750 in 2008)

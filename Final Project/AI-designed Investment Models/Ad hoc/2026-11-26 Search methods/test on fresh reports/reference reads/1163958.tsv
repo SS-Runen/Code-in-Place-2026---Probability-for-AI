@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	96,365	positive	thousands	USD	2009-12-27		1891	Consolidated balance sheet, Total assets
+total_liabilities_and_equity	found	96,365	positive	thousands	USD	2009-12-27		1913	Total liabilities and stockholders' (deficit) equity
+equity	found	47,260	negative	thousands	USD	2009-12-27		1912	Total stockholders' (deficit) equity including noncontrolling interest of 402; total attributable to MSN is (47,662) at row 1910
+physical_assets	found	11,820	positive	thousands	USD	2009-12-27		1887	Furniture and equipment, net of accumulated depreciation; the only property-type line on the balance sheet
+revenue	found	340,877	positive	thousands	USD	2009-12-27	12	1925	Service revenues, fiscal year of 52 weeks
+interest_or_investment_income	not disclosed		positive	thousands	USD	2009-12-27	12		The income statement shows only 'Interest expense, net' of 15,140 (row 1936); no interest or investment income line; 'Other income' (719) at row 1937 is a bankruptcy claim recovery
+net_income	found	51,175	negative	thousands	USD	2009-12-27	12	1942	Net loss attributable to MSN, printed in brackets; consolidated net loss including noncontrolling interest is (50,708) at row 1940
+cash_from_operations	found	13,354	positive	thousands	USD	2009-12-27	12	2010	Cash provided by operating activities
+capital_expenditure	found	2,250	negative	thousands	USD	2009-12-27	12	2013	Purchases of furniture and equipment, net, printed in brackets; other lines: Capitalized internal software costs (2,146) at row 2015 and Purchases of intangible assets (7) at row 2014
+shares	found	31,989,567	positive	units	unclear	2010-03-19		79	Cover page: shares of common stock, $0.01 par value, outstanding; only one class; currency not applicable

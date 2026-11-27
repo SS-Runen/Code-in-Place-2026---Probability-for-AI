@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed			units	USD	2010-02-28		640	No property or equipment line; balance sheet has only cash and deposits (total assets printed as a dash)
+interest_or_investment_income	not disclosed			units	USD	2010-02-28	12	689	No interest or investment income line in the statement of operations
+capital_expenditure	not disclosed			units	USD	2010-02-28	12	782	No capex line; net cash from investing activities printed as a dash

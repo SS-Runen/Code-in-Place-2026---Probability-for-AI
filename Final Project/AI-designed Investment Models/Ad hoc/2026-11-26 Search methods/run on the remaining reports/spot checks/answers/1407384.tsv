@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	0	positive	thousands	USD	2010-03-31	3	124	Line "Interest and other (income)" printed as a dash for 2010 (the 9 is the 2009 column); printed as a dash
+capital_expenditure	not disclosed		positive	thousands	USD	2010-03-31	3		Cash flow statement (rows 145-181) has no line for purchase of property and equipment; investing section only shows proceeds from sale of short-term investments (dash for 2010)

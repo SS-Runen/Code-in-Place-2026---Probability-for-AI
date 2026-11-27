@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,502	positive	units	USD	2009-11-30		110	consolidated balance sheet, unaudited, Nov 30 2009
+total_liabilities_and_equity	found	1,502	positive	units	USD	2009-11-30		126
+equity	found	1,166,332	negative	units	USD	2009-11-30		125	total stockholders' deficiency
+physical_assets	not disclosed						 	110	no property, plant or equipment line; only due from related parties
+revenue	found	0	positive	units	USD	2009-11-30	3	137	printed as a dash for the three months
+interest_or_investment_income	not disclosed							145	no interest or investment income line; only other income of 43,000 in nine months
+net_income	found	127,828	negative	units	USD	2009-11-30	3	145	net loss three months ended Nov 30 2009
+cash_from_operations	found	324,173	negative	units	USD	2009-11-30	9	182	net cash used in operating activities, nine months
+capital_expenditure	not disclosed							182	no investing activities section in cash flow statement

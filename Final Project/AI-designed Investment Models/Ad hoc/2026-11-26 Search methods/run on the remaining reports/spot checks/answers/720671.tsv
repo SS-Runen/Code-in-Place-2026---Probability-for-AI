@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read rows 79-186 (balance sheet, statement of operations, cash flows); the statement of operations has no interest, investment or dividend income line (only Other income and Interest expense; 0 search hits)
+net_income	found	26	positive	thousands	USD	2009-12-31	3	138	Quarterly report: three months ended 2009-12-31 taken (nine months is 253, row 138 and cash flow row 154); no owners/total split

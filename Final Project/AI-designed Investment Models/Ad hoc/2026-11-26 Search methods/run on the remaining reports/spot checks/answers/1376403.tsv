@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,920	positive	millions	USD	2010-08-01		77	Condensed consolidated balance sheet, August 1, 2010 column (the second column; the first is November 1, 2009 with 1,970). The earlier pick of 1970 is the prior year-end column.
+total_liabilities_and_equity	found	1,920	positive	millions	USD	2010-08-01		99	Same balance sheet, August 1, 2010 column. Ties to total assets and to total liabilities 830 plus equity 1,090.
+equity	found	1,090	positive	millions	USD	2010-08-01		98	Total shareholder's equity, August 1, 2010 column (819 is November 1, 2009). No non-controlling interest shown.
+physical_assets	found	266	positive	millions	USD	2010-08-01		73	Property, plant and equipment, net, August 1, 2010 column (264 is November 1, 2009).
+interest_or_investment_income	not disclosed				USD	2010-08-01	3	109	The statement of operations has no interest, investment or dividend income line; only interest expense (8) and Other income (expense), net (0 printed as a dash) are shown. A search of the notes (rows 175-650) found none.
+net_income	found	123	positive	millions	USD	2010-08-01	3	127	Net income for the quarter ended August 1, 2010 (nine months: 251, which ties to the first line of the cash flow statement at row 137).

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	476,183	positive	thousands	USD	2010-03-31	12	766	Net sales, consolidated statements of operations, year ended March 31 2010 (In thousands)
+interest_or_investment_income	found	1,544	negative	thousands	USD	2010-03-31	12	777	Line "Investment (income) loss" printed (1,544) in brackets; the line is headed as income or loss, so the brackets mean income of 1,544 (sign as printed per the rule); read statement rows 762-796
+net_income	found	7,013	negative	thousands	USD	2010-03-31	12	785	Net (loss) income (7,013) in the statements of operations; ties to cash flow statement row 850 and equity statement row 831; no owners-only split shown

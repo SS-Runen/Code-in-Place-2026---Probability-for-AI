@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 225-244) has only cash and cash equivalents as an asset; no property, plant and equipment line (shell company, development stage)
+revenue	not disclosed								Statement of Losses (rows 249-255) has only a selling, general and administrative line and net loss, no revenue line; MD&A row 181 says no revenue has been generated
+interest_or_investment_income	not disclosed								Statement of Losses (rows 249-255) shows no interest, investment or dividend income line; read rows 187-296 and notes
+cash_from_operations	found	0	positive	units	USD	2010-12-31	12	287	Printed as a dash for the year ended 2010 (the (97) is the cumulative column from inception); total assets 9,903 = liabilities and equity 9,903 ties; cash unchanged at 9,903
+capital_expenditure	not disclosed								Cash flow statement row 288 shows Cash Flow from Investing Activities as dashes with no capital expenditure line; no PP&E on the balance sheet

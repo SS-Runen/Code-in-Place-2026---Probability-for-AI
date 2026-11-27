@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	34,766	positive	units	USD	2009-11-30		555	Balance sheet of Duke Mining Company Inc at Nov 30 2009; 8,531 is only total current assets (row 553); ties to row 571
+total_liabilities_and_equity	found	34,766	positive	units	USD	2009-11-30		571	Total Liabilities and Stockholders' Deficit; equals total assets
+equity	found	232,550	negative	units	USD	2009-11-30		570	Total Stockholders' Deficit printed in brackets; 267,316 liabilities less 232,550 deficit = 34,766
+physical_assets	not disclosed					2009-11-30			Balance sheet rows 551-555 show only cash, other assets 26,235 (shares received, note 4 rows 1052-1067) and no property or mineral property line; mine assets sold Oct 2009 (row 1096-1106)
+revenue	found	1,902	positive	units	USD	2009-11-30	12	580	Only revenue line in statement of operations is Consulting Revenues; no separate total line; prior year 2,248,523
+interest_or_investment_income	not disclosed					2009-11-30			Statement of operations rows 579-593 shows interest expense (116,735) only and no interest or investment income line
+net_income	found	144,900	negative	units	USD	2009-11-30	12	591	Net loss in brackets; equals first line of cash flow statement row 622
+cash_from_operations	found	135,934	negative	units	USD	2009-11-30	12	631	Net Cash Used in Operating Activities in brackets; no discontinued operations; cash change 8,531 ties to balance sheet cash
+capital_expenditure	not disclosed					2009-11-30			Cash flow statement row 632 heading Cash Flows from Investing Activities has no lines and no amount printed; no cash paid for property

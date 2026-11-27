@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	2,066	positive	thousands	USD	2010-12-31		675	Balance sheet line is "Property, equipment and intangible assets, net" (one line, includes intangibles); no separate PP&E line on the face
+net_income	found	880	negative	thousands	USD	2010-12-31	12	731	Net loss attributable to Tigrent Inc. (owners' part) printed (880); total net loss incl. noncontrolling interest is (697) at row 729; ties to cash flow first line (697) and equity statement

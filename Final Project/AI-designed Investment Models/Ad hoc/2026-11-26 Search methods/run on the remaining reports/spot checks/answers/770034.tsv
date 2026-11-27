@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	457	positive	units	USD	2010-03-31	3	112	Line 'Total revenue and other income' for the three months; consulting revenue (row 106) is printed as a dash for the period so the 457 is all other interest income
+interest_or_investment_income	found	457	positive	units	USD	2010-03-31	3	109	Other interest income three months ended 2010-03-31; related party interest income printed as a dash
+net_income	found	2,066,004	negative	units	USD	2010-03-31	3	133	Net Loss three months ended 2010-03-31; nine month net loss is 8,031,212 (row 133 same line); no non-controlling interests shown
+cash_from_operations	found	5,144,137	negative	units	USD	2010-03-31	9	173	Net cash used in operating activities nine months ended 2010-03-31 (quarterly report shows nine months only); no discontinued operations in the period
+capital_expenditure	found	242,555	negative	units	USD	2010-03-31	9	175	Purchases of property and equipment nine months ended 2010-03-31

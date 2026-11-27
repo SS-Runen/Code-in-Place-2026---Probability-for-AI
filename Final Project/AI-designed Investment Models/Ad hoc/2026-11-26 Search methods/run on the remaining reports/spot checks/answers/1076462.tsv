@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	4,542,531	positive	units	USD	2009-12-31	12	1281	Total Revenues in Statements of Operations
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		No interest or investment income line in the income statement (only interest expense and securities losses)
+cash_from_operations	found	167,672	negative	units	USD	2009-12-31	12	1365	Net Cash Used in Operating Activities
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	1369	Purchase of fixed assets printed as a dash for 2009

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2009-12-31	12	299	Sales line of the consolidated statement of operations printed as a dash for the year ended 2009 (3,394 for 2008); statement states no scale
+interest_or_investment_income	not disclosed								Read statement of operations rows 291-319: no interest, investment or dividend income line; only 'Other Income (Expense) 225' at row 316, which is not named as interest
+net_income	found	154,591	negative	units	USD	2009-12-31	12	317	Net Loss for the year ended 2009; no owners/non-controlling split; ties to first line of cash flow statement (row 333)
+capital_expenditure	found	4,638	negative	units	USD	2009-12-31	12	348	Line 'Disposal (acquisition) of equipment' (4,638) is the 2009 column; 'Acquisition of water vessels' (17,957) at row 349 belongs to the 2008 column (investing 2008 total 38,388 = 1,615+18,816+17,957) so is not the 2009 value

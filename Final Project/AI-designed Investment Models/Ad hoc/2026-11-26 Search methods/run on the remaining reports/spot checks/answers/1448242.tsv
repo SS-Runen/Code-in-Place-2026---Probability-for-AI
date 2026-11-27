@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,045	positive	units	USD	2010-07-31		1362	Balance sheet of Pepper Rock Resources Corp (rows 1353-1385); equals cash 1,045; ties to total liabilities and stockholders' deficit
+total_liabilities_and_equity	found	1,045	positive	units	USD	2010-07-31		1384	Balance sheet closing total; ties to total assets
+equity	found	379,774	negative	units	USD	2010-07-31		1382	Total Stockholders' Deficit printed in brackets; ties to statement of stockholders' equity row 1505
+physical_assets	not disclosed								Balance sheet rows 1357-1362 shows only cash and prepaid expenses; no property line (oil and gas properties of 300,000 fully impaired, rows 1403 and 1731-1754 read)
+revenue	not disclosed								Statements of Expenses rows 1390-1411 read: no revenue line (MD&A row 1088 says Revenue Nil); not a bank or insurer
+interest_or_investment_income	not disclosed								Statements of Expenses rows 1390-1411 read: no interest or investment income line, only interest expense of 308,080 at row 1408
+net_income	found	936,242	negative	units	USD	2010-07-31	12	1410	Net Loss for the Period, year ended July 31 2010; ties to first line of cash flow statement row 1428
+cash_from_operations	found	50,728	negative	units	USD	2010-07-31	12	1441	Net Cash Used in Operating Activities, year ended July 31 2010
+capital_expenditure	found	300,000	negative	units	USD	2010-07-31	12	1445	Oil and gas property costs in investing activities; mineral property cost line is nil for the year (row 1444); total investing used 300,000

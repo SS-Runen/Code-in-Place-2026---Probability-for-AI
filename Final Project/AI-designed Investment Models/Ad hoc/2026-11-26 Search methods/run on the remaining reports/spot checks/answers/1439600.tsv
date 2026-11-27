@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	578,073	positive	thousands	USD	2009-12-31	12	2636	Consolidated statements of operations of Local Insight Regatta Holdings, Inc., year ended 2009 successor column; revenue line includes related party revenue; ties to selected data row 1670
+interest_or_investment_income	found	20	negative	thousands	USD	2009-12-31	12	2649	Interest income printed (20) under Other (income) expenses in the consolidated statement of operations, so shown in brackets as a deduction from expenses (income of 20 thousand)
+net_income	found	17,500	negative	thousands	USD	2009-12-31	12	2654	Net loss in consolidated statement of operations; equals first line of cash flow statement (row 2694) and accumulated deficit change in equity statement (row 2678)

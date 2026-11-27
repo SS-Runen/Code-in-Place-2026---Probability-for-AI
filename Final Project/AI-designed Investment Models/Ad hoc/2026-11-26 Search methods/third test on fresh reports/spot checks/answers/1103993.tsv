@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,536,737	positive	units	USD	2009-12-31		1810	consolidated balance sheet; columns are 2008 then 2009, 2009 column taken
+total_liabilities_and_equity	found	3,536,737	positive	units	USD	2009-12-31		1841	closing total of liabilities and stockholders' equity (deficiency), 2009 column
+equity	found	3,060,197	negative	units	USD	2009-12-31		1840	total stockholders' deficiency printed in brackets, 2009 column; excludes conditionally redeemable Series B preferred of 250,000 shown above it
+revenue	found	3,819,254	positive	units	USD	2009-12-31	12	1859	total revenues in consolidated statements of operations, year ended 2009

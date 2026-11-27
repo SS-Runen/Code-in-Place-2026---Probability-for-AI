@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2011-01-31		53	no property, plant or equipment line; only a license (intangible) of 73,333 is shown as other asset
+revenue	found	0	positive	units	USD	2011-01-31	3	84	printed as a dash for all periods; three-month column taken per quarterly rule
+interest_or_investment_income	not disclosed				USD	2011-01-31	3	95	no interest or investment income line; only interest expense is shown under other expense
+net_income	found	10,802	negative	units	USD	2011-01-31	3	97	three-month net loss (six-month net loss is 22,881 at row 97); no owners/total split
+capital_expenditure	not disclosed				USD	2011-01-31	6	155	no cash paid for property, plant and equipment; purchase of license is printed as a dash for six months (100,000 only in the inception-to-date column)

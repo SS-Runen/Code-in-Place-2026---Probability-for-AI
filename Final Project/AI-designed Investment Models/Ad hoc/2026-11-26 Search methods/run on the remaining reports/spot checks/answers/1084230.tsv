@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,092.7	positive	millions	USD	2010-01-02		6227	Consolidated balance sheet F-4, fiscal year end 2009; ties to total liabilities and equity
+total_liabilities_and_equity	found	5,092.7	positive	millions	USD	2010-01-02		6247	Consolidated balance sheet F-4; equals total assets
+equity	found	1,930.3	positive	millions	USD	2010-01-02		6246	Total equity including noncontrolling interests 198.6; owners' equity alone is 1,731.7 at row 6244
+physical_assets	found	1,276.6	positive	millions	USD	2010-01-02		6223	Property and equipment, net, balance sheet; ties to note 9 row 7418
+revenue	found	4,421.3	positive	millions	USD	2010-01-02	12	6171	Net sales, fiscal 2009 (52 weeks), consolidated statements of income
+interest_or_investment_income	found	5.3	negative	millions	USD	2010-01-02	12	7195	Interest income printed in brackets as deduction within Note 6 Interest expense, net; income statement itself shows only Interest expense, net 65.6; the earlier pick 51 is a page number
+net_income	found	181.2	positive	millions	USD	2010-01-02	12	6188	Net income attributable to PepsiAmericas, Inc. (owners' part); total net income incl. noncontrolling interests is 177.7 at row 6186; cash flow starts from 177.7
+cash_from_operations	found	308.6	positive	millions	USD	2010-01-02	12	6283	Statement prints only net cash provided by operating activities of continuing operations; no total including discontinued ops is printed (discontinued operating cash flows of (2.2) shown separately at row 6301)
+capital_expenditure	found	235.7	negative	millions	USD	2010-01-02	12	6285	Capital investments in investing activities, printed in brackets

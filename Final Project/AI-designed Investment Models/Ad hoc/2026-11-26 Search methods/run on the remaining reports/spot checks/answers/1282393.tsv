@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	21,785	positive	thousands	USD	2009-12-31	3	147	Net sales, three months ended Dec 31 2009, condensed consolidated statements of operations (rows 141-167); 10-Q
+interest_or_investment_income	found	17	positive	thousands	USD	2009-12-31	3	158	Interest income, net, three months ended Dec 31 2009; statement of operations
+net_income	found	1,584	positive	thousands	USD	2009-12-31	3	163	Net income, three months ended Dec 31 2009; ties to six-month 1,026 on cash flow statement row 183 only for six months; total assets 74,998 equals liabilities and equity row 135

@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	1,752,919	negative	units	USD	2010-12-31		1521	Total stockholders' deficit; unlabeled total line under accumulated deficit; ties to total liabilities 8,370,243 + deficit = 6,617,324 (row 1522)
+revenue	found	8,021,268	positive	units	USD	2010-12-31	12	1536	Net revenues, consolidated statements of income
+interest_or_investment_income	not disclosed				USD	2010-12-31	12		No interest or investment income line; only Other income 31,271 (row 1542) and interest expenses; searched the notes and the whole statement area
+net_income	found	827,858	positive	units	USD	2010-12-31	12	1546	Net income FY2010; 1,386,688 at row 2141 is the original 2009 figure before restatement
+cash_from_operations	found	994,863	positive	units	USD	2010-12-31	12	1609	Net cash provided/used by operating activities; the cash flow statement starts with 848,243 (pre-tax income) not net income 827,858, a tie failure inside the report
+capital_expenditure	found	0	positive	units	USD	2010-12-31	12	1611	Purchase of property, plant and equipment printed as a dash for 2010 (2009: 1,988,888)

@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,104,897	positive	units	USD	2009-12-31	12	1360	Statements of Operations (rows 1355-1377), line REVENUE; scale not stated so units; ties to MD&A row 642
+interest_or_investment_income	not disclosed								Read statements of operations rows 1355-1377 (no interest or investment income line) and cash flow rows 1406-1444; the only hits (rows 482, 497, 498) are conflict of interest text

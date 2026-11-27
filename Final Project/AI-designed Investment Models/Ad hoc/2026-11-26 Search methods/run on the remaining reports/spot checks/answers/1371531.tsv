@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Fund holding Treasury obligations and futures; read the Consolidated Statements of Financial Condition rows 1583-1614 and found no property, plant or equipment line; hit rows for this item: none
+revenue	not disclosed								Fund; income statement (rows 1680-1707) has only Interest Income, net, then expenses; no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	537,045	positive	units	USD	2009-12-31	12	1688	Line printed as Interest Income, net in the Consolidated Statements of Income and Expenses, year ended 2009-12-31
+net_income	found	30,788,471	positive	units	USD	2009-12-31	12	1706	Owners' part (Attributable to the Fund and Subsidiary); total including non-controlling interest is 30,788,403 at row 1704; ties to statement of changes in equity row 1726 and cash flow row 1784
+capital_expenditure	not disclosed								Fund; read the Consolidated Statements of Cash Flows rows 1777-1805: no purchase of property, plant or equipment line (only purchases of securities); row 1464 hit is generic text on capital expenditures

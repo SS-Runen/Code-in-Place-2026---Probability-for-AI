@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2009-12-31	12	466	Revenues printed as a dash for 2009 (613,045 for 2008) in the consolidated statements of operations (rows 463-484); rows 659 and 40 are Positron's summarized data and the cover page, not the statement; statement states no scale
+capital_expenditure	not disclosed								Read the cash flow statement rows 514-549 and note 7 rows 679-690: investing activities show only proceeds from sale of PET system and advances to related party, no cash paid for property and equipment; row 437 is the balance sheet line, not a capex line

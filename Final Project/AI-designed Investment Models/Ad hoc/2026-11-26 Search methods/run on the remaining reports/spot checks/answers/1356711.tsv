@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	266,875	positive	thousands	USD	2009-12-31	12	1740	Net sales, consolidated statement of operations (F-5)
+net_income	found	10,306	negative	thousands	USD	2009-12-31	12	1756	Net (loss) income; ties to first line of cash flow statement (row 1802) and equity statement (row 1787)
+capital_expenditure	found	6,258	negative	thousands	USD	2009-12-31	12	1826	Cash paid for property and equipment, investing activities

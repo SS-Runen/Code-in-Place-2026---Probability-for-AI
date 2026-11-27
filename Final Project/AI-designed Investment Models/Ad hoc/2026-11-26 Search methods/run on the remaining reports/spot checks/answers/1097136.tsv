@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	37,236,512	positive	units	USD	2009-12-31		3410	Balance sheet prints full dollars with no scale word; ties to TOTAL row 3427
+total_liabilities_and_equity	found	37,236,512	positive	units	USD	2009-12-31		3427	Line labelled TOTAL under liabilities and stockholders equity; equals total assets
+equity	found	27,956,518	positive	units	USD	2009-12-31		3426	Total stockholders equity; ties to equity statement row 3488
+physical_assets	found	1,100,691	positive	units	USD	2009-12-31		3408	Property and equipment, net, one line
+revenue	found	55,577,299	positive	units	USD	2009-12-31	12	3437	Net revenues, year ended 2009
+interest_or_investment_income	found	26,982	negative	units	USD	2009-12-31	12	3449	Interest income printed in brackets as a credit within the expense section of the statement of operations; it is income of 26,982 (sign per bracket rule)
+net_income	found	2,888,133	negative	units	USD	2009-12-31	12	3452	Net loss; ties to first line of cash flow row 3498
+cash_from_operations	found	3,789,448	positive	units	USD	2009-12-31	12	3516	Net cash provided by operating activities
+capital_expenditure	found	616,353	negative	units	USD	2009-12-31	12	3520	Acquisition of property and equipment, printed in brackets

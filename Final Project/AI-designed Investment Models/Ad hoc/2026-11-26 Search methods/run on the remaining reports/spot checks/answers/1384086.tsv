@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	9,508,303	positive	units	USD	2010-12-31		790	consolidated balance sheet total; ties to liabilities and equity row 816; 5,646,639 is the 2009 column
+total_liabilities_and_equity	found	9,508,303	positive	units	USD	2010-12-31		816	closing total; equals total assets
+equity	found	2,836,411	positive	units	USD	2010-12-31		815	total shareholders' equity 2010 (unlabeled subtotal line); 9,508,303 minus liabilities 6,671,892 ties; 2,748,106 is the 2009 column
+physical_assets	found	237,832	positive	units	USD	2010-12-31		781	Fixed Assets, net; 164,978 is the 2009 column
+net_income	found	1,314,828	negative	units	USD	2010-12-31	12	844	Net Loss in brackets; ties to first line of cash flow statement row 896
+cash_from_operations	found	353,913	negative	units	USD	2010-12-31	12	914	Net cash provided by (used in) operating activities, printed in brackets; 317,028 is the 2009 period column
+capital_expenditure	found	77,682	negative	units	USD	2010-12-31	12	916	Purchase of fixed assets, printed in brackets; 13,298 is the 2009 period column

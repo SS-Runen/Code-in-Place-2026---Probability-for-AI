@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	18,128	positive	thousands	USD	2009-12-31	12	3038	Net Revenues in the consolidated condensed Statement of Operations
+interest_or_investment_income	found	2,219	negative	thousands	USD	2009-12-31	12	3046	Only line shown is Interest (Expense) Income, net printed in brackets (net expense); no separate interest income line in the statement; whole report not searched for other lines

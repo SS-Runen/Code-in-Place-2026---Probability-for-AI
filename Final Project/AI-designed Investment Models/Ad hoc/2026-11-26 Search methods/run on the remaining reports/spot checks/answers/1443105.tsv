@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,511	positive	units	USD	2010-02-28		1485	statements stated in U.S. dollars, no thousands; consolidated not applicable; ties to row 1499
+total_liabilities_and_equity	found	7,511	positive	units	USD	2010-02-28		1499	equals total assets
+equity	found	30,146	negative	units	USD	2010-02-28		1498	Total Stockholders' Equity (Deficiency) printed in brackets; also in equity statement row 1556
+physical_assets	not disclosed								no property plant and equipment line on balance sheet; row 420 pick is a page number 6
+revenue	not disclosed								exploration stage company; income statement shows only operating expenses, no revenue line
+interest_or_investment_income	not disclosed								no such line in statement of operations
+net_income	found	40,443	negative	units	USD	2010-02-28	12	1527	NET LOSS for year ended 2010-02-28; ties to cash flow first line row 1574
+cash_from_operations	found	31,838	negative	units	USD	2010-02-28	12	1581	Net Cash Used in Operating Activities for the year
+capital_expenditure	not disclosed								no investing activities section in cash flow statement

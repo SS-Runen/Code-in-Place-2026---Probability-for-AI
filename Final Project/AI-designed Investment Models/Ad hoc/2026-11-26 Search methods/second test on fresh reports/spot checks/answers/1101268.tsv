@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	58,905	positive	thousands	USD	2009-12-31		1970	Consolidated balance sheet line printed as Total
+total_liabilities_and_equity	found	58,905	positive	thousands	USD	2009-12-31		1992	Closing Total of liabilities and equity (incl. temporary equity)
+equity	found	99,260	negative	thousands	USD	2009-12-31		1991	Total stockholders' equity (deficit) printed in brackets; temporary equity of 39,391 shown separately and not included
+interest_or_investment_income	not disclosed			thousands	USD	2009-12-31	12	2019	Primary income statement shows only Interest expense, net 7,263 (an expense under Other expense (income)); no interest income line. The 7,263 pick is an expense, selected-data table calls it Interest income (expense), net at row 918

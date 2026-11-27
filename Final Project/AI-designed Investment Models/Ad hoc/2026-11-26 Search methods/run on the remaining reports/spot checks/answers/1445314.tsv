@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed		positive	units	USD	2009-06-30		1290	Balance sheet has only Cash 61,774 and Total Assets 61,774 (row 1290); no property, plant or equipment line. The 8,060 picked by programs is Mineral property costs, an expense in the statement of operations (row 1331), not an asset.
+interest_or_investment_income	not disclosed		positive	units	USD	2009-06-30	12	1327	Statement of operations (year ended 2009-06-30) shows Revenue as a dash and expenses only; no interest or investment income line. Interest paid is a dash in the cash flow supplement.

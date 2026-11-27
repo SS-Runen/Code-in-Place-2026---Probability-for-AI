@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 465-490 has no property or equipment line (only cash, accounts receivable, other current assets); the only hit, row 574, is an accounting-policy heading. Read statements rows 465-557 and notes through row 708.
+revenue	found	133,015	positive	units	USD	2010-05-31	12	496	Statements of Operations line NET SALES, year ended May 31, 2010; no scale stated; ties to row 41 text and cost of sales 132,260.
+capital_expenditure	not disclosed								Cash flow statement rows 535-553 has no line for purchase of property or equipment (operating and financing sections only); the only hit, row 574, is the accounting-policy heading.

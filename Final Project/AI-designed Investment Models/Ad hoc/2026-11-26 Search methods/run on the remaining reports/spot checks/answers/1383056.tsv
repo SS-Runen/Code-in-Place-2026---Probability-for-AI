@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed							1455	Fund holds only Treasury obligations and futures; no property, plant or equipment line on the balance sheet
+revenue	not disclosed							1543	Income statement shows only Interest Income, net as income (no total revenue or net sales line)
+interest_or_investment_income	found	161,516	positive	units	USD	2009-12-31	12	1543	Interest Income, net, year ended 2009-12-31
+net_income	found	25,572,276	positive	units	USD	2009-12-31	12	1561	Net income attributable to the Fund; total including non-controlling interest is 25,572,560 (row 1559); ties to equity statement and cash flow
+capital_expenditure	not disclosed							1652	No capital expenditure line in the cash flow statement

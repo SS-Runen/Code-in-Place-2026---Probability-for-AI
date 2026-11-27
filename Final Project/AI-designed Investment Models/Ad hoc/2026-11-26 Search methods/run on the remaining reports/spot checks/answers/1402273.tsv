@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	242,840	positive	units	USD	2010-02-28		295	Oil and Gas Properties-Unevaluated Properties full cost method net of impairment; one line; total assets 382,107 = 139,267 + 242,840
+net_income	found	412,467	negative	units	USD	2010-02-28	12	327	Net loss for year ended 2010-02-28; ties to first line of cash flow statement row 339
+cash_from_operations	found	101,951	negative	units	USD	2010-02-28	12	346	Net cash used in operating activities year ended 2010-02-28
+capital_expenditure	found	8,103	negative	units	USD	2010-02-28	12	349	Unevaluated oil and gas properties-purchases in investing activities year ended 2010-02-28

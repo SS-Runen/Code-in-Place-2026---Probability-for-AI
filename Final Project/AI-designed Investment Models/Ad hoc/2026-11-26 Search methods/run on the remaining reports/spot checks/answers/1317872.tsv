@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	195,363	positive	thousands	USD	2010-12-31	12	2846	Total revenue line of the consolidated statements of operations (rows 2838-2869); independent reader's 148,426 is total cost of revenue (row 2850)
+net_income	found	29,924	negative	thousands	USD	2010-12-31	12	2866	Net loss attributable to shareholders (owners' part); total net loss incl. noncontrolling interests is (36,841) at row 2864; ties to row 2949 of the equity statement

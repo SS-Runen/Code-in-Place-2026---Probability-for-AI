@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2010-04-30	3	108	Statement of Operations prints Revenues $ 0 for the three months ended April 30, 2010; MD&A row 340 says no revenues
+interest_or_investment_income	not disclosed								Read income statement rows 102-125; no interest or investment income line; only Other Income with no figure at row 116 (not interest or investment income); search hits had none
+net_income	found	152,677	negative	units	USD	2010-04-30	3	118	Net Loss (152,677) on the Statement of Operations; the cash flow statement starts from a different net loss (206,464) at row 135, so the statements do not tie
+cash_from_operations	found	198,674	negative	units	USD	2010-04-30	3	143	Net cash (used in) operating activities (198,674) on the cash flow statement; does not tie to the income statement net loss (152,677) because the cash flow statement begins at (206,464) at row 135; MD&A row 349 shows (152,677) but is not a primary statement

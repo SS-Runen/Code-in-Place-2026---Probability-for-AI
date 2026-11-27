@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	888	positive	thousands	USD	2009-12-31		1991	Consolidated balance sheet
+total_liabilities_and_equity	found	888	positive	thousands	USD	2009-12-31		2005	Consolidated balance sheet
+equity	found	401	positive	thousands	USD	2009-12-31		2004	Total stockholders' equity
+physical_assets	found	2	positive	thousands	USD	2009-12-31		1990	Equipment, net
+revenue	found	0	positive	thousands	USD	2009-12-31	12	2019	Contract revenue from related party printed as a dash for 2009
+interest_or_investment_income	found	18	positive	thousands	USD	2009-12-31	12	2025	Interest income, net
+net_income	found	3,490	negative	thousands	USD	2009-12-31	12	2026	Net loss printed in brackets; no non-controlling interests shown
+cash_from_operations	found	3,475	negative	thousands	USD	2009-12-31	12	2135	Net cash used in operating activities
+capital_expenditure	found	0	positive	thousands	USD	2009-12-31	12	2139	Purchases of equipment printed as a dash for 2009
+shares	found	31,476,339	positive	units		2010-03-12		65	Cover page; common stock only, one class; currency not applicable to a share count

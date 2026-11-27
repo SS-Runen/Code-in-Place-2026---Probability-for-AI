@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,889,706,030	positive	thousands	CLP	2015-12-31		4839	Combined Statements of Financial Position, TOTAL ASSETS; statement says in thousands of Chilean pesos
+total_liabilities_and_equity	found	3,889,706,030	positive	thousands	CLP	2015-12-31		4864	TOTAL LIABILITIES AND EQUITY
+equity	found	2,037,918,348	positive	thousands	CLP	2015-12-31		4863	TOTAL EQUITY including non-controlling interests of 864,218,918; equity attributable to Parent Company is 1,173,699,430 (row 4861)
+physical_assets	found	2,663,590,814	positive	thousands	CLP	2015-12-31		4836	Property, plant and equipment, net (note 14)
+revenue	found	1,303,115,188	positive	thousands	CLP	2015-12-31	12	4875	Revenues and Other Operating Income (total); the line Revenues alone is 1,238,466,148 (row 4873) plus other operating income 64,649,040 (row 4874)
+interest_or_investment_income	found	59,300,320	positive	thousands	CLP	2015-12-31	12	4885	Financial income line of the income statement; note 28 splits it into term deposits and other fixed-income investments 58,892,797 and other financial income 407,523
+net_income	found	180,532,061	positive	thousands	CLP	2015-12-31	12	4893	Net profit attributable to Parent Company (owners); total NET PROFIT 411,175,543 (row 4891) includes non-controlling interests 230,643,482
+cash_from_operations	found	473,002,615	positive	thousands	CLP	2015-12-31	12	4994	Net cash provided by operating activities, combined statement of cash flows
+capital_expenditure	found	261,849,214	negative	thousands	CLP	2015-12-31	12	4998	Purchases of property, plant and equipment, printed in brackets; other line: Purchases of intangible assets (12,049,927) row 5000
+shares	found	8,201,754,580	positive	units	unclear	2015-12-31		45	Cover page: shares of common stock outstanding as of the close of the period covered; only one class; 20-F of Endesa Americas S.A. (combined financial statements, not consolidated)

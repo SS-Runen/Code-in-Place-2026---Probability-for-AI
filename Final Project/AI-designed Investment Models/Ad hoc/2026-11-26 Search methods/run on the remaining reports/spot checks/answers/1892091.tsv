@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Statement of assets and liabilities (rows 65-88) lists only investments at fair value, cash, interest receivable, prepaid expenses and other assets; no property, plant and equipment line (BDC, all-debt portfolio)
+revenue	not disclosed								Business development company (lender); income statement rows 92-112 shows Total investment income and Net investment income but no total revenue line; legitimate missing item (entry 344)
+capital_expenditure	not disclosed								Cash flow statement rows 134-162 shows only fundings of investments (operating) and proceeds from capital stock (financing); no purchase of property, plant and equipment

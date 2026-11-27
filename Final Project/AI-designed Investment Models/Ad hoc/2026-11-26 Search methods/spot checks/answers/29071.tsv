@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	490	positive	units	USD	2009-12-31		216	Balance sheet
+total_liabilities_and_equity	found	490	positive	units	USD	2009-12-31		234	Row 233-234 label wraps
+equity	found	346,801	negative	units	USD	2009-12-31		232	Total stockholders' deficit
+physical_assets	found	26	positive	units	USD	2009-12-31		215	Property and equipment net of depreciation
+revenue	found	0	positive	units	USD	2009-12-31	12	242	Printed as a dash
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		Only interest expense shown (row 249)
+net_income	found	55,362	negative	units	USD	2009-12-31	12	253	Net loss
+cash_from_operations	found	21,869	negative	units	USD	2009-12-31	12	289	Net cash used by operating activities
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	291	Investing activities printed as a dash; no capex line

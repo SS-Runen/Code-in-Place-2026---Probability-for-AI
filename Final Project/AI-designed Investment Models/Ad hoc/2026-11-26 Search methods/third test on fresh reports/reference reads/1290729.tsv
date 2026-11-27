@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	23,795	positive	thousands	USD	2009-12-31		1446	Consolidated balance sheet of Rio Holdings, Inc. and subsidiary (F-4)
+total_liabilities_and_equity	found	23,795	positive	thousands	USD	2009-12-31		1477	Total liabilities and stockholders' equity (F-4)
+equity	found	23,780	positive	thousands	USD	2009-12-31		1476	Total stockholders' equity; no non-controlling interest line shown
+physical_assets	found	0	positive	thousands	USD	2009-12-31		1440	Property, plant and equipment, net printed as a dash for 2009 (223,034 for 2008); Grande Operating was deconsolidated on 2009-09-14
+revenue	found	143,953	positive	thousands	USD	2009-12-31	12	1486	Operating revenues, year 2009 (includes Grande Operating only through 2009-09-13; none afterwards)
+interest_or_investment_income	found	50	positive	thousands	USD	2009-12-31	12	1497	Interest income line in other income (expense)
+net_income	found	4,337	positive	thousands	USD	2009-12-31	12	1505	Net income (loss) for 2009; no owner/non-controlling split shown
+cash_from_operations	found	18,931	positive	thousands	USD	2009-12-31	12	1557	Net cash provided by operating activities
+capital_expenditure	found	13,902	negative	thousands	USD	2009-12-31	12	1559	Purchases of property, plant and equipment, printed in brackets in the cash flow statement; the MD&A table at row 669 shows 13,769 for the same line, a difference from the statement
+shares	found	12,104,072	positive	units	USD	2010-03-31		33	Common stock outstanding on the cover page; a count of shares so currency is not applicable (USD entered as the report's currency); other classes of preferred stock are stated at row 1057 and not on the cover

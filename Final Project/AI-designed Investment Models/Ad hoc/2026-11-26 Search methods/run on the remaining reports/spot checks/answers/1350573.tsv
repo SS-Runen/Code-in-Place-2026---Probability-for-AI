@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,052,890	positive	units	USD	2010-01-31		117	Interim consolidated balance sheet; Amounts expressed in US Dollars
+total_liabilities_and_equity	found	1,052,890	positive	units	USD	2010-01-31		140	Total liabilities and stockholders' deficiency
+equity	found	716,753	negative	units	USD	2010-01-31		139	Total Stockholders' Deficiency printed in brackets
+physical_assets	not disclosed		positive	units	USD	2010-01-31		115	No property plant and equipment line; only Publishing Catalogue 400,554 (intangible) and Long Term Investments
+interest_or_investment_income	not disclosed		positive	units	USD	2010-01-31	9	148	Statement of operations shows no interest or investment income line
+capital_expenditure	not disclosed		positive	units	USD	2010-01-31	9	221	No PP&E purchase line; only Purchase of publishing catalogue (60,554) in investing activities, not PP&E

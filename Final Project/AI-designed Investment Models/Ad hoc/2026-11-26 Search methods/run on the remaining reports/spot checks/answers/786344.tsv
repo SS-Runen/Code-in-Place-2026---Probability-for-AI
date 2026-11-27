@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	241,902	positive	thousands	USD	2009-12-31		2277	Consolidated balance sheet; ties to total liabilities and shareholders' equity row 2314
+total_liabilities_and_equity	found	241,902	positive	thousands	USD	2009-12-31		2314	Consolidated balance sheet closing total; equals total assets
+equity	found	63,049	positive	thousands	USD	2009-12-31		2313	Total shareholders' equity; 178,853 liabilities (row 2305) plus 63,049 equals 241,902
+physical_assets	found	1,764	positive	thousands	USD	2009-12-31		2272	Property and equipment net on balance sheet; the program pick 8,478 is the accumulated depreciation in the parenthesis
+revenue	found	206,815	positive	thousands	USD	2009-12-31	12	2339	Total revenues, consolidated statements of operations
+interest_or_investment_income	found	6,677	positive	thousands	USD	2009-12-31	12	2331	Net investment income on the income statement
+capital_expenditure	found	400	negative	thousands	USD	2009-12-31	12	2473	Property and equipment purchased, investing activities of the cash flow statement

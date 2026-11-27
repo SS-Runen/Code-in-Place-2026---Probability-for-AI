@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				units	USD	2010-07-31		382	Balance sheet has only cash 26 as current assets and total assets 26; no property or equipment line
+interest_or_investment_income	not disclosed				units	USD	2010-07-31	12	399	Statement of operations shows only revenues (dash) and general and administrative expenses; no interest or investment income line
+capital_expenditure	not disclosed				units	USD	2010-07-31	12	452	Cash flow statement shows investing activities as a dash with no capital expenditure line

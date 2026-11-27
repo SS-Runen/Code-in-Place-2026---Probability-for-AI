@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	40,636,730	positive	thousands	MXN	2014-12-31		1783	Consolidated balance sheet, Total Assets; statement says thousands of Mexican pesos
+total_liabilities_and_equity	found	40,636,730	positive	thousands	MXN	2014-12-31		1809	Consolidated balance sheet closing total
+equity	found	18,084,246	positive	thousands	MXN	2014-12-31		1808	Total Equity including non-controlling interest 1,520,600
+physical_assets	found	17,814,336	positive	thousands	MXN	2014-12-31		1778	Property, plant and equipment, net
+revenue	found	49,935,328	positive	thousands	MXN	2014-12-31	12	1819	Net sales, consolidated income statement
+interest_or_investment_income	not disclosed				MXN	2014-12-31	12		Income statement shows no interest income line; interest income 13,273 appears only as an adjustment in the cash flow statement (row 1947)
+net_income	found	4,287,310	positive	thousands	MXN	2014-12-31	12	1832	Attributable to shareholders; consolidated net income 4,456,780 at row 1830
+cash_from_operations	found	6,730,000	positive	thousands	MXN	2014-12-31	12	1963	Net cash flows from operating activities
+capital_expenditure	found	1,597,298	negative	thousands	MXN	2014-12-31	12	1965	Acquisitions of property, plant and equipment

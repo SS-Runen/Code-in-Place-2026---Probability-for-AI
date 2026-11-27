@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,654,410	positive	thousands	USD	2009-12-31	12	2014	Consolidated Statements of Operations, rows 2011-2034; Revenues line, 2009 column
+net_income	found	177,004	positive	thousands	USD	2009-12-31	12	2027	Net income attributable to Millipore (owners' part); total net income incl. noncontrolling interest 179,190 at row 2025 ties to cash flow row 2135

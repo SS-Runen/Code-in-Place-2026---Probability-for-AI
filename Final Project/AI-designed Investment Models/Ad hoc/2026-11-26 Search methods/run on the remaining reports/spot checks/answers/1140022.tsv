@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	387,874	positive	millions	GBP	2015-12-31		8409	Consolidated statement of financial position
+total_liabilities_and_equity	found	387,874	positive	millions	GBP	2015-12-31		8440	Total equity and liabilities
+equity	found	18,232	positive	millions	GBP	2015-12-31		8426	Total equity including non-controlling interests
+physical_assets	found	449	positive	millions	GBP	2015-12-31		8397	Property and equipment
+revenue	found	23,728	positive	millions	GBP	2015-12-31	12	8256	Unlabelled total of the Income section of the consolidated income statement (continuing operations)
+interest_or_investment_income	found	2,825	positive	millions	GBP	2015-12-31	12	8253	Net investment income line of the consolidated income statement
+net_income	found	918	positive	millions	GBP	2015-12-31	12	8276	Attributable to equity holders of Aviva plc; profit for the year total is 1,079 at row 8274
+cash_from_operations	found	4,755	positive	millions	GBP	2015-12-31	12	8459	Total net cash from operating activities (continuing equals total in 2015)
+capital_expenditure	found	58	negative	millions	GBP	2015-12-31	12	8466	Purchases of property and equipment

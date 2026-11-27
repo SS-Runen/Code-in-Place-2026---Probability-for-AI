@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 880-920 (Dec 31 2017): only cash, reimbursable acquisition costs (nil at 2017) and total assets 2,979; no property, plant or equipment line.
+interest_or_investment_income	not disclosed								Read statement of operations rows 924-953: only interest expense (9,656) under other income (expense); no interest, investment or dividend income line.
+capital_expenditure	not disclosed								Read cash flow statement rows 1001-1026: only an operating section, no investing section and no property or equipment purchases; net increase in cash is nil.

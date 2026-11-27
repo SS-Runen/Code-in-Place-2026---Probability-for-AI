@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	267,642	positive	thousands	USD	2011-03-25		1200	Consolidated balance sheet (rows 1180-1226), unlabeled total after other assets; ties to row 1226
+total_liabilities_and_equity	found	267,642	positive	thousands	USD	2011-03-25		1226	Closing unlabeled total under shareholders' equity; equals total assets
+equity	found	139,832	positive	thousands	USD	2011-03-25		1225	Total shareholders' equity, unlabeled subtotal; matches equity statement row 1269; redeemable preferred shares 12,372 shown outside equity
+physical_assets	found	8,036	positive	thousands	USD	2011-03-25		1195	Fixed assets net of accumulated depreciation of 27,790, single balance sheet line
+revenue	found	230,223	positive	thousands	USD	2011-03-25	12	1278	Revenue line of consolidated statements of income (loss), fiscal year ended March 25, 2011
+cash_from_operations	found	23,873	positive	thousands	USD	2011-03-25	12	1341	Operating activities total (unlabeled Total) before investing activities; starts from net income 69,116 (row 1327); single operating total, no separate continuing line
+capital_expenditure	found	4,032	negative	thousands	USD	2011-03-25	12	1344	Expenditures for fixed assets, printed in brackets

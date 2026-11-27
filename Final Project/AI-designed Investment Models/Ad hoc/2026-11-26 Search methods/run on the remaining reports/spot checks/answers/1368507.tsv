@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	12,269	positive	units	USD	2010-06-30		1159	Balance sheet TOTAL ASSETS (cash only)
+total_liabilities_and_equity	found	12,269	positive	units	USD	2010-06-30		1170	TOTAL LIABILITIES AND STOCKHOLDERS' EQUITY (DEFICIT)
+equity	found	2,834	negative	units	USD	2010-06-30		1169	TOTAL STOCKHOLDERS' EQUITY (DEFICIT) printed in brackets
+physical_assets	not disclosed								No property or equipment line; only cash is an asset
+revenue	not disclosed								No revenue line in statement of operations; only interest income of 5
+interest_or_investment_income	found	5	positive	units	USD	2010-06-30	12	1190	Interest Income under Other Income, year ended June 30 2010
+net_income	found	20,362	negative	units	USD	2010-06-30	12	1191	Net loss printed in brackets
+cash_from_operations	found	19,562	negative	units	USD	2010-06-30	12	1244	NET CASH USED IN OPERATING ACTIVITIES, year ended June 30 2010
+capital_expenditure	not disclosed								No investing activities in cash flow statement

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	143,702	positive	thousands	EUR	2015-12-31		6600	consolidated statement of financial position F-4; ties to total equity and liabilities
+total_liabilities_and_equity	found	143,702	positive	thousands	EUR	2015-12-31		6618	printed as Total shareholders' equity and liabilities
+equity	found	105,720	positive	thousands	EUR	2015-12-31		6607	Total equity; all attributable to parent; ties to statement of changes in equity row 6653
+physical_assets	found	564	positive	thousands	EUR	2015-12-31		6591	Property, plant and equipment net as one line
+revenue	found	3,736	positive	thousands	EUR	2015-12-31	12	6554	consolidated statement of comprehensive income
+interest_or_investment_income	found	22	positive	thousands	EUR	2015-12-31	12	6560	Interest income line
+net_income	found	28,323	negative	thousands	EUR	2015-12-31	12	6565	Net loss; equals owners part (row 6573) and first line of cash flow
+cash_from_operations	found	30,260	negative	thousands	EUR	2015-12-31	12	6680	Cash flow used in operating activities; all operations continuing
+capital_expenditure	found	87	negative	thousands	EUR	2015-12-31	12	6686	Investments in property, plant and equipment; intangible investments (21) are a separate line

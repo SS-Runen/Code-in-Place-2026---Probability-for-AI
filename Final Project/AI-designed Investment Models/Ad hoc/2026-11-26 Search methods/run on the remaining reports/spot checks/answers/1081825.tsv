@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,696.7	positive	millions	USD	2010-04-25		3424	consolidated balance sheet; unlabelled total after Future income taxes line; ties to row 3442
+total_liabilities_and_equity	found	3,696.7	positive	millions	USD	2010-04-25		3442	consolidated balance sheet closing total (unlabelled); equals total assets
+equity	found	1,614.3	positive	millions	USD	2010-04-25		3441	Shareholders' equity subtotal (unlabelled) on balance sheet; ties to statement of changes in equity row 3282; liabilities 2,082.4 plus 1,614.3 = 3,696.7
+physical_assets	found	1,980.5	positive	millions	USD	2010-04-25		3419	Property and equipment (Note 13) line of balance sheet
+revenue	found	16,439.6	positive	millions	USD	2010-04-25	12	3235	Revenues, consolidated statements of earnings fiscal 2010; row 1925 pick was a fourth-quarter table
+interest_or_investment_income	not disclosed								no interest or investment income line on the income statement (rows 3225-3249 read); interest income (3.2) appears only in Note 7 inside Financial expenses at row 4050
+net_income	found	302.9	positive	millions	USD	2010-04-25	12	3245	Net earnings, consolidated statements of earnings; ties to cash flow row 3367; row 1927 pick (68.8) was fourth quarter
+cash_from_operations	found	490.8	positive	millions	USD	2010-04-25	12	3375	Net cash provided by operating activities; no discontinued operations line
+capital_expenditure	found	230.9	negative	millions	USD	2010-04-25	12	3377	Purchases of property and equipment and other assets, printed in brackets

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,107,940	positive	units	USD	2009-12-31	12	876	Oil sales, net, the only revenue line in the Consolidated Statements of Operations
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		No interest or investment income line in the income statement; only Other income (expense) 543,110 and Interest expense
+capital_expenditure	found	32,838	negative	units	USD	2009-12-31	12	955	Investment in property and equipment, printed in brackets

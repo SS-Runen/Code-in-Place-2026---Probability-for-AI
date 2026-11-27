@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	180,000	positive	units	USD	2009-12-31	12	2223	Consolidated Statements of Operations, year ended 2009 column; no scale stated so units; $ in U.S. company report
+interest_or_investment_income	found	116,506	positive	units	USD	2009-12-31	12	2236	Interest income line under other income, year 2009 column
+net_income	found	12,292,104	negative	units	USD	2009-12-31	12	2238	NET LOSS printed in brackets, year 2009 column; ties to the change in accumulated deficit 29,770,274 to 42,062,378

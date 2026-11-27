@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	not disclosed								Balance sheet (rows 156-168) has no assets section and no total assets line; only liabilities and deficit are listed; cash end of year printed as a dash (row 212); total liabilities and deficit printed as a dash (row 168)
+total_liabilities_and_equity	found	0	positive	units	USD	2010-07-31		168	Printed as a dash ($ -) for July 31, 2010; total liabilities (27,828) plus deficit (27,828) tie to it
+equity	found	27,828	negative	units	USD	2010-07-31		167	Total Stockholder's Deficit printed (27,828); statement says nothing on scale so units
+physical_assets	not disclosed								Read balance sheet rows 156-168 and notes; no property, plant or equipment line; shell company with no assets
+revenue	not disclosed								Statements of Operations (rows 173-181) show only operating expenses and net loss, no revenue line; cover row 33 says revenues None and note 2 says no revenues generated
+interest_or_investment_income	not disclosed								Statements of Operations rows 173-181 show no interest, investment or dividend income line
+net_income	found	3,922	negative	units	USD	2010-07-31	12	178	Net loss (3,922) for year Aug 1 2009 to Jul 31 2010; matches cash flow row 203
+cash_from_operations	found	2,240	negative	units	USD	2010-07-31	12	206	Net Cash Used In Operating Activities (2,240); ties: net loss (3,922) plus accounts payable increase 1,682
+capital_expenditure	not disclosed								Cash flow statement rows 200-212 has only operating and financing activities; no investing activities or capital expenditure line

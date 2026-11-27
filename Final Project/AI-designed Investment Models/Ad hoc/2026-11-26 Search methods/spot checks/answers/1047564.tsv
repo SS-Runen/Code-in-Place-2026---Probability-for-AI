@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	609,579	positive	millions	HUF	2010-12-31	12	6546	Consolidated statements of comprehensive income; 2010 column; HUF millions (USD column is convenience translation)
+interest_or_investment_income	found	4,938	positive	millions	HUF	2010-12-31	12	6554	Interest income line; 2010 column
+net_income	found	64,378	positive	millions	HUF	2010-12-31	12	6568	Profit attributable to owners of the parent; total profit for the year is 77,371 at row 6561

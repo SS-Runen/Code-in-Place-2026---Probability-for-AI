@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2009-12-31		950	printed as -0-; balance sheet at rows 948-959 (Diamond Information Institute, only net assets of discontinued operations); 2008 column was 111,954
+total_liabilities_and_equity	found	0	positive	units	USD	2009-12-31		959	printed as -0-; ties to total assets
+equity	found	0	positive	units	USD	2009-12-31		958	Total Stockholder's Equity printed as -0-; statement of equity row 994 also ends -0-; accumulated deficit (1,672,349)
+physical_assets	not disclosed								balance sheet rows 948-959 has no property and equipment line; row 1379 is a deferred tax liability item in note 7 and row 1365 says the company owned no property
+revenue	not disclosed								statement of operations rows 969-972 shows only net loss from discontinued operations; no revenue or sales line
+interest_or_investment_income	not disclosed								statement of operations rows 969-972 shows no interest or investment income line
+net_income	found	172,953	negative	units	USD	2009-12-31	12	970	Net Loss from Discontinued Operations, net of income tax; same as statement of equity row 993; only line of the statement of operations
+cash_from_operations	found	0	positive	units	USD	2009-12-31	12	1006	printed as 0; cash flow statement shows only Net cash flows from discontinued operations (no operating section); ties to cash end of period 0
+capital_expenditure	not disclosed								cash flow statement rows 1004-1009 has no investing lines; no purchase of property and equipment shown

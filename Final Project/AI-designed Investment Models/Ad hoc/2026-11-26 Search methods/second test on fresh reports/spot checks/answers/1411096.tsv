@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	442,361	negative	units	USD	2010-08-31		331	Unlabelled subtotal line on balance sheet after deficit line (stockholders' deficiency); the statement of stockholders' equity prints (442,362) at row 392
+revenue	found	205,853	positive	units	USD	2010-08-31	12	343	Year ended August 31 2010; income statement
+interest_or_investment_income	not disclosed			units	USD	2010-08-31	12		No interest or investment income line in the statement of operations
+net_income	found	1,126,314	negative	units	USD	2010-08-31	12	351	NET INCOME (LOSS) year ended August 31 2010

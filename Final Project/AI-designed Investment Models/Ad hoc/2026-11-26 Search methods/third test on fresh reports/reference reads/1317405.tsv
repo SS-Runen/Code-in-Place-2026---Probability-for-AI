@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	21,713,485	positive	units	USD	2009-12-31		2686	Balance sheet of Ready Mix, Inc.; no scale statement printed, so units
+total_liabilities_and_equity	found	21,713,485	positive	units	USD	2009-12-31		2704
+equity	found	13,106,696	positive	units	USD	2009-12-31		2703	Total stockholders' equity; no non-controlling interests shown
+physical_assets	found	12,536,014	positive	units	USD	2009-12-31		2683	Property and equipment, net
+revenue	found	27,004,950	positive	units	USD	2009-12-31	12	2717	Total revenue (revenue 26,994,749 plus related parties 10,201)
+interest_or_investment_income	found	12,486	positive	units	USD	2009-12-31	12	2725	Interest income
+net_income	found	13,529,543	negative	units	USD	2009-12-31	12	2731	Net income (loss) printed in brackets
+cash_from_operations	found	1,342,505	negative	units	USD	2009-12-31	12	2775	Net cash provided by (used in) operating activities, printed in brackets
+capital_expenditure	found	44,114	negative	units	USD	2009-12-31	12	2777	Purchase of property and equipment, printed in brackets; only such line
+shares	found	3,809,500	positive	units	USD	2010-03-22		94	Common stock outstanding per cover page; single class

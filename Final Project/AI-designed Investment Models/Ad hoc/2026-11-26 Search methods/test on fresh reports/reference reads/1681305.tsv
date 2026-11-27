@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2017-12-31		639	printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		663	printed as a dash; row 662-663 line "Total liabilities and stockholders' deficit $ -"
+equity	found	1,000	negative	units	USD	2017-12-31		660	total stockholders' deficit printed (1,000)
+physical_assets	not disclosed		positive	units	USD	2017-12-31			balance sheet has only cash (a dash) and no property, plant or equipment line
+revenue	found	0	positive	units	USD	2017-12-31	12	675	printed as a dash; year ended December 31, 2017
+interest_or_investment_income	not disclosed		positive	units	USD	2017-12-31	12		no interest, investment or dividend income line in the statement of operations
+net_income	found	1,694	negative	units	USD	2017-12-31	12	684	net loss printed (1,694); no owners/non-controlling split
+cash_from_operations	found	0	negative	units	USD	2017-12-31	12	740	net cash used in operating activities printed as a dash (row 739-740); sign negative per the line name "used"
+capital_expenditure	not disclosed		positive	units	USD	2017-12-31	12		no capital expenditure line in the cash flow statement
+shares	found	20,000,000	positive	units	units	2018-04-13		77	cover page common stock, par value $0.0001; only one class

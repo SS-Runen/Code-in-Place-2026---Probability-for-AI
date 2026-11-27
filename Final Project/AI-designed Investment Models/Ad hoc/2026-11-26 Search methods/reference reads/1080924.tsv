@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,683,687	positive	units	USD	2009-12-31		463
+total_liabilities_and_equity	found	1,683,687	positive	units	USD	2009-12-31		505
+equity	found	356,783	negative	units	USD	2009-12-31		504	Total stockholders' deficit including noncontrolling interest of 194,025; PTS, Inc. owners' part alone is (550,808) at row 502. Pro forma balance sheet at row 863 is not the primary statement.
+physical_assets	found	300,342	positive	units	USD	2009-12-31		460	Property and equipment, net of accumulated depreciation of 289,973; amount printed on the continuation line, row 460 (label row 459)
+revenue	found	1,438,580	positive	units	USD	2009-12-31	12	512	Line named Sales
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	520	Interest income printed as a dash for 2009 (180 for 2008)
+net_income	found	404,781	negative	units	USD	2009-12-31	12	529	Net loss attributable to PTS, Inc. common stockholders, after deemed dividend of 18,358; before the deemed dividend the loss attributable to PTS is (386,423) at row 527; total net loss including noncontrolling interest is (400,920) at row 525
+cash_from_operations	found	98,776	positive	units	USD	2009-12-31	12	587	Cash provided by operating activities
+capital_expenditure	found	44,225	negative	units	USD	2009-12-31	12	589	Cash paid for fixed assets and capitalized software development; printed in brackets; the only such line
+shares	found	2,157,808,278	positive	units	USD	2010-03-26		35	Common stock outstanding per cover page; only one class on cover; currency column not applicable to share count

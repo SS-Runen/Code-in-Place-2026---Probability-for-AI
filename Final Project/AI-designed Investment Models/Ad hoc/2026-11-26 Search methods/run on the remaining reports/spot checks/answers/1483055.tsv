@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2011-01-31		145	printed as a dash; balance sheet rows 140-156 read; scale not stated so units; cash is also a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2011-01-31		156	printed as a dash; ties to total assets (0); liabilities 3,063 plus deficit (3,063) = 0
+equity	found	3,063	negative	units	USD	2011-01-31		155	total stockholders' deficit (3,063) at 2011-01-31; ties to statement of stockholders' deficit row 186
+physical_assets	not disclosed								balance sheet rows 140-156 read: only cash (a dash) is an asset, no property, plant or equipment line; notes rows 215-283 read without finding one
+interest_or_investment_income	not disclosed								statement of operations rows 161-173 read: no interest or investment income line (revenue, professional fees, organization, general and administrative only)
+net_income	found	6,872	negative	units	USD	2011-01-31	12	170	net loss for fiscal year ended 2011-01-31; same figure at cash flow row 194 and note 3 row 268
+capital_expenditure	not disclosed								cash flow statement rows 191-205 read: no investing activities and no purchase of property, plant or equipment

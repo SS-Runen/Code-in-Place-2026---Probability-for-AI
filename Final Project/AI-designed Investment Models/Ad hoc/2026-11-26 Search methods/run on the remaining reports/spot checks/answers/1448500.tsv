@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	55,697,087	positive	units	USD	2010-12-31		3026	Total equity incl. noncontrolling interest 6,894,015 (stockholders' part 48,803,072); printed with stray spaces as 55, 697 ,087 in the text; ties: total liabilities 14,871,469 + 55,697,087 = total liabilities and equity 70,568,556; statement header says Amounts in US$
+net_income	found	22,217,947	positive	units	USD	2010-12-31	12	3063	Owners' part (net income attributable to China Power's common stockholders); total net income 23,041,496 at row 3060; ties to row 3096 (22,217,947 + 823,549 NCI) and cash flow start 23,041,496 at row 3121

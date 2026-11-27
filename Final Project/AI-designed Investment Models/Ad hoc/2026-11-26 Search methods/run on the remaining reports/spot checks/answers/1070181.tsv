@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 587-616: no interest, investment or dividend income line; only "Other income 164" (row 600, not described as interest) and "Interest expense"; zero search hits
+cash_from_operations	found	436,526	negative	units	USD	2010-12-31	12	700	Net cash used by operating activities (436,526); statement of cash flows rows 677-723; ties: net loss (1,763,315) first line, cash end 11,566 agrees with balance sheet row 552; no scale stated so units
+capital_expenditure	not disclosed								Read cash flow statement rows 677-723 and fixed assets note D rows 801-810: no line for purchases of fixed assets; investing activities 2010 shows only a dash total (row 704); fixed assets gross unchanged at 130,226 both years

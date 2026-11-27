@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed			units	USD	2010-12-31	12	245	Statement of operations (rows 245-259) has no revenue or sales line; it starts with general and administrative expenses (development stage company).
+net_income	found	2,452,150	negative	units	USD	2010-12-31	12	259	Net Loss on consolidated statements of operations, year ended December 31, 2010; no scale stated.

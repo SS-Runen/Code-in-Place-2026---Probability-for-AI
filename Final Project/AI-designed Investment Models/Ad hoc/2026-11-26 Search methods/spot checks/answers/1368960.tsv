@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	14,352,314	positive	units	USD	2010-12-31	3	120	Net sales, three months ended Dec 31 2010 (quarterly report)
+interest_or_investment_income	not disclosed			units	USD	2010-12-31	3		No interest or investment income line in the income statement
+net_income	found	3,390,890	positive	units	USD	2010-12-31	3	130	Net income, three months ended Dec 31 2010; no owners-only part shown

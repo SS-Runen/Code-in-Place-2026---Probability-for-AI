@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	0	positive	units	USD	2010-06-30		715	Balance sheet (row 471) has no PP&E line; Note 4 discontinued operations table prints Property and equipment net as a dash for 2010 (2,077,331 in 2009)
+revenue	found	0	positive	units	USD	2010-06-30	12	508	Revenues printed as a dash in the consolidated statement of operations (development stage company)
+interest_or_investment_income	not disclosed							533	No interest or investment income line in the statement of operations (only interest expense)
+net_income	found	5,962,947	negative	units	USD	2010-06-30	12	533	Net loss FY2010 consolidated statement of operations; ties to first line of cash flow statement (row 553); row 909 pro forma 5,984,646 is not the primary statement
+cash_from_operations	found	589,481	negative	units	USD	2010-06-30	12	568	Net cash used in operating activities total including discontinued operations (554,234 discontinued plus 35,247 continuing); continuing-only line is row 566
+capital_expenditure	not disclosed							568	No capital expenditure or purchase of property line in the cash flow statement; there is no investing section

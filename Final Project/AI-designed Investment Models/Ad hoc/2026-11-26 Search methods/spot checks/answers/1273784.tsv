@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	6,849,467	positive	thousands	USD	2011-08-27	12	1046	Net sales, 52 weeks ended August 27, 2011 (consolidated statement of operations); months=12 stands for 52 weeks
+interest_or_investment_income	found	15	positive	thousands	USD	2011-08-27	12	1054	Interest income, 52 weeks
+net_income	found	258,493	positive	thousands	USD	2011-08-27	12	1062	Net income attributable to NBP (owners' part); total net income is 259,044 at row 1060
+cash_from_operations	found	273,350	positive	thousands	USD	2011-08-27	12	1090	Net cash provided by operating activities, 52 weeks
+capital_expenditure	found	68,343	negative	thousands	USD	2011-08-27	12	1092	Capital expenditures, including interest capitalized; printed in brackets

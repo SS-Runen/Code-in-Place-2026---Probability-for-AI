@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	14,352,994	positive	units	USD	2009-12-31		1498	Total trust capital (Net Asset Value) in the statements of financial condition (rows 1475-1499); ties to total liabilities and trust capital 14,715,935 minus total liabilities 362,941 and to the statement of changes in trust capital row 1591
+physical_assets	not disclosed								Commodity pool trust; statements of financial condition rows 1475-1499 list cash, receivables and unrealized gains on contracts only, no property or equipment line
+revenue	found	281,960	negative	units	USD	2009-12-31	12	1556	Total revenues (losses) printed in brackets in the statements of operations (rows 1546-1569); includes realized and unrealized trading results and interest income 8,879
+interest_or_investment_income	found	8,879	positive	units	USD	2009-12-31	12	1555	Interest income line within REVENUES in the statements of operations for 2009
+cash_from_operations	not disclosed								No cash flow statement in the financial statements: audit report (row 1454) names financial condition, investments, operations, changes in trust capital and highlights only; rows 1475-1592 read; the search-hit file lists no cash flow heading
+capital_expenditure	not disclosed								Commodity pool trust with no cash flow statement and no property or equipment; rows 1475-1592 read

@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	271,329	positive	thousands	USD	2009-12-26		131	Condensed balance sheet; ties to total liabilities and shareholders' and members' surplus
+total_liabilities_and_equity	found	271,329	positive	thousands	USD	2009-12-26		146	Closing total of the condensed balance sheet; equals total assets
+equity	unclear	244,960	positive	thousands	USD	2009-12-26		145	Printed line is Total shareholders' and members' surplus 244,960; common stock 8,500 (row 140) is shown outside it and no total equity line is printed (8,500 plus 244,960 would make 253,460, not printed); 17,869 liabilities plus both equals 271,329
+physical_assets	found	6	positive	thousands	USD	2009-12-26		127	Fixed assets, net
+revenue	found	149	positive	thousands	USD	2009-12-26	3	94	Net sales, three months ended Dec 26 2009 (six months 281)
+cash_from_operations	found	219,831	positive	thousands	USD	2009-12-26	6	172	Net cash provided by operating activities, six months; first line net income 237,712 ties to income statement six months
+capital_expenditure	not disclosed			thousands	USD	2009-12-26	6		No capital expenditure line in the cash flow statement (only operating and financing activities shown); read rows 59 to 258

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,138,295	positive	thousands	USD	2012-03-31		111	Successor column at March 31, 2012; the other column is the June 30, 2011 predecessor (1,158,291); ties to total liabilities and equity
+total_liabilities_and_equity	found	2,138,295	positive	thousands	USD	2012-03-31		150	Successor column; equals total assets; liabilities 1,653,977 plus equity 484,318
+equity	found	484,318	positive	thousands	USD	2012-03-31		149	Total stockholders' equity, successor column; 861,043 is the June 30, 2011 predecessor
+physical_assets	found	28,962	positive	thousands	USD	2012-03-31		104	Property and equipment, net, successor column at March 31, 2012; 31,148 is June 30, 2011
+revenue	found	397,194	positive	thousands	USD	2012-03-31	3	160	Three months ended March 31, 2012 (successor); 437,278 is the 2011 quarter; statement is in thousands (program pick of millions was wrong)
+interest_or_investment_income	found	35	positive	thousands	USD	2012-03-31	3	170	Interest income, three months ended March 31, 2012; 68 is the 2011 quarter
+net_income	found	6,630	negative	thousands	USD	2012-03-31	3	175	Net (loss) income, three months ended March 31, 2012, printed in brackets; the 7,087 loss is the 2011 quarter; the -2,218 pick not found in the statements
+cash_from_operations	found	3,083	negative	thousands	USD	2012-03-31	8	218	Successor period July 21, 2011 through March 31, 2012 printed (3,083); 109,920 is the predecessor nine months to March 31, 2011; months approximate (about 8.3); net loss first line 21,470 ties to the nine-month statement
+capital_expenditure	found	8,487	negative	thousands	USD	2012-03-31	8	220	Capital expenditures, successor period July 21, 2011 through March 31, 2012, printed in brackets; 15,533 is the predecessor nine months to March 31, 2011; months approximate (about 8.3)

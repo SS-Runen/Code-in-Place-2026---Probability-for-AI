@@ -1,0 +1,37 @@
+cik	name	form	date_filed	address	length_group	layout_group	bytes	rows_between_total_assets_and_cash_from_operations	reports_in_the_stratum
+1320051	Securus Technologies, Inc.	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1320051/0001320051-10-000002.txt	long	no balancing pair	2644926		119
+1359737	Kabel Deutschland Vertrieb und Service GmbH & Co. KG	20-F	2010-07-27	https://www.sec.gov/Archives/edgar/data/1359737/0001193125-10-167111.txt	long	no balancing pair	10230310		119
+1329705	Global Crossing (UK) Finance Plc	20-F	2011-04-22	https://www.sec.gov/Archives/edgar/data/1329705/0001193125-11-105926.txt	long	no balancing pair	2588281		119
+1145238	INSIGHT HEALTH SERVICES HOLDINGS CORP	10-K	2010-09-24	https://www.sec.gov/Archives/edgar/data/1145238/0000950123-10-088611.txt	long	no balancing pair	2314804		119
+1030219	MINERA ANDES INC /WA	40-F	2011-03-30	https://www.sec.gov/Archives/edgar/data/1030219/0001104659-11-017534.txt	long	statements close together	2927745	71	93
+1500108	Global Education & Technology Group Ltd	20-F	2011-06-27	https://www.sec.gov/Archives/edgar/data/1500108/0001193125-11-174081.txt	long	statements close together	2187865	25	93
+109757	COMMERCE GROUP CORP /WI/	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/109757/0001002334-10-000048.txt	long	statements close together	3575682	90	93
+1333191	US Oncology Holdings, Inc.	10-K	2010-03-04	https://www.sec.gov/Archives/edgar/data/1333191/0001193125-10-047932.txt	long	statements close together	3566257	72	93
+1044566	CNA SURETY CORP	10-K	2011-02-18	https://www.sec.gov/Archives/edgar/data/1044566/0000950123-11-015792.txt	long	statements far apart	2227735	134	300
+1415933	TAM AIRLINES S.A.	20-F	2012-03-26	https://www.sec.gov/Archives/edgar/data/1415933/0001292814-12-000685.txt	long	statements far apart	8891527	2372	300
+885708	NUVEEN INVESTMENTS INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/885708/0000950123-10-030692.txt	long	statements far apart	2269227	184	300
+1396886	NCOP IV, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396886/0001104659-11-017992.txt	long	statements far apart	4982190	143	300
+782879	CONTINENTAL MINERALS CORP	20-F	2010-05-07	https://www.sec.gov/Archives/edgar/data/782879/0001062993-10-001470.txt	middle	no balancing pair	1336485		93
+1001065	Power Sports Factory, Inc	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1001065/0001116502-10-000321.txt	middle	no balancing pair	1063835		93
+855667	NEENAH ENTERPRISES, INC.	10-K	2010-01-13	https://www.sec.gov/Archives/edgar/data/855667/0000950123-10-002304.txt	middle	no balancing pair	2018405		93
+1101268	Purple Communications, Inc.	10-K	2010-06-24	https://www.sec.gov/Archives/edgar/data/1101268/0001193125-10-146117.txt	middle	no balancing pair	1994776		93
+1230622	CAPITAL RESERVE CANADA LTD	20-F	2010-08-06	https://www.sec.gov/Archives/edgar/data/1230622/0001144204-10-041979.txt	middle	statements close together	1273581	109	204
+805902	PREVISTO INTERNATIONAL HOLDINGS Inc	10-K	2011-11-01	https://www.sec.gov/Archives/edgar/data/805902/0001002014-11-000520.txt	middle	statements close together	1409514	83	204
+756502	SKYTERRA COMMUNICATIONS INC	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/756502/0001193125-10-041110.txt	middle	statements close together	1909939	103	204
+737561	UCI MEDICAL AFFILIATES INC	10-K	2010-12-28	https://www.sec.gov/Archives/edgar/data/737561/0001193125-10-289059.txt	middle	statements close together	942843	89	204
+895541	DEARBORN BANCORP INC /MI/	10-K	2011-03-21	https://www.sec.gov/Archives/edgar/data/895541/0000950123-11-027340.txt	middle	statements far apart	1308951	126	215
+1422128	PROTECTUS MEDICAL DEVICES, INC.	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1422128/0001213900-10-002006.txt	middle	statements far apart	1540636	134	215
+1278679	MICHAEL FOODS INC/NEW	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/1278679/0001193125-10-067223.txt	middle	statements far apart	1679573	711	215
+1475958	Asia Growth Private Equity 1, Ltd	20-F	2010-12-20	https://www.sec.gov/Archives/edgar/data/1475958/0001437749-10-004473.txt	middle	statements far apart	1053079	355	215
+830056	UNITED INVESTORS INCOME PROPERTIES	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/830056/0000711642-10-000089.txt	short	no balancing pair	557398		164
+1709477	Nexe Blockchain Inc.	10-K	2018-04-04	https://www.sec.gov/Archives/edgar/data/1709477/0001021432-18-000109.txt	short	no balancing pair	59597		164
+1323051	SRKP 2 INC	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/1323051/0001144204-11-010376.txt	short	no balancing pair	595259		164
+310485	NATIONAL PROPERTY INVESTORS III	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/310485/0000711642-10-000065.txt	short	no balancing pair	591346		164
+1439570	Advanced Water Technology Holdings, Inc.	10-K	2011-04-14	https://www.sec.gov/Archives/edgar/data/1439570/0001171520-11-000305.txt	short	statements close together	448182	74	274
+1124019	360 GLOBAL WINE CO	10-K	2013-03-29	https://www.sec.gov/Archives/edgar/data/1124019/0001124019-13-000023.txt	short	statements close together	754823	76	274
+1094572	ICOP DIGITAL, INC	10-K	2010-03-19	https://www.sec.gov/Archives/edgar/data/1094572/0001193125-10-061850.txt	short	statements close together	618238	94	274
+1411096	MADISON AVE. MEDIA, INC.	10-K	2010-11-15	https://www.sec.gov/Archives/edgar/data/1411096/0001096906-10-001519.txt	short	statements close together	731083	99	274
+1278129	Osteologix, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1278129/0000950123-10-030616.txt	short	statements far apart	651744	144	73
+1413181	SECURITY SOLUTIONS GROUP, INC.	10-K	2010-04-05	https://www.sec.gov/Archives/edgar/data/1413181/0001023175-10-000084.txt	short	statements far apart	343516	176	73
+1330365	Greenville Federal Financial CORP	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/1330365/0000950123-10-049752.txt	short	statements far apart	308151	128	73
+1085129	ZEALOUS, INC.	10-K	2010-08-20	https://www.sec.gov/Archives/edgar/data/1085129/0001227528-10-000128.txt	short	statements far apart	215557	154	73

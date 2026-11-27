@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-07-31	 	79	printed as a dash; balance sheet column heading reads January 31, 2009 for the prior column (apparent typo)
+total_liabilities_and_equity	found	0	positive	units	USD	2010-07-31	 	90	printed as a dash
+equity	found	0	positive	units	USD	2010-07-31	 	89	total stockholders deficit printed as a dash at July 31, 2010
+physical_assets	not disclosed	 	 	 	 	 	 	 	no property or equipment line; only cash line shown
+revenue	found	0	positive	units	USD	2010-07-31	3	99	printed as a dash; three months ended July 31, 2010
+interest_or_investment_income	not disclosed	 	 	 	 	 	 	 	no such line in the statements of operations
+net_income	found	1,000	negative	units	USD	2010-07-31	3	104	net loss for three months ended July 31, 2010
+cash_from_operations	found	4,000	negative	units	USD	2010-07-31	6	155	net cash used in operating activities for six months ended July 31, 2010
+capital_expenditure	not disclosed	 	 	 	 	 	 	 	no investing activities shown in cash flow statement

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	872,354	positive	thousands	USD	2009-12-31		1960	Consolidated balance sheet rows 1937-1984; ties to total liabilities and stockholders' equity at row 1983 (872,354); the 870,342 of row 1640 is an average balance table
+total_liabilities_and_equity	found	872,354	positive	thousands	USD	2009-12-31		1983	Consolidated balance sheet; equals total assets row 1960
+equity	found	77,462	positive	thousands	USD	2009-12-31		1982	Total stockholders' equity, consolidated balance sheet; no non-controlling interest shown; ties to equity statement row 2078 (77,462); 75,526 of row 1652 is an average balance
+physical_assets	found	12,966	positive	thousands	USD	2009-12-31		1953	Premises and equipment, net, consolidated balance sheet
+revenue	not disclosed								Bank holding company (savings bank); income statement rows 1990-2040 read; no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	43,588	positive	thousands	USD	2009-12-31	12	2004	Total interest and dividend income, consolidated statements of operations
+net_income	found	435	positive	thousands	USD	2009-12-31	12	2037	Net income (loss), consolidated statements of operations; ties to cash flow statement row 2093 (435) and equity statement row 2072
+cash_from_operations	found	1,385	positive	thousands	USD	2009-12-31	12	2116	Net cash provided by operating activities, consolidated statements of cash flows (statement is in thousands)
+capital_expenditure	found	3,518	negative	thousands	USD	2009-12-31	12	2126	Purchases of premises and equipment, printed in brackets, consolidated statements of cash flows

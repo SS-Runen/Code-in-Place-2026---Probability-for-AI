@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	196	positive	units	USD	2010-12-31		697	Only asset is cash 196; no line labelled total assets is printed, the unlabelled closing total is 196 (row 708)
+total_liabilities_and_equity	found	196	positive	units	USD	2010-12-31		708	Closing total printed without a label
+equity	found	147,804	negative	units	USD	2010-12-31		707	Total Stockholders' Equity (Deficit)
+physical_assets	not disclosed			units	USD	2010-12-31				No property, plant or equipment on the balance sheet
+interest_or_investment_income	not disclosed			units	USD	2010-12-31	12			No such line in the statement of operations
+net_income	found	36,477	negative	units	USD	2010-12-31	12	724	NET (LOSS) for the year ended 2010-12-31
+cash_from_operations	found	36,477	negative	units	USD	2010-12-31	12	765	Net Cash (Used In) Operating Activities, year 2010 column; row 534 pick is not a statement
+capital_expenditure	not disclosed			units	USD	2010-12-31	12			No investing activities in the cash flow statement

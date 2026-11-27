@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	580,005	positive	units	USD	2011-06-30	12	631	Consolidated Statements of Income (rows 609-636), net income applicable to common shareholders; ties to cash flow row 697 and equity statement row 688; the 580 in selected data (row 361) is in thousands
+cash_from_operations	found	1,739,120	positive	units	USD	2011-06-30	12	713	Consolidated Statements of Cash Flows (rows 693-731), net cash provided by operations; no discontinued operations shown
+capital_expenditure	found	1,081,810	negative	units	USD	2011-06-30	12	715	Consolidated Statements of Cash Flows, acquisition of property and equipment, printed in brackets; matches segment capital expenditures total at row 1172

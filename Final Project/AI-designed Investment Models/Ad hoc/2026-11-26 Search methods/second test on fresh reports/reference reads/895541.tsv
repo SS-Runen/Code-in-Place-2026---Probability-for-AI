@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	915,684	positive	thousands	USD	2010-12-31		1528	Consolidated balance sheet (Exhibit 13)
+total_liabilities_and_equity	found	915,684	positive	thousands	USD	2010-12-31		1545	Consolidated balance sheet (Exhibit 13)
+equity	found	26,959	positive	thousands	USD	2010-12-31		1544	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	19,195	positive	thousands	USD	2010-12-31		1524	Premises and equipment, net
+revenue	unclear	46,973	positive	thousands	USD	2010-12-31	12	1557	The bank's income statement has no line for total revenue or net sales; number given is total interest income; total non-interest loss is (4,006) at row 1575; the income statement was not summed
+interest_or_investment_income	found	46,973	positive	thousands	USD	2010-12-31	12	1557	Total interest income; components: interest on loans 45,668 (row 1553), on securities 967 (row 1554), on deposits with banks 337 (row 1555), on federal funds 1 (row 1556)
+net_income	found	14,249	negative	thousands	USD	2010-12-31	12	1591	Net loss, printed in brackets; no non-controlling interest shown
+cash_from_operations	found	12,143	positive	thousands	USD	2010-12-31	12	1654	Net cash provided by operating activities
+capital_expenditure	found	112	negative	thousands	USD	2010-12-31	12	1662	Purchases of property and equipment, printed in brackets
+shares	found	7,685,706	positive	units	unclear	2011-03-18		51	Cover page: shares of common stock outstanding; only one class; currency not applicable

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2010-03-31	3	147	printed as a dash for the three months ended March 31 2010; quarterly report
+interest_or_investment_income	not disclosed			units	USD	2010-03-31	3		no interest or investment income line; only interest expense
+net_income	found	4,135,067	negative	units	USD	2010-03-31	3	162	net loss for the three months ended March 31 2010; column order is 2009 then 2010
+capital_expenditure	found	0	positive	units	USD	2010-03-31	9	199	line Fixed assets printed as a dash for nine months ended March 31 2010 (435,149 in the 2009 column)

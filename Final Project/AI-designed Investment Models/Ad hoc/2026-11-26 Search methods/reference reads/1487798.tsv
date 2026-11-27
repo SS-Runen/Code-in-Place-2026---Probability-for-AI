@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	52,041,735	positive	units	USD	2017-12-31		1886	Statements of Assets, Liabilities, and Trust Corpus (modified cash basis, not GAAP)
+total_liabilities_and_equity	found	52,041,735	positive	units	USD	2017-12-31		1895	Total Liabilities and Trust Corpus
+equity	found	50,862,884	positive	units	USD	2017-12-31		1893	Trust corpus (17,605,000 common units); only liability is distributions payable 1,178,851 at row 1892
+physical_assets	found	50,325,174	positive	units	USD	2017-12-31		1884	Net royalty interest in gas properties (352,100,000 less accumulated amortization 301,774,826); royalty interests, not owned PP&E, closest equivalent
+revenue	found	6,874,593	positive	units	USD	2017-12-31	12	1907	Royalty income = Net proceeds to Trust; year ended 2017-12-31
+interest_or_investment_income	found	5,976	positive	units	USD	2017-12-31	12	1911	Interest income, Statements of Distributable Income
+net_income	found	5,731,303	positive	units	USD	2017-12-31	12	1913	Distributable income available to unitholders; the statement has no line called net income (modified cash basis, amortization charged to trust corpus)
+cash_from_operations	not disclosed		positive	units	USD	2017-12-31	12		No cash flow statement; the report holds only statements of assets/liabilities/trust corpus, distributable income and trust corpus
+capital_expenditure	not disclosed		positive	units	USD	2017-12-31	12		No cash flow statement; the Trust makes no capital expenditures and none are stated
+shares	found	17,605,000	positive	units	USD	2018-03-16		65	Common Units of beneficial interest outstanding as of March 16, 2018 (cover); units, not currency

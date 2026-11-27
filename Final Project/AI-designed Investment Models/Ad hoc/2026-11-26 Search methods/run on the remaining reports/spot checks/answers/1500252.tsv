@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	838,414	positive	thousands	RMB	2015-12-31		5534	Consolidated statements of financial position (F-5), RMB'000 column for December 31, 2015; the US$'000 column shows 129,429; the 656,543 and 135561 picks come from selected data tables or other lines; ties to total equity and liabilities 838,414
+total_liabilities_and_equity	found	838,414	positive	thousands	RMB	2015-12-31		5553	Total equity and liabilities, December 31, 2015, RMB'000; equals total assets; 179,093 liabilities + 659,321 equity = 838,414
+equity	found	659,321	positive	thousands	RMB	2015-12-31		5552	Total equity at December 31, 2015, RMB'000; non-controlling interests are nil (printed as a dash), so equals equity attributable to owners of the Company
+physical_assets	found	5,374	positive	thousands	RMB	2015-12-31		5528	Property and equipment (note 18), non-current assets, December 31, 2015, RMB'000
+revenue	found	608,542	positive	thousands	RMB	2015-12-31	12	5484	Revenues, year ended December 31, 2015, consolidated statement of profit or loss (F-4), RMB'000; the 675,294 pick is from selected data (a different period)
+interest_or_investment_income	not disclosed							5483	Income statement rows 5477-5509 show no interest or investment income line (only Other gains and losses 28,456 at row 5493 and Share of results of associates 19,411); interest income 19,397 appears only as an adjustment in the cash flow statement (row 5606) and in note 8 (row 6613)
+net_income	found	44,712	positive	thousands	RMB	2015-12-31	12	5503	Profit attributable to owners of the Company, year ended December 31, 2015 (total profit 43,503 at row 5501 includes non-controlling interests of (1,209)); 135,561 pick is an older year's column in selected data
+cash_from_operations	found	30,469	positive	thousands	RMB	2015-12-31	12	5623	Net cash from (used in) operating activities, year ended December 31, 2015, RMB'000; no discontinued operations shown
+capital_expenditure	found	1,849	negative	thousands	RMB	2015-12-31	12	5629	Purchases of property and equipment, printed in brackets, year ended December 31, 2015, RMB'000

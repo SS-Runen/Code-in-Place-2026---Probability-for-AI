@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	162,995	positive	thousands	USD	2009-12-31		1749	consolidated balance sheet total, unlabelled line
+total_liabilities_and_equity	found	162,995	positive	thousands	USD	2009-12-31		1769	closing total, ties to total assets
+equity	found	91,704	positive	thousands	USD	2009-12-31		1768	total stockholders equity, unlabelled line; ties to equity statement row 1849
+physical_assets	found	71,263	positive	thousands	USD	2009-12-31		1746	Property and equipment, net
+revenue	found	222,380	positive	thousands	USD	2009-12-31	12	1781	Net sales, statement of operations
+interest_or_investment_income	not disclosed		positive	thousands	USD	2009-12-31	12		no interest or investment income line in the statement of operations; only Other income net 1,517 (row 1788) which is not specified as interest; notes not read in full
+net_income	found	6,964	positive	thousands	USD	2009-12-31	12	1797	Net earnings; ties to cash flow row 1864
+cash_from_operations	found	13,910	positive	thousands	USD	2009-12-31	12	1889	Net cash provided by operating activities
+capital_expenditure	found	15,019	negative	thousands	USD	2009-12-31	12	1892	Purchase of property and equipment, printed in brackets

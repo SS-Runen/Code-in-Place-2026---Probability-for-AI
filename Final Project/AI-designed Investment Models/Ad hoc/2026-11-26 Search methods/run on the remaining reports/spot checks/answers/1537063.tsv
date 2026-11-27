@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,157.2	positive	millions	CAD	2016-12-31		4034	Consolidated Balance Sheets (CDN$ millions); rows 4021-4047 read
+total_liabilities_and_equity	found	6,157.2	positive	millions	CAD	2016-12-31		4047	Equals total assets; ties
+equity	found	3,162.4	positive	millions	CAD	2016-12-31		4046	Total equity including non-controlling interest 2,283.4 (unitholders' equity 879.0); also row 4090
+physical_assets	found	6,081.3	positive	millions	CAD	2016-12-31		4028	Investment properties total (commercial properties 5,397.0 plus commercial development 684.3); the number stands on an unlabeled subtotal row under the heading Investment properties at row 4025; this REIT has no separate PP&E line
+revenue	found	522.5	positive	millions	CAD	2016-12-31	12	4054	Commercial property revenue, the only revenue line and first line of the income statement
+interest_or_investment_income	not disclosed								Income statement rows 4050-4066 show no interest, investment or dividend income line (only interest expense 91.6)
+net_income	found	26.8	positive	millions	CAD	2016-12-31	12	4062	Owners' part (unitholders); total net income and comprehensive income 95.5 (row 4060), non-controlling interest 68.7; cash flow statement starts from 95.5 (row 4097)
+cash_from_operations	found	154.4	positive	millions	CAD	2016-12-31	12	4106	Cash flows provided by operating activities; no discontinued operations line
+capital_expenditure	found	241.4	negative	millions	CAD	2016-12-31	12	4110	Capital expenditures commercial development, printed in brackets (241.4); main (larger) line; commercial properties line is (61.8) at row 4109

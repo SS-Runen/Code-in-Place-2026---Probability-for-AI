@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 681-708: only line is Cash (dash for 2009), total assets dash; no property or equipment line; hit rows 560, 344, 345 are accounting-policy and investment-policy text, not a balance sheet line
+interest_or_investment_income	not disclosed								Read statements of operations rows 713-729: only Revenues (dash), Operating Expense, Administrative Expense, net loss; no interest or investment income line; search hits found no rows
+capital_expenditure	not disclosed								Read cash flow statement rows 769-805: investing activities shows only a total printed as a dash (row 787) and no line for cash paid for property or equipment; hit rows 942, 943, 535 are text about capital expenditures, not a statement line

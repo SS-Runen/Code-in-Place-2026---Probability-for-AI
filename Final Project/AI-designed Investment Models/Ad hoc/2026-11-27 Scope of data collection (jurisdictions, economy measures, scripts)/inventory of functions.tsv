@@ -1,0 +1,800 @@
+path	function	line	lines	nodes	body_fingerprint
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Annual-report price table trial/choose_sample.py	index_rows	19	13	125	fbbcdc653b595214
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Annual-report price table trial/choose_sample.py	main	34	18	283	13b345df9b71a3f7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Annual-report price table trial/extract_price_tables.py	plain_text	25	2	28	61aa63977edece03
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Annual-report price table trial/extract_price_tables.py	first_table	29	9	177	b771a5f3881d033a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Annual-report price table trial/extract_price_tables.py	main	40	24	342	2ac5c04099f3ddf1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py	group_of	32	12	74	fe6205ed0196935a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py	extract	46	46	638	c939cb1650212a71
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py	main	94	15	152	e8b0d8c4b8202ce8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/delete_partial_files.py	main	24	16	216	0bd9242141a75909
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/find_size_of_companies.py	size	23	22	222	ddaac47fd3b8997b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/find_size_of_companies.py	main	47	16	202	35a04fffd7c6bed9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/read_reports_for_items.py	load	48	5	50	1777dc265055c75e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/read_reports_for_items.py	search	55	26	323	78f0063f0b2b6af2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Essential items/read_reports_for_items.py	main	83	70	1030	faa94e7deee9dc45
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Gemini report stock-take/list_references.py	references_from_text	32	24	278	ba98f8faeb52020e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Gemini report stock-take/list_references.py	link_targets	58	5	79	24b96c56c2b6ade7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Gemini report stock-take/list_references.py	code_like_words	65	7	62	117cd44ec82a74a1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Gemini report stock-take/list_references.py	main	74	51	717	c0e90ab488c74c16
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/classify_text_search_results.py	decides	31	13	161	9de3442f14c9ba58
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/classify_text_search_results.py	main	46	23	376	2dec9f7469be8a51
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/pick_text_trial.py	grp	4	8	70	34031687c45b4c95
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/read_reports_again.py	load	33	5	50	1777dc265055c75e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/read_reports_again.py	rows_of_interest	40	18	252	0d53f69e9d545011
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/read_reports_again.py	statement_rows	63	20	225	54dd0aea4f2b17ef
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Profit search/read_reports_again.py	main	85	52	668	74ab9893c259406e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_alpha_vantage_delisted.py	main	16	38	459	5f01bc0ff82968d4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_bea_monthly_series.py	main	17	48	616	2beb7c508c244dd0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_revenue_by_geography.py	lines_of	20	8	78	1a5e93d5bc821d03
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_revenue_by_geography.py	is_country_code	30	2	27	fa9f482861dfc06d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_revenue_by_geography.py	main	34	73	920	2b97f6f0493408a8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_sec_frames.py	read_frame	16	9	102	5695846dea064df0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_sec_frames.py	common_count	27	2	31	7f5f1625aa4eccd1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-25 Rulings follow-up/count_sec_frames.py	main	31	32	406	d1adddcede8b9934
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Sample of values from text/print_sample.py	module	26	6	64	fb69774101a17ea5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Sample of values from text/print_sample.py	main	34	48	769	2320bbd8e011c05c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/acceptance_rules.py	main	22	45	849	2fd1dd7aa36de827
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/agreement_table.py	main	28	44	630	99b15bf69a5256ed
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/check_spot_check_answers.py	faults_of	17	23	313	b1abc610d1689760
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/check_spot_check_answers.py	main	42	17	224	a1b6d207bb709bfb
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/classify_failures.py	load	29	6	61	f56ceb13fc6a784c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/classify_failures.py	candidate_rows	41	7	119	15f97361b32dd43e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/classify_failures.py	main	50	58	781	2641d886f5573ff9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	value_of	37	10	89	1155bd0ba146573b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	facts_for	49	7	82	db649bb68e04789e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	verdict	58	24	315	806270fadfb6b499
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	main	84	39	565	4cc2e386a36d0e50
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	close	75	2	38	9a6de61a4ab8d7d4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_answers_with_company_facts.py	length_ok	67	5	60	c5ee5527bf522d98
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/compare_before_after_hits.py	load	13	5	50	b60a7b66596dd1ef
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/coverage_of_combinations.py	main	25	79	1263	5f306760b183226f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/coverage_of_combinations.py	score	85	10	111	0a88bac02cfe8085
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/draw_sample.py	table	32	3	44	f1aca97fa00ddb1b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/draw_sample.py	main	37	53	1013	0ad6b35b548cf712
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/evaluate_two_readers.py	main	20	53	883	d282cd75ebb134a0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/fetch_remaining_and_write_texts.py	module	28	6	64	fb69774101a17ea5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/fetch_remaining_and_write_texts.py	main	36	65	713	5b826a6a28923808
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/fetch_sample_and_write_texts.py	module	26	6	64	fb69774101a17ea5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/fetch_sample_and_write_texts.py	main	34	46	566	ad38abc690f1ef20
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	amounts_of	69	20	240	24f87a9bb252df41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	is_date_heading	91	3	43	2f5eb5b5819df710
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	dates_in	96	21	346	4966a3820acb1a38
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	parse	119	20	292	aaf436cb32c5e5f8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	last	141	2	35	7117efb8c180a460
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	same_amounts	145	3	84	411ce63d78e536af
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	balancing_pairs	150	18	303	fc08b8fdb3e12eb0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	title_above	170	6	100	84da5ee5db2adac1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	statement_after_title	178	19	283	e3498f3ed7d34c41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	column_count	199	3	52	500562820be41583
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	heading_zone	204	3	76	327d6fb735a71424
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	latest_column	209	12	172	d6c07173559d1da1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	scale_of	223	6	58	90b55a0012502ca3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	read_statement	231	8	142	840554cc073ac26b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	value_at	241	5	62	725ea70e2441d859
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	name_with_row_before	248	4	91	730cc35d98477e65
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	read_report	254	149	3273	f653145d15bffd58
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	documents_of	405	11	97	01790c2fc015a7b8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	answers_of_file	418	10	96	05c10adbd7829592
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	main	430	29	306	82a558434b8fc891
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	other_title_between	259	2	88	ec8a38c60110f92c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the second test, kept 2026-11-26).py.txt	give	309	4	68	31b35a2bbf120b1b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	amounts_of	69	20	240	24f87a9bb252df41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	is_date_heading	91	3	43	2f5eb5b5819df710
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	dates_in	96	21	346	4966a3820acb1a38
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	parse	119	20	292	aaf436cb32c5e5f8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	last	141	2	35	7117efb8c180a460
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	same_amounts	145	3	84	411ce63d78e536af
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	balancing_pairs	150	18	303	fc08b8fdb3e12eb0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	title_above	170	6	100	84da5ee5db2adac1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	statement_after_title	178	19	283	e3498f3ed7d34c41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	column_count	199	3	52	500562820be41583
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	heading_zone	204	3	76	327d6fb735a71424
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	latest_column	209	12	172	d6c07173559d1da1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	scale_of	223	6	58	90b55a0012502ca3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	read_statement	231	13	296	3a84fca33a3d24ef
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	value_at	246	5	62	725ea70e2441d859
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	name_with_row_before	253	4	91	730cc35d98477e65
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	read_report	259	150	3323	4eecc27f8895a828
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	documents_of	411	11	97	01790c2fc015a7b8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	answers_of_file	424	10	96	05c10adbd7829592
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	main	436	29	306	82a558434b8fc891
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	other_title_between	264	2	88	ec8a38c60110f92c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader (as frozen for the third test, kept 2026-11-26).py.txt	give	314	4	68	31b35a2bbf120b1b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	amounts_of	69	20	240	24f87a9bb252df41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	is_date_heading	91	3	43	2f5eb5b5819df710
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	dates_in	96	21	346	4966a3820acb1a38
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	parse	119	20	292	aaf436cb32c5e5f8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	last	141	2	35	7117efb8c180a460
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	same_amounts	145	3	84	411ce63d78e536af
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	balancing_pairs	150	18	303	fc08b8fdb3e12eb0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	title_above	170	6	100	84da5ee5db2adac1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	statement_after_title	178	19	283	e3498f3ed7d34c41
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	column_count	199	3	52	500562820be41583
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	heading_zone	204	3	76	327d6fb735a71424
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	latest_column	209	12	172	d6c07173559d1da1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	scale_of	223	6	58	90b55a0012502ca3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	read_statement	231	13	296	3a84fca33a3d24ef
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	value_at	246	5	62	725ea70e2441d859
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	name_with_row_before	253	4	91	730cc35d98477e65
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	read_report	259	155	3467	16f0f0a120815d21
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	documents_of	416	11	97	01790c2fc015a7b8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	answers_of_file	429	10	96	05c10adbd7829592
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	main	441	29	306	82a558434b8fc891
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	other_title_between	264	2	88	ec8a38c60110f92c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/independent_reader.py	give	314	4	68	31b35a2bbf120b1b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/list_bank_revenue_answers.py	selected	17	4	103	faa2e25850deb15c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/list_bank_revenue_answers.py	tests	23	15	204	b03c59054bcac7f9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/list_bank_revenue_answers.py	main	40	23	259	4f1a74e6937d25f8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/merge_spot_checks.py	main	18	29	422	d0f9638fbd225fbb
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/print_misses.py	table	5	3	28	bb3603e641b12969
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	digits	30	4	37	7484531162564e59
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	answers_of	36	7	77	63df56ba3af542e3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	picks_of	45	13	202	8b34646ba99dfc55
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	row_text	60	5	35	204ce42306c2e0a0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	number_in_row	67	6	51	2cc801845f1343e8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/review_spot_check_answers.py	main	75	72	1089	f944f984cba14c62
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/score_methods.py	digits	30	5	62	112390e01a65a26d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/score_methods.py	reference	37	9	128	6a611315742b3483
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/score_methods.py	main	48	59	938	918fa9e2690f50d7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	module	49	6	64	fb69774101a17ea5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	documents_of	60	17	190	ae54e784651c548c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	tokens	79	3	70	daa36d4259e312bc
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	bm25_regions	84	22	390	43dcec0dd58e031c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	boolean_regions	108	38	588	e6f175db3c86020e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	structure_regions	148	32	693	cc2899ae53d0b455
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	cluster_regions	182	37	731	cd207f948670f5e5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	take_in_cluster	221	16	347	1bb16cf3827dcb74
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	take_in_regions	239	19	261	a1abb77855be2126
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	answers_of_document	260	14	229	78bd39a4efada117
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	answers_of_report	276	18	291	f363bb6d1e7fee20
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	vote	296	9	196	a49250ba9bee6298
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods (as scored first, six methods).py.txt	main	307	24	280	e6ed62e81a61bbe9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	module	52	6	64	fb69774101a17ea5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	documents_of	63	17	190	ae54e784651c548c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	tokens	82	3	70	daa36d4259e312bc
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	bm25_regions	87	22	390	43dcec0dd58e031c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	boolean_regions	111	38	588	e6f175db3c86020e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	structure_regions	151	32	693	cc2899ae53d0b455
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	cluster_regions	185	37	763	e887bf08ec33e75c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	take_in_cluster	224	16	371	9a4293c4df02b187
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	unnamed_totals	246	30	598	99ca786a919c3c0f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	after_rules	278	20	419	6951aa1b9db39b40
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	take_in_regions	300	19	261	a1abb77855be2126
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	answers_of_document	321	14	229	78bd39a4efada117
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	combined_of_report	337	22	446	1d135676b7467735
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	answers_of_report	361	19	322	5b4943948be6ac0c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	vote	382	9	196	a49250ba9bee6298
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	main	393	24	284	b381bf333cbf2b9d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/search_methods.py	answer	339	3	86	044ee83b62d2486d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/settle_by_identity.py	settle	16	12	151	f12054ac704a1a3f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/settle_by_identity.py	tests	30	17	262	2da0beb8de1ad338
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/settle_by_identity.py	main	49	23	225	f3f4b1066fe783b7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/stages_of_failures.py	main	28	33	415	904119f474b19d4b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/test_independent_reader.py	numbered	15	2	44	4a52b68a5a387a53
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/test_independent_reader.py	read	19	2	21	372878333b151d99
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/test_independent_reader.py	short	23	3	47	7e52292bb8a3b9a4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	is_number_row	50	3	43	efcb58cf857a31a8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	table_rows	55	8	113	1ab2ec8bc1ea2e0e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	matches	65	2	36	d6c7a74586ba4c67
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	headings_of	69	3	84	45669d0436beded8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	is_heading	74	5	85	c8a64a9c61f10e2c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	joined_labels	81	8	141	d9575fbe2ab3968a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	unlabelled_rows	91	7	106	ef661a687f226270
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	context_of	100	3	87	9b8bd0dfbd6ca41c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	hits_of	105	10	247	0f4e0fcef93a3139
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	items_of_request	117	3	53	e7feeb24a36842f9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	answer_lines_text	122	4	45	571b6abef764d422
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	page_of	128	19	363	b381ca69d04b66ea
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	rows_of_text	149	8	87	e5566f539658d749
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	tests	159	23	475	93df610d705bbb70
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	coverage	184	32	467	991325ea13b92b85
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_search_hits.py	main	218	38	397	dfe19f498f2dccdd
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_spot_check_requests.py	main	22	44	578	2ea085e726a0dfca
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-26 Search methods/write_spot_check_requests_two_readers.py	main	24	55	728	b20780b000bd664f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	task_file_of	32	8	33	3acaa3b677d525e6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	company_in_text	55	7	31	c01e4d07e936802e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	template_of	64	7	52	edcf150830399b96
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	template_id	73	3	23	31ee712cd1b8ca33
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	local_time	78	6	38	780d56bb2001f0c8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	tool_uses	86	8	61	dd5c405ede2a1fa8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	tool_results	96	14	128	1c138a90ac940235
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	scan_transcript	112	51	432	dea2f16ac119ff6a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/agent_launches_from_transcripts.py	main	165	42	621	14d8313dcfac938f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	normal_quantile	172	3	19	2f2b55ba568f3838
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	_beta_continued_fraction	177	25	339	38b7f6d939cb4c94
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	regularized_incomplete_beta	204	10	163	f652800f0246b33c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	beta_quantile	216	12	89	00fca224214e5016
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	clopper_pearson	230	9	118	71aba3f18203541f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	clopper_pearson_covers	241	8	118	471c9aa595033cfe
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	half_width_at_expectation	251	8	64	38a34ce929fca912
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	upper_bound_if_no_error	261	7	47	d4b3f6ecddc5d27a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	wilson_interval	270	8	166	13bfe266867fa84c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	student_t_cdf	280	4	54	5585858c91f32fa3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	student_t_quantile	286	18	121	ddbba14bec2d51d5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	detectable_higher_rate	306	25	276	080692809a24b3f9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	anova_icc	333	13	262	49f4046dacb578d2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	effective_size	348	21	245	c734877a09e6e5e7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	simple_effective_size	371	15	203	6614aa8cae87548f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	estimate_rate	388	30	478	d2340c9b5cd739e8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	floor_effective_size	420	10	134	34ffc4a36a433199
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	interval_size_and_count	432	16	199	17b575454fdf2b26
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	rate_interval	450	6	71	01e827694892ed92
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	company_order	462	3	26	c7f7ff8365aa23bd
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	sides_of	467	3	28	4da33ce0032dfef6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	currency_class	472	5	29	7a83b59fccd41fc1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	measure_fed	479	3	23	223557d9911d81a1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	parse_lines	484	9	88	e950c74ecf59dc51
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	rule_epoch	495	10	80	ed8f3fac8ce3282e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	prompt_version_of	507	11	121	aa3fdfe07b672d66
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	stretch_of_the_run	520	6	59	5041001b48ff20c1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	stretch_label	528	7	81	bd9c2e97b2983da8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	bank_rule_period	537	7	53	97c67d0255da18d6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	last_report_group	546	6	39	ba054aa7ce8cc5cb
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	fiscal_year_window	554	9	72	b659f39bb8bbc572
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	third_of_the_order	565	3	36	12a8671a3b3dd9c0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	merge_forms	570	20	210	674a528f9b89c204
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	tagged_cell	592	19	130	39d91bbc4226bcf5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	tagged_stratum	613	16	137	ba10e60039afc6a8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	tagged_label	631	7	54	119d4321908b1fbe
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	allocate	640	40	524	67f1d12e6f5cf1b2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	order_key	682	3	46	739ddd7639d0f220
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	first_by_key	687	3	70	b134a7882c8cd2ec
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	scaled_budget	692	5	43	c95040f2823e6bfe
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	sha256_of	703	6	56	ada6bb24641d73f0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	read_table	711	13	163	ad06f7c9876753b8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	read_features	726	3	56	c718c57874a3ee2b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	read_prompt_versions	731	8	163	0df44605ec16f246
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	company_information	741	20	273	17597b949dd2e15a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	scan_frame	763	62	868	92c0bec666dc21d6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	kind_of	831	7	46	96afc522ed620a3d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	agent_base	840	6	55	7ea01d402a199441
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	build_text_strata	848	46	678	bf0395435e746669
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	domain_count	896	11	167	8aca0a7d1c987025
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	stratum_part	909	4	117	a9ebf9023777fd95
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	parts_of	915	2	79	4e37016d4c9f7201
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	allocate_text	919	19	418	91e75182d55518b5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	build_tagged_strata	940	14	180	e5b043a3148d044d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	allocate_tagged	956	18	280	ce53e008f7708e4c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	show	980	6	39	a1fb62a3a9502c6c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_table	988	7	94	dcf4648ed3515b0a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	points	997	3	28	4a0a00d6fd7c7c70
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	whole	1002	4	31	9376c3f1ee75ebdb
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	precision_cells	1008	5	84	1d8c3dd2dcf1e1c0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_frame_counts	1018	21	465	6fbd29915015c36f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_versions	1041	39	965	04a3c9d6939ead27
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_goal_use	1082	39	652	399a08aaf0bf4cf3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	how_read	1123	4	41	a9609d976d8fe510
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_text_plan	1129	142	3091	86a1a1794fa1f796
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_tagged_plan	1273	68	1488	55910b4e1c25419e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	draw_rows	1347	46	873	bbce9ff1b49e710d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	sample_lines	1395	6	93	6ab0f960b8a44a14
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_sample_make_up	1403	10	190	dee6030761b676f2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	pooled_floor	1419	5	86	027d464a196d2f51
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	simulate_coverage	1426	73	1270	17c95fb7150d6289
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_known_counts	1501	8	136	e2a87e7d628fcda0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	print_icc	1511	13	278	d9eaece988ad7e4c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	self_test	1526	106	2890	cfe0f7fe0ddbc120
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	parse_arguments	1638	45	639	ec3e3b35a6eed801
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	main	1685	211	3508	200bffb5450df4c6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	shortfall	314	4	116	bcfa2e407b5ba1cf
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	add	1086	11	196	96ccb80c48f96870
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	expected_lines	1144	2	72	d7ddd6cd074aa2a6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	pair_table	1181	18	389	0b724015fd0201a2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	extras	1359	4	104	dc89a880c93b63c9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	check	1530	2	23	986ca553f09e45f1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	binomial_cdf	1533	2	60	3c082de9895437c5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	text_strata_for	1743	2	51	d44466c638fe7437
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	in_scope	1748	2	42	5f9fdbcf978f5b73
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	tagged_total	1751	2	27	58d9f9c41b111d6e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	text_domain	1809	5	107	077d3069d71c58d7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	tagged_domain	1815	5	84	189695f019cca810
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/allocation_and_draw.py	has	1240	2	41	5d5c5d178de9199f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	read_tsv	119	4	30	bb3603e641b12969
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	binomial_lower_tail	125	3	55	fad48a0c06c8280e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	exact_interval_text	130	14	158	e2c1e4c7eed101b7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	tables_of_design_run	146	13	182	260491554daf6b88
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	figure_of_design_run	161	22	195	242b7edaf9b1ba23
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	compute	185	239	4022	114f674fde99d82e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	line_ranges	426	15	133	63927c9b182e2c19
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	main	443	28	311	2edcae325e3e8401
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	solve	132	9	63	93d81483155b1da7
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	row	163	7	57	83ff1ba363cea3d5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py	country	303	2	23	85640883805212e0
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	read_tsv	71	4	30	bb3603e641b12969
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	country_names	77	11	83	4065c101ee2b19c9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	country_of_cover_page	96	31	251	63eb6aea65e82577
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	first_rows	129	10	92	61d243a102cb3a3e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	answer_summary	141	20	152	85a5e5b5f75e2e55
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	items_of_request	163	4	37	318d0929f4708569
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	address_window	169	6	58	7476feebf7c6e2e5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	print_address_sample	177	12	181	9028cad91fbb95c9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	main	191	128	1728	f20f3749f8543902
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/company_features.py	count	308	2	18	eb1b0ca8bd8cd870
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/country_groups_from_memory.py	group_of	26	19	73	72b4fd7dea96ff07
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/country_groups_from_memory.py	main	47	15	214	2454f4ad2ded323f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	world_bank_countries	45	11	104	aa75585d3ceb7bf5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	world_bank_years	58	9	90	15943ef43db85cd4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	bis_periods	69	8	87	cbc75fda1dd0766f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	eurostat_areas	79	13	119	dbfead8ed1a6a7f9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	tier	94	9	29	4368f429e1041dd9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/economy_coverage.py	main	105	63	896	d8af30f4dd5da11d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/prompt_versions_by_line.py	ranges	19	15	133	63927c9b182e2c19
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/prompt_versions_by_line.py	main	36	28	468	c05f4e0c8aab54bf
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	read_tsv	54	4	30	bb3603e641b12969
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	size_bucket	60	10	40	4722834b4a89b1a5
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	period_bucket	72	14	70	244db637f18fa290
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	country_group	88	6	37	db768a65b7d4a7bf
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	agent_version	96	14	65	4164865624e0d960
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	base	112	7	51	7221826476df4e87
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/sampling_frame.py	main	121	89	1137	c7f709f4066d8070
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/summary_tables.py	read_tsv	38	4	30	bb3603e641b12969
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/summary_tables.py	groups_of	44	14	93	96cac686fa98a2f3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/summary_tables.py	year_bucket	60	12	49	c4d4e6947dc52d0a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/summary_tables.py	features_of	74	14	117	43b768234dc78fa3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/summary_tables.py	main	90	83	1108	e784e9a4fb9199db
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/check_report_numbers.py	rows_of	65	4	43	b6a958619a208293
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/check_report_numbers.py	compute	71	118	2620	b1fbd1f412f7c800
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/check_report_numbers.py	main	191	18	187	7171cf7ccaadfa53
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/check_report_numbers.py	slope_text	171	3	94	fa00d293ca8841a4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	first_sentence	38	10	76	dc98965aa75bd6d8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	body_fingerprint	50	7	130	2d124da0794cdacb
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	describe_source	59	21	387	5b184831f46c91e2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	git_states	82	5	107	b98eca60938ad52c
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	code_files	89	11	116	21d01f13ed229c7a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	write_table	102	6	96	b16c00e4d267ea10
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/inventory_of_scripts.py	main	110	72	1429	f3f3c61771b203de
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	tool	60	9	86	8423ef014c2af202
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	table	71	3	25	105076dc673965f3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	write_new_table	76	6	75	524b3f29ee204528
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	home_economy	84	10	94	bad1be5185b2d922
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	size_bucket	96	10	52	f38c74d17e25fb73
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	months_covered	108	3	71	e03bb2570d2638d2
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	tiingo_spans	113	10	151	3a57923b806f6717
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	company_rows	125	61	1053	6c918d528da2d77a
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	command_companies	194	12	234	6a4c0dbde3c6777b
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	read_companies	208	8	67	397e1ada17d98973
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	economy_series	218	7	117	538953b94f3bd56d
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	readings_by_area	227	12	204	f00158f32425519f
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	tier_of	241	26	169	43864430626ecde4
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	economy_rows	269	34	621	36ca4a22b39f03b6
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	command_economies	305	17	318	e62df76bfc20c9c9
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	yearly_measures	324	33	356	8bd32069743c9c99
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	spread_between_economies	359	12	261	31a91cc7d9279722
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	option_list	373	24	493	8d1db86f07e01cd8
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	command_options	399	51	965	2b63ba643d0096e1
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	fixed_effect_slope	452	22	378	cdb05c2972ea0c16
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	profit_cells	476	18	298	91cab9c14eeb8b96
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	quarterly_market_and_measures	496	26	444	6474d553e0b5ccff
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	command_usefulness	524	47	1044	2d9f021ce067d710
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	main	573	11	112	26af258515840824
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	world_bank	330	6	103	7ebae7ef2b0cbbc3
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	bis_yearly_change	337	6	105	783355a8caa5a13e
+Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py	by_quarter	503	8	128	d0436f94edb1da48
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	group_of	43	12	74	c51e4481ae46e778
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	compute_all	57	42	570	275ff82105df3312
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	example_checks	101	23	478	2f1510c28bd29d4c
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	tagged_numbers	126	2	45	7690cf1c2c7248d1
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	spoil	130	2	30	84fdf22d8dffcf50
+Final Project/AI-designed Investment Models/Checks/check_banks_and_insurers.py	main	134	32	371	0626990203141f92
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	read_reports	58	19	246	a0a194a624acca38
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	quartiles	79	3	49	11090764aa424c45
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	compute_tables	84	43	807	ef65bf934b9226a3
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	tagged_numbers	129	2	45	6c903fda28fd9b9f
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	spoil	133	2	30	84fdf22d8dffcf50
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	main	137	28	272	f4089ff588304308
+Final Project/AI-designed Investment Models/Checks/check_coverage_and_spreads.py	cell	92	5	39	735fb5dc137a2191
+Final Project/AI-designed Investment Models/Checks/check_essential_items.py	computed_values	25	51	1238	f3d6ff8493381e46
+Final Project/AI-designed Investment Models/Checks/check_essential_items.py	main	78	19	253	cb16a24e04384afe
+Final Project/AI-designed Investment Models/Checks/check_essential_items.py	count	31	2	20	e2fcd12561802dc5
+Final Project/AI-designed Investment Models/Checks/check_gemini_stock_take.py	tagged_numbers	45	3	45	e87ca8d16672fac0
+Final Project/AI-designed Investment Models/Checks/check_gemini_stock_take.py	reference_entries	50	17	215	a3da704de778d3b4
+Final Project/AI-designed Investment Models/Checks/check_gemini_stock_take.py	computed_values	69	26	448	3fed63e7bb1ea871
+Final Project/AI-designed Investment Models/Checks/check_gemini_stock_take.py	compare	97	3	84	1a0091c2f43067df
+Final Project/AI-designed Investment Models/Checks/check_gemini_stock_take.py	main	102	26	334	5b445102f55de08d
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	read_features	48	28	343	9c9df05d9165c01a
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	ranks	78	14	164	ba3d3b5949ee52b7
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	rank_agreement	94	6	161	131dec1cc94bbc16
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	compute_tables	102	35	527	b12521581eb0fdbf
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	tagged_numbers	139	2	45	1a37dfae39133190
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	spoil	143	2	30	84fdf22d8dffcf50
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	main	147	28	272	f4089ff588304308
+Final Project/AI-designed Investment Models/Checks/check_item_overlap.py	cell	108	5	39	e2e6bc17ef8492f2
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	read_bounded_text	53	6	51	0d17f1bd206da8db
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	read_tsv	61	4	62	8ba65724f9d7d77e
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	fmt	67	3	23	eff1f5a3a6879a8d
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	apple_checks	72	26	443	cdc380371c412a85
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	price_checks	100	14	269	f47078be94e219c4
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	fred_checks	116	12	206	abc7b41709b6bd17
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	tiingo_list_checks	130	27	242	d55df8b2e393f900
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	tiingo_trial_checks	159	7	129	f8e87e8a8cea0f77
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	world_bank_checks	168	18	365	7f5bd65d859bf2cc
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	bis_checks	188	15	227	76b77efa51d31b4e
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	frames_checks	205	8	142	580212c4e49d632b
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	compute_all	215	13	200	d4e3c8918aa232d4
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	tagged_numbers	230	6	71	fbd4e8f9a9fb2f31
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	spoil	238	4	47	0e967ea7e78f6033
+Final Project/AI-designed Investment Models/Checks/check_measures_catalogue.py	main	244	34	396	6cf80eb0e834fafc
+Final Project/AI-designed Investment Models/Checks/check_measures_register.py	rows_of_register	29	3	38	779a9a01c42cefc1
+Final Project/AI-designed Investment Models/Checks/check_measures_register.py	section_13	34	3	28	2069bdad3e57bc3f
+Final Project/AI-designed Investment Models/Checks/check_measures_register.py	names_in_section_13	39	10	139	5198916ea5f99389
+Final Project/AI-designed Investment Models/Checks/check_measures_register.py	main	51	53	962	75aeb64109b508ca
+Final Project/AI-designed Investment Models/Checks/check_measures_register.py	report	58	4	63	efc1ec81e5bb1507
+Final Project/AI-designed Investment Models/Checks/check_profit_text_search.py	read	28	4	38	ba044d71ab7b8569
+Final Project/AI-designed Investment Models/Checks/check_profit_text_search.py	distinct	34	2	29	76bd21db87081e15
+Final Project/AI-designed Investment Models/Checks/check_profit_text_search.py	computed_values	38	51	819	b674312044f52725
+Final Project/AI-designed Investment Models/Checks/check_profit_text_search.py	main	91	19	253	ae38933f7fb5488a
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	read_bounded	40	6	57	23bd515900b33b98
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	frame_values	48	4	71	905352b513b21c82
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	whole	54	2	13	405a03033dc23be5
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	frames_checks	58	35	622	7c61dfed87af98db
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	alpha_vantage_checks	95	14	194	d78c18f047ea038c
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	dbnomics_checks	111	16	207	858de2b790f4b923
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	imf_checks	129	12	169	901dc011a96d8508
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	bea_checks	143	21	294	80c106a3e6933a70
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	research_checks	166	9	146	89dac7cbdbe9709d
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	geography_checks	177	47	658	e422d4f54cb47f6c
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	bis_government_checks	226	13	219	3d35f1c11db1141a
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	apple_definition_checks	241	26	373	41de2ded4b71fb33
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	compute_all	273	10	93	2024dbd65cd661e5
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	saved_values	285	6	42	1164340f97b49baa
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	tagged_numbers	293	3	47	fc70da74dbef463c
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	spoil	298	3	35	05aeb6811b165c0b
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	main	303	50	539	3f7d563d03722ea1
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	dataset	112	2	30	26dabe1224e2fcc6
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	size	115	2	10	3304d5fc38de8e96
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	rows	184	6	65	bd6ac26d1f853e89
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	facts	245	3	47	679f4c1ffa23e729
+Final Project/AI-designed Investment Models/Checks/check_rulings_follow_up.py	at	249	5	95	cc4934168b6ad681
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	read_bounded	34	6	57	23bd515900b33b98
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	whole	42	2	13	405a03033dc23be5
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	statement_set_checks	46	25	377	ecccb1e0b843f6bb
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	company_list_checks	73	21	376	e5162d7b3d646e07
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	full_index_checks	96	20	227	cd1b871636586246
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	benchmark_checks	118	5	123	2fb97ed089253bc5
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	exchange_rate_checks	125	15	315	e9d3af5b2bd37772
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	european_filings_checks	142	3	44	aadfcc0f56989eb3
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	annual_report_price_table_checks	147	15	247	22d1336c9123cd71
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	price_table_sample_checks	164	42	556	164c5b477699e6c9
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	name_key	213	4	50	d8f8e14538d2bd9b
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	name_key_trial_checks	219	31	381	d05ac10c9d1e6d0e
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	built_tables_checks	252	31	524	a60789736dcc4944
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	rebuilt_list_and_split_checks	289	41	633	82836ffc259c8d75
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	compute_all	332	10	97	f3c605361c73d506
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	saved_values	344	6	42	1164340f97b49baa
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	tagged_numbers	352	2	45	7dc03a1ac27bc663
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	spoil	356	2	30	84fdf22d8dffcf50
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	main	360	50	539	3f7d563d03722ea1
+Final Project/AI-designed Investment Models/Checks/check_stage4_sources.py	index_rows	169	10	100	f8be1991661e7673
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	whole	38	2	13	405a03033dc23be5
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	division_of	42	8	64	b76d45aa45708351
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	company_strata	52	30	530	b3a3bc749054b9f2
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	price_spans	84	28	424	257e35ec93073a70
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	compute_all	114	5	46	5159c1d7832b3af1
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	tagged_numbers	121	2	45	af2511157a4c04c2
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	spoil	125	2	30	84fdf22d8dffcf50
+Final Project/AI-designed Investment Models/Checks/check_stage5_report.py	main	129	30	341	31e6de8e5f54d7db
+Final Project/AI-designed Investment Models/Checks/check_values_from_report_text.py	table	20	3	36	8fc2e042aaeb6035
+Final Project/AI-designed Investment Models/General tools/add_log_entry.py	main	21	20	302	33ab9d39ef8e035a
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	name_key	59	4	50	d8f8e14538d2bd9b
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	division_of	65	9	66	b76d45aa45708351
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	quarter_of_file	76	4	45	b54effb8aab19575
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	quarter_bounds	82	6	112	da4207fd1a5872a7
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	index_rows	90	15	138	18d2f9935a724b00
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	sha256_of	107	6	56	f72b02c769d76e84
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	index_files	115	7	73	d17da0da3def8f59
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	read_companies_from_indexes	124	23	295	3ed41990e12012e8
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	command_labels	153	26	304	d684f3b5449fef76
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	read_statement_labels	181	14	203	c550657914039c1b
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	write_table	197	20	245	8e9396b10269d637
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	command_companies	219	25	377	87850926cf9f2e35
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	read_company_names	246	13	177	f7ca8cc9df2415e5
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	command_key	261	44	559	093a25d6e4c1beb7
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	main	307	8	90	870ee437f46d915b
+Final Project/AI-designed Investment Models/General tools/build_company_list.py	rows	226	8	166	891c1755b5ee97a7
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	normalise	47	3	18	c44ea5cd12ec2523
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	curly_quoted	52	3	21	248cb2fe6d0db952
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	quotes_not_in_evidence	64	5	81	9455292d8ae7c903
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	record_rows	71	8	130	b5bc45be1064bce0
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	numbering_gaps	81	3	43	b0c0f6c951902f59
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	bad_references	86	8	93	463dee5d52128bc3
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	tally	96	6	89	05a3b9da7bb09256
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	words_below_line	104	4	49	8f013ea2a7aaa295
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	entry_numbers_in_brackets	110	6	60	22edb671751dd4d2
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	source_blocks	118	13	145	cf8b5ac6692cc9a5
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	source_problems	133	9	120	d4b1f0a8051fd39e
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	index_rows	144	11	126	782d42456f8e9484
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	uncovered	157	5	77	d692f180a68cd4a3
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	backticked_paths	164	8	83	1ab56d0bdad62ba2
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	sha256_file	174	8	55	a41d67a876716637
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	files_of_variant	184	10	97	c12eb421297d0a9a
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	read	196	3	33	a3e57ac54dbed37a
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	main	201	75	778	3f7baad2d6d2cd19
+Final Project/AI-designed Investment Models/General tools/check_helper_files.py	warn	205	4	27	d62061d9e44649f1
+Final Project/AI-designed Investment Models/General tools/choose_commitment_tags.py	family_of	52	8	42	0d633a25286427da
+Final Project/AI-designed Investment Models/General tools/choose_commitment_tags.py	main	62	25	376	7cc7f0a7dc901697
+Final Project/AI-designed Investment Models/General tools/data_loader.py	sha256_and_rows	43	9	91	ddfa441107c187c1
+Final Project/AI-designed Investment Models/General tools/data_loader.py	record_test_reading	54	9	84	429d05d6f1578a93
+Final Project/AI-designed Investment Models/General tools/data_loader.py	rows_of	65	6	62	a3711a33481fcedb
+Final Project/AI-designed Investment Models/General tools/data_loader.py	open_table	73	19	216	dd141ede160e8ebc
+Final Project/AI-designed Investment Models/General tools/data_loader.py	main	94	18	204	547e4121752178f4
+Final Project/AI-designed Investment Models/General tools/download_gate.py	host_is_trusted	105	4	60	fe84df98422f539e
+Final Project/AI-designed Investment Models/General tools/download_gate.py	host_asks_for_contact	111	2	26	14d69048130b3b62
+Final Project/AI-designed Investment Models/General tools/download_gate.py	room_decision	115	4	44	2e798967fa2b773a
+Final Project/AI-designed Investment Models/General tools/download_gate.py	sha256_file	121	8	55	a41d67a876716637
+Final Project/AI-designed Investment Models/General tools/download_gate.py	safe_file_name	131	4	30	9759ce5332035364
+Final Project/AI-designed Investment Models/General tools/download_gate.py	count_name_tokens	137	3	32	25c9fcb0228ff06d
+Final Project/AI-designed Investment Models/General tools/download_gate.py	first_control_byte	142	15	77	99b5a38299f00edb
+Final Project/AI-designed Investment Models/General tools/download_gate.py	count_pdf_names	159	14	109	f5363f7679aafe2f
+Final Project/AI-designed Investment Models/General tools/download_gate.py	screen_pdf	175	29	318	523b76e108006e2e
+Final Project/AI-designed Investment Models/General tools/download_gate.py	screen_zip	206	49	545	26a5be814c73cd7b
+Final Project/AI-designed Investment Models/General tools/download_gate.py	screen_file	257	45	412	08d04ae0634d2fa9
+Final Project/AI-designed Investment Models/General tools/download_gate.py	manifest_header	304	9	5	e35df1ebec9180f8
+Final Project/AI-designed Investment Models/General tools/download_gate.py	count_manifest_rows	315	2	23	5cd88cc3085fca4a
+Final Project/AI-designed Investment Models/General tools/download_gate.py	accept_file	319	22	349	1cd6d6fbba572fd8
+Final Project/AI-designed Investment Models/General tools/download_gate.py	read_auth_header	353	11	125	5cfb18a05c72dcf4
+Final Project/AI-designed Investment Models/General tools/download_gate.py	address_with_key	369	11	72	739bc0c932193404
+Final Project/AI-designed Investment Models/General tools/download_gate.py	read_key_file	382	7	51	ab49e98840547b43
+Final Project/AI-designed Investment Models/General tools/download_gate.py	command_fetch	391	78	793	c6fa69b9a921f9b8
+Final Project/AI-designed Investment Models/General tools/download_gate.py	command_screen	471	12	101	34380ebaf157d53c
+Final Project/AI-designed Investment Models/General tools/download_gate.py	command_unpack	485	57	610	d3ff561070633769
+Final Project/AI-designed Investment Models/General tools/download_gate.py	deleted_files	548	6	53	2fa00e189266aecd
+Final Project/AI-designed Investment Models/General tools/download_gate.py	command_retire	556	39	296	781fa181ec3c6b45
+Final Project/AI-designed Investment Models/General tools/download_gate.py	command_verify	597	24	186	98350cfcd1b4623f
+Final Project/AI-designed Investment Models/General tools/download_gate.py	main	623	32	326	05fabbec560da3d0
+Final Project/AI-designed Investment Models/General tools/download_gate.py	line	99	4	62	8cbc15f7989f0088
+Final Project/AI-designed Investment Models/General tools/download_gate.py	redirect_request	346	5	65	f85959ac0ed0d99e
+Final Project/AI-designed Investment Models/General tools/economy_files.py	world_bank_file	58	3	28	8f03e523c4b94a79
+Final Project/AI-designed Investment Models/General tools/economy_files.py	read_json	63	6	51	bab142fbdf6d6fc3
+Final Project/AI-designed Investment Models/General tools/economy_files.py	world_bank_countries	71	10	106	7f04b5cb83581fed
+Final Project/AI-designed Investment Models/General tools/economy_files.py	world_bank_values	83	9	112	613a6504f8662384
+Final Project/AI-designed Investment Models/General tools/economy_files.py	bis_values	94	18	206	defbf46d60355ad8
+Final Project/AI-designed Investment Models/General tools/economy_files.py	bea_monthly_values	114	14	196	56d2c7ae84db6d06
+Final Project/AI-designed Investment Models/General tools/economy_files.py	bea_series_labels	130	10	121	ea07c0b54cac2645
+Final Project/AI-designed Investment Models/General tools/economy_files.py	french_monthly_factors	142	23	311	ad284d804cf10912
+Final Project/AI-designed Investment Models/General tools/economy_files.py	periods_between	167	9	129	15ec8f4a5406873b
+Final Project/AI-designed Investment Models/General tools/economy_files.py	percent_change	178	8	130	90fe37ff6b702601
+Final Project/AI-designed Investment Models/General tools/economy_files.py	difference	188	4	107	b2f0c3c72dc8d9ac
+Final Project/AI-designed Investment Models/General tools/economy_files.py	yearly_mean_of_quarters	194	4	72	c9a244fd5fad435e
+Final Project/AI-designed Investment Models/General tools/economy_files.py	main	200	21	346	cac0c4d020489c5d
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	classify	76	11	142	b5689695fce6e369
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	is_custom	89	3	18	1c9d0d3853ca58ad
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	command_extract	94	69	1265	855a5760174963a5
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	quarters	165	8	121	73ae93796a2a821d
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	command_run_all	175	44	473	d596e71e4b68e69f
+Final Project/AI-designed Investment Models/General tools/extract_from_statement_files.py	main	221	13	136	1ac40ca3a972fc6d
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	local_time_text	58	5	56	ba518f0bed20a3c2
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	read_bounded_lines	65	20	130	bf97097e73c35e3c
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	text_parts_of_tool_result	87	8	77	c673ef79b5a75d47
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	student_inputs	97	45	374	cde798fefbf81b5e
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	assistant_tool_uses	144	8	79	395a4fefe9f7f757
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	successful_tool_ids	154	13	130	3e87063b94216a52
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	apply_plan_operation	169	8	90	da4576cbc292dcdb
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	strip_paste_ids	179	4	39	e8e0ab83e39c63ca
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	read_secrets	185	15	148	2330e5893ce93f60
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	remove_secrets	202	8	87	f0bea735d15fc665
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	fenced	212	5	68	8ae698c8e14e9edd
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	messages_document	219	17	131	e3834513921eed47
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	questions_document	238	17	213	6053a83636950422
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	sha256_text	257	2	21	ee452b08969abc4b
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	write_file	261	11	65	4d97c6f47596d8f6
+Final Project/AI-designed Investment Models/General tools/extract_log_evidence.py	main	274	87	1036	5791bb483b44675a
+Final Project/AI-designed Investment Models/General tools/find_commitment_facts.py	candidate_facts	49	12	203	c83279178624333c
+Final Project/AI-designed Investment Models/General tools/find_commitment_facts.py	uses_in_annual_reports	63	2	39	416690976511a9fc
+Final Project/AI-designed Investment Models/General tools/find_commitment_facts.py	sha256_of	67	6	56	f72b02c769d76e84
+Final Project/AI-designed Investment Models/General tools/find_commitment_facts.py	main	75	58	814	fa26ba39d54f5c41
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	annual_values	72	25	316	66b8b51d17f94334
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	other_periods	99	30	402	2b9407f3d4e76b9e
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	profit_by_year	131	32	579	c392eaf0a45b5fc2
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	sha256_of	165	6	56	f72b02c769d76e84
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	main	173	80	1147	ddfdc2b5b9772dfa
+Final Project/AI-designed Investment Models/General tools/find_company_profit.py	take	135	4	74	3c5a64a53d6379ec
+Final Project/AI-designed Investment Models/General tools/find_essential_items.py	items_of	73	20	268	f83efc0d34be4f7b
+Final Project/AI-designed Investment Models/General tools/find_essential_items.py	sha256_of	95	6	56	f72b02c769d76e84
+Final Project/AI-designed Investment Models/General tools/find_essential_items.py	main	103	33	527	7eb45548b50343a3
+Final Project/AI-designed Investment Models/General tools/find_physical_assets_and_capex.py	evidence	43	25	281	f0511ba5742a4a4e
+Final Project/AI-designed Investment Models/General tools/find_physical_assets_and_capex.py	main	70	24	311	7eb90982ea61575b
+Final Project/AI-designed Investment Models/General tools/find_revenue.py	income_lines	39	27	279	c82acc0a17b67504
+Final Project/AI-designed Investment Models/General tools/find_revenue.py	main	68	21	295	c59e0a49457e20c2
+Final Project/AI-designed Investment Models/General tools/join_statement_files.py	squash	41	13	147	258f2441cc83f4f9
+Final Project/AI-designed Investment Models/General tools/join_statement_files.py	tie_names	56	23	356	487cdefb673df199
+Final Project/AI-designed Investment Models/General tools/join_statement_files.py	quarter_names	81	2	38	ceb45f836a94142d
+Final Project/AI-designed Investment Models/General tools/join_statement_files.py	main	85	126	1615	05394244f376bfe2
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	load	79	5	50	1777dc265055c75e
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	tokens_in	86	21	267	929a6fd03299540d
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	numbers_in	109	3	31	6e68fe34eed7d5e5
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	is_table_row	114	6	86	ef16e32d3b339bce
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	is_heading_of_years	122	9	81	da8a82d92ad1e6ef
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	candidates_of	133	50	704	2b7b418541914709
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	shares_of	185	13	227	5a3bb5a88db9faad
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	candidates_of_submission	200	19	201	ab3e88b5213d3863
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	pick_column	228	20	238	fe133e7b4c30b9d8
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	choose	250	62	669	0ee91f1d96d7492f
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	command_choose	314	27	472	2fba5d297582c3ed
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	command_rows	343	8	99	9cc40579b2885f13
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	command_run	353	53	821	499e5b75c395a8d7
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	main	408	15	157	3cd1951bd2f173bb
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	take	261	3	31	13268be6638a45fe
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text (as it stood for the second run and the first scoring, kept 2026-11-26).py.txt	first_number	265	2	28	e01f0410be5b8f2a
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	load	87	5	50	1777dc265055c75e
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	tokens_in	94	22	273	18f8472d3c866cc8
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	numbers_in	118	3	31	6e68fe34eed7d5e5
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	is_table_row	123	6	86	ef16e32d3b339bce
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	is_heading_of_years	131	12	126	eaefe803865e1620
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	candidates_of	145	66	962	89340d301bbd4e4c
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	shares_of	213	13	229	49e0f3469c1c3b21
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	candidates_of_submission	228	19	201	ab3e88b5213d3863
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	pick_column	256	22	296	826971ed990d873e
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	choose	280	62	669	0ee91f1d96d7492f
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	command_choose	344	27	482	76ec0f6d2a5f4d2e
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	command_rows	373	8	99	9cc40579b2885f13
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	command_run	383	53	821	499e5b75c395a8d7
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	main	438	15	157	3cd1951bd2f173bb
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	take	291	3	31	13268be6638a45fe
+Final Project/AI-designed Investment Models/General tools/read_values_from_report_text.py	first_number	295	2	28	e01f0410be5b8f2a
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	clean	84	3	46	7f5b1dd65b06e69b
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	passages_of_document	89	17	145	e0e78dd232cdd6a6
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	passages_of_submission	108	15	183	3a61e8cbbda19237
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	amounts_in	125	9	100	d1b11f3406298f8d
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	families_in	136	2	30	4b051d6b2d4cc055
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	is_heading	140	3	62	8af3c84f93ddf387
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	search_submission	145	93	1080	c2109336e8690d6a
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	number_of	240	11	96	e038fb9d1a96ba15
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	amount_is_held	253	15	198	d9fe1735a5cf4118
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	read_text	270	5	48	531e3a8e2e3a2d0d
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	command_search	277	20	264	331fd54d344d9af0
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	command_recall	299	10	189	468775cbf1094625
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	main	311	11	114	fdb0e73a35eaa497
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	catch	159	2	31	2d01aeeabdd41b28
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_commitments.py	end_of_note	176	4	51	8a992bc873b89403
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	clean	71	3	41	ef0d8984157c1188
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	rows_of	76	14	99	b345e3797457df9e
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	search_submission	92	22	245	7a4595901033a01b
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	command_pick	116	39	598	ef55db6f2beb231f
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	gate	157	4	72	f7a82ac103488bce
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	command_run	163	70	944	ea26aa4736137b2a
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	command_search	235	9	121	a52c9c05237273f0
+Final Project/AI-designed Investment Models/General tools/search_filing_text_for_profit.py	main	246	17	183	99f49cf2d2024180
+Final Project/AI-designed Investment Models/General tools/sort_companies_by_essential_items.py	group_of	43	14	124	d12830650d1f0c6c
+Final Project/AI-designed Investment Models/General tools/sort_companies_by_essential_items.py	states_of	59	32	289	54d750de1ca1f0d1
+Final Project/AI-designed Investment Models/General tools/sort_companies_by_essential_items.py	main	93	40	576	4bf1363ceba47c1c
+Final Project/AI-designed Investment Models/General tools/sort_companies_by_essential_items.py	has	61	2	22	cc49bbcfce4143a3
+Final Project/AI-designed Investment Models/General tools/sort_companies_by_essential_items.py	column	105	3	46	524fae5faa8e8674
+Final Project/AI-designed Investment Models/General tools/split_tool.py	order_key	42	2	44	4dbbc62f0286a2a6
+Final Project/AI-designed Investment Models/General tools/split_tool.py	test_count	46	3	35	0021c0d10314d1d1
+Final Project/AI-designed Investment Models/General tools/split_tool.py	assign_sides	51	18	230	6f41e474ce4dee42
+Final Project/AI-designed Investment Models/General tools/split_tool.py	sha256_of	71	6	56	f72b02c769d76e84
+Final Project/AI-designed Investment Models/General tools/split_tool.py	read_units	79	8	100	8e8f26c4ef215966
+Final Project/AI-designed Investment Models/General tools/split_tool.py	read_sides	89	7	79	6fb3c2775754f603
+Final Project/AI-designed Investment Models/General tools/split_tool.py	parse_share	98	3	42	8f984b1a1a690282
+Final Project/AI-designed Investment Models/General tools/split_tool.py	command_make	103	34	493	9a93081ee77793a7
+Final Project/AI-designed Investment Models/General tools/split_tool.py	command_check	139	21	327	766fc11104cfb979
+Final Project/AI-designed Investment Models/General tools/split_tool.py	command_copy	162	32	442	83b16dfeb063882f
+Final Project/AI-designed Investment Models/General tools/split_tool.py	main	196	25	255	34a4a1b5064b2be7
+Final Project/AI-designed Investment Models/General tools/test_check_helper_files.py	main	29	48	753	faac735dcfbc2739
+Final Project/AI-designed Investment Models/General tools/test_check_helper_files.py	report	33	6	61	5b9a36f2f78a019f
+Final Project/AI-designed Investment Models/General tools/test_download_gate.py	simulated_pdf	39	19	187	cee6684ef0282d20
+Final Project/AI-designed Investment Models/General tools/test_download_gate.py	simulated_zip	60	6	66	8bd7c10e5dd972d9
+Final Project/AI-designed Investment Models/General tools/test_download_gate.py	main	68	138	1529	d2fdb82267e346f4
+Final Project/AI-designed Investment Models/General tools/test_download_gate.py	report	76	5	56	df0a50c15da3de0d
+Final Project/AI-designed Investment Models/General tools/test_download_gate.py	verdict_of	82	4	32	085072de16352ef2
+Final Project/AI-designed Investment Models/General tools/test_economy_files.py	refused	19	7	29	1fafca0bb088f80d
+Final Project/AI-designed Investment Models/General tools/test_extract_from_statement_files.py	main	34	20	266	dcfcc5ebecd7fff0
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	load	38	5	50	7db9027fddaaacc1
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	filler	45	3	42	ea704d6cbf64d34a
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	simulated_submission	50	32	66	8c76d182a3c04010
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	simulated_submission_without_commitments	84	3	15	5d81c7b59f31486e
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	main	89	62	859	05d5191adcaa31a5
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	holding	98	2	28	0ac77a34c2272e18
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	ways	101	2	37	d30d97d1bd96a998
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	distance	104	3	25	3a825c50e452842f
+Final Project/AI-designed Investment Models/General tools/test_search_filing_text_for_commitments.py	report	108	8	101	1dc4f934718b6f07
+Final Project/AI-designed Investment Models/General tools/test_split_and_loader.py	load	24	5	50	7db9027fddaaacc1
+Final Project/AI-designed Investment Models/General tools/test_split_and_loader.py	quiet	31	3	23	1cfc75920ff8d51f
+Final Project/AI-designed Investment Models/General tools/test_split_and_loader.py	main	36	121	1596	19d1c491abefe484
+Final Project/AI-designed Investment Models/General tools/test_split_and_loader.py	report	43	5	57	31de2a5dbf271d24
+Final Project/AI-designed Investment Models/General tools/test_split_and_loader.py	units_in	108	3	55	e3cfb7c038fe1220
+Final Project/AI-designed Investment Models/Source search/search_text.py	split_camel_case	54	3	21	b8a6cbdf5384e66d
+Final Project/AI-designed Investment Models/Source search/search_text.py	prepare_text	59	8	76	84265ac4fe0b2e18
+Final Project/AI-designed Investment Models/Source search/search_text.py	query_tokens	69	8	75	ba52623b34bbb71d
+Final Project/AI-designed Investment Models/Source search/search_text.py	match_expression	79	6	81	88efe1bf3c68309c
+Final Project/AI-designed Investment Models/Source search/search_text.py	passages_by_paragraph	87	36	266	0f1e69af14eb8402
+Final Project/AI-designed Investment Models/Source search/search_text.py	passages_of_text_file	125	4	45	e8aee08b5114b40c
+Final Project/AI-designed Investment Models/Source search/search_text.py	passages_by_row	131	11	138	475bd943c9c95151
+Final Project/AI-designed Investment Models/Source search/search_text.py	sha256_file	144	8	55	a41d67a876716637
+Final Project/AI-designed Investment Models/Source search/search_text.py	open_index	154	6	47	db290315463b0665
+Final Project/AI-designed Investment Models/Source search/search_text.py	add_file	162	33	379	b05c70afb5b965ea
+Final Project/AI-designed Investment Models/Source search/search_text.py	run_query	197	16	135	adbfe22983aab71a
+Final Project/AI-designed Investment Models/Source search/search_text.py	snippet	215	10	147	5271ab4c6755611b
+Final Project/AI-designed Investment Models/Source search/search_text.py	log_entry	227	7	147	159cd2ce46db1d55
+Final Project/AI-designed Investment Models/Source search/search_text.py	main	236	52	592	58de0ef416618ab5
+Final Project/AI-designed Investment Models/Source search/search_text.py	flush	98	6	70	42feefa4996766e9
+Final Project/AI-designed Investment Models/Source search/test_search_text.py	plain_tokens	55	2	27	d7dd5b305c710056
+Final Project/AI-designed Investment Models/Source search/test_search_text.py	plain_bm25	59	21	206	09e8cf70e61c4b85
+Final Project/AI-designed Investment Models/Source search/test_search_text.py	main	82	78	982	c4a81396e646062e
+Final Project/AI-designed Investment Models/Source search/test_search_text.py	report	90	6	61	5b9a36f2f78a019f
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/aa_models.py	named_lists	27	13	142	0c5ff06e253d8fce
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/aa_models.py	flattened	42	14	173	2ef588b73ba782c8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/aa_models.py	models_of_page	58	5	57	2e50a605312ff971
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/aa_models.py	main	65	48	599	17d4b480f064e2e3
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entries_after_round_1.py	thousands	23	2	13	c70ff94dada5d830
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entries_after_round_1.py	megabytes	27	2	17	02b5f53ca957069d
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entries_after_round_1.py	main	31	121	2394	caf73df5667551c5
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entry_on_part_3.py	table_of	20	3	41	c3ea43cb0667ad3f
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entry_on_part_3.py	sentence	25	3	119	45d60adc3194801c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/build_entry_on_part_3.py	main	30	32	473	8c43c81452b4112c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	rows_of_text	42	10	129	7b1de01501ca2bf2
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	exact_pattern	54	2	27	11e016b57d390e7a
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	grouped_pattern	58	8	94	7bceeb8dcca3b743
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	rows_named	68	7	106	4136c193e9ec21cb
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	class_of	77	10	230	f3ad26da704575a1
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	sides_of_units	89	3	56	890b587a6669a1e8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_answers_on_disk_against_rows.py	main	94	101	1573	16b4598a6df3b55b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_guide.py	values_in	31	8	57	218f14b538078a1f
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_guide.py	guide_numbers	41	12	107	666a16021f4efa5c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_guide.py	record_entry	55	5	35	5824d49581c3403b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_guide.py	pair_z	62	3	73	56ce7484e8df5e2c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_guide.py	main	67	119	1489	63136cb684b88aed
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_quotes.py	folded	20	3	70	18a208f5beb31234
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_quotes.py	longest_found	25	13	136	e9a1ac8bdd5486a8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_quotes.py	main	40	26	279	99bed77e67f0a5ac
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	sha256_of	41	9	56	3902be857883191d
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	files_under	52	11	111	103efc8edc30c327
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	own_files	65	6	79	8f1379dbdc100d81
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	groups_of_equal_content	73	5	92	b8506001875d1ae7
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	copies_in	80	13	167	9c4fe3cc91ee3cfc
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	lines_with	95	11	128	bfd1a6352c33bdc9
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	sides_of_units	108	3	49	785ddd23caf339b7
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	repeated_addresses	113	9	157	5cd502bb571596ef
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	write_table	124	5	64	b2d787d69c62c993
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	self_test	131	15	267	b0bd18c7a25d32fe
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/check_redundant_downloads.py	main	148	91	1512	6a36f0cf66cdb19f
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/claude_variants_table.py	main	18	46	570	9ddddada58a10b0a
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	number	63	5	34	fc3b5dc3e458c8cd
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	read_rows	70	4	48	6dbcf4d0f31d68d7
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	score_and_error	76	29	434	bc39ca6a287c17f6
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	z_value	107	5	90	62a4e040cd31fe1c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	shown	114	2	31	fb003aa5af23aec8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	markdown	118	4	78	ec73298efda09111
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	write_tsv	124	4	80	1baafc0a43c8a279
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	main	130	217	3901	db0da998bd55bc62
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	cell	273	7	122	99c85c01d92f4c14
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/compare_models.py	elo_cell	281	4	100	95abfa09c724f204
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/delete_raw_submissions_of_round_1.py	sha256_of	30	9	56	3902be857883191d
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/delete_raw_submissions_of_round_1.py	main	41	44	631	663879cbce5d504c
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/fetch_sources.py	read_list	27	11	122	b459c73aa896b854
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/fetch_sources.py	free_name	40	6	50	9839dfb9ce3fdb28
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/fetch_sources.py	fetch_one	48	38	360	1317f28a2b74f3c3
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/fetch_sources.py	main	88	34	463	063b121512ff4670
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/find_in_text.py	main	21	29	352	17fd05d0cb1fb107
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/livebench_tables.py	main	20	39	728	b43fdd2b16b4ef84
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/next_payload.py	read_page	24	6	51	1788784392b78679
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/next_payload.py	decoded_payload	32	9	60	77fcbc08a70f9e51
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/next_payload.py	visible_text	43	5	50	f37d0f80c1212ab9
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/next_payload.py	main	50	36	420	233258d5a1a7fc56
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	order_key	46	2	26	3532e0fa8b426ce3
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	training_units	50	3	54	cf681a5d37b2901b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	load_project_compare	55	4	23	220f81a52245a7a9
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	truth_of_filing	61	18	159	7d7407436f39c730
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	command_draw	81	48	897	e591a609c3fbb231
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	fetch_to_file	131	19	209	bbc4f2173369b98b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	command_fetch	152	75	912	99f87a32ad59478e
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	task_text	229	6	17	d46c56e19efd692b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	parse_answer	237	10	185	296e6d4d16eac271
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	available_memory_mb	249	5	41	b0a4f57132fce232
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	command_run	256	86	1186	79f70432c4f4fb57
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	command_score	344	90	1902	a2367412a85947f8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	main	436	22	234	929fa9b6dca381c8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/project_reports_test.py	say	272	5	51	2c4435a151ef53ef
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/score_existing_answers_against_facts.py	sides_of_units	26	7	128	3164b666c81e6563
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/score_existing_answers_against_facts.py	answers_of	35	5	73	c6e353803119e12f
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/score_existing_answers_against_facts.py	main	42	65	955	1d5373bdefc48760
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/test_results_tables.py	table_of	33	3	36	991dc31acef0da10
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/test_results_tables.py	number_equals_a_tagged_value	38	11	149	7dd7e6bce3b55326
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/test_results_tables.py	markdown_table	51	4	88	0be69ec3df8f0529
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/test_results_tables.py	answers_of	57	6	154	8a08181b5e9416d9
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/test_results_tables.py	main	65	97	1772	d87020511e4a0149
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/tsv_view.py	chosen	23	11	88	37eef2baaeac8d9b
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/tsv_view.py	shown	36	9	68	8a88216979c74ef8
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/tsv_view.py	main	47	55	601	62ca6f47a991e1d5
+2026-11-26 13-46 Agent model selection for the investment-models project/tools/tsv_view.py	as_number	79	5	31	f58220f697e8dc8f

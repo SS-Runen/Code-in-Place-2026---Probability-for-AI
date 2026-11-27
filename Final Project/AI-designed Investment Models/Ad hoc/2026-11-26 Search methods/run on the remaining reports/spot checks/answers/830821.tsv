@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 77-103: no interest or investment income line; only Interest Expense (row 94) and Settlement Income that is a dash for the three and six months (645,833 only in the inception-to-date column, row 95)
+net_income	found	161,856	negative	units	USD	2010-10-31	3	98	10-Q; Net (Loss) three months ended October 31, 2010 as printed in brackets; no scale stated; six-month loss is 249,836 (row 116); no non-controlling interest
+cash_from_operations	found	67,761	negative	units	USD	2010-10-31	6	123	Net cash used in operating activities, six months ended October 31, 2010; no scale stated; rows 116-122 tie to it
+capital_expenditure	not disclosed								Read cash flow statement rows 107-144: no cash purchase of property or equipment line; net cash used in investing activities printed as a dash (row 125); the 152,000 of equipment was bought with stock and is shown only as non-cash activity (row 143)

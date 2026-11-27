@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 452-470) holds only cash and total assets of 129; no property, plant or equipment line; no search hits for this item
+interest_or_investment_income	not disclosed								Statement of operations (rows 477-488) has revenue (dash), general and administrative, forgiveness of debt, net loss; no interest or investment income line; no search hits
+cash_from_operations	found	4,295	negative	units	USD	2010-12-31	12	523	Net cash used in operating activities, year ended 2010-12-31 in the statement of cash flows (rows 512-529); statement prints no scale; ties: net loss (175,023) less debt forgiveness 73,353 plus payables change 244,081 equals (4,295); rows 413-420 (not read) cite the same 4,295 as 2017 per the hit file
+capital_expenditure	not disclosed								Cash flow statement (rows 512-529) has only operating and financing activities; no investing activities or purchases of equipment; no search hits

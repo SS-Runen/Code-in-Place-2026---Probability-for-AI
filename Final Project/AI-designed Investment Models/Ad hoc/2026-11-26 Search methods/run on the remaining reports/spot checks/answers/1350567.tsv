@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	12,612,905	positive	units	USD	2010-12-31		873	Natural gas and crude oil properties, net (balance sheet); the programs' 56332 is not the balance sheet line
+revenue	found	6,251,656	positive	units	USD	2010-12-31	12	902	Total revenues incl. commodity price risk management gain; sales line alone is 4,167,393 at row 900
+net_income	found	7,080,329	negative	units	USD	2010-12-31	12	914	Net loss, all allocated to partners; ties to cash flow first line (row 944); 2,124,099 is only the Managing General Partner share
+cash_from_operations	found	3,882,792	positive	units	USD	2010-12-31	12	957	Net cash provided by operating activities
+capital_expenditure	found	27,260	negative	units	USD	2010-12-31	12	959	Capital expenditures for natural gas and crude oil properties

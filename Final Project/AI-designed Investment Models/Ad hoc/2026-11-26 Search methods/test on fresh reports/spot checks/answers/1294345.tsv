@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	250,082	positive	units	USD	2010-09-30		109	TOTAL ASSETS in the statement of assets and liabilities
+total_liabilities_and_equity	found	250,082	positive	units	USD	2010-09-30		122	TOTAL LIABILITIES AND NET ASSETS/LIABILITIES
+equity	found	541,922	negative	units	USD	2010-09-30		121	TOTAL NET LIABILITIES printed in brackets
+physical_assets	not disclosed			units	USD	2010-09-30
+revenue	found	0	positive	units	USD	2010-09-30	3	157	TOTAL INVESTMENT INCOME printed as a dash for the three months ended 2010-09-30 (nine months also a dash)
+interest_or_investment_income	found	0	positive	units	USD	2010-09-30	3	156	Interest income printed as a dash for the three months ended 2010-09-30
+net_income	found	88,679	negative	units	USD	2010-09-30	3	170	Net decrease in assets resulting from operations, three months, printed in brackets
+cash_from_operations	found	59,633	negative	units	USD	2010-09-30	9	230	Net cash (used in) provided by operating and net change in cash, nine months; operating and investing combined in one statement
+capital_expenditure	not disclosed			units	USD	2010-09-30

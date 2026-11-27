@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	276,144,000	positive	units	USD	2010-02-28		2029	Consolidated balance sheet F-2 prints full dollars, no scale words; ties to total liabilities and equity at row 2052
+total_liabilities_and_equity	found	276,144,000	positive	units	USD	2010-02-28		2052	Equals total assets row 2029
+equity	found	145,364,000	positive	units	USD	2010-02-28		2051	TOTAL EQUITY including noncontrolling interest 2,686,000; Nu Horizons stockholders' equity alone is 142,678,000 at row 2049
+physical_assets	found	4,924,000	positive	units	USD	2010-02-28		2024	PROPERTY, PLANT AND EQUIPMENT - NET on the balance sheet
+revenue	found	670,727,000	positive	units	USD	2010-02-28	12	1986	NET SALES, consolidated statement of operations, year ended 2010-02-28
+interest_or_investment_income	found	13,000	negative	units	USD	2010-02-28	12	1995	Interest income printed in brackets (13,000) under OTHER (INCOME) EXPENSE, where brackets mean income
+net_income	found	2,297,000	negative	units	USD	2010-02-28	12	2001	NET INCOME (LOSS) ATTRIBUTABLE TO SHAREHOLDERS (owners' part); consolidated net loss incl. noncontrolling interest is (2,008,000) at row 1999; cash flow statement starts from (2,008,000)
+cash_from_operations	found	12,289,000	negative	units	USD	2010-02-28	12	2109	Net cash provided by (used in) operating activities, printed in brackets; same figure at row 2153
+capital_expenditure	found	1,445,000	negative	units	USD	2010-02-28	12	2111	Capital expenditures line of investing activities, printed in brackets

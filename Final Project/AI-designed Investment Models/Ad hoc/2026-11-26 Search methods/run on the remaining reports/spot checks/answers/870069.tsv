@@ -1,0 +1,2 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	47,000	positive	units	USD	2009-12-31	12	573	Consolidated Statement of Operations (rows 555-591), line Investment income, net under Other income; statement states no scale, figures printed in full dollars; balance sheet row 526 total assets 6,682,000 ties to row 551; net income row 585 2,237,000 ties to cash flow row 617

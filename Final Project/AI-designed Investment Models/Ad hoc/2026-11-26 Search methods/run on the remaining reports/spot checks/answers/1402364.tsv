@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	37,011	positive	thousands	USD	2009-12-31	12	3941	Consolidated statements of operations line REVENUES, year 2009
+interest_or_investment_income	found	98	positive	thousands	USD	2009-12-31	12	3956	Interest income in other income (expense), year 2009
+net_income	found	12,965	negative	thousands	USD	2009-12-31	12	3963	NET LOSS, no owners-only split shown; equals first line of cash flow statement (row 4005)
+cash_from_operations	found	3,788	negative	thousands	USD	2009-12-31	12	4021	Net cash flows used in operating activities, printed in brackets
+capital_expenditure	found	495	negative	thousands	USD	2009-12-31	12	4023	Purchases of property and equipment, printed in brackets

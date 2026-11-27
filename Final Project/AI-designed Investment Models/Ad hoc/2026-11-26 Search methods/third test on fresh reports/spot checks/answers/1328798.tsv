@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,273	positive	millions	GBP	2016-12-31		3663	Consolidated balance sheet Total assets; unit is £m
+total_liabilities_and_equity	not disclosed			millions	GBP	2016-12-31		3682	Balance sheet is in net assets format; no closing total of liabilities plus equity printed (Total liabilities 4,248 and Net assets 1,025 only)
+equity	found	1,025	positive	millions	GBP	2016-12-31		3692	Total equity including non-controlling interests
+physical_assets	found	71	positive	millions	GBP	2016-12-31		3645	Property, plant and equipment line of the balance sheet
+revenue	found	5,440	positive	millions	GBP	2016-12-31	12	3584	Continuing operations total revenue
+interest_or_investment_income	found	16	positive	millions	GBP	2016-12-31	12	3590	Financial income line of the income statement
+net_income	found	518	negative	millions	GBP	2016-12-31	12	3600	Loss attributable to equity holders of the parent (total loss for the year 514)
+cash_from_operations	found	138	positive	millions	GBP	2016-12-31	12	3787	Net cash flow from operating activities (cash generated from operations 170 is before tax paid)
+capital_expenditure	found	16	negative	millions	GBP	2016-12-31	12	3791	Purchase of property, plant and equipment

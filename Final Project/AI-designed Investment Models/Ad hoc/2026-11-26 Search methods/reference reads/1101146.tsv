@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	306,108	positive	thousands	USD	2009-12-31		124	Total assets, unaudited, Dec 31 2009
+total_liabilities_and_equity	found	306,108	positive	thousands	USD	2009-12-31		157	Total liabilities and equity
+equity	found	30,280	positive	thousands	USD	2009-12-31		156	Total equity; no non-controlling interest shown
+physical_assets	found	15,989	positive	thousands	USD	2009-12-31		120	Premises and equipment, net
+revenue	found	3,798	positive	thousands	USD	2009-12-31	3	178	Bank report with no revenue line; taken total interest and dividend income, three months. Total noninterest income is 937 (row 194), six months 7,522
+interest_or_investment_income	found	3,798	positive	thousands	USD	2009-12-31	3	178	Total interest and dividend income, three months; six months is 7,522
+net_income	found	553	positive	thousands	USD	2009-12-31	3	225	Net income, three months; six months is 1,397
+cash_from_operations	found	4,668	positive	thousands	USD	2009-12-31	6	296	Net cash provided by operating activities, six months (cash flow statement shows six months only)
+capital_expenditure	found	2,527	negative	thousands	USD	2009-12-31	6	307	Purchase of property and equipment, printed in brackets, six months
+shares	found	1,074,507	positive	units	USD	2010-02-12		63	Common stock, par value $0.01, shares outstanding on cover; only one class

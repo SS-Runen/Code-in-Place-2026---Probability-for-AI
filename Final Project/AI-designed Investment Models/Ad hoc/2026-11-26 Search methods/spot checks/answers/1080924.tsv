@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,438,580	positive	units	USD	2009-12-31	12	512	Sales line of consolidated statements of operations; no scale words printed
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	520	Interest income printed as a dash for 2009 (180 in 2008); printed as a dash
+net_income	found	386,423	negative	units	USD	2009-12-31	12	527	Owners' part after noncontrolling interest (unlabeled subtotal line); total net loss incl. noncontrolling interest is (400,920) at row 525

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	36,275	positive	millions	EUR	2017-01-01		4287	Consolidated balance sheet F-5
+total_liabilities_and_equity	found	36,275	positive	millions	EUR	2017-01-01		4306	Printed as "Total equity and liabilities"
+equity	found	16,276	positive	millions	EUR	2017-01-01		4291	Group equity (total incl. non-controlling interests, which are printed as a dash, i.e. 0); equity attributable to common shareholders is also 16,276 (row 4290)
+physical_assets	found	11,770	positive	millions	EUR	2017-01-01		4271	Property, plant and equipment, net; investment property (727, row 4272) is a separate line and not included
+revenue	found	49,695	positive	millions	EUR	2017-01-01	12	4203	Net sales, consolidated income statement F-3; financial year 2016 of 52 weeks ended January 1, 2017
+interest_or_investment_income	found	15	positive	millions	EUR	2017-01-01	12	4210	Interest income line of the income statement; 52-week financial year
+net_income	found	830	positive	millions	EUR	2017-01-01	12	4222	Attributable to common shareholders (row 4222); total net income is also 830 (row 4220), non-controlling interests printed as a dash
+cash_from_operations	found	2,893	positive	millions	EUR	2017-01-01	12	4365	Net cash from operating activities; continuing operations 2,898 (row 4363)
+capital_expenditure	found	1,302	negative	millions	EUR	2017-01-01	12	4366	Purchase of non-current assets, printed in brackets; no other capex line in the cash flow statement
+shares	found	1,272,276,000	positive	units	unclear	2017-01-01		72	Cover page: shares outstanding as of the close of the period covered; cover gives only this total, no share-class split (cumulative preferred financing shares 268,415,103 are in the text, row 3070); currency not applicable to a share count

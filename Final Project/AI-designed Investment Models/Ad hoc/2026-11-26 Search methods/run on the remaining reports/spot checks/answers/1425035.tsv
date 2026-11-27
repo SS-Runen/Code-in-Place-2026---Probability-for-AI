@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 1274-1295 shows only cash 100 and total assets 100; no property, plant or equipment line; note row 1454 is an impairment policy text only
+revenue	found	0	positive	units	USD	2009-12-31	12	1307	Total Revenues printed as a dash for 2009 (row 1306 Income also a dash); statement of operations rows 1300-1315
+interest_or_investment_income	not disclosed								Statement of operations rows 1300-1315 shows only interest expense (720) at row 1314; no interest or investment income line; row 1574 is the supplemental cash flow note on interest and taxes paid
+capital_expenditure	not disclosed								Cash flow statement rows 1337-1358 has no investing activities and no purchase of property or equipment

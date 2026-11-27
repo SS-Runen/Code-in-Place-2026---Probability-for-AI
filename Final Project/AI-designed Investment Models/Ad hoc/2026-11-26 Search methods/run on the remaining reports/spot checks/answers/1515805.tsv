@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	874.1	positive	millions	CAD	2015-08-31		360	From Item 3.A selected financial data (FY2015 column is the last of five; programs picked the 2011 column 1,180.2). Primary statements are in Exhibit 15.1 which is not in the text.
+total_liabilities_and_equity	unclear								Balance sheet (Exhibit 15.1) is not in the text; the total is not printed in the 20-F body. Exhibit 15.1 would settle it.
+equity	found	89.3	negative	millions	CAD	2015-08-31		361	Selected data line Net assets (liabilities) shows (89.3) for FY2015; a deficit. Exhibit 15.1 not in text so total incl. non-controlling interests not seen.
+physical_assets	unclear								No value for property and equipment in the text (Item 4.D lists properties by area only). Exhibit 15.1 balance sheet or note would settle it.
+revenue	found	750.3	positive	millions	CAD	2015-08-31	12	332	From Item 3.A selected data, FY2015 column (programs picked 2011 column 898.9). Income statement in Exhibit 15.1 not in text.
+interest_or_investment_income	unclear								No interest or investment income line in the selected data; the income statement in Exhibit 15.1 is not in the text.
+net_income	found	263.4	negative	millions	CAD	2015-08-31	12	351	Selected data Net loss (263.4) for FY2015 (programs picked 2011 column 9.6). Income statement in Exhibit 15.1 not in text.
+cash_from_operations	unclear								Cash flow statement (Exhibit 15.1) and MD&A (Exhibit 15.2) are not in the text. Exhibit 15.1 would settle it.
+capital_expenditure	unclear								Cash flow statement (Exhibit 15.1) and MD&A (Exhibit 15.2) are not in the text. Exhibit 15.1 would settle it.

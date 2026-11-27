@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear								Report text has no primary statements (Item 18 rows 759-768 only incorporates Exhibits 18.1-18.3 by reference; text ends at row 805); program pick 1934 at row 18 is the year of the Exchange Act; Exhibit 18.3 (audited consolidated statements of BIOT Group) or 18.2 would settle it
+total_liabilities_and_equity	unclear								No balance sheet in the report text; program pick 1934 at row 23 is the year of the Exchange Act; Exhibit 18.3 or 18.2 would settle it
+equity	unclear								Only a pro forma unaudited capitalization table at Nov 30 2025 (row 231 Total equity 1,517,783 in brackets, US$) in Item 3, not a primary statement; Exhibit 18.3 or 18.2 would settle it
+physical_assets	unclear								No balance sheet in the report text; Item 4.D (rows 281-284) only refers to the proxy statement/prospectus; Exhibit 18.3 would settle it
+revenue	unclear								No income statement in the report text (Item 5 rows 288-293 refers to the proxy statement/prospectus); search hits rows 325, 326, 350, 386 are director biographies; Exhibit 18.3 would settle it
+interest_or_investment_income	unclear								No income statement in the report text; Exhibit 18.3 or 18.2 would settle it
+net_income	unclear								No income statement in the report text; Exhibit 18.3 would settle it
+cash_from_operations	unclear								No cash flow statement in the report text; Exhibit 18.3 would settle it
+capital_expenditure	unclear								No cash flow statement in the report text; Exhibit 18.3 would settle it

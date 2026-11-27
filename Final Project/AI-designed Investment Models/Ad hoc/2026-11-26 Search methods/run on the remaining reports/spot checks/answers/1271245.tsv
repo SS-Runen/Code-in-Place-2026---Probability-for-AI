@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	119,859,058	positive	units	USD	2010-12-31		1831	Consolidated Balance Sheets (rows 1811-1849), unlabelled total line; 3,555 pick is a parent-only statement; ties to row 1848
+total_liabilities_and_equity	found	119,859,058	positive	units	USD	2010-12-31		1848	Consolidated balance sheet closing total; equals total assets; total liabilities 70,876,504 plus equity 48,982,554 add up
+revenue	found	65,037,004	positive	units	USD	2010-12-31	12	1862	Total revenues, Consolidated Statements of Operations (rows 1853-1873), year 2010; 1,310 pick is parent-only segment table
+interest_or_investment_income	found	1,632,940	positive	units	USD	2010-12-31	12	1859	Net investment income line of the 2010 consolidated income statement; row 1114 is the selected-data table in thousands
+cash_from_operations	found	5,244,851	positive	units	USD	2010-12-31	12	1951	Net cash provided by operating activities, consolidated cash flow statement 2010 (rows 1925-1967); starts at net income 2,441,540; (883,577) pick is parent-only

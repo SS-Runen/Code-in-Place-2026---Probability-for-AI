@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 82-113) prints the line Fixed assets, net at row 91 with no number; total current assets 3,919 equals total assets 3,919 (row 93), so no value; no PP&E note in rows 175-243
+revenue	found	972	positive	units	USD	2010-09-30	3	123	Statement of Operations row 123 Revenues $ 972 (three months ended 2010-09-30); scale not stated so units; same in MD&A row 271
+interest_or_investment_income	not disclosed								Statement of Operations rows 120-137 shows only Interest expense, net (0) at row 133; no interest or investment income line
+capital_expenditure	not disclosed								Cash flow statement rows 147-171 shows Cash flows from investing activities 0 0 at row 163 with no capex line; no PP&E purchase line

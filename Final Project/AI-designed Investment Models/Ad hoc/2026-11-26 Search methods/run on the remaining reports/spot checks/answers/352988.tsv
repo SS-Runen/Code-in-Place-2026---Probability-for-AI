@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,900,951	positive	units	USD	2010-03-31	3	98	10-Q, statement of operations, three months ended March 31 2010 column; statement states no scale so units; nine months column is 5,506,040
+net_income	found	191,292	negative	units	USD	2010-03-31	3	116	10-Q, three months ended March 31 2010 column printed in brackets; nine months net loss 151,192 ties to cash flow row 130 and equity change at rows 87

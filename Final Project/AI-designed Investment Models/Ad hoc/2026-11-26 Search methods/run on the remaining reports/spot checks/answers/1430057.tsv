@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	932,079	positive	units	USD	2010-09-30		521	Oil and gas properties (full cost) net of depletion; one line on balance sheet
+interest_or_investment_income	not disclosed				USD	2010-09-30	12		Statement of operations shows no interest or investment income; only interest expense 113,196 (row 584)
+cash_from_operations	found	18,074	negative	units	USD	2010-09-30	12	652	Net cash used in operating activities; confirmed
+capital_expenditure	found	64,791	negative	units	USD	2010-09-30	12	656	Acquisition of oil and gas properties; main investing outflow

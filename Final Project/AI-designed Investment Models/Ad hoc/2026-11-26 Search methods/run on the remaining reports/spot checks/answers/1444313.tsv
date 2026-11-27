@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	9,175	positive	units	USD	2010-06-30		831	Consolidated balance sheet June 30, 2010; 4,493 + 1,682 + 3,000 = 9,175; the independent reader's 2010 is a year, not a value
+total_liabilities_and_equity	found	9,175	positive	units	USD	2010-06-30		845	Total liabilities and stockholders' deficit; equals total assets; 105,013 total liabilities plus (95,838) deficit = 9,175
+equity	found	95,838	negative	units	USD	2010-06-30		844	Total Stockholders' Deficit printed in brackets; ties to the statement of stockholders' equity row 886
+physical_assets	found	1,682	positive	units	USD	2010-06-30		829	Computer equipment net of accumulated depreciation of 3,429; one line on the balance sheet
+revenue	found	9,309	positive	units	USD	2010-06-30	12	851	Revenue line of the consolidated statement of operations, fiscal year ended June 30, 2010
+interest_or_investment_income	not disclosed								Income statement rows 851 to 869 show no interest, investment or dividend income line
+cash_from_operations	found	22,617	negative	units	USD	2010-06-30	12	904	Net Cash Used in Operating Activities printed in brackets; ties to net loss (54,607) through the listed adjustments
+capital_expenditure	found	0	positive	units	USD	2010-06-30	12	908	Purchase of equipment printed as a dash for fiscal 2010 (2,616 in fiscal 2009)

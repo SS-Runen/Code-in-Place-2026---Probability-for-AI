@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 401-417) has only cash and cash equivalents as assets; no property, plant or equipment line.
+interest_or_investment_income	not disclosed								Statement of operations (rows 424-431) has no interest, investment or dividend income line.
+net_income	found	3,211	negative	units	USD	2010-06-30	12	430	Net loss for year ended June 30, 2010, printed in brackets; matches first line of cash flow statement (row 459); no scale stated, so units.
+cash_from_operations	found	10,004	negative	units	USD	2010-06-30	12	465	Net cash used in operating activities, year ended June 30, 2010; ties: -3,211 -6,771 -22 = -10,004; cash 1,426 - 4 = 1,422 ties to balance sheet.
+capital_expenditure	not disclosed								No capital expenditure line; investing activities (row 467) printed as a dash for all periods.

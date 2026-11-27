@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	28,372	positive	thousands	USD	2017-12-31		809	Statements of assets, liabilities and trust corpus (modified cash basis); the 13,311 pick is distributable income
+total_liabilities_and_equity	found	28,372	positive	thousands	USD	2017-12-31		814	Total liabilities and Trust corpus; ties to total assets 28,372
+equity	found	27,604	positive	thousands	USD	2017-12-31		813	Trust corpus (768 liabilities plus 27,604 equals 28,372); also row 843 end of period
+physical_assets	found	26,305	positive	thousands	USD	2017-12-31		808	Net investment in royalty interests (487,793 less accumulated amortization 461,488)
+revenue	found	15,665	positive	thousands	USD	2017-12-31	12	823	Royalty income under REVENUES in statement of distributable income (the program's 16,189 pick is the underlying properties' revenue over direct costs, row 389); trust, no other revenue line
+interest_or_investment_income	not disclosed								Statements at rows 800-843 show no interest or investment income line; only mention is the heading of the selected-data table at row 660
+net_income	found	13,311	positive	thousands	USD	2017-12-31	12	829	Distributable income available to unitholders (the statement's bottom line; modified cash basis); ties to row 841 in changes in trust corpus
+cash_from_operations	not disclosed								No cash flow statement: modified cash basis trust; statements read rows 800-843 (assets liabilities and trust corpus, distributable income, changes in trust corpus)
+capital_expenditure	not disclosed								No cash flow statement and no capital expenditure line in rows 800-843; the trust bears no capital costs of the underlying properties (row 683)

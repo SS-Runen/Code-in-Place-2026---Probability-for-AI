@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 412-444) has no property, plant or equipment line; Note 4 (rows 641-646) prints dashes for vehicles and accumulated depreciation at both dates (vehicle sold June 2010, row 647), so the program pick 0 at row 644 comes from the note, not the statement
+net_income	found	73,264	negative	units	USD	2010-12-31	12	473	Net loss of the statements of operations (year 2010), also first line of the cash flow statement (row 542) and equity statement (row 528)
+cash_from_operations	found	1,717,502	negative	units	USD	2010-12-31	12	553	Printed without brackets on a line named "Net cash used in operating activities" so sign is negative by the sign rule; but the adjustments printed in rows 542-552 sum to +1,717,502 and the cash change 1,767,791 = 1,717,502 - 45,711 + 96,000, so the arithmetic shows an inflow and the printed label looks mistaken; the statement's own number is 1,717,502
+capital_expenditure	found	25,264	negative	units	USD	2010-12-31	12	558	Purchase of fixed assets in investing activities of the cash flow statement

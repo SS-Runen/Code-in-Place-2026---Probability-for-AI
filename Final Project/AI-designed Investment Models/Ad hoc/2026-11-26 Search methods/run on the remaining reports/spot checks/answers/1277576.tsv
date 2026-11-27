@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	187,557	positive	units	USD	2010-11-30		1426	consolidated balance sheet, unlabelled total line
+total_liabilities_and_equity	found	187,557	positive	units	USD	2010-11-30		1448	ties to total assets
+equity	found	13,738,264	negative	units	USD	2010-11-30		1447	total deficiency including non-controlling interests, printed in brackets, unlabelled line
+net_income	found	8,343,495	negative	units	USD	2010-11-30	12	1486	net loss attributable to Global Green Solutions Inc.; total net loss 8,368,259 at row 1484
+cash_from_operations	found	7,114,396	negative	units	USD	2010-11-30	12	1527	unlabelled subtotal of operating activities in brackets; net loss starts at 8,368,259 (row 1511) and ties
+capital_expenditure	found	3,884	negative	units	USD	2010-11-30	12	1529	acquisition of equipment and intangible assets, in brackets

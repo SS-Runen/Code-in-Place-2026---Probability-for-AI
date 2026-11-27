@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 430-453 and cash flow rows 457-498: only Interest Expense (row 441), no interest or investment income line
+cash_from_operations	found	649,928	negative	units	CAD	2009-12-31	12	479	Net Cash Used In Operating Activities, consolidated statement of cash flows (rows 457-498), expressed in Canadian dollars; net loss row 463 (1,068,793) ties to row 448
+capital_expenditure	found	0	positive	units	CAD	2009-12-31	12	482	Purchase and construction of equipment printed as a dash for 2009 (74,676 in 2008); main investing line

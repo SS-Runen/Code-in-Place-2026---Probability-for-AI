@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	571,327	positive	thousands	USD	2009-12-31		1667	Consolidated balance sheet F-4 (Meruelo Maddux Properties, Inc., debtor-in-possession); row 705 pick is a selected-data column for another year
+total_liabilities_and_equity	found	571,327	positive	thousands	USD	2009-12-31		1683	Ties to total assets row 1667
+equity	found	155,388	positive	thousands	USD	2009-12-31		1682	Total Equity (includes non-controlling interests of nil); equals total stockholders' equity row 1680
+physical_assets	not disclosed								Balance sheet rows 1664 and 1665 show two parts only (Rental properties, net 256,302; Real estate held for development 280,985) and no total line; rows 1660-1683 read; 537,287 sum appears only in selected data row 704
+revenue	found	24,257	positive	thousands	USD	2009-12-31	12	1697	Total Revenues of the consolidated statement of operations, year ended 2009-12-31
+interest_or_investment_income	found	367	positive	thousands	USD	2009-12-31	12	1695	Interest income line within Revenues, year ended 2009-12-31
+net_income	found	185,749	negative	thousands	USD	2009-12-31	12	1714	Net loss attributable to common stockholders; total net loss is (186,189) at row 1712
+cash_from_operations	found	3,153	positive	thousands	USD	2009-12-31	12	1777	Net cash provided by (used in) operating activities; no separate discontinued-operations total shown; net loss row 1762 ties to income statement row 1712
+capital_expenditure	found	52,938	negative	thousands	USD	2009-12-31	12	1780	Expenditures for improvements to real estate (main line); Acquisition of real estate printed as a dash (0) at row 1779

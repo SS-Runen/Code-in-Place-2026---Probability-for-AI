@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,755,517	positive	units	USD	2009-09-30		176
+total_liabilities_and_equity	found	5,755,517	positive	units	USD	2009-09-30		207
+equity	found	3,985,910	positive	units	USD	2009-09-30		206	Total stockholders' equity
+physical_assets	found	7,048	positive	units	USD	2009-09-30		173	Fixed assets, net
+revenue	found	0	positive	units	USD	2009-09-30	3	75	printed as a dash for the three months ended 2009-09-30 (six months also a dash)
+interest_or_investment_income	found	0	positive	units	USD	2009-09-30	3	96	Interest income printed as a dash for the three months
+net_income	found	714,723	negative	units	USD	2009-09-30	3	102	Net (loss) for the three months; six months is 1,510,775
+cash_from_operations	found	375,050	negative	units	USD	2009-09-30	6	134	Net cash (used) by operating activities, six months; cash flow statement shows six months only
+capital_expenditure	found	0	positive	units	USD	2009-09-30	6	136	Purchase of fixed assets printed as a dash for six months; other line: Purchase of website 2,112 (row 137, printed as (2,112) in investing)
+shares	found	63,584,397	positive	units	USD	2010-07-12		35	Common stock, $0.001 par; cover; balance sheet shows 27,013,453 at 2009-09-30

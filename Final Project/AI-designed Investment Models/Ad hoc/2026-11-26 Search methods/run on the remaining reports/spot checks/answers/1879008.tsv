@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read statement of assets and liabilities (rows 1365-1390): only investments at fair value, cash, receivables, deferred offering costs; no property, plant or equipment line. BDC; no search hits for this item.
+revenue	not disclosed								Business development company (fund-type business); statement of operations rows 1395-1416 shows total interest income and total investment income 47,431 but no total revenue or net sales line; no total revenue line; legitimate missing item (entry 344).
+capital_expenditure	not disclosed								Read statement of cash flows rows 1433-1454 (period 2021-03-22 to 2021-12-31): only purchases of investments (1,532,500) in operating activities, no purchase of property, plant or equipment; no search hits for this item.

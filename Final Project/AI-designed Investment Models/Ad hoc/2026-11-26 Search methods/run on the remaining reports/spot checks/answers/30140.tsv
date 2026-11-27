@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	79,291	positive	thousands	USD	2010-03-31		722	consolidated balance sheet; the other reader's 24,008 is gross profit (row 762)
+total_liabilities_and_equity	found	79,291	positive	thousands	USD	2010-03-31		752	ties to total assets
+equity	found	28,906	positive	thousands	USD	2010-03-31		751	total stockholders' equity; ties to equity statement row 810
+physical_assets	found	9,409	positive	thousands	USD	2010-03-31		715	Property and equipment net; the programs' 7,155 is Equipment held for resale (row 716), a separate line
+revenue	found	58,611	positive	thousands	USD	2010-03-31	12	760	fiscal year ended March 31 2010; the bm25 pick 43,267 not used
+interest_or_investment_income	found	182	positive	thousands	USD	2010-03-31	12	533	Interest income line in the MD&A other income table; the programs' 726 is other income net; the income statement itself shows no interest line

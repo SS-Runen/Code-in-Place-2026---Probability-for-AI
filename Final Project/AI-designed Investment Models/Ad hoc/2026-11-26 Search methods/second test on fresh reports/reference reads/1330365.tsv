@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	121,570	positive	thousands	USD	2010-03-31		100
+total_liabilities_and_equity	found	121,570	positive	thousands	USD	2010-03-31		118
+equity	found	17,611	positive	thousands	USD	2010-03-31		117	Total stockholders' equity
+physical_assets	found	1,860	positive	thousands	USD	2010-03-31		94	Office premises and equipment, at depreciated cost
+revenue	unclear		positive	thousands	USD	2010-03-31	3	134	No total revenue line; income statement shows total interest income 1,555 (row 134) and total other income 192 (row 146) separately
+interest_or_investment_income	found	1,555	positive	thousands	USD	2010-03-31	3	134	Total interest income, three months
+net_income	found	110	positive	thousands	USD	2010-03-31	3	174	Net income, three months; nine months is 254
+cash_from_operations	found	25	negative	thousands	USD	2010-03-31	9	228	Printed as (25) in nine-month cash flow statement
+capital_expenditure	found	11	negative	thousands	USD	2010-03-31	9	236	Purchase of office equipment, printed as (11); only such line
+shares	found	2,096,196	positive	units	USD	2010-05-12		50	Common stock outstanding; single class; currency not applicable (USD par value)

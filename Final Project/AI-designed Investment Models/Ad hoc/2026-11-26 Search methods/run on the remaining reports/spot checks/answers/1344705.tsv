@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	221,754	positive	thousands	USD	2009-12-31		4600	Commercial real estate, net on the consolidated balance sheet (rows 4586-4633); single line; total assets 381,953 ties to total liabilities and stockholders' deficit 381,953
+interest_or_investment_income	found	29,124	positive	thousands	USD	2009-12-31	12	4652	Total interest and dividend income, consolidated statements of operations (rows 4644-4688); parts 27,848 + 1,144 + 132 add to it as printed
+capital_expenditure	found	0	positive	thousands	USD	2009-12-31	12	4796	Acquisition of commercial real estate and rent enhancement receivable printed as a dash for 2009 (cash flow statement rows 4754-4837); no other purchase of property line in 2009

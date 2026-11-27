@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	2,232	negative	units	USD	2010-12-31	12	340	Statements of Operations, Net (loss) income, year 2010; ties to row 383 of the cash flow reconciliation and row 360 of the equity statement; bm25 pick 3,560 (row 544) is a quarterly table and is wrong
+cash_from_operations	found	2	negative	units	USD	2010-12-31	12	374	Statements of Cash Flows, Net cash (used in) provided by operating activities, 2010 = (2); row 390 repeats it; ties to cash change (2) and cash 2,770 to 2,768; independent reader's -2 is correct
+capital_expenditure	not disclosed		positive	units	USD	2010-12-31	12	367	Statement of cash flows rows 367-394 has no investing activities section, no cash paid for oil and gas properties (only noncash ARO change (18,985) row 393 and a financing section with no distributions in 2010); search hit rows 392 and 409 are noncash or an allocation table

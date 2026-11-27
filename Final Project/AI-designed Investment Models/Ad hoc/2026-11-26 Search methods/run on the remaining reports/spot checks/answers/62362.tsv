@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	987,023	positive	units	USD	2018-06-30		716	Marine Petroleum Trust consolidated statement of assets, liabilities and trust corpus (rows 708-722); program picks 987 and 470,950 are selected data and Tidelands/other-entity statements; no scale stated, so units
+total_liabilities_and_equity	found	987,023	positive	units	USD	2018-06-30		722	closing total printed without a label under Trust Corpus line (row 722); ties to total assets row 716
+equity	found	987,023	positive	units	USD	2018-06-30		721	Trust Corpus line (no liabilities; total current liabilities is a dash); ties to trust corpus end of year row 753
+physical_assets	found	7	positive	units	USD	2018-06-30		715	Producing oil and gas properties, one line, nominal value of $7 as printed (note 1(c) says nominal values assigned, no depletion)
+revenue	found	872,642	positive	units	USD	2018-06-30	12	734	Total income of the consolidated statement of distributable income, fiscal year ended June 30, 2018
+interest_or_investment_income	found	9,651	positive	units	USD	2018-06-30	12	733	Line printed as Interest and other income (not interest alone)
+net_income	found	661,919	positive	units	USD	2018-06-30	12	739	Distributable income (bottom line of the statement of distributable income; trust, modified cash basis)
+cash_from_operations	not disclosed					2018-06-30			No cash flow statement: Item 8 index (rows 582-587) lists only assets/liabilities/trust corpus, distributable income, changes in trust corpus; modified cash basis; rows 708-755 read
+capital_expenditure	not disclosed					2018-06-30			No cash flow statement and no purchase of property line in the statements read (rows 708-755, 578-588)

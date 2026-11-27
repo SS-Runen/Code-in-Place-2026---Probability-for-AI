@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	233,673,688	positive	units	USD	2010-03-31	12	848	Net sales line of the Statements of Operations (rows 845-868), printed in full dollars; the 233,674 at row 383 is the same figure in thousands in selected data
+net_income	found	8,659,632	negative	units	USD	2010-03-31	12	864	Net (loss) income line of the Statements of Operations, printed in brackets; same figure as first line of cash flow statement row 906

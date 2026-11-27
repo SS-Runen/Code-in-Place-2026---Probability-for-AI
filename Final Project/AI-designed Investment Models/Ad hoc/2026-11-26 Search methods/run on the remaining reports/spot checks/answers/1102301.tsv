@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,297,087	positive	units	USD	2010-03-31	3	126	Total revenue, three months ended March 31 2010 (nine months: 3,971,185); statement states no scale; quarterly 10-Q
+interest_or_investment_income	found	110,116	negative	units	USD	2010-03-31	3	137	Line is printed "Interest income/(expense)" in brackets, a net expense, three months; no separate interest income line; nine months (280,422)
+net_income	found	1,520,291	negative	units	USD	2010-03-31	3	143	Net loss attributable to Rahaxi shareholders (owners' part taken); total net loss incl. non-controlling interest is (1,517,263) at row 141
+cash_from_operations	found	1,277,258	negative	units	USD	2010-03-31	9	185	Net cash used by operating activities, nine months; no discontinued operations; starts from net loss (4,163,777) which ties to income statement nine months
+capital_expenditure	found	22,005	negative	units	USD	2010-03-31	9	187	Purchase of fixed assets, nine months, printed in brackets; equals net cash used by investing activities

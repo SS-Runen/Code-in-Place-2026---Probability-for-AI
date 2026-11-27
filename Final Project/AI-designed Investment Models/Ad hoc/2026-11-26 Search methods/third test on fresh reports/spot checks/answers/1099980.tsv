@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	629,729,317	positive	units	USD	2009-12-31		1301	Consolidated balance sheet of Tamalpais Bancorp; statement states no scale
+total_liabilities_and_equity	found	629,729,317	positive	units	USD	2009-12-31		1322	Same balance sheet
+equity	found	238,578	negative	units	USD	2009-12-31		1321	Total Stockholders' Equity (Deficit) printed in brackets
+physical_assets	found	3,322,794	positive	units	USD	2009-12-31		1296	Bank premises and equipment, net
+revenue	not disclosed		positive	units	USD	2009-12-31	12		Income statement shows no total revenue or net sales line; only Total Interest Income (row 1335) and Total Noninterest Income (row 1352)
+interest_or_investment_income	found	39,984,527	positive	units	USD	2009-12-31	12	1335	Total Interest Income
+net_income	found	37,628,026	negative	units	USD	2009-12-31	12	1365	Net (Loss) Income printed in brackets

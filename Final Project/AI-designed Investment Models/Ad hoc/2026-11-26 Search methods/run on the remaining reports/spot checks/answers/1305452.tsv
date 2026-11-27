@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	12,314	positive	units	USD	2010-05-31		786	Balance sheet (rows 778-799) shows only the line Cash $ 12,314 under ASSETS and no separate total line; cash is the only asset; ties to total liabilities and equity at row 799
+total_liabilities_and_equity	found	12,314	positive	units	USD	2010-05-31		799	Closing unlabeled total of the balance sheet; ties to total assets and to cash end of period 12,314 in the cash flow statement (row 865)
+equity	found	88,486	negative	units	USD	2010-05-31		798	Total stockholders' deficit printed in brackets; liabilities 100,800 (row 792) minus 88,486 = 12,314
+physical_assets	not disclosed								Balance sheet lists only cash as an asset; no property, plant, equipment or mineral property line (row 824 Mineral property costs is an expense line in the statement of operations, not an asset); read rows 778-799
+revenue	not disclosed								Statements of operations (rows 809-833) has expenses only and no revenue or sales line; development stage company with no revenues (auditor report row 756); read rows 809-833
+interest_or_investment_income	not disclosed								Statements of operations shows no interest or investment income line; the Interest line at row 822 is an expense (1,470); read rows 809-833
+capital_expenditure	not disclosed								Cash flow statement (rows 842-871) shows no payment for property, plant or equipment; only operating and financing activities; read rows 842-871

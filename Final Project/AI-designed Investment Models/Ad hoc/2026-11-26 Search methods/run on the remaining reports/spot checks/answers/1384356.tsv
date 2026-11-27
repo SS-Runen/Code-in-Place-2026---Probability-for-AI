@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	12,500	positive	units	USD	2010-12-31		583	Balance sheet line Office Furniture and Equipment, net; statement states no scale
+revenue	found	1,983,497	positive	units	USD	2010-12-31	12	612	Total revenue, net, statements of operations, year ended 2010; statement states no scale
+interest_or_investment_income	not disclosed								Read rows 605-626 of the statements of operations: no interest or investment income line; only Other income 1,281 (row 623), not labelled interest; interest expense (272,924) is an expense
+net_income	found	3,388,189	negative	units	USD	2010-12-31	12	626	Net Loss printed in brackets; ties to cash flow row 677; statement states no scale

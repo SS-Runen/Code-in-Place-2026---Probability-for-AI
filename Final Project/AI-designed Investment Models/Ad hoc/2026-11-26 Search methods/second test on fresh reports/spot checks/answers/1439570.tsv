@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-12-31		796	printed as a dash; balance sheet Dec 31 2010
+total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		808	printed as a dash
+equity	found	12,766	negative	units	USD	2010-12-31		807	unlabeled total line under shareholders' deficit; matches statement of shareholders' deficit total
+physical_assets	not disclosed			units	USD	2010-12-31		796	balance sheet has only cash and equivalents; no property line
+interest_or_investment_income	not disclosed			units	USD	2010-12-31	12	823	income statement shows no interest or investment income line
+capital_expenditure	not disclosed			units	USD	2010-12-31	12	870	cash flow statement has no investing activities section

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	460,319	positive	thousands	CAD	2011-12-31		1011	Consolidated Statements of Financial Position (rows 998-1033); unlabeled total line; ties to row 1029
+total_liabilities_and_equity	found	460,319	positive	thousands	CAD	2011-12-31		1029	Unlabeled closing total after equity, equals total assets
+equity	found	163,420	positive	thousands	CAD	2011-12-31		1027	Total shareholders' equity (unlabeled subtotal after Deficit); no non-controlling interest; matches equity statement row 1078
+physical_assets	found	406,947	positive	thousands	CAD	2011-12-31		1010	Property, plant and equipment (note 6), net, balance sheet line
+revenue	found	104,486	positive	thousands	CAD	2011-12-31	12	1043	Line "Revenue, net of royalties" (oil and gas sales before royalties 118,292 at row 1041); no line named total revenue
+interest_or_investment_income	found	84	positive	thousands	CAD	2011-12-31	12	1052	Finance income (note 17) on income statement; note 17 row 1500 shows interest income on cash equivalents 6 as a part
+net_income	found	22,444	negative	thousands	CAD	2011-12-31	12	1057	Loss and comprehensive loss for the year printed in brackets; same as first cash flow line row 1089
+cash_from_operations	found	54,309	positive	thousands	CAD	2011-12-31	12	1101	Unlabeled total of OPERATIONS section of cash flow statement (rows 1082-1119); equals MD&A cash from operating activities 54,309 at row 1938; quarter figure 16,462 is not the year
+capital_expenditure	found	170,906	negative	thousands	CAD	2011-12-31	12	1110	Property, plant and equipment expenditures, main investing line, printed in brackets; MD&A net cash capital expenditures 159,275 is a different measure

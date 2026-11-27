@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	176,232	positive	thousands	USD	2010-12-31		710	Consolidated Balance Sheets, rows 691-730; ties to total liabilities and shareholders' equity
+total_liabilities_and_equity	found	176,232	positive	thousands	USD	2010-12-31		729	Consolidated Balance Sheets; equals total assets
+equity	found	99,264	positive	thousands	USD	2010-12-31		728	Total shareholders' equity; no non-controlling interest shown; 76,968 liabilities + 99,264 = 176,232
+physical_assets	found	10,336	positive	thousands	USD	2010-12-31		705	Property and equipment, net, balance sheet line; matches note 4 net (row 979)
+revenue	found	166,315	positive	thousands	USD	2010-12-31	12	742	Total revenues, Consolidated Statements of Income, year ended 2010
+interest_or_investment_income	found	340	positive	thousands	USD	2010-12-31	12	758	Interest income, net, in Other income (expense), income statement year 2010
+net_income	found	14,901	positive	thousands	USD	2010-12-31	12	763	Net income, income statement; same as first line of cash flow statement (row 816)

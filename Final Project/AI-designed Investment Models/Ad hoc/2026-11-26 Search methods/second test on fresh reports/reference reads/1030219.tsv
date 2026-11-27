@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	204,043	positive	thousands	USD	2010-12-31		1194	Consolidated balance sheet, Canadian GAAP.
+total_liabilities_and_equity	found	204,043	positive	thousands	USD	2010-12-31		1211
+equity	found	158,985	positive	thousands	USD	2010-12-31		1210	Total shareholders' equity; no non-controlling interest shown.
+physical_assets	found	277	positive	thousands	USD	2010-12-31		1193	Line "Equipment, net". The balance sheet has no PP&E total; a separate line "Mineral properties and deferred exploration costs" is 32,680 (row 1191).
+revenue	found	35,847	positive	thousands	USD	2010-12-31	12	1153	No line named revenue. First income-statement line "Income on investment in MSC" is 37,520 (row 1151); 35,847 is "Net income on investment in MSC" after amortization of deferred costs (1,673); the MD&A selected-data table labels 35,847 as Revenue (row 1889).
+interest_or_investment_income	found	17	negative	thousands	USD	2010-12-31	12	1158	Line "Interest and other income" printed in brackets as a deduction within expenses. Another line "Project loan interest income" is (2,514) at row 1161, offset by project loan interest expense 2,514.
+net_income	found	30,859	positive	thousands	USD	2010-12-31	12	1166	"Net income and comprehensive income"; no non-controlling interest shown.
+cash_from_operations	found	4,047	negative	thousands	USD	2010-12-31	12	1265	"Cash used in operating activities" printed in brackets.
+capital_expenditure	found	277	negative	thousands	USD	2010-12-31	12	1267	Line "Purchase of equipment" printed in brackets. Other line: "Mineral properties and deferred exploration" (13,438) at row 1268.
+shares	found	266,965,121	positive	units	USD	2010-12-31		31	Common Shares (as at December 31, 2010); only one class on the cover. Cover states no currency (shares); statements are in thousands of United States dollars.

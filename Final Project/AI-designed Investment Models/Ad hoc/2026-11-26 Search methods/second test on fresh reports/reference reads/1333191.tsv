@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,888,227	positive	thousands	USD	2009-12-31		3260	Combined report of two registrants; took the first registrant US Oncology Holdings, Inc. (US Oncology, Inc. shows 1,859,191). Total assets line printed with no label, only the total
+total_liabilities_and_equity	found	1,888,227	positive	thousands	USD	2009-12-31		3288	Total liabilities and (deficit) equity of US Oncology Holdings, Inc.
+equity	found	290,873	negative	thousands	USD	2009-12-31		3286	Total (deficit) equity including noncontrolling interests of 15,605; owners only (Total Company stockholders deficit) is (306,478) at row 3284
+physical_assets	found	404,928	positive	thousands	USD	2009-12-31		3256	Property and equipment, net (same for both registrants)
+revenue	found	3,511,680	positive	thousands	USD	2009-12-31	12	3301	Total revenue of US Oncology Holdings, Inc. (product 2,363,824 plus service 1,147,856)
+interest_or_investment_income	not disclosed						12		Income statement shows only Interest expense, net (139,591) at row 3315 and no interest income line; no separate interest income figure stated in the primary statements
+net_income	found	51,590	negative	thousands	USD	2009-12-31	12	3323	Net income (loss) attributable to the Company, printed (51,590); total net loss including noncontrolling interests is (48,004) at row 3321
+cash_from_operations	found	161,796	positive	thousands	USD	2009-12-31	12	3439	Net cash provided by operating activities of US Oncology Holdings, Inc.
+capital_expenditure	found	78,261	negative	thousands	USD	2009-12-31	12	3441	Acquisition of property and equipment, printed in brackets; other investing lines (net payments in affiliation transactions 4,493; investments in unconsolidated subsidiaries 8,447) not taken
+shares	found	422,963,505	positive	units	unclear	2010-03-01		70	Cover: shares of US Oncology Holdings, Inc. common stock outstanding as of March 1, 2010; second class listed: 100 shares of US Oncology, Inc. common stock. Currency not applicable to a share count

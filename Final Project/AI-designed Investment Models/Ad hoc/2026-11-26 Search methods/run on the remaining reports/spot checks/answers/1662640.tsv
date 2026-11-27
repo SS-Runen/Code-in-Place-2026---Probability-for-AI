@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 535-553 shows only cash and cash equivalents as assets; no property, plant or equipment line.
+revenue	found	0	positive	units	USD	2017-12-31	12	561	Printed as a dash in the statements of operations (rows 558-567); company has had no revenues since inception.
+interest_or_investment_income	not disclosed								Statements of operations rows 558-567 show no interest or investment income line.
+capital_expenditure	not disclosed								Statements of cash flows rows 592-608 show no investing activities and no capital expenditure line; search hit row 791 is an accounting-standards paragraph.

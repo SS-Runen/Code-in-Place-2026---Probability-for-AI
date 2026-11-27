@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								498	Balance sheet rows 494-515 read: only cash on hand and in bank; total assets equals total current assets; no property, plant or equipment line; note A says no assets since 1990
+cash_from_operations	found	9,900	negative	units	USD	2010-08-31	12	567	Net cash used in operating activities (9,900); ties to net loss row 533 and to cash decrease row 573; cash at end 4,106 ties to balance sheet row 496
+capital_expenditure	not disclosed								568	Cash flow statement rows 556-575 read: no capital expenditure line; Cash Flows from Investing Activities is printed as a dash for both years (nothing purchased); no PP&E on balance sheet

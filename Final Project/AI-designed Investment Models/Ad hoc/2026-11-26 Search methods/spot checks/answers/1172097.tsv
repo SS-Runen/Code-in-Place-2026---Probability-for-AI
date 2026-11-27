@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	288,846,472	positive	units	USD	2009-12-31		4321	consolidated balance sheet; printed in whole dollars; the 294,783 pick is an average-balance table in thousands
+total_liabilities_and_equity	found	288,846,472	positive	units	USD	2009-12-31		4355	consolidated balance sheet
+equity	found	25,263,420	positive	units	USD	2009-12-31		4354	total stockholders' equity; 24,548 pick is an average balance
+physical_assets	found	5,766,858	positive	units	USD	2009-12-31		4312	Premises and equipment as one line
+revenue	not disclosed		positive	units	USD	2009-12-31	12	4373	consolidated income statement has no total revenue line; shows total interest income 14,419,917 (row 4373) and total noninterest income 4,209,094 (row 4391); 865,370 pick is the parent-only condensed statement

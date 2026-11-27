@@ -1,0 +1,2 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	2,843,795	negative	units	USD	2009-12-31	12	678	Owners' part (Net loss attributed to Speedus) of the consolidated statements of operations; total including noncontrolling interest is (3,439,591) at row 676; statement states no scale so units; ties to cash flow row 712 via noncontrolling loss (595,796)

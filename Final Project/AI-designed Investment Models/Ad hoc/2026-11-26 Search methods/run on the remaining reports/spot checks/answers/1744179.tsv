@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read the Statement of Assets and Liabilities rows 890-917: no property, plant and equipment or fixed assets line (BDC; assets are investments, cash, receivables, deferred offering costs, other assets). Search hits had 0 rows for this item.
+revenue	not disclosed								Business development company (investment fund); income statement rows 920-945 shows total interest income and total investment income but no total revenue line; legitimate missing item (entry 344); not taking total investment income (row 926) as revenue.
+capital_expenditure	not disclosed								Read the Statement of Cash Flows rows 965-994: operating and financing activities only, no investing section and no purchase of property, plant and equipment; only purchases of investments (row 973) which are not capital expenditure. Search hits had 0 rows for this item.

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	897,940	positive	thousands	USD	2016-12-31		6437	Consolidated statements of financial position; TOTAL ASSETS; ties to total liabilities and equity
+total_liabilities_and_equity	found	897,940	positive	thousands	USD	2016-12-31		6464	TOTAL LIABILITIES AND SHAREHOLDERS' EQUITY; equals total assets
+equity	found	377,408	positive	thousands	USD	2016-12-31		6463	Unlabelled subtotal of Shareholders' Equity (row 6463) after deficit; equals total shareholders' equity in the statement of changes in equity (row 6554); no non-controlling interest shown
+physical_assets	found	628,777	positive	thousands	USD	2016-12-31		6433	Property, plant and equipment (note 9) as one balance sheet line; exploration and evaluation 149,239 is a separate line and was not included
+revenue	found	228,346	positive	thousands	USD	2016-12-31	12	6491	Operating revenue, the first line of the consolidated statements of comprehensive (loss)/income; gold sales
+interest_or_investment_income	found	3	positive	thousands	USD	2016-12-31	12	6504	Interest income line of the income statement
+net_income	found	50,932	negative	thousands	USD	2016-12-31	12	6507	Net (loss) printed in brackets; no non-controlling interest shown; ties to cash flow statement first line (row 6574)
+cash_from_operations	found	3,679	positive	thousands	USD	2016-12-31	12	6591	Net cash flows provided by operating activities; no discontinued operations shown
+capital_expenditure	found	28,668	negative	thousands	USD	2016-12-31	12	6594	Acquisition of property, plant, and equipment printed in brackets; main capex line (mine under construction expenditures 13,515 at row 6596 are separate)

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	102,513.2	positive	millions	USD	2009-12-31		4870	Consolidated Balance Sheets, Total assets
+total_liabilities_and_equity	found	102,513.2	positive	millions	USD	2009-12-31		4891	Total liabilities and equity
+equity	found	5,162.8	positive	millions	USD	2009-12-31		4890	Total equity including noncontrolling interest 350.6; shareholder's equity alone is 4,812.2
+physical_assets	not disclosed			millions	USD	2009-12-31			No property, plant and equipment line on the balance sheet; mortgage loans on real estate (row 4859) are investments
+revenue	found	4,084.5	positive	millions	USD	2009-12-31	12	4825	Total revenues
+interest_or_investment_income	found	2,015.1	positive	millions	USD	2009-12-31	12	4821	Net investment income
+net_income	found	350.3	positive	millions	USD	2009-12-31	12	4843	Net income attributable to NFS (owners); total net income is 298.0 at row 4841
+cash_from_operations	found	667.9	positive	millions	USD	2009-12-31	12	4957	Net cash provided by operating activities
+capital_expenditure	not disclosed			millions	USD	2009-12-31			No cash flow line for purchase of property, plant and equipment; investing lines are securities and mortgage loans

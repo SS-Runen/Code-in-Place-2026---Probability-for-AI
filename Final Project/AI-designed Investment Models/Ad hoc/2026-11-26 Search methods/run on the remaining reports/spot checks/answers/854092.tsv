@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 700-728) shows only two parts, real estate owned held for sale net (row 715, 2,085,913) and held as investment (row 716, 1,542,465), and no total line for property or real estate; read rows 700-728 and hit rows 715 716
+revenue	found	407,708	positive	units	USD	2010-12-31	12	745	Total revenues line of Statements of Operations, year ended 2010-12-31; mortgage lender partnership but statement prints Total revenues; total interest income 378,703 at row 739 is a part
+net_income	found	202,691	negative	units	USD	2010-12-31	12	756	Net income (loss) printed in brackets; partnership so total taken (general partners 2,027 loss and limited partners 200,664 loss are allocations to partners, row 758-759); ties to cash flow row 792
+cash_from_operations	found	29,187	positive	units	USD	2010-12-31	12	808	Net cash provided by operating activities, no discontinued operations shown
+capital_expenditure	found	102,286	negative	units	USD	2010-12-31	12	812	Payments for development of real estate, main investing outflow for property; cash flow statement rows 788-824, no scale stated so units

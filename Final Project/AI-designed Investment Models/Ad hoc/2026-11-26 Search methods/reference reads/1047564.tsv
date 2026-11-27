@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,109,006	positive	millions	HUF	2010-12-31		6500	Consolidated statement of financial position F-3; a USD convenience column (5,315 million USD) is also printed
+total_liabilities_and_equity	found	1,109,006	positive	millions	HUF	2010-12-31		6528	Line "Total liabilities and equity"
+equity	found	594,712	positive	millions	HUF	2010-12-31		6527	Total equity including non-controlling interests (63,200); equity of the owners of the parent is 531,512
+physical_assets	found	549,752	positive	millions	HUF	2010-12-31		6493	Property, plant and equipment, note 12 (balance sheet line, after deducting 2,152 held for sale)
+revenue	found	609,579	positive	millions	HUF	2010-12-31	12	6546	Line "Revenue"
+interest_or_investment_income	found	4,938	positive	millions	HUF	2010-12-31	12	6554	Line "Interest income"
+net_income	found	64,378	positive	millions	HUF	2010-12-31	12	6568	Profit attributable to owners of the parent; total profit for the year incl. non-controlling interests is 77,371 (row 6561)
+cash_from_operations	found	164,670	positive	millions	HUF	2010-12-31	12	6607	Net cash generated from operating activities
+capital_expenditure	found	87,300	negative	millions	HUF	2010-12-31	12	6609	Purchase of PPE and intangible assets, printed in brackets; other investing lines: purchase of subsidiaries and business units (1,534)
+shares	found	1,042,742,543	positive	units		2010-12-31		44	Ordinary Shares on cover, nominal value HUF 100 per share, as of December 31, 2010; one class only

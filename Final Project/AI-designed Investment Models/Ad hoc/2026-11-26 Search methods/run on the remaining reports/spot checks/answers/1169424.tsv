@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	369,845	positive	thousands	USD	2009-12-31		684	Consolidated balance sheet of Pacific State Bancorp, rows 670-703; row numbers are those printed at the start of each text row (rows 674-701 read)
+total_liabilities_and_equity	found	369,845	positive	thousands	USD	2009-12-31		701	Ties to total assets (row 684)
+equity	found	5,679	positive	thousands	USD	2009-12-31		700	Total shareholders' equity; no non-controlling interest shown; total liabilities 364,166 plus equity 5,679 equals 369,845
+physical_assets	found	16,234	positive	thousands	USD	2009-12-31		680	Premises and equipment, net (Note 5); row 1143 of Note 5 shows the same total
+revenue	not disclosed					2009-12-31		717	Bank holding company; no total revenue line; legitimate missing item (entry 344); income statement rows 706-748 read
+interest_or_investment_income	found	20,097	positive	thousands	USD	2009-12-31	12	717	Total interest income in the consolidated statement of operations
+net_income	found	23,038	negative	thousands	USD	2009-12-31	12	746	Net (loss) income printed in brackets; ties to first line of cash flow statement row 792 and to row 776
+cash_from_operations	found	5,373	positive	thousands	USD	2009-12-31	12	808	Net cash provided by operating activities; no discontinued operations line
+capital_expenditure	found	441	negative	thousands	USD	2009-12-31	12	820	Purchases of premises and equipment, printed in brackets

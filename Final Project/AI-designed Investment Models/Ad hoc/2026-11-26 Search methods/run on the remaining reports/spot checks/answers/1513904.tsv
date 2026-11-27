@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 67-84 read: only cash in escrow (row 72) as assets; no property, plant or equipment line; 0 search hits
+interest_or_investment_income	not disclosed								Statement of operations rows 89-99 read: revenue dash, expenses and net loss only; no interest or investment income line; 0 search hits
+net_income	found	9,200	negative	units	USD	2012-03-31	3	97	Net loss for the three months ended 2012-03-31 printed (9,200); statement states no scale; ties to cash flow row 107
+cash_from_operations	found	9,200	negative	units	USD	2012-03-31	3	110	Net cash used in operating activities printed (9,200); ties: net loss (9,200), adjustments and accounts payable dashes for three months, cash change 90,800 = -9,200 + 100,000 financing; no discontinued operations
+capital_expenditure	not disclosed								Cash flow statement rows 104-121 read: investing activities printed as a dash (row 111) with no capital expenditure line; 0 search hits

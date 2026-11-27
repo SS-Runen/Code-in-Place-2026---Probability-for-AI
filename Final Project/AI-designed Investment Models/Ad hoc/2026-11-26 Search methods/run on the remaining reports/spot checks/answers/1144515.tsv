@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	249,268	positive	thousands	USD	2009-12-31		2846	Consolidated statements of financial condition
+total_liabilities_and_equity	found	249,268	positive	thousands	USD	2009-12-31		2866	Total liabilities and stockholders' equity
+equity	found	23,846	positive	thousands	USD	2009-12-31		2865	Total stockholders' equity
+physical_assets	found	4,181	positive	thousands	USD	2009-12-31		2840	Premises and equipment as one line
+revenue	not disclosed				USD	2009-12-31	12		Bank statement of operations has no total revenue line; only total interest income 10,503 and total non-interest income 1,507 are shown
+interest_or_investment_income	found	10,503	positive	thousands	USD	2009-12-31	12	2883	Total interest income
+net_income	found	2,435	negative	thousands	USD	2009-12-31	12	2916	Net loss
+cash_from_operations	found	1,068	positive	thousands	USD	2009-12-31	12	2993	Net cash provided by operating activities
+capital_expenditure	found	214	negative	thousands	USD	2009-12-31	12	3011	Purchase of equipment printed in brackets

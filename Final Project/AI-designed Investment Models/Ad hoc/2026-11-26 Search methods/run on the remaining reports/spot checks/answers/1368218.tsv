@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	543,732	positive	units	USD	2012-03-31		467	Net fixed assets on the balance sheet (rows 460-467); programs picked 941,066 (row 465), which is total fixed assets before accumulated depreciation; statements unaudited, scale not stated so units
+interest_or_investment_income	not disclosed								Read statements of operations rows 494-516: only interest expense (26,675) and Other income 199,311 (not labelled interest or investment income); no interest, investment or dividend income line
+cash_from_operations	found	363,116	negative	units	USD	2012-03-31	12	564	Net Cash (Used) by Operating Activities, year ended March 31 2012 (unaudited); scale not stated so units; ties to net loss 861,262 at row 550 and cash 27,569
+capital_expenditure	found	412,868	negative	units	USD	2012-03-31	12	566	Purchases of fixed assets, year ended March 31 2012; equals net cash used by investing activities (row 568); scale not stated so units

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	540	positive	thousands	USD	2010-12-31	12	1565	Interest and investment income, consolidated statements of operations (rows 1546-1574), year 2010
+net_income	found	155,000	negative	thousands	USD	2010-12-31	12	1573	Net loss attributable to NCO Group, Inc. (owners' part); total net loss incl. noncontrolling interests is (155,713) at row 1571; ties to cash flow first line row 1639 (155,713)
+cash_from_operations	found	43,124	positive	thousands	USD	2010-12-31	12	1656	Net cash provided by operating activities, consolidated cash flow statement (rows 1634-1656); no discontinued line; the (25,069) at row 2663 is a guarantor column of the condensed consolidating table
+capital_expenditure	found	24,313	negative	thousands	USD	2010-12-31	12	1661	Purchases of property and equipment, consolidated cash flow statement; equals the consolidated column of the capital expenditures table at row 2394

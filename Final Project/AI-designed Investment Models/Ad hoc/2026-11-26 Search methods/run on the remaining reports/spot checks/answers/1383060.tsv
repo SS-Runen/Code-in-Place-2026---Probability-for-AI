@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Commodity pool (PowerShares DB Oil Fund); consolidated balance sheet rows 1416-1442 lists only Treasury obligations, cash held by broker, unrealized appreciation on futures and deposits with broker; no property, plant or equipment line
+revenue	not disclosed								Fund (commodity pool); income statement rows 1510-1534 has Income of interest income, net only, no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	263,905	positive	units	USD	2009-12-31	12	1516	Interest Income, net, consolidated Statements of Income and Expenses for the year ended 2009-12-31; scale not stated in statement so units
+net_income	found	85,162,382	positive	units	USD	2009-12-31	12	1534	Net Income (Loss) Attributable to PowerShares DB Oil Fund and Subsidiary (owners' part); total before non-controlling interest is 85,162,671 at row 1532; ties to cash flow statement first line row 1614 (85,162,671)
+capital_expenditure	not disclosed								Cash flow statement rows 1609-1634 read; operating, financing lines only, no purchase of property, plant or equipment

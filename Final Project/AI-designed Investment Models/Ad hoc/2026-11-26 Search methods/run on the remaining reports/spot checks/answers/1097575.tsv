@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	933,198	positive	units	USD	2009-12-31	12	1260	Consolidated statements of operations row 1260 line 'Sales - Products' is the only revenue line; no total revenue line; no scale words printed so units; matches note segment total at row 2243
+capital_expenditure	not disclosed								Read cash flow statement rows 1301-1344: investing activities show only decrease in restricted cash, proceeds from sales of property 1,200 and capitalized intellectual property (printed as a dash for 2009; 12,871 in 2008); no cash paid for property and equipment line for 2009

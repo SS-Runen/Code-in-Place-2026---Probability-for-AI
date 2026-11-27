@@ -1,0 +1,2427 @@
+cik	method	item	number	scale	year	row	methods_that_agree
+109757	patterns	total_assets	391034	not stated	2010	637	
+109757	patterns	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	patterns	equity	-33412552	not stated	2010	662	
+109757	patterns	physical_assets	76323	not stated	2010	636	
+109757	patterns	revenue	0	not stated		425	
+109757	patterns	net_income	-4877960	not stated	2010	684	
+109757	patterns	cash_from_operations	-228853	not stated	2010	727	
+109757	patterns	capital_expenditure	0	not stated	2010	729	
+109757	patterns	shares	30750869	units		44	
+109757	first phrase	total_assets	314711	not stated		433	
+109757	first phrase	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	first phrase	equity	-33421552	not stated		436	
+109757	first phrase	physical_assets	76323	not stated	2010	636	
+109757	first phrase	revenue	0	not stated		425	
+109757	first phrase	net_income	-4877960	not stated	2010	684	
+109757	first phrase	cash_from_operations	-228853	not stated	2010	727	
+109757	first phrase	capital_expenditure	0	not stated	2010	729	
+109757	first phrase	shares	30750869	units		44	
+109757	boolean proximity	total_assets	391034	not stated	2010	637	
+109757	boolean proximity	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	boolean proximity	equity	-33412552	not stated	2010	662	
+109757	boolean proximity	physical_assets	76323	not stated	2010	636	
+109757	boolean proximity	revenue	0	not stated	2010	670	
+109757	boolean proximity	net_income	-4877960	not stated	2010	684	
+109757	boolean proximity	cash_from_operations	-228853	not stated	2010	727	
+109757	boolean proximity	capital_expenditure	0	not stated	2010	729	
+109757	boolean proximity	shares	30750869	units		44	
+109757	bm25	total_assets	391034	not stated	2010	637	
+109757	bm25	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	bm25	equity	-33412552	not stated	2010	662	
+109757	bm25	physical_assets	76323	not stated	2010	636	
+109757	bm25	net_income	-4877960	not stated	2010	854	
+109757	bm25	cash_from_operations	-228853	not stated	2010	727	
+109757	bm25	capital_expenditure	0	not stated	2010	729	
+109757	bm25	shares	30750869	units		44	
+109757	structure	total_assets	391034	not stated	2010	637	
+109757	structure	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	structure	equity	-33412552	not stated	2010	662	
+109757	structure	physical_assets	76323	not stated	2010	636	
+109757	structure	cash_from_operations	-228853	not stated	2010	727	
+109757	structure	capital_expenditure	0	not stated	2010	729	
+109757	structure	shares	30750869	units		44	
+109757	cluster	total_assets	391034	not stated	2010	637	
+109757	cluster	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	cluster	equity	-33412552	not stated	2010	662	
+109757	cluster	physical_assets	76323	not stated	2010	636	
+109757	cluster	net_income	-4877960	not stated	2010	854	
+109757	cluster	cash_from_operations	-228853	not stated	2010	727	
+109757	cluster	capital_expenditure	0	not stated	2010	729	
+109757	cluster	shares	30750869	units		44	
+109757	combined strict	total_assets	391034	not stated	2010	637	
+109757	combined strict	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	combined strict	equity	-33412552	not stated	2010	662	
+109757	combined strict	physical_assets	76323	not stated	2010	636	
+109757	combined strict	net_income	-4877960	not stated	2010	854	
+109757	combined strict	cash_from_operations	-228853	not stated	2010	727	
+109757	combined strict	capital_expenditure	0	not stated	2010	729	
+109757	combined strict	shares	30750869	units		44	
+109757	combined filled	total_assets	391034	not stated	2010	637	
+109757	combined filled	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	combined filled	equity	-33412552	not stated	2010	662	
+109757	combined filled	physical_assets	76323	not stated	2010	636	
+109757	combined filled	revenue	0	not stated		425	
+109757	combined filled	net_income	-4877960	not stated	2010	854	
+109757	combined filled	cash_from_operations	-228853	not stated	2010	727	
+109757	combined filled	capital_expenditure	0	not stated	2010	729	
+109757	combined filled	shares	30750869	units		44	
+109757	vote	total_assets	391034	not stated			5
+109757	vote	total_liabilities_and_equity	391034	not stated			6
+109757	vote	equity	-33412552	not stated			5
+109757	vote	physical_assets	76323	not stated			6
+109757	vote	revenue	0	not stated			3
+109757	vote	net_income	-4877960	not stated			5
+109757	vote	cash_from_operations	-228853	not stated			6
+109757	vote	capital_expenditure	0	not stated			6
+109757	vote	shares	30750869	units			6
+310485	patterns	physical_assets	2093	thousands	2009	1300	
+310485	patterns	revenue	6812	thousands	2009	1360	
+310485	patterns	net_income	-3435	thousands	2009	1369	
+310485	patterns	cash_from_operations	364	thousands	2009	1457	
+310485	first phrase	physical_assets	2093	thousands	2009	1300	
+310485	first phrase	revenue	6812	thousands	2009	1360	
+310485	first phrase	net_income	-3435	thousands	2009	1369	
+310485	first phrase	cash_from_operations	364	thousands	2009	1457	
+310485	boolean proximity	revenue	6812	thousands	2009	1360	
+310485	boolean proximity	net_income	-3435	thousands	2009	1369	
+310485	boolean proximity	cash_from_operations	364	thousands	2009	1457	
+310485	bm25	physical_assets	2093	thousands	2009	1300	
+310485	bm25	revenue	6812	thousands	2009	1360	
+310485	bm25	net_income	-3435	thousands	2009	1369	
+310485	bm25	cash_from_operations	364	thousands	2009	1457	
+310485	structure	revenue	6812	thousands	2009	1360	
+310485	structure	net_income	-3435	thousands	2009	1369	
+310485	structure	cash_from_operations	364	thousands	2009	1457	
+310485	combined strict	total_assets	20927	thousands	2009	1305	
+310485	combined strict	total_liabilities_and_equity	20927	thousands	2009	1320	
+310485	combined strict	physical_assets	2093	thousands	2009	1300	
+310485	combined strict	revenue	6812	thousands	2009	1360	
+310485	combined strict	net_income	-3435	thousands	2009	1369	
+310485	combined strict	cash_from_operations	364	thousands	2009	1457	
+310485	combined filled	total_assets	20927	thousands	2009	1305	
+310485	combined filled	total_liabilities_and_equity	20927	thousands	2009	1320	
+310485	combined filled	physical_assets	2093	thousands	2009	1300	
+310485	combined filled	revenue	6812	thousands	2009	1360	
+310485	combined filled	net_income	-3435	thousands	2009	1369	
+310485	combined filled	cash_from_operations	364	thousands	2009	1457	
+310485	vote	physical_assets	2093	thousands			3
+310485	vote	revenue	6812	thousands			5
+310485	vote	net_income	-3435	thousands			5
+310485	vote	cash_from_operations	364	thousands			5
+737561	patterns	total_assets	47052485	not stated	2010	973	
+737561	patterns	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	patterns	equity	20647483	not stated	2010	997	
+737561	patterns	physical_assets	14747283	not stated	2010	967	
+737561	patterns	revenue	86905329	not stated	2010	664	
+737561	patterns	net_income	3135960	not stated	2010	672	
+737561	patterns	cash_from_operations	7394233	not stated	2010	1062	
+737561	patterns	capital_expenditure	-3000576	not stated	2010	1064	
+737561	patterns	shares	9934072	units		63	
+737561	first phrase	total_assets	47052485	not stated	2010	684	
+737561	first phrase	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	first phrase	equity	20647483	not stated	2010	687	
+737561	first phrase	physical_assets	14747283	not stated	2010	682	
+737561	first phrase	revenue	86905329	not stated	2010	664	
+737561	first phrase	net_income	3135960	not stated	2010	672	
+737561	first phrase	cash_from_operations	7394233	not stated	2010	1062	
+737561	first phrase	capital_expenditure	-3000576	not stated	2010	1064	
+737561	first phrase	shares	9934072	units		63	
+737561	boolean proximity	total_assets	47052485	not stated	2010	973	
+737561	boolean proximity	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	boolean proximity	equity	20647483	not stated	2010	997	
+737561	boolean proximity	physical_assets	14747283	not stated	2010	967	
+737561	boolean proximity	revenue	86905329	not stated	2010	1007	
+737561	boolean proximity	net_income	3135960	not stated	2010	1015	
+737561	boolean proximity	cash_from_operations	7394233	not stated	2010	1062	
+737561	boolean proximity	capital_expenditure	-3000576	not stated	2010	1064	
+737561	boolean proximity	shares	9934072	units		63	
+737561	bm25	total_assets	47052485	not stated	2010	973	
+737561	bm25	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	bm25	equity	20647483	not stated	2010	997	
+737561	bm25	physical_assets	14747283	not stated	2010	967	
+737561	bm25	revenue	86905329	not stated	2010	1007	
+737561	bm25	net_income	3135960	not stated	2010	1015	
+737561	bm25	cash_from_operations	7394233	not stated	2010	1062	
+737561	bm25	capital_expenditure	-3000576	not stated	2010	1064	
+737561	bm25	shares	9934072	units		63	
+737561	structure	total_assets	47052485	not stated	2010	973	
+737561	structure	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	structure	equity	20647483	not stated	2010	997	
+737561	structure	physical_assets	14747283	not stated	2010	967	
+737561	structure	cash_from_operations	7394233	not stated	2010	1062	
+737561	structure	capital_expenditure	-3000576	not stated	2010	1064	
+737561	structure	shares	9934072	units		63	
+737561	cluster	total_assets	47052485	not stated	2010	973	
+737561	cluster	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	cluster	equity	20647483	not stated	2010	997	
+737561	cluster	physical_assets	14747283	not stated	2010	967	
+737561	cluster	cash_from_operations	7394233	not stated	2010	1062	
+737561	cluster	capital_expenditure	-3000576	not stated	2010	1064	
+737561	cluster	shares	9934072	units		63	
+737561	combined strict	total_assets	47052485	not stated	2010	973	
+737561	combined strict	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	combined strict	equity	20647483	not stated	2010	997	
+737561	combined strict	physical_assets	14747283	not stated	2010	967	
+737561	combined strict	cash_from_operations	7394233	not stated	2010	1062	
+737561	combined strict	capital_expenditure	-3000576	not stated	2010	1064	
+737561	combined strict	shares	9934072	units		63	
+737561	combined filled	total_assets	47052485	not stated	2010	973	
+737561	combined filled	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	combined filled	equity	20647483	not stated	2010	997	
+737561	combined filled	physical_assets	14747283	not stated	2010	967	
+737561	combined filled	revenue	86905329	not stated	2010	664	
+737561	combined filled	net_income	3135960	not stated	2010	672	
+737561	combined filled	cash_from_operations	7394233	not stated	2010	1062	
+737561	combined filled	capital_expenditure	-3000576	not stated	2010	1064	
+737561	combined filled	shares	9934072	units		63	
+737561	vote	total_assets	47052485	not stated			6
+737561	vote	total_liabilities_and_equity	47052485	not stated			6
+737561	vote	equity	20647483	not stated			6
+737561	vote	physical_assets	14747283	not stated			6
+737561	vote	revenue	86905329	not stated			4
+737561	vote	net_income	3135960	not stated			4
+737561	vote	cash_from_operations	7394233	not stated			6
+737561	vote	capital_expenditure	-3000576	not stated			6
+737561	vote	shares	9934072	units			6
+756502	patterns	total_assets	1785009	thousands	2009	3411	
+756502	patterns	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	patterns	equity	297905	thousands	2009	3435	
+756502	patterns	physical_assets	4629	thousands	2009	3408	
+756502	patterns	revenue	34528	thousands	2009	3358	
+756502	patterns	interest_or_investment_income	807	thousands	2009	3370	
+756502	patterns	net_income	-216402	thousands	2009	3379	
+756502	patterns	cash_from_operations	-97462	thousands	2009	3514	
+756502	patterns	capital_expenditure	-146996	thousands	2009	3516	
+756502	patterns	shares	49062853	units		82	
+756502	first phrase	total_assets	1785009	not stated		1485	
+756502	first phrase	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	first phrase	equity	299368	not stated		1492	
+756502	first phrase	physical_assets	4277	thousands	2009	3356	
+756502	first phrase	revenue	34528	not stated		1480	
+756502	first phrase	interest_or_investment_income	807	thousands	2009	3370	
+756502	first phrase	net_income	-215285	not stated		1482	
+756502	first phrase	cash_from_operations	-97462	thousands	2009	3514	
+756502	first phrase	capital_expenditure	-146996	thousands	2009	3516	
+756502	first phrase	shares	49062853	units		82	
+756502	boolean proximity	revenue	34528	thousands	2009	3358	
+756502	boolean proximity	interest_or_investment_income	807	thousands	2009	3370	
+756502	boolean proximity	net_income	-216402	thousands	2009	3379	
+756502	boolean proximity	shares	49062853	units		82	
+756502	bm25	total_assets	1785009	thousands	2009	3411	
+756502	bm25	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	bm25	equity	297905	thousands	2009	3435	
+756502	bm25	physical_assets	4629	thousands	2009	3408	
+756502	bm25	cash_from_operations	-97462	thousands	2009	3514	
+756502	bm25	capital_expenditure	-146996	thousands	2009	3516	
+756502	bm25	shares	49062853	units		82	
+756502	structure	total_assets	1785009	thousands	2009	3411	
+756502	structure	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	structure	equity	297905	thousands	2009	3435	
+756502	structure	physical_assets	4629	thousands	2009	3408	
+756502	structure	revenue	34528	thousands	2009	3358	
+756502	structure	interest_or_investment_income	807	thousands	2009	3370	
+756502	structure	net_income	-216402	thousands	2009	3379	
+756502	structure	cash_from_operations	-97462	thousands	2009	3514	
+756502	structure	capital_expenditure	-146996	thousands	2009	3516	
+756502	structure	shares	49062853	units		82	
+756502	cluster	total_assets	1785009	thousands	2009	3411	
+756502	cluster	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	cluster	equity	297905	thousands	2009	3435	
+756502	cluster	physical_assets	4629	thousands	2009	3408	
+756502	cluster	revenue	34528	thousands	2009	3358	
+756502	cluster	interest_or_investment_income	807	thousands	2009	3370	
+756502	cluster	net_income	-216402	thousands	2009	3379	
+756502	cluster	cash_from_operations	-97462	thousands	2009	3514	
+756502	cluster	capital_expenditure	-146996	thousands	2009	3516	
+756502	cluster	shares	49062853	units		82	
+756502	combined strict	total_assets	1785009	thousands	2009	3411	
+756502	combined strict	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	combined strict	equity	297905	thousands	2009	3435	
+756502	combined strict	physical_assets	4629	thousands	2009	3408	
+756502	combined strict	revenue	34528	thousands	2009	3358	
+756502	combined strict	interest_or_investment_income	807	thousands	2009	3370	
+756502	combined strict	net_income	-215285	thousands	2009	3381	
+756502	combined strict	cash_from_operations	-97462	thousands	2009	3514	
+756502	combined strict	capital_expenditure	-146996	thousands	2009	3516	
+756502	combined strict	shares	49062853	units		82	
+756502	combined filled	total_assets	1785009	thousands	2009	3411	
+756502	combined filled	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	combined filled	equity	297905	thousands	2009	3435	
+756502	combined filled	physical_assets	4629	thousands	2009	3408	
+756502	combined filled	revenue	34528	thousands	2009	3358	
+756502	combined filled	interest_or_investment_income	807	thousands	2009	3370	
+756502	combined filled	net_income	-215285	thousands	2009	3381	
+756502	combined filled	cash_from_operations	-97462	thousands	2009	3514	
+756502	combined filled	capital_expenditure	-146996	thousands	2009	3516	
+756502	combined filled	shares	49062853	units		82	
+756502	vote	total_assets	1785009	thousands			4
+756502	vote	total_liabilities_and_equity	1785009	thousands			5
+756502	vote	equity	297905	thousands			4
+756502	vote	physical_assets	4629	thousands			4
+756502	vote	revenue	34528	thousands			4
+756502	vote	interest_or_investment_income	807	thousands			5
+756502	vote	net_income	-216402	thousands			4
+756502	vote	cash_from_operations	-97462	thousands			5
+756502	vote	capital_expenditure	-146996	thousands			5
+756502	vote	shares	49062853	units			6
+782879	patterns	total_assets	137037311	not stated	2009	265	
+782879	patterns	equity	104786835	not stated	2009	296	
+782879	patterns	physical_assets	217227	not stated	2009	263	
+782879	patterns	interest_or_investment_income	72209	not stated	2009	277	
+782879	patterns	net_income	11188578	not stated	2009	283	
+782879	patterns	cash_from_operations	-14367020	not stated	2009	4874	
+782879	patterns	capital_expenditure	-8844	not stated	2009	4876	
+782879	patterns	shares	152611727	units		54	
+782879	first phrase	total_assets	137037311	not stated	2009	265	
+782879	first phrase	equity	104786835	not stated	2009	296	
+782879	first phrase	physical_assets	217227	not stated	2009	263	
+782879	first phrase	interest_or_investment_income	72209	not stated	2009	277	
+782879	first phrase	net_income	11188578	not stated	2009	283	
+782879	first phrase	cash_from_operations	-14367020	not stated	2009	4874	
+782879	first phrase	capital_expenditure	-8844	not stated	2009	4876	
+782879	first phrase	shares	152611727	units		54	
+782879	boolean proximity	interest_or_investment_income	-72209	not stated	2009	4821	
+782879	boolean proximity	net_income	-11188578	not stated	2009	4845	
+782879	boolean proximity	cash_from_operations	-14367020	not stated	2009	4874	
+782879	boolean proximity	capital_expenditure	-8844	not stated	2009	4876	
+782879	boolean proximity	shares	152611727	units		54	
+782879	bm25	total_assets	137037311	not stated	2009	265	
+782879	bm25	equity	104786835	not stated	2009	296	
+782879	bm25	physical_assets	217227	not stated	2009	263	
+782879	bm25	interest_or_investment_income	-71324	not stated	2009	6140	
+782879	bm25	net_income	-11188578	not stated	2009	6163	
+782879	bm25	cash_from_operations	-14367020	not stated	2009	4874	
+782879	bm25	capital_expenditure	-8844	not stated	2009	4876	
+782879	bm25	shares	152611727	units		54	
+782879	structure	cash_from_operations	-14367020	not stated	2009	4874	
+782879	structure	capital_expenditure	-8844	not stated	2009	4876	
+782879	structure	shares	152611727	units		54	
+782879	cluster	shares	152611727	units		54	
+782879	combined strict	total_assets	137037311	not stated	2009	4776	
+782879	combined strict	total_liabilities_and_equity	137037311	not stated	2009	4793	
+782879	combined strict	physical_assets	112327309	not stated	2009	4773	
+782879	combined strict	cash_from_operations	-14367020	not stated	2009	4874	
+782879	combined strict	capital_expenditure	-8844	not stated	2009	4876	
+782879	combined strict	shares	152611727	units		54	
+782879	combined filled	total_assets	137037311	not stated	2009	4776	
+782879	combined filled	total_liabilities_and_equity	137037311	not stated	2009	4793	
+782879	combined filled	equity	104786835	not stated	2009	296	
+782879	combined filled	physical_assets	112327309	not stated	2009	4773	
+782879	combined filled	interest_or_investment_income	72209	not stated	2009	277	
+782879	combined filled	net_income	11188578	not stated	2009	283	
+782879	combined filled	cash_from_operations	-14367020	not stated	2009	4874	
+782879	combined filled	capital_expenditure	-8844	not stated	2009	4876	
+782879	combined filled	shares	152611727	units		54	
+782879	vote	total_assets	137037311	not stated			3
+782879	vote	equity	104786835	not stated			3
+782879	vote	physical_assets	217227	not stated			3
+782879	vote	interest_or_investment_income	72209	not stated			2
+782879	vote	cash_from_operations	-14367020	not stated			5
+782879	vote	capital_expenditure	-8844	not stated			5
+782879	vote	shares	152611727	units			6
+805902	patterns	total_assets	3308	not stated	2010	321	
+805902	patterns	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	patterns	equity	-39133	not stated	2010	336	
+805902	patterns	net_income	-1329815	not stated		351	
+805902	patterns	cash_from_operations	-12138	not stated		404	
+805902	patterns	shares	7811000	units		331	
+805902	first phrase	total_assets	3308	not stated	2010	321	
+805902	first phrase	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	first phrase	equity	-39133	not stated	2010	336	
+805902	first phrase	net_income	-1329815	not stated		351	
+805902	first phrase	cash_from_operations	-12138	not stated		404	
+805902	first phrase	shares	7811000	units		331	
+805902	boolean proximity	total_assets	3308	not stated	2010	321	
+805902	boolean proximity	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	boolean proximity	equity	-39133	not stated	2010	336	
+805902	boolean proximity	cash_from_operations	-12138	not stated		404	
+805902	boolean proximity	shares	7811000	units		331	
+805902	bm25	total_assets	3308	not stated	2010	321	
+805902	bm25	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	bm25	equity	-39133	not stated	2010	336	
+805902	bm25	net_income	0	not stated		369	
+805902	bm25	cash_from_operations	-12138	not stated		404	
+805902	bm25	shares	7811000	units		331	
+805902	structure	total_assets	3308	not stated	2010	321	
+805902	structure	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	structure	equity	-39133	not stated	2010	336	
+805902	structure	cash_from_operations	-12138	not stated		404	
+805902	structure	shares	7811000	units		331	
+805902	cluster	total_assets	3308	not stated	2010	321	
+805902	cluster	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	cluster	equity	-39133	not stated	2010	336	
+805902	cluster	cash_from_operations	-12138	not stated		404	
+805902	cluster	shares	7811000	units		331	
+805902	combined strict	total_assets	3308	not stated	2010	321	
+805902	combined strict	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	combined strict	equity	-39133	not stated	2010	336	
+805902	combined strict	cash_from_operations	-12138	not stated		404	
+805902	combined strict	shares	7811000	units		331	
+805902	combined filled	total_assets	3308	not stated	2010	321	
+805902	combined filled	total_liabilities_and_equity	3308	not stated	2010	337	
+805902	combined filled	equity	-39133	not stated	2010	336	
+805902	combined filled	net_income	-1329815	not stated		351	
+805902	combined filled	cash_from_operations	-12138	not stated		404	
+805902	combined filled	shares	7811000	units		331	
+805902	vote	total_assets	3308	not stated			6
+805902	vote	total_liabilities_and_equity	3308	not stated			6
+805902	vote	equity	-39133	not stated			6
+805902	vote	net_income	-1329815	not stated			2
+805902	vote	cash_from_operations	-12138	not stated			6
+805902	vote	shares	7811000	units			6
+830056	patterns	physical_assets	520	not stated	2009	1352	
+830056	patterns	revenue	582	thousands	2009	1402	
+830056	patterns	net_income	-163	thousands	2009	1412	
+830056	patterns	cash_from_operations	78	thousands	2009	1504	
+830056	first phrase	physical_assets	520	not stated	2009	1352	
+830056	first phrase	revenue	870	thousands	2008	825	
+830056	first phrase	net_income	-163	thousands	2009	1412	
+830056	first phrase	cash_from_operations	78	thousands	2009	1504	
+830056	boolean proximity	revenue	582	thousands	2009	1402	
+830056	boolean proximity	net_income	-163	thousands	2009	1412	
+830056	boolean proximity	cash_from_operations	78	thousands	2009	1504	
+830056	bm25	revenue	582	thousands	2009	1402	
+830056	bm25	net_income	-163	thousands	2009	1412	
+830056	bm25	cash_from_operations	78	thousands	2009	1504	
+830056	structure	revenue	582	thousands	2009	1402	
+830056	structure	net_income	-163	thousands	2009	1412	
+830056	structure	cash_from_operations	78	thousands	2009	1504	
+830056	combined filled	physical_assets	520	not stated	2009	1352	
+830056	combined filled	revenue	582	thousands	2009	1402	
+830056	combined filled	net_income	-163	thousands	2009	1412	
+830056	combined filled	cash_from_operations	78	thousands	2009	1504	
+830056	vote	physical_assets	520	not stated			2
+830056	vote	revenue	582	thousands			4
+830056	vote	net_income	-163	thousands			5
+830056	vote	cash_from_operations	78	thousands			5
+855667	patterns	total_assets	286611	not stated		2285	
+855667	patterns	equity	-162486	not stated		2287	
+855667	patterns	physical_assets	4573	thousands	2009	3687	
+855667	patterns	revenue	332998	thousands		2262	
+855667	patterns	interest_or_investment_income	19	thousands	2009	3759	
+855667	patterns	net_income	-149943	thousands		2278	
+855667	patterns	cash_from_operations	16671	thousands	2009	3834	
+855667	patterns	capital_expenditure	-13431	thousands	2009	3836	
+855667	patterns	shares	15385622	units		96	
+855667	first phrase	total_assets	286611	not stated		2285	
+855667	first phrase	equity	-162486	not stated		2287	
+855667	first phrase	physical_assets	4573	thousands	2009	3687	
+855667	first phrase	revenue	332998	thousands		2262	
+855667	first phrase	interest_or_investment_income	19	thousands	2009	3759	
+855667	first phrase	net_income	-149943	thousands		2278	
+855667	first phrase	cash_from_operations	16671	thousands	2009	3834	
+855667	first phrase	capital_expenditure	13431	not stated		2289	
+855667	first phrase	shares	15385622	units		96	
+855667	boolean proximity	revenue	332998	thousands	2009	3747	
+855667	boolean proximity	interest_or_investment_income	19	thousands	2009	3759	
+855667	boolean proximity	net_income	-149943	thousands	2009	3763	
+855667	boolean proximity	cash_from_operations	16671	thousands	2009	3834	
+855667	boolean proximity	capital_expenditure	-13431	thousands	2009	3836	
+855667	boolean proximity	shares	15385622	units		96	
+855667	bm25	equity	-162824	thousands	2009	5432	
+855667	bm25	physical_assets	4573	thousands	2009	5385	
+855667	bm25	revenue	332998	thousands		2262	
+855667	bm25	net_income	-149943	thousands		2278	
+855667	bm25	cash_from_operations	-37267	not stated	2009	7131	
+855667	bm25	capital_expenditure	-8059	not stated	2009	7134	
+855667	bm25	shares	15385622	units		96	
+855667	structure	revenue	332998	thousands		2262	
+855667	structure	net_income	-149943	thousands		2278	
+855667	structure	cash_from_operations	16671	thousands	2009	3834	
+855667	structure	capital_expenditure	-13431	thousands	2009	3836	
+855667	structure	shares	15385622	units		96	
+855667	cluster	shares	15385622	units		96	
+855667	combined strict	total_assets	286611	thousands	2009	3700	
+855667	combined strict	total_liabilities_and_equity	286611	thousands	2009	3736	
+855667	combined strict	equity	-162486	thousands	2009	3735	
+855667	combined strict	physical_assets	4573	thousands	2009	3687	
+855667	combined strict	revenue	332998	thousands	2009	3747	
+855667	combined strict	cash_from_operations	16671	thousands	2009	3834	
+855667	combined strict	capital_expenditure	-13431	thousands	2009	3836	
+855667	combined strict	shares	15385622	units		96	
+855667	combined filled	total_assets	286611	thousands	2009	3700	
+855667	combined filled	total_liabilities_and_equity	286611	thousands	2009	3736	
+855667	combined filled	equity	-162486	thousands	2009	3735	
+855667	combined filled	physical_assets	4573	thousands	2009	3687	
+855667	combined filled	revenue	332998	thousands	2009	3747	
+855667	combined filled	interest_or_investment_income	19	thousands	2009	3759	
+855667	combined filled	net_income	-149943	thousands		2278	
+855667	combined filled	cash_from_operations	16671	thousands	2009	3834	
+855667	combined filled	capital_expenditure	-13431	thousands	2009	3836	
+855667	combined filled	shares	15385622	units		96	
+855667	vote	total_assets	286611	not stated			2
+855667	vote	equity	-162486	not stated			2
+855667	vote	physical_assets	4573	thousands			3
+855667	vote	revenue	332998	thousands			5
+855667	vote	interest_or_investment_income	19	thousands			3
+855667	vote	net_income	-149943	thousands			5
+855667	vote	cash_from_operations	16671	thousands			4
+855667	vote	capital_expenditure	-13431	thousands			3
+855667	vote	shares	15385622	units			6
+885708	patterns	total_assets	6654203	thousands	2009	3486	
+885708	patterns	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	patterns	equity	969060	thousands	2009	3509	
+885708	patterns	physical_assets	42873	thousands	2007	4960	
+885708	patterns	revenue	662759	thousands	2009	3528	
+885708	patterns	net_income	35572	thousands	2009	3548	
+885708	patterns	cash_from_operations	-64043	thousands	2009	3670	
+885708	patterns	capital_expenditure	-10815	thousands	2009	3691	
+885708	first phrase	total_assets	6654203	thousands	2009	3486	
+885708	first phrase	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	first phrase	equity	969060	thousands	2009	3509	
+885708	first phrase	physical_assets	42873	thousands	2007	4960	
+885708	first phrase	revenue	713868	thousands	2007	2020	
+885708	first phrase	net_income	110124	thousands	2007	2038	
+885708	first phrase	cash_from_operations	-64043	thousands	2009	3670	
+885708	first phrase	capital_expenditure	-10815	thousands	2009	3691	
+885708	boolean proximity	total_assets	6654203	thousands	2009	3486	
+885708	boolean proximity	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	boolean proximity	equity	969060	thousands	2009	3509	
+885708	boolean proximity	revenue	662759	thousands	2009	3528	
+885708	boolean proximity	net_income	35572	thousands	2009	3548	
+885708	boolean proximity	cash_from_operations	-64043	thousands	2009	3670	
+885708	boolean proximity	capital_expenditure	-10815	thousands	2009	3691	
+885708	bm25	total_assets	6654203	thousands	2009	3486	
+885708	bm25	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	bm25	equity	969060	thousands	2009	3509	
+885708	bm25	net_income	-101354	thousands		3601	
+885708	bm25	cash_from_operations	-64043	thousands	2009	3670	
+885708	bm25	capital_expenditure	-10815	thousands	2009	3691	
+885708	structure	total_assets	6654203	thousands	2009	3486	
+885708	structure	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	structure	equity	969060	thousands	2009	3509	
+885708	structure	revenue	662759	thousands	2009	3528	
+885708	structure	net_income	35572	thousands	2009	3548	
+885708	structure	cash_from_operations	-64043	thousands	2009	3670	
+885708	structure	capital_expenditure	-10815	thousands	2009	3691	
+885708	cluster	total_assets	6654203	thousands	2009	3486	
+885708	cluster	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	cluster	equity	969060	thousands	2009	3509	
+885708	cluster	revenue	662759	thousands	2009	3528	
+885708	cluster	net_income	35572	thousands	2009	3548	
+885708	cluster	cash_from_operations	-64043	thousands	2009	3670	
+885708	cluster	capital_expenditure	-10815	thousands	2009	3691	
+885708	combined strict	total_assets	6654203	thousands	2009	3486	
+885708	combined strict	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	combined strict	equity	969060	thousands	2009	3509	
+885708	combined strict	revenue	662759	thousands	2009	3528	
+885708	combined strict	net_income	-101354	thousands	2009	3550	
+885708	combined strict	cash_from_operations	-64043	thousands	2009	3670	
+885708	combined strict	capital_expenditure	-10815	thousands	2009	3691	
+885708	combined filled	total_assets	6654203	thousands	2009	3486	
+885708	combined filled	total_liabilities_and_equity	6654203	thousands	2009	3510	
+885708	combined filled	equity	969060	thousands	2009	3509	
+885708	combined filled	physical_assets	42873	thousands	2007	4960	
+885708	combined filled	revenue	662759	thousands	2009	3528	
+885708	combined filled	net_income	-101354	thousands	2009	3550	
+885708	combined filled	cash_from_operations	-64043	thousands	2009	3670	
+885708	combined filled	capital_expenditure	-10815	thousands	2009	3691	
+885708	vote	total_assets	6654203	thousands			6
+885708	vote	total_liabilities_and_equity	6654203	thousands			6
+885708	vote	equity	969060	thousands			6
+885708	vote	physical_assets	42873	thousands			2
+885708	vote	revenue	662759	thousands			4
+885708	vote	net_income	35572	thousands			4
+885708	vote	cash_from_operations	-64043	thousands			6
+885708	vote	capital_expenditure	-10815	thousands			6
+895541	patterns	total_assets	915684	thousands	2010	1528	
+895541	patterns	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	patterns	equity	26959	thousands	2010	1544	
+895541	patterns	physical_assets	5391	thousands	2010	543	
+895541	patterns	interest_or_investment_income	46973	thousands	2010	1557	
+895541	patterns	net_income	-14249	thousands	2010	1591	
+895541	patterns	cash_from_operations	12143	thousands	2010	1654	
+895541	patterns	capital_expenditure	-112	thousands	2010	1662	
+895541	patterns	shares	7685706	units		51	
+895541	first phrase	total_assets	915684	thousands	2010	1357	
+895541	first phrase	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	first phrase	equity	26959	thousands	2010	1369	
+895541	first phrase	physical_assets	5391	thousands	2010	543	
+895541	first phrase	interest_or_investment_income	46973	thousands	2010	1346	
+895541	first phrase	net_income	-14249	thousands	2010	1355	
+895541	first phrase	cash_from_operations	12143	thousands	2010	1654	
+895541	first phrase	capital_expenditure	-112	thousands	2010	1662	
+895541	first phrase	shares	7685706	units		51	
+895541	boolean proximity	total_assets	915684	thousands	2010	1357	
+895541	boolean proximity	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	boolean proximity	equity	26959	thousands	2010	1544	
+895541	boolean proximity	physical_assets	19195	thousands	2010	1524	
+895541	boolean proximity	interest_or_investment_income	46973	thousands	2010	1346	
+895541	boolean proximity	net_income	-14249	thousands	2010	1355	
+895541	boolean proximity	cash_from_operations	12143	thousands	2010	1654	
+895541	boolean proximity	capital_expenditure	-112	thousands	2010	1662	
+895541	boolean proximity	shares	7685706	units		51	
+895541	bm25	total_assets	915684	thousands	2010	1528	
+895541	bm25	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	bm25	equity	26959	thousands	2010	1544	
+895541	bm25	physical_assets	19195	thousands	2010	1524	
+895541	bm25	net_income	-14249	not stated	2010	2895	
+895541	bm25	cash_from_operations	12143	thousands	2010	1654	
+895541	bm25	capital_expenditure	-112	thousands	2010	1662	
+895541	bm25	shares	7685706	units		51	
+895541	structure	total_assets	915684	thousands	2010	1528	
+895541	structure	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	structure	equity	26959	thousands	2010	1544	
+895541	structure	physical_assets	19195	thousands	2010	1524	
+895541	structure	net_income	-14249	not stated	2010	2895	
+895541	structure	cash_from_operations	12143	thousands	2010	1654	
+895541	structure	capital_expenditure	-112	thousands	2010	1662	
+895541	structure	shares	7685706	units		51	
+895541	cluster	total_assets	915684	thousands	2010	1528	
+895541	cluster	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	cluster	equity	26959	thousands	2010	1544	
+895541	cluster	physical_assets	19195	thousands	2010	1524	
+895541	cluster	interest_or_investment_income	46973	thousands	2010	1557	
+895541	cluster	cash_from_operations	12143	thousands	2010	1654	
+895541	cluster	capital_expenditure	-112	thousands	2010	1662	
+895541	cluster	shares	7685706	units		51	
+895541	combined strict	total_assets	915684	thousands	2010	1528	
+895541	combined strict	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	combined strict	equity	26959	thousands	2010	1544	
+895541	combined strict	physical_assets	19195	thousands	2010	1524	
+895541	combined strict	interest_or_investment_income	46973	thousands	2010	1557	
+895541	combined strict	cash_from_operations	12143	thousands	2010	1654	
+895541	combined strict	capital_expenditure	-112	thousands	2010	1662	
+895541	combined strict	shares	7685706	units		51	
+895541	combined filled	total_assets	915684	thousands	2010	1528	
+895541	combined filled	total_liabilities_and_equity	915684	thousands	2010	1545	
+895541	combined filled	equity	26959	thousands	2010	1544	
+895541	combined filled	physical_assets	19195	thousands	2010	1524	
+895541	combined filled	interest_or_investment_income	46973	thousands	2010	1557	
+895541	combined filled	net_income	-14249	thousands	2010	1591	
+895541	combined filled	cash_from_operations	12143	thousands	2010	1654	
+895541	combined filled	capital_expenditure	-112	thousands	2010	1662	
+895541	combined filled	shares	7685706	units		51	
+895541	vote	total_assets	915684	thousands			6
+895541	vote	total_liabilities_and_equity	915684	thousands			6
+895541	vote	equity	26959	thousands			6
+895541	vote	physical_assets	19195	thousands			4
+895541	vote	interest_or_investment_income	46973	thousands			4
+895541	vote	net_income	-14249	thousands			3
+895541	vote	cash_from_operations	12143	thousands			6
+895541	vote	capital_expenditure	-112	thousands			6
+895541	vote	shares	7685706	units			6
+1001065	patterns	total_assets	981307	not stated	2009	313	
+1001065	patterns	equity	-4122513	not stated	2008	341	
+1001065	patterns	physical_assets	9918	not stated	2009	311	
+1001065	patterns	revenue	798486	not stated	2009	350	
+1001065	patterns	interest_or_investment_income	0	not stated	2009	361	
+1001065	patterns	net_income	-2308775	not stated	2009	366	
+1001065	patterns	cash_from_operations	-515452	not stated	2009	426	
+1001065	patterns	shares	83051056	units		36	
+1001065	first phrase	total_assets	981307	not stated	2009	313	
+1001065	first phrase	equity	-4122513	not stated	2008	341	
+1001065	first phrase	physical_assets	9918	not stated	2009	311	
+1001065	first phrase	revenue	798486	not stated	2009	350	
+1001065	first phrase	interest_or_investment_income	0	not stated	2009	361	
+1001065	first phrase	net_income	-2308775	not stated	2009	366	
+1001065	first phrase	cash_from_operations	-515452	not stated	2009	426	
+1001065	first phrase	shares	83051056	units		36	
+1001065	boolean proximity	revenue	798486	not stated	2009	350	
+1001065	boolean proximity	interest_or_investment_income	0	not stated	2009	361	
+1001065	boolean proximity	net_income	-2308775	not stated	2009	366	
+1001065	boolean proximity	cash_from_operations	-515452	not stated	2009	426	
+1001065	boolean proximity	shares	83051056	units		36	
+1001065	bm25	total_assets	981307	not stated	2009	313	
+1001065	bm25	equity	981307	not stated	2008	343	
+1001065	bm25	physical_assets	9918	not stated	2009	311	
+1001065	bm25	net_income	-2308775	not stated	2009	411	
+1001065	bm25	cash_from_operations	-515452	not stated	2009	426	
+1001065	bm25	shares	83051056	units		36	
+1001065	structure	cash_from_operations	-515452	not stated	2009	426	
+1001065	structure	shares	83051056	units		36	
+1001065	cluster	shares	83051056	units		36	
+1001065	combined strict	shares	83051056	units		36	
+1001065	combined filled	total_assets	981307	not stated	2009	313	
+1001065	combined filled	equity	-4122513	not stated	2008	341	
+1001065	combined filled	physical_assets	9918	not stated	2009	311	
+1001065	combined filled	revenue	798486	not stated	2009	350	
+1001065	combined filled	interest_or_investment_income	0	not stated	2009	361	
+1001065	combined filled	net_income	-2308775	not stated	2009	366	
+1001065	combined filled	cash_from_operations	-515452	not stated	2009	426	
+1001065	combined filled	shares	83051056	units		36	
+1001065	vote	total_assets	981307	not stated			3
+1001065	vote	equity	-4122513	not stated			2
+1001065	vote	physical_assets	9918	not stated			3
+1001065	vote	revenue	798486	not stated			3
+1001065	vote	interest_or_investment_income	0	not stated			3
+1001065	vote	net_income	-2308775	not stated			4
+1001065	vote	cash_from_operations	-515452	not stated			5
+1001065	vote	shares	83051056	units			6
+1030219	patterns	total_assets	204043	thousands	2010	1194	
+1030219	patterns	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	patterns	equity	158985	thousands	2010	1210	
+1030219	patterns	physical_assets	277	thousands	2010	1193	
+1030219	patterns	revenue	35847	thousands	2010	1884	
+1030219	patterns	interest_or_investment_income	-17	thousands	2010	1158	
+1030219	patterns	net_income	35847	thousands	2010	1153	
+1030219	patterns	cash_from_operations	-4047	thousands	2010	1265	
+1030219	patterns	capital_expenditure	-277	thousands		1267	
+1030219	patterns	shares	266965121	units		30	
+1030219	first phrase	total_assets	204043	thousands	2010	1194	
+1030219	first phrase	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	first phrase	equity	158985	thousands	2010	1210	
+1030219	first phrase	physical_assets	32680	thousands	2010	1191	
+1030219	first phrase	revenue	35847	thousands	2010	1884	
+1030219	first phrase	interest_or_investment_income	-17	thousands	2010	1158	
+1030219	first phrase	net_income	35847	thousands	2010	1153	
+1030219	first phrase	cash_from_operations	-4047	thousands	2010	1265	
+1030219	first phrase	capital_expenditure	-277	thousands		1267	
+1030219	first phrase	shares	266965121	units		30	
+1030219	boolean proximity	total_assets	204043	thousands	2010	1194	
+1030219	boolean proximity	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	boolean proximity	equity	158985	thousands	2010	1210	
+1030219	boolean proximity	physical_assets	277	thousands	2010	1193	
+1030219	boolean proximity	interest_or_investment_income	-17	thousands	2010	1158	
+1030219	boolean proximity	net_income	35847	thousands	2010	1153	
+1030219	boolean proximity	cash_from_operations	-4047	thousands	2010	1265	
+1030219	boolean proximity	capital_expenditure	-277	thousands		1267	
+1030219	boolean proximity	shares	266965121	units		30	
+1030219	bm25	total_assets	204043	thousands	2010	1194	
+1030219	bm25	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	bm25	equity	158985	thousands	2010	1210	
+1030219	bm25	physical_assets	277	thousands	2010	1193	
+1030219	bm25	revenue	35847	thousands	2010	1884	
+1030219	bm25	net_income	30859	thousands	2010	1251	
+1030219	bm25	cash_from_operations	-4047	thousands	2010	1265	
+1030219	bm25	capital_expenditure	-277	thousands		1267	
+1030219	bm25	shares	266965121	units		30	
+1030219	structure	total_assets	204043	thousands	2010	1194	
+1030219	structure	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	structure	equity	158985	thousands	2010	1210	
+1030219	structure	physical_assets	277	thousands	2010	1193	
+1030219	structure	net_income	35847	thousands	2010	1153	
+1030219	structure	cash_from_operations	-4047	thousands	2010	1265	
+1030219	structure	capital_expenditure	-277	thousands		1267	
+1030219	structure	shares	266965121	units		30	
+1030219	cluster	shares	266965121	units		30	
+1030219	combined strict	shares	266965121	units		30	
+1030219	combined filled	total_assets	204043	thousands	2010	1194	
+1030219	combined filled	total_liabilities_and_equity	204043	thousands	2010	1211	
+1030219	combined filled	equity	158985	thousands	2010	1210	
+1030219	combined filled	physical_assets	277	thousands	2010	1193	
+1030219	combined filled	revenue	35847	thousands	2010	1884	
+1030219	combined filled	interest_or_investment_income	-17	thousands	2010	1158	
+1030219	combined filled	net_income	35847	thousands	2010	1153	
+1030219	combined filled	cash_from_operations	-4047	thousands	2010	1265	
+1030219	combined filled	capital_expenditure	-277	thousands		1267	
+1030219	combined filled	shares	266965121	units		30	
+1030219	vote	total_assets	204043	thousands			5
+1030219	vote	total_liabilities_and_equity	204043	thousands			5
+1030219	vote	equity	158985	thousands			5
+1030219	vote	physical_assets	277	thousands			4
+1030219	vote	revenue	35847	thousands			3
+1030219	vote	interest_or_investment_income	-17	thousands			3
+1030219	vote	net_income	35847	thousands			4
+1030219	vote	cash_from_operations	-4047	thousands			5
+1030219	vote	capital_expenditure	-277	thousands			5
+1030219	vote	shares	266965121	units			6
+1044566	patterns	total_assets	1837734	thousands	2010	3638	
+1044566	patterns	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	patterns	equity	1068733	thousands	2010	3661	
+1044566	patterns	revenue	472693	thousands	2010	3684	
+1044566	patterns	interest_or_investment_income	53591	thousands	2010	3677	
+1044566	patterns	net_income	45235	thousands	2010	3686	
+1044566	patterns	cash_from_operations	142118	thousands	2010	3772	
+1044566	patterns	capital_expenditure	-2054	thousands	2010	3781	
+1044566	first phrase	total_assets	1837734	thousands	2010	1254	
+1044566	first phrase	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	first phrase	equity	1068733	thousands	2010	1258	
+1044566	first phrase	revenue	472693	thousands	2010	1234	
+1044566	first phrase	interest_or_investment_income	53591	thousands	2010	1240	
+1044566	first phrase	net_income	45235	thousands	2010	1238	
+1044566	first phrase	cash_from_operations	142118	thousands	2010	3772	
+1044566	first phrase	capital_expenditure	-2054	thousands	2010	3781	
+1044566	boolean proximity	total_assets	1837734	thousands	2010	3638	
+1044566	boolean proximity	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	boolean proximity	equity	1068733	thousands	2010	3661	
+1044566	boolean proximity	revenue	472693	thousands	2010	3684	
+1044566	boolean proximity	interest_or_investment_income	53591	thousands	2010	3677	
+1044566	boolean proximity	net_income	45235	thousands	2010	3686	
+1044566	boolean proximity	cash_from_operations	142118	thousands	2010	3772	
+1044566	boolean proximity	capital_expenditure	-2054	thousands	2010	3781	
+1044566	bm25	total_assets	1837734	thousands	2010	3638	
+1044566	bm25	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	bm25	equity	1068733	thousands	2010	3661	
+1044566	bm25	revenue	111952	thousands	2010	6073	
+1044566	bm25	net_income	20805	thousands	2010	6076	
+1044566	bm25	cash_from_operations	-4147	thousands	2010	6281	
+1044566	structure	total_assets	1837734	thousands	2010	3638	
+1044566	structure	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	structure	equity	1068733	thousands	2010	3661	
+1044566	structure	revenue	138	thousands	2010	6243	
+1044566	structure	interest_or_investment_income	100	thousands	2010	6236	
+1044566	structure	net_income	134420	thousands	2010	6253	
+1044566	structure	cash_from_operations	142118	thousands	2010	3772	
+1044566	structure	capital_expenditure	-2054	thousands	2010	3781	
+1044566	cluster	total_assets	1837734	thousands	2010	3638	
+1044566	cluster	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	cluster	equity	1068733	thousands	2010	3661	
+1044566	cluster	revenue	472693	thousands	2010	3684	
+1044566	cluster	interest_or_investment_income	53591	thousands	2010	3677	
+1044566	cluster	net_income	45235	thousands	2010	3686	
+1044566	cluster	cash_from_operations	142118	thousands	2010	3772	
+1044566	cluster	capital_expenditure	-2054	thousands	2010	3781	
+1044566	combined strict	total_assets	1837734	thousands	2010	3638	
+1044566	combined strict	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	combined strict	equity	1068733	thousands	2010	3661	
+1044566	combined strict	revenue	472693	thousands	2010	3684	
+1044566	combined strict	interest_or_investment_income	53591	thousands	2010	3677	
+1044566	combined strict	net_income	45235	thousands	2010	3686	
+1044566	combined strict	cash_from_operations	142118	thousands	2010	3772	
+1044566	combined strict	capital_expenditure	-2054	thousands	2010	3781	
+1044566	combined filled	total_assets	1837734	thousands	2010	3638	
+1044566	combined filled	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	combined filled	equity	1068733	thousands	2010	3661	
+1044566	combined filled	revenue	472693	thousands	2010	3684	
+1044566	combined filled	interest_or_investment_income	53591	thousands	2010	3677	
+1044566	combined filled	net_income	45235	thousands	2010	3686	
+1044566	combined filled	cash_from_operations	142118	thousands	2010	3772	
+1044566	combined filled	capital_expenditure	-2054	thousands	2010	3781	
+1044566	vote	total_assets	1837734	thousands			6
+1044566	vote	total_liabilities_and_equity	1837734	thousands			6
+1044566	vote	equity	1068733	thousands			6
+1044566	vote	revenue	472693	thousands			4
+1044566	vote	interest_or_investment_income	53591	thousands			4
+1044566	vote	net_income	45235	thousands			4
+1044566	vote	cash_from_operations	142118	thousands			5
+1044566	vote	capital_expenditure	-2054	thousands			5
+1085129	patterns	total_assets	290220	not stated	2009	1896	
+1085129	patterns	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	patterns	equity	-13581782	not stated	2009	1924	
+1085129	patterns	physical_assets	0	not stated	2009	1887	
+1085129	patterns	revenue	68296	not stated	2009	1941	
+1085129	patterns	interest_or_investment_income	0	not stated	2009	1939	
+1085129	patterns	net_income	-5994582	not stated	2009	1968	
+1085129	patterns	cash_from_operations	-201823	not stated	2009	2050	
+1085129	patterns	capital_expenditure	0	not stated	2009	2053	
+1085129	patterns	shares	958532856	units		63	
+1085129	first phrase	total_assets	290220	not stated	2009	1896	
+1085129	first phrase	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	first phrase	equity	-13581782	not stated	2009	1924	
+1085129	first phrase	physical_assets	0	not stated	2009	1887	
+1085129	first phrase	revenue	68296	not stated	2009	1936	
+1085129	first phrase	interest_or_investment_income	0	not stated	2009	1939	
+1085129	first phrase	net_income	-5994582	not stated	2009	1968	
+1085129	first phrase	cash_from_operations	-201823	not stated	2009	2050	
+1085129	first phrase	capital_expenditure	0	not stated	2009	2053	
+1085129	first phrase	shares	958532856	units		63	
+1085129	boolean proximity	total_assets	290220	not stated	2009	1896	
+1085129	boolean proximity	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	boolean proximity	equity	-13581782	not stated	2009	1924	
+1085129	boolean proximity	physical_assets	0	not stated	2009	1887	
+1085129	boolean proximity	revenue	68296	not stated	2009	1941	
+1085129	boolean proximity	interest_or_investment_income	0	not stated	2009	1939	
+1085129	boolean proximity	net_income	-5994582	not stated	2009	1968	
+1085129	boolean proximity	cash_from_operations	-201823	not stated	2009	2050	
+1085129	boolean proximity	capital_expenditure	0	not stated	2009	2053	
+1085129	boolean proximity	shares	958532856	units		63	
+1085129	bm25	total_assets	290220	not stated	2009	1896	
+1085129	bm25	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	bm25	equity	-13581782	not stated	2009	1924	
+1085129	bm25	physical_assets	0	not stated	2009	1887	
+1085129	bm25	cash_from_operations	-201823	not stated	2009	2050	
+1085129	bm25	capital_expenditure	0	not stated	2009	2053	
+1085129	bm25	shares	958532856	units		63	
+1085129	structure	total_assets	290220	not stated	2009	1896	
+1085129	structure	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	structure	equity	-13581782	not stated	2009	1924	
+1085129	structure	physical_assets	0	not stated	2009	1887	
+1085129	structure	cash_from_operations	-201823	not stated	2009	2050	
+1085129	structure	capital_expenditure	0	not stated	2009	2053	
+1085129	structure	shares	958532856	units		63	
+1085129	cluster	total_assets	290220	not stated	2009	1896	
+1085129	cluster	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	cluster	equity	-13581782	not stated	2009	1924	
+1085129	cluster	physical_assets	0	not stated	2009	1887	
+1085129	cluster	revenue	68296	not stated	2009	1941	
+1085129	cluster	interest_or_investment_income	0	not stated	2009	1939	
+1085129	cluster	cash_from_operations	-201823	not stated	2009	2050	
+1085129	cluster	capital_expenditure	0	not stated	2009	2053	
+1085129	cluster	shares	958532856	units		63	
+1085129	combined strict	total_assets	290220	not stated	2009	1896	
+1085129	combined strict	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	combined strict	equity	-13581782	not stated	2009	1924	
+1085129	combined strict	physical_assets	0	not stated	2009	1887	
+1085129	combined strict	revenue	68296	not stated	2009	1941	
+1085129	combined strict	interest_or_investment_income	0	not stated	2009	1939	
+1085129	combined strict	cash_from_operations	-201823	not stated	2009	2050	
+1085129	combined strict	capital_expenditure	0	not stated	2009	2053	
+1085129	combined strict	shares	958532856	units		63	
+1085129	combined filled	total_assets	290220	not stated	2009	1896	
+1085129	combined filled	total_liabilities_and_equity	290220	not stated	2009	1926	
+1085129	combined filled	equity	-13581782	not stated	2009	1924	
+1085129	combined filled	physical_assets	0	not stated	2009	1887	
+1085129	combined filled	revenue	68296	not stated	2009	1941	
+1085129	combined filled	interest_or_investment_income	0	not stated	2009	1939	
+1085129	combined filled	net_income	-5994582	not stated	2009	1968	
+1085129	combined filled	cash_from_operations	-201823	not stated	2009	2050	
+1085129	combined filled	capital_expenditure	0	not stated	2009	2053	
+1085129	combined filled	shares	958532856	units		63	
+1085129	vote	total_assets	290220	not stated			6
+1085129	vote	total_liabilities_and_equity	290220	not stated			6
+1085129	vote	equity	-13581782	not stated			6
+1085129	vote	physical_assets	0	not stated			6
+1085129	vote	revenue	68296	not stated			4
+1085129	vote	interest_or_investment_income	0	not stated			4
+1085129	vote	net_income	-5994582	not stated			3
+1085129	vote	cash_from_operations	-201823	not stated			6
+1085129	vote	capital_expenditure	0	not stated			6
+1085129	vote	shares	958532856	units			6
+1094572	patterns	total_assets	8735986	not stated	2009	842	
+1094572	patterns	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	patterns	equity	5918093	not stated	2009	858	
+1094572	patterns	physical_assets	1000259	not stated	2009	1165	
+1094572	patterns	revenue	8423365	not stated	2009	870	
+1094572	patterns	interest_or_investment_income	74	not stated	2009	881	
+1094572	patterns	net_income	-5485009	not stated	2009	887	
+1094572	patterns	cash_from_operations	-4590141	not stated	2009	936	
+1094572	patterns	capital_expenditure	-74172	not stated	2009	938	
+1094572	patterns	shares	27196855	units		76	
+1094572	first phrase	total_assets	8735986	not stated	2009	842	
+1094572	first phrase	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	first phrase	equity	5918093	not stated	2009	858	
+1094572	first phrase	physical_assets	1000259	not stated	2009	1165	
+1094572	first phrase	revenue	8423365	not stated	2009	870	
+1094572	first phrase	interest_or_investment_income	74	not stated	2009	881	
+1094572	first phrase	net_income	-5485009	not stated	2009	887	
+1094572	first phrase	cash_from_operations	-4590141	not stated	2009	936	
+1094572	first phrase	capital_expenditure	-74172	not stated	2009	938	
+1094572	first phrase	shares	27196855	units		76	
+1094572	boolean proximity	cash_from_operations	-4590141	not stated	2009	936	
+1094572	boolean proximity	capital_expenditure	-74172	not stated	2009	938	
+1094572	boolean proximity	shares	27196855	units		76	
+1094572	bm25	total_assets	8735986	not stated	2009	842	
+1094572	bm25	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	bm25	equity	5918093	not stated	2009	858	
+1094572	bm25	revenue	8423365	not stated	2009	870	
+1094572	bm25	interest_or_investment_income	74	not stated	2009	881	
+1094572	bm25	net_income	-5485009	not stated	2009	887	
+1094572	bm25	cash_from_operations	-4590141	not stated	2009	936	
+1094572	bm25	capital_expenditure	-74172	not stated	2009	938	
+1094572	bm25	shares	27196855	units		76	
+1094572	structure	total_assets	8735986	not stated	2009	842	
+1094572	structure	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	structure	equity	5918093	not stated	2009	858	
+1094572	structure	shares	27196855	units		76	
+1094572	cluster	total_assets	8735986	not stated	2009	842	
+1094572	cluster	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	cluster	equity	5918093	not stated	2009	858	
+1094572	cluster	revenue	8423365	not stated	2009	870	
+1094572	cluster	interest_or_investment_income	74	not stated	2009	881	
+1094572	cluster	net_income	-5485009	not stated	2009	887	
+1094572	cluster	shares	27196855	units		76	
+1094572	combined strict	total_assets	8735986	not stated	2009	842	
+1094572	combined strict	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	combined strict	equity	5918093	not stated	2009	858	
+1094572	combined strict	revenue	8423365	not stated	2009	870	
+1094572	combined strict	interest_or_investment_income	74	not stated	2009	881	
+1094572	combined strict	net_income	-5485009	not stated	2009	887	
+1094572	combined strict	shares	27196855	units		76	
+1094572	combined filled	total_assets	8735986	not stated	2009	842	
+1094572	combined filled	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	combined filled	equity	5918093	not stated	2009	858	
+1094572	combined filled	physical_assets	1000259	not stated	2009	1165	
+1094572	combined filled	revenue	8423365	not stated	2009	870	
+1094572	combined filled	interest_or_investment_income	74	not stated	2009	881	
+1094572	combined filled	net_income	-5485009	not stated	2009	887	
+1094572	combined filled	cash_from_operations	-4590141	not stated	2009	936	
+1094572	combined filled	capital_expenditure	-74172	not stated	2009	938	
+1094572	combined filled	shares	27196855	units		76	
+1094572	vote	total_assets	8735986	not stated			5
+1094572	vote	total_liabilities_and_equity	8735986	not stated			5
+1094572	vote	equity	5918093	not stated			5
+1094572	vote	physical_assets	1000259	not stated			2
+1094572	vote	revenue	8423365	not stated			4
+1094572	vote	interest_or_investment_income	74	not stated			4
+1094572	vote	net_income	-5485009	not stated			4
+1094572	vote	cash_from_operations	-4590141	not stated			4
+1094572	vote	capital_expenditure	-74172	not stated			4
+1094572	vote	shares	27196855	units			6
+1101268	patterns	total_assets	58905	not stated		940	
+1101268	patterns	equity	-99260	not stated		941	
+1101268	patterns	physical_assets	6798	thousands	2009	1965	
+1101268	patterns	revenue	109166	thousands		901	
+1101268	patterns	interest_or_investment_income	7263	thousands		918	
+1101268	patterns	net_income	-128683	thousands		924	
+1101268	patterns	cash_from_operations	-9327	thousands	2009	2077	
+1101268	patterns	capital_expenditure	-6578	thousands	2009	2081	
+1101268	patterns	shares	9218542	units		53	
+1101268	first phrase	total_assets	58905	not stated		940	
+1101268	first phrase	equity	-99260	not stated		941	
+1101268	first phrase	physical_assets	6798	thousands	2009	1965	
+1101268	first phrase	revenue	109166	thousands		901	
+1101268	first phrase	interest_or_investment_income	7263	thousands		918	
+1101268	first phrase	net_income	-128683	thousands		924	
+1101268	first phrase	cash_from_operations	-9327	thousands	2009	2077	
+1101268	first phrase	capital_expenditure	-6578	thousands	2009	2081	
+1101268	first phrase	shares	9218542	units		53	
+1101268	boolean proximity	revenue	109166	thousands	2009	1242	
+1101268	boolean proximity	net_income	-128683	thousands	2009	1262	
+1101268	boolean proximity	cash_from_operations	-9327	thousands	2009	2077	
+1101268	boolean proximity	capital_expenditure	-6578	thousands	2009	2081	
+1101268	boolean proximity	shares	9218542	units		53	
+1101268	bm25	equity	-99260	thousands	2009	1991	
+1101268	bm25	physical_assets	6798	thousands	2009	1965	
+1101268	bm25	revenue	109166	thousands	2009	2003	
+1101268	bm25	net_income	-128683	thousands	2009	2022	
+1101268	bm25	cash_from_operations	-9327	thousands	2009	2077	
+1101268	bm25	capital_expenditure	-6578	thousands	2009	2081	
+1101268	bm25	shares	9218542	units		53	
+1101268	structure	revenue	109166	thousands		901	
+1101268	structure	interest_or_investment_income	7263	thousands		918	
+1101268	structure	net_income	-128683	thousands		924	
+1101268	structure	cash_from_operations	-9327	thousands	2009	2077	
+1101268	structure	capital_expenditure	-6578	thousands	2009	2081	
+1101268	structure	shares	9218542	units		53	
+1101268	cluster	shares	9218542	units		53	
+1101268	combined strict	total_assets	58905	thousands	2009	1970	
+1101268	combined strict	total_liabilities_and_equity	58905	thousands	2009	1992	
+1101268	combined strict	equity	-99260	thousands	2009	1991	
+1101268	combined strict	physical_assets	6798	thousands	2009	1965	
+1101268	combined strict	cash_from_operations	-9327	thousands	2009	2077	
+1101268	combined strict	capital_expenditure	-6578	thousands	2009	2081	
+1101268	combined strict	shares	9218542	units		53	
+1101268	combined filled	total_assets	58905	thousands	2009	1970	
+1101268	combined filled	total_liabilities_and_equity	58905	thousands	2009	1992	
+1101268	combined filled	equity	-99260	thousands	2009	1991	
+1101268	combined filled	physical_assets	6798	thousands	2009	1965	
+1101268	combined filled	revenue	109166	thousands		901	
+1101268	combined filled	interest_or_investment_income	7263	thousands		918	
+1101268	combined filled	net_income	-128683	thousands		924	
+1101268	combined filled	cash_from_operations	-9327	thousands	2009	2077	
+1101268	combined filled	capital_expenditure	-6578	thousands	2009	2081	
+1101268	combined filled	shares	9218542	units		53	
+1101268	vote	total_assets	58905	not stated			2
+1101268	vote	equity	-99260	not stated			2
+1101268	vote	physical_assets	6798	thousands			3
+1101268	vote	revenue	109166	thousands			5
+1101268	vote	interest_or_investment_income	7263	thousands			3
+1101268	vote	net_income	-128683	thousands			5
+1101268	vote	cash_from_operations	-9327	thousands			5
+1101268	vote	capital_expenditure	-6578	thousands			5
+1101268	vote	shares	9218542	units			6
+1124019	patterns	total_assets	0	not stated	2012	987	
+1124019	patterns	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	patterns	equity	-600000	not stated	2012	1004	
+1124019	patterns	revenue	0	not stated	2012	1013	
+1124019	patterns	net_income	-150100	not stated	2012	1021	
+1124019	patterns	cash_from_operations	0	not stated	2012	1063	
+1124019	patterns	capital_expenditure	0	not stated	2012	1065	
+1124019	patterns	shares	1200000	units		326	
+1124019	first phrase	total_assets	0	not stated	2012	987	
+1124019	first phrase	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	first phrase	equity	-600000	not stated	2012	1004	
+1124019	first phrase	revenue	0	not stated	2012	1013	
+1124019	first phrase	net_income	-150100	not stated	2012	1021	
+1124019	first phrase	cash_from_operations	0	not stated	2012	1063	
+1124019	first phrase	capital_expenditure	0	not stated	2012	1065	
+1124019	first phrase	shares	1200000	units		326	
+1124019	boolean proximity	total_assets	0	not stated	2012	987	
+1124019	boolean proximity	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	boolean proximity	equity	-600000	not stated	2012	1004	
+1124019	boolean proximity	revenue	0	not stated	2012	1013	
+1124019	boolean proximity	net_income	-150100	not stated	2012	1021	
+1124019	boolean proximity	cash_from_operations	0	not stated	2012	1063	
+1124019	boolean proximity	capital_expenditure	0	not stated	2012	1065	
+1124019	boolean proximity	shares	1200000	units		326	
+1124019	bm25	total_assets	0	not stated	2012	987	
+1124019	bm25	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	bm25	equity	-600000	not stated	2012	1004	
+1124019	bm25	revenue	0	not stated	2012	1013	
+1124019	bm25	net_income	-150100	not stated	2012	1021	
+1124019	bm25	cash_from_operations	0	not stated	2012	1063	
+1124019	bm25	capital_expenditure	0	not stated	2012	1065	
+1124019	bm25	shares	1200000	units		326	
+1124019	structure	total_assets	0	not stated	2012	987	
+1124019	structure	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	structure	equity	-600000	not stated	2012	1004	
+1124019	structure	cash_from_operations	0	not stated	2012	1063	
+1124019	structure	capital_expenditure	0	not stated	2012	1065	
+1124019	structure	shares	1200000	units		326	
+1124019	cluster	shares	1200000	units		326	
+1124019	combined strict	shares	1200000	units		326	
+1124019	combined filled	total_assets	0	not stated	2012	987	
+1124019	combined filled	total_liabilities_and_equity	0	not stated	2012	1005	
+1124019	combined filled	equity	-600000	not stated	2012	1004	
+1124019	combined filled	revenue	0	not stated	2012	1013	
+1124019	combined filled	net_income	-150100	not stated	2012	1021	
+1124019	combined filled	cash_from_operations	0	not stated	2012	1063	
+1124019	combined filled	capital_expenditure	0	not stated	2012	1065	
+1124019	combined filled	shares	1200000	units		326	
+1124019	vote	total_assets	0	not stated			5
+1124019	vote	total_liabilities_and_equity	0	not stated			5
+1124019	vote	equity	-600000	not stated			5
+1124019	vote	revenue	0	not stated			4
+1124019	vote	net_income	-150100	not stated			4
+1124019	vote	cash_from_operations	0	not stated			5
+1124019	vote	capital_expenditure	0	not stated			5
+1124019	vote	shares	1200000	units			6
+1145238	patterns	total_assets	140681	thousands		2223	
+1145238	patterns	equity	-180656	thousands		2225	
+1145238	patterns	physical_assets	73315	thousands		2221	
+1145238	patterns	revenue	190938	not stated	2010	2992	
+1145238	patterns	net_income	-31802	thousands		2211	
+1145238	patterns	cash_from_operations	5342	not stated	2010	4827	
+1145238	patterns	capital_expenditure	-23483	not stated	2010	4835	
+1145238	patterns	shares	8644444	units		93	
+1145238	first phrase	total_assets	140681	thousands		2223	
+1145238	first phrase	equity	-180656	thousands		2225	
+1145238	first phrase	physical_assets	10	not stated	2012	975	
+1145238	first phrase	revenue	190938	thousands		2208	
+1145238	first phrase	net_income	-31802	thousands		2211	
+1145238	first phrase	cash_from_operations	1373	thousands	2010	3311	
+1145238	first phrase	capital_expenditure	-23483	not stated	2010	4835	
+1145238	first phrase	shares	8644444	units		93	
+1145238	boolean proximity	revenue	190938	not stated	2010	2992	
+1145238	boolean proximity	net_income	-31064	not stated	2010	3010	
+1145238	boolean proximity	cash_from_operations	5342	thousands	2010	3742	
+1145238	boolean proximity	shares	8644444	units		93	
+1145238	bm25	equity	-153922	thousands	2009	6869	
+1145238	bm25	physical_assets	0	thousands	2010	6814	
+1145238	bm25	revenue	190938	thousands	2010	4720	
+1145238	bm25	net_income	-31064	thousands	2010	4738	
+1145238	bm25	cash_from_operations	0	thousands	2010	7012	
+1145238	bm25	capital_expenditure	0	thousands	2010	7016	
+1145238	bm25	shares	8644444	units		93	
+1145238	structure	cash_from_operations	5858	thousands	2008	3560	
+1145238	structure	shares	8644444	units		93	
+1145238	cluster	shares	8644444	units		93	
+1145238	combined strict	total_assets	140681	thousands	2010	4676	
+1145238	combined strict	total_liabilities_and_equity	140681	thousands	2010	4698	
+1145238	combined strict	equity	-180656	thousands	2010	4697	
+1145238	combined strict	physical_assets	73315	thousands	2010	4671	
+1145238	combined strict	revenue	190938	thousands	2010	4720	
+1145238	combined strict	net_income	-31802	thousands	2010	4740	
+1145238	combined strict	cash_from_operations	5342	thousands	2010	4827	
+1145238	combined strict	capital_expenditure	-23483	thousands	2010	4835	
+1145238	combined strict	shares	8644444	units		93	
+1145238	combined filled	total_assets	140681	thousands	2010	4676	
+1145238	combined filled	total_liabilities_and_equity	140681	thousands	2010	4698	
+1145238	combined filled	equity	-180656	thousands	2010	4697	
+1145238	combined filled	physical_assets	73315	thousands	2010	4671	
+1145238	combined filled	revenue	190938	thousands	2010	4720	
+1145238	combined filled	net_income	-31802	thousands	2010	4740	
+1145238	combined filled	cash_from_operations	5342	thousands	2010	4827	
+1145238	combined filled	capital_expenditure	-23483	thousands	2010	4835	
+1145238	combined filled	shares	8644444	units		93	
+1145238	vote	total_assets	140681	thousands			2
+1145238	vote	equity	-180656	thousands			2
+1145238	vote	net_income	-31802	thousands			2
+1145238	vote	capital_expenditure	-23483	not stated			2
+1145238	vote	shares	8644444	units			6
+1230622	patterns	total_assets	780328	not stated	2009	2517	
+1230622	patterns	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	patterns	equity	-88483	not stated	2009	2537	
+1230622	patterns	physical_assets	743261	not stated	2009	2513	
+1230622	patterns	revenue	10167	not stated	2009	2550	
+1230622	patterns	net_income	-1101073	not stated	2009	2567	
+1230622	patterns	cash_from_operations	-209193	not stated	2009	2626	
+1230622	patterns	capital_expenditure	0	not stated	2009	2630	
+1230622	patterns	shares	207594302	units		59	
+1230622	first phrase	total_assets	2003032	not stated	2010	200	
+1230622	first phrase	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	first phrase	equity	-88483	not stated	2009	2537	
+1230622	first phrase	physical_assets	743261	not stated	2009	2513	
+1230622	first phrase	revenue	933441	not stated	2010	196	
+1230622	first phrase	net_income	-643469	not stated	2010	198	
+1230622	first phrase	cash_from_operations	-209193	not stated	2009	2626	
+1230622	first phrase	capital_expenditure	0	not stated	2009	2630	
+1230622	first phrase	shares	207594302	units		59	
+1230622	boolean proximity	total_assets	780328	not stated	2009	2517	
+1230622	boolean proximity	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	boolean proximity	equity	-88483	not stated	2009	2537	
+1230622	boolean proximity	physical_assets	743261	not stated	2009	2513	
+1230622	boolean proximity	revenue	10167	not stated	2009	2550	
+1230622	boolean proximity	net_income	-1101073	not stated	2009	2567	
+1230622	boolean proximity	cash_from_operations	-209193	not stated	2009	2626	
+1230622	boolean proximity	capital_expenditure	0	not stated	2009	2630	
+1230622	boolean proximity	shares	207594302	units		59	
+1230622	bm25	total_assets	780328	not stated	2009	2517	
+1230622	bm25	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	bm25	equity	-88483	not stated	2009	2537	
+1230622	bm25	physical_assets	743261	not stated	2009	2513	
+1230622	bm25	revenue	10167	not stated	2009	2550	
+1230622	bm25	net_income	-1101073	not stated	2009	2567	
+1230622	bm25	cash_from_operations	-209193	not stated	2009	2626	
+1230622	bm25	capital_expenditure	0	not stated	2009	2630	
+1230622	bm25	shares	207594302	units		59	
+1230622	structure	total_assets	780328	not stated	2009	2517	
+1230622	structure	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	structure	equity	-88483	not stated	2009	2537	
+1230622	structure	physical_assets	743261	not stated	2009	2513	
+1230622	structure	cash_from_operations	-209193	not stated	2009	2626	
+1230622	structure	capital_expenditure	0	not stated	2009	2630	
+1230622	structure	shares	207594302	units		59	
+1230622	cluster	total_assets	780328	not stated	2009	2517	
+1230622	cluster	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	cluster	equity	-88483	not stated	2009	2537	
+1230622	cluster	physical_assets	743261	not stated	2009	2513	
+1230622	cluster	revenue	10167	not stated	2009	2550	
+1230622	cluster	cash_from_operations	-209193	not stated	2009	2626	
+1230622	cluster	capital_expenditure	0	not stated	2009	2630	
+1230622	cluster	shares	207594302	units		59	
+1230622	combined strict	total_assets	780328	not stated	2009	2517	
+1230622	combined strict	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	combined strict	equity	-88483	not stated	2009	2537	
+1230622	combined strict	physical_assets	743261	not stated	2009	2513	
+1230622	combined strict	revenue	10167	not stated	2009	2550	
+1230622	combined strict	cash_from_operations	-209193	not stated	2009	2626	
+1230622	combined strict	capital_expenditure	0	not stated	2009	2630	
+1230622	combined strict	shares	207594302	units		59	
+1230622	combined filled	total_assets	780328	not stated	2009	2517	
+1230622	combined filled	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	combined filled	equity	-88483	not stated	2009	2537	
+1230622	combined filled	physical_assets	743261	not stated	2009	2513	
+1230622	combined filled	revenue	10167	not stated	2009	2550	
+1230622	combined filled	net_income	-1101073	not stated	2009	2567	
+1230622	combined filled	cash_from_operations	-209193	not stated	2009	2626	
+1230622	combined filled	capital_expenditure	0	not stated	2009	2630	
+1230622	combined filled	shares	207594302	units		59	
+1230622	vote	total_assets	780328	not stated			5
+1230622	vote	total_liabilities_and_equity	780328	not stated			6
+1230622	vote	equity	-88483	not stated			6
+1230622	vote	physical_assets	743261	not stated			6
+1230622	vote	revenue	10167	not stated			4
+1230622	vote	net_income	-1101073	not stated			3
+1230622	vote	cash_from_operations	-209193	not stated			6
+1230622	vote	capital_expenditure	0	not stated			6
+1230622	vote	shares	207594302	units			6
+1278129	patterns	total_assets	888	thousands	2009	1991	
+1278129	patterns	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	patterns	equity	401	thousands	2009	2004	
+1278129	patterns	physical_assets	2	thousands	2009	1990	
+1278129	patterns	revenue	4643	thousands	2009	2138	
+1278129	patterns	interest_or_investment_income	18	thousands	2009	2025	
+1278129	patterns	net_income	-3490	thousands	2009	2026	
+1278129	patterns	cash_from_operations	-3475	thousands	2009	2135	
+1278129	patterns	capital_expenditure	0	thousands	2009	2139	
+1278129	patterns	shares	31476339	units		65	
+1278129	first phrase	total_assets	888	thousands	2009	1409	
+1278129	first phrase	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	first phrase	equity	401	thousands	2009	1410	
+1278129	first phrase	physical_assets	2	thousands	2009	1990	
+1278129	first phrase	revenue	4643	thousands	2009	2138	
+1278129	first phrase	interest_or_investment_income	18	not stated	2009	1400	
+1278129	first phrase	net_income	-3490	not stated	2009	1401	
+1278129	first phrase	cash_from_operations	-3475	thousands	2009	2135	
+1278129	first phrase	capital_expenditure	0	thousands	2009	2139	
+1278129	first phrase	shares	31476339	units		65	
+1278129	boolean proximity	total_assets	888	thousands	2009	1991	
+1278129	boolean proximity	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	boolean proximity	equity	401	thousands	2009	2004	
+1278129	boolean proximity	physical_assets	2	thousands	2009	1990	
+1278129	boolean proximity	interest_or_investment_income	18	thousands	2009	2025	
+1278129	boolean proximity	net_income	-3490	thousands	2009	2026	
+1278129	boolean proximity	cash_from_operations	-3475	thousands	2009	2135	
+1278129	boolean proximity	capital_expenditure	0	thousands	2009	2139	
+1278129	boolean proximity	shares	31476339	units		65	
+1278129	bm25	total_assets	888	thousands	2009	1991	
+1278129	bm25	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	bm25	equity	401	thousands	2009	2004	
+1278129	bm25	physical_assets	2	thousands	2009	1990	
+1278129	bm25	interest_or_investment_income	18	thousands	2009	2025	
+1278129	bm25	net_income	-3490	thousands	2009	2026	
+1278129	bm25	cash_from_operations	-3475	thousands	2009	2135	
+1278129	bm25	capital_expenditure	0	thousands	2009	2139	
+1278129	bm25	shares	31476339	units		65	
+1278129	structure	total_assets	888	thousands	2009	1991	
+1278129	structure	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	structure	equity	401	thousands	2009	2004	
+1278129	structure	physical_assets	2	thousands	2009	1990	
+1278129	structure	interest_or_investment_income	18	thousands	2009	2025	
+1278129	structure	net_income	-3490	thousands	2009	2026	
+1278129	structure	cash_from_operations	-3475	thousands	2009	2135	
+1278129	structure	capital_expenditure	0	thousands	2009	2139	
+1278129	structure	shares	31476339	units		65	
+1278129	cluster	total_assets	888	thousands	2009	1991	
+1278129	cluster	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	cluster	equity	401	thousands	2009	2004	
+1278129	cluster	physical_assets	2	thousands	2009	1990	
+1278129	cluster	interest_or_investment_income	18	thousands	2009	2025	
+1278129	cluster	net_income	-3490	thousands	2009	2026	
+1278129	cluster	cash_from_operations	-3475	thousands	2009	2135	
+1278129	cluster	capital_expenditure	0	thousands	2009	2139	
+1278129	cluster	shares	31476339	units		65	
+1278129	combined strict	total_assets	888	thousands	2009	1991	
+1278129	combined strict	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	combined strict	equity	401	thousands	2009	2004	
+1278129	combined strict	physical_assets	2	thousands	2009	1990	
+1278129	combined strict	interest_or_investment_income	18	thousands	2009	2025	
+1278129	combined strict	net_income	-3490	thousands	2009	2026	
+1278129	combined strict	cash_from_operations	-3475	thousands	2009	2135	
+1278129	combined strict	capital_expenditure	0	thousands	2009	2139	
+1278129	combined strict	shares	31476339	units		65	
+1278129	combined filled	total_assets	888	thousands	2009	1991	
+1278129	combined filled	total_liabilities_and_equity	888	thousands	2009	2005	
+1278129	combined filled	equity	401	thousands	2009	2004	
+1278129	combined filled	physical_assets	2	thousands	2009	1990	
+1278129	combined filled	revenue	4643	thousands	2009	2138	
+1278129	combined filled	interest_or_investment_income	18	thousands	2009	2025	
+1278129	combined filled	net_income	-3490	thousands	2009	2026	
+1278129	combined filled	cash_from_operations	-3475	thousands	2009	2135	
+1278129	combined filled	capital_expenditure	0	thousands	2009	2139	
+1278129	combined filled	shares	31476339	units		65	
+1278129	vote	total_assets	888	thousands			6
+1278129	vote	total_liabilities_and_equity	888	thousands			6
+1278129	vote	equity	401	thousands			6
+1278129	vote	physical_assets	2	thousands			6
+1278129	vote	revenue	4643	thousands			2
+1278129	vote	interest_or_investment_income	18	thousands			5
+1278129	vote	net_income	-3490	thousands			5
+1278129	vote	cash_from_operations	-3475	thousands			6
+1278129	vote	capital_expenditure	0	thousands			6
+1278129	vote	shares	31476339	units			6
+1278679	patterns	total_assets	1024687	thousands	2010	2548	
+1278679	patterns	total_liabilities_and_equity	1024687	thousands	2010	2559	
+1278679	patterns	equity	478362	thousands	2010	2558	
+1278679	patterns	physical_assets	236946	thousands	2010	2542	
+1278679	patterns	revenue	1542779	thousands		499	
+1278679	patterns	interest_or_investment_income	-434	thousands	2009	2222	
+1278679	patterns	net_income	69464	thousands		455	
+1278679	patterns	cash_from_operations	142847	thousands	2009	1837	
+1278679	patterns	capital_expenditure	-64133	thousands	2009	1839	
+1278679	patterns	shares	3000	units		67	
+1278679	first phrase	total_assets	1306866	not stated		459	
+1278679	first phrase	total_liabilities_and_equity	1024687	thousands	2010	2559	
+1278679	first phrase	equity	478362	not stated		461	
+1278679	first phrase	physical_assets	0	thousands		447	
+1278679	first phrase	revenue	1542779	thousands		443	
+1278679	first phrase	interest_or_investment_income	-434	thousands	2009	2222	
+1278679	first phrase	net_income	69464	thousands		455	
+1278679	first phrase	cash_from_operations	142847	thousands	2009	1837	
+1278679	first phrase	capital_expenditure	-64133	thousands	2009	1839	
+1278679	first phrase	shares	3000	units		67	
+1278679	boolean proximity	cash_from_operations	142847	thousands	2009	1837	
+1278679	boolean proximity	capital_expenditure	-64133	thousands	2009	1839	
+1278679	boolean proximity	shares	3000	units		67	
+1278679	bm25	total_assets	934363	thousands	2009	2503	
+1278679	bm25	total_liabilities_and_equity	1024687	thousands	2010	2559	
+1278679	bm25	equity	403988	thousands	2009	2590	
+1278679	bm25	physical_assets	236946	thousands	2010	2542	
+1278679	bm25	cash_from_operations	111251	thousands	2010	2658	
+1278679	bm25	capital_expenditure	0	thousands	2010	2660	
+1278679	bm25	shares	3000	units		67	
+1278679	structure	total_assets	934363	thousands	2009	2503	
+1278679	structure	total_liabilities_and_equity	1024687	thousands	2010	2559	
+1278679	structure	equity	478362	thousands	2010	2558	
+1278679	structure	physical_assets	236946	thousands	2010	2542	
+1278679	structure	revenue	1542779	thousands	2009	1756	
+1278679	structure	net_income	69464	thousands	2009	1766	
+1278679	structure	cash_from_operations	111251	thousands	2010	2658	
+1278679	structure	capital_expenditure	0	thousands	2010	2660	
+1278679	structure	shares	3000	units		67	
+1278679	cluster	total_assets	934363	thousands	2009	2503	
+1278679	cluster	total_liabilities_and_equity	1024687	thousands	2010	2559	
+1278679	cluster	equity	478362	thousands	2010	2558	
+1278679	cluster	physical_assets	236946	thousands	2010	2542	
+1278679	cluster	revenue	401249	thousands	2009	2744	
+1278679	cluster	net_income	20769	thousands	2009	2746	
+1278679	cluster	cash_from_operations	111251	thousands	2010	2658	
+1278679	cluster	capital_expenditure	0	thousands	2010	2660	
+1278679	cluster	shares	3000	units		67	
+1278679	combined strict	total_assets	1306866	thousands	2009	1720	
+1278679	combined strict	total_liabilities_and_equity	1306866	thousands	2009	1740	
+1278679	combined strict	physical_assets	7279	thousands	2009	1709	
+1278679	combined strict	revenue	1542779	thousands	2009	1756	
+1278679	combined strict	cash_from_operations	142847	thousands	2009	1837	
+1278679	combined strict	capital_expenditure	-64133	thousands	2009	1839	
+1278679	combined strict	shares	3000	units		67	
+1278679	combined filled	total_assets	1306866	thousands	2009	1720	
+1278679	combined filled	total_liabilities_and_equity	1306866	thousands	2009	1740	
+1278679	combined filled	equity	478362	thousands	2010	2558	
+1278679	combined filled	physical_assets	7279	thousands	2009	1709	
+1278679	combined filled	revenue	1542779	thousands	2009	1756	
+1278679	combined filled	interest_or_investment_income	-434	thousands	2009	2222	
+1278679	combined filled	net_income	69464	thousands		455	
+1278679	combined filled	cash_from_operations	142847	thousands	2009	1837	
+1278679	combined filled	capital_expenditure	-64133	thousands	2009	1839	
+1278679	combined filled	shares	3000	units		67	
+1278679	vote	total_assets	934363	thousands			3
+1278679	vote	total_liabilities_and_equity	1024687	thousands			5
+1278679	vote	equity	478362	thousands			3
+1278679	vote	physical_assets	236946	thousands			4
+1278679	vote	revenue	1542779	thousands			3
+1278679	vote	interest_or_investment_income	-434	thousands			2
+1278679	vote	net_income	69464	thousands			3
+1278679	vote	shares	3000	units			6
+1320051	patterns	total_assets	240074	thousands	2009	2898	
+1320051	patterns	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	patterns	equity	-148154	thousands	2009	2916	
+1320051	patterns	physical_assets	28767	thousands	2009	2895	
+1320051	patterns	revenue	363436	thousands	2009	2937	
+1320051	patterns	net_income	-21086	thousands	2009	2952	
+1320051	patterns	cash_from_operations	26752	thousands	2009	3035	
+1320051	patterns	capital_expenditure	-16453	thousands	2009	3037	
+1320051	patterns	shares	14132	units		88	
+1320051	first phrase	total_assets	266.9	not stated		1902	
+1320051	first phrase	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	first phrase	equity	-31.9	not stated		1904	
+1320051	first phrase	physical_assets	43.9	not stated		1901	
+1320051	first phrase	revenue	377.4	not stated		1871	
+1320051	first phrase	net_income	-9.1	not stated		1881	
+1320051	first phrase	cash_from_operations	26.8	not stated	2009	1894	
+1320051	first phrase	capital_expenditure	16.5	not stated	2009	1897	
+1320051	first phrase	shares	14132	units		88	
+1320051	boolean proximity	total_assets	240074	thousands	2009	2898	
+1320051	boolean proximity	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	boolean proximity	equity	-148154	thousands	2009	2916	
+1320051	boolean proximity	physical_assets	28767	thousands	2009	2895	
+1320051	boolean proximity	revenue	363436	thousands	2009	2937	
+1320051	boolean proximity	net_income	-21086	thousands	2009	2952	
+1320051	boolean proximity	cash_from_operations	26752	thousands	2009	3035	
+1320051	boolean proximity	capital_expenditure	-16453	thousands	2009	3037	
+1320051	boolean proximity	shares	14132	units		88	
+1320051	bm25	total_assets	240074	thousands	2009	2898	
+1320051	bm25	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	bm25	equity	-148154	thousands	2009	2916	
+1320051	bm25	physical_assets	28767	thousands	2009	2895	
+1320051	bm25	revenue	377.4	not stated		1871	
+1320051	bm25	net_income	-9.1	not stated		1881	
+1320051	bm25	cash_from_operations	26752	thousands	2009	3035	
+1320051	bm25	capital_expenditure	-16453	thousands	2009	3037	
+1320051	bm25	shares	14132	units		88	
+1320051	structure	total_assets	240074	thousands	2009	2898	
+1320051	structure	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	structure	equity	-148154	thousands	2009	2916	
+1320051	structure	physical_assets	28767	thousands	2009	2895	
+1320051	structure	revenue	363436	thousands	2009	2937	
+1320051	structure	net_income	-21086	thousands	2009	2952	
+1320051	structure	cash_from_operations	26752	thousands	2009	3035	
+1320051	structure	capital_expenditure	-16453	thousands	2009	3037	
+1320051	structure	shares	14132	units		88	
+1320051	cluster	total_assets	240074	thousands	2009	2898	
+1320051	cluster	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	cluster	equity	-148154	thousands	2009	2916	
+1320051	cluster	physical_assets	28767	thousands	2009	2895	
+1320051	cluster	revenue	363436	thousands	2009	2937	
+1320051	cluster	net_income	-21086	thousands	2009	2952	
+1320051	cluster	cash_from_operations	26752	thousands	2009	2451	
+1320051	cluster	shares	14132	units		88	
+1320051	combined strict	total_assets	240074	thousands	2009	2898	
+1320051	combined strict	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	combined strict	equity	-148154	thousands	2009	2916	
+1320051	combined strict	physical_assets	28767	thousands	2009	2895	
+1320051	combined strict	revenue	363436	thousands	2009	2937	
+1320051	combined strict	net_income	-22585	thousands	2009	2955	
+1320051	combined strict	cash_from_operations	26752	thousands	2009	2451	
+1320051	combined strict	shares	14132	units		88	
+1320051	combined filled	total_assets	240074	thousands	2009	2898	
+1320051	combined filled	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	combined filled	equity	-148154	thousands	2009	2916	
+1320051	combined filled	physical_assets	28767	thousands	2009	2895	
+1320051	combined filled	revenue	363436	thousands	2009	2937	
+1320051	combined filled	net_income	-22585	thousands	2009	2955	
+1320051	combined filled	cash_from_operations	26752	thousands	2009	2451	
+1320051	combined filled	capital_expenditure	-16453	thousands	2009	3037	
+1320051	combined filled	shares	14132	units		88	
+1320051	vote	total_assets	240074	thousands			5
+1320051	vote	total_liabilities_and_equity	240074	thousands			6
+1320051	vote	equity	-148154	thousands			5
+1320051	vote	physical_assets	28767	thousands			5
+1320051	vote	revenue	363436	thousands			4
+1320051	vote	net_income	-21086	thousands			4
+1320051	vote	cash_from_operations	26752	thousands			5
+1320051	vote	capital_expenditure	-16453	thousands			4
+1320051	vote	shares	14132	units			6
+1323051	patterns	equity	-126476	not stated	2010	737	
+1323051	patterns	revenue	0	not stated	2010	752	
+1323051	patterns	net_income	-36266	not stated	2010	754	
+1323051	patterns	cash_from_operations	-36266	not stated		554	
+1323051	first phrase	equity	-126476	not stated	2010	737	
+1323051	first phrase	revenue	0	not stated	2010	752	
+1323051	first phrase	net_income	-36266	not stated	2010	754	
+1323051	first phrase	cash_from_operations	-36266	not stated		554	
+1323051	boolean proximity	revenue	0	not stated	2010	752	
+1323051	boolean proximity	net_income	-36266	not stated	2010	754	
+1323051	boolean proximity	cash_from_operations	-36266	not stated		554	
+1323051	bm25	equity	-126476	not stated	2010	737	
+1323051	bm25	cash_from_operations	-36266	not stated	2010	797	
+1323051	structure	cash_from_operations	-36266	not stated		554	
+1323051	combined filled	equity	-126476	not stated	2010	737	
+1323051	combined filled	revenue	0	not stated	2010	752	
+1323051	combined filled	net_income	-36266	not stated	2010	754	
+1323051	combined filled	cash_from_operations	-36266	not stated		554	
+1323051	vote	equity	-126476	not stated			3
+1323051	vote	revenue	0	not stated			3
+1323051	vote	net_income	-36266	not stated			3
+1323051	vote	cash_from_operations	-36266	not stated			5
+1329705	patterns	total_assets	336877	thousands		243	
+1329705	patterns	equity	-196272	thousands		247	
+1329705	patterns	physical_assets	182556	thousands		242	
+1329705	patterns	revenue	240612	thousands		225	
+1329705	patterns	net_income	-655	thousands		4672	
+1329705	patterns	cash_from_operations	50043	thousands	2010	2954	
+1329705	patterns	capital_expenditure	-15693	thousands	2010	2960	
+1329705	first phrase	total_assets	336877	thousands		243	
+1329705	first phrase	equity	-196272	thousands		247	
+1329705	first phrase	physical_assets	182556	thousands		242	
+1329705	first phrase	revenue	240612	thousands		225	
+1329705	first phrase	net_income	-6951	thousands	2010	2847	
+1329705	first phrase	cash_from_operations	15888	thousands	2010	1730	
+1329705	first phrase	capital_expenditure	20435	thousands		250	
+1329705	boolean proximity	revenue	0	thousands		2863	
+1329705	boolean proximity	net_income	-6951	thousands	2010	2847	
+1329705	boolean proximity	cash_from_operations	50043	thousands	2010	2954	
+1329705	boolean proximity	capital_expenditure	-15693	thousands	2010	2960	
+1329705	bm25	physical_assets	16	thousands	2010	4301	
+1329705	bm25	cash_from_operations	27320	thousands		4682	
+1329705	bm25	capital_expenditure	-17873	thousands		4686	
+1329705	structure	cash_from_operations	15888	thousands	2010	1730	
+1329705	combined strict	total_assets	473478	thousands		4567	
+1329705	combined strict	total_liabilities_and_equity	299	thousands		4637	
+1329705	combined strict	equity	-180846	thousands		4615	
+1329705	combined strict	physical_assets	157526	thousands		4558	
+1329705	combined strict	revenue	252561	thousands	2009	4642	
+1329705	combined strict	cash_from_operations	27320	thousands		4682	
+1329705	combined strict	capital_expenditure	-17873	thousands		4686	
+1329705	combined filled	total_assets	473478	thousands		4567	
+1329705	combined filled	total_liabilities_and_equity	299	thousands		4637	
+1329705	combined filled	equity	-180846	thousands		4615	
+1329705	combined filled	physical_assets	157526	thousands		4558	
+1329705	combined filled	revenue	252561	thousands	2009	4642	
+1329705	combined filled	net_income	-655	thousands		4672	
+1329705	combined filled	cash_from_operations	27320	thousands		4682	
+1329705	combined filled	capital_expenditure	-17873	thousands		4686	
+1329705	vote	total_assets	336877	thousands			2
+1329705	vote	equity	-196272	thousands			2
+1329705	vote	physical_assets	182556	thousands			2
+1329705	vote	revenue	240612	thousands			2
+1329705	vote	net_income	-6951	thousands			2
+1329705	vote	capital_expenditure	-15693	thousands			2
+1330365	patterns	total_assets	121570	thousands	2010	100	
+1330365	patterns	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	patterns	equity	17611	thousands	2010	117	
+1330365	patterns	physical_assets	72	thousands	2010	95	
+1330365	patterns	interest_or_investment_income	1555	thousands	2010	134	
+1330365	patterns	net_income	110	thousands	2010	174	
+1330365	patterns	cash_from_operations	-25	thousands	2010	228	
+1330365	patterns	capital_expenditure	-11	thousands	2010	236	
+1330365	patterns	shares	2096196	units		48	
+1330365	first phrase	total_assets	121570	thousands	2010	100	
+1330365	first phrase	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	first phrase	equity	17611	thousands	2010	117	
+1330365	first phrase	physical_assets	72	thousands	2010	95	
+1330365	first phrase	interest_or_investment_income	1555	thousands	2010	134	
+1330365	first phrase	net_income	110	thousands	2010	174	
+1330365	first phrase	cash_from_operations	-25	thousands	2010	228	
+1330365	first phrase	capital_expenditure	-11	thousands	2010	236	
+1330365	first phrase	shares	2096196	units		48	
+1330365	boolean proximity	total_assets	121570	thousands	2010	100	
+1330365	boolean proximity	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	boolean proximity	equity	17611	thousands	2010	117	
+1330365	boolean proximity	physical_assets	72	thousands	2010	95	
+1330365	boolean proximity	interest_or_investment_income	1555	thousands	2010	134	
+1330365	boolean proximity	net_income	110	thousands	2010	174	
+1330365	boolean proximity	cash_from_operations	-25	thousands	2010	228	
+1330365	boolean proximity	capital_expenditure	-11	thousands	2010	236	
+1330365	boolean proximity	shares	2096196	units		48	
+1330365	bm25	total_assets	121570	thousands	2010	100	
+1330365	bm25	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	bm25	equity	17611	thousands	2010	117	
+1330365	bm25	physical_assets	72	thousands	2010	95	
+1330365	bm25	interest_or_investment_income	1555	thousands	2010	134	
+1330365	bm25	net_income	110	thousands	2010	174	
+1330365	bm25	cash_from_operations	-25	thousands	2010	228	
+1330365	bm25	capital_expenditure	-11	thousands	2010	236	
+1330365	bm25	shares	2096196	units		48	
+1330365	structure	total_assets	121570	thousands	2010	100	
+1330365	structure	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	structure	equity	17611	thousands	2010	117	
+1330365	structure	physical_assets	72	thousands	2010	95	
+1330365	structure	cash_from_operations	-25	thousands	2010	228	
+1330365	structure	capital_expenditure	-11	thousands	2010	236	
+1330365	structure	shares	2096196	units		48	
+1330365	cluster	total_assets	121570	thousands	2010	100	
+1330365	cluster	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	cluster	equity	17611	thousands	2010	117	
+1330365	cluster	physical_assets	72	thousands	2010	95	
+1330365	cluster	interest_or_investment_income	1555	thousands	2010	134	
+1330365	cluster	cash_from_operations	-25	thousands	2010	228	
+1330365	cluster	capital_expenditure	-11	thousands	2010	236	
+1330365	cluster	shares	2096196	units		48	
+1330365	combined strict	total_assets	121570	thousands	2010	100	
+1330365	combined strict	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	combined strict	equity	17611	thousands	2010	117	
+1330365	combined strict	physical_assets	72	thousands	2010	95	
+1330365	combined strict	interest_or_investment_income	1555	thousands	2010	134	
+1330365	combined strict	cash_from_operations	-25	thousands	2010	228	
+1330365	combined strict	capital_expenditure	-11	thousands	2010	236	
+1330365	combined strict	shares	2096196	units		48	
+1330365	combined filled	total_assets	121570	thousands	2010	100	
+1330365	combined filled	total_liabilities_and_equity	121570	thousands	2010	118	
+1330365	combined filled	equity	17611	thousands	2010	117	
+1330365	combined filled	physical_assets	72	thousands	2010	95	
+1330365	combined filled	interest_or_investment_income	1555	thousands	2010	134	
+1330365	combined filled	net_income	110	thousands	2010	174	
+1330365	combined filled	cash_from_operations	-25	thousands	2010	228	
+1330365	combined filled	capital_expenditure	-11	thousands	2010	236	
+1330365	combined filled	shares	2096196	units		48	
+1330365	vote	total_assets	121570	thousands			6
+1330365	vote	total_liabilities_and_equity	121570	thousands			6
+1330365	vote	equity	17611	thousands			6
+1330365	vote	physical_assets	72	thousands			6
+1330365	vote	interest_or_investment_income	1555	thousands			5
+1330365	vote	net_income	110	thousands			4
+1330365	vote	cash_from_operations	-25	thousands			6
+1330365	vote	capital_expenditure	-11	thousands			6
+1330365	vote	shares	2096196	units			6
+1333191	patterns	total_assets	234452	thousands	2009	6275	
+1333191	patterns	total_liabilities_and_equity	234452	thousands	2009	6291	
+1333191	patterns	equity	-306478	thousands	2009	6290	
+1333191	patterns	physical_assets	404928	thousands	2009	3256	
+1333191	patterns	revenue	11064	thousands	2009	6308	
+1333191	patterns	interest_or_investment_income	11064	thousands	2009	6307	
+1333191	patterns	net_income	-48004	thousands	2009	6319	
+1333191	patterns	cash_from_operations	-10797	thousands	2009	6347	
+1333191	patterns	capital_expenditure	-78261	thousands	2009	3441	
+1333191	first phrase	total_assets	1888227	thousands		1514	
+1333191	first phrase	total_liabilities_and_equity	1888227	thousands	2009	3287	
+1333191	first phrase	equity	183057	thousands	2009	5212	
+1333191	first phrase	physical_assets	985	thousands	2009	2445	
+1333191	first phrase	revenue	3511680	thousands		1473	
+1333191	first phrase	interest_or_investment_income	11064	thousands	2009	6307	
+1333191	first phrase	net_income	-48004	thousands		1493	
+1333191	first phrase	cash_from_operations	161796	thousands		1547	
+1333191	first phrase	capital_expenditure	-78261	thousands	2009	3441	
+1333191	boolean proximity	revenue	3511680	thousands	2009	3301	
+1333191	boolean proximity	net_income	-48004	thousands	2009	3321	
+1333191	boolean proximity	cash_from_operations	161796	thousands	2009	2599	
+1333191	bm25	total_liabilities_and_equity	1888227	thousands	2009	3287	
+1333191	bm25	physical_assets	404928	thousands	2009	3256	
+1333191	bm25	revenue	3511680	thousands		1473	
+1333191	bm25	net_income	-48004	thousands		1493	
+1333191	bm25	cash_from_operations	161796	thousands	2009	2599	
+1333191	structure	total_assets	234452	thousands	2009	6275	
+1333191	structure	total_liabilities_and_equity	234452	thousands	2009	6291	
+1333191	structure	equity	-306478	thousands	2009	6290	
+1333191	structure	revenue	3511680	thousands	2009	3301	
+1333191	structure	net_income	-48004	thousands	2009	3321	
+1333191	structure	cash_from_operations	-10797	thousands	2009	6347	
+1333191	combined filled	total_assets	234452	thousands	2009	6275	
+1333191	combined filled	total_liabilities_and_equity	234452	thousands	2009	6291	
+1333191	combined filled	equity	-306478	thousands	2009	6290	
+1333191	combined filled	physical_assets	404928	thousands	2009	3256	
+1333191	combined filled	revenue	11064	thousands	2009	6308	
+1333191	combined filled	interest_or_investment_income	11064	thousands	2009	6307	
+1333191	combined filled	net_income	-48004	thousands	2009	6319	
+1333191	combined filled	cash_from_operations	-10797	thousands	2009	6347	
+1333191	combined filled	capital_expenditure	-78261	thousands	2009	3441	
+1333191	vote	total_assets	234452	thousands			2
+1333191	vote	equity	-306478	thousands			2
+1333191	vote	physical_assets	404928	thousands			2
+1333191	vote	revenue	3511680	thousands			4
+1333191	vote	interest_or_investment_income	11064	thousands			2
+1333191	vote	net_income	-48004	thousands			5
+1333191	vote	cash_from_operations	161796	thousands			3
+1333191	vote	capital_expenditure	-78261	thousands			2
+1359737	patterns	total_assets	2361.2	millions	2010	183	
+1359737	patterns	total_liabilities_and_equity	2361.2	millions	2010	189	
+1359737	patterns	equity	-8.94376e+08	not stated	2010	4151	
+1359737	patterns	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	patterns	revenue	1501.6	millions		139	
+1359737	patterns	interest_or_investment_income	4.5	millions		145	
+1359737	patterns	net_income	15.6	millions		151	
+1359737	patterns	cash_from_operations	649	millions		191	
+1359737	patterns	capital_expenditure	-248.5	millions	2010	959	
+1359737	first phrase	total_assets	2361.2	millions	2010	183	
+1359737	first phrase	total_liabilities_and_equity	2361.2	millions	2010	189	
+1359737	first phrase	equity	-8.94376e+08	not stated	2010	4151	
+1359737	first phrase	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	first phrase	revenue	1501.6	millions		139	
+1359737	first phrase	interest_or_investment_income	4.5	millions		145	
+1359737	first phrase	net_income	15.6	millions		151	
+1359737	first phrase	cash_from_operations	649	millions		191	
+1359737	first phrase	capital_expenditure	-248.5	millions	2010	959	
+1359737	boolean proximity	total_assets	2.36123e+09	not stated	2010	4123	
+1359737	boolean proximity	total_liabilities_and_equity	2.36123e+09	not stated	2010	4152	
+1359737	boolean proximity	equity	-8.94376e+08	not stated	2010	4151	
+1359737	boolean proximity	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	boolean proximity	revenue	4.1	not stated		4163	
+1359737	boolean proximity	interest_or_investment_income	4.7	not stated		4169	
+1359737	boolean proximity	net_income	15583182	not stated		4175	
+1359737	boolean proximity	cash_from_operations	651595	not stated		4225	
+1359737	boolean proximity	capital_expenditure	-248483	not stated		4232	
+1359737	bm25	total_assets	2.36123e+09	not stated	2010	4123	
+1359737	bm25	total_liabilities_and_equity	2.36123e+09	not stated	2010	4152	
+1359737	bm25	equity	-8.94376e+08	not stated	2010	4151	
+1359737	bm25	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	bm25	cash_from_operations	653047	not stated		6873	
+1359737	bm25	capital_expenditure	-248448	not stated		6880	
+1359737	structure	total_assets	2361.2	millions	2010	183	
+1359737	structure	total_liabilities_and_equity	2361.2	millions	2010	189	
+1359737	structure	cash_from_operations	649	millions		191	
+1359737	cluster	total_assets	2.36123e+09	not stated	2010	4123	
+1359737	cluster	total_liabilities_and_equity	2.36123e+09	not stated	2010	4152	
+1359737	cluster	equity	-8.94376e+08	not stated	2010	4151	
+1359737	cluster	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	cluster	revenue	4.1	not stated		4163	
+1359737	cluster	net_income	0	not stated	2010	4265	
+1359737	cluster	cash_from_operations	651595	not stated		4225	
+1359737	cluster	capital_expenditure	-248483	not stated		4232	
+1359737	combined strict	total_assets	2.36123e+09	not stated	2010	4123	
+1359737	combined strict	total_liabilities_and_equity	2.36123e+09	not stated	2010	4152	
+1359737	combined strict	equity	-8.94376e+08	not stated	2010	4151	
+1359737	combined strict	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	combined strict	revenue	4.1	not stated		4163	
+1359737	combined strict	net_income	0	not stated	2010	4265	
+1359737	combined strict	cash_from_operations	651595	not stated		4225	
+1359737	combined strict	capital_expenditure	-248483	not stated		4232	
+1359737	combined filled	total_assets	2.36123e+09	not stated	2010	4123	
+1359737	combined filled	total_liabilities_and_equity	2.36123e+09	not stated	2010	4152	
+1359737	combined filled	equity	-8.94376e+08	not stated	2010	4151	
+1359737	combined filled	physical_assets	1.19317e+09	not stated	2010	4116	
+1359737	combined filled	revenue	4.1	not stated		4163	
+1359737	combined filled	interest_or_investment_income	4.5	millions		145	
+1359737	combined filled	net_income	0	not stated	2010	4265	
+1359737	combined filled	cash_from_operations	651595	not stated		4225	
+1359737	combined filled	capital_expenditure	-248483	not stated		4232	
+1359737	vote	equity	-8.94376e+08	not stated			5
+1359737	vote	physical_assets	1.19317e+09	not stated			5
+1359737	vote	interest_or_investment_income	4.5	millions			2
+1359737	vote	net_income	15.6	millions			2
+1359737	vote	cash_from_operations	649	millions			3
+1396886	patterns	total_assets	1237713	thousands	2010	1513	
+1396886	patterns	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	patterns	equity	86926	thousands	2010	1540	
+1396886	patterns	physical_assets	99089	thousands	2010	1504	
+1396886	patterns	revenue	1602163	thousands	2010	1554	
+1396886	patterns	net_income	-155713	thousands	2010	1571	
+1396886	patterns	cash_from_operations	43124	thousands	2010	1656	
+1396886	patterns	capital_expenditure	-24313	thousands	2010	1661	
+1396886	patterns	shares	2960847	units		37	
+1396886	first phrase	total_assets	1237713	not stated		579	
+1396886	first phrase	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	first phrase	equity	86926	not stated		582	
+1396886	first phrase	physical_assets	99089	thousands	2010	1504	
+1396886	first phrase	revenue	1602163	thousands		554	
+1396886	first phrase	net_income	-155713	thousands		566	
+1396886	first phrase	cash_from_operations	43124	not stated		570	
+1396886	first phrase	capital_expenditure	-24313	thousands	2010	1661	
+1396886	first phrase	shares	2960847	units		37	
+1396886	boolean proximity	total_assets	1237713	thousands	2010	1513	
+1396886	boolean proximity	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	boolean proximity	equity	86926	thousands	2010	1540	
+1396886	boolean proximity	physical_assets	99089	thousands	2010	1504	
+1396886	boolean proximity	revenue	1602163	thousands	2010	1554	
+1396886	boolean proximity	net_income	-155713	thousands	2010	1571	
+1396886	boolean proximity	cash_from_operations	43124	thousands	2010	1656	
+1396886	boolean proximity	capital_expenditure	-24313	thousands	2010	1661	
+1396886	boolean proximity	shares	2960847	units		37	
+1396886	bm25	total_assets	1237713	thousands	2010	1513	
+1396886	bm25	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	bm25	equity	86926	thousands	2010	1540	
+1396886	bm25	physical_assets	99089	thousands	2010	1504	
+1396886	bm25	revenue	1602163	thousands	2010	1554	
+1396886	bm25	net_income	-155713	thousands	2010	1571	
+1396886	bm25	cash_from_operations	-25069	thousands	2010	2663	
+1396886	bm25	capital_expenditure	0	thousands	2010	2668	
+1396886	bm25	shares	2960847	units		37	
+1396886	structure	total_assets	1237713	thousands	2010	1513	
+1396886	structure	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	structure	equity	86926	thousands	2010	1540	
+1396886	structure	physical_assets	99089	thousands	2010	1504	
+1396886	structure	revenue	1602163	thousands	2010	1554	
+1396886	structure	net_income	-155713	thousands	2010	1571	
+1396886	structure	cash_from_operations	43124	thousands	2010	1656	
+1396886	structure	capital_expenditure	-24313	thousands	2010	1661	
+1396886	structure	shares	2960847	units		37	
+1396886	cluster	total_assets	1237713	thousands	2010	1513	
+1396886	cluster	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	cluster	equity	86926	thousands	2010	1540	
+1396886	cluster	physical_assets	99089	thousands	2010	1504	
+1396886	cluster	revenue	1602163	thousands	2010	1554	
+1396886	cluster	net_income	-155713	thousands	2010	1571	
+1396886	cluster	cash_from_operations	43124	thousands	2010	1656	
+1396886	cluster	capital_expenditure	-24313	thousands	2010	1661	
+1396886	cluster	shares	2960847	units		37	
+1396886	combined strict	total_assets	1237713	thousands	2010	1513	
+1396886	combined strict	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	combined strict	equity	86926	thousands	2010	1540	
+1396886	combined strict	physical_assets	99089	thousands	2010	1504	
+1396886	combined strict	revenue	1602163	thousands	2010	1554	
+1396886	combined strict	net_income	-155000	thousands	2010	1573	
+1396886	combined strict	cash_from_operations	43124	thousands	2010	1656	
+1396886	combined strict	capital_expenditure	-24313	thousands	2010	1661	
+1396886	combined strict	shares	2960847	units		37	
+1396886	combined filled	total_assets	1237713	thousands	2010	1513	
+1396886	combined filled	total_liabilities_and_equity	1237713	thousands	2010	1541	
+1396886	combined filled	equity	86926	thousands	2010	1540	
+1396886	combined filled	physical_assets	99089	thousands	2010	1504	
+1396886	combined filled	revenue	1602163	thousands	2010	1554	
+1396886	combined filled	net_income	-155000	thousands	2010	1573	
+1396886	combined filled	cash_from_operations	43124	thousands	2010	1656	
+1396886	combined filled	capital_expenditure	-24313	thousands	2010	1661	
+1396886	combined filled	shares	2960847	units		37	
+1396886	vote	total_assets	1237713	thousands			5
+1396886	vote	total_liabilities_and_equity	1237713	thousands			6
+1396886	vote	equity	86926	thousands			5
+1396886	vote	physical_assets	99089	thousands			6
+1396886	vote	revenue	1602163	thousands			6
+1396886	vote	net_income	-155713	thousands			6
+1396886	vote	cash_from_operations	43124	thousands			4
+1396886	vote	capital_expenditure	-24313	thousands			5
+1396886	vote	shares	2960847	units			6
+1411096	patterns	total_assets	542254	not stated	2010	317	
+1411096	patterns	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	patterns	physical_assets	122343	not stated	2010	313	
+1411096	patterns	revenue	205853	not stated	2010	343	
+1411096	patterns	net_income	-1126314	not stated	2010	351	
+1411096	patterns	cash_from_operations	-532065	not stated	2010	416	
+1411096	patterns	capital_expenditure	-148632	not stated	2010	418	
+1411096	patterns	shares	35816502	units		38	
+1411096	first phrase	total_assets	542254	not stated	2010	317	
+1411096	first phrase	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	first phrase	physical_assets	122343	not stated	2010	313	
+1411096	first phrase	revenue	205853	not stated	2010	343	
+1411096	first phrase	net_income	-1126314	not stated	2010	261	
+1411096	first phrase	cash_from_operations	-532065	not stated	2010	416	
+1411096	first phrase	capital_expenditure	-148632	not stated	2010	418	
+1411096	first phrase	shares	35816502	units		38	
+1411096	boolean proximity	total_assets	542254	not stated	2010	317	
+1411096	boolean proximity	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	boolean proximity	physical_assets	122343	not stated	2010	313	
+1411096	boolean proximity	revenue	205853	not stated	2010	343	
+1411096	boolean proximity	net_income	-1126314	not stated	2010	351	
+1411096	boolean proximity	cash_from_operations	-532065	not stated	2010	416	
+1411096	boolean proximity	capital_expenditure	-148632	not stated	2010	418	
+1411096	boolean proximity	shares	35816502	units		38	
+1411096	bm25	total_assets	542254	not stated	2010	317	
+1411096	bm25	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	bm25	physical_assets	122343	not stated	2010	313	
+1411096	bm25	net_income	-410476	not stated		370	
+1411096	bm25	cash_from_operations	-532065	not stated	2010	416	
+1411096	bm25	capital_expenditure	-148632	not stated	2010	418	
+1411096	bm25	shares	35816502	units		38	
+1411096	structure	total_assets	542254	not stated	2010	317	
+1411096	structure	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	structure	physical_assets	122343	not stated	2010	313	
+1411096	structure	cash_from_operations	-532065	not stated	2010	416	
+1411096	structure	capital_expenditure	-148632	not stated	2010	418	
+1411096	structure	shares	35816502	units		38	
+1411096	cluster	total_assets	542254	not stated	2010	317	
+1411096	cluster	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	cluster	physical_assets	122343	not stated	2010	313	
+1411096	cluster	net_income	-1126314	not stated	2010	261	
+1411096	cluster	cash_from_operations	-532065	not stated	2010	416	
+1411096	cluster	capital_expenditure	-148632	not stated	2010	418	
+1411096	cluster	shares	35816502	units		38	
+1411096	combined strict	total_assets	542254	not stated	2010	317	
+1411096	combined strict	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	combined strict	physical_assets	122343	not stated	2010	313	
+1411096	combined strict	net_income	205853	not stated	2010	265	
+1411096	combined strict	cash_from_operations	-532065	not stated	2010	416	
+1411096	combined strict	capital_expenditure	-148632	not stated	2010	418	
+1411096	combined strict	shares	35816502	units		38	
+1411096	combined filled	total_assets	542254	not stated	2010	317	
+1411096	combined filled	total_liabilities_and_equity	542254	not stated	2010	332	
+1411096	combined filled	physical_assets	122343	not stated	2010	313	
+1411096	combined filled	revenue	205853	not stated	2010	343	
+1411096	combined filled	net_income	205853	not stated	2010	265	
+1411096	combined filled	cash_from_operations	-532065	not stated	2010	416	
+1411096	combined filled	capital_expenditure	-148632	not stated	2010	418	
+1411096	combined filled	shares	35816502	units		38	
+1411096	vote	total_assets	542254	not stated			6
+1411096	vote	total_liabilities_and_equity	542254	not stated			6
+1411096	vote	physical_assets	122343	not stated			6
+1411096	vote	revenue	205853	not stated			3
+1411096	vote	net_income	-1126314	not stated			4
+1411096	vote	cash_from_operations	-532065	not stated			6
+1411096	vote	capital_expenditure	-148632	not stated			6
+1411096	vote	shares	35816502	units			6
+1413181	patterns	total_assets	3000	not stated	2009	510	
+1413181	patterns	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	patterns	equity	-69437	not stated	2009	527	
+1413181	patterns	net_income	-80347	not stated	2009	544	
+1413181	patterns	cash_from_operations	-42395	not stated	2009	334	
+1413181	patterns	shares	32720000	units		40	
+1413181	first phrase	total_assets	3000	not stated	2009	510	
+1413181	first phrase	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	first phrase	equity	-69437	not stated	2009	527	
+1413181	first phrase	net_income	-80347	not stated	2009	544	
+1413181	first phrase	cash_from_operations	-42395	not stated	2009	334	
+1413181	first phrase	shares	32720000	units		40	
+1413181	boolean proximity	total_assets	3000	not stated	2009	510	
+1413181	boolean proximity	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	boolean proximity	equity	-69437	not stated	2009	527	
+1413181	boolean proximity	net_income	-80347	not stated	2009	544	
+1413181	boolean proximity	cash_from_operations	-42395	not stated	2009	598	
+1413181	boolean proximity	shares	32720000	units		40	
+1413181	bm25	total_assets	3000	not stated	2009	510	
+1413181	bm25	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	bm25	equity	-69437	not stated	2009	527	
+1413181	bm25	net_income	-80347	not stated	2009	544	
+1413181	bm25	cash_from_operations	-42395	not stated	2009	598	
+1413181	bm25	shares	32720000	units		40	
+1413181	structure	total_assets	3000	not stated	2009	510	
+1413181	structure	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	structure	equity	-69437	not stated	2009	527	
+1413181	structure	cash_from_operations	-42395	not stated	2009	334	
+1413181	structure	shares	32720000	units		40	
+1413181	cluster	total_assets	3000	not stated	2009	510	
+1413181	cluster	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	cluster	equity	-69437	not stated	2009	527	
+1413181	cluster	net_income	-80347	not stated	2009	544	
+1413181	cluster	cash_from_operations	-42395	not stated	2009	334	
+1413181	cluster	shares	32720000	units		40	
+1413181	combined strict	total_assets	3000	not stated	2009	510	
+1413181	combined strict	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	combined strict	equity	-69437	not stated	2009	527	
+1413181	combined strict	net_income	-80347	not stated	2009	544	
+1413181	combined strict	cash_from_operations	-42395	not stated	2009	334	
+1413181	combined strict	shares	32720000	units		40	
+1413181	combined filled	total_assets	3000	not stated	2009	510	
+1413181	combined filled	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	combined filled	equity	-69437	not stated	2009	527	
+1413181	combined filled	net_income	-80347	not stated	2009	544	
+1413181	combined filled	cash_from_operations	-42395	not stated	2009	334	
+1413181	combined filled	shares	32720000	units		40	
+1413181	vote	total_assets	3000	not stated			6
+1413181	vote	total_liabilities_and_equity	3000	not stated			6
+1413181	vote	equity	-69437	not stated			6
+1413181	vote	net_income	-80347	not stated			5
+1413181	vote	cash_from_operations	-42395	not stated			6
+1413181	vote	shares	32720000	units			6
+1415933	patterns	total_assets	8521	millions		196	
+1415933	patterns	total_liabilities_and_equity	8521	millions		202	
+1415933	patterns	equity	1132	millions		201	
+1415933	patterns	physical_assets	25	thousands	2011	3555	
+1415933	patterns	revenue	12994486	not stated	2011	2446	
+1415933	patterns	interest_or_investment_income	174194	thousands	2011	4326	
+1415933	patterns	net_income	-261513	not stated	2011	2456	
+1415933	patterns	cash_from_operations	1331061	not stated	2011	2568	
+1415933	patterns	capital_expenditure	-142994	not stated	2011	2577	
+1415933	patterns	shares	55816683	units		45	
+1415933	first phrase	total_assets	8521	millions		196	
+1415933	first phrase	total_liabilities_and_equity	8521	millions		202	
+1415933	first phrase	equity	1132	millions		201	
+1415933	first phrase	physical_assets	25	thousands	2011	3555	
+1415933	first phrase	revenue	6927	millions	2011	209	
+1415933	first phrase	interest_or_investment_income	174194	thousands	2011	4326	
+1415933	first phrase	net_income	-261513	not stated	2011	2456	
+1415933	first phrase	cash_from_operations	625902	millions	2011	1338	
+1415933	first phrase	capital_expenditure	-142994	not stated	2011	2577	
+1415933	first phrase	shares	55816683	units		45	
+1415933	boolean proximity	total_assets	2267915	thousands	2011	4683	
+1415933	boolean proximity	total_liabilities_and_equity	2267915	thousands	2011	4735	
+1415933	boolean proximity	equity	2052817	thousands	2011	4734	
+1415933	boolean proximity	physical_assets	96	thousands	2011	4680	
+1415933	boolean proximity	revenue	12646764	thousands	2011	4587	
+1415933	boolean proximity	net_income	-335064	thousands	2011	4598	
+1415933	boolean proximity	cash_from_operations	23351	thousands	2011	4832	
+1415933	boolean proximity	capital_expenditure	-96	thousands	2011	4840	
+1415933	boolean proximity	shares	55816683	units		45	
+1415933	bm25	equity	2124120	thousands		2436	
+1415933	bm25	interest_or_investment_income	174194	thousands	2011	4326	
+1415933	bm25	net_income	-261513	thousands	2011	4371	
+1415933	bm25	cash_from_operations	174042	thousands	2010	4881	
+1415933	bm25	capital_expenditure	-71255	thousands	2010	4894	
+1415933	bm25	shares	55816683	units		45	
+1415933	structure	total_assets	8521	millions		196	
+1415933	structure	total_liabilities_and_equity	8521	millions		202	
+1415933	structure	equity	1132	millions		201	
+1415933	structure	cash_from_operations	625902	millions	2011	1338	
+1415933	structure	shares	55816683	units		45	
+1415933	cluster	total_assets	2267915	thousands	2011	4683	
+1415933	cluster	total_liabilities_and_equity	2267915	thousands	2011	4735	
+1415933	cluster	equity	2052817	thousands	2011	4734	
+1415933	cluster	physical_assets	96	thousands	2011	4680	
+1415933	cluster	revenue	12646764	thousands	2011	4587	
+1415933	cluster	net_income	-335064	thousands	2011	4598	
+1415933	cluster	cash_from_operations	23351	thousands	2011	4832	
+1415933	cluster	capital_expenditure	-96	thousands	2011	4840	
+1415933	cluster	shares	55816683	units		45	
+1415933	combined strict	total_assets	2267915	thousands	2011	4683	
+1415933	combined strict	total_liabilities_and_equity	2267915	thousands	2011	4735	
+1415933	combined strict	equity	2052817	thousands	2011	4734	
+1415933	combined strict	physical_assets	96	thousands	2011	4680	
+1415933	combined strict	revenue	12646764	thousands	2011	4587	
+1415933	combined strict	net_income	-335064	thousands	2011	4598	
+1415933	combined strict	cash_from_operations	23351	thousands	2011	4832	
+1415933	combined strict	capital_expenditure	-96	thousands	2011	4840	
+1415933	combined strict	shares	55816683	units		45	
+1415933	combined filled	total_assets	2267915	thousands	2011	4683	
+1415933	combined filled	total_liabilities_and_equity	2267915	thousands	2011	4735	
+1415933	combined filled	equity	2052817	thousands	2011	4734	
+1415933	combined filled	physical_assets	96	thousands	2011	4680	
+1415933	combined filled	revenue	12646764	thousands	2011	4587	
+1415933	combined filled	interest_or_investment_income	174194	thousands	2011	4326	
+1415933	combined filled	net_income	-335064	thousands	2011	4598	
+1415933	combined filled	cash_from_operations	23351	thousands	2011	4832	
+1415933	combined filled	capital_expenditure	-96	thousands	2011	4840	
+1415933	combined filled	shares	55816683	units		45	
+1415933	vote	total_assets	8521	millions			3
+1415933	vote	total_liabilities_and_equity	8521	millions			3
+1415933	vote	equity	1132	millions			3
+1415933	vote	revenue	12646764	thousands			2
+1415933	vote	interest_or_investment_income	174194	thousands			3
+1415933	vote	shares	55816683	units			6
+1422128	patterns	total_assets	2163	not stated	2009	362	
+1422128	patterns	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	patterns	equity	-3335784	not stated	2009	380	
+1422128	patterns	physical_assets	0	not stated	2008	988	
+1422128	patterns	interest_or_investment_income	112	not stated	2009	397	
+1422128	patterns	net_income	-1904847	not stated	2009	403	
+1422128	patterns	cash_from_operations	-666514	not stated	2009	496	
+1422128	patterns	shares	45925000	units		42	
+1422128	first phrase	total_assets	2163	not stated	2009	362	
+1422128	first phrase	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	first phrase	equity	-3335784	not stated	2009	380	
+1422128	first phrase	physical_assets	0	not stated	2008	988	
+1422128	first phrase	interest_or_investment_income	112	not stated	2009	397	
+1422128	first phrase	net_income	-1904847	not stated	2009	403	
+1422128	first phrase	cash_from_operations	-666514	thousands	2009	293	
+1422128	first phrase	shares	45925000	units		42	
+1422128	boolean proximity	total_assets	2163	not stated	2009	362	
+1422128	boolean proximity	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	boolean proximity	equity	-3335784	not stated	2009	380	
+1422128	boolean proximity	interest_or_investment_income	112	not stated	2009	397	
+1422128	boolean proximity	net_income	-1904847	not stated	2009	403	
+1422128	boolean proximity	cash_from_operations	-666514	not stated	2009	496	
+1422128	boolean proximity	shares	45925000	units		42	
+1422128	bm25	total_assets	2163	not stated	2009	362	
+1422128	bm25	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	bm25	equity	-3335784	not stated	2009	380	
+1422128	bm25	cash_from_operations	-666514	not stated	2009	496	
+1422128	bm25	shares	45925000	units		42	
+1422128	structure	total_assets	2163	not stated	2009	362	
+1422128	structure	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	structure	equity	-3335784	not stated	2009	380	
+1422128	structure	shares	45925000	units		42	
+1422128	cluster	shares	45925000	units		42	
+1422128	combined strict	shares	45925000	units		42	
+1422128	combined filled	total_assets	2163	not stated	2009	362	
+1422128	combined filled	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	combined filled	equity	-3335784	not stated	2009	380	
+1422128	combined filled	physical_assets	0	not stated	2008	988	
+1422128	combined filled	interest_or_investment_income	112	not stated	2009	397	
+1422128	combined filled	net_income	-1904847	not stated	2009	403	
+1422128	combined filled	cash_from_operations	-666514	not stated	2009	496	
+1422128	combined filled	shares	45925000	units		42	
+1422128	vote	total_assets	2163	not stated			5
+1422128	vote	total_liabilities_and_equity	2163	not stated			5
+1422128	vote	equity	-3335784	not stated			5
+1422128	vote	physical_assets	0	not stated			2
+1422128	vote	interest_or_investment_income	112	not stated			3
+1422128	vote	net_income	-1904847	not stated			3
+1422128	vote	cash_from_operations	-666514	not stated			3
+1422128	vote	shares	45925000	units			6
+1439570	patterns	total_assets	0	not stated	2010	796	
+1439570	patterns	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	patterns	equity	-12766	not stated	2010	536	
+1439570	patterns	revenue	0	not stated	2010	822	
+1439570	patterns	net_income	-13470	not stated	2010	826	
+1439570	patterns	cash_from_operations	-12817	not stated	2010	870	
+1439570	patterns	shares	6750000	units		60	
+1439570	first phrase	total_assets	0	not stated		533	
+1439570	first phrase	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	first phrase	equity	-12766	not stated	2010	536	
+1439570	first phrase	revenue	0	not stated	2010	523	
+1439570	first phrase	net_income	-13470	not stated	2010	527	
+1439570	first phrase	cash_from_operations	-12817	not stated	2010	870	
+1439570	first phrase	shares	6750000	units		60	
+1439570	boolean proximity	total_assets	0	not stated	2010	642	
+1439570	boolean proximity	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	boolean proximity	equity	-12766	not stated	2010	644	
+1439570	boolean proximity	revenue	0	not stated	2010	822	
+1439570	boolean proximity	net_income	-13470	not stated	2010	826	
+1439570	boolean proximity	cash_from_operations	-12817	not stated	2010	870	
+1439570	boolean proximity	shares	6750000	units		60	
+1439570	bm25	total_assets	0	not stated	2010	796	
+1439570	bm25	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	bm25	cash_from_operations	-12817	not stated	2010	870	
+1439570	bm25	shares	6750000	units		60	
+1439570	structure	total_assets	0	not stated	2010	796	
+1439570	structure	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	structure	cash_from_operations	-12817	not stated	2010	870	
+1439570	structure	shares	6750000	units		60	
+1439570	cluster	shares	6750000	units		60	
+1439570	combined strict	shares	6750000	units		60	
+1439570	combined filled	total_assets	0	not stated	2010	796	
+1439570	combined filled	total_liabilities_and_equity	0	not stated	2010	808	
+1439570	combined filled	equity	-12766	not stated	2010	536	
+1439570	combined filled	revenue	0	not stated	2010	822	
+1439570	combined filled	net_income	-13470	not stated	2010	826	
+1439570	combined filled	cash_from_operations	-12817	not stated	2010	870	
+1439570	combined filled	shares	6750000	units		60	
+1439570	vote	total_assets	0	not stated			5
+1439570	vote	total_liabilities_and_equity	0	not stated			5
+1439570	vote	equity	-12766	not stated			3
+1439570	vote	revenue	0	not stated			3
+1439570	vote	net_income	-13470	not stated			3
+1439570	vote	cash_from_operations	-12817	not stated			5
+1439570	vote	shares	6750000	units			6
+1475958	patterns	total_assets	150	not stated	2010	452	
+1475958	patterns	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	patterns	equity	-272600	not stated	2010	465	
+1475958	patterns	revenue	0	not stated		473	
+1475958	patterns	net_income	-245800	not stated		478	
+1475958	patterns	cash_from_operations	-900	not stated		505	
+1475958	first phrase	total_assets	150	not stated	2010	150	
+1475958	first phrase	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	first phrase	equity	-272600	not stated	2010	152	
+1475958	first phrase	revenue	0	not stated		146	
+1475958	first phrase	net_income	-245800	not stated		147	
+1475958	first phrase	cash_from_operations	-900	not stated		505	
+1475958	boolean proximity	total_assets	150	not stated	2010	452	
+1475958	boolean proximity	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	boolean proximity	equity	-272600	not stated	2010	465	
+1475958	boolean proximity	revenue	0	not stated		473	
+1475958	boolean proximity	net_income	-245800	not stated		478	
+1475958	boolean proximity	cash_from_operations	-900	not stated		505	
+1475958	bm25	total_assets	150	not stated	2010	150	
+1475958	bm25	equity	-272600	not stated	2010	152	
+1475958	bm25	revenue	0	not stated		473	
+1475958	bm25	net_income	-245800	not stated		478	
+1475958	bm25	cash_from_operations	-900	not stated		505	
+1475958	structure	total_assets	150	not stated	2010	452	
+1475958	structure	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	structure	equity	-272600	not stated	2010	465	
+1475958	structure	cash_from_operations	-900	not stated		505	
+1475958	combined filled	total_assets	150	not stated	2010	452	
+1475958	combined filled	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	combined filled	equity	-272600	not stated	2010	465	
+1475958	combined filled	revenue	0	not stated		473	
+1475958	combined filled	net_income	-245800	not stated		478	
+1475958	combined filled	cash_from_operations	-900	not stated		505	
+1475958	vote	total_assets	150	not stated			5
+1475958	vote	total_liabilities_and_equity	150	not stated			4
+1475958	vote	equity	-272600	not stated			5
+1475958	vote	revenue	0	not stated			4
+1475958	vote	net_income	-245800	not stated			4
+1475958	vote	cash_from_operations	-900	not stated			5
+1500108	patterns	total_assets	973440	thousands	2010	185	
+1500108	patterns	total_liabilities_and_equity	973440	thousands	2010	190	
+1500108	patterns	equity	792392	thousands	2010	189	
+1500108	patterns	physical_assets	85406	thousands	2010	3085	
+1500108	patterns	revenue	345575	thousands	2010	3124	
+1500108	patterns	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	patterns	net_income	56644	thousands	2010	3138	
+1500108	patterns	cash_from_operations	100200	thousands	2010	3221	
+1500108	patterns	capital_expenditure	-7944	thousands	2010	3227	
+1500108	patterns	shares	105218216	units		62	
+1500108	first phrase	total_assets	973440	thousands	2010	185	
+1500108	first phrase	total_liabilities_and_equity	973440	thousands	2010	190	
+1500108	first phrase	equity	792392	thousands	2010	189	
+1500108	first phrase	physical_assets	85406	thousands	2010	3085	
+1500108	first phrase	revenue	345575	thousands	2010	151	
+1500108	first phrase	interest_or_investment_income	7507	thousands	2010	158	
+1500108	first phrase	net_income	56644	thousands	2010	165	
+1500108	first phrase	cash_from_operations	100200	thousands	2010	2161	
+1500108	first phrase	capital_expenditure	-7944	thousands	2010	3227	
+1500108	first phrase	shares	105218216	units		62	
+1500108	boolean proximity	total_assets	973440	thousands	2010	185	
+1500108	boolean proximity	total_liabilities_and_equity	973440	thousands	2010	190	
+1500108	boolean proximity	equity	792392	thousands	2010	189	
+1500108	boolean proximity	revenue	345575	thousands	2010	3124	
+1500108	boolean proximity	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	boolean proximity	net_income	56644	thousands	2010	3138	
+1500108	boolean proximity	cash_from_operations	100200	thousands	2010	2161	
+1500108	boolean proximity	shares	105218216	units		62	
+1500108	bm25	total_assets	973440	thousands	2010	3089	
+1500108	bm25	total_liabilities_and_equity	973440	thousands	2010	3111	
+1500108	bm25	equity	792392	thousands	2010	3110	
+1500108	bm25	physical_assets	85406	thousands	2010	3085	
+1500108	bm25	revenue	345575	thousands	2010	3124	
+1500108	bm25	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	bm25	net_income	56644	thousands	2010	3138	
+1500108	bm25	cash_from_operations	100200	thousands	2010	2161	
+1500108	bm25	shares	105218216	units		62	
+1500108	structure	total_assets	973440	thousands	2010	185	
+1500108	structure	total_liabilities_and_equity	973440	thousands	2010	190	
+1500108	structure	equity	792392	thousands	2010	189	
+1500108	structure	cash_from_operations	100200	thousands	2010	2161	
+1500108	structure	shares	105218216	units		62	
+1500108	cluster	total_assets	973440	thousands	2010	3089	
+1500108	cluster	total_liabilities_and_equity	973440	thousands	2010	3111	
+1500108	cluster	equity	792392	thousands	2010	3110	
+1500108	cluster	physical_assets	85406	thousands	2010	3085	
+1500108	cluster	revenue	345575	thousands	2010	3124	
+1500108	cluster	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	cluster	net_income	56644	thousands	2010	3138	
+1500108	cluster	cash_from_operations	100200	thousands	2010	3221	
+1500108	cluster	capital_expenditure	-7944	thousands	2010	3227	
+1500108	cluster	shares	105218216	units		62	
+1500108	combined strict	total_assets	973440	thousands	2010	3089	
+1500108	combined strict	total_liabilities_and_equity	973440	thousands	2010	3111	
+1500108	combined strict	equity	792392	thousands	2010	3110	
+1500108	combined strict	physical_assets	85406	thousands	2010	3085	
+1500108	combined strict	revenue	345575	thousands	2010	3124	
+1500108	combined strict	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	combined strict	net_income	56644	thousands	2010	3140	
+1500108	combined strict	cash_from_operations	100200	thousands	2010	3221	
+1500108	combined strict	capital_expenditure	-7944	thousands	2010	3227	
+1500108	combined strict	shares	105218216	units		62	
+1500108	combined filled	total_assets	973440	thousands	2010	3089	
+1500108	combined filled	total_liabilities_and_equity	973440	thousands	2010	3111	
+1500108	combined filled	equity	792392	thousands	2010	3110	
+1500108	combined filled	physical_assets	85406	thousands	2010	3085	
+1500108	combined filled	revenue	345575	thousands	2010	3124	
+1500108	combined filled	interest_or_investment_income	7507	thousands	2010	3131	
+1500108	combined filled	net_income	56644	thousands	2010	3140	
+1500108	combined filled	cash_from_operations	100200	thousands	2010	3221	
+1500108	combined filled	capital_expenditure	-7944	thousands	2010	3227	
+1500108	combined filled	shares	105218216	units		62	
+1500108	vote	total_assets	973440	thousands			6
+1500108	vote	total_liabilities_and_equity	973440	thousands			6
+1500108	vote	equity	792392	thousands			6
+1500108	vote	physical_assets	85406	thousands			4
+1500108	vote	revenue	345575	thousands			5
+1500108	vote	interest_or_investment_income	7507	thousands			5
+1500108	vote	net_income	56644	thousands			5
+1500108	vote	cash_from_operations	100200	thousands			6
+1500108	vote	capital_expenditure	-7944	thousands			3
+1500108	vote	shares	105218216	units			6
+1709477	patterns	total_assets	0	not stated	2017	555	
+1709477	patterns	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	patterns	equity	-2000	not stated	2017	573	
+1709477	patterns	revenue	0	not stated	2017	588	
+1709477	patterns	net_income	-4312	not stated	2017	598	
+1709477	patterns	cash_from_operations	0	not stated	2017	646	
+1709477	patterns	shares	20000000	units		73	
+1709477	first phrase	total_assets	0	not stated	2017	555	
+1709477	first phrase	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	first phrase	equity	-2000	not stated	2017	573	
+1709477	first phrase	revenue	0	not stated	2017	588	
+1709477	first phrase	net_income	-4312	not stated	2017	598	
+1709477	first phrase	cash_from_operations	0	not stated	2017	646	
+1709477	first phrase	shares	20000000	units		73	
+1709477	boolean proximity	total_assets	0	not stated	2017	555	
+1709477	boolean proximity	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	boolean proximity	equity	-2000	not stated	2017	573	
+1709477	boolean proximity	revenue	0	not stated	2017	588	
+1709477	boolean proximity	net_income	-4312	not stated	2017	598	
+1709477	boolean proximity	shares	20000000	units		73	
+1709477	bm25	total_assets	0	not stated	2017	555	
+1709477	bm25	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	bm25	equity	-2000	not stated	2017	573	
+1709477	bm25	revenue	0	not stated	2017	588	
+1709477	bm25	net_income	-4312	not stated	2017	598	
+1709477	bm25	cash_from_operations	0	not stated	2017	646	
+1709477	bm25	shares	20000000	units		73	
+1709477	structure	total_assets	0	not stated	2017	555	
+1709477	structure	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	structure	equity	-2000	not stated	2017	573	
+1709477	structure	shares	20000000	units		73	
+1709477	cluster	shares	20000000	units		73	
+1709477	combined strict	shares	20000000	units		73	
+1709477	combined filled	total_assets	0	not stated	2017	555	
+1709477	combined filled	total_liabilities_and_equity	0	not stated	2017	575	
+1709477	combined filled	equity	-2000	not stated	2017	573	
+1709477	combined filled	revenue	0	not stated	2017	588	
+1709477	combined filled	net_income	-4312	not stated	2017	598	
+1709477	combined filled	cash_from_operations	0	not stated	2017	646	
+1709477	combined filled	shares	20000000	units		73	
+1709477	vote	total_assets	0	not stated			5
+1709477	vote	total_liabilities_and_equity	0	not stated			5
+1709477	vote	equity	-2000	not stated			5
+1709477	vote	revenue	0	not stated			4
+1709477	vote	net_income	-4312	not stated			4
+1709477	vote	cash_from_operations	0	not stated			3
+1709477	vote	shares	20000000	units			6
+109757	independent reader	total_assets	391034	not stated	2010	637	
+109757	independent reader	total_liabilities_and_equity	391034	not stated	2010	663	
+109757	independent reader	equity	-33412552	not stated	2010	662	
+109757	independent reader	physical_assets	76323	not stated	2010	636	
+109757	independent reader	revenue	0	not stated	2010	670	
+109757	independent reader	cash_from_operations	-228853	not stated	2010	727	
+109757	independent reader	capital_expenditure	0	not stated	2010	729	
+310485	independent reader	total_assets	20927	thousands	2009	1305	
+310485	independent reader	total_liabilities_and_equity	20927	thousands	2009	1320	
+310485	independent reader	equity	-24478	thousands	2009	1319	
+310485	independent reader	physical_assets	19841	thousands	2009	1304	
+310485	independent reader	revenue	6812	thousands	2009	1360	
+310485	independent reader	net_income	-3435	thousands	2009	1369	
+310485	independent reader	cash_from_operations	364	thousands	2009	1457	
+737561	independent reader	total_assets	47052485	not stated	2010	973	
+737561	independent reader	total_liabilities_and_equity	47052485	not stated	2010	998	
+737561	independent reader	equity	20647483	not stated	2010	997	
+737561	independent reader	revenue	86905329	not stated	2010	1007	
+737561	independent reader	net_income	3135960	not stated	2010	1015	
+737561	independent reader	cash_from_operations	7394233	not stated	2010	1062	
+737561	independent reader	capital_expenditure	-3000576	not stated	2010	1064	
+756502	independent reader	total_assets	1785009	thousands	2009	3411	
+756502	independent reader	total_liabilities_and_equity	1785009	thousands	2009	3436	
+756502	independent reader	equity	297905	thousands	2009	3435	
+756502	independent reader	physical_assets	4629	thousands	2009	3408	
+756502	independent reader	revenue	34528	thousands	2009	3358	
+756502	independent reader	interest_or_investment_income	807	thousands	2009	3370	
+756502	independent reader	net_income	-215285	thousands	2009	3381	
+756502	independent reader	cash_from_operations	-97462	thousands	2009	3514	
+756502	independent reader	capital_expenditure	-146996	thousands	2009	3516	
+782879	independent reader	total_assets	1934	not stated		20	
+782879	independent reader	total_liabilities_and_equity	1934	not stated		24	
+782879	independent reader	interest_or_investment_income	72209	not stated	2009	277	
+782879	independent reader	net_income	11188578	not stated	2009	283	
+805902	independent reader	total_assets	445	not stated	2010	321	
+805902	independent reader	total_liabilities_and_equity	445	not stated	2010	337	
+805902	independent reader	equity	-34319	not stated	2010	336	
+805902	independent reader	cash_from_operations	-29466	not stated		404	
+830056	independent reader	total_assets	1883	thousands		1357	
+830056	independent reader	total_liabilities_and_equity	1883	thousands		1371	
+830056	independent reader	equity	1793	thousands		1370	
+830056	independent reader	physical_assets	1810	thousands		1356	
+830056	independent reader	revenue	582	thousands	2009	1402	
+830056	independent reader	cash_from_operations	78	thousands	2009	1504	
+855667	independent reader	total_assets	286611	thousands	2009	3700	
+855667	independent reader	total_liabilities_and_equity	286611	thousands	2009	3736	
+855667	independent reader	equity	-162486	thousands	2009	3735	
+855667	independent reader	physical_assets	139268	thousands	2009	3694	
+855667	independent reader	interest_or_investment_income	19	thousands	2009	3759	
+855667	independent reader	net_income	-149943	thousands	2009	3763	
+855667	independent reader	cash_from_operations	16671	thousands	2009	3834	
+855667	independent reader	capital_expenditure	-13431	thousands	2009	3836	
+885708	independent reader	total_assets	164307	not stated	2008	2175	
+885708	independent reader	total_liabilities_and_equity	164307	not stated	2008	2195	
+895541	independent reader	total_assets	2	not stated		91	
+895541	independent reader	total_liabilities_and_equity	3	not stated		144	
+1001065	independent reader	total_assets	981307	not stated	2009	313	
+1001065	independent reader	total_liabilities_and_equity	981307	not stated	2009	343	
+1001065	independent reader	equity	-4122513	not stated	2009	341	
+1001065	independent reader	physical_assets	9918	not stated	2009	311	
+1001065	independent reader	revenue	798486	not stated	2009	350	
+1001065	independent reader	net_income	-2308775	not stated	2009	364	
+1001065	independent reader	cash_from_operations	-515452	not stated	2009	427	
+1030219	independent reader	total_assets	0.4	not stated		832	
+1030219	independent reader	total_liabilities_and_equity	0.7	not stated		851	
+1030219	independent reader	equity	0.65	not stated		850	
+1044566	independent reader	total_assets	1837734	thousands	2010	3638	
+1044566	independent reader	total_liabilities_and_equity	1837734	thousands	2010	3662	
+1044566	independent reader	equity	1068733	thousands	2010	3661	
+1044566	independent reader	physical_assets	15645	thousands	2010	3634	
+1044566	independent reader	revenue	472693	thousands	2010	3684	
+1044566	independent reader	net_income	134420	thousands	2010	3693	
+1044566	independent reader	cash_from_operations	142118	thousands	2010	3772	
+1044566	independent reader	capital_expenditure	-2054	thousands	2010	3781	
+1085129	independent reader	total_assets	290220	not stated		1896	
+1085129	independent reader	total_liabilities_and_equity	290220	not stated		1926	
+1085129	independent reader	equity	-13581782	not stated		1924	
+1085129	independent reader	physical_assets	208159	not stated		1894	
+1085129	independent reader	revenue	68296	not stated	2009	1941	
+1085129	independent reader	net_income	-5994582	not stated	2009	1968	
+1085129	independent reader	cash_from_operations	-201823	not stated	2009	2050	
+1085129	independent reader	capital_expenditure	0	not stated	2009	2053	
+1094572	independent reader	total_assets	8735986	not stated	2009	842	
+1094572	independent reader	total_liabilities_and_equity	8735986	not stated	2009	859	
+1094572	independent reader	equity	5918093	not stated	2009	858	
+1094572	independent reader	physical_assets	1463765	not stated	2009	836	
+1094572	independent reader	interest_or_investment_income	74	not stated	2009	881	
+1094572	independent reader	net_income	-5485009	not stated	2009	885	
+1094572	independent reader	cash_from_operations	-4590141	not stated	2009	936	
+1094572	independent reader	capital_expenditure	-74172	not stated	2009	938	
+1101268	independent reader	total_assets	58905	thousands	2009	1970	
+1101268	independent reader	total_liabilities_and_equity	58905	thousands	2009	1992	
+1101268	independent reader	equity	-99260	thousands	2009	1991	
+1101268	independent reader	physical_assets	6798	thousands	2009	1965	
+1101268	independent reader	revenue	109166	thousands	2009	2003	
+1101268	independent reader	net_income	-128683	thousands	2009	2022	
+1101268	independent reader	cash_from_operations	-9327	thousands	2009	2077	
+1101268	independent reader	capital_expenditure	-6578	thousands	2009	2081	
+1124019	independent reader	total_assets	100	not stated	2012	1052	
+1124019	independent reader	total_liabilities_and_equity	100	not stated	2012	1077	
+1145238	independent reader	total_assets	140681	thousands	2010	4676	
+1145238	independent reader	total_liabilities_and_equity	140681	thousands	2010	4698	
+1145238	independent reader	equity	-180656	thousands	2010	4697	
+1145238	independent reader	physical_assets	73315	thousands	2010	4671	
+1145238	independent reader	revenue	190938	thousands	2010	4720	
+1145238	independent reader	interest_or_investment_income	0	thousands	2010	4786	
+1145238	independent reader	net_income	-31802	thousands	2010	4782	
+1145238	independent reader	cash_from_operations	5342	thousands	2010	4827	
+1145238	independent reader	capital_expenditure	-23483	thousands	2010	4835	
+1230622	independent reader	total_assets	780328	not stated	2009	2517	
+1230622	independent reader	total_liabilities_and_equity	780328	not stated	2009	2538	
+1230622	independent reader	equity	-88483	not stated	2009	2537	
+1230622	independent reader	physical_assets	743261	not stated	2009	2513	
+1230622	independent reader	net_income	-1101073	not stated	2009	2567	
+1230622	independent reader	cash_from_operations	-209193	not stated	2009	2626	
+1230622	independent reader	capital_expenditure	0	not stated	2009	2630	
+1278129	independent reader	total_assets	31	thousands		1875	
+1278129	independent reader	total_liabilities_and_equity	31	thousands		1878	
+1278129	independent reader	cash_from_operations	-3475	thousands	2009	2135	
+1278129	independent reader	capital_expenditure	0	thousands	2009	2139	
+1278679	independent reader	total_assets	1306866	thousands	2010	1720	
+1278679	independent reader	total_liabilities_and_equity	1306866	thousands	2010	1740	
+1278679	independent reader	equity	478362	thousands	2010	1739	
+1278679	independent reader	physical_assets	249665	thousands	2010	1714	
+1278679	independent reader	cash_from_operations	142847	thousands	2010	1837	
+1278679	independent reader	capital_expenditure	-64133	thousands	2010	1839	
+1320051	independent reader	total_assets	240074	thousands	2009	2898	
+1320051	independent reader	total_liabilities_and_equity	240074	thousands	2009	2917	
+1320051	independent reader	equity	-148154	thousands	2009	2916	
+1320051	independent reader	physical_assets	28767	thousands	2009	2895	
+1320051	independent reader	revenue	363436	thousands	2009	2937	
+1320051	independent reader	net_income	-21086	thousands	2009	2952	
+1320051	independent reader	cash_from_operations	26752	thousands	2009	3035	
+1320051	independent reader	capital_expenditure	-16453	thousands	2009	3037	
+1323051	independent reader	total_assets	8524	not stated	2010	725	
+1323051	independent reader	total_liabilities_and_equity	8524	not stated	2010	738	
+1323051	independent reader	equity	-126476	not stated	2010	737	
+1323051	independent reader	revenue	0	not stated		752	
+1323051	independent reader	cash_from_operations	-38911	not stated		797	
+1329705	independent reader	total_assets	75	thousands		115	
+1329705	independent reader	total_liabilities_and_equity	75	thousands		118	
+1330365	independent reader	total_assets	121570	thousands	2009	100	
+1330365	independent reader	total_liabilities_and_equity	121570	thousands	2009	118	
+1330365	independent reader	equity	17611	thousands	2009	117	
+1330365	independent reader	revenue	1555	thousands	2010	134	
+1330365	independent reader	interest_or_investment_income	1555	thousands	2010	134	
+1330365	independent reader	cash_from_operations	-25	thousands	2010	228	
+1330365	independent reader	capital_expenditure	-11	thousands	2010	236	
+1333191	independent reader	total_assets	1888227	thousands	2009	3260	
+1333191	independent reader	total_liabilities_and_equity	1888227	thousands	2009	3287	
+1333191	independent reader	equity	-290873	thousands	2009	3286	
+1333191	independent reader	physical_assets	404928	thousands	2009	3256	
+1333191	independent reader	net_income	-51590	thousands	2009	3323	
+1333191	independent reader	cash_from_operations	161796	thousands	2009	3439	
+1333191	independent reader	capital_expenditure	-78261	thousands	2009	3441	
+1359737	independent reader	total_assets	2371135	not stated	2010	4123	
+1359737	independent reader	total_liabilities_and_equity	2371135	not stated	2010	4152	
+1359737	independent reader	equity	-1003069	not stated	2010	4151	
+1359737	independent reader	physical_assets	1214055	not stated	2010	4116	
+1359737	independent reader	revenue	1501550051.67	not stated	2009	4163	
+1359737	independent reader	interest_or_investment_income	4540881.05	not stated	2009	4169	
+1359737	independent reader	cash_from_operations	651595	not stated	2009	4225	
+1359737	independent reader	capital_expenditure	-248483	not stated	2009	4232	
+1396886	independent reader	total_assets	1237713	thousands	2009	1513	
+1396886	independent reader	total_liabilities_and_equity	1237713	thousands	2009	1541	
+1396886	independent reader	equity	86926	thousands	2009	1540	
+1396886	independent reader	physical_assets	99089	thousands	2009	1504	
+1396886	independent reader	revenue	1602163	thousands	2010	1554	
+1396886	independent reader	interest_or_investment_income	540	thousands	2010	1565	
+1411096	independent reader	total_assets	542254	not stated	2009	317	
+1411096	independent reader	total_liabilities_and_equity	542254	not stated	2009	332	
+1411096	independent reader	equity	-442361	not stated	2009	331	
+1411096	independent reader	physical_assets	122343	not stated	2009	313	
+1411096	independent reader	cash_from_operations	-532065	not stated	2010	416	
+1411096	independent reader	capital_expenditure	-148632	not stated	2010	418	
+1413181	independent reader	total_assets	3000	not stated	2009	510	
+1413181	independent reader	total_liabilities_and_equity	3000	not stated	2009	528	
+1413181	independent reader	equity	-69437	not stated	2009	527	
+1413181	independent reader	net_income	-80347	not stated	2009	591	
+1422128	independent reader	total_assets	2163	not stated	2009	362	
+1422128	independent reader	total_liabilities_and_equity	2163	not stated	2009	381	
+1422128	independent reader	equity	-3335784	not stated	2009	380	
+1422128	independent reader	interest_or_investment_income	112	not stated	2009	397	
+1422128	independent reader	cash_from_operations	-2246869	not stated	2009	496	
+1439570	independent reader	total_assets	6500	not stated	2010	1274	
+1439570	independent reader	total_liabilities_and_equity	6500	not stated	2010	1278	
+1439570	independent reader	revenue	0	not stated	2010	822	
+1439570	independent reader	net_income	-13470	not stated	2010	851	
+1439570	independent reader	cash_from_operations	-12817	not stated	2010	870	
+1475958	independent reader	total_assets	150	not stated	2010	463	
+1475958	independent reader	total_liabilities_and_equity	150	not stated	2010	466	
+1475958	independent reader	equity	-272600	not stated	2010	465	
+1475958	independent reader	revenue	0	not stated		473	
+1475958	independent reader	net_income	245800	not stated		477	
+1475958	independent reader	cash_from_operations	-900	not stated		505	
+1500108	independent reader	total_assets	973440	thousands	2010	185	
+1500108	independent reader	total_liabilities_and_equity	973440	thousands	2010	190	
+1500108	independent reader	equity	792392	thousands	2010	189	
+1500108	independent reader	revenue	96785	thousands	2010	151	
+1500108	independent reader	interest_or_investment_income	8225	thousands	2010	158	
+1500108	independent reader	net_income	-8286	thousands	2010	171	
+1709477	independent reader	total_assets	0	not stated	2017	576	
+1709477	independent reader	total_liabilities_and_equity	2	not stated	2017	579	
+1709477	independent reader	net_income	4312	not stated	2017	593	
+1709477	independent reader	cash_from_operations	0	not stated	2017	646	

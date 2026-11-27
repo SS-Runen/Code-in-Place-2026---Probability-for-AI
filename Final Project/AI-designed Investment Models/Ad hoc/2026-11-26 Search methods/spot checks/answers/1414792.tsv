@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	10,617,978	positive	units	USD	2010-12-31		2768	consolidated balance sheet; no scale stated
+total_liabilities_and_equity	found	10,617,978	positive	units	USD	2010-12-31		2786	consolidated balance sheet
+equity	found	4,532,864	positive	units	USD	2010-12-31		2785	total stockholders' equity; no non-controlling interest shown
+physical_assets	found	8,175,661	positive	units	USD	2010-12-31		2766	property and equipment, net
+revenue	found	4,228,833	positive	units	USD	2010-12-31	12	2794	Revenues, net; statements of operations
+interest_or_investment_income	found	51	positive	units	USD	2010-12-31	12	2808	Interest income line
+net_income	found	3,284,159	negative	units	USD	2010-12-31	12	2813	Net Loss; before preferred dividend
+cash_from_operations	found	575,273	negative	units	USD	2010-12-31	12	2837	Net Cash Used In Operating Activities
+capital_expenditure	found	809,303	negative	units	USD	2010-12-31	12	2840	Purchase of property and equipment

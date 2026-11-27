@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear								The printed balance sheet (rows 369-383) has no assets section and no total assets line; total liabilities and stockholders' deficit is printed as a dash, cash at end of year printed as a dash (row 432) and MD&A row 207 says no cash on hand; the value is implied zero but not printed; the filing's own balance sheet page would settle it
+total_liabilities_and_equity	found	0	positive	units	USD	2011-01-31		383	Printed as a dash for both years (Total Liabilities and Stockholders' Deficit $ -); liabilities 32,150 (row 375) plus deficit (32,150) (row 382) tie to it
+equity	found	32,150	negative	units	USD	2011-01-31		382	Total Stockholders' Deficit (32,150) at 2011-01-31; ties to statement of stockholders' deficit row 411 and Note 2 row 489
+physical_assets	not disclosed								Read balance sheet rows 369-383: no property, plant or equipment line; no assets listed at all
+revenue	not disclosed								Read statement of operations rows 388-395: only general and administrative expenses and net loss; Note 2 row 489 says no revenues generated yet; no revenue line
+interest_or_investment_income	not disclosed								Read statement of operations rows 388-395: no interest, investment or dividend income line
+capital_expenditure	not disclosed								Read cash flow statement rows 416-436: only operating and financing activities; no investing section or purchase of property

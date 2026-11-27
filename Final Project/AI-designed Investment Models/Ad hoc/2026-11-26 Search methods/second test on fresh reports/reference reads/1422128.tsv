@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,163	positive	units	USD	2009-12-31		362	Consolidated balance sheet, Total Assets
+total_liabilities_and_equity	found	2,163	positive	units	USD	2009-12-31		381	Total Liabilities and Stockholders' Deficit
+equity	found	3,335,784	negative	units	USD	2009-12-31		380	Total Stockholders' Deficit, printed in brackets; no non-controlling interests shown
+physical_assets	not disclosed		positive	units	USD	2009-12-31		362	Balance sheet at 2009-12-31 shows only cash (2,163) and no property, plant or equipment line; 2008 restatement table shows furniture and fixtures only as an adjustment of the previously reported figures
+revenue	not disclosed		positive	units	USD	2009-12-31	12	393	Statement of operations has no revenue line; note 3 says the company has generated no sales to date
+interest_or_investment_income	found	112	positive	units	USD	2009-12-31	12	397	Line 'Interest income' for the year ended 2009-12-31
+net_income	found	1,904,847	negative	units	USD	2009-12-31	12	403	Net loss printed in brackets; no part attributable to owners shown
+cash_from_operations	found	666,514	negative	units	USD	2009-12-31	12	496	Net Cash Used in Operating Activities, printed in brackets
+capital_expenditure	not disclosed		positive	units	USD	2009-12-31	12		Cash flow statement has no line for purchases of property, plant or equipment and no investing activities section
+shares	found	45,925,000	positive	units	units	2010-05-13		42	Cover page, shares of common stock outstanding as of May 13, 2010; only one class

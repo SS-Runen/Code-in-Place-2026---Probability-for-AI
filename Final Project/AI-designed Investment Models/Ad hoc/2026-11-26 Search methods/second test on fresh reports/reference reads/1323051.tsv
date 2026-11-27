@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	8,524	positive	units	USD	2010-12-31		725	Balance sheet prints no separate total assets line; the only asset is Cash (row 725); the closing total row 738 equals it; MD&A row 540 says assets of $8,524 comprised exclusively of cash
+total_liabilities_and_equity	found	8,524	positive	units	USD	2010-12-31		738	Unlabeled closing total line under Total Stockholders' Equity (Deficit)
+equity	found	126,476	negative	units	USD	2010-12-31		737	Total Stockholders' Equity (Deficit), printed in brackets
+physical_assets	not disclosed		positive	units	USD	2010-12-31			Balance sheet shows only cash; no property, plant or equipment line; company owns no property (row 364)
+revenue	found	0	positive	units	USD	2010-12-31	12	752	Printed as a dash
+interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12		Income statement shows only revenue (dash), expenses and net loss; no interest or investment income line
+net_income	found	36,266	negative	units	USD	2010-12-31	12	754	NET (LOSS) printed in brackets; no non-controlling interests
+cash_from_operations	found	36,266	negative	units	USD	2010-12-31	12	797	Net Cash (Used In) Operating Activities, printed in brackets
+capital_expenditure	not disclosed		positive	units	USD	2010-12-31	12		Cash flow statement has no investing section; MD&A row 555 prints net cash used in investing activities as a dash
+shares	found	2,700,000	positive	units	USD	2011-02-22		90	Cover page; common stock, one class

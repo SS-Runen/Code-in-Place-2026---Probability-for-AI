@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,865	positive	units	USD	2010-09-30		90	Balance sheet has no line named total assets; the only total is Total Current Assets (cash only), equal to Total Liabilities and Stockholders' Equity 2,865 (row 100). Statement states no scale.
+physical_assets	not disclosed								No property, plant or equipment line; assets are cash only. Read whole report (312 rows).
+interest_or_investment_income	not disclosed								No interest or investment income line in the statement of operations (revenue is a dash; interest paid is a dash in cash flow supplement). Read whole report.
+capital_expenditure	not disclosed								No investing activities section in the cash flow statement (only operating and financing). Read whole report.

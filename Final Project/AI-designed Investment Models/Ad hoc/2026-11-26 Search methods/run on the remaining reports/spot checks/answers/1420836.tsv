@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	376	positive	units	USD	2009-11-30		922	Balance sheet of Kurrant Mobile Catering, Inc.; scale not stated so units; ties to row 939
+total_liabilities_and_equity	found	376	positive	units	USD	2009-11-30		939	Total Liabilities and Stockholders' Deficit; equals total assets
+equity	found	59,675	negative	units	USD	2009-11-30		938	Total Stockholders' Deficit printed in brackets
+physical_assets	not disclosed								Read balance sheet rows 916-939: only cash; no property, plant or equipment line; row 501 hit is about real estate not owned
+revenue	not disclosed								Statement of expenses rows 949-966 has no revenue line; text row 639 says no revenue for the years ended 2009 and 2008
+interest_or_investment_income	not disclosed								Statement of expenses rows 957-962 shows only interest expense; no interest or investment income line
+net_income	found	21,018	negative	units	USD	2009-11-30	12	962	Net loss for year ended 2009-11-30 from statement of expenses; ties to cash flow row 1014 and equity statement row 995
+cash_from_operations	found	14,406	negative	units	USD	2009-11-30	12	1021	Net cash used in operating activities, printed in brackets; cash change -206 ties to cash 582 to 376
+capital_expenditure	not disclosed								Cash flow statement rows 1013-1029 has no investing activities or capital expenditure line; row 696 says no commitments for capital expenditures

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	29,632	positive	units	USD	2010-06-30		646	Balance sheet row 646; 7,125 is the 2009 column; cash is the only asset; ties to row 663
+total_liabilities_and_equity	found	29,632	positive	units	USD	2010-06-30		663	Balance sheet closing total; 2,516 liabilities plus 27,116 equity ties to total assets
+equity	found	27,116	positive	units	USD	2010-06-30		662	Total shareholders' equity at 2010-06-30; (8,358) is the 2009 deficit; ties to row 714 of the equity statement
+physical_assets	not disclosed								Balance sheet rows 642-646 show only cash and total current assets; no property, plant or equipment line (rows 638-664 read)
+revenue	not disclosed								Statement of operations rows 674-686 has no revenue line (starts with general and administrative expenses); text rows 474 and 487 say no revenues earned
+interest_or_investment_income	found	40	positive	units	USD	2010-06-30	12	683	Interest income under other income in statement of operations, year ended 2010-06-30
+net_income	found	62,126	negative	units	USD	2010-06-30	12	686	Net loss in brackets, year ended 2010-06-30; equals first line of cash flow statement (row 735)
+cash_from_operations	found	59,763	negative	units	USD	2010-06-30	12	740	Net cash (used in) operating activities in brackets, year ended 2010-06-30; ties to cash change 22,507 with financing 82,270
+capital_expenditure	not disclosed								Cash flow statement rows 741-742 show a heading for investing activities with no lines; no capital expenditure printed (rows 731-753 read)

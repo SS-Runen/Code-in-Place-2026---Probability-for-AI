@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,970,130	positive	units	USD	2015-12-31		543	Consolidated Statement of Assets and Liabilities (rows 536-557); no scale stated; the 6,833,511 picked by one program is total investments at fair value, not total assets
+total_liabilities_and_equity	not disclosed								Statement of Assets and Liabilities (rows 536-557) prints Total Assets 6,970,130, Total Liabilities 502,228 and Net Assets 6,467,902 but no closing total of liabilities plus net assets; 6,833,511 picked by a program is total investments
+physical_assets	not disclosed								Read rows 536-557 balance sheet and rows 420-442 selected data: no property, plant and equipment line (assets are portfolio investments, cash, interest receivable)
+revenue	not disclosed								Investment fund (BDC); income statement rows 579-596 prints Total Investment Income 102,611 but no line named total revenue or net sales; no total revenue line; legitimate missing item (entry 344)
+capital_expenditure	not disclosed								Cash flow statement rows 621-643 has no purchase of property, plant and equipment; only Purchases of Portfolio Investments (6,824,051) which is not capital expenditure

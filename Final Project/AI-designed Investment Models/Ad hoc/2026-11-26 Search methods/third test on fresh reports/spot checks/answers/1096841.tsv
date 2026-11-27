@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_liabilities_and_equity	found	1,900	positive	units	USD	2009-09-30		727	Consolidated balance sheet, TOTAL LIABILITIES & STOCKHOLDERS' EQUITY (DEFICIT); label starts at row 726
+physical_assets	not disclosed			units	USD	2009-09-30		709	Balance sheet has only cash, prepaid expense and deposits; no property or equipment line; the search program pick at row 990 was not taken
+capital_expenditure	not disclosed			units	USD	2009-09-30	12	802	No capital expenditure line; investing activities total is printed as a dash at row 802

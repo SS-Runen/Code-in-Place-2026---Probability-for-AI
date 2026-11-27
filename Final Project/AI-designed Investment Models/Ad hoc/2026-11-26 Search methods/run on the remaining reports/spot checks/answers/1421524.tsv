@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	21,316	positive	units	USD	2009-12-31		638	No separate total-assets line is printed; the only asset line is Cash (current assets) at 21,316, which ties to the closing total at row 652. Read rows 636-652
+total_liabilities_and_equity	found	21,316	positive	units	USD	2009-12-31		652	Closing total printed without a label under Total Stockholders' Equity (Deficit); ties to cash at row 638 (97,500 due to stockholders less 76,184 deficit)
+physical_assets	not disclosed								Balance sheet rows 636-652 show only Cash as an asset; no property, plant or equipment line
+revenue	found	0	positive	units	USD	2009-12-31	12	666	Printed as a dash (REVENUE $ — ) for the year ended 2009-12-31; development stage shell company
+interest_or_investment_income	not disclosed								Statement of operations rows 666-668 shows only REVENUE, EXPENSES and NET (LOSS); no interest or investment income line
+net_income	found	32,273	negative	units	USD	2009-12-31	12	668	NET (LOSS) printed in brackets for the year ended 2009-12-31; ties to first line of cash flow statement at row 707
+cash_from_operations	found	32,273	negative	units	USD	2009-12-31	12	708	Net Cash (Used In) Operating Activities printed in brackets; no discontinued operations; the program pick at row 467 is the management discussion, statement is at row 708
+capital_expenditure	not disclosed								Cash flow statement rows 706-718 shows only operating and financing activities; no investing activities or purchases of property or equipment

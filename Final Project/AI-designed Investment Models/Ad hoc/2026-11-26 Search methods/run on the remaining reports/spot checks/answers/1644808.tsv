@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2015-12-31		535	Balance sheet row 535 prints Total assets $ 0 (cash 0); shell company; no scale stated so units
+total_liabilities_and_equity	found	0	positive	units	USD	2015-12-31		554	Balance sheet row 554 prints $ 0; ties to total assets 0 (liabilities 750 plus deficit minus 750)
+equity	found	750	negative	units	USD	2015-12-31		552	Total stockholders' deficit (750) at row 552; ties to statement of changes row 600
+physical_assets	not disclosed							535	Balance sheet rows 529-554 shows only cash and total assets 0; no property or equipment line
+revenue	found	0	positive	units	USD	2015-12-31	7	565	Revenue printed as a dash at row 565; period May 21 2015 inception to Dec 31 2015 (about 7 months)
+interest_or_investment_income	not disclosed							565	Statement of operations rows 560-581 has no interest or investment income line
+capital_expenditure	not disclosed							622	Cash flow statement rows 606-637 shows only operating activities and no capex line

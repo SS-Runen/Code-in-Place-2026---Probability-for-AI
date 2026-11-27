@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,046,107	positive	thousands	USD	2010-01-02	12	2493	Net sales, consolidated statements of operations of AMH Holdings, LLC, year ended January 2, 2010
+interest_or_investment_income	not disclosed				unclear				Income statement shows only Interest expense, net (72,626); no interest or investment income line
+net_income	found	7,293	negative	thousands	USD	2010-01-02	12	2504	Net income (loss) printed in brackets; no owners/non-controlling split

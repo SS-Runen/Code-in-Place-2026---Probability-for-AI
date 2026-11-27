@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	117,734	positive	millions	EUR	2013-12-31		9354	Consolidated statement of financial position, Allied Irish Banks p.l.c.
+total_liabilities_and_equity	found	117,734	positive	millions	EUR	2013-12-31		9373	Total liabilities and shareholders' equity
+equity	found	10,494	positive	millions	EUR	2013-12-31		9372	Total shareholders' equity; no non-controlling interests line in 2013
+physical_assets	found	301	positive	millions	EUR	2013-12-31		9348	Property, plant and equipment, one line
+revenue	unclear	1,710	positive	millions	EUR	2013-12-31	12	9258	Bank income statement has no total revenue or net sales line; closest is Total operating income (after interest expense); interest and similar income is 3,321 at row 9247
+interest_or_investment_income	found	3,321	positive	millions	EUR	2013-12-31	12	9247	Interest and similar income; a separate Dividend income line is 4 at row 9250
+net_income	found	1,597	negative	millions	EUR	2013-12-31	12	9281	Loss for the year attributable to owners of the parent; total loss for the year also 1,597 (row 9276)
+cash_from_operations	found	3,883	positive	millions	EUR	2013-12-31	12	9422	Net cash inflow/(outflow) from operating activities; no discontinued operations line in 2013
+capital_expenditure	found	32	negative	millions	EUR	2013-12-31	12	9439	Additions to property, plant and equipment (printed in brackets); additions to intangible assets 62 is separate

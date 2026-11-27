@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	0	positive	units	USD	2009-12-31		253	No property/plant line on the balance sheet; the only physical-type line, Real estate held for sale, is printed as a dash for 2009 (97,000 in 2008); total assets 1,158 are cash and other current assets
+revenue	found	102,000	positive	units	USD	2009-12-31	12	286	Total revenue of year 2009 (all from sales of real estate); not the inception-to-date column
+interest_or_investment_income	found	43,667	negative	units	USD	2009-12-31	12	294	Line is Interest income (expense) printed in brackets, i.e. net interest expense; year 2009
+net_income	found	423,785	negative	units	USD	2009-12-31	12	298	Net loss year 2009; ties to cash flow first line (row 374) and equity statement (row 360)
+capital_expenditure	found	52,031	negative	units	USD	2009-12-31	12	395	Investment in real estate property is the main investing outflow; Purchase of fixed assets (row 394) is a dash for 2009

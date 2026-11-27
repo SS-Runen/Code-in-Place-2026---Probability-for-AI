@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	254,632	positive	thousands	USD	2010-01-02		1701	Consolidated Balance Sheets rows 1682-1724; ties to total liabilities and shareholders' equity
+total_liabilities_and_equity	found	254,632	positive	thousands	USD	2010-01-02		1724	Consolidated Balance Sheets; equals total assets
+equity	found	61,903	positive	thousands	USD	2010-01-02		1723	Total shareholders' equity including noncontrolling interest 2,099; FGX holders' part is 59,804 (row 1721)
+physical_assets	found	16,364	positive	thousands	USD	2010-01-02		1695	Property, plant and equipment, net, one line on the balance sheet
+revenue	found	259,275	positive	thousands	USD	2010-01-02	12	1741	Net sales, Consolidated Statements of Operations rows 1735-1774, fiscal year ended January 2, 2010
+interest_or_investment_income	not disclosed								Income statement rows 1735-1774 read: only interest expense (row 1751) and other income (expense), net (row 1752); no interest or investment income line
+net_income	found	16,493	positive	thousands	USD	2010-01-02	12	1759	Net income attributable to FGX International Holdings Limited (owners' part); total net income is 16,901 (row 1757); matches first line of cash flow statement 16,901 for the total
+cash_from_operations	found	41,433	positive	thousands	USD	2010-01-02	12	1851	Net cash provided by operating activities including discontinued operations 2,760 (row 1850); cash flow statement rows 1826-1871
+capital_expenditure	found	8,504	negative	thousands	USD	2010-01-02	12	1853	Purchases of property, plant, and equipment, printed in brackets

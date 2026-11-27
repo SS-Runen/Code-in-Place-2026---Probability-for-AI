@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	27,586.3	positive	millions	USD	2009-12-31		7449	Consolidated balance sheet, Kinder Morgan Inc. 10-K 2009; ties to row 7481
+total_liabilities_and_equity	found	27,586.3	positive	millions	USD	2009-12-31		7481	Consolidated balance sheet; equals total assets
+equity	found	8,846.1	positive	millions	USD	2009-12-31		7480	Total Stockholders' Equity including noncontrolling interests 4,674.6; Kinder Morgan Inc. part is 4,171.5 (row 7478)
+physical_assets	found	16,803.5	positive	millions	USD	2009-12-31		7442	Property, plant and equipment, net, balance sheet; same as note row 8979
+revenue	found	7,185.2	positive	millions	USD	2009-12-31	12	7353	Total Revenues, consolidated statements of operations, year ended 2009
+interest_or_investment_income	not disclosed								Read income statement rows 7344-7376: only Interest, net (573.4) as net expense (row 7367) and Other, net 49.5; no interest or investment income line; 12.4 of row 3983 is selected data of a segment table, not the income statement
+net_income	found	496.0	positive	millions	USD	2009-12-31	12	7376	Net Income Attributable to Kinder Morgan, Inc. (owners' part); total net income 774.1 (row 7374) is the first line of the cash flow statement (row 7496), difference is noncontrolling interests 278.1
+cash_from_operations	found	1,587.5	positive	millions	USD	2009-12-31	12	7523	Net Cash Provided by Operating Activities, total including discontinued operations (-0.5); continuing operations line is 1,588.0 (row 7521)
+capital_expenditure	found	1,324.3	negative	millions	USD	2009-12-31	12	7530	Capital expenditures, printed in brackets in cash flow statement; main PP&E purchase line

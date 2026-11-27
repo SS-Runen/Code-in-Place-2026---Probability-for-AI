@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	36,046,869	positive	units	USD	2009-12-31		1542	Consolidated balance sheet; cover and financial statements say fiscal year ended Dec 31, 2009 (table of contents says 2010)
+total_liabilities_and_equity	found	36,046,869	positive	units	USD	2009-12-31		1581
+equity	found	3,539,476	positive	units	USD	2009-12-31		1580	Total stockholders' equity; no non-controlling interest line
+physical_assets	found	23,046,810	positive	units	USD	2009-12-31		1539	Property, plant and equipment, net
+revenue	found	2,267,268	positive	units	USD	2009-12-31	12	1598	Sales revenues, year ended Dec 31, 2009
+interest_or_investment_income	found	11,814	positive	units	USD	2009-12-31	12	1614	Interest income line
+net_income	found	10,756,523	negative	units	USD	2009-12-31	12	1622	Net loss from continuing operations, printed in brackets; no separate owner-attributable line
+cash_from_operations	found	1,285,794	positive	units	USD	2009-12-31	12	1672	Printed without brackets for 2009 (line named used in/provided by)
+capital_expenditure	found	1,334,376	negative	units	USD	2009-12-31	12	1676	Line 'Payment for construction in progress' printed in brackets; line 'Payments to acquire property, plant and equipment' (row 1675) printed as a dash for 2009
+shares	found	28,623,996	positive	units	USD	2010-12-21		101	Common stock outstanding as stated on cover; no other classes; currency column not applicable to share count

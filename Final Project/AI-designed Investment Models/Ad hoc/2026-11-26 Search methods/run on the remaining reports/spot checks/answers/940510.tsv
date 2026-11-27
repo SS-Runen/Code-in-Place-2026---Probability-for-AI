@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	964.7	positive	millions	USD	2011-01-29		749	consolidated balance sheet rows 733-768; ties to total liabilities and equity
+total_liabilities_and_equity	found	964.7	positive	millions	USD	2011-01-29		767	consolidated balance sheet; equals total assets
+equity	found	153.7	negative	millions	USD	2011-01-29		766	total stockholders' equity (deficit) printed in brackets; 1,118.4 liabilities less 153.7 deficit = 964.7
+physical_assets	found	215.8	positive	millions	USD	2011-01-29		745	Property and equipment, net on balance sheet; matches note 7 row 1011
+revenue	found	2,274.9	positive	millions	USD	2011-01-29	12	707	Total revenue (sales 2,252.8 plus other revenue 22.1) in consolidated statements of operations rows 701-730
+interest_or_investment_income	not disclosed								Income statement rows 701-730 read: only interest expense and warrant/put expense (income) lines, no interest or investment income line; no hit rows for the item
+net_income	found	299.0	negative	millions	USD	2011-01-29	12	724	Net loss in income statement; matches first line of cash flow statement row 776

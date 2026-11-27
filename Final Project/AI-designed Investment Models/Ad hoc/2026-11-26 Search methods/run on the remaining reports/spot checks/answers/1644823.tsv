@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2015-12-31		581	Balance sheet of Riding Ridge Acquisition Corporation at 2015-12-31; Total assets printed as $ 0 (cash $ 0, row 579)
+total_liabilities_and_equity	found	0	positive	units	USD	2015-12-31		600	Printed as Total Liabilities and stockholders' equity $ 0; ties to total assets 0 (liabilities 750 plus deficit (750))
+equity	found	750	negative	units	USD	2015-12-31		598	Total stockholders' deficit printed (750); ties to statement of changes row 646
+physical_assets	not disclosed								No property, plant or equipment line; balance sheet rows 574-601 show only cash, accrued liabilities and deficit
+revenue	found	0	positive	units	USD	2015-12-31	7	611	Printed as a dash for the period May 21 2015 (inception) to Dec 31 2015; company has not generated revenue (row 779); statement of operations rows 606-623
+interest_or_investment_income	not disclosed								Statement of operations rows 606-623 shows no interest or investment income line
+capital_expenditure	not disclosed								Cash flow statement rows 652-682 shows no investing activities or capital expenditure line

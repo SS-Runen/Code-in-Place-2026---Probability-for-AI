@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	263,811	positive	thousands	USD	2010-12-31		975	Consolidated balance sheet; programs' 272,155 and 271,449 are rate-shock table and average balances; ties to row 997
+total_liabilities_and_equity	found	263,811	positive	thousands	USD	2010-12-31		997	Consolidated balance sheet; equals total assets; 236,121 + 27,690
+equity	found	27,690	positive	thousands	USD	2010-12-31		996	Total stockholders' equity on balance sheet; programs' 28,554 is an average balance; ties to equity statement row 1078
+physical_assets	found	6,819	positive	thousands	USD	2010-12-31		971	Premises and Equipment, Net on the consolidated balance sheet
+revenue	not disclosed		positive	thousands	USD	2010-12-31	12		Bank income statement shows no total revenue line; only total interest income (row 1010) and total noninterest income (row 1025); the program pick 159 is not revenue
+interest_or_investment_income	found	13,720	positive	thousands	USD	2010-12-31	12	1010	Total Interest Income on consolidated income statement
+net_income	found	407	positive	thousands	USD	2010-12-31	12	1035	Net income on income statement; equals first line of cash flow row 1088
+cash_from_operations	found	2,832	positive	thousands	USD	2010-12-31	12	1108	Net Cash Provided by Operating Activities; 2,832 - 3,934 - 8,379 = -9,481 ties to net decrease in cash
+capital_expenditure	found	1,250	negative	thousands	USD	2010-12-31	12	1115	Purchases of Premises and Equipment, printed in brackets

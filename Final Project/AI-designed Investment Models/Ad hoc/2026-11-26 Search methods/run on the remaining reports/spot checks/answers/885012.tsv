@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	108,294,910	positive	thousands	MXN	2015-12-31		5233	Consolidated Statements of Financial Position (Empresas ICA, rows 5201-5274); Ps. column; the statement is headed Thousands of Mexican pesos; ties to row 5273
+total_liabilities_and_equity	found	108,294,910	positive	thousands	MXN	2015-12-31		5273	Same statement; equals total assets
+equity	found	4,494,255	positive	thousands	MXN	2015-12-31		5272	Total stockholders' equity including non-controlling interest 7,555,323; controlling interest is (3,061,068); also equals closing balance in the changes in equity statement row 5398
+physical_assets	found	7,576,792	positive	thousands	MXN	2015-12-31		5224	Property, machinery and equipment, net (Note 14); not the 437 in millions of U.S. dollars convenience column
+revenue	found	33,124,082	positive	thousands	MXN	2015-12-31	12	5287	Total revenues line of the Consolidated Statements of Results (rows 5278-5349)
+interest_or_investment_income	found	326,940	negative	thousands	MXN	2015-12-31	12	5300	Interest income printed in brackets (326,940) as a deduction inside the financing cost block of the income statement
+net_income	found	20,422,695	negative	thousands	MXN	2015-12-31	12	5340	Consolidated net loss attributable to controlling interest (owners' part); total consolidated net loss is (19,763,857) at row 5342
+cash_from_operations	found	7,187,643	positive	thousands	MXN	2015-12-31	12	5440	Net cash provided by operating activities; the statement starts from loss before income taxes (16,540,823) which ties to row 5305
+capital_expenditure	found	1,401,319	negative	thousands	MXN	2015-12-31	12	5449	Investment in machinery and equipment (PP&E); larger line Investment in concessions (4,506,778) at row 5452 is concession assets and not taken

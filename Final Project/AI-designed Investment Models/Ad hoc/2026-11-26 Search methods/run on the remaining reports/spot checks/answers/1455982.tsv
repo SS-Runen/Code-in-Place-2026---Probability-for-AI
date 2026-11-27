@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 363-384) has only Cash as an asset, no property, plant, equipment or mineral property line; mineral property costs are expensed (row 496); read rows 325-585
+revenue	found	0	positive	units	USD	2011-10-31	12	395	printed as a dash; exploration stage company with no revenues (row 354, 500)
+interest_or_investment_income	found	0	positive	units	USD	2011-10-31	12	401	printed as a dash for year ended 2011 (164 only in the since-inception column)
+net_income	found	30,216	negative	units	USD	2011-10-31	12	405	NET LOSS in brackets; ties to cash flow row 454
+cash_from_operations	found	604	negative	units	USD	2011-10-31	12	461	Net Cash Used in Operating Activities in brackets; -30,216 + 30,892 - 1,280 = -604
+capital_expenditure	found	0	positive	units	USD	2011-10-31	12	462	INVESTING ACTIVITIES printed as a dash; no purchase of equipment

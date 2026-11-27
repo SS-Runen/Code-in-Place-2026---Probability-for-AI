@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,785,009	positive	thousands	USD	2009-12-31		3411	Consolidated Balance Sheets
+total_liabilities_and_equity	found	1,785,009	positive	thousands	USD	2009-12-31		3436	Total liabilities and stockholders' equity
+equity	found	297,905	positive	thousands	USD	2009-12-31		3435	Total stockholders' equity including noncontrolling interest of (1,463); total SkyTerra stockholders' equity alone is 299,368
+physical_assets	found	4,629	positive	thousands	USD	2009-12-31		3408	Property and equipment, net; the balance sheet shows a separate line Next generation network (under construction) 951,988 (row 3407) not included
+revenue	found	34,528	positive	thousands	USD	2009-12-31	12	3358	Total revenues
+interest_or_investment_income	found	807	positive	thousands	USD	2009-12-31	12	3370	Interest income
+net_income	found	215,285	negative	thousands	USD	2009-12-31	12	3381	Net loss attributable to SkyTerra (owners' part); consolidated net loss is (216,402) at row 3379
+cash_from_operations	found	97,462	negative	thousands	USD	2009-12-31	12	3514	Net cash used in operating activities
+capital_expenditure	found	146,996	negative	thousands	USD	2009-12-31	12	3516	Purchase of property and equipment; no other capex line in investing activities
+shares	found	49,062,853	positive	units	USD	2010-02-22		82	Voting common stock outstanding on the cover page; the other class is 59,958,499 shares of non-voting common stock; currency cell is USD only because the column is required

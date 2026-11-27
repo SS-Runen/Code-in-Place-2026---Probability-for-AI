@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	24,051,562	positive	units	USD	2009-12-31		586	Regency Affiliates consolidated balance sheet; rows 757 and 797 belong to Security Land and MESC statements; no scale stated so units
+total_liabilities_and_equity	found	24,051,562	positive	units	USD	2009-12-31		610	closing total printed without a label under the equity section; equals total assets; 556,198 current liabilities plus 23,495,364 equity ties
+equity	found	23,495,364	positive	units	USD	2009-12-31		609	Total Shareholders' Equity of the consolidated balance sheet; no non-controlling interest line; row 765 is the partnership statement
+physical_assets	found	5,449	positive	units	USD	2009-12-31		581	Property, plant and equipment, net; ties to note row 721 (60,439 less 54,990); row 754 real estate is a partnership statement
+interest_or_investment_income	found	731	positive	units	USD	2009-12-31	12	625	Interest and dividend income line of the consolidated statement of operations; row 622 equity-method income from partnerships is not interest or investment income of this item
+net_income	found	4,121,053	positive	units	USD	2009-12-31	12	629	Net Income of the consolidated statement of operations; ties to first line of cash flow statement row 662 and retained earnings change
+cash_from_operations	found	3,919,763	negative	units	USD	2009-12-31	12	674	Net cash used in operating activities in brackets; no discontinued operations line
+capital_expenditure	not disclosed								read consolidated cash flow statement rows 658 to 687 and PP&E note rows 714 to 721: no purchase of property, plant and equipment line (investing shows only partnership distributions and marketable securities)

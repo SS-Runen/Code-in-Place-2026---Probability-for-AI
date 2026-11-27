@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	629,729,317	positive	units	USD	2009-12-31		1301	Consolidated balance sheet, printed in whole dollars
+total_liabilities_and_equity	found	629,729,317	positive	units	USD	2009-12-31		1322
+equity	found	238,578	negative	units	USD	2009-12-31		1321	Total Stockholders' Equity (Deficit), printed in brackets; no non-controlling interest shown
+physical_assets	found	3,322,794	positive	units	USD	2009-12-31		1296	Line "Bank premises and equipment, net"
+revenue	unclear		positive	units	USD	2009-12-31	12	1335	The income statement has no total revenue line; it shows Total Interest Income 39,984,527 (row 1335) and Total Noninterest Income 2,161,223 (row 1352); nothing was added
+interest_or_investment_income	found	39,984,527	positive	units	USD	2009-12-31	12	1335	Line "Total Interest Income"
+net_income	found	37,628,026	negative	units	USD	2009-12-31	12	1365	Line "Net (Loss) Income", printed in brackets
+cash_from_operations	found	69,107,215	positive	units	USD	2009-12-31	12	1440	Line "Net Cash Provided By Operating Activities"
+capital_expenditure	found	163,833	negative	units	USD	2009-12-31	12	1454	Line "Purchase of property and equipment", printed in brackets
+shares	found	3,823,634	positive	units	USD	2010-03-10		42	Cover page: shares of Common Stock outstanding as of March 10, 2010; one class only; currency column not applicable to shares

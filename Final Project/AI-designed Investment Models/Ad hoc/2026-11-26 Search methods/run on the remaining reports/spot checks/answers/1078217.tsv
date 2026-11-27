@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,281,826	positive	thousands	USD	2014-12-31		5205	Consolidated balance sheet total of assets, unlabeled line; ties to row 5228
+total_liabilities_and_equity	found	2,281,826	positive	thousands	USD	2014-12-31		5228	Closing unlabeled total of the consolidated balance sheet; equals total assets
+equity	found	1,631,210	positive	thousands	USD	2014-12-31		5227	Unlabeled total of shareholders' equity on the balance sheet; same value labeled at row 5377; no non-controlling interest shown
+physical_assets	found	1,638,730	positive	thousands	USD	2014-12-31		5202	Line Property, plant and equipment & mining interests (Notes 11 and 13), one line
+revenue	found	291,182	positive	thousands	USD	2014-12-31	12	5251	Revenue from mining operations, consolidated statement of operations, year ended 2014-12-31
+interest_or_investment_income	not disclosed								Read the statement of operations rows 5246 to 5276: no interest or investment income line; interest income 1,063 appears only in Note 20 (row 7632), not on the income statement
+net_income	found	169,648	negative	thousands	USD	2014-12-31	12	5270	Net loss, consolidated statement of operations; equals first line of cash flow statement row 5308; no non-controlling interest split
+cash_from_operations	found	60,414	positive	thousands	USD	2014-12-31	12	5314	Operating cash flows line of consolidated statement of cash flows rows 5304 to 5314
+capital_expenditure	found	188,829	negative	thousands	USD	2014-12-31	12	5316	Expenditures on property, plant and equipment, mining interests & intangible assets, printed in brackets, cash flow statement

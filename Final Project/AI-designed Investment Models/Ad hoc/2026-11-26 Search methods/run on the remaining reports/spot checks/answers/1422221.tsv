@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 1139-1164 (and cash flow rows 1197-1226): no line of interest, investment or dividend income, only interest expense (row 1155); search hits found 0 rows
+net_income	found	3,630,262	negative	units	USD	2009-12-31	12	1158	Net (Loss) of consolidated statement of operations; ties to first line of cash flow statement row 1204 and to MD&A rows 590 and 609; scale not stated so units

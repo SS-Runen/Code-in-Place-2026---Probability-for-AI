@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 47-78 (April 30, 2011): only cash as current asset, total assets 3,458; no property, plant or equipment line; note 5 rows 238-239 says the company owns no property
+interest_or_investment_income	not disclosed								Read statement of operations rows 83-103: only revenues (printed as dashes), general and administrative and professional fees, net loss; no interest or investment income line
+net_income	found	2,713	negative	units	USD	2011-04-30	3	102	Quarterly report; three months ended April 30, 2011 printed as (2,713); nine months (18,703) and inception to date (19,504) are other columns
+capital_expenditure	not disclosed								Read cash flow statement rows 113-149: net cash from investing activities printed as a dash for both periods and no purchase of property line; nothing paid for property, plant and equipment is shown

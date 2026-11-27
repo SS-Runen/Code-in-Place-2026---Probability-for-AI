@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,372,587,071	positive	units	RMB	2009-12-31		4684	Consolidated balance sheet RMB column for 2009 (the 2008 column is 538,085,811; the US$ column is a convenience translation)
+total_liabilities_and_equity	found	1,372,587,071	positive	units	RMB	2009-12-31		4698	Ties to total assets
+equity	found	1,289,527,718	positive	units	RMB	2009-12-31		4697	Total shareholders' equity 2009 RMB; no non-controlling interest shown
+physical_assets	found	144,755,275	positive	units	RMB	2009-12-31		4678	Plant and equipment, net 2009 RMB
+revenue	found	783,411,447	positive	units	RMB	2009-12-31	12	4707	Revenue year 2009 RMB column
+interest_or_investment_income	not disclosed			units	RMB	2009-12-31	12	4715	No interest or investment income line; the only income lines are Other income 1,346,863 (row 4715) and interest expense (1,218,745)
+cash_from_operations	found	154,697,725	positive	units	RMB	2009-12-31	12	4794	Total cash flows provided by operating activities (equals continuing operations total in 2009; no discontinued operations in 2009)
+capital_expenditure	found	27,753,385	negative	units	RMB	2009-12-31	12	4800	Purchase of equipment and furniture; larger deposit lines also exist: deposits for purchase of equipment 33,823,830 (row 4797), land use right 5,320,000, leasehold improvements 5,234,343

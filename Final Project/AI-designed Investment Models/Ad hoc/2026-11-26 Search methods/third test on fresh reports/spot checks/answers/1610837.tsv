@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2014-12-31		477	Total assets $ 0 on the balance sheet of Greys Corporation
+total_liabilities_and_equity	found	0	positive	units	USD	2014-12-31		500	Total Liabilities and stockholders' deficit printed as a dash
+equity	found	0	negative	units	USD	2014-12-31		497	Total stockholders' deficit printed as 0 without a sign; sign set to negative only because the line name says deficit (rule in the instructions); value is zero
+physical_assets	not disclosed			units	USD	2014-12-31		477	No property or equipment line; the only asset is cash of 0
+revenue	found	0	positive	units	USD	2014-12-31	7	511	Revenue printed as a dash; period May 20 2014 (inception) to December 31 2014
+interest_or_investment_income	not disclosed			units	USD	2014-12-31	7	511	No interest or investment income line in the statement of operations
+capital_expenditure	not disclosed			units	USD	2014-12-31	7	570	No capital expenditure line in the cash flow statement

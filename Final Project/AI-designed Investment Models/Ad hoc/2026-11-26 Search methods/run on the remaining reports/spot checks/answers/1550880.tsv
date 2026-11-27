@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	71,438,161	positive	units	RMB	2012-12-31		1548	Consolidated statement of financial position F-5; RMB is the reporting currency; the first column US$ 11,466,615 is a convenience translation; the 2011 column is 88,591,901
+total_liabilities_and_equity	not disclosed								Balance sheet (rows 1529-1564) is in net-assets form: total assets, current liabilities 55,336,078, net current liabilities, net assets, then equity; no closing total of liabilities plus equity is printed (rows 1548-1563 read)
+equity	found	16,102,083	positive	units	RMB	2012-12-31		1563	Total equity; no non-controlling interest at 2012; US$ convenience column shows 2,584,562
+physical_assets	found	38,645,248	positive	units	RMB	2012-12-31		1534	Property, plant and equipment, net (note 9); US$ convenience column 6,202,990
+revenue	found	59,280,348	positive	units	RMB	2012-12-31	12	1501	REVENUE line of consolidated statement of comprehensive income F-4; US$ convenience column 9,515,152
+interest_or_investment_income	not disclosed								No interest or investment income line in the income statement (rows 1496-1526 read); bank interest income RMB 27,077 appears only in the cash flow statement (row 1602) and note 4 (row 1994), inside other revenue
+net_income	found	14,553,955	negative	units	RMB	2012-12-31	12	1514	Net loss attributable to equity holders of the Company, equal to the net loss for the year (no non-controlling interest in 2012); US$ column 2,336,071; ties to loss before tax in cash flow row 1596 (no tax)
+cash_from_operations	found	12,591,443	negative	units	RMB	2012-12-31	12	1624	Net cash used in operating activities; US$ column 2,021,066; no discontinued operations
+capital_expenditure	found	6,792,186	negative	units	RMB	2012-12-31	12	1633	Deposits paid and purchases of property plant and equipment (main line; purchases of intangible assets 61,000 is separate); US$ column 1,090,221

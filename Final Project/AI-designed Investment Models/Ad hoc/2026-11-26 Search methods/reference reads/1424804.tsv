@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	24,467,858	positive	units	USD	2010-06-30		86	Unaudited balance sheet; the total line has no label, printed as the bare dollar total
+total_liabilities_and_equity	found	24,467,858	positive	units	USD	2010-06-30		99	Closing total line has no label
+equity	found	4,883,646	negative	units	USD	2010-06-30		98	Total members' equity (deficit), printed in brackets; unlabelled line under the members' equity section
+physical_assets	found	24,121,231	positive	units	USD	2010-06-30		83	Property and equipment net of accumulated depreciation including impairment charge; unlabelled net line
+revenue	found	0	positive	units	USD	2010-06-30	3	114	Printed as a dash; unlabelled total line of the revenues section for three months ended June 30, 2010 (sales and rental income both dashes); nine-month total was 1,532
+interest_or_investment_income	found	1,513	positive	units	USD	2010-06-30	3	127	Interest income, three months ended June 30, 2010
+net_income	found	3,642,553	negative	units	USD	2010-06-30	3	130	Net (loss), three months ended June 30, 2010, printed in brackets
+cash_from_operations	found	1,559,732	negative	units	USD	2010-06-30	9	156	Net cash (used in) operating activities, nine months; the cash flow statement shows only nine months
+capital_expenditure	found	0	positive	units	USD	2010-06-30	9	159	Purchase and construction of property and equipment, net of sales tax refund, nine months 2010; printed as a dash
+shares	found	49,159	positive	units	USD	2010-06-30		33	Limited liability company membership units issued and outstanding as stated on the cover page; units not shares; only one class

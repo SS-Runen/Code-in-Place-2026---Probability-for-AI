@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Business development company (investment fund); statement of financial condition rows 1615-1648 shows only investments at fair value, cash, receivables and other assets, no property, plant and equipment line; the picked 48,701 (row 225) is the Buildings and Real Estate industry share of the investment portfolio, not PP&E
+revenue	not disclosed								Business development company (kind of business: lender/fund); statement of operations rows 1656-1698 has no total revenue line; no total revenue line; legitimate missing item (entry 344); total investment income not taken as revenue
+interest_or_investment_income	found	139,381	positive	thousands	USD	2018-09-30	12	1673	Total investment income, statement of operations rows 1656-1673; interest income from non-controlled/non-affiliate investments alone is 130,358 (row 1662)
+net_income	found	77,769	positive	thousands	USD	2018-09-30	12	1698	Net increase in net assets resulting from operations (bottom line), ties to first line of cash flow statement row 1760
+cash_from_operations	found	194,328	negative	thousands	USD	2018-09-30	12	1779	Net cash (used in) provided by operating activities, cash flow statement rows 1755-1779; printed in brackets
+capital_expenditure	not disclosed								Cash flow statement rows 1755-1817 has no purchase of property, plant and equipment line; fundings of investments (row 1769) are portfolio investments, not capital expenditure

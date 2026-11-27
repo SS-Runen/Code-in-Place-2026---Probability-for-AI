@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	36,348	negative	units	USD	2010-03-31		267	Total stockholders' deficiency printed in brackets; same figure in statement of changes at row 319
+physical_assets	not disclosed			units	USD	2010-03-31		257	Balance sheet has only account receivable and prepaid expenses; no property or equipment line
+interest_or_investment_income	not disclosed			units	USD	2010-03-31	12	275	Statement of operations shows only revenue (dash) and professional fees; no interest or investment income line
+capital_expenditure	not disclosed			units	USD	2010-03-31	12	301	Investing activities printed as a dash with no capital expenditure line

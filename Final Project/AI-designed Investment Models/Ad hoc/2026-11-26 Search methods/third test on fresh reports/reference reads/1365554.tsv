@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	23,120	positive	units	USD	2010-04-30		1409	Unlabeled total line under current assets (cash, amounts receivable, prepaid expenses); statements stated in U.S. dollars
+total_liabilities_and_equity	found	23,120	positive	units	USD	2010-04-30		1423	Closing line of the balance sheet, unlabeled
+equity	found	93,097	negative	units	USD	2010-04-30		1422	Stockholders' (deficiency) equity total, unlabeled line printed in brackets; also stated as stockholders' deficiency of $93,097 in Note 1 (row 1552)
+physical_assets	not disclosed						2010-04-30		No property, plant and equipment or similar line on the balance sheet; assets are only cash, amounts receivable and prepaid expenses; mineral property costs are expensed
+revenue	found	0	positive	units	USD	2010-04-30	12	1445	Revenue line printed as a dash for the year ended April 30, 2010
+interest_or_investment_income	not disclosed						2010-04-30	12		No interest, investment or dividend income line in the statement of operations
+net_income	found	377,329	negative	units	USD	2010-04-30	12	1457	Net Loss For The Period, printed in brackets; no non-controlling interests
+cash_from_operations	found	239,110	negative	units	USD	2010-04-30	12	1487	Unlabeled subtotal at the end of the Operating Activities block, printed in brackets under the heading Cash Flows (Used In) Provided By
+capital_expenditure	not disclosed						2010-04-30	12		No purchase of property or equipment line in the cash flow statement; there is no investing activities section
+shares	found	16,050,000	positive	units	USD	2010-08-10		103	Cover page: 16,050,000 common shares issued and outstanding as of August 10, 2010; single class; currency column not applicable to share counts; balance sheet shows 15,750,000 at April 30, 2010

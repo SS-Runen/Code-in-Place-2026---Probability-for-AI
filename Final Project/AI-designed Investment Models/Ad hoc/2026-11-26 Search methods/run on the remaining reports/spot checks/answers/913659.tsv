@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	1,012,319	positive	units	USD	2011-10-31		350	Equipment, net on the consolidated balance sheet (rows 339-377); ties to note 4 total at row 547; statement states no scale so units
+revenue	found	10,967,486	positive	units	USD	2011-10-31	12	384	Revenue line of the consolidated statements of operations (rows 381-404), year ended October 31, 2011; statement states no scale so units
+interest_or_investment_income	not disclosed								Statement of operations rows 381-404 read: other income lines are loss on disposal of fixed assets (2010 only), service fee income related party 281,074 (row 398, not interest or investment income) and interest expense; no interest or investment income line

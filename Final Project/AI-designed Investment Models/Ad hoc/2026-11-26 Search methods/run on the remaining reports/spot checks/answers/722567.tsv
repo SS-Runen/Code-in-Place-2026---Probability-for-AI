@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,167,289	positive	units	USD	2010-09-30	12	516	Consolidated Statements of Operations (rows 512-535) under "Revenues:" shows one line, Product sales, and no separate total line; taken as the total revenue. Statement prints no scale words (units). Prior year 1,239,865. Customer-concentration note (row 677) is consistent.
+interest_or_investment_income	not disclosed								Read the statement of operations rows 512-535 (other income 209,379 is not labelled interest or investment income; interest expense is a cost) and the cash flow statement rows 569-616 (no interest or investment income line); search hits list no rows for this item.

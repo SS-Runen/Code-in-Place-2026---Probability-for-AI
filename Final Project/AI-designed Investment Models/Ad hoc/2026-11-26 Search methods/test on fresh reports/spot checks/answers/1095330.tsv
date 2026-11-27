@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+cash_from_operations	found	18,363	positive	thousands	USD	2009-12-31	12	3269	Consolidated statements of cash flows, 2009 column; period end assumed Dec 31 from the year-only column heading
+capital_expenditure	found	5,043	negative	thousands	USD	2009-12-31	12	3271	Purchase of property, plant and equipment, net; 2009 column

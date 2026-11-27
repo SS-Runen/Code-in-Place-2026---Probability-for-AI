@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	151,802	positive	thousands	USD	2010-12-31	12	865	Total net revenue, consolidated statements of operations FY2010 (programs' pick confirmed)
+interest_or_investment_income	found	3	negative	thousands	USD	2010-12-31	12	875	Interest income FY2010 printed as (3) under Other (income) expense, i.e. a credit within expenses; the programs' -68 is the 2008 column, not the latest year
+net_income	found	5,319	positive	thousands	USD	2010-12-31	12	885	Net income attributable to NovaMed, Inc. (owners' part per rule); total net income incl. noncontrolling interests is 21,985 at row 883 and is the first line of the cash flow statement

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	143,018	positive	thousands	USD	2010-01-31		89	Unlabeled total line under the asset lines of the consolidated balance sheet; 10-Q for quarter ended January 31, 2010
+total_liabilities_and_equity	found	143,018	positive	thousands	USD	2010-01-31		120	Total liabilities and stockholders' equity
+equity	found	80,471	positive	thousands	USD	2010-01-31		119	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	68,745	positive	thousands	USD	2010-01-31		84	Net property and equipment
+revenue	found	60,024	positive	thousands	USD	2010-01-31	3	133	Net revenues, three months ended January 31, 2010 (six months: 123,788 at row 165)
+interest_or_investment_income	found	699	positive	thousands	USD	2010-01-31	3	139	Line is 'Interest and other income' (mostly Offset Act payments), three months
+net_income	found	7,172	positive	thousands	USD	2010-01-31	3	143	Net income, three months; before preferred dividends of 774
+cash_from_operations	found	23,070	positive	thousands	USD	2010-01-31	6	213	Net cash from operating activities, six months ended January 31, 2010 (cash flow statement shows six months only)
+capital_expenditure	found	8,770	negative	thousands	USD	2010-01-31	6	215	Purchases of property and equipment, six months; other line: payments for package design costs (133) row 217
+shares	found	10,764,932	positive	units	unclear	2010-03-17		57	Common stock outstanding as of March 17, 2010 (number in row 57, date in row 56); only one class stated on cover

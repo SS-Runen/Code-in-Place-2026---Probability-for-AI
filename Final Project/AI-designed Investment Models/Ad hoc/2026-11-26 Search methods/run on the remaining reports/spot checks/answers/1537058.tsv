@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	18,189	positive	thousands	USD	2017-12-31		1082	Statements of Assets, Liabilities and Trust Corpus (modified cash basis), Whiting USA Trust II; ties to total liabilities and Trust corpus 18,189 (row 1086)
+total_liabilities_and_equity	found	18,189	positive	thousands	USD	2017-12-31		1086	Total liabilities and Trust corpus; reserve for Trust expenses 377 plus Trust corpus 17,812
+equity	found	17,812	positive	thousands	USD	2017-12-31		1085	Trust corpus at year end; same as end of period in Statements of Changes in Trust Corpus (row 1116)
+physical_assets	found	17,812	positive	thousands	USD	2017-12-31		1081	Line Investment in net profits interest, net (the Trust's oil and gas interest, the only non-cash asset); judgement call: it is the nearest line to oil and gas properties net, not a line named property
+revenue	not disclosed								Trust on modified cash basis; no total revenue line; legitimate missing item (entry 344); rows 1088-1102 read; the Total revenues 44,814 (row 1172) belongs to the underlying properties (note 4), not the Trust's statement
+interest_or_investment_income	not disclosed								Statement of Distributable Income (rows 1088-1102) shows no interest or investment income line; only Income from net profits interest 6,727 which is not interest income
+net_income	found	5,814	positive	thousands	USD	2017-12-31	12	1101	Distributable income, the bottom line of the Statement of Distributable Income (no net income line on the modified cash basis); Trust corpus statement row 1112 shows the same 5,814
+cash_from_operations	not disclosed								No cash flow statement in the Trust's financial statements (modified cash basis: statements of assets/liabilities/corpus, distributable income, changes in corpus); rows 1070-1120 read
+capital_expenditure	not disclosed								No cash flow statement and no capital expenditure line in the Trust's statements; rows 865-881 only give planned capital expenditures of the underlying properties

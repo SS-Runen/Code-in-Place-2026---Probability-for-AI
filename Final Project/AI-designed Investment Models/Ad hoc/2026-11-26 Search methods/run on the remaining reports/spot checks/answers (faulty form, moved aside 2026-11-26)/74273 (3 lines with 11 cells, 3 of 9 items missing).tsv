@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,661	positive	thousands	USD	2009-12-31		748	Balance sheet F-2 (rows 740-766), $ in thousands; ties to row 766.
+total_liabilities_and_equity	found	7,661	positive	thousands	USD	2009-12-31		766	Balance sheet F-2; equals total assets. Redeemable preferred stock of 1,290 sits between liabilities and equity.
+equity	found	197	positive	thousands	USD	2009-12-31		765	Total stockholders' equity on the balance sheet (excludes redeemable preferred stock 1,290 shown separately at row 757); matches closing total in the statement of changes at row 806.
+physical_assets	not disclosed						2009-12-31		-	Balance sheet rows 744-748 read: cash, restricted escrow, other assets only; no property, plant or equipment line.
+revenue	not disclosed						2009-12-31	12	774	Income statement rows 770-784 read: heading 'Revenues and other income' holds only interest and dividend income of 4 and no total revenue or net sales line; shell company, former savings and loan holding company.
+interest_or_investment_income	found	4	positive	thousands	USD	2009-12-31	12	775	Interest and dividend income, year ended 2009-12-31, income statement (rows 770-784).
+net_income	found	274	negative	thousands	USD	2009-12-31	12	784	Net loss (274); net loss available for common shareholders (429) at row 786 is after preferred dividends and is not taken; ties to cash flow row 813 and equity statement row 805.
+cash_from_operations	found	218	negative	thousands	USD	2009-12-31	12	820	Net cash used in operating activities (218), cash flow statement rows 808-826; net decrease in cash (221) ties to cash 1,518 to 1,297.
+capital_expenditure	not disclosed						2009-12-31	12	-	Cash flow statement rows 821-823 read: investing activities hold only the increase in restricted escrow (3); no purchase of property or equipment.

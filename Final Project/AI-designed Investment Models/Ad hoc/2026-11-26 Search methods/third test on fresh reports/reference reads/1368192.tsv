@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	260,120,259	positive	units	USD	2010-12-25		5922	Consolidated balance sheet, TOTAL ASSETS
+total_liabilities_and_equity	found	260,120,259	positive	units	USD	2010-12-25		5946	Consolidated balance sheet, TOTAL LIABILITIES AND SHAREHOLDERS' EQUITY
+equity	found	144,640,986	positive	units	USD	2010-12-25		5945	Total Shareholders' Equity; no non-controlling interest shown
+physical_assets	found	4,283,108	positive	units	USD	2010-12-25		5917	PROPERTY, PLANT AND EQUIPMENT, NET line; a separate line PROPERTY, PLANT AND EQUIPMENT, IDLE 1,808,401 is at row 5918; Note 8 total net property and equipment incl. idle assets is 6,091,509 at row 7156
+revenue	found	110,518,421	positive	units	USD	2010-12-25	12	5959	Line SALES of consolidated statement of income; fiscal year ended December 25, 2010
+interest_or_investment_income	not disclosed			units	USD	2010-12-25	12		Income statement shows only Interest expense (325,969) at row 5970 and no interest or investment income line; MD&A row 3388 speaks of interest expense net of interest income without a separate figure
+net_income	found	34,942,458	positive	units	USD	2010-12-25	12	5979	NET INCOME; no non-controlling interest shown
+cash_from_operations	found	27,325,191	positive	units	USD	2010-12-25	12	6057	Net cash provided by operating activities, fiscal year ended December 25, 2010
+capital_expenditure	found	246,345	negative	units	USD	2010-12-25	12	6059	Purchase of fixed assets, printed in brackets; no other capital expenditure line in investing activities
+shares	found	31,020,062	positive	units		2010-12-25		68	Cover page: ordinary shares outstanding as of the close of the period covered (December 25, 2010); a further class, 2,774,700 6% Convertible Preference Shares, is not stated on the cover but at row 4750 and on the balance sheet row 5938; currency not applicable

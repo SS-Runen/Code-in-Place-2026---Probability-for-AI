@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	5,113	negative	units	USD	2010-01-31	3	159	Line "Interest income (expense)" three months ended 2010-01-31, printed in brackets; statement states no scale; "$" in U.S. company report
+net_income	found	214,411	negative	units	USD	2010-01-31	3	164	NET LOSS three months ended 2010-01-31, printed in brackets; no total/owners split; statement states no scale

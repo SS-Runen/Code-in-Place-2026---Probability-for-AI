@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2009-08-31		581	printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2009-08-31		595	printed as a dash
+equity	found	22,155	negative	units	USD	2009-08-31		594	total shareholders' equity (deficit) printed in brackets
+physical_assets	not disclosed			units	USD	2009-08-31			balance sheet shows only cash (a dash at 2009-08-31); no property, plant or equipment line
+revenue	found	0	positive	units	USD	2009-08-31	12	603	printed as a dash; fiscal year ended 2009-08-31
+interest_or_investment_income	found	6	positive	units	USD	2009-08-31	12	612	line Interest income under Other Income (Expense)
+net_income	found	32,796	negative	units	USD	2009-08-31	12	616	Net (Loss) printed in brackets
+cash_from_operations	found	1,825	negative	units	USD	2009-08-31	12	633	printed in brackets on the line Net cash provided by operation activities
+capital_expenditure	not disclosed			units	USD	2009-08-31	12		cash flow statement has no capital expenditure line; investing activities section shows only dashes (row 635)
+shares	found	14,558,000	positive	units	USD	2010-02-09		36	cover page: shares of Common Stock issued and outstanding; only one class; currency column is not applicable to shares; balance sheet shows 9,158,000 at 2009-08-31

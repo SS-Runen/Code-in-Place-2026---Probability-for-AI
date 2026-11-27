@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	225,129	positive	units	USD	2010-09-30	3	96	Form 10-Q; REVENUES for the three months ended 2010-09-30 (nine months: 548,225); statement states no scale so units; $ taken as USD
+interest_or_investment_income	not disclosed								Read statement of operations rows 91-118 (F-2) and cash flow rows 139-173; no interest or investment income line; only interest expense (row 110) is printed
+net_income	found	5,794,316	negative	units	USD	2010-09-30	3	114	NET LOSS for the three months ended 2010-09-30 printed in brackets; nine months 6,155,637 (row 114 and cash flow row 145); no non-controlling interest
+cash_from_operations	found	476,319	negative	units	USD	2010-09-30	9	156	Net Cash Used in Operating Activities for the nine months ended 2010-09-30 printed in brackets; cash flow statement covers nine months only
+capital_expenditure	found	69,113	negative	units	USD	2010-09-30	9	158	Purchase of equipment for the nine months ended 2010-09-30 printed in brackets; main investing line

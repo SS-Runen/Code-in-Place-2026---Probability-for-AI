@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2011-12-31		950	Balance sheet rows 941 to 974; total assets equals total liabilities and equity (2,000); the independent reader's 20000000 is the share count
+total_liabilities_and_equity	found	2,000	positive	units	USD	2011-12-31		973	Label starts at row 972 (Total Liabilities and), number on row 973; 400 liabilities plus 1,600 equity ties
+equity	found	1,600	positive	units	USD	2011-12-31		970	Total Stockholders' Equity; ties to statement of changes in equity row 1015 and to 2,000 minus 400
+physical_assets	not disclosed					2011-12-31			Read balance sheet rows 941 to 974: only cash 2,000 as an asset; no property line
+revenue	not disclosed					2011-12-31			Read statement of operations rows 979 to 995: only operating expenses 1,343 and net loss; no revenue line (shell company, text says no revenues since inception, rows 931 and 123)
+interest_or_investment_income	not disclosed					2011-12-31			Read statement of operations rows 979 to 995: no interest or investment income line
+capital_expenditure	not disclosed					2011-12-31			Read cash flow statement rows 1021 to 1049: no investing activities

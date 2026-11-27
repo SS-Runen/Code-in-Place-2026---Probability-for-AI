@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	12,557	positive	thousands	USD	2009-12-31		3527	Consolidated balance sheet of Strasbaugh and subsidiary
+total_liabilities_and_equity	found	12,557	positive	thousands	USD	2009-12-31		3549	Equals total assets; 7,751 + 11,203 redeemable preferred - 6,397 = 12,557
+equity	found	6,397	negative	thousands	USD	2009-12-31		3548	Total shareholders' deficit printed in brackets; redeemable convertible preferred stock of 11,203 is shown outside shareholders' deficit (equity statement row 3641 shows 4,806 for equity and redeemable preferred together)
+physical_assets	found	2,046	positive	thousands	USD	2009-12-31		3522	Property and equipment, net
+revenue	found	12,873	positive	thousands	USD	2009-12-31	12	3563	Net revenues; the reader's 8,450 is total cost of sales
+interest_or_investment_income	found	9	positive	thousands	USD	2009-12-31	12	3576	Interest income line under other income
+net_income	found	680	negative	thousands	USD	2009-12-31	12	3583	Net loss; ties to first line of cash flow statement; bm25 pick of -680000 at row 4372 not used
+cash_from_operations	found	1,149	positive	thousands	USD	2009-12-31	12	3673	Net cash provided by operating activities
+capital_expenditure	found	203	negative	thousands	USD	2009-12-31	12	3677	Purchase of property and equipment, printed in brackets

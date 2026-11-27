@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	324,821	positive	thousands	USD	2010-12-31	12	722	NET REVENUE line of the consolidated statements of operations (rows 716-745)
+interest_or_investment_income	found	214	positive	thousands	USD	2010-12-31	12	730	INTEREST INCOME line of the consolidated statements of operations
+net_income	found	23,528	positive	thousands	USD	2010-12-31	12	737	NET INCOME - attributable to the parent; only net income line shown (no non-controlling share on the statement); ties to cash flow row 801
+cash_from_operations	found	19,900	positive	thousands	USD	2010-12-31	12	821	Net cash provided by operating activities, consolidated cash flow statement; no discontinued operations shown
+capital_expenditure	found	53,443	negative	thousands	USD	2010-12-31	12	823	Purchase of mining rights and assets (printed in brackets) is the main investing outflow for PP&E and mining assets; the line named Purchase of property, plant and equipment (row 825) is printed as a dash (0) for 2010 (programs picked 0); judgement call

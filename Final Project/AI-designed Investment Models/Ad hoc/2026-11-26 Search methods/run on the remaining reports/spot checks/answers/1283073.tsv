@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	38,240	positive	thousands	USD	2010-12-31		682	Consolidated balance sheet, 2010 column (second column); ties to total liabilities and stockholders' equity
+total_liabilities_and_equity	found	38,240	positive	thousands	USD	2010-12-31		705	Consolidated balance sheet, 2010 column; equals total assets
+equity	found	22,550	positive	thousands	USD	2010-12-31		704	Total stockholders' equity; no non-controlling interest shown; ties to statement of changes in equity row 773
+physical_assets	found	1,732	positive	thousands	USD	2010-12-31		675	Property and equipment, net, balance sheet 2010 column
+revenue	found	21,471	positive	thousands	USD	2010-12-31	12	719	Unlabelled total line under Revenues (advertising 16,529 + 4,888 plus licensing 54); 2009 was 20,755
+interest_or_investment_income	found	61	positive	thousands	USD	2010-12-31	12	727	Interest income (expense), net, printed as 61 for 2010 (2009 was (440)); net line, not a gross interest income line
+net_income	found	7,088	positive	thousands	USD	2010-12-31	12	732	Net income, consolidated income statement; equals first line of cash flow statement (row 783); no owners-only part shown
+cash_from_operations	found	4,627	positive	thousands	USD	2010-12-31	12	801	Net cash provided by operating activities, 2010 column; no discontinued operations shown
+capital_expenditure	found	1,222	negative	thousands	USD	2010-12-31	12	803	Capital expenditures printed in brackets (1,222) in cash flow statement, 2010 column

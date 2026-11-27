@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-09-30		57	printed as a dash (cash is a dash); balance sheet rows 50-71; scale not stated so units
+total_liabilities_and_equity	found	0	positive	units	USD	2010-09-30		71	printed as a dash; ties: liabilities 1,501 (row 61) plus equity (1,501) (row 70) = 0
+equity	found	1,501	negative	units	USD	2010-09-30		70	TOTAL SHAREHOLDER EQUITY (1,501), printed in brackets; ties to equity statement row 123
+physical_assets	not disclosed						2010-09-30		balance sheet rows 54-57 show only cash and total assets (dashes); no property, plant or equipment line; hit file lists no rows
+interest_or_investment_income	not disclosed								statement of operations rows 76-89 shows revenue (dash), general and administrative expenses and net loss only; no interest or investment income line
+capital_expenditure	not disclosed								cash flow statement rows 93-111 has operating and financing activities only; no investing section or purchase of property; hit file lists no rows

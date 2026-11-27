@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,738,829	positive	units	CAD	2013-11-30		3443	Statements of Financial Position; ties to total liabilities and equity
+total_liabilities_and_equity	found	6,738,829	positive	units	CAD	2013-11-30		3454	Equals total assets
+equity	found	5,623,299	positive	units	CAD	2013-11-30		3453	Total equity; no non-controlling interest shown
+physical_assets	found	5,210	positive	units	CAD	2013-11-30		3442	Property, plant and equipment net as one line
+revenue	not disclosed		positive	units	CAD	2013-11-30	12		Continuing operations show no revenue line; petroleum revenue 267,535 (row 4662) is inside discontinued operations only
+interest_or_investment_income	found	80,576	positive	units	CAD	2013-11-30	12	3471	Interest income line in other items of continuing operations
+net_income	found	673,069	positive	units	CAD	2013-11-30	12	3480	Net earnings and comprehensive earnings for the year; ties to equity statement row 3540
+cash_from_operations	found	573,391	negative	units	CAD	2013-11-30	12	3505	Cash used in operating activities from continuing operations; statement shows no total including discontinued operations; discontinued operating inflow 217,544 only in note 18 row 4673; statement starts from continuing loss so no tie to net income
+capital_expenditure	found	17,240	negative	units	CAD	2013-11-30	12	3507	Only capital-type outflow in continuing investing: exploration and evaluation expenditures; no purchase of property plant and equipment line shown

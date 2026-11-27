@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	232,445	positive	thousands	USD	2010-12-31		1317	Consolidated Balance Sheets, Total assets; ties to total liabilities and equity row 1338
+total_liabilities_and_equity	found	232,445	positive	thousands	USD	2010-12-31		1338	Consolidated Balance Sheets closing total; equals total assets row 1317
+equity	found	6,712	positive	thousands	USD	2010-12-31		1337	Total stockholders' equity; no non-controlling interests shown; ties to equity statement row 1423
+physical_assets	found	5,006	positive	thousands	USD	2010-12-31		1311	Premises and equipment, net, one line on the consolidated balance sheet
+revenue	not disclosed								Bank holding company; income statement rows 1342-1386 shows no total revenue line; legitimate missing item (entry 344); cover page row 38 revenues figure and total interest income not taken
+interest_or_investment_income	found	11,920	positive	thousands	USD	2010-12-31	12	1349	Total interest income, Consolidated Statements of Operations, year 2010 column
+net_income	found	7,958	negative	thousands	USD	2010-12-31	12	1379	Net loss (bottom line before preferred dividends); ties to first line of cash flow row 1432
+cash_from_operations	found	190	negative	thousands	USD	2010-12-31	12	1451	Net cash used in operating activities, 2010 column
+capital_expenditure	found	7	negative	thousands	USD	2010-12-31	12	1461	Purchase of premises and equipment, 2010 column (7); the program pick of 18 is the 2009 column

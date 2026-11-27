@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	290,220	positive	units	USD	2009-12-31		1896	Consolidated balance sheet F2, TOTAL ASSETS.
+total_liabilities_and_equity	found	290,220	positive	units	USD	2009-12-31		1926	TOTAL LIABILITIES AND STOCKHOLDERS' DEFICIT.
+equity	found	13,581,782	negative	units	USD	2009-12-31		1924	TOTAL STOCKHOLDERS' DEFICIT printed in brackets; no non-controlling interest line shown.
+physical_assets	found	208,159	positive	units	USD	2009-12-31		1894	PROPERTY AND EQUIPMENT, NET on the balance sheet.
+revenue	found	68,296	positive	units	USD	2009-12-31	12	1941	TOTAL REVENUE of the statement of operations, year ended December 31, 2009; it equals the SALES line (row 1936).
+interest_or_investment_income	found	2,000	positive	units	USD	2009-12-31	12	1962	INTEREST INCOME line under other (expenses) income. The INTEREST INCOME line within revenues (row 1939) is printed as a dash for 2009.
+net_income	found	5,994,582	negative	units	USD	2009-12-31	12	1968	NET LOSS printed in brackets; no owners/non-controlling split shown.
+cash_from_operations	found	201,823	negative	units	USD	2009-12-31	12	2050	NET CASH USED IN OPERATING ACTIVITIES, printed in brackets.
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	2053	PURCHASE OF PROPERTY AND EQUIPMENT printed as a dash for 2009 (26,150 in brackets for 2008). Other investing lines for 2009 are also dashes.
+shares	found	958,532,856	positive	units	USD	2010-08-16		64	Cover page: common stock outstanding as of August 16, 2010. Row 882 states 960,162,856 as of the same date; the balance sheet shows 631,032,858 at 2009-12-31. Currency column is not applicable (shares); USD entered only to fill the column.

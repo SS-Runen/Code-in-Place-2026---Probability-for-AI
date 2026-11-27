@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 1828-1853 (consolidated and combined, 2009 latest): only "Other income (expense), net" (row 1841, 228 thousand) is shown; no interest, investment or dividend income line; no hit rows for this item
+cash_from_operations	found	38,111	positive	thousands	USD	2009-12-31	12	1913	Net cash flows from operating activities, total including discontinued operations (continuing operations 40,167 at row 1911; discontinued (2,056) at row 1912); net income (41,671) at row 1890 ties through the adjustments

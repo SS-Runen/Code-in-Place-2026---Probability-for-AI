@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,154,230	positive	units	USD	2009-12-31		3007	Consolidated balance sheet; ties to total liabilities and deficit
+total_liabilities_and_equity	found	3,154,230	positive	units	USD	2009-12-31		3039	Total Liabilities and Stockholders' Deficit
+equity	found	3,771,050	negative	units	USD	2009-12-31		3038	Total shareholders' deficit in brackets; noncontrolling interest nil so equal to Solar Thin Film's deficit
+interest_or_investment_income	found	26,907	positive	units	USD	2009-12-31	12	5247	Not a line of the income statement (it shows only Interest expense, net of 866,749); 26,907 is Interest Income in the segment note (Hungary), net interest 866,749 expense ties to the statement
+net_income	found	202,860	negative	units	USD	2009-12-31	12	3075	Net loss attributable to Solar Thin Films, Inc. (owners' part); total net loss 194,089 at row 3073

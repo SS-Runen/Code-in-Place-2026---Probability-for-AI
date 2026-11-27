@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,627.0	positive	millions	USD	2009-12-31		4135	Statements of Financial Position (Lihir Gold Limited, consolidated; $M); ties to liabilities 388.3 plus equity 3,238.7
+total_liabilities_and_equity	not disclosed								Balance sheet (rows 4111-4170) is in net-assets form and prints no closing line for liabilities plus equity; read rows 4111-4170; 388.3 + 3,238.7 = 3,627.0 equals total assets
+equity	found	3,238.7	positive	millions	USD	2009-12-31		4169	TOTAL EQUITY including non-controlling interests 31.7; owners' part 3,207.0 at row 4167
+physical_assets	found	1,888.8	positive	millions	USD	2009-12-31		4129	Property plant and equipment, one line, note 19 total at row 6037 agrees
+revenue	found	1,087.4	positive	millions	USD	2009-12-31	12	4053	Revenue from continuing operations, Statements of Comprehensive Income
+interest_or_investment_income	found	9.1	positive	millions	USD	2009-12-31	12	4065	Financial income line of the income statement; note 11 shows interest income 2.4 (row 5558) as a part
+net_income	found	234.0	negative	millions	USD	2009-12-31	12	4096	Loss for the period attributable to owners of the Company (234.0); total loss 234.2 incl. non-controlling interests at row 4072; cash flow statement starts from receipts so no tie to the first line

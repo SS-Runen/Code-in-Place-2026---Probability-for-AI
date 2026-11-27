@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	14,778	positive	thousands	USD	2009-12-31		3373	consolidated balance sheet; columns are 2008 then 2009, 2009 taken
+total_liabilities_and_equity	found	14,778	positive	thousands	USD	2009-12-31		3396	equals total assets
+equity	found	10,939	negative	thousands	USD	2009-12-31		3395	total stockholders' equity (deficit) printed in brackets
+physical_assets	found	2,697	positive	thousands	USD	2009-12-31		3369	total property and equipment net of accumulated depreciation
+cash_from_operations	found	718	negative	thousands	USD	2009-12-31	12	3476	printed in brackets; net loss on the first line is 7,551, matches the income statement
+capital_expenditure	found	836	negative	thousands	USD	2009-12-31	12	3478	acquisition of property and equipment, printed in brackets

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	312,951	positive	thousands	USD	2013-12-31		5888	Consolidated Statements of Financial Position (Veris Gold Corp.); components sum to total
+total_liabilities_and_equity	found	312,951	positive	thousands	USD	2013-12-31		5914	ties to total assets
+equity	found	46,485	positive	thousands	USD	2013-12-31		5913	unlabelled equity subtotal after Deficit (445,609); no non-controlling interest shown; equals closing balance in statement of shareholders equity row 6001
+physical_assets	found	223,600	positive	thousands	USD	2013-12-31		5885	line named Mineral property, plant and equipment (note 11), one line
+revenue	found	195,979	positive	thousands	USD	2013-12-31	12	5926	Revenue line of the Consolidated Statements of Operations and Comprehensive Loss
+interest_or_investment_income	not disclosed							5926	income statement rows 5926-5948 show Interest expense (18,215) but no interest or investment income line; the 46 at row 4361 is in the MD&A (Interest income 46), not in the statement
+net_income	found	66,652	negative	thousands	USD	2013-12-31	12	5948	(Loss) income for the year, no non-controlling split shown; ties to cash flow row 6009
+cash_from_operations	found	2,958	negative	thousands	USD	2013-12-31	12	6026	unlabelled subtotal of operating activities (2,958) in the cash flow statement; no discontinued operations shown
+capital_expenditure	found	8,915	negative	thousands	USD	2013-12-31	12	6029	Property, plant and equipment expenditures; a second investing line Mineral property expenditures (14,999) at row 6034 is larger, so which is the main line is a judgement

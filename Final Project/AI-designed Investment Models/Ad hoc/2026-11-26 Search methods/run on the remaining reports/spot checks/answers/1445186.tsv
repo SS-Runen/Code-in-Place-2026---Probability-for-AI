@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	13,130,112	positive	units	USD	2010-06-30	12	373	Line "Service income" is the first and only revenue line of the consolidated income statement (rows 367-383); ties to MD&A revenue 13,130,112
+interest_or_investment_income	not disclosed								Read income statement rows 367-383: no interest, investment or dividend income line; search hits listed none
+cash_from_operations	found	4,188,758	positive	units	USD	2010-06-30	12	443	Net cash from operating activities, consolidated cash flow statement; first line net income 6,007,015 ties to row 379; no discontinued operations
+capital_expenditure	found	2,247,523	negative	units	USD	2010-06-30	12	445	Purchase of plant and equipment, printed in brackets; equals net cash used in investment activities (row 446)

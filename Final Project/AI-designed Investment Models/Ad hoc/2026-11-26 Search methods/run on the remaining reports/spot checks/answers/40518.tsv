@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,410	positive	thousands	USD	2009-09-30		1669	Consolidated Balance Sheets (marked Unaudited); the independent reader's 250000 was not taken because it is not the balance sheet total
+total_liabilities_and_equity	found	6,410	positive	thousands	USD	2009-09-30		1690	Printed as 6 ,410 with a stray space; ties to total assets at row 1669
+equity	found	39,859	negative	thousands	USD	2009-09-30		1689	Total Stockholders' Deficit printed in brackets; ties with the statement of stockholders' deficit row 1758
+physical_assets	found	3,309	positive	thousands	USD	2009-09-30		1668	Property, plant and equipment, net, one line of the balance sheet
+revenue	found	8,700	positive	thousands	USD	2009-09-30	12	1705	Total of Revenues (product 6,935 plus service 1,765) in the Consolidated Statements of Operations, year ended 2009-09-30
+interest_or_investment_income	not disclosed								Read statement rows 1698-1730: only interest expense (row 1716) and Other income net 57 (row 1718), no interest or investment income line; search hits listed no rows

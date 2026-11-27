@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	74,622,068	positive	units	USD	2016-12-31		1330	Consolidated statements of assets and liabilities; Harris & Harris Group; no scale stated, full dollars
+total_liabilities_and_equity	not disclosed			units	USD	2016-12-31			No closing total of liabilities plus net assets is printed; the section ends with Net assets 72,255,610 (row 1338) after Total liabilities 2,366,458 (row 1336)
+equity	found	72,255,610	positive	units	USD	2016-12-31		1338	Net assets (investment company; no non-controlling interests)
+physical_assets	not disclosed			units	USD	2016-12-31			No property, plant and equipment line on the statement of assets and liabilities
+revenue	found	1,792,190	positive	units	USD	2016-12-31	12	1362	Total investment income of the statement of operations (investment company)
+interest_or_investment_income	found	1,792,190	positive	units	USD	2016-12-31	12	1362	Total investment income; interest alone is split by entity in rows 1356-1360 with no interest total
+cash_from_operations	found	2,552,418	positive	units	USD	2016-12-31	12	1444	Net cash provided by (used in) operating activities, printed without brackets for 2016

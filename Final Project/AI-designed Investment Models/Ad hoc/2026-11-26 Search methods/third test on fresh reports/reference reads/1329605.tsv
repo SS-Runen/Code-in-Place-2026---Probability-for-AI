@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	53,098,672	positive	units	USD	2010-12-31		779	Consolidated balance sheet, no scale stated so units
+total_liabilities_and_equity	found	53,098,672	positive	units	USD	2010-12-31		811
+equity	found	24,263,182	positive	units	USD	2010-12-31		810	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	44,730,783	positive	units	USD	2010-12-31		777	Property and equipment, net (oil and gas properties full cost, land, equipment less accumulated DD&A and impairment)
+revenue	found	20,407,474	positive	units	USD	2010-12-31	12	818	Oil and gas sales, continuing operations; Maverick discontinued operations revenue excluded from the statement
+interest_or_investment_income	found	57,959	positive	units	USD	2010-12-31	12	829	Interest income, continuing operations
+net_income	found	5,135,244	negative	units	USD	2010-12-31	12	841	Net loss after discontinued operations (loss before discontinued operations 3,193,389 at row 840); no non-controlling interest shown
+cash_from_operations	found	3,305,959	positive	units	USD	2010-12-31	12	892	Cash provided by (used in) operating activities, total including discontinued operations; continuing operations only 4,610,998 at row 890
+capital_expenditure	found	1,672,440	negative	units	USD	2010-12-31	12	894	Purchases of property and equipment, printed in brackets
+shares	found	22,606,476	positive	units	USD	2011-04-13		41	Cover page: shares of common stock outstanding as of April 13, 2011; one class only; currency column is not applicable, USD kept as the report's currency

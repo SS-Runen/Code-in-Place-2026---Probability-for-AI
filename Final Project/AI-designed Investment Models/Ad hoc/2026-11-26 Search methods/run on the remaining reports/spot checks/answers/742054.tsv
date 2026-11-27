@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,844,455	positive	thousands	USD	2009-12-31		2007	Consolidated balance sheet at December 31, 2009 (rows 1986-2027); equals total liabilities and shareholders' equity at row 2026
+total_liabilities_and_equity	found	1,844,455	positive	thousands	USD	2009-12-31		2026	Closing total of consolidated balance sheet; ties to total assets row 2007; total liabilities 1,724,701 plus equity 119,754
+equity	found	119,754	positive	thousands	USD	2009-12-31		2025	Total shareholders' equity on the consolidated balance sheet; ties to statement of changes in equity balance December 31, 2009 (row 2151); no non-controlling interest line
+physical_assets	found	31,247	positive	thousands	USD	2009-12-31		2004	Premises and equipment as one line on the consolidated balance sheet
+revenue	not disclosed								Bank holding company; no total revenue line; legitimate missing item (entry 344); read income statement rows 2034-2098
+interest_or_investment_income	found	80,479	positive	thousands	USD	2009-12-31	12	2044	Total interest income, consolidated statement of income for 2009
+net_income	found	109,934	negative	thousands	USD	2009-12-31	12	2091	Net income (loss) printed in brackets; the owners' part applicable to common shareholders is (112,212) at row 2093 but the line named net income (loss) is the bottom line before preferred dividends; ties to first line of cash flow statement row 2164
+cash_from_operations	found	14,487	negative	thousands	USD	2009-12-31	12	2181	Net cash provided by (used in) operating activities printed in brackets; consolidated cash flow statement
+capital_expenditure	found	41	negative	thousands	USD	2009-12-31	12	2195	Only line is (Additions) disposals of premises and equipment printed in brackets; no separate purchases line in the cash flow statement

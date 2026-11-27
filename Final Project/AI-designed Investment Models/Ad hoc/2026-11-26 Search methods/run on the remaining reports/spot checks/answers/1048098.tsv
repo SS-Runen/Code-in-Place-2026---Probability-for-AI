@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	142,471,875	positive	thousands	RMB	2015-12-31		4814	Consolidated balance sheet (RMB'000); ties to total liabilities and equity row 4852
+total_liabilities_and_equity	found	142,471,875	positive	thousands	RMB	2015-12-31		4852	Consolidated balance sheet closing total; equals total assets
+equity	found	45,801,654	positive	thousands	RMB	2015-12-31		4851	TOTAL EQUITY including non-controlling interests and perpetual capital securities (owners' part 35,369,901 at row 4845)
+physical_assets	found	45,615,970	positive	thousands	RMB	2015-12-31		4803	Property, plant and equipment, note 24, one line on the balance sheet
+revenue	found	36,404,086	positive	thousands	RMB	2015-12-31	12	4720	TOTAL REVENUE of the consolidated income statement for 2015 (selected-data row 316 shows 36,404.1 million)
+interest_or_investment_income	not disclosed								Consolidated income statement (rows 4710-4743) has no interest, investment or dividend income line (only OTHER INCOME 2,317,855 at row 4731); interest income 1,296,787 appears only as an adjustment in the cash flow statement (row 4934) and in segment note row 5919
+net_income	found	164,459	positive	thousands	RMB	2015-12-31	12	4737	Profit attributable to equity holders of the Company (owners' part); profit for the year incl. non-controlling interests is 132,620 at row 4735
+cash_from_operations	found	4,347,210	positive	thousands	RMB	2015-12-31	12	4968	NET CASH FROM (USED IN) OPERATING ACTIVITIES; the program pick 6,689,898 at row 4962 is cash generated from operations before tax and interest, not the net total
+capital_expenditure	found	12,309,864	negative	thousands	RMB	2015-12-31	12	4979	Purchase of property, plant and equipment (printed in brackets); purchase of intangible assets 155,048 at row 4993 is a separate line

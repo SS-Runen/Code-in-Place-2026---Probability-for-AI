@@ -1,0 +1,40 @@
+monthly file | data lines 1488908 | distinct series 2668
+table | T20301 | Table 2.3.1. Percent Change From Preceding Period in Real Personal Consumption Expenditures by  | series 31 | of these in the monthly file 0 | first months [] | last month -
+table | T20302 | Table 2.3.2. Contributions to Percent Change in Real Personal Consumption Expenditures by Major | series 31 | of these in the monthly file 30 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20303 | Table 2.3.3. Real Personal Consumption Expenditures by Major Type of Product, Quantity Indexes | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20304 | Table 2.3.4. Price Indexes for Personal Consumption Expenditures by Major Type of Product | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20305 | Table 2.3.5. Personal Consumption Expenditures by Major Type of Product | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20306 | Table 2.3.6. Real Personal Consumption Expenditures by Major Type of Product, Chained Dollars | series 32 | of these in the monthly file 31 | first months ['2007M01'] | last month 2026M09
+table | T20307 | Table 2.3.7. Percent Change From Preceding Period in Prices for Personal Consumption Expenditur | series 31 | of these in the monthly file 0 | first months [] | last month -
+table | T20308 | Table 2.3.8. Contributions to Percent Change in Prices for Personal Consumption Expenditures by | series 31 | of these in the monthly file 30 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20311 | Table 2.3.11. Real Personal Consumption Expenditures by Major Type of Product: Percent Change f | series 42 | of these in the monthly file 42 | first months ['1960M01', '1988M01'] | last month 2026M09
+table | T20401 | Table 2.4.1. Percent Change From Preceding Period in Real Personal Consumption Expenditures by  | series 111 | of these in the monthly file 0 | first months [] | last month -
+table | T20402 | Table 2.4.2. Contributions to Percent Change in Real Personal Consumption Expenditures by Type  | series 113 | of these in the monthly file 24 | first months ['1959M02'] | last month 2026M09
+table | T20403 | Table 2.4.3. Real Personal Consumption Expenditures by Type of Product, Quantity Indexes | series 111 | of these in the monthly file 111 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20404 | Table 2.4.4. Price Indexes for Personal Consumption Expenditures by Type of Product | series 111 | of these in the monthly file 111 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20405 | Table 2.4.5. Personal Consumption Expenditures by Type of Product | series 113 | of these in the monthly file 113 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20406 | Table 2.4.6. Real Personal Consumption Expenditures by Type of Product, Chained Dollars | series 114 | of these in the monthly file 113 | first months ['2007M01'] | last month 2026M09
+table | T20407 | Table 2.4.7. Percent Change From Preceding Period in Prices for Personal Consumption Expenditur | series 111 | of these in the monthly file 0 | first months [] | last month -
+table | T20408 | Table 2.4.8. Contributions to Percent Change in Prices for Personal Consumption Expenditures by | series 113 | of these in the monthly file 24 | first months ['1959M02'] | last month 2026M09
+table | T20503 | Table 2.5.3. Real Personal Consumption Expenditures by Function, Quantity Indexes | series 132 | of these in the monthly file 99 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20504 | Table 2.5.4. Price Indexes for Personal Consumption Expenditures by Function | series 132 | of these in the monthly file 109 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20505 | Table 2.5.5. Personal Consumption Expenditures by Function | series 134 | of these in the monthly file 111 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20506 | Table 2.5.6. Real Personal Consumption Expenditures by Function, Chained Dollars | series 135 | of these in the monthly file 111 | first months ['2007M01'] | last month 2026M09
+table | T20801 | Table 2.8.1. Percent Change From Preceding Period in Real Personal Consumption Expenditures by  | series 31 | of these in the monthly file 31 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20802 | Table 2.8.2. Contributions to Percent Change in Real Personal Consumption Expenditures by Major | series 31 | of these in the monthly file 31 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20803 | Table 2.8.3. Real Personal Consumption Expenditures by Major Type of Product, Monthly, Quantity | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20804 | Table 2.8.4. Price Indexes for Personal Consumption Expenditures by Major Type of Product, Mont | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20805 | Table 2.8.5. Personal Consumption Expenditures by Major Type of Product, Monthly | series 31 | of these in the monthly file 31 | first months ['1959M01', '1987M01'] | last month 2026M09
+table | T20806 | Table 2.8.6. Real Personal Consumption Expenditures by Major Type of Product, Monthly, Chained  | series 31 | of these in the monthly file 31 | first months ['2007M01'] | last month 2026M09
+table | T20807 | Table 2.8.7. Percent Change From Preceding Period in Prices for Personal Consumption Expenditur | series 31 | of these in the monthly file 31 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20808 | Table 2.8.8. Contributions to Percent Change in Prices for Personal Consumption Expenditures by | series 31 | of these in the monthly file 31 | first months ['1959M02', '1987M02'] | last month 2026M09
+table | T20811 | Table 2.8.11. Real Personal Consumption Expenditures by Major Type of Product: Percent Change f | series 42 | of these in the monthly file 42 | first months ['1960M01', '1988M01'] | last month 2026M09
+series in the monthly file whose label names personal consumption expenditures | 8
+example | BPCERO | Personal consumption expenditures | 1960M01 to 2026M09
+example | DPCERA | Personal consumption expenditures | 1959M01 to 2026M09
+example | DPCERAM | Personal consumption expenditures (PCE) | 1959M02 to 2026M09
+example | DPCERC | Personal consumption expenditures | 1959M01 to 2026M09
+example | DPCERG | Personal consumption expenditures | 1959M01 to 2026M09
+example | DPCERGM | Personal consumption expenditures (PCE) | 1959M02 to 2026M09
+example | DPCERO | Personal consumption expenditures (PCE) | 1960M01 to 2026M09
+example | DPCERX | Personal consumption expenditures | 2007M01 to 2026M09

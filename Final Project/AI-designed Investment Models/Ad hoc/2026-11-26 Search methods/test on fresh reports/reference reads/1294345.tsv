@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	250,082	positive	units	USD	2010-09-30		109	TOTAL ASSETS, statement of assets and liabilities
+total_liabilities_and_equity	found	250,082	positive	units	USD	2010-09-30		122	TOTAL LIABILITIES AND NET ASSETS/LIABILITIES
+equity	found	541,922	negative	units	USD	2010-09-30		121	TOTAL NET LIABILITIES, printed in brackets (net liabilities, i.e. a deficit)
+physical_assets	not disclosed			units	USD	2010-09-30		109	Business development company; the balance sheet has no property, plant and equipment line (only investment at fair value, cash, prepaid expenses)
+revenue	found	0	positive	units	USD	2010-09-30	3	157	TOTAL INVESTMENT INCOME for the three months, printed as a dash; the report has no other revenue line
+interest_or_investment_income	found	0	positive	units	USD	2010-09-30	3	156	Interest income for the three months, printed as a dash
+net_income	found	88,679	negative	units	USD	2010-09-30	3	170	NET DECREASE IN ASSETS RESULTING FROM OPERATIONS, three months, printed in brackets
+cash_from_operations	found	59,633	negative	units	USD	2010-09-30	9	230	NET CASH (USED IN) PROVIDED BY OPERATING AND NET CHANGE IN CASH, nine months; statement combines operating and investing activities
+capital_expenditure	not disclosed			units	USD	2010-09-30	9		No purchase of property or equipment in the cash flow statement; only Purchase of Investments, printed as a dash for 2010
+shares	found	32,467,484	positive	units		2010-11-17		73	Common Stock, $0.00001 par value; currency not applicable to a share count

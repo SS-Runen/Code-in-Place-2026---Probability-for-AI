@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	5,968,002	positive	units	USD	2009-12-31		692	Net Investments in Real Estate (land, buildings and equipment, construction in progress, less accumulated depreciation); the real-estate total line of the balance sheet rows 686-692; programs picked the Land line 1,279,635 at row 687 or 0 at row 691, which are parts. Balance sheet rows 676-713 read; scale not stated so units.
+revenue	found	351,525	positive	units	USD	2009-12-31	12	720	Rental Income is the only revenue line of the statement of operations (rows 717-743); no separate total revenue line; interest income 42,167 (row 732) is under other income and not taken.
+cash_from_operations	found	236,243	positive	units	USD	2009-12-31	12	766	Net Cash Provided By Operating Activities (label on rows 765-766); starts from net income 71,081 at row 755, which ties to row 735; no discontinued operations.
+capital_expenditure	found	2,362,478	negative	units	USD	2009-12-31	12	769	Investments in Real Estate, the only investing line of the cash flow statement (printed in brackets); the 2008 column is 3,817,763.

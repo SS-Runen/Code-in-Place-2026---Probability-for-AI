@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 670-697 shows only cash and cash equivalents as assets (total assets 137); no property, plant or equipment line; hit file lists no rows for this item
+revenue	found	7,824	positive	units	USD	2018-04-30	12	705	NET SALES line of the statements of operations (rows 701-726), fiscal year ended April 30, 2018; statements state no scale; ties to MD&A rows 463-464
+interest_or_investment_income	not disclosed								Statements of operations rows 701-726 show only interest expense (46,351), no interest, investment or dividend income line; other income line 'Income from derivative liability' printed as dashes
+capital_expenditure	not disclosed								Cash flow statement rows 751-776: investing activities heading (row 765) printed with dashes and no line for purchase of property, plant or equipment; no capital expenditure line exists

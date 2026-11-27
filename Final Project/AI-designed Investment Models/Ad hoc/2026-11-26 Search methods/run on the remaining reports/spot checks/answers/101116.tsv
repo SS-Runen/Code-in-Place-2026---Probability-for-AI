@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,057,185	positive	thousands	USD	2009-12-31		3101	Consolidated Balance Sheets
+total_liabilities_and_equity	found	1,057,185	positive	thousands	USD	2009-12-31		3125	Consolidated Balance Sheets
+equity	found	299,943	positive	thousands	USD	2009-12-31		3124	Total equity including noncontrolling interest 1,810
+physical_assets	found	149,753	positive	thousands	USD	2009-12-31		3095	Property, plant and equipment, net
+revenue	found	884,954	positive	thousands	USD	2009-12-31	12	3137	Net sales
+interest_or_investment_income	not disclosed		positive	thousands	USD	2009-12-31	12	3149	Only Interest expense net (30,001) shown; no interest or investment income line
+net_income	found	30,636	positive	thousands	USD	2009-12-31	12	3158	Owners' part: Net income attributable to United Components Inc; total net income incl. noncontrolling interest is 29,956 (row 3156)
+cash_from_operations	found	129,313	positive	thousands	USD	2009-12-31	12	3191	Net cash provided by operating activities; no discontinued operations line in the cash flow total for 2009
+capital_expenditure	found	15,266	negative	thousands	USD	2009-12-31	12	3195	Capital expenditures printed in brackets

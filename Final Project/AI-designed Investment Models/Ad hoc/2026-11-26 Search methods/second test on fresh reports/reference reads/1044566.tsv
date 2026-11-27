@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,837,734	positive	thousands	USD	2010-12-31		3638	Consolidated balance sheet of CNA Surety Corporation
+total_liabilities_and_equity	found	1,837,734	positive	thousands	USD	2010-12-31		3662	Total liabilities and stockholders' equity
+equity	found	1,068,733	positive	thousands	USD	2010-12-31		3661	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	15,645	positive	thousands	USD	2010-12-31		3634	Property and equipment, at cost less accumulated depreciation and amortization of 38,931
+revenue	found	472,693	positive	thousands	USD	2010-12-31	12	3684	Total revenues
+interest_or_investment_income	found	53,591	positive	thousands	USD	2010-12-31	12	3677	Net investment income (income statement line)
+net_income	found	134,420	positive	thousands	USD	2010-12-31	12	3693	Net income
+cash_from_operations	found	142,118	positive	thousands	USD	2010-12-31	12	3772	Net cash provided by operating activities
+capital_expenditure	found	2,054	negative	thousands	USD	2010-12-31	12	3781	Purchases of property and equipment, net; printed in brackets
+shares	found	44,773,357	positive	units		2011-02-08		88	Common Stock shares outstanding on cover; only one class; currency not applicable to a share count

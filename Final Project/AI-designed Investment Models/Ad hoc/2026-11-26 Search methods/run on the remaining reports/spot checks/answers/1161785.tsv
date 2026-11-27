@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	25,246,595	positive	thousands	EUR	2014-12-31		11023	Consolidated statement of financial position; Abengoa; amounts in thousands of euros
+total_liabilities_and_equity	found	25,246,595	positive	thousands	EUR	2014-12-31		11099	Line named Equity and liabilities; ties to total assets
+equity	found	2,646,172	positive	thousands	EUR	2014-12-31		11051	Total equity including non-controlling interest 1,200,902; owners part 1,445,270
+physical_assets	found	1,287,313	positive	thousands	EUR	2014-12-31		10982	Property, plant & equipment line; separate line Fixed assets in projects 6,188,365 not taken
+revenue	found	7,150,567	positive	thousands	EUR	2014-12-31	12	11112	Consolidated income statement 2014
+interest_or_investment_income	found	62,118	positive	thousands	EUR	2014-12-31	12	11122	Line Financial income; no separate interest income line on the income statement
+net_income	found	125,292	positive	thousands	EUR	2014-12-31	12	11144	Profit attributable to the parent company; total profit for the year is 121,877 (row 11139)
+cash_from_operations	found	18,586	positive	thousands	EUR	2014-12-31	12	11300	A. Net cash provided by operating activities; includes discontinued operations lines; first line of statement is continuing profit 144,080
+capital_expenditure	found	142,265	negative	thousands	EUR	2014-12-31	12	11303	Investment in property plant and equipment printed in brackets; investment in intangible assets 2,437,292 (row 11304) is a separate larger line not taken

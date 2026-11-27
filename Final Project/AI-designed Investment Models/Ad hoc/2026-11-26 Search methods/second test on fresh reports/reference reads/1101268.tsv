@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	58,905	positive	thousands	USD	2009-12-31		1970	Consolidated balance sheet total (printed as Total after Other assets); 2009 column is restated
+total_liabilities_and_equity	found	58,905	positive	thousands	USD	2009-12-31		1992	Closing Total of the balance sheet; includes temporary equity of 39,391 (Series A preferred) between liabilities and stockholders' deficit
+equity	found	99,260	negative	thousands	USD	2009-12-31		1991	Total stockholders' equity (deficit), printed in brackets; excludes temporary equity of 39,391 shown separately (row 1985)
+physical_assets	found	6,798	positive	thousands	USD	2009-12-31		1965	Property, equipment and leasehold improvements, net
+revenue	found	109,166	positive	thousands	USD	2009-12-31	12	2003	Total revenue, 2009 restated column of the consolidated statement of operations
+interest_or_investment_income	not disclosed		positive	thousands	USD	2009-12-31	12	2019	Income statement shows only 'Interest expense, net 7,263' (net expense); no separate interest income line
+net_income	found	128,683	negative	thousands	USD	2009-12-31	12	2022	Net loss; net loss applicable to common stockholders after preferred dividends is (132,270) at row 2024
+cash_from_operations	found	9,327	negative	thousands	USD	2009-12-31	12	2077	Net cash provided (used) in operating activities, printed in brackets
+capital_expenditure	found	6,578	negative	thousands	USD	2009-12-31	12	2081	Purchase of property, equipment and leasehold improvements, printed in brackets; no other capex line
+shares	found	9,218,542	positive	units	USD	2010-06-09		53	Common stock outstanding per cover page; only one class on cover (currency column not applicable to shares)

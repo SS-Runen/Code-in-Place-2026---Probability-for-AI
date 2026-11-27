@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 337-355) shows only Cash and Accounts Receivable, no property, plant or equipment line; shell company
+revenue	found	0	positive	units	USD	2017-04-30	12	363	Printed as -0- ; income statement rows 358-369; statement states no scale; unit-level amounts
+interest_or_investment_income	not disclosed								Income statement rows 358-369 has no interest, investment or dividend income line
+cash_from_operations	found	10,030	negative	units	USD	2017-04-30	12	394	Net Cash used by Operating Activities ( 10,030 ); cash flow statement rows 389-405; ties to net loss (10,030) in row 392; no scale stated
+capital_expenditure	not disclosed								Cash flow statement rows 389-405 has no purchase of property or equipment line; the investing section only shows proceeds from sale of stock (row 396, and for the prior period only)

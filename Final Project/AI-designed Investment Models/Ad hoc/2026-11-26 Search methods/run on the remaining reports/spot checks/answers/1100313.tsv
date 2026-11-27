@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2008-12-31		311	Balance sheet; printed as $ 0
+total_liabilities_and_equity	found	0	positive	units	USD	2008-12-31		325	Balance sheet; printed as $ 0; ties to total assets
+equity	found	649,117	negative	units	USD	2008-12-31		324	Total stockholders' deficit printed in brackets; ties to liabilities 649,117 (row 319)
+physical_assets	not disclosed			units	USD	2008-12-31		307	Balance sheet has only cash 0 and no property or equipment line
+revenue	found	0	positive	units	USD	2008-12-31	12	332	Revenues printed as $ 0
+interest_or_investment_income	not disclosed			units	USD	2008-12-31	12	337	No interest or investment income line; only interest expense shown
+net_income	found	64,680	negative	units	USD	2008-12-31	12	343	Net loss printed in brackets; ties to cash flow row 371
+cash_from_operations	found	0	positive	units	USD	2008-12-31	12	375	Net cash provided (used) by operating activities printed as 0
+capital_expenditure	not disclosed			units	USD	2008-12-31	12	377	No capex line; investing activities total printed as 0

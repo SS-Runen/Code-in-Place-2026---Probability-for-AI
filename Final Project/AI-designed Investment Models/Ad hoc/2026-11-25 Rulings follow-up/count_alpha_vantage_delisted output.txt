@@ -1,0 +1,13 @@
+rows | 9651
+rows by kind | {'Stock': 7599, 'ETF': 2052}
+rows by exchange | {'NASDAQ': 4499, 'NYSE': 3361, 'NYSE ARCA': 1267, 'BATS': 304, 'NYSE MKT': 165, 'AMEX': 55}
+stocks | 7599 | delisted before 2010 | 49 | earliest delisting date | 1997-04-01 | latest | 2026-11-24 | earliest listing date | 1970-01-02
+stocks by year of delisting | {'1997': 1, '2006': 1, '2007': 2, '2008': 5, '2009': 40, '2010': 45, '2011': 77, '2012': 55, '2013': 138, '2014': 145, '2015': 282, '2016': 421, '2017': 602, '2018': 597, '2019': 529, '2020': 506, '2021': 861, '2022': 927, '2023': 860, '2024': 609, '2025': 370, '2026': 526}
+name contains LEHMAN | ['CVB (2016-01-13 to 2017-02-10)', 'CVB-CL (2017-01-30 to 2017-02-01)', 'HYH (2014-10-21 to 2018-06-29)', 'XKE (2003-08-28 to 2017-11-03)']
+name contains ENRON | none
+name contains BEAR STEARNS | ['TZF (2016-02-04 to 2016-03-09)']
+name contains WORLDCOM | none
+name contains WASHINGTON MUTUAL | none
+name contains TWITTER | ['TWTR (2013-11-07 to 2022-10-28)']
+name contains SEARS HOLDINGS | none
+name contains MONSANTO | ['MON (2000-10-18 to 2018-06-08)']

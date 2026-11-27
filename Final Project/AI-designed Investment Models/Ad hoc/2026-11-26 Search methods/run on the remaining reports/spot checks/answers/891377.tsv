@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	13,164	positive	thousands	USD	2009-12-31		917	Consolidated balance sheet rows 898-942 read; ties to total liabilities and equity 13,164
+total_liabilities_and_equity	found	13,164	positive	thousands	USD	2009-12-31		940	Consolidated balance sheet row 940; equals total assets
+equity	found	12,747	positive	thousands	USD	2009-12-31		938	Total shareholders' equity, consolidated balance sheet; 417 + 12,747 = 13,164
+physical_assets	found	6	positive	thousands	USD	2009-12-31		915	Property and equipment, net (label row 914, number printed on row 915); matches note 3 row 1488
+capital_expenditure	found	2	negative	thousands	USD	2009-12-31	12	1014	Capital expenditures (2) in the cash flow statement for the year ended 2009-12-31

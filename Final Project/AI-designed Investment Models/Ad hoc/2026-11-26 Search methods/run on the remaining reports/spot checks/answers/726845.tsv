@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	72,495	positive	thousands	USD	2010-07-31		4056	Consolidated balance sheet F-4, Total Assets; ties to total liabilities and equity
+total_liabilities_and_equity	found	72,495	positive	thousands	USD	2010-07-31		4080	Consolidated balance sheet F-4; equals total assets
+equity	found	50,929	positive	thousands	USD	2010-07-31		4079	Total Stockholders' Equity; no non-controlling interest shown; ties to equity statement row 4173
+physical_assets	found	21,390	positive	thousands	USD	2010-07-31		4049	Property & Equipment - net (Note 8) on balance sheet
+revenue	found	60,645	positive	thousands	USD	2010-07-31	12	4092	Under the Revenues heading the only line is Sales - Gold, net; no separate total line
+interest_or_investment_income	found	13	positive	thousands	USD	2010-07-31	12	4101	Interest Income under Other Income (Expense)
+net_income	found	11,994	positive	thousands	USD	2010-07-31	12	4108	Net Income; same as first line of cash flow statement row 4185; no non-controlling split
+cash_from_operations	found	14,731	positive	thousands	USD	2010-07-31	12	4206	Net Cash Provided By Operating Activities; no discontinued operations
+capital_expenditure	found	6,048	negative	thousands	USD	2010-07-31	12	4210	Purchase of Mining, Milling and Other Property and Equipment (label on rows 4209-4210); printed in brackets; separate Purchase of Intangibles (467) not included

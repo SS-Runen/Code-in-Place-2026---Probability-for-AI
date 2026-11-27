@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	47,052,485	positive	units	USD	2010-09-30		973	consolidated balance sheet
+total_liabilities_and_equity	found	47,052,485	positive	units	USD	2010-09-30		998
+equity	found	20,647,483	positive	units	USD	2010-09-30		997	total stockholders' equity; no non-controlling interest shown
+physical_assets	found	14,747,283	positive	units	USD	2010-09-30		967	property and equipment less accumulated depreciation; a separate balance sheet line, leased property under capital leases 12,448,271 (row 968), is not included
+revenue	found	86,905,329	positive	units	USD	2010-09-30	12	1007
+interest_or_investment_income	not disclosed				USD	2010-09-30	12		the income statement (rows 1007-1019) shows no interest, investment or dividend income line; only recovery of misappropriation loss 2,732,840 (row 1012), which is not interest income
+net_income	found	3,135,960	positive	units	USD	2010-09-30	12	1015
+cash_from_operations	found	7,394,233	positive	units	USD	2010-09-30	12	1062	line named cash provided by operating activities
+capital_expenditure	found	3,000,576	negative	units	USD	2010-09-30	12	1064	purchases of property and equipment, printed in brackets; other investing lines: increase in other assets, purchase of certificates of deposit, purchase of restricted investments
+shares	found	9,934,072	positive	units	USD	2010-09-30		63	cover page: common stock, $.05 par value, one class; USD in the currency column is not applicable to a share count

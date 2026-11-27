@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Export-credit lender (bank-type business); read group statement of comprehensive income rows 3585-3611: no total revenue line; legitimate missing item (entry 344); not taking total interest income, net interest income or other income as revenue
+interest_or_investment_income	found	1,279	positive	millions	NOK	2016-12-31	12	3592	Group column, Total interest and related income, statement of comprehensive income (parent company column 1,278); same as selected data row 247
+net_income	found	331	negative	millions	NOK	2016-12-31	12	3610	Group column, PROFIT/(LOSS) FOR THE YEAR printed in brackets; parent company column (491); ties to group equity roll-forward row 3679 and to group cash flow start (pre-tax (508) plus tax benefit (177))
+cash_from_operations	found	24,922	positive	millions	NOK	2016-12-31	12	3706	Group column, NET CASH FLOW FROM OPERATING ACTIVITIES (parent company 24,925); no discontinued operations line
+capital_expenditure	found	0	positive	millions	NOK	2016-12-31	12	3710	Group column, Purchases of property and equipment and intangible assets printed as 0 for 2016 (parent also 0)

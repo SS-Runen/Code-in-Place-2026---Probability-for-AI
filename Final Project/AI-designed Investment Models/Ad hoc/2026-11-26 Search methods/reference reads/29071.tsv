@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	490	positive	units	USD	2009-12-31		216
+total_liabilities_and_equity	found	490	positive	units	USD	2009-12-31		235
+equity	found	346,801	negative	units	USD	2009-12-31		233	stockholders' deficit, printed in brackets
+physical_assets	found	26	positive	units	USD	2009-12-31		215	property and equipment, net of depreciation
+revenue	found	0	positive	units	USD	2009-12-31	12	242	printed as a dash
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		income statement shows only interest expense (17,308 in brackets, row 249); no income line
+net_income	found	55,362	negative	units	USD	2009-12-31	12	253	net loss, printed in brackets
+cash_from_operations	found	21,869	negative	units	USD	2009-12-31	12	289	net cash provided (used) by operating activities, printed in brackets
+capital_expenditure	not disclosed				USD	2009-12-31	12	291	investing activities section shows only dashes (row 291); no purchase line
+shares	found	25,245,921	positive	units	shares	2010-03-30		33	single class of common stock

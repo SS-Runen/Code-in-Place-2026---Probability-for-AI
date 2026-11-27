@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,185,246	positive	units	USD	2010-09-30		1922	Balance sheet F-3; no scale words printed so units; $ in U.S. company report; ties to row 1942
+total_liabilities_and_equity	found	3,185,246	positive	units	USD	2010-09-30		1942	Total liabilities and shareholders' deficit; equals total assets
+equity	found	444,707	negative	units	USD	2010-09-30		1941	Total shareholders' deficit printed in brackets; check 3,629,953 total liabilities (row 1934) minus 444,707 = 3,185,246
+physical_assets	found	306,380	positive	units	USD	2010-09-30		1919	Property and equipment, net, balance sheet line
+revenue	found	7,245,983	positive	units	USD	2010-09-30	12	1955	Total revenue, statements of income, year ended September 30, 2010
+interest_or_investment_income	not disclosed								Income statement rows 1953-1970 read: only Other income (expense), net 4,143 (row 1968), not an interest or investment line; no interest income line found
+net_income	found	616,038	positive	units	USD	2010-09-30	12	1970	Net income; ties to first line of cash flow statement (row 2005) and shareholders' deficit statement
+cash_from_operations	found	1,138,177	positive	units	USD	2010-09-30	12	2015	Net cash provided by operating activities, no discontinued operations shown
+capital_expenditure	found	177,785	negative	units	USD	2010-09-30	12	2017	Expenditures for property and equipment printed in brackets

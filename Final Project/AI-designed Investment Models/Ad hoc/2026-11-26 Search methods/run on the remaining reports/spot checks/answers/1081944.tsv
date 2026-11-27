@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,122,076	positive	units	USD	2011-03-31		278	Consolidated balance sheet rows 264-295 (FY ended March 31, 2011); 3,675,620 at row 590 is the originally reported March 31, 2010 figure in the restatement note, not the latest; ties to total liabilities and equity at row 295
+total_liabilities_and_equity	found	1,122,076	positive	units	USD	2011-03-31		295	Printed as Total liablities and stockholders' equity (typo in report); equals total assets; check 1,790,437 + (668,361) = 1,122,076
+equity	found	668,361	negative	units	USD	2011-03-31		294	Total stockholders' equity printed in brackets (deficit); 66,201 at row 599 is the originally reported 2010 figure; ties to statement of changes in equity row 338
+physical_assets	found	347,315	positive	units	USD	2011-03-31		276	Property and equipment, net on the balance sheet; 1,756,857 at row 589 and 230,906 at row 491 are not the 2011 balance sheet line
+revenue	found	954,143	positive	units	USD	2011-03-31	12	302	Revenue, year ended March 31, 2011, statement of operation and other comprehensive loss rows 299-317; not a bank or lender
+interest_or_investment_income	not disclosed							299-317	No interest, investment or dividend income line in the income statement rows 299-317 (read in full); search hits found 0 rows
+net_income	found	2,478,369	negative	units	USD	2011-03-31	12	312	Net loss in brackets; ties to first line of cash flow statement row 347 and statement of changes in equity row 336

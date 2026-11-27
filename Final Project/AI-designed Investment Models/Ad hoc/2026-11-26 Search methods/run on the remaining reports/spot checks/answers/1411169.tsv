@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2011-03-31		96	printed as a dash; balance sheet as of March 31, 2011 (unaudited); shell company, cash line also a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2011-03-31		105	printed as a dash; ties to total assets (dash)
+equity	found	0	positive	units	USD	2011-03-31		104	unlabeled closing line of the shareholders' equity block printed as a dash (common stock 3,134 less deficit 3,134); total liabilities printed as a dash at row 98
+physical_assets	not disclosed					2011-03-31			balance sheet rows 93-105 read: only cash and total assets (both dashes); no property, plant or equipment line
+interest_or_investment_income	not disclosed					2011-03-31			statement of operations rows 110-123 read: only revenue (dash), general and administration expense and net loss; no interest or investment income line
+capital_expenditure	not disclosed					2011-03-31			cash flow statement rows 129-152 read: investing activities total is a dash (row 142); no line for cash paid for property, plant or equipment

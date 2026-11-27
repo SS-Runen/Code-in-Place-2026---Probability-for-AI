@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,588,692	positive	thousands	CAD	2011-12-31		3746	consolidated statement of financial position, unlabeled total line
+total_liabilities_and_equity	found	1,588,692	positive	thousands	CAD	2011-12-31		3773	closing total below shareholders' equity; ties to total assets
+equity	found	579,058	positive	thousands	CAD	2011-12-31		3772	total equity including non-controlling interest 4,645 (owners 574,413)
+physical_assets	found	984,217	positive	thousands	CAD	2011-12-31		3742	Property, plant and equipment (note 8), single line
+revenue	found	1,955,878	positive	thousands	CAD	2011-12-31	12	3787	Product sales and service revenue, first line of statement of operations
+interest_or_investment_income	not disclosed			thousands	CAD	2011-12-31	12		no interest or investment income line on the income statement; only net Other income and foreign exchange (7,524) which is not interest income
+net_income	found	96,791	positive	thousands	CAD	2011-12-31	12	3811	owners of the parent; total incl. non-controlling interest is 97,217 (row 3809)
+cash_from_operations	found	220,239	positive	thousands	CAD	2011-12-31	12	3845	subtotal after working capital, printed without label; no discontinued operations in 2011; programs' 105,714 not found here
+capital_expenditure	found	134,115	negative	thousands	CAD	2011-12-31	12	3855	Capital expenditures in investing activities, printed in brackets

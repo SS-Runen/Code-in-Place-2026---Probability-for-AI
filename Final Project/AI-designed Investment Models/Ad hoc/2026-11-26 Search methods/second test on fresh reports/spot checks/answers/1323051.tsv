@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	not disclosed			units	USD	2010-12-31		725	No total assets line is printed; cash 8,524 is the only asset line and the unlabeled closing total sits below the liabilities and equity section
+total_liabilities_and_equity	found	8,524	positive	units	USD	2010-12-31		738	Unlabeled closing total line of the balance sheet after total stockholders' equity (deficit)
+physical_assets	not disclosed			units	USD	2010-12-31		725	No property or equipment line; the only asset is cash
+interest_or_investment_income	not disclosed			units	USD	2010-12-31	12	752	Statement of operations shows no interest or investment income line
+net_income	found	36,266	negative	units	USD	2010-12-31	12	754	NET (LOSS) printed in brackets; shell company with no revenue
+cash_from_operations	found	36,266	negative	units	USD	2010-12-31	12	797	Net Cash (Used In) Operating Activities printed in brackets
+capital_expenditure	not disclosed			units	USD	2010-12-31	12	797	No investing activities section in the cash flow statement

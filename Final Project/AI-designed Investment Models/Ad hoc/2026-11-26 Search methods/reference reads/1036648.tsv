@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,206,225	positive	thousands	CAD	2009-12-31		4085	Consolidated balance sheet total, Canadian GAAP; statement says in thousands of Canadian dollars
+total_liabilities_and_equity	found	1,206,225	positive	thousands	CAD	2009-12-31		4108	Closing total of liabilities and shareholder's equity
+equity	found	415,948	positive	thousands	CAD	2009-12-31		4107	Total shareholder's equity; no non-controlling interest on the 2009 balance sheet
+physical_assets	found	91,715	positive	thousands	CAD	2009-12-31		4081	Property, plant and equipment (note 8) net; assets held for sale of 35,136 shown as a separate line and not included
+revenue	found	783,697	positive	thousands	CAD	2009-12-31	12	3916	REVENUES, year ended December 31, 2009
+interest_or_investment_income	not disclosed		positive	thousands	CAD	2009-12-31	12		The income statement (rows 3910-3928) shows no interest or investment income line; such items are netted inside financial expenses (note 2, rows 4443-4445, e.g. dividend income 8,955 and interest income 20,909) and are not separate lines
+net_income	found	66,830	positive	thousands	CAD	2009-12-31	12	3927	NET INCOME; no non-controlling interest in 2009 (printed as a dash)
+cash_from_operations	found	162,144	positive	thousands	CAD	2009-12-31	12	4003	Cash provided by operating activities
+capital_expenditure	found	13,186	negative	thousands	CAD	2009-12-31	12	4006	Additions to property, plant and equipment, printed in brackets; other line: additions to intangible assets (5,367) row 4007
+shares	found	1,384,752	positive	units	CAD	2009-12-31		65	Class A Common Shares issued and outstanding as of close of the period covered; no other class outstanding; currency column not meaningful for share count

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 266-290) shows only cash as an asset (total assets 515 USD); no property, plant or equipment line; hit rows for this item: none
+revenue	not disclosed								Statement of operations (rows 293-311) for year ended 2009-09-30 shows only professional fees and interest expense, no revenue or net sales line (development stage shell); the only revenue hit, row 81, is a net-loss sentence
+interest_or_investment_income	not disclosed								Statement of operations (rows 293-311) shows interest expense only (7,838), no interest or investment income line; hit rows for this item: none
+capital_expenditure	not disclosed								Cash flow statement (rows 335-360) has operating and financing sections only, no investing section and no purchase of property, plant or equipment; hit rows for this item: none

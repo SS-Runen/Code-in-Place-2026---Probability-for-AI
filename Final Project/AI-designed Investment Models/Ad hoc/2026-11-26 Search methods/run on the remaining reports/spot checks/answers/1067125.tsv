@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	1,335	positive	thousands	USD	2009-12-31	12	5421	Interest and investment income line of the consolidated statement of operations (2008: 1,091)
+net_income	found	84,221	negative	thousands	USD	2009-12-31	12	5429	Net loss attributable to NCO Group, Inc. (owners' part, in brackets); total net loss incl. noncontrolling interests is (88,142) at row 5427; ties to row 5501 and equity statement row 5480
+cash_from_operations	found	98,474	positive	thousands	USD	2009-12-31	12	5520	Net cash provided by operating activities; no discontinued-operations split shown
+capital_expenditure	found	32,142	negative	thousands	USD	2009-12-31	12	5525	Purchases of property and equipment in investing activities (printed in brackets)

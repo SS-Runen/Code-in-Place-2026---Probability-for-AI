@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,229,793	positive	units	USD	2010-12-31		63	Statement of Net Assets (Liquidation Basis), unaudited; same in 2009
+total_liabilities_and_equity	not disclosed								Liquidation-basis statement shows no closing total of liabilities plus equity; only Total Liabilities 28,284 (row 68) and Net Assets in Liquidation (row 70)
+equity	found	7,201,509	positive	units	USD	2010-12-31		70	Net Assets in Liquidation 2010 column; 7,202,945 is the 2009 column; ties: 7,229,793 - 28,284 = 7,201,509
+physical_assets	not disclosed								Only asset is investment in limited partnership; no property or equipment line
+revenue	found	13,491	positive	units	USD	2010-12-31	12	82	Total revenue, income from investment in limited partnership; statement of changes in net assets
+interest_or_investment_income	found	13,491	positive	units	USD	2010-12-31	12	81	Income from investment in limited partnership; same amount as total revenue
+net_income	found	1,436	negative	units	USD	2010-12-31	12	86	Net (loss) income in brackets; equals first line of cash flow statement row 100
+capital_expenditure	not disclosed								No investing activities or capital expenditure; cash flow statement has operating and financing sections only

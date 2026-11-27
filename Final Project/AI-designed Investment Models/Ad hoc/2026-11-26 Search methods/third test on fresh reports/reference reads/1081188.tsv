@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2004-01-31		731	printed as $0 (Total Assets)
+total_liabilities_and_equity	found	0	positive	units	USD	2004-01-31		745	printed as $0 (Total Liabilities and Stockholders' Equity (Deficit))
+equity	found	204,700	negative	units	USD	2004-01-31		744	Total stockholders' equity (deficit) printed in brackets
+physical_assets	not disclosed							731	no property, plant or equipment line; balance sheet shows only cash of $0
+revenue	found	0	positive	units	USD	2004-01-31	12	765	printed as $0 for year ended January 31, 2004
+interest_or_investment_income	not disclosed							766	no interest or investment income line in the statement of operations
+net_income	found	1,200	negative	units	USD	2004-01-31	12	769	Net income (loss) printed in brackets; year ended January 31, 2004
+cash_from_operations	found	0	positive	units	USD	2004-01-31	12	830	printed as 0 for year ended January 31, 2004
+capital_expenditure	not disclosed							832	no capital expenditure line; investing activities show only a dash row and a total of 0
+shares	found	10,426,362	positive	units		2004-01-31		65	cover page; shares of common stock issued and outstanding at January 31, 2004; one class only; currency not applicable to a share count

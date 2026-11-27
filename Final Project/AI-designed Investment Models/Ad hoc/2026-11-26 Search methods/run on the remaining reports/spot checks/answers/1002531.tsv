@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	45,646	positive	thousands	USD	2010-12-31	12	2289	Total revenues line of the Consolidated Statements of Operations (products 19,067 plus services 26,579 as printed); 17,766 is total cost of sales, not revenue
+interest_or_investment_income	not disclosed								Income statement rows 2282-2326 read: no interest or investment income line, only Other income, net 9 (row 2307); MD&A row 1776 mentions interest income only for 2009
+cash_from_operations	found	5,530	positive	thousands	USD	2010-12-31	12	2391	Net cash provided by operating activities, already includes discontinued operations (row 2390 shows 0 for 2010); first line net income 4,423 ties to income statement row 2312

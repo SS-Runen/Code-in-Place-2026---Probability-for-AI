@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,224,014	positive	units	USD	2010-12-31		1048	Consolidated balance sheet, fiscal year ended December 31, 2010 (10-K filed June 2012)
+total_liabilities_and_equity	found	2,224,014	positive	units	USD	2010-12-31		1066	Total Liabilities and Stockholders' Deficit
+equity	found	386,860	negative	units	USD	2010-12-31		1065	Total Stockholders' Deficit, printed in brackets
+physical_assets	not disclosed		positive	units	USD	2010-12-31		1046	Balance sheet shows only parts and no total: oil and gas properties net 2,029,970 (row 1046) and other property, plant and equipment net 187,443 (row 1047)
+revenue	found	292,184	positive	units	USD	2010-12-31	12	1079	Revenues, Crude Oil, year ended December 31, 2010
+interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12	1089	Income statement shows only 'Interest, net' as an expense (10,179) in brackets (row 1089) and 'Other income' 9,889 (row 1090); no interest income line
+net_income	found	129,470	negative	units	USD	2010-12-31	12	1091	Net loss, printed in brackets
+cash_from_operations	found	32,650	positive	units	USD	2010-12-31	12	1133	Cash flows provided by operating activities, printed without brackets
+capital_expenditure	not disclosed		positive	units	USD	2010-12-31	12	1135	Investing activities line printed as a dash for 2010; property was acquired by assumption of debts (non-cash, rows 1146 and 1147)
+shares	found	3,091,785	positive	units	USD	2012-05-31		62	Cover page: shares of common stock issued and outstanding as of May 31, 2012; the balance sheet states 6,646,789 shares at December 31, 2010 (row 1061); currency column is not applicable to shares

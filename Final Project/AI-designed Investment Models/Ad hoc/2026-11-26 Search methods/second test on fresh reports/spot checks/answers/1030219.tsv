@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	204,043	positive	thousands	USD	2010-12-31		1194	Consolidated balance sheet
+total_liabilities_and_equity	found	204,043	positive	thousands	USD	2010-12-31		1211	Consolidated balance sheet
+equity	found	158,985	positive	thousands	USD	2010-12-31		1210	Total shareholders' equity
+physical_assets	found	277	positive	thousands	USD	2010-12-31		1193	Line "Equipment, net"; mineral properties (32,680) is a separate line
+revenue	unclear	35,847	positive	thousands	USD	2010-12-31	12	1153	No line named revenue; income statement top lines are Income on investment in MSC 37,520 (row 1151) less amortization (1,673) giving Net income on investment in MSC 35,847; 35,847 taken as the net operating income line
+interest_or_investment_income	found	17	negative	thousands	USD	2010-12-31	12	1158	Line "Interest and other income" printed in brackets (shown as a credit within expenses so it is income of 17); Project loan interest income (2,514) at row 1161 is offset by equal expense
+net_income	found	30,859	positive	thousands	USD	2010-12-31	12	1166	Net income and comprehensive income; search pick 35,847 (row 1153) is the net income on investment in MSC, not the bottom line
+cash_from_operations	found	4,047	negative	thousands	USD	2010-12-31	12	1265	Cash used in operating activities
+capital_expenditure	found	277	negative	thousands	USD	2010-12-31	12	1267	Purchase of equipment; mineral properties and deferred exploration (13,438) at row 1268 is a separate line

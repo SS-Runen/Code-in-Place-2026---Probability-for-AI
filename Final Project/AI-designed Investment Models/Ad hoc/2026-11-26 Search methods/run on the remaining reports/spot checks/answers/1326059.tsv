@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	842,366	positive	thousands	RMB	2011-03-31	12	3241	Consolidated Statements of Income, year ended March 31, 2011, RMB column (US$ convenience column shows 128,639); balance sheet ties 4,948,062 both sides
+interest_or_investment_income	found	20,882	positive	thousands	RMB	2011-03-31	12	3253	Interest income line under Other income (expense), RMB column year ended March 31, 2011
+net_income	found	82,619	positive	thousands	RMB	2011-03-31	12	3262	Net income (loss) bottom line, equals income from continuing operations, no discontinued operation in FY2011; same figure first line of cash flow statement row 3321
+cash_from_operations	found	224,176	positive	thousands	RMB	2011-03-31	12	3347	Net cash provided by operating activities, RMB column FY2011; no discontinued operations line in the statement for FY2011
+capital_expenditure	found	5,645	negative	thousands	RMB	2011-03-31	12	3349	Purchase of property, plant and equipment, printed in brackets; purchase of intangible assets (274) is a separate smaller line

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								The balance sheet (rows 73-112) has no property, plant and equipment or mineral property line; assets are cash, deposits, note receivable, investments only; hit rows 741, 742, 760, 1002 are note or discussion text, not statement lines
+interest_or_investment_income	found	14,597	positive	units	USD	2009-11-30	3	136	Line "Interest on investment" for the three months ended 2009-11-30 in the statement of operations (quarterly report); six-month figure is 26,788; offset by a writedown line of 14,597
+net_income	found	87,333	negative	units	USD	2009-11-30	3	146	Net Loss for the period, three months ended 2009-11-30, printed in brackets; six-month loss is 212,380 on the income statement (cash flow statement shows 212,379)
+capital_expenditure	found	0	positive	units	USD	2009-11-30	6	185	Line "Equipment disposition/(acquisition)" printed as a dash for the six months ended 2009-11-30 (only the inception-to-date column shows 423,082); no other cash paid for equipment or mineral claims in the period

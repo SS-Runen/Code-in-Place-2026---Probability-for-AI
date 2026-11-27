@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	2,500,324	negative	units	USD	2010-04-30		96	Total Deficiency in Stockholders' Equity, printed in brackets
+physical_assets	not disclosed			units	USD	2010-04-30		68	Balance sheet shows only cash and cash equivalents; no property or equipment line
+revenue	found	0	positive	units	USD	2010-04-30	3	107	Net sales printed as a dash for the three months ended April 30, 2010
+interest_or_investment_income	found	0	positive	units	USD	2010-04-30	3	113	Interest income printed as a dash for the three months
+net_income	found	20,000	negative	units	USD	2010-04-30	3	123	Net income (loss) for the three months, in brackets
+cash_from_operations	found	29,503	negative	units	USD	2010-04-30	9	167	Net cash (used in) provided by operating activities, total line for nine months, in brackets
+capital_expenditure	found	0	positive	units	USD	2010-04-30	9	170	Purchases of property and equipment printed as a dash for nine months 2010

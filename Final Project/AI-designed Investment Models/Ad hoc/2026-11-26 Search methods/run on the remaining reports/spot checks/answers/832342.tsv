@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	232,704	positive	thousands	CAD	2012-12-31		3247	unlabelled total under assets on the consolidated balance sheet (rows 3224-3260); ties to row 3260
+total_liabilities_and_equity	found	232,704	positive	thousands	CAD	2012-12-31		3260	unlabelled closing total after equity on the consolidated balance sheet; equals total assets
+equity	found	223,145	positive	thousands	CAD	2012-12-31		3259	unlabelled equity subtotal; matches statement of changes in equity closing balance row 3361; no non-controlling interest shown
+physical_assets	found	80	positive	thousands	CAD	2012-12-31		3241	Premises and equipment line on the balance sheet
+revenue	not disclosed					2012-12-31	12		lender; income statement rows 3279-3323 has no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	20,128	positive	thousands	CAD	2012-12-31	12	3291	unlabelled total of the interest income lines (16,327 + 2,721 + 1,080) on the statement of comprehensive loss
+net_income	found	5,343	negative	thousands	CAD	2012-12-31	12	3320	Net (loss) income in brackets; no non-controlling part shown; ties to cash flow row 3380
+cash_from_operations	found	3,926	positive	thousands	CAD	2012-12-31	12	3409	unlabelled total at the end of the operating section of the cash flow statement (rows 3371-3427); ties: -19,660 + 986 + 4 = -14,744 decrease in cash
+capital_expenditure	found	0	positive	thousands	CAD	2012-12-31	12	3416	Purchases of premises and equipment printed as a dash for 2012 (8 in 2011)

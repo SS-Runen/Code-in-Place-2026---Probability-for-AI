@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	65,380	positive	thousands	USD	2009-12-31		4425	balance sheet rows 4410-4447; ties to total liabilities and equity
+total_liabilities_and_equity	found	65,380	positive	thousands	USD	2009-12-31		4447	balance sheet; equals total assets
+equity	found	15,094	positive	thousands	USD	2009-12-31		4446	total stockholders' equity; also in the statement of stockholders' equity row 4545
+physical_assets	found	6,129	positive	thousands	USD	2009-12-31		4422	Property and equipment, net
+revenue	found	18,003	positive	thousands	USD	2009-12-31	12	4459	statement of operations shows one revenue line (Collaboration revenue) with no separate total line; it is the only revenue and equals Total revenue in selected data row 2984
+interest_or_investment_income	found	173	positive	thousands	USD	2009-12-31	12	4465	Interest income line of the statement of operations; interest expense (534) is separate
+net_income	found	29,183	negative	thousands	USD	2009-12-31	12	4467	Net loss; ties to first line of cash flow statement row 4557
+cash_from_operations	found	5,095	negative	thousands	USD	2009-12-31	12	4570	Net cash used in operating activities; no discontinued operations line
+capital_expenditure	found	85	negative	thousands	USD	2009-12-31	12	4572	Purchases of property and equipment

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,109	positive	thousands	USD	2009-12-31		2691	Consolidated balance sheet F-3; ties to total liabilities and stockholders' deficit 1,109
+total_liabilities_and_equity	found	1,109	positive	thousands	USD	2009-12-31		2710	Consolidated balance sheet F-3; 12,827 liabilities less 11,718 deficit = 1,109
+equity	found	11,718	negative	thousands	USD	2009-12-31		2709	Total stockholders' deficit printed in brackets; accumulated deficit and paid-in capital tie
+physical_assets	found	12	positive	thousands	USD	2009-12-31		2688	Property and equipment, net, one line on the balance sheet
+revenue	found	1,250	positive	thousands	USD	2009-12-31	12	2722	Total revenues, statements of operations F-4 (product licenses 401 plus services 849)
+interest_or_investment_income	not disclosed								No interest or investment income line on the statements of operations (rows 2719-2743 read); only interest expense
+net_income	found	5,640	negative	thousands	USD	2009-12-31	12	2739	Net loss; equals first line of cash flow statement (row 2815)
+cash_from_operations	found	1,620	negative	thousands	USD	2009-12-31	12	2830	Net cash used in operating activities, year 2009; no discontinued operations shown
+capital_expenditure	found	5	negative	thousands	USD	2009-12-31	12	2832	Purchase of property and equipment (5), investing activities

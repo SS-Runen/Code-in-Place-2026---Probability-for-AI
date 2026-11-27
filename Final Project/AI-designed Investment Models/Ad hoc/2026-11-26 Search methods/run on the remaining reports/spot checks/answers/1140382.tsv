@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	147,566	positive	units	USD	2010-06-30	12	301	Line PRODUCT REVENUES in the consolidated statements of operations (the only revenue line); statement states no scale
+interest_or_investment_income	not disclosed				USD	2010-06-30	12	326	No interest or investment income line; only "Other Income" 422 (row 326, not described as interest) and interest expense (71,954) in row 327
+capital_expenditure	not disclosed				USD	2010-06-30	12	387	No purchase of property and equipment in the cash flow statement; investing activities show only proceeds from reorganization 1,027; PP&E cost unchanged at 77,046 in note 7

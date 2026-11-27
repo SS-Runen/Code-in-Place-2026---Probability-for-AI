@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,519,899	positive	units	USD	2009-10-31	12	2561	Total revenues, consolidated statements of operations, FY2009 column (second column)
+interest_or_investment_income	not disclosed		positive	units	USD	2009-10-31	12		No interest or investment income line on the income statement (only Other income (expense), net)
+net_income	found	3,736,562	negative	units	USD	2009-10-31	12	2580	Net loss, FY2009 column; no owners-part split shown

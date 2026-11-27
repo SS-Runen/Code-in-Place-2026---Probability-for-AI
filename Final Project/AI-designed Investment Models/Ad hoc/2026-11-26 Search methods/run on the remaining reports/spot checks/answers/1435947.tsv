@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 301-320: only cash and equivalents and accounts receivable - related party; no property, plant or equipment line
+revenue	found	0	positive	units	USD	2011-06-30	12	329	REVENUES printed as $ 0 for the year ended June 30, 2011; statements of operations rows 325-339; shell company, development stage
+interest_or_investment_income	not disclosed								Read statements of operations rows 325-339: only interest expense (row 332); no interest, investment or dividend income line
+net_income	found	11,064	negative	units	USD	2011-06-30	12	334	NET LOSS printed in brackets for the year ended June 30, 2011; ties to cash flow statement row 365 and equity statement row 354
+cash_from_operations	found	11,857	negative	units	USD	2011-06-30	12	372	Net Cash Used by Operating Activities, year ended June 30, 2011, in brackets; cash 56 + 508 = 564 ties to balance sheet; total assets 564 = total liabilities and deficit 564
+capital_expenditure	not disclosed								Read cash flow statement rows 360-383: only operating and financing activities; no investing section and no purchase of property or equipment

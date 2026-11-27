@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Read statements of operations rows 491-508 (year ended 2010-03-31): no revenue line; the text (rows 360, 364) says no revenue was generated. Exploration stage company, not a bank or insurer.
+interest_or_investment_income	not disclosed								Read statements of operations rows 491-508: no interest or investment income line; the Interest line (row 498) is an expense.
+cash_from_operations	found	61,389	negative	units	USD	2010-03-31	12	531	Net Cash Used in Operating Activities; statement states no scale; statements are in US dollars (row 359); ties: net loss 224,136 on row 520 plus adjustments gives -61,389.
+capital_expenditure	found	0	positive	units	USD	2010-03-31	12	533	Acquisition of mineral properties printed as a dash for FY2010 (main capex line); acquisition of office equipment row 534 also a dash; Net Cash Used in Investing Activities (row 535) is a dash.

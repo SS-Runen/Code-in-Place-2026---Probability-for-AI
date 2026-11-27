@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	8,436	positive	units	USD	2012-11-30		260	Primary balance sheet is not in the text (statement pages are empty, only footers F-2 to F-5); value taken from MD&A sentence on total assets
+total_liabilities_and_equity	unclear		positive	units	USD	2012-11-30		260	Balance sheet is missing from the text; the closing total is not printed anywhere as such (MD&A gives total assets 8,436 and total liabilities 88,979)
+equity	unclear		negative	units	USD	2012-11-30		245	Balance sheet and statement of stockholders deficit missing from the text; no total equity or deficit figure printed (only accumulated deficit 160,293 at row 234 and working capital deficit 80,543 at row 246)
+physical_assets	not disclosed		positive	units	USD	2012-11-30		260	No property or equipment line in the text; balance sheet missing; current assets 8,436 equal total assets so none implied
+revenue	not disclosed		positive	units	USD	2012-11-30	12	255	Statement of operations missing from the text; MD&A says no revenues since inception
+interest_or_investment_income	not disclosed		positive	units	USD	2012-11-30	12		Statement of operations missing from the text; no interest or investment income mentioned
+net_income	found	52,918	negative	units	USD	2012-11-30	12	258	Net loss from MD&A sentence; statement of operations itself is missing from the text
+cash_from_operations	found	52,918	negative	units	USD	2012-11-30	12	250	Printed in brackets in the MD&A cash flow table; also row 264 says used; cash flow statement itself is missing from the text
+capital_expenditure	not disclosed		positive	units	USD	2012-11-30	12		Cash flow statement missing from the text; no capital expenditure mentioned
+shares	found	18,312,500	positive	units	USD	2013-06-26		40	Cover page; one class of common stock 0.001 par; currency column not applicable to shares

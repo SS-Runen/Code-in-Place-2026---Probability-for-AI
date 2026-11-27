@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,206,225	positive	thousands	CAD	2009-12-31		4085	consolidated balance sheet total
+total_liabilities_and_equity	found	1,206,225	positive	thousands	CAD	2009-12-31		4108	closing total of balance sheet
+equity	found	415,948	positive	thousands	CAD	2009-12-31		4107	shareholder's equity total, no non-controlling interest shown
+physical_assets	found	91,715	positive	thousands	CAD	2009-12-31		4080	property, plant and equipment (note 8), net
+revenue	found	783,697	positive	thousands	CAD	2009-12-31	12	3916	REVENUES line of consolidated statement of income
+interest_or_investment_income	not disclosed				CAD	2009-12-31	12	3916	income statement shows no interest or investment income line; only financial expenses
+net_income	found	66,830	positive	thousands	CAD	2009-12-31	12	3927	NET INCOME; non-controlling interest nil in 2009
+cash_from_operations	found	162,144	positive	thousands	CAD	2009-12-31	12	4003	cash provided by operating activities
+capital_expenditure	found	13,186	negative	thousands	CAD	2009-12-31	12	4006	additions to property, plant and equipment, printed in brackets

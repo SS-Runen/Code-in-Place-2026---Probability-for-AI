@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,655,553	positive	thousands	USD	2009-12-31		1709	Consolidated statements of financial condition, TOTAL ASSETS; ties to total liabilities and stockholders' equity row 1729
+total_liabilities_and_equity	found	1,655,553	positive	thousands	USD	2009-12-31		1729	Consolidated statements of financial condition, closing total; equals total assets row 1709
+equity	found	19,605	positive	thousands	USD	2009-12-31		1728	TOTAL STOCKHOLDERS' EQUITY, no non-controlling interest shown; 1,635,948 liabilities + 19,605 = 1,655,553
+revenue	not disclosed								Bank holding company; income statement rows 1735-1772 read; no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	87,710	positive	thousands	USD	2009-12-31	12	1745	Consolidated statements of operations, Total Interest Income, year ended 2009

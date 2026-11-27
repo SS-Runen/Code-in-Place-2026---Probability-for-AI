@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	45,825	positive	units	USD	2018-06-30		283	Balance sheet has no line named total assets; only TOTAL CURRENT ASSETS 45,825 (parent 13,995 + Showtime Sports Care 31,830); equals total liabilities and equity. Statement states no scale or currency; $ shown.
+total_liabilities_and_equity	found	45,825	positive	units	USD	2018-06-30		304	TOTAL LIABILITIES AND STOCKHOLDERS' EQUITY; ties to total current assets. Printed components (4,000+1,900+2,722-154,913) do not add to it; printed as is.
+equity	found	45,825	positive	units	USD	2018-06-30		303	TOTAL STOCKHOLDERS' EQUITY as printed; accounts payable and credit line are 0.
+physical_assets	not disclosed			units	USD	2018-06-30			No property, plant or equipment line on the balance sheet (assets are cash, treasury stock, websites, inventory).
+revenue	found	0	positive	units	USD	2018-06-30	12	311	REVENUE printed as $ 0 for year ended June 30, 2018.
+interest_or_investment_income	not disclosed			units	USD	2018-06-30	12		No interest, investment or dividend income line on the statement of operations.
+net_income	found	2,722	negative	units	USD	2018-06-30	12	340	NET (LOSS) $ (2,722); cash flow statement row 567 shows the same figure.
+capital_expenditure	not disclosed			units	USD	2018-06-30	12	574	Cash flows from investing activities printed as 0 with no PP&E purchase line; no capital expenditure line disclosed.

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	20,831,013	positive	units	USD	2010-10-31	12	403	Statements of Income rows 400-422, columns headed 2009 2010 so latest is 2010 (second column); line Net sales; the 254,754 pick of row 723 was not read and is not taken
+interest_or_investment_income	not disclosed								Rows 400-422 read: income statement shows only interest expense (row 412), no interest or investment income line
+net_income	found	462,227	positive	units	USD	2010-10-31	12	415	Statements of Income row 415; ties to cash flow row 443 and equity statement row 433

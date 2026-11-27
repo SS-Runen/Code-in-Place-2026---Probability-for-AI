@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 854-875 (Dec 31, 2009) shows only cash and cash equivalents as an asset (total assets 134); no property, plant or equipment line. Search-hit rows 253-254 and 1360-1363 are text about office location and a director's background, not a balance sheet line.
+interest_or_investment_income	not disclosed								Statement of operations rows 880-892 shows only Revenue (dash), general and administrative expenses and net loss; no interest, investment or dividend income line.
+capital_expenditure	not disclosed								Cash flow statement rows 915-933 has operating and financing sections only; no investing section and no payment for property, plant or equipment.

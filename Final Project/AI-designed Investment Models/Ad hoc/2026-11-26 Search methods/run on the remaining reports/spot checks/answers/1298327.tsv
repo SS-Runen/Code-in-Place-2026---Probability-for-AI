@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 152-171) shows only cash as an asset; no property or equipment line
+revenue	not disclosed								Statements of Operations (rows 176-193) has no revenue line; only cover row 47 prints Revenues $-0-; not taken as the statement value
+interest_or_investment_income	not disclosed								Statements of Operations rows 176-193 show no interest or investment income; only a merger break up fee 7,600 in other income and interest expense printed as a dash
+net_income	found	13,517	negative	units	USD	2009-12-31	12	189	Net Loss in brackets on Statements of Operations; ties to cash flow row 249 and equity statement row 239
+capital_expenditure	not disclosed								Cash flow statement rows 245-263 has no investing activities section and no purchase of property or equipment

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	2,417,739	positive	thousands	USD	2010-04-01	12	1772	Total revenues, consolidated statements of operations of Marquee Holdings Inc., 52 weeks ended April 1, 2010 (latest column); admissions plus concessions plus other theatre ties to total
+interest_or_investment_income	found	240	negative	thousands	USD	2010-04-01	12	1791	Investment income line printed in brackets (240 ) under Other expense (income), i.e. income shown as a negative expense; 52 weeks ended April 1, 2010; MD&A row 1405 states investment income was $240,000
+net_income	found	39,654	positive	thousands	USD	2010-04-01	12	1797	Net earnings (loss), consolidated statements of operations, no non-controlling split shown; ties to first line of cash flow statement (row 1856) and balance sheet accumulated deficit change (237,586 to 197,932)

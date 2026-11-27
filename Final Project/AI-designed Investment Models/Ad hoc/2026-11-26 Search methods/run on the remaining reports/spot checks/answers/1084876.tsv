@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	87,053	positive	thousands	USD	2010-12-31	12	3100	Net sales, consolidated statements of operations, year ended December 31, 2010 (rows 3096-3135 read)
+net_income	found	2,605	negative	thousands	USD	2010-12-31	12	3123	Net loss attributable to RAE Systems Inc. (owners' part); total net loss incl. noncontrolling interest is 5,905 at row 3119; ties to cash flow row 3186 and equity statement row 3167
+cash_from_operations	found	3,776	positive	thousands	USD	2010-12-31	12	3214	Net cash provided by operating activities, total incl. discontinued operations (continuing operations 4,833 at row 3212; discontinued (1,057) at row 3213); entry 302 ruling

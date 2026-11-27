@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	17,000	positive	units	USD	2016-12-31		495	Registrant Carey Credit Income Fund 2018 T, statement of assets and liabilities rows 490-507 (no scale stated, so units); the 305,432 and 178,066 figures at rows 884 and 897 belong to the Master Fund (Carey Credit Income Fund), not the registrant
+total_liabilities_and_equity	not disclosed								Registrant balance sheet (rows 490-507) prints Total liabilities 17,000 (row 498) and Net Assets as a dash but no closing total of liabilities plus net assets line; rows 490-507 read
+equity	found	0	positive	units	USD	2016-12-31		505	Total net assets printed as a dash (also Net Assets row 500); printed as a dash; registrant has issued no shares
+physical_assets	not disclosed								Balance sheet rows 494-495 lists only Due from Advisors; no property or equipment line; row 391 says no real estate or physical properties owned
+revenue	not disclosed								Fund (BDC feeder, no investment operations yet): statement of operations rows 509-522 shows no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	not disclosed								Registrant statement of operations rows 509-522 has no interest, investment or dividend income line (only expenses); the 12,120 interest income at row 914 is the Master Fund
+net_income	found	0	positive	units	USD	2016-12-31	9.5	522	Net increase in net assets resulting from operations printed as a dash; printed as a dash; period from formation 2016-03-18 to 2016-12-31 (about 9.5 months); ties to row 532 of the cash flow statement
+cash_from_operations	found	0	positive	units	USD	2016-12-31	9.5	538	Net cash provided by operating activities printed as a dash; printed as a dash; period from formation 2016-03-18 to 2016-12-31 (about 9.5 months); the 190,992 used at row 1012 is the Master Fund
+capital_expenditure	not disclosed								Registrant cash flow statement rows 526-541 has no investing activities or property purchase line

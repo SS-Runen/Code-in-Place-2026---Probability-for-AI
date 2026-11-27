@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-06-30		102	Printed as a dash on the balance sheet (rows 99-114); statement states no scale; 10-Q for quarter ended June 30, 2010
+total_liabilities_and_equity	found	0	positive	units	USD	2010-06-30		114	Printed as a dash; ties to total assets (dash); total liabilities 12,041 plus deficit (12,041) = 0
+equity	found	12,041	negative	units	USD	2010-06-30		113	Total stockholder's equity (deficit) printed in brackets; ties to row 106 total liabilities 12,041
+physical_assets	not disclosed								Balance sheet rows 99-114 show no assets at all (total assets a dash); no PP&E line
+revenue	found	0	positive	units	USD	2010-06-30	3	135	Net sales printed as a dash for the three months ended June 30, 2010 (statement of operations rows 128-146); rows 546 and 563 say no revenues
+interest_or_investment_income	not disclosed								Statement of operations rows 128-146 shows no interest or investment income line
+net_income	found	3,750	negative	units	USD	2010-06-30	3	142	Net (loss) for the three months ended June 30, 2010 in brackets; nine months loss 12,517 ties to cash flow row 168
+cash_from_operations	found	3,481	negative	units	USD	2010-06-30	9	172	Net cash (used in) operating activities for the nine months ended June 30, 2010; ties: loss 12,517 plus payable change 9,036 = 3,481 used
+capital_expenditure	not disclosed								Cash flow statement rows 160-182 has no investing activities and no capital expenditure line

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,157,593	positive	thousands	USD	2009-12-31		3842	Consolidated Balance Sheets, Total Assets
+total_liabilities_and_equity	found	1,157,593	positive	thousands	USD	2009-12-31		3861	Total Liabilities and Stockholders' Equity
+equity	found	316,084	positive	thousands	USD	2009-12-31		3860	Total Stockholders' Equity; no non-controlling interest shown
+physical_assets	not disclosed		positive	thousands	USD	2009-12-31		3842	Consolidated balance sheet (rows 3826-3842) has no property, plant, equipment or fixed assets line; any fixed assets are inside Other assets (26,049, row 3841) and not shown separately; read all notes, none gives a PP&E balance
+revenue	found	320,669	positive	thousands	USD	2009-12-31	12	3880	Total Operating Revenues (insurance company; includes net earned premiums 232,002)
+interest_or_investment_income	found	29,332	positive	thousands	USD	2009-12-31	12	3874	Net investment income, income statement line
+net_income	found	44,363	positive	thousands	USD	2009-12-31	12	3894	Net Income; no non-controlling interest shown
+cash_from_operations	found	86,878	positive	thousands	USD	2009-12-31	12	3999	Net Cash Provided By Operating Activities - Total; same 86,878 as the continuing operations line (row 3997) since discontinued operations were nil in 2009
+capital_expenditure	found	0	positive	thousands	USD	2009-12-31	12	4006	Cost of fixed asset purchases, printed as a dash for 2009 (the 2008 and 2007 columns are in brackets); no other such line
+shares	found	17,181,106	positive	units	USD	2010-03-03		49	Cover page common stock outstanding on March 3, 2010; only one class; currency not applicable to a share count

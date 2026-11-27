@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	684,099	positive	thousands	CAD	2014-12-31		1112	consolidated balance sheet total of assets (rows 1098-1112); ties to total liabilities 119,782 plus equity 564,317
+total_liabilities_and_equity	found	684,909	positive	thousands	CAD	2014-12-31		1131	printed 684,909 (2013: 480,623) differs from total assets 684,099 (2013: 480,263); 119,782 + 564,317 = 684,099 so the printed closing total looks like a typo in the report; copied as printed
+equity	found	564,317	positive	thousands	CAD	2014-12-31		1130	total equity per balance sheet; equals December 31, 2014 total equity in statement of changes in equity row 1195
+physical_assets	found	165,491	positive	thousands	CAD	2014-12-31		1110	Property, plant and equipment (note 9), net, one line
+revenue	not disclosed								exploration and development company; consolidated statements of comprehensive loss (rows 1137-1168) show expenses only and no revenue or sales line; row 792 is a project economics figure from the management text and not a statement line
+interest_or_investment_income	found	1,668	positive	thousands	CAD	2014-12-31	12	1149	Interest and other income line of the income statement
+net_income	found	11,155	negative	thousands	CAD	2014-12-31	12	1158	Net loss for the year; ties to first line of cash flow statement row 1204
+cash_from_operations	found	7,777	negative	thousands	CAD	2014-12-31	12	1221	Net cash used in operating activities
+capital_expenditure	found	65,200	negative	thousands	CAD	2014-12-31	12	1225	Expenditures on property, plant and equipment; separate line row 1224 expenditures on exploration and evaluation (79,091) not taken

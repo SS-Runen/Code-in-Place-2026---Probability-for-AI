@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 360-380 shows only cash; no property, plant or equipment line (row 238 hit is a biography line, not an asset)
+interest_or_investment_income	not disclosed								Statement of operations rows 385-406 shows no interest or investment income line
+cash_from_operations	found	14,594	negative	units	USD	2009-12-31	12	461	Net Cash Used in Operating Activities for the year ended 2009-12-31 (rows 448-461); ties to net loss 11,869 and accounts payable change 2,725
+capital_expenditure	not disclosed								Statement of cash flows rows 448-468 has operating and financing activities only; no investing activities and no capital expenditure line

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	79,488,647	positive	units	USD	2010-03-31		98	Balance sheet states no scale; consolidated balance sheet of the development stage company
+total_liabilities_and_equity	found	79,488,647	positive	units	USD	2010-03-31		113	Printed closing total; the printed liabilities line (row 103 1,268,601) plus equity 78,220,046 does not sum to it
+equity	found	78,220,046	positive	units	USD	2010-03-31		112	Printed under the label (Deficiency) in Stockholders' Equity on the balance sheet; the equity statement row 159 shows a total of 79,488,647 for the same date, which differs
+physical_assets	not disclosed		positive	units	USD	2010-03-31			No property, plant and equipment line on the balance sheet; only cash and Equity in investment in affiliate 79,477,749 (row 97)
+revenue	not disclosed		positive	units	USD	2010-03-31	12		Income statement has no revenue line; text row 222 says no revenues were earned
+interest_or_investment_income	not disclosed		positive	units	USD	2010-03-31	12		No interest, investment or dividend income line in the statement of losses
+net_income	found	571,182	negative	units	USD	2010-03-31	12	127	Net Loss printed in brackets
+cash_from_operations	found	48,931	negative	units	USD	2010-03-31	12	176	Net cash (used in) operating activities printed in brackets
+capital_expenditure	not disclosed		positive	units	USD	2010-03-31	12	185	Only line Payment for assets purchase shows (887,593) in the inception to date column; the latest year column is blank
+shares	found	31,816,277	positive	units	USD	2010-03-31		26	Cover page, common stock outstanding at March 31, 2010; balance sheet text (rows 107-108) states other figures 100,713,941 and 172,713,941 shares and the equity statement shows 222,713,941

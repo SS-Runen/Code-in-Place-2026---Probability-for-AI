@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	376,306	positive	thousands	USD	2017-12-31		1595	Consolidated Balance Sheets, Total assets
+total_liabilities_and_equity	found	376,306	positive	thousands	USD	2017-12-31		1620	Total liabilities and stockholders' equity
+equity	found	351,537	positive	thousands	USD	2017-12-31		1619	Total stockholders' equity; no non-controlling interests shown
+physical_assets	not disclosed				USD	2017-12-31			Registrant is a BDC; balance sheet has no property, plant and equipment line (assets are investments at fair value, cash, receivables); item 2 says it owns no real estate
+revenue	found	20,070	positive	thousands	USD	2017-12-31	12	1649	Total investment income, year ended 2017-12-31
+interest_or_investment_income	found	16,346	positive	thousands	USD	2017-12-31	12	1646	Interest income line of the statement of operations; paid-in-kind interest income 32 (row 1647) and fee income 3,692 (row 1648) are separate lines
+net_income	found	20,140	positive	thousands	USD	2017-12-31	12	1674	Net increase (decrease) in net assets resulting from operations (bottom line); net investment income is 6,149 (row 1667)
+cash_from_operations	found	204,410	negative	thousands	USD	2017-12-31	12	1764	Net cash provided by (used in) operating activities, printed in brackets
+capital_expenditure	not disclosed				USD	2017-12-31	12		No capital expenditure line in the cash flow statement; the only investing-type line is Purchases of investments (271,224) row 1743, which is portfolio investments and not property, plant and equipment
+shares	found	31,694,536	positive	units	USD	2018-03-09		53	Cover page: Class T common stock outstanding as of March 9, 2018; the cover registers Class A, D and I too but states no shares outstanding for them (row 902-906 table in Item 5 shows none outstanding)

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	26,762	positive	thousands	USD	2009-12-31	12	6245	Bank holding company; no total revenue line; taken Total interest and dividend income of the consolidated statement of operations (non-interest income total is 1,941 at row 6266)
+net_income	found	45,487	negative	thousands	USD	2009-12-31	12	6284	NET (LOSS) INCOME, printed in brackets; no minority share in 2009 (printed as a dash)
+cash_from_operations	found	2,690	negative	thousands	USD	2009-12-31	12	6365	Net cash (used in) provided by operating activities, printed in brackets
+capital_expenditure	found	70	negative	thousands	USD	2009-12-31	12	6378	Purchases of premises and equipment, net, printed in brackets

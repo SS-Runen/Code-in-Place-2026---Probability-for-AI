@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	121,199,736	positive	units	USD	2009-12-31	12	3724	Unlabeled total under Room revenues 118,959,822 and Other hotel operations revenues 2,239,914 in the consolidated statements of operations (row 3717); no scale words printed so units
+capital_expenditure	found	14,810,896	negative	units	USD	2009-12-31	12	3801	Main line: Land and hotel acquisitions and construction in progress; the other investing line Purchases of other property and equipment (6,613,397) is at row 3802; both printed in brackets

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 898-928: only current assets, Patents (row 908) and Lease deposits (row 909) as other assets; no property, plant and equipment line; hit row 1653 is about a director, not an asset
+interest_or_investment_income	not disclosed								Read statement of operations rows 932-956: only Interest expense (row 949); no interest, investment or dividend income line; hit rows 675, 680, 1491, 1496 are about promissory notes owed by the company
+net_income	found	463,060	negative	units	USD	2008-12-31	12	953	Net loss for year ended 2008-12-31 in statement of operations; ties to cash flow row 965 and equity statement row 1018 and retained deficit change at rows 926 and 1019; balance sheet ties 46,841 both sides (rows 911 and 928)
+capital_expenditure	not disclosed								Read cash flow statement rows 960-996: investing activities show only Patent acquisition costs (dash for 2008, row 979) and Lease deposits (dash, row 980); no payment for property, plant and equipment; no capex line hit

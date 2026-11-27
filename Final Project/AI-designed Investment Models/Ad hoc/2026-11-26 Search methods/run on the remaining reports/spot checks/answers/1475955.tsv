@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 447-467 has no property, plant or equipment line (only cash and prepaid expenses); row 264 says the Company neither rents nor owns any properties
+revenue	not disclosed								Statement of operations rows 472-485 has no revenue line (starts with operating expenses); only the selected data table at row 152 prints net sales/operating revenues as $ 0 for FY ended 2010-09-30 and the program pick 0 comes from there
+interest_or_investment_income	not disclosed								Statement of operations rows 472-485 shows only interest expense (467), no interest or investment income line
+capital_expenditure	not disclosed								Cash flow statement rows 511-530 has no investing activities and no capital expenditure line

@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	286,611	positive	thousands	USD	2009-09-30		3700	Consolidated balance sheet total, unlabeled line after other assets
+total_liabilities_and_equity	found	286,611	positive	thousands	USD	2009-09-30		3736	Closing total below total stockholders' equity (deficit)
+equity	found	162,486	negative	thousands	USD	2009-09-30		3735	Total stockholders' equity (deficit) printed in brackets
+physical_assets	found	139,268	positive	thousands	USD	2009-09-30		3694	Property, plant and equipment net of accumulated depreciation (unlabeled subtotal line); 4,573 is only land
+revenue	found	332,998	positive	thousands	USD	2009-09-30	12	3747	Net sales, year ended September 30, 2009

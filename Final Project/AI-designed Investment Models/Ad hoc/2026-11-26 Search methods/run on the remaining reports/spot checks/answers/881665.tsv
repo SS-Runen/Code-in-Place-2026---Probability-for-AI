@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	14,472	positive	thousands	USD	2010-12-31		792	Net property, plant and equipment line of the consolidated balance sheet (rows 772-817); search program pick 2,763 (row 785) is only land and land improvements
+revenue	found	131,900	positive	thousands	USD	2010-12-31	12	826	Net sales, consolidated statements of operations (rows 822-839), year ended December 31, 2010; no separate total revenue line
+interest_or_investment_income	not disclosed							833	Read income statement rows 822-839: only "Interest, net 14,796" under other expense (income), an expense (MD&A row 538 calls it interest expense); no interest or investment income line
+net_income	found	16,729	positive	thousands	USD	2010-12-31	12	838	Net income, consolidated statements of operations; ties to first line of cash flow statement (row 887) and retained deficit statement (row 868)

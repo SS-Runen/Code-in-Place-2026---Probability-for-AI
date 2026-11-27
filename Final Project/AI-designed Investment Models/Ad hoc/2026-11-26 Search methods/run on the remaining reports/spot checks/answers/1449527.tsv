@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 387-417 (consolidated, 2010) has no property, plant and equipment or fixed asset line; assets are cash, receivables, inventory, prepaid expenses and debt issue costs only; no search hits for this item
+revenue	found	197,578	positive	units	USD	2010-12-31	12	424	Line named Sales in the consolidated statements of operations (rows 421-441); no scale stated so units; 2009 column printed as dashes
+interest_or_investment_income	not disclosed								Statements of operations rows 421-441 read: no interest, investment or dividend income line; only interest expense (row 433); no search hits for this item
+capital_expenditure	not disclosed								Cash flow statement rows 470-517: investing activities total printed as dashes (row 495) with no line for purchase of property, plant and equipment; no search hits for this item

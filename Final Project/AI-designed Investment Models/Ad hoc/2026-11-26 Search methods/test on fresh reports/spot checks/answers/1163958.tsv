@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	11,820	positive	thousands	USD	2009-12-27		1887	Furniture and equipment, net of accumulated depreciation; the only PP&E-type line on the consolidated balance sheet
+revenue	found	340,877	positive	thousands	USD	2009-12-27	12	1925	Service revenues, consolidated statements of operations (the 1483 pick is not the statement)
+interest_or_investment_income	not disclosed			thousands	USD	2009-12-27	12	1936	Only Interest expense, net 15,140 is shown; no interest or investment income line
+net_income	found	51,175	negative	thousands	USD	2009-12-27	12	1942	Net loss attributable to MSN (owners' part); consolidated net loss is (50,708) at row 1940

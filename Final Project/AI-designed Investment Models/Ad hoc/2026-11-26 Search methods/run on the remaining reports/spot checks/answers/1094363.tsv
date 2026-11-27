@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	76,733	positive	units	USD	2009-12-31		802	Balance sheet line "Property and equipment, at cost, net of accumulated depreciation of $119,920"; the pick 196653 at row 1150 is not this line
+interest_or_investment_income	not disclosed							848	Income statement shows only interest expense, net (rows 848-849); no interest or investment income line
+cash_from_operations	found	519,379	negative	units	USD	2009-12-31	12	922	Net cash used in operating activities
+capital_expenditure	found	10,547	positive	units	USD	2009-12-31	12	924	Line "Purchase of equipment, net" printed 10,547 without brackets for 2009 (same figure as net cash used in investing, row 925); 2008 column shows (4,202) and (112,000)

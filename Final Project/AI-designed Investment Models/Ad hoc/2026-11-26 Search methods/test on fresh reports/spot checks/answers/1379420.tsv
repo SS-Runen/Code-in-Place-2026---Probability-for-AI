@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	113,955	positive	thousands	USD	2010-06-30	12	4377	Net sales in consolidated statements of operations (Rafaella Apparel Group); structure pick 99781 at row 5929 not used
+interest_or_investment_income	not disclosed			thousands	USD	2010-06-30	12		No interest or investment income line; income statement shows only Interest expense net 10527 and a combined line Interest expense (income) and other financing net
+net_income	found	903	positive	thousands	USD	2010-06-30	12	4388	Net income (loss) line; no owners-only split (net loss available to common is (3,097) after preferred dividends)

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,900	positive	units	USD	2009-09-30		709	Case Financial, Inc. 10-K for the year ended 2009-09-30; consolidated balance sheet
+total_liabilities_and_equity	found	1,900	positive	units	USD	2009-09-30		726
+equity	found	1,652,946	negative	units	USD	2009-09-30		725	Total stockholders' equity (deficit), printed in brackets
+physical_assets	found	0	positive	units	USD	2009-09-30		1209	The balance sheet has no property and equipment line; Note 4 shows gross 20,239 less accumulated depreciation (20,239) giving net $ 0
+revenue	found	0	positive	units	USD	2009-09-30	12	735	Net Revenue printed as a dash; the statement of operations is headed Unaudited in the text but is within the audited financial statements; discontinued operations gain of 39,687 is shown separately and not counted as revenue
+interest_or_investment_income	found	0	positive	units	USD	2009-09-30	12	746	Interest income printed as a dash for 2009 (10,270 in 2008)
+net_income	found	737,688	negative	units	USD	2009-09-30	12	754	Net income (loss), printed in brackets
+cash_from_operations	found	100,836	negative	units	USD	2009-09-30	12	800	Net cash (used by) provided by operating activities, printed in brackets
+capital_expenditure	not disclosed		positive	units	USD	2009-09-30	12	802	No purchase of property and equipment line; investing activities printed as a dash
+shares	found	40,685,145	positive	units	USD	2010-01-04		87	Cover page, one class of common stock; the balance sheet shows 29,185,145 at 2009-09-30; scale and currency entries for shares are not applicable

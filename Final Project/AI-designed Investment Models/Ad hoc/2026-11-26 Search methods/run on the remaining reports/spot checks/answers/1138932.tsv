@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 797-839) shows only parts: royalty interest 199,484; proved 13,638,649; unproved 5,672,784; other property and equipment net 98,647 (row 814); no single net PP&E total line; note 8 at rows 1065-1070 shows only the 98,647 equipment part
+cash_from_operations	found	735,849	negative	units	USD	2009-12-31	12	918	Net cash used in operating activities; printed in brackets; net loss 10,078,577 on row 899 ties to the income statement row 866; cash at end 582,566 ties to balance sheet row 802
+capital_expenditure	found	1,750	negative	units	USD	2009-12-31	12	920	Additions to oil and gas properties, main investing capex line; printed in brackets; the other line, purchase of other property and equipment (row 922), is a dash for 2009

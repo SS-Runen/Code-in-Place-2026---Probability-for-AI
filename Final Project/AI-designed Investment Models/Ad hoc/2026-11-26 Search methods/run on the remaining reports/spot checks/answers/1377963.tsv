@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2010-05-31		561	No PP&E line on the balance sheet; only Software not yet in service (printed as a dash for 2010); note 1 says the company has no long-lived assets
+revenue	not disclosed				USD	2010-05-31	12	323	No revenue line in the statement of expenses; MD&A says no revenues to date; 36197 at row 626 is an unaudited pro forma FY2009 figure
+interest_or_investment_income	not disclosed				USD	2010-05-31	12	453	Statement shows only Interest Expense 46,203; no interest or investment income line
+net_income	found	447,113	negative	units	USD	2010-05-31	12	454	Net Loss before deemed dividend of 70; net loss available to common is 447,183 (row 456); ties to cash flow row 470
+cash_from_operations	found	348,612	negative	units	USD	2010-05-31	12	479	Net Cash Used in Operating Activities for year ended May 31 2010
+capital_expenditure	not disclosed				USD	2010-05-31	12	479	Cash flow statement has no investing activities section and no purchase of property or equipment

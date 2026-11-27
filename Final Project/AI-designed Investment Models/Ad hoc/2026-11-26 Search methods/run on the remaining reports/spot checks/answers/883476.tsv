@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	993,854,746	positive	units	USD	2009-12-31		3568	Consolidated balance sheet F-2; scale not stated so units
+total_liabilities_and_equity	found	993,854,746	positive	units	USD	2009-12-31		3587	Ties to total assets
+equity	found	727,810	positive	units	USD	2009-12-31		3586	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	21,370,479	positive	units	USD	2009-12-31		3562	Premises and equipment, net
+revenue	not disclosed				USD	2009-12-31	12	3605	Bank statement of operations has no total revenue line (total interest income 44,903,184 and total other income 3,764,617 shown separately); the row 4019 Revenues of 0 belongs to the discontinued mortgage subsidiary only
+interest_or_investment_income	found	44,903,184	positive	units	USD	2009-12-31	12	3605	Total interest income
+net_income	found	35,544,473	negative	units	USD	2009-12-31	12	3631	Net income (loss) in brackets; equals cash flow first line row 3715
+cash_from_operations	found	897,768	negative	units	USD	2009-12-31	12	3738	Net cash provided by (used in) operating activities, printed in brackets; includes discontinued operations line
+capital_expenditure	found	126,516	negative	units	USD	2009-12-31	12	3750	Purchase of premises and equipment, printed in brackets

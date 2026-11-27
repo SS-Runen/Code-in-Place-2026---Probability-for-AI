@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Quarterly 10-Q; income statement for the three months ended March 31, 2010 (rows 83-102) has no interest or investment income line, only interest expense (row 98); search file lists 0 hits; read rows 51-171 and 217-221
+net_income	found	640,553	negative	units	USD	2010-03-31	3	102	Quarterly 10-Q (Synergx Systems); net loss for the three months ended March 31, 2010 printed in brackets; scale not stated so units; same figure in EPS note row 219; 1,042,724 at rows 129 and 142 is the six-month figure

@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	3,074	positive	thousands	USD	2009-12-31		890	Property and equipment at cost, net of accumulated depreciation, balance sheet Consolidated Balance Sheets (rows 878-919); program pick 216 is only the Equipment line of Note D
+revenue	found	83,237	positive	thousands	USD	2009-12-31	12	931	Total revenue, Consolidated Income Statements year ended 2009 (rows 924-956); program pick 8907 is total cost of revenue
+net_income	found	13,459	positive	thousands	USD	2009-12-31	12	949	Net income, income statement; ties to first line of cash flow statement (row 1002) and to equity statement (row 985); no separate owners' part shown
+cash_from_operations	found	23,586	positive	thousands	USD	2009-12-31	12	1018	Net cash provided by operating activities, Consolidated Statements of Cash Flows 2009; no discontinued operations line; ending cash 57,974 ties to balance sheet
+capital_expenditure	found	1,186	negative	thousands	USD	2009-12-31	12	1020	Purchase of property and equipment, printed in brackets, cash flow statement 2009; program pick -2340 is the 2007 column

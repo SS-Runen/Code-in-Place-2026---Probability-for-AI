@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2017-12-31		634	printed as a dash (shell company, cash is a dash); balance sheet rows 626-660
+total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		659	printed as a dash on the line "Total liabilities and stockholders' deficit" (rows 658-659); ties to total assets 0 (liabilities 1,000 + deficit (1,000))
+equity	found	1,000	negative	units	USD	2017-12-31		656	Total stockholders' deficit (1,000) at 2017-12-31; ties to rows 640 and 659; statement of stockholders' deficit row 712 agrees (it prints APIC 3,918 instead of 3,981, a typo that does not affect the total)
+physical_assets	not disclosed								balance sheet rows 626-660 show only cash (a dash) as an asset; no property, plant or equipment line
+revenue	found	0	positive	units	USD	2017-12-31	12	670	printed as a dash on the statement of operations (rows 665-686); company has no revenue since inception
+interest_or_investment_income	not disclosed								statement of operations rows 665-686 has no interest, investment or dividend income line
+capital_expenditure	not disclosed								cash flow statement rows 717-736 has only operating activities and net cash from operations is a dash; no investing section, no capital expenditure line

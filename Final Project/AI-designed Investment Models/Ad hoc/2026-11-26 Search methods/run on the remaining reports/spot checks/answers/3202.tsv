@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	802.8	positive	millions	USD	2009-12-31		1488	Alaska Airlines, Inc. (registrant) balance sheet; unlabeled total of shareholder's equity (paid-in capital 649.9, AOCI loss 240.0, retained earnings 392.9); ties to total liabilities and equity 4,541.3 at row 1489 and to the equity statement total at row 1605
+revenue	found	3,006.0	positive	millions	USD	2009-12-31	12	1505	Total Operating Revenues in the statements of operations; 744.8 at row 907 is the fourth quarter table
+interest_or_investment_income	found	38.6	positive	millions	USD	2009-12-31	12	1526	Interest income under Nonoperating Income (Expense) in the statements of operations; 9.4 at row 927 is the quarterly column
+net_income	found	109.7	positive	millions	USD	2009-12-31	12	1533	Net Income (Loss) in the statements of operations; equals the first line of the cash flow statement (row 1614) and the 2009 net income in the equity statement (row 1587)
+cash_from_operations	found	284.6	positive	millions	USD	2009-12-31	12	1629	Net cash provided by operating activities in the statements of cash flows
+capital_expenditure	found	357.6	negative	millions	USD	2009-12-31	12	1635	Total property and equipment additions (printed in brackets) in the investing section; parts at rows 1632 to 1634 (aircraft and deposits 293.7, other flight equipment 26.3, other property and equipment 37.6)

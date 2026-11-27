@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	177,895	positive	thousands	USD	2010-09-24	12	1748	Total revenue line of the consolidated statements of operations (rows 1739-1769), fiscal year 2010; matches search picks
+interest_or_investment_income	not disclosed								Read income statement rows 1739-1769: only "Other income (expense), net" (row 1759, (1,211)) is shown, no interest or investment income line; the only hit row 2684 is a tax-rate reconciliation line, not income
+net_income	found	2,396	negative	thousands	USD	2010-09-24	12	1762	Net income (loss) line printed in brackets (2,396); ties to cash flow statement row 1816 and equity statement row 1799

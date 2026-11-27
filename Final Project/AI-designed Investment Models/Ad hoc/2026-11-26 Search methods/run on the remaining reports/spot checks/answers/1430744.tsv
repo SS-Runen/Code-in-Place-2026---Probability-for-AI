@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	204,460	positive	units	USD	2010-12-31	12	250	Parking Revenue, only revenue line of the consolidated statement of operations
+interest_or_investment_income	not disclosed				USD	2010-12-31	12		No interest or investment income line in the statement of operations (only accrued interest expense on the balance sheet)
+cash_from_operations	found	944,444	negative	units	USD	2010-12-31	12	295	Net cash (used in) provided by operating activities, printed in brackets
+capital_expenditure	found	0	positive	units	USD	2010-12-31	12	297	Purchase of property and equipment printed as a dash for 2010 (17,000 in the 2009 period)

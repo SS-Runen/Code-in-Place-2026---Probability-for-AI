@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2013-09-30		71	Condensed balance sheet at September 30, 2013; Total assets $ 2,000 (same at May 15, 2013); statement states no scale
+total_liabilities_and_equity	found	2,000	positive	units	USD	2013-09-30		93	Label 'Total Liabilities and Stockholders' Equity' on rows 92-93; ties to total assets 2,000 (liabilities 1,150 plus equity 850)
+equity	found	850	positive	units	USD	2013-09-30		90	Total Stockholders' Equity at September 30, 2013 (1,600 at May 15, 2013); no non-controlling interests
+physical_assets	not disclosed								Balance sheet (rows 63-94) holds only cash as an asset; no property, plant or equipment line; shell company
+interest_or_investment_income	not disclosed								Statement of operations rows 100-112 shows only Revenue (dash), operating expenses and net loss; no interest or investment income line
+net_income	found	0	positive	units	USD	2013-09-30	3	111	Quarterly report: three months ended September 30, 2013 column printed as a dash (net loss $ -); inception (May 1, 2013) to date column shows (1,343) which ties to the cash flow statement row 132
+capital_expenditure	not disclosed								Cash flow statement rows 124-149 has only operating (net loss, accrued liabilities) and financing lines; no capital expenditure

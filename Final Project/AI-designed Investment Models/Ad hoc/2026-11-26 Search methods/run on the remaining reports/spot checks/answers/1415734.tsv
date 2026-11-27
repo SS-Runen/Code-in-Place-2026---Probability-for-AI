@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 355-373 (Cash, Prepaid expenses, Total Current Assets = Total Assets) shows no property, plant and equipment line.
+revenue	not disclosed								Statements of operations rows 378-393 show only general and administrative expenses and net loss, no revenue or sales line; the report says no revenues (row 41) and no sales to date (row 455). Development stage company, not a bank or insurer; missing line read as not disclosed.
+interest_or_investment_income	not disclosed								Statements of operations rows 378-393 show no interest, investment or dividend income line.
+net_income	found	20,470	negative	units	USD	2010-12-31	12	387	Net Loss for year ended 2010 on statements of operations; ties to net loss in cash flow statement row 430 and equity statement row 416. Scale not stated, taken as units.
+capital_expenditure	not disclosed								Cash flow statement rows 422-447 has only operating and financing activities, no investing activities or purchase of property and equipment.

@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 340-356) shows only cash as an asset (Total Assets 25,017 = cash); no property, plant or equipment line; hit row 114 is business text, not a statement line
+interest_or_investment_income	not disclosed								Statements of operations (rows 361-372) read: revenue dash, expenses, loss before taxes, no interest or investment income line
+net_income	found	18,632	negative	units	USD	2010-04-30	12	372	Net loss for year ended April 30, 2010 printed (18,632); ties to cash flow row 399 and equity statement row 390; scale not stated so units
+cash_from_operations	found	14,292	negative	units	USD	2010-04-30	12	402	Net cash provided by (used in) operating activities printed (14,292) for the year; ties: -18,632 + 4,340 = -14,292; cash 199 + 24,818 = 25,017 matches balance sheet
+capital_expenditure	found	0	positive	units	USD	2010-04-30	12	404	(Purchases)/disposal of equipment printed as a dash for the year ended April 30, 2010

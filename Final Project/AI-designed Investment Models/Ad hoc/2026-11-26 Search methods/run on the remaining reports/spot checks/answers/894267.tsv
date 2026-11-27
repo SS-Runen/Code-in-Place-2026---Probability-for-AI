@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	552,412	positive	thousands	USD	2009-12-31		2150	Consolidated Statements of Condition (rows 2132-2170), dollars in thousands; ties to total liabilities and equity
+total_liabilities_and_equity	found	552,412	positive	thousands	USD	2009-12-31		2169	Consolidated Statements of Condition; equals total assets
+equity	found	12,055	positive	thousands	USD	2009-12-31		2168	Total shareholders' equity; ties to statement of changes in equity row 2268 (12,055); no non-controlling interest shown
+physical_assets	found	5,489	positive	thousands	USD	2009-12-31		2146	Premises and equipment as one line on the balance sheet
+revenue	not disclosed								Bank holding company; no total revenue line; legitimate missing item (entry 344). Read income statement rows 2175-2228 (total interest income 28,595 and total noninterest income 6,246 not taken as revenue)

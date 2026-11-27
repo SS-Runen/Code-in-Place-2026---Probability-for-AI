@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	7,737	negative	thousands	USD	2010-12-25	12	656	Owners' part (attributable to HearUSA, Inc.) taken as both total (6,874 at row 654) and owners' part are shown
+cash_from_operations	found	3,512	negative	thousands	USD	2010-12-25	12	748	Net cash provided (used in) by operating activities; no discontinued-operations split shown in the cash flow total
+capital_expenditure	found	497	negative	thousands	USD	2010-12-25	12	750	Purchase of property and equipment

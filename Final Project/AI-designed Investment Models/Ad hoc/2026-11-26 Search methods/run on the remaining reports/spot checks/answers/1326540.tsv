@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	21,450,423	positive	units	USD	2010-12-31		869	Balance sheet row 869 Natural gas and crude oil properties, net (successful efforts); read balance sheet rows 857-887; total assets 23,921,160 equals total liabilities and equity 23,921,160
+revenue	found	5,113,531	positive	units	USD	2010-12-31	12	898	Statement of Operations row 898 Total revenues; includes commodity price risk management gain of 1,554,056; sales line alone is 3,559,475 (row 896); partnership 2005-B
+net_income	found	607,436	positive	units	USD	2010-12-31	12	908	Statement of Operations row 908 Net income; ties to cash flow row 938 and equity statement row 928
+cash_from_operations	found	2,926,069	positive	units	USD	2010-12-31	12	949	Cash flow statement row 949 Net cash provided by operating activities; no discontinued operations shown
+capital_expenditure	found	49,878	negative	units	USD	2010-12-31	12	951	Cash flow statement row 951 Capital expenditures for natural gas and crude oil properties; printed in brackets

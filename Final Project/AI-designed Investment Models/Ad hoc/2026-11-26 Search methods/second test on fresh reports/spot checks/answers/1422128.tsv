@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed		positive	units	USD	2009-12-31		362	Balance sheet (rows 357-381) has only cash and debt issue costs; no property or equipment line
+revenue	not disclosed		positive	units	USD	2009-12-31	12	394	Development stage company; statement of operations (rows 387-406) shows no revenue line, only operating expenses
+net_income	found	1,904,847	negative	units	USD	2009-12-31	12	403	Net loss for year ended 2009 from consolidated statement of operations; no scale stated
+cash_from_operations	found	666,514	negative	units	USD	2009-12-31	12	496	Net Cash Used in Operating Activities, year ended 2009 column (not the 2,246,869 inception-to-date column)
+capital_expenditure	not disclosed		positive	units	USD	2009-12-31	12	496	Cash flow statement has no investing activities section or capital expenditure line

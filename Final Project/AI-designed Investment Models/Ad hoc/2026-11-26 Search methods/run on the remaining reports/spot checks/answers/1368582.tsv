@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	181,384	positive	thousands	USD	2010-04-30	12	4714	Total revenues, consolidated statements of operations, fiscal year ended April 30 2010 (46,110 was one quarter, 35,812 is total cost of revenues)
+interest_or_investment_income	found	124	positive	thousands	USD	2010-04-30	12	4727	Interest income line of the fiscal 2010 income statement (-81 was a quarterly combined interest and other line)
+net_income	found	28,387	positive	thousands	USD	2010-04-30	12	4731	Net income fiscal 2010; ties to first line of cash flow statement (row 4805); 2,228 was one quarter

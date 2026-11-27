@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	242,975,761	positive	units	CAD	2014-12-31		2614	Total equity incl. non-controlling interest (owners 189,365,832); consolidated statement of financial position; ties to statement of changes in equity row 2664
+physical_assets	found	27,250,606	positive	units	CAD	2014-12-31		2594	Property, plant and equipment (note 9) is its own line; Mineral properties 176,574,918 (row 2593) is a separate line and no combined total is printed; PP&E taken as the literal PP&E line
+revenue	not disclosed				CAD	2014-12-31	12		No revenue line in the statement of comprehensive loss (row 2672 to 2695); company is a development-stage miner; programs' 0 at row 334 is not from the statement
+interest_or_investment_income	found	863,277	positive	units	CAD	2014-12-31	12	2681	Finance income line of the statement of comprehensive loss
+net_income	found	7,835,552	negative	units	CAD	2014-12-31	12	2688	Owners of the parent part of net loss; total net loss (11,891,467) at row 2686 ties to cash flow row 2705
+cash_from_operations	found	7,193,308	negative	units	CAD	2014-12-31	12	2716	Net cash used in operating activities, printed in brackets
+capital_expenditure	found	46,440,959	negative	units	CAD	2014-12-31	12	2718	Additions to mineral properties 2014 column (programs picked the 2013 column 39,057,956); other lines: deposits on equipment 19,754,594 and purchases of PP&E 2,264

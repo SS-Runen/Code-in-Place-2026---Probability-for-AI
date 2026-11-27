@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	5,307,414	positive	thousands	USD	2013-12-31	12	3530	Net sales, Consolidated Statements of Operations (F-4); bm25 pick 40.3 is a segment table
+interest_or_investment_income	not disclosed								Income statement rows 3530-3541 read: only "Interest expense, net" (row 3536) and no interest or investment income line; row 5203 is a subsidiary table
+net_income	found	22,218	negative	thousands	USD	2013-12-31	12	3541	Net income (loss) printed (22,218); ties to cash flow row 3595 and equity row 3582
+cash_from_operations	found	211,335	positive	thousands	USD	2013-12-31	12	3613	Cash provided by operating activities; no discontinued operations line
+capital_expenditure	found	73,544	negative	thousands	USD	2013-12-31	12	3615	Capital expenditures (73,544); subsidy proceeds row 3616 not netted

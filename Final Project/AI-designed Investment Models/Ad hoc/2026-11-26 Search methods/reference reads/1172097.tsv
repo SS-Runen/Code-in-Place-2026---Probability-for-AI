@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	288,846,472	positive	units	USD	2009-12-31		4321	Consolidated Balance Sheets in Exhibit 13 (annual report)
+total_liabilities_and_equity	found	288,846,472	positive	units	USD	2009-12-31		4355	Total liabilities and stockholders' equity
+equity	found	25,263,420	positive	units	USD	2009-12-31		4354	Total stockholders' equity; no non-controlling interest shown
+physical_assets	found	5,766,858	positive	units	USD	2009-12-31		4312	Line "Premises and equipment" (net; Note 5 row 5347 shows same net figure)
+revenue	not disclosed			units	USD	2009-12-31	12		Income statement of this bank shows no total revenue or net sales line; only total interest income 14,419,917 (row 4373) and total noninterest income 4,209,094 (row 4391) are printed separately
+interest_or_investment_income	found	14,419,917	positive	units	USD	2009-12-31	12	4373	Total interest income
+net_income	found	1,396,167	positive	units	USD	2009-12-31	12	4415	Net Income (no non-controlling interest)
+cash_from_operations	found	3,496,463	positive	units	USD	2009-12-31	12	4511	Net cash provided by operating activities
+capital_expenditure	found	66,581	negative	units	USD	2009-12-31	12	4517	Purchase of premises and equipment, printed in brackets; no other PP&E purchase line
+shares	found	1,920,817	positive	units		2010-03-01		91	Cover page: issued and outstanding shares of Common Stock (single class); currency left empty because it is a share count

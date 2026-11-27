@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 315-335 has no property, plant and equipment line (only cash, restricted cash, goodwill dash); read rows 315-335 and the hit row 117 (a policy statement on real estate investments, not a balance sheet line)
+interest_or_investment_income	not disclosed								Statement of operations rows 340-348 has no interest or investment income line (revenue, G&A, professional fees, impairment only); no hit rows
+net_income	found	604,000	negative	units	USD	2009-12-31	12	348	Net loss for year ended 2009-12-31 from the statement of operations; ties to cash flow row 374 and to the 2009 net loss row 365; the two other columns are 2008 stub (6,000) and inception to date (610,000)
+cash_from_operations	found	603,500	negative	units	USD	2009-12-31	12	377	Net cash used in operating activities, year ended 2009-12-31; the other columns are 2008 stub (6,000) and inception to date (609,500); cash flow: net loss 604,000 less accounts payable 500 equals 603,500
+capital_expenditure	not disclosed								Cash flow rows 371-386: investing activities (row 378) is printed as dashes with no line for purchase of property or equipment; no hit row is a capital expenditure line

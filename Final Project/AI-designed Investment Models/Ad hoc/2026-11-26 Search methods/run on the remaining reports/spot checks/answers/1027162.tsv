@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,471	positive	units	USD	2018-01-31		2065	Statement of Financial Position; no scale stated
+total_liabilities_and_equity	found	2,471	positive	units	USD	2018-01-31		2079	Equals total assets
+equity	found	182,473	negative	units	USD	2018-01-31		2078	Total shareholders' deficiency printed in brackets
+physical_assets	not disclosed				USD	2018-01-31		2065	No PP&E line in the balance sheet; selected data table (row 274) prints Equipment net as 0 but it is not a primary statement
+revenue	not disclosed				USD	2018-01-31	12	2095	Statement of Operations has no revenue line; selected data table (row 261) prints Revenue 0
+interest_or_investment_income	not disclosed				USD	2018-01-31	12	2095	No interest or investment income line in the statement of operations; selected data (row 262) prints Finance Income 0
+net_income	found	37,653	negative	units	USD	2018-01-31	12	2097	Net loss for the year in brackets; ties to cash flow row 2151
+cash_from_operations	found	16,371	negative	units	USD	2018-01-31	12	2157	Cash used in operating activities in brackets
+capital_expenditure	not disclosed				USD	2018-01-31	12	2157	No investing activities in the cash flow statement

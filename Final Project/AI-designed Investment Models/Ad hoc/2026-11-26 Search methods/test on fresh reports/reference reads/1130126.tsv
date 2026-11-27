@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,365,672	positive	units	USD	2010-12-31		461
+total_liabilities_and_equity	found	5,365,671	positive	units	USD	2010-12-31		487	printed 5,365,671, one unit different from total assets 5,365,672
+equity	found	4,370,798	negative	units	USD	2010-12-31		486	line is "Total deficiency in stockholders' equity", printed in brackets
+physical_assets	not disclosed			units	USD	2010-12-31		457	no single line or total: balance sheet shows Leased Mineral Reserves net 5,165,469 (row 457), Mine development net printed as a dash (row 458), Equipment net 97,097 (row 459)
+revenue	found	2,405,276	positive	units	USD	2010-12-31	12	495	line "Coal revenues"
+interest_or_investment_income	not disclosed			units	USD	2010-12-31	12	506	income statement shows only "Interest, net" (1,762,146) in brackets, an expense on net basis, no interest income line
+net_income	found	4,159,063	negative	units	USD	2010-12-31	12	509	net loss, printed in brackets
+cash_from_operations	found	636,255	negative	units	USD	2010-12-31	12	566	net cash used in operating activities, printed in brackets
+capital_expenditure	found	0	positive	units	USD	2010-12-31	12	569	line "Equipment purchased" printed as a dash for 2010 (12,000 in brackets for 2009); "Mine development" also a dash (row 568); only investing outflow is security deposits (45,837, row 571)
+shares	found	178,219,904	positive	units	USD	2011-04-12		31	common stock outstanding on cover; scale and currency columns not meaningful for shares (count of shares); other classes (preferred) not on cover

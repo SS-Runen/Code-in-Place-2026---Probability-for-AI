@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	48,104	positive	thousands	USD	2010-09-30		2451	Consolidated Balance Sheets (F-2), Total Assets; ties to total liabilities and stockholders' equity 48,104
+total_liabilities_and_equity	found	48,104	positive	thousands	USD	2010-09-30		2468	Consolidated Balance Sheets (F-2), Total Liabilities and Stockholders' Equity
+equity	found	46,409	positive	thousands	USD	2010-09-30		2467	Total Stockholders' Equity 46,409; noncontrolling interest shows a dash for 2010 so total equals controlling interest (row 2465)
+physical_assets	not disclosed							rows 2443 to 2451 balance sheet read: no property and equipment line; only Capitalized Software and Website Development Costs, Net 24,268 (row 2450; note 7 rows 3564-3569 mixes software, websites and other fixed assets) and discontinued-operations PP&E of dash for 2010 (row 3348)
+revenue	found	39,141	positive	thousands	USD	2010-09-30	12	2477	Net Revenues, Consolidated Statements of Operations (F-3)
+interest_or_investment_income	not disclosed							income statement rows 2477 to 2494 read: no interest, investment or dividend income line
+net_income	found	18,194	negative	thousands	USD	2010-09-30	12	2493	Net (Loss) Income Attributable to Subaye, Inc. (owners' part); total before noncontrolling interest is (17,722) at row 2491; ties to cash flow first line (17,722) at row 2549 via noncontrolling interest 472
+cash_from_operations	found	3,573	positive	thousands	USD	2010-09-30	12	2561	Net Cash Provided by Operating Activities; discontinued operations cash flows (17,588, row 2572) are shown as a separate section and no total including them is printed
+capital_expenditure	unclear	13,920	negative	thousands	USD	2010-09-30	12	2563	only investing line is Purchase of Capitalized Software and Websites (13,920); no purchase of property and equipment line; unclear whether capitalized software counts as the like of PP&E

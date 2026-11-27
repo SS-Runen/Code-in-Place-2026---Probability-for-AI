@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	208,159	positive	units	USD	2009-12-31		1894	PROPERTY AND EQUIPMENT, NET on the consolidated balance sheet at December 31, 2009
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	1939	INTEREST INCOME printed as a dash for year ended December 31, 2009 (17,473 for 2008)

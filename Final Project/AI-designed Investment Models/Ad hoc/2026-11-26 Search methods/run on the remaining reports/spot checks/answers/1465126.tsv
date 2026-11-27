@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,996,427	positive	thousands	CAD	2011-12-31		2012	Telesat Holdings Inc. consolidated balance sheet (rows 1997-2031), first column December 31, 2011; the other columns are 2010 and January 1, 2010
+total_liabilities_and_equity	found	5,996,427	positive	thousands	CAD	2011-12-31		2030	Same balance sheet; equals total assets
+equity	found	1,690,164	positive	thousands	CAD	2011-12-31		2029	Total shareholders' equity, balance sheet; agrees with the statement of changes in equity balance at December 31, 2011 (row 1993); no non-controlling interest shown
+physical_assets	found	2,151,915	positive	thousands	CAD	2011-12-31		2007	Line Satellites, property and other equipment, balance sheet; pick of 17.6 million (row 1336) is a capex-type figure and not this line
+revenue	found	808,361	positive	thousands	CAD	2011-12-31	12	1947	Consolidated statement of income, 2011 column first (808,361; 2010 is 821,361); net income 237,275 ties to the cash flow statement first line (row 2040)

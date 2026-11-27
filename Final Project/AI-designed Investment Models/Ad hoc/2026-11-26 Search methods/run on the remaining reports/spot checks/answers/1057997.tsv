@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,120.2	positive	millions	GBP	2015-12-31		4988	Consolidated Balance Sheet (rows 4963-5014); 2015 column; amounts in £ million
+total_liabilities_and_equity	not disclosed							4988	The balance sheet is in net-assets form and prints no closing total of liabilities plus equity; read rows 4963-5014 (printed: Total liabilities 322.6, Net assets 1,797.6, Total equity 1,797.6, Total assets 2,120.2)
+equity	found	1,797.6	positive	millions	GBP	2015-12-31		5014	Total equity line, 2015 column; same as Net assets at row 5005; no non-controlling interest shown
+physical_assets	found	61.6	positive	millions	GBP	2015-12-31		4983	Property, plant and equipment (note 12), non-current assets, 2015 column
+revenue	found	968.3	positive	millions	GBP	2015-12-31	12	4916	Revenues, Consolidated Income Statement, year ended December 31, 2015
+interest_or_investment_income	found	12.1	positive	millions	GBP	2015-12-31	12	4930	Investment income line of the income statement; interest payable of 0.3 is a separate line
+net_income	found	339.7	positive	millions	GBP	2015-12-31	12	4935	Profit for the year, income statement; same figure at row 4951 (comprehensive income statement); no owners/non-controlling split shown
+cash_from_operations	found	379.5	positive	millions	GBP	2015-12-31	12	5046	Net cash from operating activities, 2015; the 453.4 at row 5044 is cash generated before tax (income taxes paid 73.9 follow)
+capital_expenditure	found	30.5	negative	millions	GBP	2015-12-31	12	5050	Purchases of property, plant and equipment (printed in brackets), 2015; purchases of other intangible assets (10.5) not taken

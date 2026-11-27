@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	6,958,318	positive	units	USD	2009-12-31		703	Consolidated balance sheet line Bank premises and equipment, net (rows 692-731); statement prints full dollars, no scale words; ties to note 7 total of 6,958 thousands (row 1182); program pick 10 at row 617 is a loan table line for real estate and is wrong
+revenue	not disclosed								Bank holding company; income statement rows 736-771 read; no total revenue line; legitimate missing item (entry 344); total interest income at row 745 and total income at row 1585 (another table) not taken as revenue

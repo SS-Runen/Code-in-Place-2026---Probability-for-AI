@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Income statement rows 857-882 read: no interest or investment income line (only Other income 24,758, Interest expense 72,673); note 11 (rows 1051-1056) shows other income as sublease rental and others, no interest
+net_income	found	966,410	positive	units	USD	2010-12-31	12	878	Consolidated statement of income F-4; ties to cash flow row 908 and equity statement row 898
+cash_from_operations	found	2,446,501	positive	units	USD	2010-12-31	12	920	Consolidated statement of cash flows F-6; no discontinued operations
+capital_expenditure	found	302,187	negative	units	USD	2010-12-31	12	922	Additions to property, plant and equipment, printed in brackets

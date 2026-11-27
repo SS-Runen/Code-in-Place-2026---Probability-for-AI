@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	3,594,810	positive	units	USD	2010-06-30	12	511	Line "Sales" in consolidated statement of operations; statement states no scale
+interest_or_investment_income	not disclosed			units	USD	2010-06-30	12		No interest or investment income line; only "Other income (expenses)" of (32) at row 517

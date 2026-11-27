@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,903,387	positive	units	USD	2009-12-31		1085	Statements of Assets and Liabilities (rows 1077-1102) of Keating Capital, Inc.; no scale stated so units; the independent reader's 3,719,496 is net assets, not total assets
+total_liabilities_and_equity	not disclosed								Statement (rows 1077-1102) prints Total Assets, Total Liabilities and Net Assets but no closing total of liabilities plus net assets; nothing computed
+equity	found	3,719,496	positive	units	USD	2009-12-31		1093	Net Assets (the fund's equity line) at 2009-12-31; repeated at rows 1099 and 1147
+physical_assets	not disclosed								Assets are short-term investments, cash, prepaid expenses and deferred offering costs only (rows 1080-1085); no property or equipment line
+revenue	not disclosed								Business development company; income statement rows 1105-1127 has Total Investment Income (10,637 at row 1113) but no line named total revenue, revenues or net sales; investment income not taken as revenue
+capital_expenditure	not disclosed								Cash flow statement rows 1151-1177 has no payment for property, plant or equipment; only purchases of short-term investments and stock offering costs

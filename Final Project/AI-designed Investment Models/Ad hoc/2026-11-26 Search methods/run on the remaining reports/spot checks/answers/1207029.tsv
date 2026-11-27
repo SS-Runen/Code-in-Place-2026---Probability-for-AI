@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	72,981	positive	units	USD	2009-09-30	3	157	Revenue, net, three months ended 2009-09-30, condensed consolidated statement of operations (rows 153-177); no scale stated so units; quarterly report
+interest_or_investment_income	not disclosed								Read rows 102-218 (balance sheet, statement of operations, cash flow); only a line Interest expense, net (row 173) and no interest or investment income line; no search hits for this item
+net_income	found	8,215,044	negative	units	USD	2009-09-30	3	177	Net income (loss), three months ended 2009-09-30, printed in brackets; nine-month column is 11,383,021 and ties to cash flow row 193; no instruction found in the text

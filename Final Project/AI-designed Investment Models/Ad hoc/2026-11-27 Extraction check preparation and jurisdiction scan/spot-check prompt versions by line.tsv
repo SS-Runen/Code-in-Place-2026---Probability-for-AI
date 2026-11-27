@@ -1,0 +1,16 @@
+template_id	task_file	effort	launches	first_launch	last_launch	lines
+c6e65a66226a	v1 first task file	(not given)	30	2026-11-26T13:09:58	2026-11-26T13:14:15	1-30
+dce73fba0821	v1 first task file	(not given)	20	2026-11-26T13:15:04	2026-11-26T13:15:33	31-50
+393e2acf6477	v2 one at a time, no limit	(not given)	1	2026-11-26T13:16:42	2026-11-26T13:16:42	31
+87ad5683ff39	v2 one at a time, no limit	(not given)	3	2026-11-26T13:18:17	2026-11-26T13:18:56	2, 20, 34
+c95c6bf38e5e	v2 one at a time, no limit	(not given)	67	2026-11-26T13:19:36	2026-11-26T13:44:06	3, 11, 38-39, 51-113
+f7f1b3de3f0c	v2 one at a time, no limit	(not given)	57	2026-11-26T13:44:40	2026-11-26T14:04:56	114-170
+c23fccaffe61	v2 one at a time, no limit	(not given)	21	2026-11-26T14:05:35	2026-11-26T14:13:49	171-191
+9716d0aa2c71	v2 one at a time, no limit	(not given)	1	2026-11-26T14:14:28	2026-11-26T14:14:28	192
+88456846dbf7	v2 one at a time, no limit	(not given)	46	2026-11-26T14:15:08	2026-11-26T14:30:58	193-238
+7a7bb60b3f46	v3 with search hits	high	4	2026-11-26T15:04:45	2026-11-26T15:06:20	239-242
+55e7858f1239	v3 with search hits	high	4	2026-11-26T15:06:51	2026-11-26T15:08:17	243-246
+26d4fc72c934	v3 with search hits	high	7	2026-11-26T15:28:42	2026-11-26T15:31:12	247-253
+b2eb88045967	v3 with search hits	high, max	621	2026-11-26T15:33:09	2026-11-26T22:32:56	254-874
+3713c479e2b6	v3 with search hits	high	4	2026-11-26T22:34:11	2026-11-26T22:35:49	875-878
+5b891aeae41c	v3 with search hits	high	135	2026-11-26T22:36:13	2026-11-27T07:37:00	879-1013

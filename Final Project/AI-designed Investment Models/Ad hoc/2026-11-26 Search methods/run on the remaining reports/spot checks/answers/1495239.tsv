@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear	2,860	positive	units	USD	2010-09-30		93	Balance sheet has no line named Total Assets; the only asset is cash and the printed line is Total Current Assets 2,860 (equals Total Liabilities and Stockholders' Equity at row 103)
+physical_assets	not disclosed			units	USD	2010-09-30			No property, plant or equipment line on the balance sheet
+interest_or_investment_income	not disclosed			units	USD	2010-09-30	3		Statement of operations has no interest or investment income line
+capital_expenditure	not disclosed			units	USD	2010-09-30	3		Cash flow statement has no investing activities section

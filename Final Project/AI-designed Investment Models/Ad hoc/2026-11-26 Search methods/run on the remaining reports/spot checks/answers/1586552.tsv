@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,000	positive	units	USD	2013-12-31		551	Balance sheet (rows 544-572) of Path Run Acquisition Corporation; statement states no scale, so units; only asset is cash 2,000; ties to row 570
+total_liabilities_and_equity	found	2,000	positive	units	USD	2013-12-31		570	Balance sheet closing total; equals total assets; liabilities 400 (row 557) plus equity 1,600 (row 568)
+equity	found	1,600	positive	units	USD	2013-12-31		568	Total stockholders' equity on balance sheet; ties to statement of changes in equity row 618 (2,000 + 257 - 657 = 1,600)
+physical_assets	not disclosed								Balance sheet rows 544-572 read: only asset is cash 2,000; no property, plant and equipment line; no search hits for this item
+revenue	found	0	positive	units	USD	2013-12-31	5	582	Revenue printed as a dash in statement of operations (rows 577-598); period July 9 2013 (inception) to December 31 2013, about 5.7 months so 5 whole months given; note 1 row 683 says no revenue earned
+interest_or_investment_income	not disclosed								Statement of operations rows 577-598 read: no interest or investment income line; no search hits for this item

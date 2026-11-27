@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	unclear								Text has 203 rows and no financial statements: Item 15 (row 188) lists FINANCIAL STATEMENTS with no content; the program picks of 1 at rows 2 and 36 are a page-number or filing-header row not a balance sheet; the 10-K balance sheet of the filing (prosalutis10k2016.htm, fiscal year ended 2016-12-31) would settle it
+total_liabilities_and_equity	unclear								Text has no balance sheet (rows 1 to 203 read); the program pick of 1 at row 36 is a page number; the 10-K balance sheet of the filing would settle it
+equity	unclear								Text has no balance sheet (rows 1 to 203 read); the 10-K financial statements of the filing would settle it
+physical_assets	unclear								Text has no balance sheet (rows 1 to 203 read); the 10-K financial statements of the filing would settle it
+revenue	unclear								Text has no income statement; MD&A row 116 says the company earned $11,345 of which $11,345 was from interest for the year ended 2016-12-31 but that is not a primary statement; the 10-K income statement of the filing would settle it
+interest_or_investment_income	unclear								Text has no income statement; MD&A row 116 says $11,345 was from interest for the year ended 2016-12-31 but that is not a primary statement; the 10-K income statement of the filing would settle it
+net_income	unclear								Text has no income statement; row 63 is only a risk-factor heading about expected net losses; the 10-K income statement of the filing would settle it
+cash_from_operations	unclear								Text has no cash flow statement (rows 1 to 203 read); the 10-K financial statements of the filing would settle it
+capital_expenditure	unclear								Text has no cash flow statement (rows 1 to 203 read); the 10-K financial statements of the filing would settle it

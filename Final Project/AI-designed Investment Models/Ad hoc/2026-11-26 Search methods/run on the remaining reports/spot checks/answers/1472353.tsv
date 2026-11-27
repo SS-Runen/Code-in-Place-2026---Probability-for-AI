@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	174,154,464	positive	units	USD	2010-12-31	12	5670	Total revenues, consolidated statements of operations (In U.S. dollar), year ended 2010 column (F-5)
+interest_or_investment_income	found	1,726,580	positive	units	USD	2010-12-31	12	5676	Interest income line, consolidated statements of operations, 2010 column
+net_income	found	25,940,840	positive	units	USD	2010-12-31	12	5684	Owners' part: net income attributable to CRIC shareholders; total net income 25,888,731 at row 5682; ties to cash flow first line row 5740
+capital_expenditure	found	6,916,843	negative	units	USD	2010-12-31	12	5763	Deposit for and purchase of property and equipment and intangible assets, cash flow statement 2010 column, printed in brackets

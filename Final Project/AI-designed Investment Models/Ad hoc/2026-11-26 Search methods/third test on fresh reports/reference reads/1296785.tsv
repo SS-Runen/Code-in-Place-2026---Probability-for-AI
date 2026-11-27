@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	860,058	positive	thousands	USD	2010-06-30		106	Seneca Gaming Corporation 10-Q; balance sheet at June 30, 2010
+total_liabilities_and_equity	found	860,058	positive	thousands	USD	2010-06-30		124	Line is named Total liabilities and capital
+equity	found	251,217	positive	thousands	USD	2010-06-30		123	No total-capital line on the balance sheet; the only capital line is Retained earnings; same figure as Ending capital balance in row 161; wholly owned by the Seneca Nation
+physical_assets	found	661,798	positive	thousands	USD	2010-06-30		103	Line Property and equipment, net
+revenue	found	151,846	positive	thousands	USD	2010-06-30	3	143	Net revenues, three months ended June 30, 2010; gross revenue 166,671 (row 141) is before promotional allowances; nine months net revenues 426,228
+interest_or_investment_income	found	29	positive	thousands	USD	2010-06-30	3	156	Interest income, three months; nine months 54
+net_income	found	24,106	positive	thousands	USD	2010-06-30	3	158	Net income (loss), three months ended June 30, 2010; nine months 52,511
+cash_from_operations	found	85,407	positive	thousands	USD	2010-06-30	9	186	Net cash provided by operating activities, nine months (the cash flow statement shows only nine months)
+capital_expenditure	found	22,532	negative	thousands	USD	2010-06-30	9	188	Purchases of property and equipment, nine months; other investing line: Land acquisition costs (612) row 191
+shares	found	0	positive	units	unclear	2010-08-06		61	Cover states the registrant had no outstanding shares of common stock; wholly owned by the Seneca Nation of Indians; no class given

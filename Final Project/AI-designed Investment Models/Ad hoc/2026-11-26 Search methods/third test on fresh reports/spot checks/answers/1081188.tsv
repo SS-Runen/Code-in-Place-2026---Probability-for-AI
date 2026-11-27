@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2004-01-31		731	Printed as $0 for 2004; balance sheet of Gold Entertainment Group Inc. at January 31, 2004; no scale stated.
+total_liabilities_and_equity	found	0	positive	units	USD	2004-01-31		745	Printed as $0 for 2004.
+equity	found	204,700	negative	units	USD	2004-01-31		744	Total stockholders' equity (deficit) printed in brackets (204,700).
+physical_assets	not disclosed							731	Balance sheet shows only cash and total current assets, no property or equipment line.
+revenue	found	0	positive	units	USD	2004-01-31	12	765	REVENUES $0 for year ended January 31, 2004 (the table also has an inception-to-date column, not used).
+interest_or_investment_income	not disclosed							765	No interest or investment income line in the statement of operations.
+net_income	found	1,200	negative	units	USD	2004-01-31	12	769	Net income (loss) printed (1,200) for the year ended January 31, 2004; the inception-to-date column (661,376) is not the latest year.
+cash_from_operations	found	0	positive	units	USD	2004-01-31	12	830	Printed as 0 for the year ended January 31, 2004; inception-to-date column shows (265,944) and is not the latest year.
+capital_expenditure	not disclosed							833	No capital expenditure line; investing activities total printed 0.

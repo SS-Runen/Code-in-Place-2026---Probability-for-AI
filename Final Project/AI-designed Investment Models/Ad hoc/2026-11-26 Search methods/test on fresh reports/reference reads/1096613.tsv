@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	6,817	positive	units	USD	2010-12-31		201	Cash is the only asset
+total_liabilities_and_equity	found	6,817	positive	units	USD	2010-12-31		217
+equity	found	179,187	negative	units	USD	2010-12-31		216	Total deficiency in stockholders' equity, printed in brackets
+physical_assets	not disclosed		positive	units	USD	2010-12-31		201	Balance sheet has no property, plant and equipment line; only cash is listed as an asset
+revenue	found	0	positive	units	USD	2010-12-31	12	228	Fees - consulting printed as a dash; no other revenue line
+interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12	236	Only a line "Interest expense, net (1,442)" is shown; no interest or investment income line
+net_income	found	83,161	negative	units	USD	2010-12-31	12	239	Net loss
+cash_from_operations	found	20,968	negative	units	USD	2010-12-31	12	312	Net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2010-12-31	12	314	Line Purchase of intangible assets and equipment printed as a dash for 2010 (cumulative since inception column shows (904,139))
+shares	found	1,515,920	positive	units	USD	2011-03-16		38	Common stock, $0.01 par value; only one class; scale is units (no scale stated); currency column filled with USD by the report's dollar statements, not applicable to a share count

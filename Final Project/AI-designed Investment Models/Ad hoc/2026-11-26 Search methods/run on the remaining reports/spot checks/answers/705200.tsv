@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,231,944,575	positive	units	USD	2009-12-31		1307	Consolidated balance sheet of PAB Bankshares, rows 1290-1329; statement states no scale so units; ties to total liabilities and stockholders' equity at row 1328; the patterns pick 1,304,027 (row 669) is an average balance table, not the balance sheet
+total_liabilities_and_equity	found	1,231,944,575	positive	units	USD	2009-12-31		1328	Consolidated balance sheet closing total; equals total assets at row 1307; total liabilities 1,181,357,927 plus equity 50,586,648 agree
+equity	found	50,586,648	positive	units	USD	2009-12-31		1327	Total stockholders' equity on the consolidated balance sheet; no non-controlling interest line; the patterns pick 89,142 (row 682) is an average balance table
+physical_assets	found	18,609,472	positive	units	USD	2009-12-31		1302	Premises and equipment, net on the consolidated balance sheet; the patterns pick 204,663 (row 575) is a loan table
+revenue	not disclosed								bank holding company; income statement rows 1333-1374 shows no line of total revenue or net sales (total interest income 59,881,449 and total other income 4,535,267 not taken); no total revenue line; legitimate missing item (entry 344)

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	not disclosed								Read statement of operations rows 1344-1361: only lines are revenue (dash), operating expenses, gain on derivative financial instrument 816,237 and forgiveness of debt (dash for 2009); no interest, investment or dividend income line; zero search hits
+net_income	found	52,804,571	negative	units	USD	2009-12-31	12	1361	Net Loss for year ended 2009 in consolidated statement of operations (row 1361); the 52,852,821 in the third column is the inception-to-date cumulative; ties to cash flow row 1443 and equity statement row 1426; no scale stated
+cash_from_operations	found	5,212,043	negative	units	USD	2009-12-31	12	1456	Net cash used in operating activities, year 2009 column of consolidated statement of cash flows (row 1456); 5,258,668 is inception-to-date; first line net loss row 1443 ties to income statement; no scale stated

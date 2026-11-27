@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed		positive	units	USD	2011-07-31		344	Balance sheet (rows 339-361) has only cash and cash equivalents as assets; no property or equipment line
+interest_or_investment_income	not disclosed		positive	units	USD	2011-07-31	12	376	Income statement (rows 366-396) shows only interest expense (5,938) and no interest or investment income line for FY2011; Other income appears only in the cumulative column

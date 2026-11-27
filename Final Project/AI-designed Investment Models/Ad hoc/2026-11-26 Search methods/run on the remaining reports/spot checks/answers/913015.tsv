@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	84,141	positive	thousands	USD	2009-12-31	12	2320	Consolidated statements of operations (rows 2316-2339), Broadcast revenues net of agency commissions, first line, latest year 2009; rows 2794 and 1641 (182) are another table and not the primary statement
+interest_or_investment_income	not disclosed								Read the consolidated statements of operations rows 2316-2344: no interest, investment or dividend income line (only Interest expense row 2329); search hits had 0 rows for this item

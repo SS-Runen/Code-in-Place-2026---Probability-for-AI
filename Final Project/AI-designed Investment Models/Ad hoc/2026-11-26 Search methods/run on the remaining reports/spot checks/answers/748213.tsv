@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	49,000	positive	thousands	USD	2016-12-31		179	Primary statements are in Exhibit 6.1 (not in this text); value from selected balance sheet data (also row 471 in the MD&A table); reader pick 90 is a page number
+total_liabilities_and_equity	unclear		positive	thousands	USD	2016-12-31		179	Balance sheet closing total not printed in this text; Exhibit 6.1 (6-K of 2017-03-08) would settle it; total assets 49,000 would equal it but that is not printed as that line
+equity	found	39,519	positive	thousands	USD	2016-12-31		180	Printed as net assets (row 180) and shareholders' equity (row 474 and prose row 946); no non-controlling interest mentioned
+physical_assets	not disclosed		positive	thousands	USD	2016-12-31		686	Property and equipment net amount not printed in this text; only the accounting policy (row 686); reader pick 27 is a page number
+revenue	found	38,041	positive	thousands	USD	2016-12-31	12	161	Sales for year 2016 from selected data (also row 457 and segment total row 523)
+interest_or_investment_income	unclear	16	negative	thousands	USD	2016-12-31	12	198	No income statement line in this text; only reconciliation line Interest (income)/expense (16) for 2016 (net, quarterly interest income 2 2 5 7 in row 890); Exhibit 6.1 would settle it
+net_income	found	3,280	positive	thousands	USD	2016-12-31	12	167	Net earnings for the year (also rows 461 and 584); no owners/non-controlling split shown
+cash_from_operations	unclear	9.2	positive	millions	USD	2016-12-31	12	937	Only rounded prose: Cash generated from operating activities was $9.2 million; exact figure is in Exhibit 6.1 cash flow statement
+capital_expenditure	not disclosed		positive	thousands	USD	2016-12-31	12	938	No purchase of property and equipment line in this text; only investing activities total used $0.4 million (rounded prose); Exhibit 6.1 would settle it

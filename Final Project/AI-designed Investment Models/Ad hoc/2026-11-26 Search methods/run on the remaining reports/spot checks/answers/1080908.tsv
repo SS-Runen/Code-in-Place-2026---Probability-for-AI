@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	12,879,378	positive	units	USD	2009-12-31		732	Consolidated balance sheet (rows 707-758) line Net property and equipment, includes construction work in progress 1,077,846 (row 731); row 730 value 11,801,532 is a subtotal before construction in progress; no scale stated so units
+interest_or_investment_income	not disclosed								Read income statement rows 763-781: only Interest Expense shown (row 775), no interest or investment income line; no search hits for this item

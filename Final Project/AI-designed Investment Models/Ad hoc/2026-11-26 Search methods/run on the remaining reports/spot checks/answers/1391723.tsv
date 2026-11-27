@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	215	positive	units	USD	2009-12-31		429	Balance sheet of Sloud Inc. (development stage); only asset is cash in bank; digits printed with space separators (1 615 for 2008); statement states no scale. Reads 215.
+total_liabilities_and_equity	found	215	positive	units	USD	2009-12-31		440	Ties to total assets (liabilities 13,120 plus equity deficit (12,905)).
+equity	found	12,905	negative	units	USD	2009-12-31		439	TOTAL SHAREHOLDERS' EQUITY (DEFICIT) printed in brackets; number printed with a space (12 905) in the text, written with a comma; ties to the statement of stockholders' equity at row 479.
+physical_assets	not disclosed					2009-12-31			Balance sheet rows 426-429 show only cash in bank as an asset; no property, plant or equipment line; the intellectual property bought with stock (row 466) is not on the balance sheet.
+revenue	found	0	positive	units	USD	2009-12-31	12	450	Total Revenues printed as a dash for the year ended 2009-12-31 (100 for 2008); row 208 also says revenue for 2009 was $0.
+interest_or_investment_income	not disclosed					2009-12-31			Statement of operations rows 446-458 has no interest or investment income line.
+capital_expenditure	not disclosed					2009-12-31			Cash flow statement rows 485-505 has no capital expenditure line; net cash from investing activities printed as a dash (row 493).

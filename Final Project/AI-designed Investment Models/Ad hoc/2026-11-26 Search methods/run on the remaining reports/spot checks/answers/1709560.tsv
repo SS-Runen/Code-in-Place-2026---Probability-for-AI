@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	2,000	negative	units	USD	2017-12-31		591	Total stockholders' deficit (2,000) at 2017-12-31; ties to total liabilities 2,000 and total liabilities and stockholders' deficit of dash (row 594); scale not stated so units
+physical_assets	not disclosed								Balance sheet rows 567-595 read: only cash (dash) and total assets (dash); no property, plant and equipment line
+revenue	found	0	positive	units	USD	2017-12-31	7	607	Printed as a dash on the statement of operations (rows 601-618); period May 17, 2017 (inception) to Dec 31, 2017 is about 7.5 months, 7 entered
+interest_or_investment_income	not disclosed								Statement of operations rows 601-618 read: only revenue, cost of revenue, operating expenses, income tax; no interest or investment income line
+capital_expenditure	not disclosed								Cash flow statement rows 652-679 read: operating activities only, no investing section and no capital expenditure line

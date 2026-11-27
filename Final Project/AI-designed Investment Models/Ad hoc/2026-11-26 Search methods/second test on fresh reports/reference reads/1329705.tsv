@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	288,020	positive	thousands	GBP	2010-12-31		2901	Consolidated Statements of Financial Position, Total assets; 2009 value 298,307. Currency shown as pound sign; statements say pounds sterling is the reporting currency.
+total_liabilities_and_equity	not disclosed				GBP	2010-12-31			The statement of financial position shows Total liabilities (508,383) and Net liabilities and Total equity (220,363) but no closing line of total liabilities plus equity.
+equity	found	220,363	negative	thousands	GBP	2010-12-31		2925	Total equity printed in brackets (a deficit); same figure as Net liabilities in row 2920. No non-controlling interests shown.
+physical_assets	found	139,269	positive	thousands	GBP	2010-12-31		2892	Property, plant and equipment, net (note 10).
+revenue	found	314,009	positive	thousands	GBP	2010-12-31	12	2836	Revenue of the consolidated statements of comprehensive (loss)/income for the year 2010. Note 3 (row 3378) also shows Total revenue 318,670 which adds finance revenue; the income statement line is taken.
+interest_or_investment_income	found	4,661	positive	thousands	GBP	2010-12-31	12	2842	Finance revenue on the income statement; note 6 splits it into interest on bank deposits 264 and interest from Group Companies 4,397.
+net_income	found	6,951	negative	thousands	GBP	2010-12-31	12	2847	(Loss)/profit for the year, printed in brackets; no non-controlling interests shown.
+cash_from_operations	found	15,888	positive	thousands	GBP	2010-12-31	12	2956	Net cash provided by operating activities, year 2010.
+capital_expenditure	found	15,693	negative	thousands	GBP	2010-12-31	12	2960	Purchase of property, plant and equipment and intangible assets, printed in brackets; it is the only such line.
+shares	found	101,000	positive	units	GBP	2010-12-31		60	Ordinary shares of nominal value 1.00 pound each, stated on the cover as outstanding at the close of the period covered; one class only. Same count in row 2922 and note 18.

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_liabilities_and_equity	found	277,182,335	positive	units	CAD	2010-12-31		1246	consolidated balance sheet closing total
+equity	found	147,779,405	positive	units	CAD	2010-12-31		1245	shareholders' equity total; non-controlling interest 4,387 is shown separately above equity and no total including it is printed
+interest_or_investment_income	found	170,212	positive	units	CAD	2010-12-31	12	1267	Interest income line in other income (expenses)
+net_income	found	2,934,082	negative	units	CAD	2010-12-31	12	1277	NET (LOSS) INCOME after non-controlling interest

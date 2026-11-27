@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 56-78) has no property, plant or equipment line; only cash, goodwill, intangibles; MD&A row 204 mentions no PP&E
+interest_or_investment_income	not disclosed								Income statement (rows 87-91) shows only interest expense; no interest or investment income line
+net_income	found	87,343	negative	units	USD	2010-05-31	3	91	Consolidated three months ended May 31, 2010; nine months is 152,903; ties to MD&A row 192; statement states no scale
+capital_expenditure	not disclosed								Cash flow statement (rows 103-126) investing section has only cash acquired in acquisition 1,886; no purchase of property or equipment

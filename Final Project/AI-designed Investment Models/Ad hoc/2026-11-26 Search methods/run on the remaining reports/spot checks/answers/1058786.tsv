@@ -1,0 +1,2 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+interest_or_investment_income	found	6,173	positive	units	USD	2009-12-31	12	510	Consolidated statements of operations (rows 500-528), line "Interest income (expense), net" is the only interest line and is a net figure (2008 column is (24,355)); not a gross interest income line. Read rows 445-574 (balance sheet, operations, cash flows).

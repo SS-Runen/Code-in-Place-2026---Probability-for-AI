@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	974,499	positive	thousands	USD	2009-12-31		2539	Consolidated balance sheet (rows 2521-2561); the independent reader's 99,050 is not this statement
+total_liabilities_and_equity	found	974,499	positive	thousands	USD	2009-12-31		2560	Ties to total assets
+equity	found	348,784	positive	thousands	USD	2009-12-31		2559	Total stockholders' and member's equity; the programs' 0 came from the retained earnings line and is wrong; ties to row 2637
+physical_assets	found	354,860	positive	thousands	USD	2009-12-31		2534	Property, plant and equipment, less accumulated depreciation of $236,558
+interest_or_investment_income	not disclosed					2009-12-31	12		Statement of operations rows 2567-2594 read: only Interest Expense, net 33,956 (row 2585); no interest or investment income line
+cash_from_operations	found	72,805	positive	thousands	USD	2009-12-31	12	2671	Net cash provided by operating activities; cash flow statement rows 2646-2692; no discontinued operations
+capital_expenditure	found	38,101	negative	thousands	USD	2009-12-31	12	2673	Purchase of property, plant and equipment (main line; software 15,322 at row 2674 is separate)

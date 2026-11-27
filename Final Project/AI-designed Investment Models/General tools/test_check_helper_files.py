@@ -41,6 +41,7 @@ def main() -> int:
     report("C1.2", "a planted misquotation of one word is reported", ["drivers of share price"], checker.quotes_not_in_evidence("You wrote “drivers of share price”.", EVIDENCE))
     report("C1.3", "line breaks and runs of blanks in the evidence do not matter", [], checker.quotes_not_in_evidence("“share price: company profitability and economic conditions.”", EVIDENCE))
     report("C1.4", "text in straight quotation marks is not checked", [], checker.quotes_not_in_evidence('The AI wrote "something else".', EVIDENCE))
+    report("C1.5", "a passage listed as the AI's words quoted in error is left out; another misquotation is still reported", ["drivers of share price"], checker.quotes_not_in_evidence("The box asked “Which way now?” and you wrote “drivers of share price”.", EVIDENCE, ("Which way now?",)))
 
     good_rows = "\n".join([ROW.format(number=1, who="You", weight="A", rests=""), ROW.format(number=2, who="AI", weight="C", rests="1"), ROW.format(number=3, who="AI", weight="C", rests="1, 2")])
     rows = checker.record_rows(good_rows)
@@ -51,6 +52,8 @@ def main() -> int:
     report("C2.4", "a planted gap in the numbering is reported", [2], checker.numbering_gaps(gap_rows))
     forward_rows = checker.record_rows("\n".join([ROW.format(number=1, who="You", weight="A", rests="2"), ROW.format(number=2, who="AI", weight="C", rests="1")]))
     report("C2.5", "a planted 'rests on' that names a later entry is reported", [(1, 2)], checker.bad_references(forward_rows))
+    dated_rows = checker.record_rows("\n".join([ROW.format(number=1, who="You", weight="A", rests=""), ROW.format(number=2, who="AI", weight="C", rests="the student's message of 2026-11-26; 1")]))
+    report("C2.6", "a date in 'rests on' is not read as an entry number", [], checker.bad_references(dated_rows))
 
     report("C3.1", "300 words below the line are counted as 300", 300, checker.words_below_line("title words above\n\n---\n\n" + " ".join(["word"] * 300)))
     report("C3.2", "a planted 301st word is counted", 301, checker.words_below_line("title\n\n---\n\n" + " ".join(["word"] * 301)))

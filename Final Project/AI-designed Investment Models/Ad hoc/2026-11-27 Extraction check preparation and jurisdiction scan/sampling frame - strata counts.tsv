@@ -1,0 +1,440 @@
+strata	stratum	units	companies
+product x version_or_method	agent_spot_check | v1 effort (not given)	228	42
+product x version_or_method	agent_spot_check | v2 effort (not given)	1061	196
+product x version_or_method	agent_spot_check | v3a effort high	3452	639
+product x version_or_method	agent_spot_check | v3a effort max	3	1
+product x version_or_method	agent_spot_check | v3b effort high	731	135
+product x version_or_method	pattern_reader | cover of the report	1673	1673
+product x version_or_method	pattern_reader | first row anywhere	1509	726
+product x version_or_method	pattern_reader | first row under the fitting heading	2874	714
+product x version_or_method	pattern_reader | near the balance sheet that balances	10305	1520
+product x version_or_method	program_accepted | agreement of methods	6970	1475
+product x version_or_method	program_accepted | identity rule	69	69
+product x version_or_method	tagged_profit | 1 read: net income	117015	14330
+product x version_or_method	tagged_profit | 2 read: profit including minority owners	6221	1549
+product x version_or_method	tagged_profit | 3 read: profit under international standards	6111	953
+product x version_or_method	tagged_profit | 4 read: net income available to common shareholders	1729	415
+product x version_or_method	tagged_profit | 6 read: income from continuing operations	95	40
+product x version_or_method	tagged_profit | 7 calculated: income before tax minus income tax	85	35
+product x version_or_method	tagged_profit | 8 calculated: comprehensive income minus other comprehensive income	5	2
+product x version_or_method	tagged_profit | 9 calculated: earnings per share times average shares	27	17
+product x item	agent_spot_check | capital_expenditure	733	733
+product x item	agent_spot_check | cash_from_operations	559	559
+product x item	agent_spot_check | equity	446	446
+product x item	agent_spot_check | interest_or_investment_income	794	794
+product x item	agent_spot_check | net_income	666	666
+product x item	agent_spot_check | physical_assets	634	634
+product x item	agent_spot_check | revenue	750	750
+product x item	agent_spot_check | total_assets	451	451
+product x item	agent_spot_check | total_liabilities_and_equity	442	442
+product x item	pattern_reader | capital_expenditure	1331	1331
+product x item	pattern_reader | cash_from_operations	1861	1861
+product x item	pattern_reader | equity	1790	1790
+product x item	pattern_reader | interest_or_investment_income	1033	1033
+product x item	pattern_reader | net_income	1996	1996
+product x item	pattern_reader | physical_assets	1467	1467
+product x item	pattern_reader | revenue	1752	1752
+product x item	pattern_reader | shares	1673	1673
+product x item	pattern_reader | total_assets	1897	1897
+product x item	pattern_reader | total_liabilities_and_equity	1561	1561
+product x item	program_accepted | capital_expenditure	571	571
+product x item	program_accepted | cash_from_operations	866	866
+product x item	program_accepted | equity	1067	1067
+product x item	program_accepted | interest_or_investment_income	435	435
+product x item	program_accepted | net_income	662	662
+product x item	program_accepted | physical_assets	754	754
+product x item	program_accepted | revenue	516	516
+product x item	program_accepted | total_assets	1076	1076
+product x item	program_accepted | total_liabilities_and_equity	1092	1092
+product x item	tagged_profit | profit	131288	15572
+product x status	agent_spot_check | found	4086	975
+product x status	agent_spot_check | not disclosed	1265	631
+product x status	agent_spot_check | unclear	124	38
+product x status	pattern_reader | found	16361	2011
+product x status	program_accepted | found	7039	1475
+product x status	tagged_profit | found	131288	15572
+product x currency_group	agent_spot_check | (none)	1180	536
+product x currency_group	agent_spot_check | USD	3516	870
+product x currency_group	agent_spot_check | other	779	112
+product x currency_group	pattern_reader | USD	14779	2002
+product x currency_group	pattern_reader | note: A$	3	2
+product x currency_group	pattern_reader | note: Australian dollars	3	2
+product x currency_group	pattern_reader | note: CANADIAN DOLLARS	12	2
+product x currency_group	pattern_reader | note: CDN$	3	1
+product x currency_group	pattern_reader | note: Canadian Dollars	127	24
+product x currency_group	pattern_reader | note: Canadian dollars	282	61
+product x currency_group	pattern_reader | note: EUR	5	2
+product x currency_group	pattern_reader | note: Euro	66	16
+product x currency_group	pattern_reader | note: Euros	17	4
+product x currency_group	pattern_reader | note: HK$	4	1
+product x currency_group	pattern_reader | note: Hong Kong dollars	3	1
+product x currency_group	pattern_reader | note: NIS	11	3
+product x currency_group	pattern_reader | note: PESOS	3	1
+product x currency_group	pattern_reader | note: Pesos	6	3
+product x currency_group	pattern_reader | note: Pounds Sterling	1	1
+product x currency_group	pattern_reader | note: RENMINBI	3	1
+product x currency_group	pattern_reader | note: RMB	34	7
+product x currency_group	pattern_reader | note: Reais	13	5
+product x currency_group	pattern_reader | note: Renminbi	27	8
+product x currency_group	pattern_reader | note: Rs	4	2
+product x currency_group	pattern_reader | note: U.S dollars	2	1
+product x currency_group	pattern_reader | note: U.S. DOLLARS	4	1
+product x currency_group	pattern_reader | note: U.S. Dollars	116	22
+product x currency_group	pattern_reader | note: U.S. dollars	219	53
+product x currency_group	pattern_reader | note: U.S.$	13	4
+product x currency_group	pattern_reader | note: US $	14	4
+product x currency_group	pattern_reader | note: US DOLLARS	4	1
+product x currency_group	pattern_reader | note: US Dollars	138	24
+product x currency_group	pattern_reader | note: US dollars	128	26
+product x currency_group	pattern_reader | note: US$	92	21
+product x currency_group	pattern_reader | note: Won	9	1
+product x currency_group	pattern_reader | note: Yen	24	3
+product x currency_group	pattern_reader | note: euro	28	10
+product x currency_group	pattern_reader | note: euros	20	6
+product x currency_group	pattern_reader | note: kroner	1	1
+product x currency_group	pattern_reader | note: kronor	1	1
+product x currency_group	pattern_reader | note: pesos	69	13
+product x currency_group	pattern_reader | note: reais	11	3
+product x currency_group	pattern_reader | note: roubles	1	1
+product x currency_group	pattern_reader | note: rubles	1	1
+product x currency_group	pattern_reader | note: yen	2	1
+product x currency_group	pattern_reader | note: £	5	3
+product x currency_group	pattern_reader | note: €	53	11
+product x currency_group	program_accepted | (not read)	7039	1475
+product x currency_group	tagged_profit | USD	124783	14785
+product x currency_group	tagged_profit | other	6505	940
+product x report_form	agent_spot_check | 10-K	3558	713
+product x report_form	agent_spot_check | 10-Q	651	127
+product x report_form	agent_spot_check | 20-F	1007	143
+product x report_form	agent_spot_check | 40-F	259	30
+product x report_form	pattern_reader | 10-K	11682	1431
+product x report_form	pattern_reader | 10-Q	1862	239
+product x report_form	pattern_reader | 20-F	2391	287
+product x report_form	pattern_reader | 40-F	426	54
+product x report_form	program_accepted | 10-K	5624	1129
+product x report_form	program_accepted | 10-Q	857	196
+product x report_form	program_accepted | 20-F	547	146
+product x report_form	program_accepted | 40-F	11	4
+product x report_form	tagged_profit | 10-K	114832	13698
+product x report_form	tagged_profit | 10-K/A	1991	897
+product x report_form	tagged_profit | 10-KT	123	64
+product x report_form	tagged_profit | 10-KT/A	5	3
+product x report_form	tagged_profit | 20-F	11879	1740
+product x report_form	tagged_profit | 20-F/A	824	311
+product x report_form	tagged_profit | 40-F	1542	256
+product x report_form	tagged_profit | 40-F/A	92	47
+product x size_bucket	agent_spot_check | large	3350	621
+product x size_bucket	agent_spot_check | medium	1307	255
+product x size_bucket	agent_spot_check | small	818	137
+product x size_bucket	pattern_reader | large	10734	1234
+product x size_bucket	pattern_reader | medium	3963	524
+product x size_bucket	pattern_reader | small	1664	253
+product x size_bucket	program_accepted | large	4367	852
+product x size_bucket	program_accepted | medium	1966	409
+product x size_bucket	program_accepted | small	706	214
+product x size_bucket	tagged_profit | (unknown)	131288	15572
+product x country_group	agent_spot_check | United States	3427	680
+product x country_group	agent_spot_check | other country	1388	225
+product x country_group	agent_spot_check | unknown	660	108
+product x country_group	pattern_reader | United States	10165	1253
+product x country_group	pattern_reader | other country	3451	415
+product x country_group	pattern_reader | unknown	2745	343
+product x country_group	program_accepted | United States	5149	1064
+product x country_group	program_accepted | other country	1223	274
+product x country_group	program_accepted | unknown	667	137
+product x country_group	tagged_profit | United States	109356	12523
+product x country_group	tagged_profit | other country	21678	2964
+product x country_group	tagged_profit | unknown	254	85
+product x side	agent_spot_check | test	1104	218
+product x side	agent_spot_check | training	4371	795
+product x side	pattern_reader | test	3238	400
+product x side	pattern_reader | training	13123	1611
+product x side	program_accepted | test	1499	308
+product x side	program_accepted | training	5540	1167
+product x side	tagged_profit | test	26858	3117
+product x side	tagged_profit | training	104430	12455
+product x period_bucket	agent_spot_check | (unknown)	1089	502
+product x period_bucket	agent_spot_check | 2010-2011	1823	451
+product x period_bucket	agent_spot_check | 2012-2015	678	115
+product x period_bucket	agent_spot_check | 2016-2020	361	64
+product x period_bucket	agent_spot_check | 2021-2026	14	4
+product x period_bucket	agent_spot_check | before 2010	1510	351
+product x period_bucket	pattern_reader | (unknown)	3349	1794
+product x period_bucket	pattern_reader | 2010-2011	5636	864
+product x period_bucket	pattern_reader | 2012-2015	1322	242
+product x period_bucket	pattern_reader | 2016-2020	719	141
+product x period_bucket	pattern_reader | 2021-2026	67	16
+product x period_bucket	pattern_reader | before 2010	5268	804
+product x period_bucket	program_accepted | (unknown)	327	171
+product x period_bucket	program_accepted | 2010-2011	3208	660
+product x period_bucket	program_accepted | 2012-2015	416	130
+product x period_bucket	program_accepted | 2016-2020	233	72
+product x period_bucket	program_accepted | 2021-2026	25	7
+product x period_bucket	program_accepted | before 2010	2830	566
+product x period_bucket	tagged_profit | 2010-2011	15848	8451
+product x period_bucket	tagged_profit | 2012-2015	31953	9969
+product x period_bucket	tagged_profit | 2016-2020	36803	9689
+product x period_bucket	tagged_profit | 2021-2026	37471	9331
+product x period_bucket	tagged_profit | before 2010	9213	4800
+agent: version x item x status	agent_spot_check | v1 effort (not given) | capital_expenditure | found	22	22
+agent: version x item x status	agent_spot_check | v1 effort (not given) | capital_expenditure | not disclosed	14	14
+agent: version x item x status	agent_spot_check | v1 effort (not given) | capital_expenditure | unclear	1	1
+agent: version x item x status	agent_spot_check | v1 effort (not given) | cash_from_operations | found	28	28
+agent: version x item x status	agent_spot_check | v1 effort (not given) | equity | found	18	18
+agent: version x item x status	agent_spot_check | v1 effort (not given) | interest_or_investment_income | found	16	16
+agent: version x item x status	agent_spot_check | v1 effort (not given) | interest_or_investment_income | not disclosed	19	19
+agent: version x item x status	agent_spot_check | v1 effort (not given) | net_income | found	26	26
+agent: version x item x status	agent_spot_check | v1 effort (not given) | physical_assets | found	12	12
+agent: version x item x status	agent_spot_check | v1 effort (not given) | physical_assets | not disclosed	15	15
+agent: version x item x status	agent_spot_check | v1 effort (not given) | revenue | found	20	20
+agent: version x item x status	agent_spot_check | v1 effort (not given) | revenue | not disclosed	7	7
+agent: version x item x status	agent_spot_check | v1 effort (not given) | revenue | unclear	1	1
+agent: version x item x status	agent_spot_check | v1 effort (not given) | total_assets | found	13	13
+agent: version x item x status	agent_spot_check | v1 effort (not given) | total_assets | not disclosed	1	1
+agent: version x item x status	agent_spot_check | v1 effort (not given) | total_assets | unclear	1	1
+agent: version x item x status	agent_spot_check | v1 effort (not given) | total_liabilities_and_equity | found	12	12
+agent: version x item x status	agent_spot_check | v1 effort (not given) | total_liabilities_and_equity | not disclosed	2	2
+agent: version x item x status	agent_spot_check | v2 effort (not given) | capital_expenditure | found	96	96
+agent: version x item x status	agent_spot_check | v2 effort (not given) | capital_expenditure | not disclosed	47	47
+agent: version x item x status	agent_spot_check | v2 effort (not given) | capital_expenditure | unclear	1	1
+agent: version x item x status	agent_spot_check | v2 effort (not given) | cash_from_operations | found	106	106
+agent: version x item x status	agent_spot_check | v2 effort (not given) | cash_from_operations | not disclosed	3	3
+agent: version x item x status	agent_spot_check | v2 effort (not given) | cash_from_operations | unclear	4	4
+agent: version x item x status	agent_spot_check | v2 effort (not given) | equity | found	90	90
+agent: version x item x status	agent_spot_check | v2 effort (not given) | equity | unclear	1	1
+agent: version x item x status	agent_spot_check | v2 effort (not given) | interest_or_investment_income | found	70	70
+agent: version x item x status	agent_spot_check | v2 effort (not given) | interest_or_investment_income | not disclosed	78	78
+agent: version x item x status	agent_spot_check | v2 effort (not given) | interest_or_investment_income | unclear	3	3
+agent: version x item x status	agent_spot_check | v2 effort (not given) | net_income | found	126	126
+agent: version x item x status	agent_spot_check | v2 effort (not given) | net_income | not disclosed	1	1
+agent: version x item x status	agent_spot_check | v2 effort (not given) | physical_assets | found	69	69
+agent: version x item x status	agent_spot_check | v2 effort (not given) | physical_assets | not disclosed	47	47
+agent: version x item x status	agent_spot_check | v2 effort (not given) | physical_assets | unclear	1	1
+agent: version x item x status	agent_spot_check | v2 effort (not given) | revenue | found	114	114
+agent: version x item x status	agent_spot_check | v2 effort (not given) | revenue | not disclosed	22	22
+agent: version x item x status	agent_spot_check | v2 effort (not given) | revenue | unclear	5	5
+agent: version x item x status	agent_spot_check | v2 effort (not given) | total_assets | found	89	89
+agent: version x item x status	agent_spot_check | v2 effort (not given) | total_liabilities_and_equity | found	79	79
+agent: version x item x status	agent_spot_check | v2 effort (not given) | total_liabilities_and_equity | not disclosed	6	6
+agent: version x item x status	agent_spot_check | v2 effort (not given) | total_liabilities_and_equity | unclear	3	3
+agent: version x item x status	agent_spot_check | v3a effort high | capital_expenditure | found	252	252
+agent: version x item x status	agent_spot_check | v3a effort high | capital_expenditure | not disclosed	196	196
+agent: version x item x status	agent_spot_check | v3a effort high | capital_expenditure | unclear	12	12
+agent: version x item x status	agent_spot_check | v3a effort high | cash_from_operations | found	320	320
+agent: version x item x status	agent_spot_check | v3a effort high | cash_from_operations | not disclosed	13	13
+agent: version x item x status	agent_spot_check | v3a effort high | cash_from_operations | unclear	9	9
+agent: version x item x status	agent_spot_check | v3a effort high | equity | found	266	266
+agent: version x item x status	agent_spot_check | v3a effort high | equity | unclear	8	8
+agent: version x item x status	agent_spot_check | v3a effort high | interest_or_investment_income | found	210	210
+agent: version x item x status	agent_spot_check | v3a effort high | interest_or_investment_income | not disclosed	278	278
+agent: version x item x status	agent_spot_check | v3a effort high | interest_or_investment_income | unclear	11	11
+agent: version x item x status	agent_spot_check | v3a effort high | net_income | found	414	414
+agent: version x item x status	agent_spot_check | v3a effort high | net_income | unclear	10	10
+agent: version x item x status	agent_spot_check | v3a effort high | physical_assets | found	200	200
+agent: version x item x status	agent_spot_check | v3a effort high | physical_assets | not disclosed	195	195
+agent: version x item x status	agent_spot_check | v3a effort high | physical_assets | unclear	9	9
+agent: version x item x status	agent_spot_check | v3a effort high | revenue | found	343	343
+agent: version x item x status	agent_spot_check | v3a effort high | revenue | not disclosed	132	132
+agent: version x item x status	agent_spot_check | v3a effort high | revenue | unclear	11	11
+agent: version x item x status	agent_spot_check | v3a effort high | total_assets | found	271	271
+agent: version x item x status	agent_spot_check | v3a effort high | total_assets | not disclosed	3	3
+agent: version x item x status	agent_spot_check | v3a effort high | total_assets | unclear	11	11
+agent: version x item x status	agent_spot_check | v3a effort high | total_liabilities_and_equity | found	246	246
+agent: version x item x status	agent_spot_check | v3a effort high | total_liabilities_and_equity | not disclosed	22	22
+agent: version x item x status	agent_spot_check | v3a effort high | total_liabilities_and_equity | unclear	10	10
+agent: version x item x status	agent_spot_check | v3a effort max | interest_or_investment_income | not disclosed	1	1
+agent: version x item x status	agent_spot_check | v3a effort max | net_income | found	1	1
+agent: version x item x status	agent_spot_check | v3a effort max | revenue | found	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | capital_expenditure | found	54	54
+agent: version x item x status	agent_spot_check | v3b effort high | capital_expenditure | not disclosed	37	37
+agent: version x item x status	agent_spot_check | v3b effort high | capital_expenditure | unclear	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | cash_from_operations | found	71	71
+agent: version x item x status	agent_spot_check | v3b effort high | cash_from_operations | not disclosed	3	3
+agent: version x item x status	agent_spot_check | v3b effort high | cash_from_operations | unclear	2	2
+agent: version x item x status	agent_spot_check | v3b effort high | equity | found	62	62
+agent: version x item x status	agent_spot_check | v3b effort high | equity | unclear	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | interest_or_investment_income | found	44	44
+agent: version x item x status	agent_spot_check | v3b effort high | interest_or_investment_income | not disclosed	62	62
+agent: version x item x status	agent_spot_check | v3b effort high | interest_or_investment_income | unclear	2	2
+agent: version x item x status	agent_spot_check | v3b effort high | net_income | found	87	87
+agent: version x item x status	agent_spot_check | v3b effort high | net_income | unclear	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | physical_assets | found	43	43
+agent: version x item x status	agent_spot_check | v3b effort high | physical_assets | not disclosed	41	41
+agent: version x item x status	agent_spot_check | v3b effort high | physical_assets | unclear	2	2
+agent: version x item x status	agent_spot_check | v3b effort high | revenue | found	77	77
+agent: version x item x status	agent_spot_check | v3b effort high | revenue | not disclosed	16	16
+agent: version x item x status	agent_spot_check | v3b effort high | revenue | unclear	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | total_assets | found	61	61
+agent: version x item x status	agent_spot_check | v3b effort high | total_assets | unclear	1	1
+agent: version x item x status	agent_spot_check | v3b effort high | total_liabilities_and_equity | found	57	57
+agent: version x item x status	agent_spot_check | v3b effort high | total_liabilities_and_equity | not disclosed	4	4
+agent: version x item x status	agent_spot_check | v3b effort high | total_liabilities_and_equity | unclear	1	1
+agent: version x item x status	pattern_reader | cover of the report | shares | found	1673	1673
+agent: version x item x status	pattern_reader | first row anywhere | capital_expenditure | found	197	197
+agent: version x item x status	pattern_reader | first row anywhere | cash_from_operations | found	258	258
+agent: version x item x status	pattern_reader | first row anywhere | equity | found	57	57
+agent: version x item x status	pattern_reader | first row anywhere | interest_or_investment_income | found	205	205
+agent: version x item x status	pattern_reader | first row anywhere | net_income | found	225	225
+agent: version x item x status	pattern_reader | first row anywhere | physical_assets | found	159	159
+agent: version x item x status	pattern_reader | first row anywhere | revenue | found	312	312
+agent: version x item x status	pattern_reader | first row anywhere | total_assets | found	91	91
+agent: version x item x status	pattern_reader | first row anywhere | total_liabilities_and_equity | found	5	5
+agent: version x item x status	pattern_reader | first row under the fitting heading | capital_expenditure | found	281	281
+agent: version x item x status	pattern_reader | first row under the fitting heading | cash_from_operations | found	413	413
+agent: version x item x status	pattern_reader | first row under the fitting heading | equity | found	375	375
+agent: version x item x status	pattern_reader | first row under the fitting heading | interest_or_investment_income | found	227	227
+agent: version x item x status	pattern_reader | first row under the fitting heading | net_income | found	489	489
+agent: version x item x status	pattern_reader | first row under the fitting heading | physical_assets | found	355	355
+agent: version x item x status	pattern_reader | first row under the fitting heading | revenue | found	412	412
+agent: version x item x status	pattern_reader | first row under the fitting heading | total_assets | found	286	286
+agent: version x item x status	pattern_reader | first row under the fitting heading | total_liabilities_and_equity | found	36	36
+agent: version x item x status	pattern_reader | near the balance sheet that balances | capital_expenditure | found	853	853
+agent: version x item x status	pattern_reader | near the balance sheet that balances | cash_from_operations | found	1190	1190
+agent: version x item x status	pattern_reader | near the balance sheet that balances | equity | found	1358	1358
+agent: version x item x status	pattern_reader | near the balance sheet that balances | interest_or_investment_income | found	601	601
+agent: version x item x status	pattern_reader | near the balance sheet that balances | net_income | found	1282	1282
+agent: version x item x status	pattern_reader | near the balance sheet that balances | physical_assets | found	953	953
+agent: version x item x status	pattern_reader | near the balance sheet that balances | revenue | found	1028	1028
+agent: version x item x status	pattern_reader | near the balance sheet that balances | total_assets | found	1520	1520
+agent: version x item x status	pattern_reader | near the balance sheet that balances | total_liabilities_and_equity | found	1520	1520
+agent: version x item x status	program_accepted | agreement of methods | capital_expenditure | found	571	571
+agent: version x item x status	program_accepted | agreement of methods | cash_from_operations | found	866	866
+agent: version x item x status	program_accepted | agreement of methods | equity | found	1067	1067
+agent: version x item x status	program_accepted | agreement of methods | interest_or_investment_income | found	435	435
+agent: version x item x status	program_accepted | agreement of methods | net_income | found	662	662
+agent: version x item x status	program_accepted | agreement of methods | physical_assets | found	754	754
+agent: version x item x status	program_accepted | agreement of methods | revenue | found	516	516
+agent: version x item x status	program_accepted | agreement of methods | total_assets | found	1076	1076
+agent: version x item x status	program_accepted | agreement of methods | total_liabilities_and_equity | found	1023	1023
+agent: version x item x status	program_accepted | identity rule | total_liabilities_and_equity | found	69	69
+agent: version x item x status	tagged_profit | 1 read: net income | profit | found	117015	14330
+agent: version x item x status	tagged_profit | 2 read: profit including minority owners | profit | found	6221	1549
+agent: version x item x status	tagged_profit | 3 read: profit under international standards | profit | found	6111	953
+agent: version x item x status	tagged_profit | 4 read: net income available to common shareholders | profit | found	1729	415
+agent: version x item x status	tagged_profit | 6 read: income from continuing operations | profit | found	95	40
+agent: version x item x status	tagged_profit | 7 calculated: income before tax minus income tax | profit | found	85	35
+agent: version x item x status	tagged_profit | 8 calculated: comprehensive income minus other comprehensive income | profit | found	5	2
+agent: version x item x status	tagged_profit | 9 calculated: earnings per share times average shares | profit | found	27	17
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | balance totals | United States	31	13
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | balance totals | other country	16	6
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | physical assets and capital expenditure | United States	47	28
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | physical assets and capital expenditure | other country	15	8
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | physical assets and capital expenditure | unknown	2	2
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | profit and cash | United States	40	24
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | profit and cash | other country	11	6
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | profit and cash | unknown	3	2
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | revenue and interest | United States	48	30
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | revenue and interest | other country	12	8
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v1 effort (not given) | revenue and interest | unknown	3	2
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | balance totals | United States	147	52
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | balance totals | other country	83	30
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | balance totals | unknown	38	14
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | physical assets and capital expenditure | United States	162	99
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | physical assets and capital expenditure | other country	65	38
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | physical assets and capital expenditure | unknown	34	19
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | profit and cash | United States	153	98
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | profit and cash | other country	58	34
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | profit and cash | unknown	29	18
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | revenue and interest | United States	186	118
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | revenue and interest | other country	70	40
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v2 effort (not given) | revenue and interest | unknown	36	21
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | balance totals | United States	500	185
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | balance totals | other country	220	78
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | balance totals | unknown	117	40
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | physical assets and capital expenditure | United States	556	327
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | physical assets and capital expenditure | other country	208	128
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | physical assets and capital expenditure | unknown	100	57
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | profit and cash | United States	459	301
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | profit and cash | other country	211	125
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | profit and cash | unknown	96	60
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | revenue and interest | United States	633	393
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | revenue and interest | other country	236	133
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort high | revenue and interest | unknown	116	66
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort max | profit and cash | other country	1	1
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3a effort max | revenue and interest | other country	2	1
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | balance totals | United States	114	40
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | balance totals | other country	49	17
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | balance totals | unknown	24	9
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | physical assets and capital expenditure | United States	116	69
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | physical assets and capital expenditure | other country	42	27
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | physical assets and capital expenditure | unknown	20	13
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | profit and cash | United States	102	66
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | profit and cash | other country	43	27
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | profit and cash | unknown	19	11
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | revenue and interest | United States	133	84
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | revenue and interest | other country	46	27
+proposed: product x version_or_method x item_group x country_group	agent_spot_check | v3b effort high | revenue and interest | unknown	23	14
+proposed: product x version_or_method x item_group x country_group	pattern_reader | cover of the report | other items | United States	1048	1048
+proposed: product x version_or_method x item_group x country_group	pattern_reader | cover of the report | other items | other country	356	356
+proposed: product x version_or_method x item_group x country_group	pattern_reader | cover of the report | other items | unknown	269	269
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | balance totals | United States	77	68
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | balance totals | other country	45	37
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | balance totals | unknown	31	26
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | physical assets and capital expenditure | United States	218	203
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | physical assets and capital expenditure | other country	57	53
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | physical assets and capital expenditure | unknown	81	70
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | profit and cash | United States	293	220
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | profit and cash | other country	86	72
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | profit and cash | unknown	104	79
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | revenue and interest | United States	276	232
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | revenue and interest | other country	143	131
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row anywhere | revenue and interest | unknown	98	84
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | balance totals | United States	379	241
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | balance totals | other country	177	106
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | balance totals | unknown	141	88
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | physical assets and capital expenditure | United States	253	174
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | physical assets and capital expenditure | other country	235	148
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | physical assets and capital expenditure | unknown	148	98
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | profit and cash | United States	470	287
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | profit and cash | other country	237	150
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | profit and cash | unknown	195	119
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | revenue and interest | United States	339	277
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | revenue and interest | other country	157	123
+proposed: product x version_or_method x item_group x country_group	pattern_reader | first row under the fitting heading | revenue and interest | unknown	143	106
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | balance totals | United States	2905	1000
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | balance totals | other country	823	284
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | balance totals | unknown	670	236
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | physical assets and capital expenditure | United States	1159	695
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | physical assets and capital expenditure | other country	374	217
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | physical assets and capital expenditure | unknown	273	170
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | profit and cash | United States	1658	880
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | profit and cash | other country	459	256
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | profit and cash | unknown	355	199
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | revenue and interest | United States	1090	806
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | revenue and interest | other country	302	226
+proposed: product x version_or_method x item_group x country_group	pattern_reader | near the balance sheet that balances | revenue and interest | unknown	237	172
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | balance totals | United States	2311	825
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | balance totals | other country	578	211
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | balance totals | unknown	277	101
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | physical assets and capital expenditure | United States	958	646
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | physical assets and capital expenditure | other country	234	174
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | physical assets and capital expenditure | unknown	133	87
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | profit and cash | United States	1137	775
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | profit and cash | other country	239	172
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | profit and cash | unknown	152	106
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | revenue and interest | United States	699	580
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | revenue and interest | other country	154	125
+proposed: product x version_or_method x item_group x country_group	program_accepted | agreement of methods | revenue and interest | unknown	98	74
+proposed: product x version_or_method x item_group x country_group	program_accepted | identity rule | balance totals | United States	44	44
+proposed: product x version_or_method x item_group x country_group	program_accepted | identity rule | balance totals | other country	18	18
+proposed: product x version_or_method x item_group x country_group	program_accepted | identity rule | balance totals | unknown	7	7
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 1 read: net income | profit and cash | United States	101818	12086
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 1 read: net income | profit and cash | other country	15012	2181
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 1 read: net income | profit and cash | unknown	185	63
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 2 read: profit including minority owners | profit and cash | United States	5363	1310
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 2 read: profit including minority owners | profit and cash | other country	838	236
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 2 read: profit including minority owners | profit and cash | unknown	20	3
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 3 read: profit under international standards | profit and cash | United States	318	68
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 3 read: profit under international standards | profit and cash | other country	5746	866
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 3 read: profit under international standards | profit and cash | unknown	47	19
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 4 read: net income available to common shareholders | profit and cash | United States	1672	393
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 4 read: net income available to common shareholders | profit and cash | other country	57	22
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 6 read: income from continuing operations | profit and cash | United States	85	36
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 6 read: income from continuing operations | profit and cash | other country	10	4
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 7 calculated: income before tax minus income tax | profit and cash | United States	70	26
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 7 calculated: income before tax minus income tax | profit and cash | other country	14	8
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 7 calculated: income before tax minus income tax | profit and cash | unknown	1	1
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 8 calculated: comprehensive income minus other comprehensive income | profit and cash | United States	5	2
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 9 calculated: earnings per share times average shares | profit and cash | United States	25	15
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 9 calculated: earnings per share times average shares | profit and cash | other country	1	1
+proposed: product x version_or_method x item_group x country_group	tagged_profit | 9 calculated: earnings per share times average shares | profit and cash | unknown	1	1

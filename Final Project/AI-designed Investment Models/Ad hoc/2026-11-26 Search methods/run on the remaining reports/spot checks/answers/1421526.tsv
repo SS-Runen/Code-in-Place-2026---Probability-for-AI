@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	34,290,909	positive	units	USD	2009-12-31		4637	Consolidated balance sheet (rows 4624-4659); the 28,603 at row 5826 is the parent-only schedule in thousands; ties to row 4658
+total_liabilities_and_equity	found	34,290,909	positive	units	USD	2009-12-31		4658	Consolidated balance sheet; equals total assets (row 4637); 5,969,626 liabilities plus 28,321,283 equity
+equity	found	28,321,283	positive	units	USD	2009-12-31		4657	Consolidated balance sheet total shareholders' equity; agrees with the statement of equity balance at row 4731 and the parent-only 28,321 thousand
+revenue	found	85,379,374	positive	units	USD	2009-12-31	12	4671	Consolidated statements of income, year ended 2009; 85,379 at row 2493 is the thousands summary table
+interest_or_investment_income	found	16,087	positive	units	USD	2009-12-31	12	4685	Interest income line under other income in the consolidated income statement, year 2009
+net_income	found	11,497,698	positive	units	USD	2009-12-31	12	4691	Consolidated income statement; equals first line of cash flow statement (row 4748); no non-controlling interest line shown

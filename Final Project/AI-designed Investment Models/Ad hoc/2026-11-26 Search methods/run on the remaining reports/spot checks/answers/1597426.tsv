@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	67,767	positive	thousands	USD	2016-12-31		1574	Consolidated Balance Sheet rows 1560-1593 (F-4); $'000; ties to total liabilities 53,794 (row 1584) plus net assets 13,973 (row 1585); program picks 4516 are not the balance sheet
+total_liabilities_and_equity	not disclosed							1560	Balance sheet is printed in net-assets form (rows 1560-1593): total liabilities 53,794 and net assets 13,973 and total equity 13,973, but no closing line of total liabilities and equity; rows 794 and 804 of the independent reader are not the balance sheet
+equity	found	13,973	positive	thousands	USD	2016-12-31		1592	Total equity at the balance sheet date; also equals net assets row 1585 and ends the statement of changes in equity row 1644
+physical_assets	found	1,373	positive	thousands	USD	2016-12-31		1566	Property, plant and equipment (note 6) as one line on the balance sheet
+interest_or_investment_income	found	93	positive	thousands	USD	2016-12-31	12	1610	Finance income line of the Consolidated Statements of Comprehensive Loss (F-5); cash flow row 1666 shows interest received 54 but the income statement line is taken
+cash_from_operations	found	25,195	negative	thousands	USD	2016-12-31	12	1664	Net cash outflow from operating activities after R&D tax credits received/income tax paid (14); the row 1662 line (25,181) is the subtotal before that item; printed as outflow in brackets
+capital_expenditure	found	265	negative	thousands	USD	2016-12-31	12	1667	Purchase of property, plant and equipment, investing activities, printed in brackets

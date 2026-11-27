@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	362,252,155	positive	units	USD	2009-12-31		3777	Consolidated balance sheet, TOTAL ASSETS; statements stated in US Dollars; ties to total liabilities and equity
+total_liabilities_and_equity	found	362,252,155	positive	units	USD	2009-12-31		3822	Consolidated balance sheet closing total; equals total assets
+equity	found	198,474,154	positive	units	USD	2009-12-31		3821	TOTAL EQUITY including noncontrolling interests 5,823,718; owners' part 192,650,436 at row 3819
+physical_assets	found	73,770,329	positive	units	USD	2009-12-31		3772	Property, plant and equipment, net - Note 14; deposit for acquisition of PP&E (7,435,563) is a separate line and not included
+revenue	found	211,024,016	positive	units	USD	2009-12-31	12	3708	Sales revenue, consolidated statement of income year ended 2009-12-31
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		Income statement (rows 3703-3748) shows no interest income line, only Net finance costs 4,577,660; note 5 row 4998 prints Interest income (859,613) as a credit inside net finance costs (note, not statement)
+net_income	found	22,858,590	positive	units	USD	2009-12-31	12	3731	Net income attributable to Wonder Auto Technology common stockholders; total before noncontrolling interests is 23,854,704 (row 3728); the program pick 22859 at row 2314 is the selected-data table in thousands
+cash_from_operations	found	18,157,339	positive	units	USD	2009-12-31	12	3869	Net cash flows provided by operating activities; starts from net income before noncontrolling interests 23,854,704, which ties to the income statement
+capital_expenditure	found	12,959,259	negative	units	USD	2009-12-31	12	3885	Payments to acquire and for deposit for acquisition of property, plant and equipment, printed in brackets; main PP&E line; row 3883 land use right is 0 and is not the main line

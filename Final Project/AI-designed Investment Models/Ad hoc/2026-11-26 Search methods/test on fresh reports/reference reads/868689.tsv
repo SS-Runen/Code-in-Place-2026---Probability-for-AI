@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	26	positive	thousands	USD	2011-03-31		268
+total_liabilities_and_equity	found	26	positive	thousands	USD	2011-03-31		291
+equity	found	6,243	negative	thousands	USD	2011-03-31		290	total including non-controlling interest of 1,066; owners' part alone is (7,309) at row 288
+physical_assets	not disclosed			thousands	USD	2011-03-31		268	no property, plant and equipment line on the balance sheet at 2011-03-31; note 9 (row 604) shows it as a dash within discontinued operations
+revenue	found	0	positive	thousands	USD	2011-03-31	12	301	printed as a dash (net revenue of continuing operations); discontinued operations revenue 9,643 is shown separately at row 582
+interest_or_investment_income	not disclosed			thousands	USD	2011-03-31	12		income statement shows no interest or investment income line
+net_income	found	42,949	negative	thousands	USD	2011-03-31	12	313	NET LOSS line; equity statement (row 338) shows it as attributable to common stockholders; total including non-controlling interest is (43,537) at row 338
+cash_from_operations	found	850	negative	thousands	USD	2011-03-31	12	354	net cash used in operating activities
+capital_expenditure	not disclosed			thousands	USD	2011-03-31	12		no capital expenditure line in the cash flow statement; investing activities total printed as a dash (row 357)
+shares	found	30,088,174	positive	units	USD	2011-06-16		32	only one class of common stock

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	139,062,595	positive	units	USD	2010-12-31		1072	Consolidated balance sheet F-3: vessels at cost 193,860,581 less accumulated depreciation 54,797,986 gives the unlabeled net line; separate current line Vessels held for sale 2,406,804 (row 1066) not included; balance sheet foots to total assets 164,389,583
+cash_from_operations	found	22,078,903	positive	units	USD	2010-12-31	12	1188	Net cash provided by operating activities, 2010 column of consolidated cash flow statement F-6; starts from net income 7,091,027 which ties to the income statement; no discontinued operations line
+capital_expenditure	found	0	positive	units	USD	2010-12-31	12	1190	Purchase and investment in vessels printed as a dash for 2010 (2009: 2,897,775); printed as a dash

@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	10,617,978	positive	units	USD	2010-12-31		2768	Consolidated balance sheet, Scorpion Performance, Inc.
+total_liabilities_and_equity	found	10,617,978	positive	units	USD	2010-12-31		2786
+equity	found	4,532,864	positive	units	USD	2010-12-31		2785	Total Stockholders' Equity; no non-controlling interest shown
+physical_assets	found	8,175,661	positive	units	USD	2010-12-31		2766	Property and equipment, net
+revenue	found	4,228,833	positive	units	USD	2010-12-31	12	2794	Revenues, net, year ended 2010-12-31
+interest_or_investment_income	found	51	positive	units	USD	2010-12-31	12	2808	Interest income line under Other Income (Expense)
+net_income	found	3,284,159	negative	units	USD	2010-12-31	12	2813	Net Loss; net loss attributable to common shareholders after preferred dividend is 3,699,646 (row 2816)
+cash_from_operations	found	575,273	negative	units	USD	2010-12-31	12	2837	Net Cash Used In Operating Activities
+capital_expenditure	found	809,303	negative	units	USD	2010-12-31	12	2840	Purchase of property and equipment; printed in brackets
+shares	found	36,162,418	positive	units	USD	2011-06-30		74	Common shares outstanding stated on cover as of June 30, 2011 (row 75); only one class on cover

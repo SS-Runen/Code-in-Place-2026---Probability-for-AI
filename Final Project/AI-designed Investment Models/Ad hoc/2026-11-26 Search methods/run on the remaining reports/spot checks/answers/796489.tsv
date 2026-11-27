@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	1,147,899	positive	units	USD	2010-12-31	12	338	Statements of Operations, Southwest Royalties Inc. Income Fund VI (partnership); no scale words, so units; ties to cash flow reconciliation row 381 and equity statement row 358
+capital_expenditure	not disclosed								Read rows 300-395 (balance sheet, operations, equity, cash flows incl. reconciliation) and notes to row 525; cash flow statement has no investing section and no capital expenditure line; row 408 hit is a profit-allocation table (property acquisition costs 100% to limited partners), not a payment

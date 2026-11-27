@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	1,506	positive	thousands	NIS	2011-12-31	12	1658	Sales-net of continuing operations in the consolidated statements of comprehensive loss (F-4); NIS column for 2011, the US$ convenience column shows 394; picks of 394 are the translation column
+interest_or_investment_income	found	484	negative	thousands	NIS	2011-12-31	12	1669	Finance income line of the statement F-4, printed in brackets (income shown as a deduction in the loss statement); NIS 2011 column; includes interest on deposits and other finance income (note 23a shows 252 for interest on short term deposits, a part only)
+net_income	found	44,801	negative	thousands	NIS	2011-12-31	12	1695	Loss attributable to owners of the Parent Company (statement F-5 row 1695, 2011 NIS); total loss and comprehensive loss incl. non-controlling interest is 48,305 at row 1682; loss from continuing operations 48,241 at row 1676

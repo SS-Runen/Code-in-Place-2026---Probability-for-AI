@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	597,315	positive	thousands	USD	2011-12-31		1349	Consolidated Statement of Financial Position
+total_liabilities_and_equity	found	597,315	positive	thousands	USD	2011-12-31		1370	ties to total assets
+equity	found	458,908	positive	thousands	USD	2011-12-31		1366	total shareholders' equity; no non-controlling interest shown
+physical_assets	found	267,707	positive	thousands	USD	2011-12-31		1348	Mineral property, plant and equipment, one line
+revenue	found	241,195	positive	thousands	USD	2011-12-31	12	1381	Revenue, year 2011
+interest_or_investment_income	found	1,348	positive	thousands	USD	2011-12-31	12	1394	Finance income line in other income (expense)
+net_income	found	91,087	positive	thousands	USD	2011-12-31	12	1403	ties to cash flow first line row 1442
+cash_from_operations	found	118,739	positive	thousands	USD	2011-12-31	12	1459	unlabelled subtotal of Operations in cash flow statement; programs' 118.7 millions is the MD&A rounding
+capital_expenditure	found	41,394	negative	thousands	USD	2011-12-31	12	1461	Purchase of mineral property, plant and equipment

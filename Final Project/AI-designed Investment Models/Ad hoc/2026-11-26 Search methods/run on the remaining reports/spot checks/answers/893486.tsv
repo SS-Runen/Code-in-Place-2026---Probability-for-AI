@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,690	positive	thousands	USD	2006-12-31		1493	Statements of Assets and Trust Corpus (cash basis trust, FY2006)
+total_liabilities_and_equity	not disclosed				USD	2006-12-31		1495	No liabilities and equity total printed; statement shows only Trust corpus 2,690 (row 1495) equal to total assets
+equity	found	2,690	positive	thousands	USD	2006-12-31		1495	Trust corpus at 2006-12-31; no liabilities shown
+physical_assets	found	2,381	positive	thousands	USD	2006-12-31		1492	Investment in royalty interests net of accumulated amortization (87,276 less 84,895); the trust's only non-cash asset
+revenue	found	26,189	positive	thousands	USD	2006-12-31	12	1467	Total royalty income, Statements of Cash Proceeds and Distributable Cash; MD&A row 1036 (15,066) is only the Wasson ODC sales part
+interest_or_investment_income	not disclosed				USD	2006-12-31	12		No interest or investment income line in the statements
+net_income	not disclosed				USD	2006-12-31	12		Cash basis trust shows distributable cash 25,307 (row 1471) not net income; 743.1 at row 697 is reserves volume
+cash_from_operations	not disclosed				USD	2006-12-31	12		No cash flow statement presented (Note 2 row 1573 says so)
+capital_expenditure	found	81	negative	thousands	USD	2006-12-31	12	1047	Capital expenditures of Net Profits Royalties in MD&A cash proceeds table, deducted inside net profits royalty; not a line of the primary statements

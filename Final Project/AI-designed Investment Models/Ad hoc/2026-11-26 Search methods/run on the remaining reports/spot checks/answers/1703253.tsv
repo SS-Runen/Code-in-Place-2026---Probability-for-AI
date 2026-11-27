@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	19,817,025	positive	units	CAD	2017-10-31		1278	Unlabeled closing total of assets on the consolidated statement of financial position; ties to total liabilities and shareholders' equity row 1291; statements in Canadian dollars with no scale words
+total_liabilities_and_equity	found	19,817,025	positive	units	CAD	2017-10-31		1291	Total liabilities and shareholders' equity; equals the assets total
+equity	found	18,614,860	positive	units	CAD	2017-10-31		1290	Total shareholders' equity; ties to equity statement row 1352; no non-controlling interest shown
+physical_assets	found	120,504	positive	units	CAD	2017-10-31		1276	No property plant and equipment line; exploration and evaluation assets (mineral properties) taken as the line for mineral properties; reader may decide whether it counts
+revenue	not disclosed				CAD	2017-10-31	12	1299	Exploration-stage company; the statement of loss has no revenue or sales line
+interest_or_investment_income	found	12,285	positive	units	CAD	2017-10-31	12	1315	Interest income under Other income for year ended 2017-10-31
+net_income	found	4,991,783	negative	units	CAD	2017-10-31	12	1322	Net loss for the year; same figure first line of the cash flow statement row 1359
+cash_from_operations	found	2,790,292	negative	units	CAD	2017-10-31	12	1372	Cash used in operating activities
+capital_expenditure	found	85,563	negative	units	CAD	2017-10-31	12	1378	Purchase of mineral property interest; the only purchase line in investing activities

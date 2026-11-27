@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2011-09-30		59	printed as a dash (nil) in the 10-Q balance sheet of a shell company; matches the text of row 168 (total assets were $0)
+total_liabilities_and_equity	found	0	positive	units	USD	2011-09-30		70	printed as a dash; ties to total assets (dash)
+equity	found	1,188	negative	units	USD	2011-09-30		69	total stockholders' (deficit) equity printed (1,188); note: the lines above it (800 + 4,388 - 6,621) add to (1,433) and liabilities lines 1,285 + 148 add to 1,433 not the printed 1,188, so the statement is internally inconsistent; the printed total is taken as asked
+physical_assets	not disclosed								balance sheet rows 56-59 read: only cash and total current assets (dashes); no property, plant or equipment line
+interest_or_investment_income	not disclosed								statement of operations rows 74-85 read: revenue (dash), general and administrative, professional fees, net loss; no interest or investment income line
+capital_expenditure	not disclosed								cash flow statement rows 89-110 read: no line for purchase of property or equipment; net cash used in investing activities printed as a dash (row 100)

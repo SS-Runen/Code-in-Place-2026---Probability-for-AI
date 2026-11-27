@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2009-12-31	12	323	Net Sales printed as a dash for 2009 (and 2008); statements of operations rows 318-338; development stage company, no revenue
+interest_or_investment_income	not disclosed								Statement of operations rows 318-338 read: no interest or investment income line (only Interest Expense, Loss on Sale of Securities, impairment write-down); hit list had no rows for this item
+net_income	found	896,265	negative	units	USD	2009-12-31	12	333	Net Loss for 2009 in the statement of operations; ties to cash flow row 379 and equity statement row 366
+cash_from_operations	found	106,488	negative	units	USD	2009-12-31	12	396	Cash Used By Operating Activities for the year ended 2009; cash flow statement rows 372-396
+capital_expenditure	found	0	positive	units	USD	2009-12-31	12	398	Purchase of Fixed Assets printed as a dash for 2009; cash flow statement row 398

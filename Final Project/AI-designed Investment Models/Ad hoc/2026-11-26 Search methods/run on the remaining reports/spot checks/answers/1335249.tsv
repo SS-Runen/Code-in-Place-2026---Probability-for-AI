@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	40,082,210	positive	units	USD	2009-12-31	12	4160	Consolidated Statements of Income, Revenue, 2009 column; no scale stated
+net_income	found	1,419,315	positive	units	USD	2009-12-31	12	4177	Owners' part (Net income attributable to Highbury Financial Inc.); total incl. noncontrolling interest is 3,318,540 (row 4175); ties to first line of cash flow statement (row 4217)

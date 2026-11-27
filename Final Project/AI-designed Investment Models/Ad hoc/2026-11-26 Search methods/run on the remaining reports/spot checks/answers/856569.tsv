@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	9,088,038	negative	units	USD	2010-12-31	12	808	Consolidated statements of operations (rows 783-815), Net loss line including discontinued operations; ties to the first line of the cash flow statement (row 910) and the equity statement (row 890); statement states no scale
+cash_from_operations	found	936,224	negative	units	USD	2010-12-31	12	933	Net cash used by operating activities, consolidated statements of cash flows (rows 906-949); no separate continuing line; net increase in cash 70,360 ties to cash balances 196,583 to 266,943; no scale stated
+capital_expenditure	found	165,324	negative	units	USD	2010-12-31	12	936	Purchases of property and equipment, investing activities of the cash flow statement; main PP&E purchase line (the Progenitor acquisition line is not capex); no scale stated

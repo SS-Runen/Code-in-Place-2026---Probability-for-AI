@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	24,467,858	positive	units	USD	2010-06-30		86	unlabeled total line under Other Asset
+total_liabilities_and_equity	found	24,467,858	positive	units	USD	2010-06-30		99	unlabeled closing total
+equity	found	4,883,646	negative	units	USD	2010-06-30		98	members' deficit total, printed in brackets
+physical_assets	found	24,121,231	positive	units	USD	2010-06-30		83	net property and equipment after accumulated depreciation; the program pick 539,291 is only the Land line
+revenue	found	0	positive	units	USD	2010-06-30	3	114	total revenues three months printed as a dash; sales line is row 111
+interest_or_investment_income	found	1,513	positive	units	USD	2010-06-30	3	127	three months ended June 30 2010
+net_income	found	3,642,553	negative	units	USD	2010-06-30	3	130	net loss three months
+cash_from_operations	found	1,559,732	negative	units	USD	2010-06-30	9	156	nine months; net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2010-06-30	9	159	printed as a dash; purchase and construction of property and equipment nine months; label on row 158

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	4,076,508	positive	thousands	USD	2009-12-31		3069	Consolidated balance sheet of XM Satellite Radio Holdings Inc. (rows 3049-3095), year-end 2009 column
+total_liabilities_and_equity	found	4,076,508	positive	thousands	USD	2009-12-31		3094	Ties to total assets (row 3069); total liabilities 4,778,404 plus deficit (701,896)
+equity	found	701,896	negative	thousands	USD	2009-12-31		3093	Total stockholder's deficit printed in brackets; no non-controlling interest on the balance sheet
+physical_assets	found	799,405	positive	thousands	USD	2009-12-31		3062	Property and equipment, net, one line on the balance sheet; ties to note 7 row 3758
+revenue	found	1,297,341	positive	thousands	USD	2009-12-31	12	3006	Total revenue, year ended 2009-12-31 (successor column); the other columns are 2008 periods and 2007
+interest_or_investment_income	found	2,637	positive	thousands	USD	2009-12-31	12	3024	Interest and investment income under other income (expense), year 2009
+net_income	found	246,830	negative	thousands	USD	2009-12-31	12	3035	Net loss attributable to XM Satellite Radio Holdings Inc.; same as total net loss row 3033; first line of cash flow statement row 3171
+cash_from_operations	found	272,833	positive	thousands	USD	2009-12-31	12	3198	Net cash provided by operating activities, year 2009; no discontinued operations line
+capital_expenditure	found	53,465	negative	thousands	USD	2009-12-31	12	3200	Additions to property and equipment, printed in brackets

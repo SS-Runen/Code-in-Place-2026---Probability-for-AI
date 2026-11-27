@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	22,896,826	positive	units	USD	2010-06-30	3	160	Quarterly report (10-Q): three-month statement of operations, rows 156-176; the nine-month statement (row 190, 76,492,620) is not the latest-quarter figure; scale not stated so units
+net_income	found	852,639	negative	units	USD	2010-06-30	3	174	Three months ended 2010-06-30 net loss printed in brackets; nine-month net income 1,507,741 (row 206) is a different period; scale not stated so units

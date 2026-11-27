@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	9,034	positive	thousands	USD	2010-12-31		929	Premises and equipment, net, consolidated balance sheet (rows 915-952); total assets 563,879 equals total liabilities and equity 563,879
+revenue	not disclosed								bank holding company; no total revenue line; legitimate missing item (entry 344); read the consolidated statements of operations rows 954-990
+interest_or_investment_income	found	19,994	positive	thousands	USD	2010-12-31	12	964	Total interest income, consolidated statements of operations for 2010
+net_income	found	6,709	negative	thousands	USD	2010-12-31	12	987	Net loss, consolidated statements of operations; ties to first line of cash flow statement row 1032 and to equity roll-forward row 1021
+cash_from_operations	found	15,033	positive	thousands	USD	2010-12-31	12	1048	Net cash provided by operating activities, consolidated statements of cash flows for 2010
+capital_expenditure	found	26	negative	thousands	USD	2010-12-31	12	1062	Purchase of premises and equipment, printed in brackets, consolidated statements of cash flows for 2010

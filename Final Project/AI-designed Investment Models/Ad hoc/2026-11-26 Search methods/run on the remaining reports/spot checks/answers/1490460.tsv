@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-12-31		128	printed as a dash; balance sheet rows 119-141 read; shell company with no assets
+total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		140	printed as a dash; ties to total assets (liabilities 12,174 plus deficit -12,174)
+equity	found	12,174	negative	units	USD	2010-12-31		139	Total Stockholders' Deficit (12,174) in brackets; agrees with statement of changes row 191
+physical_assets	not disclosed								no property or equipment line; balance sheet rows 126-128 show only cash (a dash); rows 119-141 and 560-594 read
+interest_or_investment_income	not disclosed								no interest or investment income line in the statement of operations rows 150-169; only revenues (dash) and organization expenses
+net_income	found	1,974	negative	units	USD	2010-12-31	3	166	quarterly report: three months ended December 31, 2010 column; Net Loss (1,974); nine-month loss is 12,174
+capital_expenditure	not disclosed								no purchase of equipment line in cash flow statement rows 201-226; investing activities Nil in row 563 and no significant equipment purchased row 591

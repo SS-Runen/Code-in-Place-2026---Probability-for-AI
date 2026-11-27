@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2009-12-31		64	No property or fixed asset line; total assets of 45,410 are cash and receivables only
+revenue	not disclosed				USD	2009-12-31	9	475	No revenue line in the statement of operations; MD&A row 475 says the company had no revenues for the nine months
+interest_or_investment_income	not disclosed				USD	2009-12-31	9	92	No interest or investment income line in the statement of operations
+net_income	found	208,507	negative	units	USD	2009-12-31	9	98	Net loss attributable to Pulmo BioTech Inc (owners' part); total net loss 352,289 at row 96 includes noncontrolling interest 143,782; cash flow starts from 208,507 at row 122; nine months period
+capital_expenditure	not disclosed				USD	2009-12-31	9	131	No purchase of property or equipment in the cash flow statement; investing section absent

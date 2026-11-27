@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	3,673.6	positive	millions	USD	2010-01-02		2166	consolidated balance sheet
+total_liabilities_and_equity	not disclosed					2010-01-02			no closing total of liabilities plus equity is printed; balance sheet shows Total assets, Total liabilities, Net assets and Total equity
+equity	found	1,678.0	positive	millions	USD	2010-01-02		2197	Total equity including minority interests of 141.4; shareholders' equity alone 1,536.6 at row 2195
+physical_assets	found	1,122.8	positive	millions	USD	2010-01-02		2152	Property, plant and equipment, one line
+revenue	found	4,180.1	positive	millions	USD	2010-01-02	12	2031	Sales, continuing operations, year ended 2 January 2010
+interest_or_investment_income	found	67.2	positive	millions	USD	2010-01-02	12	2043	Investment income line
+net_income	found	15.6	negative	millions	USD	2010-01-02	12	2053	Loss attributable to equity shareholders; total profit for the period incl. minorities is 6.0 (row 2051)
+cash_from_operations	found	513.0	positive	millions	USD	2010-01-02	12	2103	Net cash inflow from operating activities, after taxes; 532.1 at row 2100 is cash generated from operations before tax
+capital_expenditure	found	115.2	negative	millions	USD	2010-01-02	12	2105	Purchase of property, plant and equipment, printed in brackets

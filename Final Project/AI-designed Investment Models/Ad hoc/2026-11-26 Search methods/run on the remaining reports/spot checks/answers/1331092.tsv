@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed					2012-12-31	12		Consolidated Statements of Operations (rows 1841-1867) starts with expenses and has no revenue or sales line; development-stage mining company (Boleo project). Row 2357 hit is revenue of the associate MMB in note 8 (printed as a dash), not the company's.
+interest_or_investment_income	found	457	positive	thousands	USD	2012-12-31	12	1854	Finance income line of the consolidated statement of operations (2011 column: 800)
+net_income	found	270,273	negative	thousands	USD	2012-12-31	12	1860	Loss for the year attributable to shareholders of the Company (owners' part); total loss for the period incl. non-controlling interests is (321,269) at row 1858 which ties to first line of cash flow row 1914
+cash_from_operations	found	19,363	negative	thousands	USD	2012-12-31	12	1929	Unlabelled subtotal at the end of operating activities in the consolidated statement of cash flows (rows 1907-1929); ties: -321,269 plus adjustments gives (16,424) at row 1924, less working capital changes (1,722) and (1,217) gives (19,363)
+capital_expenditure	found	279,238	negative	thousands	USD	2012-12-31	12	1932	Acquisition of property, plant and equipment, investing activities of the consolidated statement of cash flows (2011 column: 339,599)

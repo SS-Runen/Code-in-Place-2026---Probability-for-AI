@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	326,387,522	positive	units	CAD	2015-12-31		3987	Consolidated Statement of Financial Position rows 3966-4012; expressed in Canadian dollars; no scale words, figures in whole units
+total_liabilities_and_equity	found	326,387,522	positive	units	CAD	2015-12-31		4011	Total equity and liabilities; ties to total assets
+equity	found	52,550,697	positive	units	CAD	2015-12-31		3997	Total equity including non-controlling interests (owners part 62,818,422 at row 3995; non-controlling interests (10,267,725)); ties to equity statement row 4092
+physical_assets	found	294,924,626	positive	units	CAD	2015-12-31		3973	Property, plant and equipment net as one line; capital work-in-progress 9,197,977 and mineral property interests 6,958,857 are separate lines not included
+revenue	found	205,690,922	positive	units	CAD	2015-12-31	12	4022	Revenue line of Consolidated Statement of Comprehensive Income
+interest_or_investment_income	found	237,551	positive	units	CAD	2015-12-31	12	4030	Finance income line of the income statement (note 31); programs had found nothing
+net_income	found	167,068,900	negative	units	CAD	2015-12-31	12	4041	Loss attributable to owners of the parent; total loss for the year including non-controlling interests is (368,981,738) at row 4035
+cash_from_operations	found	21,421,585	negative	units	CAD	2015-12-31	12	4104	Net cash flows used in operating activities; the programs' -18,012,427 at row 4100 is cash utilized by operations before interest and tax; no discontinued operations shown
+capital_expenditure	found	25,684,322	negative	units	CAD	2015-12-31	12	4108	Expenditures on capital work-in-progress is the main investing line for property and plant; the other line Acquisition of property plant and equipment is (6,005) at row 4107; programs picked that small line

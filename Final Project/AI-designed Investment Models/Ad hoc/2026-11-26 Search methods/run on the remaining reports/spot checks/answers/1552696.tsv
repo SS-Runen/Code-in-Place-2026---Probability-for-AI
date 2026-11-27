@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 612-632: only cash is an asset (total assets 4,124 equals cash); no property, plant or equipment line.
+interest_or_investment_income	not disclosed								Read income statement rows 636-649: only revenues, compensation, general and administrative, net loss, translation gains; no interest or investment income line.
+net_income	found	25,518	negative	units	USD	2013-03-31	12	644	NET LOSS (25,518) for fiscal year ended March 31 2013; scale not stated so units; ties to cash flow row 671 and to equity statement row 662; statements translated into U.S. dollars.
+cash_from_operations	found	19,264	negative	units	USD	2013-03-31	12	675	Cash Flows Provided by (Used in) Operating Activities (19,264); ties: net loss 25,518 plus accrued compensation change 6,254 equals 19,264 used; scale not stated so units.
+capital_expenditure	not disclosed								Read cash flow statement rows 667-691: Cash flows from investing activities printed as a dash with no capital expenditure line (row 681); no property, plant or equipment on the balance sheet.

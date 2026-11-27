@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	558,444	positive	units	USD	2009-12-31	12	267	Total Revenues line of the consolidated statements of operations; scale not stated so units
+interest_or_investment_income	not disclosed						12		No interest or investment income line; only Other income (expense) net 211 and interest expense
+cash_from_operations	found	230,258	negative	units	USD	2009-12-31	12	316	Net cash used in operating activities in brackets; scale not stated so units
+capital_expenditure	not disclosed						12		No PP&E purchase line; investing activities show only cash paid for patent costs printed as a dash for 2009

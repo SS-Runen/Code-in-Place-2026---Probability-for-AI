@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	802,451	positive	thousands	USD	2009-12-31		3580	Consolidated balance sheet Total Assets
+total_liabilities_and_equity	found	802,451	positive	thousands	USD	2009-12-31		3604	Total Liabilities and Shareholders' Equity
+equity	found	56,202	positive	thousands	USD	2009-12-31		3602	Total Shareholders' Equity; no non-controlling interest shown
+physical_assets	found	19,879	positive	thousands	USD	2009-12-31		3576	Premises and equipment line of the balance sheet
+revenue	not disclosed			thousands	USD	2009-12-31	12		Bank income statement shows no total revenue line; only total interest income 36,441 (row 3624) and total other income 11,983 (row 3652)
+interest_or_investment_income	found	36,441	positive	thousands	USD	2009-12-31	12	3624	Total interest income
+net_income	found	1,975	positive	thousands	USD	2009-12-31	12	3667	Net Income bottom line
+cash_from_operations	found	7,756	positive	thousands	USD	2009-12-31	12	3765	Net cash provided by operating activities
+capital_expenditure	found	413	negative	thousands	USD	2009-12-31	12	3774	Purchase of premises and equipment

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,172,453	positive	units	USD	2009-12-31		761	consolidated balance sheet
+total_liabilities_and_equity	found	1,172,453	positive	units	USD	2009-12-31		788	closing total line
+equity	found	1,969,844	negative	units	USD	2009-12-31		786	total stockholders' equity (deficit) printed in brackets
+physical_assets	found	56,252	positive	units	USD	2009-12-31		755	Equipment, net
+revenue	found	181,120	positive	units	USD	2009-12-31	12	800	Total Revenues
+interest_or_investment_income	not disclosed				USD	2009-12-31	12		no interest or investment income line; only interest expense
+net_income	found	2,366,512	negative	units	USD	2009-12-31	12	818	NET (LOSS)
+cash_from_operations	found	1,314,037	negative	units	USD	2009-12-31	12	875	Net Cash (Used) in Operating Activities
+capital_expenditure	found	2,930	negative	units	USD	2009-12-31	12	878	Purchase of Equipment; patents 10,403 not counted

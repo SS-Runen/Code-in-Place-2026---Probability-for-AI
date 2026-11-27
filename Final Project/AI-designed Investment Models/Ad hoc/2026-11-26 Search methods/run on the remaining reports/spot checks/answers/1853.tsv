@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed				USD	2010-06-30		73	No property, plant or equipment line on the balance sheet; only cash and net assets of TrixMotive held for liquidation
+revenue	not disclosed				USD	2010-06-30	3	109	Statement of operations starts with operating expenses; no revenue or sales line (programs' pick of 0 at row 303 not from the statement)
+net_income	found	193,458	negative	units	USD	2010-06-30	3	123	Three months ended June 30 2010 column; six month figure is 810,807 positive; no total/owners split; scale not stated so units
+capital_expenditure	not disclosed				USD	2010-06-30	6	147	Cash flow statement has no purchase of property or equipment line; investing shows only decrease in cash in escrow (dash for 2010)

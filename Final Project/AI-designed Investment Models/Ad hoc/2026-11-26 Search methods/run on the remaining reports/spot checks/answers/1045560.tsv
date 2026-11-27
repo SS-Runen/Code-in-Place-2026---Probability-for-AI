@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	4,637,354	positive	units	USD	2009-12-31		1167	Consolidated balance sheet F-4, line printed as TOTAL (assets); rows 1156-1186 read; scale not stated so units; the 10,754 at row 577 is a five-year selected-data table in thousands from an older span, not the statement
+total_liabilities_and_equity	found	4,637,354	positive	units	USD	2009-12-31		1186	Closing TOTAL of the consolidated balance sheet; ties to total assets at row 1167
+equity	found	1,725,128	negative	units	USD	2009-12-31		1185	Total stockholders' (deficiency) printed in brackets; ties to row 1235 of the changes-in-deficiency statement; 6,362,482 liabilities minus 1,725,128 gives 4,637,354 total
+revenue	found	10,762,736	positive	units	USD	2009-12-31	12	1200	Total revenues, consolidated statements of operations F-5, year ended 2009; the 27,320 at row 558 is a thousands-scale selected-data table with another year first
+interest_or_investment_income	not disclosed							1211	Income statement rows 1196-1217 read: only interest expense (row 1212) is shown; no interest, investment or dividend income line; no hit rows for this item
+net_income	found	1,261,983	negative	units	USD	2009-12-31	12	1215	NET LOSS in brackets, consolidated statements of operations; same as first line of cash flow statement row 1247; no owners'/total split shown

@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Development stage company; statement of operations (rows 144-163) has no revenue or sales line, row 355 says no revenues generated; the program pick 75,119 at row 736 is the joint venture QND's summarized revenue in a note, not the company's
+interest_or_investment_income	found	114	positive	units	USD	2010-06-30	3	160	Interest income line of the statement of operations, three months ended June 30, 2010 (nine months 1,027)
+net_income	found	1,127,194	negative	units	USD	2010-06-30	3	163	Net Loss, three months ended June 30, 2010 (nine months 4,269,602); nine-month loss ties to first line of cash flow statement row 219
+cash_from_operations	found	1,680,846	negative	units	USD	2010-06-30	9	236	Net cash used in operating activities (total incl. discontinued, which is a dash for the nine months; continuing row 234 same figure); nine months ended June 30, 2010; ties to net decrease in cash row 251
+capital_expenditure	found	0	positive	units	USD	2010-06-30	9	238	Purchase of property and equipment printed as a dash for nine months ended June 30, 2010 (prior year 28,718; inception to date 92,494)

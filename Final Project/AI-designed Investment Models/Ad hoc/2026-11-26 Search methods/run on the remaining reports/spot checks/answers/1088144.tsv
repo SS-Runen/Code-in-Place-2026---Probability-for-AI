@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	327,211	positive	thousands	USD	2010-12-31		2471	Consolidated balance sheet; 328,412 at row 1943 is an average balance table
+total_liabilities_and_equity	found	327,211	positive	thousands	USD	2010-12-31		2493	Ties to total assets
+equity	found	60,655	positive	thousands	USD	2010-12-31		2492	Total shareholders' equity; 59,637 is an average balance; ties to the equity statement row 2576
+revenue	unclear	16,687	positive	thousands	USD	2010-12-31	12	2508	Bank income statement has no total revenue line; 16,687 is total interest income and total non-interest income is 3,350 (row 2523); the user must choose the definition
+cash_from_operations	found	2,005	positive	thousands	USD	2010-12-31	12	2605	Net cash provided by operating activities; net income 2,261 is the first line (row 2587); -442 pick at row 3370 not used

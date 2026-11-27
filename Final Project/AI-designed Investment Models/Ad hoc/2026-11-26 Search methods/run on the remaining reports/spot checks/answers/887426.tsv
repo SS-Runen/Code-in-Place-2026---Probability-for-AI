@@ -1,0 +1,3 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+net_income	found	185,561	positive	units	USD	2010-12-31	12	323	Statements of Operations, net income (loss) for 2010; ties to cash flow reconciliation row 366 and to partners' deficit statement row 344. Partnership; no owners' part split.
+capital_expenditure	not disclosed								Read balance sheet rows 285-306, operations 311-328, cash flows 351-377: operating and financing sections only, no investing section and no purchase of oil and gas properties; row 393 hit is an allocation table, not a cash line.

@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	184,378	positive	thousands	USD	2009-12-31	12	2417	Consolidated statements of operations (rows 2412-2440), line Revenues; Genoptix, Inc.; in thousands
+interest_or_investment_income	found	1,554	positive	thousands	USD	2009-12-31	12	2426	Line printed as Interest and other income (not interest alone); consolidated statements of operations
+net_income	found	30,634	positive	thousands	USD	2009-12-31	12	2430	Bottom line of statements of operations; ties to first line of cash flow statement (row 2487); no non-controlling interest shown

@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	108	positive	units	USD	2010-06-30	3	105	Quarterly report (10-Q); three months ended June 30 2010 column of the condensed statement of operations; scale not stated so units; nine months 211 and inception-to-date 333 are other columns
+interest_or_investment_income	not disclosed						9		Read statement of operations rows 101 to 114: only Interest Expense (row 111) is shown, no interest or investment income line; hit row 214 is a tax note
+net_income	found	91,548	negative	units	USD	2010-06-30	3	112	Net Loss line of the statement of operations, three months ended June 30 2010 (bracketed); nine months is 128,565 and inception-to-date 879,436
+cash_from_operations	found	116,581	negative	units	USD	2010-06-30	9	150	Net cash used in operating activities, nine months ended June 30 2010 (bracketed); statement of cash flows rows 137 to 165; net loss of row 142 is the nine month 128,565 and the cash change 27,031 ties to cash 30,399 less 3,368
+capital_expenditure	found	0	positive	units	USD	2010-06-30	9	152	Purchases of Office Equipment printed as a dash for the nine months ended June 30 2010; printed as a dash (0); prior period 1,188

@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	142,771	positive	thousands	USD	2010-03-31		123	condensed consolidated balance sheet, March 31 2010 column; ties to total liabilities and stockholders' equity
+total_liabilities_and_equity	found	142,771	positive	thousands	USD	2010-03-31		145	equals total assets
+equity	found	102,748	positive	thousands	USD	2010-03-31		144	total stockholders' equity; no non-controlling interest shown
+physical_assets	found	7,507	positive	thousands	USD	2010-03-31		118	property and equipment, net of accumulated depreciation
+revenue	found	65,539	positive	thousands	USD	2010-03-31	3	161	net sales, three months ended March 31 2010 (nine months 198,539)
+interest_or_investment_income	found	0	positive	thousands	USD	2010-03-31	3	168	printed as a dash for the three months ended March 31 2010 (nine months 26)
+net_income	found	3,210	positive	thousands	USD	2010-03-31	3	175	three months ended March 31 2010 (nine months 9,190, which ties to first line of cash flow statement row 198)
+cash_from_operations	found	18,909	positive	thousands	USD	2010-03-31	9	215	net cash provided by operating activities, nine months ended March 31 2010
+capital_expenditure	found	436	negative	thousands	USD	2010-03-31	9	217	purchases of property and equipment, nine months ended March 31 2010, printed in brackets

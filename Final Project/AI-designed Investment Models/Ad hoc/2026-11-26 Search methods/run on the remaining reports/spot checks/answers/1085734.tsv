@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	1,183.5	positive	millions	USD	2011-01-02		1155	Unlabeled total after Other assets in consolidated balance sheet (rows 1138-1179); ties to total liabilities and equity row 1178
+total_liabilities_and_equity	found	1,183.5	positive	millions	USD	2011-01-02		1178	Unlabeled closing total after Total stockholders' equity (deficit) in consolidated balance sheet; equals total assets
+equity	found	552.0	negative	millions	USD	2011-01-02		1177	Total stockholders' equity (deficit) printed in brackets; balance sheet row 1177; also in changes-in-equity statement row 1218
+net_income	found	268.0	negative	millions	USD	2011-01-02	12	1122	Net income (loss) of fiscal year ended January 2, 2011 in consolidated statements of operations; ties to cash flow row 1235 and accumulated deficit roll-forward row 1216

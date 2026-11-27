@@ -1,0 +1,26 @@
+# Your messages, word for word (2026-11-26, first copy, transcript beginning 97b6682f (session on the spot checks, after the restart))
+
+Written by the script `General tools/extract_log_evidence.py` from the session transcript `97b6682f-ae4a-407c-b30f-d36e98536ea0.jsonl`. Not edited by hand. Each block holds the exact text of one message of the student.
+
+- Messages: 3.
+- The app marks pasted text with tags that carry a random id; the id was removed from 0 tag(s).
+- Keys of the student for data accounts were replaced by a note in 0 place(s), so that no key is written into this file. Nothing else was changed.
+- The answers to the AI's questions are shown as the question dialog returned them: each question, then the option labels that were chosen.
+
+## Message 1: 2026-11-26 13:19:16 (typed message, sent while the AI was working; transcript line 77)
+
+~~~~text
+I permit full reads when it is the correct proportionate response based on the results of programmatic or software and non-agent correction or reconciliation attempts.
+~~~~
+
+## Message 2: 2026-11-26 14:31:11 (typed message; transcript line 1768)
+
+~~~~text
+After the current company analysis is finished, take stock of what is done at the moment. Review your work, spot check the most recent reports, compare them against raw downloads or observable objects like information you can fetch from the internet or from the purported data sources, then check if the recent data collection processes' performance appears to be as high as hoped for or if there are error patterns that suggest further changes are needed.
+~~~~
+
+## Message 3: 2026-11-26 14:40:48 (typed message; transcript line 1880)
+
+~~~~text
+Add search hits first
+~~~~

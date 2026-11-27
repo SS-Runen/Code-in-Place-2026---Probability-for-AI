@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	15,054	positive	units	USD	2009-12-31		236	No line named total assets; the only asset total printed is Total current assets (row 236), and it ties to Total liabilities and stockholders' deficiency 15,054 (row 250); the assets shown are cash (nil), costs in excess of billings 8,027 and prepaid 7,027 only; scale not stated so units
+physical_assets	not disclosed								Read balance sheet rows 232-250: no property, plant and equipment or fixed asset line (only current assets); development stage company
+revenue	found	618,319	positive	units	USD	2009-12-31	12	260	Contract revenues, year ended 2009; scale not stated so units
+net_income	found	32,853	negative	units	USD	2009-12-31	12	275	Net Loss in brackets, year ended 2009; ties to first line of cash flow statement row 310 and to equity statement row 298; scale not stated so units
+capital_expenditure	not disclosed								Read cash flow statement rows 305-336: operating and financing sections only, no investing activities or capital expenditure line

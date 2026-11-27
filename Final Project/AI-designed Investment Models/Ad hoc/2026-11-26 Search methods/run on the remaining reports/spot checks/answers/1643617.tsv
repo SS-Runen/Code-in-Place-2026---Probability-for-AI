@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	found	503	positive	thousands	USD	2015-12-31		2648	Statements of financial position row 2648 'Fixed Assets 7 503 564'; note 7 rows 3296-3297 agree (503 at 2015-12-31); the program pick 7 was the note number
+revenue	found	4,019	positive	thousands	USD	2015-12-31	12	2678	Statements of comprehensive loss row 2678 'Revenues 4,019 4,055 3,602'
+interest_or_investment_income	found	0	positive	thousands	USD	2015-12-31	12	2685	Financial income printed as a dash for 2015 (row 2685); only financial expenses 619 shown
+net_income	found	2,874	negative	thousands	USD	2015-12-31	12	2687	Loss for the year (2,874) at row 2687; ties to cash flow first line row 2735 and equity statement row 2722

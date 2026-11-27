@@ -1,0 +1,34 @@
+# AI notes: short running list
+
+Variant "Evaluation of AI-designed Investment Models". State of 2026-11-25. Numbers in brackets are entries of `AI use and decision record.md`, the detailed log. The list below the line is kept at 300 words or fewer.
+
+---
+
+**AI tools.** Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Claude Code): planning, search, software, records. Gemini Deep Research, run by the student: one report (7). One helper agent, started unasked by Claude, gave no report (16).
+
+**What the student did or decided**
+
+- Set goal (5), rules (2 to 11), guesses (12).
+- Chose question forms, companies, cost limit (15).
+- Twice refused Claude's plan (18 to 32).
+- Approved master split (33), third plan (37).
+- Ruled that the student directs (34, 35).
+- Set holding periods, two outcomes, lock, seed text (126, 130, 143, 153).
+- Made two data keys (50).
+- Ruled on 30 questions about measures: three criteria; whole-government debt; buybacks as one measure; PCE price index; start in 2010; no Gemini measure kept (61 to 64, 76, 77, 80, 87, 88, 96, 107).
+- Ordered separate columns (180); defined profit; ordered companies without disclosed profit removed (189, 190).
+- Ordered a search for off-balance-sheet disclosures, named four test documents, ordered methods kept on disk (205, 208, 211).
+
+**What Claude did**
+
+- Worded question forms (14), three plans (17, 28, 36).
+- Set up log, tools (38, 51).
+
+- Wrote the measures catalogue (54).
+- Worded the questions and options (60, 75, 79, 86, 95).
+- Applied the rulings; proposed dropping four Gemini measures (70, 82).
+- Stages 4, 5: report (109, 121). Built company list, key, split tool, loader (149); made the master split (157); analysed coverage (174).
+- Searched profits in tags, then report texts (192 to 199); built and tested the commitment search (210, 213).
+- Mistakes: misquoted goal (39); script faults (49, 66, 199); wrong addresses (67, 69, 81); unchecked claim (212).
+
+**Not done.** No guess, model, score or ranking; no measure related to prices; no company removed yet.

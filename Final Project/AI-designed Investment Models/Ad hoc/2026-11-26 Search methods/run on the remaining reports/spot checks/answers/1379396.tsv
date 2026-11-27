@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	293,328	positive	units	USD	2010-05-31		2569	Balance sheet (rows 2562-2580) lists only current assets; the line is labelled Total current assets and is the only asset total; ties to Total liabilities and stockholders' deficit 293,328 (row 2580). Shell company, development stage.
+physical_assets	not disclosed								Read balance sheet rows 2562-2580: assets are only cash and other receivable; no property, plant and equipment line.
+revenue	not disclosed								Read statement of operations rows 2589-2601: no revenue line; the auditor's report (row 2543) says the company has not generated revenue since inception. Development stage shell, not a bank or insurer.
+interest_or_investment_income	not disclosed								Read statement of operations rows 2589-2601: only Interest expense-related party 1,525; no interest or investment income line.
+net_income	found	64,828	positive	units	USD	2010-05-31	12	2599	Net income (loss) for year ended May 31, 2010; ties to first line of cash flow statement (row 2639) and to equity statement (row 2624).
+capital_expenditure	not disclosed								Read cash flow statement rows 2634-2657: no investing activities and no purchase of property or equipment line.

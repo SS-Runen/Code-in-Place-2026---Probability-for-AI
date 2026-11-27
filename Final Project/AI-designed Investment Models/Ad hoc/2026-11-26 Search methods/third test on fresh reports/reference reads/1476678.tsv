@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2009-12-31		172	Printed as $ 0 (shell company with no assets)
+total_liabilities_and_equity	found	0	positive	units	USD	2009-12-31		184	Printed as $ 0
+equity	found	16,156	negative	units	USD	2009-12-31		183	Total Stockholders' Deficit printed in brackets
+physical_assets	not disclosed					2009-12-31			No property or equipment line; the company has no assets (rows 125 and 172)
+revenue	not disclosed					2009-12-31			No revenue line in the statement of operations; text states no revenues since inception (row 127)
+interest_or_investment_income	not disclosed					2009-12-31			No such line in the statement of operations
+net_income	found	16,156	negative	units	USD	2009-12-31	4.5	193	Net Loss printed in brackets; period is August 14 2009 (inception) to December 31 2009, about 4.5 months
+cash_from_operations	found	0	positive	units	USD	2009-12-31	4.5	219	Net Cash from Operations printed as 0; same inception period of about 4.5 months
+capital_expenditure	not disclosed					2009-12-31			No investing activities or capital expenditure line in the cash flow statement (row 126 says none)
+shares	found	5,000,000	positive	units	USD	2010-03-31		42	Cover page: shares of common stock outstanding as of March 31 2010; single class; currency cell is not applicable to shares

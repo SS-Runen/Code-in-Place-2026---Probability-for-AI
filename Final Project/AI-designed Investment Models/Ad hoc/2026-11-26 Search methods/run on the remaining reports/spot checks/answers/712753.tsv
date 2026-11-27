@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	5,829	positive	thousands	USD	2009-12-31		1518	Consolidated balance sheet of Shelter Properties V LP, unlabeled total after assets held for sale; ties to row 1534
+total_liabilities_and_equity	found	5,829	positive	thousands	USD	2009-12-31		1534	Closing total after Partners' Capital (Deficiency); equals total assets
+equity	found	1,484	positive	thousands	USD	2009-12-31		1533	Total partners' capital (general 170 plus limited 1,314); agrees with statement of changes row 1641
+physical_assets	found	5,520	positive	thousands	USD	2009-12-31		1516	Investment property net of accumulated depreciation (17,649 less 12,129); excludes assets held for sale (row 1517, dash for 2009)
+interest_or_investment_income	not disclosed								Read statement of operations rows 1554-1588: only rental income and other income 109 (row 1571); no interest or investment income line; hit rows list none
+capital_expenditure	found	340	negative	thousands	USD	2009-12-31	12	1689	Property improvements and replacements in cash flow statement investing section, printed in brackets

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet (rows 1360-1400) has no line for fixed assets/PP&E; Note 10 (row 1905) shows net fixed assets 2,063 thousand but the balance sheet itself does not show it as a line (probably within other assets)
+net_income	found	48,617	negative	thousands	USD	2010-12-31	12	1426	Net Loss on consolidated statements of operations; no separate owners part shown; ties to cash flow first line row 1480
+cash_from_operations	found	47,480	negative	thousands	USD	2010-12-31	12	1505	Net cash (used in) provided by operating activities, consolidated cash flow statement; no separate discontinued-operations total line
+capital_expenditure	found	398	negative	thousands	USD	2010-12-31	12	1514	Purchases of fixed assets, investing activities; printed in brackets

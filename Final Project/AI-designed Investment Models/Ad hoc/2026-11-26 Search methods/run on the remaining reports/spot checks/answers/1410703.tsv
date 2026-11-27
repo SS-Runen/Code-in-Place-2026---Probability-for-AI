@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,853,345	positive	thousands	USD	2010-12-31		4214	Consolidated balance sheet total (unlabeled total line after Other assets); 2,572,832 at row 2251 is an average-balance table, not the balance sheet
+total_liabilities_and_equity	found	2,853,345	positive	thousands	USD	2010-12-31		4239	Closing total of the consolidated balance sheet; ties to total assets
+equity	found	285,274	positive	thousands	USD	2010-12-31		4238	Total stockholders' equity, balance sheet; ties to equity statement row 4358; 290,449 at row 2267 is an average balance
+revenue	unclear	119,009	positive	thousands	USD	2010-12-31	12	4261	Income statement has no total revenue line; value is total interest and dividend income; total non-interest income is 13,369 (row 4283) so a bank revenue total would need the sum; 38,298 at row 4400 is sales of AFS securities in the cash flow statement

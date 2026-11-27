@@ -1,0 +1,2 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	8,257,190	positive	units	USD	2009-12-31	12	347	Revenues, net, consolidated statements of operations (rows 341-367), year ended 2009; statement says currency US$ with no scale words; ties: net income 196,766 equals first line of cash flow (row 377); total assets 23,838,847 equals total liabilities and equity (rows 314, 336)

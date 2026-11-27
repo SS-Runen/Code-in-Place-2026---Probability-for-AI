@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	170,700	positive	thousands	USD	2010-03-31		127	Printed with spaces as "1 7 0 , 700"; ties to total liabilities and equity (row 170) and to 143,077 + 27,623 (rows 118, 126); program pick of 1 is wrong
+total_liabilities_and_equity	found	170,700	positive	thousands	USD	2010-03-31		170	Consolidated balance sheet F-2; equals total assets; 149,302 + 21,398 = 170,700
+equity	found	21,398	positive	thousands	USD	2010-03-31		169	TOTAL EQUITY including non-controlling interest 66 (row 168); owners' part is 21,332 (row 167)
+physical_assets	found	23,670	positive	thousands	USD	2010-03-31		120	Property, plant and equipment, net on balance sheet; matches note 7 row 814
+cash_from_operations	found	2,780	negative	thousands	USD	2010-03-31	6	246	Net cash (used in) operating activities for six months ended March 31, 2010; sum of rows 223 to 245 ties to -2,780; net income 565 at row 223
+capital_expenditure	found	137	negative	thousands	USD	2010-03-31	6	248	Purchase of property, plant and equipment, six months; the acquisition payment of 7,845 (row 251) is not capex

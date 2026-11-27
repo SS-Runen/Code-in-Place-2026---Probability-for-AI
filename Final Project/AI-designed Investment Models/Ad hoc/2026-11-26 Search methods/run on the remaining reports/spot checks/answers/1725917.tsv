@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2018-06-30		70	printed as a dash; condensed balance sheet rows 61-96 read; shell company, cash is a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2018-06-30		95	printed as a dash on the closing line (rows 94-95); ties to total assets; liabilities 500 plus deficit (500)
+equity	found	500	negative	units	USD	2018-06-30		92	total stockholders' deficit printed in brackets (500); December 31 2017 was (1,000)
+physical_assets	not disclosed								balance sheet rows 61-96 read: only a cash line, no property plant or equipment line; no hit rows
+revenue	found	0	positive	units	USD	2018-06-30	3	108	printed as a dash for the three months ended June 30 2018 (six months also a dash); quarterly report so three months taken
+interest_or_investment_income	not disclosed								income statement rows 102-126 read: no interest or investment income line; no hit rows
+cash_from_operations	found	0	positive	units	USD	2018-06-30	6	147	net cash provided by (used in) operating activities printed as a dash for six months; net loss (900) plus 1,400 contributed expenses plus (500) accrued liabilities equals 0
+capital_expenditure	not disclosed								cash flow statement rows 132-161 read: operating activities only, no investing section and no capital expenditure line; no hit rows

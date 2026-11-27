@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Balance sheet rows 506-534 has no property, plant or equipment line (assets: cash, prepaid expenses, prepaid loan fees); row 209 text says the company owns no properties and uses office space provided by its president.
+interest_or_investment_income	not disclosed								Statement of operations rows 539-550 shows no interest or investment income line, only interest expense (3,162) at row 549; company has no revenues.
+capital_expenditure	not disclosed								Cash flow statement rows 590-625 shows no purchase of property, plant or equipment; investing activities total is printed as a dash for the latest period (row 609).

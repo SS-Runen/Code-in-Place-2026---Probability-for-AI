@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	652,309,195	positive	units	USD	2010-12-31		764	Consolidated balance sheet rows 740-794; the 118,789,864 pick is the contingent receivable line (row 748), not the total
+total_liabilities_and_equity	found	652,309,195	positive	units	USD	2010-12-31		793	Ties to total assets at row 764; the 118,789,864 pick is the contingent liability line (row 773)
+equity	found	21,094,394	positive	units	USD	2010-12-31		792	Total equity including non-controlling interest 20,347,225; partners' equity alone is 747,169 (row 790); ties to equity statement row 859
+physical_assets	found	497,118,306	positive	units	USD	2010-12-31		758	Vessels and equipment, net, after accumulated depreciation (rows 753-758)
+revenue	found	63,525,360	positive	units	USD	2010-12-31	12	800	Time charter revenue is the only revenue line of the consolidated statement of operations (rows 797-837); no separate total revenue line; the 8,029,280 pick (row 1072) lies after a later balance sheet heading at row 923 and was not read as a primary statement
+net_income	found	38,233,999	negative	units	USD	2010-12-31	12	822	Net loss attributable to III to I Maritime Partners Cayman I, L.P. (owners' part); total net loss including non-controlling interest is 50,996,390 (row 820)

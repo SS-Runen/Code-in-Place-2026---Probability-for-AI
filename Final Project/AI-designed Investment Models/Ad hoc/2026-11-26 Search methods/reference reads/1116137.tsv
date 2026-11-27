@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	7,231	positive	units	USD	2011-07-31		345	Consolidated balance sheet; statements state no scale
+total_liabilities_and_equity	found	7,231	positive	units	USD	2011-07-31		361	Total liabilities and Stockholders' deficit
+equity	found	683,124	negative	units	USD	2011-07-31		360	Total stockholders' deficit, printed in brackets
+physical_assets	not disclosed			units	USD	2011-07-31		528	No property line on the balance sheet; note says property and equipment (computer and software) was fully depreciated
+revenue	found	0	positive	units	USD	2011-07-31	12	369	Printed as a dash
+interest_or_investment_income	not disclosed			units	USD	2011-07-31	12		Income statement shows interest expense only (row 376), no interest or investment income line
+net_income	found	36,631	negative	units	USD	2011-07-31	12	393	Net Loss printed in brackets
+cash_from_operations	found	33,008	negative	units	USD	2011-07-31	12	484	Net cash (used in) operating activities, printed in brackets
+capital_expenditure	found	0	positive	units	USD	2011-07-31	12	486	Purchase of fixed assets, printed as a dash
+shares	found	11,809,982	positive	units	unclear	2011-11-17		40	Common stock, issued and outstanding on the cover page; only one class; currency not applicable to a share count

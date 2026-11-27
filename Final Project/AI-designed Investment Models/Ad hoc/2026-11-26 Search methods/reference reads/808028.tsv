@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	689,100	positive	units	USD	2010-12-31		315	Unlabelled total line under net oil and gas properties
+total_liabilities_and_equity	found	689,100	positive	units	USD	2010-12-31		322	Unlabelled closing total under Total partners' equity
+equity	found	167,969	positive	units	USD	2010-12-31		321	Total partners' equity
+physical_assets	found	470,890	positive	units	USD	2010-12-31		314	Net oil and gas properties (full cost method), net of accumulated DD&A
+revenue	found	1,035,281	positive	units	USD	2010-12-31	12	334	Unlabelled total of revenues line; oil and gas revenue alone is 1,035,058 (row 331)
+interest_or_investment_income	found	223	positive	units	USD	2010-12-31	12	332	Interest income
+net_income	found	375,509	positive	units	USD	2010-12-31	12	341	Net income; allocated 37,551 to Managing General Partner and 337,958 to limited partners (rows 343-344)
+cash_from_operations	found	440,381	positive	units	USD	2010-12-31	12	376	Net cash provided by operating activities
+capital_expenditure	found	35,739	negative	units	USD	2010-12-31	12	378	Additions to oil and gas properties; only such line
+shares	not disclosed			units	USD	2010-12-31		445	Cover page (rows 1-38) states no unit count; row 38 says units have no public market. Notes row 445 state 15,000 limited partner units outstanding at 2010-12-31

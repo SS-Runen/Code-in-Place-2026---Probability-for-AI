@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	111,705	positive	units	USD	2011-11-30		899	Consolidated balance sheet at 2011-11-30; statement says expressed in U.S. dollars, no scale words so units; ties to row 912
+total_liabilities_and_equity	found	111,705	positive	units	USD	2011-11-30		912	Balance sheet total; equals total assets
+physical_assets	not disclosed								Balance sheet rows 896-898 show Equipment 28,443 and Oil and Gas Properties 65,000 as separate lines with no total of property, plant and equipment; only parts, so not disclosed
+revenue	not disclosed								Statement of operations rows 921-945 shows only expenses and no revenue line; only the selected data table (row 120) prints a dash for net sales; not a bank or insurer
+interest_or_investment_income	not disclosed								No interest, investment or dividend income line in statement of operations rows 921-945
+net_income	found	668,208	negative	units	USD	2011-11-30	12	940	Net loss for the period, statement of operations; equals first line of cash flow statement row 955
+cash_from_operations	found	27,503	negative	units	USD	2011-11-30	12	967	Net cash used in operating activities; no discontinued operations
+capital_expenditure	found	0	positive	units	USD	2011-11-30	12	969	Acquisition of equipment printed as a dash for 2011 (also dash for acquisition of oil and gas properties row 971)

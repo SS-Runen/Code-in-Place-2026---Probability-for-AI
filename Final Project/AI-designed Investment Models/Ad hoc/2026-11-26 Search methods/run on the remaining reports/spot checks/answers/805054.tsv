@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	111,534	positive	thousands	USD	2010-09-30		156	condensed consolidated balance sheet; ties to total liabilities and equity
+total_liabilities_and_equity	found	111,534	positive	thousands	USD	2010-09-30		177	closing total of the balance sheet; equals total assets
+equity	found	73,926	positive	thousands	USD	2010-09-30		176	total shareholders' equity; no non-controlling interest line
+physical_assets	found	5,511	positive	thousands	USD	2010-09-30		151	Property, equipment and software, net
+revenue	found	46,152	positive	thousands	USD	2010-09-30	3	104	Total revenue, three months ended Sep 30 2010 (nine months: 136,802)
+interest_or_investment_income	not disclosed							117	income statement rows 98-123 read; only Net interest expense (165) is shown, no interest or investment income line
+net_income	found	8,388	negative	thousands	USD	2010-09-30	3	123	Net income (loss) three months; nine months (10,903) ties to cash flow row 191
+cash_from_operations	found	4,155	positive	thousands	USD	2010-09-30	9	202	nine months; total includes net operating cash flow from discontinued operations 987 (row 201)
+capital_expenditure	found	1,472	negative	thousands	USD	2010-09-30	9	205	Purchase of property, equipment and software, nine months

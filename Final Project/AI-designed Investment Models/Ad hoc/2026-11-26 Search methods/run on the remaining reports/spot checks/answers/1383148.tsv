@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Commodity futures fund; statement of financial condition (rows 1572-1603) shows only Treasury obligations, cash held by broker, unrealized futures appreciation, no property or equipment line
+revenue	not disclosed								Fund (commodity pool); income statement rows 1670-1695 shows Interest Income, net and no total revenue line; no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	357,151	positive	units	USD	2009-12-31	12	1677	Interest Income, net, year ended 2009 (statement says no scale word; printed in whole dollars)
+net_income	found	14,068,609	positive	units	USD	2009-12-31	12	1695	Owners' part (attributable to the Fund and Subsidiary) taken; total incl. non-controlling interest 14,068,665 at row 1693 less 56 at row 1694; cash flow starts at 14,068,665 (row 1773)
+capital_expenditure	not disclosed								Cash flow statement rows 1766-1795 shows no purchase of property or equipment (only securities purchased, row 1775); hit row 1453 is MD&A text only

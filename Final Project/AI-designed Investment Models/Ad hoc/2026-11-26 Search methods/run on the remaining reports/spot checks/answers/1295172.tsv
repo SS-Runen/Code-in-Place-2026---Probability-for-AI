@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	762,140	positive	thousands	USD	2009-12-31		2305	Consolidated balance sheet; ties to total liabilities and equity
+total_liabilities_and_equity	found	762,140	positive	thousands	USD	2009-12-31		2328	Total liabilities 500,487 plus equity 261,653 equals 762,140
+equity	found	261,653	positive	thousands	USD	2009-12-31		2327	Total stockholders' equity; no non-controlling interest line shown
+physical_assets	found	14,042	positive	thousands	USD	2009-12-31		2302	Property and equipment-net, one line on the balance sheet
+interest_or_investment_income	found	570	positive	thousands	USD	2009-12-31	12	2355	Interest, dividend and investment income line of the statement of operations (2009 column)
+cash_from_operations	found	77,207	positive	thousands	USD	2009-12-31	12	2477	Net cash provided by operating activities; cash flow statement begins with net income 31,126 which ties to the income statement
+capital_expenditure	found	7,107	negative	thousands	USD	2009-12-31	12	2479	Purchase of property and equipment, printed in brackets

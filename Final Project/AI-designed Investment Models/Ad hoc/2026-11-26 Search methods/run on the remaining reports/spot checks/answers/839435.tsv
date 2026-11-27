@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	12,711,841	positive	units	USD	2009-12-31		1558	Unlabeled total under the 2009 consolidated balance sheet (rows 1541-1579); statement says expressed in U.S. dollars, no scale words; matches selected data row 131
+total_liabilities_and_equity	found	12,711,841	positive	units	USD	2009-12-31		1579	Unlabeled closing total after shareholders equity, equals total assets row 1558
+equity	found	11,492,817	positive	units	USD	2009-12-31		1578	Unlabeled total of shareholders equity (row 1578 after accumulated deficit row 1577); ties to equity statement row 1639; not the accumulated deficit of 91,478,542
+physical_assets	found	115,110	positive	units	USD	2009-12-31		1555	Property and equipment (Note 7), net, one line on the balance sheet
+interest_or_investment_income	found	333,979	negative	units	USD	2009-12-31	12	1600	Interest and other income printed in brackets inside the expense list of the statement of operations (brackets mean income reducing expenses); this is income, line includes other income
+cash_from_operations	found	1,163,607	negative	units	USD	2009-12-31	12	1666	Cash used for operations (total including discontinued operations, per entry 302 ruling); continuing operations line at row 1664 is (2,214,826), discontinued +1,051,219 at row 1665
+capital_expenditure	found	30,627	negative	units	USD	2009-12-31	12	1670	Purchase of property and equipment in investing activities; purchase of intangible assets (14,373) at row 1669 not taken

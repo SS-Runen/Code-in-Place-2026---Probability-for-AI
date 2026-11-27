@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+equity	found	0	positive	units	USD	2010-12-31		227	printed as a dash (total stockholder's equity, balance sheet rows 216-228); common stock 1,390 offset by deficit (1,390)
+physical_assets	not disclosed								balance sheet rows 216-228 read: only total assets (a dash) shown, no property, plant or equipment line
+revenue	found	0	positive	units	USD	2010-12-31	12	238	printed as a dash (Revenues, year ended 2010, statement of operations rows 233-243)
+interest_or_investment_income	not disclosed								statement of operations rows 233-243 read: only revenues, general and administrative expenses and net income (loss); no interest or investment income line
+net_income	found	0	positive	units	USD	2010-12-31	12	240	printed as a dash for year ended 2010 (cumulative since inception column shows (1,390)); ties to cash flow statement row 267
+cash_from_operations	found	0	positive	units	USD	2010-12-31	12	269	printed as a dash (year ended 2010; cash flow statement rows 260-283)
+capital_expenditure	not disclosed								cash flow statement rows 260-283 read: no capital expenditure line; net cash from investing activities (row 271) is a dash

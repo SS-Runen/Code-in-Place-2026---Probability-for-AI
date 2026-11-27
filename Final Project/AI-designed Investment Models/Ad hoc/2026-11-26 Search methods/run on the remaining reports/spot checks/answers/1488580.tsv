@@ -1,0 +1,7 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	62,779	positive	units	USD	2011-02-28		322	Balance sheet (rows 315-335) prints no line named total assets; the only asset lines are cash, loan to shareholder and a total current assets line of 62,779, which ties to total liabilities and stockholder's deficiency at row 335 (62,779); taken as total assets
+physical_assets	not disclosed								No property, plant or equipment line; read balance sheet rows 315-335 (assets are cash, loan to shareholder only)
+interest_or_investment_income	not disclosed								No interest or investment income line; read statement of operations rows 340-349 (revenue is a dash, only general and administrative expenses)
+net_income	found	81,032	negative	units	USD	2011-02-28	12	347	Net loss for the year ended February 28, 2011 (first column); ties to the first line of the cash flow statement (row 357) and to row 389
+cash_from_operations	found	72,725	negative	units	USD	2011-02-28	12	361	Net cash used in operating activities, year ended February 28, 2011 (first column); the third column 84,725 is the inception-to-date total; ties: net loss 81,032 plus prepaid 6,076 plus payables 2,231 gives 72,725
+capital_expenditure	not disclosed								No purchase of property or equipment; read cash flow statement rows 354-376 (investing activity is only a loan to shareholder of 33,765)

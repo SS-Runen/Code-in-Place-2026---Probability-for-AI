@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2004-12-31		136	printed as a dash at December 31, 2004 (balance sheet rows 128-149); 2,555 is the March 31, 2004 column
+total_liabilities_and_equity	found	0	positive	units	USD	2004-12-31		149	printed as a dash at December 31, 2004; ties to total assets (dash)
+equity	found	0	positive	units	USD	2004-12-31		148	total stockholders' equity printed as a dash at December 31, 2004; 2,340 is the March 31, 2004 column
+physical_assets	not disclosed							no property, plant and equipment line; balance sheet rows 132-136 show only cash as a current asset
+revenue	found	0	positive	units	USD	2004-12-31	3	161	three months ended December 31, 2004 printed as a dash (statement of operations rows 156-174); 26,435 is the 2003 column
+interest_or_investment_income	not disclosed							statement of operations rows 161-173 shows no interest or investment income line (only other income, interest expense)
+net_income	found	0	positive	units	USD	2004-12-31	3	173	net loss for the three months ended December 31, 2004 printed as a dash; nine months net loss is (10,453) and ties to cash flow row 217
+cash_from_operations	found	10,668	negative	units	USD	2004-12-31	9	224	nine months ended December 31, 2004 (cash flow rows 210-237); ties: net loss 10,453 plus 215 payables decrease
+capital_expenditure	not disclosed							cash flow statement rows 216-235 shows no purchase of property or equipment line

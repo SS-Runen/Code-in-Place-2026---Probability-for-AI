@@ -1,0 +1,11 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2010-12-31		338	printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		349	printed as a dash
+equity	found	26,349	negative	units	USD	2010-12-31		348	total shareholders' deficit printed in brackets on an unlabeled line
+physical_assets	not disclosed				USD	2010-12-31				balance sheet has only cash and equivalents (a dash) and no property or equipment line
+revenue	found	0	positive	units	USD	2010-12-31	12	360	printed as a dash
+interest_or_investment_income	not disclosed				USD	2010-12-31	12			income statement has only revenue (a dash) and general and administrative expense
+net_income	found	14,050	negative	units	USD	2010-12-31	12	363	net loss printed in brackets
+cash_from_operations	found	14,050	negative	units	USD	2010-12-31	12	380	net cash used in operating activities printed in brackets
+capital_expenditure	not disclosed				USD	2010-12-31	12			no investing activities section in the cash flow statement
+shares	found	3,000,000	positive	units	USD	2011-03-25		38	only one class (common stock); number is shares not currency, USD entry is nominal

@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	24,116	positive	units	USD	2010-12-31		716	No total assets line is printed; the only asset line is Cash under current assets (row 716), and the unlabeled closing total at row 727 is 24,116; scale not stated so units; balance sheet rows 710-727 read
+total_liabilities_and_equity	found	24,116	positive	units	USD	2010-12-31		727	Unlabeled closing total after the LIABILITIES AND STOCKHOLDERS' EQUITY (DEFICIT) section (heading row 717); ties to cash 24,116 and to 160,000 due to stockholders less 135,884 deficit
+physical_assets	not disclosed								Balance sheet rows 710-727 read: only Cash is listed as an asset; no property, plant or equipment line
+interest_or_investment_income	not disclosed								Statement of operations rows 735-747 read: only REVENUE (dash) and EXPENSES lines; no interest or investment income line
+net_income	found	36,423	negative	units	USD	2010-12-31	12	743	NET (LOSS) printed in brackets for year ended 2010-12-31; ties to cash flow row 785 and equity statement row 769
+cash_from_operations	found	36,423	negative	units	USD	2010-12-31	12	786	Net Cash (Used In) Operating Activities printed in brackets, year ended 2010-12-31; equals net loss at row 785 (no adjustments); programs' pick at row 547 is from the MD&A summary with the same value
+capital_expenditure	not disclosed								Cash flow statement rows 779-795 read: only operating and financing activities; no investing activities or capital expenditure line

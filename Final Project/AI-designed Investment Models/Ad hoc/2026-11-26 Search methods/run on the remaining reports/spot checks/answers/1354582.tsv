@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed								Read balance sheet rows 288-310: only cash and current liabilities, no property, plant and equipment or fixed asset line; total assets are a dash.
+revenue	not disclosed								Statements of Operations rows 314-318 show only general and administrative expense and net loss, no revenue line; the text states no revenue and $0 (rows 37, 128); not taken from the statement.
+interest_or_investment_income	not disclosed								Statements of Operations rows 314-318 show no interest, investment or dividend income line.
+cash_from_operations	found	31,276	negative	units	USD	2010-06-30	12	345	Net Cash Used In Operating Activities, printed in brackets; no scale stated so units; ties to net loss (30,816) and accounts payable change (460) in rows 341-344.
+capital_expenditure	not disclosed								Cash flow statement rows 337-357 has operating and financing sections only, no investing activities and no purchase of property or equipment.

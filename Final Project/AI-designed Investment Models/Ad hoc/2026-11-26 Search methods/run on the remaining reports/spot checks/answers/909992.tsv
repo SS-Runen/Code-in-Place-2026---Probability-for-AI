@@ -1,0 +1,6 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	4,415,000	positive	units	USD	2009-12-31		602	Unlabeled total line under net intangible assets in the consolidated balance sheet; ties to row 630; statement prints full dollars with no scale words
+total_liabilities_and_equity	found	4,415,000	positive	units	USD	2009-12-31		630	Closing unlabeled total after the equity section; equals total assets
+equity	found	24,000	negative	units	USD	2009-12-31		628	Total shareholders' equity (deficiency) including noncontrolling interests (2,651,000) and Beard owners' 2,627,000 at row 625; total printed in brackets; matches equity statement row 730
+revenue	found	501,000	positive	units	USD	2009-12-31	12	642	Unlabeled total of revenue lines (coal 38,000; CO2 310,000; e-commerce 3,000; oil and gas 150,000) for the year ended 2009-12-31
+net_income	found	2,863,000	positive	units	USD	2009-12-31	12	681	Net earnings attributable to The Beard Company common shareholders; total net earnings 2,871,000 (row 677) is the first line of the cash flow statement; difference 8,000 is noncontrolling interests

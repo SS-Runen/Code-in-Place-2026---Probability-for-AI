@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	197,186	positive	units	USD	2010-12-31	12	428	Total revenue line of the consolidated statements of operations, successor company, year 2010 (rows 421-439); statement states no scale
+interest_or_investment_income	found	26	positive	units	USD	2010-12-31	12	434	Interest income line of the statement of operations, year 2010; row 595 is interest expense net in a segment table, not used; statement states no scale
+net_income	found	1,680,484	negative	units	USD	2010-12-31	12	435	Net loss line of the statement of operations, successor company 2010; ties to cash flow row 474 and equity statement row 464; statement states no scale

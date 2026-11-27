@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	0	positive	units	USD	2016-12-31		587	Balance sheet of Robin Street Acquisition Corporation; Total assets printed as a dash (cash is a dash); printed as a dash
+total_liabilities_and_equity	found	0	positive	units	USD	2016-12-31		607	Label 'Total liabilities and stockholders' continues on row 608 with 'deficit $ -'; printed as a dash; ties: liabilities 1,500 plus deficit (1,500) = 0
+equity	found	1,500	negative	units	USD	2016-12-31		605	Total stockholders' deficit (1,500) in brackets; ties to statement of stockholders' deficit row 656
+physical_assets	not disclosed								Read balance sheet rows 580-609: only cash (a dash) among assets; no property, plant or equipment line
+revenue	found	0	positive	units	USD	2016-12-31	5	620	Statement of operations row 620 Revenue $ - printed as a dash; period 2016-07-22 (inception) to 2016-12-31 is about 5 months; company has not earned revenue
+interest_or_investment_income	not disclosed								Read statement of operations rows 614-635: no interest, investment or dividend income line
+capital_expenditure	not disclosed								Read cash flow statement rows 662-699: no investing activities section and no purchase of property line

@@ -1,0 +1,67 @@
+number	title as printed	address as printed	same address stored as a link target
+1	Financial Statement and Notes Data Sets - SEC.gov	https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets	yes
+2	… and the Cross-Section of Expected Returns - ResearchGate	https://www.researchgate.net/publication/302561929_and_the_Cross-Section_of_Expected_Returns	yes
+3	Data Library - SEC.gov	https://www.sec.gov/data-research/sec-markets-data	yes
+4	Financial Statement and Notes Data Sets - SEC.gov	https://www.sec.gov/dera/data/fsnds.pdf	yes
+5	OCDO Open Data Plan 2026 - SEC.gov	https://www.sec.gov/files/2026-sec-open-data-plan.pdf	yes
+6	Financial Statement Data Sets - SEC.gov	https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets	yes
+7	Economics Note: Usage of SEC Public Structured Data Sets	https://www.sec.gov/files/dera-econ-note-pub-data-2609.pdf	yes
+8	EDGAR Application Programming Interfaces (APIs) - SEC.gov	https://www.sec.gov/search-filings/edgar-application-programming-interfaces	yes
+9	Financial Data API - Download Stock Fundamental Data - SimFin	https://www.simfin.com/en/fundamental-data-download/	yes
+10	The SimFin Roadmap 2023 - 2024	https://www.simfin.com/en/roadmap/	yes
+11	Prices & features for Stock Analytics & Data API - SimFin	https://www.simfin.com/en/prices/	yes
+12	OpenAPI Specs - OpenFIGI	https://www.openfigi.com/api/openapi-spec	yes
+13	Overview | OpenFIGI	https://www.openfigi.com/api/overview	yes
+14	All | OpenFIGI	https://www.openfigi.com/insights/all	yes
+15	GLEIF Golden Copy and Delta Files - LEI Data	https://www.gleif.org/en/lei-data/gleif-golden-copy	yes
+16	Download the GLEIF Golden Copy and Delta Files	https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy	yes
+17	Level 1 Data: LEI-CDF Format 3.1 - LEI Data: Access & Use - GLEIF	https://www.gleif.org/en/about-lei/common-data-file-format/lei-cdf-format	yes
+18	How to Find Historical Stock Prices for Delisted Companies? - EODHD	https://eodhd.com/financial-academy/financial-faq/historical-stock-prices-for-delisted-companies	yes
+19	Search API Documentation - Tiingo	https://www.tiingo.com/documentation/utilities/search	yes
+20	Credit to the non-financial sector - overview - BIS Data Portal	https://data.bis.org/topics/TOTAL_CREDIT	yes
+21	Statistics | Bank for International Settlements - the BIS	https://www.bis.org/statistics	yes
+22	Credit-to-GDP gaps - overview - BIS Data Portal	https://data.bis.org/topics/CREDIT_GAPS	yes
+23	FAQ (Frequently Asked Questions) - BIS Data Portal	https://data.bis.org/faq	yes
+24	Total credit as an early warning indicator for systemic banking crises	https://www.bis.org/publications/total-credit-early-warning-indicator-systemic-banking-crises	yes
+25	Debt service ratios - overview - BIS Data Portal	https://data.bis.org/topics/DSR	yes
+26	ICE BofA US High Yield Index Option-Adjusted Spread | ALFRED	https://alfred.stlouisfed.org/series?seid=BAMLH0A0HYM2	yes
+27	ICE BofA Indices, Release Date: 2026-11-19 - ALFRED | St. Louis Fed	https://alfred.stlouisfed.org/release?rd=2026-11-19&rid=209&t=interest&ob=pv&od=desc	yes
+28	Real Disposable Personal Income - ALFRED | St. Louis Fed	https://alfred.stlouisfed.org/series?seid=DSPIC96	yes
+29	Download Data for NBER based Recession Indicators for the United	https://alfred.stlouisfed.org/series/downloaddata?seid=USREC	yes
+30	NBER based Recession Indicators for the United States from the	https://alfred.stlouisfed.org/series?seid=USREC	yes
+31	Quarterly Census of Employment and Wages : U.S. Bureau of Labor	https://www.bls.gov/cew/	yes
+32	QCEW Overview : U.S. Bureau of Labor Statistics	https://www.bls.gov/cew/overview.htm	yes
+33	Questions and Answers (Q&A) - Bureau of Labor Statistics	https://www.bls.gov/cew/questions-and-answers.htm	yes
+34	Annual Prices (Nominal) - World Bank	https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Annual.xlsx	yes
+35	non-energy prices eased—Pink Sheet - World Bank Blogs	https://blogs.worldbank.org/en/opendata/energy-prices-strengthened-in-november--non-energy-prices-eased-	yes
+36	Kenneth R. French - Description of Fama/French Factors	http://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/Data_Library/f-f_5_factors_2x3.html	yes
+37	Kenneth R. French - Description of Fama/French Factors - Dartmouth	http://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_library/f-f_5developed.html	yes
+38	Kenneth R. French - Data Library	https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html	yes
+39	Kenneth R. French - Description of Fama/French Factors - Dartmouth	https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5emerging.html	yes
+40	… and the Cross-Section of Expected Returns - Duke	https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.PDF	yes
+41	Editor's Choice … and the Cross-Section of Expected Returns	https://econpapers.repec.org/RePEc:oup:rfinst:v:29:y:2016:i:1:p:5-68.	yes
+42	. . . and the Cross-Section of Expected Returns - IDEAS/RePEc	https://ideas.repec.org/p/nbr/nberwo/20592.html	yes
+43	Is There A Replication Crisis In Finance? - NBER	https://www.nber.org/papers/w28432	yes
+44	Is There a Replication Crisis in Finance? - CoLab.ws	https://colab.ws/articles/10.1111%252Fjofi.13249	yes
+45	THE DEFLATED SHARPE RATIO: CORRECTING FOR SELECTION	https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf	yes
+46	Deflated Sharpe Ratio (Bailey & López de Prado) Explained - Keel	https://usekeel.io/learn/deflated-sharpe-ratio	yes
+47	Correcting for Selection Bias, Backtest Overfitting, and Non-Normality	https://www.pm-research.com/content/iijpormgmt/40/5/94	yes
+48	Research: Publications - Juhani Linnainmaa	http://jlinnainmaa.com/publications.html	yes
+49	WHAT HAVE WE LEARNED? Robert Novy-Marx Mamdouh Medhat	https://www.nber.org/system/files/working_papers/w33601/w33601.pdf	yes
+50	Going, Going, Gone? The Apparent Demise of the Accruals Anomaly	https://ideas.repec.org/a/inm/ormnsc/v57y2011i5p797-816.html	yes
+51	The accrual anomaly faded after it was published - Noax Capital	https://www.noaxcapital.com/research/accrual-anomaly-after-publication	yes
+52	Management Science: Vol 57, No 5 - PubsOnLine	https://pubsonline.informs.org/toc/mnsc/57/5	yes
+53	Testing the accruals anomaly based on the speed of price adjustment	https://www.tandfonline.com/doi/abs/10.1080/1351847X.2021.1998175	yes
+54	Machine Learning vs. Economic Restrictions: Evidence from Stock	https://pubsonline.informs.org/doi/10.1287/mnsc.2022.4449	yes
+55	Machine Learning vs. Economic Restrictions: Evidence from Stock	https://ideas.repec.org/a/inm/ormnsc/v69y2023i5p2587-2619.html	yes
+56	Research – Si Cheng (程斯)	https://si-cheng.net/research/	yes
+57	Contrarian Factor Timing is Deceptively Difficult	https://www.aqr.com/Insights/Research/Journal-Article/Contrarian-Factor-Timing-is-Deceptively-Difficult	yes
+58	Contrarian Factor Timing Is Deceptively Difficult	https://www.aqr.com/-/media/AQR/Documents/Insights/Interviews/AQRPAJan18Asness-31518.pdf	yes
+59	Contrarian Factor Timing is Deceptively Difficult (Supplement)	https://www.aqr.com/Insights/Research/Journal-Article/Contrarian-Factor-Timing-is-Deceptively-Difficult-Supplement	yes
+60	Factor Timing: Sin Less Than a Little - Advisor Perspectives	https://www.advisorperspectives.com/commentaries/2019/01/08/factor-timing-sin-less-than-a-little	yes
+61	Factor Timing Is Tempting - Alpha Architect	https://alphaarchitect.com/factor-timing-is-tempting/	yes
+62	How Can “Smart Beta” Go Horribly Wrong? - RAFI Indices	https://www.rafi.com/research/publications/articles/442_how_can_smart_beta_go_horribly_wrong	yes
+63	How Can “Smart Beta” Go Horribly Right? - Advisor Perspectives	https://www.advisorperspectives.com/commentaries/2025/06/18/how-smart-beta-horribly-right	yes
+64	How Can “Smart Beta” Go Horribly Right? - RAFI Indices	https://www.rafi.com/research/publications/articles/1076-how-can-smart-beta-go-horribly-right	yes
+65	Revisiting Our “Horribly Wrong” Paper: That Was Then, This Is Now	https://awesome-light-4e4ac6b0e4.media.strapiapp.com/964_that_was_then_this_is_now_f90df4784a.pdf	yes
+66	How Can 'Smart Beta' Go Horribly Wrong? - ResearchGate	https://www.researchgate.net/publication/320220749_How_Can_'Smart_Beta'_Go_Horribly_Wrong	yes

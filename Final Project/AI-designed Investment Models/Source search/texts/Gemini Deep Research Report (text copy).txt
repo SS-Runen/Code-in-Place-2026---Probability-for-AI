@@ -1,0 +1,541 @@
+Quantitative Valuation, Fundamental
+Durability, and Verified Public Data
+Architecture (1-Month to 5-Year
+Horizons)
+Combining the verification of your public data stack with the methodological design of a
+medium- to long-term Quantitative Valuation and Regime Strategy (1-month, 1-year, and 1-
+to 5-year holding periods) reveals two overarching findings:
+   1.​ Methodological Audit Findings: Adversarial and peer-reviewed evidence overturns
+       several popular quantitative assumptions. Standalone U.S. accruals strategies have
+       largely decayed50, multi-variable "quality" composites such as Quality Minus Junk (QMJ)
+       are subsumed by parsimonious profitability metrics49, unconstrained machine learning
+       signals concentrate heavily in microcaps, distressed names, or short legs unless
+       economic restrictions are imposed54, and aggressive contrarian factor timing rarely
+       improves a diversified multi-factor portfolio after costs57. Furthermore, computational
+       checks on a 17-year SEC XBRL panel (204 months, 2009–2026) show that Combinatorial
+       Purged Cross-Validation (CPCV) collapses usable training data at 60-month horizons and
+       that 5-year overlapping return regressions suffer severe false-positive inflation even
+       under Newey-West standard errors.
+   2.​ Data-Source Audit Findings: Core official regulatory, central-bank, and statistical
+       datasets—SEC EDGAR Financial Statement and Notes Data Sets (FSNDS), data.sec.gov,
+       GLEIF, OpenFIGI v3, FRED/ALFRED, Federal Reserve Z.1, BIS credit gaps, World Bank Pink
+       Sheet/WDI, IMF DataMapper/PCPS, U.S. EIA API v2, BLS QCEW, U.S. Census
+       concordances, and the Kenneth R. French Data Library—are active and appropriate1.
+       However, free tiers of commercial fundamental and price feeds (SimFin,
+       Massive/Polygon.io, Alpha Vantage, Tiingo, and EODHD) do not provide 20+ years of
+       survivorship-bias-free fundamentals and delisted equity prices at zero cost11.
+
+Part I: Methodological Audit Against Primary,
+Adversarial, and Computational Evidence
+1. Source Provenance Audit
+To avoid relying on unrefereed blogs or commercial marketing pages that may not implement
+their own advice, secondary practitioner summaries and vendor blogs cited in earlier drafts
+(such as valutico.com, valuadder.com, sophie-ai-finance.com, agentskills.capital,
+microalphas.com, aligrithm.com, summitward.com, towardsai.com, python.financial,
+riskhub.org, and verdadcap.com) are treated strictly as illustrative frameworks rather than
+empirical proof. All core methodological rules below are anchored in peer-reviewed journals
+(Journal of Finance, Management Science, Journal of Financial Economics, Review of Financial
+Studies, Journal of Portfolio Management), NBER working papers, institutional research (AQR,
+Research Affiliates, BIS), and direct numerical checks22.
+2. Signal Decay, Rebalance Cadence, and Execution Drag
+Practitioner decay frameworks model alpha persistence using an exponential decay curve on
+the forward Information Coefficient (IC):
+
+
+
+
+where     is the decay constant and         is the signal half-life. Under the Gârleanu-Pedersen
+multi-period framework, composite alpha blends fast-decaying signals with slow-decaying
+fundamental signals against quadratic transaction costs and portfolio variance, rebalancing
+gradually rather than executing full single-period mark-to-market trades.
+Computational checks modeling rank-portfolio turnover drag across half-lives (assuming a 40
+bps round-trip cost and illustrative   between 0.035 and 0.05) demonstrate why
+rebalancing cadence must match signal decay:
+  ●​ Fast signals (            months, e.g., momentum): Monthly rebalancing captures
+      84.51% of       at 281.2% annualized turnover (1.12% cost drag, 4.16% net vs. 5.28%
+      gross), whereas annual rebalancing drops net alpha to 1.16%.
+  ●​ Medium signals (                months, e.g., cash-based operating profitability /
+      post-earnings-announcement drift): Quarterly rebalancing preserves 89.29% of
+      while cutting annualized turnover to 66.0% (0.26% cost drag, 4.20% net vs. 4.53% at
+      monthly).
+  ●​ Slow signals (                 months, e.g., COP/P, ROIC, deep value): Annual rebalancing
+      captures 89.29% of        with only 16.5% annualized turnover (0.07% cost drag, 3.84%
+      net vs. 3.91% gross).
+ Target               Primary Alpha       Signal            Optimal            Key
+ Horizon              Drivers             Half-Life         Rebalance          Implementati
+                                                            Cadence            on Friction
+
+
+ 1-Month              Price               1-3 months        Monthly (with      Low
+                      momentum,                             rank buffer        signal-to-noise
+                      short-term                            zones)             ratio; severe
+                      order flow,                                              turnover drag
+                      volatility                                               if applied to
+                      scaling                                                  slow signals
+ 1-Year              Cash-based          6-12+ months       Quarterly to        SEC reporting
+                     operating                              semi-annual         lags (40-90
+                     profitability                                              days
+                     (CBOP), gross                                              post-period)
+                     profitability,
+                     PEAD
+
+
+ 1- to 5-Year        COP/P,              Multi-year         Annual (e.g.,       Overlapping-r
+                     ROIC-to-WAC         (documented        June t sort)        eturn inference
+                     C spread,           out to year 5)                         inflation;
+                     DCF/EVA                                                    corporate
+                     mispricing                                                 life-cycle shifts
+
+
+
+3. Cash-Flow Valuation, Profit Factors, and Contrarian Checks
+At the individual firm level, enterprise Discounted Cash Flow (DCF) and Economic Value Added
+(EVA) valuations converge identically when operating capital boundaries match:
+
+
+
+
+Numerical verification over a 5-year explicit forecast plus perpetuity confirms exact
+convergence between DCF and EVA (difference                           ) and exposes the
+positive-FCF value-destruction trap: when                                               with
+            explicit and     terminal growth, reported Free Cash Flow remains strictly positive
+every year, yet enterprise value collapses to 47.91 on 100.00 of invested capital (with 82.53% of
+value in terminal value), compared to 174.77 (81.96% terminal value share) when
+                     explicit /      terminal exceeds           . Terminal growth g must
+therefore stay below nominal GDP growth and remain anchored to sustainable terminal ROIC
+via reinvestment (g / ROIC).
+Across systematic profit strategies, primary and adversarial evidence drives three critical
+adjustments:
+   ●​ Standalone Accruals Have Decayed (Green, Hand, and Soliman 2011 vs. Sloan 1996):
+       In "Going, Going, Gone? The Apparent Demise of the Accruals Anomaly" (Management
+       Science), Green, Hand, and Soliman (2011) show that Sloan's (1996) accruals anomaly has
+       decayed in U.S. equities to the point where average hedge returns are no longer reliably
+       positive50. An out-of-sample replication through 2025 confirms that value-weighted
+    large/mid-cap accruals fell from 12.9%/year (            ) in 1966–2001 to 3.5%/year (
+                , statistically indistinguishable from zero) in 2002–202551. Action: Drop
+    standalone accruals as an alpha factor; use accrual removal solely to purify operating
+    profitability.
+ ●​ Cash-Based Operating Profitability (CBOP / COP/P) Outperforms: Ball, Gerakos,
+    Linnainmaa, and Nikolaev (2016, Journal of Financial Economics) introduce cash-based
+    operating profitability (CBOP), stripping non-cash accruals from operating profitability
+    and separating R&D from SG&A48. Market-cap-scaled COP/P excludes microcaps and
+    low-priced stocks, handles negative book equity, and retains predictability out to five
+    years. Where Fama-French RMW is used, amortizing R&D over five years avoids
+    misclassifying R&D-intensive firms.
+ ●​ Parsimonious Profitability Subsumes QMJ (Novy-Marx vs. Asness et al. 2019):
+    Novy-Marx (NBER w33601) tests QMJ and ROE against a single profitability factor
+    (PROF), showing that QMJ earns zero abnormal return relative to PROF alone (-1
+    bp/month,               ), while PROF and PEAD account for the majority of QMJ's
+                49
+    performance . Action: Replace complex 20-variable quality composites with CBOP,
+    COP/P, and gross profitability.
+4. Macroeconomic Regimes, Factor Timing, and Signal Filtering
+ ●​ The Factor-Timing Debate (AQR vs. Research Affiliates): Research Affiliates (Arnott,
+    Beck, Kalesnik, and West 2016; 2022; 2025) document that rising relative valuations
+    historically drove smart-beta performance and predicted mean reversion—confirmed
+    between 2016 and 2024 as most smart-beta styles underperformed cap-weighted
+    indexes while relative valuations compressed62. Conversely, AQR (Asness, Chandra,
+    Ilmanen, and Israel 2017/2018) demonstrate in "Contrarian Factor Timing is Deceptively
+    Difficult" (Journal of Portfolio Management) that valuation-based factor timing adds little
+    or no robust value to a diversified multi-factor portfolio already holding Value, essentially
+    duplicating Value exposure with noisy timing ("sin less than a little")57. Synthesis: Hold a
+    diversified strategic multi-factor core (COP/P, gross profitability, value,
+    momentum-neutralized where appropriate) rather than attempting aggressive macro
+    factor rotation, reserving macro indicators strictly for defensive risk-budgeting.
+ ●​ Macro Filtering Debate (One-Sided HP vs. Hamilton 2018 vs. Adaptive Kalman): BIS
+    research uses the private non-financial credit-to-GDP gap (a one-sided
+    Hodrick-Prescott filter) as an early warning indicator for systemic banking crises
+    alongside debt service ratios (DSR), which dominate at shorter horizons, while Juselius
+    and Drehmann (2015) document sizable multi-year interactions between leverage and
+    debt service burdens on expenditure growth22. Crucially, Drehmann and Yetman (2018,
+    2020) show that Hamilton-style linear-projection credit gaps perform poorly in real time
+    when estimated country-by-country due to their own end-point problems, whereas the
+    one-sided HP filter outperforms on crisis prediction22. For noisy market and macro
+    volatility series at 1- to 3-month horizons, heteroskedastic adaptive Kalman filtering
+     paired with Markov-switching states provides cleaner drawdown scaling without
+     look-ahead leakage.
+5. Machine Learning Constraints, Multiple Testing, and Validation
+Failures
+ ●​ ML vs. Economic Restrictions (Avramov, Cheng, and Metzker 2023): In "Machine
+    Learning vs. Economic Restrictions: Evidence from Stock Return Predictability"
+    (Management Science), Avramov, Cheng, and Metzker (2023) address findings by Harvey
+    et al. (2016) and Hou et al. (2020, where 82% of 452 anomalies turn insignificant when
+    excluding microcaps and value-weighting)54. They show that anomalies and ML signals
+    concentrate heavily in distressed firms and short legs, yet deep learning signals remain
+    profitable in long positions (for example, NN3 delivers a Fama-French 6-factor adjusted
+    return of 0.77%/month on the long leg versus an insignificant -0.15% on the short leg)
+    and in recent years with low downside risk even after economic restrictions54. Action:
+    Enforce microcap/price exclusions, evaluate value-weighted and long-only sleeves
+    separately, and prefer parsimonious regularized linear models (Ridge, Elastic Net, IPCA)
+    or economically constrained architectures.
+ ●​ Multiple Testing Debate (Harvey, Liu, and Zhu 2016 vs. Jensen, Kelly, and Pedersen
+    2023): Harvey, Liu, and Zhu (2016, Review of Financial Studies) surveyed 313 papers and
+     argued that extensive data mining requires a                threshold, concluding most
+                                                              40
+     claimed findings in financial economics are likely false . Directly challenging this in "Is
+     There a Replication Crisis in Finance?" (Journal of Finance, 2023), Jensen, Kelly, and
+     Pedersen model factor correlation within economic themes and conclude there is no
+     replication crisis—correlated variations within strong fundamental themes reinforce
+     rather than invalidate significance43. Still, computational checks of Bailey and López de
+     Prado's Deflated Sharpe Ratio (DSR)45 show why trial discipline remains vital on short
+
+     samples: on a 17-year (2009–2026) SEC XBRL dataset, searching just
+     unrelated noise trials yields an expected maximum Sharpe of 0.614 (and 0.789 at
+              ), compared to 0.358 on a 50-year dataset.
+ ●​ CPCV Sample Collapse & Overlapping-Return False Positives: Simulating CPCV (
+               blocks,          test blocks, 15 splits, 2-month embargo) on a 204-month
+     (2009–2026) sample demonstrates that while 1-month (65.4% avg / 64.7% min usable
+     training data) and 12-month (58.2% avg / 53.9% min) horizons work cleanly, 60-month
+     (5-year) purging leaves an average of only 33.6% usable training data and collapses
+     non-adjacent interior splits to 7.8% (~16 months). Moreover, 17 years provides only 3.4
+     non-overlapping 5-year periods. Worse, a 1,000-trial Monte Carlo simulation of pure
+     monthly noise (             , 4% monthly volatility, true alpha = 0) exposes severe
+     inference inflation on overlapping horizons:
+  ○​ At       month (n_obs=204): naive OLS                        rejects 6.2% (95th |t| = 2.02);
+     Newey-West (lag=0) rejects 6.3% (95th |t| = 2.03).
+  ○​ At               months (n_obs=193): naive OLS rejects 57.9% (95th |t| = 7.29); Newey-West
+     (lag=11) still rejects 15.1% (95th |t| = 2.75).
+  ○​ At            months (n_obs=145): naive OLS rejects 82.8% (95th |t| = 22.09); even
+     Newey-West (lag=59) rejects 39.9% (95th |t| = 5.97).​
+     Action: Never train parameterized 5-year ML models via CPCV on 17-year SEC XBRL
+     data, and never rely solely on Newey-West or Hansen-Hodrick standard errors for 5-year
+     overlapping returns. Cross-check with non-overlapping windows, Politis-Romano
+     stationary block bootstrapping, or 30+ year historical extensions. For single-company
+     DCF decisions, anchor margin-of-safety to Base-Bear-Bull sensitivity tables and
+     median/lower-quantile Monte Carlo outcomes rather than skewed means.
+Part II: Recap and Appropriateness Audit of
+Profit-Analysis Data Sources
+Evaluating every data source proposed in the first report against (a) profit-based fundamental
+requirements (CBOP, COP/P, gross profit, ROIC vs. WACC, R&D/lease adjustments,
+segment/footnote isolation) and (b) the reviewed strategy's horizons, PIT rules, and
+survivorship controls yields the following audit:
+1. Corporate Fundamentals and Entity Linkage
+  ●​ SEC EDGAR FSNDS (2009–Oct 2026), FSDS (Jan 2009–Sept 2026), & data.sec.gov
+     APIs:
+  ○​ Recap: FSNDS supplies eight relational TSV tables (SUB, TAG, DIM, NUM, TXT, REN, PRE,
+     CAL; monthly files consolidate into quarterly after one year, with Python code examples
+     published by SEC staff)1. FSDS covers face financials through Sept 2026 (with segments
+     added to NUM)6, paired with the data.sec.gov/api/xbrl/companyfacts/ and frames JSON
+     APIs8.
+  ○​ Appropriateness: Core U.S. fundamental engine, with a 5-year horizon length
+     caveat. DIM and NUM preserve segment operating profits and assets, while TXT and
+     NUM capture footnote operating leases, VIEs, purchase obligations, restructuring
+     charges, and impairments needed for CBOP and ROIC3. Pipelines must enforce
+     User-Agent headers and the 10 req/s rate limit, filter form == '10-K' and fp == 'FY',
+     deduplicate by filed date (and version 10-K/A amendments), enforce 40–90 day
+     statutory filing lags, and reconcile shifting US-GAAP/custom extension tags4. Because
+     XBRL starts in 2009 (17 years), it supports 1-month to 1-year modeling and live DCF
+     valuation well, but requires pre-2009 data (e.g., 1994+ non-XBRL EDGAR text filings or
+     commercial history) before training 5-year ML models.
+  ●​ SimFin (simfin.com):
+  ○​ Recap: Advertises 620K+ statements and 7,000+ daily metrics across 5,000 U.S. stocks
+     back to 2003 and earlier via Python/Excel/Web APIs and bulk ZIP CSVs9. However, the $0
+     Free tier limits bulk CSV and API fundamentals to 5 years (delayed) and 500
+     credits/month; 20+ years history requires paid plans ($35/mo Basic annual for 15-year
+     fundamentals/premium bulk CSVs; $71/mo Pro annual for 20+ years across all
+     endpoints)11.
+  ○​ Appropriateness: Free tier is inappropriate (5 years cannot span a full business cycle or
+     1- to 5-year validation). Paid tiers serve as a clean pre-2009 standardized baseline if
+     R&D/SG&A separation and Publish Date lags are verified and supplemented by SEC
+     FSNDS footnotes4.
+  ●​ ESEF / filings.xbrl.org:
+  ○​ Recap: Free European/UK ESEF iXBRL repository. Mandatory ESEF reporting began only
+     with FY2020/FY2021 reports, and alternative venues (such as Nordic First North) are
+     exempt.
+  ○​ Appropriateness: Live European DCF/ROIC screening only; inappropriate for 1- to
+     5-year strategy backtesting due to its 5–6 year history.
+  ●​ GLEIF Golden Copy & OpenFIGI v3:
+  ○​ Recap: GLEIF provides LEI-CDF v3.1 (3,502,723 records) and Level 2 RR-CDF v2.1
+     ownership trees (493,659 Golden Copy records) plus Reporting Exceptions (6,497,861
+     records) updated thrice daily without technical duplicates15. OpenFIGI /v3/mapping is
+     free without daily/monthly caps using a free key (v2 was deprecated in June 2026)12.
+  ○​ Appropriateness: Mandatory entity-resolution spine, not a profit source. GLEIF maps
+     legal ownership rather than GAAP VIE accounting status, while OpenFIGI v3 prevents
+     ticker-recycling survivorship errors.
+2. Equity Prices and Delisted Entities
+Under Avramov et al. (2023) and COP/P market-cap scaling, price feeds must supply historical
+market capitalization, microcap/price filters, and delisted equities54:
+  ●​ Stooq, SEC Market Structure Data Sets, Massive (ex-Polygon.io) Free, Alpha
+     Vantage Free, & Tiingo Free: Inappropriate for survivorship-free multi-decade
+     backtesting. Stooq lacks verified primary specs for delisted completeness and
+     corporate action adjustments; SEC Market Structure Data Sets supply survival/hazard
+     distributions for 4,800+ securities rather than daily OHLCV prices3; Massive's free Stocks
+     Basic plan caps history at 2 years ($199/mo for 20+ years); Alpha Vantage's free tier is
+     capped at 25 requests/day; and Tiingo's free tier caps usage at 500 unique
+     symbols/month (internal use only) while its symbology docs note delisted coverage
+     excludes recycled tickers and leaves some delisted IDs without prices19.
+  ●​ EODHD (delisted=1, Paid $19.99/mo+) & Nasdaq Data Link (WCA/PTSR, Premium):
+     Most appropriate practical price sources. EODHD's paid EOD tier covers 26,000+
+     delisted U.S. tickers (mostly Jan 2000+) and 42,000+ non-U.S. delisted tickers18,
+     providing ~26 years of history to support COP/P, value-weighting, and 1- to 5-year
+     horizons. Final delisting settlement returns should be cross-checked against Nasdaq Data
+     Link WCA/PTSR or institutional CRSP/Norgate feeds.
+3. Macroeconomic, Labor, Commodity, and Benchmark Feeds
+  ●​ FRED / ALFRED & Federal Reserve Z.1: Active through late 2026 (A939RX0Q048SBEA,
+     GFDEGDQ188S, HDTGPDUSQ163N, DSPIC96, A229RX0, BAMLH0A0HYM2, T10Y2Y,
+     USREC, plus Fed Z.1 bulk DDP files)26. Appropriate for volatility/credit risk scaling and
+      vintage margin regressions, with two exclusions: USREC vintages on ALFRED begin
+      only on 2014-09-18 and reflect retroactive NBER dating (use strictly as an ex-post
+      evaluation mask, never as a live trade trigger)29, and HDTGPDUSQ163N begins in Q1 2005
+      with IMF attribution required.
+ ●​   BIS Total Credit & Credit-to-GDP Gaps (data.bis.org): Quarterly SNA 2008 corporate,
+      household, and government debt plus HP-filtered credit gaps and DSRs20. Highly
+      appropriate for 1- to 5-year credit-cycle risk overlays, retaining the one-sided HP gap
+      rather than naive real-time linear projections22.
+ ●​   World Bank WDI v2, IMF DataMapper/SDMX, & OECD SDMX: Appropriate for global
+      macro controls (respecting OECD's 60 downloads/hour limit and non-VPN restriction),
+      though underutilized without paid multi-decade international corporate fundamentals.
+ ●​   BLS QCEW & U.S. Census CBP / SIC-NAICS Concordances: QCEW covers >95% of U.S.
+      jobs by county/state and NAICS industry, released within 6 months of quarter-end31.
+      Conditionally appropriate for industry wage-cost shocks: QCEW suppresses
+      confidential cells, does not publish firm-level counts, notes data are point-in-time sums
+      rather than continuous time series, and shifted MSA tables to totals-only in Q2 202532,
+      while SIC-to-NAICS mappings are many-to-many. Aggregate to 3- or 4-digit NAICS
+      sectors or use weighted concordances rather than brittle 6-digit joins. (BLS CES/JOLTS
+      remain only partially verified at flat-file entry points.)
+ ●​   World Bank Pink Sheet, IMF PCPS, & U.S. EIA Open Data API v2: Monthly Pink Sheet
+      (1960–present, annual in nominal USD)34, IMF PCPS & Commodity Terms of Trade, and EIA
+      API v2 (api.eia.gov/v2/, free key, 5,000-row cap) are highly appropriate for COGS and
+      gross-margin input shocks, provided monthly Pink Sheet nominal USD prices are
+      deflated before pairing with real income (DSPIC96)28 or regressed nominal-on-nominal.
+ ●​   Kenneth R. French Data Library (FF5 2x3, Momentum, 49 Industries): Spanning July
+      1963–September 2026 (Developed daily from July 1990)36. Mandatory and fully
+      appropriate for executing FF5 + Mom spanning tests on every CBOP, COP/P, or ROIC
+      portfolio.
+4. Consolidated Appropriateness & Integration Matrix
+
+ Pipeline Layer &        Profit-Analysis         Fit with Reviewed       Verdict & Required
+ Data Source             Utility                 Strategy (1m-5y)        Engineering
+                                                                         Action
+
+
+ SEC EDGAR FSNDS         Segment profit,         Strong for 1m-1y &      Use as U.S. core;
+ / FSDS /                CBOP, ROIC,             live DCF; 17y span      filter 10-K/FY,
+ companyfacts            R&D/lease               fails 5y CPCV           dedupe
+                         footnotes                                       filed/10-K/A, add
+                                                                         pre-2009 data for
+                                                                         5y ML1
+SimFin (simfin.com)   Standardized ROIC,     Free 5y tier too        Exclude Free tier;
+                      FCF, margins (no       short; Paid (35 −       use paid Basic/Pro if
+                      footnotes)             71/mo) covers           pre-2009 history is
+                                             15-20+ yrs              needed9
+
+ESEF /                Current IFRS           Only ~5-6 yrs           Live EU DCF
+filings.xbrl.org      primary statements     history                 screening only; do
+                      & notes                (FY2020/2021+);         not backtest 1-5y
+                                             omits exempt            models
+                                             venues
+
+
+GLEIF & OpenFIGI      Legal ownership &      Prevents                Use as mandatory
+v3                    permanent IDs (no      ticker-recycling        join spine (use
+                      GAAP VIEs)             survivorship errors     OpenFIGI
+                                                                     /v3/mapping)12
+
+EODHD (delisted=1,    Market cap for         26+ yrs (delisted=1)    Recommended
+Paid) & Nasdaq        COP/P,                 supports 1-5y           price base
+WCA/PTSR              value-weighting,       horizons & bias         ($19.99/mo+); audit
+                      microcap cutoffs       control                 delisting returns via
+                                                                     WCA/PTSR18
+
+Stooq / Free          Unverified or          Violates 20y            Exclude from
+Massive / Alpha       capped (2 yrs / 25     horizon, delisting, &   backtesting (paid
+Vantage / Free        calls / 500 symbols)   full-universe needs     Tiingo still needs
+Tiingo                                                               delisting audit)19
+
+ALFRED / FRED, Fed    Point-in-time          Fits adaptive           Use ALFRED +
+Z.1, & BIS Credit     macro demand & 3y      Kalman risk scaling     daily spreads + BIS
+Gaps                  credit-cycle stress    & margin shocks         + Z.1; restrict
+                                             (not timing)            USREC to ex-post
+                                                                     masks20
+
+World Bank WDI v2,    Global macro GDP,      Supportive until        Use for
+IMF, & OECD SDMX      CPI, and debt          paired with             multinational
+                      panels                 long-history global     macro controls;
+                                             fundamentals            obey OECD 60/hr &
+                                                                     non-VPN rules
+
+
+BLS QCEW &            Industry wage-cost     Suppressed cells &      Aggregate to 3-4
+Census                pressure vs. gross     many-to-many            digit NAICS or
+ Concordances           margins                 SIC-NAICS               weighted bridges;
+                                                mappings                CES/JOLTS
+                                                                        partial/unverified31
+
+ World Bank Pink        Input commodity         Monthly Pink Sheet      Deflate monthly
+ Sheet, IMF PCPS, &     shocks on COGS &        is nominal USD only     Pink Sheet (or run
+ EIA v2                 gross margins           (1960-present)          nominal-on-nomina
+                                                                        l)34
+
+ Ken French Data        RMW, CMA, HML,          1963-Sept 2026          Mandatory
+ Library                SMB, Mom                span anchors all        validation
+                        benchmarks              spanning                benchmark for
+                                                regressions             every profit
+                                                                        strategy36
+
+End-to-End Implementation Checklist
+ 1.​ Universe & Profit Construction: Filter U.S. equities from SEC FSNDS/companyfacts
+     (adding pre-2009 history if modeling 5-year horizons) joined via OpenFIGI v3 and paid
+     EODHD (delisted=1)1. Exclude microcaps and sub-USD 5 stocks, compute CBOP and
+     COP/P (separating R&D from SG&A and capitalizing footnote leases for ROIC)48,
+     rank-normalize cross-sectionally, and evaluate value-weighted and long-only sleeves
+     separately54.
+ 2.​ Horizon-Matched Cadence & Regime Overlay: Rebalance CBOP quarterly and
+     COP/P/ROIC/value annually. Hold an unconditional diversified factor core rather than
+     rotating factors on macro forecasts57, using ALFRED daily spreads (BAMLH0A0HYM2,
+     T10Y2Y) smoothed via an adaptive Kalman filter and BIS credit gaps solely for defensive
+     risk-budgeting22.
+ 3.​ Validation Gates: Require FF5 + Mom spanning alpha36, track optimization trials via
+     DSR45, restrict CPCV with purging/embargoes to 1- to 12-month horizons on 17-year
+     samples, validate 1- to 5-year overlapping returns with non-overlapping checks and
+     stationary block bootstrapping, and bound DCF target allocations using Base-Bear-Bull
+     sensitivity and median-anchored Monte Carlo distributions.
+
+Works cited
+
+ 1.​ Financial Statement and Notes Data Sets - SEC.gov,
+     https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-
+     data-sets
+ 2.​ … and the Cross-Section of Expected Returns - ResearchGate,
+     https://www.researchgate.net/publication/302561929_and_the_Cross-Section_of_
+     Expected_Returns
+ 3.​ Data Library - SEC.gov, https://www.sec.gov/data-research/sec-markets-data
+ 4.​ Financial Statement and Notes Data Sets - SEC.gov,
+     https://www.sec.gov/dera/data/fsnds.pdf
+5.​ OCDO Open Data Plan 2026 - SEC.gov,
+     https://www.sec.gov/files/2026-sec-open-data-plan.pdf
+6.​ Financial Statement Data Sets - SEC.gov,
+     https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-s
+     ets
+7.​ Economics Note: Usage of SEC Public Structured Data Sets,
+     https://www.sec.gov/files/dera-econ-note-pub-data-2609.pdf
+8.​ EDGAR Application Programming Interfaces (APIs) - SEC.gov,
+     https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+9.​ Financial Data API - Download Stock Fundamental Data - SimFin,
+     https://www.simfin.com/en/fundamental-data-download/
+10.​The SimFin Roadmap 2023 - 2024, https://www.simfin.com/en/roadmap/
+11.​ Prices & features for Stock Analytics & Data API - SimFin,
+     https://www.simfin.com/en/prices/
+12.​OpenAPI Specs - OpenFIGI, https://www.openfigi.com/api/openapi-spec
+13.​Overview | OpenFIGI, https://www.openfigi.com/api/overview
+14.​All | OpenFIGI, https://www.openfigi.com/insights/all
+15.​GLEIF Golden Copy and Delta Files - LEI Data,
+     https://www.gleif.org/en/lei-data/gleif-golden-copy
+16.​Download the GLEIF Golden Copy and Delta Files,
+     https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy
+17.​Level 1 Data: LEI-CDF Format 3.1 - LEI Data: Access & Use - GLEIF,
+     https://www.gleif.org/en/about-lei/common-data-file-format/lei-cdf-format
+18.​How to Find Historical Stock Prices for Delisted Companies? - EODHD,
+     https://eodhd.com/financial-academy/financial-faq/historical-stock-prices-for-de
+     listed-companies
+19.​Search API Documentation - Tiingo,
+     https://www.tiingo.com/documentation/utilities/search
+20.​Credit to the non-financial sector - overview - BIS Data Portal,
+     https://data.bis.org/topics/TOTAL_CREDIT
+21.​Statistics | Bank for International Settlements - the BIS,
+     https://www.bis.org/statistics
+22.​Credit-to-GDP gaps - overview - BIS Data Portal,
+     https://data.bis.org/topics/CREDIT_GAPS
+23.​FAQ (Frequently Asked Questions) - BIS Data Portal, https://data.bis.org/faq
+24.​Total credit as an early warning indicator for systemic banking crises,
+     https://www.bis.org/publications/total-credit-early-warning-indicator-systemic-b
+     anking-crises
+25.​Debt service ratios - overview - BIS Data Portal, https://data.bis.org/topics/DSR
+26.​ICE BofA US High Yield Index Option-Adjusted Spread | ALFRED,
+     https://alfred.stlouisfed.org/series?seid=BAMLH0A0HYM2
+27.​ICE BofA Indices, Release Date: 2026-11-19 - ALFRED | St. Louis Fed,
+     https://alfred.stlouisfed.org/release?rd=2026-11-19&rid=209&t=interest&ob=pv&o
+     d=desc
+28.​Real Disposable Personal Income - ALFRED | St. Louis Fed,
+    https://alfred.stlouisfed.org/series?seid=DSPIC96
+29.​Download Data for NBER based Recession Indicators for the United,
+    https://alfred.stlouisfed.org/series/downloaddata?seid=USREC
+30.​NBER based Recession Indicators for the United States from the,
+    https://alfred.stlouisfed.org/series?seid=USREC
+31.​Quarterly Census of Employment and Wages : U.S. Bureau of Labor,
+    https://www.bls.gov/cew/
+32.​QCEW Overview : U.S. Bureau of Labor Statistics,
+    https://www.bls.gov/cew/overview.htm
+33.​Questions and Answers (Q&A) - Bureau of Labor Statistics,
+    https://www.bls.gov/cew/questions-and-answers.htm
+34.​Annual Prices (Nominal) - World Bank,
+    https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-00
+    50012026/related/CMO-Historical-Data-Annual.xlsx
+35.​non-energy prices eased—Pink Sheet - World Bank Blogs,
+    https://blogs.worldbank.org/en/opendata/energy-prices-strengthened-in-novem
+    ber--non-energy-prices-eased-
+36.​Kenneth R. French - Description of Fama/French Factors,
+    http://mba.tuck.dartmouth.edu/pages/faculty/Ken.french/Data_Library/f-f_5_facto
+    rs_2x3.html
+37.​Kenneth R. French - Description of Fama/French Factors - Dartmouth,
+    http://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_library/f-f_5develo
+    ped.html
+38.​Kenneth R. French - Data Library,
+    https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+39.​Kenneth R. French - Description of Fama/French Factors - Dartmouth,
+    https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5emer
+    ging.html
+40.​… and the Cross-Section of Expected Returns - Duke,
+    https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cros
+    s.PDF
+41.​Editor's Choice … and the Cross-Section of Expected Returns,
+    https://econpapers.repec.org/RePEc:oup:rfinst:v:29:y:2016:i:1:p:5-68.
+42.​. . . and the Cross-Section of Expected Returns - IDEAS/RePEc,
+    https://ideas.repec.org/p/nbr/nberwo/20592.html
+43.​Is There A Replication Crisis In Finance? - NBER,
+    https://www.nber.org/papers/w28432
+44.​Is There a Replication Crisis in Finance? - CoLab.ws,
+    https://colab.ws/articles/10.1111%252Fjofi.13249
+45.​THE DEFLATED SHARPE RATIO: CORRECTING FOR SELECTION,
+    https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+46.​Deflated Sharpe Ratio (Bailey & López de Prado) Explained - Keel,
+    https://usekeel.io/learn/deflated-sharpe-ratio
+47.​Correcting for Selection Bias, Backtest Overfitting, and Non-Normality,
+    https://www.pm-research.com/content/iijpormgmt/40/5/94
+48.​Research: Publications - Juhani Linnainmaa,
+    http://jlinnainmaa.com/publications.html
+49.​WHAT HAVE WE LEARNED? Robert Novy-Marx Mamdouh Medhat,
+    https://www.nber.org/system/files/working_papers/w33601/w33601.pdf
+50.​Going, Going, Gone? The Apparent Demise of the Accruals Anomaly,
+    https://ideas.repec.org/a/inm/ormnsc/v57y2011i5p797-816.html
+51.​The accrual anomaly faded after it was published - Noax Capital,
+    https://www.noaxcapital.com/research/accrual-anomaly-after-publication
+52.​Management Science: Vol 57, No 5 - PubsOnLine,
+    https://pubsonline.informs.org/toc/mnsc/57/5
+53.​Testing the accruals anomaly based on the speed of price adjustment,
+    https://www.tandfonline.com/doi/abs/10.1080/1351847X.2021.1998175
+54.​Machine Learning vs. Economic Restrictions: Evidence from Stock,
+    https://pubsonline.informs.org/doi/10.1287/mnsc.2022.4449
+55.​Machine Learning vs. Economic Restrictions: Evidence from Stock,
+    https://ideas.repec.org/a/inm/ormnsc/v69y2023i5p2587-2619.html
+56.​Research – Si Cheng (程斯), https://si-cheng.net/research/
+57.​Contrarian Factor Timing is Deceptively Difficult,
+    https://www.aqr.com/Insights/Research/Journal-Article/Contrarian-Factor-Timing
+    -is-Deceptively-Difficult
+58.​Contrarian Factor Timing Is Deceptively Difficult,
+    https://www.aqr.com/-/media/AQR/Documents/Insights/Interviews/AQRPAJan18A
+    sness-31518.pdf
+59.​Contrarian Factor Timing is Deceptively Difficult (Supplement),
+    https://www.aqr.com/Insights/Research/Journal-Article/Contrarian-Factor-Timing
+    -is-Deceptively-Difficult-Supplement
+60.​Factor Timing: Sin Less Than a Little - Advisor Perspectives,
+    https://www.advisorperspectives.com/commentaries/2019/01/08/factor-timing-si
+    n-less-than-a-little
+61.​Factor Timing Is Tempting - Alpha Architect,
+    https://alphaarchitect.com/factor-timing-is-tempting/
+62.​How Can “Smart Beta” Go Horribly Wrong? - RAFI Indices,
+    https://www.rafi.com/research/publications/articles/442_how_can_smart_beta_go
+    _horribly_wrong
+63.​How Can “Smart Beta” Go Horribly Right? - Advisor Perspectives,
+    https://www.advisorperspectives.com/commentaries/2025/06/18/how-smart-bet
+    a-horribly-right
+64.​How Can “Smart Beta” Go Horribly Right? - RAFI Indices,
+    https://www.rafi.com/research/publications/articles/1076-how-can-smart-beta-g
+    o-horribly-right
+65.​Revisiting Our “Horribly Wrong” Paper: That Was Then, This Is Now,
+    https://awesome-light-4e4ac6b0e4.media.strapiapp.com/964_that_was_then_thi
+    s_is_now_f90df4784a.pdf
+66.​How Can 'Smart Beta' Go Horribly Wrong? - ResearchGate,
+https://www.researchgate.net/publication/320220749_How_Can_'Smart_Beta'_Go
+_Horribly_Wrong
+

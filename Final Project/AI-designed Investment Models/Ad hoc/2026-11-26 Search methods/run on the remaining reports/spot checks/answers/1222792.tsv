@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	35,671	positive	units	USD	2010-09-30		456	consolidated balance sheet; the 76,901 of the other readers is the 2009 column
+total_liabilities_and_equity	found	35,671	positive	units	USD	2010-09-30		476	ties to total assets
+equity	found	4,122,276	negative	units	USD	2010-09-30		475	total stockholders' deficit; printed in brackets
+physical_assets	found	35,301	positive	units	USD	2010-09-30		455	net property and equipment
+revenue	found	0	positive	units	USD	2010-09-30	12	487	printed as a dash
+interest_or_investment_income	not disclosed			units	USD	2010-09-30	12		no interest or investment income line; only interest expense
+net_income	found	1,263,428	negative	units	USD	2010-09-30	12	506	net loss and comprehensive loss; ties to cash flow row 565
+cash_from_operations	found	396,098	negative	units	USD	2010-09-30	12	581	net cash used in operating activities
+capital_expenditure	found	0	positive	units	USD	2010-09-30	12	584	printed as a dash for 2010 (37,893 in 2009)

@@ -1,0 +1,8 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	202,020	positive	thousands	USD	2010-06-30		4690	Consolidated balance sheet MXenergy Holdings at June 30 2010
+total_liabilities_and_equity	found	202,020	positive	thousands	USD	2010-06-30		4717	Equals total assets
+equity	found	86,951	positive	thousands	USD	2010-06-30		4716	Total stockholders equity; ties to equity statement row 4791
+physical_assets	found	2,739	positive	thousands	USD	2010-06-30		4686	Fixed assets, net (Note 10)
+interest_or_investment_income	found	271	positive	thousands	USD	2010-06-30	12	4742	No separate line; only in the parenthetical of the interest expense line (net of interest income of $271)
+cash_from_operations	found	35,950	positive	thousands	USD	2010-06-30	12	4824	Net cash provided by operating activities; no discontinued operations; starts from net income 11,505 which ties to row 4745
+capital_expenditure	found	1,328	negative	thousands	USD	2010-06-30	12	4826	Purchases of fixed assets

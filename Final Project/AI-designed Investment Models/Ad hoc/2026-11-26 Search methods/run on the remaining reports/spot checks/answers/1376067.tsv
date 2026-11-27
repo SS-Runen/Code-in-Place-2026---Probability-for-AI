@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	22,651,589	positive	units	USD	2013-12-31		364	Statements of Assets and Liabilities, row 364; the 10,026,488 of the independent reader is net investment income of 2012; ties to total liabilities 171,115 plus net assets 22,480,474
+total_liabilities_and_equity	not disclosed								Statement of Assets and Liabilities (rows 356-375) prints no closing total of liabilities and net assets; it ends with net assets (row 369); 171,115 + 22,480,474 = 22,651,589 equals total assets but is not printed
+equity	found	22,480,474	positive	units	USD	2013-12-31		369	Net assets (the fund's equity) at 2013-12-31, row 369 and 374; the 87.60 of the independent reader is 2012 net increase per share
+physical_assets	not disclosed								Statement of Assets and Liabilities rows 356-375 shows only loans, cash and other assets; no property, plant or equipment line; row 54 hit is investment-policy text
+revenue	not disclosed								Business development company lending fund (venture lender); income statement rows 378-399 shows no line of total revenue or net sales, only total investment income; no total revenue line; legitimate missing item (entry 344)
+interest_or_investment_income	found	4,004,061	positive	units	USD	2013-12-31	12	385	Total investment income, Statements of Operations row 385; its part Interest on loans is 4,003,262 at row 383; the 28.83 of bm25 is a per-share figure from the financial highlights
+net_income	found	1,368,801	positive	units	USD	2013-12-31	12	396	Net increase in net assets resulting from operations, row 396; ties to first line of cash flow statement row 425; the 13.69 of bm25 is per share
+cash_from_operations	found	33,814,671	positive	units	USD	2013-12-31	12	440	Net cash provided by operating activities, Statements of Cash Flows row 440; cash end of year 13,305,445 ties to balance sheet
+capital_expenditure	not disclosed								Cash flow statement rows 420-456 has no purchase of property or equipment line; operating section holds loan originations and principal payments only

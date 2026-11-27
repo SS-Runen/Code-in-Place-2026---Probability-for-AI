@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,361,234,417.81	positive	units	EUR	2010-03-31		4123	Kabel Deutschland GmbH consolidated statement of financial position; latest column in full euros (prior columns T EUR)
+total_liabilities_and_equity	found	2,361,234,417.81	positive	units	EUR	2010-03-31		4152	Total Equity and Liabilities
+equity	found	894,375,596.32	negative	units	EUR	2010-03-31		4151	Total Equity (Deficit) including minority interests 8,381,227.06
+physical_assets	found	1,193,165,763.72	positive	units	EUR	2010-03-31		4116	Property and Equipment, one line
+revenue	found	1,501,550,051.67	positive	units	EUR	2010-03-31	12	4163	Revenues April 1 2009 to March 31 2010
+interest_or_investment_income	found	4,540,881.05	positive	units	EUR	2010-03-31	12	4169	Interest Income
+net_income	found	14,142,799.64	positive	units	EUR	2010-03-31	12	4177	Owners' part (equity holders of the parent); total net profit 15,583,182.00 at row 4175
+cash_from_operations	found	649,041	positive	thousands	EUR	2010-03-31	12	4227	Net cash from operating activities; cash flow statement printed in T EUR
+capital_expenditure	found	248,483	negative	thousands	EUR	2010-03-31	12	4232	Cash paid for investments in property and equipment; intangibles line (78,695) at row 4231 not taken

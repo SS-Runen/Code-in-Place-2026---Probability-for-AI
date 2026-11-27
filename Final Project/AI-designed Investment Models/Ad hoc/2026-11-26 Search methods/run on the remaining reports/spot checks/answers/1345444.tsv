@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	242,991	positive	units	USD	2009-12-31	3	101	Sales, three months ended Dec 31 2009 (quarterly report); nine months 1,133,128; scale not stated so units
+interest_or_investment_income	found	0	positive	units	USD	2009-12-31	3	114	Interest income printed as a dash for three months ended Dec 31 2009 (prior year 6,000)
+net_income	found	2,212,875	positive	units	USD	2009-12-31	3	116	Net income (loss) three months ended Dec 31 2009; nine months 6,374,013; ties to cash flow first line for nine months at row 161
+capital_expenditure	found	0	positive	units	USD	2009-12-31	9	192	Cash paid to acquire equipment printed as a dash for nine months ended Dec 31 2009 (prior year 244,000); cash flow statement shows nine months only

@@ -1,0 +1,5 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+physical_assets	not disclosed							67	Balance sheet (rows 56-92) has only cash as an asset; no property, plant, equipment or mineral property line. Row 285 is a cash flow impairment add-back of inception-to-date amounts, not a balance sheet line.
+revenue	not disclosed							412	Statement of Operations (rows 98-144) has no revenue line; the MD&A (rows 412-413) says the Company has not realized any revenues since inception.
+interest_or_investment_income	not disclosed							129	Statement of Operations shows only interest expense (row 129) as other expense; no interest, investment or dividend income line; search hits found none.
+net_income	found	66,444	negative	units	USD	2011-01-31	3	143	Net loss for the period, three months ended January 31, 2011 (quarterly report), Statements of Operations; nine-month figure is (209,340) at row 143 and the cash flow statement row 278.

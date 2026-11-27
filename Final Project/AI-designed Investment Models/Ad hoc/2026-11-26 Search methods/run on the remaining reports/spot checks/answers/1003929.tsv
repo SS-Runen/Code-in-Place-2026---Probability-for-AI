@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	0	positive	units	USD	2010-12-31	12	4008	printed as a dash for 2010; statement of operations, development stage company, no revenue since inception
+interest_or_investment_income	found	0	positive	units	USD	2010-12-31	12	4017	printed as a dash for 2010 (914,628 is only the cumulative since-inception column)
+net_income	found	9,601,315	negative	units	USD	2010-12-31	12	4021	Net Loss printed in brackets; ties to cash flow statement first line (row 4103)

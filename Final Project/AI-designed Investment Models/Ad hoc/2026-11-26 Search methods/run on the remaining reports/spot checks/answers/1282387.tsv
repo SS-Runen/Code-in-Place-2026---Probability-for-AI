@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	not disclosed								Read the statement of operations (rows 121-148): no revenue line; the statement starts with expenses. Row 228 (note 1(b)) says the development stage company has not yet realized any revenues; no total revenue printed.
+interest_or_investment_income	not disclosed								Read the statement of operations (rows 121-148): no interest or investment income line, only interest expense (row 139), derivative income (row 140) and deferred financing amortization; hit search found 0 rows.
+net_income	found	3,966,541	negative	units	USD	2010-05-31	3	143	10-Q for the quarter ended May 31 2010; three months column of the statement of operations, printed in brackets; the nine months figure (4,656,456) is the first line of the cash flow statement at row 159; statements say Stated in U.S. Dollars.

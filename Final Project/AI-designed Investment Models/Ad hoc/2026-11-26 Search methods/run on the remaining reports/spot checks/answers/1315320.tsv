@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	35,942	positive	thousands	USD	2009-12-31		3609	Consolidated balance sheet; independent reader's 73298713 not supported
+total_liabilities_and_equity	found	35,942	positive	thousands	USD	2009-12-31		3635	Ties to total assets
+equity	found	2,544	negative	thousands	USD	2009-12-31		3634	Total stockholders' equity (deficit) printed in brackets; ties to equity statement row 3692
+physical_assets	found	600	positive	thousands	USD	2009-12-31		3605	Property and equipment, net
+revenue	found	86,916	positive	thousands	USD	2009-12-31	12	3647	Net revenues, year ended 2009
+interest_or_investment_income	found	12	positive	thousands	USD	2009-12-31	12	3653	Interest income line of the statement of operations
+cash_from_operations	found	1,416	negative	thousands	USD	2009-12-31	12	3730	Net cash used in operating activities; statements are stated in thousands; net loss 22,388 matches row 3705
+capital_expenditure	found	446	negative	thousands	USD	2009-12-31	12	3733	Acquisition of property, software and equipment; equals total investing activities

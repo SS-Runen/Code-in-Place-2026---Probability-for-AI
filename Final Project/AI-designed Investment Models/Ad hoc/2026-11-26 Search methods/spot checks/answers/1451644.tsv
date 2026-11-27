@@ -1,0 +1,10 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	660	positive	units	USD	2010-03-31		54	Balance sheet header order is swapped: columns are Sept. 30, 2009 (3,099) then Mar. 31, 2010 (660); confirmed because 45,000+4,000-48,340=660 and deficit 41,901+6,439=48,340 and cash at end of period 660
+total_liabilities_and_equity	found	660	positive	units	USD	2010-03-31		71	same column as total assets; 3,099 is the Sept. 30, 2009 column
+equity	found	660	positive	units	USD	2010-03-31		69	Total Stockholders' Equity; no non-controlling interests
+physical_assets	not disclosed							52	only cash is an asset; no property line
+revenue	found	0	positive	units	USD	2010-03-31	3	92	printed as a dash; three months ended Mar. 31, 2010 (columns order 2009 then 2010)
+interest_or_investment_income	found	1	positive	units	USD	2010-03-31	3	98	three months ended Mar. 31, 2010; line 3 1 58 1 76 = 3mo 2009, 3mo 2010, 6mo 2009, 6mo 2010, inception
+net_income	found	3,035	negative	units	USD	2010-03-31	3	102	three months ended Mar. 31, 2010, printed in brackets
+cash_from_operations	found	6,439	negative	units	USD	2010-03-31	6	127	six months ended Mar. 31, 2010, printed in brackets; row 126 is the label start and 127 holds the numbers
+capital_expenditure	not disclosed							129	no capital expenditure line; investing activities printed as dashes

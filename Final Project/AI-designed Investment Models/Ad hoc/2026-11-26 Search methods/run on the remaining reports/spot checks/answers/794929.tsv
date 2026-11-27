@@ -1,0 +1,9 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+total_assets	found	2,761	positive	units	USD	2018-12-31		611	Exhibit F balance sheet, Total Assets; ties to current assets 728 plus fixed assets 2,033; statements say no scale or currency, Nevada company so $ taken as USD; unaudited inactive-registrant report
+total_liabilities_and_equity	found	2,761	positive	units	USD	2018-12-31		637	Total Liabilities and Owner Equity; equals total assets
+equity	found	75,3598	negative	units	USD	2018-12-31		636	Total owner's equity printed in brackets as (75,3598), a garbled figure; 2,761 minus 71,839 minus 6,281 gives 75,359 so likely typo; number copied as printed
+physical_assets	found	2,033	positive	units	USD	2018-12-31		606	Total fixed assets as one line (Fixed (Long-Term) Assets); it includes long-term investments 1,208 plus computer and office equipment 1,500 less accumulated depreciation 675
+revenue	found	0	positive	units	USD	2018-12-31	12	572	Exhibit E Total Revenues 0 for year to 12/31/2018 (no revenues generated per MD&A)
+interest_or_investment_income	not disclosed							567	Income statement rows 567-592 read: no interest, investment or dividend income line
+cash_from_operations	not disclosed							654	Exhibit G rows 640-676 read: line Net Cash Flow from Operations printed with no number (only G&A paid (2,808) shown); no total given
+capital_expenditure	not disclosed							661	Row 661 Purchase of property and equipment printed with no number; the 808 on row 663 belongs to purchase of investment securities

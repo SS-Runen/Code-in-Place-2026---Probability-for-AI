@@ -1,0 +1,4 @@
+item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
+revenue	found	6,608,494	positive	units	USD	2009-12-31	12	1335	Net Sales line of consolidated statement of operations (F-3), rows 1329-1356; statement states no scale; MD&A row 624 says sales in US dollars
+interest_or_investment_income	found	7,286	positive	units	USD	2009-12-31	12	1345	Interest income line under Other Income (Expenses) in F-3 for 2009; row 1217 is the 2008 restatement table, not the latest period
+net_income	found	1,553,491	negative	units	USD	2009-12-31	12	1350	Net Loss line of F-3, ties to first line of cash flow statement row 1384; no owners-only part shown; rows 1219 and 2386 are the 2008 as-previously-reported loss of the restatement table
