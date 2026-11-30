@@ -35,7 +35,7 @@ EMPTY = tool.company_row(None, {"C02": item(200.0), "C03": item(0.0)})
 check("T04", "no profit: no return; a missing value stays empty and is never a zero; every id without a value is listed", (EMPTY["C14_return_on_assets"], EMPTY["C13_free_cash_flow"], EMPTY["C07_capital_expenditure"], EMPTY["C16_equity_against_total_assets"], EMPTY["missing"]), ("", "", "", "0.000000", "C01 C04 C05 C06 C07 C11 C12"))
 MIXED = tool.company_row((20.0, "USD", "m"), {"C02": item(200.0, "EUR"), "C03": item(0.0), "C04": item(5.0), "C07": item(-3.0, "USD", "largest of the other tags of the family (it may be a part of the spending)")})
 check("T05", "two currencies: no ratio across them; a divisor of zero gives no ratio; a negative C07 and a C07 from the family are noted and C13 uses the value as tagged", (MIXED["C14_return_on_assets"], MIXED["C15_return_on_equity"], MIXED["C13_free_cash_flow"], MIXED["notes"].count(";"), "EUR, USD" in MIXED["notes"]), ("", "", "8.00", 2, True))
-check("T06", "every row has exactly the columns of the table that the row function fills", sorted(set(tool.COMPANY_COLUMNS) - set(ROW)), ["company_number", "fiscal_year_end", "home_economy", "industry_division", "kind", "shows_physical_assets_in_any_filing", "side", "tier"])
+check("T06", "every row has exactly the columns of the table that the row function fills", sorted(set(tool.COMPANY_COLUMNS) - set(ROW)), sorted(["company_number", "fiscal_year_end", "home_economy", "industry_division", "kind", "shows_physical_assets_in_any_filing", "side", "tier"] + list(tool.PERIOD_COLUMNS)))
 check("T07", "numbers of the text run: thousands separators, a minus sign, the sign word of an agent, no number", (tool.text_number("3,627.0"), tool.text_number("-62"), tool.text_number("234.0", "negative"), tool.text_number("n/a")), (3627.0, -62.0, -234.0, None))
 
 
@@ -106,6 +106,45 @@ check("T27", "own file where there is no list (the second provider, or a symbol 
       (tool.OWN_BY_THE_DATES, tool.NOT_OWN_BY_THE_DATES, tool.NOT_OWN_BY_THE_DATES, tool.OWN_BY_THE_DATES, tool.OWN_BY_THE_DATES, tool.OWN_NOT_CHECKED))
 check("T28", "the verdicts that give no row are exactly the two that say the file is another holder's; the verdict not checked is none of them, although it too begins with the letters n and o",
       ([verdict in tool.NOT_OWN for verdict in (tool.NOT_OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_DATES, tool.OWN_BY_THE_LIST, tool.OWN_BY_THE_DATES, tool.OWN_NOT_CHECKED)], tool.OWN_NOT_CHECKED.startswith("no")), ([True, True, False, False, False], True))
+
+# added 2026-11-30 for the student's order of 20:48 (decision record, entry 459): the table of corrections of values from report text
+value = lambda company, item_name, number, year="2018", end="2018-12-31": {"company_number": company, "item": item_name, "number": number, "year": year, "period_end": end, "note": ""}
+correction = lambda company, item_name, was_read, now, year="2018", end="2018-12-31": {"company_number": company, "item": item_name, "year": year, "period_end": end, "number_as_read": was_read, "corrected_number": now, "reason": "why", "decided_in": "entry"}
+rows = [value("7", "equity", -753598.0), value("7", "total_assets", 2761.0), value("8", "equity", -753598.0), value("7", "equity", -753598.0, "2017", "2017-12-31")]
+unmatched = tool.apply_corrections(rows, [correction("7", "equity", "-753598", "-75359")])
+check("T29", "a correction changes only the value of its company, item, year and period end, and says so in the note",
+      ([row["number"] for row in rows], rows[0]["note"], [row["note"] for row in rows[1:]], unmatched), ([-75359.0, 2761.0, -753598.0, -753598.0], "corrected from -753598 to -75359 (entry): why", ["", "", ""], []))
+rows = [value("7", "equity", -75000.0)]
+check("T30", "a correction is not applied when the run holds another number than the one it says was read, and it is returned as unmatched",
+      (tool.apply_corrections(rows, [correction("7", "equity", "-753598", "-75359")]), rows[0]["number"], rows[0]["note"]), (["7 equity 2018 2018-12-31"], -75000.0, ""))
+check("T31", "without corrections nothing changes", (tool.apply_corrections(rows, []), rows[0]["number"]), ([], -75000.0))
+
+# added 2026-11-30 for the student's orders of 21:42 (decision record, entry 461): one annual report for each row, and the period in which a profit was accrued
+long_item = lambda value, report, start="", filed="2021-02-01", unit="USD": (value, unit, "read", "", report, start, filed)
+long_profit = lambda value, report, start="2020-01-01", filed="2021-02-01": (value, "USD", "1 read: net income", report, start, filed)
+two = tool.company_row(long_profit(20.0, "R1"), {"C02": long_item(200.0, "R1"), "C03": long_item(80.0, "R2")})
+check("T32", "a measure of two values is built only where both were read from one report: C14 from the profit and total assets of one report; C15 and C16 not, with equity from another report; the note counts the reports",
+      (two["C14_return_on_assets"], two["C15_return_on_equity"], two["C16_equity_against_total_assets"], two["notes"]), ("0.100000", "", "", "the items were read from 2 annual reports"))
+apart = tool.company_row(long_profit(20.0, "R1"), {"C02": long_item(200.0, "R2"), "C03": long_item(80.0, "R2")})
+check("T33", "the profit from another report than the items: no measure of the profit and an item, the measure of two items is built, and the note says why",
+      (apart["C14_return_on_assets"], apart["C15_return_on_equity"], apart["C16_equity_against_total_assets"], apart["notes"]), ("", "", "0.400000", "the profit was read from another annual report than the items: no measure is built from the profit and an item"))
+check("T34", "the period and the report of a row: the first day of the profit's period and the report of the items; without items the report of the profit; without a profit the first day of the year facts; the cover-page count names no report",
+      (tool.row_source(long_profit(20.0, "R1", "2020-01-01", "2021-02-01"), {"C02": long_item(200.0, "R2", "", "2022-02-01"), "C10_cover_page_count": long_item(9.0, "R9", "", "2023-01-01", "shares")}),
+       tool.row_source(long_profit(20.0, "R1", "2020-01-01", "2021-02-01"), {}), tool.row_source(None, {"C04": long_item(30.0, "R3", "2020-01-05", "2021-03-01")}), tool.row_source(None, {"C10_cover_page_count": long_item(9.0, "R9", "", "2023-01-01", "shares")})),
+      ({"period_start": "2020-01-01", "report": "R2", "date_filed": "2022-02-01"}, {"period_start": "2020-01-01", "report": "R1", "date_filed": "2021-02-01"}, {"period_start": "2020-01-05", "report": "R3", "date_filed": "2021-03-01"}, {"period_start": "", "report": "", "date_filed": ""}))
+check("T35", "a year fact that begins on another day than the profit's period is named in the notes; a date fact and a year fact of the same first day are not",
+      tool.company_row(long_profit(20.0, "R1", "2020-01-01"), {"C02": long_item(200.0, "R1"), "C04": long_item(30.0, "R1", "2020-01-05"), "C11": long_item(150.0, "R1", "2020-01-01")})["notes"],
+      "a year fact of this row begins on another day than the profit's period: C04 2020-01-05")
+check("T36", "the first day of a period of so many months: a calendar year; a year of 52 weeks that ends on January 29; a quarter; a year that ends on the last day of February",
+      (tool.first_day_of("2018-12-31", 12), tool.first_day_of("2010-01-29", 12), tool.first_day_of("2021-03-31", 3), tool.first_day_of("2021-02-28", 12)), ("2018-01-01", "2009-01-30", "2021-01-01", "2020-03-01"))
+flow = lambda number, months, end: {**text(number, "millions", months), "period_end": end}
+accrued = tool.text_row({"net_income": flow(-12.0, "12", "2010-01-29"), "revenue": flow(1.0, "12", "2010-01-29"), "total_assets": {**text(13.0, "millions"), "period_end": "2010-01-31"}})
+unknown_months = tool.text_row({"net_income": flow(-12.0, "", "2010-01-29")})
+two_ends = tool.text_row({"net_income": flow(-12.0, "12", "2010-01-29"), "revenue": flow(1.0, "12", "2011-01-28")})
+check("T37", "report text: the year in which the flows were accrued is worked out from their one period end and their months (a year that ends in January 2010 was accrued in 2009); it is empty where the months are not recorded or the flows have two period ends",
+      ((accrued["period_start_by_the_months"], accrued["year_of_accrual"]), (unknown_months["period_start_by_the_months"], unknown_months["year_of_accrual"]), (two_ends["period_start_by_the_months"], two_ends["year_of_accrual"])),
+      (("2009-01-30", "2009"), ("", ""), ("", "")))
+check("T38", "the short forms of a profit and an item, without a report, still give the measures (the tests T01 to T05 use them)", (ROW["C14_return_on_assets"], ROW["notes"]), ("0.100000", ""))
 
 failed = 0
 for identifier, what, found, expected in results:

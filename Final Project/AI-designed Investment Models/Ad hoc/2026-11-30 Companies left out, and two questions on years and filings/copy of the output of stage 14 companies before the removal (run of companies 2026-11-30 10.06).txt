@@ -1,0 +1,25 @@
+companies | covered 16171 | in the table by fiscal year 15244 | rows 130959 | whose data path is the report text 927 | in the table from report text 927 | rows 1031
+companies | covered, in neither table | 0
+fiscal years with a value | C01_net_income | 129123
+fiscal years with a value | C02_total_assets | 118589
+fiscal years with a value | C03_equity | 129274
+fiscal years with a value | C04_cash_from_operations | 123852
+fiscal years with a value | C05_share_pay | 94444
+fiscal years with a value | C06_buybacks | 45480
+fiscal years with a value | C07_capital_expenditure | 100180
+fiscal years with a value | C11_revenue | 94852
+fiscal years with a value | C12_physical_assets | 100327
+fiscal years with a value | C13_free_cash_flow | 100013
+fiscal years with a value | C14_return_on_assets | 116096
+fiscal years with a value | C15_return_on_equity | 127763
+fiscal years with a value | C16_equity_against_total_assets | 116828
+fiscal years with a value | B01_efficiency_ratio | 8733
+fiscal years with a value | B02_net_interest_income_against_total_assets | 21696
+fiscal years with a value | B03_deposits_against_total_assets | 9865
+fiscal years with a value | I01_claims_against_premiums | 1906
+rows from report text with a value | C01_net_income | 684
+rows from report text with a value | C02_total_assets | 569
+rows from report text with a value | C14_return_on_assets | 589
+rows from report text with a value | C15_return_on_equity | 594
+rows from report text with a value | C16_equity_against_total_assets | 801
+report text | values 7166 | items with an accepted value and an agent's answer 0

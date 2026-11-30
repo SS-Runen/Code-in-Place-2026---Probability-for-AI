@@ -8,14 +8,24 @@ Every choice of tags and every rule below is the AI's, written out so that it ca
 Input: `Data downloads/SEC company facts/companyfacts.zip` (one JSON file per company), read one company at a time, never unpacked; only the covered companies of `Processed data/Collection coverage/companies.tsv`;
        `Processed data/Commitments/commitment tags.tsv` (the tags that state the total of a family of commitments). The file holds only facts without a breakdown (no share classes, no segments).
 
-Which facts count. Only facts of an annual report (the forms of `find_company_profit.py`). For each fiscal year end and tag the value of the report that was filed first: the number first made public, as for profit.
+Which facts count. Only facts of an annual report (the forms of `find_company_profit.py`).
+Which report is read (changed on 2026-11-30 at the student's order of 21:42, decision record, entry 461: "Modify the pipeline so it aligns assets and equity by the date those asset and equity values were valid and truthful. Correct the rows with errors if they can be corrected based on available data. Otherwise, remove those rows."):
+  One annual report for each fiscal year end. The report is chosen first and the tag second: every value of a company's fiscal year end is read from ONE annual report, so that total assets, equity and the other items of a row
+  are numbers of one balance sheet and one set of statements. Until 2026-11-30 the tag was chosen first and each item came from the report filed first for its preferred tag, so that two items of one row could come from two reports.
+  The report of a fiscal year end is the report from which `find_company_profit.py` reads the profit of that fiscal year; for a fiscal year end without a profit, the annual report filed first that holds a value for it.
+  The currency of a row is the currency of that profit; without a profit, the currency in which the report states the most of the row's money values. A money value of the report in another unit is not written into the table of values:
+  it is written into `values in another unit than the row's currency.tsv`, because the pipeline converts no currency.
+  A row whose values cannot be true together (total assets below zero; equity above total assets; physical assets, net, above total assets; a difference of up to MONEY_TOLERANCE is no contradiction) is corrected if a later annual report
+  holds the items concerned for the same day without such a contradiction: the whole row is then read from that report. If no report does, the fiscal year end gets no row at all. Both cases are written into
+  `fiscal years corrected or left out.tsv` with the values that contradict each other; `build_measure_tables.py` gives a fiscal year end that was left out no row either.
+  FALLBACK decides what happens to an item that the row's report does not hold: see the constant.
   period "year": a fact that covers 350 to 380 days (as for profit); its end is the fiscal year end.
   period "date": a fact at one date that is a fiscal year end of the company. A company's fiscal year ends are: every fiscal year end of its profit by `find_company_profit.py`; the ends of its year facts of cash from operations and total revenue;
                  and for each annual report the latest date of a balance-sheet total in it (so that a company with a balance sheet and no profit keeps its balance-sheet items).
   period "either" (commitments only): a date fact at a fiscal year end, or a year fact.
 
 Items (the column `item`; the same list with its tags in their order is written to `items.tsv`):
-  rule "first": the tags are tried in their order and the first with a value for the fiscal year end is taken. The tag and what it states are written beside the value (columns tag, method).
+  rule "first": within the row's report the tags are tried in their order and the first with a value for the fiscal year end is taken. The tag and what it states are written beside the value (columns tag, method).
   C02 total assets; C03 equity, the total including non-controlling interests where it is tagged, else the owners' (the reading rule of the register); C03_owners equity of the owners alone;
   C04 cash from operations; C05 share pay; C06 buybacks; C12 physical assets, net; H03 total liabilities;
   C09_operating_lease_liability, C09_lease_liabilities_international, C09_finance_lease_liability, C09_future_minimum_operating_lease_payments (the note total of reports before 2019): four items, not combined here;
@@ -27,9 +37,10 @@ Items (the column `item`; the same list with its tags in their order is written 
   C11 revenue: the largest value among the total-revenue tags (REVENUE_TOTAL). C11_wide_net: only where C11 has no value, the largest line among the other tags of the net "revenue" of `find_revenue.py`: a candidate that may be a part of revenue.
       No revenue is worked out from other lines (the student's ruling of entry 344 for banks, lenders, insurers, funds and trusts).
   "C08 total: <family>": for each family of commitments with a tag for its total, that total (tags in the order of the number of companies that use them). How commitments enter a measure is the student's open ruling: no measure is built.
-Limits known to the AI: values in two currencies are compared as numbers by the rules "largest" (rare: a company that changed its reporting currency within one year); a company whose share count is tagged by share class has no count here.
+Limits known to the AI: a company whose share count is tagged by share class has no count here; a row without any value in a currency (its report tags only units that are no currency) is written in the units as tagged.
 
-Outputs under `Processed data/Company item values/`: `item values by company and fiscal year.tsv.gz` (one row per company, fiscal year end and item, with unit, taxonomy, tag, method, date filed and form),
+Outputs under `Processed data/Company item values/`: `item values by company and fiscal year.tsv.gz` (one row per company, fiscal year end and item, with unit, taxonomy, tag, method, date filed, form, note,
+  the number of the report it was read from, and for a year fact the first day of its period), `values in another unit than the row's currency.tsv`, `fiscal years corrected or left out.tsv`,
   `companies and items.tsv` (one row per covered company: fiscal year ends and, per item, the number of fiscal years with a value), `items.tsv` (the legend) and `record.json`. Nothing is replaced unless --overwrite is passed.
 Bounds: one company's facts are in memory at a time (a member above MAX_MEMBER_BYTES stops the run); rows are written as they are found.
 Run:  python -I -B "General tools/find_item_values.py" [--overwrite] [--limit N]        Output: labels and data only.
@@ -57,6 +68,15 @@ COMMITMENT_TAGS = PROJECT / "Processed data" / "Commitments" / "commitment tags.
 OUT_FOLDER = PROJECT / "Processed data" / "Company item values"
 MAX_MEMBER_BYTES = 400_000_000
 TAXONOMY_ORDER = ("us-gaap", "ifrs-full")
+MONEY_TOLERANCE = 0.5   # two money values that differ by at most this are taken as equal; a value above another by at most this is not "above"
+# What happens to an item that the row's report does not hold. "none": it stays without a value. "agreeing reports": it is read from another annual report, in the order in which the reports were filed,
+# if that report states the same values as the row's report for every item of AGREEMENT_ITEMS that both hold (at least one), and holds no contradiction itself; the value's note says so.
+FALLBACK = "none"
+AGREEMENT_ITEMS = ("C02", "C03", "C03_owners", "H03", "C04", "C11")
+VALUE_COLUMNS = ["company_number", "fiscal_year_end", "item", "value", "unit", "taxonomy", "tag", "method", "date_filed", "form", "note", "report", "period_start"]
+SET_ASIDE_COLUMNS = ["company_number", "fiscal_year_end", "item", "value", "unit", "currency_of_the_row", "taxonomy", "tag", "date_filed", "form", "report"]
+OUTCOME_COLUMNS = ["company_number", "fiscal_year_end", "outcome", "contradictions", "values_that_contradict_each_other", "report_with_the_contradiction", "report_read_instead"]
+CORRECTED, LEFT_OUT_ROW = "corrected: the row is read from another annual report", "left out: no annual report states values for this day that can be true together"
 
 
 def load(name: str):
@@ -132,6 +152,8 @@ SPEC = (
         ("read: policyholder benefits and claims incurred, net", "PolicyholderBenefitsAndClaimsIncurredNet"), ("read: incurred claims, property and casualty", "IncurredClaimsPropertyCasualtyAndLiability"),
         ("read: benefits, losses AND expenses (wider than claims)", "BenefitsLossesAndExpenses"), ("read: insurance service expense (international standards; wider than claims)", "InsuranceServiceExpense"))),
 )
+C12_GROSS_TAG = "PropertyPlantAndEquipmentGross"   # the one tag of C12 that is not net: a gross value may stand above total assets, so the contradiction "physical assets, net, above total assets" is not tested on it
+ITEMS_OF_A_CONTRADICTION = {"total assets below zero": ("C02",), "equity above total assets": ("C02", "C03"), "physical assets, net, above total assets": ("C02", "C12")}
 SPECIAL_ITEMS = (
     ("C07", "capital expenditure: cash paid for long-lived physical assets", "year", "money", "first of: " + ", ".join(tag for _method, tag in CAPEX_MAIN) + "; else the largest absolute value among the other tags of the family 'capex' of find_essential_items.py"),
     ("C07_wide_net", "a candidate where C07 has no value: the largest line of the wide net 'spend' of find_physical_assets_and_capex.py (it may be a part, or a purchase of another kind)", "year", "money", "largest absolute value of the net"),
@@ -191,42 +213,144 @@ def fiscal_year_ends(facts: dict) -> tuple[set[str], dict[str, str]]:
     return ends, {**by_balance, **by_year_fact}
 
 
-def values_of(facts: dict, tag: str, kind: str, unit_kind: str, year_ends: set[str]) -> dict[str, tuple]:
-    """{fiscal year end: (value, unit, date filed, form, taxonomy, tag, report number)} for one tag from annual reports; for each fiscal year end the value of the report filed first. Pure.
-    kind 'year': facts that cover 350 to 380 days. kind 'date': facts at one date that is in `year_ends`. kind 'either': both."""
-    found: dict[str, tuple] = {}
-    for taxonomy, unit, row in rows_of(facts, tag):
-        if row.get("form") not in ANNUAL_FORMS or not unit_fits(unit, unit_kind):
-            continue
-        period = period_kind(row)
-        if not period or (kind != "either" and period != kind) or (period == "date" and row["end"] not in year_ends):
-            continue
-        candidate = (float(row["val"]), unit, row.get("filed", ""), row["form"], taxonomy, tag, row.get("accn", ""))
-        if earlier(candidate, found.get(row["end"])):
-            found[row["end"]] = candidate
+def is_currency(unit: str) -> bool:
+    """Whether a unit is written as a currency code: three capital letters. Pure."""
+    return len(unit) == 3 and unit.isascii() and unit.isalpha() and unit.isupper()
+
+
+def facts_by_report(facts: dict, tags, year_ends: set[str]) -> dict[str, dict[str, dict[str, list[tuple]]]]:
+    """{tag: {fiscal year end: {report number: [found value, …]}}} for the tags given: every fact of an annual report that covers 350 to 380 days, or stands at one date that is in `year_ends`. Pure.
+    found value = (value, unit, date filed, form, taxonomy, tag, report number, first day of the period or '' for a date fact, 'year' or 'date'). The values of one report keep the order of the company's file."""
+    index: dict[str, dict[str, dict[str, list[tuple]]]] = {}
+    for tag in tags:
+        by_end: dict[str, dict[str, list[tuple]]] = {}
+        for taxonomy, unit, row in rows_of(facts, tag):
+            if row.get("form") not in ANNUAL_FORMS:
+                continue
+            period = period_kind(row)
+            if not period or (period == "date" and row["end"] not in year_ends):
+                continue
+            by_end.setdefault(row["end"], {}).setdefault(row.get("accn", ""), []).append(
+                (float(row["val"]), unit, row.get("filed", ""), row["form"], taxonomy, tag, row.get("accn", ""), row["start"] if period == "year" else "", period))
+        if by_end:
+            index[tag] = by_end
+    return index
+
+
+def reports_in_order(index: dict, end: str, first: str = "") -> list[str]:
+    """The numbers of the annual reports that hold a value for a fiscal year end, in the order in which they were filed (date filed, then report number; a report without a date counts as filed last);
+    the report `first` (the report of the fiscal year's profit) stands at the head if it is among them. Pure."""
+    filed: dict[str, str] = {}
+    for by_end in index.values():
+        for report, founds in by_end.get(end, {}).items():
+            filed[report] = min(filed.get(report, "9999"), founds[0][2] or "9999")
+    order = sorted(filed, key=lambda report: (filed[report], report))
+    if first in filed:
+        order.remove(first)
+        order.insert(0, first)
+    return order
+
+
+def currency_of(index: dict, end: str, report: str) -> str | None:
+    """The currency in which a report states the most money values of a fiscal year end among the tags of the index; of two with the same count the first in the alphabet; None if it states none in a currency. Pure."""
+    counts: dict[str, int] = {}
+    for by_end in index.values():
+        for found in by_end.get(end, {}).get(report, ()):
+            if is_currency(found[1]):
+                counts[found[1]] = counts.get(found[1], 0) + 1
+    return min(counts, key=lambda unit: (-counts[unit], unit)) if counts else None
+
+
+def tag_plan(facts: dict, commitment_totals: dict[str, list[str]]) -> dict:
+    """The lists of tags that are tried for one company: {'capex_family', 'capex_wide', 'revenue_other': lists of the company's tags that the nets catch; 'commitments': {family: its total tags}; 'tags': every tag that is read, each once}. Pure."""
+    main_tags = {tag for _method, tag in CAPEX_MAIN}
+    plan = {"capex_family": [tag for tag in tags_matching(facts, CAPEX_FAMILY) if tag not in main_tags],
+            "capex_wide": [tag for tag in tags_matching(facts, SPEND_NET, SPEND_SKIP) if tag not in main_tags and not CAPEX_FAMILY.search(tag)],
+            "revenue_other": [tag for tag in tags_matching(facts, REVENUE_NET, REVENUE_SKIP) if tag not in REVENUE_TOTAL], "commitments": commitment_totals}
+    tags = [tag for _item, _what, _kind, _unit, sources in SPEC for _method, tag in sources] + [tag for _method, tag in CAPEX_MAIN] + plan["capex_family"] + plan["capex_wide"] + list(REVENUE_TOTAL) + plan["revenue_other"] \
+        + [tag for family_tags in commitment_totals.values() for tag in family_tags]
+    plan["tags"] = list(dict.fromkeys(tags))
+    return plan
+
+
+def values_from_report(index: dict, plan: dict, end: str, report: str, currency: str | None) -> dict[str, tuple[tuple, str, str]]:
+    """{item: (found value, method, note)}: every item of one fiscal year end as ONE annual report states it. Pure.
+    currency: a money value is taken only in this currency; None takes a money value in any unit that `unit_fits` lets through."""
+
+    def pick(tag: str, kind: str, unit_kind: str) -> tuple | None:
+        for found in index.get(tag, {}).get(end, {}).get(report, ()):
+            if (kind == "either" or found[8] == kind) and unit_fits(found[1], unit_kind) and (unit_kind != "money" or currency is None or found[1] == currency):
+                return found
+        return None
+
+    def first(sources, kind: str, unit_kind: str) -> tuple[tuple, str] | None:
+        for method, tag in sources:
+            found = pick(tag, kind, unit_kind)
+            if found is not None:
+                return found, method
+        return None
+
+    def largest(tags, kind: str, unit_kind: str, absolute: bool = False) -> tuple[tuple | None, int]:
+        best, count = None, 0
+        for tag in tags:
+            found = pick(tag, kind, unit_kind)
+            if found is None:
+                continue
+            count += 1
+            if best is None or (abs(found[0]) if absolute else found[0]) > (abs(best[0]) if absolute else best[0]):
+                best = found
+        return best, count
+
+    row: dict[str, tuple[tuple, str, str]] = {}
+    for item, _what, kind, unit_kind, sources in SPEC:
+        got = first(sources, kind, unit_kind)
+        if got is not None:
+            row[item] = (got[0], got[1], "")
+    main = first(CAPEX_MAIN, "year", "money")
+    if main is not None:
+        row["C07"] = (main[0], main[1], "")
+    else:
+        best, count = largest(plan["capex_family"], "year", "money", absolute=True)
+        if best is not None:
+            row["C07"] = (best, "largest of the other tags of the family (it may be a part of the spending)", f"tags of the family with a value: {count}")
+        else:
+            best, count = largest(plan["capex_wide"], "year", "money", absolute=True)
+            if best is not None:
+                row["C07_wide_net"] = (best, "largest line of the wide net (a candidate: it may be a part, or a purchase of another kind)", f"tags of the net with a value: {count}")
+    best, count = largest(REVENUE_TOTAL, "year", "money")
+    if best is not None:
+        row["C11"] = (best, "read: the largest of the total-revenue tags", f"total-revenue tags with a value: {count}")
+    else:
+        best, count = largest(plan["revenue_other"], "year", "money")
+        if best is not None:
+            row["C11_wide_net"] = (best, "largest line of the wide net of revenue tags (a candidate: it may be a part of revenue)", f"tags of the net with a value: {count}")
+    for family_name, tags in plan["commitments"].items():
+        got = first([("read: a tag for the total of the family", tag) for tag in tags], "either", "money")
+        if got is not None:
+            row[f"C08 total: {family_name}"] = (got[0], got[1], "")
+    return row
+
+
+def contradictions(row: dict[str, tuple[tuple, str, str]]) -> list[str]:
+    """The names (keys of ITEMS_OF_A_CONTRADICTION) of what cannot be true on one balance sheet among the values of a row; a pair in two units is not compared. Pure."""
+    value = lambda item: row[item][0][0] if item in row else None
+    unit = lambda item: row[item][0][1] if item in row else None
+    assets, found = value("C02"), []
+    if assets is None:
+        return found
+    if assets < 0:
+        found.append("total assets below zero")
+    if value("C03") is not None and unit("C03") == unit("C02") and value("C03") > assets + MONEY_TOLERANCE:
+        found.append("equity above total assets")
+    if value("C12") is not None and row["C12"][0][5] != C12_GROSS_TAG and unit("C12") == unit("C02") and value("C12") > assets + MONEY_TOLERANCE:
+        found.append("physical assets, net, above total assets")
     return found
 
 
-def first_with_a_value(facts: dict, sources, kind: str, unit_kind: str, year_ends: set[str]) -> dict[str, tuple[tuple, str]]:
-    """{fiscal year end: (found value, method)}: the (method, tag) pairs are tried in their order and the first with a value for a fiscal year end is taken. Pure."""
-    result: dict[str, tuple[tuple, str]] = {}
-    for method, tag in sources:
-        for end, found in values_of(facts, tag, kind, unit_kind, year_ends).items():
-            result.setdefault(end, (found, method))
-    return result
-
-
-def largest_of(facts: dict, tags, kind: str, unit_kind: str, year_ends: set[str], absolute: bool = False) -> dict[str, tuple[tuple, int]]:
-    """{fiscal year end: (the found value that is largest among the tags, the number of the tags with a value)}; with `absolute` the largest absolute value. Of two equal values the earlier tag of the list is taken. Pure."""
-    best: dict[str, tuple] = {}
-    counts: dict[str, int] = {}
-    for tag in tags:
-        for end, found in values_of(facts, tag, kind, unit_kind, year_ends).items():
-            counts[end] = counts.get(end, 0) + 1
-            size = abs(found[0]) if absolute else found[0]
-            if end not in best or size > (abs(best[end][0]) if absolute else best[end][0]):
-                best[end] = found
-    return {end: (found, counts[end]) for end, found in best.items()}
+def agree(row: dict, other: dict) -> bool:
+    """Whether two rows state the same value, in the same unit, for every item of AGREEMENT_ITEMS that both hold, and hold at least one such item in common. Pure."""
+    common = [item for item in AGREEMENT_ITEMS if item in row and item in other]
+    return bool(common) and all(row[item][0][1] == other[item][0][1] and abs(row[item][0][0] - other[item][0][0]) <= MONEY_TOLERANCE for item in common)
 
 
 def tags_matching(facts: dict, pattern, skip=None) -> list[str]:
@@ -249,43 +373,73 @@ def cover_page_counts(facts: dict, end_of_report: dict[str, str]) -> dict[str, t
     return found
 
 
-def item_values(facts: dict, commitment_totals: dict[str, list[str]]) -> list[tuple]:
-    """Every item value of one company: rows (fiscal year end, item, value, unit, taxonomy, tag, method, date filed, form, note), in the order of fiscal year end and item. Pure.
-    commitment_totals: {family of commitments: its total tags in the order in which they are tried}."""
+def item_values(facts: dict, commitment_totals: dict[str, list[str]], fallback: str = FALLBACK) -> tuple[list[tuple], list[tuple], list[tuple]]:
+    """Every item value of one company, one annual report for each fiscal year end. Pure. Returns three lists:
+    rows (fiscal year end, item, value, unit, taxonomy, tag, method, date filed, form, note, report number, first day of the period or ''), in the order of fiscal year end and item;
+    values set aside (fiscal year end, item, value, unit, the row's currency, taxonomy, tag, date filed, form, report number): what the row's report states only in another unit than the row's currency;
+    outcomes (fiscal year end, CORRECTED or LEFT_OUT_ROW, the contradictions, the values that contradict each other, the report with the contradiction, the report read instead or '').
+    commitment_totals: {family of commitments: its total tags in the order in which they are tried}. fallback: see FALLBACK."""
     year_ends, end_of_report = fiscal_year_ends(facts)
+    profits = PROFIT.profit_by_year(facts)
+    plan = tag_plan(facts, commitment_totals)
+    index = facts_by_report(facts, plan["tags"], year_ends)
     rows: list[tuple] = []
+    set_aside: list[tuple] = []
+    outcomes: list[tuple] = []
+    left_out: set[str] = set()
 
-    def add(item: str, end: str, found: tuple, method: str, note: str = "") -> None:
-        rows.append((end, item, found[0], found[1], found[4], found[5], method, found[2], found[3], note))
+    def read(end: str, report: str) -> tuple[dict, str | None]:
+        profit = profits.get(end)
+        currency = profit[1] if profit is not None and profit[6] == report and is_currency(profit[1]) else currency_of(index, end, report)
+        return values_from_report(index, plan, end, report, currency), currency
 
-    for item, _what, kind, unit_kind, sources in SPEC:
-        for end, (found, method) in first_with_a_value(facts, sources, kind, unit_kind, year_ends).items():
-            add(item, end, found, method)
-    main_tags = {tag for _method, tag in CAPEX_MAIN}
-    main = first_with_a_value(facts, CAPEX_MAIN, "year", "money", year_ends)
-    family = largest_of(facts, [tag for tag in tags_matching(facts, CAPEX_FAMILY) if tag not in main_tags], "year", "money", year_ends, absolute=True)
-    wide = largest_of(facts, [tag for tag in tags_matching(facts, SPEND_NET, SPEND_SKIP) if tag not in main_tags and not CAPEX_FAMILY.search(tag)], "year", "money", year_ends, absolute=True)
-    for end, (found, method) in main.items():
-        add("C07", end, found, method)
-    for end, (found, count) in family.items():
-        if end not in main:
-            add("C07", end, found, "largest of the other tags of the family (it may be a part of the spending)", f"tags of the family with a value: {count}")
-    for end, (found, count) in wide.items():
-        if end not in main and end not in family:
-            add("C07_wide_net", end, found, "largest line of the wide net (a candidate: it may be a part, or a purchase of another kind)", f"tags of the net with a value: {count}")
-    totals = largest_of(facts, REVENUE_TOTAL, "year", "money", year_ends)
-    for end, (found, count) in totals.items():
-        add("C11", end, found, "read: the largest of the total-revenue tags", f"total-revenue tags with a value: {count}")
-    others = largest_of(facts, [tag for tag in tags_matching(facts, REVENUE_NET, REVENUE_SKIP) if tag not in REVENUE_TOTAL], "year", "money", year_ends)
-    for end, (found, count) in others.items():
-        if end not in totals:
-            add("C11_wide_net", end, found, "largest line of the wide net of revenue tags (a candidate: it may be a part of revenue)", f"tags of the net with a value: {count}")
+    for end in sorted({end for by_end in index.values() for end in by_end}):
+        profit = profits.get(end)
+        order = reports_in_order(index, end, profit[6] if profit is not None else "")
+        chosen = order[0]
+        row, currency = read(end, chosen)
+        found = contradictions(row)
+        if found:
+            needed = {item for name in found for item in ITEMS_OF_A_CONTRADICTION[name]}
+            evidence = "; ".join(f"{item} {row[item][0][0]:.2f} {row[item][0][1]} ({row[item][0][5]})" for item in sorted(needed))
+            for other in order[1:]:
+                candidate, candidate_currency = read(end, other)
+                if needed <= set(candidate) and not contradictions(candidate):
+                    outcomes.append((end, CORRECTED, "; ".join(found), evidence, chosen, other))
+                    chosen, row, currency = other, candidate, candidate_currency
+                    break
+            else:
+                outcomes.append((end, LEFT_OUT_ROW, "; ".join(found), evidence, chosen, ""))
+                left_out.add(end)
+                continue
+        if fallback == "agreeing reports":
+            for other in order:
+                if other == chosen:
+                    continue
+                candidate = values_from_report(index, plan, end, other, currency)
+                missing = [item for item in candidate if item not in row and not (item == "C07_wide_net" and "C07" in row) and not (item == "C11_wide_net" and "C11" in row)]
+                if not missing or not agree(row, candidate) or contradictions(candidate):
+                    continue
+                merged = dict(row)
+                for item in missing:
+                    merged[item] = (candidate[item][0], candidate[item][1], "; ".join(part for part in (candidate[item][2], "read from another annual report that states the same values as the row's report") if part))
+                for full, candidate_item in (("C07", "C07_wide_net"), ("C11", "C11_wide_net")):
+                    if full in merged:
+                        merged.pop(candidate_item, None)
+                if not contradictions(merged):
+                    row = merged
+        elif fallback != "none":
+            raise ValueError(f"unknown fallback: {fallback}")
+        if currency is not None:
+            for item, (other_found, _method, _note) in values_from_report(index, plan, end, chosen, None).items():
+                if item not in row and other_found[1] != currency:
+                    set_aside.append((end, item, other_found[0], other_found[1], currency, other_found[4], other_found[5], other_found[2], other_found[3], other_found[6]))
+        for item, (value_found, method, note) in row.items():
+            rows.append((end, item, value_found[0], value_found[1], value_found[4], value_found[5], method, value_found[2], value_found[3], note, value_found[6], value_found[7]))
     for end, found in cover_page_counts(facts, end_of_report).items():
-        add("C10_cover_page_count", end, found, "read: the count of the cover page, dated near the filing", f"date of the count: {found[7]}")
-    for family_name, tags in commitment_totals.items():
-        for end, (found, method) in first_with_a_value(facts, [("read: a tag for the total of the family", tag) for tag in tags], "either", "money", year_ends).items():
-            add(f"C08 total: {family_name}", end, found, method)
-    return sorted(rows, key=lambda row: (row[0], row[1]))
+        if end not in left_out:
+            rows.append((end, "C10_cover_page_count", found[0], found[1], found[4], found[5], "read: the count of the cover page, dated near the filing", found[2], found[3], f"date of the count: {found[7]}", found[6], ""))
+    return sorted(rows, key=lambda row: (row[0], row[1])), set_aside, outcomes
 
 
 def commitment_totals_of(path: Path) -> dict[str, list[str]]:
@@ -314,10 +468,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--coverage", default=str(COVERAGE), help="another path only in tests")
     parser.add_argument("--commitment-tags", default=str(COMMITMENT_TAGS), help="another path only in tests")
     parser.add_argument("--out-folder", default=str(OUT_FOLDER), help="another path only in tests")
+    parser.add_argument("--fallback", default=FALLBACK, choices=("none", "agreeing reports"), help="what happens to an item that the row's report does not hold; see FALLBACK in the program's text")
     arguments = parser.parse_args(argv)
     out, archive_path, coverage_path, commitments_path = Path(arguments.out_folder), Path(arguments.archive), Path(arguments.coverage), Path(arguments.commitment_tags)
     values_file, companies_file, legend_file = out / "item values by company and fiscal year.tsv.gz", out / "companies and items.tsv", out / "items.tsv"
-    if any(path.exists() for path in (values_file, companies_file, legend_file)) and not arguments.overwrite:
+    set_aside_file, outcomes_file = out / "values in another unit than the row's currency.tsv", out / "fiscal years corrected or left out.tsv"
+    if any(path.exists() for path in (values_file, companies_file, legend_file, set_aside_file, outcomes_file)) and not arguments.overwrite:
         print("refused | the output tables exist; pass --overwrite to replace them")
         return 2
     with open(coverage_path, encoding="utf-8", newline="") as handle:
@@ -335,13 +491,20 @@ def main(argv: list[str] | None = None) -> int:
             writer.writerow(row)
         for family, tags in commitment_totals.items():
             writer.writerow([f"C08 total: {family}", "the total of this family of commitments", "either", "money", "first of: " + ", ".join(tags)])
-    counts = {"covered companies": len(covered), "covered companies read": 0, "no file of tagged facts": 0, "file of tagged facts but no item value": 0, "at least one item value": 0, "rows written": 0}
+    counts = {"covered companies": len(covered), "covered companies read": 0, "no file of tagged facts": 0, "file of tagged facts but no item value": 0, "at least one item value": 0, "rows written": 0,
+              "values set aside because they stand in another unit than the row's currency": 0, "companies with such a value": 0, "fiscal years corrected by reading another annual report": 0, "companies with such a fiscal year": 0,
+              "fiscal years left out because no annual report states values that can be true together": 0, "companies with such a fiscal year ": 0, "values read from another annual report than the row's (FALLBACK)": 0}
     item_rows: dict[str, int] = {}
     item_companies: dict[str, int] = {}
-    with open(values_file, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as packed, io.TextIOWrapper(packed, encoding="utf-8", newline="") as values_handle, open(companies_file, "w", encoding="utf-8", newline="") as companies_handle:
+    with open(values_file, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as packed, io.TextIOWrapper(packed, encoding="utf-8", newline="") as values_handle, open(companies_file, "w", encoding="utf-8", newline="") as companies_handle, \
+            open(set_aside_file, "w", encoding="utf-8", newline="") as set_aside_handle, open(outcomes_file, "w", encoding="utf-8", newline="") as outcomes_handle:
         values_writer = csv.writer(values_handle, delimiter="\t", lineterminator="\n")
         companies_writer = csv.writer(companies_handle, delimiter="\t", lineterminator="\n")
-        values_writer.writerow(["company_number", "fiscal_year_end", "item", "value", "unit", "taxonomy", "tag", "method", "date_filed", "form", "note"])
+        set_aside_writer = csv.writer(set_aside_handle, delimiter="\t", lineterminator="\n")
+        outcomes_writer = csv.writer(outcomes_handle, delimiter="\t", lineterminator="\n")
+        values_writer.writerow(VALUE_COLUMNS)
+        set_aside_writer.writerow(SET_ASIDE_COLUMNS)
+        outcomes_writer.writerow(OUTCOME_COLUMNS)
         companies_writer.writerow(["company_number", "has_file_of_tagged_facts", "fiscal_year_ends_with_a_value"] + [f"years_with_{item}" for item in COUNTED])
         for company in covered:
             if arguments.limit and counts["covered companies read"] >= arguments.limit:
@@ -354,11 +517,22 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             if archive.getinfo(member).file_size > MAX_MEMBER_BYTES:
                 raise ValueError(f"{member} is larger than MAX_MEMBER_BYTES")
-            rows = item_values(json.loads(archive.read(member)).get("facts", {}), commitment_totals)
+            rows, set_aside, outcomes = item_values(json.loads(archive.read(member)).get("facts", {}), commitment_totals, arguments.fallback)
             counts["at least one item value" if rows else "file of tagged facts but no item value"] += 1
+            for end, item, value, unit, currency, taxonomy, tag, filed, form, report in set_aside:
+                set_aside_writer.writerow([company, end, item, f"{value:.2f}", unit, currency, taxonomy, tag, filed, form, report])
+            for outcome in outcomes:
+                outcomes_writer.writerow([company, *outcome])
+            counts["values set aside because they stand in another unit than the row's currency"] += len(set_aside)
+            counts["companies with such a value"] += bool(set_aside)
+            counts["fiscal years corrected by reading another annual report"] += sum(outcome[1] == CORRECTED for outcome in outcomes)
+            counts["companies with such a fiscal year"] += any(outcome[1] == CORRECTED for outcome in outcomes)
+            counts["fiscal years left out because no annual report states values that can be true together"] += sum(outcome[1] == LEFT_OUT_ROW for outcome in outcomes)
+            counts["companies with such a fiscal year "] += any(outcome[1] == LEFT_OUT_ROW for outcome in outcomes)
             years: dict[str, set[str]] = {}
-            for end, item, value, unit, taxonomy, tag, method, filed, form, note in rows:
-                values_writer.writerow([company, end, item, f"{value:.2f}", unit, taxonomy, tag, method, filed, form, note])
+            for end, item, value, unit, taxonomy, tag, method, filed, form, note, report, start in rows:
+                counts["values read from another annual report than the row's (FALLBACK)"] += "read from another annual report" in note
+                values_writer.writerow([company, end, item, f"{value:.2f}", unit, taxonomy, tag, method, filed, form, note, report, start])
                 years.setdefault(item, set()).add(end)
                 if item.startswith("C08 total: "):
                     years.setdefault("C08 (any family)", set()).add(end)
@@ -367,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
                 item_rows[item] = item_rows.get(item, 0) + len(ends)
                 item_companies[item] = item_companies.get(item, 0) + 1
             companies_writer.writerow([company, "yes", len({end for end, *_rest in rows})] + [len(years.get(item, ())) for item in COUNTED])
-    record = {"what": "values of the other company items by fiscal year; see the program's text", "counts": counts, "fiscal years with a value by item": dict(sorted(item_rows.items())), "companies with a value by item": dict(sorted(item_companies.items())),
+    record = {"what": "values of the other company items by fiscal year, one annual report for each fiscal year end; see the program's text", "fallback": arguments.fallback, "money_tolerance": MONEY_TOLERANCE, "counts": counts, "fiscal years with a value by item": dict(sorted(item_rows.items())), "companies with a value by item": dict(sorted(item_companies.items())),
               "inputs": [{"file": str(path), "sha256": sha256_of(path)} for path in (archive_path, coverage_path, commitments_path)], "code_sha256": sha256_of(Path(__file__)), "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (out / "record.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
     for label, count in counts.items():

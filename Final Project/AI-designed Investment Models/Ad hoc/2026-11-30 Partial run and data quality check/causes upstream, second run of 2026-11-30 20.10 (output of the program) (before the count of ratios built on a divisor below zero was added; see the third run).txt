@@ -1,0 +1,45 @@
+U1 | stage 4 | covered companies with a profit by fiscal year 15244 | with profits in more than one currency over their years 155 | pairs of consecutive years 2010 to 2025 102059 | pairs whose two profits are in different currencies 173 | companies with such a pair 149
+U1 | stage 4 | the currencies of those pairs | {'CAD and USD': 68, 'CNY and USD': 34, 'EUR and USD': 22, 'GBP and USD': 11, 'AUD and USD': 10, 'CHF and EUR': 4, 'RUB and USD': 3, 'ILS and USD': 3}
+U1 | use in the price tool (training side only) | companies with the outcome 'share of year pairs in which profit rose' that have a pair in two currencies 117 | pairs in two currencies among their pairs 135 | companies whose outcome changes, or falls below three pairs, when such pairs are left out 115
+U8 | stage 4 | covered companies with two fiscal year ends in one calendar year 704 | key (company, fiscal year end) standing twice in the profit table 0
+U8 | use in the price tool | fiscal years 2010 to 2025 whose profit is replaced because a later fiscal year ends in the same calendar year 1111 | pairs of calendar years whose two fiscal year ends are not 350 to 380 days apart 922 of 102059 | companies with such a pair 741
+U2 | stage 6 | item C02 | companies with a value 15199 | with values in more than one currency over their years 150
+U2 | stage 6 | item C03 | companies with a value 15192 | with values in more than one currency over their years 148
+U2 | stage 6 | item C04 | companies with a value 15111 | with values in more than one currency over their years 146
+U2 | stage 6 | item C07 | companies with a value 12160 | with values in more than one currency over their years 117
+U2 | stage 6 | item C11 | companies with a value 11828 | with values in more than one currency over their years 112
+U2 | stage 6 | item C12 | companies with a value 12523 | with values in more than one currency over their years 129
+U7 | keys | item table: rows 1891314, key (company, fiscal year end, item) standing twice 0
+U2 | stage 6 | values of money items whose unit is no currency (stage 6 takes every unit that is no ratio, not shares and not a pure number) | 5 | {('C08 total: purchase obligations', 'item'): 1, ('C08 total: purchase obligations', 'aircraft'): 2, ('C08 total: purchase obligations', 'Decimal'): 1, ('C08 total: purchase obligations', 'Aircraft'): 1}
+U3 | stage 14 | rows of the company table whose notes say 'more than one currency among the items' 698 | companies 366 | by side {'training': 542, 'test': 156}
+U3 | one currency has a fact for every money item of the row: the mix comes from the rule of choice | rows 349
+U3 | no currency has a fact for every money item of the row: the mix is in what the company tagged | rows 344
+U3 | the row's items are in one currency: the note counts a unit that is no currency, or an item that this program does not read | rows 5
+U3 | the two or three currencies chosen in a row | {'CNY and USD': 180, 'EUR and USD': 147, 'CAD and USD': 133, 'ILS and USD': 31, 'GBP and USD': 30, 'AUD and USD': 25, 'HKD and USD': 23, 'BRL and USD': 17}
+U3 | the currency that has a fact for every money item, over the rows where one has | {'USD': 305, 'CNY': 18, 'CAD': 15, 'EUR': 8, 'MXN': 2, 'ZAR': 1, 'ARS': 1, 'KRW': 1}
+U3 | rows in which an item has facts in two currencies filed on the same day (the stage then keeps the one that stands first in the SEC's file) | 364
+U3 | example of a mix in what the company tagged | 2969 2010-09-30: B_amortization_of_intangibles in ['USD']; B_interest_expense in ['USD']; C01 in ['USD']; C02 in ['USD']; C03 in ['USD']; C03_owners in ['USD']; C04 in ['USD']; C05 in ['USD']; C06 in ['USD']; C07 in ['USD']; C08 total: capital and finance lease payments (on the balance sheet) in ['U
+U3 | example of a mix in what the company tagged | 3197 2024-12-31: B_amortization_of_intangibles in ['USD']; B_interest_expense in ['USD']; C01 in ['USD']; C02 in ['USD']; C03 in ['USD']; C03_owners in ['USD']; C04 in ['USD']; C05 in ['USD']; C06 in ['USD']; C07 in ['USD']; C08 total: capital and finance lease payments (on the balance sheet) in ['U
+U3 | example of a mix in what the company tagged | 6769 2010-12-31: C01 in ['USD']; C02 in ['USD']; C03 in ['USD']; C04 in ['USD']; C05 in ['USD']; C07 in ['USD']; C08 total: possible losses from disputes in ['AUD']; C11_wide_net in ['USD']; C12 in ['USD']
+U4 | stage 14 | C13_free_cash_flow empty because its two inputs are in different currencies | a currency has both inputs | 30
+U4 | stage 14 | C13_free_cash_flow empty because its two inputs are in different currencies | no currency has both inputs | 4
+U4 | stage 14 | C14_return_on_assets empty because its two inputs are in different currencies | a currency has both inputs | 33
+U4 | stage 14 | C14_return_on_assets empty because its two inputs are in different currencies | no currency has both inputs | 35
+U4 | stage 14 | C15_return_on_equity empty because its two inputs are in different currencies | a currency has both inputs | 47
+U4 | stage 14 | C15_return_on_equity empty because its two inputs are in different currencies | no currency has both inputs | 32
+U4 | stage 14 | C16_equity_against_total_assets empty because its two inputs are in different currencies | a currency has both inputs | 27
+U4 | stage 14 | C16_equity_against_total_assets empty because its two inputs are in different currencies | no currency has both inputs | 25
+U6 | stage 4 | 7 calculated: income before tax minus income tax | facts with that difference or product stand in the SEC's file | 82
+U6 | stage 4 | 8 calculated: comprehensive income minus other comprehensive income | facts with that difference or product stand in the SEC's file | 5
+U6 | stage 4 | 9 calculated: earnings per share times average shares | facts with that difference or product stand in the SEC's file | 26
+U5 | stages 8 and 9 | company 794929, 2018 | opening equity as printed -69208 | profit or loss of the period as printed -6151 | their sum -75359 | the closing line as printed: "Total owner's equity (75,3598) (69,208)" | the table holds -753598 | the table's value divided by the sum 10.0001 | the year before in the same line -69208, which is the opening equity
+U7 | keys | company table: rows 130959, key (company, fiscal year end) standing twice 0
+U7 | keys | economy table: rows 200040, key (measure, source, economy, area, series, period) standing twice 0
+U7 | keys | price table: rows 64043, key (company, symbol, month) standing twice 0 | pairs of company and month that stand under two symbols 2692 in 25 companies
+U9 | stage 14 | training side | rows with total assets 94511 | total assets not above zero 1007 | equity above total assets 165 | physical assets above total assets 277
+U9 | stage 14 | test side | rows with total assets 24078 | total assets not above zero 224 | equity above total assets 36 | physical assets above total assets 75
+U9 | stage 6 | rows with total assets and equity 117386 | of them taken from filings of different days 4870 | rows with equity above total assets 201 | of them taken from filings of different days 126
+U9 | stage 6 | rows with total assets and physical assets 99279 | of them taken from filings of different days 1753 | rows with physical assets above total assets 352 | of them taken from filings of different days 184
+U9 | stage 6 | rows with total assets exactly zero 1221 | below zero 10
+U10 | stage 13 | the provider's list of symbols: rows 109422, rows without a first or a last date 0 | FNGR: ['NASDAQ Stock USD 2015-01-28 to 2026-11-24'] | LFC: ['NYSE Stock USD 2003-12-17 to 2023-03-02']
+U11 | stage 13 | files that the first price provider sent in November 2026, by the download manifest 507 | their bytes 10872539 | share of the monthly limit of 1 GB 0.0101

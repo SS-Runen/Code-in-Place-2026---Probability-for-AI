@@ -1,0 +1,16 @@
+units | 21317 | sides that differ from a fresh calculation | 0
+units taken out | 165 | of them on the training side 136 | on the test side 29 | in both files 0
+units in force | 21152 | on the test side 4235 | counts equal to the entry | yes | units.csv has the SHA-256 of the entry | yes
+as drawn | the units file built again from the units in force and the units taken out | SHA-256 07cd151515aa9f1c | equal to the SHA-256 of the draw in the entry | yes
+stratum | construction | units 159 | test 32 | expected 32 | pass
+stratum | farming, forestry, fishing | units 110 | test 22 | expected 22 | pass
+stratum | finance, insurance, real estate | units 4383 | test 877 | expected 877 | pass
+stratum | manufacturing | units 5278 | test 1056 | expected 1056 | pass
+stratum | mining | units 1246 | test 249 | expected 249 | pass
+stratum | no code | units 4490 | test 898 | expected 898 | pass
+stratum | public administration and other | units 17 | test 3 | expected 3 | pass
+stratum | retail trade | units 740 | test 148 | expected 148 | pass
+stratum | services | units 3339 | test 668 | expected 668 | pass
+stratum | transport and utilities | units 1175 | test 235 | expected 235 | pass
+stratum | wholesale trade | units 380 | test 76 | expected 76 | pass
+failures | 0

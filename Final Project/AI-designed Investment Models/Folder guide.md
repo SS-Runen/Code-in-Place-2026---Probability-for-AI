@@ -20,6 +20,12 @@ Measures catalogue.md               result 1 of the search (not made yet)
 Measures register.tsv               [added 09:20 on 2026-11-26] one row per measure: definition, ruling, program, values, use; start here for any question on a measure
 Measures register (readable view).md the same as a page to read, written by a program
 Data source catalogue.md            result 2 of the search
+API rules of the data sources.md    [added 2026-11-30] what each outside service asks of a program: key, limits, form of the answers,
+                                    terms; with citations. Read it before a run that sends requests
+Companies left out of the collection.tsv  [added 2026-11-30] the companies that the student ordered out of the list of targets, with the rule
+                                    and the evidence for each; the coverage reads it; a program only ever adds rows
+Corrections to values from report text.tsv  [added 2026-11-30] the student's corrections of single values read from a report; stage 14
+                                    applies them at every run
 Gemini report stock-take.md         what the Gemini report names: sources, measures, codes, references
 Log evidence/                       word-for-word copies, written by a script from the session transcript:
                                     the student's messages, the AI's questions with their options in the
@@ -38,6 +44,7 @@ Data splits/                        (not made yet) training copies and locked te
     Split register.md               every split: unit, method, strata, share, seed text, tables, who decided, state
     Test set readings.csv           one line per opening, written at the student's decision
     <split name>/units.csv          which unit is on which side
+    <split name>/units taken out.csv   (since 2026-11-30) the units taken out of the split after it was drawn, with the side each had; no side is decided again
     <split name>/training/          copies
     <split name>/test (locked)/     copies
 General tools/                      code used for more than one purpose, with tests

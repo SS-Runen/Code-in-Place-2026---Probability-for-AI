@@ -10919,3 +10919,25 @@ da052e68b5aa98d07b81f223d3131dde01bc2125fde19bcc9a6ec215b12a5dae  Tiingo/monthly
 a78c3b86c82fb44d77db7e5ee270d140bd4772781fd89e0b4e9dc53bf6a52d70  Tiingo/monthly prices MDCXW 1990-01-01 to 2026-11-30.csv
 68ff610b324cfff7316177638e10ea30462bed2af2f85a3fe911c5e5d3d9e400  Tiingo/monthly prices VRDR 1990-01-01 to 2026-11-30.csv
 adf7533e83b70f439337546ae012f565db6e47c8055601540e94691dcd2e107c  Tiingo/monthly prices LBC 1990-01-01 to 2026-11-30.csv
+fe659c5cde000d0ce87a699e5709dda1555970c8a35b6ca8f14eb77e244f8db3  Checks against the sources/Tiingo one month SIM 2017-05 asked 2026-11-30 19.26.csv
+aa4dad52865ef99ab54d8d321c738e0402d86f49ee742896b5768ca1a6384e92  Checks against the sources/Tiingo one month EEGI 2019-12 asked 2026-11-30 19.26.csv
+5cd8f3ad23ea3fd7ea97fa82890b39c6821bcc5b2bd5fc2d9e0ca5ea4839e72d  Checks against the sources/Tiingo one month PPENF 2019-11 asked 2026-11-30 19.26.csv
+654ad57fa1fc1ff816d5eb10cd3022f3ce6435b006e9ea0a85f89507695488b2  Checks against the sources/Tiingo one month NVGS 2011-06 asked 2026-11-30 19.26.csv
+84b0057570744d9eae571286e4e6f19a5d57f21069b350aa1ffbe3656a7ed648  Checks against the sources/Tiingo one month TX 2018-11 asked 2026-11-30 19.26.csv
+08674aec3110c4ff80da379054c5541c6a9e3dea429d4b41065f03eabdc14574  Checks against the sources/Tiingo one month ARCO 2013-04 asked 2026-11-30 19.26.csv
+85e9ba4f61ee9307b617af3a774cf4cc2d6fddd76a87a227678f81132ffac28d  Checks against the sources/SEC company concept CIK0000036369 us-gaap PaymentsToAcquireAndDevelopRealEstate asked 2026-11-30 19.26.json
+20b5a2e746b52c7c036bd6590f65f46ce465ba9404098b7a5635ca45af3ecaa8  Checks against the sources/SEC company concept CIK0001751783 us-gaap Assets asked 2026-11-30 19.26.json
+8395046035da1b8824e896f6f3b9c9154b340d8dd28602a5e6cfa5a763cc94e6  Checks against the sources/SEC company concept CIK0001559998 us-gaap OperatingLeasesFutureMinimumPaymentsReceivable asked 2026-11-30 19.26.json
+2dd539cf404f65393e8936cfe1c11c9854bd03ec3f0898f82248434557addf50  Checks against the sources/SEC company concept CIK0001335236 us-gaap NetCashProvidedByUsedInOperatingActivities asked 2026-11-30 19.26.json
+60d6732baaff2a8cae2f5ea0c5da50d183bbfb836454d27f3aeea99efa6973b5  Checks against the sources/SEC company concept CIK0001054833 dei EntityCommonStockSharesOutstanding asked 2026-11-30 19.26.json
+4f732732e40875876c7016599edb0b14941259a8bc31323dea9eb37e61c9492a  Checks against the sources/SEC company concept CIK0000792966 us-gaap StockholdersEquity asked 2026-11-30 19.26.json
+3c7e44eacc498b2055ef05d6d54597feea44d871653acc49db62f929861808c0  Checks against the sources/SEC company concept CIK0001786909 ifrs-full ProfitLossAttributableToOrdinaryEquityHoldersOfParentEntity asked 2026-11-30 19.26.json
+263c917ba97a090e8e1841b8b888bb46905d645d3cb4b98b3de5969b2873beb9  Checks against the sources/SEC company concept CIK0000894315 us-gaap NetIncomeLoss asked 2026-11-30 19.26.json
+8d88246a714a1c2f73ccf33e77a5d21b3cb825cf404a575a8a6e4f8f2790de3c  Checks against the sources/SEC company concept CIK0001522727 us-gaap NetIncomeLoss asked 2026-11-30 19.26.json
+46d759b9d9dde49b6fbfdb17a2c0772c16a6e1af95492d75501e7cb22fbb823c  Checks against the sources/BIS exchange rates by the month average all areas (2026-11-27).c GR 2011-05 asked 2026-11-30 19.26.csv
+93bea5715cedbc831c76854d1b2bf9344487d20eedd2f759dd327411d3693624  Checks against the sources/BIS exchange rates by the month average all areas (2026-11-27).c AL 2007-12 asked 2026-11-30 19.26.csv
+1e22e5ff0d2ea8c17477efe3e96eb6e3c3138efd619c8efe0d4fa61494087c94  Checks against the sources/IMF labor statistics_ wage rates and unemployment rate_ all area CAN 2023-03 asked 2026-11-30 19.26.xml
+e1f4d7865a9faa01fd690d558ac7c09ffe48389fd5c2757c598ffcf44c1ed7cd  Checks against the sources/IMF quarterly accounts_ all areas_ private consumption and compe SWE 2019-Q2 asked 2026-11-30 19.26.xml
+f7104a38fd43ecb06bc2ccd37d61d1b5ed048b66a945ac1a90d1366cd6dc6fa6  Checks against the sources/World Bank FS.AST.PRVT.GD.ZS RUS 2014 asked 2026-11-30 19.26.json
+8374b1438072cf4aa58f833b15613ca78473141d55bdac1ddf48eb4a192cbbd6  Checks against the sources/World Bank DP.DOD.DECT.CR.GG.Z1 LUX 2025-Q4 asked 2026-11-30 19.26.json
+a4549a73d027584e90490c5b8ff207de3e6a607768c7de416144ef52e6474c84  Checks against the sources/SEC company_tickers_exchange asked 2026-11-30 19.26.json

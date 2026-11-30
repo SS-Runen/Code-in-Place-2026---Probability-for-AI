@@ -1,0 +1,12 @@
+found | R1, profit in more than one currency over the fiscal years | companies 155 | of them not yet in the list 155
+found | R2, a purchase obligation in a unit that is no currency | companies 4 | of them not yet in the list 4
+found | R2 | company 3453 | C08 total: purchase obligations, fiscal year end 2013-12-31: 2.00 item
+found | R2 | company 766421 | C08 total: purchase obligations, fiscal year end 2022-12-31: 240.00 aircraft; C08 total: purchase obligations, fiscal year end 2023-12-31: 204.00 aircraft
+found | R2 | company 816159 | C08 total: purchase obligations, fiscal year end 2010-12-31: 37.00 Decimal
+found | R2 | company 1362988 | C08 total: purchase obligations, fiscal year end 2011-12-31: 1.00 Aircraft
+counted, no rule of removal | M1, another money item changes currency over the fiscal years | companies outside the list and outside R1 and R2: 124
+counted, no rule of removal | M2, the values of one fiscal year are in more than one currency | companies outside the list and outside R1 and R2: 266
+counted, no rule of removal | M3, another money item is in a unit that is no currency | companies outside the list and outside R1 and R2: 0
+counted, no rule of removal | companies under M1, M2 or M3 that stay in the list of targets | 269
+list | Companies left out of the collection.tsv | rows before 0 | rows to add 159 | rows of the list that the rules no longer find (they stay: the list only grows) 0
+written | Companies left out of the collection.tsv | rows now 159 | companies that mix currencies otherwise (counted for the student, not left out).tsv | rows 269

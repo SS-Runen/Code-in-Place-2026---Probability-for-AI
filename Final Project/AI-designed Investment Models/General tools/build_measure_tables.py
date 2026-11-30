@@ -15,10 +15,23 @@ Command companies
       B01 = (non-interest expense - amortization of intangibles, where that is tagged) / (net interest income + non-interest income);  B02 = net interest income / C02;  B03 = deposits / C02;  I01 = claims and benefits / premiums earned
       The B and I columns are computed wherever their items are tagged, whatever the kind of company; the column kind says which companies are banks, lenders and insurers.
       missing: the ids among C01 to C07, C11 and C12 without a value. shows_physical_assets_in_any_filing: from `Processed data/Essential items/physical assets and capital expenditure by company.tsv`, for the zero rule of C07, which is not applied here.
+      Since 2026-11-30 (the student's orders of 21:42; decision record, entry 461):
+      Each row carries the period in which its profit was accrued, as the filing states it: period_start (the first day), fiscal_year_end (the last day), year_of_accrual (the calendar year in which most days of the period lie)
+      and days_in_the_year_of_accrual; fiscal_year_before names the fiscal year end of the company's period that this period follows, with the days between the two (0: it begins on the day after), and days_shared_with_another_period
+      marks a period that overlaps another listed period of the company (`find_company_profit.py` explains the columns). A row without a profit has the first day of its year facts as period_start, and no fiscal year before.
+      Each row is read from one annual report: the columns report and date_filed name it (`find_item_values.py` explains how the report is chosen). C13 to C16, the B columns and I01 are built only from two values of one report
+      in one currency; where the profit was read from another report than the items (a row that stage 6 corrected by reading another report), C14, C15 and no other measure of profit and an item is built, and the column notes says so.
+      A fiscal year end that stage 6 left out because no annual report states values for it that can be true together (`fiscal years corrected or left out.tsv` beside the table of item values) gets no row, with or without a profit.
   `company values from report text.tsv`: for the covered companies whose data path is the report text, every value of the text run (`Ad hoc/2026-11-26 Search methods/run on the remaining reports/spot checks/`):
       the values the two program readers accepted and the agents' answers with the status found, with number, sign, scale, currency, period end and months as recorded. value_in_units is filled only where the scale is known.
       A revenue answer listed as a legitimate missing item (decision record, entry 344) keeps its row without a value.
-  `company measures from report text.tsv`: one row per such company and year. Levels are in units and filled only where the scale is known. A ratio is built where both numbers have a known scale, or where neither has
+      Since 2026-11-30 (the student's order of 20:48; decision record, entry 459) a value named in `Corrections to values from report text.tsv` is written with the corrected number, and its column note says what was read and why
+      it was corrected. The files of the text run stay as they were written; the correction is applied here at every run, so a new run does not bring the earlier number back. A correction applies only while the run still holds
+      the number that the correction says was read; otherwise it is counted as not applied and the value is left as the run gives it.
+  `company measures from report text.tsv`: one row per such company and year as the text run names it (column year_as_named_in_the_text_run: for an agent's answer the calendar year of the period end, for an accepted value the year
+      the program readers give). Since 2026-11-30 (entry 461) the row also says when its flows were accrued: period_start_by_the_months is the first day of the period, worked out from the period end and the months of the flows,
+      and year_of_accrual is the calendar year in which most days of that period lie; both are filled only where the row's flows have one period end and one number of months, and are empty otherwise (the months of the accepted
+      values are not recorded). Levels are in units and filled only where the scale is known. A ratio is built where both numbers have a known scale, or where neither has
       (it then assumes that both are printed in one scale; the column scale_basis says so). The flows of a row may cover fewer than 12 months (column months_of_the_flows); for the accepted values the months are not recorded.
       C13 is given only under its stated assumption: C13_if_capital_expenditure_is_its_absolute_value = C04 - |C07| (the sign of capital expenditure in the text answers is an open point).
 
@@ -63,6 +76,7 @@ Bounds: tables are read and written row by row; the profit table (about 10 MB) a
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import datetime as dt
 import gzip
@@ -89,6 +103,8 @@ ITEM_VALUES = PROJECT / "Processed data" / "Company item values" / "item values 
 PHYSICAL = PROJECT / "Processed data" / "Essential items" / "physical assets and capital expenditure by company.tsv"
 TEXT_RUN = PROJECT / "Ad hoc" / "2026-11-26 Search methods" / "run on the remaining reports" / "spot checks"
 KEY_TABLE = PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"
+CORRECTIONS = PROJECT / "Corrections to values from report text.tsv"   # the student's corrections of single values of the text run (decision record, entry 459); an absent file is no correction
+CORRECTED_NOTE = "corrected from "
 FIRST_MONTH, LAST_MONTH = "2009-12", "2025-12"
 HOLDING_MONTHS = (1, 3, 6, 12, 24, 36, 60)
 FIRST_ECONOMY_YEAR = 2000
@@ -104,9 +120,11 @@ LEVELS = (("C02_total_assets", "C02"), ("C03_equity", "C03"), ("C03_equity_of_th
 MISSING_IDS = (("C02", "C02"), ("C03", "C03"), ("C04", "C04"), ("C05", "C05"), ("C06", "C06"), ("C07", "C07"), ("C11", "C11"), ("C12", "C12"))
 BUILT = ("C13_free_cash_flow", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "B_net_interest_income", "B_net_interest_income_how", "B01_efficiency_ratio", "B01_amortization_of_intangibles_taken_out",
          "B02_net_interest_income_against_total_assets", "B03_deposits_against_total_assets", "I01_claims_against_premiums")
-COMPANY_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "industry_division", "fiscal_year_end", "currency", "C01_net_income", "C01_method") + tuple(column for column, _item in LEVELS[:15]) + ("C10_cover_page_count_date",) + tuple(column for column, _item in LEVELS[15:]) + BUILT + ("shows_physical_assets_in_any_filing", "missing", "notes")
+PERIOD_COLUMNS = ("period_start", "year_of_accrual", "days_in_the_year_of_accrual", "fiscal_year_before", "days_between_the_fiscal_year_before_and_this_period", "days_shared_with_another_period", "report", "date_filed")
+LEFT_OUT_NAME = "fiscal years corrected or left out.tsv"   # written by stage 6 beside the table of item values; an outcome that begins with "left out" gives the fiscal year end no row here
+COMPANY_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "industry_division", "fiscal_year_end") + PERIOD_COLUMNS + ("currency", "C01_net_income", "C01_method") + tuple(column for column, _item in LEVELS[:15]) + ("C10_cover_page_count_date",) + tuple(column for column, _item in LEVELS[15:]) + BUILT + ("shows_physical_assets_in_any_filing", "missing", "notes")
 TEXT_ITEMS = (("C01_net_income", "net_income"), ("C02_total_assets", "total_assets"), ("C03_equity", "equity"), ("C04_cash_from_operations", "cash_from_operations"), ("C07_capital_expenditure_as_read", "capital_expenditure"), ("C11_revenue", "revenue"), ("C12_physical_assets", "physical_assets"))
-TEXT_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "year", "period_end", "months_of_the_flows", "currency", "scale_basis") + tuple(column for column, _item in TEXT_ITEMS) + ("C13_if_capital_expenditure_is_its_absolute_value", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "missing", "notes")
+TEXT_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "year_as_named_in_the_text_run", "period_end", "months_of_the_flows", "period_start_by_the_months", "year_of_accrual", "currency", "scale_basis") + tuple(column for column, _item in TEXT_ITEMS) + ("C13_if_capital_expenditure_is_its_absolute_value", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "missing", "notes")
 FLOWS = ("net_income", "cash_from_operations", "capital_expenditure", "revenue")
 
 
@@ -117,6 +135,9 @@ def load(name: str):
     sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
+
+
+PERIODS = load("find_company_profit")   # for year_of_accrual: the one definition of the year in which a period was accrued
 
 
 def read_table(path: Path, delimiter: str = "\t"):
@@ -175,34 +196,68 @@ def covered_companies() -> dict[str, dict]:
 
 # ---------------------------------------------------------------- companies
 
+def first_day_of(period_end: str, months: int) -> str:
+    """The first day of a period of `months` months that ends on `period_end`: the day after the same day of the month `months` months earlier
+    (after that month's last day where period_end is the last day of its month or that month is shorter). Pure."""
+    end = dt.date.fromisoformat(period_end)
+    year, month = divmod(end.year * 12 + end.month - 1 - months, 12)
+    month += 1
+    last = calendar.monthrange(year, month)[1]
+    day = last if end.day == calendar.monthrange(end.year, end.month)[1] else min(end.day, last)
+    return (dt.date(year, month, day) + dt.timedelta(days=1)).isoformat()
+
+
+def row_source(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]:
+    """The columns period_start, year_of_accrual, days_in_the_year_of_accrual, report and date_filed of one company and fiscal year end. Pure.
+    profit and items as for company_row, in their long forms; `fiscal_year_end` is not known here, so the two columns of the year are filled by the caller's function `with_the_year`."""
+    statement_items = {item: found for item, found in items.items() if item != "C10_cover_page_count" and len(found) > 6}
+    reports = sorted({(found[4], found[6]) for found in statement_items.values()}, key=lambda pair: (pair[1], pair[0]))
+    starts = sorted({found[5] for found in statement_items.values() if found[5]})
+    row = dict.fromkeys(("period_start", "report", "date_filed"), "")
+    if profit is not None and len(profit) > 5:
+        row.update(period_start=profit[4], report=profit[3], date_filed=profit[5])
+    elif starts:
+        row["period_start"] = starts[0]
+    if reports:
+        row.update(report=reports[0][0], date_filed=reports[0][1])
+    return row
+
+
 def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]:
     """The measure columns of one company and fiscal year end. Pure.
-    profit: (value, unit, method) or None. items: {item of the item-values table: (value, unit, method, note)}."""
+    profit: (value, unit, method) or its long form (value, unit, method, report, first day of the period, date filed), or None.
+    items: {item of the item-values table: (value, unit, method, note) or its long form (value, unit, method, note, report, first day of the period or '', date filed)}.
+    A measure of two values is built only where both are in one unit and were read from one report; a value in the short form counts as read from the report ''."""
     value = lambda item: items[item][0] if item in items else None
     unit = lambda item: items[item][1] if item in items else None
+    report = lambda item: (items[item][4] if len(items[item]) > 4 else "") if item in items else None
+    one = lambda *names: len({unit(name) for name in names}) == 1 and len({report(name) for name in names}) == 1   # the items named are in one unit and from one report
     c01, c01_unit = (profit[0], profit[1]) if profit else (None, None)
+    c01_report = (profit[3] if len(profit) > 3 else "") if profit else None
+    with_profit = lambda name: c01_unit == unit(name) and c01_report == report(name)
     row = {"C01_net_income": money(c01), "C01_method": profit[2] if profit else ""}
     for column, item in LEVELS:
         row[column] = money(value(item))
     row["C10_cover_page_count_date"] = items["C10_cover_page_count"][3].replace("date of the count: ", "") if "C10_cover_page_count" in items else ""
     c02, c03, c04, c07 = value("C02"), value("C03"), value("C04"), value("C07")
-    row["C13_free_cash_flow"] = money(c04 - c07) if c04 is not None and c07 is not None and unit("C04") == unit("C07") else ""
-    row["C14_return_on_assets"] = share(ratio(c01, c02)) if c01_unit == unit("C02") else ""
-    row["C15_return_on_equity"] = share(ratio(c01, c03)) if c01_unit == unit("C03") else ""
-    row["C16_equity_against_total_assets"] = share(ratio(c03, c02)) if unit("C03") == unit("C02") else ""
-    interest, how, interest_unit = value("B_net_interest_income"), "as tagged", unit("B_net_interest_income")
-    if interest is None and value("B_interest_income") is not None and value("B_interest_expense") is not None and unit("B_interest_income") == unit("B_interest_expense"):
-        interest, how, interest_unit = value("B_interest_income") - value("B_interest_expense"), "calculated: interest and dividend income less interest expense", unit("B_interest_income")
+    row["C13_free_cash_flow"] = money(c04 - c07) if c04 is not None and c07 is not None and one("C04", "C07") else ""
+    row["C14_return_on_assets"] = share(ratio(c01, c02)) if with_profit("C02") else ""
+    row["C15_return_on_equity"] = share(ratio(c01, c03)) if with_profit("C03") else ""
+    row["C16_equity_against_total_assets"] = share(ratio(c03, c02)) if one("C03", "C02") else ""
+    interest, how, interest_unit, interest_report = value("B_net_interest_income"), "as tagged", unit("B_net_interest_income"), report("B_net_interest_income")
+    if interest is None and value("B_interest_income") is not None and value("B_interest_expense") is not None and one("B_interest_income", "B_interest_expense"):
+        interest, how, interest_unit, interest_report = value("B_interest_income") - value("B_interest_expense"), "calculated: interest and dividend income less interest expense", unit("B_interest_income"), report("B_interest_income")
+    with_interest = lambda name: interest_unit == unit(name) and interest_report == report(name)
     row["B_net_interest_income"], row["B_net_interest_income_how"] = money(interest), how if interest is not None else ""
     other_income, expense, amortization = value("B_noninterest_income"), value("B_noninterest_expense"), value("B_amortization_of_intangibles")
     efficiency = None
-    if interest is not None and other_income is not None and expense is not None and interest_unit == unit("B_noninterest_income") == unit("B_noninterest_expense"):
-        efficiency = ratio(expense - (amortization if amortization is not None and unit("B_amortization_of_intangibles") == interest_unit else 0.0), interest + other_income)
+    if interest is not None and other_income is not None and expense is not None and with_interest("B_noninterest_income") and with_interest("B_noninterest_expense"):
+        efficiency = ratio(expense - (amortization if amortization is not None and with_interest("B_amortization_of_intangibles") else 0.0), interest + other_income)
     row["B01_efficiency_ratio"] = share(efficiency)
-    row["B01_amortization_of_intangibles_taken_out"] = "" if efficiency is None else ("yes" if amortization is not None and unit("B_amortization_of_intangibles") == interest_unit else "no: not tagged")
-    row["B02_net_interest_income_against_total_assets"] = share(ratio(interest, c02)) if interest_unit == unit("C02") else ""
-    row["B03_deposits_against_total_assets"] = share(ratio(value("B_deposits"), c02)) if unit("B_deposits") == unit("C02") else ""
-    row["I01_claims_against_premiums"] = share(ratio(value("I_claims_and_benefits"), value("I_premiums_earned"))) if unit("I_claims_and_benefits") == unit("I_premiums_earned") else ""
+    row["B01_amortization_of_intangibles_taken_out"] = "" if efficiency is None else ("yes" if amortization is not None and with_interest("B_amortization_of_intangibles") else "no: not tagged")
+    row["B02_net_interest_income_against_total_assets"] = share(ratio(interest, c02)) if with_interest("C02") else ""
+    row["B03_deposits_against_total_assets"] = share(ratio(value("B_deposits"), c02)) if one("B_deposits", "C02") else ""
+    row["I01_claims_against_premiums"] = share(ratio(value("I_claims_and_benefits"), value("I_premiums_earned"))) if one("I_claims_and_benefits", "I_premiums_earned") else ""
     money_units = sorted({found[1] for item, found in items.items() if found[1] != "shares"} | ({c01_unit} if c01_unit else set()))
     row["currency"] = c01_unit or unit("C02") or (money_units[0] if money_units else "")
     row["missing"] = " ".join((["C01"] if c01 is None else []) + [name for name, item in MISSING_IDS if value(item) is None])
@@ -213,6 +268,15 @@ def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]
         notes.append("C07 is the largest of the other tags of its family (it may be a part of the spending)")
     if len(money_units) > 1:
         notes.append("more than one currency among the items: " + ", ".join(money_units))
+    item_reports = sorted({report(item) for item in items if item != "C10_cover_page_count"})
+    if len(item_reports) > 1:
+        notes.append(f"the items were read from {len(item_reports)} annual reports")
+    if profit and item_reports and c01_report not in item_reports:
+        notes.append("the profit was read from another annual report than the items: no measure is built from the profit and an item")
+    if profit and len(profit) > 4:
+        other_starts = sorted({f"{item} {found[5]}" for item, found in items.items() if len(found) > 5 and found[5] and found[5] != profit[4]})
+        if other_starts:
+            notes.append("a year fact of this row begins on another day than the profit's period: " + ", ".join(other_starts))
     row["notes"] = "; ".join(notes)
     return row
 
@@ -226,8 +290,26 @@ def text_number(text: str, sign: str = "") -> float | None:
     return -number if sign.strip() == "negative" else number
 
 
-def text_values(folder: Path, wanted: set[str]) -> list[dict]:
-    """Every value of the text run for the companies wanted: the accepted values and the agents' answers with the status found, read as `merge_spot_checks.py` reads them."""
+def apply_corrections(rows: list[dict], corrections: list[dict]) -> list[str]:
+    """Puts the corrected number into every value that a correction names, in place, and returns the corrections that found no value to correct (as 'company item year period end'). Pure but for the change of `rows`.
+
+    A correction names a value by company_number, item, year and period_end, and gives number_as_read and corrected_number. It applies only to a value whose number is number_as_read:
+    if the text run holds another number by now, the correction no longer describes what is on disk and is left unapplied."""
+    unmatched = []
+    for correction in corrections:
+        was_read, now = float(correction["number_as_read"]), float(correction["corrected_number"])
+        matches = [row for row in rows if row["company_number"] == correction["company_number"] and row["item"] == correction["item"] and row["year"] == correction["year"] and row["period_end"] == correction["period_end"] and row["number"] == was_read]
+        for row in matches:
+            row["number"] = now
+            row["note"] = f"{CORRECTED_NOTE}{correction['number_as_read']} to {correction['corrected_number']} ({correction['decided_in']}): {correction['reason']}"
+        if not matches:
+            unmatched.append(f"{correction['company_number']} {correction['item']} {correction['year']} {correction['period_end']}")
+    return unmatched
+
+
+def text_values(folder: Path, wanted: set[str], corrections: list[dict] | None = None) -> list[dict]:
+    """Every value of the text run for the companies wanted: the accepted values and the agents' answers with the status found, read as `merge_spot_checks.py` reads them.
+    `corrections`: the rows of the table of corrections; a corrected value carries a note that begins with CORRECTED_NOTE. A correction that finds no value is passed over here; `apply_corrections` returns such corrections to a caller that asks."""
     legitimate = {(row["company"], row["item"]) for row in read_table(folder / "revenue answers read as a legitimate missing item (entry 344).tsv")}
     rows = []
     for row in read_table(folder / "accepted values.tsv"):
@@ -242,6 +324,7 @@ def text_values(folder: Path, wanted: set[str]) -> list[dict]:
                 if row.get("status") == "found" and row.get("number_as_printed", "").strip():
                     rows.append({"company_number": path.stem, "item": row.get("item", ""), "source": "spot check by an agent", "number": text_number(row["number_as_printed"], row.get("sign", "")), "scale": row.get("scale", "").strip().lower(),
                                  "currency": row.get("currency", "").strip(), "period_end": row.get("period_end", "").strip(), "year": row.get("period_end", "")[:4], "months": row.get("months", "").strip(), "note": ""})
+    apply_corrections(rows, corrections or [])
     for row in rows:
         row["value_in_units"] = None if row["number"] is None or row["scale"] not in SCALES else row["number"] * SCALES[row["scale"]]
         if (row["company_number"], row["item"]) in legitimate:
@@ -271,6 +354,13 @@ def text_row(values: dict[str, dict]) -> dict[str, str]:
     row["C16_equity_against_total_assets"] = share(of_two("equity", "total_assets", ratio))
     row["scale_basis"] = "" if not held else ("in units: every scale is known" if len(known) == len(held) else ("as printed: no scale is stated, the levels are left empty and a ratio assumes one scale" if not known else "mixed: some scales are known, some are not stated"))
     row["months_of_the_flows"] = " ".join(sorted({held[item]["months"] or "not recorded" for item in FLOWS if item in held}))
+    periods = {(held[item]["period_end"], held[item]["months"]) for item in FLOWS if item in held}
+    row["period_start_by_the_months"] = row["year_of_accrual"] = ""
+    if len(periods) == 1:
+        (flow_end, flow_months), = periods
+        if flow_end and flow_months.isdigit() and int(flow_months) > 0:
+            row["period_start_by_the_months"] = first_day_of(flow_end, int(flow_months))
+            row["year_of_accrual"] = str(PERIODS.year_of_accrual(row["period_start_by_the_months"], flow_end)[0])
     row["currency"] = " ".join(sorted({held[item]["currency"] for item in held if held[item]["currency"]}))
     row["period_end"] = " ".join(sorted({held[item]["period_end"] for item in held if held[item]["period_end"]}))
     row["missing"] = " ".join(column[:3] for column, item in TEXT_ITEMS if item not in held)
@@ -288,11 +378,16 @@ def command_companies(arguments: argparse.Namespace) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     companies = covered_companies()
     profit: dict[str, dict[str, tuple]] = defaultdict(dict)
+    relations: dict[tuple[str, str], tuple[str, str, str]] = {}
     for row in read_table(PROFIT_TABLE):
         if row["company_number"] in companies:
-            profit[row["company_number"]][row["fiscal_year_end"]] = (float(row["profit"]), row["unit"], row["method"])
+            profit[row["company_number"]][row["fiscal_year_end"]] = (float(row["profit"]), row["unit"], row["method"], row["report"], row["period_start"], row["date_filed"])
+            relations[(row["company_number"], row["fiscal_year_end"])] = (row["fiscal_year_before"], row["days_between_the_fiscal_year_before_and_this_period"], row["days_shared_with_another_period"])
+    outcomes_file = ITEM_VALUES.parent / LEFT_OUT_NAME
+    left_out = {(row["company_number"], row["fiscal_year_end"]) for row in read_table(outcomes_file) if row["outcome"].startswith("left out")} if outcomes_file.is_file() else set()
+    counts_of_rows = defaultdict(int)
     physical = {row["company_number"]: "yes" if int(row["physical_period_ends_not_zero"] or 0) > 0 or int(row["wear_period_ends_not_zero"] or 0) > 0 else "no" for row in read_table(PHYSICAL)}
-    filled, rows_written, with_row = defaultdict(int), 0, set()
+    filled, rows_written, with_row, in_the_table = defaultdict(int), 0, set(), set()   # with_row: the companies that were handled; in_the_table: those of them with at least one row written
     with open(main_table, "w", encoding="utf-8", newline="") as handle, gzip.open(ITEM_VALUES, "rt", encoding="utf-8", newline="") as source:
         writer = csv.DictWriter(handle, COMPANY_COLUMNS, delimiter="\t", lineterminator="\n")
         writer.writeheader()
@@ -301,11 +396,25 @@ def command_companies(arguments: argparse.Namespace) -> int:
             nonlocal rows_written
             about = companies[company]
             for end in sorted(set(by_end) | set(profit.get(company, {}))):
+                if (company, end) in left_out:
+                    counts_of_rows["fiscal year ends that got no row because stage 6 left them out"] += 1
+                    counts_of_rows["of those, fiscal year ends with a profit in the profit table"] += end in profit.get(company, {})
+                    continue
                 row = company_row(profit.get(company, {}).get(end), by_end.get(end, {}))
+                row.update(row_source(profit.get(company, {}).get(end), by_end.get(end, {})))
+                row["year_of_accrual"], row["days_in_the_year_of_accrual"] = PERIODS.year_of_accrual(row["period_start"], end) if row["period_start"] else ("", "")
+                row["fiscal_year_before"], row["days_between_the_fiscal_year_before_and_this_period"], row["days_shared_with_another_period"] = relations.get((company, end), ("", "", ""))
+                counts_of_rows["rows with a period (a first day and a last day)"] += row["period_start"] != ""
+                counts_of_rows["rows with a fiscal year before"] += row["fiscal_year_before"] != ""
+                counts_of_rows["rows whose period shares days with another listed period of the company"] += row["days_shared_with_another_period"] not in ("", "0")
+                counts_of_rows["rows whose profit was read from another annual report than the items"] += "the profit was read from another annual report" in row["notes"]
+                counts_of_rows["rows whose items were read from more than one annual report"] += "annual reports" in row["notes"] and "the items were read from" in row["notes"]
+                counts_of_rows["rows in which a year fact begins on another day than the profit's period"] += "begins on another day" in row["notes"]
                 row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], industry_division=about["industry_division"], fiscal_year_end=end,
                            shows_physical_assets_in_any_filing=physical.get(company, "no tagged facts"))
                 writer.writerow(row)
                 rows_written += 1
+                in_the_table.add(company)
                 for column in ("C01_net_income", "C02_total_assets", "C03_equity", "C04_cash_from_operations", "C05_share_pay", "C06_buybacks", "C07_capital_expenditure", "C11_revenue", "C12_physical_assets") + BUILT[:4] + BUILT[6:7] + BUILT[8:]:
                     filled[column] += row[column] != ""
             with_row.add(company)
@@ -313,13 +422,17 @@ def command_companies(arguments: argparse.Namespace) -> int:
         for company, group in itertools.groupby(csv.DictReader(source, delimiter="\t"), key=lambda row: row["company_number"]):
             by_end: dict[str, dict[str, tuple]] = defaultdict(dict)
             for row in group:
-                by_end[row["fiscal_year_end"]][row["item"]] = (float(row["value"]), row["unit"], row["method"], row["note"])
+                by_end[row["fiscal_year_end"]][row["item"]] = (float(row["value"]), row["unit"], row["method"], row["note"], row["report"], row["period_start"], row["date_filed"])
             if company in companies:
                 write_company(company, by_end)
         for company in sorted(set(profit) - with_row, key=int):
             write_company(company, {})
     wanted = {company for company, about in companies.items() if about["data_path"] == "report text"}
-    values = text_values(TEXT_RUN, wanted)
+    corrections = list(read_table(CORRECTIONS)) if CORRECTIONS.is_file() else []
+    values = text_values(TEXT_RUN, wanted, corrections)
+    corrected_values = sum(1 for row in values if row["note"].startswith(CORRECTED_NOTE))
+    not_applied = [f"{c['company_number']} {c['item']} {c['year']} {c['period_end']}" for c in corrections
+                   if not any(row["company_number"] == c["company_number"] and row["item"] == c["item"] and row["year"] == c["year"] and row["period_end"] == c["period_end"] and row["note"].startswith(CORRECTED_NOTE) for row in values)]
     with open(text_long, "w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
         writer.writerow(["company_number", "side", "home_economy", "kind", "item", "source", "number_with_its_sign", "scale", "value_in_units", "currency", "period_end", "year", "months", "note"])
@@ -338,22 +451,27 @@ def command_companies(arguments: argparse.Namespace) -> int:
         writer.writeheader()
         for (company, year), items in sorted(by_company_year.items(), key=lambda item: (int(item[0][0]), item[0][1])):
             about, row = companies[company], text_row(items)
-            row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], year=year)
+            row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], year_as_named_in_the_text_run=year)
             writer.writerow(row)
-            for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets"):
+            for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "year_of_accrual"):
                 text_filled[column] += row[column] != ""
     record = {"what": "company measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "covered companies": len(companies), "rows of the table by fiscal year": rows_written,
-              "companies in the table by fiscal year": len(with_row), "rows with a value, by column": dict(filled), "companies whose data path is the report text": len(wanted), "values of the text run for them": len(values),
+              "companies in the table by fiscal year": len(in_the_table), "covered companies whose fiscal year ends were all left out by stage 6 (no row)": len(with_row - in_the_table), "rows with a value, by column": dict(filled), "rows by what their period and report are": dict(counts_of_rows), "companies whose data path is the report text": len(wanted), "values of the text run for them": len(values),
               "items with an accepted value and an agent's answer (the accepted one is used)": twice, "rows of the table from report text": len(by_company_year), "companies in the table from report text": len({company for company, _year in by_company_year}),
-              "rows from report text with a value, by column": dict(text_filled), "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL)]}
+              "rows from report text with a value, by column": dict(text_filled), "corrections in the table of corrections": len(corrections), "values written with a corrected number": corrected_values,
+              "corrections that found no value to correct (the company is not covered, or the run holds another number)": not_applied,
+              "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL) + ((outcomes_file,) if outcomes_file.is_file() else ()) + ((CORRECTIONS,) if CORRECTIONS.is_file() else ())]}
     (OUT / "record of the company tables.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
-    print(f"companies | covered {len(companies)} | in the table by fiscal year {len(with_row)} | rows {rows_written} | whose data path is the report text {len(wanted)} | in the table from report text {record['companies in the table from report text']} | rows {len(by_company_year)}")
-    print(f"companies | covered, in neither table | {len(set(companies) - with_row - {company for company, _year in by_company_year})}")
+    print(f"companies | covered {len(companies)} | in the table by fiscal year {len(in_the_table)} | rows {rows_written} | whose data path is the report text {len(wanted)} | in the table from report text {record['companies in the table from report text']} | rows {len(by_company_year)}")
+    print(f"companies | covered, in neither table | {len(set(companies) - in_the_table - {company for company, _year in by_company_year})} | of them, companies whose fiscal year ends were all left out by stage 6 | {len(with_row - in_the_table)}")
     for column, count in filled.items():
         print(f"fiscal years with a value | {column} | {count}")
+    for label, count in counts_of_rows.items():
+        print(f"fiscal years | {label} | {count}")
     for column, count in text_filled.items():
         print(f"rows from report text with a value | {column} | {count}")
     print(f"report text | values {len(values)} | items with an accepted value and an agent's answer {twice}")
+    print(f"report text | corrections in the table of corrections {len(corrections)} | values written with a corrected number {corrected_values} | corrections that found no value to correct {len(not_applied)}" + (f" | {'; '.join(not_applied)}" if not_applied else ""))
     return 0
 
 

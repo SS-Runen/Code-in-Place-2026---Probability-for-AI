@@ -1,0 +1,18 @@
+compare | Company item values | companies and items.tsv | lines in force 16172 | lines built again 16172 | lines that differ 0 | the two files have the same bytes yes
+compare | Company item values | item values by company and fiscal year.tsv.gz | lines in force 1891315 | lines built again 1891315 | lines that differ 0 | the two files have the same bytes yes
+compare | Company item values | items.tsv | lines in force 45 | lines built again 45 | lines that differ 0 | the two files have the same bytes yes
+compare | Company item values | record.json | record | keys that differ and should not none | keys that differ by design ['written']
+compare | Tables of measures | company measures by fiscal year.tsv | lines in force 130960 | lines built again 130960 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | company measures from report text.tsv | lines in force 1032 | lines built again 1032 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | company values from report text.tsv | lines in force 7167 | lines built again 7167 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | debt measures in columns, by the quarter.tsv | lines in force 4201 | lines built again 4201 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | debt measures in columns, by the year.tsv | lines in force 1661 | lines built again 1661 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | economy measures - columns (measure, source and frequency).tsv | lines in force 183 | lines built again 183 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | economy measures - what is on disk.tsv | lines in force 1349 | lines built again 1349 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | economy measures.tsv | lines in force 200041 | lines built again 200041 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | month-end prices and price changes.tsv.gz | lines in force 64044 | lines built again 64044 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | price files by company and symbol.tsv | lines in force 560 | lines built again 560 | lines that differ 0 | the two files have the same bytes yes
+compare | Tables of measures | record of the company tables.json | record | keys that differ and should not none | keys that differ by design ['code_sha256', 'inputs', 'written']
+compare | Tables of measures | record of the economy tables.json | record | keys that differ and should not none | keys that differ by design ['code_sha256', 'written']
+compare | Tables of measures | record of the price tables.json | record | keys that differ and should not none | keys that differ by design ['written']
+compare | files that are not equal line for line 0

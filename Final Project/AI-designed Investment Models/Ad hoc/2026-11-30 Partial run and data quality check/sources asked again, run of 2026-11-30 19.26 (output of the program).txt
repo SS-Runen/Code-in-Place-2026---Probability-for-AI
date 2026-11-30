@@ -1,0 +1,43 @@
+first price provider | symbols asked for this month on all three clocks 500 | requests left this hour 50 | in 24 hours 607
+asked | price | 887153|SIM|2017-05 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | price | 1043150|EEGI|2019-12 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | price | 1469395|PPENF|2019-11 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | price | 1581804|NVGS|2011-06 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | price | 1342874|TX|2018-11 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | price | 1508478|ARCO|2013-04 | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor)
+asked | item value | 36369|2017-04-30|C07 | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | item value | 1751783|2025-12-31|C02 | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | item value | 1559998|2017-12-31|C08 total: lease payments to be received | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | item value | 1335236|2012-12-31|C04 | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | item value | 1054833|2010-12-31|C10_cover_page_count | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | item value | 792966|2018-12-31|C03_owners | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | profit | 1786909|2021-12-31 | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | profit | 894315|2009-12-31 | the source's answer of today holds the same fact (value, end date, date filed, form)
+asked | profit | 1522727|2021-12-31 | the source's answer of today holds the same fact (value, end date, date filed, form)
+skip | economy BEA | E06|BEA|US|DNFRRX|2014-05 | not asked again: the BEA gives these series to a program without a key only as whole files of about 36 MB
+skip | economy BEA | E06|BEA|US|DDRYRX|2009-03 | not asked again: the BEA gives these series to a program without a key only as whole files of about 36 MB
+asked | economy BIS | S|BIS|GR|GR EUR A|2011-05 | the source's answer of today holds the same value
+asked | economy BIS | S|BIS|AL|AL ALL A|2007-12 | the source's answer of today holds the same value
+asked | economy IMF | S|IMF|CAN|U.PT.M|2023-03 | the source's answer of today holds the same value
+asked | economy IMF | S|IMF|SWE|P3_PS.Q.NSA.XDC|2019-Q2 | the source's answer of today holds the same value
+asked | economy DBnomics | E05|IMF, as DBnomics holds it|MT|Q.MT.NGDP_R_SA_XDC|2011-Q1 | NOT ACCEPTED | failed | the download did not complete | TimeoutError: The read operation timed out
+asked | economy DBnomics | E04|OECD quarterly sector accounts, as DBnomics holds them|NOR|Q.Y.NOR.S1M.S1.D.B6G._Z._Z.XDC.S.V.N.T0801|2008-Q3 | NOT ACCEPTED | failed | the download did not complete | TimeoutError: The read operation timed out
+asked | economy World Bank | E02|World Bank|RUS|FS.AST.PRVT.GD.ZS|2014 | the source's answer of today holds the same value
+asked | economy World Bank | S|World Bank, quarterly public sector debt|LUX|DP.DOD.DECT.CR.GG.Z1|2025-Q4 | the source's answer of today holds the same value
+asked | key current | CTY|2143850 | the source's list of today holds the symbol with that company number
+asked | key current | MATH|1682241 | the source's list of today holds the symbol with that company number
+skip | key ended | APAC|1844981 | not asked again: the second provider allowed no request
+skip | key ended | WEST|1347452 | not asked again: the second provider allowed no request
+skip | text value | 1286798|revenue|2011 | not asked again
+skip | text value | 1366404|total_assets|2009 | not asked again
+skip | text value | 1097575|revenue|2009 | not asked again
+skip | text value | 1523526|cash_from_operations|2017 | not asked again
+total | the source's answer of today holds the same fact (value, end date, date filed, form) | 9
+total | the source's answer of today holds the same four cells as the file on disk (close, adjClose, divCash, splitFactor) | 6
+total | the source's answer of today holds the same value | 6
+total | not asked again | 4
+total | not asked again: the BEA gives these series to a program without a key only as whole files of about 36 MB | 2
+total | the source did not give a file that the gate accepted | 2
+total | the source's list of today holds the symbol with that company number | 2
+total | not asked again: the second provider allowed no request | 2
+requests made 24 | answers written to answers of the sources to the sampled entries.tsv

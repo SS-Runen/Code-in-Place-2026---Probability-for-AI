@@ -215,6 +215,36 @@ CASES = [
      [("1", "1", "BBB"), ("2", "2", "CCC")]),
     ("T23", "keyed fraction: the same text gives the same number in [0, 1)", (P.keyed_fraction("a") == P.keyed_fraction("a"), 0 <= P.keyed_fraction("a") < 1, P.keyed_fraction("a") != P.keyed_fraction("b")), (True, True, True)),
 ]
+# added 2026-11-30 (decision record, entry 461): the outcomes read each fiscal year under the period in which it was accrued, and pair a fiscal year only with its fiscal year before, in one currency
+with tempfile.TemporaryDirectory() as profit_folder:
+    made_up = Path(profit_folder) / "profit.tsv"
+    line = lambda company, end, profit, unit, accrued, before: f"{company}\t{end}\t{profit}\t{unit}\t{accrued}\t{before}\n"
+    made_up.write_text("company_number\tfiscal_year_end\tprofit\tunit\tyear_of_accrual\tfiscal_year_before\n"
+                       + line("1", "2010-12-31", "5", "USD", "2010", "") + line("1", "2011-01-01", "-1", "USD", "2010", "") + line("1", "2011-12-31", "6", "USD", "2011", "2010-12-31") + line("1", "2012-12-31", "7", "USD", "2012", "2011-12-31")
+                       + line("1", "2013-12-31", "8", "USD", "2013", "2012-12-31") + line("1", "2015-12-31", "1", "USD", "2015", "") + line("1", "2010-01-02", "9", "USD", "2009", "")
+                       + line("2", "2011-12-31", "1", "CAD", "2011", "") + line("2", "2012-12-31", "2", "USD", "2012", "2011-12-31") + line("2", "2013-12-31", "3", "USD", "2013", "2012-12-31") + line("2", "2014-12-31", "4", "USD", "2014", "2013-12-31")
+                       + line("3", "2012-12-31", "2", "USD", "2012", ""), encoding="utf-8")
+    true_table, P.PROFIT_TABLE = P.PROFIT_TABLE, made_up
+    try:
+        outcomes = P.profit_outcomes({"1", "2"})
+    finally:
+        P.PROFIT_TABLE = true_table
+with tempfile.TemporaryDirectory() as list_folder:
+    made_up_queue, made_up_list = Path(list_folder) / "queue.tsv", Path(list_folder) / "left out.tsv"
+    made_up_queue.write_text("rank\tcompany_number\tsymbols_to_fetch\tstate\n1\t1\tAAA\tto fetch\n2\t2\tBBB\tto fetch\n3\t3\tCCC\tprices on disk\n4\t4\tDDD\tto fetch\n", encoding="utf-8")
+    made_up_list.write_text("company_number\trule\n2\tR1 made up\n", encoding="utf-8")
+    true_list = P.LEFT_OUT
+    try:
+        P.LEFT_OUT = made_up_list
+        with_list = [row["company_number"] for row in P.rows_to_fetch(made_up_queue)]
+        P.LEFT_OUT = Path(list_folder) / "no such list.tsv"
+        without_list = [row["company_number"] for row in P.rows_to_fetch(made_up_queue)]
+    finally:
+        P.LEFT_OUT = true_list
+CASES.append(("T43", "rows to fetch: only rows whose state is to fetch, and none of a company that stands in the list of companies left out; without a list no row is passed over", (with_list, without_list), (["1", "4"], ["1", "2", "4"])))
+CASES.append(("T42", "profit outcomes: two fiscal years that end in one calendar year both count; a fiscal year accrued before the window does not; a pair is a fiscal year and its fiscal year before, never two years with a gap between them, "
+                     "and never two currencies; a company that was not asked for is not read",
+              (outcomes[0], outcomes[1], outcomes[2]), ({"1": 5 / 6, "2": 1.0}, {"1": 1.0}, {"1": [1.0, 0.0, 1.0, 1.0, 1.0, 1.0], "2": [1.0, 1.0, 1.0, 1.0]})))
 failed = 0
 for index, (identifier, what, got, expected) in enumerate(CASES):
     if PLANT and index == 8:

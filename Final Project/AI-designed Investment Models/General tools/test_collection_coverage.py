@@ -65,6 +65,12 @@ CASES = [
     ("V29", "the IMF's series never lift an economy into tier A, and change nothing for an economy that has the BIS's series",
      [C.tier_of("AA", 0, 0, 14, FULL, IMF_FULL), C.tier_of("AA", 64, 64, 14, FULL, {}), C.tier_of("AA", 64, 64, 14, without("output"), IMF_FULL), C.tier_of("AA", 64, 64, 14, {**FULL, "prices": "quarter"}, IMF_FULL)], ["B", "A", "C", "D"]),
     ("V30", "which debt series stands behind a tier", [C.debt_basis("AA", "B", 64), C.debt_basis("AA", "C", 0), C.debt_basis("US", "A", 0), C.debt_basis("AA", "D", 0)], [C.BASIS_BIS, C.BASIS_IMF, C.BASIS_OWN, ""]),
+    # added 2026-11-30 for the student's order of 20:48 (decision record, entry 459): a company in the list of companies left out is not covered
+    ("V31", "a company of the list is not covered, whatever else holds; without the list nothing changes",
+     [C.company_covered("A", C.GROUP_PROFIT, True, True), C.company_covered("A", C.GROUP_PROFIT, True, False), C.company_covered("A", C.GROUP_PROFIT, True), C.company_covered("D", C.GROUP_PROFIT, True, True)], [False, True, True, False]),
+    ("V32", "the reason of a company of the list names its rule; an earlier condition that fails is still named first",
+     (C.company_reason("A", C.GROUP_PROFIT, True, "R1 some rule"), C.company_reason("D", C.GROUP_PROFIT, True, "R1 some rule"), C.company_reason("A", C.GROUP_NO_PROFIT, False, "R1 some rule"), C.company_reason("A", C.GROUP_PROFIT, True, "")),
+     ("left out at the student's order (entries 459 and 461): R1 some rule", "tier D: yearly series only", "processed, no profit figure (entry 394): tagged facts, no profit by fiscal year", "in coverage")),
 ]
 failed = 0
 for index, (identifier, what, got, expected) in enumerate(CASES):

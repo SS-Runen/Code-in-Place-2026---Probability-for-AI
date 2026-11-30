@@ -10,5 +10,21 @@
  "units": 21317,
  "test_units": 4264,
  "units_file_sha256": "07cd151515aa9f1c939b1250ebb39e1298dcadc1cf4819cd520fc8c08bd69672",
- "decided_by": "the student; decision record, entries 33, 126, 127, 143 and 153"
+ "decided_by": "the student; decision record, entries 33, 126, 127, 143 and 153",
+ "units_in_force": 21152,
+ "test_units_in_force": 4235,
+ "units_file_in_force_sha256": "be7e0986194aff1a129ab4babccc3037501996ac88fc5fbafcb044e4a17a7cc0",
+ "units_taken_out": 165,
+ "units_taken_out_file_sha256": "84407160a3229de3e6c2ad1201580818764443530bf61b987d9fb3caf60bc2a6",
+ "taken_out": [
+  {
+   "on": "2026-11-30T22:32:30",
+   "units": 165,
+   "of_them_on_the_test_side": 29,
+   "list": "Companies left out of the collection.tsv",
+   "list_sha256": "077847525ba4c953d7f8d7f8b1c750340b9cae56e0d90c435e93777bb1c0d5e0",
+   "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
+   "decided_by": "the student; decision record, entries 459 and 461"
+  }
+ ]
 }

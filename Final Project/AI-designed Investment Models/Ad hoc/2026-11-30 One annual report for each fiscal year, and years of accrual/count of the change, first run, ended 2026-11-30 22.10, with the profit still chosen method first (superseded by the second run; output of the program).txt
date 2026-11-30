@@ -1,0 +1,135 @@
+companies | covered 16012 | read 16012
+count | before: fiscal year ends with a value | 129199
+count | before: rows whose values come from reports filed on different days | 43133
+count | before: rows with equity above total assets | 201
+count | before: rows with money values in more than one unit | 501
+count | before: rows with physical assets, net, above total assets | 190
+count | before: rows with total assets below zero | 10
+count | before: values | 1870450
+count | companies without a file of tagged facts | 927
+count | now (agreeing reports): C07 was a main tag before and is the largest of the family now | 439
+count | now (agreeing reports): C12 was a net tag before and is the gross tag now | 128
+count | now (agreeing reports): companies with a fiscal year left out | 48
+count | now (agreeing reports): companies with a value set aside | 123
+count | now (agreeing reports): corrected, contradiction 'equity above total assets' | 31
+count | now (agreeing reports): corrected, contradiction 'physical assets, net, above total assets' | 12
+count | now (agreeing reports): corrected, contradiction 'total assets below zero' | 7
+count | now (agreeing reports): fiscal year ends that had a value before and have none now | 63
+count | now (agreeing reports): fiscal year ends with a value | 129136
+count | now (agreeing reports): fiscal years corrected by reading another annual report | 46
+count | now (agreeing reports): fiscal years left out | 63
+count | now (agreeing reports): left out, contradiction 'equity above total assets' | 46
+count | now (agreeing reports): left out, contradiction 'physical assets, net, above total assets' | 14
+count | now (agreeing reports): left out, contradiction 'total assets below zero' | 6
+count | now (agreeing reports): of those, fiscal year ends left out as contradictory | 63
+count | now (agreeing reports): values | 1852344
+count | now (agreeing reports): values read from another annual report than the row's | 42122
+count | now (agreeing reports): values set aside because they stand in another unit than the row's currency | 232
+count | now (none): C07 was a main tag before and is the largest of the family now | 434
+count | now (none): C12 was a net tag before and is the gross tag now | 126
+count | now (none): companies whose rows and profits stand in more than one currency over the fiscal years | 5
+count | now (none): companies with a fiscal year left out | 48
+count | now (none): companies with a value set aside | 131
+count | now (none): corrected, contradiction 'equity above total assets' | 31
+count | now (none): corrected, contradiction 'physical assets, net, above total assets' | 12
+count | now (none): corrected, contradiction 'total assets below zero' | 7
+count | now (none): fiscal year ends that had a value before and have none now | 63
+count | now (none): fiscal year ends with a value | 129136
+count | now (none): fiscal years corrected by reading another annual report | 46
+count | now (none): fiscal years left out | 63
+count | now (none): left out, contradiction 'equity above total assets' | 46
+count | now (none): left out, contradiction 'physical assets, net, above total assets' | 14
+count | now (none): left out, contradiction 'total assets below zero' | 6
+count | now (none): of those, fiscal year ends left out as contradictory | 63
+count | now (none): of those, rows in another currency than the profit | 0
+count | now (none): of those, rows in which a year fact begins on another day than the profit's period | 85
+count | now (none): of those, rows read from the report of the profit | 127248
+count | now (none): rows whose values come from more than one report (must be 0) | 0
+count | now (none): rows with a profit | 127324
+count | now (none): rows with a profit and a year fact | 123188
+count | now (none): rows with money values in more than one unit (must be 0) | 0
+count | now (none): values | 1812008
+count | now (none): values read from another annual report than the row's | 0
+count | now (none): values set aside because they stand in another unit than the row's currency | 258
+count | periods: companies with a period that shares days with another | 717
+count | periods: companies with such fiscal years | 508
+count | periods: fiscal years that share days with another listed period of the company | 2232
+count | periods: fiscal years that share their year of accrual with another fiscal year of the company | 1444
+count | periods: fiscal years whose year of accrual is not the calendar year of the fiscal year end | 19700
+count | periods: fiscal years with a fiscal year before among the listed periods (it ends at most 7 days from the day before they begin) | 111137
+count | periods: of those, fiscal years that begin on the day after the fiscal year before ends | 110831
+count | periods: of those, fiscal years that share 300 days or more | 513
+count | periods: of those, fiscal years that share at most 7 days | 375
+count | periods: of those, pairs in which the earlier is the fiscal year before of the later | 110431
+count | periods: pairs 'this fiscal year against the fiscal year before', in one currency | 111137
+count | periods: pairs of fiscal year ends 350 to 380 days apart that follow each other in the table (the rule of the AI's earlier answer) | 110485
+count | profit: fiscal years before | 127531
+count | profit: fiscal years before that have no profit now (a calculated profit whose two facts come from two reports or begin on different days) | 7
+count | profit: fiscal years now | 127524
+count | profit: fiscal years now that had no profit before | 0
+count | profit: of those, by method 7 | 5
+count | profit: of those, by method 8 | 2
+item (none) | B_amortization_of_intangibles | same value 48816 | another value or unit 172 | before only 5462 | now only 0
+item (none) | B_deposits | same value 9521 | another value or unit 36 | before only 347 | now only 0
+item (none) | B_interest_expense | same value 68945 | another value or unit 196 | before only 3186 | now only 0
+item (none) | B_interest_income | same value 9933 | another value or unit 17 | before only 259 | now only 0
+item (none) | B_net_interest_income | same value 19632 | another value or unit 54 | before only 2167 | now only 0
+item (none) | B_noninterest_expense | same value 9215 | another value or unit 19 | before only 88 | now only 0
+item (none) | B_noninterest_income | same value 9034 | another value or unit 17 | before only 133 | now only 0
+item (none) | C02 | same value 115583 | another value or unit 454 | before only 1120 | now only 0
+item (none) | C03 | same value 125755 | another value or unit 1450 | before only 474 | now only 0
+item (none) | C03_owners | same value 116553 | another value or unit 365 | before only 2116 | now only 0
+item (none) | C04 | same value 120646 | another value or unit 1256 | before only 412 | now only 0
+item (none) | C05 | same value 89775 | another value or unit 451 | before only 2969 | now only 0
+item (none) | C06 | same value 40693 | another value or unit 83 | before only 4398 | now only 0
+item (none) | C07 | same value 96250 | another value or unit 726 | before only 1946 | now only 0
+item (none) | C07_wide_net | same value 1566 | another value or unit 5 | before only 80 | now only 199
+item (none) | C08 (any family) | same value 125182 | another value or unit 341 | before only 6046 | now only 0
+item (none) | C09_finance_lease_liability | same value 9762 | another value or unit 9 | before only 520 | now only 0
+item (none) | C09_future_minimum_operating_lease_payments | same value 29205 | another value or unit 41 | before only 1125 | now only 0
+item (none) | C09_lease_liabilities_international | same value 2617 | another value or unit 3 | before only 362 | now only 0
+item (none) | C09_operating_lease_liability | same value 29200 | another value or unit 20 | before only 922 | now only 0
+item (none) | C10_balance_sheet_count | same value 84237 | another value or unit 222 | before only 2846 | now only 0
+item (none) | C10_cover_page_count | same value 92343 | another value or unit 0 | before only 46 | now only 0
+item (none) | C10_issued | same value 90531 | another value or unit 235 | before only 2347 | now only 0
+item (none) | C10_weighted_average_basic | same value 80882 | another value or unit 156 | before only 6459 | now only 0
+item (none) | C10_weighted_average_diluted | same value 75878 | another value or unit 161 | before only 6470 | now only 0
+item (none) | C11 | same value 89138 | another value or unit 919 | before only 3588 | now only 0
+item (none) | C11_wide_net | same value 16079 | another value or unit 203 | before only 341 | now only 2321
+item (none) | C12 | same value 96634 | another value or unit 318 | before only 2063 | now only 0
+item (none) | H03 | same value 93117 | another value or unit 338 | before only 2456 | now only 0
+item (none) | I_claims_and_benefits | same value 2322 | another value or unit 56 | before only 85 | now only 0
+item (none) | I_premiums_earned | same value 2115 | another value or unit 6 | before only 129 | now only 0
+item (none) | ALL ITEMS | same value 1801159 | another value or unit 8329 | before only 60962 | now only 2520
+item (agreeing reports) | B_amortization_of_intangibles | same value 52625 | another value or unit 183 | before only 1642 | now only 0
+item (agreeing reports) | B_deposits | same value 9719 | another value or unit 38 | before only 147 | now only 0
+item (agreeing reports) | B_interest_expense | same value 71132 | another value or unit 201 | before only 994 | now only 0
+item (agreeing reports) | B_interest_income | same value 10114 | another value or unit 17 | before only 78 | now only 0
+item (agreeing reports) | B_net_interest_income | same value 21114 | another value or unit 58 | before only 681 | now only 0
+item (agreeing reports) | B_noninterest_expense | same value 9272 | another value or unit 20 | before only 30 | now only 0
+item (agreeing reports) | B_noninterest_income | same value 9124 | another value or unit 18 | before only 42 | now only 0
+item (agreeing reports) | C02 | same value 116319 | another value or unit 491 | before only 347 | now only 0
+item (agreeing reports) | C03 | same value 125918 | another value or unit 1455 | before only 306 | now only 0
+item (agreeing reports) | C03_owners | same value 118031 | another value or unit 389 | before only 614 | now only 0
+item (agreeing reports) | C04 | same value 120908 | another value or unit 1261 | before only 145 | now only 0
+item (agreeing reports) | C05 | same value 91689 | another value or unit 464 | before only 1042 | now only 0
+item (agreeing reports) | C06 | same value 43981 | another value or unit 84 | before only 1109 | now only 0
+item (agreeing reports) | C07 | same value 97349 | another value or unit 731 | before only 842 | now only 0
+item (agreeing reports) | C07_wide_net | same value 1614 | another value or unit 5 | before only 32 | now only 58
+item (agreeing reports) | C08 (any family) | same value 129236 | another value or unit 359 | before only 1974 | now only 0
+item (agreeing reports) | C09_finance_lease_liability | same value 10174 | another value or unit 10 | before only 107 | now only 0
+item (agreeing reports) | C09_future_minimum_operating_lease_payments | same value 29938 | another value or unit 43 | before only 390 | now only 0
+item (agreeing reports) | C09_lease_liabilities_international | same value 2834 | another value or unit 5 | before only 143 | now only 0
+item (agreeing reports) | C09_operating_lease_liability | same value 29860 | another value or unit 25 | before only 257 | now only 0
+item (agreeing reports) | C10_balance_sheet_count | same value 86190 | another value or unit 235 | before only 880 | now only 0
+item (agreeing reports) | C10_cover_page_count | same value 92343 | another value or unit 0 | before only 46 | now only 0
+item (agreeing reports) | C10_issued | same value 92136 | another value or unit 247 | before only 730 | now only 0
+item (agreeing reports) | C10_weighted_average_basic | same value 85697 | another value or unit 163 | before only 1637 | now only 0
+item (agreeing reports) | C10_weighted_average_diluted | same value 80694 | another value or unit 171 | before only 1644 | now only 0
+item (agreeing reports) | C11 | same value 91521 | another value or unit 925 | before only 1199 | now only 0
+item (agreeing reports) | C11_wide_net | same value 16343 | another value or unit 205 | before only 75 | now only 679
+item (agreeing reports) | C12 | same value 97787 | another value or unit 343 | before only 885 | now only 0
+item (agreeing reports) | H03 | same value 94805 | another value or unit 377 | before only 729 | now only 0
+item (agreeing reports) | I_claims_and_benefits | same value 2376 | another value or unit 56 | before only 31 | now only 0
+item (agreeing reports) | I_premiums_earned | same value 2178 | another value or unit 7 | before only 65 | now only 0
+item (agreeing reports) | ALL ITEMS | same value 1843021 | another value or unit 8586 | before only 18843 | now only 737

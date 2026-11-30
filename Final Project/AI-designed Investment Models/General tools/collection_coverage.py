@@ -41,6 +41,10 @@ The groups of companies, from the data path of the companies table and the files
   no data on any path                           everything else
 
 An economy is covered if its tier is A, B or C and it has a covered company.
+
+Added 2026-11-30 at the student's order of 20:48 (decision record, entry 459): a company that stands in the list `Companies left out of the collection.tsv` is not covered, whatever its tier and group.
+The list is kept by `General tools/find_companies_to_leave_out.py` (stage 6b), which finds the companies whose reporting currency changes over their fiscal years and those with a purchase obligation tagged in a unit
+that is no currency. Its rows are never taken out by a program, so a company that left the coverage once stays out at every later build. The column reason of companies.tsv names the rule.
 Leaving a company out of coverage deletes nothing: the list of companies, the processed tables and the master split stay as they are; the collection programs skip what is outside (decision record, entry 234: a dropped company stays on record).
 The list is the state of the files at the time of the build. A later build that would change the set of covered companies is refused unless --covered-set-may-change is given, so that the student's list does not move unnoticed.
 
@@ -70,6 +74,7 @@ DEFAULT_COMPANIES = PROJECT / "Ad hoc" / "2026-11-27 Philippines, missing econom
 DEFAULT_READINGS = PROJECT / "Ad hoc" / "2026-11-27 Philippines, missing economy data, progress and cost" / "sources read by program (all areas).tsv"
 DEFAULT_TEXT_RUN = PROJECT / "Ad hoc" / "2026-11-26 Search methods" / "run on the remaining reports" / "spot checks"
 DEFAULT_IMF_PROGRAM = PROJECT / "Ad hoc" / "2026-11-30 IMF data for the gaps of the economies" / "imf_coverage.py"
+DEFAULT_LEFT_OUT = PROJECT / "Companies left out of the collection.tsv"   # the list of stage 6b; an absent file is an empty list
 FIRST_YEAR, LAST_YEAR = 2010, 2025
 ENOUGH_QUARTERS, ENOUGH_YEARS, ENOUGH_INDICATORS, ENOUGH_MONTHS = 48, 12, 10, 144
 GOVERNMENT, PRIVATE = "credit to general government", "credit to the private non-financial sector"
@@ -93,7 +98,8 @@ GROUP_NONE = "no data on any path"
 GROUPS = (GROUP_PROFIT, GROUP_TEXT_AGENT, GROUP_TEXT_NO_REQUEST, GROUP_NO_PROFIT, GROUP_STATEMENTS, GROUP_TEXT_WAITING, GROUP_NONE)
 PROCESSED_GROUPS = (GROUP_PROFIT, GROUP_TEXT_AGENT, GROUP_TEXT_NO_REQUEST, GROUP_NO_PROFIT, GROUP_STATEMENTS)
 DECIDED_IN = ("decision record, entries 385 (tiers A, B and C; the student's order of 2026-11-27, 14:38), 387 (tier C stays), 394 (only companies processed so far that have a profit figure; the student's decision of 2026-11-27, 15:59) "
-              "and 413 (the IMF's yearly debt series may stand in for the BIS's quarterly one in tiers B and C; the student's decision of 2026-11-30, 09:57)")
+              "413 (the IMF's yearly debt series may stand in for the BIS's quarterly one in tiers B and C; the student's decision of 2026-11-30, 09:57) "
+              "and 459 (companies whose reporting currency changes over their fiscal years, and companies with a purchase obligation in a unit that is no currency, leave the list of targets; the student's order of 2026-11-30, 20:48)")
 MAX_ROWS = 2_000_000
 MAX_ANSWER_FILES = 50_000
 
@@ -212,19 +218,21 @@ def has_profit_figure(group: str, net_income_in_the_text_run: bool) -> bool:
     return group == GROUP_PROFIT or (group in (GROUP_TEXT_AGENT, GROUP_TEXT_NO_REQUEST) and net_income_in_the_text_run)
 
 
-def company_covered(tier: str, group: str, profit_figure: bool) -> bool:
-    """The rule on companies (entries 385, 387 and 394): the tier is covered, the company was processed, and it has a profit figure. Pure."""
-    return covered(tier) and group in PROCESSED_GROUPS and profit_figure
+def company_covered(tier: str, group: str, profit_figure: bool, left_out: bool = False) -> bool:
+    """The rule on companies (entries 385, 387, 394 and 459): the tier is covered, the company was processed, it has a profit figure, and it does not stand in the list of companies left out. Pure."""
+    return covered(tier) and group in PROCESSED_GROUPS and profit_figure and not left_out
 
 
-def company_reason(tier: str, group: str, profit_figure: bool) -> str:
-    """Why a company is in coverage or outside it; the first condition that fails is named."""
+def company_reason(tier: str, group: str, profit_figure: bool, left_out_rule: str = "") -> str:
+    """Why a company is in coverage or outside it; the first condition that fails is named. left_out_rule: the rule of the company's row in the list of companies left out, or '' if it has none."""
     if not covered(tier):
         return reason(tier)
     if group not in PROCESSED_GROUPS:
         return f"not processed when the list was limited (entry 394): {group}"
     if not profit_figure:
         return f"processed, no profit figure (entry 394): {group}"
+    if left_out_rule:
+        return f"left out at the student's order (entries 459 and 461): {left_out_rule}"
     return "in coverage"
 
 
@@ -292,6 +300,8 @@ def command_build(arguments: argparse.Namespace) -> int:
     downloads = PROJECT / "Data downloads"
     imf, imf_files = imf_counts(Path(arguments.imf_program))
     economies = tiers_of_economies(sorted({row["home_economy"] for row in companies}), readings, downloads, imf)
+    left_out_file = Path(arguments.left_out)
+    left_out = {row["company_number"]: row["rule"] for row in table(left_out_file)} if left_out_file.is_file() else {}
     counts: dict[str, Counter] = defaultdict(Counter)
     company_rows = []
     for row in companies:
@@ -299,14 +309,14 @@ def command_build(arguments: argparse.Namespace) -> int:
         tier = economies[code]["tier"]
         group = group_of(row["data_path"], number in requests, number in answered)
         profit_figure = has_profit_figure(group, number in with_net_income)
-        is_covered = company_covered(tier, group, profit_figure)
+        is_covered = company_covered(tier, group, profit_figure, number in left_out)
         counts[code]["companies"] += 1
         counts[code]["covered"] += is_covered
         counts[code]["profit"] += row["data_path"] == "tagged facts, profit by fiscal year"
         counts[code]["five"] += int(row["years_with_profit_and_price"] or 0) >= 5
         company_rows.append({"company_number": number, "side": row["side"], "home_economy": code, "tier": tier, "tier_covered": "yes" if covered(tier) else "no", "group": group,
                              "processed": "yes" if group in PROCESSED_GROUPS else "no", "profit_figure": "yes" if profit_figure else "no", "covered": "yes" if is_covered else "no",
-                             "reason": company_reason(tier, group, profit_figure), "data_path": row["data_path"]})
+                             "reason": company_reason(tier, group, profit_figure, left_out.get(number, "")), "data_path": row["data_path"]})
     now_covered = {row["company_number"] for row in company_rows if row["covered"] == "yes"}
     earlier_table = out / "companies.tsv"
     if earlier_table.is_file():
@@ -337,7 +347,9 @@ def command_build(arguments: argparse.Namespace) -> int:
     economies_by_tier = Counter(row["tier"] for row in economy_rows if row["home_economy"] != "(none)")
     answer_files = sorted((text_run / "answers").glob("*.tsv"))
     record = {"written": time.strftime("%Y-%m-%d %H:%M:%S"), "program": "General tools/collection_coverage.py", "program_sha256": sha256_file(Path(__file__)),
-              "rule": f"a company is covered if its home economy is in tier {', '.join(COVERED_TIERS)}, it was processed when the list was limited, and it has a profit figure; an economy is covered if its tier is covered and it has a covered company",
+              "rule": f"a company is covered if its home economy is in tier {', '.join(COVERED_TIERS)}, it was processed when the list was limited, it has a profit figure, and it does not stand in the list of companies left out; an economy is covered if its tier is covered and it has a covered company",
+              "list_of_companies_left_out": {"file": str(left_out_file.resolve().relative_to(PROJECT)) if left_out_file.is_file() else "no such file", "sha256": sha256_file(left_out_file) if left_out_file.is_file() else "", "companies": len(left_out),
+                                             "of_them_covered_but_for_the_list": sum(1 for row in company_rows if row["reason"].startswith("left out at the student's order"))},
               "decided_in": DECIDED_IN, "tier_definitions": TIERS, "groups_that_count_as_processed": list(PROCESSED_GROUPS),
               "inputs": {str(Path(path).resolve().relative_to(PROJECT)): sha256_file(Path(path)) for path in [arguments.companies, arguments.readings, text_run / "order of the spot checks.txt", text_run / "accepted values.tsv"]
                          + [downloads / economy_files.BIS_FILES[name][0] for name in (GOVERNMENT, PRIVATE)] + [downloads / "World Bank" / "countries.json"]},
@@ -370,6 +382,7 @@ def command_show(arguments: argparse.Namespace) -> int:
         if members:
             print(f"group, tiers A to C | {group} | companies {len(members)} | with a profit figure {sum(1 for row in members if row['profit_figure'] == 'yes')} | covered {sum(1 for row in members if row['covered'] == 'yes')}")
     print(f"companies | {len(companies)} | in tiers A to C | {len(in_tiers)} | covered | {sum(1 for row in companies if row['covered'] == 'yes')} | not covered | {sum(1 for row in companies if row['covered'] == 'no')}")
+    print(f"left out by the list of stage 6b, covered but for it | {sum(1 for row in companies if row['reason'].startswith(chr(108) + 'eft out at the student'))}")
     print("economies covered | " + " ".join(row["home_economy"] for row in economies if row["covered"] == "yes"))
     print("economies of a covered tier without a covered company | " + " ".join(row["home_economy"] for row in economies if row["covered"] == "no" and row["tier_covered"] == "yes"))
     print("economies of tiers that are not covered | " + " ".join(row["home_economy"] for row in economies if row["tier_covered"] == "no" and row["home_economy"] != "(none)"))
@@ -387,6 +400,7 @@ def main(argv: list[str]) -> int:
             sub.add_argument("--readings", default=str(DEFAULT_READINGS), help="the table of readings: family, frequency, key_areas_present")
             sub.add_argument("--text-run", default=str(DEFAULT_TEXT_RUN), help="the folder \"spot checks\" of the report-text run: the fixed order of requests, the answer files, the table of accepted values")
             sub.add_argument("--imf-program", default=str(DEFAULT_IMF_PROGRAM), help="the analysis program whose function imf_by_economy counts the IMF's series on disk")
+            sub.add_argument("--left-out", default=str(DEFAULT_LEFT_OUT), help="the list of companies left out (stage 6b); another path only in tests")
             sub.add_argument("--overwrite", action="store_true", help="replace this program's own tables")
             sub.add_argument("--covered-set-may-change", action="store_true", help="allow a build that changes which companies are covered; only at the student's order")
     arguments = parser.parse_args(argv)

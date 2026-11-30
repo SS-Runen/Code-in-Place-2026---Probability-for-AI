@@ -139,6 +139,32 @@ def main() -> int:
         outcome = "refused"
     report("S5.8", "a table that has no copy is refused", "refused", outcome)
 
+    # 7. Units taken out of a split (added 2026-11-30): a second split on the same units, so that the copies and readings above stay as they are.
+    quiet(split.command_make, argparse.Namespace(**{**vars(make), "split_name": "taken"}))
+    drawn = split.read_sides(splits / "taken")
+    going = [unit for unit, _stratum in units[:7]] + ["V0001", "NEVER-IN-THE-SPLIT"]
+    out_list = folder / "units to take out.tsv"
+    out_list.write_text("company_number\trule\n" + "".join(f"{unit}\tmade up\n" for unit in going), encoding="utf-8")
+    take = argparse.Namespace(split_name="taken", list=str(out_list), unit_column="company_number", delimiter="\t", reason="simulated", decided_by="test", splits_folder=str(splits), overwrite=False)
+    report("S7.1", "taking units out without --overwrite is refused and changes nothing", (2, drawn), (quiet(split.command_take_out, take), split.read_sides(splits / "taken")))
+    take.overwrite = True
+    report("S7.2", "taking units out succeeds", 0, quiet(split.command_take_out, take))
+    after = split.read_sides(splits / "taken")
+    report("S7.3", "the units named are gone, a unit that was never in the split changes nothing, and every unit that stays keeps the side of the draw", (127 - 8, True), (len(after), all(drawn[unit] == value for unit, value in after.items())))
+    report("S7.4", "the units taken out are kept with the side they had", {unit: drawn[unit] for unit in going[:8]}, split.read_taken_out(splits / "taken"))
+    report("S7.5", "check passes: the sides of the draw hold for the units in force and the units taken out together, and the units file as drawn is built again with its SHA-256", 0, quiet(split.command_check, argparse.Namespace(split_name="taken", splits_folder=str(splits))))
+    report("S7.6", "a fresh draw on the units that stay would give other sides to some of them (which is why the draw is kept)", True,
+           any(side != after[unit][1] for unit, side in split.assign_sides([(unit, stratum) for unit, (stratum, _side) in after.items()], "simulated seed", "taken", 1, 5).items()))
+    report("S7.7", "taking the same units out again changes nothing", (0, after), (quiet(split.command_take_out, take), split.read_sides(splits / "taken")))
+    report("S7.8", "the register has two lines for the split: the draw and the taking out", 2, sum(1 for line in open(splits / "Split register.md", encoding="utf-8") if line.startswith("| taken |")))
+    quiet(split.command_copy, argparse.Namespace(**{**vars(copy), "split_name": "taken"}))
+    copied = [row["company_number"] for side_folder in ("training", "test (locked)") for row in csv.DictReader(open(splits / "taken" / side_folder / data.name, newline="", encoding="utf-8"), delimiter="\t")]
+    report("S7.9", "a copy of a table holds no row of a unit that was taken out", (2 * (127 - 8), False), (len(copied), any(unit in copied for unit in going)))
+    taken_path = splits / "taken" / split.TAKEN_OUT_FILE
+    taken_text = taken_path.read_text(encoding="utf-8")
+    taken_path.write_text(taken_text.replace(",training,", ",test,", 1) if ",training," in taken_text else taken_text.replace(",test,", ",training,", 1), encoding="utf-8")
+    report("S7.10", "check fails after the side of a unit that was taken out was changed by hand", 1, quiet(split.command_check, argparse.Namespace(split_name="taken", splits_folder=str(splits))))
+
     # 6. A changed units.csv is found by check (done last, because it spoils the split).
     path = splits / "trial" / "units.csv"
     text = path.read_text(encoding="utf-8").split("\n")

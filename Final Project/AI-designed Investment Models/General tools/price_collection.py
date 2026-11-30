@@ -72,6 +72,7 @@ SIZES_CONVERTED = PROJECT / "Ad hoc" / "2026-11-27 Philippines, missing economy 
 SCOPE_PROGRAM = PROJECT / "Ad hoc" / "2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)" / "scope_of_collection.py"
 KEY_TABLE = PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"
 PROFIT_TABLE = PROJECT / "Processed data" / "Company profit" / "profit by company and year.tsv"
+LEFT_OUT = PROJECT / "Companies left out of the collection.tsv"   # the list of stage 6b; the loop sends no request for a company that stands in it
 PROVIDER_LIST = DOWNLOADS / "Tiingo" / "supported_tickers.zip (unpacked)" / "supported_tickers.csv"
 TIINGO_HEADER_FILE = PROJECT / "Keys (never commit)" / "tiingo auth header.txt"
 ALPHA_VANTAGE_KEY_FILE = PROJECT / "Keys (never commit)" / "alpha vantage key.txt"  # never opened by this tool: the download gate reads it for the request alone
@@ -384,18 +385,24 @@ def covered_companies() -> list[dict]:
 
 
 def profit_outcomes(training: set[str]) -> tuple[dict[str, float], dict[str, float], dict[str, list[float]]]:
-    """From the profit table, for the companies given: ({company: O1}, {company: O2}, {company: [1.0 or 0.0 per fiscal year, profit above zero]})."""
-    by_company: dict[str, dict[int, float]] = defaultdict(dict)
+    """From the profit table, for the companies given: ({company: O1}, {company: O2}, {company: [1.0 or 0.0 per fiscal year, profit above zero]}).
+
+    Changed on 2026-11-30 at the student's order of 21:42 (decision record, entry 461: "List profits under the year they were accrued"). Every fiscal year of the profit table counts, each under the period in which it
+    was accrued: a fiscal year is inside the window if its year of accrual (the table's column: the calendar year in which most of its days lie) is FIRST_YEAR to LAST_YEAR. A pair for O2 is a fiscal year and its fiscal
+    year before (the table's column: the listed period that ends at most seven days from the day before this one begins), both inside the window and both in one currency.
+    Until then a profit was filed under the calendar year of its fiscal year end: of two fiscal years that end in one calendar year only the later was kept, two fiscal years were paired if their calendar years followed
+    each other, whatever lay between them, and the currency was not looked at (`Ad hoc/2026-11-30 Partial run and data quality check/answer on whether code changes are necessary (written by the AI, 2026-11-30).md`).
+    No period is merged or left out here: two periods of one company that overlap are two fiscal years, as the table lists them."""
+    by_company: dict[str, dict[str, tuple[float, str, str]]] = defaultdict(dict)   # company -> fiscal year end -> (profit, currency, fiscal year before)
     for row in table(PROFIT_TABLE):
-        year = int(row["fiscal_year_end"][:4])
-        if row["company_number"] in training and FIRST_YEAR <= year <= LAST_YEAR:
-            by_company[row["company_number"]][year] = float(row["profit"])
+        if row["company_number"] in training and FIRST_YEAR <= int(row["year_of_accrual"]) <= LAST_YEAR:
+            by_company[row["company_number"]][row["fiscal_year_end"]] = (float(row["profit"]), row["unit"], row["fiscal_year_before"])
     positive, rose, yearly = {}, {}, {}
     for number, profits in by_company.items():
-        yearly[number] = [1.0 if value > 0 else 0.0 for value in profits.values()]
+        yearly[number] = [1.0 if value > 0 else 0.0 for value, _unit, _before in profits.values()]
         if len(profits) >= MIN_PERIODS:
             positive[number] = sum(yearly[number]) / len(profits)
-        pairs = [profits[year] > profits[year - 1] for year in profits if year - 1 in profits]
+        pairs = [value > profits[before][0] for value, unit, before in profits.values() if before in profits and profits[before][1] == unit]
         if len(pairs) >= MIN_PERIODS:
             rose[number] = sum(pairs) / len(pairs)
     return positive, rose, yearly
@@ -681,10 +688,23 @@ def gate_call(provider: str, gate: Path, symbol: str, moment: float) -> tuple[li
     return [sys.executable, "-I", "-B", str(gate), "fetch", "--url", address, "--source", provider, "--name", name, "--terms", terms, "--who", who, "--max-bytes", str(MAX_PRICE_BYTES), *key, "--skip-size-request"], name
 
 
+def companies_left_out() -> set[str]:
+    """The company numbers of the list of companies left out (stage 6b, `Companies left out of the collection.tsv`); an absent file is an empty list."""
+    return {row["company_number"] for row in table(LEFT_OUT)} if LEFT_OUT.is_file() else set()
+
+
+def rows_to_fetch(queue_file: Path) -> list[dict]:
+    """The rows of a queue file that are still to fetch, without the rows of a company that stands in the list of companies left out.
+    Added 2026-11-30 (decision record, entry 461: such a company is "barred from consideration or processing by the pipeline"): the loop reads the queue file it is given and does not look at the coverage,
+    so a queue written before a company was listed would still name it. With this, no request is sent for a listed company, whatever queue file is given."""
+    left_out = companies_left_out()
+    return [row for row in table(queue_file) if row["state"] == "to fetch" and row["company_number"] not in left_out]
+
+
 def fetch_batch(provider: str, max_requests: int, run: bool, pause: float, gate: Path, queue_file: Path | None = None, reserve_for_the_first: bool = True) -> tuple[int, int, str | None]:
     """One batch of requests to a provider, never above its allowance. Returns (requests made, price files accepted, why it stopped early or None).
     `queue_file`: the queue to read; None for this tool's own `price queue.tsv`. `reserve_for_the_first`: see provider_plan."""
-    queue = [row for row in table(queue_file or OUT / "price queue.tsv") if row["state"] == "to fetch"]
+    queue = rows_to_fetch(queue_file or OUT / "price queue.tsv")
     wanted = provider_plan(provider, queue, reserve_for_the_first)
     left = allowance(time.time(), request_history(provider), LIMITS[provider])
     chosen = wanted[:max(0, min(max_requests, int(min(left["requests now"], 10 ** 9))))]
@@ -763,11 +783,13 @@ def command_collect(arguments: argparse.Namespace) -> int:
     if arguments.queue_file:  # another queue than this tool's own (the queue of the keyed draw): its order is fixed, so this tool's weights and queue are not built anew during the run
         arguments.no_rebuild = True
         print(f"queue | {queue_file.name} | its order is fixed: the weights and the queue of this tool are left as they are | the second provider takes {'what the first cannot take this month' if reserve else 'the next current symbols of the queue'}", flush=True)
+    listed = companies_left_out()
+    print(f"left out | companies in the list of companies left out {len(listed)} | rows of the queue still to fetch that are passed over because their company is in that list {sum(1 for row in table(queue_file) if row['state'] == 'to fetch' and row['company_number'] in listed)}", flush=True)
     while True:
         if (OUT / "STOP").exists():
             print("ended | a file named STOP lies in the folder")
             break
-        queue, waits = [row for row in table(queue_file) if row["state"] == "to fetch"], {}
+        queue, waits = rows_to_fetch(queue_file), {}
         for provider in providers:
             if provider in halted:
                 continue

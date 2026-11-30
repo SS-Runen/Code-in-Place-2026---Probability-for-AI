@@ -16,6 +16,12 @@ Commands
   check   Decide the sides again from the register's entry and compare with units.csv; count the shares per stratum.
   copy    Write the training copy and the test copy of one processed table, by the unit of each row. Rows whose unit is
           not in the split are left out and counted.
+  take-out  (added 2026-11-30 at the student's orders of 20:48 and 21:42; decision record, entries 459 and 461: companies that are left out of the collection, "and their associated training or test data rows are to be removed")
+          Take units out of a split that was drawn, WITHOUT deciding any side again. The units named in a list are taken out of units.csv and written, with their stratum and the side they had, into "units taken out.csv"
+          beside it; the entry of the split and the register get the new counts (the register gets a new line, no line is changed). The side of every unit that stays is the side of the draw. If the split were made again
+          from the smaller list, the number of test units of a stratum could change and units near the cut could change sides; that is why the draw is kept and units are only taken out.
+          After it, check decides the sides again for the units in force together with the units taken out, and builds the units file as drawn again from the two files; its SHA-256 must be the one of the entry.
+          A copy of a table (command copy) leaves the rows of a unit that was taken out in neither copy, as for any unit that is not in the split.
 
 Nothing is replaced unless the person running the script passes --overwrite.
 
@@ -28,6 +34,7 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -37,6 +44,8 @@ DEFAULT_SPLITS_FOLDER = PROJECT / "Data splits"
 MAX_ROWS = 20_000_000
 SIDES = ("training", "test")
 SIDE_FOLDERS = {"training": "training", "test": "test (locked)"}
+TAKEN_OUT_FILE = "units taken out.csv"
+TAKEN_OUT_COLUMNS = ["unit", "stratum", "side_as_drawn", "taken_out_on", "reason"]
 
 
 def order_key(seed_text: str, split_name: str, stratum: str, unit: str) -> str:
@@ -95,6 +104,25 @@ def read_sides(split_folder: Path) -> dict[str, tuple[str, str]]:
     return found
 
 
+def read_taken_out(split_folder: Path) -> dict[str, tuple[str, str]]:
+    """Return {unit: (stratum, side as drawn)} of the units that were taken out of a split after it was drawn; {} if none were."""
+    path = split_folder / TAKEN_OUT_FILE
+    if not path.is_file():
+        return {}
+    with open(path, newline="", encoding="utf-8") as handle:
+        return {row["unit"]: (row["stratum"], row["side_as_drawn"]) for row in csv.DictReader(handle)}
+
+
+def units_file_text(units: dict[str, tuple[str, str]]) -> str:
+    """The text of a units file for {unit: (stratum, side)}: the header and one line for each unit, in the order of (unit, stratum) as texts, exactly as command make writes it. Pure."""
+    buffer = io.StringIO(newline="")
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(["unit", "stratum", "side"])
+    for unit, stratum in sorted((unit, stratum) for unit, (stratum, _side) in units.items()):
+        writer.writerow([unit, stratum, units[unit][1]])
+    return buffer.getvalue()
+
+
 def parse_share(text: str) -> tuple[int, int]:
     numerator, _, denominator = text.partition("/")
     return int(numerator), int(denominator)
@@ -141,15 +169,27 @@ def command_check(arguments: argparse.Namespace) -> int:
     with open(split_folder / "split entry.json", encoding="utf-8") as handle:
         entry = json.load(handle)
     stored = read_sides(split_folder)
+    taken = read_taken_out(split_folder)
+    in_both = sorted(set(stored) & set(taken))
+    drawn = {**taken, **stored}   # the units as they were drawn: those in force and those taken out since, each with the side it got
     numerator, denominator = parse_share(entry["share"])
-    again = assign_sides([(unit, stratum) for unit, (stratum, _side) in stored.items()], entry["seed_text"], entry["split"], numerator, denominator)
-    differing = sum(1 for unit, (_stratum, side) in stored.items() if again[unit] != side)
+    again = assign_sides([(unit, stratum) for unit, (stratum, _side) in drawn.items()], entry["seed_text"], entry["split"], numerator, denominator)
+    differing = sum(1 for unit, (_stratum, side) in drawn.items() if again[unit] != side)
     per_stratum: dict[str, list[int]] = {}
-    for _unit, (stratum, side) in stored.items():
+    for _unit, (stratum, side) in drawn.items():
         counts = per_stratum.setdefault(stratum, [0, 0])
         counts[side == "test"] += 1
-    failures = differing
-    print(f"units | {len(stored)} | sides that differ from a fresh calculation | {differing}")
+    failures = differing + len(in_both)
+    print(f"units | {len(drawn)} | sides that differ from a fresh calculation | {differing}")
+    if taken or "units_taken_out" in entry:
+        as_drawn = hashlib.sha256(units_file_text(drawn).encode("utf-8")).hexdigest()
+        same_file = as_drawn == entry.get("units_file_sha256")
+        same_counts = (len(stored), sum(1 for _stratum, side in stored.values() if side == "test"), len(taken)) == (entry.get("units_in_force"), entry.get("test_units_in_force"), entry.get("units_taken_out"))
+        same_force = sha256_of(split_folder / "units.csv") == entry.get("units_file_in_force_sha256")
+        failures += (not same_file) + (not same_counts) + (not same_force)
+        print(f"units taken out | {len(taken)} | of them on the training side {sum(1 for _stratum, side in taken.values() if side == 'training')} | on the test side {sum(1 for _stratum, side in taken.values() if side == 'test')} | in both files {len(in_both)}")
+        print(f"units in force | {len(stored)} | on the test side {sum(1 for _stratum, side in stored.values() if side == 'test')} | counts equal to the entry | {'yes' if same_counts else 'NO'} | units.csv has the SHA-256 of the entry | {'yes' if same_force else 'NO'}")
+        print(f"as drawn | the units file built again from the units in force and the units taken out | SHA-256 {as_drawn[:16]} | equal to the SHA-256 of the draw in the entry | {'yes' if same_file else 'NO'}")
     for stratum in sorted(per_stratum):
         training, test = per_stratum[stratum]
         expected = test_count(training + test, numerator, denominator)
@@ -157,6 +197,49 @@ def command_check(arguments: argparse.Namespace) -> int:
         print(f"stratum | {stratum} | units {training + test} | test {test} | expected {expected} | {'pass' if test == expected else 'FAIL'}")
     print(f"failures | {failures}")
     return 1 if failures else 0
+
+
+def command_take_out(arguments: argparse.Namespace) -> int:
+    splits_folder = Path(arguments.splits_folder)
+    split_folder = splits_folder / arguments.split_name
+    with open(split_folder / "split entry.json", encoding="utf-8") as handle:
+        entry = json.load(handle)
+    stored = read_sides(split_folder)
+    taken = read_taken_out(split_folder)
+    list_file = Path(arguments.list)
+    with open(list_file, newline="", encoding="utf-8") as handle:
+        wanted = list(dict.fromkeys(row[arguments.unit_column] for row in csv.DictReader(handle, delimiter=arguments.delimiter)))
+    to_take = [unit for unit in wanted if unit in stored]
+    print(f"list | {list_file.name} | units named {len(wanted)} | in the split and to take out {len(to_take)} | taken out before {sum(1 for unit in wanted if unit in taken)} | never in the split {sum(1 for unit in wanted if unit not in stored and unit not in taken)}")
+    if not to_take:
+        print("nothing to take out | units.csv is left as it is")
+        return 0
+    if not arguments.overwrite:
+        print(f"refused | units.csv would be written again without {len(to_take)} units; pass --overwrite to do so")
+        return 2
+    now = dt.datetime.now().isoformat(timespec="seconds")
+    taken_file = split_folder / TAKEN_OUT_FILE
+    is_new = not taken_file.is_file()
+    with open(taken_file, "a", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        if is_new:
+            writer.writerow(TAKEN_OUT_COLUMNS)
+        for unit in to_take:
+            writer.writerow([unit, stored[unit][0], stored[unit][1], now, arguments.reason])
+    remaining = {unit: value for unit, value in stored.items() if unit not in set(to_take)}
+    with open(split_folder / "units.csv", "w", encoding="utf-8", newline="") as handle:
+        handle.write(units_file_text(remaining))
+    entry.update(units_in_force=len(remaining), test_units_in_force=sum(1 for _stratum, side in remaining.values() if side == "test"), units_file_in_force_sha256=sha256_of(split_folder / "units.csv"),
+                 units_taken_out=len(taken) + len(to_take), units_taken_out_file_sha256=sha256_of(taken_file))
+    entry.setdefault("taken_out", []).append({"on": now, "units": len(to_take), "of_them_on_the_test_side": sum(1 for unit in to_take if stored[unit][1] == "test"), "list": list_file.name, "list_sha256": sha256_of(list_file),
+                                              "reason": arguments.reason, "decided_by": arguments.decided_by})
+    with open(split_folder / "split entry.json", "w", encoding="utf-8") as handle:
+        json.dump(entry, handle, indent=1)
+    with open(splits_folder / "Split register.md", "a", encoding="utf-8") as handle:
+        handle.write(f"| {entry['split']} | {now}: {len(to_take)} units taken out of the split made {entry['made']}; no side was decided again | {entry['unit']} | {entry['stratum']} | {entry['share']} | {entry['seed_text']} | {entry['units_in_force']} | "
+                     f"{entry['test_units_in_force']} | `units.csv` in force ({entry['units_file_in_force_sha256'][:16]}) | {arguments.decided_by} |\n")
+    print(f"written | {split_folder / 'units.csv'} | units in force {entry['units_in_force']} | on the test side {entry['test_units_in_force']} | taken out now {len(to_take)} | taken out in all {entry['units_taken_out']}")
+    return 0
 
 
 def command_copy(arguments: argparse.Namespace) -> int:
@@ -212,12 +295,19 @@ def main() -> int:
     copy.add_argument("--table", required=True)
     copy.add_argument("--unit-column", required=True)
     copy.add_argument("--delimiter", default="\t")
-    for command in (make, check, copy):
+    take_out = commands.add_parser("take-out")
+    take_out.add_argument("--split-name", required=True)
+    take_out.add_argument("--list", required=True, help="a table with one row for each unit to take out")
+    take_out.add_argument("--unit-column", required=True, help="the column of the list that holds the unit")
+    take_out.add_argument("--delimiter", default="\t")
+    take_out.add_argument("--reason", required=True, help="why the units are taken out, for the file of units taken out")
+    take_out.add_argument("--decided-by", required=True, help="who decided it and where it is recorded, for the register")
+    for command in (make, check, copy, take_out):
         command.add_argument("--splits-folder", default=str(DEFAULT_SPLITS_FOLDER))
-    for command in (make, copy):
+    for command in (make, copy, take_out):
         command.add_argument("--overwrite", action="store_true", help="replace existing output; only the person running the script decides this")
     arguments = parser.parse_args()
-    return {"make": command_make, "check": command_check, "copy": command_copy}[arguments.command](arguments)
+    return {"make": command_make, "check": command_check, "copy": command_copy, "take-out": command_take_out}[arguments.command](arguments)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+covered set | in the table on disk 16171 | by this build 16012 | leaving 159 | entering 0
+written | Processed data/Collection coverage | economies.tsv rows 77 | companies.tsv rows 21317 | record.json
+tier A | debt, household income, output, spending and prices by the quarter or finer, with publication dates | tier covered | home economies 22 | of them with a covered company 21 | companies 16424 | of them covered 14400 | with profit by fiscal year 13679
+tier B | private debt (by the quarter from the BIS, or by the year from the IMF), output and spending by the quarter, prices by the month; no household income by the quarter | tier covered | home economies 31 | of them with a covered company 30 | companies 875 | of them covered 776 | with profit by fiscal year 759
+tier C | private debt (by the quarter from the BIS, or by the year from the IMF) and prices by the month; output or spending by the quarter missing | tier covered | home economies 15 | of them with a covered company 13 | companies 989 | of them covered 836 | with profit by fiscal year 806
+tier D | yearly series only | tier NOT covered | home economies 3 | of them with a covered company 0 | companies 7 | of them covered 0 | with profit by fiscal year 7
+tier E | less than yearly series | tier NOT covered | home economies 5 | of them with a covered company 0 | companies 56 | of them covered 0 | with profit by fiscal year 53
+tier U | no home economy | tier NOT covered | home economies 0 | of them with a covered company 0 | companies 2966 | of them covered 0 | with profit by fiscal year 268
+group, tiers A to C | profit by fiscal year in the table | companies 15244 | with a profit figure 15244 | covered 15085
+group, tiers A to C | report text, read by an agent | companies 897 | with a profit figure 890 | covered 890
+group, tiers A to C | report text, no request to an agent written | companies 37 | with a profit figure 37 | covered 37
+group, tiers A to C | tagged facts, no profit by fiscal year | companies 1378 | with a profit figure 0 | covered 0
+group, tiers A to C | statement files only | companies 10 | with a profit figure 0 | covered 0
+group, tiers A to C | report text, waiting for an agent read | companies 722 | with a profit figure 0 | covered 0
+companies | 21317 | in tiers A to C | 18288 | covered | 16012 | not covered | 5305
+left out by the list of stage 6b, covered but for it | 159
+economies covered | US CA GB JP AU IE DE GR NL FR XM CL ES SE BE IT DK FI NO HU CZ HK IL SG BR CH MX LU IN KR AR ZA CO PE CY DO ID PH NZ TH TR SK UA AL BG CR EC LV MT NG RO CN MY AE RU GE UY VN KZ TZ BB JO KH LB
+economies of a covered tier without a covered company | PT SV GD MD
+economies of tiers that are not covered | MO AM ME TW PR VI GU JG

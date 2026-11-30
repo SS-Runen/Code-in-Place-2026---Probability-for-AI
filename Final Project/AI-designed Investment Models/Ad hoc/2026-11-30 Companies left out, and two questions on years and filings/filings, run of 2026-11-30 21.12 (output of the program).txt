@@ -1,0 +1,22 @@
+filings | equity: no single filing holds both values | 2131
+filings | equity: no single filing holds both values, and equity is above total assets | 52
+filings | equity: of those, equity is no longer above total assets when both are taken from that filing | 68
+filings | equity: of those, rows with equity above total assets | 126
+filings | equity: one filing holds both values | 2698
+filings | equity: one filing holds both values, and at least one differs from the table | 550
+filings | equity: one filing holds both values, and they are the two values of the table | 2148
+filings | equity: one filing holds both values, equity was above total assets in the table | 74
+filings | equity: rows whose two values come from filings of different days | 4829
+filings | equity: rows with equity above total assets | 201
+filings | equity: rows with total assets and equity in one currency | 116623
+filings | physical assets: no single filing holds both values | 102
+filings | physical assets: no single filing holds both values, and physical assets is above total assets | 5
+filings | physical assets: of those, physical assets is no longer above total assets when both are taken from that filing | 165
+filings | physical assets: of those, rows with physical assets above total assets | 184
+filings | physical assets: one filing holds both values | 1638
+filings | physical assets: one filing holds both values, and at least one differs from the table | 673
+filings | physical assets: one filing holds both values, and they are the two values of the table | 965
+filings | physical assets: one filing holds both values, physical assets was above total assets in the table | 179
+filings | physical assets: rows whose two values come from filings of different days | 1740
+filings | physical assets: rows with physical assets above total assets | 349
+filings | physical assets: rows with total assets and physical assets in one currency | 98653

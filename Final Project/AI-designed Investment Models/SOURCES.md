@@ -39,6 +39,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the AI
 - used in: plan version 3, section 11.4; `Data source catalogue.md`
 - note: at most 10 requests a second; automated clients are asked to declare a User-Agent, and the sample holds a company name and a contact e-mail; indexes of all filings from 1994 Q3; CIK numbers are not recycled
+- note (added 2026-11-30): read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): the section "Fair access" with its sample of headers, and the section "CIK"; the page then said "Last Reviewed or Updated: Nov. 20, 2026". The page's text had 10,862 characters; the quotations used are checked by `Checks/check_api_rules.py`.
 
 ## S003
 
@@ -99,6 +100,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the Gemini report (its reference 8)
 - used in: plan version 3, section 11.4; `Data source catalogue.md`
 - note: no key needed; only facts with a standard tag that apply to the whole filing entity; forms 10-Q, 10-K, 8-K, 20-F, 40-F, 6-K and their variants; two bulk ZIP files rebuilt nightly
+- note (added 2026-11-30): read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): whole page (5,839 characters), still dated "Last Reviewed or Updated: April 8, 2025". The Privacy and Security Policy and the Developer FAQs that it points to were not read.
 
 ## S007
 
@@ -289,6 +291,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - terms: the terms page was fetched but its text could not be read by the script; not read
 - first named by: the Gemini report (as a vendor; it cites no Alpha Vantage page)
 - used in: `Data source catalogue.md`
+- note (added 2026-11-30): read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): the list of contents and the sections "TIME_SERIES_MONTHLY_ADJUSTED" and "Listing & Delisting Status Utility"; the whole text (265,389 characters) was searched by program for the quotations used. The terms page answered the browser with a file to save and was not read.
 
 ## S020
 
@@ -333,6 +336,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - terms: the page gives the licence of both individual plans as "Internal Use Only"; the terms of service were not read
 - first named by: the AI
 - used in: `Data source catalogue.md`
+- note (added 2026-11-30): read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): whole page text (2,271 characters). As shown then: plan "STARTER" with 500 different symbols a month, 50 requests an hour, 1,000 a day and 1 GB a month; plan "POWER" at 30 U.S. dollars a month with 110,654 different symbols a month (the note of 2026-11-27 above says 110,650, read from a picture of the page), 10,000 requests an hour, 100,000 a day and 40 GB.
 
 ## S023
 
@@ -347,6 +351,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - terms: not read
 - first named by: the AI
 - used in: `Data source catalogue.md`
+- note (added 2026-11-30): read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): whole page text (4,170 characters as the page opens, 5,105 with the tabs named "Request" open, which show the parameters of a request).
 
 ## S024
 
@@ -552,6 +557,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the student
 - used in: decision record, entry 50
 - note: 
+- note (added 2026-11-30): now read by the AI: read again on 2026-11-30 in the built-in browser for `API rules of the data sources.md` (decision record, entry 452): whole page text (5,558 characters). It states when the counts of requests start anew (the hour; the day at midnight EST; the monthly bandwidth on the first of the month at midnight EST) and that the data of the free plan are for internal and personal use only and may not be redistributed.
 
 ## S038
 
@@ -1227,3 +1233,78 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - used in: `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`, section 4.3; `Data collection pipeline.md`, section 5, addition of 2026-11-30
 - note: the abstract states that for a nondecreasing submodular function z with z of the empty set equal to 0 and at most K elements, a greedy heuristic always gives a value of at least 1 − ((K − 1)/K)^K times the optimal value, with the limiting value (e − 1)/e. It is cited for how far a greedy order can fall short in the simplest case. The price queue's case differs (a company can cost more than one symbol; the weights are measured anew while the queue is worked through), so no bound is claimed for the queue.
 - files on disk: none
+
+## S081
+
+- kind: software documentation
+- author: Tiingo
+- date: no date on the page
+- title: Connecting to the Tiingo API Documentation
+- publisher: Tiingo
+- address: https://www.tiingo.com/documentation/general/connecting
+- accessed: 2026-11-30
+- how read: C; in the built-in browser; whole page text (4,549 characters)
+- terms: see S037 and S022; the Terms of Service were not read
+- first named by: the AI, from the page that the student named (S037); read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
+- used in: `API rules of the data sources.md`, section 3.2
+- note: two ways to pass the key: as the parameter token of the address, or as the header Authorization with the word Token before the key. The project uses the header only.
+
+## S082
+
+- kind: web page
+- author: Alpha Vantage
+- date: no date on the page (a copyright line of 2017 to 2026)
+- title: Customer Support
+- publisher: Alpha Vantage
+- address: https://www.alphavantage.co/support/
+- accessed: 2026-11-30
+- how read: C; in the built-in browser; whole page text (4,077 characters)
+- terms: the page says that using a key means agreeing to the Terms of Service and the Privacy Policy; the address of the terms answered the browser with a file to save and was not read
+- first named by: the AI (the documentation page that the student named, S038, points to it); read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
+- used in: `API rules of the data sources.md`, sections 4.3, 4.4 and 4.6
+- note: the free service gives 25 requests a day, and unlimited requests for verified open-source or educational projects; prices are adjusted for splits and cash dividends. The hour at which a day begins is not stated.
+
+## S083
+
+- kind: software documentation
+- author: DBnomics
+- date: no date on the page
+- title: Web API (DBnomics documentation)
+- publisher: DBnomics (CEPREMAP)
+- address: https://docs.db.nomics.world/web-api/
+- accessed: 2026-11-30
+- how read: C; in the built-in browser; the main part of the page (6,966 characters); searched for limits, keys and terms
+- terms: the page links "Legal Terms"; not read
+- first named by: the AI; read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
+- used in: `API rules of the data sources.md`, section 6
+- note: the interface is meant for focused queries, not for whole data sets, and a cache is recommended; no key and no limit on requests are named. The interface's own description (https://api.db.nomics.world/v22/apidocs) answered with the error 502 that evening and was not read.
+
+## S084
+
+- kind: web page
+- author: International Monetary Fund
+- date: no date on the page (a copyright line of 2026)
+- title: IMF API (heading "IMF Data APIs")
+- publisher: International Monetary Fund, IMF Data
+- address: https://data.imf.org/en/Resource-Pages/IMF-API
+- accessed: 2026-11-30
+- how read: C; in the built-in browser; whole page text (1,052 characters)
+- terms: not read
+- first named by: the AI; read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
+- used in: `API rules of the data sources.md`, section 7
+- note: the data are offered through interfaces of SDMX 2.1 and SDMX 3.0; the page names no limit on requests. A further page of the interface needs a sign-in to the portal and was not opened.
+
+## S085
+
+- kind: software documentation
+- author: Bank for International Settlements
+- date: no date on the page (version 2.1.0)
+- title: BIS SDMX RESTful API
+- publisher: Bank for International Settlements
+- address: https://stats.bis.org/api-doc/v2/
+- accessed: 2026-11-30
+- how read: C; in the built-in browser; whole page text (2,078 characters) and the description that the page loads (title, text, server and the list of paths)
+- terms: the page links "Terms of permitted use of BIS statistics"; not read
+- first named by: the AI; read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
+- used in: `API rules of the data sources.md`, section 8
+- note: data queries return data in the form of SDMX 2.1; the server is https://stats.bis.org/api/v2; the page names no key and no limit on requests.

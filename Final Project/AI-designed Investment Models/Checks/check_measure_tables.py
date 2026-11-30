@@ -13,7 +13,16 @@ It loads neither `General tools/find_item_values.py` nor `General tools/build_me
   K12         the debt measures in columns: a source and a frequency keep their own column (added 2026-11-30)
   K13         whose prices a file holds (added 2026-11-30 for the student's rule of entry 446: only a company's own row counts): for every pair of company and symbol of the pairs table, worked out here anew from the first provider's list of symbols and the key
               whether the file is the company's own; no pair that is not may have a row in the price table or a month in the pairs table, and the mark that the builder wrote for the pair must say the same
-  K14         the nine pairs that held another holder's prices on 2026-11-30 (`Ad hoc/2026-11-30 Whose prices a price file holds/note (written by the AI, 2026-11-30).md`): all nine stand in the pairs table and none has a row in the price table
+  K14         the nine pairs that held another holder's prices on 2026-11-30 (`Ad hoc/2026-11-30 Whose prices a price file holds/note (written by the AI, 2026-11-30).md`): none has a row in the price table.
+              How many of the nine stand in the pairs table is printed and not required: a pair stands there only while its price file is on disk, and the student may delete such a file (changed on 2026-11-30, after the student said so; decision record, entry 448)
+  K15 to K20  (added 2026-11-30 for the student's orders of 21:42; decision record, entry 461) the rules of stage 4, 6 and 14 since then, counted here anew from the tables:
+              K15  every fiscal year end of the item values is read from one annual report (the cover-page count aside), and holds money values in one unit only
+              K16  no fiscal year end that stage 6 left out has a row in the company table, and none has a value in the item values; how many were left out is printed
+              K17  no row of the item values holds total assets below zero, equity above total assets, or physical assets (a net tag) above total assets, by more than half a unit of the currency
+              K18  no covered company holds money values (profit or items) in more than one currency over its fiscal years
+              K19  for the keyed sample of K05: the year of accrual and its days, counted day by day from the first and the last day of the period, and the fiscal year before, searched anew among the company's periods of the profit table
+              K20  a covered company that stands in neither company table has had every one of its fiscal year ends left out by stage 6 (K02 states how many such companies there are)
+              K05 now also asks that both values of a measure were read from one report, as the builder does since 2026-11-30.
 `--plant-error K05` makes the recounted value of that id wrong, to show that the check can fail. Output: one labelled line per id. Exit code 1 if a check fails.
 """
 import csv
@@ -58,19 +67,83 @@ wide_companies = {row["company_number"] for row in wide}
 sample = {(row["company_number"], row["fiscal_year_end"]): row for row in wide if keyed(row["company_number"] + " " + row["fiscal_year_end"], "00")}
 found: dict[tuple, dict] = defaultdict(dict)
 item_rows = 0
+reports_of: dict[tuple, set] = defaultdict(set)        # (company, fiscal year end) -> the reports its values were read from, the cover-page count aside
+money_units_of: dict[tuple, set] = defaultdict(set)    # (company, fiscal year end) -> the units of its money values
+currencies_of: dict[str, set] = defaultdict(set)       # company -> the currencies of its money values and profits
+balance: dict[tuple, dict] = defaultdict(dict)         # (company, fiscal year end) -> {C02, C03, C12: (value, unit, tag)}
+GROSS_TAG = "PropertyPlantAndEquipmentGross"
+is_money = lambda unit: "/" not in unit and unit not in ("shares", "pure")
+is_currency = lambda unit: re.fullmatch(r"[A-Z]{3}", unit) is not None
 for row in table(ITEMS / "item values by company and fiscal year.tsv.gz"):
     item_rows += 1
     key = (row["company_number"], row["fiscal_year_end"])
+    if row["item"] != "C10_cover_page_count":
+        reports_of[key].add(row["report"])
+    if is_money(row["unit"]):
+        money_units_of[key].add(row["unit"])
+        if is_currency(row["unit"]):
+            currencies_of[row["company_number"]].add(row["unit"])
+    if row["item"] in ("C02", "C03", "C12"):
+        balance[key][row["item"]] = (float(row["value"]), row["unit"], row["tag"])
     if key in sample and row["item"] in ("C02", "C03", "C04", "C07"):
-        found[key][row["item"]] = (float(row["value"]), row["unit"])
+        found[key][row["item"]] = (float(row["value"]), row["unit"], row["report"])
+periods_of: dict[str, dict[str, str]] = defaultdict(dict)   # company -> {fiscal year end: first day}, for the companies of the sample
+sample_companies = {company for company, _end in sample}
 for row in table(PROJECT / "Processed data" / "Company profit" / "profit by company and year.tsv"):
     key = (row["company_number"], row["fiscal_year_end"])
+    if row["company_number"] in covered and is_currency(row["unit"]):
+        currencies_of[row["company_number"]].add(row["unit"])
+    if row["company_number"] in sample_companies:
+        periods_of[row["company_number"]][row["fiscal_year_end"]] = row["period_start"]
     if key in sample:
-        found[key]["C01"] = (float(row["profit"]), row["unit"])
+        found[key]["C01"] = (float(row["profit"]), row["unit"], row["report"])
+left_out_ends = {(row["company_number"], row["fiscal_year_end"]) for row in table(ITEMS / "fiscal years corrected or left out.tsv") if row["outcome"].startswith("left out")}
+corrected_ends = sum(1 for row in table(ITEMS / "fiscal years corrected or left out.tsv") if row["outcome"].startswith("corrected"))
+contradictions = [0, 0, 0]
+for key, items in balance.items():
+    if "C02" in items:
+        assets = items["C02"]
+        contradictions[0] += assets[0] < 0
+        contradictions[1] += "C03" in items and items["C03"][1] == assets[1] and items["C03"][0] > assets[0] + 0.5
+        contradictions[2] += "C12" in items and items["C12"][1] == assets[1] and items["C12"][2] != GROSS_TAG and items["C12"][0] > assets[0] + 0.5
+
+
+def accrual_day_by_day(first_day: str, last_day: str) -> tuple[str, str]:
+    """(the calendar year that holds most days of the period, the number of those days), counted one day at a time; of two years with the same number, the later."""
+    day, last, days = dt.date.fromisoformat(first_day), dt.date.fromisoformat(last_day), defaultdict(int)
+    while day <= last:
+        days[day.year] += 1
+        day += dt.timedelta(days=1)
+    year = max(days, key=lambda value: (days[value], value))
+    return str(year), str(days[year])
+
+
+def before_anew(periods: dict[str, str], end: str) -> tuple[str, str]:
+    """(the fiscal year before, the days between): among the company's other periods that end earlier, the one whose last day lies closest to the day before this period begins, at most 7 days off; of two at the same distance the later."""
+    first = dt.date.fromisoformat(periods[end])
+    candidates = []
+    for other in periods:
+        if other < end:
+            gap = (first - dt.date.fromisoformat(other)).days - 1
+            if abs(gap) <= 7:
+                candidates.append((abs(gap), [-ord(letter) for letter in other], other, gap))
+    if not candidates:
+        return "", ""
+    _distance, _order, other, gap = min(candidates)
+    return other, str(gap)
+
+
+period_faults = 0
+for (company, end), row in sample.items():
+    if row["period_start"]:
+        period_faults += (row["year_of_accrual"], row["days_in_the_year_of_accrual"]) != accrual_day_by_day(row["period_start"], end)
+    if end in periods_of.get(company, {}):
+        period_faults += (row["fiscal_year_before"], row["days_between_the_fiscal_year_before_and_this_period"]) != before_anew(periods_of[company], end)
+        period_faults += row["period_start"] != periods_of[company][end]
 
 
 def of_two(items: dict, first: str, second: str, combine):
-    if first not in items or second not in items or items[first][1] != items[second][1]:
+    if first not in items or second not in items or items[first][1] != items[second][1] or items[first][2] != items[second][2]:
         return None
     try:
         return combine(items[first][0], items[second][0])
@@ -189,9 +262,11 @@ column_faults = (sum(1 for name in by_quarter[0] if "IMF" in name or "World Bank
                  + sum(1 for row in by_year if row["economy"] in on_the_imf_series and "E01 | BIS | by the quarter" in row))
 record = json.loads((ITEMS / "record.json").read_text(encoding="utf-8"))
 text_path = {number for number, row in covered.items() if row["data_path"] == "report text"}
+in_neither = set(covered) - wide_companies - text_companies
+only_left_out = {company for company, _end in left_out_ends} - wide_companies
 checks = [
     ("K01", "rows of the item values equal the count of their record", item_rows, record["counts"]["rows written"]),
-    ("K02", "every covered company stands in the company table by fiscal year or in the table from report text", len(set(covered) - wide_companies - text_companies), 0),
+    ("K02", f"covered companies that stand in neither company table (stated: exactly the {len(only_left_out)} companies whose fiscal year ends were all left out by stage 6)", len(in_neither), len(only_left_out)),
     ("K03", "no company stands in both, and none that is not covered", (len(wide_companies & text_companies), len((wide_companies | text_companies) - set(covered))), (0, 0)),
     ("K04", "the companies of the table from report text are the covered companies whose data path is the report text", text_companies == text_path, True),
     ("K05", f"C13 to C16 worked out anew for a keyed sample of {len(sample)} rows: rows that differ", wrong, 0),
@@ -207,7 +282,17 @@ checks = [
      column_faults, 0),
     ("K13", f"whose prices a file holds, worked out anew for the {len(files)} pairs of the pairs table ({len(not_own_pairs)} are not the company's own): such pairs with a row in the price table; such pairs with a month in the pairs table; pairs whose mark in the pairs table says otherwise",
      own_faults, (0, 0, 0)),
-    ("K14", "the nine pairs that held another holder's prices on 2026-11-30: those that stand in the pairs table, and those of them with a row in the price table", (sum(1 for pair in NINE if pair in files), sum(1 for pair in NINE if pair in pairs_with_rows)), (9, 0)),
+    ("K14", f"the nine pairs that held another holder's prices on 2026-11-30 ({sum(1 for pair in NINE if pair in files)} of them stand in the pairs table now; a pair leaves it when its price file is no longer on disk): those with a row in the price table",
+     sum(1 for pair in NINE if pair in pairs_with_rows), 0),
+]
+checks += [
+    ("K15", f"fiscal year ends of the item values ({len(reports_of)}): those read from more than one annual report, and those with money values in more than one unit", (sum(len(reports) > 1 for reports in reports_of.values()), sum(len(units) > 1 for units in money_units_of.values())), (0, 0)),
+    ("K16", f"the {len(left_out_ends)} fiscal year ends that stage 6 left out ({corrected_ends} more were corrected by reading another report): those with a row in the company table, and those with a value in the item values",
+     (sum(1 for row in wide if (row["company_number"], row["fiscal_year_end"]) in left_out_ends), sum(1 for key in reports_of if key in left_out_ends) + sum(1 for key in balance if key in left_out_ends)), (0, 0)),
+    ("K17", "fiscal year ends of the item values with total assets below zero, with equity above total assets, with physical assets (a net tag) above total assets", tuple(contradictions), (0, 0, 0)),
+    ("K18", "covered companies whose money values (profit and items) stand in more than one currency over their fiscal years", sum(len(units) > 1 for company, units in currencies_of.items() if company in covered), 0),
+    ("K19", f"the keyed sample of {len(sample)} rows: differences in the year of accrual and its days counted day by day, in the fiscal year before searched anew, and in the first day of the period against the profit table", period_faults, 0),
+    ("K20", "covered companies in neither company table that still have a fiscal year end which stage 6 did not leave out", len(in_neither - only_left_out), 0),
 ]
 failed = 0
 for identifier, what, counted, stated in checks:

@@ -71,6 +71,7 @@ python -I -B "Ad hoc/2026-11-26 Search methods/run_agent_reads.py" --max-compani
 4. For agent reads: a dry run first; then `--run` with a company limit and a cost limit; read the log, not the answers one by one.
 5. Write a log entry with what was run, its limits, and the figures of the log.
 6. Start no reading agent by hand. Hand a job to a helper agent on a cheaper model only if it is reading or research that no program can do, with the model and effort of the guide's section 2.2 and one output file.
+7. **Added 2026-11-30 (decision record, entries 452 and 455):** before a stage that sends requests, read the section of `API rules of the data sources.md` on the service it asks: the key and how it is passed, the limits the service states and those the program keeps, what an answer looks like and which answers are no data. The file exists so that no session has to look the providers' pages up again; its section 13 says on which day each page was read.
 
 ## 5. Targeting under limits: whose prices are fetched first (added 2026-11-27 at 16:21; decision record, entries 396 and 397)
 
@@ -222,3 +223,87 @@ Which companies have prices at the end follows from both: the student set the li
 - **With the repository alone:** the tests of the two tools on made-up inputs (`General tools/test_price_collection.py`, 41 tests; `General tools/test_price_draw.py`, 19 tests), and `Ad hoc/2026-11-30 Keyed draw for the last price fetch/verify_draw_from_files_in_git.py` (7 checks on a copy of the queue of the draw, the list of the 382 companies given, a copy of the fetch log and the split register: every keyed fraction comes from the seed text of the master split, every place is the keyed fraction divided by the chance, the companies stand in the order of their places, and the requests since 13:40 on 2026-11-30 are the first symbols of that order).
 - **With the downloaded and processed data on the computer:** `Ad hoc/2026-11-30 Keyed draw for the last price fetch/check_note_numbers.py` (40 checks; the chances and the order computed anew), `Checks/check_price_queue.py` and `Checks/check_measure_tables.py`, and `Ad hoc/2026-11-30 Models behind the information estimates/check_description_numbers.py` (152 checks on the full explanation of the five estimates; it computes the levels, the chances and the leverages anew).
 - **Not checkable by anyone:** whether another order would have given better models. No model of prices has been fitted yet.
+
+## 7. Checking the data against the raw files and the sources (added 2026-11-30 at 19:55; decision record, entries 451 and 454)
+
+On the evening of 2026-11-30 no stage that fetches could do anything (both price providers' allowances were used up, and no economy file was missing). The stages that need no request were run again and the data were checked. The note is `Ad hoc/2026-11-30 Partial run and data quality check/note (written by the AI, 2026-11-30).md`; the programs are one-offs of that folder and change no pipeline file.
+
+| What | Program | When to run it again |
+|---|---|---|
+| what is left to run (allowances, disk, memory, loops), without a request | `Ad hoc/2026-11-30 Partial run and data quality check/resources_left.py` | before a run |
+| stages 6 and 14 built again into a new folder and compared with the tables in force | `Ad hoc/2026-11-30 Partial run and data quality check/partial_run.py --out-folder "Processed data/<a new folder>"` | after a change to a program of stage 6 or 14, to see that the tables in force are what the program now writes |
+| every download hashed again | `General tools/download_gate.py verify` | at any time |
+| columns out of line in every table and every price file; price changes and ratios computed again | `Ad hoc/2026-11-30 Partial run and data quality check/check_columns.py` | after the price tables are built anew, so after the run of 2026-12-01 |
+| every item value, profit figure, economy value, key row and text value looked up in its raw file; a keyed sample traced one by one | `Ad hoc/2026-11-30 Partial run and data quality check/verify_against_raw_files.py` | after stage 6 or 14 is run on new files |
+| the sample taken to the sources themselves, through the gate | `Ad hoc/2026-11-30 Partial run and data quality check/ask_the_sources_again.py --contact-file "Keys (never commit)/sec contact header.txt"` (with `--run` it sends its requests) | only at the student's word: it sends requests |
+
+Result of 2026-11-30: the 13 tables built again have the same bytes as the tables in force; no row of 120 tables has another number of cells than its heading; every entry that could be looked up stands in its raw file; of 25 sampled entries taken to the sources, 23 got the same answer and 2 got none. What these checks cannot show is in the note's section 9.
+
+## 8. Stage 6b: companies left out of the collection, and corrections of single values (added 2026-11-30 at 21:24; decision record, entries 459 and 460)
+
+The student ordered on 2026-11-30 that companies whose reporting currency changes over their fiscal years leave the list of targets, because the pipeline converts no currency of a company's values, and that companies with a purchase obligation tagged in a unit that is no currency leave it as well; and that such companies cost no request and no token in future.
+
+| # | Stage | Done by | Program | State |
+|---|---|---|---|---|
+| 6b | **Companies left out:** find them and keep the list | program | `General tools/find_companies_to_leave_out.py` (commands find and show; tests: `General tools/test_find_companies_to_leave_out.py`) | built and run on 2026-11-30: 159 companies in `Companies left out of the collection.tsv` (155 by rule R1, the profit in more than one currency over the fiscal years; 4 by rule R2, a purchase obligation in a unit that is no currency) |
+
+- **Where it stands.** After stage 4 (rule R1 reads the profit table, which holds every company) and again after stage 6 (rule R2 reads the item table). `find` prints what the rules find; `find --write` adds the new companies to the list. Then `General tools/collection_coverage.py build --overwrite --covered-set-may-change`, and the stages after it for the companies that are left.
+- **The list only grows.** After a company has left the coverage, stage 6 no longer reads it, so rule R2 could not find it again; the list is what keeps it out. Only the student takes a row out.
+- **What reads the list:** the coverage tool, and through the coverage table every stage that spends requests or tokens (7, 9 and 13). The loop of stage 13 reads the queue file it is given and not the coverage: a queue written before a company was left out has to be written again without its rows (as done for the run of 2026-12-01; `Work in progress.md`, last section).
+- **Counted, not removed:** companies that mix currencies in another way (another item changes currency; the values of one fiscal year are in more than one currency). `find --write` writes them to `Processed data/Companies left out/`. On 2026-11-30 they were 269.
+- **Corrections of single values from report text.** `Corrections to values from report text.tsv` at the top of the variant holds the student's corrections (one row on 2026-11-30). `General tools/build_measure_tables.py companies` applies them at every run and writes the correction into the column note; the files of the text run are not changed. A correction applies only while the run holds the number that the correction says was read.
+- **The note** with the counts and with two questions of the student on years and filings: `Ad hoc/2026-11-30 Companies left out, and two questions on years and filings/note (written by the AI, 2026-11-30).md`.
+- **The numbers of section 1, rule 5, and of section 2 above are those of their day.** Since this evening the coverage is 16,012 companies in 64 home economies; the item table has 15,085 companies and 1,870,450 rows; the company table by fiscal year 129,341 rows; the price table 61,017 months of 485 companies.
+
+## 9. One annual report for each fiscal year; profits listed by the period in which they were accrued; companies taken out of the master split (added 2026-11-30 at 22:47; decision record, entries 461 and 462)
+
+The student's orders of 21:42 on 2026-11-30, in the student's words: "Modify the pipeline so it aligns assets and equity by the date those asset and equity values were valid and truthful. Correct the rows with errors if they can be corrected based on available data. Otherwise, remove those rows." "List profits under the year they were accrued." For companies with fiscal year ends less than 350 days apart: "keep the filings as the source of truth and apply the same rule of listing profits or other financial information under the date at which they were accrued or valid according to the filing contents." The companies left out "and their associated training or test data rows are to be removed". How the AI read each order is in entry 461; what was done, with its numbers, is in `Ad hoc/2026-11-30 One annual report for each fiscal year, and years of accrual/note (written by the AI, 2026-11-30).md`.
+
+### 9.1 What a row of the tables is now
+
+- **A fiscal year is a period that an annual report states,** with a first day and a last day. Stage 4 (`General tools/find_company_profit.py`) writes both (`period_start`, `fiscal_year_end`), the calendar year in which most days of the period lie (`year_of_accrual`, with `days_in_the_year_of_accrual`), the number of the report the profit was read from (`report`), the fiscal year that the period follows (`fiscal_year_before`: the listed period that ends at most seven days from the day before this one begins, with the days between the two), and how many days the period shares with another listed period of the company (`days_shared_with_another_period`).
+- **No period is merged or dropped.** Two fiscal year ends of one company that lie less than 350 days apart both stay, each under its own dates: one fiscal year that two filings date differently, or the periods of a company whose history was told anew after a merger or a change of its fiscal year. A reader who wants one profit for each year, or the change from one year to the next, uses `fiscal_year_before` and `days_shared_with_another_period`; never the calendar year of the fiscal year end.
+- **Which report is read.** For each fiscal year end the annual reports that state a profit figure are taken in the order in which they were filed, and the profit is read from the first in which a method of the cascade gives a value: the report first, the method second. Stage 6 (`General tools/find_item_values.py`) then reads every item of that fiscal year end from the same report. So total assets and equity of a row are the two sides of one balance sheet, and the row has one date on which it became public (`date_filed`).
+- **One currency for each row:** the currency of its profit. A value that the report states only in another unit is written to `Processed data/Company item values/values in another unit than the row's currency.tsv`, not to the table of item values, because the pipeline converts no currency.
+- **Rows that cannot be true.** Total assets below zero, equity above total assets, or physical assets (a net tag) above total assets, by more than half a unit of the currency: stage 6 reads the whole row from a later annual report that holds the items without such a contradiction, or, if there is none, gives the fiscal year end no row. Both cases are listed in `Processed data/Company item values/fiscal years corrected or left out.tsv` with the values. Stage 14 gives a fiscal year end that was left out no row either, with or without a profit.
+- **An item that the row's report does not hold has no value.** The option `--fallback "agreeing reports"` of stage 6 would read it from another annual report that states the same main values; it is NOT in force (the student has not ruled on it).
+- **Stage 14** (`General tools/build_measure_tables.py companies`): the company table by fiscal year carries the columns of the period, `report` and `date_filed`. C13 to C16, the B measures and I01 are built only from two values of one report in one currency. The table from report text names its year `year_as_named_in_the_text_run` and has `period_start_by_the_months` and `year_of_accrual`, filled where the flows of the row have one period end and one number of months.
+- **Stage 13** (`General tools/price_collection.py`): the function `profit_outcomes` counts each fiscal year under its year of accrual and pairs a fiscal year only with its fiscal year before, in one currency. The loop passes over every queue row of a company of the list of companies left out (`rows_to_fetch`).
+
+### 9.2 Companies left out: three rules, and five places that keep a listed company out
+
+| Rule | What it finds | Ordered in |
+|---|---|---|
+| R1 | the profit by fiscal year stands in more than one currency over the fiscal years | entry 459 |
+| R2 | a purchase obligation tagged in a unit that is no currency (read from the table of item values and from the table of values set aside) | entry 459 |
+| R3 | the money values of the fiscal years (the profit or another item) stand in more than one currency in another way than R1 | entry 461 |
+
+A company of `Companies left out of the collection.tsv` is passed over by: stage 1 (`General tools/build_company_list.py companies` writes no row for it); stage 2 (its unit is taken out of `Data splits/master/units.csv`, so no training copy or test copy of a table holds a row of it); stage 3 (the coverage: not covered); stage 4 (not read); stage 13 (the loop). The search costs no request and no token: its two tables come from the SEC's bulk file on disk, and it runs before the stages that send a request for each company or start an agent (7, 9 and 13).
+
+### 9.3 The order in which the stages are run after a change
+
+1. Stage 4, after its four tables were moved into a folder whose name says why they are superseded: `python -I -B "General tools/find_company_profit.py"`.
+2. Stage 6, after its folder was moved in the same way: `python -I -B "General tools/find_item_values.py"`.
+3. Stage 6b: `python -I -B "General tools/find_companies_to_leave_out.py" find`, and with `--write` if it finds a company that is not in the list.
+4. If the list grew: a copy of `Processed data/Collection coverage/` under a name that says so, then `python -I -B "General tools/collection_coverage.py" build --overwrite --covered-set-may-change`; then steps 2 and 3 again, until the search adds nothing.
+5. `python -I -B "General tools/find_companies_to_leave_out.py" take-out --overwrite` (the list of companies and the units of the master split), then `python -I -B "General tools/split_tool.py" check --split-name master` (0 failures; the units file of the draw is built again with its SHA-256), then stage 4 once more.
+6. Stage 14 for the company tables and the price tables (each set moved aside first), then `General tools/price_collection.py weights --overwrite` and `queue --overwrite`.
+7. The checks: every `General tools/test_*.py`; `Checks/check_measure_tables.py` (20 checks: K15 to K20 test the rules of this section anew from the tables); `Checks/check_price_queue.py`; and the two data checks of section 7.
+
+On 2026-11-30 steps 1 to 5 ran from 22:18 to 22:36 on this computer (stage 4 took 3 minutes 37 seconds each of its two times, stage 6 a little over 4 minutes each of its two times) and sent no request.
+
+### 9.4 The numbers of 2026-11-30, 22:36
+
+| | Before (tables of 21:03) | Now |
+|---|---|---|
+| Companies in the list of companies left out | 159 | 165 |
+| Covered companies | 16,012 | 16,006 |
+| Units of the master split in force (on the test side) | 21,317 (4,264) | 21,152 (4,235) |
+| Fiscal years in the profit table (all companies of the list of companies) | 131,288 | 129,629 |
+| Values in the table of item values | 1,870,450 | 1,816,557 |
+| Rows of the company table by fiscal year (companies) | 129,341 (15,085) | 129,204 (15,074) |
+| Months in the price table (companies) | 61,017 (485) | 60,891 (484) |
+
+Of the 129,199 fiscal year ends of the item table of before, 43,133 held values of reports filed on different days; now none does. 201 held equity above total assets, 190 physical assets (net) above total assets and 10 total assets below zero; now none does: 46 fiscal year ends were corrected by reading another report and 63 were left out.
+
+**The numbers of sections 1, 2 and 8 above are those of their day.**

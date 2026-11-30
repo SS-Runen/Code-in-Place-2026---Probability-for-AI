@@ -20,6 +20,10 @@ Every input is read as a stream; archives are not unpacked. Outputs are written 
 "Processed data" together with a record (inputs with SHA-256, this script's SHA-256, rows, columns). An existing
 output is never replaced unless the person running the script passes --overwrite.
 
+Since 2026-11-30 (the student's orders of 20:48 and 21:42; decision record, entries 459 and 461) the command companies writes no row for a company of the list
+"Companies left out of the collection.tsv" (stage 6b): such a company is barred from the pipeline, and a list that is built again must not bring it back. The master split is not made again from
+a list built this way: its sides were drawn on 2026-11-25, and `split_tool.py take-out` only takes units out of it.
+
 Run:  python -I -B build_company_list.py labels|companies|key [--overwrite]
 Output: labels and data only.
 """
@@ -47,6 +51,7 @@ PERIODIC_FORMS = ("10-K", "10-Q", "20-F", "40-F")
 LEAVING_FORMS = ("25", "25-NSE", "15-12B", "15-12G", "15-15D")
 MAX_LINES = 5_000_000
 MAX_NAMES_PER_COMPANY = 12
+LEFT_OUT = PROJECT / "Companies left out of the collection.tsv"   # the list of stage 6b; an absent file is an empty list
 NAME_WORDS_DROPPED = {"INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "PLC", "LLC", "LP", "SA", "NV", "AG", "THE",
                       "DE", "MD", "NY", "NJ", "CA", "TX", "FL", "OH", "PA", "VA", "MN", "WA", "NEW", "COM", "COMMON", "STOCK", "CLASS", "A", "B",
                       "ADR", "ADS", "ORDINARY", "SHARES", "HOLDINGS", "HOLDING", "GROUP", "TRUST"}
@@ -216,9 +221,20 @@ def write_table(folder: Path, name: str, columns: list[str], rows, record: dict,
     return 0
 
 
+def left_out_companies(path: Path = LEFT_OUT) -> set[str]:
+    """The company numbers of the list of companies left out; an absent file is an empty list."""
+    if not path.is_file():
+        return set()
+    with open(path, newline="", encoding="utf-8") as handle:
+        return {row["company_number"] for row in csv.DictReader(handle, delimiter="\t")}
+
+
 def command_companies(arguments: argparse.Namespace) -> int:
     files = index_files()
     companies = read_companies_from_indexes(files)
+    left_out = left_out_companies()
+    passed_over = sorted(company for company in companies if company in left_out)
+    companies = {company: entry for company, entry in companies.items() if company not in left_out}
     labels, statement_files = read_statement_labels()
     columns = ["company_number", "latest_name", "first_quarter", "last_quarter", "quarters_with_report", "first_leaving_form_date",
                "industry_code", "industry_division", "country_of_business_address", "size_category", "labels_from_statement_file", "names_with_quarters"]
@@ -235,9 +251,11 @@ def command_companies(arguments: argparse.Namespace) -> int:
     record = {"what": "companies with a periodic report in the SEC's index of all filings, 2010 Q1 onward",
               "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for _quarter, path in files]
                         + [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in statement_files],
-              "quarters": [quarter for quarter, _path in files]}
+              "quarters": [quarter for quarter, _path in files],
+              "companies_of_the_index_that_got_no_row_because_they_are_left_out": len(passed_over), "list_of_companies_left_out_sha256": sha256_of(LEFT_OUT) if LEFT_OUT.is_file() else ""}
     code = write_table(PROCESSED / "Company list", "companies.tsv", columns, rows(), record, arguments.overwrite)
     if code == 0:
+        print(f"companies left out | in the index and given no row | {len(passed_over)} | companies in the list of companies left out | {len(left_out)}")
         with_code = sum(1 for company in companies if labels.get(company, {}).get("sic"))
         print(f"companies | {len(companies)} | with an industry code | {with_code} | index files {len(files)} | statement files {len(statement_files)}")
     return code
