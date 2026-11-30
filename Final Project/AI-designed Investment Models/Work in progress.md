@@ -628,6 +628,10 @@ Written by the AI (Claude Fable 5.2). The student did not answer the question of
 
 ## Added 2026-11-30 at 13:47: THE RUN OF 2026-12-01 AT 16:00, and the keyed draw that orders it (decision record, entries 431 and 433 to 435)
 
+**CHANGED AGAIN IN THE SAME POINT on 2026-11-30 at 22:46 (decision record, entries 461 and 462): the queue file of points 2, 4 and 5 is now the one of the LAST section of this file (`price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv`); the file named in the next paragraph is superseded.**
+
+**CHANGED IN ONE POINT on 2026-11-30 at 21:24 (decision record, entries 459 and 460): the queue file of points 2, 4 and 5.** The run reads `Processed data/Price collection/price queue of the keyed draw, without the companies left out on 2026-11-30 (rows left out, nothing else changed).tsv`, not the file named below. The command to use is in the last section of this file, whose title begins "THE RUN OF 2026-12-01 AT 16:00 READS ANOTHER QUEUE FILE". Everything else of this section holds.
+
 **For the session that the student prompts at 16:00 on 2026-12-01.** Work from the variant folder. The run is the last price fetch of the project (entry 431).
 
 1. **Check:** no collection loop is running (`pgrep -fc "[p]rice_collection.py collect"` prints 0) and no file named STOP lies in `Processed data/Price collection/`.
@@ -706,3 +710,106 @@ ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.1
 - **For the session of 2026-12-01:** nothing new to do. The steps after the run build the price tables with the rule, and `Checks/check_measure_tables.py` then has 14 checks. Three more pairs are expected to get no rows (API, ORLA, CAB).
 - **Not in git:** everything written after commit c6cbf8a of 14:22 on 2026-11-30: entries 438 to 447, the sections of this file from 14:36 on, the answer of 14:36 and the note on whose prices a file holds with their programs, tables and checks, the description in its new version, and the changes to `General tools/build_measure_tables.py`, `General tools/test_build_measure_tables.py`, `Checks/check_measure_tables.py`, `General tools/price_draw.py` (words of its head only) and the helper files.
 
+## Added 2026-11-30 at 17:50: the second commit of 2026-11-30; the price files of the nine companies named for the student (decision record, entries 448 and 449)
+
+- **The commit (entry 448):** 8c6e91e of 17:47 on main, 53 files; not pushed by the AI. It holds everything written up to entry 448. Not in it: entry 449, this section, a paragraph of `File index.md` on the commit, and one changed line of `Checks/check_measure_tables.py` (id K14).
+- **The student wants to delete the raw files of the nine companies by hand.** The AI named the nine price files and deleted nothing. Each company has one price file and no other downloaded file of its own.
+- **Six of the nine files must stay if the prices of six other companies are to stay:** AMTD, DCM, ECHO, HCC, HIVE and HZN are the own price files of other covered companies. **Three give rows to nobody:** CHAA, CZOOF and PULS.
+- **What a deletion of the three does:** PULS stands at rank 44 of the queue of the keyed draw, so the run of 2026-12-01 fetches it again unless it is deleted after that run. Without CHAA and CZOOF the checks of the four notes of 2026-11-30 find 380 companies given at 13:40 instead of 382 and fail, because they put that state together from the files on disk; they would have to read the list of the given companies that is in git instead.
+- **After a deletion by hand:** the files are still named in `Data downloads/Download manifest.md` and `Data downloads/originals.sha256`; by the rule of entry 153 each deletion is to be written into `Data downloads/Deleted files.tsv`, which the AI does when the student says which files were deleted.
+
+## Added 2026-11-30 at 17:58: the checks of the notes stay as they are (decision record, entry 450)
+
+- **The student's answer (entry 450):** not now, to the AI's offer to make the checks of the four notes of 2026-11-30 independent of the price files of CHAA and CZOOF. Nothing was changed.
+- **For a later session:** if those four checks fail with 380 companies given at 13:40 instead of 382, the two price files have been deleted by hand. The remedy is the one of the section above: let the checks read the list of the given companies that is in git. It needs the student's word.
+- **Not in git:** entries 449 and 450, the two sections above this one and this section, a paragraph of `File index.md`, and one changed line of `Checks/check_measure_tables.py` (id K14).
+
+## Added 2026-11-30 at 19:55: a partial run and a check of the data; the API rules are written down (decision record, entries 451 to 455)
+
+- **The student's orders (entries 451 and 452):** check whether enough resources are left for a partial run of the pipeline, run it if so, then check the quality of the data against the raw sources; and write the API rules down with citations so that no session has to look them up again. The student named the two price providers' documentation pages (entry 453).
+- **Done (entry 454).** No request for a new price was possible at 18:56 (the first provider from 2026-12-01 16:00:00 by the tool's count, the second from 08:25:16), so no price was fetched. Stages 6 and 14 were built again into a folder of their own: all 13 tables have the same bytes as those in force. The column check, the lookups in the raw files and the sample taken to the sources found no entry that differs from its source. The note with every count, what was found on the way and what was not checked: `Ad hoc/2026-11-30 Partial run and data quality check/note (written by the AI, 2026-11-30).md`.
+- **Done (entry 455).** `API rules of the data sources.md`, checked by `Checks/check_api_rules.py`. **Read it before the run of 2026-12-01**, sections 3, 4 and 12.
+- **Nothing of the run of 2026-12-01 was changed.** The section above titled "THE RUN OF 2026-12-01 AT 16:00" holds its steps as before. The queue of the keyed draw was not built anew. After that run, the two programs `check_columns.py` and `verify_against_raw_files.py` of the folder named above can be run on the new price tables (the first reads every price file; neither sends a request).
+- **The student's to decide, nothing started:** (1) the first provider's page says its day and its monthly bandwidth start anew at midnight EST, which is 13:00 here; the tool waits until 16:00, and the page does not state the clock of the count of symbols; (2) the second provider offers unlimited requests to verified educational projects; (3) the terms of service of both price providers are unread; (4) the row of company 1125536 with two period ends; (5) rows of the company table whose items are in two currencies beside one currency column (129 rows have a ratio left empty for that reason); (6) the equity of company 794929 for 2018, printed "(75,3598)" in its report; (7) whether the tables built again (119 MB under `Processed data/`) are deleted.
+- **For a later session.** Six requests to the first price provider were made at 19:26 on 2026-11-30 outside the price tool, for symbols already asked for in November; they are in the download manifest (`Data downloads/Checks against the sources/`), not in the fetch log. The tool's count of the last 24 hours is therefore 6 too low until 19:26 on 2026-12-01; with 400 planned requests against a limit of 1,000 this changes nothing.
+- **Not in git:** everything of this section (see `File index.md`, section "What is in git", addition of this evening).
+## Added 2026-11-30 at 20:02: this evening's work is not committed (decision record, entry 456)
+
+- **The student's answer (entry 456):** not now, to the AI's question whether to commit this evening's work on main. Nothing was committed; the AI commits only at the student's order.
+- **Not in git:** what `File index.md` lists in its section "What is in git", addition of 19:55 on 2026-11-30, and also entry 456, this section and the forty-second copy in `Log evidence/`.
+- **Still the student's to decide, nothing started:** the points of the section above (the first price provider's clock, the second provider's offer to educational projects, the two unread terms of service, the three single findings in the tables, and whether the tables built again are deleted).
+
+## Added 2026-11-30 at 20:16: which changes of code the data check calls for; NOTHING WAS CHANGED (decision record, entries 457 and 458)
+
+- **The student's question (entry 457):** are changes of code necessary after the checks, also in the earlier stages. **The AI's answer (entry 458):** `Ad hoc/2026-11-30 Partial run and data quality check/answer on whether code changes are necessary (written by the AI, 2026-11-30).md`. No program, table or rule was changed; every change below waits for the student's order.
+- **For the run of 2026-12-01: no change is necessary.**
+- **Wrong in the tables now:** (1) the equity of company 794929 for 2018 in `Processed data/Tables of measures/company values from report text.tsv` (-753,598; the report's own lines add to -75,359); (2) five values of the item C08 with a unit that is no currency (`unit_fits` in `General tools/find_item_values.py`).
+- **Needed before the tables are analysed:** (3) one currency for a company in stages 4 and 6 (698 rows mix currencies; 155 companies change the currency of their profit over the years); (4) advisable: the items of a fiscal year from one filing (stage 6); (5) `profit_outcomes` in `General tools/price_collection.py` pairs years by the calendar year of the fiscal year end and compares across currencies: correct it before any analysis uses outcomes from profit. The weights that ordered the earlier fetch moved by 0.0013 at most, so nothing done needs redoing.
+- **The student's ruling:** (6) return on equity on equity below zero (23,576 rows where a loss gives a ratio above zero).
+- **If the changes are ordered:** do them after the run. A change to stage 4 or 6 gives another company table, and the checks of the notes of 2026-11-30 on the keyed draw read that table: keep the tables in force today under a name that says so and let those checks read them.
+- **For an analysis:** join the two price providers by month; 25 companies have two symbols with rows for the same month (2,692 pairs of company and month).
+- **Not in git:** this section, entries 457 and 458, the answer with its three programs and their outputs, and the forty-third copy in `Log evidence/`.
+
+## Added 2026-11-30 at 21:24: THE RUN OF 2026-12-01 AT 16:00 READS ANOTHER QUEUE FILE; 159 companies were left out of the collection (decision record, entries 459 and 460)
+
+**SUPERSEDED IN ONE POINT at 22:46 on 2026-11-30: the queue file and the command of this section. Use the file and the command of the LAST section of this file (six more companies were left out at 22:27).**
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps are those of the section above titled "THE RUN OF 2026-12-01 AT 16:00", with one change: the queue file.
+
+- **Why.** At the student's order of 20:48 on 2026-11-30, 159 companies left the list of targets (155 whose profit stands in more than one currency over their fiscal years, 4 with a purchase obligation tagged as a count). The loop of the price tool reads the queue file it is given and does not look at the coverage, so the queue of the keyed draw was written a second time without the 106 rows of these companies. Order, ranks and chances are those of 13:40; the queue was NOT built anew.
+- **The file:** `Processed data/Price collection/price queue of the keyed draw, without the companies left out on 2026-11-30 (rows left out, nothing else changed).tsv` (8,075 rows; its SHA-256 begins 5a8b9be6f3a062e1). Do not build it anew and do not use the first file for the run.
+- **The command:**
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the companies left out on 2026-11-30 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name this file and show a batch of 50 at the first provider.
+- **Not tried by the AI:** a dry run of the command fetch on the new file (the app's permission system refused it). Checked instead: the tool's function that picks the next symbols reads the file (the first 425 symbols reach rank 523, none for a company left out), and the tool's 41 tests pass. If the session of the run wants a dry run first: the same command with `fetch --max-requests 5` in place of `collect --hours 8`, and without `--run`, prints what it would fetch and fetches nothing.
+- **After the run,** as before: the price tool's own queue anew, the price tables set aside and built anew, the two checks, a log entry. The price tables now hold covered companies only, so no row of a company left out comes back.
+
+**What else changed on the evening of 2026-11-30 (entry 460).**
+
+- **The list:** `Companies left out of the collection.tsv` at the top of the variant. The coverage reads it (`General tools/collection_coverage.py`); `General tools/find_companies_to_leave_out.py` (stage 6b) finds new such companies after stages 4 and 6 and only ever adds rows. To put a company back, the student takes its row out and the coverage is built anew.
+- **The coverage** is 16,012 companies in 64 home economies (it was 16,171). Stage 6, the company and price tables of stage 14 and the price tool's queue were built anew; the earlier tables are kept under names that say so.
+- **A corrected value:** `Corrections to values from report text.tsv` (one row: company 794929, equity of 2018). Stage 14 applies it at every run.
+- **Four checks of earlier notes of 2026-11-30 no longer match** (the description of the information estimates, the two on the keyed draw, the options for a coverage rule): those notes describe the tables before the removal. To run them again they would have to read the kept tables; that needs the student's word.
+- **The note:** `Ad hoc/2026-11-30 Companies left out, and two questions on years and filings/note (written by the AI, 2026-11-30).md`.
+
+**The student's to decide, nothing started:** whether the 269 companies that mix currencies otherwise leave as well; whether stage 4 is changed so that a profit stands under the year in which it was accrued (note, section 7); whether stage 6 takes the items of a fiscal year from one filing (section 8); whether rule R2 removes the four companies or only their five values; the 26 price files of 22 companies left out, which are still on disk.
+
+**Not in git:** everything of this evening (see `File index.md`, section "What is in git").
+
+## Added 2026-11-30 at 22:46: THE RUN OF 2026-12-01 AT 16:00 READS A THIRD QUEUE FILE; one annual report for each fiscal year; profits listed by their period; 165 companies out of the master split (decision record, entries 461 and 462)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps are those of the section above titled "THE RUN OF 2026-12-01 AT 16:00", with one change: the queue file. The file named in the section of 21:24 is superseded.
+
+- **Why.** At the student's order of 21:42 on 2026-11-30 six more companies were put on the list of companies left out at 22:27 (165 in all). The queue file written at 21:00 still holds four rows of them, and one of the first 425 symbols would have gone to one of them. The queue of the keyed draw was therefore written a third time, without the 110 rows of the 165 companies. Order, ranks and chances are those of 13:40; the queue was NOT built anew.
+- **The file:** `Processed data/Price collection/price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv` (8,071 rows; its SHA-256 begins 0ca2e3d3f576b2b2). Do not build it anew.
+- **The command:**
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name this file, then say `left out | companies in the list of companies left out 165 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider.
+- **A second safety net (new).** The loop itself now passes over every queue row of a company that stands in `Companies left out of the collection.tsv` (function `rows_to_fetch` of `General tools/price_collection.py`). With any of the three queue files it reads the same 8,071 rows; the saved output of that reading is in the folder of the note below. So a run started with an earlier command would send no request for a listed company either; its second line would then show 4 or 110 rows passed over instead of 0.
+- **Not tried by the AI:** the command collect, and a dry run of the command fetch (the app's permission system had refused the dry run earlier in the evening). No request was sent to a price provider in this work. Checked instead: the tool's 43 tests, which run the loop against a stand-in for the download gate; the tool's own functions on the three queue files; `Checks/check_price_queue.py` (18 of 18).
+- **After the run,** as before: `General tools/price_collection.py queue --overwrite`, the price tables set aside and `General tools/build_measure_tables.py prices`, then `Checks/check_measure_tables.py` (now 20 checks) and `Checks/check_price_queue.py`, then a log entry. No further loop.
+
+**What changed on the evening of 2026-11-30 after 21:42 (entry 462).** The full account with its numbers is `Ad hoc/2026-11-30 One annual report for each fiscal year, and years of accrual/note (written by the AI, 2026-11-30).md`; how the pipeline works now is `Data collection pipeline.md`, section 9.
+
+- **Stage 4** (`General tools/find_company_profit.py`): each profit is listed with the period in which it was accrued (first day, last day, the calendar year in which most of its days lie), with the report it was read from, and with the fiscal year before. The report is chosen first and the method second. No period is merged or dropped.
+- **Stage 6** (`General tools/find_item_values.py`): every value of a fiscal year end is read from ONE annual report, in one currency. A fiscal year end whose values cannot be true together is read from another report that states them without the contradiction (46 fiscal year ends), or gets no row (63 fiscal year ends of 48 companies).
+- **Stage 6b** (`General tools/find_companies_to_leave_out.py`): a third rule, R3, for a company whose values stand in more than one currency over its fiscal years in another way than rule R1; and the command `take-out`, which takes the listed companies out of the list of companies and of the units of the master split without drawing any side again.
+- **Stage 14** (`General tools/build_measure_tables.py`): the company table carries the period, the year of accrual, the fiscal year before, the report and its date of filing; a measure is built only from two values of one report.
+- **Stage 13** (`General tools/price_collection.py`): fiscal years are paired by the periods of the profit table and in one currency, no longer by the calendar year of the fiscal year end; and the safety net named above.
+- **Now in force:** the list of companies left out has 165 rows (156 by rule R1, 4 by R2, 5 by R3). The coverage is 16,006 companies in 64 home economies. The master split has 21,152 units in force (4,235 on the test side); 165 were taken out and stand in `Data splits/master/units taken out.csv` with the side they had. The profit table has 129,629 fiscal years of 15,407 companies; the item table 1,816,557 values at 129,062 fiscal year ends; the company table by fiscal year 129,204 rows of 15,074 companies; the price table 60,891 months of 484 companies. Every earlier table is kept in a folder whose name says why it was superseded.
+- **Checks:** every test of the tools passes; `Checks/check_measure_tables.py` 20 of 20 (six checks are new); `Checks/check_price_queue.py` 18 of 18; the split check passes and builds the units file of the draw again with its SHA-256.
+
+**The student's to decide, nothing started:**
+
+- Whether an item that the row's report does not hold may be read from another annual report that states the same main values (the option `--fallback "agreeing reports"` of stage 6). The rule in force leaves such an item without a value: 3.0 percent of the values of before are gone, against 0.9 percent with the option (note, section 5).
+- Whether the five covered companies whose fiscal year ends were all left out stay in the list of targets (none has a symbol in the key, so none is in the queue of the run).
+- Whether a company with one fiscal year in another currency (five of the six companies of 22:27) is left out as a whole or only loses that fiscal year. The rule as ordered leaves the company out.
+- Return on equity where equity is below zero; the four checks of earlier notes that no longer match the tables; the 27 price files on disk of 23 companies left out (listed in `Processed data/Companies left out/`; the AI deletes none).
