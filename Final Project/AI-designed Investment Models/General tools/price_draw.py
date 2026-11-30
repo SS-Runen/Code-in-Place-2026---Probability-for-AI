@@ -2,17 +2,20 @@
 """The keyed draw: the order of the price fetch when only a known number of symbols can still be fetched (stage 13 of `Data collection pipeline.md`).
 
 Written by the AI (Claude Fable 5.2) on 2026-11-30 at the student's orders of 12:16 and 13:23 (decision record, entries 431 and 433): the price fetch ends after one run of eight hours on 2026-12-01; the order of the fetch is to keep as much variance over strata and measures as possible, with a random element; the seed text is that of the master split.
-It changes nothing in the coverage table and nothing in the queue of `General tools/price_collection.py`. It writes an order of its own, which `price_collection.py collect --queue-file` reads. The choices in it (which strata and measures, RIDGE, POWER) are the AI's; the student has not ruled on them. No outcome is used: not profit, not prices.
+It changes nothing in the coverage table and nothing in the queue of `General tools/price_collection.py`. It writes an order of its own, which `price_collection.py collect --queue-file` reads. The choices in it (which features and measures, RIDGE, POWER) are the AI's; the student has not ruled on them. No outcome is used: not profit, not prices.
+The model behind it, its assumptions and what one more company adds are explained in full in `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`, section 7.
+Words of this head made exact on 2026-11-30 at the student's question of 15:13 (decision record, entry 441); no line of code was changed: "level" stands only for a group of a feature or a fifth of a measure, and the six grouping properties are called features (the first wording called them strata and spoke of "the predicted level of a company" for the value that the model gives).
 
 What it does
   Given: the covered companies that have prices on disk. Frame: the covered companies with a symbol that a provider serves, a symbol still to fetch, and at least one fiscal year with profit and a listed price.
-  Levels of a company: one level in each of STRATA (the five features of the price tool: home economy, industry division, size, kind, listing; and the band of its years), and for each of MEASURES the fifth in which the median over its fiscal years 2010 to 2025 lies, or "no value".
+  Levels of a company: one level of each of six features (the five features of the price tool: home economy, industry division, size, kind, listing; and the band of its years, YEAR_BANDS), and for each of MEASURES the fifth in which the median over its fiscal years 2010 to 2025 lies, or "no value".
+      A level is one group of a feature, or one fifth (or "no value") of a measure; every company has exactly one level of each, ten in all.
       The cut points of the fifths come from the training-side companies that a provider serves (decision record, entry 144). A company's own fifth is found from its own values, which are features and no outcomes.
   Row of a company: x = 1 for the constant and for each of its levels, 0 elsewhere.
   What a set S of companies keeps:   M(S) = L + sum over S of x x'     (L: RIDGE on the diagonal, RIDGE_OF_THE_CONSTANT for the constant).
       information(S) = (log2 det M(S) - log2 det L) / 2   bits. For an outcome y = x'b + noise with the same noise variance for every company, and level effects b whose variance is the noise variance divided by RIDGE,
                        this is what the outcomes of S tell about b (the mutual information). It grows when S holds more levels and holds them more evenly.
-      loss(S)        = mean over all served companies j of  x_j' M(S)^-1 x_j : the variance of the predicted level of a company, in units of the noise variance, averaged over the companies. Lower is better.
+      loss(S)        = mean over all served companies j of  x_j' M(S)^-1 x_j : the variance with which S lets x_j'b be estimated (the value that the model gives for company j before its own noise), in units of the noise variance, averaged over the companies. Lower is better.
   What one more company adds: its leverage h = x' M^-1 x; the information grows by log2(1 + h) / 2.
   Chance of a company of the frame:   p = min(1, s * (h / c)^POWER),   c = its symbols still to fetch.
       h is taken at the set that the draw is expected to give:  M = L + sum over the given of x x' + sum over the frame of p x x'.

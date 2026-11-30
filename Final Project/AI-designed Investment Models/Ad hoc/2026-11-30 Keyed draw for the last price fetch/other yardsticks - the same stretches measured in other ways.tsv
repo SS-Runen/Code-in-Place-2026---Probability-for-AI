@@ -1,0 +1,13 @@
+yardstick	power	seed_texts	information_in_bits_mean	percent_of_everyone_served	loss_mean	times_that_of_everyone_served	seed_texts_with_more_information_than_power_0	seed_texts_with_a_lower_loss_than_power_0	seed_texts_with_more_information_than_power_1	seed_texts_with_a_lower_loss_than_power_1
+the same with ridge 2	0	50	161.15	68.0	0.05475	6.05				
+the same with ridge 2	1	50	165.51	69.8	0.04977	5.50	50	50		
+the same with ridge 2	2	50	168.62	71.2	0.04755	5.25	50	50	50	50
+the same with ridge 32	0	50	55.74	48.5	0.03618	5.98				
+the same with ridge 32	1	50	58.11	50.6	0.03408	5.63	50	50		
+the same with ridge 32	2	50	59.61	51.9	0.03332	5.51	50	50	50	50
+the measures cut into tenths instead of fifths, ridge 8	0	50	124.75	55.2	0.06977	6.97				
+the measures cut into tenths instead of fifths, ridge 8	1	50	129.11	57.1	0.06479	6.47	50	50		
+the measures cut into tenths instead of fifths, ridge 8	2	50	131.85	58.4	0.06282	6.28	50	50	50	50
+the six strata alone, ridge 8	0	50	65.95	61.2	0.02741	5.06				
+the six strata alone, ridge 8	1	50	68.14	63.2	0.02534	4.68	50	50		
+the six strata alone, ridge 8	2	50	69.74	64.7	0.02451	4.53	50	50	50	50

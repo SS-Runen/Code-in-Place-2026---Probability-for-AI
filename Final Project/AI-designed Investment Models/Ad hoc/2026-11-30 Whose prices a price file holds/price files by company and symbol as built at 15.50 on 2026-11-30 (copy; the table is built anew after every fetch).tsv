@@ -1,0 +1,560 @@
+company_number	side	symbol	provider	file	first_date_in_the_file	last_date_in_the_file	key_first_trading_date	key_last_trading_date	months_in_the_window	split_test_months_that_agree	split_test_months_that_disagree	P01_written	file_overlaps_the_key_trading_dates
+1864032	training	ADRT	Tiingo	monthly prices ADRT 1990-01-01 to 2026-11-30.csv	2022-02-28	2024-10-31	2022-02-09	2024-10-10	33	32	0	yes	yes
+1572621	training	AENZ	Tiingo	monthly prices AENZ 1990-01-01 to 2026-11-30.csv	2013-07-31	2023-12-29	2013-07-24	2023-12-14	126	122	0	yes	yes
+1122304	training	AET	Tiingo	monthly prices AET 1990-01-01 to 2026-11-30.csv	1990-01-31	2018-11-30	1977-01-03	2018-11-28	108	262	0	yes	yes
+773910	training	AEUA	Tiingo	monthly prices AEUA 1990-01-01 to 2026-11-30.csv	2015-06-30	2018-06-29	2015-06-11	2018-06-07	37	24	0	yes	yes
+1413855	training	AIFU	Tiingo	monthly prices AIFU 1990-01-01 to 2026-11-27.csv	2025-05-30	2026-11-30	2007-11-01; no date	2025-05-20; no date	7	18	0	yes	not checked: the key has no trading date
+1173431	training	AMTD	Tiingo	monthly prices AMTD 1990-01-01 to 2026-11-30.csv	2019-08-30	2026-11-30	1997-03-04	2020-10-07	15	87	0	yes	yes
+1689662	training	ARD	Tiingo	monthly prices ARD 1990-01-01 to 2026-11-30.csv	2017-03-31	2021-10-29	2017-03-15	2021-10-05	56	36	0	yes	yes
+916529	training	ARTX	Tiingo	monthly prices ARTX 1990-01-01 to 2026-11-30.csv	1994-02-28	2019-12-31	1994-02-24	2019-12-19	121	310	0	yes	yes
+1365742	training	ATV	Tiingo	monthly prices ATV 1990-01-01 to 2026-11-27.csv	2007-05-31	2021-01-29	2007-05-03	2021-01-29	134	158	0	yes	yes
+1163348	training	AWH	Tiingo	monthly prices AWH 1990-01-01 to 2026-11-27.csv	2006-07-31	2017-08-31	2006-07-12	2017-08-28	93	92	0	yes	yes
+1610820	training	BCTX	Tiingo	monthly prices BCTX 1990-01-01 to 2026-11-30.csv	2010-10-29	2026-11-30	2021-02-24; no date	2022-12-30; no date	182	193	0	yes	yes
+1179821	training	BGICF	Tiingo	monthly prices BGICF 1990-01-01 to 2026-11-27.csv	2005-11-30	2026-11-30	2005-11-15; no date	2026-11-24; no date	192	252	0	yes	yes
+1486299	training	BIQI	Tiingo	monthly prices BIQI 1990-01-01 to 2026-11-27.csv	2010-07-30	2019-08-30	2010-07-20	2019-08-08	110	109	0	yes	yes
+1326003	training	BKCC	Tiingo	monthly prices BKCC 1990-01-01 to 2026-11-27.csv	2007-06-29	2024-03-29	2007-06-27	2024-03-18	172	134	0	yes	yes
+1552795	training	BNTCW	Tiingo	monthly prices BNTCW 1990-01-01 to 2026-11-30.csv	2015-08-31	2020-04-30	2015-08-18	2020-04-14	57	56	0	yes	yes
+1956055	test	BUJAR	Tiingo	monthly prices BUJAR 1990-01-01 to 2026-11-30.csv	2023-08-31	2025-05-30	2023-08-21	2025-05-08	22	21	0	yes	yes
+1330421	training	BV	Alpha Vantage	monthly prices BV whole history fetched 2026-11-27 17.24.47.csv	2018-07-31	2026-11-25	2012-02-24	2018-02-01	0	0	0	no	no
+915840	test	BZH	Tiingo	monthly prices BZH 1990-01-01 to 2026-11-27.csv	1994-02-28	2026-10-30	1994-02-23	2026-10-19	192	375	0	yes	yes
+1795579	test	CALT	Tiingo	monthly prices CALT 1990-01-01 to 2026-11-30.csv	2020-06-30	2024-09-30	2020-06-05	2024-09-20	52	51	0	yes	yes
+925645	test	CETV	Tiingo	monthly prices CETV 1990-01-01 to 2026-11-27.csv	1994-10-31	2020-10-30	1994-10-14	2020-10-13	131	312	0	yes	yes
+1544206	test	CGBDL	Tiingo	monthly prices CGBDL 1990-01-01 to 2026-11-30.csv	2023-11-30	2025-11-28	2023-11-22	2025-11-28	25	17	0	yes	yes
+1037962	training	CGG	Tiingo	monthly prices CGG 1990-01-01 to 2026-11-30.csv	1997-05-30	2018-10-31	1997-05-07	2018-10-01	107	241	0	yes	yes
+1838293	training	CHAA	Tiingo	monthly prices CHAA 1990-01-01 to 2026-11-30.csv	2017-10-31	2026-05-29	2021-04-05	2024-07-01	41	103	0	yes	yes
+1303330	training	CHLN	Tiingo	monthly prices CHLN 1990-01-01 to 2026-11-27.csv	2005-11-30	2016-02-29	2005-11-17	2016-02-26	75	123	0	yes	yes
+1116132	training	COH	Tiingo	monthly prices COH 1990-01-01 to 2026-11-30.csv	2000-10-31	2017-10-31	2000-10-06	2017-10-30	95	170	0	yes	yes
+928022	training	CPE	Tiingo	monthly prices CPE 1990-01-01 to 2026-11-30.csv	1990-03-30	2024-04-30	1990-03-26	2024-04-11	173	409	0	yes	yes
+1037760	training	CPHD	Tiingo	monthly prices CPHD 1990-01-01 to 2026-11-30.csv	2000-06-30	2016-11-30	2000-06-22	2016-11-08	84	197	0	yes	yes
+1123316	training	CRVP	Tiingo	monthly prices CRVP 1990-01-01 to 2026-11-30.csv	1994-01-31	2018-03-30	1994-01-14	2018-03-26	100	290	0	yes	yes
+1103837	training	CRWN	Tiingo	monthly prices CRWN 1990-01-01 to 2026-11-30.csv	2000-05-31	2016-05-31	2000-05-05	2016-05-03	78	192	0	yes	yes
+1430162	test	CSANY	Tiingo	monthly prices CSANY 1990-01-01 to 2026-11-30.csv	2021-03-31	2026-11-30	2021-03-08; no date	2026-11-24; no date	57	63	0	yes	yes
+1354513	training	CTCM	Tiingo	monthly prices CTCM 1990-01-01 to 2026-11-30.csv	2006-05-31	2016-05-31	2006-05-31	2016-05-26	78	99	0	yes	yes
+1133470	training	CVGW	Tiingo	monthly prices CVGW 1990-01-01 to 2026-11-30.csv	2002-07-31	2026-05-29	2002-07-22	2026-05-28	192	252	0	yes	yes
+1598110	training	CYBR	Tiingo	monthly prices CYBR 1990-01-01 to 2026-11-30.csv	2014-09-30	2026-02-27	2014-09-24	2026-02-11	135	137	0	yes	yes
+1859639	test	CZOOF	Tiingo	monthly prices CZOOF 1990-01-01 to 2026-11-30.csv	2023-01-31	2026-11-30	2020-12-18	2024-05-21	17	46	0	yes	yes
+1166141	training	DCM	Tiingo	monthly prices DCM 1990-01-01 to 2026-11-27.csv	1995-08-31	2026-11-30	2002-03-01	2026-10-19	192	374	0	yes	yes
+1666700	training	DD	Tiingo	monthly prices DD 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30	2017-08-03; no date	2019-05-31; no date	192	291	0	yes	yes
+1490186	training	DHXM	Tiingo	monthly prices DHXM 1990-01-01 to 2026-11-30.csv	2014-10-31	2019-12-31	2014-10-23	2019-12-23	63	47	0	yes	yes
+1080667	test	DITC	Tiingo	monthly prices DITC 1990-01-01 to 2026-11-30.csv	2006-12-29	2012-12-31	2006-12-28	2012-12-04	37	72	0	yes	yes
+18169	training	DOLE	Tiingo	monthly prices DOLE 1990-01-01 to 2026-11-27.csv	2021-07-30	2026-11-30	2009-10-23	2013-11-01	0	44	0	yes	no
+893691	training	DOOR	Tiingo	monthly prices DOOR 1990-01-01 to 2026-11-30.csv	2009-07-31	2024-05-31	2009-07-24	2024-05-15	174	178	0	yes	yes
+1308858	training	DRYS	Tiingo	monthly prices DRYS 1990-01-01 to 2026-11-27.csv	2005-02-28	2019-10-31	2005-02-03	2019-10-11	119	152	0	yes	yes
+892160	training	DSCI	Tiingo	monthly prices DSCI 1990-01-01 to 2026-11-30.csv	2001-01-31	2017-02-28	2001-01-02	2017-02-27	87	193	0	yes	yes
+1841258	test	EBAC	Tiingo	monthly prices EBAC 1990-01-01 to 2026-11-30.csv	2021-05-31	2023-03-31	2021-05-18	2023-03-02	23	22	0	yes	yes
+1426945	training	ECHO	Tiingo	monthly prices ECHO 1990-01-01 to 2026-11-30.csv	2008-01-31	2026-11-30	2009-10-02	2026-06-23	192	226	0	yes	yes
+1126874	training	ERF	Tiingo	monthly prices ERF 1990-01-01 to 2026-11-27.csv	2000-11-30	2024-05-31	2000-11-17	2024-05-31	174	36	0	yes	yes
+1540729	test	FELP	Tiingo	monthly prices FELP 1990-01-01 to 2026-11-30.csv	2014-06-30	2019-11-29	2014-06-18	2019-11-15	66	52	0	yes	yes
+1585064	training	FGL	Tiingo	monthly prices FGL 1990-01-01 to 2026-11-30.csv	2024-10-31	2026-11-30	2013-12-13	2017-12-01	0	25	0	yes	no
+1380393	training	FIG	Tiingo	monthly prices FIG 1990-01-01 to 2026-11-30.csv	2025-07-31	2026-11-30	2007-02-09	2017-12-28	0	16	0	yes	no
+1012477	training	FLML	Tiingo	monthly prices FLML 1990-01-01 to 2026-11-30.csv	2001-01-31	2017-01-31	2001-01-02	2017-01-09	86	192	0	yes	yes
+35214	training	FOE	Tiingo	monthly prices FOE 1990-01-01 to 2026-11-30.csv	1990-01-31	2022-04-29	1987-11-05	2022-04-21	149	309	0	yes	yes
+355019	test	FONR	Tiingo	monthly prices FONR 1990-01-01 to 2026-11-30.csv	1993-10-29	2026-06-30	1993-10-27	2026-06-05	192	388	0	yes	yes
+54441	training	FRM	Tiingo	monthly prices FRM 1990-01-01 to 2026-11-30.csv	2001-07-31	2016-03-31	2001-07-02	2016-03-08	76	176	0	yes	yes
+1550935	training	FTEO	Tiingo	monthly prices FTEO 1990-01-01 to 2026-11-30.csv	2013-05-31	2020-02-28	2013-05-16	2020-02-12	82	79	0	yes	yes
+1529463	training	FTSI	Tiingo	monthly prices FTSI 1990-01-01 to 2026-11-30.csv	2018-02-28	2022-03-31	2018-02-02	2022-03-04	50	49	0	yes	yes
+1130385	training	FWLT	Tiingo	monthly prices FWLT 1990-01-01 to 2026-11-27.csv	1990-01-31	2014-12-31	1972-06-01	2014-12-03	61	252	0	yes	yes
+1846288	training	GACQ	Tiingo	monthly prices GACQ 1990-01-01 to 2026-11-30.csv	2021-08-31	2022-12-30	2021-08-02	2022-12-28	17	16	0	yes	yes
+1166272	test	GENE	Tiingo	monthly prices GENE 1990-01-01 to 2026-11-27.csv	2005-09-30	2024-10-31	2005-09-02	2024-10-16	179	229	0	yes	yes
+1372020	training	GLDD	Tiingo	monthly prices GLDD 1990-01-01 to 2026-11-27.csv	2006-12-29	2026-03-31	2006-12-27	2026-03-31	192	210	0	yes	yes
+1745317	training	GRAF	Tiingo	monthly prices GRAF 1990-01-01 to 2026-11-30.csv	2018-10-31	2023-02-28	2018-10-26	2023-02-13	53	52	0	yes	yes
+1093082	test	HBP	Tiingo	monthly prices HBP 1990-01-01 to 2026-11-30.csv	2009-01-30	2022-05-31	2009-01-05	2022-05-25	150	160	0	yes	yes
+888919	training	HCC	Tiingo	monthly prices HCC 1990-01-01 to 2026-11-30.csv	2017-04-28	2026-11-30	1992-10-28	2017-07-03	4	75	0	yes	yes
+1721181	training	HHR	Tiingo	monthly prices HHR 1990-01-01 to 2026-11-30.csv	2019-05-31	2023-06-30	2019-05-09	2023-06-20	50	45	0	yes	yes
+1372414	training	HIVE	Alpha Vantage	monthly prices HIVE whole history fetched 2026-11-30 08.25.56.csv	2018-02-28	2026-11-27	2014-03-28	2019-08-20	19	0	0	no	yes
+311817	training	HMG	Tiingo	monthly prices HMG 1990-01-01 to 2026-11-27.csv	1995-08-31	2022-01-31	1995-08-18	2022-01-24	146	305	0	yes	yes
+1637655	test	HZN	Tiingo	monthly prices HZN 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30	2015-07-01	2023-02-07	93	294	0	yes	yes
+1274032	training	IFON	Tiingo	monthly prices IFON 1990-01-01 to 2026-11-30.csv	2004-06-30	2018-07-31	2004-06-17	2018-07-10	104	169	0	yes	yes
+913760	training	INTLL	Tiingo	monthly prices INTLL 1990-01-01 to 2026-11-30.csv	2016-01-29	2016-10-31	2016-01-04	2016-10-19	10	9	0	yes	yes
+1128173	training	IRCP	Tiingo	monthly prices IRCP 1990-01-01 to 2026-11-27.csv	2003-11-28	2022-06-30	2003-11-05	2022-06-21	151	200	0	yes	yes
+1410939	training	ISEE	Tiingo	monthly prices ISEE 1990-01-01 to 2026-11-30.csv	2013-09-30	2023-07-31	2013-09-25	2023-07-11	119	118	0	yes	yes
+1385598	training	JASO	Tiingo	monthly prices JASO 1990-01-01 to 2026-11-30.csv	2007-02-28	2018-07-31	2007-02-07	2018-07-17	104	137	0	yes	yes
+1274173	training	JHG	Tiingo	monthly prices JHG 1990-01-01 to 2026-11-27.csv	2000-06-30	2026-07-31	2000-06-26	2026-07-01	192	279	0	yes	yes
+72333	training	JWN	Tiingo	monthly prices JWN 1990-01-01 to 2026-11-27.csv	1990-01-31	2025-05-30	1986-07-09	2025-05-20	186	287	0	yes	yes
+1865468	training	KACLR	Tiingo	monthly prices KACLR 1990-01-01 to 2026-11-30.csv	2022-01-31	2024-12-31	2022-01-25	2024-12-17	36	35	0	yes	yes
+1063494	training	KBW	Tiingo	monthly prices KBW 1990-01-01 to 2026-11-30.csv	2010-12-31	2013-10-31	2010-12-15	2013-10-17	35	26	0	yes	yes
+1191141	training	KNM	Tiingo	monthly prices KNM 1990-01-01 to 2026-11-30.csv	2002-10-31	2015-04-30	2002-10-01	2015-04-23	65	137	0	yes	yes
+1392562	training	LABC	Tiingo	monthly prices LABC 1990-01-01 to 2026-11-30.csv	2007-07-31	2015-09-30	2007-07-10	2015-09-23	70	90	0	yes	yes
+888504	training	LAYN	Tiingo	monthly prices LAYN 1990-01-01 to 2026-11-27.csv	1992-08-31	2018-06-29	1992-08-20	2018-06-15	103	310	0	yes	yes
+1475348	test	LBC	Tiingo	monthly prices LBC 1990-01-01 to 2026-11-30.csv	2001-01-31	2024-02-29	2001-01-02	2024-02-29	171	257	0	yes	yes
+1138951	training	LF	Tiingo	monthly prices LF 1990-01-01 to 2026-11-30.csv	2014-09-30	2016-04-29	2014-09-19	2016-04-13	20	19	0	yes	yes
+1875257	training	LIVB	Tiingo	monthly prices LIVB 1990-01-01 to 2026-11-30.csv	2022-03-31	2023-12-29	2022-03-15	2023-12-07	22	21	0	yes	yes
+1047716	training	LTMAY	Alpha Vantage	monthly prices LTMAY whole history fetched 2026-11-27 17.24.25.csv	2024-07-24	2026-05-07	2020-06-10	2024-07-23	0	0	0	no	no
+794323	training	LVLT	Tiingo	monthly prices LVLT 1990-01-01 to 2026-11-30.csv	1998-03-31	2017-11-30	1998-03-31	2017-11-01	96	236	0	yes	yes
+60751	training	LZ	Tiingo	monthly prices LZ 1990-01-01 to 2026-11-30.csv	2021-06-30	2026-11-30	2001-01-02	2011-11-30	0	65	0	yes	no
+1796898	training	MAXN	Tiingo	monthly prices MAXN 1990-01-01 to 2026-11-30.csv	2020-08-31	2026-04-30	2020-08-26	2026-04-30	64	68	0	yes	yes
+1115837	training	MBT	Tiingo	monthly prices MBT 1990-01-01 to 2026-11-27.csv	2000-06-30	2022-05-31	2000-06-30	2022-05-23	150	233	0	yes	yes
+1071993	training	MCF	Tiingo	monthly prices MCF 1990-01-01 to 2026-11-30.csv	1994-04-29	2021-12-31	1994-04-04	2021-12-07	145	331	0	yes	yes
+773141	test	MDC	Tiingo	monthly prices MDC 1990-01-01 to 2026-11-30.csv	1990-01-31	2024-04-30	1980-03-11	2024-04-19	173	294	0	yes	yes
+1872529	test	MDXH	Tiingo	monthly prices MDXH 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30	2009-04-16; no date	2023-11-24; no date	49	60	0	yes	yes
+66649	training	MGN	Tiingo	monthly prices MGN 1990-01-01 to 2026-11-30.csv	2025-09-30	2026-11-30	2004-03-23	2016-09-21	0	14	0	yes	no
+1576914	training	MIXT	Tiingo	monthly prices MIXT 1990-01-01 to 2026-11-30.csv	2013-08-30	2024-03-29	2013-08-09	2024-03-25	128	92	0	yes	yes
+1874074	training	MMV	Tiingo	monthly prices MMV 1990-01-01 to 2026-11-30.csv	2021-06-30	2025-01-31	2021-06-08	2025-01-08	44	43	0	yes	yes
+1056087	training	MNI	Tiingo	monthly prices MNI 1990-01-01 to 2026-11-30.csv	1990-01-31	2020-02-28	1989-06-30	2020-02-13	123	283	0	yes	yes
+1110783	test	MON	Tiingo	monthly prices MON 1990-01-01 to 2026-11-24.csv	2021-03-31	2022-12-30	2000-10-18	2018-06-08	0	21	0	yes	no
+1340243	training	MOR	Tiingo	monthly prices MOR 1990-01-01 to 2026-11-30.csv	2018-04-30	2024-08-30	2018-04-19	2024-08-02	77	76	0	yes	yes
+1850453	training	MYNA	Tiingo	monthly prices MYNA 1990-01-01 to 2026-11-30.csv	2021-11-30	2025-02-28	2021-11-12	2025-02-14	40	39	0	yes	yes
+1756180	training	NCRA	Tiingo	monthly prices NCRA 1990-01-01 to 2026-11-30.csv	2017-11-30	2026-11-30	2016-02-02; no date	2022-08-10; no date	97	108	0	yes	yes
+1562767	training	NETS	Tiingo	monthly prices NETS 1990-01-01 to 2026-11-30.csv	2017-04-28	2019-06-28	2017-04-12	2019-06-14	27	26	0	yes	yes
+1496099	training	NMFCL	Tiingo	monthly prices NMFCL 1990-01-01 to 2026-11-30.csv	2018-09-28	2021-03-31	2018-09-28	2021-03-08	31	21	0	yes	yes
+1414850	training	NPD	Tiingo	monthly prices NPD 1990-01-01 to 2026-11-30.csv	2007-11-30	2016-08-31	2007-11-08	2016-08-11	81	98	0	yes	yes
+865058	test	NSEC	Tiingo	monthly prices NSEC 1990-01-01 to 2026-11-30.csv	1990-03-30	2022-06-30	1990-03-30	2022-06-30	151	258	0	yes	yes
+900391	training	NTZ	Tiingo	monthly prices NTZ 1990-01-01 to 2026-11-30.csv	1993-05-31	2026-09-30	1993-05-13; no date	2026-09-09; no date	192	388	0	yes	yes
+1635984	training	NWLI	Tiingo	monthly prices NWLI 1990-01-01 to 2026-11-30.csv	1990-03-30	2024-07-31	1990-03-26	2024-07-08	176	393	0	yes	yes
+1857190	training	NYXH	Tiingo	monthly prices NYXH 1990-01-01 to 2026-11-30.csv	2021-04-30	2026-11-30	2021-04-28; no date	2022-12-30; no date	56	67	0	yes	yes
+1077618	test	OBAS	Tiingo	monthly prices OBAS 1990-01-01 to 2026-11-27.csv	1999-04-30	2022-03-31	1999-04-07	2022-03-23	148	275	0	yes	yes
+1611702	training	OMAM	Tiingo	monthly prices OMAM 1990-01-01 to 2026-11-30.csv	2014-10-31	2018-03-30	2014-10-09	2018-03-26	42	28	0	yes	yes
+1361983	training	ORBC	Tiingo	monthly prices ORBC 1990-01-01 to 2026-11-30.csv	2006-11-30	2021-09-30	2006-11-06	2021-09-01	142	178	0	yes	yes
+1021604	test	OTIV	Tiingo	monthly prices OTIV 1990-01-01 to 2026-11-30.csv	2002-11-29	2022-06-30	2002-11-12	2022-06-21	151	235	0	yes	yes
+1692412	training	PLYA	Tiingo	monthly prices PLYA 1990-01-01 to 2026-11-30.csv	2017-02-28	2025-06-30	2017-02-01	2025-06-13	101	100	0	yes	yes
+1517130	test	PME	Tiingo	monthly prices PME 1990-01-01 to 2026-11-27.csv	2011-08-31	2023-03-31	2011-08-02	2023-03-14	140	124	0	yes	yes
+1619917	test	PN	Tiingo	monthly prices PN 1990-01-01 to 2026-11-30.csv	2025-03-31	2026-11-30	2015-01-16	2017-11-28	0	20	0	yes	no
+1825480	training	POSH	Tiingo	monthly prices POSH 1990-01-01 to 2026-11-30.csv	2021-01-29	2023-01-31	2021-01-14	2023-01-05	25	24	0	yes	yes
+1127703	training	PRA	Tiingo	monthly prices PRA 1990-01-01 to 2026-11-27.csv	1991-09-30	2026-07-31	1991-09-04	2026-07-02	192	371	0	yes	yes
+96763	training	PULS	Tiingo	monthly prices PULS 1990-01-01 to 2026-11-30.csv	2018-04-30	2026-11-30	1972-06-01	2019-07-02	16	10	0	yes	yes
+891288	training	QCOR	Tiingo	monthly prices QCOR 1990-01-01 to 2026-11-30.csv	1993-03-31	2014-08-29	1993-03-04	2014-08-14	57	250	0	yes	yes
+1561566	test	QIWI	Tiingo	monthly prices QIWI 1990-01-01 to 2026-11-27.csv	2013-05-31	2024-05-31	2013-05-03	2024-05-09	133	106	0	yes	yes
+761238	training	RADA	Tiingo	monthly prices RADA 1990-01-01 to 2026-11-27.csv	1993-04-30	2022-11-30	1993-04-01	2022-11-28	156	345	0	yes	yes
+85408	test	RDC	Tiingo	monthly prices RDC 1990-01-01 to 2026-11-30.csv	1990-01-31	2019-04-30	1983-04-06	2019-04-11	113	329	0	yes	yes
+1046859	training	REMY	Tiingo	monthly prices REMY 1990-01-01 to 2026-11-30.csv	2010-03-31	2015-11-30	2010-03-26	2015-11-11	69	53	0	yes	yes
+897075	training	RPRX	Tiingo	monthly prices RPRX 1990-01-01 to 2026-11-30.csv	2020-06-30	2026-11-30	1993-03-26	2018-01-31	0	51	0	yes	no
+1552448	training	RYCE	Tiingo	monthly prices RYCE 1990-01-01 to 2026-11-30.csv	2012-10-31	2020-08-31	2012-10-10	2020-08-18	95	94	0	yes	yes
+1764301	training	SCPE	Tiingo	monthly prices SCPE 1990-01-01 to 2026-11-30.csv	2019-09-30	2021-08-31	2019-09-05	2021-08-11	24	23	0	yes	yes
+1553467	test	SDLP	Tiingo	monthly prices SDLP 1990-01-01 to 2026-11-30.csv	2012-10-31	2019-09-30	2012-10-19	2019-09-05	84	57	0	yes	yes
+1506439	training	SHSP	Tiingo	monthly prices SHSP 1990-01-01 to 2026-11-30.csv	2015-12-31	2021-09-30	2015-12-02	2021-09-01	70	69	0	yes	yes
+877422	training	SPTN	Tiingo	monthly prices SPTN 1990-01-01 to 2026-11-30.csv	2000-08-31	2025-09-30	2000-08-02	2025-09-22	190	222	0	yes	yes
+1290149	test	SRRA	Tiingo	monthly prices SRRA 1990-01-01 to 2026-11-30.csv	2015-07-31	2022-07-29	2015-07-16	2022-07-01	85	84	0	yes	yes
+1404079	training	SSN	Tiingo	monthly prices SSN 1990-01-01 to 2026-11-27.csv	2008-01-31	2017-11-30	2008-01-07	2017-11-17	96	118	0	yes	yes
+874977	training	STFC	Tiingo	monthly prices STFC 1990-01-01 to 2026-11-30.csv	1991-06-28	2022-03-31	1991-06-28	2022-03-01	148	247	0	yes	yes
+1140625	training	STO	Tiingo	monthly prices STO 1990-01-01 to 2026-11-30.csv	2001-06-29	2018-05-31	2001-06-18	2018-05-16	102	174	0	yes	yes
+1405503	training	STV	Tiingo	monthly prices STV 1990-01-01 to 2026-11-30.csv	2007-10-31	2017-07-31	2007-10-05	2017-07-17	92	111	0	yes	yes
+1378453	training	TA	Tiingo	monthly prices TA 1990-01-01 to 2026-11-30.csv	2007-02-28	2023-05-31	2007-02-01	2023-05-15	162	195	0	yes	yes
+1379785	training	TCAP	Alpha Vantage	monthly prices TCAP whole history fetched 2026-11-27 17.25.15.csv	2007-03-30	2018-08-02	2007-02-22	2018-08-02	105	0	0	no	yes
+790703	training	TECD	Tiingo	monthly prices TECD 1990-01-01 to 2026-11-30.csv	1990-03-30	2020-06-30	1990-03-26	2020-06-30	127	363	0	yes	yes
+927355	test	TESS	Tiingo	monthly prices TESS 1990-01-01 to 2026-11-30.csv	1994-09-30	2023-07-31	1994-09-29	2023-07-17	164	302	0	yes	yes
+820738	training	TIGR	Alpha Vantage	monthly prices TIGR whole history fetched 2026-11-30 08.26.13.csv	2019-04-30	2026-11-27	1990-12-14	2017-08-04	0	0	0	no	no
+1782941	test	TIRX	Tiingo	monthly prices TIRX 1990-01-01 to 2026-11-27.csv	2021-01-29	2026-11-30	2021-01-27	2026-11-24	59	70	0	yes	yes
+1668105	training	TLND	Tiingo	monthly prices TLND 1990-01-01 to 2026-11-30.csv	2016-07-29	2021-08-31	2016-07-29	2021-08-09	62	61	0	yes	yes
+1562476	training	TMHC	Tiingo	monthly prices TMHC 1990-01-01 to 2026-11-30.csv	2013-04-30	2026-07-31	2013-04-10	2026-07-24	152	159	0	yes	yes
+1158041	test	TRQ	Tiingo	monthly prices TRQ 1990-01-01 to 2026-11-30.csv	2003-11-28	2022-12-30	2003-11-18	2022-12-16	157	229	0	yes	yes
+879764	training	TTE	Tiingo	monthly prices TTE 1990-01-01 to 2026-11-27.csv	2007-07-31	2026-11-30	1991-10-25; no date	2025-12-05; no date	192	162	1	no	yes
+1418091	training	TWTR	Tiingo	monthly prices TWTR 1990-01-01 to 2026-11-24.csv	2013-11-29	2022-10-31	2013-11-07	2022-10-28	108	107	0	yes	yes
+1370431	test	VEDL	Tiingo	monthly prices VEDL 1990-01-01 to 2026-11-30.csv	2007-06-29	2021-11-30	2007-06-20	2021-11-08	144	152	0	yes	yes
+807707	training	VOXX	Tiingo	monthly prices VOXX 1990-01-01 to 2026-11-30.csv	1992-03-31	2025-04-30	1992-03-16	2025-04-01	185	397	0	yes	yes
+1605725	training	VTTI	Tiingo	monthly prices VTTI 1990-01-01 to 2026-11-30.csv	2014-08-29	2017-09-29	2014-08-01	2017-09-28	38	25	0	yes	yes
+1279363	training	WCG	Tiingo	monthly prices WCG 1990-01-01 to 2026-11-30.csv	2004-07-30	2020-01-31	2004-07-01	2020-01-23	122	186	0	yes	yes
+1492658	test	WMGI	Tiingo	monthly prices WMGI 1990-01-01 to 2026-11-27.csv	2001-07-31	2020-11-30	2001-07-17	2020-11-11	132	232	0	yes	yes
+1398453	test	XIN	Tiingo	monthly prices XIN 1990-01-01 to 2026-11-27.csv	2007-12-31	2025-09-30	2007-12-12	2025-09-17	190	176	0	yes	yes
+1618500	training	XYLO	Tiingo	monthly prices XYLO 1990-01-01 to 2026-11-30.csv	2015-08-31	2025-08-29	2015-08-05	2025-08-22	121	119	0	yes	yes
+775368	test	Y	Tiingo	monthly prices Y 1990-01-01 to 2026-11-30.csv	1990-01-31	2022-10-31	1980-03-05	2022-10-28	155	390	0	yes	yes
+1011006	test	YHOO	Tiingo	monthly prices YHOO 1990-01-01 to 2026-11-24.csv	1996-04-30	2017-06-30	1996-04-12	2017-06-26	91	254	0	yes	yes
+1674988	test	ZEAL	Tiingo	monthly prices ZEAL 1990-01-01 to 2026-11-30.csv	2017-08-31	2022-10-31	2017-08-09	2022-10-07	63	62	0	yes	yes
+320193	training	AAPL	Tiingo	monthly prices AAPL 1990-01-01 to 2026-11-24.csv	1990-01-31	2026-11-30			192	360	0	yes	not checked: the key has no trading date
+353278	training	NVO	Alpha Vantage	monthly prices NVO whole history fetched 2026-11-27 17.25.01.csv	1999-12-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1668717	training	BUD	Alpha Vantage	monthly prices BUD whole history fetched 2026-11-30 08.26.31.csv	2009-08-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+896159	training	CB	Tiingo	monthly prices CB 1990-01-01 to 2026-11-27.csv	1990-01-31	2026-11-30			192	330	0	yes	not checked: the key has no trading date
+1144967	training	HDB	Tiingo	monthly prices HDB 1990-01-01 to 2026-11-27.csv	2001-07-31	2026-11-30			192	273	0	yes	not checked: the key has no trading date
+1467373	test	ACN	Tiingo	monthly prices ACN 1990-01-01 to 2026-11-30.csv	2001-07-31	2026-11-30			192	251	0	yes	not checked: the key has no trading date
+1610520	training	UBS	Tiingo	monthly prices UBS 1990-01-01 to 2026-11-30.csv	2014-11-28	2026-11-30			133	130	0	yes	not checked: the key has no trading date
+842180	training	BBVA	Tiingo	monthly prices BBVA 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	315	0	yes	not checked: the key has no trading date
+1613103	test	MDT	Alpha Vantage	monthly prices MDT whole history fetched 2026-11-27 17.25.26.csv	1999-12-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1639920	training	SPOT	Tiingo	monthly prices SPOT 1990-01-01 to 2026-11-30.csv	2018-04-30	2026-11-30			92	103	0	yes	not checked: the key has no trading date
+927628	training	COF	Tiingo	monthly prices COF 1990-01-01 to 2026-11-30.csv	1994-11-30	2026-11-30			192	257	0	yes	not checked: the key has no trading date
+1140625	training	EQNR	Tiingo	monthly prices EQNR 1990-01-01 to 2026-11-30.csv	2018-05-31	2026-11-30			91	68	0	yes	not checked: the key has no trading date
+68505	training	MSI	Tiingo	monthly prices MSI 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	305	0	yes	not checked: the key has no trading date
+884887	test	RCL	Tiingo	monthly prices RCL 1990-01-01 to 2026-11-30.csv	1993-04-30	2026-11-30			192	298	0	yes	not checked: the key has no trading date
+833444	training	JCI	Tiingo	monthly prices JCI 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	292	0	yes	not checked: the key has no trading date
+1132597	training	ITUB	Tiingo	monthly prices ITUB 1990-01-01 to 2026-11-27.csv	2002-02-28	2026-11-30			192	12	0	yes	not checked: the key has no trading date
+315293	training	AON	Tiingo	monthly prices AON 1990-01-01 to 2026-11-27.csv	1990-01-31	2026-11-30			192	336	0	yes	not checked: the key has no trading date
+1648416	training	RACE	Tiingo	monthly prices RACE 1990-01-01 to 2026-11-27.csv	2015-10-30	2026-11-30			122	122	0	yes	not checked: the key has no trading date
+1099590	test	MELI	Tiingo	monthly prices MELI 1990-01-01 to 2026-11-30.csv	2007-08-31	2026-11-30			192	203	0	yes	not checked: the key has no trading date
+1413447	training	NXPI	Tiingo	monthly prices NXPI 1990-01-01 to 2026-11-30.csv	2010-08-31	2026-11-30			184	162	0	yes	not checked: the key has no trading date
+1697862	training	ARGX	Tiingo	monthly prices ARGX 1990-01-01 to 2026-11-30.csv	2017-05-31	2026-11-30			103	114	0	yes	not checked: the key has no trading date
+1691493	training	NU	Tiingo	monthly prices NU 1990-01-01 to 2026-11-30.csv	2021-12-31	2026-11-30			48	59	0	yes	not checked: the key has no trading date
+1121788	test	GRMN	Tiingo	monthly prices GRMN 1990-01-01 to 2026-11-30.csv	2000-12-29	2026-11-30			192	241	0	yes	not checked: the key has no trading date
+1650107	training	CCEP	Tiingo	monthly prices CCEP 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	311	0	yes	not checked: the key has no trading date
+1067491	training	INFY	Tiingo	monthly prices INFY 1990-01-01 to 2026-11-30.csv	1999-03-31	2026-11-30			192	276	0	yes	not checked: the key has no trading date
+49071	training	HUM	Alpha Vantage	monthly prices HUM whole history fetched 2026-11-30 08.25.37.csv	1999-12-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1061736	training	FMX	Tiingo	monthly prices FMX 1990-01-01 to 2026-11-30.csv	1998-05-29	2026-11-30			192	291	0	yes	not checked: the key has no trading date
+1468522	training	FER	Tiingo	monthly prices FER 1990-01-01 to 2026-11-30.csv	2023-06-30	2026-11-30			30	31	0	yes	not checked: the key has no trading date
+917851	training	VALE	Tiingo	monthly prices VALE 1990-01-01 to 2026-11-30.csv	2002-03-29	2026-11-30			192	243	0	yes	not checked: the key has no trading date
+1802768	training	RPRX	Tiingo	monthly prices RPRX 1990-01-01 to 2026-11-30.csv	2020-06-30	2026-11-30			66	51	0	yes	not checked: the key has no trading date
+924613	training	NOK	Tiingo	monthly prices NOK 1990-01-01 to 2026-11-30.csv	1994-01-31	2026-11-30			192	350	0	yes	not checked: the key has no trading date
+1445930	training	KB	Tiingo	monthly prices KB 1990-01-01 to 2026-11-27.csv	2001-11-30	2026-11-30			192	265	0	yes	not checked: the key has no trading date
+1471055	training	BSBR	Tiingo	monthly prices BSBR 1990-01-01 to 2026-11-27.csv	2009-10-30	2026-11-30			192	137	0	yes	not checked: the key has no trading date
+717826	training	ERIC	Alpha Vantage	monthly prices ERIC whole history fetched 2026-11-27 17.25.44.csv	1999-12-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1140536	training	WTW	Tiingo	monthly prices WTW 1990-01-01 to 2026-11-27.csv	2016-01-29	2026-11-30			119	87	0	yes	not checked: the key has no trading date
+1263043	training	SHG	Tiingo	monthly prices SHG 1990-01-01 to 2026-11-27.csv	2003-09-30	2026-11-30			192	248	0	yes	not checked: the key has no trading date
+731802	training	ATO	Tiingo	monthly prices ATO 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	294	0	yes	not checked: the key has no trading date
+1444406	test	EC	Tiingo	monthly prices EC 1990-01-01 to 2026-11-27.csv	2008-09-30	2026-11-30			192	187	0	yes	not checked: the key has no trading date
+1001290	test	BAP	Tiingo	monthly prices BAP 1990-01-01 to 2026-11-30.csv	1995-10-31	2026-11-30			192	338	0	yes	not checked: the key has no trading date
+1378789	training	AER	Tiingo	monthly prices AER 1990-01-01 to 2026-11-27.csv	2006-11-30	2026-11-30			192	229	0	yes	not checked: the key has no trading date
+1415404	training	ECHO	Tiingo	monthly prices ECHO 1990-01-01 to 2026-11-30.csv	2008-01-31	2026-11-30			192	226	0	yes	not checked: the key has no trading date
+1513845	test	NBIS	Tiingo	monthly prices NBIS 1990-01-01 to 2026-11-30.csv	2011-05-31	2026-11-30			175	186	0	yes	not checked: the key has no trading date
+1116132	training	TPR	Tiingo	monthly prices TPR 1990-01-01 to 2026-11-30.csv	2000-10-31	2026-11-30			192	249	0	yes	not checked: the key has no trading date
+1665918	training	USFD	Tiingo	monthly prices USFD 1990-01-01 to 2026-11-30.csv	2016-05-31	2026-11-30			115	126	0	yes	not checked: the key has no trading date
+822416	training	PHM	Alpha Vantage	monthly prices PHM whole history fetched 2026-11-30 08.26.42.csv	1999-12-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1123799	training	WIT	Tiingo	monthly prices WIT 1990-01-01 to 2026-11-30.csv	2000-10-31	2026-11-30			192	275	0	yes	not checked: the key has no trading date
+1776985	training	BNTX	Tiingo	monthly prices BNTX 1990-01-01 to 2026-11-30.csv	2019-10-31	2026-11-30			74	84	0	yes	not checked: the key has no trading date
+1013871	training	NRG	Tiingo	monthly prices NRG 1990-01-01 to 2026-11-30.csv	2003-12-31	2026-11-30			192	217	0	yes	not checked: the key has no trading date
+1161125	training	BCH	Tiingo	monthly prices BCH 1990-01-01 to 2026-11-27.csv	2002-01-31	2026-11-30			192	263	0	yes	not checked: the key has no trading date
+1996862	training	BG	Alpha Vantage	monthly prices BG whole history fetched 2026-11-30 08.25.41.csv	2001-09-28	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1264136	training	WF	Tiingo	monthly prices WF 1990-01-01 to 2026-11-30.csv	2003-10-31	2026-11-30			192	251	0	yes	not checked: the key has no trading date
+1612042	training	ASND	Tiingo	monthly prices ASND 1990-01-01 to 2026-11-30.csv	2015-01-30	2026-11-30			131	142	0	yes	not checked: the key has no trading date
+1988894	training	AS	Tiingo	monthly prices AS 1990-01-01 to 2026-11-30.csv	2024-02-29	2026-11-30			22	33	0	yes	not checked: the key has no trading date
+1061574	training	GIB	Tiingo	monthly prices GIB 1990-01-01 to 2026-11-30.csv	1998-10-30	2026-11-30			192	328	0	yes	not checked: the key has no trading date
+1985487	training	KSPI	Tiingo	monthly prices KSPI 1990-01-01 to 2026-11-30.csv	2024-01-31	2026-11-30			23	27	0	yes	not checked: the key has no trading date
+1043277	training	CHRW	Tiingo	monthly prices CHRW 1990-01-01 to 2026-11-30.csv	1997-10-31	2026-11-30			192	233	0	yes	not checked: the key has no trading date
+1015922	training	CHKP	Tiingo	monthly prices CHKP 1990-01-01 to 2026-11-30.csv	1996-06-28	2026-11-30			192	365	0	yes	not checked: the key has no trading date
+1579241	training	ALLE	Tiingo	monthly prices ALLE 1990-01-01 to 2026-11-30.csv	2013-11-29	2026-11-30			145	105	0	yes	not checked: the key has no trading date
+1159152	training	JHX	Tiingo	monthly prices JHX 1990-01-01 to 2026-11-30.csv	2000-01-31	2026-11-30			192	288	0	yes	not checked: the key has no trading date
+1232524	training	JAZZ	Tiingo	monthly prices JAZZ 1990-01-01 to 2026-11-30.csv	2007-06-29	2026-11-30			192	233	0	yes	not checked: the key has no trading date
+1027552	training	BSAC	Tiingo	monthly prices BSAC 1990-01-01 to 2026-11-27.csv	1994-10-31	2026-11-30			192	353	0	yes	not checked: the key has no trading date
+1060955	training	ICLR	Tiingo	monthly prices ICLR 1990-01-01 to 2026-11-30.csv	1998-05-29	2026-11-30			192	342	0	yes	not checked: the key has no trading date
+889132	training	PKX	Tiingo	monthly prices PKX 1990-01-01 to 2026-11-30.csv	1994-10-31	2026-11-30			192	322	0	yes	not checked: the key has no trading date
+909037	test	SQM	Tiingo	monthly prices SQM 1990-01-01 to 2026-11-30.csv	1993-09-30	2026-11-30			192	330	0	yes	not checked: the key has no trading date
+21175	training	CNA	Alpha Vantage	monthly prices CNA whole history fetched 2026-11-30 08.26.24.csv	1999-12-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1047716	training	LTM	Alpha Vantage	monthly prices LTM whole history fetched 2026-11-27 17.24.21.csv	1999-12-31	2026-11-25			144	0	0	no	not checked: the key has no trading date
+1355444	training	EMBJ	Alpha Vantage	monthly prices EMBJ whole history fetched 2026-11-30 08.25.48.csv	2000-08-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1135951	training	RDY	Tiingo	monthly prices RDY 1990-01-01 to 2026-11-30.csv	2001-04-30	2026-11-30			192	280	0	yes	not checked: the key has no trading date
+15615	training	MTZ	Alpha Vantage	monthly prices MTZ whole history fetched 2026-11-27 17.25.22.csv	1999-12-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1754581	training	FUTU	Tiingo	monthly prices FUTU 1990-01-01 to 2026-11-30.csv	2019-03-29	2026-11-30			81	90	0	yes	not checked: the key has no trading date
+887225	test	KEP	Tiingo	monthly prices KEP 1990-01-01 to 2026-11-30.csv	1994-10-31	2026-11-30			192	365	0	yes	not checked: the key has no trading date
+1001807	test	TLK	Tiingo	monthly prices TLK 1990-01-01 to 2026-11-27.csv	2001-01-31	2026-11-30			192	276	0	yes	not checked: the key has no trading date
+1130464	training	HZN	Tiingo	monthly prices HZN 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	294	0	yes	not checked: the key has no trading date
+1015650	training	SKM	Tiingo	monthly prices SKM 1990-01-01 to 2026-11-30.csv	1996-06-28	2026-11-30			192	312	0	yes	not checked: the key has no trading date
+1015820	test	QGEN	Tiingo	monthly prices QGEN 1990-01-01 to 2026-11-30.csv	1996-06-28	2026-11-30			192	360	0	yes	not checked: the key has no trading date
+913290	training	FRO	Tiingo	monthly prices FRO 1990-01-01 to 2026-11-30.csv	2001-08-31	2026-11-30			192	235	0	yes	not checked: the key has no trading date
+924805	training	FRHC	Tiingo	monthly prices FRHC 1990-01-01 to 2026-11-30.csv	2017-10-31	2026-11-30			98	109	0	yes	not checked: the key has no trading date
+1579878	training	FIG	Tiingo	monthly prices FIG 1990-01-01 to 2026-11-30.csv	2025-07-31	2026-11-30			5	16	0	yes	not checked: the key has no trading date
+1023514	training	HMY	Tiingo	monthly prices HMY 1990-01-01 to 2026-11-30.csv	1996-09-30	2026-11-30			192	331	0	yes	not checked: the key has no trading date
+1978954	training	TBBB	Tiingo	monthly prices TBBB 1990-01-01 to 2026-11-30.csv	2024-02-29	2026-11-30			22	33	0	yes	not checked: the key has no trading date
+892450	training	KT	Tiingo	monthly prices KT 1990-01-01 to 2026-11-30.csv	1999-05-31	2026-11-30			192	300	0	yes	not checked: the key has no trading date
+1534504	training	PBF	Tiingo	monthly prices PBF 1990-01-01 to 2026-11-30.csv	2012-12-31	2026-11-30			156	121	0	yes	not checked: the key has no trading date
+314590	training	SSL	Alpha Vantage	monthly prices SSL whole history fetched 2026-11-30 08.25.30.csv	1999-12-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1787425	training	XP	Tiingo	monthly prices XP 1990-01-01 to 2026-11-30.csv	2019-12-31	2026-11-30			72	78	0	yes	not checked: the key has no trading date
+1913510	training	VFS	Tiingo	monthly prices VFS 1990-01-01 to 2026-11-30.csv	2021-09-30	2026-11-30			51	62	0	yes	not checked: the key has no trading date
+1529192	training	VIPS	Tiingo	monthly prices VIPS 1990-01-01 to 2026-11-30.csv	2012-03-30	2026-11-30			165	173	0	yes	not checked: the key has no trading date
+1003078	test	MSM	Tiingo	monthly prices MSM 1990-01-01 to 2026-11-30.csv	1995-12-29	2026-11-30			192	276	0	yes	not checked: the key has no trading date
+1786842	test	VNT	Tiingo	monthly prices VNT 1990-01-01 to 2026-11-30.csv	2020-09-30	2026-11-30			63	51	0	yes	not checked: the key has no trading date
+1659939	training	ENIC	Tiingo	monthly prices ENIC 1990-01-01 to 2026-11-30.csv	2016-04-29	2026-11-30			116	107	0	yes	not checked: the key has no trading date
+1977102	training	BIRK	Tiingo	monthly prices BIRK 1990-01-01 to 2026-11-30.csv	2023-10-31	2026-11-30			26	37	0	yes	not checked: the key has no trading date
+1762506	training	VIST	Alpha Vantage	monthly prices VIST whole history fetched 2026-11-27 17.25.05.csv	2019-08-30	2026-11-25			76	0	0	no	not checked: the key has no trading date
+1736035	training	BXSL	Tiingo	monthly prices BXSL 1990-01-01 to 2026-11-30.csv	2021-10-29	2026-11-30			50	38	0	yes	not checked: the key has no trading date
+1755672	training	CTVA	Tiingo	monthly prices CTVA 1990-01-01 to 2026-11-30.csv	2019-05-31	2026-11-30			79	61	0	yes	not checked: the key has no trading date
+1615903	test	IFS	Tiingo	monthly prices IFS 1990-01-01 to 2026-11-30.csv	2019-08-30	2026-11-30			76	79	0	yes	not checked: the key has no trading date
+1468091	training	VEON	Tiingo	monthly prices VEON 1990-01-01 to 2026-11-30.csv	1996-11-29	2026-11-30			192	342	0	yes	not checked: the key has no trading date
+1655888	training	OBDC	Tiingo	monthly prices OBDC 1990-01-01 to 2026-11-27.csv	2019-07-31	2026-11-30			77	47	0	yes	not checked: the key has no trading date
+1477294	training	ST	Tiingo	monthly prices ST 1990-01-01 to 2026-11-30.csv	2010-03-31	2026-11-30			189	181	0	yes	not checked: the key has no trading date
+1451505	training	RIG	Tiingo	monthly prices RIG 1990-01-01 to 2026-11-30.csv	1993-05-31	2026-11-30			192	353	0	yes	not checked: the key has no trading date
+1878848	training	IREN	Tiingo	monthly prices IREN 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30			49	60	0	yes	not checked: the key has no trading date
+785786	training	PLXS	Tiingo	monthly prices PLXS 1990-01-01 to 2026-11-30.csv	1990-03-30	2026-11-30			192	439	1	no	not checked: the key has no trading date
+1013131	training	BVN	Tiingo	monthly prices BVN 1990-01-01 to 2026-11-30.csv	1996-05-31	2026-11-30			192	313	0	yes	not checked: the key has no trading date
+1604481	training	CMBT	Tiingo	monthly prices CMBT 1990-01-01 to 2026-11-30.csv	2015-01-30	2026-11-30			131	110	0	yes	not checked: the key has no trading date
+1455863	training	COLD	Tiingo	monthly prices COLD 1990-01-01 to 2026-11-30.csv	2018-01-31	2026-11-30			95	71	0	yes	not checked: the key has no trading date
+913353	training	CIGI	Tiingo	monthly prices CIGI 1990-01-01 to 2026-11-27.csv	1995-01-31	2026-11-30			192	351	0	yes	not checked: the key has no trading date
+1981792	training	HHH	Tiingo	monthly prices HHH 1990-01-01 to 2026-11-30.csv	2010-11-30	2026-11-30			181	192	0	yes	not checked: the key has no trading date
+1495153	training	MMYT	Tiingo	monthly prices MMYT 1990-01-01 to 2026-11-30.csv	2010-08-31	2026-11-30			184	195	0	yes	not checked: the key has no trading date
+1849853	training	STVN	Tiingo	monthly prices STVN 1990-01-01 to 2026-11-30.csv	2021-07-30	2026-11-30			53	59	0	yes	not checked: the key has no trading date
+1114700	test	GGAL	Tiingo	monthly prices GGAL 1990-01-01 to 2026-11-30.csv	2000-07-31	2026-11-30			192	281	0	yes	not checked: the key has no trading date
+913760	training	SNEX	Tiingo	monthly prices SNEX 1990-01-01 to 2026-11-30.csv	1996-11-29	2026-11-30			192	360	0	yes	not checked: the key has no trading date
+1504764	training	AVAL	Tiingo	monthly prices AVAL 1990-01-01 to 2026-11-30.csv	2014-09-30	2026-11-30			135	28	0	yes	not checked: the key has no trading date
+1465128	training	STWD	Tiingo	monthly prices STWD 1990-01-01 to 2026-11-30.csv	2009-08-31	2026-11-30			192	137	0	yes	not checked: the key has no trading date
+1750264	training	MAAS	Alpha Vantage	monthly prices MAAS whole history fetched 2026-11-27 17.24.31.csv	2019-04-30	2026-11-25			80	0	0	no	not checked: the key has no trading date
+1691303	training	HCC	Tiingo	monthly prices HCC 1990-01-01 to 2026-11-30.csv	2017-04-28	2026-11-30			104	75	0	yes	not checked: the key has no trading date
+1071321	test	TKC	Tiingo	monthly prices TKC 1990-01-01 to 2026-11-27.csv	2000-07-31	2026-11-30			192	291	0	yes	not checked: the key has no trading date
+1717393	training	CAAP	Tiingo	monthly prices CAAP 1990-01-01 to 2026-11-30.csv	2018-02-28	2026-11-30			94	104	0	yes	not checked: the key has no trading date
+1877787	test	ZGN	Tiingo	monthly prices ZGN 1990-01-01 to 2026-11-30.csv	2021-12-31	2026-11-30			48	54	0	yes	not checked: the key has no trading date
+2035697	test	PLBL	Tiingo	monthly prices PLBL 1990-01-01 to 2026-11-30.csv	2025-08-29	2026-11-30			4	15	0	yes	not checked: the key has no trading date
+1654126	training	ZIM	Alpha Vantage	monthly prices ZIM whole history fetched 2026-11-30 08.25.23.csv	2021-02-26	2026-11-27			58	0	0	no	not checked: the key has no trading date
+1846832	training	DLO	Tiingo	monthly prices DLO 1990-01-01 to 2026-11-30.csv	2021-06-30	2026-11-30			54	63	0	yes	not checked: the key has no trading date
+887153	test	SIM	Tiingo	monthly prices SIM 1990-01-01 to 2026-11-30.csv	1995-08-31	2026-11-30			192	374	0	yes	not checked: the key has no trading date
+1836470	training	SRAD	Tiingo	monthly prices SRAD 1990-01-01 to 2026-11-30.csv	2021-09-30	2026-11-30			51	62	0	yes	not checked: the key has no trading date
+1649313	training	BWLP	Alpha Vantage	monthly prices BWLP whole history fetched 2026-11-30 08.26.10.csv	2014-02-28	2026-11-27			141	0	0	no	not checked: the key has no trading date
+1655891	training	TRMD	Alpha Vantage	monthly prices TRMD whole history fetched 2026-11-27 17.24.40.csv	2018-03-29	2026-11-25			93	0	0	no	not checked: the key has no trading date
+1347426	training	BMA	Tiingo	monthly prices BMA 1990-01-01 to 2026-11-30.csv	2006-03-31	2026-11-30			192	208	0	yes	not checked: the key has no trading date
+1969373	training	VTMX	Tiingo	monthly prices VTMX 1990-01-01 to 2026-11-30.csv	2023-06-30	2026-11-30			30	27	0	yes	not checked: the key has no trading date
+1476765	training	GBDC	Tiingo	monthly prices GBDC 1990-01-01 to 2026-11-27.csv	2010-04-30	2026-11-30			188	130	0	yes	not checked: the key has no trading date
+1070494	test	ACAD	Tiingo	monthly prices ACAD 1990-01-01 to 2026-11-30.csv	2004-05-31	2026-11-30			192	270	0	yes	not checked: the key has no trading date
+1422183	training	FSK	Tiingo	monthly prices FSK 1990-01-01 to 2026-11-27.csv	2014-04-30	2026-11-30			140	90	0	yes	not checked: the key has no trading date
+1628369	training	CWK	Tiingo	monthly prices CWK 1990-01-01 to 2026-11-27.csv	2018-08-31	2026-11-30			88	99	0	yes	not checked: the key has no trading date
+931427	training	TGS	Tiingo	monthly prices TGS 1990-01-01 to 2026-11-30.csv	1994-11-30	2026-11-30			192	357	0	yes	not checked: the key has no trading date
+1563411	training	CSTM	Tiingo	monthly prices CSTM 1990-01-01 to 2026-11-30.csv	2013-05-31	2026-11-30			151	162	0	yes	not checked: the key has no trading date
+1848763	training	RNW	Tiingo	monthly prices RNW 1990-01-01 to 2026-11-30.csv	2021-02-26	2026-11-30			58	69	0	yes	not checked: the key has no trading date
+1993344	training	AAUC	Tiingo	monthly prices AAUC 1990-01-01 to 2026-11-30.csv	2025-06-30	2026-11-30			6	17	0	yes	not checked: the key has no trading date
+1512920	test	SII	Alpha Vantage	monthly prices SII whole history fetched 2026-11-27 17.24.43.csv	2020-07-31	2026-11-25			65	0	0	no	not checked: the key has no trading date
+1290109	training	LPL	Tiingo	monthly prices LPL 1990-01-01 to 2026-11-30.csv	2004-07-30	2026-11-30			192	261	0	yes	not checked: the key has no trading date
+1819928	training	DV	Tiingo	monthly prices DV 1990-01-01 to 2026-11-30.csv	2021-04-30	2026-11-30			56	67	0	yes	not checked: the key has no trading date
+1688757	test	ESTA	Tiingo	monthly prices ESTA 1990-01-01 to 2026-11-30.csv	2018-07-31	2026-11-30			89	100	0	yes	not checked: the key has no trading date
+1712807	test	PAGS	Alpha Vantage	monthly prices PAGS whole history fetched 2026-11-30 08.26.28.csv	2018-02-28	2026-11-27			94	0	0	no	not checked: the key has no trading date
+1828102	training	KARO	Tiingo	monthly prices KARO 1990-01-01 to 2026-11-30.csv	2021-04-30	2026-11-30			56	62	0	yes	not checked: the key has no trading date
+1875444	test	ARHS	Tiingo	monthly prices ARHS 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30			49	58	0	yes	not checked: the key has no trading date
+913059	training	BBAR	Tiingo	monthly prices BBAR 1990-01-01 to 2026-11-30.csv	1993-11-30	2026-11-30			192	346	0	yes	not checked: the key has no trading date
+1557860	test	GLOB	Tiingo	monthly prices GLOB 1990-01-01 to 2026-11-30.csv	2014-07-31	2026-11-30			137	148	0	yes	not checked: the key has no trading date
+1023512	training	DRD	Alpha Vantage	monthly prices DRD whole history fetched 2026-11-27 17.25.29.csv	1999-12-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1842295	training	MAZE	Tiingo	monthly prices MAZE 1990-01-01 to 2026-11-30.csv	2025-01-31	2026-11-30			11	22	0	yes	not checked: the key has no trading date
+1508655	training	TSLX	Tiingo	monthly prices TSLX 1990-01-01 to 2026-11-27.csv	2014-03-31	2026-11-30			141	69	0	yes	not checked: the key has no trading date
+1651717	training	NOMD	Tiingo	monthly prices NOMD 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	118	0	yes	not checked: the key has no trading date
+1541401	training	ESRT	Tiingo	monthly prices ESRT 1990-01-01 to 2026-11-30.csv	2013-10-31	2026-11-30			146	108	0	yes	not checked: the key has no trading date
+1381640	training	MLCO	Tiingo	monthly prices MLCO 1990-01-01 to 2026-11-30.csv	2006-12-29	2026-11-30			192	213	0	yes	not checked: the key has no trading date
+1717161	test	CEPU	Tiingo	monthly prices CEPU 1990-01-01 to 2026-11-30.csv	2018-02-28	2026-11-30			94	97	0	yes	not checked: the key has no trading date
+1831907	training	LUXE	Tiingo	monthly prices LUXE 1990-01-01 to 2026-11-30.csv	2021-01-29	2026-11-30			59	65	0	yes	not checked: the key has no trading date
+1508478	training	ARCO	Tiingo	monthly prices ARCO 1990-01-01 to 2026-11-30.csv	2011-04-29	2026-11-30			176	145	0	yes	not checked: the key has no trading date
+1590560	training	QURE	Tiingo	monthly prices QURE 1990-01-01 to 2026-11-30.csv	2014-02-28	2026-11-30			142	153	0	yes	not checked: the key has no trading date
+1262976	training	CMPR	Alpha Vantage	monthly prices CMPR whole history fetched 2026-11-30 08.26.20.csv	2005-10-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1040470	training	AEHR	Tiingo	monthly prices AEHR 1990-01-01 to 2026-11-30.csv	1997-08-29	2026-11-30			192	351	0	yes	not checked: the key has no trading date
+1713930	training	NEXA	Tiingo	monthly prices NEXA 1990-01-01 to 2026-11-27.csv	2017-10-31	2026-11-30			98	101	0	yes	not checked: the key has no trading date
+1581804	training	NVGS	Tiingo	monthly prices NVGS 1990-01-01 to 2026-11-27.csv	2007-01-31	2026-11-30			192	224	0	yes	not checked: the key has no trading date
+1047340	test	DMC	Tiingo	monthly prices DMC 1990-01-01 to 2026-11-30.csv	1997-10-31	2026-11-30			192	266	0	yes	not checked: the key has no trading date
+1857475	training	DOLE	Tiingo	monthly prices DOLE 1990-01-01 to 2026-11-27.csv	2021-07-30	2026-11-30			53	44	0	yes	not checked: the key has no trading date
+1737450	training	OPRA	Tiingo	monthly prices OPRA 1990-01-01 to 2026-11-30.csv	2018-07-31	2026-11-30			89	92	0	yes	not checked: the key has no trading date
+1499505	training	AGRO	Tiingo	monthly prices AGRO 1990-01-01 to 2026-11-27.csv	2011-01-31	2026-11-30			179	180	0	yes	not checked: the key has no trading date
+1221029	test	CPAC	Tiingo	monthly prices CPAC 1990-01-01 to 2026-11-30.csv	2012-02-29	2026-11-30			166	163	0	yes	not checked: the key has no trading date
+1850235	training	HEPS	Tiingo	monthly prices HEPS 1990-01-01 to 2026-11-30.csv	2021-07-30	2026-11-30			53	64	0	yes	not checked: the key has no trading date
+1782524	training	MSDL	Tiingo	monthly prices MSDL 1990-01-01 to 2026-11-30.csv	2024-01-31	2026-11-30			23	21	0	yes	not checked: the key has no trading date
+1627475	training	UPWK	Tiingo	monthly prices UPWK 1990-01-01 to 2026-11-30.csv	2018-10-31	2026-11-30			86	97	0	yes	not checked: the key has no trading date
+1794338	training	IGIC	Tiingo	monthly prices IGIC 1990-01-01 to 2026-11-30.csv	2020-03-31	2026-11-30			69	57	0	yes	not checked: the key has no trading date
+1821586	training	MLTX	Alpha Vantage	monthly prices MLTX whole history fetched 2026-11-27 17.24.36.csv	2020-11-30	2026-11-25			61	0	0	no	not checked: the key has no trading date
+1464591	training	GPRK	Tiingo	monthly prices GPRK 1990-01-01 to 2026-11-27.csv	2010-10-29	2026-11-30			182	167	0	yes	not checked: the key has no trading date
+933267	training	IRS	Tiingo	monthly prices IRS 1990-01-01 to 2026-11-27.csv	1994-12-30	2026-11-30			192	361	0	yes	not checked: the key has no trading date
+1337117	training	ITRN	Tiingo	monthly prices ITRN 1990-01-01 to 2026-11-27.csv	2005-09-30	2026-11-30			192	192	0	yes	not checked: the key has no trading date
+1809196	training	IMTX	Tiingo	monthly prices IMTX 1990-01-01 to 2026-11-30.csv	2020-07-31	2026-11-30			65	76	0	yes	not checked: the key has no trading date
+1838957	training	RERE	Alpha Vantage	monthly prices RERE whole history fetched 2026-11-30 08.26.38.csv	2021-07-30	2026-11-27			53	0	0	no	not checked: the key has no trading date
+1379785	training	BBDC	Alpha Vantage	monthly prices BBDC whole history fetched 2026-11-27 17.25.12.csv	2018-09-28	2026-11-25			87	0	0	no	not checked: the key has no trading date
+1094324	training	SIFY	Tiingo	monthly prices SIFY 1990-01-01 to 2026-11-30.csv	1999-10-29	2026-11-30			192	318	0	yes	not checked: the key has no trading date
+1572694	training	GSBD	Tiingo	monthly prices GSBD 1990-01-01 to 2026-11-27.csv	2015-03-31	2026-11-30			129	87	0	yes	not checked: the key has no trading date
+1794350	training	YALA	Tiingo	monthly prices YALA 1990-01-01 to 2026-11-30.csv	2020-09-30	2026-11-30			63	74	0	yes	not checked: the key has no trading date
+1747172	training	KBDC	Tiingo	monthly prices KBDC 1990-01-01 to 2026-11-30.csv	2024-05-31	2026-11-30			19	20	0	yes	not checked: the key has no trading date
+1538849	training	CAPL	Tiingo	monthly prices CAPL 1990-01-01 to 2026-11-30.csv	2012-10-31	2026-11-30			158	113	0	yes	not checked: the key has no trading date
+1734713	test	BV	Alpha Vantage	monthly prices BV whole history fetched 2026-11-27 17.24.47.csv	2018-07-31	2026-11-25			89	0	0	no	not checked: the key has no trading date
+1286139	test	LZ	Tiingo	monthly prices LZ 1990-01-01 to 2026-11-30.csv	2021-06-30	2026-11-30			54	65	0	yes	not checked: the key has no trading date
+1821159	training	EVGO	Tiingo	monthly prices EVGO 1990-01-01 to 2026-11-30.csv	2020-11-30	2026-11-30			61	72	0	yes	not checked: the key has no trading date
+1544206	test	CGBD	Alpha Vantage	monthly prices CGBD whole history fetched 2026-11-30 08.26.06.csv	2017-07-31	2026-11-27			101	0	0	no	not checked: the key has no trading date
+1756699	test	TIGR	Alpha Vantage	monthly prices TIGR whole history fetched 2026-11-30 08.26.13.csv	2019-04-30	2026-11-27			80	0	0	no	not checked: the key has no trading date
+1655050	test	BCSF	Tiingo	monthly prices BCSF 1990-01-01 to 2026-11-27.csv	2018-11-30	2026-11-30			85	64	0	yes	not checked: the key has no trading date
+1788257	training	BWMX	Tiingo	monthly prices BWMX 1990-01-01 to 2026-11-27.csv	2020-03-31	2026-11-30			69	53	0	yes	not checked: the key has no trading date
+1496099	training	NMFC	Tiingo	monthly prices NMFC 1990-01-01 to 2026-11-30.csv	2011-05-31	2026-11-30			175	121	0	yes	not checked: the key has no trading date
+1610601	test	MOMO	Tiingo	monthly prices MOMO 1990-01-01 to 2026-11-30.csv	2014-12-31	2026-11-30			132	135	0	yes	not checked: the key has no trading date
+1418076	training	SLRC	Tiingo	monthly prices SLRC 1990-01-01 to 2026-11-27.csv	2010-02-26	2026-11-30			190	122	0	yes	not checked: the key has no trading date
+1034957	test	CRESY	Tiingo	monthly prices CRESY 1990-01-01 to 2026-11-27.csv	1997-03-31	2026-11-30			192	332	0	yes	not checked: the key has no trading date
+1737924	training	NCDL	Tiingo	monthly prices NCDL 1990-01-01 to 2026-11-30.csv	2024-01-31	2026-11-30			23	19	0	yes	not checked: the key has no trading date
+1826286	training	VINP	Tiingo	monthly prices VINP 1990-01-01 to 2026-11-30.csv	2021-01-29	2026-11-30			59	48	0	yes	not checked: the key has no trading date
+1313310	training	GRVY	Tiingo	monthly prices GRVY 1990-01-01 to 2026-11-30.csv	2005-02-28	2026-11-30			192	261	0	yes	not checked: the key has no trading date
+1301787	training	BXC	Tiingo	monthly prices BXC 1990-01-01 to 2026-11-30.csv	2004-12-31	2026-11-30			192	251	0	yes	not checked: the key has no trading date
+1517399	training	SUPV	Tiingo	monthly prices SUPV 1990-01-01 to 2026-11-30.csv	2016-05-31	2026-11-30			115	116	0	yes	not checked: the key has no trading date
+1559053	training	PRTA	Tiingo	monthly prices PRTA 1990-01-01 to 2026-11-30.csv	2012-12-31	2026-11-30			156	167	0	yes	not checked: the key has no trading date
+1341170	training	ESEA	Tiingo	monthly prices ESEA 1990-01-01 to 2026-11-30.csv	2006-05-31	2026-11-30			192	199	0	yes	not checked: the key has no trading date
+1473334	training	XMAX	Tiingo	monthly prices XMAX 1990-01-01 to 2026-11-30.csv	2011-10-31	2026-11-30			170	181	0	yes	not checked: the key has no trading date
+1823986	training	WDH	Tiingo	monthly prices WDH 1990-01-01 to 2026-11-30.csv	2021-05-31	2026-11-30			55	60	0	yes	not checked: the key has no trading date
+1756708	test	JMIA	Tiingo	monthly prices JMIA 1990-01-01 to 2026-11-27.csv	2019-04-30	2026-11-30			80	91	0	yes	not checked: the key has no trading date
+1091223	training	MTLS	Tiingo	monthly prices MTLS 1990-01-01 to 2026-11-27.csv	2014-06-30	2026-11-30			138	149	0	yes	not checked: the key has no trading date
+1370755	test	TCPC	Tiingo	monthly prices TCPC 1990-01-01 to 2026-11-30.csv	2012-04-30	2026-11-30			164	117	0	yes	not checked: the key has no trading date
+1720424	training	HIVE	Alpha Vantage	monthly prices HIVE whole history fetched 2026-11-30 08.25.56.csv	2018-02-28	2026-11-27			94	0	0	no	not checked: the key has no trading date
+1809691	training	HKD	Tiingo	monthly prices HKD 1990-01-01 to 2026-11-30.csv	2022-07-29	2026-11-30			41	52	0	yes	not checked: the key has no trading date
+1448397	training	SHIP	Tiingo	monthly prices SHIP 1990-01-01 to 2026-11-27.csv	2007-10-31	2026-11-30			192	208	0	yes	not checked: the key has no trading date
+1683825	training	TRVG	Tiingo	monthly prices TRVG 1990-01-01 to 2026-11-27.csv	2016-12-30	2026-11-30			108	118	0	yes	not checked: the key has no trading date
+1794776	training	PSBD	Tiingo	monthly prices PSBD 1990-01-01 to 2026-11-30.csv	2024-01-31	2026-11-30			23	23	0	yes	not checked: the key has no trading date
+1328919	training	GASS	Tiingo	monthly prices GASS 1990-01-01 to 2026-11-30.csv	2005-10-31	2026-11-30			192	239	0	yes	not checked: the key has no trading date
+1799207	training	AUNA	Tiingo	monthly prices AUNA 1990-01-01 to 2026-11-30.csv	2024-03-29	2026-11-30			21	32	0	yes	not checked: the key has no trading date
+1041514	training	LSAK	Tiingo	monthly prices LSAK 1990-01-01 to 2026-11-27.csv	1999-04-30	2026-11-30			192	331	0	yes	not checked: the key has no trading date
+3545	training	ALCO	Tiingo	monthly prices ALCO 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	348	0	yes	not checked: the key has no trading date
+946394	training	ELLO	Tiingo	monthly prices ELLO 1990-01-01 to 2026-11-27.csv	1995-10-31	2026-11-30			192	372	0	yes	not checked: the key has no trading date
+1843586	test	OTLY	Tiingo	monthly prices OTLY 1990-01-01 to 2026-11-30.csv	2021-05-31	2026-11-30			55	66	0	yes	not checked: the key has no trading date
+1546383	training	JXG	Tiingo	monthly prices JXG 1990-01-01 to 2026-11-27.csv	2013-03-29	2026-11-30			153	164	0	yes	not checked: the key has no trading date
+1368519	test	NOA	Tiingo	monthly prices NOA 1990-01-01 to 2026-11-27.csv	2006-11-30	2026-11-30			192	188	0	yes	not checked: the key has no trading date
+1010134	training	ICTSF	Tiingo	monthly prices ICTSF 1990-01-01 to 2026-11-27.csv	2013-12-31	2026-11-30			144	155	0	yes	not checked: the key has no trading date
+1843162	test	LIEN	Tiingo	monthly prices LIEN 1990-01-01 to 2026-11-30.csv	2022-02-28	2026-11-30			46	44	0	yes	not checked: the key has no trading date
+850429	training	TG	Tiingo	monthly prices TG 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	307	0	yes	not checked: the key has no trading date
+1854368	training	DGXX	Alpha Vantage	monthly prices DGXX whole history fetched 2026-11-27 17.25.40.csv	2018-01-31	2026-11-25			56	0	0	no	not checked: the key has no trading date
+1488917	training	ELMD	Tiingo	monthly prices ELMD 1990-01-01 to 2026-11-30.csv	2010-08-31	2026-11-30			184	195	0	yes	not checked: the key has no trading date
+1342423	training	LMNR	Tiingo	monthly prices LMNR 1990-01-01 to 2026-11-30.csv	2001-11-30	2026-11-30			192	234	0	yes	not checked: the key has no trading date
+1689375	training	TRDA	Tiingo	monthly prices TRDA 1990-01-01 to 2026-11-30.csv	2021-10-29	2026-11-30			50	61	0	yes	not checked: the key has no trading date
+1416090	test	BSAI	Tiingo	monthly prices BSAI 1990-01-01 to 2026-11-30.csv	2016-04-29	2026-11-30			116	127	0	yes	not checked: the key has no trading date
+1708688	test	IFRX	Tiingo	monthly prices IFRX 1990-01-01 to 2026-11-30.csv	2017-11-30	2026-11-30			97	108	0	yes	not checked: the key has no trading date
+1612940	training	PRQR	Tiingo	monthly prices PRQR 1990-01-01 to 2026-11-30.csv	2014-09-30	2026-11-30			135	146	0	yes	not checked: the key has no trading date
+34067	training	BOOM	Tiingo	monthly prices BOOM 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	394	0	yes	not checked: the key has no trading date
+910329	training	MED	Tiingo	monthly prices MED 1990-01-01 to 2026-11-30.csv	1993-12-31	2026-11-30			192	363	0	yes	not checked: the key has no trading date
+1944902	training	OMH	Tiingo	monthly prices OMH 1990-01-01 to 2026-11-30.csv	2023-03-31	2026-11-30			33	44	0	yes	not checked: the key has no trading date
+1041934	training	FOCL	Tiingo	monthly prices FOCL 1990-01-01 to 2026-11-30.csv	1997-08-29	2026-11-30			192	351	0	yes	not checked: the key has no trading date
+1778129	training	TSNDF	Tiingo	monthly prices TSNDF 1990-01-01 to 2026-11-30.csv	2017-11-30	2026-11-30			97	108	0	yes	not checked: the key has no trading date
+1887944	training	SHIM	Tiingo	monthly prices SHIM 1990-01-01 to 2026-11-30.csv	2023-11-30	2026-11-30			25	36	0	yes	not checked: the key has no trading date
+1941131	training	TORO	Tiingo	monthly prices TORO 1990-01-01 to 2026-11-30.csv	2023-03-31	2026-11-30			33	41	0	yes	not checked: the key has no trading date
+55529	training	KEQU	Tiingo	monthly prices KEQU 1990-01-01 to 2026-11-30.csv	1992-02-28	2026-11-30			192	322	0	yes	not checked: the key has no trading date
+1094032	test	QDMI	Tiingo	monthly prices QDMI 1990-01-01 to 2026-11-27.csv	2012-07-31	2026-11-30			161	172	0	yes	not checked: the key has no trading date
+1433551	training	SGLA	Tiingo	monthly prices SGLA 1990-01-01 to 2026-11-27.csv	2011-02-28	2026-11-30			178	189	0	yes	not checked: the key has no trading date
+1979414	training	NTHI	Tiingo	monthly prices NTHI 1990-01-01 to 2026-11-30.csv	2025-03-31	2026-11-30			9	20	0	yes	not checked: the key has no trading date
+1627281	test	CLLS	Tiingo	monthly prices CLLS 1990-01-01 to 2026-11-30.csv	2015-03-31	2026-11-30			129	140	0	yes	not checked: the key has no trading date
+2023153	training	HTLM	Tiingo	monthly prices HTLM 1990-01-01 to 2026-11-30.csv	2024-10-31	2026-11-30			14	24	0	yes	not checked: the key has no trading date
+1984124	training	LUD	Tiingo	monthly prices LUD 1990-01-01 to 2026-11-30.csv	2025-02-28	2026-11-30			10	21	0	yes	not checked: the key has no trading date
+1325702	training	MX	Tiingo	monthly prices MX 1990-01-01 to 2026-11-30.csv	2011-03-31	2026-11-30			177	188	0	yes	not checked: the key has no trading date
+1922097	training	LANV	Tiingo	monthly prices LANV 1990-01-01 to 2026-11-30.csv	2021-03-31	2026-11-30			57	68	0	yes	not checked: the key has no trading date
+1481028	test	HYSR	Tiingo	monthly prices HYSR 1990-01-01 to 2026-11-30.csv	2012-07-31	2026-11-30			161	172	0	yes	not checked: the key has no trading date
+1456189	training	LEAT	Tiingo	monthly prices LEAT 1990-01-01 to 2026-11-27.csv	2007-07-31	2026-11-30			192	232	0	yes	not checked: the key has no trading date
+1995075	training	MGN	Tiingo	monthly prices MGN 1990-01-01 to 2026-11-30.csv	2025-09-30	2026-11-30			3	14	0	yes	not checked: the key has no trading date
+1931055	training	MDNC	Tiingo	monthly prices MDNC 1990-01-01 to 2026-11-30.csv	2023-07-31	2026-11-30			29	40	0	yes	not checked: the key has no trading date
+1828748	training	ASFH	Tiingo	monthly prices ASFH 1990-01-01 to 2026-11-30.csv	2022-08-31	2026-11-30			40	51	0	yes	not checked: the key has no trading date
+1516899	training	YTRA	Tiingo	monthly prices YTRA 1990-01-01 to 2026-11-30.csv	2016-12-30	2026-11-30			108	119	0	yes	not checked: the key has no trading date
+1998781	training	IBAC	Tiingo	monthly prices IBAC 1990-01-01 to 2026-11-30.csv	2024-05-31	2026-11-30			19	30	0	yes	not checked: the key has no trading date
+1968043	training	NCEW	Tiingo	monthly prices NCEW 1990-01-01 to 2026-11-30.csv	2024-12-31	2026-11-30			12	23	0	yes	not checked: the key has no trading date
+797542	training	QXL	Alpha Vantage	monthly prices QXL whole history fetched 2026-11-27 17.25.37.csv	2018-04-30	2026-11-25			92	0	0	no	not checked: the key has no trading date
+1506929	training	VRDR	Tiingo	monthly prices VRDR 1990-01-01 to 2026-11-30.csv	2014-07-31	2026-11-30			137	148	0	yes	not checked: the key has no trading date
+1523836	training	LITB	Tiingo	monthly prices LITB 1990-01-01 to 2026-11-27.csv	2013-06-28	2026-11-30			150	161	0	yes	not checked: the key has no trading date
+1750155	training	CWBHF	Alpha Vantage	monthly prices CWBHF whole history fetched 2026-11-30 08.26.17.csv	2018-10-31	2026-11-27			86	0	0	no	not checked: the key has no trading date
+1874252	training	QUCY	Tiingo	monthly prices QUCY 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30			49	60	0	yes	not checked: the key has no trading date
+1932737	test	AIIO	Tiingo	monthly prices AIIO 1990-01-01 to 2026-11-30.csv	2022-11-30	2026-11-30			37	48	0	yes	not checked: the key has no trading date
+1540684	training	ATLX	Tiingo	monthly prices ATLX 1990-01-01 to 2026-11-30.csv	2013-02-28	2026-11-30			154	165	0	yes	not checked: the key has no trading date
+716634	training	RDI	Tiingo	monthly prices RDI 1990-01-01 to 2026-11-30.csv	1992-03-31	2026-11-30			192	405	11	no	not checked: the key has no trading date
+1682241	training	MATH	Tiingo	monthly prices MATH 1990-01-01 to 2026-11-30.csv	2017-10-31	2026-11-30			98	109	0	yes	not checked: the key has no trading date
+1866501	training	WBX	Tiingo	monthly prices WBX 1990-01-01 to 2026-11-30.csv	2021-10-29	2026-11-30			50	61	0	yes	not checked: the key has no trading date
+1877333	training	THCH	Tiingo	monthly prices THCH 1990-01-01 to 2026-11-30.csv	2022-09-30	2026-11-30			39	50	0	yes	not checked: the key has no trading date
+1757840	training	INDO	Tiingo	monthly prices INDO 1990-01-01 to 2026-11-30.csv	2019-12-31	2026-11-30			72	83	0	yes	not checked: the key has no trading date
+1383395	training	SQNS	Tiingo	monthly prices SQNS 1990-01-01 to 2026-11-30.csv	2011-04-29	2026-11-30			176	187	0	yes	not checked: the key has no trading date
+722313	test	NSYS	Tiingo	monthly prices NSYS 1990-01-01 to 2026-11-30.csv	1993-06-30	2026-11-30			192	400	0	yes	not checked: the key has no trading date
+2001288	training	PN	Tiingo	monthly prices PN 1990-01-01 to 2026-11-30.csv	2025-03-31	2026-11-30			9	20	0	yes	not checked: the key has no trading date
+1912847	training	USEA	Alpha Vantage	monthly prices USEA whole history fetched 2026-11-27 17.25.18.csv	2022-08-31	2026-11-25			40	0	0	no	not checked: the key has no trading date
+81955	training	RAND	Tiingo	monthly prices RAND 1990-01-01 to 2026-11-27.csv	1995-08-31	2026-11-30			192	350	0	yes	not checked: the key has no trading date
+1919246	training	PTHS	Tiingo	monthly prices PTHS 1990-01-01 to 2026-11-30.csv	2024-02-29	2026-11-30			22	33	0	yes	not checked: the key has no trading date
+1838716	training	SAEN	Tiingo	monthly prices SAEN 1990-01-01 to 2026-11-30.csv	2021-12-31	2026-11-30			48	59	0	yes	not checked: the key has no trading date
+1119083	training	MNDO	Tiingo	monthly prices MNDO 1990-01-01 to 2026-11-30.csv	2000-08-31	2026-11-30			192	292	0	yes	not checked: the key has no trading date
+1966233	training	NIPG	Tiingo	monthly prices NIPG 1990-01-01 to 2026-11-30.csv	2024-07-31	2026-11-30			17	28	0	yes	not checked: the key has no trading date
+1643154	training	ITHUF	Tiingo	monthly prices ITHUF 1990-01-01 to 2026-11-27.csv	2007-04-30	2026-11-30			192	235	0	yes	not checked: the key has no trading date
+1873875	test	IXHL	Alpha Vantage	monthly prices IXHL whole history fetched 2026-11-27 17.24.17.csv	2023-12-29	2026-11-25			24	0	0	no	not checked: the key has no trading date
+2012600	training	RYOJ	Tiingo	monthly prices RYOJ 1990-01-01 to 2026-11-30.csv	2025-08-29	2026-11-30			4	15	0	yes	not checked: the key has no trading date
+1481241	training	PSHG	Tiingo	monthly prices PSHG 1990-01-01 to 2026-11-30.csv	2011-01-31	2026-11-30			179	169	0	yes	not checked: the key has no trading date
+1678105	training	CAHO	Tiingo	monthly prices CAHO 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30			49	60	0	yes	not checked: the key has no trading date
+1778982	training	HUIZ	Tiingo	monthly prices HUIZ 1990-01-01 to 2026-11-30.csv	2020-02-28	2026-11-30			70	81	0	yes	not checked: the key has no trading date
+1828253	training	EVAX	Tiingo	monthly prices EVAX 1990-01-01 to 2026-11-30.csv	2021-02-26	2026-11-30			58	69	0	yes	not checked: the key has no trading date
+1846715	training	WAVE	Tiingo	monthly prices WAVE 1990-01-01 to 2026-11-30.csv	2021-07-30	2026-11-30			53	64	0	yes	not checked: the key has no trading date
+1867834	training	BRAG	Tiingo	monthly prices BRAG 1990-01-01 to 2026-11-30.csv	2021-08-31	2026-11-30			52	63	0	yes	not checked: the key has no trading date
+1971828	training	ENGS	Alpha Vantage	monthly prices ENGS whole history fetched 2026-11-30 08.26.03.csv	2025-05-30	2026-11-27			7	0	0	no	not checked: the key has no trading date
+847942	test	STQN	Tiingo	monthly prices STQN 1990-01-01 to 2026-11-30.csv	2017-10-31	2026-11-30			98	109	0	yes	not checked: the key has no trading date
+1652561	training	DQWS	Tiingo	monthly prices DQWS 1990-01-01 to 2026-11-30.csv	2017-06-30	2026-11-30			102	113	0	yes	not checked: the key has no trading date
+1794942	training	SKFG	Tiingo	monthly prices SKFG 1990-01-01 to 2026-11-30.csv	2021-05-31	2026-11-30			55	66	0	yes	not checked: the key has no trading date
+2031009	training	CRMN	Alpha Vantage	monthly prices CRMN whole history fetched 2026-11-30 08.25.19.csv	2025-02-28	2026-11-27			10	0	0	no	not checked: the key has no trading date
+1769731	training	AMTD	Tiingo	monthly prices AMTD 1990-01-01 to 2026-11-30.csv	2019-08-30	2026-11-30			76	87	0	yes	not checked: the key has no trading date
+1474167	test	COSM	Tiingo	monthly prices COSM 1990-01-01 to 2026-11-27.csv	2012-10-31	2026-11-30			158	169	0	yes	not checked: the key has no trading date
+1888980	training	LRE	Tiingo	monthly prices LRE 1990-01-01 to 2026-11-30.csv	2023-09-29	2026-11-30			27	37	0	yes	not checked: the key has no trading date
+1597846	training	GRNQ	Tiingo	monthly prices GRNQ 1990-01-01 to 2026-11-27.csv	2015-07-31	2026-11-30			125	136	0	yes	not checked: the key has no trading date
+1948436	training	JL	Tiingo	monthly prices JL 1990-01-01 to 2026-11-30.csv	2024-01-31	2026-11-30			23	33	0	yes	not checked: the key has no trading date
+948708	training	SMSI	Tiingo	monthly prices SMSI 1990-01-01 to 2026-11-30.csv	1995-09-29	2026-11-30			192	374	0	yes	not checked: the key has no trading date
+875355	training	TULP	Tiingo	monthly prices TULP 1990-01-01 to 2026-11-30.csv	1993-03-31	2026-11-30			192	401	0	yes	not checked: the key has no trading date
+1720161	training	CTRM	Tiingo	monthly prices CTRM 1990-01-01 to 2026-11-30.csv	2019-02-28	2026-11-30			82	93	0	yes	not checked: the key has no trading date
+1321851	training	SEED	Tiingo	monthly prices SEED 1990-01-01 to 2026-11-27.csv	2004-05-31	2026-11-30			192	270	0	yes	not checked: the key has no trading date
+1807893	training	SPFX	Tiingo	monthly prices SPFX 1990-01-01 to 2026-11-30.csv	2022-06-30	2026-11-30			42	53	0	yes	not checked: the key has no trading date
+1799290	training	EBON	Tiingo	monthly prices EBON 1990-01-01 to 2026-11-30.csv	2020-06-30	2026-11-30			66	77	0	yes	not checked: the key has no trading date
+1914805	training	BANL	Tiingo	monthly prices BANL 1990-01-01 to 2026-11-30.csv	2023-03-31	2026-11-30			33	43	0	yes	not checked: the key has no trading date
+1171838	training	SUND	Tiingo	monthly prices SUND 1990-01-01 to 2026-11-30.csv	2005-04-29	2026-11-30			192	259	0	yes	not checked: the key has no trading date
+102109	training	DCM	Tiingo	monthly prices DCM 1990-01-01 to 2026-11-27.csv	1995-08-31	2026-11-30			192	374	0	yes	not checked: the key has no trading date
+878932	training	EQS	Tiingo	monthly prices EQS 1990-01-01 to 2026-11-27.csv	1992-09-30	2026-11-30			192	395	0	yes	not checked: the key has no trading date
+1979610	training	WXM	Tiingo	monthly prices WXM 1990-01-01 to 2026-11-30.csv	2025-04-30	2026-11-30			8	19	0	yes	not checked: the key has no trading date
+87050	training	NEON	Tiingo	monthly prices NEON 1990-01-01 to 2026-11-27.csv	1992-03-31	2026-11-30			192	416	0	yes	not checked: the key has no trading date
+1963439	training	TURB	Tiingo	monthly prices TURB 1990-01-01 to 2026-11-30.csv	2023-09-29	2026-11-30			27	38	0	yes	not checked: the key has no trading date
+1026662	training	CLWT	Tiingo	monthly prices CLWT 1990-01-01 to 2026-11-27.csv	1997-03-31	2026-11-30			192	352	0	yes	not checked: the key has no trading date
+1836242	training	TKLF	Tiingo	monthly prices TKLF 1990-01-01 to 2026-11-30.csv	2022-01-31	2026-11-30			47	58	0	yes	not checked: the key has no trading date
+1104038	training	OPNW	Tiingo	monthly prices OPNW 1990-01-01 to 2026-11-27.csv	2009-05-29	2026-11-30			192	208	0	yes	not checked: the key has no trading date
+1026785	training	HIHO	Alpha Vantage	monthly prices HIHO whole history fetched 2026-11-30 08.25.52.csv	1999-12-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1660046	test	IMRN	Tiingo	monthly prices IMRN 1990-01-01 to 2026-11-30.csv	2017-06-30	2026-11-30			102	113	0	yes	not checked: the key has no trading date
+1648636	training	TRLEF	Tiingo	monthly prices TRLEF 1990-01-01 to 2026-11-30.csv	2011-02-28	2026-09-30			178	187	0	yes	not checked: the key has no trading date
+1307579	training	LIQT	Tiingo	monthly prices LIQT 1990-01-01 to 2026-11-27.csv	2011-08-31	2026-11-30			172	183	0	yes	not checked: the key has no trading date
+1881472	training	MEGL	Tiingo	monthly prices MEGL 1990-01-01 to 2026-11-30.csv	2022-08-31	2026-11-30			40	50	0	yes	not checked: the key has no trading date
+2011053	test	PBK	Tiingo	monthly prices PBK 1990-01-01 to 2026-11-30.csv	2023-05-31	2026-11-30			31	42	0	yes	not checked: the key has no trading date
+2039060	training	RBNE	Tiingo	monthly prices RBNE 1990-01-01 to 2026-11-30.csv	2025-04-30	2026-11-30			8	18	0	yes	not checked: the key has no trading date
+2002236	training	SPHL	Tiingo	monthly prices SPHL 1990-01-01 to 2026-11-30.csv	2024-10-31	2026-11-30			14	25	0	yes	not checked: the key has no trading date
+1019034	training	BKYI	Tiingo	monthly prices BKYI 1990-01-01 to 2026-11-30.csv	2002-02-28	2026-11-30			192	297	0	yes	not checked: the key has no trading date
+1743905	training	RVSN	Tiingo	monthly prices RVSN 1990-01-01 to 2026-11-30.csv	2022-03-31	2026-11-30			45	56	0	yes	not checked: the key has no trading date
+2025218	test	DLXY	Tiingo	monthly prices DLXY 1990-01-01 to 2026-11-30.csv	2025-07-31	2026-11-30			5	16	0	yes	not checked: the key has no trading date
+1978527	training	GVH	Tiingo	monthly prices GVH 1990-01-01 to 2026-11-30.csv	2023-11-30	2026-11-30			25	36	0	yes	not checked: the key has no trading date
+1815021	test	BQ	Alpha Vantage	monthly prices BQ whole history fetched 2026-11-30 08.25.45.csv	2020-10-30	2026-11-27			62	0	0	no	not checked: the key has no trading date
+1703625	training	NAPD	Tiingo	monthly prices NAPD 1990-01-01 to 2026-11-30.csv	2019-03-29	2026-11-30			81	92	0	yes	not checked: the key has no trading date
+1997296	test	MDCX	Tiingo	monthly prices MDCX 1990-01-01 to 2026-11-30.csv	2011-02-28	2026-11-30			178	189	0	yes	not checked: the key has no trading date
+1481443	test	TCRI	Tiingo	monthly prices TCRI 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	232	0	yes	not checked: the key has no trading date
+1776067	training	OCG	Alpha Vantage	monthly prices OCG whole history fetched 2026-11-27 17.24.54.csv	2021-01-29	2026-11-25			59	0	0	no	not checked: the key has no trading date
+845385	training	PIAC	Tiingo	monthly prices PIAC 1990-01-01 to 2026-11-27.csv	2011-02-28	2026-11-30			178	188	0	yes	not checked: the key has no trading date
+1296484	test	TOPS	Tiingo	monthly prices TOPS 1990-01-01 to 2026-11-30.csv	2004-08-31	2026-11-30			192	260	0	yes	not checked: the key has no trading date
+1062506	training	ALDA	Tiingo	monthly prices ALDA 1990-01-01 to 2026-11-27.csv	2010-02-26	2026-11-30			190	201	0	yes	not checked: the key has no trading date
+1737523	training	BGLC	Tiingo	monthly prices BGLC 1990-01-01 to 2026-11-30.csv	2020-09-30	2026-11-30			63	74	0	yes	not checked: the key has no trading date
+1993097	test	MASK	Tiingo	monthly prices MASK 1990-01-01 to 2026-11-30.csv	2025-01-31	2026-11-30			11	22	0	yes	not checked: the key has no trading date
+1517681	test	PPCB	Tiingo	monthly prices PPCB 1990-01-01 to 2026-11-30.csv	2012-11-30	2026-11-30			157	168	0	yes	not checked: the key has no trading date
+1819704	training	MRM	Tiingo	monthly prices MRM 1990-01-01 to 2026-11-30.csv	2020-12-31	2026-11-30			60	71	0	yes	not checked: the key has no trading date
+1031093	test	SVBL	Tiingo	monthly prices SVBL 1990-01-01 to 2026-11-30.csv	1999-04-30	2026-11-30			192	331	0	yes	not checked: the key has no trading date
+1951067	training	CISS	Alpha Vantage	monthly prices CISS whole history fetched 2026-11-30 08.25.59.csv	2023-07-31	2026-11-27			29	0	0	no	not checked: the key has no trading date
+1172069	test	PTOS	Tiingo	monthly prices PTOS 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	130	0	yes	not checked: the key has no trading date
+1713210	training	ATPC	Tiingo	monthly prices ATPC 1990-01-01 to 2026-11-30.csv	2018-10-31	2026-11-30			86	97	0	yes	not checked: the key has no trading date
+1668438	training	IMTE	Tiingo	monthly prices IMTE 1990-01-01 to 2026-11-30.csv	2017-08-31	2026-11-30			100	111	0	yes	not checked: the key has no trading date
+895464	training	YBGJ	Tiingo	monthly prices YBGJ 1990-01-01 to 2026-11-30.csv	2017-10-31	2026-11-30			98	109	0	yes	not checked: the key has no trading date
+1043150	training	EEGI	Tiingo	monthly prices EEGI 1990-01-01 to 2026-11-27.csv	2006-02-28	2026-11-30			192	249	0	yes	not checked: the key has no trading date
+1346917	training	GNTOF	Tiingo	monthly prices GNTOF 1990-01-01 to 2026-11-30.csv	2007-11-30	2026-11-30			192	228	0	yes	not checked: the key has no trading date
+1864055	training	ABTS	Alpha Vantage	monthly prices ABTS whole history fetched 2026-11-30 08.25.34.csv	2014-05-30	2026-11-27			139	0	0	no	not checked: the key has no trading date
+1439264	training	UKSK	Tiingo	monthly prices UKSK 1990-01-01 to 2026-11-27.csv	2009-05-29	2026-11-30			192	210	0	yes	not checked: the key has no trading date
+912544	training	NSTM	Tiingo	monthly prices NSTM 1990-01-01 to 2026-11-30.csv	2018-09-28	2026-11-30			87	98	0	yes	not checked: the key has no trading date
+1821806	test	LESLQ	Tiingo	monthly prices LESLQ 1990-01-01 to 2026-11-30.csv	2020-10-30	2026-11-30			62	73	0	yes	not checked: the key has no trading date
+744452	training	BNBX	Tiingo	monthly prices BNBX 1990-01-01 to 2026-11-27.csv	2003-07-31	2026-11-30			192	280	0	yes	not checked: the key has no trading date
+1346022	training	ENRT	Tiingo	monthly prices ENRT 1990-01-01 to 2026-11-27.csv	2010-03-31	2026-11-30			189	200	0	yes	not checked: the key has no trading date
+1386044	training	TAAG	Tiingo	monthly prices TAAG 1990-01-01 to 2026-11-30.csv	2017-09-29	2026-11-30			99	110	0	yes	not checked: the key has no trading date
+1668010	training	DBGI	Tiingo	monthly prices DBGI 1990-01-01 to 2026-11-30.csv	2021-05-31	2026-11-30			55	66	0	yes	not checked: the key has no trading date
+1230524	training	LEEN	Tiingo	monthly prices LEEN 1990-01-01 to 2026-11-30.csv	2013-09-30	2026-11-30			147	158	0	yes	not checked: the key has no trading date
+868278	training	PRPH	Tiingo	monthly prices PRPH 1990-01-01 to 2026-11-30.csv	1997-04-30	2026-11-30			192	349	0	yes	not checked: the key has no trading date
+1981662	training	NIVF	Tiingo	monthly prices NIVF 1990-01-01 to 2026-11-30.csv	2024-04-30	2026-11-30			20	31	0	yes	not checked: the key has no trading date
+1495584	training	SVVC	Tiingo	monthly prices SVVC 1990-01-01 to 2026-11-27.csv	2011-04-29	2026-11-30			176	183	0	yes	not checked: the key has no trading date
+1989930	test	FGL	Tiingo	monthly prices FGL 1990-01-01 to 2026-11-30.csv	2024-10-31	2026-11-30			14	25	0	yes	not checked: the key has no trading date
+1806524	test	LGHL	Tiingo	monthly prices LGHL 1990-01-01 to 2026-11-27.csv	2020-06-30	2026-11-30			66	77	0	yes	not checked: the key has no trading date
+1130781	training	BMPA	Tiingo	monthly prices BMPA 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	232	0	yes	not checked: the key has no trading date
+78150	training	PHI	Tiingo	monthly prices PHI 1990-01-01 to 2026-11-30.csv	1990-01-31	2026-11-30			192	370	0	yes	not checked: the key has no trading date
+888746	training	CCU	Tiingo	monthly prices CCU 1990-01-01 to 2026-11-30.csv	2001-01-31	2026-11-30			192	244	0	yes	not checked: the key has no trading date
+1342874	training	TX	Tiingo	monthly prices TX 1990-01-01 to 2026-11-30.csv	2006-02-28	2026-11-30			192	225	0	yes	not checked: the key has no trading date
+1369241	training	DAC	Tiingo	monthly prices DAC 1990-01-01 to 2026-11-30.csv	2006-10-31	2026-11-30			192	210	0	yes	not checked: the key has no trading date
+1395213	training	EDN	Tiingo	monthly prices EDN 1990-01-01 to 2026-11-30.csv	2007-04-30	2026-11-30			192	235	0	yes	not checked: the key has no trading date
+1499849	training	LND	Tiingo	monthly prices LND 1990-01-01 to 2026-11-27.csv	2012-05-31	2026-11-30			163	158	0	yes	not checked: the key has no trading date
+1611005	training	KEN	Tiingo	monthly prices KEN 1990-01-01 to 2026-11-30.csv	2015-01-30	2026-11-30			131	129	0	yes	not checked: the key has no trading date
+1639877	training	GSM	Tiingo	monthly prices GSM 1990-01-01 to 2026-11-30.csv	2009-07-31	2026-11-30			192	174	0	yes	not checked: the key has no trading date
+1748945	training	HZEN	Tiingo	monthly prices HZEN 1990-01-01 to 2026-11-30.csv	2021-10-29	2026-11-30			50	61	0	yes	not checked: the key has no trading date
+1763660	test	APGH	Tiingo	monthly prices APGH 1990-01-01 to 2026-11-30.csv	2020-12-31	2026-11-30			60	71	0	yes	not checked: the key has no trading date
+353278	training	NONOF	Alpha Vantage	monthly prices NONOF whole history fetched 2026-11-27 17.24.57.csv	2007-08-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1668717	training	BUDFF	Alpha Vantage	monthly prices BUDFF whole history fetched 2026-11-30 08.26.35.csv	2007-08-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1140625	training	STOHF	Tiingo	monthly prices STOHF 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	186	0	yes	not checked: the key has no trading date
+842180	training	BBVXF	Tiingo	monthly prices BBVXF 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	211	1	no	not checked: the key has no trading date
+924613	training	NOKBF	Tiingo	monthly prices NOKBF 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	206	0	yes	not checked: the key has no trading date
+717826	training	ERIXF	Alpha Vantage	monthly prices ERIXF whole history fetched 2026-11-27 17.25.48.csv	2007-08-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+814052	training	TEFOF	Tiingo	monthly prices TEFOF 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	213	0	yes	not checked: the key has no trading date
+1618755	training	RSTRF	Tiingo	monthly prices RSTRF 1990-01-01 to 2026-11-27.csv	2014-12-31	2026-11-30			132	97	0	yes	not checked: the key has no trading date
+1159152	training	JHIUF	Tiingo	monthly prices JHIUF 1990-01-01 to 2026-11-30.csv	2007-10-31	2026-11-30			192	221	0	yes	not checked: the key has no trading date
+314590	training	SASOF	Alpha Vantage	monthly prices SASOF whole history fetched 2026-11-30 08.25.26.csv	2007-08-31	2026-11-27			192	0	0	no	not checked: the key has no trading date
+1023514	training	HGMCF	Tiingo	monthly prices HGMCF 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	120	0	yes	not checked: the key has no trading date
+78150	training	PHTCF	Tiingo	monthly prices PHTCF 1990-01-01 to 2026-11-30.csv	2002-03-29	2026-11-30			192	274	0	yes	not checked: the key has no trading date
+1469395	training	PPENF	Tiingo	monthly prices PPENF 1990-01-01 to 2026-11-30.csv	2007-10-31	2026-10-30			192	223	0	yes	not checked: the key has no trading date
+1023512	training	DRDGF	Alpha Vantage	monthly prices DRDGF whole history fetched 2026-11-27 17.25.33.csv	2007-08-31	2026-11-25			192	0	0	no	not checked: the key has no trading date
+1762506	training	VSOGF	Alpha Vantage	monthly prices VSOGF whole history fetched 2026-11-27 17.25.08.csv	2021-04-30	2026-11-25			56	0	0	no	not checked: the key has no trading date
+716634	training	RDIB	Tiingo	monthly prices RDIB 1990-01-01 to 2026-11-30.csv	2000-01-31	2026-11-30			192	322	0	yes	not checked: the key has no trading date
+1163560	training	GTMAY	Tiingo	monthly prices GTMAY 1990-01-01 to 2026-11-30.csv	2008-10-31	2026-11-30			192	217	0	yes	not checked: the key has no trading date
+2016337	training	PTLE	Tiingo	monthly prices PTLE 1990-01-01 to 2026-11-30.csv	2024-10-31	2026-11-30			14	25	0	yes	not checked: the key has no trading date
+1738699	training	WSKEF	Tiingo	monthly prices WSKEF 1990-01-01 to 2026-11-30.csv	2017-03-31	2026-10-30			105	115	0	yes	not checked: the key has no trading date
+1619312	training	LTSV	Tiingo	monthly prices LTSV 1990-01-01 to 2026-11-30.csv	2024-03-29	2026-11-30			21	32	0	yes	not checked: the key has no trading date
+1787412	training	WBBA	Tiingo	monthly prices WBBA 1990-01-01 to 2026-11-30.csv	2017-09-29	2026-11-30			99	110	0	yes	not checked: the key has no trading date
+1350156	training	PAXH	Tiingo	monthly prices PAXH 1990-01-01 to 2026-11-30.csv	2008-03-31	2026-11-30			192	224	0	yes	not checked: the key has no trading date
+1811530	training	NXMH	Alpha Vantage	monthly prices NXMH whole history fetched 2026-11-27 17.24.50.csv	2020-01-07	2026-11-25			68	0	0	no	not checked: the key has no trading date
+1605057	training	VMNT	Tiingo	monthly prices VMNT 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	130	0	yes	not checked: the key has no trading date
+1166708	training	BWMG	Tiingo	monthly prices BWMG 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	130	0	yes	not checked: the key has no trading date
+1857910	training	JFTH	Tiingo	monthly prices JFTH 1990-01-01 to 2026-11-30.csv	2012-06-29	2026-11-30			162	173	0	yes	not checked: the key has no trading date
+1626745	test	FVTI	Tiingo	monthly prices FVTI 1990-01-01 to 2026-11-30.csv	2016-10-31	2026-11-30			110	121	0	yes	not checked: the key has no trading date
+1465470	test	SHMP	Tiingo	monthly prices SHMP 1990-01-01 to 2026-11-30.csv	2017-09-29	2026-11-30			99	110	0	yes	not checked: the key has no trading date
+1451448	training	GMBL	Tiingo	monthly prices GMBL 1990-01-01 to 2026-11-30.csv	2016-01-29	2026-11-30			119	130	0	yes	not checked: the key has no trading date
+1706509	test	COSG	Tiingo	monthly prices COSG 1990-01-01 to 2026-11-30.csv	2012-06-29	2026-11-30			162	173	0	yes	not checked: the key has no trading date
+814052	training	TELFY	Tiingo	monthly prices TELFY 1990-01-01 to 2026-11-30.csv	2026-01-30	2026-11-30			0	9	0	yes	not checked: the key has no trading date
+1030997	training	WILCF	Tiingo	monthly prices WILCF 1990-01-01 to 2026-11-27.csv	1997-05-30	2026-11-30			192	341	0	yes	not checked: the key has no trading date
+1347408	training	SGBAF	Tiingo	monthly prices SGBAF 1990-01-01 to 2026-11-30.csv	2007-07-31	2026-11-30			192	221	0	yes	not checked: the key has no trading date
+1451448	training	GMBLP	Tiingo	monthly prices GMBLP 1990-01-01 to 2026-11-30.csv	2021-11-30	2026-11-30			49	36	0	yes	not checked: the key has no trading date
+1451448	training	GMBLZ	Tiingo	monthly prices GMBLZ 1990-01-01 to 2026-11-30.csv	2022-03-31	2026-11-30			45	56	0	yes	not checked: the key has no trading date
+1496099	training	NMFCZ	Tiingo	monthly prices NMFCZ 1990-01-01 to 2026-11-30.csv	2023-11-30	2026-11-30			25	25	0	yes	not checked: the key has no trading date
+1610820	training	BCTXL	Tiingo	monthly prices BCTXL 1990-01-01 to 2026-11-30.csv	2026-01-30	2026-11-30			0	10	0	yes	not checked: the key has no trading date
+1610820	training	BCTXZ	Tiingo	monthly prices BCTXZ 1990-01-01 to 2026-11-30.csv	2025-04-30	2026-11-30			8	19	0	yes	not checked: the key has no trading date
+1648636	training	DUNXF	Tiingo	monthly prices DUNXF 1990-01-01 to 2026-11-30.csv	2026-09-30	2026-11-30			0	2	0	yes	not checked: the key has no trading date
+1743905	training	RVSNW	Tiingo	monthly prices RVSNW 1990-01-01 to 2026-11-30.csv	2022-03-31	2026-11-30			45	56	0	yes	not checked: the key has no trading date
+1825248	training	FRBP	Tiingo	monthly prices FRBP 1990-01-01 to 2026-11-30.csv	2024-02-29	2026-11-30			22	25	0	yes	not checked: the key has no trading date
+1854816	training	MINR	Tiingo	monthly prices MINR 1990-01-01 to 2026-11-30.csv	2014-01-31	2026-11-30			143	154	0	yes	not checked: the key has no trading date
+1880249	training	WCHD	Tiingo	monthly prices WCHD 1990-01-01 to 2026-11-30.csv	2018-01-31	2026-11-30			95	106	0	yes	not checked: the key has no trading date
+1913510	training	VFSWW	Tiingo	monthly prices VFSWW 1990-01-01 to 2026-11-30.csv	2023-08-31	2026-11-30			28	39	0	yes	not checked: the key has no trading date
+1932737	test	AIIOW	Tiingo	monthly prices AIIOW 1990-01-01 to 2026-11-30.csv	2020-03-31	2026-11-30			69	80	0	yes	not checked: the key has no trading date
+1957538	training	OIOWW	Tiingo	monthly prices OIOWW 1990-01-01 to 2026-11-30.csv	2023-08-31	2026-11-30			28	39	0	yes	not checked: the key has no trading date
+1981662	training	NIVFW	Tiingo	monthly prices NIVFW 1990-01-01 to 2026-11-30.csv	2024-04-30	2026-11-30			20	31	0	yes	not checked: the key has no trading date
+1997296	test	MDCXW	Tiingo	monthly prices MDCXW 1990-01-01 to 2026-11-30.csv	2024-11-29	2026-11-30			13	24	0	yes	not checked: the key has no trading date
+1998781	training	IBACR	Tiingo	monthly prices IBACR 1990-01-01 to 2026-11-30.csv	2024-05-31	2026-11-30			19	30	0	yes	not checked: the key has no trading date

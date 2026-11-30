@@ -2,6 +2,8 @@
 
 **Written by the AI (Claude Fable 5.2) on 2026-11-30.** It answers the student's orders of 12:16 and 13:23 (decision record, entries 431 and 433): the price fetch ends after one run of eight hours on 2026-12-01, and the AI is to “optimize the company data collection order to preserve as much variance across strata and measures”. The choices in the order (which strata and measures, the ridge, the power) are the AI's; the student has not ruled on them.
 
+**Added in the afternoon of 2026-11-30 (decision record, entry 441).** The one full explanation of how the AI estimated what a company adds is now `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`; its section 7 covers section 2 of this note, and its section 0.1 fixes one meaning for each word. This note keeps its text as it was written. Read with it: what this note calls strata are six features of a company (home economy, industry division, size, kind, listing, band of years). A level is one group of a feature or one fifth of a business measure, and a company has ten of them. "The variance of the predicted level of a company" in section 2 means the variance of the value that the model gives for a company. "Economy levels free" in the tables means a constant for each economy in the line of the information on a slope.
+
 Every number below was printed by `General tools/price_draw.py` or by `Ad hoc/2026-11-30 Keyed draw for the last price fetch/compare_orders.py`, or is computed anew by the check beside this note. The numbers describe the state at which the order was built, at 13:40: 382 covered companies had prices on disk.
 
 ## 0. In short

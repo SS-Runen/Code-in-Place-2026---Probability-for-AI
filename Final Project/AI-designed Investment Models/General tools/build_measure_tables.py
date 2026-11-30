@@ -30,7 +30,12 @@ Command prices
       P01 is written for a symbol only if its file passes this test in every month without a dividend: adjusted price ratio = price ratio x split factor (to one part in a million). The test's counts are in the second table.
       A company gets a symbol's months only inside the trading dates of the key (a month of margin on each side), so that a symbol used by two companies is not mixed.
       A file whose dates do not overlap the key's trading dates gives no row: both providers answer a symbol that was later given to another company with the later holder's prices (seen on 2026-11-27 for MON and DOLE at Tiingo). The file is tested against all rows of the key that the company has for the symbol (pair_overlap): a company can have an ended row with trading dates and a current row without.
-  `price files by company and symbol.tsv`: the file, its first and last date, the key's trading dates, the months in the window, the counts of the split test, and whether the file's dates overlap the key's trading dates.
+      Since 2026-11-30 a file gives rows only if it is also the company's own (own_file). This is the student's rule of 2026-11-30 (decision record, entry 446: only a company's own row counts). The reason: a symbol that passed to another security keeps one file at the provider,
+      that of the newest holder with its whole history, and that history can share days with an older holder's trading dates. Under the test by shared days alone, nine companies carried 589 months of another holder's prices
+      (`Ad hoc/2026-11-30 Whose prices a price file holds/note (written by the AI, 2026-11-30).md`).
+      For a company whose rows of the key for the symbol all have trading dates (an ended stock): at Tiingo, the row of the provider's list of symbols with the latest last date, of any kind and currency, must have the two trading dates of one of those rows (to OWN_DAYS days);
+      at Alpha Vantage, which gives no such list, the file's dates must lie within the trading dates of one of those rows (WITHIN_DAYS days of slack at each end). A row of the key without trading dates (a current symbol of the SEC's list) sets no bound; such a pair is not checked, as before.
+  `price files by company and symbol.tsv`: the file, its first and last date, the key's trading dates, the months in the window, the counts of the split test, whether the file's dates overlap the key's trading dates, and whether the file is the company's own.
   P03 to P05 (market value and price per profit) are not built: the share count and its date are not ruled.
 
 Command economies
@@ -432,6 +437,52 @@ def inside_any(date: str, key_spans: list[tuple[str, str]]) -> bool:
     return any(inside(date, first, last) for first, last in key_spans)
 
 
+OWN_DAYS = 7        # the key's trading dates (from the second provider's list of delisted stocks) and the dates of the same stock's row in the first provider's list may differ by this many days; on 2026-11-30 they were equal in 145 of 145 cases
+WITHIN_DAYS = 31    # slack at each end when a file's dates are asked to lie within the trading dates: a month-end row of prices can lie this far from a first or a last trading date
+OWN_NOT_CHECKED = "not checked: the key has no trading date"
+OWN_BY_THE_LIST = "yes: the provider's newest row for the symbol has the key's trading dates"
+OWN_BY_THE_DATES = "yes: the file lies within the key's trading dates"
+NOT_OWN_BY_THE_LIST = "no: the provider's newest row for the symbol is another holder's"
+NOT_OWN_BY_THE_DATES = "no: the file does not lie within the key's trading dates"
+NOT_OWN = (NOT_OWN_BY_THE_LIST, NOT_OWN_BY_THE_DATES)   # the verdicts of own_file that give no row; the verdict "not checked" also begins with the letters n and o, so a verdict is never tested by how it begins
+
+
+def rows_of_the_provider_list(path: Path) -> dict[str, list[tuple[str, str, str, str]]]:
+    """{symbol: [(first date, last date, kind, currency)]} for every row of the first provider's list of symbols that has both dates: one row for every security that has used the symbol, of any kind (stock, fund) and currency.
+    Bounds: about 110,000 rows of four short texts, read once."""
+    found: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
+    for row in read_table(path, ","):
+        if row.get("startDate") and row.get("endDate"):
+            found[row["ticker"].upper()].append((row["startDate"], row["endDate"], row.get("assetType") or "", row.get("priceCurrency") or ""))
+    return found
+
+
+def answered_row(rows: list[tuple]) -> tuple | None:
+    """The row of the provider's list that the first provider answers a symbol with: the one with the latest last date (of two with the same last date, the one that began later); None for no row. Pure.
+    Seen on 2026-11-30: all 498 price files of that provider that hold prices fit this row by their first and their last date, 33 of them for a symbol with two or more rows."""
+    return max(rows, key=lambda row: (row[1], row[0])) if rows else None
+
+
+def days_apart(first: str, second: str) -> int:
+    """Days between two dates of the form 2018-06-08, without a sign. Pure."""
+    return abs((dt.date.fromisoformat(second) - dt.date.fromisoformat(first)).days)
+
+
+def own_file(provider: str, first_date: str, last_date: str, key_spans: list[tuple[str, str]], list_rows: list[tuple]) -> str:
+    """Whether a price file is the company's own under a symbol, by ALL of the company's rows of the key for that symbol. Pure. The student's rule of 2026-11-30 (decision record, entry 446): only a company's own row counts.
+    provider: the folder of the file. first_date, last_date: of the file's rows of prices. key_spans: (first trading date, last trading date) of each row of the key. list_rows: the rows of the first provider's list for the symbol (rows_of_the_provider_list).
+    OWN_NOT_CHECKED if one of the rows of the key lacks a trading date: a current symbol of the SEC's list sets no bound.
+    Otherwise, at Tiingo and for a symbol that its list holds: OWN_BY_THE_LIST if the answered row has the two trading dates of one of the rows of the key, to OWN_DAYS days; else NOT_OWN_BY_THE_LIST.
+    At another provider, or for a symbol that the list does not hold: OWN_BY_THE_DATES if the file begins no more than WITHIN_DAYS days before the first trading date of one of the rows of the key and ends no more than WITHIN_DAYS days after its last trading date; else NOT_OWN_BY_THE_DATES."""
+    if any(not first or not last for first, last in key_spans):
+        return OWN_NOT_CHECKED
+    answered = answered_row(list_rows) if provider == "Tiingo" else None
+    if answered is not None:
+        return OWN_BY_THE_LIST if any(days_apart(first, answered[0]) <= OWN_DAYS and days_apart(last, answered[1]) <= OWN_DAYS for first, last in key_spans) else NOT_OWN_BY_THE_LIST
+    within = lambda first, last: (dt.date.fromisoformat(first) - dt.date.fromisoformat(first_date)).days <= WITHIN_DAYS and (dt.date.fromisoformat(last_date) - dt.date.fromisoformat(last)).days <= WITHIN_DAYS
+    return OWN_BY_THE_DATES if any(within(first, last) for first, last in key_spans) else NOT_OWN_BY_THE_DATES
+
+
 def command_prices(arguments: argparse.Namespace) -> int:
     table_file, files_file = OUT / "month-end prices and price changes.tsv.gz", OUT / "price files by company and symbol.tsv"
     if refuse([table_file, files_file], arguments.overwrite):
@@ -440,13 +491,14 @@ def command_prices(arguments: argparse.Namespace) -> int:
     tool, companies = load("price_collection"), covered_companies()
     on_disk = {symbol: (path, path.parent.name) for symbol, path in tool.files_on_disk().items()}  # the price tool's own choice of the file of a symbol: Tiingo's before Alpha Vantage's, unless Tiingo's holds no row of prices; the folder's name is the provider's
     first_start, last_end = month_index(FIRST_MONTH), month_index(LAST_MONTH)
+    listed = rows_of_the_provider_list(tool.PROVIDER_LIST)  # every row of the first provider's list of symbols, of any kind: the price tool itself keeps only one row of a U.S.-dollar stock per symbol
     closing, writer = packed_writer(table_file)
     counts = defaultdict(int)
     pairs, with_rows = set(), set()
     with open(files_file, "w", encoding="utf-8", newline="") as handle:
         files_writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
         files_writer.writerow(["company_number", "side", "symbol", "provider", "file", "first_date_in_the_file", "last_date_in_the_file", "key_first_trading_date", "key_last_trading_date", "months_in_the_window", "split_test_months_that_agree",
-                               "split_test_months_that_disagree", "P01_written", "file_overlaps_the_key_trading_dates"])
+                               "split_test_months_that_disagree", "P01_written", "file_overlaps_the_key_trading_dates", "the_file_is_the_company_s_own"])
         writer.writerow(["company_number", "side", "symbol", "provider", "month", "date", "price_as_traded", "adjusted_price", "dividend_cash", "split_factor"] + [f"P01_{months}m" for months in HOLDING_MONTHS] + [f"P02_{months}m" for months in HOLDING_MONTHS])
         key_rows: dict[tuple[str, str], list[dict]] = defaultdict(list)  # every row of the key of a pair of covered company and symbol on disk, in the key's order
         for key in read_table(KEY_TABLE):
@@ -467,8 +519,9 @@ def command_prices(arguments: argparse.Namespace) -> int:
             first_date, last_date = months[min(months)]["date"], months[max(months)]["date"]
             first_key, last_key = ("; ".join(first or "no date" for first, _last in key_spans), "; ".join(last or "no date" for _first, last in key_spans)) if len(key_spans) > 1 else key_spans[0]  # a pair with two rows of the key shows both, in the key's order
             overlap = pair_overlap(first_date, last_date, key_spans)
+            own = own_file(provider, first_date, last_date, key_spans, listed.get(key["symbol"].upper(), []))
             written = 0
-            for start in (range(first_start, last_end) if overlap != "no" else ()):  # a file whose dates do not overlap the key's trading dates holds another holder of the symbol: no row
+            for start in (range(first_start, last_end) if overlap != "no" and own not in NOT_OWN else ()):  # no row from a file whose dates do not overlap the key's trading dates, and none from a file that is not the company's own: both hold another holder of the symbol
                 now = months.get(start)
                 if now is None or not inside_any(now["date"], key_spans):
                     continue
@@ -481,21 +534,27 @@ def command_prices(arguments: argparse.Namespace) -> int:
                     second_set.append(share(with_dividends))
                 writer.writerow([company, companies[company]["side"], key["symbol"], provider, month_of(start), now["date"], f"{now['close']:.6f}", f"{now['adjusted']:.6f}", f"{now['dividend']:.6f}", "" if now["split"] is None else f"{now['split']:.6f}"] + first_set + second_set)
                 written += 1
-            files_writer.writerow([company, companies[company]["side"], key["symbol"], provider, path.name, first_date, last_date, first_key, last_key, written, agree, disagree, "yes" if with_split else "no", overlap])
+            files_writer.writerow([company, companies[company]["side"], key["symbol"], provider, path.name, first_date, last_date, first_key, last_key, written, agree, disagree, "yes" if with_split else "no", overlap, own])
             with_rows.update([company] if written else [])
             counts["company and symbol pairs"] += 1
             counts[f"pairs with a file of {provider}"] += 1
             counts["rows"] += written
+            counts["pairs with rows"] += written > 0
             counts["pairs with P01 written"] += with_split
             counts["pairs whose Tiingo file fails the split test in a month"] += provider == "Tiingo" and disagree > 0
             counts["split test: months that agree"] += agree
             counts["split test: months that disagree"] += disagree
             counts["pairs whose file does not overlap the key's trading dates"] += overlap == "no"
+            counts["pairs whose file is not the company's own (no row)"] += own in NOT_OWN
+            counts["of them: pairs whose file shares a day with the key's trading dates (they had rows until the rule of 2026-11-30)"] += own in NOT_OWN and overlap != "no"
+            counts["pairs not checked because the key has no trading date (current symbols)"] += own == OWN_NOT_CHECKED
     for handle in closing:
         handle.close()
     counts["covered companies with a price file under one of their symbols (the file may hold another holder's prices)"] = len({company for company, _symbol in pairs})
     counts["covered companies with a row in the price table"] = len(with_rows)
-    (OUT / "record of the price tables.json").write_text(json.dumps({"what": "month-end prices and price changes; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "price files on disk": len(on_disk), "counts": dict(counts)}, indent=1), encoding="utf-8")
+    (OUT / "record of the price tables.json").write_text(json.dumps({"what": "month-end prices and price changes; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "price files on disk": len(on_disk),
+                                                                     "rule on whose prices a file holds": "only a company's own row counts (function own_file; decision record, entry 446)",
+                                                                     "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (tool.PROVIDER_LIST, KEY_TABLE)], "counts": dict(counts)}, indent=1), encoding="utf-8")
     print(f"prices | price files on disk {len(on_disk)}")
     for label, count in counts.items():
         print(f"prices | {label} | {count}")

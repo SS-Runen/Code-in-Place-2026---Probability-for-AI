@@ -1,0 +1,55 @@
+pass | computed here | batches in the copy of the fetch log; requests before the pause of 13:24; requests of the first and of the second provider among them | stated (10, 400, 350, 50) | found (10, 400, 350, 50)
+pass | table | the keyed draw at power 1 against the price queue as built, from the comparison of 13:39: loss; information in bits; information on a slope (two forms) | stated (('0.04395', '0.05995'), ('103.37', '107.23'), ('41.9', '55.2'), ('45.2', '66.1')) | found (('0.04395', '0.05995'), ('103.37', '107.23'), ('41.9', '55.2'), ('45.2', '66.1'))
+pass | table | the percent of everyone's information that the power 1 draw keeps under the four other yardsticks: smallest and largest | stated ('50.6', '69.8') | found ('50.6', '69.8')
+pass | computed here | leverage of a company of the frame at the set that the draw is expected to give: smallest, median, largest; and the bits each of these adds | stated ('0.0221', '0.0374', '0.2367', '0.016', '0.026', '0.153') | found ('0.0221', '0.0374', '0.2367', '0.016', '0.026', '0.153')
+pass | computed here | companies without a value of each measure, in the frame and among the given (return on assets; return on equity; equity against total assets; free cash flow against total assets) | stated ((9, 3), (2, 2), (10, 2), (943, 51)) | found ((9, 3), (2, 2), (10, 2), (943, 51))
+pass | computed here | companies of the frame, given companies, and positions of a row | stated (7784, 382, 99) | found (7784, 382, 99)
+pass | computed here | share of the companies with prices at the end that were not drawn: 382 of 904, in percent | stated 42 | found 42
+pass | computed here | with no seed text among 200 going the other way, the share of all seed texts that would is below 3 / 200 | stated 1.5 | found 1.5
+pass | computed here | passages in curly quotation marks in the answer; those of them that stand word for word in the copy of the student's messages | stated (6, 6) | found (6, 6)
+pass | table | row of the answer's table "repeated draws": | 0 | information in bits | 99.87 | 0.50 | 98.12 | 98.77 | 100.72 | 10 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "repeated draws": | 0 | loss | 0.04749 | 0.00074 | 0.04614 | 0.04629 | 0.04910 | 0.05053 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "repeated draws": | 1 | information in bits | 103.35 | 0.36 | 102.30 | 102.67 | 104.00 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "repeated draws": | 1 | loss | 0.04381 | 0.00040 | 0.04280 | 0.04313 | 0.04461 | 0.04519 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "repeated draws": | 2 | information in bits | 105.82 | 0.28 | 104.76 | 105.31 | 106.38 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "repeated draws": | 2 | loss | 0.04224 | 0.00027 | 0.04141 | 0.04172 | 0.04280 | 0.04298 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "one power against another": | power 1 against power 0 | 200 of 200 | 3.48 | 0.44 | 2.66 | 3.5 | 20 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "one power against another": | power 2 against power 1 | 200 of 200 | 2.47 | 0.28 | 1.58 | 2.4 | 20 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "one power against another": | power 2 against power 0 | 200 of 200 | 5.95 | 0.49 | 4.85 | 6.0 | 20 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 2 | 0 | 161.15 | 68.0 | 0.05475 | 6.05 |  |  | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 2 | 1 | 165.51 | 69.8 | 0.04977 | 5.50 | 50 and  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 2 | 2 | 168.62 | 71.2 | 0.04755 | 5.25 | 50 and  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 32 | 0 | 55.74 | 48.5 | 0.03618 | 5.98 |  |  | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 32 | 1 | 58.11 | 50.6 | 0.03408 | 5.63 | 50 and  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the same with ridge 32 | 2 | 59.61 | 51.9 | 0.03332 | 5.51 | 50 and  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the measures cut into tenths instead of fifths, ridge 8 | 0 | 124.75 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the measures cut into tenths instead of fifths, ridge 8 | 1 | 129.11 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the measures cut into tenths instead of fifths, ridge 8 | 2 | 131.85 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the six strata alone, ridge 8 | 0 | 65.95 | 61.2 | 0.02741 | 5.06 |  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the six strata alone, ridge 8 | 1 | 68.14 | 63.2 | 0.02534 | 4.68 |  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "other yardsticks": | the six strata alone, ridge 8 | 2 | 69.74 | 64.7 | 0.02451 | 4.53 |  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "given against random sets": | the companies given at 13:40 on 2026-11-30 | 77.95 | 0.12374 | 0 | 0 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "given against random sets": | random sets of the same number from all served companies: mean | 61. | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "given against random sets": | random sets: standard deviation | 0.67 | 0.00130 |  |  | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "given against random sets": | random sets: largest information, and largest loss | 63.25 | 0.10389 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | home economy | 0.648 | 0.050 | 0.083 | SG (11 of 382 given, 65 of 81 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | industry division | 0.245 | 0.047 | 0.091 | no code (23 of 382 given | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | size | 0.234 | 0.037 | 0.080 | below 10 million (103 of 382 given, 6 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | kind | 0.085 | 0.026 | 0.061 | no code (23 of 382 given, 55 of 8166  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | listing | 0.097 | 0.017 | 0.047 | current ticker (301 of 382 given,  | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | years | 0.127 | 0.032 | 0.080 | 6 to 10 years (147 of 382 given, 210 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | return on assets | 0.111 | 0.039 | 0.096 | 4th fifth (106 of 382 giv | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | return on equity | 0.098 | 0.041 | 0.082 | 4th fifth (98 of 382 give | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | equity against total assets | 0.096 | 0.042 | 0.083 | 3rd fifth (102 | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "levels of the given companies": | free cash flow against total assets | 0.077 | 0.044 | 0.078 | 4th fi | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-27 16:29 | first | 50 | 5 to 54 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-27 17:24 | second | 25 | 483 to 507 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-27 17:34 | first | 50 | 55 to 104 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 08:22 | first | 50 | 122 to 171 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 08:25 | second | 25 | 358 to 528 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 09:26 | first | 50 | 172 to 221 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 10:30 | first | 50 | 245 to 294 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 11:33 | first | 50 | 295 to 344 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 12:36 | first | 50 | 345 to 382 | | stated stands in the answer | found stands in the answer
+pass | table | row of the answer's table "batches": | 2026-11-30 13:40 | first | 50 | 1 to 40 | | stated stands in the answer | found stands in the answer
+checks 54 | failed 0 | table rows among them 45 | answer answer on how the spread was measured (written by the AI, 2026-11-30).md

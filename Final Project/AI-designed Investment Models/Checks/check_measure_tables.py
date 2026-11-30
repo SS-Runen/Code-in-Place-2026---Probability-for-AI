@@ -10,9 +10,14 @@ It loads neither `General tools/find_item_values.py` nor `General tools/build_me
   K09         three values of the economy table against the downloaded files (BEA, BIS)
   K10         three values of the IMF's series in the economy table against the IMF's files, read with patterns of text and not with the project's reader (added 2026-11-30)
   K11         no row of the IMF's column of E01 lies after the year that the IMF's file names as the economy's latest actual year (later years are projections), and the column has every covered economy (40 until the coverage was widened on 2026-11-30, 64 since)
+  K12         the debt measures in columns: a source and a frequency keep their own column (added 2026-11-30)
+  K13         whose prices a file holds (added 2026-11-30 for the student's rule of entry 446: only a company's own row counts): for every pair of company and symbol of the pairs table, worked out here anew from the first provider's list of symbols and the key
+              whether the file is the company's own; no pair that is not may have a row in the price table or a month in the pairs table, and the mark that the builder wrote for the pair must say the same
+  K14         the nine pairs that held another holder's prices on 2026-11-30 (`Ad hoc/2026-11-30 Whose prices a price file holds/note (written by the AI, 2026-11-30).md`): all nine stand in the pairs table and none has a row in the price table
 `--plant-error K05` makes the recounted value of that id wrong, to show that the check can fail. Output: one labelled line per id. Exit code 1 if a check fails.
 """
 import csv
+import datetime as dt
 import gzip
 import hashlib
 import json
@@ -84,8 +89,10 @@ apple_stated = tuple(round(float(apple.get(column) or 0) / 1e6) for column in ("
 
 files = {(row["company_number"], row["symbol"]): row for row in table(TABLES / "price files by company and symbol.tsv")}
 price_sample, outside, price_rows = [], 0, 0
+pairs_with_rows = set()
 for row in table(TABLES / "month-end prices and price changes.tsv.gz"):
     price_rows += 1
+    pairs_with_rows.add((row["company_number"], row["symbol"]))
     outside += not "2009-12" <= row["month"] <= "2025-11"
     if row["P02_12m"] != "" and len(price_sample) < 300 and keyed(row["company_number"] + row["symbol"] + row["month"], "0"):
         price_sample.append(row)
@@ -104,6 +111,36 @@ for row in price_sample:
     months = adjusted_by_file[name]
     later = f"{int(row['month'][:4]) + 1}-{row['month'][5:7]}"
     price_wrong += not (row["month"] in months and later in months and close(months[later][1] / months[row["month"]][1] - 1, float(row["P02_12m"]), 2e-6))
+
+# K13 and K14: whose prices a file holds, worked out anew. The rule (decision record, entry 446): a pair whose rows of the key all have trading dates keeps its file only if, at the first provider, the row of the provider's list of symbols with the latest last date
+# has the two trading dates of one of those rows (to 7 days), or, where there is no such list (the second provider, or a symbol that the list does not hold), the file's dates lie within the trading dates of one of those rows (31 days of slack at each end).
+newest_row: dict[str, tuple[str, str]] = {}   # {symbol: (first date, last date)} of the row with the latest last date, of any kind and currency; of two with the same last date, the one that began later
+for row in table(DOWNLOADS / "Tiingo" / "supported_tickers.zip (unpacked)" / "supported_tickers.csv", ","):
+    if row.get("startDate") and row.get("endDate") and (row["ticker"].upper() not in newest_row or (row["endDate"], row["startDate"]) > (newest_row[row["ticker"].upper()][1], newest_row[row["ticker"].upper()][0])):
+        newest_row[row["ticker"].upper()] = (row["startDate"], row["endDate"])
+trading_dates: dict[tuple, list[tuple[str, str]]] = defaultdict(list)
+for row in table(PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"):
+    trading_dates[(row["company_number"], row["symbol"])].append(((row["first_trading_date"] or "").strip(), (row["last_trading_date"] or "").strip()))
+
+
+def days_from(first: str, second: str) -> int:
+    return (dt.date.fromisoformat(second) - dt.date.fromisoformat(first)).days
+
+
+def own_anew(provider: str, symbol: str, first_date: str, last_date: str, spans: list[tuple[str, str]]) -> bool:
+    """Whether a file is the company's own by the rule stated above; a pair with a row of the key that lacks a trading date is not checked and counts as own."""
+    if not spans or any(not first or not last for first, last in spans):
+        return True
+    newest = newest_row.get(symbol.upper()) if provider == "Tiingo" else None
+    if newest is not None:
+        return any(abs(days_from(first, newest[0])) <= 7 and abs(days_from(last, newest[1])) <= 7 for first, last in spans)
+    return any(days_from(first_date, first) <= 31 and days_from(last, last_date) <= 31 for first, last in spans)
+
+
+not_own_pairs = {pair for pair, about in files.items() if not own_anew(about["provider"], pair[1], about["first_date_in_the_file"], about["last_date_in_the_file"], trading_dates.get(pair, []))}
+own_faults = (len(not_own_pairs & pairs_with_rows), sum(1 for pair in not_own_pairs if int(files[pair]["months_in_the_window"] or 0) > 0), sum(1 for pair, about in files.items() if (pair in not_own_pairs) != about["the_file_is_the_company_s_own"].startswith("no:")))
+NINE = (("1173431", "AMTD"), ("1838293", "CHAA"), ("1859639", "CZOOF"), ("1166141", "DCM"), ("1426945", "ECHO"), ("888919", "HCC"), ("1372414", "HIVE"), ("1637655", "HZN"), ("96763", "PULS"))
+
 
 def imf_text(pattern: str) -> str:
     return next((DOWNLOADS / "IMF").glob(pattern)).read_text(encoding="utf-8")
@@ -168,6 +205,9 @@ checks = [
      (0, len({row["home_economy"] for row in covered.values()}))),
     ("K12", f"the debt measures in columns: columns of a yearly source in the table by the quarter, columns of the BIS in the table by the year, rows by the quarter for the {len(on_the_imf_series)} economies whose tier rests on the IMF's yearly series, and two cells of the table by the year that differ from the long table: all together",
      column_faults, 0),
+    ("K13", f"whose prices a file holds, worked out anew for the {len(files)} pairs of the pairs table ({len(not_own_pairs)} are not the company's own): such pairs with a row in the price table; such pairs with a month in the pairs table; pairs whose mark in the pairs table says otherwise",
+     own_faults, (0, 0, 0)),
+    ("K14", "the nine pairs that held another holder's prices on 2026-11-30: those that stand in the pairs table, and those of them with a row in the price table", (sum(1 for pair in NINE if pair in files), sum(1 for pair in NINE if pair in pairs_with_rows)), (9, 0)),
 ]
 failed = 0
 for identifier, what, counted, stated in checks:

@@ -85,6 +85,28 @@ check("T24", "the store of extracted series: the observations of a series are pu
       (list(tool.grouped_series(STORED)), list(tool.from_the_window({"2001": 2.0, "1999": 1.0, "2000-Q1": 3.0, "x": 9.0}))),
       ([("E01", "w", "IMF", "u", "f", "USA", "s", {"2019": 108.842647, "2020": 0.1 + 0.2}), ("E01", "w", "IMF", "u", "f", "DEU", "s", {"2019": 59.5})], ["2000-Q1", "2001"]))
 
+# ---- whose prices a file holds (the student's rule of 2026-11-30, decision record, entry 446: only a company's own row counts). The dates are those of real cases; the function sees dates only.
+OLD_HOLDER, NEW_HOLDER, FUND = ("1992-10-28", "2017-07-03", "Stock", "USD"), ("2017-04-10", "2026-11-24", "Stock", "USD"), ("2018-04-10", "2026-11-24", "ETF", "USD")
+check("T25", "the row that the first provider answers with: the latest last date; of two with the same last date the one that began later; whatever its kind; none for no row",
+      (tool.answered_row([OLD_HOLDER, NEW_HOLDER]), tool.answered_row([NEW_HOLDER, OLD_HOLDER]), tool.answered_row([("1984-09-07", "2026-11-24", "Stock", "USD"), NEW_HOLDER]), tool.answered_row([("1972-06-01", "2019-07-02", "Stock", "USD"), FUND]), tool.answered_row([])),
+      (NEW_HOLDER, NEW_HOLDER, NEW_HOLDER, FUND, None))
+check("T26", "own file at the first provider: the only row has the key's dates; a newer holder's row is answered although its file shares days with the old holder's dates; the newest row is a fund; the newer row lies wholly inside the old holder's dates; "
+             "dates that differ by 3 days and by 10 days; a current row beside the ended one, and a current row alone, are not checked",
+      (tool.own_file("Tiingo", "1992-10-30", "2017-06-30", [("1992-10-28", "2017-07-03")], [OLD_HOLDER]), tool.own_file("Tiingo", "2017-04-28", "2026-11-30", [("1992-10-28", "2017-07-03")], [OLD_HOLDER, NEW_HOLDER]),
+       tool.own_file("Tiingo", "2018-04-30", "2026-11-30", [("1972-06-01", "2019-07-02")], [("1972-06-01", "2019-07-02", "Stock", "USD"), FUND]),
+       tool.own_file("Tiingo", "2014-12-31", "2026-11-30", [("2012-05-01", "2026-11-04")], [("2012-05-01", "2026-11-04", "Stock", "USD"), ("2014-12-29", "2026-11-24", "Stock", "USD")]),
+       tool.own_file("Tiingo", "1992-10-30", "2017-06-30", [("1992-10-25", "2017-07-06")], [OLD_HOLDER]), tool.own_file("Tiingo", "1992-10-30", "2017-06-30", [("1992-10-18", "2017-07-03")], [OLD_HOLDER]),
+       tool.own_file("Tiingo", "2025-05-30", "2026-11-30", [("2007-11-01", "2025-05-20"), ("", "")], [("2007-11-01", "2025-05-20", "Stock", "USD"), ("2025-05-20", "2026-11-24", "Stock", "USD")]), tool.own_file("Tiingo", "2017-04-28", "2026-11-30", [("", "")], [OLD_HOLDER, NEW_HOLDER])),
+      (tool.OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_LIST, tool.OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_LIST, tool.OWN_NOT_CHECKED, tool.OWN_NOT_CHECKED))
+check("T27", "own file where there is no list (the second provider, or a symbol that the first provider's list does not hold): a file within the trading dates; a file that runs on years after them; a file that begins 40 days before them; one that begins 20 days before them; "
+             "the list is not used for the second provider; a current row is not checked",
+      (tool.own_file("Alpha Vantage", "2007-03-30", "2018-08-02", [("2007-02-22", "2018-08-02")], []), tool.own_file("Alpha Vantage", "2018-02-28", "2026-11-27", [("2014-03-28", "2019-08-20")], []),
+       tool.own_file("Tiingo", "2007-01-13", "2018-08-02", [("2007-02-22", "2018-08-02")], []), tool.own_file("Tiingo", "2007-02-02", "2018-08-31", [("2007-02-22", "2018-08-02")], []),
+       tool.own_file("Alpha Vantage", "2007-03-30", "2018-08-02", [("2007-02-22", "2018-08-02")], [NEW_HOLDER]), tool.own_file("Alpha Vantage", "2018-02-28", "2026-11-27", [("", "")], [])),
+      (tool.OWN_BY_THE_DATES, tool.NOT_OWN_BY_THE_DATES, tool.NOT_OWN_BY_THE_DATES, tool.OWN_BY_THE_DATES, tool.OWN_BY_THE_DATES, tool.OWN_NOT_CHECKED))
+check("T28", "the verdicts that give no row are exactly the two that say the file is another holder's; the verdict not checked is none of them, although it too begins with the letters n and o",
+      ([verdict in tool.NOT_OWN for verdict in (tool.NOT_OWN_BY_THE_LIST, tool.NOT_OWN_BY_THE_DATES, tool.OWN_BY_THE_LIST, tool.OWN_BY_THE_DATES, tool.OWN_NOT_CHECKED)], tool.OWN_NOT_CHECKED.startswith("no")), ([True, True, False, False, False], True))
+
 failed = 0
 for identifier, what, found, expected in results:
     ok = found == expected
