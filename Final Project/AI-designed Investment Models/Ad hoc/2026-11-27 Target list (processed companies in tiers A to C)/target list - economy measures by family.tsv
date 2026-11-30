@@ -1,0 +1,11 @@
+family	economies	values_on_disk_for_48_or_more_quarters	for_1_to_47_quarters	none_on_disk_but_listed_in_a_source_read	none_on_disk_and_not_in_the_lists_read	economies_with_1_to_47_quarters	economies_with_none_on_disk
+government debt (BIS)	40	39	0	0	1		KR
+private debt (BIS)	40	40	0	0	0		
+household income by the quarter	40	20	0	2	18		CN HK IL SG BR MY CH MX LU IN KR XM AR ZA CO RU ID NZ TH TR
+real output by the quarter	40	39	1	0	0	MY:44	
+real household consumption by the quarter	40	38	1	0	1	MY:44	CN
+prices by the month	40	0	0	40	0		
+policy rate	40	0	0	36	4		SG IE LU FI
+exchange rate by the month	40	0	0	40	0		
+publication dates: output	40	0	0	32	8		CN HK SG MY IN AR RU TH
+publication dates: prices	40	0	0	33	7		HK IL SG MY AR CO TH

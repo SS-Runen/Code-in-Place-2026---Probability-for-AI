@@ -1,0 +1,19 @@
+order	symbols_allowed	symbols_used	companies	training_side	test_side	home_economies	home_economies_with_5_or_more	outside_the_united_states	ended_listings_percent	mean_fiscal_years_with_profit_and_a_listed_price	with_5_or_more_such_years_percent	percent_of_F_of_all_companies_to_fetch	smallest_fifth_of_return_on_assets	smallest_fifth_of_equity_against_total_assets	smallest_fifth_of_free_cash_flow_against_total_assets	without_a_value_of_return_on_assets	training_companies_with_O1	mean_O1_share_of_fiscal_years_with_a_profit_above_zero
+the queue as built (five features and the count of years)	500	500	433	350	83	40	23	345	21.0	8.38	74.1	90.7	27	29	44	1	338	0.549
+the queue as built (five features and the count of years)	1000	1000	832	663	169	40	23	595	23.7	8.64	74.9	96.6	53	49	89	1	643	0.557
+the queue as built (five features and the count of years)	2500	2500	2150	1690	460	40	23	1093	28.6	9.14	78.3	99.5	172	168	231	6	1639	0.572
+the queue with every company counted once (five features, no count of years)	500	499	459	371	88	40	21	359	30.7	6.25	57.1	90.6	30	28	42	1	346	0.540
+the queue with every company counted once (five features, no count of years)	1000	1000	855	682	173	40	23	605	31.9	6.82	61.5	96.4	54	51	85	2	638	0.552
+the queue with every company counted once (five features, no count of years)	2500	2500	2163	1732	431	40	23	1097	33.7	7.62	66.7	99.5	190	189	237	8	1615	0.548
+spread over fifths of three business measures only (equal weights, not measured)	500	500	500	389	111	19	7	80	33.6	6.77	56.8	71.5	47	42	66	87	310	0.350
+spread over fifths of three business measures only (equal weights, not measured)	1000	1000	987	783	204	25	7	158	33.3	7.16	60.0	77.0	143	137	147	96	659	0.379
+spread over fifths of three business measures only (equal weights, not measured)	2500	2500	2487	1997	490	27	15	396	32.0	7.54	63.0	85.0	443	437	398	96	1757	0.414
+the five features and the fifths of the three measures together (the measures' weights are a choice of this example)	500	500	439	361	78	40	23	328	17.8	8.31	75.4	90.4	70	66	67	10	350	0.468
+the five features and the fifths of the three measures together (the measures' weights are a choice of this example)	1000	997	844	677	167	40	23	585	19.2	8.30	74.4	96.4	117	120	132	10	658	0.476
+the five features and the fifths of the three measures together (the measures' weights are a choice of this example)	2500	2500	2176	1710	466	40	23	1046	26.0	8.96	77.1	99.4	305	318	325	10	1655	0.503
+a keyed random order (every company the same chance)	500	500	412	319	93	17	5	73	32.8	8.42	70.1	76.2	37	31	51	3	293	0.501
+a keyed random order (every company the same chance)	1000	1000	832	650	182	19	8	132	31.6	8.52	71.4	82.2	73	67	95	9	594	0.500
+a keyed random order (every company the same chance)	2500	2500	2049	1630	419	27	14	330	32.6	8.45	70.1	89.7	185	176	250	20	1476	0.504
+a keyed draw within strata of home economy and listing, in proportion to the square root of the stratum (known chances)	500	499	377	303	74	41	19	241	32.6	6.56	59.7	74.7	38	41	46	15	274	0.504
+a keyed draw within strata of home economy and listing, in proportion to the square root of the stratum (known chances)	1000	999	786	630	156	41	24	489	32.3	6.67	59.4	83.1	71	66	100	24	572	0.502
+a keyed draw within strata of home economy and listing, in proportion to the square root of the stratum (known chances)	2500	2497	2000	1608	392	41	24	1070	32.4	7.03	61.6	93.5	177	158	256	42	1453	0.495

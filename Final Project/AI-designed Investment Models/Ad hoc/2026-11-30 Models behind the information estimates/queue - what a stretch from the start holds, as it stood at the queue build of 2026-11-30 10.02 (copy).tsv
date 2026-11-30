@@ -1,0 +1,19 @@
+order	symbols_allowed	symbols_used	companies	home_economies	home_economies_with_5_or_more	outside_the_united_states	industry_divisions	sizes	kinds	ended_listings	test_side	percent_of_F_of_the_whole_order
+this queue	100	100	100	40	2	86	10	5	5	19	25	66.4
+this queue	250	250	240	45	21	202	10	5	5	50	45	81.4
+this queue	493	492	437	47	27	353	10	5	5	90	86	90.5
+this queue	500	500	444	47	27	359	10	5	5	91	86	90.6
+this queue	1000	1000	841	47	27	619	10	5	5	190	171	96.5
+this queue	1250	1250	1054	47	27	729	10	5	5	252	226	97.7
+this queue	2500	2500	2158	47	27	1126	10	5	5	615	461	99.5
+this queue	5000	5000	4462	47	27	1288	10	5	5	1401	899	99.9
+this queue	10075	10075	8319	48	27	1424	10	6	5	2633	1723	100.0
+a keyed random order of the same companies	100	100	87	10	2	21	7	5	4	23	22	56.4
+a keyed random order of the same companies	250	250	207	16	4	40	9	5	4	59	46	64.8
+a keyed random order of the same companies	493	493	403	20	6	67	10	6	5	122	85	71.7
+a keyed random order of the same companies	500	500	410	20	6	68	10	6	5	125	86	71.7
+a keyed random order of the same companies	1000	1000	814	25	10	144	10	6	5	247	169	79.2
+a keyed random order of the same companies	1250	1249	1011	28	10	177	10	6	5	321	212	82.4
+a keyed random order of the same companies	2500	2499	2059	36	14	352	10	6	5	643	413	87.9
+a keyed random order of the same companies	5000	4999	4135	46	21	718	10	6	5	1300	846	94.2
+a keyed random order of the same companies	10075	10075	8319	48	27	1424	10	6	5	2633	1723	100.0

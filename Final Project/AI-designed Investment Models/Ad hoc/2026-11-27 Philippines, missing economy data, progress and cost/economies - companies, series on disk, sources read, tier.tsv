@@ -1,0 +1,212 @@
+home_economy	name	companies	training_side	with_profit_by_fiscal_year	report_text_path	with_a_symbol	with_5_or_more_years_of_profit_and_price	world_bank_indicators_with_12_or_more_years_of_14	bis_exchange_rate_years_of_16	us_monthly_accounts_on_disk	tier	bis quarters of 64: credit to general government	bis quarters of 64: credit to the private non-financial sector	bis quarters of 64: credit to households	bis quarters of 64: credit to non-financial corporations	bis quarters of 64: debt service ratio of the private non-financial sector	read: government debt	read: private debt	read: household income	read: output	read: consumer spending	read: wages	read: prices	read: policy rate	read: exchange rate	read: property prices	read: publication dates: output	read: publication dates: consumer spending	read: publication dates: prices	read: publication dates: wages
+US	United States	14954	11945	12495	1253	7595	5065	14	16	yes	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	month	quarter	month	year	month	month	month	quarter	editions	editions	editions	editions
+(none)	no home economy	2966	2384	268	355	326	72	0	0	no	U no home economy	0	0	0	0	0														
+CN	China	884	714	716	102	386	217	12	16	no	C private debt by the quarter and prices by the month	64	64	64	64	64	quarter	quarter	quarter				month	month	month	quarter			editions	
+CA	Canada	804	636	615	143	355	229	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+HK	Hong Kong SAR, China	216	176	181	22	102	20	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter				
+GB	United Kingdom	196	163	175	12	122	74	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IL	Israel	193	153	175	13	131	89	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions		editions
+SG	Singapore	116	100	107	4	87	14	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter		month		month	quarter				
+JP	Japan	77	60	67	8	41	17	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+BR	Brazil	66	55	57	8	42	27	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+AU	Australia	63	46	50	11	36	15	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+IE	Ireland	60	50	50	6	37	30	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+MY	Malaysia	57	46	54	1	25	8	13	16	no	C private debt by the quarter and prices by the month	64	64	64	64	64	quarter	quarter					month	month	month	quarter				
+CH	Switzerland	50	38	45	5	32	23	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+DE	Germany	43	37	37	5	21	12	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+GR	Greece	43	31	36	6	25	17	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+MX	Mexico	38	32	30	5	19	13	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+NL	Netherlands	38	31	32	6	19	16	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+TW	Taiwan (not in the World Bank's list)	38	30	38	0	22	11	0	16	no	E less than yearly series	0	0	0	0	0							month		month					
+LU	Luxembourg	30	24	29	1	18	12	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+FR	France	28	22	23	4	19	15	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IN	India	25	20	19	3	13	9	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter			editions	
+KR	Korea, Rep.	21	18	17	3	12	10	14	16	no	B private debt, output, spending and prices by the quarter or finer	0	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+AR	Argentina	20	14	16	4	14	14	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter		month	month	month					
+XM	euro area, member not known	19	15	19	0	15	11	0	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter		month	month	month	quarter	editions	editions	editions	editions
+ZA	South Africa	18	16	16	1	9	8	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+CL	Chile	17	12	15	2	7	7	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+ES	Spain	15	11	11	4	7	4	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+PR	Puerto Rico (US)	14	11	12	1	7	6	8	0	no	E less than yearly series	0	0	0	0	0														
+SE	Sweden	14	11	12	1	8	4	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+BE	Belgium	13	11	11	2	8	7	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+IT	Italy	13	10	11	1	7	6	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+AE	United Arab Emirates	12	10	12	0	8	4	10	16	no	D yearly series only	0	0	0	0	0							month		month					
+DK	Denmark	12	9	11	1	5	4	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+CO	Colombia	11	9	9	1	4	3	14	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions		
+RU	Russian Federation	11	7	9	1	5	4	14	16	no	C private debt by the quarter and prices by the month	64	64	64	64	64	quarter	quarter		quarter			month	month	month	quarter			editions	
+PE	Peru	9	6	7	1	6	5	14	16	no	D yearly series only	0	0	0	0	0							month	month	month	quarter				
+CY	Cyprus	8	7	6	2	4	2	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month	quarter				
+DO	Dominican Republic	8	6	7	0	1	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+ID	Indonesia	8	5	6	1	4	2	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter	editions	editions	editions	
+PH	Philippines	8	6	8	0	1	1	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month	month	month	quarter				
+NZ	New Zealand	7	6	4	0	2	0	13	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+FI	Finland	5	5	3	2	3	1	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+GE	Georgia	5	5	3	0	0	0	14	16	no	D yearly series only	0	0	0	0	0							month		month					
+MO	Macao SAR, China	5	3	5	0	2	1	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+NO	Norway	5	5	3	2	2	2	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+TH	Thailand	5	4	5	0	1	0	12	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter		month	month	month	quarter				
+TR	Turkiye	5	4	5	0	3	2	11	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	64	quarter	quarter		quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+UY	Uruguay	4	3	4	0	3	3	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+VN	Viet Nam	4	3	1	2	1	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+HU	Hungary	3	3	2	1	0	0	14	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+KZ	Kazakhstan	3	3	2	1	2	0	12	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+GD	Grenada	2	2	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+SK	Slovak Republic	2	2	1	1	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month		month	quarter	editions	editions	editions	editions
+TZ	Tanzania	2	1	1	1	0	0	12	15	no	D yearly series only	0	0	0	0	0							month		month					
+UA	Ukraine	2	2	1	1	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+VI	Virgin Islands (U.S.)	2	1	2	0	1	1	8	0	no	E less than yearly series	0	0	0	0	0														
+AL	Albania	1	1	1	0	0	0	14	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+AM	Armenia	1	1	1	0	1	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BB	Barbados	1	1	1	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+BG	Bulgaria	1	1	1	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month		month	quarter				
+CR	Costa Rica	1	0	1	0	1	1	13	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month		month		editions	editions		editions
+CZ	Czechia	1	0	1	0	1	1	13	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+EC	Ecuador	1	1	1	0	0	0	12	0	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month					
+GU	Guam	1	0	1	0	0	0	7	0	no	E less than yearly series	0	0	0	0	0														
+JG	Channel Islands	1	1	0	1	0	0	5	0	no	E less than yearly series	0	0	0	0	0														
+JO	Jordan	1	1	1	0	1	1	9	16	no	E less than yearly series	0	0	0	0	0				quarter			month		month					
+KH	Cambodia	1	1	1	0	1	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+LB	Lebanon	1	0	1	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+LV	Latvia	1	1	1	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month		month	quarter	editions	editions		editions
+MD	Moldova	1	0	0	1	0	0	14	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+ME	Montenegro	1	1	1	0	1	0	13	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+MT	Malta	1	1	1	0	1	1	11	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month	quarter				
+NG	Nigeria	1	1	1	0	1	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+PT	Portugal	1	0	0	1	0	0	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+RO	Romania	1	1	1	0	0	0	13	16	no	D yearly series only	0	0	0	0	0			quarter	quarter	quarter	year	month	month	month	quarter				
+SV	El Salvador	1	1	0	0	0	0	13	8	no	D yearly series only	0	0	0	0	0							month		month					
+AD	Andorra	0	0	0	0	0	0	3	0	no	E less than yearly series	0	0	0	0	0									month					
+AF	Afghanistan	0	0	0	0	0	0	5	11	no	E less than yearly series	0	0	0	0	0							month		month					
+AG	Antigua and Barbuda	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+AO	Angola	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+AT	Austria	0	0	0	0	0	0	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	0	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+AW	Aruba	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+AZ	Azerbaijan	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+BA	Bosnia and Herzegovina	0	0	0	0	0	0	14	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month					
+BD	Bangladesh	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+BF	Burkina Faso	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BH	Bahrain	0	0	0	0	0	0	10	16	no	D yearly series only	0	0	0	0	0							month		month					
+BI	Burundi	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+BJ	Benin	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BM	Bermuda	0	0	0	0	0	0	5	0	no	E less than yearly series	0	0	0	0	0									month					
+BN	Brunei Darussalam	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BO	Bolivia	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BS	Bahamas, The	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BT	Bhutan	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0									month					
+BW	Botswana	0	0	0	0	0	0	14	16	no	D yearly series only	0	0	0	0	0							month		month					
+BY	Belarus	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+BZ	Belize	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+CD	Congo, Dem. Rep.	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+CF	Central African Republic	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+CG	Congo, Rep.	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+CI	Cote d'Ivoire	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+CM	Cameroon	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+CU	Cuba	0	0	0	0	0	0	7	0	no	E less than yearly series	0	0	0	0	0									month					
+CV	Cabo Verde	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+CW	Curacao	0	0	0	0	0	0	4	0	no	E less than yearly series	0	0	0	0	0							month		month					
+DJ	Djibouti	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+DM	Dominica	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+DZ	Algeria	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+EE	Estonia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0			quarter	quarter	quarter	year	month		month	quarter	editions	editions		editions
+EG	Egypt, Arab Rep.	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+ER	Eritrea	0	0	0	0	0	0	2	16	no	E less than yearly series	0	0	0	0	0									month					
+ET	Ethiopia	0	0	0	0	0	0	10	15	no	D yearly series only	0	0	0	0	0							month		month					
+FJ	Fiji	0	0	0	0	0	0	9	16	no	E less than yearly series	0	0	0	0	0							month		month					
+FM	Micronesia, Fed. Sts.	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0									month					
+FO	Faroe Islands	0	0	0	0	0	0	5	0	no	E less than yearly series	0	0	0	0	0									month					
+GA	Gabon	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+GH	Ghana	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+GI	Gibraltar	0	0	0	0	0	0	1	0	no	E less than yearly series	0	0	0	0	0									month					
+GL	Greenland	0	0	0	0	0	0	7	0	no	E less than yearly series	0	0	0	0	0									month					
+GM	Gambia, The	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+GN	Guinea	0	0	0	0	0	0	11	11	no	D yearly series only	0	0	0	0	0							month		month					
+GQ	Equatorial Guinea	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+GT	Guatemala	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+GW	Guinea-Bissau	0	0	0	0	0	0	12	8	no	D yearly series only	0	0	0	0	0							month		month					
+GY	Guyana	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+HN	Honduras	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month					
+HR	Croatia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month	month	month	quarter				
+HT	Haiti	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+IM	Isle of Man	0	0	0	0	0	0	5	0	no	E less than yearly series	0	0	0	0	0									month					
+IQ	Iraq	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+IR	Iran, Islamic Rep.	0	0	0	0	0	0	11	14	no	D yearly series only	0	0	0	0	0							month		month					
+IS	Iceland	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month	month	month	quarter	editions	editions	editions	
+JM	Jamaica	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0				quarter			month		month					
+KE	Kenya	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+KG	Kyrgyz Republic	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+KI	Kiribati	0	0	0	0	0	0	10	16	no	D yearly series only	0	0	0	0	0							month		month					
+KM	Comoros	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+KN	St. Kitts and Nevis	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+KW	Kuwait	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month	month	month					
+KY	Cayman Islands	0	0	0	0	0	0	4	16	no	E less than yearly series	0	0	0	0	0									month					
+LA	Lao PDR	0	0	0	0	0	0	6	16	no	E less than yearly series	0	0	0	0	0							month		month					
+LC	St. Lucia	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+LK	Sri Lanka	0	0	0	0	0	0	6	16	no	E less than yearly series	0	0	0	0	0							month		month					
+LR	Liberia	0	0	0	0	0	0	8	15	no	E less than yearly series	0	0	0	0	0							month		month					
+LS	Lesotho	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+LT	Lithuania	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter	year	month		month	quarter	editions	editions		editions
+LY	Libya	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+MA	Morocco	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month	month	month	quarter				
+MG	Madagascar	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+MK	North Macedonia	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month	month	month	quarter				
+ML	Mali	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+MM	Myanmar	0	0	0	0	0	0	4	14	no	E less than yearly series	0	0	0	0	0							month		month					
+MN	Mongolia	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+MR	Mauritania	0	0	0	0	0	0	11	14	no	D yearly series only	0	0	0	0	0							month		month					
+MU	Mauritius	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+MV	Maldives	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+MW	Malawi	0	0	0	0	0	0	9	14	no	E less than yearly series	0	0	0	0	0							month		month					
+MZ	Mozambique	0	0	0	0	0	0	13	15	no	D yearly series only	0	0	0	0	0							month		month					
+NA	Namibia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+NC	New Caledonia	0	0	0	0	0	0	2	0	no	E less than yearly series	0	0	0	0	0							month		month					
+NE	Niger	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+NI	Nicaragua	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+NP	Nepal	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+NR	Naoero	0	0	0	0	0	0	4	0	no	E less than yearly series	0	0	0	0	0							month		month					
+OM	Oman	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+PA	Panama	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+PF	French Polynesia	0	0	0	0	0	0	6	0	no	E less than yearly series	0	0	0	0	0									month					
+PG	Papua New Guinea	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0									month					
+PK	Pakistan	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+PL	Poland	0	0	0	0	0	0	12	16	no	A debt, household income, output, spending and prices by the quarter or finer, with publication dates	64	64	64	64	64	quarter	quarter	quarter	quarter	quarter	year	month	month	month	quarter	editions	editions	editions	editions
+PS	West Bank and Gaza	0	0	0	0	0	0	11	0	no	D yearly series only	0	0	0	0	0							month							
+PW	Palau	0	0	0	0	0	0	9	0	no	E less than yearly series	0	0	0	0	0									month					
+PY	Paraguay	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+QA	Qatar	0	0	0	0	0	0	9	16	no	E less than yearly series	0	0	0	0	0							month		month					
+RS	Serbia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month	month	month	quarter				
+RW	Rwanda	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+SA	Saudi Arabia	0	0	0	0	0	0	10	16	no	B private debt, output, spending and prices by the quarter or finer	64	64	64	64	0	quarter	quarter		quarter	quarter		month	month	month					
+SB	Solomon Islands	0	0	0	0	0	0	14	16	no	D yearly series only	0	0	0	0	0							month		month					
+SC	Seychelles	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+SD	Sudan	0	0	0	0	0	0	10	13	no	D yearly series only	0	0	0	0	0							month		month					
+SI	Slovenia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0			quarter	quarter	quarter	year	month		month	quarter	editions	editions		editions
+SL	Sierra Leone	0	0	0	0	0	0	13	14	no	D yearly series only	0	0	0	0	0							month		month					
+SM	San Marino	0	0	0	0	0	0	7	16	no	E less than yearly series	0	0	0	0	0							month		month					
+SN	Senegal	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month					
+SO	Somalia, Fed. Rep.	0	0	0	0	0	0	8	0	no	E less than yearly series	0	0	0	0	0									month					
+SR	Suriname	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+SS	South Sudan	0	0	0	0	0	0	5	14	no	E less than yearly series	0	0	0	0	0							month		month					
+ST	Sao Tome and Principe	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+SX	Sint Maarten (Dutch part)	0	0	0	0	0	0	4	0	no	E less than yearly series	0	0	0	0	0							month		month					
+SY	Syrian Arab Republic	0	0	0	0	0	0	8	7	no	E less than yearly series	0	0	0	0	0							month		month					
+SZ	Eswatini	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+TD	Chad	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+TG	Togo	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+TJ	Tajikistan	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+TL	Timor-Leste	0	0	0	0	0	0	12	0	no	D yearly series only	0	0	0	0	0							month		month					
+TM	Turkmenistan	0	0	0	0	0	0	5	16	no	E less than yearly series	0	0	0	0	0									month					
+TN	Tunisia	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0							month		month					
+TO	Tonga	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+TT	Trinidad and Tobago	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+TV	Tuvalu	0	0	0	0	0	0	4	0	no	E less than yearly series	0	0	0	0	0									month					
+UG	Uganda	0	0	0	0	0	0	12	16	no	D yearly series only	0	0	0	0	0				quarter	quarter		month		month					
+UZ	Uzbekistan	0	0	0	0	0	0	11	16	no	D yearly series only	0	0	0	0	0							month		month					
+VC	St. Vincent and the Grenadines	0	0	0	0	0	0	8	16	no	E less than yearly series	0	0	0	0	0							month		month					
+VE	Venezuela, RB	0	0	0	0	0	0	5	15	no	E less than yearly series	0	0	0	0	0							month		month					
+VU	Vanuatu	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0									month					
+WS	Samoa	0	0	0	0	0	0	13	16	no	D yearly series only	0	0	0	0	0							month		month					
+XK	Kosovo	0	0	0	0	0	0	10	0	no	D yearly series only	0	0	0	0	0				quarter			month		month					
+YE	Yemen, Rep.	0	0	0	0	0	0	2	14	no	E less than yearly series	0	0	0	0	0							month		month					
+ZM	Zambia	0	0	0	0	0	0	9	16	no	E less than yearly series	0	0	0	0	0							month		month					
+ZW	Zimbabwe	0	0	0	0	0	0	12	5	no	D yearly series only	0	0	0	0	0							month		month					

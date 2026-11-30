@@ -1,0 +1,9 @@
+tier	companies	profit_by_fiscal_year	fiscal_years_with_profit	with_a_symbol	five_or_more_years_of_profit_and_price	of_these_an_operating_business	all_six_other_items_tagged	training_side_of_the_operating
+A	16424	13679	107727	7825	5537	5447	5103	4310
+B	829	721	4898	474	246	243	230	193
+C	952	779	4994	407	229	214	209	163
+D	85	69	411	33	18	17	17	11
+E	61	56	428	32	19	19	19	14
+U	2966	268	1553	196	72	70	62	48
+all	21317	15572	120011	8967	6121	6010	5640	4739
+A to E	18351	15304	118458	8771	6049	5940	5578	4691

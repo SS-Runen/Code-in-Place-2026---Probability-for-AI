@@ -41,6 +41,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -365,6 +366,30 @@ def read_auth_header(path: Path) -> tuple[str, str]:
 
 KEY_PLACEHOLDER = "KEY_FROM_FILE"
 
+try:
+    import fcntl
+except ImportError:  # not a POSIX system: the gate then runs without the lock, and the rule "one fetching job at a time" has to be kept by the callers
+    fcntl = None
+LOCK_NAME = "fetch lock (one fetch of the gate at a time)"
+SECONDS_BETWEEN_STARTS = 1.1
+
+
+def take_fetch_lock(folder: Path = INCOMING, gap: float = SECONDS_BETWEEN_STARTS):
+    """Wait until no other fetch of the gate runs and until `gap` seconds have passed since the last fetch started. Returns the open lock file; the lock is held until that file is closed or the process ends.
+
+    Added 2026-11-27 (decision record, entries 398 to 400): several programs call the gate in the same hour (share prices, economy series). The waiting folder is named by the second and the manifest
+    gets a numbered row per file, so two fetches at the same moment could collide. With the lock a second caller waits its turn instead."""
+    folder.mkdir(parents=True, exist_ok=True)
+    handle = open(folder / LOCK_NAME, "a")
+    if fcntl is None:
+        return handle
+    fcntl.flock(handle, fcntl.LOCK_EX)
+    wait = gap - (time.time() - os.path.getmtime(handle.name))
+    if 0 < wait <= gap:
+        time.sleep(wait)
+    os.utime(handle.name)
+    return handle
+
 
 def address_with_key(address: str, key: str) -> str:
     """Return the address with the placeholder KEY_FROM_FILE replaced by the key, percent-encoded.
@@ -416,6 +441,7 @@ def command_fetch(arguments: argparse.Namespace) -> int:
     if arguments.key_in_address_file:
         request_address = address_with_key(arguments.url, read_key_file(Path(arguments.key_in_address_file)))
         print(f"key | put into the address of the request in place of {KEY_PLACEHOLDER}, from the file {Path(arguments.key_in_address_file).name}; the manifest keeps the placeholder")
+    lock = take_fetch_lock()  # held until this process ends: one fetch of the gate at a time, whoever calls it
     stated_size = None
     if arguments.skip_size_request:
         # Some sources count every request against a small allowance (Alpha Vantage: one a second, 25 a day).

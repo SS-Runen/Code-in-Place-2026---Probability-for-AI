@@ -1,0 +1,20 @@
+way of narrowing	companies	training side	test side	home economies with a company	home economies with 30 or more	companies with a home economy other than the United States	companies with no home economy	effective number of economies	industry divisions with 30 or more (of 11)	size buckets with 30 or more (of 5)	banks and lenders	insurers	with an ended stock only	last report before 2021	with all 6 items in tagged facts	median fiscal years with profit	spread between economies at a date: GDP growth, percent (World Bank NY.GDP.MKTP.KD.ZG)	spread between economies at a date: inflation of consumer prices, percent (World Bank FP.CPI.TOTL.ZG)	spread between economies at a date: change of government debt, points of GDP (BIS, yearly mean of quarters)	spread between economies at a date: change of private non-financial debt, points of GDP (BIS, yearly mean of quarters)
+O0 every company of the list	21317	17053	4264	76	19	3397	2966	1.50	10	5	1334	289	3061	9391	11970	4	1.32	1.93	1.76	3.69
+O1 profit by fiscal year from tagged facts	15572	12455	3117	71	18	2809	268	1.49	10	5	1272	279	2848	5765	11958	6.0	1.33	1.92	1.76	3.70
+O2 O1 and a price symbol in the ticker key	8967	7121	1846	58	12	1655	196	1.51	10	5	833	211	2848	1443	7555	9	1.31	2.13	1.86	3.79
+O3a O2 and 1 or more fiscal years with profit and a listed price	8512	6752	1760	52	12	1533	173	1.49	10	5	792	208	2731	1338	7264	9.0	1.31	2.16	1.84	3.71
+O3b O2 and 3 or more such years	7107	5608	1499	51	8	1220	98	1.46	10	5	716	181	2041	1110	6520	11	1.25	2.30	1.80	3.44
+O3c O2 and 5 or more such years	6121	4828	1293	49	6	984	72	1.42	10	5	629	162	1547	802	5730	12	1.23	2.39	1.76	3.32
+O3d O2 and 10 or more such years	3576	2814	762	43	5	491	45	1.35	8	5	397	108	514	72	3423	16.0	1.07	2.23	1.68	3.18
+O4 O3c without shell companies formed to buy a business and without pools or trusts holding one asset	6010	4739	1271	49	6	959	70	1.42	10	5	532	162	1537	798	5640	12.0	1.22	2.41	1.76	3.30
+O5 O4 and a home economy of tier A	5447	4310	1137	20	4	466	0	1.19	9	5	508	135	1437	740	5103	13	0.70	0.32	1.19	2.43
+O6 O4 and a home economy of tier A or B	5690	4503	1187	34	5	709	0	1.30	9	5	523	138	1462	751	5333	13.0	0.85	2.38	1.55	2.94
+O7 O4 and a home economy of tier A, B or C	5904	4666	1238	37	6	923	0	1.40	10	5	525	142	1516	785	5542	12.0	1.16	2.40	1.76	3.30
+O8 O4 and the home economy United States	4981	3938	1043	1	1	0	0	1.00	9	5	485	128	1372	716	4685	13	0.00	0.00	0.00	0.00
+O9 O4 and a home economy other than the United States, of tier A, B or C	923	728	195	36	5	923	0	7.74	5	5	40	14	144	69	857	10	2.72	5.82	4.20	7.33
+T1 the report-text path (one report per company, read by programs and agents)	2013	1612	401	46	3	405	355	1.72	1	0	0	0	120	1963	0	0	1.40	2.50	1.99	4.00
+T2 T1 and a price symbol in the ticker key	153	127	26	16	1	35	26	1.86	1	0	0	0	120	127	0	0	1.18	0.92	1.58	3.77
+T3 T1 and a price span on file that reaches into 2010 to 2025	151	125	26	16	1	34	25	1.84	1	0	0	0	120	127	0	0	1.18	0.91	1.53	3.78
+S500 every company of O9 and 500 companies of O8 (counts only; no company is chosen)	1423			37	6	923	0	5.62									2.26	4.72	3.47	6.27
+S923 every company of O9 and 923 companies of O8 (counts only; no company is chosen)	1846			37	6	923	0	3.54									2.01	4.17	3.08	5.63
+S2000 every company of O9 and 2000 companies of O8 (counts only; no company is chosen)	2923			37	6	923	0	2.08									1.62	3.35	2.47	4.59

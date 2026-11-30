@@ -1,0 +1,383 @@
+company_number	side	home_economy	industry_division	size	kind	listing	fiscal_years_with_profit_and_a_listed_price	symbols_with_prices_on_disk
+3545	training	US	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	16	ALCO
+15615	training	US	construction	10 billion or more	all other companies	current ticker	16	MTZ
+21175	training	US	finance, insurance, real estate	10 billion or more	insurers	current ticker	16	CNA
+49071	training	US	finance, insurance, real estate	10 billion or more	insurers	current ticker	16	HUM
+72333	training	US	retail trade	10 billion or more	all other companies	ended stock only	16	JWN
+78150	training	PH	transport and utilities	below 10 million	all other companies	current ticker	10	PHI, PHTCF
+81955	training	US	no code	10 to 100 million	no code	current ticker	5	RAND
+85408	test	GB	mining	1 to 10 billion	all other companies	ended stock only	9	RDC
+87050	training	SE	manufacturing	10 to 100 million	all other companies	current ticker	16	NEON
+102109	training	US	wholesale trade	10 to 100 million	all other companies	current ticker	15	DCM
+311817	training	US	finance, insurance, real estate	10 to 100 million	other finance	ended stock only	11	HMG
+314590	training	ZA	mining	below 10 million	all other companies	current ticker	10	SASOF, SSL
+315293	training	IE	finance, insurance, real estate	10 billion or more	insurers	current ticker	16	AON
+320193	training	US	manufacturing	10 billion or more	all other companies	current ticker	16	AAPL
+353278	training	DK	manufacturing	below 10 million	all other companies	current ticker	7	NONOF, NVO
+717826	training	SE	manufacturing	below 10 million	all other companies	current ticker	11	ERIC, ERIXF
+744452	training	US	finance, insurance, real estate	10 to 100 million	banks and lenders	current ticker	16	BNBX
+761238	training	IL	wholesale trade	100 million to 1 billion	all other companies	ended stock only	12	RADA
+773141	test	US	construction	1 to 10 billion	all other companies	ended stock only	14	MDC
+775368	test	US	finance, insurance, real estate	10 billion or more	insurers	ended stock only	12	Y
+790703	training	US	wholesale trade	10 billion or more	all other companies	ended stock only	11	TECD
+797542	training	IL	services	10 to 100 million	all other companies	current ticker	8	QXL
+807707	training	US	wholesale trade	100 million to 1 billion	all other companies	ended stock only	15	VOXX
+814052	training	ES	transport and utilities	below 10 million	all other companies	current ticker	10	TEFOF, TELFY
+822416	training	US	construction	10 billion or more	all other companies	current ticker	16	PHM
+833444	training	IE	manufacturing	10 billion or more	all other companies	current ticker	18	JCI
+842180	training	ES	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	11	BBVA, BBVXF
+845385	training	US	no code	10 to 100 million	no code	current ticker	6	PIAC
+865058	test	US	finance, insurance, real estate	100 million to 1 billion	insurers	ended stock only	12	NSEC
+874977	training	US	finance, insurance, real estate	1 to 10 billion	insurers	ended stock only	11	STFC
+875355	training	US	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	15	TULP
+877422	training	US	wholesale trade	1 to 10 billion	all other companies	ended stock only	15	SPTN
+878932	training	US	no code	100 million to 1 billion	no code	current ticker	6	EQS
+879764	training	FR	mining	10 billion or more	all other companies	current ticker	11	TTE
+887153	test	MX	manufacturing	below 10 million	all other companies	current ticker	9	SIM
+887225	test	KR	transport and utilities	below 10 million	all other companies	current ticker	10	KEP
+888504	training	US	construction	100 million to 1 billion	all other companies	ended stock only	9	LAYN
+888746	training	CL	manufacturing	below 10 million	all other companies	current ticker	10	CCU
+889132	training	KR	manufacturing	below 10 million	all other companies	current ticker	10	PKX
+892450	training	KR	transport and utilities	below 10 million	all other companies	current ticker	10	KT
+896159	training	CH	finance, insurance, real estate	10 billion or more	insurers	current ticker	16	CB
+900391	training	IT	manufacturing	below 10 million	all other companies	current ticker	8	NTZ
+909037	test	CL	mining	10 billion or more	all other companies	current ticker	10	SQM
+913059	training	AR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	8	BBAR
+913290	training	CY	transport and utilities	1 to 10 billion	all other companies	current ticker	16	FRO
+913353	training	CA	finance, insurance, real estate	1 to 10 billion	other finance	current ticker	16	CIGI
+915840	test	US	construction	1 to 10 billion	all other companies	ended stock only	16	BZH
+917851	training	BR	mining	10 billion or more	all other companies	current ticker	14	VALE
+924613	training	FI	manufacturing	below 10 million	all other companies	current ticker	11	NOK, NOKBF
+925645	test	CZ	transport and utilities	1 to 10 billion	all other companies	ended stock only	10	CETV
+927355	test	US	wholesale trade	100 million to 1 billion	all other companies	ended stock only	14	TESS
+931427	training	AR	transport and utilities	below 10 million	all other companies	current ticker	10	TGS
+933267	training	AR	finance, insurance, real estate	below 10 million	other finance	current ticker	10	IRS
+946394	training	XM	transport and utilities	100 million to 1 billion	all other companies	current ticker	10	ELLO
+1001290	test	PE	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	10	BAP
+1001807	test	ID	transport and utilities	10 billion or more	all other companies	current ticker	10	TLK
+1010134	training	NL	services	100 million to 1 billion	all other companies	current ticker	13	ICTSF
+1011006	test	US	services	10 billion or more	all other companies	ended stock only	7	YHOO
+1013131	training	PE	mining	1 to 10 billion	all other companies	current ticker	10	BVN
+1015650	training	KR	transport and utilities	below 10 million	all other companies	current ticker	10	SKM
+1015820	test	NL	manufacturing	1 to 10 billion	all other companies	current ticker	16	QGEN
+1021604	test	IL	manufacturing	10 to 100 million	all other companies	ended stock only	12	OTIV
+1023512	training	ZA	mining	below 10 million	all other companies	current ticker	10	DRD, DRDGF
+1026662	training	HK	wholesale trade	10 to 100 million	all other companies	current ticker	16	CLWT
+1026785	training	HK	manufacturing	10 to 100 million	all other companies	current ticker	16	HIHO
+1027552	training	CL	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	11	BSAC
+1030997	training	IL	wholesale trade	100 million to 1 billion	all other companies	current ticker	11	WILCF
+1031093	test	CA	mining	10 to 100 million	all other companies	current ticker	16	SVBL
+1034957	test	AR	finance, insurance, real estate	below 10 million	other finance	current ticker	10	CRESY
+1037962	training	FR	mining	1 to 10 billion	all other companies	ended stock only	3	CGG
+1041514	training	ZA	finance, insurance, real estate	1 to 10 billion	banks and lenders	current ticker	16	LSAK
+1041934	training	FR	manufacturing	100 million to 1 billion	all other companies	current ticker	16	FOCL
+1043150	training	HK	construction	below 10 million	all other companies	current ticker	5	EEGI
+1047340	test	US	farming, forestry, fishing	1 to 10 billion	all other companies	current ticker	17	DMC
+1047716	training	CL	transport and utilities	10 billion or more	all other companies	current ticker	11	LTM
+1060955	training	IE	services	10 billion or more	all other companies	current ticker	16	ICLR
+1061736	training	MX	manufacturing	10 billion or more	all other companies	current ticker	10	FMX
+1062506	training	US	finance, insurance, real estate	below 10 million	other finance	current ticker	16	ALDA
+1067491	training	IN	services	10 billion or more	all other companies	current ticker	10	INFY
+1071321	test	TR	transport and utilities	below 10 million	all other companies	current ticker	9	TKC
+1077618	test	IL	finance, insurance, real estate	100 million to 1 billion	other finance	ended stock only	12	OBAS
+1091223	training	BE	services	below 10 million	all other companies	current ticker	10	MTLS
+1094032	test	HK	finance, insurance, real estate	10 to 100 million	insurers	current ticker	11	QDMI
+1094324	training	IN	services	100 million to 1 billion	all other companies	current ticker	10	SIFY
+1099590	test	UY	services	10 billion or more	all other companies	current ticker	16	MELI
+1104038	training	US	finance, insurance, real estate	10 to 100 million	banks and lenders	current ticker	18	OPNW
+1114700	test	AR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	8	GGAL
+1115837	training	RU	transport and utilities	10 billion or more	all other companies	ended stock only	12	MBT
+1119083	training	IL	services	10 to 100 million	all other companies	current ticker	16	MNDO
+1121788	test	CH	manufacturing	10 billion or more	all other companies	current ticker	16	GRMN
+1122304	training	US	finance, insurance, real estate	10 billion or more	insurers	ended stock only	8	AET
+1123316	training	US	wholesale trade	10 to 100 million	all other companies	ended stock only	8	CRVP
+1123799	training	IN	services	10 billion or more	all other companies	current ticker	10	WIT
+1126874	training	CA	mining	1 to 10 billion	all other companies	ended stock only	13	ERF
+1127703	training	US	finance, insurance, real estate	1 to 10 billion	insurers	ended stock only	16	PRA
+1128173	training	AR	finance, insurance, real estate	below 10 million	other finance	ended stock only	6	IRCP
+1130385	training	GB	construction	1 to 10 billion	all other companies	ended stock only	4	FWLT
+1130781	training	CO	services	below 10 million	all other companies	current ticker	3	BMPA
+1132597	training	BR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	11	ITUB
+1133470	training	US	farming, forestry, fishing	100 million to 1 billion	all other companies	ended stock only	16	CVGW
+1135951	training	IN	manufacturing	1 to 10 billion	all other companies	current ticker	10	RDY
+1140536	training	GB	finance, insurance, real estate	10 billion or more	insurers	current ticker	10	WTW
+1140625	training	NO	manufacturing	10 billion or more	all other companies	current ticker	11	EQNR, STO, STOHF
+1144967	training	IN	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	16	HDB
+1158041	test	CA	mining	10 billion or more	all other companies	ended stock only	11	TRQ
+1161125	training	CL	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	10	BCH
+1163348	training	CH	finance, insurance, real estate	10 billion or more	insurers	ended stock only	7	AWH
+1163560	training	MX	transport and utilities	below 10 million	all other companies	current ticker	10	GTMAY
+1166141	training	JP	manufacturing	below 10 million	all other companies	ended stock only	8	DCM
+1166272	test	AU	manufacturing	10 to 100 million	all other companies	ended stock only	9	GENE
+1171838	training	US	finance, insurance, real estate	10 to 100 million	insurers	current ticker	15	SUND
+1172069	test	CA	construction	below 10 million	all other companies	current ticker	4	PTOS
+1173431	training	US	finance, insurance, real estate	10 billion or more	other finance	ended stock only	10	AMTD
+1179821	training	CA	retail trade	100 million to 1 billion	all other companies	current ticker	16	BGICF
+1191141	training	JP	services	1 to 10 billion	all other companies	ended stock only	5	KNM
+1221029	test	PE	manufacturing	below 10 million	all other companies	current ticker	10	CPAC
+1230524	training	CH	services	below 10 million	all other companies	current ticker	16	LEEN
+1232524	training	IE	manufacturing	10 billion or more	all other companies	current ticker	16	JAZZ
+1262976	training	IE	manufacturing	1 to 10 billion	all other companies	current ticker	16	CMPR
+1263043	training	KR	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	11	SHG
+1264136	training	KR	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	11	WF
+1274032	training	US	wholesale trade	10 to 100 million	all other companies	ended stock only	8	IFON
+1274173	training	GB	finance, insurance, real estate	1 to 10 billion	other finance	ended stock only	11	JHG
+1279363	training	US	finance, insurance, real estate	10 billion or more	insurers	ended stock only	9	WCG
+1290109	training	KR	manufacturing	10 billion or more	all other companies	current ticker	10	LPL
+1296484	test	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	16	TOPS
+1303330	training	CN	construction	100 million to 1 billion	all other companies	ended stock only	5	CHLN
+1307579	training	DK	manufacturing	10 to 100 million	all other companies	current ticker	15	LIQT
+1308858	training	GR	transport and utilities	10 billion or more	all other companies	ended stock only	9	DRYS
+1313310	training	KR	services	100 million to 1 billion	all other companies	current ticker	15	GRVY
+1321851	training	CN	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	16	SEED
+1325702	training	LU	manufacturing	100 million to 1 billion	all other companies	current ticker	15	MX
+1326003	training	US	no code	100 million to 1 billion	no code	ended stock only	4	BKCC
+1328919	training	GR	transport and utilities	1 to 10 billion	all other companies	current ticker	16	GASS
+1337117	training	IL	wholesale trade	100 million to 1 billion	all other companies	current ticker	16	ITRN
+1340243	training	DE	manufacturing	below 10 million	all other companies	ended stock only	6	MOR
+1341170	training	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	16	ESEA
+1342423	training	US	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	16	LMNR
+1342874	training	LU	manufacturing	10 billion or more	all other companies	current ticker	11	TX
+1346022	training	CA	mining	below 10 million	all other companies	current ticker	18	ENRT
+1346917	training	CA	mining	10 to 100 million	all other companies	current ticker	16	GNTOF
+1347408	training	LU	transport and utilities	below 10 million	all other companies	current ticker	3	SGBAF
+1347426	training	AR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	8	BMA
+1354513	training	RU	transport and utilities	1 to 10 billion	all other companies	ended stock only	6	CTCM
+1355444	training	BR	manufacturing	10 billion or more	all other companies	current ticker	11	EMBJ
+1365742	training	CN	retail trade	100 million to 1 billion	all other companies	ended stock only	10	ATV
+1368519	test	CA	mining	below 10 million	all other companies	current ticker	18	NOA
+1369241	training	GR	transport and utilities	1 to 10 billion	all other companies	current ticker	16	DAC
+1370431	test	IN	mining	10 billion or more	all other companies	ended stock only	6	VEDL
+1370755	test	US	no code	1 to 10 billion	no code	current ticker	6	TCPC
+1372020	training	US	construction	1 to 10 billion	all other companies	ended stock only	16	GLDD
+1372414	training	US	services	100 million to 1 billion	all other companies	ended stock only	5	HIVE
+1378789	training	IE	services	10 billion or more	all other companies	current ticker	16	AER
+1379785	training	US	no code	1 to 10 billion	no code	current ticker	6	BBDC, TCAP
+1383395	training	FR	manufacturing	100 million to 1 billion	all other companies	current ticker	10	SQNS
+1395213	training	AR	transport and utilities	below 10 million	all other companies	current ticker	10	EDN
+1398453	test	CN	construction	1 to 10 billion	all other companies	ended stock only	15	XIN
+1404079	training	AU	mining	10 to 100 million	all other companies	ended stock only	8	SSN
+1413447	training	NL	manufacturing	10 billion or more	all other companies	current ticker	16	NXPI
+1413855	training	CN	finance, insurance, real estate	100 million to 1 billion	insurers	current ticker	16	AIFU
+1414850	training	CN	retail trade	100 million to 1 billion	all other companies	ended stock only	6	NPD
+1418076	training	US	no code	1 to 10 billion	no code	current ticker	6	SLRC
+1418091	training	US	services	10 billion or more	all other companies	ended stock only	9	TWTR
+1422183	training	US	no code	10 billion or more	no code	current ticker	7	FSK
+1430162	test	BR	retail trade	below 10 million	all other companies	current ticker	4	CSANY
+1433551	training	MY	wholesale trade	10 to 100 million	all other companies	current ticker	6	SGLA
+1439264	training	SG	finance, insurance, real estate	10 to 100 million	banks and lenders	current ticker	10	UKSK
+1444406	test	CO	mining	below 10 million	all other companies	current ticker	10	EC
+1445930	training	KR	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	11	KB
+1448397	training	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	16	SHIP
+1451448	training	MT	services	100 million to 1 billion	all other companies	current ticker	8	GMBL, GMBLP, GMBLZ
+1451505	training	CH	mining	10 billion or more	all other companies	current ticker	16	RIG
+1456189	training	ZA	manufacturing	10 to 100 million	all other companies	current ticker	15	LEAT
+1464591	training	CO	mining	1 to 10 billion	all other companies	current ticker	11	GPRK
+1465470	test	US	farming, forestry, fishing	10 to 100 million	all other companies	current ticker	8	SHMP
+1467373	test	IE	services	10 billion or more	all other companies	current ticker	16	ACN
+1468091	training	NL	transport and utilities	10 billion or more	all other companies	current ticker	11	VEON
+1468522	training	NL	construction	below 10 million	all other companies	current ticker	3	FER
+1469395	training	AR	transport and utilities	1 to 10 billion	all other companies	current ticker	10	PPENF
+1471055	training	BR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	11	BSBR
+1474167	test	GR	wholesale trade	10 to 100 million	all other companies	current ticker	15	COSM
+1476765	training	US	no code	1 to 10 billion	no code	current ticker	6	GBDC
+1481241	training	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	15	PSHG
+1481443	test	AE	finance, insurance, real estate	below 10 million	other finance	current ticker	8	TCRI
+1486299	training	CN	farming, forestry, fishing	100 million to 1 billion	all other companies	ended stock only	8	BIQI
+1492658	test	NL	manufacturing	1 to 10 billion	all other companies	ended stock only	12	WMGI
+1495153	training	IN	transport and utilities	1 to 10 billion	all other companies	current ticker	10	MMYT
+1495584	training	US	no code	100 million to 1 billion	no code	current ticker	6	SVVC
+1499505	training	LU	farming, forestry, fishing	1 to 10 billion	all other companies	current ticker	10	AGRO
+1499849	training	BR	farming, forestry, fishing	below 10 million	all other companies	current ticker	13	LND
+1504764	training	CO	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	10	AVAL
+1508478	training	UY	retail trade	1 to 10 billion	all other companies	current ticker	15	ARCO
+1508655	training	US	no code	1 to 10 billion	no code	current ticker	6	TSLX
+1512920	test	CA	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	6	SII
+1513845	test	RU	services	10 billion or more	all other companies	current ticker	15	NBIS
+1516899	training	IN	transport and utilities	100 million to 1 billion	all other companies	current ticker	9	YTRA
+1517130	test	CN	farming, forestry, fishing	100 million to 1 billion	all other companies	ended stock only	11	PME
+1517399	training	AR	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	8	SUPV
+1517681	test	AU	manufacturing	10 to 100 million	all other companies	current ticker	13	PPCB
+1523836	training	SG	retail trade	100 million to 1 billion	all other companies	current ticker	13	LITB
+1529192	training	CN	retail trade	10 billion or more	all other companies	current ticker	14	VIPS
+1544206	test	US	no code	1 to 10 billion	no code	current ticker	6	CGBD, CGBDL
+1546383	training	CN	wholesale trade	10 to 100 million	all other companies	current ticker	11	JXG
+1550935	training	JP	services	below 10 million	all other companies	ended stock only	6	FTEO
+1552448	training	AE	manufacturing	100 million to 1 billion	all other companies	ended stock only	3	RYCE
+1552795	training	AU	manufacturing	below 10 million	all other companies	ended stock only	4	BNTCW
+1553467	test	GB	mining	1 to 10 billion	all other companies	ended stock only	7	SDLP
+1557860	test	LU	services	1 to 10 billion	all other companies	current ticker	11	GLOB
+1561566	test	RU	services	below 10 million	all other companies	ended stock only	9	QIWI
+1562476	training	US	construction	1 to 10 billion	all other companies	ended stock only	13	TMHC
+1562767	training	BR	retail trade	100 million to 1 billion	all other companies	ended stock only	2	NETS
+1563411	training	FR	manufacturing	1 to 10 billion	all other companies	current ticker	11	CSTM
+1572621	training	PE	construction	below 10 million	all other companies	ended stock only	8	AENZ
+1572694	training	US	no code	1 to 10 billion	no code	current ticker	6	GSBD
+1576914	training	ZA	services	100 million to 1 billion	all other companies	ended stock only	8	MIXT
+1579241	training	IE	services	1 to 10 billion	all other companies	current ticker	13	ALLE
+1581804	training	GB	transport and utilities	1 to 10 billion	all other companies	current ticker	15	NVGS
+1590560	training	NL	manufacturing	100 million to 1 billion	all other companies	current ticker	12	QURE
+1597846	training	MY	services	10 to 100 million	all other companies	current ticker	11	GRNQ
+1598110	training	IL	services	1 to 10 billion	all other companies	ended stock only	11	CYBR
+1604481	training	BE	transport and utilities	1 to 10 billion	all other companies	current ticker	10	CMBT
+1605725	training	GB	wholesale trade	1 to 10 billion	all other companies	ended stock only	3	VTTI
+1610520	training	CH	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	11	UBS
+1611702	training	GB	finance, insurance, real estate	1 to 10 billion	other finance	ended stock only	4	OMAM
+1612042	training	XM	manufacturing	below 10 million	all other companies	current ticker	11	ASND
+1612940	training	NL	manufacturing	below 10 million	all other companies	current ticker	11	PRQR
+1613103	test	IE	manufacturing	10 billion or more	all other companies	current ticker	13	MDT
+1615903	test	PE	finance, insurance, real estate	below 10 million	banks and lenders	current ticker	6	IFS
+1618500	training	IL	services	10 to 100 million	all other companies	ended stock only	10	XYLO
+1618755	training	CA	retail trade	10 billion or more	all other companies	current ticker	12	RSTRF
+1626745	test	CN	retail trade	10 to 100 million	all other companies	current ticker	8	FVTI
+1627281	test	FR	manufacturing	100 million to 1 billion	all other companies	current ticker	11	CLLS
+1628369	training	GB	finance, insurance, real estate	1 to 10 billion	other finance	current ticker	8	CWK
+1635984	training	US	finance, insurance, real estate	10 billion or more	insurers	ended stock only	11	NWLI
+1639877	training	GB	mining	1 to 10 billion	all other companies	current ticker	11	GSM
+1639920	training	LU	transport and utilities	below 10 million	all other companies	current ticker	8	SPOT
+1643154	training	CA	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	6	ITHUF
+1648416	training	IT	manufacturing	below 10 million	all other companies	current ticker	11	RACE
+1648636	training	TR	mining	10 to 100 million	all other companies	current ticker	11	DUNXF, TRLEF
+1649313	training	SG	transport and utilities	1 to 10 billion	all other companies	current ticker	4	BWLP
+1650107	training	XM	manufacturing	below 10 million	all other companies	current ticker	11	CCEP
+1651717	training	XM	manufacturing	below 10 million	all other companies	current ticker	10	NOMD
+1652561	training	MY	manufacturing	below 10 million	all other companies	current ticker	9	DQWS
+1654126	training	IL	transport and utilities	10 billion or more	all other companies	current ticker	5	ZIM
+1655050	test	US	no code	1 to 10 billion	no code	current ticker	6	BCSF
+1655888	training	US	no code	10 billion or more	no code	current ticker	6	OBDC
+1655891	training	GB	transport and utilities	1 to 10 billion	all other companies	current ticker	8	TRMD
+1659939	training	CL	transport and utilities	below 10 million	all other companies	current ticker	9	ENIC
+1660046	test	AU	manufacturing	10 to 100 million	all other companies	current ticker	9	IMRN
+1668105	training	FR	services	100 million to 1 billion	all other companies	ended stock only	5	TLND
+1668438	training	AU	manufacturing	10 to 100 million	all other companies	current ticker	8	IMTE
+1668717	training	BE	manufacturing	10 billion or more	all other companies	current ticker	11	BUD, BUDFF
+1674988	test	DK	manufacturing	below 10 million	all other companies	ended stock only	3	ZEAL
+1678105	training	GB	retail trade	below 10 million	all other companies	current ticker	4	CAHO
+1682241	training	HK	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	8	MATH
+1683825	training	DE	services	below 10 million	all other companies	current ticker	10	TRVG
+1688757	test	CR	manufacturing	100 million to 1 billion	all other companies	current ticker	8	ESTA
+1689662	training	LU	manufacturing	10 billion or more	all other companies	ended stock only	4	ARD
+1691493	training	BR	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	4	NU
+1692412	training	NL	services	1 to 10 billion	all other companies	ended stock only	8	PLYA
+1697862	training	BE	manufacturing	1 to 10 billion	all other companies	current ticker	9	ARGX
+1706509	test	HK	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	9	COSG
+1708688	test	DE	manufacturing	below 10 million	all other companies	current ticker	9	IFRX
+1712807	test	BR	services	below 10 million	all other companies	current ticker	7	PAGS
+1713210	training	MY	services	10 to 100 million	all other companies	current ticker	8	ATPC
+1713930	training	LU	mining	1 to 10 billion	all other companies	current ticker	9	NEXA
+1717393	training	LU	transport and utilities	1 to 10 billion	all other companies	current ticker	8	CAAP
+1720161	training	CY	transport and utilities	100 million to 1 billion	all other companies	current ticker	7	CTRM
+1720424	training	CA	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	6	HIVE
+1721181	training	RU	services	below 10 million	all other companies	ended stock only	4	HHR
+1734713	test	US	farming, forestry, fishing	1 to 10 billion	all other companies	current ticker	8	BV
+1736035	training	US	no code	10 billion or more	no code	current ticker	5	BXSL
+1737450	training	NO	services	1 to 10 billion	all other companies	current ticker	8	OPRA
+1737523	training	MY	services	10 to 100 million	all other companies	current ticker	6	BGLC
+1737924	training	US	no code	1 to 10 billion	no code	current ticker	2	NCDL
+1738699	training	CH	services	100 million to 1 billion	all other companies	current ticker	9	WSKEF
+1747172	training	US	no code	1 to 10 billion	no code	current ticker	2	KBDC
+1750155	training	US	farming, forestry, fishing	100 million to 1 billion	all other companies	current ticker	6	CWBHF
+1750264	training	CN	finance, insurance, real estate	100 million to 1 billion	other finance	current ticker	7	MAAS
+1754581	training	HK	finance, insurance, real estate	10 billion or more	other finance	current ticker	7	FUTU
+1756180	training	US	farming, forestry, fishing	10 to 100 million	all other companies	current ticker	9	NCRA
+1756699	test	CN	finance, insurance, real estate	1 to 10 billion	other finance	current ticker	7	TIGR
+1756708	test	DE	retail trade	100 million to 1 billion	all other companies	current ticker	7	JMIA
+1757840	training	ID	mining	10 to 100 million	all other companies	current ticker	7	INDO
+1762506	training	MX	mining	1 to 10 billion	all other companies	current ticker	6	VIST, VSOGF
+1763660	test	MY	services	below 10 million	all other companies	current ticker	6	APGH
+1764301	training	SG	finance, insurance, real estate	100 million to 1 billion	other finance	ended stock only	2	SCPE
+1769731	training	FR	finance, insurance, real estate	1 to 10 billion	banks and lenders	current ticker	7	AMTD
+1776067	training	HK	services	10 to 100 million	all other companies	current ticker	6	OCG
+1776985	training	DE	manufacturing	below 10 million	all other companies	current ticker	7	BNTX
+1778129	training	CA	farming, forestry, fishing	1 to 10 billion	all other companies	current ticker	6	TSNDF
+1778982	training	CN	finance, insurance, real estate	100 million to 1 billion	insurers	current ticker	6	HUIZ
+1782524	training	US	no code	1 to 10 billion	no code	current ticker	2	MSDL
+1782941	test	CN	finance, insurance, real estate	10 to 100 million	insurers	ended stock only	4	TIRX
+1787412	training	JP	retail trade	below 10 million	all other companies	current ticker	3	WBBA
+1787425	training	BR	finance, insurance, real estate	below 10 million	other finance	current ticker	6	XP
+1788257	training	MX	retail trade	below 10 million	all other companies	current ticker	6	BWMX
+1794338	training	JO	finance, insurance, real estate	1 to 10 billion	insurers	current ticker	6	IGIC
+1794350	training	AE	services	100 million to 1 billion	all other companies	current ticker	6	YALA
+1794776	training	US	no code	1 to 10 billion	no code	current ticker	2	PSBD
+1794942	training	CA	wholesale trade	below 10 million	all other companies	current ticker	5	SKFG
+1795579	test	SE	manufacturing	below 10 million	all other companies	ended stock only	4	CALT
+1799207	training	PE	services	below 10 million	all other companies	current ticker	1	AUNA
+1799290	training	SG	finance, insurance, real estate	100 million to 1 billion	other finance	current ticker	6	EBON
+1806524	test	SG	finance, insurance, real estate	100 million to 1 billion	other finance	current ticker	6	LGHL
+1809196	training	DE	manufacturing	below 10 million	all other companies	current ticker	6	IMTX
+1809691	training	FR	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	4	HKD
+1811530	training	JP	manufacturing	below 10 million	all other companies	current ticker	3	NXMH
+1815021	test	CN	retail trade	100 million to 1 billion	all other companies	current ticker	5	BQ
+1819704	training	JP	services	below 10 million	all other companies	current ticker	6	MRM
+1821586	training	CH	manufacturing	100 million to 1 billion	all other companies	current ticker	5	MLTX
+1823986	training	CN	finance, insurance, real estate	1 to 10 billion	insurers	current ticker	5	WDH
+1825248	training	US	no code	1 to 10 billion	no code	current ticker	2	FRBP
+1826286	training	BR	finance, insurance, real estate	below 10 million	other finance	current ticker	4	VINP
+1828102	training	ZA	services	below 10 million	all other companies	current ticker	4	KARO
+1828253	training	DK	manufacturing	10 to 100 million	all other companies	current ticker	5	EVAX
+1831907	training	DE	retail trade	below 10 million	all other companies	current ticker	5	LUXE
+1836242	training	JP	retail trade	100 million to 1 billion	all other companies	current ticker	4	TKLF
+1836470	training	XM	services	below 10 million	all other companies	current ticker	5	SRAD
+1838293	training	SG	finance, insurance, real estate	100 million to 1 billion	other finance	ended stock only	3	CHAA
+1838716	training	IT	manufacturing	below 10 million	all other companies	current ticker	5	SAEN
+1838957	training	CN	retail trade	1 to 10 billion	all other companies	current ticker	5	RERE
+1841258	test	CH	finance, insurance, real estate	100 million to 1 billion	other finance	ended stock only	2	EBAC
+1843162	test	US	no code	100 million to 1 billion	no code	current ticker	4	LIEN
+1843586	test	SE	manufacturing	1 to 10 billion	all other companies	current ticker	5	OTLY
+1846715	training	SE	transport and utilities	10 to 100 million	all other companies	current ticker	5	WAVE
+1846832	training	UY	services	1 to 10 billion	all other companies	current ticker	5	DLO
+1848763	training	IN	transport and utilities	10 billion or more	all other companies	current ticker	5	RNW
+1849853	training	IT	manufacturing	below 10 million	all other companies	current ticker	5	STVN
+1850235	training	TR	retail trade	below 10 million	all other companies	current ticker	4	HEPS
+1850453	training	DE	transport and utilities	below 10 million	all other companies	ended stock only	3	MYNA
+1854368	training	CA	finance, insurance, real estate	100 million to 1 billion	banks and lenders	current ticker	6	DGXX
+1854816	training	KZ	mining	below 10 million	all other companies	current ticker	4	MINR
+1857190	training	BE	manufacturing	below 10 million	all other companies	current ticker	5	NYXH
+1857475	training	IE	farming, forestry, fishing	1 to 10 billion	all other companies	current ticker	5	DOLE
+1857910	training	JP	finance, insurance, real estate	below 10 million	other finance	current ticker	3	JFTH
+1859639	test	GB	retail trade	below 10 million	all other companies	ended stock only	3	CZOOF
+1864055	training	CN	finance, insurance, real estate	10 to 100 million	banks and lenders	current ticker	7	ABTS
+1865468	training	SG	finance, insurance, real estate	10 to 100 million	other finance	ended stock only	3	KACLR
+1866501	training	ES	manufacturing	below 10 million	all other companies	current ticker	4	WBX
+1867834	training	XM	services	below 10 million	all other companies	current ticker	5	BRAG
+1872529	test	BE	services	100 million to 1 billion	all other companies	current ticker	7	MDXH
+1873875	test	AU	manufacturing	10 to 100 million	all other companies	current ticker	2	IXHL
+1874252	training	DE	manufacturing	10 to 100 million	all other companies	current ticker	5	QUCY
+1875257	training	MX	finance, insurance, real estate	100 million to 1 billion	other finance	ended stock only	1	LIVB
+1877787	test	IT	manufacturing	below 10 million	all other companies	current ticker	5	ZGN
+1878848	training	AU	finance, insurance, real estate	10 billion or more	banks and lenders	current ticker	4	IREN
+1880249	training	JP	finance, insurance, real estate	below 10 million	other finance	current ticker	2	WCHD
+1881472	training	HK	finance, insurance, real estate	10 to 100 million	banks and lenders	current ticker	4	MEGL
+1888980	training	JP	construction	below 10 million	all other companies	current ticker	2	LRE
+1912847	training	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	3	USEA
+1913510	training	VN	manufacturing	1 to 10 billion	all other companies	current ticker	4	VFS, VFSWW
+1914805	training	MY	wholesale trade	10 to 100 million	all other companies	current ticker	3	BANL
+1922097	training	XM	manufacturing	below 10 million	all other companies	current ticker	4	LANV
+1931055	training	AE	manufacturing	below 10 million	all other companies	current ticker	2	MDNC
+1932737	test	AE	manufacturing	100 million to 1 billion	all other companies	current ticker	6	AIIO, AIIOW
+1941131	training	CY	transport and utilities	100 million to 1 billion	all other companies	current ticker	3	TORO
+1944902	training	SG	finance, insurance, real estate	below 10 million	other finance	current ticker	3	OMH
+1948436	training	HK	retail trade	10 to 100 million	all other companies	current ticker	2	JL
+1951067	training	GR	transport and utilities	100 million to 1 billion	all other companies	current ticker	3	CISS
+1956055	test	MY	finance, insurance, real estate	10 to 100 million	other finance	ended stock only	2	BUJAR
+1963439	training	ES	manufacturing	below 10 million	all other companies	current ticker	2	TURB
+1966233	training	SE	services	100 million to 1 billion	all other companies	current ticker	1	NIPG
+1969373	training	MX	finance, insurance, real estate	1 to 10 billion	other finance	current ticker	3	VTMX
+1971828	training	GB	construction	10 to 100 million	all other companies	current ticker	1	ENGS
+1977102	training	XM	manufacturing	below 10 million	all other companies	current ticker	2	BIRK
+1978527	training	AU	transport and utilities	10 to 100 million	all other companies	current ticker	2	GVH
+1978954	training	MX	retail trade	below 10 million	all other companies	current ticker	2	TBBB
+1981662	training	TH	services	10 to 100 million	all other companies	current ticker	2	NIVF, NIVFW
+1985487	training	KZ	services	below 10 million	all other companies	current ticker	2	KSPI
+1988894	training	FI	manufacturing	10 billion or more	all other companies	current ticker	2	AS
+1989930	test	MY	construction	10 to 100 million	all other companies	current ticker	1	FGL
+1993344	training	CA	no code	1 to 10 billion	no code	current ticker	1	AAUC
+1995075	training	MY	farming, forestry, fishing	10 to 100 million	all other companies	current ticker	1	MGN
+1996862	training	CH	manufacturing	10 billion or more	all other companies	current ticker	5	BG
+2002236	training	SG	construction	below 10 million	all other companies	current ticker	2	SPHL
+2011053	test	CA	construction	below 10 million	all other companies	current ticker	3	PBK
+2016337	training	HK	wholesale trade	10 to 100 million	all other companies	current ticker	2	PTLE
+2023153	training	SG	retail trade	100 million to 1 billion	all other companies	current ticker	2	HTLM
+2031009	training	HK	construction	100 million to 1 billion	all other companies	current ticker	1	CRMN
+2035697	test	ID	wholesale trade	10 to 100 million	all other companies	current ticker	1	PLBL
+2039060	training	CY	transport and utilities	10 to 100 million	all other companies	current ticker	1	RBNE

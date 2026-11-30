@@ -1,0 +1,56 @@
+economies | with a company 76 | covered 40 | outside coverage 36
+covered economies | WEO government debt, 12 or more actual years | 40 of 40 | without: none
+covered economies | GDD private debt, 12 or more years | 39 of 40 | without: XM
+covered economies | GDD household debt, 12 or more years | 39 of 40 | without: XM
+covered economies | QNEA real GDP, 48 or more quarters | 38 of 40 | without: HK MY
+covered economies | QNEA real private consumption, 48 or more quarters | 37 of 40 | without: CN HK MY
+covered economies | QNEA compensation of employees, 48 or more quarters | 0 of 40 | without: AR AU BE BR CA CH CL CN CO CZ DE DK ES FI FR GB GR HK HU ID IE IL IN IT JP KR LU MX MY NL NO NZ RU SE SG TH TR US XM ZA
+covered economies | CPI, 144 or more months | 36 of 40 | without: AR AU NZ XM
+covered economies | wage rate, three quarters of the window | 4 of 40 | without: AR BE BR CA CH CL CN CO CZ DE DK ES FI FR GB GR HK ID IE IL IN IT JP LU MX MY NL NO RU SE SG TH TR US XM ZA
+covered economies | unemployment rate, any series | 39 of 40 | without: XM
+covered, detail | HK Hong Kong SAR, China | tier B | real GDP quarters 0 () | real household consumption quarters 0 () | CPI months 192 | wage rate periods 7 (A) | GDD household debt years 15
+covered, detail | IL Israel | tier B | real GDP quarters 64 (B1GQ SA) | real household consumption quarters 64 (P3_S14 SA) | CPI months 192 | wage rate periods 137 (M) | GDD household debt years 15
+covered, detail | SG Singapore | tier B | real GDP quarters 64 (B1GQ SA) | real household consumption quarters 64 (P3_PS SA) | CPI months 192 | wage rate periods 0 () | GDD household debt years 15
+covered, detail | CN China | tier C | real GDP quarters 60 (B1GQ NSA) | real household consumption quarters 0 () | CPI months 192 | wage rate periods 0 () | GDD household debt years 15
+covered, detail | MY Malaysia | tier C | real GDP quarters 44 (B1GQ NSA) | real household consumption quarters 44 (P3_S14 NSA) | CPI months 192 | wage rate periods 0 () | GDD household debt years 15
+covered, detail | RU Russian Federation | tier C | real GDP quarters 60 (B1GQ NSA) | real household consumption quarters 60 (P3_S14 NSA) | CPI months 192 | wage rate periods 0 () | GDD household debt years 15
+outside coverage, IMF has output and spending by the quarter, prices by the month and both debt series by the year | economies 16 | companies 47 | processed with a profit figure 38 | with a symbol 15 | with profit, 5 years of price and an operating business 10
+   PE Peru | tier D | companies 9 | processed with a profit figure 7 | core 5 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   CY Cyprus | tier D | companies 8 | processed with a profit figure 6 | core 2 | BIS private debt quarters 0 | real GDP q 61 | consumption q 61 | CPI months 192 | WEO years 16 | GDD private years 15
+   DO Dominican Republic | tier D | companies 8 | processed with a profit figure 7 | core 0 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   PH Philippines | tier D | companies 8 | processed with a profit figure 8 | core 1 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   SK Slovak Republic | tier D | companies 2 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 61 | consumption q 60 | CPI months 192 | WEO years 16 | GDD private years 15
+   UA Ukraine | tier D | companies 2 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 14
+   PT Portugal | tier A | companies 1 | processed with a profit figure 0 | core 0 | BIS private debt quarters 64 | real GDP q 61 | consumption q 61 | CPI months 192 | WEO years 16 | GDD private years 15
+   AL Albania | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 60 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   BG Bulgaria | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 61 | consumption q 60 | CPI months 192 | WEO years 16 | GDD private years 15
+   CR Costa Rica | tier D | companies 1 | processed with a profit figure 1 | core 1 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   EC Ecuador | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 63 | consumption q 63 | CPI months 192 | WEO years 16 | GDD private years 15
+   LV Latvia | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 61 | consumption q 61 | CPI months 192 | WEO years 16 | GDD private years 15
+   MT Malta | tier D | companies 1 | processed with a profit figure 1 | core 1 | BIS private debt quarters 0 | real GDP q 61 | consumption q 61 | CPI months 192 | WEO years 16 | GDD private years 15
+   RO Romania | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 61 | consumption q 60 | CPI months 192 | WEO years 16 | GDD private years 15
+   SV El Salvador | tier D | companies 1 | processed with a profit figure 0 | core 0 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 15
+   NG Nigeria | tier E | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 58 | consumption q 58 | CPI months 192 | WEO years 16 | GDD private years 14
+outside coverage, IMF has prices by the month and both debt series by the year, not both quarterly series | economies 12 | companies 37 | processed with a profit figure 30 | with a symbol 16 | with profit, 5 years of price and an operating business 7
+   AE United Arab Emirates | tier D | companies 12 | processed with a profit figure 12 | core 3 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 16 | GDD private years 15
+   GE Georgia | tier D | companies 5 | processed with a profit figure 3 | core 0 | BIS private debt quarters 0 | real GDP q 23 | consumption q 23 | CPI months 192 | WEO years 16 | GDD private years 15
+   UY Uruguay | tier D | companies 4 | processed with a profit figure 4 | core 3 | BIS private debt quarters 0 | real GDP q 40 | consumption q 40 | CPI months 192 | WEO years 16 | GDD private years 15
+   VN Viet Nam | tier D | companies 4 | processed with a profit figure 2 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 16 | GDD private years 13
+   KZ Kazakhstan | tier D | companies 3 | processed with a profit figure 3 | core 0 | BIS private debt quarters 0 | real GDP q 57 | consumption q 0 | CPI months 192 | WEO years 15 | GDD private years 15
+   TZ Tanzania | tier D | companies 2 | processed with a profit figure 2 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 14 | GDD private years 15
+   GD Grenada | tier E | companies 2 | processed with a profit figure 0 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 16 | GDD private years 15
+   KH Cambodia | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 16 | GDD private years 15
+   LB Lebanon | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 12 | GDD private years 15
+   MD Moldova | tier D | companies 1 | processed with a profit figure 0 | core 0 | BIS private debt quarters 0 | real GDP q 40 | consumption q 40 | CPI months 192 | WEO years 16 | GDD private years 15
+   BB Barbados | tier E | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 190 | WEO years 16 | GDD private years 12
+   JO Jordan | tier E | companies 1 | processed with a profit figure 1 | core 1 | BIS private debt quarters 0 | real GDP q 57 | consumption q 0 | CPI months 192 | WEO years 16 | GDD private years 14
+outside coverage, neither | economies 8 | companies 63 | processed with a profit figure 62 | with a symbol 34 | with profit, 5 years of price and an operating business 19
+   TW Taiwan | tier E | companies 38 | processed with a profit figure 38 | core 11 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 0 | WEO years 16 | GDD private years 0
+   PR Puerto Rico (US) | tier E | companies 14 | processed with a profit figure 13 | core 6 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 0 | WEO years 14 | GDD private years 0
+   MO Macao SAR, China | tier D | companies 5 | processed with a profit figure 5 | core 1 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 192 | WEO years 0 | GDD private years 0
+   VI Virgin Islands (U.S.) | tier E | companies 2 | processed with a profit figure 2 | core 1 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 0 | WEO years 0 | GDD private years 0
+   AM Armenia | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 0
+   ME Montenegro | tier D | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 64 | consumption q 64 | CPI months 192 | WEO years 16 | GDD private years 0
+   GU Guam | tier E | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 0 | WEO years 0 | GDD private years 0
+   JG Channel Islands | tier E | companies 1 | processed with a profit figure 1 | core 0 | BIS private debt quarters 0 | real GDP q 0 | consumption q 0 | CPI months 0 | WEO years 0 | GDD private years 0
+table | IMF series by home economy.tsv | rows 76

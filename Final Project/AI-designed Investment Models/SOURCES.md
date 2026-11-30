@@ -327,8 +327,9 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - title: Tiingo API Pricing
 - publisher: tiingo.com
 - address: https://www.tiingo.com/about/pricing
-- accessed: 2026-11-25
-- how read: C; in the built-in browser; whole page text
+- accessed: 2026-11-25; read again on 2026-11-27
+- how read: C; in the built-in browser; whole page text. On 2026-11-27 also a picture of the page, because the page draws the paid plan's number of symbols as an image that the page text leaves out
+- note: as shown on 2026-11-27: plan "Starter" at 0 U.S. dollars: 500 different symbols a month, 50 requests an hour, 1,000 a day, 1 GB a month; plan "Power" for one person at 30 U.S. dollars a month (or 300 a year): 110,650 different symbols a month, 10,000 requests an hour, 100,000 a day, 40 GB a month
 - terms: the page gives the licence of both individual plans as "Internal Use Only"; the terms of service were not read
 - first named by: the AI
 - used in: `Data source catalogue.md`
@@ -566,6 +567,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the student
 - used in: decision record, entry 50
 - note: no request with the student's key was made
+- note (added 2026-11-27, decision record, entry 397): the page was read again in the built-in browser at the student's pointer; searched by program for seven words in its 265,477 characters of text. As shown then: the monthly adjusted series gives the last trading day of each month with close, adjusted close, volume and dividend, "covering 25+ years of historical data"; the key is a required part of the address (apikey), and the word "header" does not occur in the page's text; bulk quotes are marked as a premium, real-time endpoint
 
 ## S039
 
@@ -718,6 +720,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - used in: `Rulings on measures and what followed.md`, section 24
 - note: the file for February 2026 failed the gate's rule on unpacked size and waits unopened in `Data downloads/_incoming/`
 - files on disk: deleted 2026-11-25 18:47 on the student's order; the address above is still valid
+- added 2026-11-27: fetched again through the download gate at 12:56 on 2026-11-27 for the question on revenue from the Philippines (decision record, entry 378); the file is `Data downloads/SEC notes data sets/2026_04_notes.zip` again, with the same SHA-256 as the first download (manifest rows 84 and 9912); read as a stream by `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/philippines.py`
 
 ## S049
 
@@ -1143,4 +1146,84 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the AI (DBnomics itself is S043; the Gemini report names the BIS, the IMF and the OECD, `Gemini report stock-take.md`, section 3, rows 19, 21 and 22)
 - used in: `Data source catalogue.md`, section 15; `Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/report (written by the AI, 2026-11-27).md`
 - note: data sets read: BIS WS_LONG_CPI, WS_CBPOL, WS_EER, WS_SPP, WS_TC; OECD DSD_HHDASH@DF_HHDASH_INDIC, DSD_NAMAIN1@DF_QNA, DSD_EARNINGS@AV_AN_WAGE, DSD_STES_REVISIONS@DF_STES_REVISIONS; IMF IFS; NBS Q_A0501; Eurostat nasq_10_ki (its description is on disk since 2026-11-25). Presence was read for 36 areas, those where most of the project's companies are; for the other areas only the number of areas with a series was read. The list has 94 providers, among them statistical offices or central banks of Canada, China, the United Kingdom, Japan, Brazil, Mexico, India, Germany and France; none of the Philippines, Hong Kong, Singapore, Israel, Taiwan or Malaysia.
+- files on disk: none
+
+## S076
+
+- kind: data files of a statistical agency (11 Excel files, 13 sheets)
+- author: Philippine Statistics Authority
+- date: each sheet says "As of June 2026"; the student downloaded the files on 2026-11-27
+- title: Consolidated Accounts and Income and Outlay Accounts of the Philippines, Annual 2000 to 2025, At Current Prices (tables A to M: four consolidated accounts; the income and outlay account of non-financial corporations, of financial corporations, of general government and of households including NPISHs; factor shares by institutional sector; taxes; derived indicators)
+- publisher: Philippine Statistics Authority (psa.gov.ph)
+- address: https://psa.gov.ph/statistics/ca-and-income-and-outlay-accounts/data-series (the page the student named in entry 371; the address of each file is not known to the AI)
+- accessed: 2026-11-27 by the student in their own browser; the page itself refused the AI's browser (S074)
+- how read: the files on disk, by program (C): `General tools/economy_files.py` (functions xlsx_sheets, psa_yearly_table, psa_series, psa_factor_shares); eleven accounting identities inside and between the files hold in all 26 years (`Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/philippines - identities in the PSA files.tsv`)
+- terms: not read by the AI
+- first named by: the student (decision record, entries 371 and 378)
+- used in: `Data source catalogue.md`, section 16; `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/report (written by the AI, 2026-11-27).md`; `Measures register.tsv`, row E04
+- note: values in million pesos at current prices, one value a year; no value at constant prices, no price index, no debt stock and no value by the quarter stands in these files; the sheet of derived indicators states no unit. Copied by the AI from the student's folder of downloads with a hash check before and after (`Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/PSA files taken in.tsv`); the originals were left where they were
+- files on disk: `Data downloads/PSA/` (11 files, 236,630 bytes; manifest rows 9901 to 9911)
+
+## S077
+
+- kind: data interface (for each data set and selection: the codes of every dimension, with the number of series each code has; no values)
+- author: DBnomics (CEPREMAP), which republishes series of the BIS, the OECD, the IMF, Eurostat and the National Bureau of Statistics of China
+- date: fetched 2026-11-27; each file gives the date at which DBnomics indexed the data set
+- title: Lists of series by dimension for 25 selections of 14 data sets (BIS WS_LONG_CPI, WS_CBPOL, WS_EER, WS_SPP, WS_TC, WS_XRU, WS_DSR; OECD DSD_HHDASH@DF_HHDASH_INDIC, DSD_NAMAIN1@DF_QNA, DSD_EARNINGS@AV_AN_WAGE, DSD_STES_REVISIONS@DF_STES_REVISIONS; IMF IFS; NBS Q_A0501; Eurostat nasq_10_ki, nasq_10_nf_tr, namq_10_gdp)
+- publisher: DBnomics
+- address: https://api.db.nomics.world/v22/series/PROVIDER/DATASET?facets=1&limit=1&observations=0&dimensions=... (the full address of each file stands in its row of `Data downloads/Download manifest.md`)
+- accessed: 2026-11-27
+- how read: fetched by script through the download gate, one call at a time (C); read by program (`Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/economy_sources.py`). The same interface was read in the browser in the morning (S075); the 18 counts of areas copied by hand then are equal to the counts from these files
+- terms: not read
+- first named by: the AI (DBnomics itself is S043)
+- used in: `Data source catalogue.md`, section 16; `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/report (written by the AI, 2026-11-27).md`; `Measures register.tsv`, row E04
+- note: a list says that a series exists for an area under the selection, not from which period nor how many periods it has. The copy of the IMF's International Financial Statistics at DBnomics was last updated on 2025-08-25 (S075). One selection, the IMF's policy rate by the month, timed out twice and is not on disk
+- files on disk: `Data downloads/DBnomics/` (25 files whose names begin with "series facets R01" to "series facets R26", without R24; manifest rows 9913 to 9937). Added 2026-11-27 for the note `Ad hoc/2026-11-27 Target list (processed companies in tiers A to C)/note (written by the AI, 2026-11-27).md`: one more file of the same kind, whose name begins with "series facets R27" (the OECD's data set of publication-date editions for output, household consumption and prices, all editions; manifest row 9944)
+
+## S078
+
+- kind: two documents written by helper agents of the AI from web research (not sources themselves: each row of them names its own source by address)
+- author: two helper agents (Claude Sonnet 5.5 at maximum effort), started by the AI on 2026-11-27
+- date: 2026-11-27
+- title: National sources of economy series, part 1 (Asia and the Pacific) and part 2 (other regions and three international sources)
+- publisher: none (files of this project)
+- address: `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/national sources, part 1, Asia and the Pacific (by a helper agent, Sonnet 5.5).md`; the second document has the same name with "part 2, other regions and international"
+- accessed: 2026-11-27
+- how read: by helper agents with web search and web fetch tools; each row is marked by the agent as read on the page, known from a search summary only, or from memory. A quote marked "read on the page" is the text the fetch tool returned, which the agents did not compare with the raw page. The AI checked at the source only the points that `Data source catalogue.md`, section 16, marks C
+- terms: one statement seen by the agent (OpenDOSM, Malaysia: CC BY 4.0); otherwise not read
+- first named by: the AI (decision record, entry 378 permits research)
+- used in: `Data source catalogue.md`, section 16
+- note: agencies named for the Philippines: Philippine Statistics Authority (quarterly accounts and consumer prices; its pages refused the agents too), Bangko Sentral ng Pilipinas (policy rate, loans of banks, depository corporations survey, release calendar), Bureau of the Treasury (outstanding debt of the national government by the month). For the other economies see the two documents
+- files on disk: the two documents; no data file
+
+## S079
+
+- kind: data portal of an international organization, and its interface for programs
+- author: International Monetary Fund
+- date: the data sets carry their own dates of publication: World Economic Outlook 2026-10-13; Global Debt Database 2025-09-17; national economic accounts by the quarter, consumer price index and labor statistics 2026-11-29 (as the portal's list showed them on 2026-11-30)
+- title: IMF Data (list of data sets); data sets World Economic Outlook (WEO), Global Debt Database (GDD), National Economic Accounts (NEA), Quarterly Data (QNEA), Consumer Price Index (CPI), Labor Statistics (LS)
+- publisher: International Monetary Fund
+- address: https://data.imf.org/en/Datasets (the portal); https://api.imf.org/external/sdmx/2.1/ (the interface for programs: `dataflow`, `datastructure`, `codelist` and `data`)
+- accessed: 2026-11-30
+- how read: the portal's list of data sets in the built-in browser, on the page that the student had opened (C); the interface by the download gate, one call at a time (C); the files by program (`Ad hoc/2026-11-30 IMF data for the gaps of the economies/imf_coverage.py`, `General tools/build_measure_tables.py`)
+- terms: not read. Each data file names the IMF's terms page in its line LICENSE ("© International Monetary Fund Copyright. All Rights Reserved. https://www.imf.org/external/terms.htm") and a suggested citation.
+- first named by: the student (message of 09:25 on 2026-11-30; decision record, entry 411). The quarterly accounts of the same interface were first fetched on 2026-11-27 for three economies (entry 387).
+- used in: `Measures register.tsv`, rows E01, E02 and E05; `Processed data/Tables of measures/economy measures.tsv` (source "IMF"); `Ad hoc/2026-11-30 IMF data for the gaps of the economies/note (written by the AI, 2026-11-30).md`; `Data source catalogue.md`, section 17; `Collection coverage.md`, section 5, point 7
+- note: this interface answers the download gate, unlike the IMF's DataMapper (S040), which refuses it. The World Economic Outlook's series run on into projections; the file names each area's latest actual year, for 29 areas as a fiscal year ("FY2024/25"). The interface lists some series without any value (Hong Kong's quarterly accounts). The data set "National Accounts Main Aggregates" gave no series for the four areas asked. The portal has no data set of household accounts.
+- files on disk: `Data downloads/IMF/` (27 files: one of 2026-11-27 and 26 of 2026-11-30; six of the 26 are data files, the others are the list of data flows, structures, code lists and lists of series keys)
+
+## S080
+
+- kind: journal article (mathematics of optimization)
+- author: G. L. Nemhauser, L. A. Wolsey and M. L. Fisher
+- date: December 1978
+- title: An analysis of approximations for maximizing submodular set functions—I
+- publisher: Mathematical Programming, volume 14, pages 265 to 294 (Springer)
+- address: https://doi.org/10.1007/BF01588971
+- accessed: 2026-11-30
+- how read: the abstract at the publisher's page in the built-in browser (C). The article is behind a paywall and was not read. The AI named the result from memory first (M) and then read the abstract.
+- terms: not read; nothing was downloaded
+- first named by: the AI (description of the models behind the information estimates, 2026-11-30; decision record, entry 423)
+- used in: `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`, section 4.3; `Data collection pipeline.md`, section 5, addition of 2026-11-30
+- note: the abstract states that for a nondecreasing submodular function z with z of the empty set equal to 0 and at most K elements, a greedy heuristic always gives a value of at least 1 − ((K − 1)/K)^K times the optimal value, with the limiting value (e − 1)/e. It is cited for how far a greedy order can fall short in the simplest case. The price queue's case differs (a company can cost more than one symbol; the weights are measured anew while the queue is worked through), so no bound is claimed for the queue.
 - files on disk: none

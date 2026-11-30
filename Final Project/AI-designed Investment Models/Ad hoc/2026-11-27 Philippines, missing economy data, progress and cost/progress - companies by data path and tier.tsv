@@ -1,0 +1,6 @@
+data_path	companies	tier_A	tier_B	tier_C	tier_D	tier_E	tier_U	tiers_A_to_E
+tagged facts, profit by fiscal year	15572	13679	721	779	69	56	268	15304
+none of these	2024	0	0	0	0	0	2024	0
+report text	2013	1471	71	104	10	2	355	1658
+tagged facts, no profit by fiscal year	1568	1266	36	68	6	3	189	1379
+statement files only	140	8	1	1	0	0	130	10

@@ -1,0 +1,867 @@
+#!/usr/bin/env python3
+"""Tables of measures (stage 14 of `Data collection pipeline.md`): company measures by fiscal year, values read from report text, month-end prices with price changes, and economy measures.
+
+Written by the AI (Claude Fable 5.2) on 2026-11-27 at the student's order of 16:25 (decision record, entry 398): "Find the values of other company items, prices, and all remaining economy series and tables of measures."
+The measures and their ids are those of `Measures register.tsv`. Every rule below that the register does not state is the AI's and is written out; the student has not ruled on it. No open ruling of the register is decided here:
+a measure that waits for a ruling is either not built (P03 to P05, the use of purchase obligations) or its candidates stand side by side (the share counts, the three candidates of E05). A missing value is an empty cell, never a zero.
+Only covered companies and covered economies are written (`Processed data/Collection coverage/companies.tsv`). Tables go to `Processed data/Tables of measures/`; a table is replaced only with --overwrite.
+
+Command companies
+  `company measures by fiscal year.tsv`: one row per covered company and fiscal year end that has a profit (`Processed data/Company profit/profit by company and year.tsv`) or an item value
+  (`Processed data/Company item values/item values by company and fiscal year.tsv.gz`; which tag stands behind a value is in that table, not here). Built columns:
+      C13 = C04 - C07   (only where both have a value in one currency; C07 as tagged, see the column notes for a negative C07; no zero is put in for a missing C07)
+      C14 = C01 / C02,  C15 = C01 / C03,  C16 = C03 / C02        (only where both values are in one currency and the divisor is not zero; C03 by the reading rule of the register)
+      B_net_interest_income = the tagged value, else interest and dividend income less interest expense (the column beside it says which)
+      B01 = (non-interest expense - amortization of intangibles, where that is tagged) / (net interest income + non-interest income);  B02 = net interest income / C02;  B03 = deposits / C02;  I01 = claims and benefits / premiums earned
+      The B and I columns are computed wherever their items are tagged, whatever the kind of company; the column kind says which companies are banks, lenders and insurers.
+      missing: the ids among C01 to C07, C11 and C12 without a value. shows_physical_assets_in_any_filing: from `Processed data/Essential items/physical assets and capital expenditure by company.tsv`, for the zero rule of C07, which is not applied here.
+  `company values from report text.tsv`: for the covered companies whose data path is the report text, every value of the text run (`Ad hoc/2026-11-26 Search methods/run on the remaining reports/spot checks/`):
+      the values the two program readers accepted and the agents' answers with the status found, with number, sign, scale, currency, period end and months as recorded. value_in_units is filled only where the scale is known.
+      A revenue answer listed as a legitimate missing item (decision record, entry 344) keeps its row without a value.
+  `company measures from report text.tsv`: one row per such company and year. Levels are in units and filled only where the scale is known. A ratio is built where both numbers have a known scale, or where neither has
+      (it then assumes that both are printed in one scale; the column scale_basis says so). The flows of a row may cover fewer than 12 months (column months_of_the_flows); for the accepted values the months are not recorded.
+      C13 is given only under its stated assumption: C13_if_capital_expenditure_is_its_absolute_value = C04 - |C07| (the sign of capital expenditure in the text answers is an open point).
+
+Command prices
+  `month-end prices and price changes.tsv.gz`: one row per covered company, symbol of the project's key and month-end from 2009-12 to 2025-11, from the price files of Tiingo and, for a symbol without one, of Alpha Vantage.
+      A holding period of H months (1, 3, 6, 12, 24, 36, 60) starts at the row's month-end and ends H month-ends later, not after 2025-12.
+      P02_Hm = adjusted price at the end / adjusted price at the start - 1    (prices adjusted by the provider for dividends and splits)
+      P01_Hm = price as traded at the end x the split factors of the months in between / price as traded at the start - 1    (Tiingo only: Alpha Vantage's monthly file has no split factor)
+      P01 is written for a symbol only if its file passes this test in every month without a dividend: adjusted price ratio = price ratio x split factor (to one part in a million). The test's counts are in the second table.
+      A company gets a symbol's months only inside the trading dates of the key (a month of margin on each side), so that a symbol used by two companies is not mixed.
+      A file whose dates do not overlap the key's trading dates gives no row: both providers answer a symbol that was later given to another company with the later holder's prices (seen on 2026-11-27 for MON and DOLE at Tiingo). The file is tested against all rows of the key that the company has for the symbol (pair_overlap): a company can have an ended row with trading dates and a current row without.
+  `price files by company and symbol.tsv`: the file, its first and last date, the key's trading dates, the months in the window, the counts of the split test, and whether the file's dates overlap the key's trading dates.
+  P03 to P05 (market value and price per profit) are not built: the share count and its date are not ruled.
+
+Command economies
+  `economy measures.tsv`: one row per measure, source, economy, series and period (from 2000 on), for the covered home economies. Sources are never combined in one column: each row names its source and series.
+      E01 BIS credit to general government; E02 BIS credit to the private non-financial sector and the World Bank's domestic credit to the private sector; E03 the BEA's real disposable personal income, total and per person;
+      E04 household income outside the United States (OECD household dashboard, Eurostat sector accounts, China's NBS); E05 the three U.S. candidates from the BEA's quarterly file, with the two differences "GDP less government" computed and marked;
+      E05 outside the United States: whole GDP by the quarter (OECD, IMF), marked as not private: what stands for private GDP there is not ruled; E06 the BEA's monthly real consumer spending by major type of product;
+      E07 the two BLS weekly earnings series, the PCE price index by the quarter (mean of its three months) and the earnings made real with it (nominal x 100 / index).
+      S (supporting series, no measure of the register): consumer prices, policy rates and exchange rates of the BIS, real household consumption (OECD, IMF), average annual wages (OECD).
+      Added 2026-11-30 (decision record, entry 411), from the IMF's own interface (data sets of data.imf.org), each as a source of its own beside the others, never combined with them:
+        E01 the IMF's column: general government gross debt, percent of GDP (World Economic Outlook, GGXWDG_NGDP, by the year). Only years up to the economy's "latest actual annual data" in the file are written; later years are projections.
+        E02 the IMF's column: debt securities and loans of the private sector, percent of GDP (Global Debt Database, the interface's code F3T4_PS_POGDP_PT; the register names it PVD_LS, its code in the IMF's DataMapper).
+        E05 outside the United States: whole GDP at constant prices by the quarter (national economic accounts, B1GQ), marked as not private.
+        S: private consumption at constant prices by the quarter (P3_S14, P3_S1M or P3_PS, whichever the economy reports; the series code says which); debt of households and of non-financial corporations (Global Debt Database);
+           the unemployment rate and the wage rate index (labor statistics; the wage rate exists for few economies).
+      Not in the table: the OECD's publication-date editions (384 files on disk, one per page; they add the date of publication as a further dimension).
+  `economy measures - what is on disk.tsv`: for each measure, source and economy: series, observations, first and last period.
+
+Command columns (added 2026-11-30 at the student's rule of 10:10; decision record, entry 415: a series that stands in for another stays in its own column, so that an analysis or a model can tell which measure covers a quarter and which a year)
+  `economy measures - columns (measure, source and frequency).tsv`: the list of the columns of the long table: every measure, source and frequency, what it is, its unit, and how many covered economies have it.
+  `debt measures in columns, by the quarter.tsv` and `debt measures in columns, by the year.tsv`: E01 and E02 with one column per source, one table per frequency. The BIS's columns are by the quarter; the IMF's and the World Bank's by the year.
+      An empty cell means that the source has no value for that economy and period. No value is moved between columns: for an economy whose tier rests on the IMF's yearly series, the BIS's columns stay empty.
+Bounds: tables are read and written row by row; the profit table (about 10 MB) and one economy file at a time are held in memory; a price file is at most 5 MB. Output: labels and data only.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import gzip
+import hashlib
+import importlib.util
+import io
+import itertools
+import json
+import re
+import sys
+import time
+import xml.etree.ElementTree as ElementTree
+from collections import defaultdict
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parent.parent
+TOOLS = Path(__file__).resolve().parent
+OUT = PROJECT / "Processed data" / "Tables of measures"
+DOWNLOADS = PROJECT / "Data downloads"
+COVERAGE = PROJECT / "Processed data" / "Collection coverage" / "companies.tsv"
+COMPANIES = PROJECT / "Ad hoc" / "2026-11-27 Philippines, missing economy data, progress and cost" / "companies - home economy and completeness.tsv"
+PROFIT_TABLE = PROJECT / "Processed data" / "Company profit" / "profit by company and year.tsv"
+ITEM_VALUES = PROJECT / "Processed data" / "Company item values" / "item values by company and fiscal year.tsv.gz"
+PHYSICAL = PROJECT / "Processed data" / "Essential items" / "physical assets and capital expenditure by company.tsv"
+TEXT_RUN = PROJECT / "Ad hoc" / "2026-11-26 Search methods" / "run on the remaining reports" / "spot checks"
+KEY_TABLE = PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"
+FIRST_MONTH, LAST_MONTH = "2009-12", "2025-12"
+HOLDING_MONTHS = (1, 3, 6, 12, 24, 36, 60)
+FIRST_ECONOMY_YEAR = 2000
+MAX_ROWS = 5_000_000
+SCALES = {"units": 1.0, "thousands": 1e3, "millions": 1e6, "billions": 1e9}
+LEVELS = (("C02_total_assets", "C02"), ("C03_equity", "C03"), ("C03_equity_of_the_owners", "C03_owners"), ("C04_cash_from_operations", "C04"), ("C05_share_pay", "C05"), ("C06_buybacks", "C06"), ("C07_capital_expenditure", "C07"),
+          ("C07_candidate_of_the_wide_net", "C07_wide_net"), ("C08_purchase_obligations_total", "C08 total: purchase obligations"), ("C09_operating_lease_liability", "C09_operating_lease_liability"),
+          ("C09_lease_liabilities_international", "C09_lease_liabilities_international"), ("C09_finance_lease_liability", "C09_finance_lease_liability"), ("C09_future_minimum_operating_lease_payments", "C09_future_minimum_operating_lease_payments"),
+          ("C10_shares_balance_sheet", "C10_balance_sheet_count"), ("C10_shares_cover_page", "C10_cover_page_count"), ("C10_shares_weighted_average_basic", "C10_weighted_average_basic"), ("C10_shares_weighted_average_diluted", "C10_weighted_average_diluted"),
+          ("C10_shares_issued", "C10_issued"), ("C11_revenue", "C11"), ("C11_candidate_of_the_wide_net", "C11_wide_net"), ("C12_physical_assets", "C12"), ("H03_total_liabilities", "H03"), ("B_net_interest_income_as_tagged", "B_net_interest_income"),
+          ("B_interest_income", "B_interest_income"), ("B_interest_expense", "B_interest_expense"), ("B_noninterest_income", "B_noninterest_income"), ("B_noninterest_expense", "B_noninterest_expense"),
+          ("B_amortization_of_intangibles", "B_amortization_of_intangibles"), ("B_deposits", "B_deposits"), ("I_premiums_earned", "I_premiums_earned"), ("I_claims_and_benefits", "I_claims_and_benefits"))
+MISSING_IDS = (("C02", "C02"), ("C03", "C03"), ("C04", "C04"), ("C05", "C05"), ("C06", "C06"), ("C07", "C07"), ("C11", "C11"), ("C12", "C12"))
+BUILT = ("C13_free_cash_flow", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "B_net_interest_income", "B_net_interest_income_how", "B01_efficiency_ratio", "B01_amortization_of_intangibles_taken_out",
+         "B02_net_interest_income_against_total_assets", "B03_deposits_against_total_assets", "I01_claims_against_premiums")
+COMPANY_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "industry_division", "fiscal_year_end", "currency", "C01_net_income", "C01_method") + tuple(column for column, _item in LEVELS[:15]) + ("C10_cover_page_count_date",) + tuple(column for column, _item in LEVELS[15:]) + BUILT + ("shows_physical_assets_in_any_filing", "missing", "notes")
+TEXT_ITEMS = (("C01_net_income", "net_income"), ("C02_total_assets", "total_assets"), ("C03_equity", "equity"), ("C04_cash_from_operations", "cash_from_operations"), ("C07_capital_expenditure_as_read", "capital_expenditure"), ("C11_revenue", "revenue"), ("C12_physical_assets", "physical_assets"))
+TEXT_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "year", "period_end", "months_of_the_flows", "currency", "scale_basis") + tuple(column for column, _item in TEXT_ITEMS) + ("C13_if_capital_expenditure_is_its_absolute_value", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "missing", "notes")
+FLOWS = ("net_income", "cash_from_operations", "capital_expenditure", "revenue")
+
+
+def load(name: str):
+    """Another program of this folder as a module."""
+    spec = importlib.util.spec_from_file_location(name, TOOLS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def read_table(path: Path, delimiter: str = "\t"):
+    """The rows of a table as dictionaries, one at a time; more than MAX_ROWS rows is an error."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        for number, row in enumerate(csv.DictReader(handle, delimiter=delimiter)):
+            if number >= MAX_ROWS:
+                raise ValueError(f"{path.name} has more rows than MAX_ROWS")
+            yield row
+
+
+def packed_writer(path: Path):
+    """(the file objects to close in their order, a csv writer) for a gzip table whose bytes do not depend on the time of writing."""
+    raw = open(path, "wb")
+    packed = gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0)
+    text = io.TextIOWrapper(packed, encoding="utf-8", newline="")
+    return (text, packed, raw), csv.writer(text, delimiter="\t", lineterminator="\n")
+
+
+def ratio(numerator: float | None, denominator: float | None) -> float | None:
+    """numerator / denominator; None if one of them is missing or the denominator is zero. Pure."""
+    return None if numerator is None or denominator is None or denominator == 0 else numerator / denominator
+
+
+def money(value: float | None) -> str:
+    return "" if value is None else f"{value:.2f}"
+
+
+def share(value: float | None) -> str:
+    return "" if value is None else f"{value:.6f}"
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def refuse(paths: list[Path], overwrite: bool) -> bool:
+    if any(path.exists() for path in paths) and not overwrite:
+        print("refused | the output tables exist; pass --overwrite to replace them")
+        return True
+    return False
+
+
+def covered_companies() -> dict[str, dict]:
+    """{company number: side, home economy, tier, data path, kind, industry division} of the covered companies."""
+    companies = {row["company_number"]: {"side": row["side"], "home_economy": row["home_economy"], "tier": row["tier"], "data_path": row["data_path"], "kind": "", "industry_division": ""} for row in read_table(COVERAGE) if row["covered"] == "yes"}
+    for row in read_table(COMPANIES):
+        if row["company_number"] in companies:
+            companies[row["company_number"]].update(kind=row["kind"], industry_division=row["industry_division"])
+    return companies
+
+
+# ---------------------------------------------------------------- companies
+
+def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]:
+    """The measure columns of one company and fiscal year end. Pure.
+    profit: (value, unit, method) or None. items: {item of the item-values table: (value, unit, method, note)}."""
+    value = lambda item: items[item][0] if item in items else None
+    unit = lambda item: items[item][1] if item in items else None
+    c01, c01_unit = (profit[0], profit[1]) if profit else (None, None)
+    row = {"C01_net_income": money(c01), "C01_method": profit[2] if profit else ""}
+    for column, item in LEVELS:
+        row[column] = money(value(item))
+    row["C10_cover_page_count_date"] = items["C10_cover_page_count"][3].replace("date of the count: ", "") if "C10_cover_page_count" in items else ""
+    c02, c03, c04, c07 = value("C02"), value("C03"), value("C04"), value("C07")
+    row["C13_free_cash_flow"] = money(c04 - c07) if c04 is not None and c07 is not None and unit("C04") == unit("C07") else ""
+    row["C14_return_on_assets"] = share(ratio(c01, c02)) if c01_unit == unit("C02") else ""
+    row["C15_return_on_equity"] = share(ratio(c01, c03)) if c01_unit == unit("C03") else ""
+    row["C16_equity_against_total_assets"] = share(ratio(c03, c02)) if unit("C03") == unit("C02") else ""
+    interest, how, interest_unit = value("B_net_interest_income"), "as tagged", unit("B_net_interest_income")
+    if interest is None and value("B_interest_income") is not None and value("B_interest_expense") is not None and unit("B_interest_income") == unit("B_interest_expense"):
+        interest, how, interest_unit = value("B_interest_income") - value("B_interest_expense"), "calculated: interest and dividend income less interest expense", unit("B_interest_income")
+    row["B_net_interest_income"], row["B_net_interest_income_how"] = money(interest), how if interest is not None else ""
+    other_income, expense, amortization = value("B_noninterest_income"), value("B_noninterest_expense"), value("B_amortization_of_intangibles")
+    efficiency = None
+    if interest is not None and other_income is not None and expense is not None and interest_unit == unit("B_noninterest_income") == unit("B_noninterest_expense"):
+        efficiency = ratio(expense - (amortization if amortization is not None and unit("B_amortization_of_intangibles") == interest_unit else 0.0), interest + other_income)
+    row["B01_efficiency_ratio"] = share(efficiency)
+    row["B01_amortization_of_intangibles_taken_out"] = "" if efficiency is None else ("yes" if amortization is not None and unit("B_amortization_of_intangibles") == interest_unit else "no: not tagged")
+    row["B02_net_interest_income_against_total_assets"] = share(ratio(interest, c02)) if interest_unit == unit("C02") else ""
+    row["B03_deposits_against_total_assets"] = share(ratio(value("B_deposits"), c02)) if unit("B_deposits") == unit("C02") else ""
+    row["I01_claims_against_premiums"] = share(ratio(value("I_claims_and_benefits"), value("I_premiums_earned"))) if unit("I_claims_and_benefits") == unit("I_premiums_earned") else ""
+    money_units = sorted({found[1] for item, found in items.items() if found[1] != "shares"} | ({c01_unit} if c01_unit else set()))
+    row["currency"] = c01_unit or unit("C02") or (money_units[0] if money_units else "")
+    row["missing"] = " ".join((["C01"] if c01 is None else []) + [name for name, item in MISSING_IDS if value(item) is None])
+    notes = []
+    if c07 is not None and c07 < 0:
+        notes.append("C07 is negative as tagged (cash paid is expected above zero) and C13 uses the value as tagged")
+    if "C07" in items and items["C07"][2].startswith("largest"):
+        notes.append("C07 is the largest of the other tags of its family (it may be a part of the spending)")
+    if len(money_units) > 1:
+        notes.append("more than one currency among the items: " + ", ".join(money_units))
+    row["notes"] = "; ".join(notes)
+    return row
+
+
+def text_number(text: str, sign: str = "") -> float | None:
+    """A number as the text run writes it ('1,234.5', '-62'), with the sign word of an agent's answer. Pure."""
+    try:
+        number = float(text.replace(",", "").strip())
+    except ValueError:
+        return None
+    return -number if sign.strip() == "negative" else number
+
+
+def text_values(folder: Path, wanted: set[str]) -> list[dict]:
+    """Every value of the text run for the companies wanted: the accepted values and the agents' answers with the status found, read as `merge_spot_checks.py` reads them."""
+    legitimate = {(row["company"], row["item"]) for row in read_table(folder / "revenue answers read as a legitimate missing item (entry 344).tsv")}
+    rows = []
+    for row in read_table(folder / "accepted values.tsv"):
+        if row["cik"] in wanted:
+            rows.append({"company_number": row["cik"], "item": row["item"], "source": "accepted by the two program readers", "number": text_number(row["number"]), "scale": row["scale"].strip().lower(), "currency": "", "period_end": "", "year": row["year"], "months": "", "note": ""})
+    for path in sorted((folder / "answers").glob("*.tsv"), key=lambda item: item.stem):
+        if path.stem not in wanted:
+            continue
+        with open(path, encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
+                row = {key: (value or "") for key, value in row.items() if key}
+                if row.get("status") == "found" and row.get("number_as_printed", "").strip():
+                    rows.append({"company_number": path.stem, "item": row.get("item", ""), "source": "spot check by an agent", "number": text_number(row["number_as_printed"], row.get("sign", "")), "scale": row.get("scale", "").strip().lower(),
+                                 "currency": row.get("currency", "").strip(), "period_end": row.get("period_end", "").strip(), "year": row.get("period_end", "")[:4], "months": row.get("months", "").strip(), "note": ""})
+    for row in rows:
+        row["value_in_units"] = None if row["number"] is None or row["scale"] not in SCALES else row["number"] * SCALES[row["scale"]]
+        if (row["company_number"], row["item"]) in legitimate:
+            row.update(number=None, value_in_units=None, note="read as a legitimate missing item (decision record, entry 344): no value")
+    return rows
+
+
+def text_row(values: dict[str, dict]) -> dict[str, str]:
+    """The measure columns of one company and year from the text run. Pure. values: {item: its row of text_values}; a row with number None counts as no value."""
+    held = {item: row for item, row in values.items() if row["number"] is not None}
+    level = lambda item: held[item]["value_in_units"] if item in held else None
+    printed = lambda item: held[item]["number"] if item in held else None
+    known = {item for item in held if held[item]["value_in_units"] is not None}
+
+    def of_two(first: str, second: str, combine) -> float | None:
+        """`combine` of two items where both scales are known (in units) or both are not stated (as printed: one scale is assumed)."""
+        if first in known and second in known:
+            return combine(level(first), level(second))
+        if first in held and second in held and first not in known and second not in known and held[first]["scale"] == held[second]["scale"]:
+            return combine(printed(first), printed(second))
+        return None
+
+    row = {column: money(level(item)) for column, item in TEXT_ITEMS}
+    row["C13_if_capital_expenditure_is_its_absolute_value"] = money(level("cash_from_operations") - abs(level("capital_expenditure"))) if {"cash_from_operations", "capital_expenditure"} <= known else ""
+    row["C14_return_on_assets"] = share(of_two("net_income", "total_assets", ratio))
+    row["C15_return_on_equity"] = share(of_two("net_income", "equity", ratio))
+    row["C16_equity_against_total_assets"] = share(of_two("equity", "total_assets", ratio))
+    row["scale_basis"] = "" if not held else ("in units: every scale is known" if len(known) == len(held) else ("as printed: no scale is stated, the levels are left empty and a ratio assumes one scale" if not known else "mixed: some scales are known, some are not stated"))
+    row["months_of_the_flows"] = " ".join(sorted({held[item]["months"] or "not recorded" for item in FLOWS if item in held}))
+    row["currency"] = " ".join(sorted({held[item]["currency"] for item in held if held[item]["currency"]}))
+    row["period_end"] = " ".join(sorted({held[item]["period_end"] for item in held if held[item]["period_end"]}))
+    row["missing"] = " ".join(column[:3] for column, item in TEXT_ITEMS if item not in held)
+    notes = sorted({row["note"] for row in values.values() if row["note"]})
+    if any(held[item]["months"] not in ("", "12") for item in FLOWS if item in held):
+        notes.append("a flow of this row covers fewer or more than 12 months")
+    row["notes"] = "; ".join(notes)
+    return row
+
+
+def command_companies(arguments: argparse.Namespace) -> int:
+    main_table, text_long, text_wide = OUT / "company measures by fiscal year.tsv", OUT / "company values from report text.tsv", OUT / "company measures from report text.tsv"
+    if refuse([main_table, text_long, text_wide], arguments.overwrite):
+        return 2
+    OUT.mkdir(parents=True, exist_ok=True)
+    companies = covered_companies()
+    profit: dict[str, dict[str, tuple]] = defaultdict(dict)
+    for row in read_table(PROFIT_TABLE):
+        if row["company_number"] in companies:
+            profit[row["company_number"]][row["fiscal_year_end"]] = (float(row["profit"]), row["unit"], row["method"])
+    physical = {row["company_number"]: "yes" if int(row["physical_period_ends_not_zero"] or 0) > 0 or int(row["wear_period_ends_not_zero"] or 0) > 0 else "no" for row in read_table(PHYSICAL)}
+    filled, rows_written, with_row = defaultdict(int), 0, set()
+    with open(main_table, "w", encoding="utf-8", newline="") as handle, gzip.open(ITEM_VALUES, "rt", encoding="utf-8", newline="") as source:
+        writer = csv.DictWriter(handle, COMPANY_COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+
+        def write_company(company: str, by_end: dict[str, dict[str, tuple]]) -> None:
+            nonlocal rows_written
+            about = companies[company]
+            for end in sorted(set(by_end) | set(profit.get(company, {}))):
+                row = company_row(profit.get(company, {}).get(end), by_end.get(end, {}))
+                row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], industry_division=about["industry_division"], fiscal_year_end=end,
+                           shows_physical_assets_in_any_filing=physical.get(company, "no tagged facts"))
+                writer.writerow(row)
+                rows_written += 1
+                for column in ("C01_net_income", "C02_total_assets", "C03_equity", "C04_cash_from_operations", "C05_share_pay", "C06_buybacks", "C07_capital_expenditure", "C11_revenue", "C12_physical_assets") + BUILT[:4] + BUILT[6:7] + BUILT[8:]:
+                    filled[column] += row[column] != ""
+            with_row.add(company)
+
+        for company, group in itertools.groupby(csv.DictReader(source, delimiter="\t"), key=lambda row: row["company_number"]):
+            by_end: dict[str, dict[str, tuple]] = defaultdict(dict)
+            for row in group:
+                by_end[row["fiscal_year_end"]][row["item"]] = (float(row["value"]), row["unit"], row["method"], row["note"])
+            if company in companies:
+                write_company(company, by_end)
+        for company in sorted(set(profit) - with_row, key=int):
+            write_company(company, {})
+    wanted = {company for company, about in companies.items() if about["data_path"] == "report text"}
+    values = text_values(TEXT_RUN, wanted)
+    with open(text_long, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["company_number", "side", "home_economy", "kind", "item", "source", "number_with_its_sign", "scale", "value_in_units", "currency", "period_end", "year", "months", "note"])
+        for row in values:
+            about = companies[row["company_number"]]
+            writer.writerow([row["company_number"], about["side"], about["home_economy"], about["kind"], row["item"], row["source"], "" if row["number"] is None else f"{row['number']:.15g}",
+                             row["scale"], money(row["value_in_units"]), row["currency"], row["period_end"], row["year"], row["months"], row["note"]])
+    by_company_year: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+    twice = 0
+    for row in values:  # the accepted values come first: of two values of one item the accepted one is kept
+        twice += row["item"] in by_company_year[(row["company_number"], row["year"])]
+        by_company_year[(row["company_number"], row["year"])].setdefault(row["item"], row)
+    text_filled = defaultdict(int)
+    with open(text_wide, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, TEXT_COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for (company, year), items in sorted(by_company_year.items(), key=lambda item: (int(item[0][0]), item[0][1])):
+            about, row = companies[company], text_row(items)
+            row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], year=year)
+            writer.writerow(row)
+            for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets"):
+                text_filled[column] += row[column] != ""
+    record = {"what": "company measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "covered companies": len(companies), "rows of the table by fiscal year": rows_written,
+              "companies in the table by fiscal year": len(with_row), "rows with a value, by column": dict(filled), "companies whose data path is the report text": len(wanted), "values of the text run for them": len(values),
+              "items with an accepted value and an agent's answer (the accepted one is used)": twice, "rows of the table from report text": len(by_company_year), "companies in the table from report text": len({company for company, _year in by_company_year}),
+              "rows from report text with a value, by column": dict(text_filled), "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL)]}
+    (OUT / "record of the company tables.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
+    print(f"companies | covered {len(companies)} | in the table by fiscal year {len(with_row)} | rows {rows_written} | whose data path is the report text {len(wanted)} | in the table from report text {record['companies in the table from report text']} | rows {len(by_company_year)}")
+    print(f"companies | covered, in neither table | {len(set(companies) - with_row - {company for company, _year in by_company_year})}")
+    for column, count in filled.items():
+        print(f"fiscal years with a value | {column} | {count}")
+    for column, count in text_filled.items():
+        print(f"rows from report text with a value | {column} | {count}")
+    print(f"report text | values {len(values)} | items with an accepted value and an agent's answer {twice}")
+    return 0
+
+
+# ---------------------------------------------------------------- prices
+
+def month_index(month: str) -> int:
+    """'2010-03' (or a date that starts so) as a count of months. Pure."""
+    return int(month[:4]) * 12 + int(month[5:7]) - 1
+
+
+def month_of(index: int) -> str:
+    return f"{index // 12:04d}-{index % 12 + 1:02d}"
+
+
+def monthly_prices(path: Path, provider: str) -> dict[int, dict]:
+    """{month index: date, close (as traded), adjusted, dividend, split} for the last row of each calendar month of a price file; split is None for Alpha Vantage, whose monthly file has no split factor."""
+    if path.stat().st_size > 5_000_000:
+        raise ValueError(f"{path.name} is larger than 5 MB")
+    months: dict[int, dict] = {}
+    for row in read_table(path, ","):
+        try:
+            if provider == "Tiingo":
+                entry = {"date": row["date"][:10], "close": float(row["close"]), "adjusted": float(row["adjClose"]), "dividend": float(row["divCash"] or 0), "split": float(row["splitFactor"] or 1)}
+            else:
+                entry = {"date": row["timestamp"][:10], "close": float(row["close"]), "adjusted": float(row["adjusted close"]), "dividend": float(row["dividend amount"] or 0), "split": None}
+            index = month_index(entry["date"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if index not in months or entry["date"] > months[index]["date"]:
+            months[index] = entry
+    return months
+
+
+def split_test(months: dict[int, dict]) -> tuple[int, int]:
+    """(months that agree, months that disagree) with: adjusted price ratio = price ratio x split factor, over the months without a dividend whose month before is in the file. Pure."""
+    agree = disagree = 0
+    for index, now in months.items():
+        before = months.get(index - 1)
+        if before is None or now["split"] is None or now["dividend"] != 0 or min(before["close"], before["adjusted"], now["close"], now["adjusted"]) <= 0:
+            continue
+        if abs((now["adjusted"] / before["adjusted"]) / (now["close"] * now["split"] / before["close"]) - 1) <= 1e-6:
+            agree += 1
+        else:
+            disagree += 1
+    return agree, disagree
+
+
+def price_changes(months: dict[int, dict], start: int, holding: int, with_split: bool) -> tuple[float | None, float | None]:
+    """(P01, P02) of the holding period of `holding` months that starts at the end of month `start`. Pure.
+    P02 needs both month-ends; P01 needs every month-end in between as well (for the split factors) and is built only with `with_split`."""
+    first, last = months.get(start), months.get(start + holding)
+    if first is None or last is None:
+        return None, None
+    with_dividends = last["adjusted"] / first["adjusted"] - 1 if first["adjusted"] > 0 else None
+    factor = 1.0 if with_split and first["close"] > 0 else None
+    for index in range(start + 1, start + holding + 1):
+        if factor is None:
+            break
+        factor = None if index not in months or months[index]["split"] is None else factor * months[index]["split"]
+    return (None if factor is None else last["close"] * factor / first["close"] - 1), with_dividends
+
+
+def inside(date: str, first: str, last: str, margin_days: int = 31) -> bool:
+    """Whether a date lies inside the trading dates of the key, with a margin; an empty trading date sets no bound. Pure."""
+    day = dt.date.fromisoformat(date)
+    return (not first or day >= dt.date.fromisoformat(first) - dt.timedelta(days=margin_days)) and (not last or day <= dt.date.fromisoformat(last) + dt.timedelta(days=margin_days))
+
+
+def pair_overlap(first_date: str, last_date: str, key_spans: list[tuple[str, str]]) -> str:
+    """Whether the dates of a price file can be those of a company under a symbol, by ALL of the company's rows of the key for that symbol (a company can have two: an ended one with trading dates and a current one without). Pure.
+    'yes' if the file shares a day with a row that has a trading date; else 'not checked: the key has no trading date' if one of the rows has none; else 'no'.
+    Until 2026-11-27 18:20 only the first row of the key was tested, so company 1413855 (AIFU: an ended row until 2025-05-20 and a current row) got no price row although the file holds its prices from 2025-05 on."""
+    dated = [(first, last) for first, last in key_spans if first or last]
+    if any((not last or first_date <= last) and (not first or last_date >= first) for first, last in dated):
+        return "yes"
+    return "not checked: the key has no trading date" if len(dated) < len(key_spans) else "no"
+
+
+def inside_any(date: str, key_spans: list[tuple[str, str]]) -> bool:
+    """Whether a date lies inside the trading dates of one of the rows of the key (see inside; a row without dates sets no bound). Pure."""
+    return any(inside(date, first, last) for first, last in key_spans)
+
+
+def command_prices(arguments: argparse.Namespace) -> int:
+    table_file, files_file = OUT / "month-end prices and price changes.tsv.gz", OUT / "price files by company and symbol.tsv"
+    if refuse([table_file, files_file], arguments.overwrite):
+        return 2
+    OUT.mkdir(parents=True, exist_ok=True)
+    tool, companies = load("price_collection"), covered_companies()
+    on_disk = {symbol: (path, path.parent.name) for symbol, path in tool.files_on_disk().items()}  # the price tool's own choice of the file of a symbol: Tiingo's before Alpha Vantage's, unless Tiingo's holds no row of prices; the folder's name is the provider's
+    first_start, last_end = month_index(FIRST_MONTH), month_index(LAST_MONTH)
+    closing, writer = packed_writer(table_file)
+    counts = defaultdict(int)
+    pairs, with_rows = set(), set()
+    with open(files_file, "w", encoding="utf-8", newline="") as handle:
+        files_writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        files_writer.writerow(["company_number", "side", "symbol", "provider", "file", "first_date_in_the_file", "last_date_in_the_file", "key_first_trading_date", "key_last_trading_date", "months_in_the_window", "split_test_months_that_agree",
+                               "split_test_months_that_disagree", "P01_written", "file_overlaps_the_key_trading_dates"])
+        writer.writerow(["company_number", "side", "symbol", "provider", "month", "date", "price_as_traded", "adjusted_price", "dividend_cash", "split_factor"] + [f"P01_{months}m" for months in HOLDING_MONTHS] + [f"P02_{months}m" for months in HOLDING_MONTHS])
+        key_rows: dict[tuple[str, str], list[dict]] = defaultdict(list)  # every row of the key of a pair of covered company and symbol on disk, in the key's order
+        for key in read_table(KEY_TABLE):
+            company, symbol = key["company_number"], tool.safe(key["symbol"]).upper()
+            if company in companies and symbol in on_disk:
+                key_rows[(company, symbol)].append(key)
+        for (company, symbol), rows_of_the_key in key_rows.items():
+            key = rows_of_the_key[0]
+            key_spans = [((row.get("first_trading_date") or "").strip(), (row.get("last_trading_date") or "").strip()) for row in rows_of_the_key]
+            pairs.add((company, symbol))
+            path, provider = on_disk[symbol]
+            months = monthly_prices(path, provider)
+            if not months:
+                counts["files without a row of prices"] += 1
+                continue
+            agree, disagree = split_test(months)
+            with_split = provider == "Tiingo" and disagree == 0
+            first_date, last_date = months[min(months)]["date"], months[max(months)]["date"]
+            first_key, last_key = ("; ".join(first or "no date" for first, _last in key_spans), "; ".join(last or "no date" for _first, last in key_spans)) if len(key_spans) > 1 else key_spans[0]  # a pair with two rows of the key shows both, in the key's order
+            overlap = pair_overlap(first_date, last_date, key_spans)
+            written = 0
+            for start in (range(first_start, last_end) if overlap != "no" else ()):  # a file whose dates do not overlap the key's trading dates holds another holder of the symbol: no row
+                now = months.get(start)
+                if now is None or not inside_any(now["date"], key_spans):
+                    continue
+                first_set, second_set = [], []
+                for holding in HOLDING_MONTHS:
+                    end = months.get(start + holding)
+                    usable = start + holding <= last_end and end is not None and inside_any(end["date"], key_spans)
+                    without, with_dividends = price_changes(months, start, holding, with_split) if usable else (None, None)
+                    first_set.append(share(without))
+                    second_set.append(share(with_dividends))
+                writer.writerow([company, companies[company]["side"], key["symbol"], provider, month_of(start), now["date"], f"{now['close']:.6f}", f"{now['adjusted']:.6f}", f"{now['dividend']:.6f}", "" if now["split"] is None else f"{now['split']:.6f}"] + first_set + second_set)
+                written += 1
+            files_writer.writerow([company, companies[company]["side"], key["symbol"], provider, path.name, first_date, last_date, first_key, last_key, written, agree, disagree, "yes" if with_split else "no", overlap])
+            with_rows.update([company] if written else [])
+            counts["company and symbol pairs"] += 1
+            counts[f"pairs with a file of {provider}"] += 1
+            counts["rows"] += written
+            counts["pairs with P01 written"] += with_split
+            counts["pairs whose Tiingo file fails the split test in a month"] += provider == "Tiingo" and disagree > 0
+            counts["split test: months that agree"] += agree
+            counts["split test: months that disagree"] += disagree
+            counts["pairs whose file does not overlap the key's trading dates"] += overlap == "no"
+    for handle in closing:
+        handle.close()
+    counts["covered companies with a price file under one of their symbols (the file may hold another holder's prices)"] = len({company for company, _symbol in pairs})
+    counts["covered companies with a row in the price table"] = len(with_rows)
+    (OUT / "record of the price tables.json").write_text(json.dumps({"what": "month-end prices and price changes; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "price files on disk": len(on_disk), "counts": dict(counts)}, indent=1), encoding="utf-8")
+    print(f"prices | price files on disk {len(on_disk)}")
+    for label, count in counts.items():
+        print(f"prices | {label} | {count}")
+    return 0
+
+
+# ---------------------------------------------------------------- economies
+
+def economy_of(code: str, two_letters: dict[str, str]) -> str | None:
+    """The project's economy code (two letters, XM for the euro area) of an area code of a source, or None for an area the project has no code for. Pure. two_letters: {three-letter code: two-letter code}."""
+    code = code.strip().upper()
+    if code in ("XM", "EA20", "G163"):  # G163 is the IMF's code of the euro area ("Euro Area (EA)" in its list of areas)
+        return "XM"
+    if code in ("EL", "UK"):
+        return {"EL": "GR", "UK": "GB"}[code]
+    return code if len(code) == 2 else two_letters.get(code)
+
+
+def frequency_of(period: str) -> str:
+    return "year" if len(period) == 4 else ("quarter" if "-Q" in period else "month")
+
+
+def long_values(path: Path, columns: tuple[str, ...]) -> dict[tuple, dict[str, float]]:
+    """{the values of `columns`: {period: value}} of a BIS file in the long form (one row per observation, columns TIME_PERIOD and OBS_VALUE)."""
+    values: dict[tuple, dict[str, float]] = defaultdict(dict)
+    for row in read_table(path, ","):
+        if row.get("OBS_VALUE", "") not in ("", "NaN"):
+            values[tuple(row.get(column, "") for column in columns)][row["TIME_PERIOD"]] = float(row["OBS_VALUE"])
+    return values
+
+
+def bea_quarterly_values(path: Path, codes: set[str]) -> dict[str, dict[str, float]]:
+    """{series code: {'YYYY-Qn': value}} from the BEA's quarterly flat file (lines code,1947Q1,"244,142")."""
+    values: dict[str, dict[str, float]] = {code: {} for code in codes}
+    with open(path, encoding="utf-8", newline="") as handle:
+        for number, cells in enumerate(csv.reader(handle)):
+            if number > MAX_ROWS:
+                raise ValueError("the file has more rows than MAX_ROWS")
+            if len(cells) == 3 and cells[0] in values and len(cells[1]) == 6 and cells[1][4] == "Q":
+                values[cells[0]][f"{cells[1][:4]}-Q{cells[1][5]}"] = float(cells[2].replace(",", ""))
+    return values
+
+
+def quarterly_mean(monthly: dict[str, float]) -> dict[str, float]:
+    """{'YYYY-Qn': mean of the three months} for the quarters whose three months all have a value. Pure."""
+    result = {}
+    for year in sorted({period[:4] for period in monthly}):
+        for quarter in range(1, 5):
+            months = [monthly.get(f"{year}-{month:02d}") for month in range(3 * quarter - 2, 3 * quarter + 1)]
+            if all(value is not None for value in months):
+                result[f"{year}-Q{quarter}"] = sum(months) / 3
+    return result
+
+
+def made_real(nominal: dict[str, float], index: dict[str, float]) -> dict[str, float]:
+    """{period: nominal x 100 / price index} for the periods with both. Pure."""
+    return {period: value * 100 / index[period] for period, value in nominal.items() if index.get(period)}
+
+
+def actual_only(values: dict[str, float], latest_actual: str) -> dict[str, float]:
+    """The values of the periods up to `latest_actual` (text of the same form as the periods); nothing if no latest actual period is stated. Pure.
+    For the World Economic Outlook, whose series run on into projections: a projection must not stand in the table as a value."""
+    return {period: value for period, value in values.items() if latest_actual and period <= latest_actual}
+
+
+def plain_period(period: str) -> str:
+    """A month as the IMF writes it (2010-M01) in the form of the other sources (2010-01); every other period unchanged. Pure."""
+    return period.replace("-M", "-") if len(period) == 8 and period[4:6] == "-M" else period
+
+
+def first_year_in(text: str | None) -> str:
+    """The first run of four digits in a text: '2025' gives '2025', 'FY2024/25' gives '2024'; '' if there is none. Pure.
+    The World Economic Outlook writes the latest actual year of an economy that reports by fiscal year as FY2024/25 (29 areas in the file of 2026-11-30, among them India, Singapore, Hong Kong, Thailand and South Africa).
+    Under which calendar year the file stores such a fiscal year differs by economy, so the first of the two years is taken: no projection can then pass as an actual value, at the price of one actual year for some economies.
+    (The first build of 2026-11-30 took the first four characters, 'FY20', and so kept every year of these economies, projections included; `Checks/check_measure_tables.py`, check K11, found it.)"""
+    found = re.search(r"\d{4}", text or "")
+    return found.group(0) if found else ""
+
+
+def imf_latest_actual_years(path: Path) -> dict[str, str]:
+    """{area code: the year that a World Economic Outlook file of the IMF's interface names as the area's latest actual annual data (see first_year_in)}, read from the group lines of the file."""
+    data = path.read_bytes()
+    if len(data) > 200_000_000 or b"<!DOCTYPE" in data or b"<!ENTITY" in data:  # as the reader of `economy_files.py`: a file that declares a document type or entities is not parsed
+        raise ValueError("the file is too large or declares a document type or entities; not read")
+    found = {}
+    for element in ElementTree.fromstring(data).iter():
+        if element.tag.rsplit("}", 1)[-1] == "Group" and element.get("COUNTRY") and first_year_in(element.get("LATEST_ACTUAL_ANNUAL_DATA")):
+            found[element.get("COUNTRY")] = first_year_in(element.get("LATEST_ACTUAL_ANNUAL_DATA"))
+    return found
+
+
+IMF_DEBT_SERIES = {"F3T4_PS_POGDP_PT": ("E02", "debt securities and loans of the private sector, percent of GDP (IMF Global Debt Database; the register's PVD_LS)"),
+                   "F3T4_S14_POGDP_PT": ("S", "debt securities and loans of households, percent of GDP (IMF Global Debt Database)"),
+                   "F3T4_S11_POGDP_PT": ("S", "debt securities and loans of non-financial corporations, percent of GDP (IMF Global Debt Database)")}
+IMF_QUARTERLY_SERIES = {"B1GQ": ("E05", "whole GDP at constant prices in the currency of the economy (NOT private GDP: what stands for it outside the United States is not ruled)"),
+                        "P3_S14": ("S", "final consumption of households at constant prices in the currency of the economy"),
+                        "P3_S1M": ("S", "final consumption of households and non-profit institutions serving them, at constant prices in the currency of the economy"),
+                        "P3_PS": ("S", "final consumption of the private sector at constant prices in the currency of the economy")}
+IMF_LABOR_SERIES = {("U", "PT"): ("unemployment rate", "percent"), ("WR", "IX"): ("wage rate, index", "index")}
+
+
+def imf_series(folder: Path, files):
+    """Yields the series of the IMF's own interface that are on disk, in the form of `economy_series`. A series without a value (the interface lists some, as for Hong Kong's quarterly accounts) yields nothing."""
+    for path in sorted(folder.glob("WEO general government gross debt as a share of GDP_ all areas_ by the year (*.xml")):
+        actual = imf_latest_actual_years(path)
+        for series in files.sdmx_series(path):
+            area = series["dimensions"].get("COUNTRY", "")
+            yield ("E01", "general government gross debt, percent of GDP (IMF World Economic Outlook; years after the economy's latest actual year in the file are projections and are left out)", "IMF", "percent of GDP", path.name, area, "GGXWDG_NGDP",
+                   actual_only(series["values"], actual.get(area, "")))
+    for path in sorted(folder.glob("Global Debt Database_ all series_ all areas_ by the year (*.xml")):
+        for series in files.sdmx_series(path):
+            indicator = series["dimensions"].get("INDICATOR", "")
+            if indicator in IMF_DEBT_SERIES:
+                yield (*IMF_DEBT_SERIES[indicator], "IMF", "percent of GDP", path.name, series["dimensions"].get("COUNTRY", ""), indicator, series["values"])
+    for pattern in ("quarterly accounts_ all areas_ GDP and household consumption (*.xml", "quarterly accounts_ all areas_ private consumption and compensation of employees (*.xml"):
+        for path in sorted(folder.glob(pattern)):
+            for series in files.sdmx_series(path):
+                about = series["dimensions"]
+                if about.get("PRICE_TYPE") == "Q" and about.get("TYPE_OF_TRANSFORMATION") == "XDC" and about.get("INDICATOR") in IMF_QUARTERLY_SERIES and series["values"]:
+                    measure, what = IMF_QUARTERLY_SERIES[about["INDICATOR"]]
+                    adjusted = "seasonally adjusted" if about.get("S_ADJUSTMENT") == "SA" else "not seasonally adjusted"
+                    yield (measure, f"{what}, {adjusted} (IMF national economic accounts by the quarter)", "IMF", "the currency of the economy", path.name, about.get("COUNTRY", ""), f"{about['INDICATOR']}.Q.{about.get('S_ADJUSTMENT', '')}.XDC", series["values"])
+    for path in sorted(folder.glob("labor statistics_ wage rates and unemployment rate_ all areas from 2009 (*.xml")):
+        for series in files.sdmx_series(path):
+            about = series["dimensions"]
+            kind = IMF_LABOR_SERIES.get((about.get("INDICATOR"), about.get("TYPE_OF_TRANSFORMATION")))
+            if kind and series["values"]:
+                yield ("S", f"{kind[0]} (IMF labor statistics)", "IMF", kind[1], path.name, about.get("COUNTRY", ""), f"{about['INDICATOR']}.{about['TYPE_OF_TRANSFORMATION']}.{about.get('FREQUENCY', '')}", {plain_period(period): value for period, value in series["values"].items()})
+
+
+def economy_series(downloads: Path):
+    """Yields (measure, what it is, source, unit, file name, area code of the source, series, {period: value}) for every series of the table, file by file."""
+    files = load("economy_files")
+    bis, bea, bank, pages = downloads / "BIS", downloads / "BEA", downloads / "World Bank", downloads / "DBnomics"
+    yield from imf_series(downloads / "IMF", files)
+    for measure, what, name in (("E01", "credit to general government, percent of GDP (nominal value, adjusted for breaks)", "total credit_ general government nominal_ all countries.csv"),
+                                ("E02", "credit to the private non-financial sector, percent of GDP (market value, adjusted for breaks)", "total credit_ private non-financial_ all countries.csv")):
+        for area, values in files.bis_values(bis / name, "BORROWERS_CTY").items():
+            yield measure, what, "BIS", "percent of GDP", name, area, f"total credit, {area}", values
+    name = "data FS.AST.PRVT.GD.ZS 1990-2025.json"
+    for area, values in files.world_bank_values(bank / name).items():
+        yield "E02", "domestic credit to the private sector, percent of GDP", "World Bank", "percent of GDP", name, area, "FS.AST.PRVT.GD.ZS", values
+    # Added 2026-11-30 (decision record, entries 417 and 422): government debt by the quarter from the World Bank's quarterly public sector debt, for economies without the BIS's series.
+    # It is written as a supporting series with a source of its own, not as a column of E01: E01 is ruled as the BIS's and the IMF's columns, and whether this becomes a third one is the student's ruling.
+    for path in sorted(bank.glob("quarterly public sector debt_ general government gross debt as a share of GDP_ all areas_ by the quarter (*.json")):
+        by_area: dict[str, dict[str, float]] = defaultdict(dict)
+        for row in files.read_json(path)[1] or []:
+            if row.get("value") is not None and row.get("countryiso3code") and len(row.get("date") or "") == 6 and row["date"][4] == "Q":
+                by_area[row["countryiso3code"]][f"{row['date'][:4]}-Q{row['date'][5]}"] = float(row["value"])
+        for area, values in sorted(by_area.items()):
+            yield ("S", "gross debt of general government, percent of GDP, by the quarter (World Bank quarterly public sector debt; not a column of E01 as ruled)", "World Bank, quarterly public sector debt", "percent of GDP", path.name, area,
+                   "DP.DOD.DECT.CR.GG.Z1", values)
+    with open(bea / "SeriesRegister.txt", encoding="utf-8", newline="") as handle:
+        labels = {cells[0]: (cells[1], cells[2], cells[5]) for cells in csv.reader(handle) if len(cells) >= 6}
+    by_product = sorted(code for code, (_label, _metric, tables) in labels.items() if "T20806:" in tables)
+    by_function = sorted(code for code, (_label, _metric, tables) in labels.items() if "T20506:" in tables and code not in by_product)
+    monthly = files.bea_monthly_values(bea / "NipaDataM.txt", {"A067RX", "A229RX", "DPCERG", *by_product, *by_function})
+    yield "E03", "real disposable personal income, chained dollars, millions at an annual rate", "BEA", "millions of chained dollars", "NipaDataM.txt", "US", "A067RX", monthly["A067RX"]
+    yield "E03", "real disposable personal income per person, chained dollars", "BEA", "chained dollars", "NipaDataM.txt", "US", "A229RX", monthly["A229RX"]
+    for kind, codes in (("by major type of product (the BEA's table 2.8.6)", by_product), ("by function (the BEA's table 2.5.6)", by_function)):
+        for code in codes:
+            yield "E06", f"real consumer spending {kind}: {labels[code][0]} ({labels[code][1]})", "BEA", labels[code][1], "NipaDataM.txt", "US", code, monthly[code]
+    quarterly = bea_quarterly_values(bea / "NipaDataQ.txt", {"LB000003", "A195RX", "A191RC", "A191RX", "A822RC", "A822RX"})
+    for code, what in (("LB000003", "candidate 1: real final sales to private domestic purchasers"), ("A195RX", "candidate 2: real gross value added of business"), ("A191RC", "candidate 3, part: GDP, current dollars"), ("A191RX", "candidate 3, part: GDP, chained dollars"),
+                       ("A822RC", "candidate 3, part: government consumption and investment, current dollars"), ("A822RX", "candidate 3, part: government consumption and investment, chained dollars")):
+        yield "E05", f"{what} (millions at an annual rate)", "BEA", "millions of dollars", "NipaDataQ.txt", "US", code, quarterly[code]
+    for whole, part, what in (("A191RC", "A822RC", "candidate 3, computed: GDP less government consumption and investment, current dollars"),
+                              ("A191RX", "A822RX", "candidate 3, computed: GDP less government consumption and investment, chained dollars (chained dollars do not add up: an approximation)")):
+        yield "E05", what, "BEA, computed here", "millions of dollars", "NipaDataQ.txt", "US", f"{whole} - {part}", {period: value - quarterly[part][period] for period, value in quarterly[whole].items() if period in quarterly[part]}
+    index = quarterly_mean(monthly["DPCERG"])
+    yield "E07", "PCE price index, mean of the three months of the quarter", "BEA, computed here", "index", "NipaDataM.txt", "US", "DPCERG, by the quarter", index
+    for path in sorted(pages.glob("series values BLS le LEU*.json")):
+        for series in files.dbnomics_series(path):
+            yield "E07", "usual weekly earnings as the BLS states them (the name of the series is in the file)", "BLS, as DBnomics holds it", "dollars a week", path.name, "US", series["code"], series["values"]
+            yield "E07", "the same earnings made real: nominal x 100 / PCE price index of the quarter", "BLS and BEA, computed here", "dollars a week at the prices of the index's base year", path.name, "US", f"{series['code']} made real with DPCERG", made_real(series["values"], index)
+    for measure, what, source, unit, pattern, area_dimension, fixed_area in (
+            ("E04", "real gross disposable income of households per person (OECD household dashboard)", "OECD, as DBnomics holds it", "index", "series values OECD household dashboard real gross disposable income per person page *.json", "REF_AREA", ""),
+            ("E04", "gross disposable income of households and non-profit institutions serving them, received (Eurostat sector accounts)", "Eurostat, as DBnomics holds it", "see the series code", "series values Eurostat gross disposable income of households and NPISH by the quarter page *.json", "geo", ""),
+            ("E04", "gross disposable income of households and non-profit institutions serving them, by the quarter (OECD quarterly accounts by institutional sector; added 2026-11-30, entry 417)", "OECD quarterly sector accounts, as DBnomics holds them", "see the series code",
+             "series values OECD quarterly accounts by sector gross disposable income of households and NPISH page *.json", "REF_AREA", ""),
+            ("E04", "disposable income per person in China, as the National Bureau of Statistics states it (the name of the series is in the file)", "NBS of China, as DBnomics holds it", "yuan", "series values NBS China disposable income per person by the quarter page *.json", "", "CN"),
+            ("E05", "outside the United States: whole GDP, chain-linked volume (NOT private GDP: what stands for it is not ruled)", "OECD, as DBnomics holds it", "index", "series values OECD quarterly accounts GDP chain-linked volume page *.json", "REF_AREA", ""),
+            ("E05", "outside the United States: whole real GDP in the currency of the economy (NOT private GDP: what stands for it is not ruled)", "IMF, as DBnomics holds it", "millions of the economy's currency", "series values IMF IFS real GDP by the quarter page *.json", "REF_AREA", ""),
+            ("S", "real household consumption per person (OECD household dashboard)", "OECD, as DBnomics holds it", "index", "series values OECD household dashboard real consumption per person page *.json", "REF_AREA", ""),
+            ("S", "real household consumption in the currency of the economy", "IMF, as DBnomics holds it", "millions of the economy's currency", "series values IMF IFS real household consumption by the quarter page *.json", "REF_AREA", ""),
+            ("S", "average annual wages (OECD)", "OECD, as DBnomics holds it", "see the series code", "series values OECD average annual wages page *.json", "REF_AREA", "")):
+        for path in sorted(pages.glob(pattern)):
+            for series in files.dbnomics_series(path):
+                yield measure, what, source, unit, path.name, fixed_area or series["dimensions"].get(area_dimension, ""), series["code"], series["values"]
+    for what, unit, pattern, columns in (("consumer prices, index", "index", "consumer prices by the month index all areas (*.csv", ("REF_AREA", "UNIT_MEASURE")),
+                                         ("central bank policy rate, end of the month", "percent a year", "policy rates by the month all areas (*.csv", ("REF_AREA",)),
+                                         ("exchange rate, units of the currency for one U.S. dollar, average of the month", "units of the currency for one U.S. dollar", "exchange rates by the month average all areas (*.csv", ("REF_AREA", "CURRENCY", "COLLECTION")),
+                                         ("exchange rate, units of the currency for one U.S. dollar, end of the month", "units of the currency for one U.S. dollar", "exchange rates by the month end of month all areas (*.csv", ("REF_AREA", "CURRENCY", "COLLECTION"))):
+        for path in sorted(bis.glob(pattern)):
+            for key, values in long_values(path, columns).items():
+                yield "S", what, "BIS", unit, path.name, key[0], " ".join(key), values
+
+
+def command_economies(arguments: argparse.Namespace) -> int:
+    table_file, summary_file = OUT / "economy measures.tsv", OUT / "economy measures - what is on disk.tsv"
+    if refuse([table_file, summary_file], arguments.overwrite):
+        return 2
+    OUT.mkdir(parents=True, exist_ok=True)
+    economies = {row["home_economy"] for row in read_table(COVERAGE) if row["covered"] == "yes"}
+    two_letters = {about["iso3"]: code for code, about in load("economy_files").world_bank_countries(DOWNLOADS / "World Bank" / "countries.json").items()}
+    summary: dict[tuple, list] = {}
+    rows = left_out = 0
+    with open(table_file, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["measure", "what_it_is", "economy", "area_code_of_the_source", "source", "series", "frequency", "period", "value", "unit", "file"])
+        for measure, what, source, unit, name, area, series, values in (stored_series() if getattr(arguments, "from_store", False) else economy_series(DOWNLOADS)):
+            economy = economy_of(area, two_letters)
+            if economy not in economies:
+                left_out += 1
+                continue
+            kept = {period: value for period, value in values.items() if period[:4].isdigit() and int(period[:4]) >= FIRST_ECONOMY_YEAR}
+            for period in sorted(kept):
+                writer.writerow([measure, what, economy, area, source, series, frequency_of(period), period, f"{kept[period]:.6f}", unit, name])
+            rows += len(kept)
+            if kept:
+                entry = summary.setdefault((measure, source, what, economy), [0, 0, min(kept), max(kept)])
+                entry[0], entry[1], entry[2], entry[3] = entry[0] + 1, entry[1] + len(kept), min(entry[2], min(kept)), max(entry[3], max(kept))
+    with open(summary_file, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["measure", "source", "what_it_is", "economy", "series", "observations", "first_period", "last_period"])
+        for (measure, source, what, economy), entry in sorted(summary.items()):
+            writer.writerow([measure, source, what, economy] + entry)
+    by_measure: dict[tuple, set] = defaultdict(set)
+    for (measure, source, _what, economy) in summary:
+        by_measure[(measure, source)].add(economy)
+    (OUT / "record of the economy tables.json").write_text(json.dumps({"what": "economy measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "covered economies": sorted(economies), "rows": rows,
+                                                                       "series of areas that are not covered economies (left out)": left_out, "covered economies with a value, by measure and source": {f"{measure} | {source}": sorted(found) for (measure, source), found in sorted(by_measure.items())}}, indent=1), encoding="utf-8")
+    print(f"economies | covered {len(economies)} | rows {rows} | series of areas that are not covered economies, left out {left_out}")
+    for (measure, source), found in sorted(by_measure.items()):
+        print(f"economies | {measure} | {source} | covered economies with a value {len(found)} | without {' '.join(sorted(economies - found)) or 'none'}")
+    return 0
+
+
+STORE = PROJECT / "Processed data" / "Economy series"
+STORE_TABLE = STORE / "extracted series, all areas, from 2000 (packed).tsv.gz"
+STORE_COLUMNS = ["measure", "what_it_is", "source", "unit", "file", "area_code_of_the_source", "series", "period", "value"]
+
+
+def grouped_series(rows):
+    """From the rows of the store (one per observation; the observations of a series stand one after another), the series in the form of `economy_series`:
+    (measure, what it is, source, unit, file, area, series, {period: value}). Pure for a given sequence of rows."""
+    key, values = None, {}
+    for row in rows:
+        now = tuple(row[name] for name in STORE_COLUMNS[:7])
+        if now != key:
+            if key is not None:
+                yield (*key, values)
+            key, values = now, {}
+        values[row["period"]] = float(row["value"])
+    if key is not None:
+        yield (*key, values)
+
+
+def stored_series():
+    """The series of the store on disk, one at a time."""
+    with gzip.open(STORE_TABLE, "rt", encoding="utf-8", newline="") as handle:
+        yield from grouped_series(csv.DictReader(handle, delimiter="\t"))
+
+
+def from_the_window(values: dict[str, float]) -> dict[str, float]:
+    """The values of the periods from FIRST_ECONOMY_YEAR on, in the order of the periods. Pure."""
+    return {period: values[period] for period in sorted(values) if period[:4].isdigit() and int(period[:4]) >= FIRST_ECONOMY_YEAR}
+
+
+def command_extract(arguments: argparse.Namespace) -> int:
+    """Writes the store of extracted economy series (added 2026-11-30 at the student's word "Yes, build it"; decision record, entry 419): every series that `economy_series` reads from the raw files, for ALL areas
+    (so that a later change of coverage needs no raw file), from FIRST_ECONOMY_YEAR on, one row per observation, each value written so that it reads back as the same number. A record lists every raw file read, with size and SHA-256.
+    Then the store is read again and compared, series by series, with a second reading of the raw files. With the store, `economies --from-store` builds the economy table without the raw files,
+    so that a raw file can be retired by the download gate once the student has said yes to the files named. This command deletes nothing."""
+    record_file = STORE / "record.json"
+    if refuse([STORE_TABLE, record_file], arguments.overwrite):
+        return 2
+    STORE.mkdir(parents=True, exist_ok=True)
+    files, series_written, rows = set(), 0, 0
+    with gzip.open(STORE_TABLE, "wt", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(STORE_COLUMNS)
+        for *about, values in economy_series(DOWNLOADS):
+            kept = from_the_window(values)
+            if kept:
+                files.add(about[4])
+                series_written, rows = series_written + 1, rows + len(kept)
+                writer.writerows([*about, period, repr(value)] for period, value in kept.items())
+    stored, differing = stored_series(), 0
+    for *about, values in economy_series(DOWNLOADS):
+        kept = from_the_window(values)
+        if kept:
+            differing += next(stored, None) != (*[str(part) for part in about], kept)
+    differing += next(stored, None) is not None
+    raw = {}
+    for name in sorted(files):
+        for folder in sorted(DOWNLOADS.iterdir()):
+            if (folder / name).is_file():
+                raw[f"{folder.name}/{name}"] = {"bytes": (folder / name).stat().st_size, "sha256": sha256_of(folder / name)}
+    record_file.write_text(json.dumps({"what": "extracted economy series, all areas, from the first year below on; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)),
+                                       "first_year": FIRST_ECONOMY_YEAR, "series": series_written, "rows": rows, "series_that_differ_from_a_second_reading_of_the_raw_files": differing, "raw_files_read": raw}, indent=1), encoding="utf-8")
+    print(f"extract | series {series_written} | rows {rows} | raw files read {len(raw)} | their bytes {sum(entry['bytes'] for entry in raw.values())} | bytes of the store {STORE_TABLE.stat().st_size} | series that differ from a second reading of the raw files {differing}")
+    return 0 if differing == 0 else 1
+
+
+def column_name(measure: str, source: str, frequency: str) -> str:
+    """The name of a column of a wide table of economy measures: the measure, the source, and what one value covers ("E02 | IMF | by the year"). Pure.
+    The student's rule of 2026-11-30 (decision record, entry 415): where a series of one source stands in for a series of another, as the IMF's yearly debt series do for the BIS's quarterly ones,
+    the two stay in separate columns, so that an analysis or a model can find out which measure covers a quarter and which a year. So a source keeps its own column, and so does a frequency."""
+    return f"{measure} | {source} | by the {frequency}"
+
+
+def wide_rows(cells: dict[tuple[str, str], dict[str, str]]) -> tuple[list[str], list[list[str]]]:
+    """(header, rows) of a wide table from {(economy, period): {column name: value}}: one row per economy and period, one column per name, an empty cell where a column has no value. Pure.
+    A value is never moved from one column to another, and an empty cell is never filled."""
+    names = sorted({name for values in cells.values() for name in values})
+    return ["economy", "period"] + names, [[economy, period] + [cells[(economy, period)].get(name, "") for name in names] for economy, period in sorted(cells)]
+
+
+def command_columns(arguments: argparse.Namespace) -> int:
+    """From the long table of economy measures: (1) the list of its columns, that is every measure, source and frequency with what it is, its unit and the covered economies that have it;
+    (2) the two debt measures (E01, E02) in columns, one table for each frequency, so that a yearly series shares neither a column nor a table with a quarterly one."""
+    legend_file = OUT / "economy measures - columns (measure, source and frequency).tsv"
+    wide_files = {frequency: OUT / f"debt measures in columns, by the {frequency}.tsv" for frequency in ("quarter", "year")}
+    if refuse([legend_file, *wide_files.values()], arguments.overwrite):
+        return 2
+    legend: dict[tuple, list] = {}
+    cells: dict[str, dict] = {frequency: defaultdict(dict) for frequency in wide_files}
+    collisions = 0
+    for row in read_table(OUT / "economy measures.tsv"):
+        entry = legend.setdefault((row["measure"], row["source"], row["frequency"], row["what_it_is"], row["unit"]), [set(), set(), row["period"], row["period"], 0])
+        entry[0].add(row["economy"])
+        entry[1].add((row["economy"], row["series"]))
+        entry[2], entry[3], entry[4] = min(entry[2], row["period"]), max(entry[3], row["period"]), entry[4] + 1
+        if row["measure"] in ("E01", "E02") and row["frequency"] in cells:
+            cell = cells[row["frequency"]][(row["economy"], row["period"])]
+            name = column_name(row["measure"], row["source"], row["frequency"])
+            collisions += name in cell
+            cell[name] = row["value"]
+    with open(legend_file, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["column", "measure", "source", "one_value_covers", "what_it_is", "unit", "covered_economies_with_a_value", "series", "observations", "first_period", "last_period"])
+        for (measure, source, frequency, what, unit), entry in sorted(legend.items()):
+            writer.writerow([column_name(measure, source, frequency), measure, source, f"a {frequency}", what, unit, len(entry[0]), len(entry[1]), entry[4], entry[2], entry[3]])
+    for frequency, path in wide_files.items():
+        header, rows = wide_rows(cells[frequency])
+        with open(path, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+            writer.writerow(header)
+            writer.writerows(rows)
+        print(f"columns | debt measures by the {frequency} | rows {len(rows)} | economies {len({row[0] for row in rows})} | columns: {'; '.join(header[2:])}")
+    print(f"columns | list of columns | rows {len(legend)} | two series of one column for the same economy and period in the debt tables {collisions}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("companies", "prices", "economies", "columns", "extract"):
+        sub = commands.add_parser(name)
+        sub.add_argument("--overwrite", action="store_true", help="replace this command's own tables; only the person running the program decides this")
+        if name == "economies":
+            sub.add_argument("--from-store", action="store_true", help="build from the store of extracted series (command extract) and not from the raw files")
+    arguments = parser.parse_args(argv)
+    return {"companies": command_companies, "prices": command_prices, "economies": command_economies, "columns": command_columns, "extract": command_extract}[arguments.command](arguments)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -571,11 +571,14 @@ def command_usefulness(arguments: argparse.Namespace) -> int:
 
 
 def main(argv: list[str]) -> int:
+    global READINGS  # the option --readings replaces the table of readings for this run
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("companies", "economies", "options", "usefulness"))
     parser.add_argument("--out-folder", default=str(HERE))
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--readings", default=str(READINGS), help="the table of source readings to use; default: the table copied by hand on the morning of 2026-11-27 (added in the afternoon of 2026-11-27 for the table that a program writes from fetched files, with every area)")
     arguments = parser.parse_args(argv)
+    READINGS = Path(arguments.readings)
     try:
         return {"companies": command_companies, "economies": command_economies, "options": command_options, "usefulness": command_usefulness}[arguments.command](arguments)
     except FileExistsError as error:

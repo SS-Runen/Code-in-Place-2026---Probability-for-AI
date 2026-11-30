@@ -433,3 +433,131 @@ DBnomics republishes series of the BIS, the OECD, the IMF, Eurostat and national
 | 5, 6, 7 | European filings at `filings.xbrl.org`; GLEIF; OpenFIGI | statements of companies that do not file with the SEC; the legal and the head-office address of a company; identifiers that tie a stock symbol to a company | not checked; section 9.8 for the first |
 
 None of the seven company measures of the Gemini report is in use (measure D01). The economy measures it names beyond the register are the credit-to-GDP gap, the debt service ratio, the spread of high-yield bonds, the gap between long and short interest rates, commodity prices and wages by industry; none is a measure of the register, and whether one is added is the student's decision. The AI's evaluation of them is in `Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/report (written by the AI, 2026-11-27).md`.
+
+## 16. Added 2026-11-27, afternoon: the Philippine accounts on disk, the lists of areas of the data sets as files, and official sources of the economies that lacked a series
+
+Written by the AI (Claude Fable 5.2) on 2026-11-27 at the student's order of 12:46 (decision record, entry 378: "Update the data catalogue. I permit you to attempt your own research to see if you can fill in missing data from current known data sources and data sources that you know to be potential good information sources that haven't been read properly or at all."). The sections above are left as written. Evidence marks as in the head of this file and in section 15, and one more: **A** = reported by a helper agent of the AI (Claude Sonnet 5.5 at maximum effort) from web research, in one of the two documents of source S078; the agent marks in each row whether it read the page, knows the point from a search summary only, or from memory. A point marked A was **not** read by the AI at the source and meets no need of section 1 by itself. The numbers of this section are computed by programs of `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/` from files on disk, and its report has the tables.
+
+### 16.1 On disk now
+
+| What | Where | Source | Read by |
+|---|---|---|---|
+| The Philippine Statistics Authority's "Consolidated Accounts and Income and Outlay Accounts of the Philippines": 11 Excel files, 13 sheets, yearly values 2000 to 2025 in million pesos at current prices, "As of June 2026" | `Data downloads/PSA/` | S076; downloaded by the student, copied in by the AI with a hash check before and after | `General tools/economy_files.py` (psa_yearly_table, psa_series, psa_factor_shares) |
+| The lists of areas of 14 data sets under 25 selections (which area has a series) | `Data downloads/DBnomics/`, files named "series facets R01" to "R26" (R24 timed out twice and is missing) | S077; fetched through the gate | `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/economy_sources.py` |
+| The SEC's notes data set of April 2026 (178 MB), fetched again; the same SHA-256 as on 2026-11-25 | `Data downloads/SEC notes data sets/2026_04_notes.zip` | S048 | `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/philippines.py` |
+
+No series of values of any other economy was fetched.
+
+### 16.2 The Philippines
+
+**What the PSA files give (C, S076).** One value a year, 2000 to 2025, at current prices. For the measures of the register:
+
+| Measure | In the files | Not in the files |
+|---|---|---|
+| E04 household income | the income and outlay account of households including NPISHs: total income and its five kinds, the seven uses, gross saving. Gross disposable income is not a printed line; it equals final consumption plus gross saving (6,998,550 million pesos in 2010; 22,375,309 in 2025) | a value by the quarter; a value at constant prices; income per person of households (the files give national disposable income per person) |
+| E05 private GDP generation | GDP by income and by expenditure; GDP by institutional sector (non-financial corporations 47.874 percent of GDP in 2025, financial corporations 10.651, general government 8.723, households 32.752) | constant prices; quarters |
+| E06 consumer spending | household final consumption expenditure, one total | spending by category; constant prices; quarters |
+| E07 wages | compensation of employees, in total and by sector | a wage per worker or per hour |
+| E01, E02 debt | none (the government's property expense and saving are there) | every stock of debt |
+
+- **Checks of the reading.** Eleven accounting identities inside and between the files hold in each of the 26 years to the third decimal (`Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/philippines - identities in the PSA files.tsv` in the folder named above).
+- **How much the files add to what was on disk.** The World Bank's yearly series for the Philippines are on disk (12 of 14 indicators). Growth of household gross disposable income, after the World Bank's consumer price inflation, moves with the World Bank's growth of GNI per person with a correlation of 0.959 over 2010 to 2025 (16 years), and with its real household consumption with 0.894. The files add the household sector's own income, saving and the split of GDP by sector; they add no clock finer than a year.
+- **Other official sources of the Philippines (A, S078, part 1; the PSA's pages refused the agent as they refused the AI).**
+
+| Family | Agency and series | Clock | How the agent knows |
+|---|---|---|---|
+| Output, consumer spending | PSA, quarterly GDP series at constant 2018 prices (said to run from Q1 1981) and household final consumption expenditure (from Q1 2000); also in the IMF's data at DBnomics (C, S077: the Philippines has both series) | quarter | search summary only |
+| Prices, policy rate | PSA consumer price index; Bangko Sentral ng Pilipinas (BSP), "Summary of Monetary Policy Decisions" (decisions from 11 February 2016 in the edition read); both also at the BIS (C, S077) | month; by decision | BSP: read on the page |
+| Government debt | Bureau of the Treasury, "National Government Outstanding Debt", a PDF named 1993 to 2024, and monthly press releases | month | read on the page (two pages of the PDF) |
+| Private debt | BSP, loans outstanding of universal and commercial banks; depository corporations survey with historical Excel files | month | read on the page |
+| Household income by the quarter | none named; the Family Income and Expenditure Survey comes every three years | | search summary only |
+| Publication dates | BSP advance release calendar; PSA release calendar; dated editions stay online | | BSP: read on the page |
+
+- **Companies (C, the project's tables).** 8 companies of the list have the Philippines as home economy (7 by a Philippine address, reporting in dollars; 1 by reporting in pesos). 5 have profit for 5 or more fiscal years. 1 has a stock symbol, and it is the only one with fiscal years that also have a listed price (PLDT Inc., company number 78150: 10 such years, 192 months of price span). The other 7 are small companies with no symbol.
+- **Revenue from the Philippines (C, S048; one month of filings).** In the SEC's notes data of April 2026, 215 of 725 annual filings split revenue by geography alone under one of six revenue tags; 4 of the 215 name the Philippines as a region of revenue, and 8 annual filings have any fact that names the Philippines on a geography axis. The Philippine share of revenue, where the filing gives both numbers: 10.04, 9.40, 8.79 and 0.01 percent. None reaches 50 percent. One month, mostly reports of foreign filers for 2025; a lower bound for the year.
+
+### 16.3 Which area has a series: now a file for every area
+
+In the morning the AI read these lists in the browser and noted the presence of 36 areas only (section 15.1); an economy outside the 36 fell into a low tier as a lower bound. The lists are on disk now (S077), and a program reads the presence of every area. The 18 counts of areas copied by hand in the morning equal the counts from the files.
+
+Seven selections are new: BIS exchange rates against the dollar by the month (187 of the project's economy codes); Eurostat's quarterly accounts by sector, gross disposable income of households (20); Eurostat's quarterly GDP (39); the IMF's consumer price index by the month (185), exchange rate by the month (205) and unemployment rate by the quarter (115); the BIS debt service ratio (32).
+
+**The tiers with every area read** (the tier rule of the morning, unchanged; `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/economies - companies, series on disk, sources read, tier.tsv` in the folder named above):
+
+| Tier | Home economies with a company | Companies | Of them with profit, 5 or more fiscal years with a listed price |
+|---|---|---|---|
+| A | 22 (was 16) | 16,424 | 5,537 |
+| B | 16 (was 13) | 829 | 246 |
+| C | 3 (was 2) | 952 | 229 |
+| D | 26 (was 35) | 85 | 18 |
+| E | 9 (was 10) | 61 | 19 |
+| none | | 2,966 | 72 |
+
+Moved up: Czechia, Finland, Hungary, Norway, Portugal (D to A); the euro area as a whole, for companies that report in euros without an address in a member country (E to A); New Zealand, Thailand, Türkiye (D to B); the Russian Federation (D to C). The Philippines stays in D under this rule, because the rule asks for the BIS series of private debt and the BIS has none for the Philippines; section 16.2 names the national series that would stand in its place.
+
+**Families still without a reading, for the economies with 5 or more companies outside tier A:**
+
+- Household income by the quarter: Hong Kong, Israel, Singapore, Brazil, Malaysia, Switzerland, Mexico, Taiwan, Luxembourg, India, South Korea, Argentina, South Africa, Colombia, the Russian Federation, Indonesia, the Philippines, New Zealand, Thailand, Türkiye, and the tier D and E economies. Sections 16.4 and 16.5 say what national sources were found.
+- Output and consumer spending by the quarter: China and Malaysia (not in the IMF's copy at DBnomics nor in the OECD's sets read); Taiwan; the United Arab Emirates, Peru, the Dominican Republic, Georgia, Macao and Puerto Rico; consumer spending also for the Russian Federation.
+- The BIS debt series: Taiwan, the Philippines, the United Arab Emirates, Peru, Cyprus, the Dominican Republic, Georgia, Macao, Puerto Rico.
+- Publication dates for output: China, Hong Kong, Singapore, Malaysia, Taiwan, India, Argentina, Thailand, the Russian Federation, the Philippines and the tier D and E economies.
+- A policy rate of their own is missing for Ireland, Luxembourg, Finland and Cyprus, which are members of the euro area; the BIS has the euro area's rate. It is also missing for Singapore, Taiwan, the United Arab Emirates, the Dominican Republic, Georgia, Macao and Puerto Rico (for Singapore, M: its central bank steers the exchange rate and sets no policy rate).
+- Puerto Rico (14 companies), the U.S. Virgin Islands and Guam have none of the series under their own codes. They use the U.S. dollar; whether their companies are read with the series of the United States is not ruled.
+
+### 16.4 Official sources in Asia and the Pacific (A, S078, part 1, unless marked)
+
+| Economy | Household income by the quarter | Other families asked |
+|---|---|---|
+| Taiwan | yearly only (DGBAS, Survey of Family Income and Expenditure) | found, each read on the page by the agent: DGBAS quarterly GDP and private consumption, seasonally adjusted, chained (2021); consumer prices by the month; the central bank's discount rate (dated changes from 2008); the finance ministry's debt by the month; the central bank's "Claims on Private Sector" by the month; release calendars. First periods of the quarterly files not seen |
+| China | found: National Bureau of Statistics, per capita disposable income of residents, released each quarter as a sum from January (not a single quarter), nominal with real growth | quarterly GDP as growth rates and current-price levels, no constant-price level; no quarterly consumption in the accounts (a per-person survey series exists); consumer prices by the month as percentage changes; loan prime rate by the month; central government debt by the quarter; loans by the month |
+| Malaysia | yearly only (household income survey) | quarterly real GDP by kind of expenditure, with private final consumption, at constant 2015 prices: **C**, read by the AI at the public interface of data.gov.my on 2026-11-27: the first rows are dated 2015-01-01 and the last 2026-07-01, so the data set does not reach back to 2010; consumer prices by the month from 1980; overnight policy rate decisions from 2004; central government debt by the quarter; credit by the month; data under CC BY 4.0 |
+| Hong Kong | a survey series: median monthly household income by the quarter (General Household Survey); not disposable income | |
+| Singapore | found: "Personal Disposable Income and Saving", a quarterly release; first period not seen | |
+| South Korea | found: the statistics agency's household income and expenditure survey by the quarter (income per household); the Bank of Korea was also named | |
+| India | yearly only (National Accounts Statistics) | |
+| Indonesia | possibly by the quarter in the statistics office's integrated accounts by sector, 2016 on; from search snippets only, the site refused access; needs checking | |
+
+Pages that refused the agent's tools, which it did not get around: psa.gov.ph and openstat.psa.gov.ph (HTTP 403), bps.go.id (403), bi.go.id (connection reset), one page of stat.gov.tw (403); pages of SingStat's table builder and of Hong Kong's statistics department returned no text.
+
+### 16.5 Official sources in other regions, and three international sources (A, S078, part 2, unless marked)
+
+**Household income by the quarter:**
+
+| Economy | Found | Series | How the agent knows |
+|---|---|---|---|
+| Brazil | yes, by the month | Banco Central do Brasil, gross disposable national income of households ("RNDBF"), series 29029, 29023 and 29027 of its time series system, from March 2003 to September 2026 | read on the page and at the bank's interface |
+| Mexico | yes | INEGI, quarterly accounts by institutional sector (base 2018), from 2008 Q1; also in the OECD's quarterly accounts by sector, 2008 Q1 to 2026 Q1 | titles read on the page; the spans at the OECD's interface |
+| Colombia | yes | DANE, quarterly national accounts by institutional sector; in the OECD's set 2016 Q1 to 2026 Q2 | read on the page and at the OECD's interface |
+| South Korea | yes | in the OECD's quarterly accounts by sector, 2010 Q1 to 2024 Q4 (section 16.4 names the national survey) | read at the OECD's interface |
+| South Africa | yes | South African Reserve Bank, Quarterly Bulletin, disposable income of households | search summaries only |
+| Argentina | a survey measure only | INDEC, income per person from the household survey of 31 urban areas, by the quarter | search summaries only |
+| Switzerland | yearly only | Federal Statistical Office, sequence of accounts by sector, 1995 to 2025; an experimental quarterly table per household, 2020 Q1 to 2023 Q2 | read on the page |
+| Luxembourg | yearly only | STATEC, annual sector accounts; Eurostat marks its quarterly values as not for publication | read on the page |
+| Israel | not found at the sites searched | the Bank of Israel has a table "Private Disposable Income, Consumption, And Saving" whose clock was not read | read on the page |
+
+Release calendars or kept earlier editions were found for all eight economies of this table that were asked (Brazil, Mexico, Argentina, Colombia, Switzerland in part, Luxembourg, Israel in part, South Africa).
+
+**The OECD's quarterly accounts by institutional sector** (data flow `DSD_NASEC1@DF_QSA` of the agency OECD.SDD.NAD, 41 area codes): gross disposable income of households and NPISH is there for South Korea, Mexico and Colombia; Brazil is in the flow without that item; South Africa and Luxembourg have it for the whole economy only; Switzerland and Israel are not in the flow. **C** for the presence of the three: the AI read the same data set at DBnomics on 2026-11-27 in the browser (selection: by the quarter, item B6G, sector S1M; 106 series; 29 area codes, among them KOR, MEX and COL; indexed by DBnomics on 2026-06-04; nothing saved to disk). **Under the tier rule this would move South Korea, Mexico and Colombia from tier B to tier A** (21, 38 and 11 companies). The tiers of section 16.3 were computed before this was known and were not computed again.
+
+**The euro area as one economy** (Eurostat, read at its interface by the agent; area code EA21, "Euro area – 21 countries (from 2026)"): gross disposable income of households and NPISH by the quarter, nominal, 1999 Q1 to 2026 Q2 (`nasq_10_nf_tr`), and real per person as an index (`nasq_10_ki`); real GDP by the quarter 1995 Q1 to 2026 Q3 and real household consumption 1995 Q1 to 2026 Q2 (`namq_10_gdp`); consumer prices by the month, January 1996 to October 2026 (`prc_hicp_minr`). The ECB's own data portal answered every call with HTTP 503.
+
+**The IMF's data after "International Financial Statistics"** (read by the agent at the public interface `api.imf.org`, SDMX 2.1, no account): quarterly national accounts are the data flow QNEA (version 7.0.0) of the agency IMF.STA; consumer prices the flow CPI (5.0.0); the Global Debt Database the flow GDD (2.0.0) of IMF.FAD, by the year. **China is in the quarterly accounts with real GDP and without household consumption. Malaysia is in with both** (household consumption 2015 Q1 to 2026 Q1). Taiwan has a code and no series in these two flows; the World Economic Outlook has yearly series for it. This closes the gap of section 15.1 for Malaysia's output and consumption from 2015 on and for China's output; whether the gate reaches `api.imf.org` was not tried.
+
+### 16.6 What is still missing after this research
+
+- **Household income by the quarter:** Taiwan, Malaysia, India, the Philippines, Switzerland and Luxembourg have yearly accounts only; Israel was not found; Hong Kong and Argentina have survey series of another kind; Indonesia is unclear; China's series is a sum from January.
+- **Malaysia before 2015:** the quarterly real GDP of both sources read begins in 2015 Q1.
+- **Publication-date editions** outside the OECD's set of revisions: release calendars exist for every economy asked, and dated releases stay online, but no source of earlier values as a data set was found.
+- **Taiwan** is in none of the international sets read except exchange rates, the IMF's consumer prices at DBnomics and the yearly World Economic Outlook; its series are at its own agencies (section 16.4).
+- **Not done:** no series of values was fetched; no point marked A was read by the AI at the source except Malaysia's quarterly GDP; first and last periods are known only where the tables say so.
+
+## 17. Added 2026-11-30: the IMF's data portal, read at the student's order (decision record, entries 411 and 412)
+
+Source S079. The AI's note with the numbers and their check: `Ad hoc/2026-11-30 IMF data for the gaps of the economies/note (written by the AI, 2026-11-30).md`.
+
+- **What the portal is.** data.imf.org lists 117 data sets; its interface for programs (api.imf.org) lists 233 data flows and answers the download gate. The IMF's DataMapper (S040) refuses the gate; the data portal is another interface of the IMF.
+- **What it fills for the 40 covered economies.** The IMF's columns of government debt (E01: World Economic Outlook, all 40) and of private debt (E02: Global Debt Database, 39, not the euro area as a whole); real GDP by the quarter (38 with 48 or more of 64 quarters) and real private consumption by the quarter (37).
+- **What it does not fill.** Household income (E04), consumer spending by category (E06) and wages (E07: a wage rate with enough periods for 4 economies). Hong Kong's quarterly accounts are listed without values; China has no quarterly consumption; Malaysia's quarterly accounts begin in 2015.
+- **After this section was written** the student decided (09:57 on 2026-11-30, decision record, entry 413) that the IMF's yearly debt series may stand in for the BIS's quarterly one in tiers B and C. 64 economies are covered since then; `Collection coverage.md` has the rule and the numbers. The two points around this one describe the state before that decision.
+- **Economies outside coverage.** None reaches tier B or C under the tier rule, which asks for the BIS's quarterly series of private debt. With the IMF's yearly debt series in its place, 16 economies would have everything else that tier B asks for and 12 more what tier C asks for; 8 would not (Taiwan and Puerto Rico among them). Counts of companies: the note, point 5.
+- **Addition to section 16:** its last list says that Taiwan is in the IMF's consumer prices at DBnomics. The IMF's own consumer price data set, read on 2026-11-30, holds no series for Taiwan; the two statements are about two different copies of the IMF's data.

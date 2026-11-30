@@ -23,8 +23,10 @@ import importlib.util
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 import zlib
 from pathlib import Path
@@ -193,7 +195,26 @@ def main() -> int:
             outcome = "refused"
         report(case_id, what, "refused", outcome)
 
-    print(f"tests | {len(screening_cases) + 1 + len(host_cases) + 2 + 2 + 1 + 3 + 6 + 3 + 3 + 3} | failures | {failures}")
+    # One fetch at a time (added 2026-11-27): a second caller waits until the first has let go of the lock, and two fetches start at least the gap apart.
+    lock_folder = folder / "lock test"
+    holder_code = ("import importlib.util, sys, time; from pathlib import Path; "
+                   f"spec = importlib.util.spec_from_file_location('gate_for_lock_test', {str(gate.__file__)!r}); g = importlib.util.module_from_spec(spec); sys.modules[spec.name] = g; spec.loader.exec_module(g); "
+                   f"h = g.take_fetch_lock(Path({str(lock_folder)!r}), 0.0); print('held', flush=True); time.sleep(1.5)")
+    holder = subprocess.Popen([sys.executable, "-I", "-B", "-c", holder_code], stdout=subprocess.PIPE, text=True)
+    holder.stdout.readline()
+    started = time.time()
+    handle = gate.take_fetch_lock(lock_folder, 0.5)
+    waited = time.time() - started
+    handle.close()
+    holder.wait(timeout=30)
+    report("T31.1", "a second fetch waits until the first has ended", True, waited >= 1.0)
+    started = time.time()
+    again = gate.take_fetch_lock(lock_folder, 0.5)
+    second_wait = time.time() - started
+    again.close()
+    report("T31.2", "two fetches start at least the gap apart", True, 0.3 <= second_wait < 1.5)
+
+    print(f"tests | {len(screening_cases) + 1 + len(host_cases) + 2 + 2 + 1 + 3 + 6 + 3 + 3 + 3 + 2} | failures | {failures}")
     if arguments.remove_temporary_files:
         for path in folder.rglob("*"):
             if path.is_file():

@@ -1,0 +1,17 @@
+psa_series_growth_after_consumer_price_inflation	world_bank_series	years	years_with_both	correlation	mean_absolute_difference_points
+households: gross disposable income (final consumption plus gross saving)	real household consumption, growth in percent (World Bank)	2001 to 2025	25	0.820	1.726
+households: gross disposable income (final consumption plus gross saving)	real household consumption, growth in percent (World Bank)	2010 to 2025	16	0.894	1.436
+households: gross disposable income (final consumption plus gross saving)	GNI per person, constant dollars, growth in percent (World Bank)	2001 to 2025	25	0.841	1.517
+households: gross disposable income (final consumption plus gross saving)	GNI per person, constant dollars, growth in percent (World Bank)	2010 to 2025	16	0.959	1.095
+households: gross disposable income (final consumption plus gross saving)	adjusted net national income per person, growth in percent (World Bank)	2001 to 2025	21	0.761	2.238
+households: gross disposable income (final consumption plus gross saving)	adjusted net national income per person, growth in percent (World Bank)	2010 to 2025	12	0.900	1.979
+households: gross disposable income (final consumption plus gross saving)	real GDP growth, percent (World Bank)	2001 to 2025	25	0.739	2.214
+households: gross disposable income (final consumption plus gross saving)	real GDP growth, percent (World Bank)	2010 to 2025	16	0.842	1.895
+household final consumption expenditure	real household consumption, growth in percent (World Bank)	2001 to 2025	25	0.963	0.546
+household final consumption expenditure	real household consumption, growth in percent (World Bank)	2010 to 2025	16	0.995	0.290
+GDP at current prices	real GDP growth, percent (World Bank)	2001 to 2025	25	0.968	0.843
+GDP at current prices	real GDP growth, percent (World Bank)	2010 to 2025	16	0.987	0.847
+compensation of employees paid by resident producers	real GDP growth, percent (World Bank)	2001 to 2025	25	0.778	1.975
+compensation of employees paid by resident producers	real GDP growth, percent (World Bank)	2010 to 2025	16	0.889	1.555
+non-financial corporations: gross operating surplus	real GDP growth, percent (World Bank)	2001 to 2025	25	0.782	3.441
+non-financial corporations: gross operating surplus	real GDP growth, percent (World Bank)	2010 to 2025	16	0.864	3.225

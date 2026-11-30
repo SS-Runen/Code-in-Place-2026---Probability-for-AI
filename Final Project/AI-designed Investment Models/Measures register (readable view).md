@@ -10,8 +10,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts; statement lines; report text
 - **Decided in:** decision record, entries 189 to 191 and 219; `Measures catalogue.md`, section 2.3
 - **Source of the definition:** the student's definition; tags S029
-- **Program:** `General tools/find_company_profit.py` (nine methods); `General tools/search_filing_text_for_profit.py`; readers of report text as for total assets
-- **Values on disk:** `Processed data/Company profit/profit by company and year.tsv`, `Processed data/Company profit/companies and profit.tsv`
+- **Program:** `General tools/find_company_profit.py` (nine methods); `General tools/search_filing_text_for_profit.py`; readers of report text as for total assets UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Company profit/profit by company and year.tsv`, `Processed data/Company profit/companies and profit.tsv` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: profit stands with the other measures in `Processed data/Tables of measures/company measures by fiscal year.tsv`; for the companies read from report text in `Processed data/Tables of measures/company measures from report text.tsv`.
 - **Used in the project:** the profit of the goal; a company without it goes on `Processed data/Essential items/companies left out (list only, nothing was cut).tsv`; numerator of return on assets and return on equity
 
 ### C02 Total assets (company item)
@@ -20,8 +20,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts; statement lines; report text
 - **Decided in:** `Coverage and spreads.md`, section 1 (ruling of 19:38 on 2026-11-25); decision record, entry 233 ("Read them first")
 - **Source of the definition:** S029, S051, S053
-- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py`
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`)
+- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** one of the ten items; denominator of return on assets, of the bank columns and of equity against total assets; a company is left out only if nothing discloses it directly or indirectly
 
 ### C03 Equity (company item)
@@ -30,8 +30,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts; statement lines; report text
 - **Decided in:** `Coverage and spreads.md`, section 1; decision record, entry 233
 - **Source of the definition:** S029, S051, S053
-- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py`
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`)
+- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** one of the ten items; denominator of return on equity; numerator of equity against total assets
 
 ### C04 Cash from operations (company item)
@@ -40,8 +40,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts; statement lines; report text
 - **Decided in:** `Coverage and spreads.md`, section 1; decision record, entries 233 and 302
 - **Source of the definition:** S029, S051, S053
-- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py`
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`)
+- **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** one of the ten items; first term of free cash flow. The ruling of entry 302 is applied in the independent reader and in the instructions for agents; the tagged-fact tables and the pattern reader were made before it and do not apply it
 
 ### C05 Share pay (company item)
@@ -50,8 +50,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tag `ShareBasedCompensation`
 - **Decided in:** `Rulings on measures and what followed.md`, sections 3 and 14; `Coverage and spreads.md`, section 1
 - **Source of the definition:** S029
-- **Program:** counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`; no program builds values
-- **Values on disk:** no table of values built; counts only
+- **Program:** `General tools/find_item_values.py` (values by fiscal year); `General tools/build_measure_tables.py` (table); counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item C05) and `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** one of the ten items; the student's fourth guess (`Measures catalogue.md`, section 7)
 
 ### C06 Buybacks (company item)
@@ -60,8 +60,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tag `PaymentsForRepurchaseOfCommonStock`
 - **Decided in:** `Rulings on measures and what followed.md`, sections 3 and 14; `Coverage and spreads.md`, section 1
 - **Source of the definition:** S029
-- **Program:** counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`; no program builds values
-- **Values on disk:** no table of values built; counts only
+- **Program:** `General tools/find_item_values.py` (values by fiscal year); `General tools/build_measure_tables.py` (table); counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item C06) and `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** one of the ten items
 
 ### C07 Capital expenditure (company item)
@@ -70,8 +70,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts; statement lines; report text
 - **Decided in:** decision record, entries 234 and 239; `Coverage and spreads.md`, section 1
 - **Source of the definition:** S029, S053
-- **Program:** `General tools/find_physical_assets_and_capex.py`; readers of report text as for total assets
-- **Values on disk:** `Processed data/Essential items/physical assets and capital expenditure by company.tsv`; the zero rule is not yet applied
+- **Program:** `General tools/find_physical_assets_and_capex.py`; readers of report text as for total assets UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/physical assets and capital expenditure by company.tsv`; the zero rule is not yet applied UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`; the zero rule is still not applied (a missing value stays empty).
 - **Used in the project:** one of the ten items; second term of free cash flow
 
 ### C08 Purchase obligations off the balance sheet (company item)
@@ -80,8 +80,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** commitment tags sorted into families; passages of report text
 - **Decided in:** `Banks and insurers.md`, section 6; `Coverage and spreads.md`, section 1; `Work in progress.md`, section 3
 - **Source of the definition:** S029
-- **Program:** `General tools/find_commitment_facts.py`, `General tools/choose_commitment_tags.py`, `General tools/search_filing_text_for_commitments.py`
-- **Values on disk:** `Processed data/Commitments/commitment tags.tsv`; no values table
+- **Program:** `General tools/find_commitment_facts.py`, `General tools/choose_commitment_tags.py`, `General tools/search_filing_text_for_commitments.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Commitments/commitment tags.tsv`; no values table UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values of the total tags of each family are in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (items named C08 total); no measure is built from them.
 - **Used in the project:** one of the ten items
 
 ### C09 Lease liabilities (company item)
@@ -90,8 +90,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tag `OperatingLeaseLiability` and notes before 2019
 - **Decided in:** `Coverage and spreads.md`, section 1; `Measures catalogue.md`, sections 2.1 and 6
 - **Source of the definition:** S029
-- **Program:** counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`; no program builds values
-- **Values on disk:** no table of values built; counts only
+- **Program:** `General tools/find_item_values.py` (values by fiscal year); `General tools/build_measure_tables.py` (table); counts by `Ad hoc/2026-11-25 Coverage and spreads/extract_annual_items.py`
+- **Values on disk:** four items that are not combined (operating lease liability, lease liabilities under international standards, finance lease liability, future minimum operating lease payments of the notes) in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and as columns of `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** one of the ten items
 
 ### C10 Number of shares (company item)
@@ -100,8 +100,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts (family "shares"); cover page of a report
 - **Decided in:** `Coverage and spreads.md`, section 1
 - **Source of the definition:** S029
-- **Program:** `General tools/find_essential_items.py`; `General tools/read_values_from_report_text.py` (cover page; 2 of 13 sampled picks wrong, `Values from report text.md`)
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Values from report text/chosen values.tsv`
+- **Program:** `General tools/find_essential_items.py`; `General tools/read_values_from_report_text.py` (cover page; 2 of 13 sampled picks wrong, `Values from report text.md`) UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Values from report text/chosen values.tsv` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: five candidates by fiscal year (balance-sheet count, cover-page count with its date, weighted average basic and diluted, shares issued) are in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`; which one counts is not ruled.
 - **Used in the project:** one of the ten items; with a price it gives market value
 
 ### C13 Free cash flow (built from company items)
@@ -110,8 +110,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** C04 − C07
 - **Decided in:** `Banks and insurers.md`, section 6 (stays in, also for banks and insurers)
 - **Source of the definition:** S031 (SEC staff: the typical calculation; "does not have a uniform definition")
-- **Program:** none yet
-- **Values on disk:** not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv`, there only in a column that names its assumption on the sign of capital expenditure
 - **Used in the project:** column for all companies; possible denominator of Price per profit (P04)
 
 ### C14 Return on assets (built from company items)
@@ -120,8 +120,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** C01 / C02
 - **Decided in:** `Banks and insurers.md`, section 10
 - **Source of the definition:** common formula from the AI's memory, no source read (`Measures catalogue.md`, section 2.2)
-- **Program:** none yet
-- **Values on disk:** not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv`
 - **Used in the project:** column for all companies
 
 ### C15 Return on equity (built from company items)
@@ -130,8 +130,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** C01 / C03
 - **Decided in:** `Banks and insurers.md`, section 10
 - **Source of the definition:** common formula from the AI's memory, no source read
-- **Program:** none yet
-- **Values on disk:** not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv`
 - **Used in the project:** column for all companies
 
 ### C16 Equity against total assets (built from company items)
@@ -140,8 +140,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** C03 / C02
 - **Decided in:** `Banks and insurers.md`, section 10
 - **Source of the definition:** the AI's formula
-- **Program:** none yet
-- **Values on disk:** not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv`
 - **Used in the project:** column for all companies
 
 ### B01 Efficiency ratio (banks and lenders)
@@ -150,8 +150,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tag families "bank_nonint_exp", "bank_interest", "bank_nonint_inc"
 - **Decided in:** `Banks and insurers.md`, sections 8 and 10
 - **Source of the definition:** S062 (FDIC), `Banks and insurers.md`, section 9
-- **Program:** raw items by `General tools/find_essential_items.py`; ratio not built
-- **Values on disk:** raw items in `Processed data/Essential items/items by company.tsv`; ratio not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** the ratio in `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); its raw items in `Processed data/Company item values/item values by company and fiscal year.tsv.gz`
 - **Used in the project:** separate column for banks and lenders
 
 ### B02 Net interest income against total assets (banks and lenders)
@@ -160,8 +160,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** family "bank_interest"; C02
 - **Decided in:** `Banks and insurers.md`, sections 8 and 10
 - **Source of the definition:** S062
-- **Program:** raw items by `General tools/find_essential_items.py`; ratio not built
-- **Values on disk:** ratio not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** the ratio in `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); its raw items in `Processed data/Company item values/item values by company and fiscal year.tsv.gz`
 - **Used in the project:** separate column for banks and lenders
 
 ### B03 Deposits against total assets (banks and lenders)
@@ -170,8 +170,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** family "bank_deposits"; C02
 - **Decided in:** `Banks and insurers.md`, sections 8 and 10
 - **Source of the definition:** S062
-- **Program:** raw items by `General tools/find_essential_items.py`; ratio not built
-- **Values on disk:** ratio not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** the ratio in `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); its raw items in `Processed data/Company item values/item values by company and fiscal year.tsv.gz`
 - **Used in the project:** separate column for banks and lenders
 
 ### I01 Claims against premiums (insurers)
@@ -180,8 +180,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** families "ins_claims", "ins_premiums"
 - **Decided in:** `Banks and insurers.md`, sections 8 and 10
 - **Source of the definition:** S063 (NAIC), `Banks and insurers.md`, section 9
-- **Program:** raw items by `General tools/find_essential_items.py`; ratio not built
-- **Values on disk:** ratio not built
+- **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
+- **Values on disk:** the ratio in `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); its raw items in `Processed data/Company item values/item values by company and fiscal year.tsv.gz`
 - **Used in the project:** separate column for insurers
 
 ### E01 Government debt (economy)
@@ -190,8 +190,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** BIS total credit to general government; IMF `GGXWDG_NGDP`
 - **Decided in:** `Rulings on measures and what followed.md`, sections 13 and 30 (entry 62)
 - **Source of the definition:** S034, S041 (BIS); S040 (IMF)
-- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet
-- **Values on disk:** BIS: `Data downloads/BIS/total credit_ general government nominal_ all countries.csv`; IMF: read in the browser, no file; no table under `Processed data/`
+- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** BIS: `Data downloads/BIS/total credit_ general government nominal_ all countries.csv`; IMF: read in the browser, no file; no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series. The IMF's column has no file on disk. UPDATE 2026-11-30 (decision record, entry 412), which replaces the last sentence: the IMF's column is on disk and in the table. File: `Data downloads/IMF/WEO general government gross debt as a share of GDP_ all areas_ by the year (2026-11-30).xml` (World Economic Outlook of October 2026, from the IMF's interface for programs, source S079). In the table: the rows with the source IMF and the series GGXWDG_NGDP, by the year, for every covered economy (40 when this was written; 64 since the coverage was widened on 2026-11-30, decision record, entry 413); years after an economy's latest actual year in the file are projections and are left out.
 - **Used in the project:** economic condition of a company's jurisdiction
 
 ### E02 Private debt (economy)
@@ -200,8 +200,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** BIS credit to the private non-financial sector; IMF `PVD_LS`; World Bank `FS.AST.PRVT.GD.ZS`
 - **Decided in:** decision record, entry 63; `Rulings on measures and what followed.md`, section 4
 - **Source of the definition:** S034, S041; S040; S033
-- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet
-- **Values on disk:** `Data downloads/BIS/total credit_ private non-financial_ all countries.csv`, `Data downloads/World Bank/data FS.AST.PRVT.GD.ZS 1990-2025.json`; no table under `Processed data/`
+- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** `Data downloads/BIS/total credit_ private non-financial_ all countries.csv`, `Data downloads/World Bank/data FS.AST.PRVT.GD.ZS 1990-2025.json`; no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series. The IMF's column has no file on disk. UPDATE 2026-11-30 (decision record, entry 412), which replaces the last sentence: the IMF's column is on disk and in the table. File: `Data downloads/IMF/Global Debt Database_ all series_ all areas_ by the year (2026-11-30).xml` (source S079). In the table: the rows with the source IMF and the series F3T4_PS_POGDP_PT (debt securities and loans of the private sector, percent of GDP: the series that this register calls PVD_LS, which is its code in the IMF's DataMapper), by the year to 2024, for every covered economy but the euro area as a whole (39 of 40 when this was written; 63 of 64 since the coverage was widened on 2026-11-30, decision record, entry 413).
 - **Used in the project:** economic condition of a company's jurisdiction
 
 ### E03 Real disposable personal income (United States) (economy)
@@ -210,8 +210,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** FRED `DSPIC96`, `A229RX0`
 - **Decided in:** `Measures catalogue.md`, sections 3.1 and 7
 - **Source of the definition:** S007, S008
-- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet
-- **Values on disk:** `Data downloads/BEA/NipaDataM.txt` holds, by the month, the BEA's series A067RX (disposable personal income, chained dollars) and A229RX (the same per person, chained 2017 dollars), found on 2026-11-27 under the order of decision record entry 368; that these are the series behind FRED's `DSPIC96` and `A229RX0` is the AI's reading of codes and labels, not compared value by value; the FRED pages were read in the browser; no table under `Processed data/`
+- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** `Data downloads/BEA/NipaDataM.txt` holds, by the month, the BEA's series A067RX (disposable personal income, chained dollars) and A229RX (the same per person, chained 2017 dollars), found on 2026-11-27 under the order of decision record entry 368; that these are the series behind FRED's `DSPIC96` and `A229RX0` is the AI's reading of codes and labels, not compared value by value; the FRED pages were read in the browser; no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series.
 - **Used in the project:** economic condition; named in the project description
 
 ### E04 Household income outside the United States (economy)
@@ -220,8 +220,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** Eurostat, OECD
 - **Decided in:** `Rulings on measures and what followed.md`, sections 6 and 16
 - **Source of the definition:** see those sections
-- **Program:** none yet
-- **Values on disk:** no values downloaded (data set descriptions only in `Data downloads/DBnomics/`); read on 2026-11-27 (S075): the OECD's household dashboard has the series by the quarter for 25 areas
+- **Program:** `General tools/economy_files.py` (functions psa_yearly_table and psa_series) for the Philippine yearly accounts; none yet for the other areas UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** no values downloaded (data set descriptions only in `Data downloads/DBnomics/`); read on 2026-11-27 (S075): the OECD's household dashboard has the series by the quarter for 25 areas; added 2026-11-27 (entry 378): on disk for the Philippines only, the yearly income and outlay account of households of the Philippine Statistics Authority, 2000 to 2025, at current prices, in `Data downloads/PSA/` (S076; downloaded by the student); the lists of areas of the data sets are on disk as files (S077): the OECD's household dashboard has the series by the quarter for 23 of the areas that the project's codes cover, and Eurostat's quarterly accounts by sector have it for 20 UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series.
 - **Used in the project:** economic condition outside the United States
 
 ### E05 Private GDP generation (economy)
@@ -230,8 +230,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** FRED `LB0000031Q020SBEA`; `A195RX1Q020SBEA`; `GDP`, `GDPC1` with `GCE`, `GCEC1`
 - **Decided in:** decision record, entry 63
 - **Source of the definition:** series pages, S032
-- **Program:** none yet
-- **Values on disk:** United States: read in the browser; no file. Other economies, read on 2026-11-27 (S075), nothing downloaded: GDP by the quarter in the OECD's quarterly national accounts (57 areas) and in the IMF's International Financial Statistics as DBnomics holds them (71 areas); no table under `Processed data/`
+- **Program:** none yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** United States: read in the browser; no file. Other economies, read on 2026-11-27 (S075), nothing downloaded: GDP by the quarter in the OECD's quarterly national accounts (57 areas) and in the IMF's International Financial Statistics as DBnomics holds them (71 areas); no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series. The U.S. candidates are in `Data downloads/BEA/NipaDataQ.txt` (fetched 2026-11-27); outside the United States the table holds whole GDP, marked as not private.
 - **Used in the project:** economic condition
 
 ### E06 Real consumer spending by category (economy)
@@ -240,8 +240,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** BEA monthly tables
 - **Decided in:** `Rulings on measures and what followed.md`, sections 7 and 18
 - **Source of the definition:** see those sections
-- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet
-- **Values on disk:** `Data downloads/BEA/NipaDataM.txt`; no table under `Processed data/`
+- **Program:** reader of the downloaded file: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** `Data downloads/BEA/NipaDataM.txt`; no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series.
 - **Used in the project:** economic condition
 
 ### E07 Real wages (economy)
@@ -250,8 +250,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** `LEU0252881500Q`, `LEU0262881500Q`; `PCEPI`
 - **Decided in:** `Rulings on measures and what followed.md`, section 17
 - **Source of the definition:** S042 and the series pages
-- **Program:** reader of the BEA's monthly file for the price index: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet
-- **Values on disk:** the PCE price index is in `Data downloads/BEA/NipaDataM.txt` (the BEA's series DPCERG, by the month); the two earnings series were read in the browser and are not on disk; no table under `Processed data/`
+- **Program:** reader of the BEA's monthly file for the price index: `General tools/economy_files.py` (since 2026-11-27); no program builds a table yet UPDATE 2026-11-27 (entry 401): fetched by `General tools/fetch_economy_series.py`; table by `General tools/build_measure_tables.py` (command economies).
+- **Values on disk:** the PCE price index is in `Data downloads/BEA/NipaDataM.txt` (the BEA's series DPCERG, by the month); the two earnings series were read in the browser and are not on disk; no table under `Processed data/` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values for the covered economies are in `Processed data/Tables of measures/economy measures.tsv`, each row with its source and series. The two earnings series are on disk through DBnomics in `Data downloads/DBnomics/` (fetched 2026-11-27).
 - **Used in the project:** economic condition
 
 ### E08 Link from a company to a jurisdiction (economy)
@@ -270,8 +270,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** month-end prices
 - **Decided in:** `Stage 5 report.md`, sections 9 and 10
 - **Source of the definition:** the AI's formula (`Measures catalogue.md`, section 4.2)
-- **Program:** none yet
-- **Values on disk:** prices on disk for 7 symbols only (`Data downloads/Tiingo/`); the fetch of all prices is not ordered
+- **Program:** `General tools/price_collection.py` (fetch inside the providers' limits); `General tools/build_measure_tables.py` (command prices)
+- **Values on disk:** `Processed data/Tables of measures/month-end prices and price changes.tsv.gz`: holding periods of 1 to 60 months for the companies whose prices are fetched (121 covered companies had a row at 18:21 on 2026-11-27; the fetch goes on inside the providers' limits, and the count of the last build stands in `Processed data/Tables of measures/record of the price tables.json`; entry 401 wrote 126, which counted companies with a price file, also where the file held no prices of the company), only from Tiingo files that pass a test of their split factors; since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** one of the two outcomes, each scored on its own
 
 ### P02 Price change with dividends (price side)
@@ -280,8 +280,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** adjusted month-end prices
 - **Decided in:** `Stage 5 report.md`, section 10
 - **Source of the definition:** S022 (how Tiingo adjusts); formula the AI's
-- **Program:** none yet
-- **Values on disk:** as P01
+- **Program:** `General tools/price_collection.py` (fetch inside the providers' limits); `General tools/build_measure_tables.py` (command prices)
+- **Values on disk:** `Processed data/Tables of measures/month-end prices and price changes.tsv.gz`: as P01, from the files of both providers; since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** the second of the two outcomes
 
 ## Status: used by a rule (2)
@@ -292,8 +292,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts under a wide net of tags; statement lines; report text
 - **Decided in:** decision record, entries 238, 240, 242, 344
 - **Source of the definition:** S029, S053
-- **Program:** `General tools/find_revenue.py`; readers of report text as for total assets
-- **Values on disk:** `Processed data/Essential items/revenue by company.tsv`
+- **Program:** `General tools/find_revenue.py`; readers of report text as for total assets UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/revenue by company.tsv` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** a company with no revenue that can be found or worked out, and no legitimate reason, goes on the list of companies left out; a company before its first sale is kept. Also the denominator of the margins (N02 to N04), which are not ruled on. For banks, lenders, insurers, funds, trusts and similar businesses a missing line of total revenue is a legitimate missing item: the company is kept and no revenue is worked out from other lines (the student's ruling of 15:27 on 2026-11-26, decision record, entry 344).
 
 ### C12 Physical assets (company item used by a rule)
@@ -302,8 +302,8 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Built from:** tagged facts (family "ppe"); statement lines; report text
 - **Decided in:** decision record, entry 234
 - **Source of the definition:** S029, S053
-- **Program:** `General tools/find_physical_assets_and_capex.py`; readers of report text
-- **Values on disk:** `Processed data/Essential items/physical assets and capital expenditure by company.tsv`
+- **Program:** `General tools/find_physical_assets_and_capex.py`; readers of report text UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
+- **Values on disk:** `Processed data/Essential items/physical assets and capital expenditure by company.tsv` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** evidence for the rule on capital expenditure: whether a company legitimately has no long-lived physical assets
 
 ## Status: helper, no measure (3)

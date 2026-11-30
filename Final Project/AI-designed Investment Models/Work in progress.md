@@ -332,3 +332,329 @@ How a commitment enters a measure of profit or cash flow, which penalties count,
 - The AI committed the records, helper files, new code, the master split, the records of the downloads, the log evidence and the one-off work with the agent answers. What is in git, what was committed although the AI is not sure it is needed, and what was left out is in `File index.md`, section "What is in git". The hash is in the decision record, in the entry after entry 376.
 - Not committed and still on disk: `Processed data/`, the downloaded data, the keys, the report texts.
 - The AI did not push. The student plans to push and to delete code that is no longer needed afterwards.
+
+## Added 2026-11-27 at 13:45: the Philippines, the catalogue, what is processed and checked, tiers, cost of the remaining work (decision record, entries 378 to 380 and the AI's entries after them)
+
+- **The orders** (entries 378 to 380): update the catalogue with research; assess the Philippines with the PSA files the student downloaded; say how much is processed and checked; estimate time and cost of the remaining work; permission to analyse what leaving out tiers loses; hand rote work to cheaper helper agents or to scripts where quality does not fall.
+- **Read first:** `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/report (written by the AI, 2026-11-27).md`, section 0. Its numbers are recomputed by `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/check_report_numbers.py` (103 checks; planted-error mode).
+- **On disk now:** `Data downloads/PSA/` (the student's 11 files, copied in with hash checks; the originals are untouched in the student's folder of downloads, and deleting them is the student's); 25 lists of areas in `Data downloads/DBnomics/`; the SEC's notes data of April 2026 again.
+- **Changed helper files:** `Data source catalogue.md` (new section 16), `SOURCES.md` (S076 to S078; a note in S048), `Measures register.tsv` (row E04) with its readable view written anew, `File index.md`, `Folder guide.md`. `General tools/economy_files.py` reads Excel files and the PSA's accounts (25 tests).
+- **Tiers with every area read** (the table `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/economies - companies, series on disk, sources read, tier.tsv` of that folder supersedes the morning's): A 22 economies, B 16, C 3, D 26, E 9. Not yet in that table: the OECD's quarterly accounts by sector would move South Korea, Mexico and Colombia from B to A (catalogue, section 16.5).
+- **Corrections on record** (report, section 9): the morning's size groups are wrong for companies that do not report in dollars; the effort level of helper agents started without a setting was "medium" by the transcripts.
+- **Nothing is decided.** Open for the student, as before: the way of narrowing the collection; the choices of the correctness check; whether the agent reads go on at line 1,014. New facts for these decisions: the report's sections 4.3, 5.4 and 6. Also the student's: whether the notes file (178 MB) and the superseded view of the register are deleted; whether any economy series is fetched.
+- **Missing stages of the pipeline, unchanged:** a program for the values of the other company items by fiscal year; a fetch of economy series; a fetch of prices. New and not built: a program that starts the agent reads without a main session (the report, section 6.2, computes what it would save).
+- **Helper agents of this job:** three, Sonnet 5.5 at maximum effort; their documents and task files are in the folder; what the AI checked in them is in the report's section 8 and in the decision record.
+- **Open and noticed at the end of this job (2026-11-27, 13:50):** `AI-NOTES.md`, the short list of at most 300 words, still shows the state of 2026-11-25 and stands at 297 words. Bringing it to today means cutting some of its lines; which ones is the student's choice, since the list serves the student's own statement on the use of AI. The AI changed nothing in it.
+- **Added at 14:22 on 2026-11-27 (entries 383 and 384): "no stock symbol" does not mean no traded stock.** It means the project's key has no row for the company. 4,939 of the 11,684 companies without a symbol state a public float above zero in tagged facts (4,794 of them with profit by fiscal year), and 1,047 of 1,860 report texts of companies without a symbol name a trading symbol and a market. The report of the folder named above has this as section 12; tables: `Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/companies without a symbol in the key that state a public float above zero.tsv` and the table of words in the report texts beside it. Not searched: the symbols of these companies, and a price source for them. Open for the student: whether a second key is built from the companies' own filings.
+
+## Added 2026-11-27 at 14:51: coverage cut to tiers A, B and C; the pipeline's rote steps given to programs (decision record, entry 385 and the AI's entries after it)
+
+- **The student decided (entry 385):** no second symbol key from the companies' own filings; tiers D and E "or lower" are out of data collection coverage; rote tasks go to scripts, and the AI may redesign the pipeline and edit helper files and memories for that; the main session may do a job itself when it is the best choice.
+- **Coverage now:** 18,205 companies in 41 home economies (tiers A, B, C). Outside: 3,112 companies (85 in tier D, 61 in tier E, 2,966 without a home economy; the last by the AI's reading of "or lower"). Nothing was deleted and no table was cut; the programs pass over what is outside. Read `Collection coverage.md`; the table is `Processed data/Collection coverage/companies.tsv`, written by `General tools/collection_coverage.py build`.
+- **Read before any collection job:** `Data collection pipeline.md`.
+- **Agent reads:** the loop is a program now, `Ad hoc/2026-11-26 Search methods/run_agent_reads.py` (dry run without `--run`). It was tested with a stand-in and NOT run: the run is still paused (entry 363). In coverage and without an answer: 715 requests; the next is line 1,015 of the fixed order (company 1433564), because line 1,014 is of a company outside coverage. What a read costs with the lean start is not measured yet; a first run of a few companies, at the student's word, would show it in the program's log.
+- **Tier C** (China, Malaysia, the Russian Federation): `Collection coverage.md`, section 6, says what an analysis would still need and how currency values come into common units (one fixed rate per currency; the yearly average of 2015 fits the World Bank's series).
+- **Open for the student:** whether Taiwan, the Philippines and Puerto Rico stay outside (`Collection coverage.md`, section 5); whether the agent reads resume, and with which limits; the missing programs of stages 6, 12, 13 and 14 of the pipeline file.
+
+## Added 2026-11-27 at 15:10: tier C stays; scripted fetch of economy series; missing measures; picking (decision record, entry 387 and the AI's entry after it)
+
+- **The student decided (entry 387):** the cost of a read is not measured yet (no agent read is run); tier C stays in coverage; economy data may be fetched by script.
+- **Built and run:** `General tools/fetch_economy_series.py` (stage 12 of `Data collection pipeline.md`). Six files fetched through the gate: the IMF's quarterly accounts for China, Malaysia and the Russian Federation, the OECD's household dashboard, and the IMF's real GDP and household consumption by the quarter from DBnomics. To fetch more, add a line to the list in the program and run `fetch`.
+- **Explored, nothing decided:** how a model is told that a measure is missing (report of the folder of 2026-11-27, section 13: a flag and a wider prediction, never zero) and how to pick what passes through the pipeline (section 14: every covered company outside the United States and a cut of the United States; few or no agent reads).
+- **Not done:** the tier table was not built again with the fetched series (Malaysia and the Russian Federation would move to tier B); prices, policy rates, exchange rates by the month and publication-date editions are not fetched; no company was drawn.
+
+## Added 2026-11-27 at 15:46: the student's plan to limit the list to processed companies; counts, what is missing, time (decision record, entries 390 to 393)
+
+- **The student's plan (entry 390), not an order yet:** limit analysis and collection to the companies processed so far in tiers A to C, and keep the companies of the United States that are processed. The student's goal as stated there: a profitability analysis and a prediction of the share price from the company and economy measures of `Measures register.tsv`.
+- **Counts** (`Ad hoc/2026-11-27 Target list (processed companies in tiers A to C)/note (written by the AI, 2026-11-27).md`; "processed so far" is the AI's reading): 17,490 companies in 40 home economies; 16,103 with a profit figure; 8,783 of those with a stock symbol. 715 companies of the report-text path wait for an agent read and would fall off the list, so no agent read would be needed.
+- **Fully processed: none.** Profit by fiscal year is in a table for 15,179; the values of the other company items are in no table (no program); prices are on disk for 4 companies (no program); no table of economy measures exists (no program).
+- **Time:** everything but prices is hours: a pass over the tagged facts takes about 4 minutes, the missing economy files minutes, the publication-date editions about 1.3 hours; the three programs are not written. Prices under the provider's free plan (500 different symbols a month): 21 months for the 10,369 symbols of the companies with a profit figure and a symbol; 3 months for the 923 companies outside the United States with 5 or more fiscal years of profit and a listed price; under the provider's paid plan, less than a month.
+- **"Free quota"** in the AI's earlier answer meant the price provider's limit, not the student's Claude seat.
+- **The student's clarification (entry 391):** "model" in the order of entry 387 means a prediction model, an AI model or a statistical model; the student prefers flagging among the ways the AI listed. The AI had read it so. Tested was one straight-line model, on simulated cells; no neural network or other learned model was run, and on the real training cells the ways could not be told apart.
+- **Corrections (entry 392):** real GDP by the quarter has 60 of 64 quarters for China and the Russian Federation, not 64 (that was GDP at current prices); symbols are now counted as different symbols that are in the provider's list.
+- **Open for the student:** whether the plan becomes the rule of the coverage table, and with which reading of "processed so far"; which companies get prices first under 500 symbols a month, or another way (the note, section 6); the rulings that the missing programs wait for (the note, section 5); how a missing measure is given to a model (flagging preferred; whether the prediction is also made wider is not decided).
+
+## Added 2026-11-27 at 16:07: coverage limited to the 16,103 processed companies that have a profit figure (decision record, entries 394 and 395)
+
+- **The student decided (entry 394):** “Yes, the 16,103” in answer to the AI's question whether to limit the coverage table to the 16,103 processed companies that have a profit figure. The plan of entry 390 is now the rule.
+- **The rule** (`Collection coverage.md`, section 3): a company is covered if its home economy is in tier A, B or C, it was processed when the list was limited, and it has a profit figure. What "processed" and "profit figure" mean is the AI's reading, which the student had before them.
+- **The table** `Processed data/Collection coverage/companies.tsv` was built anew at 16:03: 16,103 covered companies in 40 home economies (tier A 14,505, tier B 759, tier C 839; training side 12,870, test side 3,233). 2,102 companies of tiers A to C left coverage: 715 that waited for an agent read and 1,387 processed without a profit figure. Portugal has no covered company. Nothing was deleted; the earlier table is kept beside it under a name that says so.
+- **The list is fixed:** the coverage tool refuses a build that would change the set of covered companies unless `--covered-set-may-change` is given.
+- **Agent reads:** none is needed. All 810 requests without an answer are of companies outside coverage; the program of the reads finds nothing to do.
+- **Still to do for the covered companies** (nothing of it is ordered): the join of the report-text answers for 924 companies; the values of the company items other than profit; prices (8,783 covered companies have a symbol; 21 months under the price provider's free plan); the economy series that are not on disk and the table of measures. See `Ad hoc/2026-11-27 Target list (processed companies in tiers A to C)/note (written by the AI, 2026-11-27).md`, sections 3 to 6.
+- **Open for the student:** how prices are fetched under 500 symbols a month (the note, section 6); the rulings that the missing programs wait for (the note, section 5); how a missing measure is given to a model (flagging preferred, entry 391; whether the prediction is also made wider is not decided).
+
+## Added 2026-11-27 at 16:21: price sources and the targeting of the price collection (decision record, entries 396 and 397)
+
+- **The student asked** whether there is another source of prices, naming the Alpha Vantage key, and ordered mechanisms that make the companies targeted as diverse as possible, the data collected as telling as possible for profitability and price, and the use of tokens and limits efficient.
+- **Other sources:** Alpha Vantage (free key: 25 requests a day, monthly adjusted prices; the key goes only inside the address, which the student permitted for one trial only, entry 64; a new word is needed). Without limits but coarser, from the SEC: Form 13F values at quarter ends and the public float once a year (`Data source catalogue.md`). With both providers about 1,261 symbols a month instead of 500.
+- **Built, tested, not run:** `General tools/price_collection.py` (read `Data collection pipeline.md`, section 5). Weights measured on the training side: size 0.2368, kind 0.1698, industry division 0.0942, listing 0.0603, home economy 0.0339. Queue: 8,679 companies, 10,365 different symbols. The first 493 symbols (what is left of November at Tiingo) hold 478 companies in 38 home economies and 91.0 percent of F; a keyed random order holds 402 companies in 21 economies and 72.4 percent.
+- **Open for the student:** whether the fetch starts, and with how many symbols; whether Alpha Vantage is used (the key in the address); whether the features, the outcomes and F of the tool are the ones wanted. The register's rows P01 and P02 still name no program; they are to be updated when prices are fetched.
+
+## Added 2026-11-27 at 16:36: the student ordered the remaining collection; what runs and how to go on (decision record, entries 398 and 399)
+
+Written by the AI (Claude Fable 5.2). The student permitted (entry 398) the join of stage 10 if still needed, the values of the other company items (stage 6), prices (stage 13), all remaining economy series (stage 12) and the tables of measures (stage 14), adjusted to the providers' limits; and (entry 399) every available source, also Alpha Vantage with its key inside the address (only through the gate's option `--key-in-address-file`; the AI does not open the key file).
+
+**Order of work (a later session goes on at the first step that is not marked done):**
+
+1. Prices at Tiingo: first batch of 50 symbols started at 16:30 with `General tools/price_collection.py fetch --max-requests 50 --run` (log: `Processed data/Price collection/fetch log.tsv`). Then a paced loop (a new command of the price tool, to be written) that takes 50 symbols an hour until the month's 493 new symbols are used, and 25 symbols a day at Alpha Vantage (companies with a current ticker only, because Alpha Vantage gives a reused symbol's newest holder: its file for MON on disk is not Monsanto).
+2. The download gate gets a lock, so that two programs can never fetch at the same moment.
+3. Economy series: `General tools/fetch_economy_series.py list` shows what its list holds; the remaining series (prices by the month, policy rates, exchange rates, publication-date editions, household income of South Korea, Mexico and Colombia, the U.S. candidates for private GDP generation and for wages) are to be added to its list and fetched.
+4. Stage 6 (values of the other company items by fiscal year from the tagged facts), then the join of stage 10 for the 924 covered companies whose profit figure is only in the report-text run, then stage 14 (tables of measures). The open points of the register are not decided by the AI: the tables carry values and name what stays open.
+5. Records: log entry, pipeline file, file index, folder guide, this file.
+
+**Usage of the AI plan at 16:27:** five-hour limit 95 percent (new at 17:20), weekly 92 percent (new on 2026-11-29 at about 06:00), weekly Fable 61 percent. If the session stops at a limit, nothing is lost: every program reads what is on disk and goes on from there.
+
+## Added 2026-11-27 at 16:44: state when the usage limit was reached (decision record, entry 400)
+
+- **Running without the AI:** the economy fetch, `General tools/fetch_economy_series.py fetch --max 700`; output in `Processed data/Economy collection/`. If it was interrupted, the same command goes on where it stopped; a file named `STOP economy fetch` in `Data downloads/` ends the publication-date part.
+- **Prices:** 50 symbols on disk from the first batch. Next: `General tools/price_collection.py collect --hours <n>` (new; paces Tiingo at 50 an hour and Alpha Vantage at 25 a day; ends by itself; a file named STOP in `Processed data/Price collection/` ends it). Run its tests first (`General tools/test_price_collection.py`; result at 16:43: tests | 30 | failed | 0 ). Tiingo allows the next batch from about 17:33.
+- **Still to do, in this order:** update `Checks/check_price_queue.py` so that it counts price files of Alpha Vantage; stage 6 (values of the other company items); the join of stage 10; stage 14 (tables of measures); then the pipeline file, the file index, the folder guide, `SOURCES.md` and the register rows P01 and P02.
+- **For the student to decide:** whether the BLS file with the misleading name is retired; the stray folder moved to the AI's scratchpad needs nothing.
+
+## Added 2026-11-27 at 17:46: item values and tables of measures built; the price loop runs (decision record, entry 401)
+
+Written by the AI (Claude Fable 5.2). The student did not answer the question of 16:44; the AI went on under the order of entry 398 (its reading, stated in entry 401).
+
+**Runs now.** The paced price loop, started at 17:24 from the project folder: `General tools/price_collection.py`, command `collect --hours 12`. Printed output: `Processed data/Price collection/collection loop run of 2026-11-27 17.24 (output of the program).txt`. It costs no AI tokens. It ends by itself (Tiingo's symbols of the month used up, or 12 hours); a file named STOP in `Processed data/Price collection/` ends it sooner. If it was stopped, the same command goes on where it stopped: it counts from its log what the limits still allow. The economy fetch of 16:43 has ended; nothing of its list is left.
+
+**Built in this stretch (commands in the programs' texts).**
+- Stage 6: `General tools/find_item_values.py` -> `Processed data/Company item values/`.
+- Stages 10 and 14: `General tools/build_measure_tables.py` (commands companies, prices, economies) -> `Processed data/Tables of measures/`. The join of the report-text answers is inside the command companies.
+- Check: `Checks/check_measure_tables.py` (9 checks, none failed at 17:44).
+
+**When more prices are on disk.** Move the two price tables, their record and their printed output from `Processed data/Tables of measures/` into a folder whose name says that they are superseded; run `build_measure_tables.py prices`; run `Checks/check_measure_tables.py`. After the loop has ended (it measures the queue anew at its end): run `Checks/check_price_queue.py`, which now counts the price files of Alpha Vantage.
+
+**Known faults, not repaired.**
+1. The guard for Alpha Vantage in `General tools/price_collection.py` (function symbols_for_second_provider) tests the listing of the company, not of the symbol: ended symbols of companies with a current listing were sent (BV, LTMAY) and came back with a later holder's prices. Repair before the next batch at Alpha Vantage: give it only symbols whose own row of the key is not ended.
+2. The queue counts a symbol as fetched although the file holds a later holder's prices (Tiingo: MON, DOLE, AIFU; Alpha Vantage: BV, LTMAY). `Processed data/Tables of measures/price files by company and symbol.tsv` marks them (column file_overlaps_the_key_trading_dates); the price table gives them no row.
+3. Not brought up to date: `SOURCES.md` and `Folder guide.md`. (The rows of `Measures register.tsv` and its readable view were brought up to date at 17:48; decision record, entry 402.) Of the two warnings of the helper-file check that entry 400 could not explain, one names a superseded readable view that is no longer on disk; the other is not explained.
+4. The BLS file with the misleading name (entry 400) is still on disk; whether it is retired is the student's decision.
+
+**Open, the student's.** The rulings of the register (share count, purchase obligations, zero rule of capital expenditure, private GDP, market value); P03 to P05 wait for them. Stage 11 (check of correctness on a sample). Whether the loop is started again in December, when Tiingo allows 500 new symbols.
+
+## Added 2026-11-27 at 18:26: the price queue repaired; the collection started again for economies, then companies (decision record, entries 403 and 404)
+
+**The order (entry 403, message of 18:05:44).** “Yes, and if no other errors remain after, start the data collection pipeline for both jurisdictions and then businesses.” The AI's reading of it stands in entry 403 and is not confirmed by the student.
+
+**What runs now.** The paced price loop, started at 18:24 with `collect --hours 77` (background task `bkrzw94d2` of the session; output `Processed data/Price collection/collection loop run of 2026-11-27 18.24 (output of the program).txt`).
+
+- Tiingo: 50 symbols an hour until the month's 500 are used (393 were left at 18:20); first batch at 18:37:37.
+- Alpha Vantage: 25 requests a day; the next batch at about 17:25 on 2026-11-28.
+- It ends by itself on 2026-11-30, before December. Whether it is started again in December is the student's decision.
+- A file named STOP in `Processed data/Price collection/` ends it sooner. It runs only while this computer and the session's app stay on.
+
+**When the loop has ended, or after any batch.** The four steps stand in `Data collection pipeline.md`, section 5, last point ("After a fetch").
+
+**What was repaired (entry 404).**
+
+1. `General tools/price_collection.py`: Alpha Vantage gets only symbols whose own row of the key says "current"; a symbol counts for a company only where the dates fit the company's rows of the key; a new table flags the pairs without prices; a current symbol with an empty file at Tiingo stays open for Alpha Vantage; the text at the top of the tool is up to date.
+2. `General tools/build_measure_tables.py`, command prices: a pair of company and symbol is tested against all of its rows of the key (company 1413855 had got no price row).
+3. `Checks/check_price_queue.py` works the new rule out anew (18 checks); the tests of the two tools have 37 and 20 cases.
+
+**Corrections of the section of 17:46 and of entry 401.**
+
+- Of the five price files named there as holding a later holder's prices, two were fetched for the current holder and are right for it (DOLE for Dole plc, BV for BrightView Holdings); they only give nothing to the earlier holders of the symbol. AIFU is one company with two rows of the key. MON and LTMAY hold no prices of the company they stood for.
+- 126 companies had a price file under one of their symbols; 120 had a row in the price table of 17:44, and 121 have one in the table of 18:21.
+
+**Economies.** `fetch_economy_series.py fetch` at 18:24: 25 files on disk, 16 selections complete, nothing fetched. Still without a file: the IMF columns of E01 and E02 (the IMF's DataMapper refuses the download gate, `SOURCES.md` S040; another interface of the IMF was not tried for them).
+
+**Errors and gaps that remain.**
+
+1. `Checks/check_gemini_stock_take.py` cannot run: its document was deleted from the working folder by the student on 2026-11-27 (entry 378). It does not touch the collection.
+2. The helper-file check prints two warnings for entry 403, which quotes the AI's own question in the quotation marks kept for the student's words. The entry cannot be edited (the log is append-only).
+3. `SOURCES.md` and `Folder guide.md` are not brought up to date for the work since 16:25. `General tools/fetch_economy_series.py` has no test file.
+4. The BLS file with the misleading name is still on disk (the student's decision). The tables program does not read it.
+
+**Open, the student's.** As in the section of 17:46; and whether the loop is started again in December.
+
+## Added 2026-11-30 at 08:28: resumed after a restart; the loop of 2026-11-27 had fetched nothing; it runs again today (decision record, entries 406 and 407)
+
+**What happened.** The computer and the app were closed after the last message of 2026-11-27. The price loop started at 18:24 that day was a background task of the session and ended with it, before its first batch (18:37:37). Nothing was fetched between 17:37 on 2026-11-27 and 08:22 on 2026-11-30. The session's scratchpad under /tmp was emptied by the restart.
+
+**What runs now.** The paced price loop, started at 08:22 on 2026-11-30 with `collect --hours 15.5` (output `Processed data/Price collection/collection loop run of 2026-11-30 08.22 (output of the program).txt`).
+
+- First batches: Tiingo 50 of 50 accepted; Alpha Vantage 24 of 25 accepted.
+- Tiingo goes on with 50 symbols an hour until the 393 symbols of November are used; by the AI's estimate that is at about 15:30.
+- The loop ends before midnight, so that December stays the student's decision.
+- It stops if the app or the computer is closed. A file named STOP in `Processed data/Price collection/` ends it sooner.
+
+**When it has ended.** The steps of `Data collection pipeline.md`, section 5, last point ("After a fetch"): set the price tables aside, build them anew, run the two checks.
+
+**Lessons for a session that resumes after a break** (the AI's own working rules).
+
+1. Look at the disk before trusting the last message of the session: outputs of programs, the fetch log, file times.
+2. A background task of the session does not outlive the app. What has to run while the app is closed needs another way of running, which the student has to choose.
+3. Nothing that is to be kept goes into the scratchpad under /tmp.
+4. Read the helper files again before acting: the session holds a summary of its earlier part, not the earlier part.
+
+**Open, the student's.** As in the section of 18:26 on 2026-11-27. The question of December is due now: on 2026-12-01 Tiingo allows 500 new symbols.
+
+## Added 2026-11-30 at 09:24: December is decided; the tool is ready for the end of a month (decision record, entries 409 and 410)
+
+**The decision (entry 409, message of 09:17:42).** “Yes, continue”: the price loop goes on in December.
+
+**What runs now.** Still the loop of 08:22 (`collect --hours 15.5`). It holds the tool as it stood at 08:22; the change of 09:21 does not touch it. It ends by itself when the 393 symbols of November are used, at about 15:30 by the AI's estimate.
+
+**What the session does when that loop has ended** (or the next session, if the app was closed before):
+
+1. The steps "After a fetch" of `Data collection pipeline.md`, section 5: set the price tables aside, build them anew, run `Checks/check_measure_tables.py` and `Checks/check_price_queue.py`.
+2. Start the loop for December: `General tools/price_collection.py collect --hours 744`, as a background task, with its output written to `Processed data/Price collection/` under the name "collection loop run of <date> <time> (output of the program).txt".
+3. Log both.
+
+**What the December loop will do.** Alpha Vantage: 25 requests every 24 hours. Tiingo: nothing until December has begun on all three clocks of the tool (16:01 on 2026-12-01 here), then 50 symbols an hour until 500 are used. It orders the queue anew after every 100 new price files.
+
+**Changed in the tool on 2026-11-30 at 09:21** (`General tools/price_collection.py`; tests: 41 cases, none failed): the month is counted on three clocks; an answer is judged by its content at both providers; the loop waits for a new month instead of ending. Details: `Data collection pipeline.md`, section 5, the addition of today.
+
+**Not decided:** a way to keep the loop running while the app is closed. The AI named the options to the student at 08:36; no choice was made.
+
+## Added 2026-11-30 at 09:49: the IMF data portal read; the IMF columns of E01 and E02 are in the table; coverage unchanged (decision record, entries 411 and 412)
+
+**The order (entry 411, message of 09:25:04).** The student permitted the IMF's data portal as a source, research on economies outside coverage, and a wider coverage where the data meet the required timeline, granularity and usefulness. The AI's reading stands in entry 411.
+
+**What is new on disk.**
+
+- `Data downloads/IMF/`: 26 files of 2026-11-30 from the IMF's interface for programs (source S079).
+- `Processed data/Tables of measures/economy measures.tsv`: built anew at 09:43:56 with 153,022 rows. New rows have the source "IMF": E01 (government debt, 40 covered economies), E02 (private debt, 39), E05 (real GDP by the quarter, 39) and supporting series.
+- `Ad hoc/2026-11-30 IMF data for the gaps of the economies/`: the AI's note, the program, its table and its check.
+
+**What the scan found, in one line each.** The details and the counts are in the note of that folder.
+
+- Debt: the IMF fills its columns of E01 and E02.
+- Output and private consumption by the quarter: for 38 and 37 of the 40 covered economies.
+- Household income, spending by category, wages: not in the IMF's portal.
+- Coverage: unchanged. No economy changes its tier under the rule as it stands. What a change of the rule would add is in `Collection coverage.md`, section 5, point 7; the change is the student's decision.
+
+**Rule learned in this stretch (the AI's own).** A helper file cites a log entry only after the entry is written: the register's check refuses a number beyond the last entry, and then writes no readable view.
+
+**Unchanged from the section before:** the price loop of 08:22 runs; what follows when it ends is listed there.
+
+**Open, the student's.** Whether a yearly debt series of the IMF may stand in for the BIS's quarterly one in the tier rule (it would bring in up to 28 economies with 68 processed companies that have a profit figure). The open rulings of the register. Stage 11.
+
+## Added 2026-11-30 at 10:09: the coverage is wider: 16,171 companies in 64 home economies (decision record, entries 413 and 414)
+
+**The decision (entry 413, message of 09:57:42).** “Yes, widen”: the IMF's yearly debt series may stand in for the BIS's quarterly one in tiers B and C. The AI's reading of the details stands in entry 413. The AI had expected little gain from widening and had said so.
+
+**What changed.**
+
+- `General tools/collection_coverage.py`: the tier rule; 30 tests.
+- `Processed data/Collection coverage/`: built anew at 10:01. 68 companies entered, none left. 27 economies have tier B or C through the IMF's series; 24 of them have a covered company.
+- `Collection coverage.md`: sections 2 to 5, 7 and 8; its check passes (33 checks).
+- Item values, company tables and economy table: run again for the wider coverage. The numbers are in `Data collection pipeline.md`, the paragraph before section 3.
+- Price queue: ordered anew at 10:02. 29 of the 68 new companies have a symbol to fetch; 23 of them stand within the first 500 ranks.
+
+**What runs.** The price loop of 08:22, unchanged. It reads the queue before every batch, so the batches from 10:30 on ask for the new companies first. What follows when it ends is in the section of 09:24.
+
+**What the 24 new economies lack.** A debt series by the quarter (all). A series of household income (23). Real GDP by the quarter in the IMF's files (6). These gaps have to be flagged for a model; nothing was filled in.
+
+**Not done.** The price tables (no price of a new company is on disk yet). The OECD's publication-date editions for the new economies. `Folder guide.md`.
+
+**Open, the student's.** The open rulings of the register. Stage 11. Whether Taiwan (38 companies) and Puerto Rico (14) are to be brought in from other sources: the IMF's files do not hold what the rule asks for.
+
+## Added 2026-11-30 at 10:14: a stand-in keeps its own column (decision record, entries 415 and 416)
+
+**The rule (entry 415, message of 10:10:06).** “When you have columns from the IMF stand in for the BIS columns, they should be in separate columns so that any analysis or model can find out which measures cover a quarter and which measures cover a year.” The AI's reading stands in entry 415; rule 7 of `Data collection pipeline.md`, section 1, holds it for the programs.
+
+**State.** The long table of economy measures already kept every source and frequency apart. New in `Processed data/Tables of measures/`: the list of columns (180 columns: 28 by the quarter, 10 by the year, 142 by the month) and the two debt measures in columns, one table by the quarter (the BIS's two columns, 40 economies) and one by the year (the IMF's two and the World Bank's one, 64 economies). `Checks/check_measure_tables.py` has 12 checks; none fails.
+
+**After the economy table is built anew,** run `General tools/build_measure_tables.py columns --overwrite` as well, after setting its three tables aside.
+
+**Open.** No wide table exists for measures other than debt; four series kinds hold more than one frequency in the long table (entry 416). The check of the note of 2026-11-27 on the target list stops with an error since the IMF's files of today lie in the folder it reads; it is not repaired.
+
+## Added 2026-11-30 at 10:17: household income of the OECD sector accounts added; what is next for the jurisdictions (decision record, entries 417 and 418)
+
+**The order (entry 417, message of 10:14:27).** Fill in more and finer data on the covered jurisdictions, beside the running price collection, without keeping every raw file for good. Projections stay out (confirmed).
+
+**Done.** `General tools/fetch_economy_series.py` has one more selection (the OECD's quarterly accounts by sector, household income; 3 files, 940 kilobytes). The economy table has 197,480 rows; 26 covered economies have a household income series, South Korea, Mexico and Colombia among them. The checks pass (12).
+
+**How to fetch beside the price loop.** Both use the download gate, one fetch at a time. Keep an economy fetch short and run it between the loop's hourly batches: a request of the loop that waits more than 300 seconds ends the loop.
+
+**Next, not started.**
+
+1. The table of readings and the tier of South Korea, Mexico and Colombia (tier B to A; no coverage changes).
+2. Debt by the quarter for the 24 economies that entered on 2026-11-30 (a candidate source: the quarterly public sector debt of the World Bank and the IMF; not read yet).
+3. Household income for the 38 covered economies without a series; wages and consumer spending by category outside the United States; Hong Kong's quarterly accounts.
+4. A store of extracted series, so that raw economy files can be retired with the gate's command retire (record in `Data downloads/Deleted files.tsv`). Until then every raw file stays: the economy table is built from them. A retirement needs the student's yes for the files named.
+
+## Added 2026-11-30 at 10:25: the store of extracted economy series exists; no raw file is retired (decision record, entries 419 and 420)
+
+**The decision (entry 419).** “Yes, build it”: build the store. It is no yes to a deletion.
+
+**State.** `Processed data/Economy series/` holds every series that the economy table uses (all areas, from 2000 on; 327,276 rows; 2.6 megabytes packed) and a record of the 36 raw files it was read from (173 megabytes). The economy table built from the store alone has the same bytes as the one built from the raw files.
+
+**How to use it.** After a new fetch: `General tools/build_measure_tables.py extract --overwrite` (set the store aside first), then `economies` as before, or `economies --from-store` where raw files are gone.
+
+**Before any raw file is retired.** (1) The student's yes for the files named. (2) Checks K09 to K11 of `Checks/check_measure_tables.py` must read the store's record instead of the raw files. (3) Retire with `General tools/download_gate.py retire`, which records the file in `Data downloads/Deleted files.tsv`. The store holds only the series in use: a retired file has to be fetched again for any other series.
+
+**Decided at 10:25:53 on 2026-11-30 (decision record, entry 421):** “Keep until final”: the 36 raw economy files stay on disk until the measures are final. Run `extract` after every new economy fetch so that the store stays in step.
+
+**Added at 10:28 on 2026-11-30 (decision record, entry 422):** government debt by the quarter from the World Bank (quarterly public sector debt) is on disk and in the economy table as a supporting series with its own source: 43 covered economies, among them 12 of the 24 new ones with 48 or more quarters. The economy table has 200,040 rows; the store was written again (37 raw files). Still open from the list above: the table of readings and the tiers; private debt by the quarter for the new economies; household income for 38 economies; wages and spending by category outside the United States; Hong Kong. `SOURCES.md` lacks entries for the two sources of today after S079 (the OECD sector accounts at DBnomics; the World Bank quarterly public sector debt).
+
+## Added 2026-11-30 at 10:57: the models behind the information estimates described; the student's recollection checked (decision record, entries 423 to 426)
+
+- **The order (entry 423):** check a recollection, find the files that show what was done and decided, update the helper files, and describe the model with equations, definitions, data sources and assumptions.
+- **The recollection:** right that small models with equations were used to judge what groups of companies add; not right that a price was predicted, that anything was drawn from strata for these estimates, or that accuracy was measured by group. Details and where the parts may come from: `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`, section 0.
+- **Written:** that description with its number check `Ad hoc/2026-11-30 Models behind the information estimates/check_description_numbers.py` (78 checks, none failed). No new analysis; no table of the project replaced.
+- **To watch:** the price outcome joins the queue's weights at the loop's next re-ordering (208 training companies had it at 10:37; 200 are needed). The weights of the home economy and of the industry division then change most. The description's section 4.6 has the numbers and two cautions.
+- **Not repaired, the student's to say:** the estimator of T2 in the tier analysis of 2026-11-27 (8.43 as programmed, 8.85 with one set of cells for both of its parts); the queue's second outcome compares two fiscal years without testing their currency.
+- **Not started, the student's to choose:** the shares of information by set for the tiers as widened on 2026-11-30; a learning curve on the training side (the first k companies of the queue against k random ones, scored by the log10 likelihood of a fitted model), which is the nearest thing to the procedure the student remembered.
+- **`AI-NOTES.md`:** its list of 297 words still shows 2026-11-25; a note above its line says so. Which lines give way to newer ones is the student's choice.
+- **Next for a session:** unchanged from the sections above: when the price loop ends, set the price tables aside, build them anew, run the two checks, and start the loop for December.
+
+## Added 2026-11-30 at 11:06: the selection criteria stated at the student's question (decision record, entries 427 and 428)
+
+- **The question (entry 427):** which criteria select the companies whose data are processed, and whether any of them chooses by a measure of the business so as to gain information.
+- **The answer (entry 428):** coverage is decided by what data exist: a home economy in tier A, B or C, processed by 15:59 on 2026-11-27, and a profit figure. No condition weighs what a company would add. The order of the price fetch is the one step with an objective of the kind of information; it orders and does not change who is covered. `Collection coverage.md`, section 5, point 8 says so.
+- **No rule was changed.** Whether the rule should weigh what a company adds (fiscal years, other items, a stock symbol, companies already covered in the same economy and industry) is the student's to say.
+
+## Added 2026-11-30 at 12:04: options drafted for a rule that weighs what a company adds (decision record, entries 429 and 430)
+
+- **The order (entry 429):** the student's answer “Yes, draft options” to the AI's question whether to draft options for a coverage rule that weighs what a company adds.
+- **Written (entry 430):** the note `Ad hoc/2026-11-30 Options for a coverage rule that weighs what a company adds/note (written by the AI, 2026-11-30).md`; the program `Ad hoc/2026-11-30 Options for a coverage rule that weighs what a company adds/options_for_coverage.py` (run of 11:50, nine tables, printed output in the folder); the check `Ad hoc/2026-11-30 Options for a coverage rule that weighs what a company adds/check_note_numbers.py` (150 checks, none failed).
+- **Main findings:** for the 16,171 covered companies the company data are processed, so choosing companies saves a scarce resource only in the price fetch (8,219 companies to fetch, 9,975 symbols, 20 months at 500 a month). What a company adds depends on the relation: a spread over home economies for relations with economy measures, the number of companies and of their years for relations with prices. The queue as built gives the most of both among the options, and within a group of equal features it takes the companies with more years first, which is a pick and not a draw. Business measures separate the price outcome among the 239 training-side companies with prices on disk, and the orders already spread the companies almost evenly over their fifths.
+- **The AI's recommendation, not a decision:** keep the covered list and add a table of marks (option A1); count every company once in the price queue (option P1); no business measure in the order for now.
+- **Waiting for the student:** which of A0 to A3 and of P0 to P3; how far the fetch goes; whether companies that are no operating business stay in analyses and in the price fetch; the seed text if P3 is chosen.
+- **Nothing was changed:** the coverage table, the price queue and the running loop are as they were. If P1 is chosen: the count in the function `units_of` of `General tools/price_collection.py`, `Checks/check_price_queue.py` brought in step, the queue built anew, and the loop started again, because it holds the program as it was at 08:22.
+- **Next for a session:** unchanged from the sections above: when the price loop ends, set the price tables aside, build them anew, run the two checks, and start the loop for December.
+
+## Added 2026-11-30 at 12:30: the price fetch is to end after one run of eight hours on 2026-12-01; work stopped early (decision record, entries 431 and 432)
+
+- **The order (entry 431):** company data are to be collected only as far as one run of eight hours on 2026-12-01 reaches, and the order of that run is to keep as much variance over strata and measures as possible, with a random element. The loop for the whole of December (entry 409) is not started.
+- **Stopped early (entry 432):** the usage limit of the student's account was reached. Entry 432 holds what was found and what is left.
+- **Found so far:** 193 symbols were left of Tiingo's 500 for November at 12:26; today's loop takes them and then ends by itself. By the tool's rule on the month's clocks, a run on 2026-12-01 can fetch at Tiingo only from 16:01; eight hours from 16:00 give about 400 symbols (an estimate, not yet simulated).
+- **Not done:** the simulation of the run for several starting hours; the comparison of candidate orders and the check of the student's presumption; the order as a tool; the note. The design the AI had begun: a keyed draw in which a company's chance grows with what it adds to the spread over strata and measures, given the companies that have prices, with the companies placed by their keyed fraction divided by their chance; `collect` would then run with `--no-rebuild` on that order.
+- **When today's loop ends:** set the price tables aside, build them anew, run the two checks (the steps of `Data collection pipeline.md`, section 5). Do not start the loop for December.
+- **Waiting for the student:** the hour at which the eight hours begin (16:00 gives the most); whether today's loop runs to its end; whether the second provider takes part; the seed text of the draw.
+
+## Added 2026-11-30 at 13:47: THE RUN OF 2026-12-01 AT 16:00, and the keyed draw that orders it (decision record, entries 431 and 433 to 435)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** Work from the variant folder. The run is the last price fetch of the project (entry 431).
+
+1. **Check:** no collection loop is running (`pgrep -fc "[p]rice_collection.py collect"` prints 0) and no file named STOP lies in `Processed data/Price collection/`.
+2. **Do not build the queue of the draw anew.** `Processed data/Price collection/price queue of the keyed draw.tsv` was written at 13:40 on 2026-11-30 (its SHA-256 begins 54c93d2452c5ca14); the symbols fetched on 2026-11-30 and those of this run are one draw. Build it anew only if the student says so (for example for another power).
+3. **Optional, no request is made:** `General tools/price_draw.py capacity --start "2026-12-01 16:00:00" --hours 8` should print 400 requests at the first provider and 25 at the second.
+4. **Start the run as a background task:**
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw.tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+5. **Look at the first lines of the output:** they must name `price queue of the keyed draw.tsv` and show a batch of 50 at the first provider, then a batch of up to 25 at the second. Eight batches follow one another about 63 minutes apart; the last begins at about 23:21. A start before 16:00 makes the loop wait for 16:01; a later start still gives eight batches with `--hours 8`.
+6. **When the run has ended:** `General tools/price_collection.py queue --overwrite` (the price tool's own queue, so that its check describes the files on disk); set the price tables aside under a name that says so and build them anew with `General tools/build_measure_tables.py prices`; run `Checks/check_measure_tables.py` and `Checks/check_price_queue.py`; write the result into the decision record. Start no further loop.
+7. **Log the student's prompt and the start** as the rules of the decision record ask (a copy of the student's messages first).
+
+**State on 2026-11-30 at 13:47:**
+
+- **The pause (entry 434):** the loop on the price queue as built was ended at 13:24 with the stop file; nothing was lost.
+- **The order (entry 435):** a keyed draw at power 1 for 568 symbols (143 on 2026-11-30, 400 and 25 on 2026-12-01). 382 companies had prices when it was built; the stretch planned holds 522 more. Note: `Ad hoc/2026-11-30 Keyed draw for the last price fetch/note (written by the AI, 2026-11-30).md`.
+- **Running:** a loop on the queue of the draw for the 143 symbols of 2026-11-30, first provider only, started at 13:40 (background task of the session; printed output in `Processed data/Price collection/`). Its first batch of 50 was accepted; two batches follow (50 and 43). It ends by itself when November's 500 are used up.
+- **When that loop has ended:** build the price tool's own queue anew, set the price tables aside and build them anew, run the two checks (the steps of point 6).
+- **The student's to say, not blocking:** whether the power stays 1 for the run of 2026-12-01 (power 2 keeps more variance and makes the chances more unequal; the note's section 4 has the numbers); whether companies that are no operating business stay in the draw.
+- **No longer planned:** the loop for the whole of December.
+
+## Added 2026-11-30 at 14:18: the helper files completed for a reader who repeats or judges the work; the commit of 2026-11-30 (decision record, entries 436 and 437)
+
+- **The order (entry 436):** write down what the AI's answer on the keyed draw held, so that the steps can be repeated and the parts of the student and of the AI can be judged; then commit helper files and code, without the keys.
+- **Added:** `Data collection pipeline.md`, section 6 (the steps of the price fetch in order, the four measures of what a company adds in one list, who decided what, what a reader can check); a note on the stage 13 row of its table; rows in `File index.md` and its section "What is in git"; an addition to the list of open decisions at the end of `AI use and decision record.md`; copies of three records of the price fetch and a check that needs only files in git, in `Ad hoc/2026-11-30 Keyed draw for the last price fetch/`.
+- **The student changed the description of the project** in `W6 Alignment. Beyond PAI.ipynb` on 2026-11-30 (commits of 13:53 and 14:05, not the AI's). The AI read its cells 36 to 44 at 14:13: the project is now described as a comparison of stock price prediction models with one month to five years between predictions; cells 40 to 42 describe how the list of companies was trimmed and ordered; cell 43 is a heading on measures of information gained by adding a company, and cell 44 is empty. Section 6.2 of `Data collection pipeline.md` holds those measures in one list.
+- **Still running at the time of the commit:** the loop on the queue of the draw for the 143 symbols of 2026-11-30 (second batch due at 14:43). The steps for when it ends, and for the run of 2026-12-01, are in the section above this one.

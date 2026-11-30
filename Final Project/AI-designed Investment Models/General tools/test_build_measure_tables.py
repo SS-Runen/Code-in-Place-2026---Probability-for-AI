@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Tests of the pure functions of `build_measure_tables.py` on made-up values. Written by the AI (Claude Fable 5.2) on 2026-11-27.
+Each line: test id | what is tested | value found | value expected | pass or FAIL. The last line counts the tests and the failures. Exit code 1 if a test fails. Nothing is read from the project's data and nothing is written.
+"""
+import importlib.util
+import sys
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("build_measure_tables", TOOLS / "build_measure_tables.py")
+tool = importlib.util.module_from_spec(spec)
+sys.modules["build_measure_tables"] = tool
+spec.loader.exec_module(tool)
+
+results = []
+
+
+def check(identifier: str, what: str, found, expected) -> None:
+    results.append((identifier, what, found, expected))
+
+
+def item(value: float, unit: str = "USD", method: str = "read", note: str = "") -> tuple:
+    return (value, unit, method, note)
+
+
+ITEMS = {"C02": item(200.0), "C03": item(80.0), "C04": item(30.0), "C07": item(12.0), "C11": item(150.0), "C10_cover_page_count": item(1000.0, "shares", "read", "date of the count: 2022-01-25"),
+         "B_interest_income": item(9.0), "B_interest_expense": item(4.0), "B_noninterest_income": item(5.0), "B_noninterest_expense": item(7.0), "B_amortization_of_intangibles": item(1.0), "B_deposits": item(120.0),
+         "I_premiums_earned": item(50.0), "I_claims_and_benefits": item(35.0)}
+ROW = tool.company_row((20.0, "USD", "1 read: net income"), ITEMS)
+check("T01", "built company measures: C13 = C04 - C07, C14 = C01 / C02, C15 = C01 / C03, C16 = C03 / C02", (ROW["C13_free_cash_flow"], ROW["C14_return_on_assets"], ROW["C15_return_on_equity"], ROW["C16_equity_against_total_assets"]), ("18.00", "0.100000", "0.250000", "0.400000"))
+check("T02", "bank and insurer measures: net interest income calculated where it is not tagged; B01 without the amortization of intangibles; B02, B03, I01", (ROW["B_net_interest_income"], ROW["B_net_interest_income_how"], ROW["B01_efficiency_ratio"], ROW["B01_amortization_of_intangibles_taken_out"], ROW["B02_net_interest_income_against_total_assets"], ROW["B03_deposits_against_total_assets"], ROW["I01_claims_against_premiums"]),
+      ("5.00", "calculated: interest and dividend income less interest expense", "0.600000", "yes", "0.025000", "0.600000", "0.700000"))
+check("T03", "missing ids, the date of the cover-page count, the currency", (ROW["missing"], ROW["C10_cover_page_count_date"], ROW["currency"], ROW["C10_shares_cover_page"]), ("C05 C06 C12", "2022-01-25", "USD", "1000.00"))
+EMPTY = tool.company_row(None, {"C02": item(200.0), "C03": item(0.0)})
+check("T04", "no profit: no return; a missing value stays empty and is never a zero; every id without a value is listed", (EMPTY["C14_return_on_assets"], EMPTY["C13_free_cash_flow"], EMPTY["C07_capital_expenditure"], EMPTY["C16_equity_against_total_assets"], EMPTY["missing"]), ("", "", "", "0.000000", "C01 C04 C05 C06 C07 C11 C12"))
+MIXED = tool.company_row((20.0, "USD", "m"), {"C02": item(200.0, "EUR"), "C03": item(0.0), "C04": item(5.0), "C07": item(-3.0, "USD", "largest of the other tags of the family (it may be a part of the spending)")})
+check("T05", "two currencies: no ratio across them; a divisor of zero gives no ratio; a negative C07 and a C07 from the family are noted and C13 uses the value as tagged", (MIXED["C14_return_on_assets"], MIXED["C15_return_on_equity"], MIXED["C13_free_cash_flow"], MIXED["notes"].count(";"), "EUR, USD" in MIXED["notes"]), ("", "", "8.00", 2, True))
+check("T06", "every row has exactly the columns of the table that the row function fills", sorted(set(tool.COMPANY_COLUMNS) - set(ROW)), ["company_number", "fiscal_year_end", "home_economy", "industry_division", "kind", "shows_physical_assets_in_any_filing", "side", "tier"])
+check("T07", "numbers of the text run: thousands separators, a minus sign, the sign word of an agent, no number", (tool.text_number("3,627.0"), tool.text_number("-62"), tool.text_number("234.0", "negative"), tool.text_number("n/a")), (3627.0, -62.0, -234.0, None))
+
+
+def text(number, scale: str, months: str = "", note: str = "") -> dict:
+    return {"number": number, "scale": scale, "value_in_units": None if number is None or scale not in tool.SCALES else number * tool.SCALES[scale], "months": months, "currency": "USD" if months else "", "period_end": "2010-12-31" if months else "", "note": note}
+
+
+KNOWN = tool.text_row({"net_income": text(-234.0, "millions", "12"), "total_assets": text(3627.0, "millions"), "equity": text(3238.7, "millions"), "cash_from_operations": text(500.0, "millions", "12"), "capital_expenditure": text(-120.0, "millions", "12")})
+check("T08", "report text, scales known: levels in units, ratios, C13 under its stated assumption", (KNOWN["C01_net_income"], KNOWN["C14_return_on_assets"], KNOWN["C13_if_capital_expenditure_is_its_absolute_value"], KNOWN["scale_basis"], KNOWN["months_of_the_flows"], KNOWN["missing"]),
+      ("-234000000.00", f"{-234.0 / 3627.0:.6f}", "380000000.00", "in units: every scale is known", "12", "C11 C12"))
+UNKNOWN = tool.text_row({"net_income": text(10.0, "not stated"), "total_assets": text(200.0, "not stated"), "equity": text(50.0, "thousands"), "revenue": text(None, "thousands", "3", "read as a legitimate missing item (decision record, entry 344): no value")})
+check("T09", "report text, scale not stated: no level; a ratio only of two numbers without a scale; none across a known and an unknown scale; a legitimate missing revenue has no value and its note", (UNKNOWN["C01_net_income"], UNKNOWN["C14_return_on_assets"], UNKNOWN["C15_return_on_equity"], UNKNOWN["C03_equity"], UNKNOWN["C11_revenue"], UNKNOWN["scale_basis"][:5], "entry 344" in UNKNOWN["notes"], UNKNOWN["months_of_the_flows"]),
+      ("", "0.050000", "", "50000.00", "", "mixed", True, "not recorded"))
+check("T10", "months as a count and back", (tool.month_index("2009-12"), tool.month_of(tool.month_index("2009-12") + 1), tool.month_of(tool.month_index("2025-12-31"))), (2009 * 12 + 11, "2010-01", "2025-12"))
+
+
+def month(date: str, close: float, adjusted: float, dividend: float = 0.0, split: float | None = 1.0) -> dict:
+    return {"date": date, "close": close, "adjusted": adjusted, "dividend": dividend, "split": split}
+
+
+START = tool.month_index("2010-01")
+MONTHS = {START: month("2010-01-29", 100.0, 50.0), START + 1: month("2010-02-26", 110.0, 55.0), START + 2: month("2010-03-31", 60.0, 60.0, 0.0, 2.0), START + 3: month("2010-04-30", 63.0, 64.0, 1.0)}
+check("T11", "split test: a month without a dividend agrees if adjusted ratio = price ratio x split factor; a month with a dividend is not tested", tool.split_test(MONTHS), (2, 0))
+check("T12", "split test: a split that the file does not state is found", tool.split_test({**MONTHS, START + 2: month("2010-03-31", 60.0, 60.0, 0.0, 1.0)}), (1, 1))
+check("T13", "price changes: P02 on adjusted prices; P01 on prices as traded times the split factors in between", tuple(round(value, 6) for value in tool.price_changes(MONTHS, START, 3, True)), (round(63.0 * 2.0 / 100.0 - 1, 6), round(64.0 / 50.0 - 1, 6)))
+check("T14", "price changes: no P01 without split factors or with a month missing in between; nothing without the month-end at the end", (tool.price_changes(MONTHS, START, 3, False)[0], tool.price_changes({key: value for key, value in MONTHS.items() if key != START + 1}, START, 3, True)[0], tool.price_changes(MONTHS, START, 12, True)), (None, None, (None, None)))
+check("T15", "trading dates of the key with a month of margin; an empty date sets no bound", (tool.inside("2018-03-15", "2015-11-11", "2018-02-20"), tool.inside("2018-04-15", "2015-11-11", "2018-02-20"), tool.inside("2030-01-01", "2015-11-11", ""), tool.inside("2015-09-01", "2015-11-11", "")), (True, False, True, False))
+check("T16", "economy codes: three letters by the list, the euro area, Greece and the United Kingdom as Eurostat writes them, an unknown area", [tool.economy_of(code, {"DEU": "DE"}) for code in ("DEU", "EA20", "XM", "EL", "UK", "jp", "EA19", "ZZZ")], ["DE", "XM", "XM", "GR", "GB", "JP", None, None])
+check("T17", "frequency by the form of the period", [tool.frequency_of(period) for period in ("2010", "2010-Q3", "2010-07")], ["year", "quarter", "month"])
+check("T18", "mean of the three months of a quarter, only where all three have a value; a series made real", (tool.quarterly_mean({"2010-01": 90.0, "2010-02": 100.0, "2010-03": 110.0, "2010-04": 100.0, "2010-05": 100.0}), tool.made_real({"2010-Q1": 500.0, "2010-Q2": 510.0}, {"2010-Q1": 125.0})), ({"2010-Q1": 100.0}, {"2010-Q1": 400.0}))
+check("T19", "ratio: nothing for a missing number or a divisor of zero", (tool.ratio(1.0, 4.0), tool.ratio(None, 4.0), tool.ratio(1.0, None), tool.ratio(1.0, 0.0)), (0.25, None, None, None))
+check("T20", "a pair of company and symbol is tested against all of its rows of the key: other dates alone give no; a second row without dates leaves it unchecked and sets no bound for a month; a row with fitting dates gives yes",
+      (tool.pair_overlap("2025-05-30", "2026-11-30", [("2007-11-01", "2025-05-20")]), tool.pair_overlap("2025-05-30", "2026-11-30", [("2007-11-01", "2025-05-20"), ("", "")]), tool.pair_overlap("2021-07-30", "2026-11-30", [("2009-10-23", "2021-08-15"), ("", "")]),
+       tool.pair_overlap("2021-03-31", "2022-12-30", [("", "")]), tool.inside_any("2025-08-29", [("2007-11-01", "2025-05-20")]), tool.inside_any("2025-08-29", [("2007-11-01", "2025-05-20"), ("", "")])),
+      ("no", "not checked: the key has no trading date", "yes", "not checked: the key has no trading date", False, True))
+check("T21", "series of the IMF: years after the latest actual year are left out, and all of them if no such year is stated; a month written 2010-M01 becomes 2010-01 and other periods stay; the IMF's code of the euro area",
+      (tool.actual_only({"2024": 1.0, "2025": 2.0, "2026": 3.0}, "2025"), tool.actual_only({"2024": 1.0}, ""), [tool.plain_period(period) for period in ("2010-M01", "2010-Q1", "2010", "2010-01")], tool.economy_of("G163", {"DEU": "DE"}), tool.economy_of("TWN", {"DEU": "DE"})),
+      ({"2024": 1.0, "2025": 2.0}, {}, ["2010-01", "2010-Q1", "2010", "2010-01"], "XM", None))
+check("T22", "the latest actual year as the IMF writes it: a plain year; a fiscal year, of which the first year is taken so that no projection passes as an actual value; no year",
+      ([tool.first_year_in(text) for text in ("2025", "FY2024/25", "FY2025/26", "", None)], tool.actual_only({"2024": 1.0, "2025": 2.0, "2026": 3.0}, tool.first_year_in("FY2024/25"))), (["2025", "2024", "2025", "", ""], {"2024": 1.0}))
+check("T23", "columns of a wide table: a source and a frequency each keep their own column; a value is never moved and an empty cell stays empty",
+      (tool.column_name("E02", "IMF", "year"), tool.column_name("E02", "BIS", "quarter") != tool.column_name("E02", "IMF", "quarter"),
+       tool.wide_rows({("PH", "2019"): {"E02 | IMF | by the year": "50.1"}, ("DE", "2019"): {"E02 | IMF | by the year": "137.9", "E02 | World Bank | by the year": "80.0"}})),
+      ("E02 | IMF | by the year", True, (["economy", "period", "E02 | IMF | by the year", "E02 | World Bank | by the year"], [["DE", "2019", "137.9", "80.0"], ["PH", "2019", "50.1", ""]])))
+STORED = [dict(zip(tool.STORE_COLUMNS, cells)) for cells in (("E01", "w", "IMF", "u", "f", "USA", "s", "2019", "108.842647"), ("E01", "w", "IMF", "u", "f", "USA", "s", "2020", repr(0.1 + 0.2)), ("E01", "w", "IMF", "u", "f", "DEU", "s", "2019", "59.5"))]
+check("T24", "the store of extracted series: the observations of a series are put together again; a value reads back as the same number; only the periods from the first year on are kept, in order",
+      (list(tool.grouped_series(STORED)), list(tool.from_the_window({"2001": 2.0, "1999": 1.0, "2000-Q1": 3.0, "x": 9.0}))),
+      ([("E01", "w", "IMF", "u", "f", "USA", "s", {"2019": 108.842647, "2020": 0.1 + 0.2}), ("E01", "w", "IMF", "u", "f", "DEU", "s", {"2019": 59.5})], ["2000-Q1", "2001"]))
+
+failed = 0
+for identifier, what, found, expected in results:
+    ok = found == expected
+    failed += not ok
+    print(f"{identifier} | {what} | {found} | {expected} | {'pass' if ok else 'FAIL'}")
+print(f"tests | {len(results)} | failed | {failed}")
+sys.exit(1 if failed else 0)

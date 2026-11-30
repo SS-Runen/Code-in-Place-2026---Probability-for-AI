@@ -1,0 +1,41 @@
+home_economy	name	tier	companies_processed_so_far	with_a_profit_figure	with_a_symbol_in_the_key	government_debt_BIS_quarters_of_64	private_debt_BIS_quarters_of_64	household_income_quarters_of_64	real_output_quarters_of_64	real_household_consumption_quarters_of_64	output_at_current_prices_quarters_of_64_IMF_quarterly_accounts	united_states_monthly_accounts_on_disk	world_bank_yearly_indicators_with_12_or_more_years_of_14	household_income_listed_in_a_source_read	output_listed_in_a_source_read	consumer_spending_listed_in_a_source_read	not_on_disk_prices_by_the_month_listed_as	not_on_disk_policy_rate_listed_as	not_on_disk_exchange_rate_by_the_month_listed_as	not_on_disk_publication_dates_output_listed_as	not_on_disk_publication_dates_prices_listed_as
+US	United States	A	14412	13203	7556	64	64	64	62	62		yes	14	quarter	quarter	quarter	month	month	month	editions	editions
+CN	China	C	841	775	385	64	64	0	60	0	64		12	quarter			month	month	month		editions
+CA	Canada	A	744	695	351	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+HK	Hong Kong SAR, China	B	205	192	102	64	64	0	61	61			12		quarter	quarter	month	month	month		
+GB	United Kingdom	A	189	180	122	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+IL	Israel	B	185	180	131	64	64	0	61	61			12		quarter	quarter	month	month	month	editions	
+SG	Singapore	B	115	110	87	64	64	0	60	60			13		quarter	quarter	month		month		
+JP	Japan	A	73	70	40	64	64	61	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+BR	Brazil	B	64	63	42	64	64	0	61	61			14		quarter	quarter	month	month	month	editions	editions
+AU	Australia	A	59	57	36	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+IE	Ireland	A	58	54	37	64	64	63	62	61			12	quarter	quarter	quarter	month		month	editions	editions
+MY	Malaysia	C	57	55	25	64	64	0	44	44	44		13				month	month	month		
+CH	Switzerland	B	48	48	32	64	64	0	61	61			14		quarter	quarter	month	month	month	editions	editions
+DE	Germany	A	42	41	21	64	64	64	62	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+GR	Greece	A	40	39	25	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+MX	Mexico	B	35	32	19	64	64	0	61	61			13		quarter	quarter	month	month	month	editions	editions
+NL	Netherlands	A	33	33	19	64	64	64	62	62			12	quarter	quarter	quarter	month	month	month	editions	editions
+LU	Luxembourg	B	29	29	17	64	64	0	61	61			12		quarter	quarter	month		month	editions	editions
+FR	France	A	24	23	18	64	64	64	62	62			12	quarter	quarter	quarter	month	month	month	editions	editions
+IN	India	B	23	20	12	64	64	0	61	61			13		quarter	quarter	month	month	month		editions
+KR	Korea, Rep.	B	20	19	12	0	64	0	62	62			14		quarter	quarter	month	month	month	editions	editions
+XM	euro area, member not known	A	19	19	15	64	64	0	62	61			0	quarter	quarter	quarter	month	month	month	editions	editions
+AR	Argentina	B	19	19	14	64	64	0	61	61			12		quarter	quarter	month	month	month		
+ZA	South Africa	B	18	17	9	64	64	0	61	61			13		quarter	quarter	month	month	month	editions	editions
+CL	Chile	A	17	17	7	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+SE	Sweden	A	14	13	8	64	64	64	62	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+ES	Spain	A	13	13	7	64	64	64	62	62			13	quarter	quarter	quarter	month	month	month	editions	editions
+BE	Belgium	A	12	12	8	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+IT	Italy	A	12	11	6	64	64	64	62	61			13	quarter	quarter	quarter	month	month	month	editions	editions
+DK	Denmark	A	12	12	5	64	64	64	61	61			12	quarter	quarter	quarter	month	month	month	editions	editions
+CO	Colombia	B	10	9	4	64	64	0	61	61			14		quarter	quarter	month	month	month	editions	
+RU	Russian Federation	C	10	9	5	64	64	0	60	60	64		14		quarter		month	month	month		editions
+ID	Indonesia	B	8	7	4	64	64	0	61	61			13		quarter	quarter	month	month	month	editions	editions
+NZ	New Zealand	B	7	4	2	64	64	0	61	61			13		quarter	quarter	month	month	month	editions	editions
+FI	Finland	A	5	5	3	64	64	64	62	61			12	quarter	quarter	quarter	month		month	editions	editions
+TH	Thailand	B	5	5	1	64	64	0	62	62			12		quarter	quarter	month	month	month		
+TR	Turkiye	B	5	5	3	64	64	0	61	61			11		quarter	quarter	month	month	month	editions	editions
+NO	Norway	A	4	4	2	64	64	54	61	61			13	quarter	quarter	quarter	month	month	month	editions	editions
+HU	Hungary	A	3	3	0	64	64	64	62	61			14	quarter	quarter	quarter	month	month	month	editions	editions
+CZ	Czechia	A	1	1	1	64	64	64	62	61			13	quarter	quarter	quarter	month	month	month	editions	editions

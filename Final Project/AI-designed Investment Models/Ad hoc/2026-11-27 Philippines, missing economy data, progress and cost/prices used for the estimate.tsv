@@ -1,0 +1,5 @@
+model_id	input	cache_write_5m	cache_write_1h	cache_read	output	source
+claude-sonnet-5-5	2.00	2.50	4.00	0.10	10.00	API reference bundled with Claude Code 2.1.330, table "Current Models" (cached 2026-11-03): input 2, output 10, cache read 0.10 U.S. dollars per million tokens; cache writes at 1.25 times (5 minutes) and 2 times (1 hour) the input price, from the same reference
+claude-opus-5-5	4.00	5.00	8.00	0.20	20.00	the same reference: input 4, output 20, cache read 0.20
+claude-fable-5-2	8.00	10.00	16.00	0.20	40.00	the same reference: input 8, output 40, cache read 0.20
+claude-haiku-5-5	0.10	0.125	0.20	0.01	0.50	the same reference: input 0.10, output 0.50 for prompts up to 100,000 tokens (0.50 and 2.50 beyond); cache read taken as 0.1 times the input price, which the reference gives as the general rate

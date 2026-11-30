@@ -9898,3 +9898,931 @@ cb1d3afd10733c68dd6304c3ab69951e1f132986c0ce36828a3b48bb56b1fbcd  SEC filings/re
 21f2f7f71b5ca1c49abbf8932003379354f1494d91a54c49b308105a5299a9ec  SEC filings/raw check of spot checks 919583 0001019687-10-001240.txt
 89d52590c581ce307e5b1c43db10408edfef4ccd16d379297a16817edfb269d1  SEC filings/raw check of spot checks 1029630 0001065407-11-000226.txt
 53c660c48891b5f50793e069f8894f464ae49dbc5e8d8ff52a680639b11989bc  SEC filings/raw check of spot checks 1366925 0001193125-10-258384.txt
+7c747db84e89bec87400bee8f44fc8b7be3b96cc1abb8b01265d2bef97dd4751  PSA/Consolidated Accounts I - Gross Domestic Product and Expenditure_1.xlsx
+70b09b756de22670b09a37734523023efe26789efa5e5fb3abad1457fedf7862  PSA/Consolidated Accounts II - National Disposable Income and Its Use_1.xlsx
+4b392c193636b980ed1697ff0b769f96c47301c75cde78deb852dfd3e565a683  PSA/Consolidated Accounts III - Gross Accumulation_3.xlsx
+f550101cd9c4f35b685d26e3f6dc198552e1b4487dc97c07194e10dbae55d9b9  PSA/Consolidated Accounts IV - External Transactions_1.xlsx
+d67f430b4cbd0aa012d8a06d1a1e8c9cb6119dea3686ba55d81289b1b4d45c65  PSA/Factor Shares by Institutional Sectors_1.xlsx
+9db75a0483007e65d5dbc1351b2b2a2ff73ea1d4f6854e457c6351a95cd9f7e2  PSA/Income and Outlay Account in Financial Corporations_1.xlsx
+b544847faa9e79db93306986cdcbba3eca2903b6f7016dcca16d7adb304d2858  PSA/Income and Outlay Account in General Government_1.xlsx
+54553af43ad3c728413781408a844ae14065e49046815c9e4355157799f81167  PSA/Income and Outlay Account in Households including NPISHs_1.xlsx
+dc1fc23b0786759578abbdf7662c7547d99a55778c8a4b486d5b81b873fe5840  PSA/Income and Outlay Account in Non-financial Corporations_1.xlsx
+ddbb0b987e8dc759f3ef0fc4bde081b3b1ef11547d0e5ec1828a0545a544075f  PSA/Indicators Derived from the Consolidated Accounts and Income and Outlay Accounts of the Philippines_1.xlsx
+9fc000752a27eff0b9d0dfa2f840273d96ca3d67671f823d266695f9a99baedf  PSA/Taxes on Production and Imports_ and Taxes on Income and Wealth_1.xlsx
+5c0d73348971b33e03a195a1b2806fe5bddaac80e0a6c1567efc16e75447b17e  SEC notes data sets/2026_04_notes.zip
+cfe91e6d5285f512fa19d423bc59cf095606284d13ab8989b323259338729ea0  DBnomics/series facets R05 BIS WS_TC FREQ_Q TC_BORROWERS_G (2026-11-27).json
+5019ae8737b1f18896f9573172b08537acf236e21caac592bd6ffa0dd20c26da  DBnomics/series facets R01 BIS WS_LONG_CPI FREQ_M (2026-11-27).json
+082acb529dfb7cc5d4cff9ca95de57de90d7e1b6d0014db2598cd85afd111469  DBnomics/series facets R02 BIS WS_CBPOL FREQ_M (2026-11-27).json
+8894413989e1577967c8c8097a1474bfdf22d87cf7f3b4da32bff353f88e821b  DBnomics/series facets R03 BIS WS_EER FREQ_M EER_TYPE_R EER_BASKET_B (2026-11-27).json
+57e7b7f9d741110d425dfbe2f408bbc710ddb491dfbb64d175f9fcd479617888  DBnomics/series facets R04 BIS WS_SPP FREQ_Q (2026-11-27).json
+3ccb3cdf23e60ad546192bc657fa9a39e22ea6fa6190d078b658c47da6677d0e  DBnomics/series facets R06 BIS WS_TC FREQ_Q TC_BORROWERS_P (2026-11-27).json
+560cb0fd7fc5cc30c97d38cddb472ad296361cbbbe8d04ac34d94450a51dcbbb  DBnomics/series facets R07 OECD DSD_HHDASH_DF_HHDASH_INDIC MEASURE_B6GS1M_R_POP (2026-11-27).json
+cfbe4e6932a9981298b51589a5c97e0f9d5c5d150301bdfd3d8b1a2b5314d432  DBnomics/series facets R08 OECD DSD_HHDASH_DF_HHDASH_INDIC MEASURE_P3S1M_R_POP (2026-11-27).json
+801b342483419303162d29f8d9def6a38d722c8c1d306bd9b45db85fbe89debe  DBnomics/series facets R09 OECD DSD_NAMAIN1_DF_QNA FREQ_Q TRANSACTION_B1GQ PRICE_BASE_LR (2026-11-27).json
+4b01415c4b72892c277474412f40c20ed5a8cb6a6dd4361d6eb39f78de02d046  DBnomics/series facets R10 IMF IFS FREQ_Q INDICATOR_NGDP_R_SA_XDC-NGDP_R_XDC (2026-11-27).json
+10197849ba2e8402115e268ad2be99628f94810d471afb55829c80da3667a2ca  DBnomics/series facets R11 IMF IFS FREQ_Q INDICATOR_NCP_R_SA_XDC-NCP_R_XDC (2026-11-27).json
+e566e98cb2edf371827f72f9ba37110d8bdf9f84e5685f9dbe114000ff5506fd  DBnomics/series facets R12 OECD DSD_EARNINGS_AV_AN_WAGE (2026-11-27).json
+3b4a03a62e7c6527b75de9646aeadc1dcf291ddc58ad4fb5d0b811bcc577055a  DBnomics/series facets R13 OECD DSD_STES_REVISIONS_DF_STES_REVISIONS MEASURE_B1GQ_Q EDITION_202512 (2026-11-27).json
+98250a9e338f7ca22097a9984bc7c9f47d8acaa9da2d613bc1e691b69f361956  DBnomics/series facets R14 OECD DSD_STES_REVISIONS_DF_STES_REVISIONS MEASURE_P3_S1M_Q EDITION_202512 (2026-11-27).json
+04ba956c33f59f6a648e715bc8ff56fc277ccfa5f57c4e4deb3dd5a3adca240d  DBnomics/series facets R15 OECD DSD_STES_REVISIONS_DF_STES_REVISIONS MEASURE_CP EDITION_201006 (2026-11-27).json
+7ffb3052fdc35f12f9edaf02f71cf544c283277fc225540954019e94d37b8461  DBnomics/series facets R16 OECD DSD_STES_REVISIONS_DF_STES_REVISIONS MEASURE_H_EARN EDITION_202512 (2026-11-27).json
+2e1b717be95d63b582ea6ada745e208c9b5c7affa90d1f99397ae298be4748fe  DBnomics/series facets R17 NBS Q_A0501 (2026-11-27).json
+a74727402d2515a34430e11593db3c13e305684710121181826f20f42c26b3c4  DBnomics/series facets R18 Eurostat nasq_10_ki (2026-11-27).json
+4d636233f37c8add8d220f463f1168a1c6baa156641fb11865d0b28e9bf0fe2f  DBnomics/series facets R19 BIS WS_XRU FREQ_M (2026-11-27).json
+0ae2403c48744be2f87c66894ca62be0854123d35d52254f1ebf44748dea8ff1  DBnomics/series facets R20 Eurostat nasq_10_nf_tr na_item_B6G sector_S14_S15 (2026-11-27).json
+9ae289f91ffa71a35fb868d2198aa0bf0981e31c810fcc0dadb490ffc8d29365  DBnomics/series facets R21 Eurostat namq_10_gdp na_item_B1GQ (2026-11-27).json
+ee41af77e9621ebdeab18f551102fd25857191666fb44b1bcec82edb5d2c9928  DBnomics/series facets R22 IMF IFS FREQ_M INDICATOR_PCPI_IX (2026-11-27).json
+fecd94db2dcbe343035b74535a0a8a9959c24804c2f71dd814c987a189e47851  DBnomics/series facets R23 IMF IFS FREQ_M INDICATOR_ENDA_XDC_USD_RATE (2026-11-27).json
+0a0a566b4ab42e3bd4fa31510f30beed3faa1b951bb401e535f88fad269a0b81  DBnomics/series facets R25 BIS WS_DSR FREQ_Q DSR_BORROWERS_P (2026-11-27).json
+ec00ef495aa76ceffabaaeb1390bacddbea68df6f7a6a3c7451a8b3ffdd8f9f0  DBnomics/series facets R26 IMF IFS FREQ_Q INDICATOR_LUR_PT (2026-11-27).json
+db511416db81f5b553eb93b56d1bde3ed9dcbd4a7851caa5ed86b29ef48523b0  IMF/quarterly accounts CHN MYS RUS GDP and household consumption (2026-11-27).xml
+f907ae2ba02dd8143251d249fc86353eabd234da6778bb4d10e86f18e2461e8c  DBnomics/series values OECD household dashboard real gross disposable income per person page 1 of 1 (2026-11-27).json
+e8a60e09cdd7c1ada41c200f6113c5459b671b791d7e8e9be17353528a4f0e72  DBnomics/series values IMF IFS real GDP by the quarter page 1 of 2 (2026-11-27).json
+c908870724611946d6f2f222d2d4672556dd86430eefe15b1c57ae0eb89c6c22  DBnomics/series values IMF IFS real GDP by the quarter page 2 of 2 (2026-11-27).json
+93d6140a1e127ce1dd9224a88c107bc58599d92cacc849a168d4b053d7230494  DBnomics/series values IMF IFS real household consumption by the quarter page 1 of 2 (2026-11-27).json
+3d7b863fa7666a3d188c81cd8ee589ca066b03ff3bf0e6bcb3855d1ced011412  DBnomics/series values IMF IFS real household consumption by the quarter page 2 of 2 (2026-11-27).json
+41d8971fcfb86514fdca00a06a5b685895ed43e9bc1a13c3119ad079f8e3e71f  DBnomics/series facets R27 OECD DSD_STES_REVISIONS_DF_STES_REVISIONS MEASURE_B1GQ_Q-P3_S1M_Q-CP all editions (2026-11-27).json
+e5d5070926b43eec218326da676322df669de4b25f6ccf456b95e4171d7170a4  Tiingo/monthly prices AIFU 1990-01-01 to 2026-11-27.csv
+2cd02848922fa04d0915505ca1620401ba131b2f842a2c44ea2018577cedbb03  Tiingo/monthly prices CIGI 1990-01-01 to 2026-11-27.csv
+b5c858011fd0fc7cb25f5e53181cf5675f2c1592f005f198df9e723186e1ac4a  Tiingo/monthly prices OPNW 1990-01-01 to 2026-11-27.csv
+0ebb352b8618d0816a50fcd0b03ed038c0e69b60ab707687320b99917e740719  Tiingo/monthly prices ALDA 1990-01-01 to 2026-11-27.csv
+006b97b2ac6a46022ea92ce6a8226d448f27002ef4ce8ab177a2b5bfd9a7b4e5  Tiingo/monthly prices BCSF 1990-01-01 to 2026-11-27.csv
+b73a3e4bd192e466527dd114f0446b89e1c93d4e3449fb1984126929f871abf0  Tiingo/monthly prices EQS 1990-01-01 to 2026-11-27.csv
+b5f5d1eaf32c73c9db596546fa898db9b2b0f4d525f43e7c67048bc4e9106eec  Tiingo/monthly prices BNBX 1990-01-01 to 2026-11-27.csv
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  Tiingo/monthly prices LFC 1990-01-01 to 2026-11-27.csv
+4457d4dae40edca1a907477dd1c2a2f0be209701d18c7d8282200b1ed454dadb  Tiingo/monthly prices XIN 1990-01-01 to 2026-11-27.csv
+663ec9a61f2de6af52398438ef03d6eeb78429f6843beb827b9750a353785332  Tiingo/monthly prices SVVC 1990-01-01 to 2026-11-27.csv
+32f2f5c87b5811a200c22bbb2f4e0a1bcee7d084e65666eeddd1b6484ac5da76  Tiingo/monthly prices ENRT 1990-01-01 to 2026-11-27.csv
+7cd7ab115bda7c54eff78e7f1370cd91bacd7f67a2072e5b5f454b4eac132b6a  Tiingo/monthly prices QDMI 1990-01-01 to 2026-11-27.csv
+8b5fa8c16843ce8ab9e4de209ca47a2beb30cfe1ca333827772b528ec59af402  Tiingo/monthly prices OBAS 1990-01-01 to 2026-11-27.csv
+a01c52a05ac27a0bfe97cfdd94a9559b965b05ac05212b8618937166ba56f76d  Tiingo/monthly prices CETV 1990-01-01 to 2026-11-27.csv
+271a6d55ddbf083c419fdf37b9382016077f4508f74ffa9797443c94dd177b4f  Tiingo/monthly prices BSBR 1990-01-01 to 2026-11-27.csv
+d47718a8121bab6f5f430ff7faed4176590e7c58630be59553aaf6ffda927d16  Tiingo/monthly prices COSM 1990-01-01 to 2026-11-27.csv
+21635efa0016a72b2cd30a622d4d63fdabc5138121acce4d483c418c0c97ea9d  Tiingo/monthly prices PME 1990-01-01 to 2026-11-27.csv
+7dc08f5a70f815bb7dee9d37847e9554294d971c8ffeccceecacce70a3703733  Tiingo/monthly prices JWN 1990-01-01 to 2026-11-27.csv
+91854a89305d30eed58f17228528b387f7347ca9f7e63ef4d1f73540e41a2e2f  Tiingo/monthly prices GSBD 1990-01-01 to 2026-11-27.csv
+15b4b0bc0e648fe79c1cf92fee5c2e9c5d0a5addf351f3a24da8f349e1d6c1e5  Tiingo/monthly prices BSAC 1990-01-01 to 2026-11-27.csv
+4392a9b0ce24a46dbfbff1d6ef600625881435375b522c94ade227ab8aa5ed2c  Tiingo/monthly prices HMG 1990-01-01 to 2026-11-27.csv
+1ad1f81ab37e132e21039b50cbae93499c5e701d1aeb2843c7c4d4ca2ec37fbc  Tiingo/monthly prices CB 1990-01-01 to 2026-11-27.csv
+fb46a482a058551fbf3a0cf9acd05e1a2c05220bdde5997ba09d58b003ca58e8  Tiingo/monthly prices RADA 1990-01-01 to 2026-11-27.csv
+df69f3e59bf0c0a01f45c3d11affd2baf517f02727801d2350cd72dc997ea7a9  Tiingo/monthly prices NVGS 1990-01-01 to 2026-11-27.csv
+cd21f7bffd68f9c2720c5d07a35e769fc56dfd09ae9a4a898f37568820df2335  Tiingo/monthly prices PIAC 1990-01-01 to 2026-11-27.csv
+32db243093be3aaeac003fd799c5d41890b8ac41d438602142e72c3c65d03413  Tiingo/monthly prices NOA 1990-01-01 to 2026-11-27.csv
+41ed60758f7637f842f230cfa9439aebaea8cc097fdd38f278513741f2943885  Tiingo/monthly prices LITB 1990-01-01 to 2026-11-27.csv
+2d39b8ece8bc4b289e1902178156c8f9d65124d63d57dba634ec2eb3d65ed8ad  Tiingo/monthly prices AGRO 1990-01-01 to 2026-11-27.csv
+e5704edfa32ec77878fdd67fd70bec959e17db1f45c1b2835a54a36a4c2a3ab0  Tiingo/monthly prices AON 1990-01-01 to 2026-11-27.csv
+7fcc8a624345253f6fdb435a8571be2b03fc2acc1c455ff5360bd10edb8d47c1  Tiingo/monthly prices GLDD 1990-01-01 to 2026-11-27.csv
+d8a8a0e1201e3179d1fc5e1e3dfd1fd01013e44a14fca4e812d1d6d59ea40f62  Tiingo/monthly prices CRESY 1990-01-01 to 2026-11-27.csv
+dbba0229ee3593af6ca1f21076b9e66eaf0a408951de1ebfb60b8de56251685a  Tiingo/monthly prices UKSK 1990-01-01 to 2026-11-27.csv
+0ea9300c63bd3647c509c4f6402aaf035c2208f115cb174987e1f6b60cee1d74  Tiingo/monthly prices FSK 1990-01-01 to 2026-11-27.csv
+99e1df119a0c65ddf1ab69f030e192c123807189ceb4663ed1fbb67732a5fc70  Tiingo/monthly prices QIWI 1990-01-01 to 2026-11-27.csv
+2e236e0a0b7ac9907bc64e84c5dea1a1e0c18b1b56db974d70f484b28238a968  Tiingo/monthly prices GENE 1990-01-01 to 2026-11-27.csv
+e7cb1df55c02fd40e0dcbf9daae531a55f9dde552301d259bed026ce9bb0798e  Tiingo/monthly prices SHIP 1990-01-01 to 2026-11-27.csv
+1e916dd44f5a58ade4e67f16e62d1d927399fc8745079ba35c7ab317e00422ad  Tiingo/monthly prices ERF 1990-01-01 to 2026-11-27.csv
+1be99c6b75c5dbc7c87ca812cf5efde93a9fa43050d78cdec8cedfba21cabd4e  Tiingo/monthly prices CLWT 1990-01-01 to 2026-11-27.csv
+bac1e5d70955ff872dccf5e686172ef50b2af93932c1d143797c1a1338d357aa  Tiingo/monthly prices LND 1990-01-01 to 2026-11-27.csv
+d2246d29c40c1072b10262bfd46e4b8a384f59aa4df117491ca06b2782a80e6c  Tiingo/monthly prices ATV 1990-01-01 to 2026-11-27.csv
+d10727c117a25fff107b4726ffdf62ba046636828785a690748226b138077467  Tiingo/monthly prices HDB 1990-01-01 to 2026-11-27.csv
+6f82641edc3a17dc36682e76f91b04e6ab7fb1f9665f07c3bed8e4e135d9ed43  Tiingo/monthly prices JHG 1990-01-01 to 2026-11-27.csv
+25180b89a1e99e08f0b310c321edb42702fccc0f20db3a211f990bc05667eb23  Tiingo/monthly prices OBDC 1990-01-01 to 2026-11-27.csv
+39842f124ff47b16639d5b00979cec93382fbe73c03a03313fe5e460e4dd86a6  Tiingo/monthly prices LAYN 1990-01-01 to 2026-11-27.csv
+44953b2dfa5059f67487302530e2f4d682f31b7f4490edebd8b3166d577bcd2c  Tiingo/monthly prices NEON 1990-01-01 to 2026-11-27.csv
+fc2225ec5ea272daf876f6fb367730d3a4309cc6da680776a6108ac826dbf0bb  Tiingo/monthly prices AWH 1990-01-01 to 2026-11-27.csv
+e998f4d52f529d9e91a15a4550a1ec16ee7d9c54d11c65f21a1aed9ad88042d1  Tiingo/monthly prices TRVG 1990-01-01 to 2026-11-27.csv
+94cffc9137cecc39d806507009e0f7d3680fd46eefe600ef83e1eb5e55e66bb3  Tiingo/monthly prices GPRK 1990-01-01 to 2026-11-27.csv
+c2104c0e42615ed9b285d6e5c389849ae7d1e8aebdf1c171d8aa83ed972cd834  Tiingo/monthly prices ELLO 1990-01-01 to 2026-11-27.csv
+2de96dbbaaf10430a87c412f7164c6b779fef1e45705332a050e8098ffa13830  Tiingo/monthly prices LSAK 1990-01-01 to 2026-11-27.csv
+d26a8f4aecd7377c3c5eb2bddef4d18afab9225ba9a5c0ff67e5e3c7a557d122  BIS/consumer prices by the month index all areas (2026-11-27).csv
+8adad8a7a88e26a8385ce8a6ee38c8fa4ccf4a52f7892db22926689e98a85edc  BIS/policy rates by the month all areas (2026-11-27).csv
+a4bf63bdbf43bcbc7e6824ba8b5754509b165b80d61ec14032c9a53f9a18c7dd  BLS/series LEU0252881500 2010 to 2019 (2026-11-27).json
+5711d333314c3428f7e285c286b3af09048243e1b44021eae14a214e6eb43bf5  BIS/exchange rates by the month average all areas (2026-11-27).csv
+91185b44f7f5a0d23aaef221f92c4f3975ed113bfc45d87bdf0b163a642363fb  BIS/exchange rates by the month end of month all areas (2026-11-27).csv
+56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd  BEA/NipaDataQ.txt
+19d8f80a680be40f532576cdae2ad6d20e928d1443d7f7e53b71cb74a784f16a  DBnomics/series values BLS le LEU0252881500 (2026-11-27).json
+f404b75acec61ba75c6b79022881094749ed51f09cb0e49ac02a2a9102745b2b  DBnomics/series values BLS le LEU0262881500 (2026-11-27).json
+929ce11e3b457a09f51292f6a1901f459d8789d9ef484e4f884e098f66206267  DBnomics/series values Eurostat gross disposable income of households and NPISH by the quarter page 1 of 2 (2026-11-27).json
+f8cd2140f2c511e7ca58224a027f81151cdebdf35b0e3728e106e4a79c5fba15  DBnomics/series values Eurostat gross disposable income of households and NPISH by the quarter page 2 of 2 (2026-11-27).json
+501061a62ea09fc412baf2a43924ce68574a6e7f587559dd52d82314a0761d83  DBnomics/series values NBS China disposable income per person by the quarter page 1 of 1 (2026-11-27).json
+c5b386f32c04634ca0587f622f340c6a7041aff0806c293e822246d22caf5c0b  DBnomics/series values OECD average annual wages page 1 of 3 (2026-11-27).json
+ed4e53070bc3a670757cf9670c5d6f410471e05aa174a50dc46e927fdf602b7a  DBnomics/series values OECD average annual wages page 2 of 3 (2026-11-27).json
+a7856b53c696180bbebf0c9bec794db72992a34a96823f0d81c240e4aac497b3  DBnomics/series values OECD average annual wages page 3 of 3 (2026-11-27).json
+160b8d7495457e4e16cc81a3ada03e0504fb98e61e73ee679ebf4391a4d1c904  DBnomics/series values OECD quarterly accounts GDP chain-linked volume page 1 of 4 (2026-11-27).json
+e4c31c1bf9c8ba6ce086c8a56af49ab90f42f7c5edc8300b210769e0a84867ac  DBnomics/series values OECD quarterly accounts GDP chain-linked volume page 2 of 4 (2026-11-27).json
+91721b0c9f9631084050b9ad3fba8eb8ba72831efff3e0a04984c62f0ce0e320  DBnomics/series values OECD quarterly accounts GDP chain-linked volume page 3 of 4 (2026-11-27).json
+7288270f2913acf883dbacac763cbaf3f2ce96955753effd42e61361568dcd9a  DBnomics/series values OECD quarterly accounts GDP chain-linked volume page 4 of 4 (2026-11-27).json
+b588c698c0b34a815344c98812ce6844e6e0cca02cc1a43c074cfd48328276e4  DBnomics/series values OECD household dashboard real consumption per person page 1 of 2 (2026-11-27).json
+008f7562ed59fcbe39119f7f98d28c37cda67940b402e47fc0f54c76ca533ccf  DBnomics/series values OECD household dashboard real consumption per person page 2 of 2 (2026-11-27).json
+0f47f6824d8963bf1b9b47d8cc2527d87163a4c35c2743d1709b51c29a902a5e  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+e6c598a5beca03e5821ab957f4e6a6f10e3900b39ce7c62b2c8aede9b8d69b01  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+4341c529fab77f330cf84eed6059fb53c0f5d1293dcf9a59847932e402941394  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+39c58f7bb75ff5893310e23baa5aae12fabc053ca2c72b65677952ca455bd582  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+11d05cd58052a83a7df7aac91e4c53fe39713afc617634e110d844bdad78e604  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+ddad5fcacd0290ad328f93acd16b50cce982fa0b813c558199e2588bc84cc6bb  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+09a312b3da18556b907f94a3ec9cdac4d669bfa1be57fbe865e260bf3b58890a  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+7e17ef78cad2298b894dccc9257acdaccf223e9939d777faecdaf5f6594fa1c6  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+5837dd2fa217016e3328415780d7c4dc2ff6d862b44cc0925d1db3566d5f112a  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+712482ef9a8259814c19cb3171b7ff319d32babdb22d504c76d53f5fb74c4f9e  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+26611d77183b6e8ffcae93296ce8fc1f5148c69ca5b6ad68da3f6256b8c4b8d6  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+36ea2b929f2f37639e080062df250a897aa385b63f955092b365c23298aa35ef  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+dca94f729b45824ba1846eb442034cd787f6300abbb851eda8972db76bf58a4c  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+a0bd4cb1370f9f896bbf16d0d7f400e913748772b8b1f3d48f45a1fb68d954dc  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+3bcdad87785bdd074272608c45672f79f37454ad0ef5763d4f4165e649ac6d7b  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+53f6ed4f93f49b9e30ab5016617b2a616805510e070e7101452c10f6cb1e60cc  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+746cfd82cd054e52f5891d49d4d4d43450842eb0a773593dbf530d441498b8d5  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+97049ef10cd41f09d16391c130f7f8eef1546abac5b14548f95bb922a9f9fd30  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+343e9978a6f80ae15b777e5bd9593e184bd7b095be1d9ef3cd42d3c875646b8f  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+8bbced7a3de34ce65f9af26ea833466e90dcd3f36e995746ae32e83aeef952a9  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+67992f52daf56c4d227121f88d2ff891e80d8da622cc929a47df851f60a60df1  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+95a351b4d01c356316f39566cb4c8ef9d769d9bbea865eefdf543fbb619dcdd2  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+e3502ddbe89a02ad53229e18e2219ac67e825af871425d6bb2f0fc5798f6f2e6  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+65fbe516278d335e0850022630f61d90b9a94f9e686b2888cfd265283a359cb3  DBnomics/series values OECD publication-date editions of 2010 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+98aa7996d4668d6b6abfae3d478c58bc541744b8fac1c18f25f84ee3b370e533  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+2e4cc98537fd40e76d993acfd2adb85b82123051d0b5fe3e05ba2fc417eb555b  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+acf87043191b7103e00fdbd2bc5971916f99f8ecbe4c159b5686713872fef8d8  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+c7960542ade8e162136bb2b0ffd14458505d97f6833834e2f30d607fce9990e8  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+66d37e7e973f87de2d3d07619411a5486b7e588f0b429b41e4cd3d39dd57b82f  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+116ca10b89b0047ecb48460a8c90ac4d0090dc8be82bc689d33c7b8aa6358c64  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+a8fe4ab5597e1511636f152e2a72a526e4edf71099863a1c0fd672a5179df358  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+e7644d1609db2d856686bb1e0f8c2205dc71fc3157a7f21af93da7577f274469  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+fe078e816688809574ad5eb75af9eae46cc455f1727bfab4c73626f39d178e74  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+aa52e429587593af052f0b3056bfbf73801819ed56ca728fb85e416f4e657885  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+3160f0451841797277c117d51b4c75fa8a8d9c22d5a657466bec442693c6be19  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+346f8153b731081250fdee30a827734bde4a11b416f67648926325e18e907f0b  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+6f51c88e89e87ddad04c404b5668e01947bb91c674db2d9ecf82d4eab29f81e3  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+fd2a754fcdc378d6a85cc9c898dcc4753f1d00f9583cec697da134bc95ffaf17  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+e08d8c73ea933bebc82e6619eb85d430c9716b729cc69cf225490948c8236e7a  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+27462d230b5cfbf721e393d191262d5f5b5fda77cf8c04c985db99ef1c3e600f  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+8a33353ef93c0a0fd6b46c638c0ce36f0886966e67c4274d98c1c36243fcfac9  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+d530c2cb793f357ab6cd0963b7b03aacce5b6353d5030b167cdca455e03ce5bd  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+0d373010c0c2608e25f718bb9648254c500700b0b5d3399b55de3f12988a6a51  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+74d9de7e9f830d685dde70bdb0f93b83a41681ad55f062513b1937fa64cf540f  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+da52a9d739f94dd56d0d14a8d9a2d9b0fea80fa74aa4669d5aa43e23d907596a  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+46d020d623a9bdaa7303cf18bec0b93a393699e4bce3b9d15bf65594223e4680  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+c634887b21b38ecf43de5378c6d03fb166c3613f389d158d199a9a19c5b652cd  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+b5cab128d0ea4dfa6017c3978ed1a7d1fba3a949c61ba7987857ddbadabcdaa9  DBnomics/series values OECD publication-date editions of 2011 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+b06e5da20da537c149a7296d1b917cee10b9941beb2093399158242412ae1389  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+a9b42af616f2d43f8e7fe25cf658bc67a3ba052ba9b01047dfe0d6012e1d9368  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+bf506520a47d1261b405b9ff3c2bbe88565b089153381f79fb7e7ad8f0833e72  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+30103cfdcbb5f38d583dd86bb5b504c103dfe473870cd7c05bc0c49d1632cfdd  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+d08c967a9d2ab37ebef824b5a519180e77c0eca6cd0df652bad1b5648e22bdb9  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+f58b447073d7457281319ef450ae96cabfa4c60aa3ea74b0a7480979b02f68a5  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+2a4d869defd40eb6c8165889da3090940125e1bb3eac15c4ad212ff5d024894d  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+2da1745ebbd31dc359b92bcb96611463ee60ab7598528c38024e50bff5ce1d7d  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+67abf713774f916b0e6ca9b11bb006da84ac8ee02e15daceb46acdfcee0c28cd  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+3e6bfbb3d286e16fcab56dea1603440811e5d0ce69c5ccb936f2e6bb9be5a78e  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+0164607dc52500fbe7ce04b4a73ceb68f5fe7cb880c88eba8f6451c798c859df  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+2a97d74b00889b8329833a529bafc39aa3fa7dfba36f6eae89ff41aae78bf217  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+82d00b90a6fb12bb4772a6e3e04bbec13a360f6d9454f1a8fcb3cf9d6ecdba42  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+f17b538e5ba9707c621418b21cd98acf21fba56ca1bc8b5cb069bb5c98c0a12a  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+bfde4ec2e33cf5edea11ffebf2ae82efd3f8b98658b0d6058df03e376b85de0f  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+a9189d81db7db52a449266c9045f1f3708bc602ce15c54eb1295da9e8d9fb1fa  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+78d0e59eba0251ad075438360b6b63737f81fa9ecb80b3965625f42dd9a06f58  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+7f2fb1216bf8a9cb0c0db4dc95ced0521a624fdc7a592c1f1b558f03da309908  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+cdedb4e3ab38fb48d5d4ecb3289905a91d886d3b6423601a6c14e35387ed47d2  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+c45c0ff8b1d258e009198e0f9e3c869ab73236a36e9de405b5d0c47a8af8d3de  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+90947a8ddf5ddd766d10ebae0361c801f2f824f57dd9d738a9b0c9ccf662f918  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+f360d0a47bd18d49518c473f99b16fe53db075bd38e20bb2f912c577909165f3  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+a824a77dbdca2760f5d046aca1906f64f86f4cbe58ec77a45f3ba7d910202f8a  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+a6263ce55c4c67682d204847ddd18bd35a8095042256866c9ec5d4eb5cb466ae  DBnomics/series values OECD publication-date editions of 2012 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+ac0762db6d6ed52d6b2088392ecf02d857c6f4ec284c2beb6883d41a65cf79c2  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+66e40e0548512540934c62d98dfe626e27f488b914c86d15f782d3f322881079  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+17492ac75c8f4cb8ebcbeb6fcce6e71eda2646ee215218eecad61a4d9df035b1  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+0e89b2a5d35b48f64eb2dc3bacbeee0344152f977d459e6aa34ff61c216e2a32  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+f47a59aef05f8accd916c030fc6bf393bd38ec81272032584c62fb14a8ce1527  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+650bf043fc88bc884f253281da15d8763a455e5dce82bfc47dbce04d402261cb  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+1931b2a797bbd080b8c80dc3385d5226be4c03262f5e23ec42043b8a43c9ae7a  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+0f367d0e5fed225385aeb1a88d3b71b5c6c57078082a1b619c30fd1df6d9c76d  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+7387245853f54a33d9aa566774f78534079860771cbcac507ba85e195b31606b  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+2d4e2f08dfcc6c544e137399f4a30d575b2fde85ffa9b5c8ed06013d2c1b8656  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+03a1199f68b41be52e08f70eab90fe1d578801879a00d6e31269d21387fb2fde  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+85a377d1d1e31a361a14affba47c87708d999c9cf4530d961e3dc5c3a0a55ee7  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+6c5faf2ec0787c6185c52fdb9f109b13f768192a1308bf0d29ca7599b4374b46  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+8f2407bbbb48335e76adcc66bc2c56a172880533312d4f65c096b10df2f386d2  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+21fdd7cdc2c576d0ea818446355890ef32922e75ac462fbc7a8792fce9eea756  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+2abc832570febc2930f9397470ed80584596a8366283a7947eb687ecc648ea9c  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+fcae476f7d7e3411f583fe328c8f9de124e1f6e3098d63153d2ac0455e453deb  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+ecf258820f85e1560702cff7611a4c05bd758dd0fee2d49287ea200d79ccf0e3  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+887a7993463e328023c36425a0b61b43870426c8be7f08780ffdbc6cc862190a  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+599734ec9d8d91fed2ab3ba8289f16ce2f98e5c1dfe72ae0b3a99c238a385b30  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+386c04e58b6233a9cb94d54b2b2fa28155eb9e121c986defc6090384f73083b0  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+26b4b7d8191d836336a73bb2cad0592a5830b9031385a80568ccb9b67a6d31e6  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+b2f33776a9eed51d19d90aa2e60e2f661c008931f4b7ca3a07dcdf840b21c32a  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+9cd579eb8471a29bba07d37d292803795f1bc2cce2264887f26cd2a6b8286d79  DBnomics/series values OECD publication-date editions of 2013 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+b6b5bed9902c7fe2db43932b6472634718b1b04bd30158d473ee14fb917302c3  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+09a92ccc66a09fad8f1f83705097e02fd9a456eb5b4b5934b27158078315e9c5  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+5bbf34af1c70a37ce1ba8c8d5e6b676da3112737050099cf56eedfe749f0e59f  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+583d5c74df4e2130cc6736b0d1bf17b283a559a335bce29c0f885a230f227ff5  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+fbe1969cd9e4524e5ad628531149afffe6a2177b04824a9801f66bfa378df401  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+62f1c0ca3a12c08674e8b2916da9d2af6cdfbcb4a008faa6a5c93bbaf7620044  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+a0f2e0773872d8dc45f7660efe3afadb37e38102fa495fd0a2676762d820b6b0  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+da291d125335567617cb91ef5175c30c984ecf948be7f156db40a5901cffceab  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+b82e394fe8c735dfce157ddc3bdf200e5555857ca20f41f8f9f2eeae2b291ea9  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+9bbe256d467eca1f4162d38395e27a4a577571065dda473990fbaaef527aac5b  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+952041a3398e57dd5de07f0c9486138e7458f84c37bd2ac404ae9e7c1824cf1e  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+8df8db4ccb40d75010dbe55d9389e7572cc95729c4fd7a636d144efffac9005f  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+bf459328650e9a397347bf5df0c421fbe97c29963447a5d0dcb7a98a19995047  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+bfae2929d581ea1a0f64d1db8211168a9c4390145b460001a61935f02d1e11d7  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+82cb00e7dea6fa607d205a28ad9978b91bcb72fa6f11b22697168173777554a4  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+c12b09b3b3231f3131e1860fd76de517c9923aa6257084e4aafb1a9b3ceb50d5  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+20227558227d7b723044e87b691cd078c034585b19de4247ef4f6afd9486d9d6  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+1e95ba6f8d1e2b97013f58c5499d947fced5bbb46e78702ac5a57bf498b776d6  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+9d80d4848ced3de68817cffca962e0dccd94fc275ecb5db5582ae2ad6cecb77c  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+42b046c807e44e66d83591d7578e358d474e41ff010b0fdc30047e19f14cdea0  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+e10d26647dc744d6d5a18628a95d3b2c497ee62cbb6d861cd0f3335c0041ca46  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+a3f6f03dd3aebcd67a475e39ffb2b137c2120a2a0c932493148607aa7afccd12  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+833955273af102cc4f3f93c0de37793a01ea23d3a839728d6b70c951b2eff72d  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+54db5cb33b897c561ed9cfaae2340d7aec00330c07b3c1260d5089479426233d  DBnomics/series values OECD publication-date editions of 2014 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+494c0d0429b125e262ed10fa1063a31f6de44de3abfbd45b287c2460d18cf0fa  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+089b8ee84e062353903ae91ea50707107d9b787b9eee433d4332b8f927a03b41  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+ab383dc51b8ebfe8e036dc048bd2cb488505e24a4148ce0523cd6a2653383df3  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+ebf0da6344141c34272259ea3eabb95fd20aa6892ff8b46ec19706943d4fd692  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+bed3359319125ec8c0e8ce5470fb87db9c3219deaecfbf4131655290b07987f2  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+4dc09319952a83d8346fb674a03c16551f06064b9989326b33d37cc668840ced  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+a29a4cb4d2aff55053eb503075d108488556da030afdaca79f25d627558345d4  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+dd43bacd3b926d700cd21a00e24e8ba5c8935fc6ecb3913735467e6a637dccf9  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+38485ac7ce7a83e00ceea8b6ce0abb0006b43a4ea4d76c6c13498a86b0fe27d0  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+a0c0e4a2e9bb0c1b143e1a34fd65e06520c7dbd63f78a5ae6e900549c64c26e8  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+fd67e75e049f33e98b54dca24e2bdba1b3db875cbfbf1f6571fd61ae0d41b0a2  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+d2f6d57b53caf176e1ce6118ebbbe53101e87fefe5d6bfc4961ab64a3169f530  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+58bb406138eec3232080e95f9763ff00b46bfa00c75aadd82d28b0454c6fe8d6  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+4077f34459f8fce2ff30f400de486c472129a7849c19f4f40638492081fdb1cc  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+7ed118f115aced5f491e7442ff8a5e2366872549d8669da4b68ac38d31761182  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+505fd31f52b10479b8f7c1e381f5bfc1670338257fefb0588b3b54e14dd17768  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+2473ae4f2dab43364ed4b680df7ddecda0e206e37cef372651e675961ebab446  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+8dc7e733e48ffeee7733db05c2473053836d468cd4e7151734ae06329c23d33c  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+d02a89bfdf5a42f21684d00ce3e50efc41ea941445045d269f79daa123cfae5c  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+19e63124e4f109f891fc16f2491f4998c495dff2b99b0873a6e4622dd41c8111  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+12a8bf58f5eb8b4919e426f75501232f9fb0541e6cda9e28b9289c6e08ed23eb  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+3569836cfc63ef6eae887b9b7d53a00ccd1edae828496f4db11dfa0446a511ba  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+2af62fca9b51e52a5385a5e6bd82110fcc2558b9f768bcd63fc8c529e84a54eb  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+d13b014b74d66c532246b37875240050b8ee1f99076ec2622b5e9d23bfba3989  DBnomics/series values OECD publication-date editions of 2015 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+47177ff6978fe4118f0fd35310cb727940d379d286dd733f1731ed49c1da1855  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+9bec5cfe4c34ae4db95b2b6e69ee65a68ae0047ba0103a2f8f8c37d20c3105d9  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+541f616446ea33d34cf9e1014f5ff45b5661d91949dc4c0a94e76f4e2cfaae57  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+bd5f00a45bf0ce2e63669a8366a5db337bf6b61ce62a7309fdfbc57920d94ee5  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+f467a87a41e1710a57eba5387ebc6ab2fb2862d9970d1856924ba72e04975423  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+c3e5f8d4770509c905e3b593552b7d6947f170c31bc86e22c5d40edc4f57355f  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+1c471a4c095145b7d157bd1496c4cdd4e214c087172685fd6b0dc7ba7cd06085  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+d7a991004f63453f8569b88d0f0899508c0efa7af86f16386e685ccbeb05753d  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+6155c8440955e76f2c7f9ffa6d9774602787a26bd52c015916bfe76a9b4eee32  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+05eb6f06f1ce71fe6af28c9d792c4ee7588966548bbd928debd01520503fa2ab  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+27fda9e3937ededc92d963231224239753338436c712b08316cf1a0116d75183  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+3c3b99f67cb20724b12c85cf85d0fc056fe8182983de25de6c55553459bec9ea  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+128ad8207c1bcb3a7377188be04962ef5f6f4510a4f0debf1dcb8ae356922dfb  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+348cffacfe1d24610cd7d0e0210af7293180f6b4885229eb10ef6f023629f3cb  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+bfbfed32df50e87121f40a040bcea2dd2c4ccb37df285a0c3dbd7beab0c15ad3  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+c1f7e50907388fa075045f767027a2a429eda693ed20a281649967e5fcaef0d1  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+d458b74be5abdbd583e4fef1b89674d4f06fd65be5cb18c2948dd38f2ca4a70b  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+f49864d44cb67bad789ff184002143de71fd2ab4e75742e46a97375776db421c  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+01203730585a8024b2d607e269ead07026ad4e68b97223ca8235641577a4ed42  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+088898bfba4a4d6bddbf2f9bc198e302ba76733080aac2e909c4c3989374b545  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+30c3b34ed400329a0277e1729b41e42a835398956bd99d829f657aa5d6e7d482  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+1ec8b7c537e4016fc812392c73e072a50bb30049b9004c9fee5cb010de64922f  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+aab7bf87f6e552b459aa7149b97324617a141270ca7afe225be0c8445735a422  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+050e67b02ca5ce322e540312a50935446def0e808028f2d32620979ef20ca6ab  DBnomics/series values OECD publication-date editions of 2016 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+07a9a4a77c5ecc7f31c91c67dab0bfba7d81dd5c55c3206b15934cba0d790780  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+49dd1e063c280ef22579561d3392cb05a164a10247f9a6d5e302d0ae54fc2622  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+f8ef60f797935cc5d68b00fb04c823809b6ead877dc4bf5d48936081c32a9e20  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+f07f2b41b3bb85655a4e60e6ce10ac5018e878d9c4c24138b79a4b355a527bae  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+79e082c56495a8b0ac9baaf9d1475db378bd2edef3ebef7e097eaddd08883ea7  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+def9080140eaa2046aa5ed97caf27f2ee7c270234f7464558e67ea9b613fd7df  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+449617eca972080a829b83c7b7c4ec7f909e27fc4d53f57712fad35f1c61538f  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+13a362d181aa3c7891cabbbf321696cd64db4fd0d446927b29afa3925aa4e68c  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+05b731fa6908413b021e001a094ce22d3061c991cad344901720ba2835eaecaf  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+fc370c350231001e37d1f2f8cae8f37350ea8277538990d343f758225b72d60f  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+310641628d958059b87b37ce1a2788ba131bdd3b631504e00ba289da6f48f7fb  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+9e4a624d3c3263d9b5336b868504e4bbce56180bdb2dccd8c1fb8246fd2bfdae  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+466e4f54f2c22c7ee2e8da1717c3839b219c964b888c681b8a0a1371be0ee6c1  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+dafd2b99e797502c856e1c2a4c6e047d1dd47e81b8cfd555df375152364bc39b  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+fb1af30b78870a50b0b9ab68e2493f27201dc5cfa016ff881fe13d3a9c61e096  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+ca05277e958e448fd526ea5783e2bca91c8d365afb50d7e13ae0f8c3036d92c6  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+5062bb778dcbdd9279fe5fa26de585c3d2b95cf69315253d8430799dd8720258  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+3ed463bb4030afce34c77da61c61c93e56674e596ad60af1f7ef2658e74191ee  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+980b8291b5a7c6e301f2ad0b09b85ac5b41178eb1a2d7aba5a1542fa5fe76a2f  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+78ac094c6ab1e1744bec27f72bdc368a4a94b0467655d3b9c6e66590574d93e4  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+a9c250001e6ace71d40d7a482c0abefaf7349db2aa61a929dece55c43bb1f1b1  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+5caea949f07f93975aff09e469dd07f5f527be02d3b4f26560552c3edf9c21b3  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+051359890b5ced2a08f5f3b106cca32fe4e1c361938e6cd21894857729812df3  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+3e3316e76632e41ff043d982570cf3e96e39801c30c7017d34043f199be5da6c  DBnomics/series values OECD publication-date editions of 2017 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+ad2239257de6a965db9c7c007f3e61043a10c8c107e5e22095a509af07ec60b0  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+ae7935889c66929ba35ddfd6b5f66715ed77dc7bda537d9ef20cd64f4bdbacd5  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+5629a20dc9a4258f992b7f306ba9e698822e2b5da2133711a43b43d7062ffec2  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+b2d6edae7df73bf33f44c5d98304ffef32243eaaacad433836ab168b93996bbe  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+8db4f85cbc6c2704769652e892549a513d96797a69db356ec3755138b8a36d45  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+ff501f43db8568dc237e10b1a4b9f10d4bc19fe5a9caea724d220ab2a4b85e7e  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+e5d641ae5876b9a951b5930aa5957305f29c91022fe715585fdec33af6a3f1be  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+e9f6d26cccae228dda228aa31d967d1888c7c3d38068661b4a879e6035ceea7e  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+01a65de0276d5d2915593a336c21d23f3bd6991e4c08855da368668dbbf8d946  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+884f0b4575b625422dd2010a90340ea00cf872ce77ab0cfe802e1e7431156859  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+1942fd7ac904ab07fc68202e96d51a86f0f7b172b00b08021ba75f849cf31795  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+5edb8df55db96ae33193bce81fa5b5998666ffbe7533016c0cc14b5658dc1b4d  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+563d594e9b9cce4d6b718f8f23c9bed45ee0f7768483d5b4e40bd9fafaea4b52  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+68fe24362f6ef93fd14fb8d8b77b6dc6167ac9fafba3b0fabb74b651d0ecac49  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+d01b4a03bb06a6c87358c14c74b374d762f483f2925d66bcf9a763108f8e41a9  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+a406eb8871003b8519fbbee7e123a4d30b7ac578c7baf1cc9d9d1d018f9254c2  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+dbc54a2dec50a2a75740153cfedbe45fd71a41e830733e6cb4f8e623f4a2b5d8  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+030ae8f0912df3fc144c4e1726af56bc0668a9f9138c150d859a170dd2c0ca83  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+d62de8d906707ae3f812a9efd037187786d4ffb21c222847106deecc304e94ac  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+422c686ba9ef8f7b2f745c2d67ac446c88f40692993e1444602848623a79e5a7  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+46e7a71f057b10682c4dea40347a4e07af65ba3bd8c8cfcfa9dec6921c401868  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+d17d044ef0e0ba258145ff43f155af7ef3c40eccfdec0ab7df86de5621a9dc3b  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+83cd191502df972cbacdd6daba8d1269ec1610bbf2325ed9c065ab26053fea54  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+e4184232e4cf1850dac9d9ea5d7c8ba386cb85511ba505c75d683ea8e6b2a98a  DBnomics/series values OECD publication-date editions of 2018 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+4334dab5ebf7ef6e9746fbdde16ef032ac1536ff73f5c4ac83844d1dd6b158af  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+bdd2452479c0c9accf633d2aea751236cd997c39bf0f3b04625d9790bf324824  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+6d22eec79fe2f9662ccfbd7e15542332fbfe962523acb40d9cc2f0cbd32f5aad  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+eb6b3662842075d61be47604d44f474e99ee7d2a0140005c468e0228322858db  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+2faf3b7dfb8b86ac3e98f3d16f0a2b22feff1b1e612175e9d1c4b25dac14c537  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+1ecec2a919d4eb092278e4ed5374030a5ba664db01448f46f843b4a6d348a5f5  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+da6a5b51eed72db1ee6c819bcd54ec7d8714b0748f1b4063767d7c8c456a5308  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+2fa8a907b829394949383e5e25addfd3331c778d3ee1340acc9751a352f88147  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+03d0b6d3d8859a40523f4e43389d96d1ef8c3b2eb1b58e4bb0b036f63d6c0f6f  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+894f95bc81ceebc47ec7fbdb4d8e3c90f2f4f9b7faf65ddcb720b3feec7b022a  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+cd29b68e663375fef5c5f7d22426d3e1359bcd0239f88652db65b4c7a570a205  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+7e12019d9c4b2cd34b729c6dcccecc9dd31c15865cf706a508156c8d451bbd0b  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+287f7852288eaf45c69fc2560d5ed830c1d41b6abd215a35176305fa9538c480  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+3dbe9c548f42ba18839f35ab1e923ac99b864b2a22c2ac36627182fe6a931243  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+e515304b0332d2e932c4651ff2f2cd7821b154880572277bab21cf1f14999e87  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+894d19b30cf36c5b96642cfeda24569821ec6e2e24f5b7f46d6315bbf02ad8fd  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+c7352e0f5a649791661e9563768c9fc310e309c5956a2b7d5d00fed98a0edf75  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+ed652e95c4c65b8846d9928ce0cb5c3a06c88a7d388c3463fb47d92c358a1c8a  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+a93b2f98fb46f4a248252f64f22c3f42dc0b07fee64dd1c1891fb7507a3966f5  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+6a08e37a03ee352c3ba2b0bfdc83a05b1ed200392f6a633d9878ff7c35ba6837  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+53fa31f6b6f4a2f990749f86b05f70d0a0d67dfe7f8f208555650ced94f45e33  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+261510e6e95cdff47f6a1754f5b6b5ce288039b2b90b266bf6b6a454c817843b  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+6000f27b134929e4423cab234ab53955dfccd26543e094ba1e520323d576342d  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+245cad347a050542806c90c82ad4cab75262b67ef8408e93014d746d23d7cfc0  DBnomics/series values OECD publication-date editions of 2019 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+eca21591c9a66c36e8d02994e378eb906377c8fd355d0ba04490eaff66e97082  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+39d29e3eb1f4c504e2db5efab8ad3c805e6f49ba6fbe75cc44444786189dffb3  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+552bf36091c4594fae1e9176103a19c8acaf9b6ee636ca8a05010244b02bf85f  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+69180e231046ebefff0cb0c1d547d456573d9bb3c9f2257ab7561d384c995b4e  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+3dc23dc9ab833dda903e293ae331b3324ce63f3a33ab123196c81d1a4425469f  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+6a3578d50b437334f2691430236eb4549c970744a6b606599c13e04ff7987b7d  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+3efecf550743e5683e36c59fe6d2374733a93dc0b0aac0635c6f43606d503f4e  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+28f1a60e3066171468845185d5a98adf24860ee4580451f76edf34ba3c0bb389  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+81942c6376832d9b88a05009f45e1eeda8ba1de8eb73b15f34b48f3da2442120  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+ac4211c4a75fa268da13f8f5f2adfe970fcc094f8de73f45aea529552b9c4f40  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+4ec3617e684739183e14b7a7cafa77c70486877bcb053decfafaaa7e4bff1761  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+99e2ff9ad9017af2858018011addf33efeaec915b451cdd659006ac4ed138ba4  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+bf6132ddcae9e9b54e970b276930ea73459df4fbe6c7c0c84c483bb4f6ad9e60  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+63312d1b52e2cbb9a209c56fc9c6cc22c0b09e2667c787ba80971eff20a4b2a0  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+4c88c524c10c72b15bb0bb9b0f1c04855089414f2a2cbd3c81a9cd308215a285  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+6bd6ff54605ff159b6f543653671935f39aeb2c7959baca8a862667436cbda26  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+158d700f6ccaa220bdeb91cb83578f550ba6ce84b04a40c1ebb789257d2850ba  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+9ee55978215f008744e2c5c6515f14cc611c2d00ca1c0e4c727c7a6d82fc3dfb  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+72ebf2bb53d694a592bd81caac2f07ced08faa619b61b798298103e1e8688a5b  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+c8d6a1f0dfa07e9b80df57a7e1f93d0e804f6d5b00097d72d61740b5a6b3c6f1  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+c221f2a8fde173b0e7045cfa28d8bcaece73fd4d6095cbebab2601db68c98e1d  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+f7a8a5c2be38973bcbbf0bc04035daac0de71bc63ea5e2c8588b4f2bf9db5564  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+87adc99eaefbace39f2da8307c59e21e31073872570225322c022124e8622e73  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+8a06f7403cb6c17750e1b003f2c02e882c21bd1464fa38ad5aa5bd58c6669c52  DBnomics/series values OECD publication-date editions of 2020 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+0f4d35ac8ca44585ad47b37a7591030a3c285b1a0474c87bff7fa480bd3825a3  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+a7bb819c7d5453b7b775554543ae631416620f1b4cd19c52d2b916f8c0bc9315  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+a3963eda9f1c1d04a0f469c770f2f89bd2765406a40aaec8b6c148902ccafc46  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+cf6ad34a4e49923ea0c74c93a4b826e3023dd902a5549d09306bba9644f7711a  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+d73eeeb0d743287bdc809f43e78328a41dd099947f1845d5293fc984c4d925f6  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+3c9e8ea90f0bc119587341ebdec8f7231aa4dbc37b5a23f2aa184f2822489a34  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+6abf0c280a8e2ca5f36bbdadad58bb62118cfa18df3593a78ed0670aebe37d6d  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+e7fb3a346f1b198b1f53e86513a1b39d58d5b354c0dcd014542c5bd2789be9d3  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+24869a66e813b35afba2fe760c6a41bdce7303cecbc5080c996f4138d0c01a96  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+5b0901c143449c03e87ebc07f5582412d19e04a6605b00c7fc13478b95815d72  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+716d290c8a88ca2d024b2caa36a9d92b2031af9d63ce620ae8fbebb01a502cd6  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+238b0aac270b232c54265b802db13de38ed99b584d9d9d13c872d08cff4db46b  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+2707de49be09f94418a259b7b750055584a772c999fe0129122268296ee4af21  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+5382daf75c6c20250dcd0f4efa899d044bb2b94dd80f3c19840e1a2ca837306c  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+e3c456369e3db14fdd30270690b98e26fa7b7a676062569df4d46bac7a2f4a68  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+6d7d747a0ca9d6ad02bf217d9a3daee00fd042ab4491d2ac871eb9e7fccd20c4  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+5ffdacb6d2df94212675baac27998cdc48cf4b843676cc4314090e748daf1d64  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+51a3063a96484bff068f20d30b9bfd1beb911541a168e138a9035a25c1475882  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+8487d611b7db21a719c6e89b26e299787c0620ba2fb595c5e4ed1b447661c66e  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+126185411e55c0094b47287cf5de6423edc9c2a41c563476a77af416eb26f771  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+a7030e0560c5e15531082e430d713c7bae96ddcf03e227996c02393a28ec8505  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+68e5c317c0ce7600fd875f873c6ec8fbcd0d1d860d3dcd0a3c833f9f9e401660  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+b6fb5d11737456d383200ecf8ba5c26951f80b371432d005cc50b30944382c5e  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+d274b81fff679924ed4e4626f574bde60a4d3eee9709cb893f74f9736a0b654e  DBnomics/series values OECD publication-date editions of 2021 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+92b5c96ccec9294c7c858d796d6596dee91e6f7bac4537838ad39e96c52bfe17  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+ae6c0e7204b6d438ef59041715f3fed8ace64bc9f4770bb21e61a7a596e4d676  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+d9b54ec944f5240485900fc0555da4c1568753a482e4a7c298981f4b8f8b534f  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+63bcb19884a29fdd4c20dd8791d73565e31f3369695f6d51f390b51ac6bf8169  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+d4906da8846410c2511130380d797d6fe091c411ca4837f9406d19d8cd183dd6  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+e2482492e9b6cd659e466237fc83fe27abf930da493c416f1a8c16ff78668750  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+cfdb45957204d9fafd4731ac033e7bc193273bf54d50ac0f6b25ebe6c10d0167  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+52efda5e74e37ee0542c0c44487ac98d759d1e0e784ed98d9e63a57f88be6f69  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+6660d9588832bbb869b8ea7dd1a5685edf3d58266fb7102776fff09541066a13  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+d3602e2355634d329882eeaf70c8448a0826de7f951a4d60f41aed409f19436a  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+cd60ffc6a50ed8fdb7df595bf5eab1318293873b50c65d4b88785515609d266d  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+f8f0e8b4fd284cb5c17a840cdba14c34750ca7160c2b8aaa121a669c68745847  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+1069fb548cea2fa5d1416c7c17280d2318805ab050e6755d0e429b800363ceaf  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+bea1fd4d995e0676a9d21338ba8b4f0bef9bba0ab7a07201e884725fb99dfe3a  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+45cb063b826ffd512042317aa8290738e120e49f5d1593a0239830ab573ba779  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+c3351a3e92679db105462057e257d96c4ee0dacc1c11176c451439dd21d7d7ea  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+5672a9c525f33c8417965c12c108f3fce0d8026eaacec98b7f3a19c92a714c8a  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+e8545f1c1c0d89eed9127d5d0211c1ec434a51529c715df25b0297b7db2020ef  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+71724317d2b4e9be13d2b115ae7bfe8a956f02acf0d9900e13ad5a511ef5f87d  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+09d67c4b2f04dc1f7b2d41d6d815e1dd8833a8577cb7a8ae04db9be04eba0a0a  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+3871769504987131cb92942e1ba1cc180f6df2da5903d0bba8332e801b2b86f4  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+713d47f63e34d49e37641e2ee1bf7d7b766377d2aa6bc5378d5a20da3c49f90a  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+5a6cf579ded3a44ef3726b712195612574373ea320417a69c445f1b3eb955ab9  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+cce2922fa79d1c0514f406cf090f145539b94df1951669302c35521fd2afe4fd  DBnomics/series values OECD publication-date editions of 2022 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+c44c7f0156e73828aa34fbe16cd1f182b070a918a31242a24ad099acc2289d9f  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+9c81cea79121c4930556926b50227f017e5821099551eb6b8e2345139f30689c  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+274432b41e305fe55e0c9bbf628996231471645ca42492d63da0ee6b48cb0108  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+55c528b722ab5fd266f693c36221887539a3670abab5efa3c47f51d1c31bca21  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+dc59d0683b67c981468208d82f2ade8008cf49cfd827d525cb90adc6025dfb24  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+3d880d752c19e81d16fcd4ab270bc0a0514bbcd7f2894b73b3dac22dd47922a0  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+4a54d029638d4d03eaae426103a86ea84df3ad44bfcb08bf37f1d73ff698a1a6  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+b005a87da134921c983042d0bb543deeaefc577c462fcf51697399fb2b97f059  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+53c7cbfa55e7d7a79373393f01ab9102b67933b6306bc5a1919cfc395979c7d7  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+c18a113fb7757e9019da8c3cd008d7ad9570bcf6a592e5070ef160100ce8244f  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+df2ab595e326618915c092d7e17567981bbb87b5f727f2f51b52fdcce67d6d71  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+d4118e1fd0ea50f20c0bd4c4c59a05341400ee7126eb559bbf39089c4a911720  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+cb82aed08d059159087cded3dc679d87d7ed163c1a13af896f853a3e6bd54294  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+d43d1b7a07d08535625baf100939783b12e4a6ce6abe2eafba31342661e9de73  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+4bc3fd56badc4d8e8f348898a9bddfe76c81e4c53a9eec8756f8b6281baad40f  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+f727641baa63e024ae982dbec8afa3c3f6e7d79b70ccefc25b7f5e4e5f51d8eb  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+af4d3a9c2738a11e5c2cec516769ed761e01c757ec453ae271c296f9f33b6086  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+e5d7b0506a6fe18c19503e30e723fe4bc56e8bbc2214055f5def274a6782ec51  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+b5b335a563e2a8daf6224fb70c7eef298f462c24c014412095366964c8edd677  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+932dc54842a34df6dd288e7f4179b8c324e892d9d42c382bca4d4621ced0cbaf  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+0b6d11669baba0d87793c4dcab3f6c95abb327704c174fbe5343a674c2b07730  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+c55cb563c67d44cd6eb7b06c9de54931b81c4fcb587684acf25d1d65186d099f  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+7027ec40af23ecfa1d28e2fbd2ee7e4b1ea9e5135c19c949876ad7e47f9d6b75  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+efcb688fd1760fbe9576a42f1b1b001337865f645167973963ad7d583bec36cc  DBnomics/series values OECD publication-date editions of 2023 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+34a774e5629320b941cee0d27fe1de430a58aec30e879aa1bd681e0a18a318be  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+17dd2199dc648c31568f1f1ac8f57e7cd84fd3e513577b0013f9343ee47b1b13  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+1c074fab8795d85aac5039a9a806273f99ccb3aca87c8635c67db3d5941495b8  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+2d3b5dd33c1ff8abd73a7dcf9c233740ee1c40e07f2e41e68a55ad49ed07ec4c  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+32fefdbbae5f5304c9906e206c53b2418558d8a527032fb8bffd9f1083229c26  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+0a6d10bbeec3706357825bf14ef6a60b56286c580f3f1c981d5b01d3fa8efb4e  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+8f825d94ce895af0beac1993efcddfab282e06048572186d311fa440bca7d92c  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+0e1bbc34c2776acfe90a493988ecfdaa739cfbcf5b19b963216c2ddbb57acdb4  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+8c0619fb7f346f254274e83926664790650d4b52821f8bc6faa175b9a43e7db6  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+e8a40a7c0a9d2080f0228a12f2b744d408fc626b4c91bfd47fca9e0133811d61  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+122949badf395a3fe9f69b78cc67333397778e2c9b942fad0376173f840e98e8  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+c6e9a416530cd7501df630ec31a7ec07ea7a94cd50dff7f91eac82106430beea  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+2cf1b3246980cbcff8d5b12a1693ee904272a24e12d6cdceaed541e21dc41a5b  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+e03380e63e5ab9c72ed4efc13933d939ec8e0e891104c2f366eb449f34830d8e  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+f947c199bacd176974370f39cbf34c506a8350ba9daa24356b454f32260fc3f4  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+b2d0cfe2903a6edb2bb0514b838300d13862a16fbab62c5dd19cf87062ac5ed6  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+397ab9884489470ad0bfa5f805cbfea0d649f8321a2406588b6e87783de5acf1  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+7459762c2f81206291a2662da7329350bfd1f3871a34cd10795f75241d92c418  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+74bd6e7233318680ec2c070a5fd66faae67ec9810a071f63967a4992797beb99  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+37d341f60ba33bdfb0af914d62339593c9c5702a2f7a43fb8382817c8867b175  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+971bd9a4f416ab23dd5ba019d5bec3993ba19507133f796a731228031473ea22  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+4ffec1aa53cb24450c5d5e749b42dca675a730c7988b8efb4663571f876feee0  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+2ccc60d3a367f990d7c3923bcc450ea500f351a8b3520f899449c6102971629b  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+6b0f103c9ae5a430d6c16817081a86259cdcd64fb73b8ec4b370118ccd11de0b  DBnomics/series values OECD publication-date editions of 2024 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+4c35b6a53efcb9f27579531c8b7512acebd1525af860aa92062b92416503f0ac  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 1 (2026-11-27).json
+0f42202a4068fe64131b9855e5dc0ce27213ca314e53bc2a40add6b63fa19da8  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 2 (2026-11-27).json
+8a65925cd0f964a4a41d0c08dcddb04c4659436d4380610cff5be3fbbe5f2ddc  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 3 (2026-11-27).json
+3196e629b6e07ae8bffa9595c3482be4bfd5d6f6d8842c2cf866a6670f237e3f  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 4 (2026-11-27).json
+82ed2d825f3874948d67fcbe83c5ef573d12babbcf8178c449de48cf84f74ed7  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 5 (2026-11-27).json
+474d8843f0700ddd753b4b976221b9728f4687bb1ed69beb5b31154b7ab9ceb1  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 6 (2026-11-27).json
+633175322c2d963ef447013a22b64b975e7d6a66d0d0b255e3bffc7e7af59922  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 7 (2026-11-27).json
+07c5dc6026d20cea3236b32d5a17791df9b647808d52fa4a337360cb298592b1  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 8 (2026-11-27).json
+c732f3ca2ca6f46c668d3cd192f249efb785d322589c4d5d83bb193c0c876971  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 9 (2026-11-27).json
+b85f1ec64e15e7de2cf5edd8162faac4aa8168206eb9ea4138b54db3a9d8754b  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 10 (2026-11-27).json
+09f16228e3dd2cd7b74650a114fea27793a96e89299e00282ea2ea01d596d690  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 11 (2026-11-27).json
+7a14dd5eec459b8e99e4f0bc645bd89887fb14150e69c3b8184c6d576d058a86  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 12 (2026-11-27).json
+621456faffb40ada6b88377c6a74802be7b29cd2206f17274aabbdd62f9f444e  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 13 (2026-11-27).json
+6d1ed5031025131571594cb3b0a03e601ef9a557186e3cee9b4144666f043d00  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 14 (2026-11-27).json
+389f9c2aa30fe01ff5f23d9b0f8629d2d494967b49dea10fb4f2744a2a4b0f11  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 15 (2026-11-27).json
+cf9fce4cc66b6a3f409690b585de2e2c8002a634f94bacc1dc7d439027471e5c  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 16 (2026-11-27).json
+9842dd9b51c0eeff524ead37984cf85a15a953c8e09ef86f6298c4dede9ee026  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 17 (2026-11-27).json
+434590872a480bb9764a473caecd19ff6ebb5b126ceda793839fb512dac47aa6  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 18 (2026-11-27).json
+93059212f1bcc5806e2eeaf3111a5059404de128b8e7ebc4025f37200e82af65  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 19 (2026-11-27).json
+4737441b29afaf4b6d24a1153f7acab0428b838f722e619eb9404aa9006ba499  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 20 (2026-11-27).json
+8772ce9ef9bc448f4f1064b283176c3a6598340c620d081c19b133f5c27f9d47  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 21 (2026-11-27).json
+0bdfdd4a7a9269a37b31016e38dd627d2066866ffb16c7c658b7ca38a5cdb894  Alpha Vantage/monthly prices IXHL whole history fetched 2026-11-27 17.24.17.csv
+cd303e9062d37bf79ad6fa7244557bb6e80e55f30e58a9de8885f133843e3af5  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 22 (2026-11-27).json
+e1f853eeb87cef8d6fef39ba8ed61437de22acb30789df8f3db001edf967b642  Alpha Vantage/monthly prices LTM whole history fetched 2026-11-27 17.24.21.csv
+603a7b40d6367a1739fcda09769db6ec75192252cc843acff1546706d30cb7b7  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 23 (2026-11-27).json
+bbf45243a054677aed41302a013620d8419024e037763566ae55a906e5665c47  Alpha Vantage/monthly prices LTMAY whole history fetched 2026-11-27 17.24.25.csv
+ab77ca37722906c05d846840de8eaca4aff5611c4e7f89c9436837455cbbdce9  DBnomics/series values OECD publication-date editions of 2025 GDP volume household consumption volume consumer prices page 24 (2026-11-27).json
+952fcd5987a86901de075d3a3d7571e55a3d806e956695379eb4fbd7c3f3979e  Alpha Vantage/monthly prices MAAS whole history fetched 2026-11-27 17.24.31.csv
+a0ac0fa0a97195a0977227d9bb807f60e11b28bc23a3ecdcc0838b689c9b0bb0  Alpha Vantage/monthly prices MLTX whole history fetched 2026-11-27 17.24.36.csv
+c3fff3e31f42b5ed34c9c59bc56ab7321b3ecb4181770b56e1a3343e20b98fa8  Alpha Vantage/monthly prices TRMD whole history fetched 2026-11-27 17.24.40.csv
+fab1c2ff336ccba0bf8ef22b7e99aaf3baed5b51238f1bf47bc58e29b609ac76  Alpha Vantage/monthly prices SII whole history fetched 2026-11-27 17.24.43.csv
+b18aa89a677bce314469a1291fafe41a46cafc4285e9722eb143a4595b10a4b9  Alpha Vantage/monthly prices BV whole history fetched 2026-11-27 17.24.47.csv
+1f4ed201c2e797c4b1e4e206e65b548fbb0be849df55d4feb23f2150db838f70  Alpha Vantage/monthly prices NXMH whole history fetched 2026-11-27 17.24.50.csv
+93e721c2ae3f0d4a3c3f57cb879c64513d6c553291005251dcc791b9caf150dd  Alpha Vantage/monthly prices OCG whole history fetched 2026-11-27 17.24.54.csv
+e4292072fe31832c2a1031ee0f0e115f9efd3019a768dc8147df90f5c2fc870d  Alpha Vantage/monthly prices NONOF whole history fetched 2026-11-27 17.24.57.csv
+4bc5cbabb05651782be11922998ee511d480f58f730d0488b155d3e691a38c06  Alpha Vantage/monthly prices NVO whole history fetched 2026-11-27 17.25.01.csv
+ea26910af9d36c845b43746e3a91ccdfa18cf44ef30e60dcf879f4959d42168e  Alpha Vantage/monthly prices VIST whole history fetched 2026-11-27 17.25.05.csv
+68a3e08e2e9a25a176d3672ecedb71cabf90b105cc005773e8a7341858748dc6  Alpha Vantage/monthly prices VSOGF whole history fetched 2026-11-27 17.25.08.csv
+208574fbc913e1c03a4a92360316522de56bd48a08c958780635ad806a5eb245  Alpha Vantage/monthly prices BBDC whole history fetched 2026-11-27 17.25.12.csv
+c68781a2a6673bc412adefe4641f6d3d056e10428ad741533c8d18f0fc2877e4  Alpha Vantage/monthly prices TCAP whole history fetched 2026-11-27 17.25.15.csv
+bd9c6965ebc7bbfc5bbb4be4461eddf7712cc08ab508ce326937d1e2a9b164a6  Alpha Vantage/monthly prices USEA whole history fetched 2026-11-27 17.25.18.csv
+22c5a28d470be5d407fb36e5829bfc57361e8393f13c73680a008df7e5b39bdd  Alpha Vantage/monthly prices MTZ whole history fetched 2026-11-27 17.25.22.csv
+d0b7e52dd2470fd32e2ef2ad3c3be69b9beb2b48d997e81ec439728431fdb8b2  Alpha Vantage/monthly prices MDT whole history fetched 2026-11-27 17.25.26.csv
+9798bc645ef21f566aafbb1cfeb234bb8f85e28a42df43b639c2cd207ce0bfbd  Alpha Vantage/monthly prices DRD whole history fetched 2026-11-27 17.25.29.csv
+b785e87b1b09c0ecc57c3db6aa862dba307e13470eed8c64d57fb16c03234d86  Alpha Vantage/monthly prices DRDGF whole history fetched 2026-11-27 17.25.33.csv
+81adb6e1e78b45748a759c8168f0cd1e4a08b868f763bd0a4d2ee90c81d17aac  Alpha Vantage/monthly prices QXL whole history fetched 2026-11-27 17.25.37.csv
+80a340db128d49d706506249f20e2b6e4f454d5cc8f9d6bc05e34777acfcfc26  Alpha Vantage/monthly prices DGXX whole history fetched 2026-11-27 17.25.40.csv
+862705b92afebf96b377e7fcd088d8f49ba7e1f4b77111de0de259df2ce2190c  Alpha Vantage/monthly prices ERIC whole history fetched 2026-11-27 17.25.44.csv
+4f5372f4d67726fd635c2db65f15be35900e7da55a731c7e38b7f8dc49505ee7  Alpha Vantage/monthly prices ERIXF whole history fetched 2026-11-27 17.25.48.csv
+1dba62274fbad0ec201b80e82597ff5d6109fcbfa530fdeb3ee980c9a86c6a1f  Tiingo/monthly prices ITRN 1990-01-01 to 2026-11-27.csv
+36f49e1fc5f7ef2bbaad6de552028c63f6138870036aa0c5235ed8990aa160b4  Tiingo/monthly prices BWMX 1990-01-01 to 2026-11-27.csv
+4e521d46e4292dff7603a53e5ff1df9ae972ff7010047bbcaf69a2b18dcfc5d6  Tiingo/monthly prices RAND 1990-01-01 to 2026-11-27.csv
+1f0d81e02d12bbfb1443cfaeb9a5517abf2554ff184b6d57d2b09efd4cf27f30  Tiingo/monthly prices IRS 1990-01-01 to 2026-11-27.csv
+41c3ee4064ef8b12392230a4be45e1757b2274f2c37186816413c69398fa5faa  Tiingo/monthly prices WTW 1990-01-01 to 2026-11-27.csv
+b0deeb26382695a96f8003172d81cf56e4686c22d45ce94392b7f8538370d8ee  Tiingo/monthly prices BIQI 1990-01-01 to 2026-11-27.csv
+00a5a40b30d93bbde2cf3c7349e14003d2fcce58a54c0e9be9d233c61c9774b2  Tiingo/monthly prices LIQT 1990-01-01 to 2026-11-27.csv
+7c99248756b2e5510b9c0319fb54b570b467b23ae5e297e9c67612d10fd7defe  Tiingo/monthly prices BZH 1990-01-01 to 2026-11-27.csv
+6e8a9272dfef35f0408c0d75ce9267e6b335ed75cacc696fba1e1e7bf61fff65  Tiingo/monthly prices MBT 1990-01-01 to 2026-11-27.csv
+18981a10f3375a2f7414284675e7411c9e0faffa168b4b7d90af956bfc9432cf  Tiingo/monthly prices GRNQ 1990-01-01 to 2026-11-27.csv
+8d136bd2d641768eba896ab675ae26566adc4f4a69c3b274aa41030da8223f80  Tiingo/monthly prices EC 1990-01-01 to 2026-11-27.csv
+059ae95552b78d344cff8085f9fb788fff99462e2f39634a149a1663b493d80e  Tiingo/monthly prices KB 1990-01-01 to 2026-11-27.csv
+0315910eb3e805209d636fb1114d874be591e84e7a6d819d4b8e832fd100102d  Tiingo/monthly prices BGICF 1990-01-01 to 2026-11-27.csv
+ed3fa1f40487e8483d002b08c1ce5561e576d64782b5999e0c3205787f3d5026  Tiingo/monthly prices SLRC 1990-01-01 to 2026-11-27.csv
+012a81c08faa168bdd6e66356134885a54de74f4680cbca3539d9b20eb3dda37  Tiingo/monthly prices IRCP 1990-01-01 to 2026-11-27.csv
+86bee13be24176bba058904680eb72e7f34f3a7c650b1eecca2fc89b42811310  Tiingo/monthly prices SGLA 1990-01-01 to 2026-11-27.csv
+81a138c9d5e86f4298892a867fc305c10559005121765187fcae6a3f0410d5f5  Tiingo/monthly prices WMGI 1990-01-01 to 2026-11-27.csv
+9e835b103b761f074ad493c528cd969173f482526106b9b6799ecaa2985bc064  Tiingo/monthly prices SEED 1990-01-01 to 2026-11-27.csv
+2b6c441d19c40594072ee061b71a1a4fdf25078b1268fea09e6f0556fc6d6ea1  Tiingo/monthly prices AER 1990-01-01 to 2026-11-27.csv
+8d91e467d9f5fe5e3d12a4a65e757592539a2d341edd8b73ac9a1d55984e77b7  Tiingo/monthly prices SSN 1990-01-01 to 2026-11-27.csv
+1547ec25d6f9044b960b6c0f1818c2b7ae5973efb94280e7be0acb3d96703cd7  Tiingo/monthly prices EEGI 1990-01-01 to 2026-11-27.csv
+fea6248246aa63200da1841e045ab0554f558f09487580694348793f1d55f9c0  Tiingo/monthly prices TLK 1990-01-01 to 2026-11-27.csv
+1d17f46e96f179c724ef0b3d85058b4d73f816a774a95fbbb5035c97c1db197b  Tiingo/monthly prices PRA 1990-01-01 to 2026-11-27.csv
+3143c129ff6e3e0a1b4f8dfc80e3e2e4a9c2057835f010b93d247dbaac52124b  Tiingo/monthly prices JMIA 1990-01-01 to 2026-11-27.csv
+47f769e1a8fffb5689945116c33e93a2c6a8db1c9f3f25c2b5912524815eb5c4  Tiingo/monthly prices ITUB 1990-01-01 to 2026-11-27.csv
+a49219b759dad6921d077ffb7fdf73fd1f6c5b8e2d8861dd6296de10fe84463d  Tiingo/monthly prices GBDC 1990-01-01 to 2026-11-27.csv
+63af93adfa759cca4e79cfc62cbb048bbbf8daadf534fb07ff5493062ad603cd  Tiingo/monthly prices WILCF 1990-01-01 to 2026-11-27.csv
+660fac8929d146b20267db1def0df5849e51cc94013722286ad2e4079c8bf80d  Tiingo/monthly prices DCM 1990-01-01 to 2026-11-27.csv
+8c6920e08e3cd0703fe09425a540c910429a069bfe9ccfa9f5af380b31ede4b0  Tiingo/monthly prices TTE 1990-01-01 to 2026-11-27.csv
+6d967487321c9a609c8da05776648d4678645058d1f06b5c90f9109362d138f3  Tiingo/monthly prices MTLS 1990-01-01 to 2026-11-27.csv
+2f7704c448d1afdc2a9137caafd1b5d2a55990f77a8ebef0ee31e8a74c3c2c21  Tiingo/monthly prices CWK 1990-01-01 to 2026-11-27.csv
+653ec1c1a580952d53eae4aa426764d583d403c1fb56df2c22f33fde2a662c94  Tiingo/monthly prices DRYS 1990-01-01 to 2026-11-27.csv
+62f5d2476a297bb8965a415867ca9e620ae0442c8082454eeecf78dfa7b5dedb  Tiingo/monthly prices DOLE 1990-01-01 to 2026-11-27.csv
+84800ab4a894d0563de12e5dbf7f51c52402e0f9bfcc0bf40c7795dd9e70b0c9  Tiingo/monthly prices LEAT 1990-01-01 to 2026-11-27.csv
+2a189d6fd45946dec830b833555c29fdf9b97589e3bedd45d15f4e828ca0a730  Tiingo/monthly prices SHG 1990-01-01 to 2026-11-27.csv
+fb40194f112c71fb5ede21a66313fa78e023ac8ed949010179e583811f0cd5e0  Tiingo/monthly prices CHLN 1990-01-01 to 2026-11-27.csv
+75fe132fbb127ce8df9193285ea0975ecf7770aeb0f248595009598d0f942fa0  Tiingo/monthly prices BKCC 1990-01-01 to 2026-11-27.csv
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  Tiingo/monthly prices FNGR 1990-01-01 to 2026-11-27.csv
+9d64251ab9de20f2cf8b4e4a1858d107a82c4bee10c500723a92c8dd26d5cf8a  Tiingo/monthly prices TKC 1990-01-01 to 2026-11-27.csv
+5b1c68bcd574a8a856fcda0bb72fe39d8c38bfac82af712c2eb05665f3e40a51  Tiingo/monthly prices TIRX 1990-01-01 to 2026-11-27.csv
+a0452b4e9ca9dc8dbebd462ea5388a9a207dc6c0731dcc2dc1fbfa51f25ee186  Tiingo/monthly prices RSTRF 1990-01-01 to 2026-11-27.csv
+3455491c92eb262d619a327d4a26b19eebcfbbaf02bedd60e2dbc47b29d5147a  Tiingo/monthly prices NEXA 1990-01-01 to 2026-11-27.csv
+52d8bdd8667c23d1aaf0e01ba81d75322d4fc3511ccd0092d830dabb683c1883  Tiingo/monthly prices LGHL 1990-01-01 to 2026-11-27.csv
+18329d4bf05f4caf0fcad6279b972a37647bd07e904f9746d7e3d9f51c42a907  Tiingo/monthly prices BCH 1990-01-01 to 2026-11-27.csv
+31db77c13501129e5ea621444b1048dc1f967f1c1de4ac96e19483b56464962a  Tiingo/monthly prices JXG 1990-01-01 to 2026-11-27.csv
+55b69c228830b3948156bb19c9c840c06158f0a489ce5ba6ef67cf961596660b  Tiingo/monthly prices RACE 1990-01-01 to 2026-11-27.csv
+a31dc8868670800e5648c52f03b48fb50af96182cf298dbb940c195a9b09e31e  Tiingo/monthly prices FWLT 1990-01-01 to 2026-11-27.csv
+56e298f3cc341bd820f8d4e9a89a8e28708589164ff9efb1b3cc3e761a395194  Tiingo/monthly prices TSLX 1990-01-01 to 2026-11-27.csv
+7ddc94a14bdd2b72cac8a727c1c79284a67217a3cd97121a401e8806a2a68b17  Tiingo/monthly prices ICTSF 1990-01-01 to 2026-11-27.csv
+e44fad2841bb0d5bbf5589ad37422dfbf61ca677ab45b52dbf772173ca0c6968  Tiingo/monthly prices ITHUF 1990-01-01 to 2026-11-27.csv
+57b3b106a8ea9aee194771fee02b648adf9531eea83023a9959b6e954bfe6be6  Tiingo/monthly prices Y 1990-01-01 to 2026-11-30.csv
+5a8fc0c71673007e67aa5b77889bce0897614a69400b1672458f6549a68e124c  Tiingo/monthly prices LUXE 1990-01-01 to 2026-11-30.csv
+e9580ef981c90ff9a76b28a5be09f89187d4794d332b5d164c88bdf95e8a111e  Tiingo/monthly prices NWLI 1990-01-01 to 2026-11-30.csv
+7dcb00094d468b152ec20ee8b23afaf38d52c3afc486e7a75188ba8af8f24bcf  Tiingo/monthly prices HEPS 1990-01-01 to 2026-11-30.csv
+c05ad82d5410cc1c56cfe2c1dbb948f02dc912905bf8a524594f314cd6b95b24  Tiingo/monthly prices XP 1990-01-01 to 2026-11-30.csv
+7ce621365a98063a73729cadb8884e53e54ab7b86eb54e05c8881cec2ed592d4  Tiingo/monthly prices OPRA 1990-01-01 to 2026-11-30.csv
+1ae03360a934f191a9496b0d989f74165656b56faac4fb14bb82e57fa66e786a  Tiingo/monthly prices VEDL 1990-01-01 to 2026-11-30.csv
+e1679b9fa452b5d82f5d91ebca77a00c5a7aef73af9feaefc1292fca6e09429a  Tiingo/monthly prices BANL 1990-01-01 to 2026-11-30.csv
+f8ec813dfd5d43196327f1419441eddcb82e7ca9882887421e19607a50d8e24b  Tiingo/monthly prices WF 1990-01-01 to 2026-11-30.csv
+13178d5a68c3d061f104f460d62da610fe087ebb18729a199bb26c47c9603e0e  Tiingo/monthly prices NSEC 1990-01-01 to 2026-11-30.csv
+b9d7d0f795e6fa4f88a94fb40394cd7e6eabe4f6a16f53f888326e1a0c67c3d4  Tiingo/monthly prices FER 1990-01-01 to 2026-11-30.csv
+04c0972663a3bff262479af45313ac1efca7860397483b9de50af689bb685445  Tiingo/monthly prices TCPC 1990-01-01 to 2026-11-30.csv
+8032f6b033542b0edb614d0bf4e727d7b0dfa1a77a8d6276fdfc7e84117019c4  Tiingo/monthly prices INDO 1990-01-01 to 2026-11-30.csv
+73aa3e1156a34db3652c3ca48ed87cf33bee1eccff32103a5fb7f1c4765c8bac  Tiingo/monthly prices EBON 1990-01-01 to 2026-11-30.csv
+588eedc60d4415626de7c14be54e8b2bbb21e56f9eb525ac342fcf8f86fd5913  Tiingo/monthly prices CMBT 1990-01-01 to 2026-11-30.csv
+88b77fbf9e19c5317eb637d1c87f0551c1dabec0f82ed5bb8e329b2db1924afa  Tiingo/monthly prices FTEO 1990-01-01 to 2026-11-30.csv
+02a901aa69046c4f4e90216f50765b435c60734bd01be80ce21accd7b229f7db  Tiingo/monthly prices AVAL 1990-01-01 to 2026-11-30.csv
+9ae1bd966e273c24074b0823ac1bacd6287813356d6644aa353ad9cc1fdaef5a  Tiingo/monthly prices TKLF 1990-01-01 to 2026-11-30.csv
+31112ca923ab069037438d1f0c1fad80ece4c5a70fe98657695e4750ab3c1474  Tiingo/monthly prices TSNDF 1990-01-01 to 2026-11-30.csv
+8f2b045290da3c6e59289d920a67fb22d8c6c9a9ad633d94d15286c8b1bbe793  Tiingo/monthly prices TLND 1990-01-01 to 2026-11-30.csv
+a76bacf7b042b98baa52bed6d4d0702df79c4cb529de45231c949c80ff507dba  Tiingo/monthly prices FUTU 1990-01-01 to 2026-11-30.csv
+abf479d319918ca6ee80c75026fa2b572224fcec382a8968d272c998c00cb917  Tiingo/monthly prices GTMAY 1990-01-01 to 2026-11-30.csv
+9bc78fb1c0f329cf2f252bf18476be8dcefe516518f7a55132ce7a10da6aa450  Tiingo/monthly prices HUIZ 1990-01-01 to 2026-11-30.csv
+ea9263b9365ac90623e28cc20fba8f37c6f5eb5095696a794eeea66192b9230b  Tiingo/monthly prices BXSL 1990-01-01 to 2026-11-30.csv
+54dc7ce94a12d7aff593758214b9c6eba1e541fc2b6ea57817ccd0b79adac58f  Tiingo/monthly prices XYLO 1990-01-01 to 2026-11-30.csv
+c5661b6e277f553d477d23a888f06523d709cae58d2680c3f0fdeb8ed4d7786b  Tiingo/monthly prices ASND 1990-01-01 to 2026-11-30.csv
+3153b1e2c01c559d1f99e07a9d56e44d6144957c48fd9765a9cfc6ca95402731  Tiingo/monthly prices RIG 1990-01-01 to 2026-11-30.csv
+64e0e6133fbe3e7440144a0a60088ae0110f303d6b4e587d4ba59f1202fca041  Tiingo/monthly prices AMTD 1990-01-01 to 2026-11-30.csv
+2648ec6fcf62a58157409a766a6235e1029dd88481960791860a1a468dfbac26  Tiingo/monthly prices VTTI 1990-01-01 to 2026-11-30.csv
+4b988c147e19cbda5bedab2a2b30106e7aa72b081d19a70d7879601ba1893c6c  Tiingo/monthly prices CSANY 1990-01-01 to 2026-11-30.csv
+3a886b34e339d38e1f472758e3bb99349ba707fa240cf60a23ce45620130e438  Tiingo/monthly prices CTCM 1990-01-01 to 2026-11-30.csv
+4107fd2301a73b309717ab0475e2c286e2185e4bc9c865a265e3fc2fb662e334  Tiingo/monthly prices KACLR 1990-01-01 to 2026-11-30.csv
+c7994ea198a7a6ac54d093355eb083571959dd412cd5378b90347887148ebb43  Tiingo/monthly prices CVGW 1990-01-01 to 2026-11-30.csv
+4b522a7bd32f7a79faadb68eeadd2a605d6ef1fe3f5a550a1ed369447aec7305  Tiingo/monthly prices PPCB 1990-01-01 to 2026-11-30.csv
+11302e7fdb3f98fa5db1af0fa171fc93c8193886bb6b8b2c4ced1ac151473819  Tiingo/monthly prices MDC 1990-01-01 to 2026-11-30.csv
+21de04dc4a4dabd63bd40aa094a0fc1099a4959265b47d9da317044dea91ed5a  Tiingo/monthly prices WIT 1990-01-01 to 2026-11-30.csv
+3995fe309e65fac721932b57bcfde43537fa5e2e89de0b8a188fe1ddf313b3c8  Tiingo/monthly prices SUPV 1990-01-01 to 2026-11-30.csv
+726fb81cb77fa8499ef13848ee16e7bb5d8f154c5d2c084c305823d0742357fc  Tiingo/monthly prices SQM 1990-01-01 to 2026-11-30.csv
+489143439cdb5116a10788a1811b6abb885bb439c315829dce210e3e156395d4  Tiingo/monthly prices SPOT 1990-01-01 to 2026-11-30.csv
+6b05dfedc93b2bce262f5d71c0a3471d9732820a74ae7b5b01b3ec01a03affef  Tiingo/monthly prices WDH 1990-01-01 to 2026-11-30.csv
+31603277b4cf902cb3cbcd749e7b04bec6fbd5a2579af645897ed2ddcd6fad9a  Tiingo/monthly prices LIEN 1990-01-01 to 2026-11-30.csv
+e1fb8c82845a2bd9467c937b09f9931cf2b3ca2e378d2ac035b6111c6af78002  Tiingo/monthly prices NTZ 1990-01-01 to 2026-11-30.csv
+a9fc8aa1af1dbd4c6b5a0554c5594bc773902a8497fa65c2b5e89f72df3e90ed  Tiingo/monthly prices ATPC 1990-01-01 to 2026-11-30.csv
+4e03152f5e9373d997fc291e5aac2779fb61da967bb00e907ea5ba58bdacbda3  Tiingo/monthly prices FVTI 1990-01-01 to 2026-11-30.csv
+2048bd72333a072bcc7634f8d6bdbbecc0e92c77d425d89c324dee2e3ad935da  Tiingo/monthly prices SKFG 1990-01-01 to 2026-11-30.csv
+17ec7d252d512ecc37da23a11f5cbe8a95cc02e70d2b0c8ea39bb8a8167d74d4  Tiingo/monthly prices WAVE 1990-01-01 to 2026-11-30.csv
+a542c40cb57a7dece1694bb48546fa656d8101dbf6eb65c729c290ed3d4571bd  Tiingo/monthly prices UBS 1990-01-01 to 2026-11-30.csv
+3557cffe76caddc1430f3e01ea155c3dab42b45677fb0e28d90e83575a2b23c6  Tiingo/monthly prices MIXT 1990-01-01 to 2026-11-30.csv
+ef6b6d2169d7c45a4bfb0b22fad2631bf63997cd681efb8d59d6ef25a7ca711f  Tiingo/monthly prices LRE 1990-01-01 to 2026-11-30.csv
+80c574a9e5e3a977e91250e4b36bded66f3c197a1a9715368a0b7d618e08e621  Tiingo/monthly prices VTMX 1990-01-01 to 2026-11-30.csv
+b0d430aaf996169b0c7695922c5b55d6642059d81e1ae2c91456f5bcc5cd77ce  Alpha Vantage/monthly prices FNGR whole history fetched 2026-11-30 08.25.15.csv
+1fcdd1621d39dba28327444029b130a7c5c444d40bee79e05502c9a4a788722d  Alpha Vantage/monthly prices CRMN whole history fetched 2026-11-30 08.25.19.csv
+f1ff4d9ff1fca0136741409a5ff839fb36a01e292730d9fcad2c60d639487a53  Alpha Vantage/monthly prices ZIM whole history fetched 2026-11-30 08.25.23.csv
+4f92a460484fccdfdc5865722c2dff0e1ed3016731c3fe98897ae09424a395bd  Alpha Vantage/monthly prices SASOF whole history fetched 2026-11-30 08.25.26.csv
+0ee8cbfa6c2c0b548ca6075af067e9aabe5bc39b9e178107c33b2886fe14bc6a  Alpha Vantage/monthly prices SSL whole history fetched 2026-11-30 08.25.30.csv
+6c42d7eb1ca5504834573a2bb9a091e3333f26626948276f302499cbb1760db6  Alpha Vantage/monthly prices ABTS whole history fetched 2026-11-30 08.25.34.csv
+913ac3aeff7760d6274a6455f9a5337e00471db7948fe270550912e3e8a23736  Alpha Vantage/monthly prices HUM whole history fetched 2026-11-30 08.25.37.csv
+a4b92731c40fbfaf89ae2f9191a18d72449fd1ff2f0182bb9dd609050cc33e2c  Alpha Vantage/monthly prices BG whole history fetched 2026-11-30 08.25.41.csv
+c4e5d03a4f37f26a729e4f6f84ac74fb9fd38259ecb582d02744c1cb7f2683c3  Alpha Vantage/monthly prices BQ whole history fetched 2026-11-30 08.25.45.csv
+d272203149fabf269dec7e258f76918a9d24e9380345010b72eadb522d613ff9  Alpha Vantage/monthly prices EMBJ whole history fetched 2026-11-30 08.25.48.csv
+659b53238f5c5aad5c77e13d2e732f61e12d7d4d9c40e206a87a4376d346567a  Alpha Vantage/monthly prices HIHO whole history fetched 2026-11-30 08.25.52.csv
+900679cd047adff2538f3cc8534160cf3759e6ec51d472cdd2e0cbb8d808d32b  Alpha Vantage/monthly prices HIVE whole history fetched 2026-11-30 08.25.56.csv
+eb6a94e4d4d41905b56ee84bb091edce430db72737b4f3fca7021e266ffadc64  Alpha Vantage/monthly prices CISS whole history fetched 2026-11-30 08.25.59.csv
+cc2a1730c4ebd7f4a9dfa6ef411f654b24fc4cee1e42ad598dfc9717a903a1ce  Alpha Vantage/monthly prices ENGS whole history fetched 2026-11-30 08.26.03.csv
+aafe8213c021be0d20baff354c9da87811ee2ccd2e5dec78382bff4878ae1b2f  Alpha Vantage/monthly prices CGBD whole history fetched 2026-11-30 08.26.06.csv
+45487162fdeee8baf63e4bfe8fd9348568df5aff9bc8b93c6cea12af658f23c2  Alpha Vantage/monthly prices BWLP whole history fetched 2026-11-30 08.26.10.csv
+fefc025df2d08cc2b35d0a906c17864cfe3e12a453829f56b1d9637be52505c9  Alpha Vantage/monthly prices TIGR whole history fetched 2026-11-30 08.26.13.csv
+17eef8fa4bb1c109578f5d49a6f8589f882c582471adc513738c13fac70a7e93  Alpha Vantage/monthly prices CWBHF whole history fetched 2026-11-30 08.26.17.csv
+2d5d1fce5a28aa4077cd85f157966522de7dbae43da73caee7b17d79d9ef234b  Alpha Vantage/monthly prices CMPR whole history fetched 2026-11-30 08.26.20.csv
+4e238082e7b94e42537d25540e5bfea228776e4fdee08adf326337d03255bd53  Alpha Vantage/monthly prices CNA whole history fetched 2026-11-30 08.26.24.csv
+f11bbbba0ee2d6b545d6e201bbbad7455cd2565405094c03c03b29ad9366cd06  Alpha Vantage/monthly prices PAGS whole history fetched 2026-11-30 08.26.28.csv
+a72b7434235fd20515d4c6c44303457f02f212b4596290388213a7b297aa0c3e  Alpha Vantage/monthly prices BUD whole history fetched 2026-11-30 08.26.31.csv
+0cf772d85b43c81439e6b2207b1ab9f7f32d435d6aa234e6bd675b96c45152b4  Alpha Vantage/monthly prices BUDFF whole history fetched 2026-11-30 08.26.35.csv
+1a4beb23c096d42550187ef51695d223d42a5e779a59cb7ed06ddf322ea50751  Alpha Vantage/monthly prices RERE whole history fetched 2026-11-30 08.26.38.csv
+beff35304ca03ca746ebb6c73495b07fae66d2fe91f8eea7fa2932c72c459a05  Alpha Vantage/monthly prices PHM whole history fetched 2026-11-30 08.26.42.csv
+e36b9e6cfccc71ed9cfb21dbae9536c427bc23964bb43460eea1a002d69d19cd  Tiingo/monthly prices WBX 1990-01-01 to 2026-11-30.csv
+a6dbb2688f102662e008a484179d183ac44f63fa68af28ecc1716803e05b1f52  Tiingo/monthly prices VALE 1990-01-01 to 2026-11-30.csv
+c20c749c6db64c2b419b70deebc3abf9f8ebb30f5207012830723052a02ca8a8  Tiingo/monthly prices PLYA 1990-01-01 to 2026-11-30.csv
+e3ca453a233dc22dcdfb41884dd914c91cd1e345a5cb8786fece51215a996cb8  Tiingo/monthly prices YTRA 1990-01-01 to 2026-11-30.csv
+05d6bd51068abd5e2ccede6932d3a69c700b99e497b16fbc0abb696f42dd185e  Tiingo/monthly prices CCEP 1990-01-01 to 2026-11-30.csv
+b8602145e52a003b8042d89879c498ddad9081643c70c949a6ff6ae41c1865a2  Tiingo/monthly prices SUND 1990-01-01 to 2026-11-30.csv
+f61c0b4fc21444c1189ee21cab586830b957e5d8f01415f7ab76f610b231fe66  Tiingo/monthly prices CHAA 1990-01-01 to 2026-11-30.csv
+b97767f42e53de287e891129c9efe46af76c969a07250d6f40abc23482909216  Tiingo/monthly prices WBBA 1990-01-01 to 2026-11-30.csv
+fa4476ef3b336052017665e0992360067f368769202bc9923f978449267c44bb  Tiingo/monthly prices BMA 1990-01-01 to 2026-11-30.csv
+e66ccb1b72068b0764804926375f1e6994cea75f68884e16168bc0a96c2dc24d  Tiingo/monthly prices PTLE 1990-01-01 to 2026-11-30.csv
+cfe99a5bd4bfe178af6876166312223f63113b2d1aeb189b565a40b1ba21bb41  Tiingo/monthly prices NBIS 1990-01-01 to 2026-11-30.csv
+883755ae66a7675d6b66b8f33437cc405366748f8784e441895ea15e2ec99703  Tiingo/monthly prices NCRA 1990-01-01 to 2026-11-30.csv
+d2de512751baf63e61a36dc10bf8d449ad9ad23aba555bd817cc0f6c9b7b433a  Tiingo/monthly prices ARGX 1990-01-01 to 2026-11-30.csv
+92b9585b2d27836ae4df5e8e827145ecdce67ba17741b5915c5da3db09b4cbbb  Tiingo/monthly prices TOPS 1990-01-01 to 2026-11-30.csv
+a23cc94020afbc0bddc696b13a96a9371d7766a920ba047f0d40025894dd577d  Tiingo/monthly prices PTOS 1990-01-01 to 2026-11-30.csv
+f87a16a2aed920e340bd4bec8b52f8da63e5c8d51c7652b8616c2317b03c3e69  Tiingo/monthly prices RDC 1990-01-01 to 2026-11-30.csv
+ad44c9b10b5c1d62a05d7771a36141b6ba8dee413c2f0d726e903a0d717fac15  Tiingo/monthly prices GRVY 1990-01-01 to 2026-11-30.csv
+7ac5dc9ae9e1a62a5298d9400c85264a61bb39f26e1501489486b2c794cccd9d  Tiingo/monthly prices VIPS 1990-01-01 to 2026-11-30.csv
+c1705c31098bb98d86c7be90ce6c9ca0745af2f6aa28e06f3f381eaefb8c269d  Tiingo/monthly prices CAAP 1990-01-01 to 2026-11-30.csv
+0fe1b626277ed20848720847ebcbce85e0b71dd12d75cc1f162b4b0635202196  Tiingo/monthly prices FOCL 1990-01-01 to 2026-11-30.csv
+e296685501d931c3b90dc5666fe7f03ca9c5dae07d6277ea4634a198aa4ec711  Tiingo/monthly prices BUJAR 1990-01-01 to 2026-11-30.csv
+6f20a4fd11004f940aff001abbcf48889b22d4d84ccd743a5b937df61e2c17cd  Tiingo/monthly prices GGAL 1990-01-01 to 2026-11-30.csv
+f5f20a8033297bbc0508715e1c4fa6f8b156ff8e465d47ea3309a2c79758fb19  Tiingo/monthly prices EVAX 1990-01-01 to 2026-11-30.csv
+51b012d84c89f46daac780f2ba66fc9a95f91bd5acf324c69a50511137b44cf8  Tiingo/monthly prices STFC 1990-01-01 to 2026-11-30.csv
+e6701cde6e689cc22eaf20489889fa1b83e9c097cccf0c446e13d7b66d227e8f  Tiingo/monthly prices VEON 1990-01-01 to 2026-11-30.csv
+fad0d71e4581c15e398d3b8ef967c59e6915456cfe174da5012c471109e81468  Tiingo/monthly prices SPHL 1990-01-01 to 2026-11-30.csv
+7bd5052d2d9be882abe250589c4eb29e51253c4787fef3f73c5a83d04886774a  Tiingo/monthly prices VOXX 1990-01-01 to 2026-11-30.csv
+6f9bd1125b7acc17cfe06eb2c50826601361a1197c13320da0fd2e48f37f3360  Tiingo/monthly prices NCDL 1990-01-01 to 2026-11-30.csv
+a04e72fd9b46ad0b2a701a765c13afdb2a5be9f942fbd4ecec6b078dc7afdae2  Tiingo/monthly prices ICLR 1990-01-01 to 2026-11-30.csv
+24b5b84f9ff6a81921952d27eb8ab720139312dac8175ce010362580148fb244  IMF/list of the data flows of the IMF interface (2026-11-30).xml
+a2fbdc2c80e985a25d55f4a851b09baa4cc9786cde348485c25a16d38d280368  Tiingo/monthly prices OMAM 1990-01-01 to 2026-11-30.csv
+7379e92872ddbe99a7e229ae9fd7073b2a461eec0973abb18367479dfd7a757e  Tiingo/monthly prices LMNR 1990-01-01 to 2026-11-30.csv
+f25bafeb8778b4c4250041a8731f8d21d64921d73ffd664800be83eff28c2b3e  Tiingo/monthly prices MOR 1990-01-01 to 2026-11-30.csv
+3f4a61be2d35667783caf9eb525c38d5f008ec3c56ce8206541a5df87be0b007  Tiingo/monthly prices CGG 1990-01-01 to 2026-11-30.csv
+b1a1e421f4a973239486877acfd0cbf1b74e07c2b18f47fb4782f931448c7412  Tiingo/monthly prices COSG 1990-01-01 to 2026-11-30.csv
+dcce9251c38c057564bf3baca59be448e40fe08d9b016b314f83e15f7434d65e  Tiingo/monthly prices MMYT 1990-01-01 to 2026-11-30.csv
+90852402f7f56c33272ac1eef1624d74834376d1d00bc72f7cf900bc734b19a5  Tiingo/monthly prices MDXH 1990-01-01 to 2026-11-30.csv
+a8c467399a157f6fa3dc4a592a2b3ab016214c3348a00c891cb17208d3dfc82e  Tiingo/monthly prices IMRN 1990-01-01 to 2026-11-30.csv
+e60ee27549f7ecb40917addbefb95d9a58007d78df54179d627fd560415597f1  Tiingo/monthly prices TBBB 1990-01-01 to 2026-11-30.csv
+1089153cf95f0cabcff6a3507cee17e2f5867ee0f30d19ef96c84c324414096c  Tiingo/monthly prices VINP 1990-01-01 to 2026-11-30.csv
+3810d03ff69a2d385d953380048636474132815c18b033febd23d8dc3ed7f9e1  Tiingo/monthly prices MSDL 1990-01-01 to 2026-11-30.csv
+600f78b93293a631509c666eef36fd394250f90bc11a524037c21cedddcaeedb  Tiingo/monthly prices KEP 1990-01-01 to 2026-11-30.csv
+870515180c0dba5803e1f8c2435af146d13f6857ba0cb5623aaf3b33628718fe  Tiingo/monthly prices NOMD 1990-01-01 to 2026-11-30.csv
+483581ae6ad7e4c6a6302f00e6e02f67b1d0b248615cd5780ea9a325500dff51  Tiingo/monthly prices BBAR 1990-01-01 to 2026-11-30.csv
+b07e0009e74639f30d3af4a0da7ab0265e7f8f1b9b2c2a75768d12ac91087e50  Tiingo/monthly prices WCG 1990-01-01 to 2026-11-30.csv
+de690056f4199962866442fccbad403a46a0a4bd1e48191d48961ada87cf2562  Tiingo/monthly prices GLOB 1990-01-01 to 2026-11-30.csv
+7ebc5b80c174a03053980e7accca8212ff183d6f46196fffb0fa7873f6ca6ba4  IMF/structure of the data set WEO (2026-11-30).xml
+5b371a5031880992387aec9fc1eb61d8913a0bba428638a908053b27c575ee7d  Tiingo/monthly prices NPD 1990-01-01 to 2026-11-30.csv
+24702ec43d7f5893e27d06d837d483b3b37262c12cf89d46846aa621d4bb1c8d  IMF/structure of the data set GDD (2026-11-30).xml
+b2c82b82dd58ee45b14be849e50ae470ef6351b146d485e52aaa2a2bce45e81a  IMF/structure of the data set QNEA (2026-11-30).xml
+5586927122577226ea3bd1714ff2f028ddda3ecea22d1275d98c6777c96e2b6f  Tiingo/monthly prices IFON 1990-01-01 to 2026-11-30.csv
+f3ff7e048219f7a4e26c2844636c16a7d871d31bdacc5a81a4eab0e5dd2cc5e6  IMF/structure of the data set CPI (2026-11-30).xml
+fbb29f8779c53b19c50a0642c5f6038190f60571474e68007a8294ddfd349597  IMF/structure of the data set LS (2026-11-30).xml
+aaf966e30891a4bb06173c52a5c5469bda312273a015fee0ee1f9a4f42130671  Tiingo/monthly prices SDLP 1990-01-01 to 2026-11-30.csv
+566f297528a140ffff3cb51d265fe2b2a807d497297e2bbeacf2d23f974c3204  IMF/structure of the data set QGFS (2026-11-30).xml
+dbb7486f7c768cd9dde108ccb76d841d72cb3ed87bc053554acea493ea5ee8d8  IMF/structure of the data set NA_MAIN (2026-11-30).xml
+79e3bcc8fbec47ab1416ccddea4c3ef238e6e9ffe3d1f5d1b39c8effb3dedbde  Tiingo/monthly prices ZGN 1990-01-01 to 2026-11-30.csv
+9790eda373d9cf2a53c815925c461840d9f43b57ad5c1857cccefcaa11db55ed  Tiingo/monthly prices PBK 1990-01-01 to 2026-11-30.csv
+3ce1686bf817e32f68f5d5fdd8dac0e251ec86e35555c3174b3229f9c8bd1af4  IMF/WEO general government gross debt as a share of GDP_ all areas_ by the year (2026-11-30).xml
+fe985119b3a38e2e0d1610bdd2a964cb435bb563bacfdcfa8b4f6b9479fed900  IMF/Global Debt Database_ all series_ all areas_ by the year (2026-11-30).xml
+3b581f57a49393e617fd565885a08755a9a24422b9970f2b099c5b77ebe290ca  IMF/quarterly accounts_ all areas_ GDP and household consumption (2026-11-30).xml
+77553739a1ef6208a7604b719fa1e9f45ead885fd948e9a65592802ee7f9e27c  IMF/series keys of the CPI data set_ United States and Philippines_ by the month (2026-11-30).xml
+02b741d81b87f734f6e0f3b3c6df7dcbc7c72472dca07d111c6dd5ab855c2626  IMF/series keys of the labor statistics_ five areas (2026-11-30).xml
+8b4513e3f1f873292edef19790ce6f5d5099ebac58d979dc3a72f9fa9f86318f  IMF/series keys of the quarterly government finance statistics_ three areas (2026-11-30).xml
+75c053aad2654ec7b9189c9a8bfbe4f68867eb67a0f6db5d4000e194b212a7ae  IMF/series keys of the national accounts main aggregates_ four areas (2026-11-30).xml
+24552e42aa5426a83760198f6607f860a7548195df805cb9ac31dee474b9edc9  IMF/consumer price index_ all items_ all areas_ by the month from 2009 (2026-11-30).xml
+0a5e3324232614aae144e19802c563d6c7db83172581755ab851e211f4826107  IMF/labor statistics_ wage rates and unemployment rate_ all areas from 2009 (2026-11-30).xml
+56073de7f16c2b48e7a838bcb789c96de54a18d14c077bd769a0838db4f61bd6  IMF/structure of the data set GDD with its code lists (2026-11-30).xml
+d681aa4ef49bcc189983e08ffd152c3206e4263a8c30b14711308d6d573cc193  IMF/structure of the data set QNEA with its code lists (2026-11-30).xml
+26ce880d7651844b07ded0566aabb6694cdd0ff8446852e2264e6dd9dc9b9478  IMF/structure of the data set LS with its code lists (2026-11-30).xml
+e151f0398bae4bdbe5f03f5991228bde2ff32bca72483439396819e381088f76  IMF/code list of the indicators of GDD (2026-11-30).xml
+0562efec614ea92dce322520c67d91011260dbdd4d8761aca25ccd8d2f8452aa  IMF/code list of the indicators of the national economic accounts (2026-11-30).xml
+d41a670182182fe5080e01d6352cdbb2da46619caed2be2692c41dc44954563a  IMF/code list of the price types of the national economic accounts (2026-11-30).xml
+31fe972bfd4e42c4977b531da4d5dc42a35a15fb77ca5f89b0d1f59702179acc  IMF/code list of the indicators of the labor statistics (2026-11-30).xml
+759a5f3fb21ec4c61319f9a5c94a7a5066c710e182162d2cef765528e75e6d84  IMF/quarterly accounts_ all areas_ private consumption and compensation of employees (2026-11-30).xml
+de3a68d454f4e38882c8d8570196d221171b19993b7232d2fbfa85a83aec5126  IMF/code list of the areas of the IMF interface (2026-11-30).xml
+89cda48626266f8eb0c63e18ebf6fcaefd0e5d9f8cfd4c3307b4e3cd6a7e85e5  DBnomics/series values OECD quarterly accounts by sector gross disposable income of households and NPISH page 1 (2026-11-30).json
+3b7dea37c4fc3db44a2f4ddda70c43bee795f5c312fdf7af11387d1cc05b2f5d  DBnomics/series values OECD quarterly accounts by sector gross disposable income of households and NPISH page 2 (2026-11-30).json
+736a42d3622af6aa474e09baa6ac64e8e0c4e59ebed878d8c23b33b272c2e247  DBnomics/series values OECD quarterly accounts by sector gross disposable income of households and NPISH page 3 (2026-11-30).json
+bcfa019ec2ba78566349d6669d907f5603c7865b9e7660b9ae0aa13f8c53fb83  World Bank/quarterly public sector debt_ general government gross debt as a share of GDP_ all areas_ by the quarter (2026-11-30).json
+847180811904d309a5fca057232a09efbac1dcc380b9ace2b7dd6b3dd4de85d0  Tiingo/monthly prices AENZ 1990-01-01 to 2026-11-30.csv
+e5f9a91a8ef4e9e7726674d0a265298df450f609cabe759ea95cad2a4b9081de  Tiingo/monthly prices ARCO 1990-01-01 to 2026-11-30.csv
+aa89ef9beefd1e05a1d0a8acc11575c87c1478ef71de122dd75957fadd95dd88  Tiingo/monthly prices IGIC 1990-01-01 to 2026-11-30.csv
+f84a50fc5e65ae6b7c9195e51294bfc21b88e19a10f46fff033e48c99856cc3b  Tiingo/monthly prices TCRI 1990-01-01 to 2026-11-30.csv
+3efd9e819e2478f8cd4c6fe174578af9108c8243afe2f36cef3d8e82d3ab93b6  Tiingo/monthly prices BVN 1990-01-01 to 2026-11-30.csv
+09ca756433c25ee8d98be49814c06bccd90a872ad88bb4cf1b05831d4bbfe5b1  Tiingo/monthly prices FRO 1990-01-01 to 2026-11-30.csv
+74b5d6ecfda3aaf91c9f3249d637aee640aa9412781ee63d7c29897425a35961  Tiingo/monthly prices MINR 1990-01-01 to 2026-11-30.csv
+4488adcc6abbca871009ec69e0ef84bdd69d0f55c14f8065413bd2172d8442f0  Tiingo/monthly prices MELI 1990-01-01 to 2026-11-30.csv
+7dd8b4bfd7bb051c850490dddcc503c5a3b086dc2bb64eb02a39679a9260f514  Tiingo/monthly prices ESTA 1990-01-01 to 2026-11-30.csv
+6bc995b108c179de0e0854f6e9ebbcc5edcbe368917fbe08fdfb187fae99ea24  Tiingo/monthly prices BAP 1990-01-01 to 2026-11-30.csv
+87f9413f1d5bf6d05c139ab0d075d6f3a035034b2968a940cc9d844de6d7d6cf  Tiingo/monthly prices CGBDL 1990-01-01 to 2026-11-30.csv
+8f0e9ed5ebe44a0fcbce72d17912660a785ec625039bdfd0893908ef1f0d777f  Tiingo/monthly prices CTRM 1990-01-01 to 2026-11-30.csv
+0d917fb26deaedf8198344180a25462e0fccba16d5f34ce9a812fe52711a3468  Tiingo/monthly prices YALA 1990-01-01 to 2026-11-30.csv
+c2952459a0473f3b456fee058addb85cf0672d2da003c2e7a2f3d1f5ad7cd980  Tiingo/monthly prices IFS 1990-01-01 to 2026-11-30.csv
+d84fa6f57c3e3182d4e7d255f373a9f7aee03d5abc65ba3d84b18dbe9a0e1d41  Tiingo/monthly prices DLO 1990-01-01 to 2026-11-30.csv
+1664ced8b460459d4149140ff2abd9bd920435768ea3c86f64090ad16e57f776  Tiingo/monthly prices PLBL 1990-01-01 to 2026-11-30.csv
+7baa1eed3ccfbbbe8565b5cef1e93b1b0ee7426621ef5ada57930e7da51b1bd5  Tiingo/monthly prices AS 1990-01-01 to 2026-11-30.csv
+462347955ca1dc40c4649217750a2ac27c2a1581aa18cba167a843470298ea98  Tiingo/monthly prices TORO 1990-01-01 to 2026-11-30.csv
+956ea9b278b0aefd410f9475f5f577e779754d81bf3674908e4790c2267c71ce  Tiingo/monthly prices RYCE 1990-01-01 to 2026-11-30.csv
+9906a2e946b4da7a6f22822aa7e531ded7105f3f23cfc0bceb3b2b9823b6badc  Tiingo/monthly prices ENIC 1990-01-01 to 2026-11-30.csv
+c029ad348b7c74f06318f905e17bb4c5c09b08a3b43a7cb04ca685ab939f24dd  Tiingo/monthly prices BGLC 1990-01-01 to 2026-11-30.csv
+867db28a391b023eb0eea766c332541b30ac24b11011fec663b105382e1e5036  Tiingo/monthly prices IREN 1990-01-01 to 2026-11-30.csv
+39325619e19595e922f49abd494a29c4383e41166d6f6d782ad61e5a3e155d5c  Tiingo/monthly prices SHMP 1990-01-01 to 2026-11-30.csv
+d0bd2fca92747881bb6c3116b4c0c6b27b0c4120173f199c4aaa79ce72e81c3e  Tiingo/monthly prices JFTH 1990-01-01 to 2026-11-30.csv
+355cb3d83aebc0c17d1101e7c064c132186be3a4374991185c2a5fb8d740300c  Tiingo/monthly prices KSPI 1990-01-01 to 2026-11-30.csv
+22767218c11be5c69060da776f3affbc1d22dc844fff48f72bbbf8a931d615bb  Tiingo/monthly prices CALT 1990-01-01 to 2026-11-30.csv
+05bd870b5b7edebe2e739de343450adb287e275f41f8141c29e3d67827e80a1e  Tiingo/monthly prices FRBP 1990-01-01 to 2026-11-30.csv
+ef85b6813dae1762ce6c7c870ede7acaa0272f39e7f306601db24c92ce508739  Tiingo/monthly prices HKD 1990-01-01 to 2026-11-30.csv
+a9ed1ce198eb30fe812821be97537a2b2901a4ea6316a710e324fc84fb8fe0c1  Tiingo/monthly prices INFY 1990-01-01 to 2026-11-30.csv
+575653314f250e6ca6b88934591d77532ab899a13b477481e56bfa814a758d57  Tiingo/monthly prices SAEN 1990-01-01 to 2026-11-30.csv
+9a64a98bb270e0e88ac2e298d79a0ce21bf3eb8ceb001b1071c74b9f9354026a  Tiingo/monthly prices CRVP 1990-01-01 to 2026-11-30.csv
+a5277ab6a7034bdca655c3c1860c8c0edca061b2367393759382a6718521733b  Tiingo/monthly prices KT 1990-01-01 to 2026-11-30.csv
+1d12876fb73429a93a2dcffbb63795ccb4ad027531c0f80ac8440cb572c42319  Tiingo/monthly prices QUCY 1990-01-01 to 2026-11-30.csv
+22a98786145109a3e7a8fa790b42ad54c9e257c9647c44c0212b2a655a71a2f7  Tiingo/monthly prices HHR 1990-01-01 to 2026-11-30.csv
+04503b4a7cac52e12e767d27390feda6ad30b4cde6ff22193c9a148bb50e135f  Tiingo/monthly prices CPAC 1990-01-01 to 2026-11-30.csv
+d21aac126e3f57866829754586a0783b3425f0bc958f6c1b452312b442e50c32  Tiingo/monthly prices ESEA 1990-01-01 to 2026-11-30.csv
+a7a9f78b13f633185a89aa0290d66a91fce2619173d2ee2d8d5906d87e4ef69f  Tiingo/monthly prices KBDC 1990-01-01 to 2026-11-30.csv
+3409e38cc0b9c5cadb32eb53f5750c015ab31c382c5ec4ca85b49a77f9af4236  Tiingo/monthly prices TURB 1990-01-01 to 2026-11-30.csv
+639b96caeef41ee8a6e4ab3776a6d08be623325e1f3a8bba1c3487ce39e200e8  Tiingo/monthly prices NXPI 1990-01-01 to 2026-11-30.csv
+e6520b10e8d2b8e6c938683b702339c88e8ea2329d14a6b3635d83d8498089b1  Tiingo/monthly prices EBAC 1990-01-01 to 2026-11-30.csv
+6e8b51b7d558cef0335ea1a1452a82a09280d34ce43d5074d7be0a31a4f9451f  Tiingo/monthly prices SRAD 1990-01-01 to 2026-11-30.csv
+859a5117bccbaa9ef310dcde51e3a97669b51b228c31662a65ee9d446fcec859  Tiingo/monthly prices GSM 1990-01-01 to 2026-11-30.csv
+71e0cb5ddd3c59a74eed2bbb20525ea9531566a2fa90b16659f6a65b7b187bfb  Tiingo/monthly prices MGN 1990-01-01 to 2026-11-30.csv
+a812e21fed59aac4fd25cdddd9315281bb31a710b0cc8e0944fc593cffd8c8ef  Tiingo/monthly prices FMX 1990-01-01 to 2026-11-30.csv
+d5fc59591a13a3e51e6e9630f76e30761fe1336a37a4526fa277dce3f015c5e4  Tiingo/monthly prices ACN 1990-01-01 to 2026-11-30.csv
+819df8958db5c3fe7843b981ca92bcd9b0111cfd62eb7aac123e613800909842  Tiingo/monthly prices ZEAL 1990-01-01 to 2026-11-30.csv
+a5f055948f862777c1b78cf20970af04700d44532bf9fe2ba0aa5b952c210886  Tiingo/monthly prices BMPA 1990-01-01 to 2026-11-30.csv
+425c76a5e1e31168a3f97449749cfc1c96eebbfcea1e91a99a736a21dda8faa3  Tiingo/monthly prices MX 1990-01-01 to 2026-11-30.csv
+95096b53f206f36639a98b69231d233c7ba7ec9b77069a668081f5565bae060f  Tiingo/monthly prices PSBD 1990-01-01 to 2026-11-30.csv
+bde82c0666a594186a9f3470a78afcaafd7bebd83f4a03b340422a93a4c8e03d  Tiingo/monthly prices MATH 1990-01-01 to 2026-11-30.csv
+9bf632b8ffd2bacb6ea32233408f7c8337319ca4da7818ca4121fb2165511094  Tiingo/monthly prices MNDO 1990-01-01 to 2026-11-30.csv
+c651b3af5ff0a5b672c0f8c51e15ee7a9b8079c132c7297567ed6603d02aec9a  Tiingo/monthly prices SKM 1990-01-01 to 2026-11-30.csv
+6af95fe44c6f84e357255a047693987219a3e8dc541d3edff8def829ff8b8a52  Tiingo/monthly prices CZOOF 1990-01-01 to 2026-11-30.csv
+a5758eca7ad55046eedd869973b46a02b26c9ef2b219f3e87e2e90fce0a0c7c9  Tiingo/monthly prices OMH 1990-01-01 to 2026-11-30.csv
+2f698954c69da65eb44d357e676c3b5556ef47a6feceab7645b2e038525574ad  Tiingo/monthly prices GNTOF 1990-01-01 to 2026-11-30.csv
+d7a621178cfb6a2494b23bda553f7dd60e94aa2a55c07d3b76a2d8ec7a87e0f7  Tiingo/monthly prices SPTN 1990-01-01 to 2026-11-30.csv
+c562b6d7b6d044878816bdc8838934292fcf5602a65487f0bcfdd162fe39bc2c  Tiingo/monthly prices OTLY 1990-01-01 to 2026-11-30.csv
+4d4524c235301c9e6f035ac2348c9cdd724f25e131ec464ea4bf28ec4ec172bb  Tiingo/monthly prices PSHG 1990-01-01 to 2026-11-30.csv
+87f11ad9f5c19f82875ab6cf0d8bf3c8998a6aa6ffd6fd2cf778ade329a7a43c  Tiingo/monthly prices ALCO 1990-01-01 to 2026-11-30.csv
+cb2e92114922d5db4b248bcb0163398dcd06733d961256235dc9216581bcff58  Tiingo/monthly prices STVN 1990-01-01 to 2026-11-30.csv
+74a70602f3ea6c722057989f4607fea4a1613cc2df47546ffe51258d3fd95a86  Tiingo/monthly prices SIFY 1990-01-01 to 2026-11-30.csv
+761a83f24f641ec8db8fe3499315157ca48788089990099ae10f49f885cbe55e  Tiingo/monthly prices IMTE 1990-01-01 to 2026-11-30.csv
+06023c69667c3a37f1d1d4ab19845e4ed398caadd8e8ab202cd232a38ee5fbd4  Tiingo/monthly prices MYNA 1990-01-01 to 2026-11-30.csv
+7eec1e47e8fc2201b8e9152c4bec830683eb94878125f840de4671aad63a4923  Tiingo/monthly prices NETS 1990-01-01 to 2026-11-30.csv
+50709c7beaf2f7b711fe84201628cef2ce92c399b038eb5588b43fcc62a9cfc3  Tiingo/monthly prices CCU 1990-01-01 to 2026-11-30.csv
+85befdc0b70a932bcda2d52748fb680d25e3422a5e63d4efe9cc1ef5db184e22  Tiingo/monthly prices BRAG 1990-01-01 to 2026-11-30.csv
+716eafe9b9109ffffb3853460f9a682cc41d90f57a6fdb5a9e0501d674087bd7  Tiingo/monthly prices PPENF 1990-01-01 to 2026-11-30.csv
+9991087bdb420e1c9d2326b74e88a35dffe2e9a80c80bab2a5045e0c4416a448  Tiingo/monthly prices TRQ 1990-01-01 to 2026-11-30.csv
+b6e77315c9827ab9dbd26f3fb4873461249446b14dd35c83908dc629b9a3528f  Tiingo/monthly prices WCHD 1990-01-01 to 2026-11-30.csv
+564ecc9dd36cc71ab3f86d1c6388bfd9698325ec831819f7d90cc016cc6d3248  Tiingo/monthly prices QGEN 1990-01-01 to 2026-11-30.csv
+1bb4b8c6de4f2482543f7b694ffe18e260fd8a04081776f625e705e7782abdbf  Tiingo/monthly prices AAUC 1990-01-01 to 2026-11-30.csv
+fcb6be582a2f67a9a93e1cb63779d5713bd1d0d0864978eb8401440ec41e60d1  Tiingo/monthly prices MEGL 1990-01-01 to 2026-11-30.csv
+eb49bef0cab113a8637f7567b31a587c26dd268d67a258d9860ef2f7987d6780  Tiingo/monthly prices FGL 1990-01-01 to 2026-11-30.csv
+7951490f64c1314e56d93f6e481a2951b9d26f199a91d82d0ed7ff1a943ec443  Tiingo/monthly prices LEEN 1990-01-01 to 2026-11-30.csv
+71a39c58cfe9aa4a1c4969b7240a8fbc44f7f38abe8979df5b83d95e46d4f648  Tiingo/monthly prices TECD 1990-01-01 to 2026-11-30.csv
+31c4161a747639a83ae7ce024ddabdf1586b55b8048263a9fa98dd32edec4365  Tiingo/monthly prices CLLS 1990-01-01 to 2026-11-30.csv
+e50e393a827e89181db2b74e2c4f290755e40e05ab6b7c8c87527ea88f9d6dd8  Tiingo/monthly prices HTLM 1990-01-01 to 2026-11-30.csv
+8f6ad9b64f06525342948006a3c6aa15e556f6bc50445967ed906bb974efba30  Tiingo/monthly prices TX 1990-01-01 to 2026-11-30.csv
+636c9e389617ecdb0d7c705cd8fdc8274e37bd5defd08dfa511ec8c5a9e721c2  Tiingo/monthly prices DMC 1990-01-01 to 2026-11-30.csv
+9f73adaa11f62898f7c268a59c3c7c6fc9ea34023efcf92f099916b0c91372d2  Tiingo/monthly prices GASS 1990-01-01 to 2026-11-30.csv
+325ed246897f84a77890b7e99280cc2572fa0f6bf4c76bb8fba9e86fd64d2d15  Tiingo/monthly prices KARO 1990-01-01 to 2026-11-30.csv
+14ed1ce1f98f6443f756fb9445d90ac8cbbcf5e470d3fe32f362a4866132e168  Tiingo/monthly prices OTIV 1990-01-01 to 2026-11-30.csv
+ee7ca4ae724c91f58a2ba445aa23351362043522c88d6e02a6cd0a227348c5b5  Tiingo/monthly prices ALLE 1990-01-01 to 2026-11-30.csv
+32f0e4737ba3379a94d483e09c3791411e22d3686676b9dc3d469b39294a849f  Tiingo/monthly prices CAHO 1990-01-01 to 2026-11-30.csv
+fd3fb39ab35688b06f1ca7c64bc77ac94994e61fb622f4948a2139053a81c7c6  Tiingo/monthly prices SIM 1990-01-01 to 2026-11-30.csv
+af6c8cbfe87924b7631450b253a123105dd671d589971ffc7def15d26e405b71  Tiingo/monthly prices AET 1990-01-01 to 2026-11-30.csv
+6115736cbb8fd452f2eb7ab488b8fbab5c98cc78d0fbe0defa7a549af7cc98e7  Tiingo/monthly prices IFRX 1990-01-01 to 2026-11-30.csv
+36610ab74556aa60e15aea65d1890d9236f7f2fb2dcc29b75f2b0c40987dc895  Tiingo/monthly prices SCPE 1990-01-01 to 2026-11-30.csv
+bddf9997235c62ad4a5229c993ab85ba8dc916a9f66b3bdd8de6e291ad72191c  Tiingo/monthly prices RNW 1990-01-01 to 2026-11-30.csv
+33a65afef15dde0c7a843320282b2d46d157c652be2ae20373ae681821b3f1b6  Tiingo/monthly prices SVBL 1990-01-01 to 2026-11-30.csv
+b315546b708dc70266a30b4029eb032324792cf12e3d3d22656f76d78a30ba5e  Tiingo/monthly prices KNM 1990-01-01 to 2026-11-30.csv
+4c28ec804b63ac1c11f5d1ea1f5737320fbac36288a2d9a1e690fc62bb8cd59d  Tiingo/monthly prices NU 1990-01-01 to 2026-11-30.csv
+a8bd2ec8799a74734f83a33986a8e6ae5d2b7acb44c681d5b45cf1f7d9497dfc  Tiingo/monthly prices NYXH 1990-01-01 to 2026-11-30.csv
+47da0788e84e97d174ac8ccfcb34bac9e772728adc6c90fbb7662a803c7aa88a  Tiingo/monthly prices MDNC 1990-01-01 to 2026-11-30.csv
+7a53369a64c74233a4994e74be234d88729659aa3702433f85bb76db712c99e5  Tiingo/monthly prices TMHC 1990-01-01 to 2026-11-30.csv
+a5864f100733ffe3e7ea33d4a12b8818e6e9faf4d9dbcc0578899057c491eedf  Tiingo/monthly prices EDN 1990-01-01 to 2026-11-30.csv
+84533c71493e9ea5854f15ccd1d224c79a5b3d8ceaf35f02b8f1afbd0142538a  Tiingo/monthly prices TESS 1990-01-01 to 2026-11-30.csv
+5d300fafd93df1d91b11fb39601632b71dd54b142aa31cdf9b6ec0c09ffdfaff  Tiingo/monthly prices JL 1990-01-01 to 2026-11-30.csv
+4f196aa5c516b735f8b9fe8edfc19553e7f19a775a6edcb6e5ca4e2314b977d6  Tiingo/monthly prices TULP 1990-01-01 to 2026-11-30.csv
+59ff1114942789232b7b60752fc1e161a196e501a0c374fe22d5bbeb1da19e9f  Tiingo/monthly prices CSTM 1990-01-01 to 2026-11-30.csv
+89c473cb6f9385d7b209c32160534d1e7930c856b0e069e6b0421e2135474856  Tiingo/monthly prices PHI 1990-01-01 to 2026-11-30.csv
+a16a192d9c1c17773ae3b2521a37bd6bf45a14114fd119e3446f1676b6a9dd30  Tiingo/monthly prices PHTCF 1990-01-01 to 2026-11-30.csv
+f88ef146172516232a1929783b28771b5c06a344ebb8c9745079ccc1db83618b  Tiingo/monthly prices VFS 1990-01-01 to 2026-11-30.csv
+ba84f813bfeaa323442b65c40a9f6076065c3b2d0ddaa3560a2e60b6e08c26c3  Tiingo/monthly prices VFSWW 1990-01-01 to 2026-11-30.csv
+df50d891b8fcdf2538a90d3cedf7b23f85d5dce9b1ea618f6c1ef6973057d989  Tiingo/monthly prices NOK 1990-01-01 to 2026-11-30.csv
+42887f1e911234af1cc4b951595f93e920a8ed2f1407b0a7c2ae550e457b5f03  Tiingo/monthly prices NOKBF 1990-01-01 to 2026-11-30.csv
+bc2787f05fc4acd20dacb884b0602563af5e8abcd44adcb11f7683cef0af5e52  Tiingo/monthly prices NIVF 1990-01-01 to 2026-11-30.csv
+70f534c059e2adad1701778be0a009098a76203bac0c8546a9985c9343adf518  Tiingo/monthly prices NIVFW 1990-01-01 to 2026-11-30.csv
+d05f21a30ed7e836c97934181ef2636c997e0dfbff1f60e44609ebaaf47b231f  Tiingo/monthly prices BBVA 1990-01-01 to 2026-11-30.csv
+2d635ef373e5291c01ada87eab2728d1c39e8afe8c86a63684080b9384728cb2  Tiingo/monthly prices BBVXF 1990-01-01 to 2026-11-30.csv
+39c63697e8ec4d05794746b6751e7706f6ca4ed562aca06c6f9656210f956f8a  Tiingo/monthly prices RBNE 1990-01-01 to 2026-11-30.csv
+321d9c788427426a92d8a76c97308bbaf4b1a0ff1df9a93120abdd271ae7c314  Tiingo/monthly prices DUNXF 1990-01-01 to 2026-11-30.csv
+2fec5bc608a5203cea678c783bd4b6c1776d868daf8e6339b4962cd8c393ccd2  Tiingo/monthly prices TRLEF 1990-01-01 to 2026-11-30.csv
+91b0565118675a22dbc86a407e114bf707c4ac9e1ad5d001fa6d8d3986fab112  Tiingo/monthly prices GMBL 1990-01-01 to 2026-11-30.csv
+7b5cf111b10454c79a0228a6ea7352d1ea79ec529be8616221a12b978b222ae6  Tiingo/monthly prices GMBLP 1990-01-01 to 2026-11-30.csv
+3760b2b17ea49d55af50f9315ef4528df88e8a5d4f3e2ed51e0e4c0792ba2b44  Tiingo/monthly prices GMBLZ 1990-01-01 to 2026-11-30.csv
+05c30818455ea62792a9bd80563db968d44547a2a8bc191f938722d9ac05636b  Tiingo/monthly prices LANV 1990-01-01 to 2026-11-30.csv
+5f0d7d8af44f76e65635be7d5892cba63c20dca49bdb3eb3743b99d3fc70e7e8  Tiingo/monthly prices QURE 1990-01-01 to 2026-11-30.csv
+2ea24331258b66f57acc8ea396a36d848d90439d708dc060b15dc95a1e8df1eb  Tiingo/monthly prices DQWS 1990-01-01 to 2026-11-30.csv
+f3214c7226f7f53af51fc353b58f7b42f4531b36de326e973a09667a1785370f  Tiingo/monthly prices BNTX 1990-01-01 to 2026-11-30.csv
+0e7feffad6bc1ac62d3d55f9ea1ab3278f26d916544cbff8c7c53e995ada10cf  Tiingo/monthly prices LPL 1990-01-01 to 2026-11-30.csv
+69c6a17f4d47d56edc089c48c176808d9d9962a66f44f0ea65222cdb28ec1f6f  Tiingo/monthly prices TEFOF 1990-01-01 to 2026-11-30.csv
+3106b2fbbc2704494b87e1d2c9b18e6ecdbadf6291ef69efab5e96d012961480  Tiingo/monthly prices TELFY 1990-01-01 to 2026-11-30.csv
+3225c2b06278efddf3fe6b49f53d5e9314e152b6048cd56d89543b75f9069736  Tiingo/monthly prices BNTCW 1990-01-01 to 2026-11-30.csv
+1151cd4757420d95f899e0aca18989f65d94899f98d401736b569ce1d8492214  Tiingo/monthly prices GRMN 1990-01-01 to 2026-11-30.csv
+3569c99e10c8469b16c0c0f6527f7cf698fef2e544f8d61d8771ce3cffa074b2  Tiingo/monthly prices ARD 1990-01-01 to 2026-11-30.csv
+eec06233151f0a5e74d3736f0fba168595e7085599e045103d50c0b1e026d0af  Tiingo/monthly prices SQNS 1990-01-01 to 2026-11-30.csv
+7570e37e576a59ad762d12e106a83a5a5138e609f5a4c565a6a3b7f175fbbea9  Tiingo/monthly prices JCI 1990-01-01 to 2026-11-30.csv
+5a6c1cd147df71ba27d27ddbccd6284cf5a7d7ecfa2cdc0bd6426eda31faaf93  Tiingo/monthly prices EQNR 1990-01-01 to 2026-11-30.csv
+22558e1cf498a9f16840ff666b9b93fa43d1be4931d9569595c55f71757ee149  Tiingo/monthly prices STO 1990-01-01 to 2026-11-30.csv
+92dbca9c8a89411e5e57c4d41aed14888c19a13197586e8ee38ff6191b6a64a8  Tiingo/monthly prices STOHF 1990-01-01 to 2026-11-30.csv
+09a54e197bed3d97cfe4c12d70197e7118610c8c445467f8b826fe8d31d0a3d7  Tiingo/monthly prices APGH 1990-01-01 to 2026-11-30.csv
+b7bb68319b7c7070c74909671a5ac815fc18e2ea02f772d5a1093113e84bd2e9  Tiingo/monthly prices RDY 1990-01-01 to 2026-11-30.csv
+385a966a9d7f36932b7396e7a5a5a0f6856cf843b73a75a2b4cd4259a66744cc  Tiingo/monthly prices PRQR 1990-01-01 to 2026-11-30.csv
+ef93fe4176dfdb780b5aea77ce954bd779cf26ae07909196d47601dbcaf0caa7  Tiingo/monthly prices MRM 1990-01-01 to 2026-11-30.csv
+22f01007af69149245601b80c0ce6d942a533cf96fae0e5fbef46fed08b444d7  Tiingo/monthly prices DAC 1990-01-01 to 2026-11-30.csv
+8c1d2457d796c9c5f8ca72bd642a09da8078233d9a7b7e3b02aa04728fe6cd21  Tiingo/monthly prices IMTX 1990-01-01 to 2026-11-30.csv
+2dd2bd5ee71f27389a43b6cbe02c056fe174941f1c1b7cc6e7aaf0a97da2006a  Tiingo/monthly prices NIPG 1990-01-01 to 2026-11-30.csv
+00830f4f24a5d217b5a5ebf1dee229de8ca16bb634a0a0add3e5d0ca0714c67e  Tiingo/monthly prices PKX 1990-01-01 to 2026-11-30.csv
+d2f99f6eeaf05cff59666ca4ea86ee93b9dab1943c7ca3878750e9cd1c642bc7  Tiingo/monthly prices CYBR 1990-01-01 to 2026-11-30.csv
+a302ce4155e85827ebb5735f4f6c0400be42a7fcabbbb42ff857d4e9658cb66a  Tiingo/monthly prices WSKEF 1990-01-01 to 2026-11-30.csv
+7fc4af781ebe6599a7ec3a09cadcb0b0e8f5913299bea318d13dcd7a9223ac34  Tiingo/monthly prices AUNA 1990-01-01 to 2026-11-30.csv
+8c35734e77ee43ff9d4d93b8991367d3727ab4e2150f58b5c3be57567e9e7758  Tiingo/monthly prices TGS 1990-01-01 to 2026-11-30.csv
+d6e7c840d27208f566293dac763b2604b577b3151486175c9425bd6f562aafca  Tiingo/monthly prices JAZZ 1990-01-01 to 2026-11-30.csv
+e741aa64ad501e89d76fd2b395f0962989fcc27dcc1e2a3b8b31530d7909b89b  Tiingo/monthly prices SGBAF 1990-01-01 to 2026-11-30.csv
+4b7796ec17e9df1818f71ed2715acebf21cf9924bc869669c9038dddf7ee71b9  Tiingo/monthly prices LIVB 1990-01-01 to 2026-11-30.csv
+87fd7af844f51f757b40081161d07fbfe8a6f9bd37920630aa63132bb5f7f3cc  Tiingo/monthly prices BIRK 1990-01-01 to 2026-11-30.csv
+422783a81c432bc826fd534ffcdc22f664090cb00f98e897c3e9b49631557144  Tiingo/monthly prices GVH 1990-01-01 to 2026-11-30.csv
+1060aa8f5157c2bbbe109a9e3dec56f7e96b59555b8542c93d5599201d10e58d  Tiingo/monthly prices AIIO 1990-01-01 to 2026-11-30.csv
+f9291c065f164211cb4f6961dcf02d372d45137711edb823c72348e98af6b8ee  Tiingo/monthly prices AIIOW 1990-01-01 to 2026-11-30.csv
+21832bc376f757c44f34ca4da12433de3160fbb052eff797ff736fe1cff6e679  Tiingo/monthly prices BKYI 1990-01-01 to 2026-11-30.csv
+407507a05cc18c30077d4d09a6db1534108bfe835ce5b1151ecb57feba3a7d4f  Tiingo/monthly prices DITC 1990-01-01 to 2026-11-30.csv
+ac0d8bb2314faa41ad0edae5e3c1e5e16d1bf682c109c05ca08dfacf09dd622e  Tiingo/monthly prices RPRX 1990-01-01 to 2026-11-30.csv
+73aad84438cb0c0ce28e0eb191fa7e090f5574232f0560fdb252f0b9c5df97e4  Tiingo/monthly prices FIG 1990-01-01 to 2026-11-30.csv
+6b84ffbe93b6f41ed65abb9c4198af73a8d9449e9d2d18578ea838290f3c2cbd  Tiingo/monthly prices INTLL 1990-01-01 to 2026-11-30.csv
+421920eaefa98ede842b19fa91593c0ddefc46239de99d94e77f791c8e36c67e  Tiingo/monthly prices SNEX 1990-01-01 to 2026-11-30.csv
+15c5f1ac27e6ab7b7dc6c068df90aa07e96fe20400126f4e20217fbc289ebb82  Tiingo/monthly prices NSTM 1990-01-01 to 2026-11-30.csv
+538d79aa71d7906045dea844bae001d1f776548376a99118607b87194b22baec  Tiingo/monthly prices XMAX 1990-01-01 to 2026-11-30.csv
+f9ab7fc6c211212097382c05153efc10408bf11c568a409ab539f9fd03a6452f  Tiingo/monthly prices ECHO 1990-01-01 to 2026-11-30.csv
+baa7f8d0a507b4d437726a8157c1409083ee8820243894fe2b267d7430e6793f  Tiingo/monthly prices PN 1990-01-01 to 2026-11-30.csv
+d438a07621b387efc57502ca9415988a53d70fa22c8959e1614880b409b055be  Tiingo/monthly prices THCH 1990-01-01 to 2026-11-30.csv
+90468effbe3766c9f6d153aac3d6ce035005a16edd08d67fd00707115c91f37f  Tiingo/monthly prices HGMCF 1990-01-01 to 2026-11-30.csv
+a8445cb7566a839f7b6656d11202e26e91613f201157fa9e269e007db162c6bf  Tiingo/monthly prices HMY 1990-01-01 to 2026-11-30.csv
+2ca3fd2137b172c8dc20a0a978c9e4127289e24f4bb531ca21bf0885690eda3c  Tiingo/monthly prices BCTX 1990-01-01 to 2026-11-30.csv
+6af2a477e58bc28ad78be794271c4c4875ed5e16d2abf279e5a80cdc4674136e  Tiingo/monthly prices BCTXL 1990-01-01 to 2026-11-30.csv
+989782023ee926cfdc176c9c029a0f6e6afdb873215ab8e0b8e6c08494ecfc43  Tiingo/monthly prices BCTXZ 1990-01-01 to 2026-11-30.csv
+097452870ff48ee4fcd3135e1cda629da291f10fddc5aec3c542553387e08b60  Tiingo/monthly prices STV 1990-01-01 to 2026-11-30.csv
+f1c31835dbb24864b7f83948c964283e1e0281afb870a3bbd0de46c82f0cdc7b  Tiingo/monthly prices KEQU 1990-01-01 to 2026-11-30.csv
+9967be0488ba4887eba1252548f23df1c0d5c4388803a721e0a104995e479bd1  Tiingo/monthly prices JHIUF 1990-01-01 to 2026-11-30.csv
+ba8f494129865aac61de383f59b2dd34715060e633ad35e6e1955afa9ca1ed5c  Tiingo/monthly prices JHX 1990-01-01 to 2026-11-30.csv
+f4abb0ca5b5627e0ef82b8a5aed291a2eead5c590e5d16397007d776f2443b65  Tiingo/monthly prices NSYS 1990-01-01 to 2026-11-30.csv
+81d53d2c507807c1aa15467af9414d464dfa02d8b7d2aa5ca2313fd37a76a108  Tiingo/monthly prices ESRT 1990-01-01 to 2026-11-30.csv
+fe78b25d323a6359e945aaa75021dedd32c295ab636d50533f82e63cef00c327  Tiingo/monthly prices LABC 1990-01-01 to 2026-11-30.csv
+44d17a79ec5d31c0e0b6b2e329cbbdcf9ab1108ad2796d74caab746696fd5749  Tiingo/monthly prices GACQ 1990-01-01 to 2026-11-30.csv
+58f8a1ec1c44849496cf67d0c88d9783755550a7ad4aec8f1c870132554efbd8  Tiingo/monthly prices NRG 1990-01-01 to 2026-11-30.csv
+5d3ad408153e1945d7897b484a7af46ed094e3cdbcab9042531d6313f6e353a0  Tiingo/monthly prices DLXY 1990-01-01 to 2026-11-30.csv
+9de196430aa7d1c748dbd9170df6298dc018635fa1c9efd38862820777a8f0c6  Tiingo/monthly prices TA 1990-01-01 to 2026-11-30.csv
+fa8b4761d2527afc16017f0b76b5cbbfb776b1878d3e753c914a2b0cf8c982b6  Tiingo/monthly prices QCOR 1990-01-01 to 2026-11-30.csv
+c1a8d696769bb00d1a94dedf1d6767eb4dcfa0aac758f9379c9b5845971ad712  Tiingo/monthly prices FTSI 1990-01-01 to 2026-11-30.csv
+b6d22e2b48e74d336bdaae8449820d31b6c5be12490599d84b1acc81d23608b2  Tiingo/monthly prices SPFX 1990-01-01 to 2026-11-30.csv
+2421c74ac2e556eba85cc6c0ef255e89b74dfd816d9488ad7c02bb2e6a60d623  Tiingo/monthly prices MAZE 1990-01-01 to 2026-11-30.csv
+0a0d357f0e7ccd3ed8a34ecb242615e5d6f4ebc814fb8ae98f959d6df3caa9eb  Tiingo/monthly prices ATO 1990-01-01 to 2026-11-30.csv
+7a83bacc60eece9130de4752a439a5f73f64e7026fdd63d31d510e81864f604c  Tiingo/monthly prices IBAC 1990-01-01 to 2026-11-30.csv
+17d3758d791316643f64663e8759da6cfff63c9653da93924bde84e04540cd4b  Tiingo/monthly prices IBACR 1990-01-01 to 2026-11-30.csv
+b57df470359c201493e3ab5a8fe88e5957de8686f0f469a53d1dd83e1bb40667  Tiingo/monthly prices RVSN 1990-01-01 to 2026-11-30.csv
+08754e7344d1776e88420d507d056df5d9679f02ba82e88db781db3d251d6eaf  Tiingo/monthly prices RVSNW 1990-01-01 to 2026-11-30.csv
+987c9d0f2ce92c385b5241ee928da69f2e7d9605b64768dff160428a4c7a9250  Tiingo/monthly prices KEN 1990-01-01 to 2026-11-30.csv
+f337577b30c0e305d8978fd0981412a9a338b5b274558cb3699adefcf7c07a56  Tiingo/monthly prices NMFC 1990-01-01 to 2026-11-30.csv
+4e1043e1f921416379605ce52f7b66604b0b466f2e933def7e9c6c8932c232d2  Tiingo/monthly prices NMFCL 1990-01-01 to 2026-11-30.csv
+1ceb80d6510e54fa6c89285fbe8b885d5e64edd9644afaf7d1185efe023a5235  Tiingo/monthly prices NMFCZ 1990-01-01 to 2026-11-30.csv
+b6a2bd063a428922552ee791ff6eacd0cebb36e1a9728742dbd25a589acf12b6  Tiingo/monthly prices STWD 1990-01-01 to 2026-11-30.csv
+11a2493500332e6339c76b31efa57cf04f9d4308444cbf023b7dc98d7bd5d4ef  Tiingo/monthly prices FRM 1990-01-01 to 2026-11-30.csv
+ee4e9858a875fe1f1fea0fedfae428447d47b51ed36f34b4274c1c3bd5e91265  Tiingo/monthly prices FLML 1990-01-01 to 2026-11-30.csv
+c4d89729e23f27b6ff374993db2d59f81405c018ba3738eded517b3b2b122547  Tiingo/monthly prices HZN 1990-01-01 to 2026-11-30.csv
+ec79ef6f0aec46512fad81239c97f01a27e01ebca6e1a66478e51b89628fd69b  Tiingo/monthly prices BSAI 1990-01-01 to 2026-11-30.csv
+8132108703841afe19b532784fc7d190a4e1a41ef9cffa60c310fd7425ef6026  Tiingo/monthly prices PLXS 1990-01-01 to 2026-11-30.csv
+5a026e763e55498abea1c87d8b5fa96a311f4504daf36a483e106bab64abd69c  Tiingo/monthly prices MMV 1990-01-01 to 2026-11-30.csv
+3b29119cf116cbce81faacb9fdd9b6bee736aaa4fd9f128fab6c8e6d72917611  Tiingo/monthly prices MNI 1990-01-01 to 2026-11-30.csv
+d46254119bcc66aaa913acbb4d01446689b0c9095504eba4658c4ec681bb15c1  Tiingo/monthly prices COH 1990-01-01 to 2026-11-30.csv
+880547fbd60c24cb71ad2a7f801098a19a2209ce800eda072de0be1fa270efb1  Tiingo/monthly prices TPR 1990-01-01 to 2026-11-30.csv

@@ -1,0 +1,9 @@
+tier	companies_of_the_text_path	reports_in_the_run	lines_of_the_fixed_order	with_an_answer	without_an_answer	without_an_answer_and_with_a_symbol	with_an_answer_and_with_a_symbol	companies_with_a_symbol	training_side_without_an_answer
+A	1471	1471	1437	799	638	46	67	115	512
+B	71	71	71	38	33	2	7	9	24
+C	104	104	101	57	44	1	2	3	35
+D	10	10	10	3	7	0	0	0	5
+E	2	2	2	2	0	0	0	0	0
+U	355	211	202	114	88	9	8	26	77
+all	2013	1869	1823	1013	810	58	84	153	653
+A to E	1658	1658	1621	899	722	49	76	127	576

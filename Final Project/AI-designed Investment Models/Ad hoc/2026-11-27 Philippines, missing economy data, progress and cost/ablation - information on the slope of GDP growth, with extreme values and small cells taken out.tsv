@@ -1,0 +1,41 @@
+cells_used	set	cells	economies	information_economy_levels_free	percent_of_the_full_set	standard_error_of_the_slope	information_economy_and_year_levels_free	percent_of_the_full_set_two_way	standard_error_of_the_slope_two_way
+every cell	tiers A to E (every company with a home economy)	696	64	46.0997	100.0	0.1473	23.0177	100.0	0.2084
+every cell	tiers A to D	658	59	45.9098	99.6	0.1476	22.7934	99.0	0.2095
+every cell	tiers A to C	516	38	38.2288	82.9	0.1617	16.4168	71.3	0.2468
+every cell	tiers A and B	474	35	34.8457	75.6	0.1694	13.7184	59.6	0.2700
+every cell	tier A	259	19	24.9565	54.1	0.2002	9.9213	43.1	0.3175
+every cell	United States only	15	1	4.0491	8.8	0.4970	0.0000	0.0	
+every cell	tiers A to E without the United States	681	63	42.0506	91.2	0.1542	21.9410	95.3	0.2135
+every cell	A to E without tier B	481	48	36.2106	78.5	0.1662	19.3975	84.3	0.2271
+every cell	A to E without tier C	654	61	42.7166	92.7	0.1530	20.3201	88.3	0.2218
+every cell	A to E without tiers D and E (the same as tiers A to C)	516	38	38.2288	82.9	0.1617	16.4168	71.3	0.2468
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tiers A to E (every company with a home economy)	696	64	25.4392	100.0	0.1983	9.8889	100.0	0.3180
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tiers A to D	658	59	25.2870	99.4	0.1989	9.7159	98.3	0.3208
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tiers A to C	516	38	24.2833	95.5	0.2029	9.1009	92.0	0.3315
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tiers A and B	474	35	21.4986	84.5	0.2157	7.0498	71.3	0.3766
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tier A	259	19	14.0791	55.3	0.2665	3.8954	39.4	0.5067
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	United States only	15	1	4.0491	15.9	0.4970	0.0000	0.0	
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	tiers A to E without the United States	681	63	21.3901	84.1	0.2162	9.2123	93.2	0.3295
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	A to E without tier B	481	48	18.0198	70.8	0.2356	6.8500	69.3	0.3821
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	A to E without tier C	654	61	22.6544	89.1	0.2101	7.8471	79.4	0.3570
+GDP growth held within its 5th and 95th percentile over the cells (-3.47 and 8.26)	A to E without tiers D and E (the same as tiers A to C)	516	38	24.2833	95.5	0.2029	9.1009	92.0	0.3315
+cells with 5 or more pairs	tiers A to E (every company with a home economy)	347	31	37.3276	100.0	0.1637	16.0385	100.0	0.2497
+cells with 5 or more pairs	tiers A to D	335	30	37.2307	99.7	0.1639	15.9118	99.2	0.2507
+cells with 5 or more pairs	tiers A to C	332	29	37.2144	99.7	0.1639	15.9036	99.2	0.2508
+cells with 5 or more pairs	tiers A and B	302	27	33.9087	90.8	0.1717	13.2365	82.5	0.2749
+cells with 5 or more pairs	tier A	171	16	24.4741	65.6	0.2021	9.6535	60.2	0.3219
+cells with 5 or more pairs	United States only	15	1	4.0491	10.8	0.4970	0.0000	0.0	
+cells with 5 or more pairs	tiers A to E without the United States	332	30	33.2786	89.2	0.1733	15.0249	93.7	0.2580
+cells with 5 or more pairs	A to E without tier B	216	20	27.8930	74.7	0.1893	12.5795	78.4	0.2819
+cells with 5 or more pairs	A to E without tier C	317	29	34.0219	91.1	0.1714	13.3827	83.4	0.2734
+cells with 5 or more pairs	A to E without tiers D and E (the same as tiers A to C)	332	29	37.2144	99.7	0.1639	15.9036	99.2	0.2508
+cells with 20 or more pairs	tiers A to E (every company with a home economy)	133	14	28.5776	100.0	0.1871	11.9715	100.0	0.2890
+cells with 20 or more pairs	tiers A to D	133	14	28.5776	100.0	0.1871	11.9715	100.0	0.2890
+cells with 20 or more pairs	tiers A to C	133	14	28.5776	100.0	0.1871	11.9715	100.0	0.2890
+cells with 20 or more pairs	tiers A and B	116	12	25.9336	90.7	0.1964	9.9625	83.2	0.3168
+cells with 20 or more pairs	tier A	65	7	19.7295	69.0	0.2251	7.6553	63.9	0.3614
+cells with 20 or more pairs	United States only	15	1	4.0491	14.2	0.4970	0.0000	0.0	
+cells with 20 or more pairs	tiers A to E without the United States	118	13	24.5285	85.8	0.2019	10.6939	89.3	0.3058
+cells with 20 or more pairs	A to E without tier B	82	9	22.3735	78.3	0.2114	9.7611	81.5	0.3201
+cells with 20 or more pairs	A to E without tier C	116	12	25.9336	90.7	0.1964	9.9625	83.2	0.3168
+cells with 20 or more pairs	A to E without tiers D and E (the same as tiers A to C)	133	14	28.5776	100.0	0.1871	11.9715	100.0	0.2890

@@ -1,0 +1,8 @@
+reason_in_the_coverage_table	companies	training_side	test_side	home_economies	home_economy_outside_the_united_states	tier_A	tier_B	tier_C	with_a_fiscal_year_of_profit_in_the_profit_table	with_two_fiscal_years_of_profit_in_a_row	with_a_symbol_in_the_key	with_a_current_ticker	with_a_fiscal_year_with_profit_and_a_listed_price	not_an_operating_business	home_economies_with_the_most_companies
+no home economy	2966	2384	582	0	0	0	0	0	262	214	326	235	173	111	
+processed, no profit figure (entry 394): tagged facts, no profit by fiscal year	1378	1105	273	31	179	1266	39	73	0	0	407	329	0	413	US 1199, CN 65, CA 45, HK 13, GB 9, IL 5, SG 5, IE 4
+not processed when the list was limited (entry 394): report text, waiting for an agent read	722	576	146	34	180	638	38	46	0	0	49	5	0	0	US 542, CA 60, CN 43, HK 11, IL 8, GB 7, NL 5, AU 4
+tier E: less than yearly series	56	43	13	5	56	0	0	0	53	51	30	23	29	2	TW 38, PR 14, VI 2, JG 1, GU 1
+processed, no profit figure (entry 394): statement files only	10	9	1	4	3	8	1	1	0	0	2	1	0	0	US 7, CA 1, MX 1, CN 1
+processed, no profit figure (entry 394): report text, read by an agent	7	7	0	3	4	7	0	0	0	0	1	1	0	0	US 3, CA 3, JP 1
+tier D: yearly series only	7	5	2	3	7	0	0	0	7	7	4	3	2	1	MO 5, ME 1, AM 1

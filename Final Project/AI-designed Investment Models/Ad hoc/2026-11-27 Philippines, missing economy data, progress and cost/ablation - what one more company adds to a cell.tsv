@@ -1,0 +1,29 @@
+base	T2_used	T2	pairs_in_the_cell	weight_of_the_cell_as_percent_of_its_largest	information_of_the_cell_at_the_US_spread_of_GDP_growth	gain_in_information_from_one_more_pair
+every training-side company with profit by fiscal year	T2 from all cells	8.426	1	0.34	0.00104	0.0010356
+every training-side company with profit by fiscal year	T2 of the United States	8.201	1	0.33	0.00104	0.0010358
+every training-side company with profit by fiscal year	T2 from all cells	8.426	5	1.66	0.00513	0.0010083
+every training-side company with profit by fiscal year	T2 of the United States	8.201	5	1.61	0.00513	0.0010092
+every training-side company with profit by fiscal year	T2 from all cells	8.426	20	6.32	0.01953	0.0009150
+every training-side company with profit by fiscal year	T2 of the United States	8.201	20	6.16	0.01957	0.0009181
+every training-side company with profit by fiscal year	T2 from all cells	8.426	100	25.22	0.07797	0.0005830
+every training-side company with profit by fiscal year	T2 of the United States	8.201	100	24.71	0.07850	0.0005910
+every training-side company with profit by fiscal year	T2 from all cells	8.426	322	52.06	0.16094	0.0002396
+every training-side company with profit by fiscal year	T2 of the United States	8.201	322	51.39	0.16321	0.0002464
+every training-side company with profit by fiscal year	T2 from all cells	8.426	1000	77.13	0.23843	0.0000545
+every training-side company with profit by fiscal year	T2 of the United States	8.201	1000	76.65	0.24346	0.0000568
+every training-side company with profit by fiscal year	T2 from all cells	8.426	4500	93.82	0.29001	0.0000040
+every training-side company with profit by fiscal year	T2 of the United States	8.201	4500	93.66	0.29748	0.0000042
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	1	1.19	0.00104	0.0010242
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	1	0.71	0.00104	0.0010341
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	5	5.67	0.00495	0.0009334
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	5	3.44	0.00506	0.0009780
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	20	19.37	0.01691	0.0006819
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	20	12.48	0.01836	0.0008035
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	100	54.57	0.04765	0.0002165
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	100	41.62	0.06124	0.0003575
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	322	79.46	0.06938	0.0000443
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	322	69.65	0.10249	0.0000966
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	1000	92.31	0.08061	0.0000062
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	1000	87.70	0.12904	0.0000159
+of these, 5 or more fiscal years with a listed price and an operating business	T2 from all cells	29.829	4500	98.18	0.08574	0.0000003
+of these, 5 or more fiscal years with a listed price and an operating business	T2 of the United States	17.702	4500	96.98	0.14270	0.0000010

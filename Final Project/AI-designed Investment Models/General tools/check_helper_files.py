@@ -37,7 +37,7 @@ MESSAGES_PREFIX = "Your messages word for word"
 WORD_LIMIT = 300
 SOURCE_FIELDS = ("kind", "author", "date", "title", "publisher", "address", "accessed", "how read", "terms", "first named by", "used in")
 NOT_INDEXED_PARTS = ("__pycache__", "Data downloads/_incoming/", "Source search/index/")
-POINTER_FILES = (RECORD, NOTES, SOURCES, INDEX, GUIDE, "Data source catalogue.md", "Measures catalogue.md", "Gemini report stock-take.md")
+POINTER_FILES = (RECORD, NOTES, SOURCES, INDEX, GUIDE, "Data source catalogue.md", "Measures catalogue.md", "Gemini report stock-take.md", "Collection coverage.md", "Data collection pipeline.md")  # the last two added 2026-11-27 (decision record, entry 385)
 # Names that the folder guide uses for a file of every model folder or data folder, not for one file at the top of the variant.
 GENERIC_NAMES = ("README.md", "Data use.md", "originals.sha256", "units.csv", "Download manifest.md", "Split register.md", "Comparison register.md", "Test set openings.csv", "reports of companies on the training side of the master split.txt", "task for a reference read.md", "task for a spot check.md", "reports to run.tsv", "add_search_hits_to_requests.py", "compare_before_after_hits.py")  # "reports to run.tsv" stands in both sample folders of the search-method work and was written without its folder in decision record entry 291; "add_search_hits_to_requests.py" is named in entry 336 as a program that is no longer on disk (written in an attempt stopped at 14:40 on 2026-11-26; see entry 338); "compare_before_after_hits.py" is named without its folder in entry 339 (a copy lies in Ad hoc/2026-11-26 Search methods/); no entry is edited (rule of entry 267)
 CHUNK_BYTES = 1024**2

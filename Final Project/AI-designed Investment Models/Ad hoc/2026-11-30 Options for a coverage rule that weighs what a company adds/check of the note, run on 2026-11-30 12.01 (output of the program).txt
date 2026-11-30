@@ -1,0 +1,151 @@
+pass | computed here | pure function: months at the first provider for 0, 1, 500, 501 and 9,557 symbols | stated (0, 1, 1, 2, 20) | found (0, 1, 1, 2, 20)
+pass | computed here | pure function: months with both providers for (1250, 750), (1251, 750), (2000, 100) and (0, 0) | stated (1, 2, 4, 0) | found (1, 2, 4, 0)
+pass | computed here | pure function: the fifth of -1, 0, 0.5, 1 and of no value, with the cut points 0, 0.25, 0.5, 0.75 | stated ('1st fifth', '2nd fifth', '4th fifth', '5th fifth', 'no value') | found ('1st fifth', '2nd fifth', '4th fifth', '5th fifth', 'no value')
+pass | computed here | pure function: the companies of an order that fit into 3 symbols, and the symbols used | stated (['a', 'b', 'c'], 3) | found (['a', 'b', 'c'], 3)
+pass | computed here | pure function: yearly changes of the logarithm of made-up prices (2011 doubles, 2012 stays, 2013 has no price above zero, 2015 doubles on 2014) | stated {2011: 0.69314718056, 2012: 0.0, 2015: 0.69314718056} | found {2011: 0.69314718056, 2012: 0.0, 2015: 0.69314718056}
+pass | computed here | pure function: an order by chance in proportion to size (keyed fractions 0.9, 0.5, 0.4, 0.3 and sizes 10, 1, 0, 2) | stated ['a', 'd', 'b'] | found ['a', 'd', 'b']
+pass | computed here | pure function: cells of an order, cells of two or more, cells in keyed order (made-up) | stated (2, 2, 1) | found (2, 2, 1)
+pass | computed here | covered companies | stated 16171 | found 16171
+pass | computed here | covered and an operating business | stated 14915 | found 14915
+pass | computed here | covered and two fiscal years of profit in a row | stated 14524 | found 14524
+pass | computed here | covered, an operating business and two fiscal years of profit in a row | stated 13692 | found 13692
+pass | computed here | covered companies that are no operating business or have no two fiscal years of profit in a row | stated 2479 | found 2479
+pass | computed here | covered companies that are no operating business | stated 1256 | found 1256
+pass | computed here | covered companies without two fiscal years of profit in a row | stated 1647 | found 1647
+pass | computed here | covered companies that are neither | stated 424 | found 424
+pass | computed here | companies of the list and companies outside coverage | stated (21317, 5146) | found (21317, 5146)
+pass | computed here | companies outside coverage by reason: no home economy; tagged facts without profit by fiscal year; waiting for an agent read; tier E; statement files only; report text read by an agent; tier D | stated (2966, 1378, 722, 56, 10, 7, 7) | found (2966, 1378, 722, 56, 10, 7, 7)
+pass | computed here | outside coverage, no home economy: with a fiscal year of profit in the profit table; with two in a row; with a symbol in the key | stated (262, 214, 326) | found (262, 214, 326)
+pass | computed here | outside coverage, waiting for an agent read: with a fiscal year of profit in the profit table; with two in a row; with a symbol in the key | stated (0, 0, 49) | found (0, 0, 49)
+pass | computed here | outside coverage, tagged facts, no profit by fiscal year: with a fiscal year of profit in the profit table; with two in a row; with a symbol in the key | stated (0, 0, 407) | found (0, 0, 407)
+pass | computed here | outside coverage, tier E: with a fiscal year of profit in the profit table; with two in a row; with a symbol in the key | stated (53, 51, 30) | found (53, 51, 30)
+pass | computed here | outside coverage, tier D: with a fiscal year of profit in the profit table; with two in a row; with a symbol in the key | stated (7, 7, 4) | found (7, 7, 4)
+pass | computed here | the standard error of a company-level relation, times that of all 8,563 served companies, with 8,166, 5,954, 2,117 and 5,617 companies | stated ('1.02', '1.20', '2.01', '1.23') | found ('1.02', '1.20', '2.01', '1.23')
+pass | computed here | one more pair in a cell of 5 pairs against one more in a cell of 4,500: (T2 * 4500 + V1)^2 / (T2 * 5 + V1)^2, rounded to tens | stated 250 | found 250
+pass | printed output | T2 and V1 of the run | stated ('8.426', '2498.3') | found ('8.426', '2498.3')
+pass | computed here | the mean squared deviation of a score spread evenly between 0 and 1: 1 / 12 | stated 0.0833 | found 0.0833
+pass | computed here | the same when only the lowest and the highest fifth are taken, and its factor | stated ('0.1633', '1.96') | found ('0.1633', '1.96')
+pass | computed here | the same when the lowest and the highest fifth are taken twice as often as the others, and its factor | stated ('0.1062', '1.27') | found ('0.1062', '1.27')
+pass | computed here | a company with 15 years as a number of companies: 15 / (1 + 14 * 0.0596) and 15 / (1 + 14 * 0.5642); the limits 1 / 0.0596 and 1 / 0.5642 | stated ('8.18', '1.69', '16.8', '1.77') | found ('8.18', '1.69', '16.8', '1.77')
+pass | computed here | a company with 3 years as a number of companies: 3 / (1 + 2 * 0.0596) and 3 / (1 + 2 * 0.5642) | stated ('2.68', '1.41') | found ('2.68', '1.41')
+pass | computed here | months at 500 symbols a month for 9,975 symbols and for 2,500; months' worth of 1,043 symbols | stated (20, 5, '2.1') | found (20, 5, '2.1')
+pass | computed here | covered companies in the table of measures from report text; with one row; with more than one | stated (927, 826, 101) | found (927, 826, 101)
+pass | printed output | GDP growth held within these two values in the run | stated -3.47 and 8.26 | found -3.47 and 8.26
+pass | table | mean years in the next 500 symbols when every company counts once | stated 5.69 | found 5.69
+pass | computed here | companies that are no operating business among the served companies with a fiscal year beside a listed price, and the symbols they take: 8,166 - 7,563 and 9,557 - 8,735 | stated (603, 822) | found (603, 822)
+pass | computed here | companies of the United States among the served companies, and their percent | stated (6946, '81') | found (6946, '81')
+pass | computed here | companies outside the United States in the next 500 symbols of the queue as built, percent of its 407; among all 8,219 to fetch, percent | stated ('86', '16') | found ('86', '16')
+pass | computed here | passages in curly quotation marks in the note, and those of them that stand word for word in the copy of the student's messages | stated (2, 2) | found (2, 2)
+pass | printed output | the state at the run: price files on disk; served companies; with prices on disk; to fetch; symbol only outside the provider's list; listed symbol and no prices of their own | stated ('356', '8563', '344', '8219', '102', '149') | found ('356', '8563', '344', '8219', '102', '149')
+pass | printed output | the weights of the queue at the run | stated ('0.0764', '0.0630', '0.2337', '0.1736', '0.0405', '0.5642') | found ('0.0764', '0.0630', '0.2337', '0.1736', '0.0405', '0.5642')
+pass | printed output | the weights of 10:02 for the comparison | stated ('0.0349', '0.0945', '0.2361', '0.1698', '0.0608') | found ('0.0349', '0.0945', '0.2361', '0.1698', '0.0608')
+pass | table | the copy of the weights table beside the note holds the weights that the run printed | stated ('0.0764', '0.0630', '0.2337', '0.1736', '0.0405') | found ('0.0764', '0.0630', '0.2337', '0.1736', '0.0405')
+pass | printed output | of the 2,479: read from report text; with a symbol in the key; with a symbol that a provider serves; their symbols still to fetch | stated ('927', '869', '780', '1043') | found ('927', '869', '780', '1043')
+pass | printed output | served companies without a fiscal year with profit and a listed price, and their symbols | stated ('397', '422') | found ('397', '422')
+pass | printed output | training companies with O1, O2 and O3; of those with O3 outside the United States; companies whose O3 differs from the tool's own | stated ('10452', '9228', '239', '192', '0') | found ('10452', '9228', '239', '192', '0')
+pass | table | the copy of the weights table counts the same training companies with O3 as this run | stated 239 | found 239
+pass | printed output | the yearly price outcome: companies; company-years; calendar years; share between companies; between calendar years; the same two for the change of the logarithm | stated ('239', '2552', '15', '0.0596', '0.0793', '0.0614', '0.0316') | found ('239', '2552', '15', '0.0596', '0.0793', '0.0614', '0.0316')
+pass | printed output | the measured weights of the fifths of the three measures | stated ('0.4077', '0.1054', '0.2685') | found ('0.4077', '0.1054', '0.2685')
+pass | printed output | the companies with prices now: information on a slope (economy levels; economy and year levels); their fiscal years; effective number for a yearly price outcome; the same and the fiscal years for all served companies | stated ('24.0', '28.1', '3009', '1931', '44347', '71231') | found ('24.0', '28.1', '3009', '1931', '44347', '71231')
+pass | computed here | the companies with prices now as a percent of all served companies: effective number for a yearly price outcome; fiscal years | stated ('4.4', '4.2') | found ('4.4', '4.2')
+pass | printed output | all companies to fetch: companies; symbols; home economies; outside the United States; ended listings percent; fiscal years; mean; with 5 or more percent; training companies with O1; their mean O1; companies with more than one symbol to fetch | stated ('8219', '9975', '41', '1338', '31.8', '68222', '8.30', '69.1', '5902', '0.514', '1134') | found ('8219', '9975', '41', '1338', '31.8', '68222', '8.30', '69.1', '5902', '0.514', '1134')
+pass | printed output | mean squared deviation of the percentile score over all companies to fetch (return on assets; equity against total assets; free cash flow against total assets) | stated ('0.0841', '0.0847', '0.0842') | found ('0.0841', '0.0847', '0.0842')
+pass | printed output | groups of equal features and equal number of symbols; with two or more companies; companies in those; groups in keyed order when every company counts once; groups in keyed order in the queue as built | stated ('868', '425', '7776', '868', '589') | found ('868', '425', '7776', '868', '589')
+pass | printed output | fifths of return on assets: covered companies with a value; served companies with a value; of them on the training side | stated ('15102', '8465', '6711') | found ('15102', '8465', '6711')
+pass | printed output | fifths of equity against total assets: covered companies with a value; served companies with a value; of them on the training side | stated ('15067', '8465', '6711') | found ('15067', '8465', '6711')
+pass | printed output | fifths of free cash flow against total assets: covered companies with a value; served companies with a value; of them on the training side | stated ('12097', '7426', '5879') | found ('12097', '7426', '5879')
+pass | table | row of the note's table "rules": | every company with a home economy and profit by fiscal year (no rule | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | the rule in force | 16,171 | 64 | 1,256 | 81,063 | 98.3 | 95.9 | 100 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | covered and an operating business | 14,915 | 64 | 0 | 78,062 | 96.4  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | covered and two fiscal years of profit in a row | 14,524 | 63 | 832  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | covered, an operating business and two fiscal years of profit in a r | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | covered and 5 or more fiscal years of profit | 10,123 | 54 | 344 | 7 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "rules": | covered and a symbol that a provider serves | 8,563 | 49 | 623 | 56, | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | yes | yes | yes | 7,504 | 5,944 | 1,560 | 6,844 | 1,399 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | yes | yes | no | 6,188 | 5,002 | 1,186 | 4,591 | 1,139 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | yes | no | yes | 59 | 55 | 4 | 18 | 9 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | yes | no | no | 1,164 | 918 | 246 | 93 | 254 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | no | yes | yes | 344 | 269 | 75 | 131 | 67 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | no | yes | no | 488 | 393 | 95 | 66 | 69 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | no | no | yes | 259 | 211 | 48 | 2 | 13 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "what a covered company can add": | no | no | no | 165 | 132 | 33 | 3 | 18 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | no home economy | 2,966 | 262 | 214 | 326 | 235 | 173 | 111 | none | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | tagged facts, no profit by fiscal year | 1,378 | 0 | 0 | 407 | 329 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | report text, waiting for an agent read | 722 | 0 | 0 | 49 | 5 | 0 |  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | home economy in tier E | 56 | 53 | 51 | 30 | 23 | 29 | 2 | TW 38, PR | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | statement files only, no profit figure | 10 | 0 | 0 | 2 | 1 | 0 | 0  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | report text read by an agent, no profit figure | 7 | 0 | 0 | 1 | 1 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "outside coverage": | home economy in tier D | 7 | 7 | 7 | 4 | 3 | 2 | 1 | MO 5, ME 1, AM  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 1 | no | 8,166 | 48 | 30.9 | 71,231 | 9,557 | 20 | 8 | 1.02 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 2 | no | 7,477 | 48 | 29.3 | 70,542 | 8,691 | 18 | 7 | 1.07 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 3 | no | 6,873 | 47 | 27.6 | 69,334 | 8,015 | 17 | 7 | 1.12 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 5 | no | 5,954 | 45 | 24.4 | 66,087 | 6,973 | 14 | 6 | 1.20 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 6 | no | 5,202 | 45 | 22.5 | 62,327 | 6,108 | 13 | 5 | 1.28 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 1 | yes | 7,563 | 48 | 28.8 | 69,493 | 8,735 | 18 | 7 | 1.06 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 2 | yes | 7,176 | 48 | 28.6 | 69,106 | 8,312 | 17 | 7 | 1.09 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 3 | yes | 6,699 | 47 | 27.7 | 68,152 | 7,803 | 16 | 7 | 1.13 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 5 | yes | 5,847 | 45 | 24.7 | 65,130 | 6,855 | 14 | 6 | 1.21 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price side": | 6 | yes | 5,117 | 45 | 22.7 | 61,480 | 6,019 | 13 | 5 | 1.29 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "cap": | 500 | 2,117 | 2,358 | 5 | 2 | 89.8 | 97.1 | 2.01 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "cap": | 1,000 | 2,617 | 2,949 | 6 | 3 | 93.5 | 98.3 | 1.81 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "cap": | 2,000 | 3,617 | 4,132 | 9 | 4 | 96.7 | 99.2 | 1.54 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "cap": | 4,000 | 5,617 | 6,499 | 13 | 6 | 98.9 | 99.7 | 1.23 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "cap": | 6,946 | 8,563 | 9,984 | 20 | 8 | 100.0 | 100.0 | 1.00 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P0 the queue as built | 407 | 40 (22) | 348 | 18.7 | 72.5 | 3,277 |  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P1 every company counted once | 415 | 40 (22) | 359 | 28.0 | 54.2 |  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P2 P1 and fifths of three business measures (measured weights) | 413 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P2 with each measure at the mean of the five weights | 414 | 40 (22) | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P3 draw within home economy and listing (square root) | 370 | 40 (19 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P1 with more years likelier within a group | 415 | 40 (22) | 359 | 2 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P0 with years counted by the price data's own share | 378 | 40 (22)  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | P0 with the weights of 10:02 | 425 | 40 (22) | 335 | 20.5 | 73.6 | 3 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | random order | 410 | 18 (4) | 69 | 32.2 | 72.2 | 3,572 | 34.5 | 34.5 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | chance in proportion to years | 397 | 18 (5) | 58 | 18.1 | 94.0 | 4, | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 500 symbols": | fifths of three business measures only | 496 | 18 (7) | 88 | 36.7 |  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P0 the queue as built | 2,147 | 40 (22) | 1,063 | 28.4 | 78.6 | 19,6 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P1 every company counted once | 2,149 | 40 (22) | 1,076 | 33.8 | 66. | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P2 P1 and fifths of three business measures (measured weights) | 2,1 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P2 with each measure at the mean of the five weights | 2,172 | 40 (2 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P3 draw within home economy and listing (square root) | 1,977 | 40 ( | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P1 with more years likelier within a group | 2,149 | 40 (22) | 1,076 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P0 with years counted by the price data's own share | 2,127 | 40 (22 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | P0 with the weights of 10:02 | 2,146 | 40 (22) | 1,059 | 28.5 | 78.7 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | random order | 2,030 | 26 (12) | 306 | 31.9 | 73.6 | 18,018 | 54.8 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | chance in proportion to years | 1,992 | 26 (10) | 226 | 20.9 | 92.9  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, next 2,500 symbols": | fifths of three business measures only | 2,488 | 25 (15) | 378 | 36. | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P0 the queue as built | 500 | 63, 64, 42 | 0.0851, 0.0741, 0.0872 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P1 every company counted once | 500 | 66, 72, 42 | 0.0833, 0.0776, 0 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P2 P1 and fifths of three business measures (measured weights) | 500 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | random order | 500 | 69, 73, 66 | 0.0870, 0.0801, 0.0831 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P0 the queue as built | 1,000 | 127, 115, 104 | 0.0831, 0.0722, 0.08 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P1 every company counted once | 1,000 | 133, 127, 96 | 0.0828, 0.074 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P2 P1 and fifths of three business measures (measured weights) | 1,0 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | random order | 1,000 | 151, 150, 141 | 0.0843, 0.0792, 0.0812 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P0 the queue as built | 2,500 | 344, 318, 311 | 0.0821, 0.0779, 0.07 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P1 every company counted once | 2,500 | 363, 402, 317 | 0.0832, 0.08 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | P2 P1 and fifths of three business measures (measured weights) | 2,5 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, spread over the three measures": | random order | 2,500 | 398, 376, 348 | 0.0817, 0.0797, 0.0820 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, companies in common with the queue as built": | 500 | 407 | 425 | 372 | 415 | 306 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, companies in common with the queue as built": | 1,000 | 820 | 822 | 797 | 824 | 670 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, companies in common with the queue as built": | 2,500 | 2,147 | 2,146 | 2,140 | 2,149 | 1,808 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P0 the queue as built | 500 | 1 | 407 | 51.5 | 63.1 | 9.1 | 8.8 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P0 the queue as built | 1,000 | 2 | 820 | 67.8 | 77.2 | 14.3 | 14.0  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P0 the queue as built | 2,500 | 5 | 2,147 | 90.7 | 94.4 | 32.0 | 31. | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P1 every company counted once | 500 | 1 | 415 | 47.6 | 58.0 | 8.1 |  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P1 every company counted once | 1,000 | 2 | 824 | 64.3 | 75.7 | 12.8 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "orders, how the two kinds of information grow": | P1 every company counted once | 2,500 | 5 | 2,149 | 89.0 | 93.5 | 28 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "variance shares": | return on assets | 0.8406 | 0.1736 | 0.2088 | 0.353, 0.374, 0.505, 0 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "variance shares": | equity against total assets | 0.2042 | 0.0416 | 0.0703 | 0.402, 0.51 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "variance shares": | free cash flow against total assets | 0.5273 | 0.1395 | 0.1387 | 0.3 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | home economy | 41 | 0.1594 | 0.0791 | 0.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | industry division | 10 | 0.0000 | 0.0418 | 1.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | size | 5 | 0.2288 | 0.0258 | 0.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | kind | 5 | 0.1811 | 0.0440 | 0.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | listing | 2 | 0.0000 | 0.0338 | 1.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | fifths of return on assets | 6 | 0.2088 | 0.0314 | 0.0000 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | fifths of equity against total assets | 6 | 0.0703 | 0.0317 | 0.0020 | stated stands in the note | found stands in the note
+pass | table | row of the note's table "price outcome against chance": | fifths of free cash flow against total assets | 6 | 0.1387 | 0.0308  | stated stands in the note | found stands in the note
+pass | table | row of the note's table "prices on disk now": | return on assets | 42 | 71 | 50 | 99 | 79 | 3 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "prices on disk now": | equity against total assets | 39 | 73 | 92 | 70 | 68 | 2 | | stated stands in the note | found stands in the note
+pass | table | row of the note's table "prices on disk now": | free cash flow against total assets | 35 | 69 | 61 | 73 | 58 | 48 | | stated stands in the note | found stands in the note
+checks 150 | failed 0 | table rows among them 94 | note note (written by the AI, 2026-11-30).md | run run of 2026-11-30 11.50 (output of the program).txt
