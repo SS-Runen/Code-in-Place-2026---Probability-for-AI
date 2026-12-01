@@ -2,7 +2,7 @@
 
 Short running list for the healthcare variant, state of 2026-11-24. The full
 record, with the student's words quoted and every step numbered (entries 1
-to 240), is `AI use and decision record.md` in this folder (`Healthcare
+to 241), is `AI use and decision record.md` in this folder (`Healthcare
 interventions`, where both files lie since entry 120). The numbers in
 brackets below are entries of that record.
 
