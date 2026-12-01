@@ -1,0 +1,36 @@
+companies | covered 15878 | in the table by fiscal year 14951 | rows 127899 | whose data path is the report text 927 | in the table from report text 927 | rows 1031
+companies | covered, in neither table | 0 | of them, companies whose fiscal year ends were all left out by stage 6 | 0
+fiscal years with a value | C01_net_income | 126108
+fiscal years with a value | C02_total_assets | 115936
+fiscal years with a value | C03_equity | 126105
+fiscal years with a value | C04_cash_from_operations | 120855
+fiscal years with a value | C05_share_pay | 91158
+fiscal years with a value | C06_buybacks | 43649
+fiscal years with a value | C07_capital_expenditure | 96956
+fiscal years with a value | C11_revenue | 91352
+fiscal years with a value | C12_physical_assets | 97593
+fiscal years with a value | C13_free_cash_flow | 96817
+fiscal years with a value | C14_return_on_assets | 113461
+fiscal years with a value | C15_return_on_equity | 124648
+fiscal years with a value | C16_equity_against_total_assets | 114175
+fiscal years with a value | B01_efficiency_ratio | 8698
+fiscal years with a value | B02_net_interest_income_against_total_assets | 20725
+fiscal years with a value | B03_deposits_against_total_assets | 9892
+fiscal years with a value | I01_claims_against_premiums | 1868
+fiscal years | rows with a period (a first day and a last day) | 126785
+fiscal years | rows with a fiscal year before | 109880
+fiscal years | rows whose period shares days with another listed period of the company | 2187
+fiscal years | rows whose profit was read from another annual report than the items | 59
+fiscal years | rows whose items were read from more than one annual report | 0
+fiscal years | rows with an item read from another filing that states the same values as the row's report | 29856
+fiscal years | rows in which a year fact begins on another day than the profit's period | 86
+fiscal years | fiscal year ends that got no row because stage 6 left them out | 32
+fiscal years | of those, fiscal year ends with a profit in the profit table | 32
+rows from report text with a value | C01_net_income | 684
+rows from report text with a value | C02_total_assets | 569
+rows from report text with a value | C14_return_on_assets | 589
+rows from report text with a value | C15_return_on_equity | 594
+rows from report text with a value | C16_equity_against_total_assets | 801
+rows from report text with a value | year_of_accrual | 304
+report text | values 7166 | items with an accepted value and an agent's answer 0
+report text | corrections in the table of corrections 1 | values written with a corrected number 1 | corrections that found no value to correct 0

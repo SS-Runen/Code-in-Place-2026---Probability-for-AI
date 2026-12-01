@@ -265,8 +265,8 @@ The student's orders of 21:42 on 2026-11-30, in the student's words: "Modify the
 - **No period is merged or dropped.** Two fiscal year ends of one company that lie less than 350 days apart both stay, each under its own dates: one fiscal year that two filings date differently, or the periods of a company whose history was told anew after a merger or a change of its fiscal year. A reader who wants one profit for each year, or the change from one year to the next, uses `fiscal_year_before` and `days_shared_with_another_period`; never the calendar year of the fiscal year end.
 - **Which report is read.** For each fiscal year end the annual reports that state a profit figure are taken in the order in which they were filed, and the profit is read from the first in which a method of the cascade gives a value: the report first, the method second. Stage 6 (`General tools/find_item_values.py`) then reads every item of that fiscal year end from the same report. So total assets and equity of a row are the two sides of one balance sheet, and the row has one date on which it became public (`date_filed`).
 - **One currency for each row:** the currency of its profit. A value that the report states only in another unit is written to `Processed data/Company item values/values in another unit than the row's currency.tsv`, not to the table of item values, because the pipeline converts no currency.
-- **Rows that cannot be true.** Total assets below zero, equity above total assets, or physical assets (a net tag) above total assets, by more than half a unit of the currency: stage 6 reads the whole row from a later annual report that holds the items without such a contradiction, or, if there is none, gives the fiscal year end no row. Both cases are listed in `Processed data/Company item values/fiscal years corrected or left out.tsv` with the values. Stage 14 gives a fiscal year end that was left out no row either, with or without a profit.
-- **An item that the row's report does not hold has no value.** The option `--fallback "agreeing reports"` of stage 6 would read it from another annual report that states the same main values; it is NOT in force (the student has not ruled on it).
+- **Rows that cannot be true.** Total assets below zero, equity above total assets, or physical assets (a net tag) above total assets, by more than half a unit of the currency: stage 6 reads the whole row from a later annual report that holds the items without such a contradiction, or, if there is none, gives the fiscal year end no row. Both cases are listed in `Processed data/Company item values/fiscal years corrected or left out.tsv` with the values. Stage 14 gives a fiscal year end that was left out no row either, with or without a profit. **Since 2026-12-01 an equity above total assets is first corrected from the balance sheet of the same report; see section 10.1.**
+- **An item that the row's report does not hold has no value.** The option `--fallback "agreeing reports"` of stage 6 would read it from another annual report that states the same main values; it is NOT in force (the student has not ruled on it). **Changed on 2026-12-01: the student ruled on it, and such an item is now read from another filing; see section 10.1.**
 - **Stage 14** (`General tools/build_measure_tables.py companies`): the company table by fiscal year carries the columns of the period, `report` and `date_filed`. C13 to C16, the B measures and I01 are built only from two values of one report in one currency. The table from report text names its year `year_as_named_in_the_text_run` and has `period_start_by_the_months` and `year_of_accrual`, filled where the flows of the row have one period end and one number of months.
 - **Stage 13** (`General tools/price_collection.py`): the function `profit_outcomes` counts each fiscal year under its year of accrual and pairs a fiscal year only with its fiscal year before, in one currency. The loop passes over every queue row of a company of the list of companies left out (`rows_to_fetch`).
 
@@ -278,6 +278,8 @@ The student's orders of 21:42 on 2026-11-30, in the student's words: "Modify the
 | R2 | a purchase obligation tagged in a unit that is no currency (read from the table of item values and from the table of values set aside) | entry 459 |
 | R3 | the money values of the fiscal years (the profit or another item) stand in more than one currency in another way than R1 | entry 461 |
 
+**Since 2026-12-01 there are six rules; see section 10.2.**
+
 A company of `Companies left out of the collection.tsv` is passed over by: stage 1 (`General tools/build_company_list.py companies` writes no row for it); stage 2 (its unit is taken out of `Data splits/master/units.csv`, so no training copy or test copy of a table holds a row of it); stage 3 (the coverage: not covered); stage 4 (not read); stage 13 (the loop). The search costs no request and no token: its two tables come from the SEC's bulk file on disk, and it runs before the stages that send a request for each company or start an agent (7, 9 and 13).
 
 ### 9.3 The order in which the stages are run after a change
@@ -288,7 +290,7 @@ A company of `Companies left out of the collection.tsv` is passed over by: stage
 4. If the list grew: a copy of `Processed data/Collection coverage/` under a name that says so, then `python -I -B "General tools/collection_coverage.py" build --overwrite --covered-set-may-change`; then steps 2 and 3 again, until the search adds nothing.
 5. `python -I -B "General tools/find_companies_to_leave_out.py" take-out --overwrite` (the list of companies and the units of the master split), then `python -I -B "General tools/split_tool.py" check --split-name master` (0 failures; the units file of the draw is built again with its SHA-256), then stage 4 once more.
 6. Stage 14 for the company tables and the price tables (each set moved aside first), then `General tools/price_collection.py weights --overwrite` and `queue --overwrite`.
-7. The checks: every `General tools/test_*.py`; `Checks/check_measure_tables.py` (20 checks: K15 to K20 test the rules of this section anew from the tables); `Checks/check_price_queue.py`; and the two data checks of section 7.
+7. The checks: every `General tools/test_*.py`; `Checks/check_measure_tables.py` (20 checks: K15 to K20 test the rules of this section anew from the tables; 23 checks since 2026-12-01, K21 to K23 for the rules of section 10); `Checks/check_price_queue.py`; and the two data checks of section 7.
 
 On 2026-11-30 steps 1 to 5 ran from 22:18 to 22:36 on this computer (stage 4 took 3 minutes 37 seconds each of its two times, stage 6 a little over 4 minutes each of its two times) and sent no request.
 
@@ -307,3 +309,59 @@ On 2026-11-30 steps 1 to 5 ran from 22:18 to 22:36 on this computer (stage 4 too
 Of the 129,199 fiscal year ends of the item table of before, 43,133 held values of reports filed on different days; now none does. 201 held equity above total assets, 190 physical assets (net) above total assets and 10 total assets below zero; now none does: 46 fiscal year ends were corrected by reading another report and 63 were left out.
 
 **The numbers of sections 1, 2 and 8 above are those of their day.**
+
+## 10. Items read from other filings; an equity corrected from the report's own balance sheet; six rules of removal (added 2026-12-01 at 08:26; decision record, entries 465 and 466)
+
+The student's answers of 07:22 on 2026-12-01, in the student's words: “Yes, replace missing information with information from other data sources if it appears they are reporting about the same company, jurisdiction, and time window.” “Remove the company if there are financial data values that cannot be converted into one universal measure by the pipeline.” “The five covered companies with no row left should stay as targets if there are no errors, omissions, defects, low information gain filtering, or other rules that disqualify them.” How the AI read each answer is in entry 465; what was done, with its numbers, is in `Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/note (written by the AI, 2026-12-01).md`.
+
+### 10.1 What a row of the tables is now (this changes two points of section 9.1)
+
+- **Still one annual report for each fiscal year end.** Every value that the report of the profit holds is read from it, in one currency.
+- **An item that this report does not hold is read from another filing of the company** (stage 6, `General tools/find_item_values.py`, constant FALLBACK, now "agreeing reports, then other filings"; the other two ways, "none" and "agreeing reports", stay as options). The other annual reports are tried in the order in which they were filed, then the filings of every other form. A value is taken only if the filing passes the three tests that the student named:
+
+| The student's word | The test |
+|---|---|
+| the same company | the filing stands in the company's own file of tagged facts and states the same values as the row's report for every one of six main items that both hold, at least one (total assets, equity, the owners' equity, total liabilities, cash from operations, revenue; to half a unit of the currency) |
+| the same jurisdiction | the same company number and the same currency: a money value is taken only in the currency of the row. The SEC's file states no jurisdiction for a single filing, so no more can be tested for one filing |
+| the same time window | a value at a date: the same day; a value of a year: a period that ends on the row's fiscal year end and begins on a day on which a period of the row begins |
+
+- **Nothing is read from a filing that holds a contradiction,** and a value once read belongs to the row: a later filing must agree with it too.
+- **Where the value was read stays visible.** In the table of item values the value keeps the number, the form and the filing date of its filing, and its note says that it was read there. In the company table the columns `report` and `date_filed` still name the row's own report, and the column `notes` lists the items read from another filing.
+- **Stage 14** (`General tools/build_measure_tables.py`) counts such a value as a value of the row's report: a measure is built from it and a value of the row's report. A value of another report without that note is still not combined (the rule of section 9.1).
+- **An equity above total assets is first corrected from the balance sheet of the same report** (function `equity_by_the_balance_sheet` of stage 6). Total assets less total liabilities of the report is worked out. If another equity tag of the report states exactly that amount, that tag is the equity; if none does and the equity read is that amount with the other sign, the equity is the amount worked out. No correction where the equity read is a thousand, a million or a billion times the amount that fits (the report then mixes scales). Only if a contradiction remains is another annual report read, or the fiscal year end left out, as in section 9.1. The table `Processed data/Company item values/fiscal years corrected or left out.tsv` names each case with its values.
+
+### 10.2 Companies left out: six rules
+
+| Rule | What it finds | Ordered in |
+|---|---|---|
+| R1 | the profit by fiscal year stands in more than one currency over the fiscal years | entry 459 |
+| R2 | a purchase obligation tagged in a unit that is no currency | entry 459 |
+| R3 | the money values of the fiscal years (the profit or another item) stand in more than one currency in another way than R1 | entry 461 |
+| R4 | an annual report states a money value only in another currency than the currency of its row, and no other filing states the item in the row's currency (stage 6 sets such a value aside) | entry 465 |
+| R5 | a money item other than a purchase obligation is tagged in a unit that is no currency | entry 465 |
+| R6 | every fiscal year end of the company was left out by stage 6, so that the company has no row | entry 465 |
+
+- **R4 and R5 were counted and kept until 2026-12-01** (under the names M3 and M4). The AI read the student's second answer as holding for them, because the pipeline converts no currency of a company's values.
+- **What the AI did not read into that answer:** a company that reports every value in one currency other than the U.S. dollar stays. Its measures of two values are free of the currency; its levels stand in its own currency (column `currency` of the company table).
+- **The five places that keep a listed company out** are those of section 9.2. The search still costs no request and no token.
+- **After the search has run to its end, no value of a covered company is set aside** and every covered company has a row in one of the two company tables; `Checks/check_measure_tables.py` tests both (K23, K02).
+
+### 10.3 The order of the stages
+
+That of section 9.3. Stage 6 reads the coverage, so the search of stage 6b is run on the tables of a first stage 6 run, the coverage is built anew, and stage 6 is run again; the second search then adds nothing. On 2026-12-01 the steps ran from 07:50 to 08:08 on this computer and sent no request.
+
+### 10.4 The numbers of 2026-12-01, 08:08
+
+| | 2026-11-30, 22:48 | Now |
+|---|---|---|
+| Companies in the list of companies left out | 165 | 293 (156 by R1, 4 by R2, 5 by R3, 127 by R4, 1 by R6) |
+| Covered companies (home economies) | 16,006 (64) | 15,878 (64) |
+| Units of the master split in force (on the test side) | 21,152 (4,235) | 21,024 (4,205) |
+| Fiscal years in the profit table | 129,629 | 128,305 |
+| Values in the table of item values | 1,816,557 | 1,842,086, of them 45,154 read from another filing |
+| Fiscal year ends corrected by reading another annual report / from their own balance sheet / left out | 46 / none / 63 | 34 / 37 / 36 |
+| Rows of the company table by fiscal year (companies) | 129,204 (15,074) | 127,899 (14,951) |
+| Covered companies without a row in either company table | 5 | 0 |
+| Months in the price table (companies) | 60,891 (484) | 59,936 (471) |
+
+**The numbers of sections 1, 2, 8 and 9 above are those of their day.**

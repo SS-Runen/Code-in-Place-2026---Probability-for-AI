@@ -1,0 +1,17 @@
+prices | price files on disk 549
+prices | company and symbol pairs | 518
+prices | pairs with a file of Tiingo | 469
+prices | rows | 59936
+prices | pairs with rows | 496
+prices | pairs with P01 written | 465
+prices | pairs whose Tiingo file fails the split test in a month | 4
+prices | split test: months that agree | 74947
+prices | split test: months that disagree | 14
+prices | pairs whose file does not overlap the key's trading dates | 11
+prices | pairs whose file is not the company's own (no row) | 20
+prices | of them: pairs whose file shares a day with the key's trading dates (they had rows until the rule of 2026-11-30) | 9
+prices | pairs not checked because the key has no trading date (current symbols) | 386
+prices | pairs with a file of Alpha Vantage | 49
+prices | files without a row of prices | 2
+prices | covered companies with a price file under one of their symbols (the file may hold another holder's prices) | 492
+prices | covered companies with a row in the price table | 471

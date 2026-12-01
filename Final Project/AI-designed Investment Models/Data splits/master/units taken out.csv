@@ -164,3 +164,131 @@ unit,stratum,side_as_drawn,taken_out_on,reason
 1450973,retail trade,training,2026-11-30T22:32:30,left out of the collection: a row of `Companies left out of the collection.tsv`
 1572621,construction,training,2026-11-30T22:32:30,left out of the collection: a row of `Companies left out of the collection.tsv`
 2015691,manufacturing,training,2026-11-30T22:32:30,left out of the collection: a row of `Companies left out of the collection.tsv`
+6769,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+7039,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+7332,mining,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+13156,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+40545,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+56978,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+98246,retail trade,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+311471,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+313838,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+749098,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+790652,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+793628,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+820313,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+846546,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+855654,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+865415,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+872589,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+875045,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+879526,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+884614,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+885740,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+899460,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+923796,construction,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+932470,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+938323,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+949858,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1001838,mining,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1004530,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1020569,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1027662,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1037962,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1038683,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1045986,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1048055,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1060990,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1061630,"finance, insurance, real estate",test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1068084,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1081568,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1098880,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1111863,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1124198,construction,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1128173,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1158838,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1164771,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1165002,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1172724,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1231346,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1235468,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1257640,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1294404,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1296774,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1304409,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1323885,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1333513,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1345016,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1347557,transport and utilities,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1350593,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1364128,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1368275,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1385799,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1389034,retail trade,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1394029,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1398453,construction,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1402902,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1409175,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1414295,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1415020,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1422105,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1430162,retail trade,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1442620,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1481513,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1487843,"finance, insurance, real estate",test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1489136,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1514597,mining,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1588084,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1597835,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1633438,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1640251,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1653821,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1660046,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1680228,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1684425,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1695519,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1728190,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1737422,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1737806,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1741534,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1750019,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1754323,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1762506,mining,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1780731,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1783407,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1789299,manufacturing,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1791725,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1793862,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1814067,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1815021,retail trade,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1815436,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1819074,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1826376,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1826660,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1834048,retail trade,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1834974,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1834975,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1840425,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1841209,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1845123,mining,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1845842,transport and utilities,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1851682,retail trade,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1873723,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1877333,retail trade,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1903995,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1922097,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1932770,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1938186,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1939965,"finance, insurance, real estate",training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1944399,services,test,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1944552,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1944712,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1966233,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1968043,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1975641,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1976443,manufacturing,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+1978527,transport and utilities,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+2003061,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+2011458,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+2012600,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`
+2038378,services,training,2026-12-01T07:58:05,left out of the collection: a row of `Companies left out of the collection.tsv`

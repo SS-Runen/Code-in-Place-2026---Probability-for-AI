@@ -23,6 +23,11 @@ It loads neither `General tools/find_item_values.py` nor `General tools/build_me
               K19  for the keyed sample of K05: the year of accrual and its days, counted day by day from the first and the last day of the period, and the fiscal year before, searched anew among the company's periods of the profit table
               K20  a covered company that stands in neither company table has had every one of its fiscal year ends left out by stage 6 (K02 states how many such companies there are)
               K05 now also asks that both values of a measure were read from one report, as the builder does since 2026-11-30.
+  K21 to K23  (added 2026-12-01 for the student's answers of 07:22; decision record, entry 465) the rules of stage 6 and 6b since then, counted here anew from the tables:
+              K15 and K05 changed with them: a value whose note says that stage 6 read it from another filing (an item that the row's report lacks) is no value of a second report of the row; it counts as a value of the row's report.
+              K21  the values read from another filing: none names the row's own report; none of a year begins on a day on which no period of the row begins (the profit's period or a year value of the row's report)
+              K22  the fiscal year ends whose equity was corrected from the balance sheet of the same report: in the item values their equity is total assets less total liabilities, to half a unit of the currency
+              K23  no value of a covered company is set aside in another unit than its row's currency, and no money value of the item values stands in a unit that is no currency (a company with such a value leaves under rule R2, R4 or R5)
 `--plant-error K05` makes the recounted value of that id wrong, to show that the check can fail. Output: one labelled line per id. Exit code 1 if a check fails.
 """
 import csv
@@ -70,24 +75,35 @@ item_rows = 0
 reports_of: dict[tuple, set] = defaultdict(set)        # (company, fiscal year end) -> the reports its values were read from, the cover-page count aside
 money_units_of: dict[tuple, set] = defaultdict(set)    # (company, fiscal year end) -> the units of its money values
 currencies_of: dict[str, set] = defaultdict(set)       # company -> the currencies of its money values and profits
-balance: dict[tuple, dict] = defaultdict(dict)         # (company, fiscal year end) -> {C02, C03, C12: (value, unit, tag)}
+balance: dict[tuple, dict] = defaultdict(dict)         # (company, fiscal year end) -> {C02, C03, C12, H03: (value, unit, tag)}
+ELSEWHERE = ("read from another annual report that states the same values as the row's report", "read from a filing of another form that states the same values as the row's report")   # the two notes of stage 6, written out here and not imported
+elsewhere: dict[tuple, list] = defaultdict(list)       # (company, fiscal year end) -> [(item, report, first day of the period or '')] of the values read from another filing
+own_starts: dict[tuple, set] = defaultdict(set)        # (company, fiscal year end) -> the first days of the year values of the row's own report
+no_currency_values = 0
 GROSS_TAG = "PropertyPlantAndEquipmentGross"
 is_money = lambda unit: "/" not in unit and unit not in ("shares", "pure")
 is_currency = lambda unit: re.fullmatch(r"[A-Z]{3}", unit) is not None
 for row in table(ITEMS / "item values by company and fiscal year.tsv.gz"):
     item_rows += 1
     key = (row["company_number"], row["fiscal_year_end"])
-    if row["item"] != "C10_cover_page_count":
+    marked = any(note in row["note"] for note in ELSEWHERE)
+    if marked:
+        elsewhere[key].append((row["item"], row["report"], row["period_start"]))
+    elif row["item"] != "C10_cover_page_count":
         reports_of[key].add(row["report"])
+        if row["period_start"]:
+            own_starts[key].add(row["period_start"])
     if is_money(row["unit"]):
         money_units_of[key].add(row["unit"])
+        no_currency_values += not is_currency(row["unit"])
         if is_currency(row["unit"]):
             currencies_of[row["company_number"]].add(row["unit"])
-    if row["item"] in ("C02", "C03", "C12"):
+    if row["item"] in ("C02", "C03", "C12", "H03"):
         balance[key][row["item"]] = (float(row["value"]), row["unit"], row["tag"])
     if key in sample and row["item"] in ("C02", "C03", "C04", "C07"):
-        found[key][row["item"]] = (float(row["value"]), row["unit"], row["report"])
+        found[key][row["item"]] = (float(row["value"]), row["unit"], row["report"], marked)
 periods_of: dict[str, dict[str, str]] = defaultdict(dict)   # company -> {fiscal year end: first day}, for the companies of the sample
+profit_start: dict[tuple, str] = {}                         # (company, fiscal year end) -> the first day of the profit's period, for the fiscal year ends with a value read from another filing
 sample_companies = {company for company, _end in sample}
 for row in table(PROJECT / "Processed data" / "Company profit" / "profit by company and year.tsv"):
     key = (row["company_number"], row["fiscal_year_end"])
@@ -95,10 +111,24 @@ for row in table(PROJECT / "Processed data" / "Company profit" / "profit by comp
         currencies_of[row["company_number"]].add(row["unit"])
     if row["company_number"] in sample_companies:
         periods_of[row["company_number"]][row["fiscal_year_end"]] = row["period_start"]
+    if key in elsewhere:
+        profit_start[key] = row["period_start"]
     if key in sample:
-        found[key]["C01"] = (float(row["profit"]), row["unit"], row["report"])
-left_out_ends = {(row["company_number"], row["fiscal_year_end"]) for row in table(ITEMS / "fiscal years corrected or left out.tsv") if row["outcome"].startswith("left out")}
-corrected_ends = sum(1 for row in table(ITEMS / "fiscal years corrected or left out.tsv") if row["outcome"].startswith("corrected"))
+        found[key]["C01"] = (float(row["profit"]), row["unit"], row["report"], False)
+outcomes = list(table(ITEMS / "fiscal years corrected or left out.tsv"))
+left_out_ends = {(row["company_number"], row["fiscal_year_end"]) for row in outcomes if row["outcome"].startswith("left out")}
+corrected_by_another_report = sum(1 for row in outcomes if row["outcome"] == "corrected: the row is read from another annual report")
+equity_corrected_ends = {(row["company_number"], row["fiscal_year_end"]) for row in outcomes if row["outcome"].startswith("corrected: the equity")}
+equity_faults = sum(1 for key in equity_corrected_ends if not ({"C02", "C03", "H03"} <= set(balance.get(key, {})) and abs(balance[key]["C03"][0] - (balance[key]["C02"][0] - balance[key]["H03"][0])) <= 0.5))
+elsewhere_faults = [0, 0]   # values that name the row's own report; values of a year that begin on a day on which no period of the row begins
+for key, values in elsewhere.items():
+    starts = set(own_starts.get(key, ())) | ({profit_start[key]} if profit_start.get(key) else set())
+    for _item, report, start in values:
+        elsewhere_faults[0] += report in reports_of.get(key, ())
+        if start:
+            elsewhere_faults[1] += bool(starts) and start not in starts
+            starts = starts or {start}   # a row without a period takes the period of the first year value read for it
+set_aside_rows = sum(1 for _row in table(ITEMS / "values in another unit than the row's currency.tsv"))
 contradictions = [0, 0, 0]
 for key, items in balance.items():
     if "C02" in items:
@@ -142,8 +172,10 @@ for (company, end), row in sample.items():
         period_faults += row["period_start"] != periods_of[company][end]
 
 
-def of_two(items: dict, first: str, second: str, combine):
-    if first not in items or second not in items or items[first][1] != items[second][1] or items[first][2] != items[second][2]:
+def of_two(items: dict, first: str, second: str, combine, own: set = frozenset()):
+    """`combine` of two values of one unit and one report, else None. A value marked as read from another filing counts as a value of the row's own report, where the row's own values name exactly one report (`own`)."""
+    report = lambda name: next(iter(own)) if items[name][3] and len(own) == 1 else items[name][2]
+    if first not in items or second not in items or items[first][1] != items[second][1] or report(first) != report(second):
         return None
     try:
         return combine(items[first][0], items[second][0])
@@ -154,7 +186,8 @@ def of_two(items: dict, first: str, second: str, combine):
 wrong = 0
 for key, row in sample.items():
     items = found.get(key, {})
-    anew = (of_two(items, "C04", "C07", lambda a, b: a - b), of_two(items, "C01", "C02", lambda a, b: a / b), of_two(items, "C01", "C03", lambda a, b: a / b), of_two(items, "C03", "C02", lambda a, b: a / b))
+    own = reports_of.get(key, set())
+    anew = (of_two(items, "C04", "C07", lambda a, b: a - b, own), of_two(items, "C01", "C02", lambda a, b: a / b, own), of_two(items, "C01", "C03", lambda a, b: a / b, own), of_two(items, "C03", "C02", lambda a, b: a / b, own))
     stated = (number(row["C13_free_cash_flow"]), number(row["C14_return_on_assets"]), number(row["C15_return_on_equity"]), number(row["C16_equity_against_total_assets"]))
     wrong += not all(close(first, second) for first, second in zip(anew, stated))
 apple = next((row for row in wide if row["company_number"] == "320193" and row["fiscal_year_end"] == "2023-09-30"), {})
@@ -286,13 +319,19 @@ checks = [
      sum(1 for pair in NINE if pair in pairs_with_rows), 0),
 ]
 checks += [
-    ("K15", f"fiscal year ends of the item values ({len(reports_of)}): those read from more than one annual report, and those with money values in more than one unit", (sum(len(reports) > 1 for reports in reports_of.values()), sum(len(units) > 1 for units in money_units_of.values())), (0, 0)),
-    ("K16", f"the {len(left_out_ends)} fiscal year ends that stage 6 left out ({corrected_ends} more were corrected by reading another report): those with a row in the company table, and those with a value in the item values",
+    ("K15", f"fiscal year ends of the item values ({len(reports_of)}): those whose own values (the cover-page count and the values marked as read from another filing aside) come from more than one annual report, and those with money values in more than one unit",
+     (sum(len(reports) > 1 for reports in reports_of.values()), sum(len(units) > 1 for units in money_units_of.values())), (0, 0)),
+    ("K16", f"the {len(left_out_ends)} fiscal year ends that stage 6 left out ({corrected_by_another_report} more were corrected by reading another annual report, {len(equity_corrected_ends)} from the balance sheet of their own report): those with a row in the company table, and those with a value in the item values",
      (sum(1 for row in wide if (row["company_number"], row["fiscal_year_end"]) in left_out_ends), sum(1 for key in reports_of if key in left_out_ends) + sum(1 for key in balance if key in left_out_ends)), (0, 0)),
     ("K17", "fiscal year ends of the item values with total assets below zero, with equity above total assets, with physical assets (a net tag) above total assets", tuple(contradictions), (0, 0, 0)),
     ("K18", "covered companies whose money values (profit and items) stand in more than one currency over their fiscal years", sum(len(units) > 1 for company, units in currencies_of.items() if company in covered), 0),
     ("K19", f"the keyed sample of {len(sample)} rows: differences in the year of accrual and its days counted day by day, in the fiscal year before searched anew, and in the first day of the period against the profit table", period_faults, 0),
     ("K20", "covered companies in neither company table that still have a fiscal year end which stage 6 did not leave out", len(in_neither - only_left_out), 0),
+]
+checks += [
+    ("K21", f"the {sum(len(values) for values in elsewhere.values())} values of {len(elsewhere)} fiscal year ends that stage 6 read from another filing: those that name the row's own report, and those of a year that begin on a day on which no period of the row begins", tuple(elsewhere_faults), (0, 0)),
+    ("K22", f"the {len(equity_corrected_ends)} fiscal year ends whose equity was corrected from the balance sheet of their own report: those whose equity in the item values is not total assets less total liabilities to half a unit", equity_faults, 0),
+    ("K23", "values of covered companies set aside in another unit than their row's currency, and money values of the item values in a unit that is no currency (a company with either leaves under rule R2, R4 or R5)", (set_aside_rows, no_currency_values), (0, 0)),
 ]
 failed = 0
 for identifier, what, counted, stated in checks:

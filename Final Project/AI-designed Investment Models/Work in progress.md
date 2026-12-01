@@ -628,6 +628,8 @@ Written by the AI (Claude Fable 5.2). The student did not answer the question of
 
 ## Added 2026-11-30 at 13:47: THE RUN OF 2026-12-01 AT 16:00, and the keyed draw that orders it (decision record, entries 431 and 433 to 435)
 
+**CHANGED A THIRD TIME IN THE SAME POINT on 2026-12-01 at 08:23 (decision record, entries 465 and 466): the queue file of points 2, 4 and 5 is now the one of the LAST section of this file (`price queue of the keyed draw, without the 293 companies left out by 07.57 on 2026-12-01 (rows left out, nothing else changed).tsv`); the files named in the next two paragraphs are superseded.**
+
 **CHANGED AGAIN IN THE SAME POINT on 2026-11-30 at 22:46 (decision record, entries 461 and 462): the queue file of points 2, 4 and 5 is now the one of the LAST section of this file (`price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv`); the file named in the next paragraph is superseded.**
 
 **CHANGED IN ONE POINT on 2026-11-30 at 21:24 (decision record, entries 459 and 460): the queue file of points 2, 4 and 5.** The run reads `Processed data/Price collection/price queue of the keyed draw, without the companies left out on 2026-11-30 (rows left out, nothing else changed).tsv`, not the file named below. The command to use is in the last section of this file, whose title begins "THE RUN OF 2026-12-01 AT 16:00 READS ANOTHER QUEUE FILE". Everything else of this section holds.
@@ -782,6 +784,8 @@ ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.1
 
 ## Added 2026-11-30 at 22:46: THE RUN OF 2026-12-01 AT 16:00 READS A THIRD QUEUE FILE; one annual report for each fiscal year; profits listed by their period; 165 companies out of the master split (decision record, entries 461 and 462)
 
+**SUPERSEDED IN ONE POINT at 08:23 on 2026-12-01: the queue file and the command of this section. Use the file and the command of the LAST section of this file (128 more companies were left out at 07:57 on 2026-12-01). The three choices named at the end of this section as the student's were answered by the student at 07:22 on 2026-12-01 (decision record, entry 465).**
+
 **For the session that the student prompts at 16:00 on 2026-12-01.** The steps are those of the section above titled "THE RUN OF 2026-12-01 AT 16:00", with one change: the queue file. The file named in the section of 21:24 is superseded.
 
 - **Why.** At the student's order of 21:42 on 2026-11-30 six more companies were put on the list of companies left out at 22:27 (165 in all). The queue file written at 21:00 still holds four rows of them, and one of the first 425 symbols would have gone to one of them. The queue of the keyed draw was therefore written a third time, without the 110 rows of the 165 companies. Order, ranks and chances are those of 13:40; the queue was NOT built anew.
@@ -813,3 +817,37 @@ ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.1
 - Whether the five covered companies whose fiscal year ends were all left out stay in the list of targets (none has a symbol in the key, so none is in the queue of the run).
 - Whether a company with one fiscal year in another currency (five of the six companies of 22:27) is left out as a whole or only loses that fiscal year. The rule as ordered leaves the company out.
 - Return on equity where equity is below zero; the four checks of earlier notes that no longer match the tables; the 27 price files on disk of 23 companies left out (listed in `Processed data/Companies left out/`; the AI deletes none).
+
+## Added 2026-12-01 at 08:23: THE RUN OF 2026-12-01 AT 16:00 READS A FOURTH QUEUE FILE; items read from other filings; an equity corrected from the report's own balance sheet; 293 companies out of the master split (decision record, entries 465 and 466)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps are those of the section above titled "THE RUN OF 2026-12-01 AT 16:00", with one change: the queue file. The files named in the sections of 21:24 and 22:46 on 2026-11-30 are superseded.
+
+- **Why.** At the student's answers of 07:22 on 2026-12-01 (entry 465) 128 more companies were put on the list of companies left out at 07:57 (293 in all). The queue file written at 22:40 on 2026-11-30 still holds 87 rows of them, and 5 of its first 425 symbols would have gone to them. The queue of the keyed draw was therefore written a fourth time, without the 197 rows of the 293 companies. Order, ranks and chances are those of 13:40 on 2026-11-30; the queue was NOT built anew.
+- **The file:** `Processed data/Price collection/price queue of the keyed draw, without the 293 companies left out by 07.57 on 2026-12-01 (rows left out, nothing else changed).tsv` (7,984 rows; its SHA-256 begins d9293bb35750d53d). Do not build it anew.
+- **The command:**
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 293 companies left out by 07.57 on 2026-12-01 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name this file, then say `left out | companies in the list of companies left out 293 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider.
+- **The loop's own safety net** (function `rows_to_fetch` of `General tools/price_collection.py`) passes over every queue row of a listed company. From the file of 22:40 on 2026-11-30 it reads the same 7,984 rows and passes 87 over (`Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/queue_for_the_run.py`, saved output in that folder). So a run started with the earlier command would send no request for a listed company either; its second line would then show 87 rows passed over.
+- **If the student puts companies back before the run** (takes rows out of `Companies left out of the collection.tsv`): this queue file has no rows for them. Use the file of 22:40 on 2026-11-30 then (the command of the section of 22:46); the loop passes over what is still listed.
+- **Not tried by the AI:** the command collect, and a dry run of the command fetch (the app's permission system had refused the dry run on 2026-11-30). No request was sent to a price provider in this work. Checked instead: the tool's 43 tests; the tool's own functions on the queue files; `Checks/check_price_queue.py` (18 of 18).
+- **After the run,** as before: `General tools/price_collection.py queue --overwrite`, the price tables set aside and `General tools/build_measure_tables.py prices`, then `Checks/check_measure_tables.py` (now 23 checks) and `Checks/check_price_queue.py`, then a log entry. No further loop.
+
+**What changed on the morning of 2026-12-01 (entry 466).** The full account with its numbers is `Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/note (written by the AI, 2026-12-01).md`; how the pipeline works now is `Data collection pipeline.md`, section 10.
+
+- **Stage 6** (`General tools/find_item_values.py`): an item that the row's annual report lacks is read from another filing of the company (another annual report first, then a filing of another form) that states the same main values for the same day and period, in the row's currency. And an equity that stands above total assets is first corrected from the balance sheet of the same report, where another equity tag of the report states total assets less total liabilities, or the equity read is that amount with the other sign.
+- **Stage 14** (`General tools/build_measure_tables.py`): a value read from another filing counts as a value of the row's report; measures are built from it; the column notes lists such items.
+- **Stage 6b** (`General tools/find_companies_to_leave_out.py`): three rules more. R4: a report states a money value only in another currency than its row's, and no other filing states the item in the row's currency (127 companies; until today this class was counted and kept). R5: another money item in a unit that is no currency (0 companies). R6: every fiscal year end of the company was left out by stage 6, so that it has no row (1 company).
+- **Now in force:** the list of companies left out has 293 rows (156 by R1, 4 by R2, 5 by R3, 127 by R4, 1 by R6). The coverage is 15,878 companies in 64 home economies. The master split has 21,024 units in force (4,205 on the test side); 293 were taken out and stand in `Data splits/master/units taken out.csv` with the side they had. The profit table has 128,305 fiscal years of 15,279 companies; the item table 1,842,086 values, of which 45,154 were read from another filing; the company table by fiscal year 127,899 rows of 14,951 companies, and no covered company is without a row; the price table 59,936 months of 471 companies. Every earlier table is kept in a folder whose name says why it was superseded.
+- **Checks:** every test of the tools passes; `Checks/check_measure_tables.py` 23 of 23 (three checks are new); `Checks/check_price_queue.py` 18 of 18 (two of its checks now compare within a stated tolerance); the split check passes and builds the units file of the draw again with its SHA-256; the two data checks of 2026-11-30 on the rebuilt tables: 2 findings of the column check, as before, and no entry that is not verified in the raw-file check.
+- **NOT COMMITTED.** The student has not ordered a commit of this work.
+
+**The student's to say, nothing started:**
+
+- Whether "one universal measure" in the student's second answer means one currency for each company (as the AI read it) or U.S. dollars for all companies. Under the second reading the companies that report in one other currency would leave too; the AI did not do that (note, section 4.4).
+- Whether the 127 companies of rule R4 stay out. 81 of them have only totals of commitments in another currency, which enter no measure; General Electric is among them (note, section 4.3). To put a company back: note, section 4.5.
+- The points that the note lists in its sections 2.4, 2.5, 3.4 and 9 (two counts on jurisdiction; share counts after a split; rows that the files could still correct; very large returns on assets).
+- From before: return on equity where equity is below zero; the four checks of earlier notes that no longer match the tables; the price files on disk of the listed companies (41 files of 36 companies now, named in `Processed data/Companies left out/`; the AI deletes none).

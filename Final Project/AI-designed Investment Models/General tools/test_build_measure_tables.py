@@ -146,6 +146,25 @@ check("T37", "report text: the year in which the flows were accrued is worked ou
       (("2009-01-30", "2009"), ("", ""), ("", "")))
 check("T38", "the short forms of a profit and an item, without a report, still give the measures (the tests T01 to T05 use them)", (ROW["C14_return_on_assets"], ROW["notes"]), ("0.100000", ""))
 
+# added 2026-12-01 for the student's answer of 07:22 (decision record, entry 465): an item that the row's report lacks is read from another filing that states the same values, and counts as a value of the row's report
+elsewhere = lambda value, report, note, start="", filed="2022-02-01": (value, "USD", "read", note, report, start, filed)
+filled = tool.company_row(long_profit(20.0, "R1"), {"C02": long_item(200.0, "R1"), "C03": elsewhere(80.0, "R2", tool.FROM_ANOTHER_FILING[0]), "C04": long_item(30.0, "R1", "2020-01-01"),
+                                                   "C07": elsewhere(12.0, "Q7", "tags of the family with a value: 2; " + tool.FROM_ANOTHER_FILING[1], "2020-01-01")})
+check("T39", "a value that stage 6 read from another filing counts as a value of the row's report: C15 and C16 are built with an equity read from another annual report, C13 with a capital expenditure read from a filing of another form; the note lists the items and does not count two reports",
+      (filled["C14_return_on_assets"], filled["C15_return_on_equity"], filled["C16_equity_against_total_assets"], filled["C13_free_cash_flow"], filled["notes"]),
+      ("0.100000", "0.250000", "0.400000", "18.00", "read from another filing that states the same values as the row's report: C03, C07"))
+check("T40", "the report and the date filed of a row are those of its own items, not of a value read from another filing, also where that filing was filed earlier",
+      tool.row_source(long_profit(20.0, "R1", "2020-01-01", "2021-02-01"), {"C02": long_item(200.0, "R1", "", "2021-02-01"), "C03": elsewhere(80.0, "R0", tool.FROM_ANOTHER_FILING[0], "", "2020-12-01")}),
+      {"period_start": "2020-01-01", "report": "R1", "date_filed": "2021-02-01"})
+item_tool_spec = importlib.util.spec_from_file_location("find_item_values_for_the_test", TOOLS / "find_item_values.py")
+item_tool = importlib.util.module_from_spec(item_tool_spec)
+sys.modules["find_item_values_for_the_test"] = item_tool
+item_tool_spec.loader.exec_module(item_tool)
+check("T41", "the two notes by which a value read from another filing is known are the texts that stage 6 writes", tool.FROM_ANOTHER_FILING, (item_tool.FALLBACK_NOTE, item_tool.FALLBACK_NOTE_OTHER_FORM))
+unmarked = tool.company_row(long_profit(20.0, "R1"), {"C02": long_item(200.0, "R1"), "C03": elsewhere(80.0, "R2", "another note")})
+check("T42", "a value from another report without the note of stage 6 is not taken as a value of the row's report: no measure is built with it (the rule of T32 stands)",
+      (unmarked["C15_return_on_equity"], unmarked["C16_equity_against_total_assets"], unmarked["notes"]), ("", "", "the items were read from 2 annual reports"))
+
 failed = 0
 for identifier, what, found, expected in results:
     ok = found == expected

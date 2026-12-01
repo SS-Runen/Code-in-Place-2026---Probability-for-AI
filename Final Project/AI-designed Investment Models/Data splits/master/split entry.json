@@ -11,11 +11,11 @@
  "test_units": 4264,
  "units_file_sha256": "07cd151515aa9f1c939b1250ebb39e1298dcadc1cf4819cd520fc8c08bd69672",
  "decided_by": "the student; decision record, entries 33, 126, 127, 143 and 153",
- "units_in_force": 21152,
- "test_units_in_force": 4235,
- "units_file_in_force_sha256": "be7e0986194aff1a129ab4babccc3037501996ac88fc5fbafcb044e4a17a7cc0",
- "units_taken_out": 165,
- "units_taken_out_file_sha256": "84407160a3229de3e6c2ad1201580818764443530bf61b987d9fb3caf60bc2a6",
+ "units_in_force": 21024,
+ "test_units_in_force": 4205,
+ "units_file_in_force_sha256": "97f3165bd374700c1f3e0b2dce3bbdc6fa5f81568b379bc2d27b536f0f78d3a1",
+ "units_taken_out": 293,
+ "units_taken_out_file_sha256": "aca2404c07352a4a18e5cc1ca659e1058c080c738873058ecaf4f7baf597b7a4",
  "taken_out": [
   {
    "on": "2026-11-30T22:32:30",
@@ -25,6 +25,15 @@
    "list_sha256": "077847525ba4c953d7f8d7f8b1c750340b9cae56e0d90c435e93777bb1c0d5e0",
    "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
    "decided_by": "the student; decision record, entries 459 and 461"
+  },
+  {
+   "on": "2026-12-01T07:58:05",
+   "units": 128,
+   "of_them_on_the_test_side": 30,
+   "list": "Companies left out of the collection.tsv",
+   "list_sha256": "fbbe566cac0ba634199eea60ce5bbcd6d8b011a7a212357afa103eeaa0ab7e1d",
+   "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
+   "decided_by": "the student; decision record, entries 459, 461 and 465"
   }
  ]
 }

@@ -232,7 +232,7 @@ def company_reason(tier: str, group: str, profit_figure: bool, left_out_rule: st
     if not profit_figure:
         return f"processed, no profit figure (entry 394): {group}"
     if left_out_rule:
-        return f"left out at the student's order (entries 459 and 461): {left_out_rule}"
+        return f"left out at the student's order (entries 459, 461 and 465): {left_out_rule}"
     return "in coverage"
 
 

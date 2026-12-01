@@ -8,3 +8,4 @@ Since 2026-11-30 a line whose column Made holds a time followed by "units taken 
 |---|---|---|---|---|---|---|---|---|---|
 | master | 2026-11-25T18:55:48 | company_number | industry_division | 1/5 | 2026-11-25_six_forty_four | 21317 | 4264 | `companies.tsv` (d69a2abac429a6b5) | the student; decision record, entries 33, 126, 127, 143 and 153 |
 | master | 2026-11-30T22:32:30: 165 units taken out of the split made 2026-11-25T18:55:48; no side was decided again | company_number | industry_division | 1/5 | 2026-11-25_six_forty_four | 21152 | 4235 | `units.csv` in force (be7e0986194aff1a) | the student; decision record, entries 459 and 461 |
+| master | 2026-12-01T07:58:05: 128 units taken out of the split made 2026-11-25T18:55:48; no side was decided again | company_number | industry_division | 1/5 | 2026-11-25_six_forty_four | 21024 | 4205 | `units.csv` in force (97f3165bd374700c) | the student; decision record, entries 459, 461 and 465 |

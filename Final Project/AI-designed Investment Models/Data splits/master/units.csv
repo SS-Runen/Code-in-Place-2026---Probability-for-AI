@@ -42,7 +42,6 @@ unit,stratum,side
 1001606,manufacturing,training
 1001614,mining,training
 1001807,transport and utilities,test
-1001838,mining,test
 1001871,"finance, insurance, real estate",training
 1001902,manufacturing,training
 1001907,manufacturing,test
@@ -100,7 +99,6 @@ unit,stratum,side
 1004411,manufacturing,training
 1004434,"finance, insurance, real estate",training
 1004440,transport and utilities,training
-1004530,mining,training
 1004608,services,training
 1004673,manufacturing,training
 1004702,"finance, insurance, real estate",training
@@ -353,7 +351,6 @@ unit,stratum,side
 1020448,manufacturing,training
 1020475,services,training
 1020477,services,training
-1020569,"finance, insurance, real estate",training
 1020646,manufacturing,training
 1020710,wholesale trade,training
 1020825,mining,test
@@ -476,7 +473,6 @@ unit,stratum,side
 1027484,retail trade,training
 102752,services,training
 1027552,"finance, insurance, real estate",training
-1027662,"finance, insurance, real estate",training
 1027664,manufacturing,test
 1027838,manufacturing,training
 1027884,construction,training
@@ -629,7 +625,6 @@ unit,stratum,side
 1037760,manufacturing,training
 1037868,manufacturing,training
 1037949,transport and utilities,test
-1037962,mining,training
 1037976,"finance, insurance, real estate",test
 1038074,manufacturing,test
 1038133,manufacturing,test
@@ -648,7 +643,6 @@ unit,stratum,side
 1038509,"finance, insurance, real estate",training
 1038572,retail trade,training
 1038621,no code,test
-1038683,transport and utilities,training
 103872,services,training
 1038727,no code,training
 1038773,"finance, insurance, real estate",training
@@ -794,7 +788,6 @@ unit,stratum,side
 1045829,"finance, insurance, real estate",training
 1045929,mining,training
 1045942,manufacturing,training
-1045986,services,test
 1046025,"finance, insurance, real estate",training
 1046050,"finance, insurance, real estate",training
 1046057,mining,training
@@ -835,7 +828,6 @@ unit,stratum,side
 1047881,wholesale trade,training
 1047884,"finance, insurance, real estate",training
 1047919,transport and utilities,training
-1048055,"finance, insurance, real estate",training
 1048098,no code,training
 104819,transport and utilities,training
 1048268,construction,training
@@ -1045,7 +1037,6 @@ unit,stratum,side
 1060824,no code,training
 1060910,mining,training
 1060955,services,training
-1060990,mining,training
 1061027,manufacturing,training
 1061069,transport and utilities,training
 1061134,no code,training
@@ -1057,7 +1048,6 @@ unit,stratum,side
 1061393,transport and utilities,training
 1061507,manufacturing,training
 1061574,services,training
-1061630,"finance, insurance, real estate",test
 1061688,manufacturing,training
 106170,no code,training
 1061736,manufacturing,training
@@ -1169,7 +1159,6 @@ unit,stratum,side
 1067837,transport and utilities,training
 1067873,manufacturing,training
 1067983,"finance, insurance, real estate",training
-1068084,manufacturing,training
 1068148,manufacturing,training
 1068237,"finance, insurance, real estate",training
 1068300,"finance, insurance, real estate",training
@@ -1388,7 +1377,6 @@ unit,stratum,side
 1081206,services,training
 1081316,transport and utilities,training
 1081369,no code,training
-1081568,"finance, insurance, real estate",training
 1081745,services,training
 1081823,services,training
 1081825,no code,training
@@ -1788,7 +1776,6 @@ unit,stratum,side
 1098659,no code,training
 1098813,"finance, insurance, real estate",test
 1098875,services,training
-1098880,manufacturing,training
 1098881,mining,training
 1098911,"finance, insurance, real estate",training
 1098972,manufacturing,test
@@ -2043,7 +2030,6 @@ unit,stratum,side
 1111759,manufacturing,training
 1111816,no code,test
 1111817,wholesale trade,training
-1111863,manufacturing,training
 1111872,no code,training
 1111928,manufacturing,test
 1112064,mining,training
@@ -2230,7 +2216,6 @@ unit,stratum,side
 1124127,"finance, insurance, real estate",training
 1124140,services,training
 1124160,transport and utilities,training
-1124198,construction,training
 1124524,manufacturing,training
 1124608,manufacturing,training
 1124610,services,training
@@ -2285,7 +2270,6 @@ unit,stratum,side
 1127537,manufacturing,training
 1127703,"finance, insurance, real estate",training
 1127993,services,training
-1128173,"finance, insurance, real estate",training
 1128189,manufacturing,training
 1128227,"finance, insurance, real estate",training
 1128250,no code,training
@@ -2603,7 +2587,6 @@ unit,stratum,side
 1158694,services,training
 1158722,no code,training
 1158780,manufacturing,training
-1158838,manufacturing,training
 1158863,services,training
 1158895,manufacturing,training
 1158967,manufacturing,training
@@ -2706,11 +2689,9 @@ unit,stratum,side
 1164256,mining,training
 1164552,services,training
 1164727,mining,training
-1164771,mining,training
 1164863,manufacturing,training
 1164888,manufacturing,training
 1164964,manufacturing,training
-1165002,"finance, insurance, real estate",training
 1165006,no code,training
 1165231,services,training
 1165320,mining,training
@@ -2845,7 +2826,6 @@ unit,stratum,side
 1172631,manufacturing,training
 1172635,no code,training
 1172706,manufacturing,training
-1172724,mining,training
 1172852,no code,test
 1172857,no code,test
 1173204,services,test
@@ -3157,7 +3137,6 @@ unit,stratum,side
 1230992,mining,training
 1231074,no code,test
 1231339,transport and utilities,training
-1231346,mining,training
 1231457,manufacturing,training
 1232241,transport and utilities,training
 1232384,transport and utilities,training
@@ -3172,7 +3151,6 @@ unit,stratum,side
 1235010,manufacturing,training
 1235091,no code,training
 1235096,no code,training
-1235468,services,test
 12355,no code,training
 1235662,no code,training
 1235912,manufacturing,training
@@ -3230,7 +3208,6 @@ unit,stratum,side
 1256359,no code,training
 1256540,manufacturing,test
 1257499,no code,training
-1257640,manufacturing,training
 1257803,no code,test
 1258541,no code,test
 1258602,"finance, insurance, real estate",training
@@ -3730,7 +3707,6 @@ unit,stratum,side
 1294208,mining,test
 1294250,transport and utilities,training
 1294345,no code,training
-1294404,services,training
 1294435,transport and utilities,test
 1294476,mining,test
 1294538,services,training
@@ -3762,7 +3738,6 @@ unit,stratum,side
 1296435,manufacturing,training
 1296445,transport and utilities,training
 1296484,transport and utilities,test
-1296774,"finance, insurance, real estate",training
 1296785,no code,training
 1296884,"finance, insurance, real estate",training
 1297014,no code,training
@@ -3886,7 +3861,6 @@ unit,stratum,side
 1303942,"finance, insurance, real estate",training
 1304161,services,training
 1304280,manufacturing,training
-1304409,mining,training
 1304421,transport and utilities,training
 1304464,transport and utilities,training
 1304492,transport and utilities,test
@@ -4040,7 +4014,6 @@ unit,stratum,side
 1315320,no code,training
 1315399,"finance, insurance, real estate",test
 1315571,no code,training
-13156,services,training
 1315657,"finance, insurance, real estate",training
 1315695,manufacturing,training
 1315718,manufacturing,training
@@ -4164,7 +4137,6 @@ unit,stratum,side
 1323715,no code,test
 1323838,mining,test
 1323854,manufacturing,training
-1323885,manufacturing,training
 1323891,wholesale trade,training
 13239,manufacturing,training
 1323974,wholesale trade,test
@@ -4347,7 +4319,6 @@ unit,stratum,side
 1333248,manufacturing,training
 1333491,no code,training
 1333493,"finance, insurance, real estate",training
-1333513,services,training
 1333519,mining,training
 1333563,mining,training
 1333614,mining,test
@@ -4553,7 +4524,6 @@ unit,stratum,side
 1344907,no code,training
 1344970,"finance, insurance, real estate",test
 1344980,mining,training
-1345016,services,training
 1345099,manufacturing,training
 1345105,transport and utilities,training
 1345111,retail trade,training
@@ -4603,7 +4573,6 @@ unit,stratum,side
 1347491,"finance, insurance, real estate",training
 1347510,no code,training
 1347523,"finance, insurance, real estate",test
-1347557,transport and utilities,test
 1347613,manufacturing,training
 1347652,"finance, insurance, real estate",test
 1347815,"finance, insurance, real estate",test
@@ -4646,7 +4615,6 @@ unit,stratum,side
 1350421,mining,test
 1350567,no code,test
 1350573,no code,training
-1350593,manufacturing,test
 1350653,manufacturing,training
 1350684,services,training
 1350770,mining,test
@@ -4884,7 +4852,6 @@ unit,stratum,side
 1364100,mining,training
 1364123,mining,test
 1364125,mining,training
-1364128,mining,training
 1364208,retail trade,training
 1364250,"finance, insurance, real estate",training
 1364326,no code,training
@@ -4980,7 +4947,6 @@ unit,stratum,side
 1368252,"finance, insurance, real estate",training
 1368256,no code,training
 1368265,transport and utilities,test
-1368275,transport and utilities,training
 1368286,no code,training
 1368294,manufacturing,test
 1368308,manufacturing,training
@@ -5418,7 +5384,6 @@ unit,stratum,side
 1385613,"finance, insurance, real estate",training
 1385662,mining,test
 1385720,retail trade,test
-1385799,manufacturing,training
 1385818,manufacturing,training
 1385830,manufacturing,training
 1385849,mining,training
@@ -5485,7 +5450,6 @@ unit,stratum,side
 1388982,services,training
 1389002,services,training
 1389030,transport and utilities,test
-1389034,retail trade,test
 1389050,transport and utilities,training
 1389067,services,training
 1389072,manufacturing,training
@@ -5603,7 +5567,6 @@ unit,stratum,side
 1393883,services,training
 1393909,mining,training
 1393935,services,training
-1394029,manufacturing,training
 1394056,manufacturing,training
 1394069,manufacturing,training
 1394074,transport and utilities,test
@@ -5722,7 +5685,6 @@ unit,stratum,side
 1398137,services,training
 1398235,manufacturing,training
 1398427,retail trade,test
-1398453,construction,test
 1398488,manufacturing,training
 1398522,no code,training
 1398529,manufacturing,training
@@ -5832,7 +5794,6 @@ unit,stratum,side
 1402785,manufacturing,training
 1402829,construction,training
 1402857,manufacturing,training
-1402902,manufacturing,training
 1402945,retail trade,test
 1403008,"finance, insurance, real estate",test
 1403081,construction,training
@@ -5991,7 +5952,6 @@ unit,stratum,side
 1409014,transport and utilities,training
 1409136,no code,training
 1409171,retail trade,training
-1409175,services,training
 1409197,manufacturing,training
 1409253,services,training
 1409269,manufacturing,training
@@ -6132,7 +6092,6 @@ unit,stratum,side
 1414030,"finance, insurance, real estate",training
 1414043,services,training
 1414078,services,training
-1414295,services,training
 1414374,"finance, insurance, real estate",training
 1414382,manufacturing,training
 1414475,transport and utilities,test
@@ -6147,7 +6106,6 @@ unit,stratum,side
 1414953,manufacturing,training
 1414964,"finance, insurance, real estate",training
 1415016,services,test
-1415020,mining,training
 1415022,"finance, insurance, real estate",training
 1415277,"finance, insurance, real estate",training
 1415286,mining,training
@@ -6355,7 +6313,6 @@ unit,stratum,side
 1421907,manufacturing,training
 1421981,services,training
 1422059,manufacturing,training
-1422105,manufacturing,test
 1422109,transport and utilities,test
 1422127,no code,training
 1422128,no code,training
@@ -6520,7 +6477,6 @@ unit,stratum,side
 1430057,no code,training
 1430060,"farming, forestry, fishing",training
 1430124,mining,test
-1430162,retail trade,test
 1430174,"finance, insurance, real estate",test
 1430175,no code,training
 1430259,"finance, insurance, real estate",training
@@ -6848,7 +6804,6 @@ unit,stratum,side
 1442508,no code,training
 1442513,no code,test
 1442596,manufacturing,test
-1442620,mining,training
 1442626,"finance, insurance, real estate",training
 1442634,services,training
 1442711,manufacturing,test
@@ -7583,7 +7538,6 @@ unit,stratum,side
 1481504,manufacturing,training
 1481506,transport and utilities,test
 1481512,manufacturing,training
-1481513,manufacturing,training
 1481582,wholesale trade,test
 1481646,services,test
 1481792,manufacturing,training
@@ -7720,7 +7674,6 @@ unit,stratum,side
 1487782,"finance, insurance, real estate",training
 1487798,no code,training
 1487839,services,training
-1487843,"finance, insurance, real estate",test
 1487906,transport and utilities,test
 1487907,no code,test
 1487918,no code,training
@@ -7759,7 +7712,6 @@ unit,stratum,side
 1489039,construction,training
 1489077,manufacturing,training
 1489096,manufacturing,training
-1489136,mining,training
 1489137,mining,training
 1489147,manufacturing,training
 1489161,manufacturing,training
@@ -8484,7 +8436,6 @@ unit,stratum,side
 1514418,manufacturing,training
 1514443,services,test
 1514514,manufacturing,training
-1514597,mining,test
 1514608,"finance, insurance, real estate",training
 1514682,retail trade,test
 1514705,manufacturing,test
@@ -10135,7 +10086,6 @@ unit,stratum,side
 1587981,no code,training
 1587987,"finance, insurance, real estate",training
 1588014,services,test
-1588084,manufacturing,training
 1588216,mining,training
 1588238,mining,test
 1588242,mining,training
@@ -10322,7 +10272,6 @@ unit,stratum,side
 1597659,transport and utilities,training
 1597672,manufacturing,training
 1597811,no code,test
-1597835,services,test
 1597846,services,training
 1597891,no code,test
 1597892,services,training
@@ -11045,7 +10994,6 @@ unit,stratum,side
 1633241,no code,training
 1633336,no code,training
 1633369,services,training
-1633438,transport and utilities,training
 1633441,retail trade,test
 1633532,no code,training
 1633533,no code,training
@@ -11180,7 +11128,6 @@ unit,stratum,side
 1640052,no code,training
 1640147,services,training
 1640201,no code,training
-1640251,"finance, insurance, real estate",training
 1640265,services,test
 1640266,manufacturing,training
 1640313,manufacturing,training
@@ -11444,7 +11391,6 @@ unit,stratum,side
 1653653,services,training
 1653710,wholesale trade,training
 1653716,no code,training
-1653821,manufacturing,training
 1653876,services,training
 1653882,"finance, insurance, real estate",test
 1653909,manufacturing,training
@@ -11539,7 +11485,6 @@ unit,stratum,side
 1659911,services,training
 1659939,transport and utilities,training
 1659981,no code,training
-1660046,manufacturing,test
 1660078,no code,training
 1660134,services,training
 1660156,wholesale trade,training
@@ -11843,7 +11788,6 @@ unit,stratum,side
 1680139,services,training
 1680142,no code,training
 1680180,no code,training
-1680228,manufacturing,training
 1680232,"finance, insurance, real estate",training
 1680237,manufacturing,training
 1680247,mining,training
@@ -11917,7 +11861,6 @@ unit,stratum,side
 1684093,no code,training
 1684144,manufacturing,training
 1684415,no code,training
-1684425,"finance, insurance, real estate",training
 1684506,retail trade,training
 1684508,services,training
 1684682,"finance, insurance, real estate",training
@@ -12089,7 +12032,6 @@ unit,stratum,side
 1695295,wholesale trade,test
 1695357,manufacturing,training
 1695473,manufacturing,training
-1695519,mining,training
 1695924,no code,training
 1695963,"finance, insurance, real estate",training
 1696025,retail trade,training
@@ -12608,7 +12550,6 @@ unit,stratum,side
 1728041,"finance, insurance, real estate",training
 1728085,no code,test
 1728117,manufacturing,training
-1728190,services,test
 1728205,mining,training
 1728328,manufacturing,test
 1728339,no code,training
@@ -12723,11 +12664,9 @@ unit,stratum,side
 1737287,manufacturing,training
 1737339,services,training
 1737372,services,test
-1737422,services,training
 1737450,services,training
 1737523,services,training
 1737706,mining,test
-1737806,services,training
 1737924,no code,training
 1737927,manufacturing,training
 1737953,manufacturing,training
@@ -12774,7 +12713,6 @@ unit,stratum,side
 1741276,no code,training
 1741489,services,training
 1741530,"finance, insurance, real estate",test
-1741534,"finance, insurance, real estate",training
 1741603,manufacturing,test
 1741690,no code,training
 1741830,manufacturing,training
@@ -12883,7 +12821,6 @@ unit,stratum,side
 1749849,"farming, forestry, fishing",training
 1749973,no code,training
 1750,manufacturing,test
-1750019,manufacturing,training
 1750106,"finance, insurance, real estate",training
 1750149,manufacturing,test
 1750153,manufacturing,training
@@ -12947,7 +12884,6 @@ unit,stratum,side
 1754195,manufacturing,test
 1754226,"finance, insurance, real estate",test
 1754301,transport and utilities,training
-1754323,services,test
 1754377,no code,test
 1754388,no code,training
 1754581,"finance, insurance, real estate",training
@@ -13062,7 +12998,6 @@ unit,stratum,side
 1762359,retail trade,training
 1762417,services,training
 1762459,manufacturing,training
-1762506,mining,training
 1762533,mining,training
 1762569,no code,test
 1763001,no code,training
@@ -13282,7 +13217,6 @@ unit,stratum,side
 1780531,services,training
 1780552,no code,training
 1780678,no code,test
-1780731,manufacturing,training
 1780785,manufacturing,training
 1780859,no code,training
 1780984,no code,training
@@ -13333,7 +13267,6 @@ unit,stratum,side
 1783328,manufacturing,training
 1783398,"finance, insurance, real estate",training
 1783400,transport and utilities,training
-1783407,services,training
 1783875,manufacturing,training
 1783879,"finance, insurance, real estate",training
 1784058,services,training
@@ -13425,7 +13358,6 @@ unit,stratum,side
 1788999,services,training
 1789029,manufacturing,training
 1789192,manufacturing,training
-1789299,manufacturing,test
 1789307,no code,training
 1789330,manufacturing,training
 1789356,no code,training
@@ -13456,7 +13388,6 @@ unit,stratum,side
 1791507,no code,test
 1791703,mining,test
 1791706,manufacturing,training
-1791725,manufacturing,training
 1791863,transport and utilities,training
 1791942,manufacturing,training
 1792030,manufacturing,test
@@ -13491,7 +13422,6 @@ unit,stratum,side
 1793667,no code,training
 1793744,no code,training
 1793856,no code,training
-1793862,services,test
 1793895,transport and utilities,training
 1793906,wholesale trade,training
 1794276,manufacturing,training
@@ -13759,7 +13689,6 @@ unit,stratum,side
 1813793,"finance, insurance, real estate",test
 1813814,manufacturing,training
 1813914,services,training
-1814067,services,training
 1814114,manufacturing,training
 1814140,manufacturing,training
 1814210,no code,training
@@ -13775,11 +13704,9 @@ unit,stratum,side
 1814917,no code,training
 1814963,manufacturing,training
 1814974,retail trade,training
-1815021,retail trade,test
 1815086,"finance, insurance, real estate",training
 1815184,services,training
 1815302,"finance, insurance, real estate",training
-1815436,services,test
 1815442,manufacturing,training
 1815495,"finance, insurance, real estate",training
 1815526,"finance, insurance, real estate",training
@@ -13878,7 +13805,6 @@ unit,stratum,side
 1818880,"finance, insurance, real estate",training
 1819006,"finance, insurance, real estate",training
 1819035,"finance, insurance, real estate",test
-1819074,transport and utilities,training
 1819113,services,test
 1819133,manufacturing,training
 1819142,manufacturing,test
@@ -14116,7 +14042,6 @@ unit,stratum,side
 1826168,transport and utilities,training
 1826286,"finance, insurance, real estate",training
 1826333,"finance, insurance, real estate",training
-1826376,services,training
 1826397,"finance, insurance, real estate",training
 1826435,"finance, insurance, real estate",training
 1826457,manufacturing,training
@@ -14128,7 +14053,6 @@ unit,stratum,side
 1826574,services,training
 1826600,transport and utilities,training
 1826657,no code,training
-1826660,manufacturing,training
 1826667,manufacturing,test
 1826669,"finance, insurance, real estate",test
 1826671,services,training
@@ -14330,7 +14254,6 @@ unit,stratum,side
 1834026,mining,training
 1834032,"finance, insurance, real estate",training
 1834045,manufacturing,training
-1834048,retail trade,training
 1834105,manufacturing,training
 1834226,"finance, insurance, real estate",training
 1834253,services,training
@@ -14351,8 +14274,6 @@ unit,stratum,side
 1834699,no code,training
 1834755,"finance, insurance, real estate",training
 18349,"finance, insurance, real estate",test
-1834974,manufacturing,training
-1834975,manufacturing,training
 1835022,manufacturing,training
 1835059,manufacturing,training
 1835205,"finance, insurance, real estate",training
@@ -14521,7 +14442,6 @@ unit,stratum,side
 1840327,no code,training
 1840353,"finance, insurance, real estate",test
 1840416,"finance, insurance, real estate",test
-1840425,manufacturing,training
 1840439,manufacturing,test
 1840463,"finance, insurance, real estate",training
 1840502,services,training
@@ -14550,7 +14470,6 @@ unit,stratum,side
 1841144,"finance, insurance, real estate",training
 1841156,services,test
 1841175,"finance, insurance, real estate",training
-1841209,services,training
 1841230,"finance, insurance, real estate",test
 1841258,"finance, insurance, real estate",test
 1841304,"finance, insurance, real estate",training
@@ -14683,7 +14602,6 @@ unit,stratum,side
 1845013,"finance, insurance, real estate",training
 1845022,services,training
 1845097,manufacturing,training
-1845123,mining,test
 1845149,"finance, insurance, real estate",training
 1845211,no code,test
 1845213,no code,test
@@ -14703,7 +14621,6 @@ unit,stratum,side
 1845799,"finance, insurance, real estate",training
 1845815,services,test
 1845840,transport and utilities,test
-1845842,transport and utilities,test
 1845942,services,training
 1845991,"finance, insurance, real estate",test
 1846017,"finance, insurance, real estate",training
@@ -14849,7 +14766,6 @@ unit,stratum,side
 1851612,"finance, insurance, real estate",training
 1851625,"finance, insurance, real estate",training
 1851657,manufacturing,training
-1851682,retail trade,training
 1851817,no code,training
 1851860,manufacturing,training
 1851908,"finance, insurance, real estate",training
@@ -15257,7 +15173,6 @@ unit,stratum,side
 1873454,services,test
 1873529,services,training
 1873722,services,training
-1873723,manufacturing,training
 1873835,manufacturing,training
 1873875,manufacturing,test
 1873923,"finance, insurance, real estate",training
@@ -15305,7 +15220,6 @@ unit,stratum,side
 1876945,"farming, forestry, fishing",training
 1877184,manufacturing,training
 1877322,manufacturing,training
-1877333,retail trade,training
 1877461,services,test
 1877557,retail trade,training
 1877561,"finance, insurance, real estate",training
@@ -15589,7 +15503,6 @@ unit,stratum,side
 1903763,no code,training
 1903784,manufacturing,training
 1903870,manufacturing,test
-1903995,manufacturing,training
 1904286,manufacturing,test
 1904501,manufacturing,training
 1905216,no code,training
@@ -15708,7 +15621,6 @@ unit,stratum,side
 1921745,no code,training
 1921865,manufacturing,training
 1921963,manufacturing,training
-1922097,manufacturing,training
 1922331,"finance, insurance, real estate",training
 1922335,services,training
 1922446,mining,training
@@ -15774,7 +15686,6 @@ unit,stratum,side
 1932485,no code,training
 1932591,no code,training
 1932737,manufacturing,test
-1932770,services,test
 1932997,no code,training
 1933021,"finance, insurance, real estate",training
 1933359,services,training
@@ -15821,7 +15732,6 @@ unit,stratum,side
 1937993,manufacturing,training
 1938046,services,test
 1938109,"finance, insurance, real estate",training
-1938186,transport and utilities,training
 1938338,transport and utilities,training
 1938534,construction,training
 1938569,manufacturing,training
@@ -15835,7 +15745,6 @@ unit,stratum,side
 1939696,services,test
 1939780,manufacturing,test
 1939937,services,training
-1939965,"finance, insurance, real estate",training
 1940177,services,training
 1940243,"finance, insurance, real estate",training
 1940674,manufacturing,training
@@ -15868,12 +15777,9 @@ unit,stratum,side
 1944057,transport and utilities,training
 1944212,"finance, insurance, real estate",training
 1944366,"finance, insurance, real estate",training
-1944399,services,test
 1944485,no code,test
-1944552,manufacturing,training
 1944558,mining,training
 19446,manufacturing,training
-1944712,services,training
 1944831,no code,training
 1944885,manufacturing,training
 1944902,"finance, insurance, real estate",training
@@ -16063,7 +15969,6 @@ unit,stratum,side
 1965934,no code,test
 1966002,no code,training
 1966071,no code,training
-1966233,services,training
 1966287,mining,training
 1966394,"finance, insurance, real estate",training
 1966434,no code,test
@@ -16084,7 +15989,6 @@ unit,stratum,side
 1967680,manufacturing,training
 1967822,wholesale trade,training
 1967945,no code,training
-1968043,transport and utilities,training
 1968204,no code,training
 1968445,no code,training
 1968487,manufacturing,test
@@ -16142,12 +16046,10 @@ unit,stratum,side
 1975195,no code,training
 1975218,"finance, insurance, real estate",training
 1975222,services,training
-1975641,manufacturing,training
 1975736,no code,training
 1975931,"finance, insurance, real estate",training
 1975940,manufacturing,training
 1976336,no code,test
-1976443,manufacturing,training
 1976562,no code,test
 1976663,services,test
 1976695,services,training
@@ -16167,7 +16069,6 @@ unit,stratum,side
 1978111,services,training
 1978133,manufacturing,training
 1978414,no code,training
-1978527,transport and utilities,training
 1978528,"finance, insurance, real estate",training
 1978811,"finance, insurance, real estate",training
 1978867,transport and utilities,test
@@ -16392,7 +16293,6 @@ unit,stratum,side
 2002453,manufacturing,training
 2002473,"finance, insurance, real estate",training
 2003007,no code,training
-2003061,services,training
 2003263,no code,training
 2003292,"finance, insurance, real estate",training
 2003397,transport and utilities,training
@@ -16455,7 +16355,6 @@ unit,stratum,side
 2011134,services,training
 2011208,manufacturing,test
 2011286,services,test
-2011458,services,training
 2011498,no code,training
 2011514,manufacturing,training
 2011535,"finance, insurance, real estate",training
@@ -16471,7 +16370,6 @@ unit,stratum,side
 2012383,"finance, insurance, real estate",test
 2012481,no code,training
 2012593,manufacturing,training
-2012600,services,training
 2012706,"finance, insurance, real estate",training
 2012726,"finance, insurance, real estate",training
 2012786,no code,training
@@ -16797,7 +16695,6 @@ unit,stratum,side
 2037955,no code,training
 2037956,no code,training
 2038118,transport and utilities,training
-2038378,services,training
 2038432,no code,training
 2038433,no code,training
 2038439,services,test
@@ -17687,7 +17584,6 @@ unit,stratum,side
 31107,manufacturing,training
 311094,"finance, insurance, real estate",training
 311337,manufacturing,training
-311471,mining,training
 3116,manufacturing,training
 311657,no code,training
 311817,"finance, insurance, real estate",training
@@ -17710,7 +17606,6 @@ unit,stratum,side
 313616,manufacturing,training
 313716,manufacturing,training
 313807,manufacturing,training
-313838,manufacturing,test
 313927,manufacturing,test
 314197,services,training
 314203,mining,test
@@ -17997,7 +17892,6 @@ unit,stratum,side
 40518,no code,training
 40528,transport and utilities,test
 40533,manufacturing,training
-40545,manufacturing,training
 40554,"finance, insurance, real estate",training
 40570,services,test
 40704,manufacturing,training
@@ -18137,7 +18031,6 @@ unit,stratum,side
 56701,manufacturing,training
 56868,mining,training
 56873,retail trade,training
-56978,manufacturing,training
 57055,manufacturing,training
 57083,manufacturing,test
 57131,manufacturing,training
@@ -18234,7 +18127,6 @@ unit,stratum,side
 67472,manufacturing,test
 67517,manufacturing,training
 67625,"finance, insurance, real estate",training
-6769,mining,training
 67716,mining,training
 67887,manufacturing,test
 6814,no code,training
@@ -18296,7 +18188,6 @@ unit,stratum,side
 703361,manufacturing,training
 703604,wholesale trade,training
 703699,"finance, insurance, real estate",training
-7039,manufacturing,test
 703901,"finance, insurance, real estate",training
 704051,"finance, insurance, real estate",training
 70415,services,training
@@ -18620,7 +18511,6 @@ unit,stratum,side
 733076,"finance, insurance, real estate",training
 73309,manufacturing,training
 733099,transport and utilities,training
-7332,mining,test
 733269,services,training
 733337,"finance, insurance, real estate",training
 733590,"finance, insurance, real estate",training
@@ -18736,7 +18626,6 @@ unit,stratum,side
 748790,manufacturing,test
 749037,manufacturing,training
 749038,"finance, insurance, real estate",training
-749098,manufacturing,training
 749153,"finance, insurance, real estate",training
 74925,no code,training
 749251,services,training
@@ -19041,7 +18930,6 @@ unit,stratum,side
 790362,"finance, insurance, real estate",training
 790526,services,training
 790528,wholesale trade,training
-790652,manufacturing,training
 790703,wholesale trade,training
 790705,manufacturing,training
 790715,manufacturing,training
@@ -19074,7 +18962,6 @@ unit,stratum,side
 793306,mining,training
 793524,"finance, insurance, real estate",training
 793547,"finance, insurance, real estate",training
-793628,mining,training
 793733,transport and utilities,test
 793952,manufacturing,training
 793983,manufacturing,test
@@ -19371,7 +19258,6 @@ unit,stratum,side
 820097,manufacturing,training
 82020,mining,test
 820237,manufacturing,test
-820313,manufacturing,test
 820318,manufacturing,training
 820380,services,training
 820534,transport and utilities,training
@@ -19629,7 +19515,6 @@ unit,stratum,side
 845982,manufacturing,training
 846377,"finance, insurance, real estate",training
 846475,manufacturing,training
-846546,manufacturing,test
 846581,"finance, insurance, real estate",test
 846617,"finance, insurance, real estate",training
 846775,no code,training
@@ -19710,7 +19595,6 @@ unit,stratum,side
 85535,"finance, insurance, real estate",training
 855574,"finance, insurance, real estate",training
 855612,services,training
-855654,manufacturing,training
 855658,manufacturing,training
 855667,no code,training
 855683,manufacturing,training
@@ -19825,7 +19709,6 @@ unit,stratum,side
 864921,construction,training
 865058,"finance, insurance, real estate",test
 86521,transport and utilities,test
-865415,manufacturing,training
 865436,retail trade,training
 865492,no code,training
 865549,"finance, insurance, real estate",training
@@ -19907,7 +19790,6 @@ unit,stratum,side
 872448,manufacturing,training
 872544,no code,training
 872545,no code,training
-872589,manufacturing,training
 872821,"finance, insurance, real estate",test
 872835,"finance, insurance, real estate",training
 872912,manufacturing,training
@@ -19944,7 +19826,6 @@ unit,stratum,side
 874841,retail trade,training
 874866,"finance, insurance, real estate",training
 874977,"finance, insurance, real estate",training
-875045,manufacturing,training
 875159,"finance, insurance, real estate",training
 875278,"finance, insurance, real estate",training
 875296,manufacturing,training
@@ -19999,7 +19880,6 @@ unit,stratum,side
 879407,manufacturing,test
 879437,no code,training
 879519,retail trade,training
-879526,manufacturing,training
 879555,"finance, insurance, real estate",training
 879575,manufacturing,training
 879585,transport and utilities,training
@@ -20088,7 +19968,6 @@ unit,stratum,side
 884382,no code,test
 884497,services,test
 884504,transport and utilities,test
-884614,transport and utilities,training
 884624,manufacturing,training
 884629,manufacturing,training
 884647,no code,training
@@ -20122,7 +20001,6 @@ unit,stratum,side
 88572,"finance, insurance, real estate",test
 885721,retail trade,training
 885725,manufacturing,training
-885740,services,training
 885780,no code,training
 8858,wholesale trade,training
 885975,services,training
@@ -20361,7 +20239,6 @@ unit,stratum,side
 899297,manufacturing,training
 899394,transport and utilities,training
 899426,manufacturing,training
-899460,manufacturing,training
 899597,manufacturing,training
 899629,"finance, insurance, real estate",training
 899647,services,test
@@ -20748,7 +20625,6 @@ unit,stratum,side
 923657,transport and utilities,test
 923660,"finance, insurance, real estate",training
 923680,no code,test
-923796,construction,training
 92380,transport and utilities,test
 923808,no code,training
 924095,"finance, insurance, real estate",training
@@ -20877,7 +20753,6 @@ unit,stratum,side
 932144,no code,test
 932352,no code,test
 932372,manufacturing,test
-932470,transport and utilities,training
 9326,manufacturing,test
 932628,retail trade,test
 932695,manufacturing,test
@@ -20950,7 +20825,6 @@ unit,stratum,side
 937941,retail trade,training
 937966,manufacturing,training
 938113,no code,training
-938323,manufacturing,test
 93859,retail trade,test
 9389,manufacturing,training
 939767,manufacturing,training
@@ -21087,7 +20961,6 @@ unit,stratum,side
 949699,manufacturing,training
 949721,manufacturing,test
 949852,manufacturing,training
-949858,manufacturing,training
 949870,manufacturing,test
 949874,manufacturing,training
 949961,"finance, insurance, real estate",training
@@ -21132,7 +21005,6 @@ unit,stratum,side
 97745,manufacturing,training
 97854,manufacturing,training
 98222,transport and utilities,training
-98246,retail trade,training
 98338,services,training
 98362,manufacturing,training
 98537,no code,test

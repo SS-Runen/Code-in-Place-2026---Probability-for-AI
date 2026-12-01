@@ -70,7 +70,7 @@ CASES = [
      [C.company_covered("A", C.GROUP_PROFIT, True, True), C.company_covered("A", C.GROUP_PROFIT, True, False), C.company_covered("A", C.GROUP_PROFIT, True), C.company_covered("D", C.GROUP_PROFIT, True, True)], [False, True, True, False]),
     ("V32", "the reason of a company of the list names its rule; an earlier condition that fails is still named first",
      (C.company_reason("A", C.GROUP_PROFIT, True, "R1 some rule"), C.company_reason("D", C.GROUP_PROFIT, True, "R1 some rule"), C.company_reason("A", C.GROUP_NO_PROFIT, False, "R1 some rule"), C.company_reason("A", C.GROUP_PROFIT, True, "")),
-     ("left out at the student's order (entries 459 and 461): R1 some rule", "tier D: yearly series only", "processed, no profit figure (entry 394): tagged facts, no profit by fiscal year", "in coverage")),
+     ("left out at the student's order (entries 459, 461 and 465): R1 some rule", "tier D: yearly series only", "processed, no profit figure (entry 394): tagged facts, no profit by fiscal year", "in coverage")),
 ]
 failed = 0
 for index, (identifier, what, got, expected) in enumerate(CASES):

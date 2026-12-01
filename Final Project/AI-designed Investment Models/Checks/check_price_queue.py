@@ -128,6 +128,10 @@ def value_of(rows: list[dict]) -> float:
 
 
 whole = value_of(to_fetch)
+# The tolerance of C12 and C14 (changed 2026-12-01). The tool states the percent with one decimal, worked out from effective counts that it holds in full; this check works it out from the effective counts of the
+# queue table, which are written with three decimals. Until 2026-12-01 the two were each rounded to one decimal and compared for equality, which fails when the value lies at the edge of a rounding step although
+# nothing is wrong (on 2026-12-01: 91.0503 here against 91.0 in the table). Now the value worked out here must lie within half a step of the stated decimal (0.05) plus 0.01 for the rounding of the counts.
+PERCENT_TOLERANCE = 0.06
 first, second = stretch(493), stretch(1250)
 stated_first, stated_second = stretches[("this queue", 493)], stretches[("this queue", 1250)]
 checks = [
@@ -147,9 +151,9 @@ checks = [
     ("C09", "first 493 symbols: companies outside the United States", first["outside_the_united_states"], int(stated_first["outside_the_united_states"])),
     ("C10", "first 493 symbols: ended listings", first["ended_listings"], int(stated_first["ended_listings"])),
     ("C11", "first 493 symbols: companies of the test side", first["test_side"], int(stated_first["test_side"])),
-    ("C12", "first 493 symbols: percent of F", round(first["F"] / whole * 100, 1), float(stated_first["percent_of_F_of_the_whole_order"])),
+    ("C12", f"first 493 symbols: percent of F, worked out here as {first['F'] / whole * 100:.4f} and stated in the tables as {stated_first['percent_of_F_of_the_whole_order']}: within {PERCENT_TOLERANCE} of each other", abs(first["F"] / whole * 100 - float(stated_first["percent_of_F_of_the_whole_order"])) <= PERCENT_TOLERANCE, True),
     ("C13", "first 1,250 symbols: companies", second["companies"], int(stated_second["companies"])),
-    ("C14", "first 1,250 symbols: percent of F", round(second["F"] / whole * 100, 1), float(stated_second["percent_of_F_of_the_whole_order"])),
+    ("C14", f"first 1,250 symbols: percent of F, worked out here as {second['F'] / whole * 100:.4f} and stated in the tables as {stated_second['percent_of_F_of_the_whole_order']}: within {PERCENT_TOLERANCE} of each other", abs(second["F"] / whole * 100 - float(stated_second["percent_of_F_of_the_whole_order"])) <= PERCENT_TOLERANCE, True),
     ("C15", "the weights lie between 0 and 1 and there is one for each feature", sorted(weights) == sorted(FEATURES) and all(0 <= value < 1 for value in weights.values()), True),
 ]
 failed = 0

@@ -22,6 +22,10 @@ Command companies
       Each row is read from one annual report: the columns report and date_filed name it (`find_item_values.py` explains how the report is chosen). C13 to C16, the B columns and I01 are built only from two values of one report
       in one currency; where the profit was read from another report than the items (a row that stage 6 corrected by reading another report), C14, C15 and no other measure of profit and an item is built, and the column notes says so.
       A fiscal year end that stage 6 left out because no annual report states values for it that can be true together (`fiscal years corrected or left out.tsv` beside the table of item values) gets no row, with or without a profit.
+      Since 2026-12-01 (the student's answer of 07:22; decision record, entry 465: "Yes, replace missing information with information from other data sources if it appears they are reporting about the same company,
+      jurisdiction, and time window.") stage 6 reads an item that the row's report lacks from another filing of the company that states the same main values for the same day and period (`find_item_values.py`, FALLBACK).
+      Such a value keeps the number of the filing it was read from in the table of item values, and its note says that it was read there; here it counts as a value of the row's report: a measure is built from it and
+      a value of the row's report, the columns report and date_filed name the row's report, and the column notes lists the items that were read from another filing.
   `company values from report text.tsv`: for the covered companies whose data path is the report text, every value of the text run (`Ad hoc/2026-11-26 Search methods/run on the remaining reports/spot checks/`):
       the values the two program readers accepted and the agents' answers with the status found, with number, sign, scale, currency, period end and months as recorded. value_in_units is filled only where the scale is known.
       A revenue answer listed as a legitimate missing item (decision record, entry 344) keeps its row without a value.
@@ -105,6 +109,8 @@ TEXT_RUN = PROJECT / "Ad hoc" / "2026-11-26 Search methods" / "run on the remain
 KEY_TABLE = PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"
 CORRECTIONS = PROJECT / "Corrections to values from report text.tsv"   # the student's corrections of single values of the text run (decision record, entry 459); an absent file is no correction
 CORRECTED_NOTE = "corrected from "
+# The two notes with which stage 6 marks a value that it read from another filing than the row's report (FALLBACK_NOTE and FALLBACK_NOTE_OTHER_FORM of `find_item_values.py`; a test holds the two programs to the same texts).
+FROM_ANOTHER_FILING = ("read from another annual report that states the same values as the row's report", "read from a filing of another form that states the same values as the row's report")
 FIRST_MONTH, LAST_MONTH = "2009-12", "2025-12"
 HOLDING_MONTHS = (1, 3, 6, 12, 24, 36, 60)
 FIRST_ECONOMY_YEAR = 2000
@@ -207,10 +213,16 @@ def first_day_of(period_end: str, months: int) -> str:
     return (dt.date(year, month, day) + dt.timedelta(days=1)).isoformat()
 
 
+def from_another_filing(found: tuple) -> bool:
+    """Whether an item value (in its form with a note at index 3) was read by stage 6 from another filing than the row's report. Pure."""
+    return len(found) > 3 and any(text in found[3] for text in FROM_ANOTHER_FILING)
+
+
 def row_source(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]:
     """The columns period_start, year_of_accrual, days_in_the_year_of_accrual, report and date_filed of one company and fiscal year end. Pure.
-    profit and items as for company_row, in their long forms; `fiscal_year_end` is not known here, so the two columns of the year are filled by the caller's function `with_the_year`."""
-    statement_items = {item: found for item, found in items.items() if item != "C10_cover_page_count" and len(found) > 6}
+    profit and items as for company_row, in their long forms; `fiscal_year_end` is not known here, so the two columns of the year are filled by the caller's function `with_the_year`.
+    A value that stage 6 read from another filing than the row's report does not name the row's report and is passed over."""
+    statement_items = {item: found for item, found in items.items() if item != "C10_cover_page_count" and len(found) > 6 and not from_another_filing(found)}
     reports = sorted({(found[4], found[6]) for found in statement_items.values()}, key=lambda pair: (pair[1], pair[0]))
     starts = sorted({found[5] for found in statement_items.values() if found[5]})
     row = dict.fromkeys(("period_start", "report", "date_filed"), "")
@@ -227,10 +239,13 @@ def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]
     """The measure columns of one company and fiscal year end. Pure.
     profit: (value, unit, method) or its long form (value, unit, method, report, first day of the period, date filed), or None.
     items: {item of the item-values table: (value, unit, method, note) or its long form (value, unit, method, note, report, first day of the period or '', date filed)}.
-    A measure of two values is built only where both are in one unit and were read from one report; a value in the short form counts as read from the report ''."""
+    A measure of two values is built only where both are in one unit and were read from one report; a value in the short form counts as read from the report ''.
+    A value that stage 6 read from another filing because the row's report lacks the item (from_another_filing) counts as read from the row's report, which is the one report of the row's other items."""
     value = lambda item: items[item][0] if item in items else None
     unit = lambda item: items[item][1] if item in items else None
-    report = lambda item: (items[item][4] if len(items[item]) > 4 else "") if item in items else None
+    own_reports = sorted({found[4] if len(found) > 4 else "" for item, found in items.items() if item != "C10_cover_page_count" and not from_another_filing(found)})
+    report_of = lambda found: own_reports[0] if from_another_filing(found) and len(own_reports) == 1 else (found[4] if len(found) > 4 else "")
+    report = lambda item: report_of(items[item]) if item in items else None
     one = lambda *names: len({unit(name) for name in names}) == 1 and len({report(name) for name in names}) == 1   # the items named are in one unit and from one report
     c01, c01_unit = (profit[0], profit[1]) if profit else (None, None)
     c01_report = (profit[3] if len(profit) > 3 else "") if profit else None
@@ -273,6 +288,9 @@ def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]
         notes.append(f"the items were read from {len(item_reports)} annual reports")
     if profit and item_reports and c01_report not in item_reports:
         notes.append("the profit was read from another annual report than the items: no measure is built from the profit and an item")
+    elsewhere = sorted(item for item, found in items.items() if from_another_filing(found))
+    if elsewhere:
+        notes.append("read from another filing that states the same values as the row's report: " + ", ".join(elsewhere))
     if profit and len(profit) > 4:
         other_starts = sorted({f"{item} {found[5]}" for item, found in items.items() if len(found) > 5 and found[5] and found[5] != profit[4]})
         if other_starts:
@@ -409,6 +427,7 @@ def command_companies(arguments: argparse.Namespace) -> int:
                 counts_of_rows["rows whose period shares days with another listed period of the company"] += row["days_shared_with_another_period"] not in ("", "0")
                 counts_of_rows["rows whose profit was read from another annual report than the items"] += "the profit was read from another annual report" in row["notes"]
                 counts_of_rows["rows whose items were read from more than one annual report"] += "annual reports" in row["notes"] and "the items were read from" in row["notes"]
+                counts_of_rows["rows with an item read from another filing that states the same values as the row's report"] += "read from another filing that states the same values" in row["notes"]
                 counts_of_rows["rows in which a year fact begins on another day than the profit's period"] += "begins on another day" in row["notes"]
                 row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], industry_division=about["industry_division"], fiscal_year_end=end,
                            shows_physical_assets_in_any_filing=physical.get(company, "no tagged facts"))

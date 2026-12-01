@@ -300,15 +300,29 @@ def check_company_ratios(plant: str | None) -> list[str]:
                         examples[column].append(f"line {line}: stated {stated}, computed again {again}")
     # The builder's text: a ratio is built "only where both values are in one currency". The currency of each input is the unit of its row in the item table of stage 6 (the profit's in the profit table of stage 4); it is read here for the waiting rows only.
     # Since 2026-11-30 22:36 (decision record, entry 461) the builder also builds a measure only from two values of one annual report; the report of each input is read from the same two tables (a table written before that has no column report).
+    # Since 2026-12-01 (decision record, entry 465) a value that stage 6 read from another filing because the row's report lacks the item counts as a value of the row's report; its note says that it was read there.
+    # Such a value is given the row's own report here (the one report of the row's other values), so that an empty ratio of such a value and a value of the row's report is NOT explained away as "two reports".
     units: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
     reports: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
+    own_reports: dict[tuple[str, str], set[str]] = defaultdict(set)
+    read_elsewhere: dict[tuple[str, str], set[str]] = defaultdict(set)
     if waiting:
         with gzip.open(PROCESSED / "Company item values" / "item values by company and fiscal year.tsv.gz", "rt", encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle, delimiter="\t"):
                 key = (row["company_number"], row["fiscal_year_end"])
-                if key in waiting and row["item"] in ("C02", "C03", "C04", "C07"):
+                if key not in waiting:
+                    continue
+                if "that states the same values as the row's report" in row.get("note", ""):
+                    read_elsewhere[key].add(row["item"])
+                elif row["item"] != "C10_cover_page_count":
+                    own_reports[key].add(row.get("report", ""))
+                if row["item"] in ("C02", "C03", "C04", "C07"):
                     units[key][row["item"]] = row["unit"]
                     reports[key][row["item"]] = row.get("report", "")
+        for key, items in read_elsewhere.items():
+            if len(own_reports[key]) == 1:
+                for item in items & set(reports[key]):
+                    reports[key][item] = next(iter(own_reports[key]))
         with open(PROCESSED / "Company profit" / "profit by company and year.tsv", encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle, delimiter="\t"):
                 key = (row["company_number"], row["fiscal_year_end"])

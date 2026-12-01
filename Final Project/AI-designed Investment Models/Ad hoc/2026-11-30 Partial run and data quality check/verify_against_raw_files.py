@@ -164,6 +164,9 @@ def grouped_by_company(path: Path, opener):
             yield current, rows
 
 
+CALCULATED_EQUITY = "an equity that stage 6 worked out from the balance sheet of the report; the fact of the row's tag stands in the SEC's file with the other sign, as the row's note says"
+
+
 def part_s(sample: Sample, plant: str | None) -> int:
     builder_spec = importlib.util.spec_from_file_location("build_measure_tables", PROJECT / "General tools" / "build_measure_tables.py")
     builder = importlib.util.module_from_spec(builder_spec)
@@ -275,6 +278,12 @@ def part_s(sample: Sample, plant: str | None) -> int:
                 # The share count of the cover page is a fact dated on the day of the count, near the filing, not on the fiscal year end; the item table keeps that day in its column note.
                 end_date = row["note"][len(COUNT_DATE_NOTE):] if row["note"].startswith(COUNT_DATE_NOTE) else row["fiscal_year_end"]
                 at_end = [fact for fact in unit_facts if fact.get("end") == end_date]
+                if row["method"].startswith("calculated: total assets less total liabilities"):
+                    # Added 2026-12-01 (decision record, entry 465): stage 6 works an equity out from the balance sheet of the report where the tagged equity has the size of that amount and the other sign.
+                    # Such a value is no fact of the file; what the file must hold is the fact of the row's tag with the other sign, filed on the row's date with the row's form, as the row's note says.
+                    turned = [fact for fact in at_end if isinstance(fact.get("val"), (int, float)) and abs(fact["val"] + value) <= MONEY_TOLERANCE and fact.get("filed") == row["date_filed"] and fact.get("form") == row["form"]]
+                    s1.add(CALCULATED_EQUITY if turned else "an equity that stage 6 worked out, and no fact of the row's tag with the other sign stands in the SEC's file", f"{company} {row['fiscal_year_end']} {row['item']} {row['value']}")
+                    continue
                 same_value = [fact for fact in at_end if isinstance(fact.get("val"), (int, float)) and abs(fact["val"] - value) <= MONEY_TOLERANCE]
                 exact = [fact for fact in same_value if fact.get("filed") == row["date_filed"] and fact.get("form") == row["form"]]
                 if exact:
@@ -297,7 +306,7 @@ def part_s(sample: Sample, plant: str | None) -> int:
         for company in sorted(set(profit_by_company) - seen_profit_companies, key=int):   # companies with a profit row and no item row
             check_profit(company, facts_of(company))
     print(f"S | companies of the item table {companies} | rows of the company table {company_rows} | companies of the profit table {len(profit_by_company)} | seconds {time.time() - started:.0f}")
-    not_verified = s1.show(("the fact stands in the SEC's file with the same tag, unit, end date, value, date filed and form",))
+    not_verified = s1.show(("the fact stands in the SEC's file with the same tag, unit, end date, value, date filed and form", CALCULATED_EQUITY))
     not_verified += s2.show(("a fact with the same unit, end date, value, date filed and form stands in the SEC's file", "calculated from several facts by the method named in the row; not looked up as one fact"))
     not_verified += s3.show(("the profit cell is the profit table's value and method", "a level cell is the item table's value"))
     by_method = defaultdict(list)

@@ -1,0 +1,62 @@
+count | covered companies | 16006
+count | covered companies read | 16006
+count | no file of tagged facts | 927
+count | file of tagged facts but no item value | 1
+count | at least one item value | 15078
+count | rows written | 1860707
+count | values set aside because they stand in another unit than the row's currency | 239
+count | companies with such a value | 127
+count | fiscal years corrected by reading another annual report | 34
+count | companies with such a fiscal year | 31
+count | fiscal years corrected from the balance sheet of the same annual report (equity) | 37
+count | companies with such a fiscal year   | 26
+count | fiscal years left out because no annual report states values that can be true together | 38
+count | companies with such a fiscal year  | 33
+count | values read from another annual report than the row's (FALLBACK) | 37705
+count | values read from a filing of another form (FALLBACK) | 7972
+count | fiscal years with a value read from another filing (FALLBACK) | 30174
+count | companies with such a fiscal year    | 10380
+item | B_amortization_of_intangibles | fiscal years with a value 52729 | companies 6961
+item | B_deposits | fiscal years with a value 9949 | companies 1645
+item | B_interest_expense | fiscal years with a value 71287 | companies 10058
+item | B_interest_income | fiscal years with a value 10125 | companies 1188
+item | B_net_interest_income | fiscal years with a value 21151 | companies 3288
+item | B_noninterest_expense | fiscal years with a value 9293 | companies 1019
+item | B_noninterest_income | fiscal years with a value 9140 | companies 1018
+item | C02 | fiscal years with a value 117120 | companies 15041
+item | C03 | fiscal years with a value 127418 | companies 15036
+item | C03_owners | fiscal years with a value 118999 | companies 14559
+item | C04 | fiscal years with a value 122119 | companies 14943
+item | C05 | fiscal years with a value 92099 | companies 11315
+item | C06 | fiscal years with a value 44024 | companies 6429
+item | C07 | fiscal years with a value 98031 | companies 11981
+item | C07_wide_net | fiscal years with a value 1680 | companies 436
+item | C08 (any family) | fiscal years with a value 72232 | companies 10727
+item | C08 total: capital and finance lease payments (on the balance sheet) | fiscal years with a value 16925 | companies 3425
+item | C08 total: contractual obligations, as the company totals them | fiscal years with a value 4719 | companies 1238
+item | C08 total: exposure to entities not consolidated | fiscal years with a value 1163 | companies 278
+item | C08 total: guarantees, letters of credit, surety | fiscal years with a value 12322 | companies 2330
+item | C08 total: lease payments not yet started | fiscal years with a value 63 | companies 28
+item | C08 total: lease payments to be received | fiscal years with a value 6946 | companies 1403
+item | C08 total: lending and funding commitments | fiscal years with a value 3707 | companies 725
+item | C08 total: operating lease payments (off the balance sheet in reports before 2019; on it since) | fiscal years with a value 58497 | companies 8929
+item | C08 total: other commitments | fiscal years with a value 8917 | companies 2679
+item | C08 total: possible gains | fiscal years with a value 132 | companies 72
+item | C08 total: possible losses from disputes | fiscal years with a value 2834 | companies 1229
+item | C08 total: purchase obligations | fiscal years with a value 9397 | companies 2002
+item | C08 total: revenue under contract, not yet recognized | fiscal years with a value 6779 | companies 1550
+item | C09_finance_lease_liability | fiscal years with a value 10399 | companies 2446
+item | C09_future_minimum_operating_lease_payments | fiscal years with a value 30371 | companies 6831
+item | C09_lease_liabilities_international | fiscal years with a value 2913 | companies 631
+item | C09_operating_lease_liability | fiscal years with a value 30250 | companies 6389
+item | C10_balance_sheet_count | fiscal years with a value 87760 | companies 11950
+item | C10_cover_page_count | fiscal years with a value 92309 | companies 13433
+item | C10_issued | fiscal years with a value 93385 | companies 12381
+item | C10_weighted_average_basic | fiscal years with a value 85791 | companies 11122
+item | C10_weighted_average_diluted | fiscal years with a value 80794 | companies 10422
+item | C11 | fiscal years with a value 92397 | companies 11667
+item | C11_wide_net | fiscal years with a value 17255 | companies 3375
+item | C12 | fiscal years with a value 98693 | companies 12441
+item | H03 | fiscal years with a value 96221 | companies 13341
+item | I_claims_and_benefits | fiscal years with a value 2425 | companies 259
+item | I_premiums_earned | fiscal years with a value 2179 | companies 243

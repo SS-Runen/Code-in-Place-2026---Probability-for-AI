@@ -1,0 +1,16 @@
+sizes table | rows 875 | with a value in U.S. dollars 865 | without 10
+sizes table | companies of the table that are covered 725 | in the list of companies left out 141
+without a value | no total assets in the reporting currency in an annual report of 2010 to 2025 | rows 8 | of them covered 5
+without a value | no yearly exchange rate on disk for this currency and year | rows 2 | of them covered 2
+without a value, covered | currency GBP | 3
+without a value, covered | currency CAD | 1
+without a value, covered | currency KZT | 1
+without a value, covered | currency AED | 1
+without a value, covered | currency CNY | 1
+example | company_number 756620 | reporting_currency GBP | area_of_the_exchange_rate GB | largest_total_assets_in_own_currency  | year_of_that_value  | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no total assets in the reporting currency in an annual report of 2010 to 2025
+example | company_number 806968 | reporting_currency GBP | area_of_the_exchange_rate GB | largest_total_assets_in_own_currency  | year_of_that_value  | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no total assets in the reporting currency in an annual report of 2010 to 2025
+example | company_number 820534 | reporting_currency GBP | area_of_the_exchange_rate GB | largest_total_assets_in_own_currency  | year_of_that_value  | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no total assets in the reporting currency in an annual report of 2010 to 2025
+example | company_number 1126932 | reporting_currency CAD | area_of_the_exchange_rate CA | largest_total_assets_in_own_currency  | year_of_that_value  | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no total assets in the reporting currency in an annual report of 2010 to 2025
+example | company_number 1985487 | reporting_currency KZT | area_of_the_exchange_rate  | largest_total_assets_in_own_currency 11081748000000 | year_of_that_value 2025 | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no yearly exchange rate on disk for this currency and year
+example | company_number 1993431 | reporting_currency AED | area_of_the_exchange_rate  | largest_total_assets_in_own_currency 9841769 | year_of_that_value 2024 | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no yearly exchange rate on disk for this currency and year
+example | company_number 2023311 | reporting_currency CNY | area_of_the_exchange_rate CN | largest_total_assets_in_own_currency  | year_of_that_value  | currency_units_per_dollar_that_year  | largest_total_assets_usd  | why_none no total assets in the reporting currency in an annual report of 2010 to 2025

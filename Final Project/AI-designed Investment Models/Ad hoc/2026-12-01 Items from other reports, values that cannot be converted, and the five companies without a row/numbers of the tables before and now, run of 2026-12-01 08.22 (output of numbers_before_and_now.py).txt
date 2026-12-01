@@ -1,0 +1,40 @@
+list of companies left out | rows 293 | by rule {'R1': 156, 'R2': 4, 'R3': 5, 'R4': 127, 'R6': 1}
+coverage | covered companies 15878 | home economies with a covered company 64 | on the training side 12690 | on the test side 3188
+master split | units in force 21024 | of them on the test side 4205 | units taken out 293 | of them on the training side 234 | on the test side 59
+list of companies | rows 21024
+profit table | fiscal years 128305 | companies 15279
+item table | values 1842086 | fiscal year ends 127758 | companies 14951 | values read from another annual report 37233 | values read from a filing of another form 7921 | values read from another filing in all 45154 | percent of all values 2.45
+item table | values read from another filing, by the form of that filing | {'10-K': 33098, '10-Q': 6953, '20-F': 2754, '10-K/A': 703, '10-Q/A': 439, '40-F': 251, '8-K': 246, '10-KT': 213}
+item table | outcomes of stage 6 | corrected: the equity is the one that fits the balance sheet of the sam | fiscal year ends 37
+item table | outcomes of stage 6 | corrected: the row is read from another annual report | fiscal year ends 34
+item table | outcomes of stage 6 | left out: no annual report states values for this day that can be true | fiscal year ends 36
+item table | values set aside in another unit than the row's currency 0
+company table by fiscal year | before: rows 129204 of 15074 companies | now: rows 127899 of 14951 companies | rows of before of the companies covered now 127874 | rows in both 127874 | rows only before 0 | rows only now 25 | rows now with an item read from another filing 29856 | percent of the rows now 23.3
+company table by fiscal year, rows in both | C01_net_income | with a value before 126084 | with a value now, rows only now included 126108 | got a value 0 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C02_total_assets | with a value before 115464 | with a value now, rows only now included 115936 | got a value 447 | lost its value 0 | value changed 1
+company table by fiscal year, rows in both | C03_equity | with a value before 125865 | with a value now, rows only now included 126105 | got a value 215 | lost its value 0 | value changed 2
+company table by fiscal year, rows in both | C03_equity_of_the_owners | with a value before 115615 | with a value now, rows only now included 117846 | got a value 2210 | lost its value 0 | value changed 3
+company table by fiscal year, rows in both | C04_cash_from_operations | with a value before 120603 | with a value now, rows only now included 120855 | got a value 229 | lost its value 0 | value changed 3
+company table by fiscal year, rows in both | C05_share_pay | with a value before 89245 | with a value now, rows only now included 91158 | got a value 1908 | lost its value 2 | value changed 0
+company table by fiscal year, rows in both | C06_buybacks | with a value before 40366 | with a value now, rows only now included 43649 | got a value 3279 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C07_capital_expenditure | with a value before 95860 | with a value now, rows only now included 96956 | got a value 1086 | lost its value 1 | value changed 2
+company table by fiscal year, rows in both | C11_revenue | with a value before 88970 | with a value now, rows only now included 91352 | got a value 2366 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C12_physical_assets | with a value before 96449 | with a value now, rows only now included 97593 | got a value 1131 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C13_free_cash_flow | with a value before 95701 | with a value now, rows only now included 96817 | got a value 1106 | lost its value 1 | value changed 2
+company table by fiscal year, rows in both | C14_return_on_assets | with a value before 113165 | with a value now, rows only now included 113461 | got a value 273 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C15_return_on_equity | with a value before 124421 | with a value now, rows only now included 124648 | got a value 204 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | C16_equity_against_total_assets | with a value before 113715 | with a value now, rows only now included 114175 | got a value 435 | lost its value 0 | value changed 1
+company table by fiscal year, rows in both | B01_efficiency_ratio | with a value before 8653 | with a value now, rows only now included 8698 | got a value 45 | lost its value 0 | value changed 174
+company table by fiscal year, rows in both | B02_net_interest_income_against_total_assets | with a value before 19157 | with a value now, rows only now included 20725 | got a value 1568 | lost its value 1 | value changed 10
+company table by fiscal year, rows in both | B03_deposits_against_total_assets | with a value before 9553 | with a value now, rows only now included 9892 | got a value 339 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | I01_claims_against_premiums | with a value before 1817 | with a value now, rows only now included 1868 | got a value 51 | lost its value 0 | value changed 0
+company table by fiscal year, rows in both | rows in which a level (C01 to C12) lost its value or changed 5 | of them, fiscal year ends that stage 6 corrected before by reading another annual report and corrects now from the balance sheet of their own report 5 | other rows 0
+company table by fiscal year | rows only now 25 | of them, fiscal year ends that stage 6 left out before and corrects now from the balance sheet of their own report 24 | fiscal year ends corrected now from the balance sheet of their own report 37 | of them corrected before by reading another annual report 13 | of them left out before 24
+company table by fiscal year, rows in both | B01 changed | neither of the two | rows 0
+company table by fiscal year, rows in both | B01 changed | net interest income was calculated before and is a tagged value now | rows 2
+company table by fiscal year, rows in both | B01 changed | the amortization of intangibles was not taken out before (not tagged in the row's report) and is taken out now | rows 174
+company table by fiscal year, rows in both | B02 changed | another reason | rows 0
+company table by fiscal year, rows in both | B02 changed | net interest income was calculated before and is a tagged value now | rows 10
+table from report text | rows 1031 | companies 927
+price table | months 59936 | companies 471 | pairs of company and symbol 496
+record of stage 6 | fallback agreeing reports, then other filings | covered companies read 15878 | no file of tagged facts 927

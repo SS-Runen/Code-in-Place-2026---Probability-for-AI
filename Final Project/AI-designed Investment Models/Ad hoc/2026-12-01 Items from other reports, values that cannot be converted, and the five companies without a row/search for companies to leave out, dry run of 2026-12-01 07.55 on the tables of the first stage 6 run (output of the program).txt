@@ -1,0 +1,136 @@
+found | R1, profit in more than one currency over the fiscal years | companies 0 | of them not yet in the list 0
+found | R2, a purchase obligation in a unit that is no currency | companies 0 | of them not yet in the list 0
+found | R3, money values in more than one currency over the fiscal years, outside R1 | companies 0 | of them not yet in the list 0
+found | R4, a report states a money value only in another currency than its row's, and no other filing states the item in the row's currency | companies 127 | of them found under this rule and not under an earlier one 127 | of them not yet in the list 127
+found | R4 | company 6769 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2010-12-31: 200000000.00 AUD
+found | R4 | company 7039 | 1 values set aside; for example C08 total: capital and finance lease payments (on the balance sheet), fiscal year end 2019-12-31: 7169370.00 SAR
+found | R4 | company 7332 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2010-12-31: 47000000.00 CAD
+found | R4 | company 13156 | 1 values set aside; for example C08 total: revenue under contract, not yet recognized, fiscal year end 2025-12-31: 6000000.00 EUR
+found | R4 | company 40545 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2016-12-31: 65000000.00 EUR
+found | R4 | company 56978 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2012-09-29: 3400000.00 SGD
+found | R4 | company 98246 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2018-01-31: 6340.00 EUR
+found | R4 | company 311471 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2013-12-31: 4300000.00 ARS
+found | R4 | company 313838 | 4 values set aside; for example C08 total: exposure to entities not consolidated, fiscal year end 2013-03-31: 284000000.00 USD
+found | R4 | company 749098 | 6 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2011-12-31: 3500000000.00 CAD
+found | R4 | company 790652 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2011-06-30: 628595.00 EUR
+found | R4 | company 793628 | 1 values set aside; for example B_deposits, fiscal year end 2021-12-31: 80000.00 USD
+found | R4 | company 820313 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2021-12-31: 90000000.00 EUR
+found | R4 | company 846546 | 2 values set aside; for example C08 total: capital and finance lease payments (on the balance sheet), fiscal year end 2014-03-31: 98000.00 CNY
+found | R4 | company 855654 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2016-06-30: 300000.00 GBP
+found | R4 | company 865415 | 1 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2015-06-30: 362000.00 EUR
+found | R4 | company 872589 | 2 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2016-12-31: 10000000.00 EUR
+found | R4 | company 875045 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2011-12-31: 30700000.00 EUR
+found | R4 | company 879526 | 6 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2012-12-31: 20800000.00 BRL
+found | R4 | company 884614 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2011-09-30: 100000000.00 EUR
+found | R4 | company 885740 | 2 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2015-12-31: 21500000.00 EUR
+found | R4 | company 899460 | 4 values set aside; for example C08 total: purchase obligations, fiscal year end 2014-12-31: 120100000.00 EUR
+found | R4 | company 923796 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2012-01-01: 60000000.00 ZAR
+found | R4 | company 932470 | 2 values set aside; for example C08 total: other commitments, fiscal year end 2017-12-31: 4205000000.00 USD
+found | R4 | company 938323 | 1 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2024-12-31: 1000000000.00 USD
+found | R4 | company 949858 | 1 values set aside; for example C08 total: capital and finance lease payments (on the balance sheet), fiscal year end 2012-12-31: 188000.00 CAD
+found | R4 | company 1001838 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2016-12-31: 3.88 PEN
+found | R4 | company 1004530 | 2 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2017-12-31: 50000000.00 USD
+found | R4 | company 1020569 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2015-12-31: 42600000.00 EUR
+found | R4 | company 1027662 | 3 values set aside; for example H03, fiscal year end 2015-12-31: 2399488000.00 USD
+found | R4 | company 1037962 | 24 values set aside; for example C02, fiscal year end 2015-12-31: 5513000000.00 USD
+found | R4 | company 1038683 | 5 values set aside; for example C04, fiscal year end 2016-03-31: 1846300000.00 USD
+found | R4 | company 1045986 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2015-12-31: 21500.00 EUR
+found | R4 | company 1048055 | 2 values set aside; for example B_interest_expense, fiscal year end 2010-12-31: 214000.00 USD
+found | R4 | company 1060990 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2011-12-31: 32600000.00 CAD
+found | R4 | company 1061630 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2017-12-31: 24000000.00 GBP
+found | R4 | company 1068084 | 1 values set aside; for example C05, fiscal year end 2012-12-31: 0.00 USD
+found | R4 | company 1081568 | 2 values set aside; for example C12, fiscal year end 2012-09-30: 18313552.00 USD
+found | R4 | company 1098880 | 3 values set aside; for example C08 total: purchase obligations, fiscal year end 2018-12-31: 1911000.00 EUR
+found | R4 | company 1111863 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2016-12-31: 23000.00 EUR
+found | R4 | company 1124198 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2016-12-31: 1470000000.00 AUD
+found | R4 | company 1128173 | 1 values set aside; for example C11, fiscal year end 2019-06-30: 10170612000.00 USD
+found | R4 | company 1158838 | 2 values set aside; for example C09_future_minimum_operating_lease_payments, fiscal year end 2012-03-31: 2322000000.00 USD
+found | R4 | company 1164771 | 2 values set aside; for example C11_wide_net, fiscal year end 2021-12-31: 2.00 USD
+found | R4 | company 1165002 | 2 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2013-12-31: 10000000.00 CAD
+found | R4 | company 1172724 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2013-12-31: 25000000.00 ZAR
+found | R4 | company 1231346 | 2 values set aside; for example B_interest_expense, fiscal year end 2023-12-31: 186500000.00 USD
+found | R4 | company 1235468 | 2 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2015-09-30: 10000000.00 GBP
+found | R4 | company 1257640 | 2 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2012-12-31: 7500000.00 CAD
+found | R4 | company 1294404 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2019-12-31: 99900000.00 CNY
+found | R4 | company 1296774 | 3 values set aside; for example C09_operating_lease_liability, fiscal year end 2017-12-31: 0.00 USD
+found | R4 | company 1304409 | 2 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2024-12-31: 1000000.00 CAD
+found | R4 | company 1323885 | 2 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2013-12-31: 75000.00 EUR
+found | R4 | company 1333513 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2011-12-31: 4300000.00 CAD
+found | R4 | company 1345016 | 2 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2010-12-31: 1500000.00 EUR
+found | R4 | company 1347557 | 4 values set aside; for example C08 total: other commitments, fiscal year end 2015-12-31: 659000.00 USD
+found | R4 | company 1350593 | 6 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2013-09-30: 10000000.00 CAD
+found | R4 | company 1364128 | 1 values set aside; for example C08 total: revenue under contract, not yet recognized, fiscal year end 2017-12-31: 3.90 USD
+found | R4 | company 1368275 | 2 values set aside; for example C09_future_minimum_operating_lease_payments, fiscal year end 2019-06-30: 48000.00 CAD
+found | R4 | company 1385799 | 2 values set aside; for example C09_future_minimum_operating_lease_payments, fiscal year end 2014-10-31: 8151.00 CNY
+found | R4 | company 1389034 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2012-12-31: 191246.11 CAD
+found | R4 | company 1394029 | 1 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2016-12-31: 15643200000.00 USD
+found | R4 | company 1398453 | 4 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2021-12-31: 545500000.00 CNY
+found | R4 | company 1402902 | 2 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2017-12-31: 350000000.00 USD
+found | R4 | company 1409175 | 1 values set aside; for example C07, fiscal year end 2020-07-31: 0.00 SGD
+found | R4 | company 1414295 | 1 values set aside; for example C11, fiscal year end 2015-06-30: 617139.00 EGP
+found | R4 | company 1415020 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2012-12-31: 16500000.00 CAD
+found | R4 | company 1422105 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2013-12-31: 11500000.00 EUR
+found | R4 | company 1430162 | 1 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2020-12-31: 350000000.00 USD
+found | R4 | company 1442620 | 1 values set aside; for example C05, fiscal year end 2022-06-30: 1334173.00 USD
+found | R4 | company 1481513 | 1 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2017-12-31: 42400000.00 USD
+found | R4 | company 1487843 | 2 values set aside; for example B_interest_income, fiscal year end 2013-12-31: 6455342.00 CNY
+found | R4 | company 1489136 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2011-12-31: 210000000.00 MXN
+found | R4 | company 1514597 | 3 values set aside; for example C11_wide_net, fiscal year end 2021-12-31: 16790000.00 USD
+found | R4 | company 1588084 | 1 values set aside; for example B_deposits, fiscal year end 2024-12-31: 500000.00 CNY
+found | R4 | company 1597835 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2025-12-31: 222751000.00 USD
+found | R4 | company 1633438 | 2 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2022-03-31: 11500000.00 USD
+found | R4 | company 1640251 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2019-06-30: 462000000.00 CNY
+found | R4 | company 1653821 | 4 values set aside; for example C09_future_minimum_operating_lease_payments, fiscal year end 2015-12-31: 762750.00 CAD
+found | R4 | company 1660046 | 2 values set aside; for example C08 total: other commitments, fiscal year end 2023-06-30: 2246457.00 USD
+found | R4 | company 1684425 | 1 values set aside; for example B_deposits, fiscal year end 2025-12-31: 500000.00 CNY
+found | R4 | company 1695519 | 1 values set aside; for example C08 total: guarantees, letters of credit, surety, fiscal year end 2018-12-31: 0.00 USD
+found | R4 | company 1728190 | 2 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2024-12-31: 248000000.00 USD
+found | R4 | company 1737422 | 2 values set aside; for example C09_lease_liabilities_international, fiscal year end 2018-12-31: 1815187000.00 USD
+found | R4 | company 1737806 | 1 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2019-12-31: 16000000.00 USD
+found | R4 | company 1741534 | 1 values set aside; for example C08 total: operating lease payments (off the balance sheet in reports before 2019; on it since), fiscal year end 2019-12-31: 369257.00 CNY
+found | R4 | company 1750019 | 1 values set aside; for example C09_operating_lease_liability, fiscal year end 2019-12-31: 300000.00 GBP
+found | R4 | company 1754323 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2022-12-31: 10808.00 CNY
+found | R4 | company 1762506 | 3 values set aside; for example C08 total: other commitments, fiscal year end 2022-12-31: 30000000000.00 ARS
+found | R4 | company 1780731 | 3 values set aside; for example B_deposits, fiscal year end 2020-12-31: 500000.00 CNY
+found | R4 | company 1783407 | 1 values set aside; for example C06, fiscal year end 2023-12-31: 130000.00 USD
+found | R4 | company 1789299 | 1 values set aside; for example C08 total: capital and finance lease payments (on the balance sheet), fiscal year end 2024-03-31: 6003000.00 USD
+found | R4 | company 1791725 | 2 values set aside; for example B_deposits, fiscal year end 2023-09-30: 500000.00 CNY
+found | R4 | company 1793862 | 1 values set aside; for example C06, fiscal year end 2024-12-31: 11000000.00 USD
+found | R4 | company 1814067 | 1 values set aside; for example C08 total: lease payments to be received, fiscal year end 2025-12-31: 1141396.00 USD
+found | R4 | company 1815021 | 1 values set aside; for example C05, fiscal year end 2020-03-31: 0.00 USD
+found | R4 | company 1815436 | 1 values set aside; for example C08 total: other commitments, fiscal year end 2022-06-30: 16100000.00 USD
+found | R4 | company 1819074 | 1 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2020-12-31: 5000000.00 USD
+found | R4 | company 1826376 | 2 values set aside; for example B_deposits, fiscal year end 2023-09-30: 500000.00 CNY
+found | R4 | company 1826660 | 1 values set aside; for example B_deposits, fiscal year end 2025-12-31: 500000.00 CNY
+found | R4 | company 1834048 | 1 values set aside; for example C08 total: other commitments, fiscal year end 2023-12-31: 175000000.00 USD
+found | R4 | company 1834974 | 2 values set aside; for example C03_owners, fiscal year end 2020-12-31: 32562541.00 CAD
+found | R4 | company 1834975 | 1 values set aside; for example C08 total: other commitments, fiscal year end 2023-12-31: 10000000.00 CAD
+found | R4 | company 1840425 | 1 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2025-12-31: 28898.00 CHF
+found | R4 | company 1841209 | 3 values set aside; for example B_amortization_of_intangibles, fiscal year end 2023-12-31: 5358195.00 CNY
+found | R4 | company 1845123 | 2 values set aside; for example B_deposits, fiscal year end 2024-12-31: 100.00 EUR
+found | R4 | company 1845842 | 1 values set aside; for example C08 total: revenue under contract, not yet recognized, fiscal year end 2021-12-31: 5000000.00 USD
+found | R4 | company 1851682 | 1 values set aside; for example C08 total: operating lease payments (off the balance sheet in reports before 2019; on it since), fiscal year end 2022-12-31: 0.00 USD
+found | R4 | company 1873723 | 1 values set aside; for example B_deposits, fiscal year end 2023-12-31: 500000.00 CNY
+found | R4 | company 1877333 | 1 values set aside; for example B_amortization_of_intangibles, fiscal year end 2023-12-31: 14112870.00 USD
+found | R4 | company 1903995 | 1 values set aside; for example C08 total: purchase obligations, fiscal year end 2026-06-30: 913440.00 CNY
+found | R4 | company 1922097 | 4 values set aside; for example C08 total: lending and funding commitments, fiscal year end 2021-12-31: 13000000.00 USD
+found | R4 | company 1932770 | 2 values set aside; for example C06, fiscal year end 2024-06-30: 20000000.00 USD
+found | R4 | company 1938186 | 3 values set aside; for example C09_future_minimum_operating_lease_payments, fiscal year end 2022-12-31: 32957093.00 USD
+found | R4 | company 1939965 | 1 values set aside; for example C05, fiscal year end 2022-12-31: 105350.00 USD
+found | R4 | company 1944399 | 3 values set aside; for example C08 total: possible losses from disputes, fiscal year end 2024-04-30: 925747.00 USD
+found | R4 | company 1944552 | 1 values set aside; for example C08 total: other commitments, fiscal year end 2024-12-31: 30000000.00 CNY
+found | R4 | company 1944712 | 1 values set aside; for example B_deposits, fiscal year end 2025-12-31: 500000.00 HKD
+found | R4 | company 1966233 | 1 values set aside; for example C08 total: revenue under contract, not yet recognized, fiscal year end 2024-12-31: 3000000.00 CNY
+found | R4 | company 1968043 | 2 values set aside; for example B_deposits, fiscal year end 2024-09-30: 500000.00 HKD
+found | R4 | company 1975641 | 1 values set aside; for example C08 total: contractual obligations, as the company totals them, fiscal year end 2025-12-31: 75083000.00 USD
+found | R4 | company 1976443 | 1 values set aside; for example C09_lease_liabilities_international, fiscal year end 2024-12-31: 3059000.00 ILS
+found | R4 | company 1978527 | 4 values set aside; for example B_deposits, fiscal year end 2023-09-30: 500000.00 HKD
+found | R4 | company 2003061 | 1 values set aside; for example B_deposits, fiscal year end 2025-06-30: 100000.00 USD
+found | R4 | company 2011458 | 2 values set aside; for example C05, fiscal year end 2024-09-30: 30.00 MOP
+found | R4 | company 2012600 | 1 values set aside; for example C08 total: revenue under contract, not yet recognized, fiscal year end 2025-12-31: 500000000.00 CNY
+found | R4 | company 2038378 | 1 values set aside; for example B_deposits, fiscal year end 2025-06-30: 500000.00 HKD
+found | R5, a money item other than a purchase obligation in a unit that is no currency | companies 0 | of them found under this rule and not under an earlier one 0 | of them not yet in the list 0
+found | R6, every fiscal year end left out by stage 6, so that the company has no row | companies 1 | of them not yet in the list 1
+found | R6 | company 1680228 | fiscal year end 2016-05-31: equity above total assets; fiscal year end 2017-05-31: equity above total assets
+list | Companies left out of the collection.tsv | rows before 165 | rows to add 128 | rows of the list that the rules no longer find (they stay: the list only grows) 165
+dry run | nothing was written; pass --write to add the new companies to the list
