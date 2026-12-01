@@ -1,0 +1,2 @@
+statement data set | 2026q3.zip | balance-sheet lines labelled total current liabilities | standard tag 5040 | a company's own tag 11 | in all 5051
+exit 0

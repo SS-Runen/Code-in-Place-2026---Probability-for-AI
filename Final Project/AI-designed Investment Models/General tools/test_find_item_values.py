@@ -58,13 +58,13 @@ FACTS = facts_of(BASE)
 FACTS["dei"] = {"EntityCommonStockSharesOutstanding": {"units": {"shares": [date("2022-01-25", 1010, "2022-02-01", "R21"), date("2021-01-20", 990, "2021-02-01", "R20"), date("2021-10-20", 1005, "2021-11-01", "Q3", "10-Q")]}}}
 FAMILIES = {"purchase obligations": ["PurchaseObligation", "UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount"]}
 ENDS, REPORTS = tool.fiscal_year_ends(FACTS)
-ROWS, SET_ASIDE, OUTCOMES = tool.item_values(FACTS, FAMILIES, "none")   # the tests T05 to T29 are on the reading of one report; the reading of a missing item from another filing is tested from T35 on
+ROWS, SET_ASIDE, OUTCOMES = tool.item_values(FACTS, FAMILIES, "none", True, None, False)   # the tests T05 to T29 are on the reading of one report; the reading of a missing item from another filing is tested from T35 on
 INDEX = tool.facts_by_report(FACTS, ["Assets", "StockholdersEquity"], ENDS)
 
 
 def rows_of(tags: dict, families: dict | None = None, fallback: str = "none"):
     """(rows as (fiscal year end, item, value, unit, report, note), values set aside, outcomes) of made-up facts given as {tag: {unit: [facts]}}."""
-    rows, set_aside, outcomes = tool.item_values(facts_of(tags), families or {}, fallback)
+    rows, set_aside, outcomes = tool.item_values(facts_of(tags), families or {}, fallback, True, None, False)   # the tests T05 to T46 are on the rules before the liabilities were calculated (2026-12-01)
     return [(row[0], row[1], row[2], row[3], row[10], row[9]) for row in rows], set_aside, outcomes
 
 
@@ -212,7 +212,7 @@ check("T38", "a value that the row's report states only in another currency: whe
 disputed = {"Assets": {"USD": [date("2020-12-31", 100, "2021-02-01", "R1"), date("2020-12-31", 100, "2022-02-01", "R2")]}, "StockholdersEquity": {"USD": [date("2020-12-31", 40, "2021-02-01", "R1")]},
             "PropertyPlantAndEquipmentNet": {"USD": [date("2020-12-31", 120, "2022-02-01", "R2")]}, "Liabilities": {"USD": [date("2020-12-31", 60, "2022-02-01", "R2")]}}
 check("T39", "nothing is read from a filing that holds a contradiction itself (its physical assets stand above its total assets), not even an item that is not part of the contradiction",
-      [row[1] for row in tool.item_values(facts_of(disputed), {})[0]], ["C02", "C03", "C03_owners"])
+      [row[1] for row in tool.item_values(facts_of(disputed), {}, tool.FALLBACK, True, None, False)[0]], ["C02", "C03", "C03_owners"])
 
 # ---- a value that the report states only in another currency is converted into the currency of its row (2026-12-01); the rates are made up
 RATES = {tool.EXCHANGE.END: {"CAD": {"2020-12": 1.30}, "USD": {}}, tool.EXCHANGE.AVERAGE: {"CAD": {f"2020-{month:02d}": 1.25 for month in range(1, 13)}, "USD": {}}}
@@ -247,6 +247,72 @@ check("T46", "where capital expenditure is converted, the candidate of the wide 
       ([(row[1], round(row[2], 6), row[3]) for row in with_rates(candidate)[0]], [row[1] for row in tool.item_values(facts_of(candidate), {}, "none")[0]], [row[1] for row in tool.item_values(facts_of(candidate), {}, "none")[1]]),
       ([("C07", 4.0, "USD")], ["C07_wide_net"], ["C07"]))
 
+# ---- liabilities (2026-12-01, entry 474): current and non-current liabilities read; the totals calculated where the report tags none
+liabilities = lambda tags: {(row[1]): (row[2], row[5], row[6]) for row in tool.item_values(facts_of(tags), {}, "none")[0] if row[1] in ("H03", "C17", "C18")}
+day = lambda value: [date("2020-12-31", value, "2021-02-01", "R1")]
+check("T47", "current and non-current liabilities are read under their own tags, also the tags of international standards; a tagged total is read and not calculated",
+      (liabilities({"Assets": {"USD": day(100)}, "Liabilities": {"USD": day(60)}, "LiabilitiesCurrent": {"USD": day(25)}, "LiabilitiesNoncurrent": {"USD": day(35)}}),
+       liabilities({"Assets": {"EUR": day(100)}, "CurrentLiabilities": {"EUR": day(20)}, "NoncurrentLiabilities": {"EUR": day(30)}})),
+      ({"H03": (60.0, "Liabilities", "read: total liabilities"), "C17": (25.0, "LiabilitiesCurrent", "read: current liabilities"), "C18": (35.0, "LiabilitiesNoncurrent", "read: non-current liabilities")},
+       {"C17": (20.0, "CurrentLiabilities", "read: current liabilities (international standards)"), "C18": (30.0, "NoncurrentLiabilities", "read: non-current liabilities (international standards)"),
+        "H03": (50.0, "CurrentLiabilities plus NoncurrentLiabilities", tool.LIABILITIES_FROM_PARTS)}))
+check("T48", "without a tagged total or both parts, total liabilities are total assets less total equity; where the equity read is the owners' alone, the tagged non-controlling interest is taken out too; non-current liabilities are the total less current liabilities",
+      (liabilities({"Assets": {"USD": day(100)}, "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {"USD": day(30)}, "LiabilitiesCurrent": {"USD": day(25)}}),
+       liabilities({"Assets": {"USD": day(100)}, "StockholdersEquity": {"USD": day(30)}, "MinorityInterest": {"USD": day(5)}})),
+      ({"H03": (70.0, "Assets minus StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", tool.LIABILITIES_FROM_THE_BALANCE_SHEET), "C17": (25.0, "LiabilitiesCurrent", "read: current liabilities"),
+        "C18": (45.0, "Assets minus StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest minus LiabilitiesCurrent", tool.NONCURRENT_FROM_THE_TOTAL)},
+       {"H03": (65.0, "Assets minus StockholdersEquity minus MinorityInterest", tool.LIABILITIES_FROM_THE_BALANCE_SHEET)}))
+check("T49", "nothing is calculated without the values it needs, none below zero, and none where calculated=False",
+      (liabilities({"Assets": {"USD": day(100)}}), liabilities({"Assets": {"USD": day(100)}, "Liabilities": {"USD": day(20)}, "LiabilitiesCurrent": {"USD": day(30)}}),
+       [row[1] for row in tool.item_values(facts_of({"Assets": {"USD": day(100)}, "StockholdersEquity": {"USD": day(30)}}), {}, "none", True, None, False)[0]]),
+      ({}, {"H03": (20.0, "Liabilities", "read: total liabilities"), "C17": (30.0, "LiabilitiesCurrent", "read: current liabilities")}, ["C02", "C03", "C03_owners"]))
+
+mixed_inputs = {"Assets": {"USD": [date("2020-12-31", 100, "2021-02-01", "R1"), date("2020-12-31", 100, "2022-02-01", "R2")]}, "LiabilitiesNoncurrent": {"USD": day(35)},
+                "LiabilitiesCurrent": {"USD": [date("2020-12-31", 25, "2022-02-01", "R2")]}}
+calculated_total = [(row[1], row[2], row[10], row[9]) for row in tool.item_values(facts_of(mixed_inputs), {})[0] if row[1] in ("C17", "H03")]
+check("T50", "a calculated total belongs to the row's own report, also where an input was read from another filing; its note says so (fixed 2026-12-01 at 13:21)",
+      calculated_total, [("C17", 25.0, "R2", tool.FALLBACK_NOTE), ("H03", 60.0, "R1", "an input was read from another filing that states the same values as the row's report: R2")])   # the filing named since 2026-12-01 at 14:32 (entry 477)
+
+# ---- options A, D, F and B of entry 479 (2026-12-01, Claude Opus 5.5)
+with_notes = lambda tags: {row[1]: (row[2], row[5], row[6], row[9]) for row in tool.item_values(facts_of(tags), {}, "none")[0] if row[1] in ("H03", "C17", "C18", "B04", "B05")}
+check("T51", "option A: with total and non-current liabilities and no current ones, current liabilities are the total less non-current liabilities; not below zero",
+      (with_notes({"Assets": {"USD": day(100)}, "Liabilities": {"USD": day(60)}, "LiabilitiesNoncurrent": {"USD": day(35)}}),
+       with_notes({"Assets": {"USD": day(100)}, "Liabilities": {"USD": day(30)}, "LiabilitiesNoncurrent": {"USD": day(35)}})),
+      ({"H03": (60.0, "Liabilities", "read: total liabilities", ""), "C18": (35.0, "LiabilitiesNoncurrent", "read: non-current liabilities", ""), "C17": (25.0, "Liabilities minus LiabilitiesNoncurrent", tool.CURRENT_FROM_THE_TOTAL, "")},
+       {"H03": (30.0, "Liabilities", "read: total liabilities", ""), "C18": (35.0, "LiabilitiesNoncurrent", "read: non-current liabilities", "")}))
+check("T52", "option D: a tagged total below current liabilities gives way to total assets less equity where these reach current liabilities; the note names the tagged value; non-current liabilities follow",
+      with_notes({"Assets": {"USD": day(100)}, "StockholdersEquity": {"USD": day(30)}, "Liabilities": {"USD": day(10)}, "LiabilitiesCurrent": {"USD": day(40)}}),
+      {"H03": (70.0, "Assets minus StockholdersEquity", tool.LIABILITIES_IN_PLACE_OF_A_SMALLER_TOTAL, "corrected: the tag Liabilities states 10.00 in the report R1, which is smaller than current liabilities 40.00"),
+       "C17": (40.0, "LiabilitiesCurrent", "read: current liabilities", ""), "C18": (30.0, "Assets minus StockholdersEquity minus LiabilitiesCurrent", tool.NONCURRENT_FROM_THE_TOTAL, "the total liabilities are themselves calculated")})
+check("T53", "option D: where total assets less equity do not reach current liabilities, or equity is missing, the tagged total stays with the note that it is doubtful, and no non-current part is calculated",
+      (with_notes({"Assets": {"USD": day(100)}, "StockholdersEquity": {"USD": day(80)}, "Liabilities": {"USD": day(10)}, "LiabilitiesCurrent": {"USD": day(40)}}),
+       with_notes({"Assets": {"USD": day(100)}, "Liabilities": {"USD": day(20)}, "LiabilitiesCurrent": {"USD": day(30)}})),
+      ({"H03": (10.0, "Liabilities", "read: total liabilities", tool.SMALLER_TOTAL_NOTE), "C17": (40.0, "LiabilitiesCurrent", "read: current liabilities", "")},
+       {"H03": (20.0, "Liabilities", "read: total liabilities", tool.SMALLER_TOTAL_NOTE), "C17": (30.0, "LiabilitiesCurrent", "read: current liabilities", "")}))
+bank = {"Assets": {"USD": day(1200)}, "Liabilities": {"USD": day(1000)}, "Deposits": {"USD": day(800)}, "TimeDeposits": {"USD": day(300)}, "TimeDepositMaturitiesYearOne": {"USD": day(200)},
+        "ShortTermBorrowings": {"USD": day(50)}, "SecuritiesSoldUnderAgreementsToRepurchase": {"USD": day(30)}, "FederalFundsPurchased": {"USD": day(10)}, "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": {"USD": day(20)}}
+approximated = lambda tags: {item: found[:3] for item, found in with_notes(tags).items() if item in ("B04", "B05")}   # the items of the split, named C17_approximation and C18_approximation until 2026-12-01 at 21:07 (entry 491)
+check("T54", "option F: deposits less time deposits, plus time deposits due within a year, plus the larger of short-term borrowings and the sum of their tagged kinds, plus debt due within a year; the rest is non-current",
+      (approximated(bank), approximated({**bank, "ShortTermBorrowings": {"USD": day(30)}}), with_notes(bank)["B04"][3]),
+      ({"B04": (770.0, "Deposits minus TimeDeposits plus TimeDepositMaturitiesYearOne plus ShortTermBorrowings plus LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths", tool.APPROXIMATED_CURRENT),
+        "B05": (230.0, "Liabilities minus the approximated current part", tool.APPROXIMATED_NONCURRENT)},
+       {"B04": (760.0, "Deposits minus TimeDeposits plus TimeDepositMaturitiesYearOne plus SecuritiesSoldUnderAgreementsToRepurchase plus FederalFundsPurchased plus LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths", tool.APPROXIMATED_CURRENT),
+        "B05": (240.0, "Liabilities minus the approximated current part", tool.APPROXIMATED_NONCURRENT)},
+       "parts: B_deposits 800.00, B_time_deposits 300.00, B_time_deposits_due_within_a_year 200.00, B_short_term_borrowings 50.00, B_debt_due_within_a_year 20.00"))
+check("T55", "option F: no approximation where time deposits stand above deposits, where the sum stands above total liabilities, where a part is missing, or where current liabilities are tagged",
+      (approximated({**bank, "TimeDeposits": {"USD": day(900)}}), approximated({**bank, "Liabilities": {"USD": day(700)}}), approximated({key: units for key, units in bank.items() if key != "TimeDepositMaturitiesYearOne"}),
+       approximated({**bank, "LiabilitiesCurrent": {"USD": day(600)}})),
+      ({}, {}, {}, {}))
+bank_elsewhere = {key: units for key, units in bank.items() if key != "Liabilities"}
+bank_elsewhere["Liabilities"] = {"USD": [date("2020-12-31", 1000, "2021-05-01", "Q1", "10-Q")]}
+bank_elsewhere["Assets"] = {"USD": [date("2020-12-31", 1200, "2021-02-01", "R1"), date("2020-12-31", 1200, "2021-05-01", "Q1", "10-Q")]}
+split_rows = {row[1]: (row[7], row[8], row[10]) for row in tool.item_values(facts_of(bank_elsewhere), {})[0] if row[1] in ("H03", "B04", "B05")}
+check("T58", "option F: where total liabilities were read from another filing, the approximated split carries the date filed and the form of the row's own report, which it names (fixed 2026-12-01, entry 480)",
+      split_rows, {"H03": ("2021-05-01", "10-Q", "Q1"), "B04": ("2021-02-01", "10-K", "R1"), "B05": ("2021-02-01", "10-K", "R1")})
+sections_facts = facts_of({"LiabilitiesCurrent": {"USD": [date("2019-12-31", 5, "2021-02-01", "R1")]}, "AssetsCurrent": {"USD": [date("2020-12-31", 9, "2021-03-01", "R2"), date("2020-12-31", 9, "2021-02-01", "R1")]}})
+check("T56", "option B: a report that tags current liabilities at any date, one that tags current assets only, and one that tags neither",
+      tool.current_sections(sections_facts, {"R1", "R2", "R3"}), {"R1": tool.SECTION_STATES[0], "R2": tool.SECTION_STATES[1], "R3": tool.SECTION_STATES[2]})
+
 folder = Path(tempfile.mkdtemp(prefix="test of find_item_values "))
 try:
     with zipfile.ZipFile(folder / "facts.zip", "w") as archive:
@@ -274,6 +340,10 @@ try:
           (first, second, sorted({row["company_number"] for row in written}), len(written), companies["3"]["has_file_of_tagged_facts"], companies["1"]["years_with_C02"], companies["1"]["years_with_C08 (any family)"], [row["value"] for row in written if row["item"] == "C02"],
            list(written[0]), sorted({row["report"] for row in written}), side_tables),
           (0, 2, ["1"], len(tool.item_values(FACTS, FAMILIES)[0]), "no", "2", "2", ["100.00", "130.00"], tool.VALUE_COLUMNS, ["R20", "R21"], [tool.SET_ASIDE_COLUMNS, tool.OUTCOME_COLUMNS]))
+    with open(folder / "out" / tool.SECTIONS_NAME, encoding="utf-8", newline="") as handle:
+        sections_written = list(csv.reader(handle, delimiter="\t"))
+    check("T57", "the whole program writes the current section of each report that a value names (option B, 2026-12-01)",
+          sections_written, [tool.SECTION_COLUMNS, ["1", "R20", tool.SECTION_STATES[2]], ["1", "R21", tool.SECTION_STATES[2]]])
 finally:
     shutil.rmtree(folder)
 

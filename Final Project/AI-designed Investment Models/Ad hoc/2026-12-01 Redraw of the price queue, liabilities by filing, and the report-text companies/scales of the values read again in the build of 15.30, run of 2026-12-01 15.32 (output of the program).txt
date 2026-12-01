@@ -1,0 +1,4 @@
+build | Tables of measures | values read again placed 1243
+values read again | a level by a scale taken from total assets, both chosen inside the balance sheet that balances | 155
+values read again | a level by the scale of its own row | 456
+values read again | no level in units | 632

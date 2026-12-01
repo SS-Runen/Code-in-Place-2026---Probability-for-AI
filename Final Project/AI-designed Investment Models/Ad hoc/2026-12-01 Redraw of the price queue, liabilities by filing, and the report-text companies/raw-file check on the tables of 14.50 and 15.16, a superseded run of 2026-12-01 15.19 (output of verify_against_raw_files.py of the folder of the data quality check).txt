@@ -1,0 +1,45 @@
+seed text of the sample | data quality check of 2026-11-30, sample of entries
+P sample of price rows | drawn 6 | not equal to the row of the price file 0
+K symbol key | verified | current: symbol, company number and exchange stand in the SEC's list of tickers | 10400
+K symbol key | verified | ended: symbol, name and both dates stand in the second provider's list of delisted stocks | 3981
+T values from report text | example | the digits stand in the text with other separators (blanks, a comma in another place, or a decimal part after them) | 1094363 noncurrent_liabilities 260038: the text prints '260,038'
+T values from report text | example | the digits stand in the text with other separators (blanks, a comma in another place, or a decimal part after them) | 1308319 current_liabilities 561992: the text prints '561,992'
+T values from report text | example | the digits stand in the text with other separators (blanks, a comma in another place, or a decimal part after them) | 1391723 equity -12905: the text prints '12 905'
+T values from report text | example | the digits stand in the text with other separators (blanks, a comma in another place, or a decimal part after them) | 1113172 revenue 32231: the text prints '32,231'
+T values from report text | verified | the number stands in the text of the company's report | 8345
+T values from report text | verified | the number is zero; a zero is not searched for | 53
+T values from report text | verified | the digits stand in the text with other separators (blanks, a comma in another place, or a decimal part after them) | 5
+T values from report text | verified | a row without a number (a legitimate missing item or an answer without a value) | 3
+T values from report text | NOT VERIFIED | the number was not found in the text as printed here | 2 | 1359736 current_liabilities 650959000 (read again on 2026-12-01 by re); 1359736 noncurrent_liabilities 2604650000 (read again on 2026-12-01 by re)
+T values from report text | verified | a value corrected by the student's table of corrections: the number that was read stands in the text, the table holds the corrected one | 1
+E economy measures | verified | BIS: equal | 74406
+E economy measures | verified | DBnomics: equal | 44858
+E economy measures | verified | IMF: equal | 43228
+E economy measures | verified | BEA: equal | 33042
+E economy measures | verified | World Bank: equal | 3985
+E economy measures | verified | computed here: equal to the value computed again (difference of two series of the BEA's quarterly file) | 214
+E economy measures | verified | computed here: equal to the value computed again (nominal value x 100 / the mean of the price index over the quarter) | 200
+E economy measures | verified | computed here: equal to the value computed again (mean of the three months of the quarter) | 107
+S3 | columns tied to items by the builder's list 33 | pairs whose column and item do not begin with the same id 0
+S | progress | companies read 3000 | seconds 117
+S | progress | companies read 6000 | seconds 198
+S | progress | companies read 9000 | seconds 254
+S | progress | companies read 12000 | seconds 303
+S | progress | companies read 15000 | seconds 328
+S | companies of the item table 15243 | rows of the company table 130921 | companies of the profit table 15571 | seconds 333
+S1 item values | verified | the fact stands in the SEC's file with the same tag, unit, end date, value, date filed and form | 1997728
+S1 item values | verified | a liability that stage 6 calculated from other values of its row (its method says how); not looked up as one fact; Checks/check_measure_tables.py, K25, checks the formula | 94829
+S1 item values | verified | a value that stage 6 converted into the row's currency; the fact stands in the SEC's file in the unit and with the value that the row's note names, with the same tag, end date, date filed and form | 369
+S1 item values | verified | an equity that stage 6 worked out from the balance sheet of the report; the fact of the row's tag stands in the SEC's file with the other sign, as the row's note says | 9
+S2 profit | verified | a fact with the same unit, end date, value, date filed and form stands in the SEC's file | 131100
+S2 profit | verified | calculated from several facts by the method named in the row; not looked up as one fact | 184
+S3 company table | verified | a level cell is the item table's value | 1968623
+S3 company table | verified | the profit cell is the profit table's value and method | 129087
+S2 profit | tags under which the fact of a row stands | 1 read: net income | us-gaap:NetIncomeLoss 114815; us-gaap:ProfitLoss 18018; us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic 11612; us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest 7466; us-gaap:NetIncomeLossAvailableToCommonStockholdersDiluted 5365; us-gaap:IncomeLossFromContinuingOperations 4516
+S2 profit | tags under which the fact of a row stands | 2 read: profit including minority owners | us-gaap:ProfitLoss 7631; us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic 788; us-gaap:IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest 517; us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest 297; us-gaap:NetIncomeLossAvailableToCommonStockholdersDiluted 191; us-gaap:IncomeLossFromContinuingOperations 158
+S2 profit | tags under which the fact of a row stands | 3 read: profit under international standards | ifrs-full:ProfitLossAttributableToOwnersOfParent 3702; ifrs-full:ProfitLoss 3251; ifrs-full:ProfitLossAttributableToOrdinaryEquityHoldersOfParentEntity 1109; ifrs-full:ProfitLossAttributableToOrdinaryEquityHoldersOfParentEntityIncludingDilutiveEffects 548; ifrs-full:ComprehensiveIncome 445; ifrs-full:ProfitLossBeforeTax 423
+S2 profit | tags under which the fact of a row stands | 4 read: net income available to common shareholders | us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic 2246; us-gaap:IncomeLossFromContinuingOperations 134; us-gaap:ComprehensiveIncomeNetOfTax 93; us-gaap:NetIncomeLossAvailableToCommonStockholdersDiluted 74; us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments 57; us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest 53
+S2 profit | tags under which the fact of a row stands | 6 read: income from continuing operations | us-gaap:IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest 64; us-gaap:IncomeLossFromContinuingOperations 63; us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic 7; us-gaap:IncomeLossAttributableToParent 5; us-gaap:ComprehensiveIncomeNetOfTax 5; us-gaap:IncomeLossIncludingPortionAttributableToNoncontrollingInterest 3
+sample | entries drawn 33 | by family {'price': 6, 'item value': 6, 'profit': 3, 'economy BEA': 2, 'economy BIS': 2, 'economy IMF': 2, 'economy DBnomics': 2, 'economy World Bank': 2, 'key current': 2, 'key ended': 2, 'text value': 4} | with a row in the download manifest 29 | whose file has the recorded hash 29
+sample | written to sample of entries traced to their raw records (the price providers' values left out).tsv and, with the price providers' values, to Processed data/Data quality check of 2026-11-30/sample of entries traced to their raw records (with the price providers' values; not for git).tsv
+total | entries not verified 2

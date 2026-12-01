@@ -1,0 +1,62 @@
+companies | covered 16170 | in the table by fiscal year 15243 | rows 130921 | whose data path is the report text 927 | in the table from report text 927 | rows 1031
+liabilities read again on 2026-12-01 | companies placed by the same printed number | 761
+liabilities read again on 2026-12-01 | companies placed | 768
+liabilities read again on 2026-12-01 | values placed | without a known scale (printed number only) | 632
+liabilities read again on 2026-12-01 | values placed | total_liabilities | 592
+liabilities read again on 2026-12-01 | values placed | current_liabilities | 550
+liabilities read again on 2026-12-01 | values placed | with a level in units | 611
+liabilities read again on 2026-12-01 | companies with a liability total read again but no total assets read again: not placed | 24
+liabilities read again on 2026-12-01 | companies read again without a liability total | 60
+liabilities read again on 2026-12-01 | values placed | noncurrent_liabilities | 101
+liabilities read again on 2026-12-01 | companies whose total assets read again match no year of the text run: not placed | 75
+liabilities read again on 2026-12-01 | companies placed by the same value in units, rounded differently | 7
+companies | covered, in neither table | 0 | of them, companies whose fiscal year ends were all left out by stage 6 | 0
+fiscal years with a value | C01_net_income | 129087
+fiscal years with a value | C02_total_assets | 118609
+fiscal years with a value | C03_equity | 129080
+fiscal years with a value | C04_cash_from_operations | 123722
+fiscal years with a value | C05_share_pay | 93382
+fiscal years with a value | C06_buybacks | 44317
+fiscal years with a value | C07_capital_expenditure | 99332
+fiscal years with a value | C11_revenue | 93650
+fiscal years with a value | C12_physical_assets | 100061
+fiscal years with a value | H03_total_liabilities | 118801
+fiscal years with a value | C17_current_liabilities | 94817
+fiscal years with a value | C18_noncurrent_liabilities | 94438
+fiscal years with a value | C01_net_income_usd | 129087
+fiscal years with a value | C02_total_assets_usd | 118609
+fiscal years with a value | H03_total_liabilities_usd | 118801
+fiscal years with a value | C13_free_cash_flow | 99191
+fiscal years with a value | C14_return_on_assets | 116106
+fiscal years with a value | C15_return_on_equity | 127600
+fiscal years with a value | C16_equity_against_total_assets | 116840
+fiscal years with a value | B01_efficiency_ratio | 8703
+fiscal years with a value | B02_net_interest_income_against_total_assets | 20976
+fiscal years with a value | B03_deposits_against_total_assets | 9996
+fiscal years with a value | I01_claims_against_premiums | 1868
+fiscal years | rows with a flag in values_calculated | 80696
+fiscal years | rows with a flag in values_not_convertible | 3
+fiscal years | rows with a flag in levels_without_a_dollar_value | 0
+fiscal years | rows whose values name more than one report (column reports_of_the_values) | 31884
+fiscal years | rows with a period (a first day and a last day) | 129795
+fiscal years | rows with a fiscal year before | 112527
+fiscal years | rows whose period shares days with another listed period of the company | 2261
+fiscal years | rows whose profit was read from another annual report than the items | 59
+fiscal years | rows whose items were read from more than one annual report | 0
+fiscal years | rows with an item read from another filing that states the same values as the row's report | 31634
+fiscal years | rows in which a year fact begins on another day than the profit's period | 90
+fiscal years | fiscal year ends that got no row because stage 6 left them out | 32
+fiscal years | of those, fiscal year ends with a profit in the profit table | 32
+rows from report text with a value | C01_net_income | 684
+rows from report text with a value | C02_total_assets | 569
+rows from report text with a value | C14_return_on_assets | 589
+rows from report text with a value | C15_return_on_equity | 594
+rows from report text with a value | C16_equity_against_total_assets | 801
+rows from report text with a value | year_of_accrual | 304
+rows from report text with a value | H03_total_liabilities_calculated_as_total_assets_less_equity | 535
+rows from report text with a value | H03_total_liabilities_as_read | 283
+rows from report text with a value | C17_current_liabilities_as_read | 277
+rows from report text with a value | C18_noncurrent_liabilities_as_read | 51
+rows from report text with a value | C18_noncurrent_liabilities_calculated_as_total_less_current | 149
+report text | values 8409 | items with an accepted value and an agent's answer 0
+report text | corrections in the table of corrections 1 | values written with a corrected number 1 | corrections that found no value to correct 0

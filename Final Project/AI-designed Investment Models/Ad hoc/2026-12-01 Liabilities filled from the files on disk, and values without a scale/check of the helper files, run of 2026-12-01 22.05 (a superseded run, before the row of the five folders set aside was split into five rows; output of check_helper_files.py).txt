@@ -1,0 +1,84 @@
+Q | curly-quoted passages in the log | 423 | not found word for word | 2 | files of messages read | 147
+WARNING | Q | not in the student's messages: When should I repair the two faults in the price queue?
+WARNING | Q | not in the student's messages: After 29 November
+R | entries of the log | 492
+R | entries by who and weight | AI | A | 35
+R | entries by who and weight | AI | B | 176
+R | entries by who and weight | AI | C | 59
+R | entries by who and weight | AI, AI helper agent | B | 1
+R | entries by who and weight | AI, AI helper agent | C | 3
+R | entries by who and weight | You | A | 91
+R | entries by who and weight | You | B | 107
+R | entries by who and weight | You | C | 20
+N | words of the short list below its line | 297 | limit 300
+S | source blocks | 96
+F | files of the variant | 17673 | rows of the file index | 197
+WARNING | F | no row of the file index covers: Processed data/Collection coverage, of 15,763 companies as built 2026-12-01 17.45 (superseded 2026-12-01, 8 trusts left out under rule R8)/companies.tsv
+WARNING | F | no row of the file index covers: Processed data/Collection coverage, of 15,763 companies as built 2026-12-01 17.45 (superseded 2026-12-01, 8 trusts left out under rule R8)/economies.tsv
+WARNING | F | no row of the file index covers: Processed data/Collection coverage, of 15,763 companies as built 2026-12-01 17.45 (superseded 2026-12-01, 8 trusts left out under rule R8)/record.json
+WARNING | F | no row of the file index covers: Processed data/Collection coverage, of 15,763 companies as built 2026-12-01 17.45 (superseded 2026-12-01, 8 trusts left out under rule R8)/run of build 2026-12-01 17.45 (output of the program).txt
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/companies and items.tsv
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/current section of each report.tsv
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/fiscal years corrected or left out.tsv
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/item values by company and fiscal year.tsv.gz
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/items.tsv
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/record.json
+WARNING | F | no row of the file index covers: Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/values in another unit than the row's currency.tsv
+WARNING | F | no row of the file index covers: Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/companies and profit.tsv
+WARNING | F | no row of the file index covers: Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/profit by company and year.tsv
+WARNING | F | no row of the file index covers: Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/profit for other periods.tsv
+WARNING | F | no row of the file index covers: Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/record.json
+WARNING | F | no row of the file index covers: Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/run of 2026-12-01 17.41 (output of the program).txt
+WARNING | F | no row of the file index covers: Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/company measures by fiscal year.tsv
+WARNING | F | no row of the file index covers: Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/company measures from report text.tsv
+WARNING | F | no row of the file index covers: Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/company values from report text.tsv
+WARNING | F | no row of the file index covers: Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/record of the company tables.json
+WARNING | F | no row of the file index covers: Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/run of companies 2026-12-01 20.06 (output of the program).txt
+WARNING | F | a row of the file index names something that is not on disk: Gemini Deep Research Report.pdf
+WARNING | F | a row of the file index names something that is not on disk: Gemini report stock-take.md
+WARNING | F | a row of the file index names something that is not on disk: Measures register (readable view, written before the economy readers of 2026-11-27, superseded 2026-11-27).md
+WARNING | F | a row of the file index names something that is not on disk: Measures register (readable view, as written first, superseded 2026-11-26).md
+WARNING | F | a row of the file index names something that is not on disk: Measures register (readable view, written before the revenue ruling of entry 344, superseded 2026-11-26).md
+WARNING | F | a row of the file index names something that is not on disk: Gemini Deep Research Report.pdf
+WARNING | P | AI use and decision record.md names a path that is not on disk: Ad hoc/2026-11-25 Essential items/delete_partial_files.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: Ad hoc/2026-11-26 Search methods/print_misses.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: Data downloads/_incoming/2026-11-25 23.34.56 SEC filings/essential items 1086888 0001086888-26-000003.txt
+WARNING | P | AI use and decision record.md names a path that is not on disk: Deleted files.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: Gemini Deep Research Report.pdf
+WARNING | P | AI use and decision record.md names a path that is not on disk: Gemini report stock-take.md
+WARNING | P | AI use and decision record.md names a path that is not on disk: General tools/Processed data/
+WARNING | P | AI use and decision record.md names a path that is not on disk: Measures register (readable view, written before the revenue ruling of entry 344, superseded 2026-11-26).md
+WARNING | P | AI use and decision record.md names a path that is not on disk: Sources of arXiv papers (written by a program).md
+WARNING | P | AI use and decision record.md names a path that is not on disk: Sources.md
+WARNING | P | AI use and decision record.md names a path that is not on disk: agent launches from transcripts.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: check_note_numbers.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: check_note_numbers_of_21.02.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: check_price_queue.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: collection loop run of 2026-11-27 18.24 (output of the program).txt
+WARNING | P | AI use and decision record.md names a path that is not on disk: debt measures in columns, by the quarter.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: debt measures in columns, by the year.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: economy measures - columns (measure, source and frequency).tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: fetched/claude-code-docs/
+WARNING | P | AI use and decision record.md names a path that is not on disk: found answers whose number is not in a row named.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: master-split-term.md
+WARNING | P | AI use and decision record.md names a path that is not on disk: measure_where_current_liabilities_could_be_summed.py
+WARNING | P | AI use and decision record.md names a path that is not on disk: note on the order of 15.46 (written by the AI, 2026-12-01).md
+WARNING | P | AI use and decision record.md names a path that is not on disk: note on the orders of 17.24 (written by the AI, 2026-12-01).md
+WARNING | P | AI use and decision record.md names a path that is not on disk: queue build of 2026-11-27 18.19 after the repair (output of the program).txt
+WARNING | P | AI use and decision record.md names a path that is not on disk: split entry.json
+WARNING | P | AI use and decision record.md names a path that is not on disk: spot-check prompt versions by line.tsv
+WARNING | P | AI use and decision record.md names a path that is not on disk: survey_for_the_options_a_to_g.py
+WARNING | P | SOURCES.md names a path that is not on disk: Gemini Deep Research Report.pdf
+WARNING | P | SOURCES.md names a path that is not on disk: Gemini report stock-take.md
+WARNING | P | SOURCES.md names a path that is not on disk: quotations of the helper agent looked up in the pages, 2026-12-01 21.51 to 21.55 (answers of look_up_quotations_in_the_open_page.js).tsv
+WARNING | P | File index.md names a path that is not on disk: Gemini Deep Research Report.pdf
+WARNING | P | File index.md names a path that is not on disk: Gemini report stock-take.md
+WARNING | P | File index.md names a path that is not on disk: Measures register (readable view, as written first, superseded 2026-11-26).md
+WARNING | P | File index.md names a path that is not on disk: Measures register (readable view, written before the Philippine accounts of 2026-11-27 afternoon, superseded 2026-11-27).md
+WARNING | P | File index.md names a path that is not on disk: Measures register (readable view, written before the economy readers of 2026-11-27, superseded 2026-11-27).md
+WARNING | P | File index.md names a path that is not on disk: Measures register (readable view, written before the revenue ruling of entry 344, superseded 2026-11-26).md
+WARNING | P | Folder guide.md names a path that is not on disk: Gemini report stock-take.md
+WARNING | P | Data source catalogue.md names a path that is not on disk: Gemini report stock-take.md
+WARNING | P | Measures catalogue.md names a path that is not on disk: Gemini report stock-take.md
+P | paths in backticks checked | 1290 | listed in the folder guide as not made yet | 3
+warnings | 69

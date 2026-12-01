@@ -4,6 +4,8 @@ Variant "Evaluation of AI-designed Investment Models". State of 2026-11-25. Numb
 
 **Added 2026-11-30 at 10:55 by the AI (decision record, entry 423).** The list below still shows the state of 2026-11-25 and was not changed: it serves the student's statement on the use of AI, so which of its lines give way to newer ones is the student's choice. Its last line, "Not done", no longer holds: since 2026-11-27 the AI has set up two small models with equations to steer the data collection (neither predicts a price), the coverage was limited to 16,171 companies, and prices are being collected. Where to read on: `Work in progress.md`; `Ad hoc/2026-11-30 Models behind the information estimates/description (written by the AI, 2026-11-30).md`.
 
+**Added 2026-12-01 at 09:17 by the AI (Claude Opus 5.5; decision record, entries 471 and 472).** The list below is still unchanged. On 2026-12-01 Claude Fable 5.2's usage credits ran out at 08:56, in the middle of applying the student's ruling of entry 470. The student switched the session to Claude Opus 5.5. Commit 0c0980b preserves Fable 5.2's work as it stood. Since then the AI of this variant is Claude Opus 5.5. Helper agents, if any are used, follow the column of `2026-11-26 13-46 Agent model selection for the investment-models project/Agent model assignment guide.md` (at the top of the repository) for the case in which Fable 5.2 is not available.
+
 ---
 
 **AI tools.** Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Claude Code): planning, search, software, records. Gemini Deep Research, run by the student: one report (7). One helper agent, started unasked by Claude, gave no report (16).

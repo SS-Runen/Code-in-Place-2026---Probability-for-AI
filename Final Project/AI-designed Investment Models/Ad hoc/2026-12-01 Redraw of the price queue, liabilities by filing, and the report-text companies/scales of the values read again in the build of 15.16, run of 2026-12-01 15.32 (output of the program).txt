@@ -1,0 +1,5 @@
+build | Tables of measures, company tables of the build of 2026-12-01 15.16 (superseded 2026-12-01, scales taken from outside the balance sheet, and numbers kept to 6 significant digits) | values read again placed 1243
+values read again | a level by a scale taken from total assets, both chosen inside the balance sheet that balances | 155
+values read again | a level by a scale taken from total assets, the two not both chosen inside the balance sheet that balances | 71
+values read again | a level by the scale of its own row | 456
+values read again | no level in units | 561

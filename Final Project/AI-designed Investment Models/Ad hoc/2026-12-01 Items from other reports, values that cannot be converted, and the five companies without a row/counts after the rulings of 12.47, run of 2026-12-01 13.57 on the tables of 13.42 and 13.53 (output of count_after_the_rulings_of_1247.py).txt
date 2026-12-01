@@ -1,0 +1,40 @@
+review | review of the list under the rules of 2026-12-01 12.47, run of 2026-12-01 12.58.tsv | companies 293 | put back 292 | stay out 1
+review | rule in the list R1 | put back | 156
+review | rule in the list R2 | put back | 4
+review | rule in the list R3 | put back | 5
+review | rule in the list R4 | put back | 127
+review | rule in the list R6 | stays out | 1
+review | reason | values in 2 currencies, every one of which can be converted into U.S. dollars | 160
+review | reason | values in one currency | 132
+review | reason | R6: no fiscal year end with values that can be true together | 1
+review | companies put back with a value that stays set aside | 2
+list | rows 1 | 1680228 R6
+list of companies | rows 21316
+master split | units in force 21316 | on the test side 4264 | units put back 292
+item values | H03 | values 118801 | read 97447 | calculated 21354
+item values | C17 | values 94817 | read 94817 | calculated 0
+item values | C18 | values 94438 | read 20963 | calculated 73475
+item values | values converted into the currency of their row 369 | values set aside 3
+item values | C18 | calculated by the method | calculated: total liabilities less current liabilities of the row's report | 73475
+item values | H03 | calculated by the method | calculated: current liabilities plus non-current liabilities of the row's report | 6392
+item values | H03 | calculated by the method | calculated: total assets less total equity of the row's report (temporary equity, where a report has it, counts here as a liability) | 14962
+item values | calculated values whose note says that an input was read from another filing | 2833
+company table | rows 130921 | the first day of a period (or a fiscal year end where no period is known) 1981-01-01
+company table | rows in another currency than the U.S. dollar that need a rate of a month before 1999-01 9 | by currency {'CAD': 9} | fiscal year ends from 1996-02-29 to 1999-02-28
+company table | rows with a value | H03_total_liabilities | 118801
+company table | rows with a value | C17_current_liabilities | 94817
+company table | rows with a value | C18_noncurrent_liabilities | 94438
+company table | rows with a value | C01_net_income_usd | 129087
+company table | rows with a value | C02_total_assets_usd | 118609
+company table | rows with a value | H03_total_liabilities_usd | 118801
+company table | rows with a flag | values_calculated | 80696
+company table | rows with a flag | values_not_convertible | 3
+company table | rows with a flag | levels_without_a_dollar_value | 0
+company table | rows with a flag | rows in another currency than the U.S. dollar | 6531
+table from report text | rows 1031 | companies 927
+table from report text | rows with a value | C02_total_assets | 569 | companies 569
+table from report text | rows with a value | C03_equity | 567 | companies 567
+table from report text | rows with a value | H03_total_liabilities_calculated_as_total_assets_less_equity | 535 | companies 535
+report text on disk | candidate rows 43913 | of them rows whose text says total liabilities, not followed by 'and' or '&' 0
+queue of the run | rows 8181 | SHA-256 begins 54c93d2452c5ca14 | the same bytes as the queue of the keyed draw of 2026-11-30 13.40 True
+report text | covered companies whose data path is the report text 927 | of them without total liabilities in the table from report text 392 | with a row in the queue of the run 75 | of those without total liabilities 15

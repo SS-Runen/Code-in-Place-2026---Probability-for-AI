@@ -19,7 +19,10 @@ One series for each currency. A currency that several areas of the file share (t
 used: the series of a member state holds, for the months before the member joined, its earlier currency converted at the fixed entry rate. For the other shared currencies a month has a rate only if all
 areas that state one agree to AGREEMENT; PREFERRED_AREA names the area to read where the file holds a second area that only uses another area's currency (Kiribati and the Australian dollar, Micronesia and the U.S. dollar).
 
-Bounds: only the months from FIRST_MONTH on are kept (147 currencies, about 330 months each). The functions that convert are pure: they take the rates as an argument.
+Bounds: only the months from FIRST_MONTH on are kept (147 currencies; at most 682 months each, 1970-01 to 2026-10 in the files of 2026-11-27, about 91,000 rates of each kind), and a file may have at most MAX_ROWS rows. The functions that convert are pure: they take the rates as an argument.
+Changed 2026-12-01 by Claude Opus 5.5 (decision record, entry 476): FIRST_MONTH was 1999-01, on the stated ground that no table of the project holds a fiscal year before 2008. That ground was false: the periods of the company table of
+2026-12-01 begin on 1981-01-01, and 9 of its rows, all in Canadian dollars with months before 1999, had levels without a dollar value although the BIS's files hold their rates (found by check K24 of
+`Checks/check_measure_tables.py`). The bound is now 1970-01, before every period of the company tables; a value of an earlier month still gets no dollar value and is flagged, never converted at another month's rate.
 Run:  python -I -B "General tools/exchange_rates.py" show CURRENCY DATE [CURRENCY DATE ...]        Output: labels and data only.
 """
 from __future__ import annotations
@@ -35,7 +38,7 @@ PROJECT = Path(__file__).resolve().parent.parent
 FOLDER = PROJECT / "Data downloads" / "BIS"
 END_OF_MONTH_FILES = "exchange rates by the month end of month all areas (*).csv"
 AVERAGE_FILES = "exchange rates by the month average all areas (*).csv"
-FIRST_MONTH = "1999-01"       # the euro begins in this month; no table of the project holds a fiscal year before 2008
+FIRST_MONTH = "1970-01"       # before the first period of the company tables (1981, counted 2026-12-01). The euro area's series of the euro (XM) holds months from 1974-06 on, before the euro existed (1999); what those months stand for was not checked, and no row of the company table of 2026-12-01 in euros has a month before 1999
 PREFERRED_AREA = {"EUR": "XM", "USD": "US", "AUD": "AU"}
 AGREEMENT = 1e-6              # two areas of one currency agree on a month if their rates differ by at most this share of the larger one
 MAX_ROWS = 2_000_000

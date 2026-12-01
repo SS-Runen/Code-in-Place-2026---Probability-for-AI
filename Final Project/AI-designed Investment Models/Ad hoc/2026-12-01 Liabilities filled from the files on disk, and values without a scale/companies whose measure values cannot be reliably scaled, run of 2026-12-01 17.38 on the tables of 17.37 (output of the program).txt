@@ -1,0 +1,18 @@
+companies of the report text | 927
+companies with a measure value without a scale (listed) | 407 | their values without a scale of a measure | 1673
+companies whose only values without a scale are helper values (not listed) | 3 | their helper values without a scale | 3
+companies of the report text that keep every measure value with a scale | 520
+values without a scale | capital_expenditure | 127
+values without a scale | cash_from_operations | 249
+values without a scale | current_liabilities | 192
+values without a scale | equity | 257
+values without a scale | interest_or_investment_income | 61
+values without a scale | net_income | 120
+values without a scale | noncurrent_liabilities | 33
+values without a scale | physical_assets | 153
+values without a scale | revenue | 92
+values without a scale | total_assets | 254
+values without a scale | total_liabilities | 196
+values without a scale | total_liabilities_and_equity | 238
+written | companies whose measure values cannot be reliably scaled.tsv | rows 407
+exit 0

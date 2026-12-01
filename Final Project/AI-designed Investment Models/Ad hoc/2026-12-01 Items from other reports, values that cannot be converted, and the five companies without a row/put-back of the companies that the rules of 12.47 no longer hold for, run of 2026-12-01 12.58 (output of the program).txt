@@ -1,0 +1,5 @@
+review table | review of the list under the rules of 2026-12-01 12.47, run of 2026-12-01 12.58.tsv | rows marked put back 292 | of them in the list now 292 | the list has 293 rows, 1 after the put-back
+written | Companies left out of the collection.tsv | rows 1 | the earlier list is kept as | Processed data/Companies left out/Companies left out of the collection (as it stood until 2026-12-01 12.58, with the 292 companies that were then put back; superseded).tsv
+written | companies.tsv | rows 21316 | the earlier table is kept as | companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv
+list | companies put back on 2026-12-01 12.58.tsv | units named 292 | out of the split now and to put back 292 | in the split already 0 | never in the split 0
+written | /home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Data splits/master/units.csv | units in force 21316 | on the test side 4264 | put back now 292 | out of the split now 1

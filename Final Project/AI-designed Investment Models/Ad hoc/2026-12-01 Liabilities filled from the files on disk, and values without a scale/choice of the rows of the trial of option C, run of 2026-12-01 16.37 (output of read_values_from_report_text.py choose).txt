@@ -1,0 +1,3 @@
+candidate rows whose numbers were given back with every digit from the row's text | 0
+companies with a candidate row | 25
+exit 0

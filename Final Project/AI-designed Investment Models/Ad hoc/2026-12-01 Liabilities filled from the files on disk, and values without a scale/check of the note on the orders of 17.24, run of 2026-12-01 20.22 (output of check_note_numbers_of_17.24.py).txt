@@ -1,0 +1,130 @@
+pass | C agrees, an agent's scale | 3086 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 3,086: yes
+pass | C agrees, read again | 605 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 605: yes
+pass | C agrees, text run | 1334 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 1,334: yes
+pass | U agrees, an agent's scale | 194 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 194: yes
+pass | U agrees, read again | 9 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 9: yes
+pass | E2a differs | 2 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 2: yes
+pass | E2w differs, millions for thousands | 9 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 9: yes
+pass | E2r differs, thousands for units | 38 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 38: yes
+pass | E2r differs, millions for units | 8 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 8: yes
+pass | W3 agrees, an agent's scale | 50 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 50: yes
+pass | W3 agrees, text run | 10 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 10: yes
+pass | W3 differs | 1 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 1: yes
+pass | W2 differs, units for thousands, agents | 289 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 289: yes
+pass | W2 differs, units for millions, agents | 38 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 38: yes
+pass | W2 differs, units for thousands, read again | 33 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 33: yes
+pass | W2 differs, units for millions, read again | 6 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 6: yes
+pass | W2 differs, units for thousands, text run | 200 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 200: yes
+pass | W2 differs, units for millions, text run | 16 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 16: yes
+pass | values scaled by C | 912 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 912: yes
+pass | of them units | 901 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 901: yes
+pass | of them thousands | 7 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 7: yes
+pass | of them millions | 4 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 4: yes
+pass | no agreeing evidence | 1959 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 1,959: yes
+pass | not located, text run | 22 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 22: yes
+pass | not located, read again | 1 | file found: scales found in the report texts, run of 2026-12-01 17.35 | used in the other sections as 1: yes
+pass | values scaled by sums of a balance sheet | 8 | file found: stage 14, company tables, the build of 2026-12-01 17.37 | used in the other sections as 8: yes
+pass | values without a scale after the build of 17:37 | 1972 | file found: stage 14, company tables, the build of 2026-12-01 17.37 | used in the other sections as 1,972: yes
+pass | values of 16:30 with the same scale | 650 | file found: what the orders of 17.24 changed | used in the other sections as 650: yes
+pass | values of 16:30 without agreeing evidence now | 39 | file found: what the orders of 17.24 changed | used in the other sections as 39: yes
+pass | companies left out under R7 | 407 | file found: companies whose measure values cannot be reliably scaled | used in the other sections as 407: yes
+pass | their measure values without a scale | 1673 | file found: companies whose measure values cannot be reliably scaled | used in the other sections as 1,673: yes
+pass | companies with helper values only | 3 | file found: companies whose measure values cannot be reliably scaled | used in the other sections as 3: yes
+pass | companies that keep every measure value with a scale | 520 | file found: companies whose measure values cannot be reliably scaled | used in the other sections as 520: yes
+pass | rows of the list of companies left out | 408 | file found: search for companies to leave out, run of 2026-12-01 17.40 | used in the other sections as 408: yes
+pass | rows of the list of companies | 20909 | file found: take-out of the companies left out under rule R7 | used in the other sections as 20,909: yes
+pass | units of the split on the test side | 4170 | file found: take-out of the companies left out under rule R7 | used in the other sections as 4,170: yes
+pass | units taken out on the test side | 94 | file found: check of the master split, run of 2026-12-01 17.57 | used in the other sections as 94: yes
+pass | covered companies | 15763 | file found: coverage, build of 2026-12-01 17.45 | used in the other sections as 15,763: yes
+pass | companies of the report text in the tables of 17:51 | 520 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 520: yes
+pass | their rows | 563 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 563: yes
+pass | values without a scale left there | 3 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 3: yes
+pass | reports of option C | 1193 | file found: what the orders of 17.24 changed | used in the other sections as 1,193: yes
+pass | of them in the statement data set of 2026q3 | 4 | file found: what the orders of 17.24 changed | used in the other sections as 4: yes
+pass | lines naming current liabilities in the notes set of April 2026 | 2 | file found: what the orders of 17.24 changed | used in the other sections as 2: yes
+pass | rows of option C to read | 1397 | file found: reports of option C to read, run of | used in the other sections as 1,397: yes
+pass | their reports | 1170 | file found: reports of option C to read, run of | used in the other sections as 1,170: yes
+pass | their companies | 590 | file found: reports of option C to read, run of | used in the other sections as 590: yes
+pass | rows read in the trial | 34 | file found: reports of option C to read, run of | used in the other sections as 34: yes
+pass | rows of the report text with one scale in each statement, the same | 543 | file found: scales of the two statements of a report | used in the other sections as 543: yes
+pass | first years of the trial of G placed | 17 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 17: yes
+pass | rows of the trial of C placed | 3 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 3: yes
+pass | equity placed from the trial of G | 3 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 3: yes
+pass | current liabilities placed from the trial of G | 8 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 8: yes
+pass | rows with placed values | 20 | file found: check of the tables of measures in force, run of 2026-12-01 17.54 | used in the other sections as 20: yes
+pass | values placed | 59 | file found: check of the tables of measures in force, run of 2026-12-01 17.54 | used in the other sections as 59: yes
+pass | checks passed | 30 | file found: check of the tables of measures in force, run of 2026-12-01 17.54 | used in the other sections as 30: yes
+pass | entries not verified | 0 | file found: raw-file check on the item values of 17.45 and the tables of 17.51 | used in the other sections as 0: yes
+pass | numbers of report text found as printed | 4798 | file found: raw-file check on the item values of 17.45 and the tables of 17.51 | used in the other sections as 4,798: yes
+pass | tests | 576 | file found: unit tests of the general tools, run of 2026-12-01 17.55 | used in the other sections as 576: yes
+pass | checks of the price queue | 18 | file found: check of the price queue, run of 2026-12-01 17.57 on the tool's queue | used in the other sections as 18: yes
+pass | reports of G to read | 2835 | file found: reading of the first years (option G), run from 2026-12-01 16.39 | used in the other sections as 2,835: yes
+pass | reports of G read | 2831 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 2,831: yes
+pass | reports of G not read (stopped for their size) | 4 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 4: yes
+pass | companies of G with a candidate row | 2819 | file found: choice of the rows of the reading of the first years (option G) | used in the other sections as 2,819: yes
+pass | rows of the order of C | 1397 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 1,397: yes
+pass | reports of the order of C | 1170 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 1,170: yes
+pass | reports on two or more rows | 225 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 225: yes
+pass | reports of C read | 1169 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 1,169: yes
+pass | reports of C stopped for their size | 1 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 1: yes
+pass | first rows of the reports read of C | 114 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 114: yes
+pass | reports asked for twice in them | 18 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 18: yes
+pass | read twice | 15 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 15: yes
+pass | read twice with identical candidate rows | 15 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 15: yes
+pass | second asks not fetched | 3 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 3: yes
+pass | rows of C passed over | 209 | file found: reading of the reports of option C, going on from 2026-12-01 19.10 | used in the other sections as 209: yes
+pass | reports of C read after 19:10 | 1074 | file found: reading of the reports of option C, going on from 2026-12-01 19.10 | used in the other sections as 1,074: yes
+pass | reports of C with a candidate row | 1160 | file found: choice of the rows of the reading of the reports of option C | used in the other sections as 1,160: yes
+pass | first years filled | 1641 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 1,641: yes
+pass | their total liabilities | 1619 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 1,619: yes
+pass | their current liabilities | 1048 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 1,048: yes
+pass | their non-current liabilities | 1047 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 1,047: yes
+pass | their equity | 107 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 107: yes
+pass | first years whose profit does not tie | 849 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 849: yes
+pass | first years whose column read is of another year | 66 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 66: yes
+pass | first years without a profit read | 37 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 37: yes
+pass | first years without a balance sheet that balances | 226 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 226: yes
+pass | rows of C filled | 94 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 94: yes
+pass | their current liabilities | 87 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 87: yes
+pass | their non-current liabilities | 87 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 87: yes
+pass | their equity | 7 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 7: yes
+pass | rows of C tied with nothing to fill | 840 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 840: yes
+pass | rows of C not tied | 330 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 330: yes
+pass | rows of C without total assets read | 74 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 74: yes
+pass | rows of C without a balance sheet that balances | 42 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 42: yes
+pass | total assets, 17:51 | 118626 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 118,626: yes
+pass | total assets, 20:06 | 120267 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 120,267: yes
+pass | total liabilities, 17:51 | 118818 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 118,818: yes
+pass | total liabilities, 20:06 | 120437 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 120,437: yes
+pass | current liabilities, 17:51 | 94921 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 94,921: yes
+pass | current liabilities, 20:06 | 96056 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 96,056: yes
+pass | non-current liabilities, 17:51 | 94542 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 94,542: yes
+pass | non-current liabilities, 20:06 | 95676 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 95,676: yes
+pass | equity, 17:51 | 129083 | file found: stage 14, company tables, the build of 2026-12-01 17.51 | used in the other sections as 129,083: yes
+pass | equity, 20:06 | 129197 | file found: company tables, build of 2026-12-01 20.06 | used in the other sections as 129,197: yes
+pass | companies more under R7 | 0 | file found: search for companies to leave out, a dry run of 2026-12-01 20.09 | used in the other sections as 0: yes
+pass | companies under R6 | 0 | file found: search for companies to leave out, a dry run of 2026-12-01 20.09 | used in the other sections as 0: yes
+pass | rows of the list of companies left out | 408 | file found: search for companies to leave out, a dry run of 2026-12-01 20.09 | used in the other sections as 408: yes
+pass | first years more by the column of their own year | 4 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 4: yes
+pass | rows of C more by the column of their own year | 30 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 30: yes
+pass | of their cells, current liabilities | 28 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 28: yes
+pass | of their cells, equity | 2 | file found: columns of other years, run of 2026-12-01 20.05 on the tables of 17.51 (output | used in the other sections as 2: yes
+pass | rows with an equity below a thousandth of total assets | 14 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 14: yes
+pass | their companies | 8 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 8: yes
+pass | rows of MESABI TRUST among them | 7 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 7: yes
+pass | its trust corpus | 3 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 3: yes
+pass | rows K30 failed at 20:09 | 69 | file found: check of the tables of measures, run of 2026-12-01 20.09 | used in the other sections as 69: yes
+pass | of them, no candidate reading | 58 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 58: yes
+pass | of them, the tie by no single scale | 3 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 3: yes
+pass | of them, also in no one scale | 8 | file found: readings and values placed, run of 2026-12-01 | used in the other sections as 8: yes
+pass | rows with placed values | 1755 | file found: check of the tables of measures in force, run of 2026-12-01 20.12 | used in the other sections as 1,755: yes
+pass | values placed | 5702 | file found: check of the tables of measures in force, run of 2026-12-01 20.12 | used in the other sections as 5,702: yes
+pass | checks passed, 20:12 | 30 | file found: check of the tables of measures in force, run of 2026-12-01 20.12 | used in the other sections as 30: yes
+pass | entries not verified, 20:13 | 0 | file found: raw-file check on the item values of 17.45 and the tables of 20.06 | used in the other sections as 0: yes
+pass | placed cells counted apart, 20:13 | 5702 | file found: raw-file check on the item values of 17.45 and the tables of 20.06 | used in the other sections as 5,702: yes
+pass | tests, 20:14 | 580 | file found: tests of the 18 programs with tests, run of 2026-12-01 20.14 (the line | used in the other sections as 580: yes
+pass | findings of the column check, 20:14 | 2 | file found: column check on the item values of 17.45 and the tables of 20.06 | used in the other sections as 2: yes
+pass | checks of the price queue, 20:14 | 18 | file found: check of the price queue, run of 2026-12-01 20.14 | used in the other sections as 18: yes
+pass | failures of the split check, 20:14 | 0 | file found: check of the master split, run of 2026-12-01 20.14 | used in the other sections as 0: yes
+rows | 128 | failed | 0 | values not used in the other sections | 0
+exit 0

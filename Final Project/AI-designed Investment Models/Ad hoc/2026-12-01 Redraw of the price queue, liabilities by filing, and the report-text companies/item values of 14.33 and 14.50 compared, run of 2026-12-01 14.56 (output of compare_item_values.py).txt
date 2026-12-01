@@ -1,0 +1,5 @@
+earlier | Company item values, run of 2026-12-01 14.33 for 16,170 companies (superseded 2026-12-01, the program's text was changed after it in a comment only, the time of a change)
+later | Company item values
+columns the same | True
+rows | compared 2092935 | left over in the earlier file 0 | left over in the later file 0
+rows that differ | calculated liabilities 0 | other rows 0

@@ -1,0 +1,58 @@
+pass | companies found by R8 | 8 | file found: search for companies to leave out, a dry run of 2026-12-01 21.13 | used in the other sections as 8: yes
+pass | rows of the list of companies left out | 416 | file found: search for companies to leave out, run of 2026-12-01 21.15 | used in the other sections as 416: yes
+pass | rows of the list of companies | 20901 | file found: take-out of the companies left out under rule R8, run of | used in the other sections as 20,901: yes
+pass | units in force | 20901 | file found: take-out of the companies left out under rule R8, run of | used in the other sections as 20,901: yes
+pass | units on the test side | 4169 | file found: take-out of the companies left out under rule R8, run of | used in the other sections as 4,169: yes
+pass | units taken out on the test side | 95 | file found: check of the master split, run of 2026-12-01 21.15 | used in the other sections as 95: yes
+pass | units taken out on the training side | 321 | file found: check of the master split, run of 2026-12-01 21.15 | used in the other sections as 321: yes
+pass | covered companies | 15755 | file found: coverage, build of 2026-12-01 21.15 | used in the other sections as 15,755: yes
+pass | companies found by R8 after the stages | 0 | file found: search for companies to leave out, a dry run of 2026-12-01 21.26 | used in the other sections as 0: yes
+pass | rows passed over by the price run | 19 | file found: rows the price run passes over | used in the other sections as 19: yes
+pass | rank of MESABI TRUST | 1803 | file found: rows the price run passes over | used in the other sections as 1,803: yes
+pass | symbols the run can fetch | 425 | file found: rows the price run passes over | used in the other sections as 425: yes
+pass | at the first provider | 400 | file found: rows the price run passes over | used in the other sections as 400: yes
+pass | at the second provider | 25 | file found: rows the price run passes over | used in the other sections as 25: yes
+pass | fiscal years with the split of banks | 5087 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 5,087: yes
+pass | rows of C by the column of their own year | 28 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 28: yes
+pass | rows of C tied in that column, nothing to fill | 162 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 162: yes
+pass | rows of C whose balance sheet does not balance in that column | 3 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 3: yes
+pass | first years by the column of their own year | 4 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 4: yes
+pass | current liabilities placed from C | 114 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 114: yes
+pass | first years placed | 1634 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 1,634: yes
+pass | rows with current liabilities | 96025 | file found: company tables, build of 2026-12-01 21.25 | used in the other sections as 96,025: yes
+pass | rows with placed values | 1773 | file found: check of the tables of measures in force, run of 2026-12-01 21.26 | used in the other sections as 1,773: yes
+pass | values placed | 5728 | file found: check of the tables of measures in force, run of 2026-12-01 21.26 | used in the other sections as 5,728: yes
+pass | checks passed | 30 | file found: check of the tables of measures in force, run of 2026-12-01 21.26 | used in the other sections as 30: yes
+pass | entries not verified | 0 | file found: raw-file check on the item values of 21.20 | used in the other sections as 0: yes
+pass | findings of the column check | 2 | file found: column check on the item values of 21.20 | used in the other sections as 2: yes
+pass | checks of the price queue | 18 | file found: check of the price queue, run of 2026-12-01 21.26 | used in the other sections as 18: yes
+pass | failures of the split check | 0 | file found: check of the master split, run of 2026-12-01 21.35 | used in the other sections as 0: yes
+pass | checks of the register | 9 | file found: check of the measures register, run of 2026-12-01 21.36 | used in the other sections as 9: yes
+pass | tests | 585 | file found: tests of the 18 programs with tests, run of 2026-12-01 21.35 | used in the other sections as 585: yes
+pass | balance sheets of 2026q3 | 6511 | file found: where current liabilities could be summed | used in the other sections as 6,511: yes
+pass | with total assets and then a total of current liabilities | 5125 | file found: where current liabilities could be summed | used in the other sections as 5,125: yes
+pass | tags of current line items | 190 | file found: where current liabilities could be summed | used in the other sections as 190: yes
+pass | of us-gaap | 126 | file found: where current liabilities could be summed | used in the other sections as 126: yes
+pass | of ifrs-full | 64 | file found: where current liabilities could be summed | used in the other sections as 64: yes
+pass | rows the measure was proposed for | 1686 | file found: where current liabilities could be summed | used in the other sections as 1,686: yes
+pass | their companies | 563 | file found: where current liabilities could be summed | used in the other sections as 563: yes
+pass | of them with a current line item | 1654 | file found: where current liabilities could be summed | used in the other sections as 1,654: yes
+pass | their companies | 562 | file found: where current liabilities could be summed | used in the other sections as 562: yes
+pass | home economy United States | 1037 | file found: where current liabilities could be summed | used in the other sections as 1,037: yes
+pass | home economy other | 617 | file found: where current liabilities could be summed | used in the other sections as 617: yes
+pass | form 10-K | 1365 | file found: where current liabilities could be summed | used in the other sections as 1,365: yes
+pass | form 20-F | 162 | file found: where current liabilities could be summed | used in the other sections as 162: yes
+pass | form 40-F | 37 | file found: where current liabilities could be summed | used in the other sections as 37: yes
+pass | taxonomy us-gaap | 1552 | file found: where current liabilities could be summed | used in the other sections as 1,552: yes
+pass | taxonomy ifrs-full | 97 | file found: where current liabilities could be summed | used in the other sections as 97: yes
+pass | both taxonomies | 5 | file found: where current liabilities could be summed | used in the other sections as 5: yes
+pass | rows without a current section | 24457 | file found: where current liabilities could be summed | used in the other sections as 24,457: yes
+pass | their companies | 2985 | file found: where current liabilities could be summed | used in the other sections as 2,985: yes
+pass | of their rows with a line item, finance | 20495 | file found: where current liabilities could be summed | used in the other sections as 20,495: yes
+pass | rows of the test | 93614 | file found: where current liabilities could be summed | used in the other sections as 93,614: yes
+pass | within one percent | 205 | file found: where current liabilities could be summed | used in the other sections as 205: yes
+pass | one to ten percent below | 403 | file found: where current liabilities could be summed | used in the other sections as 403: yes
+pass | more than ten percent below | 17975 | file found: where current liabilities could be summed | used in the other sections as 17,975: yes
+pass | more than one percent above | 75031 | file found: where current liabilities could be summed | used in the other sections as 75,031: yes
+pass | reports of option C in the data set of 2026q3 | 4 | file found: what the orders of 17.24 changed | used in the other sections as 4: yes
+rows | 57 | failed | 0 | values not used in the other sections | 0

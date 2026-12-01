@@ -1,0 +1,19 @@
+C01 | companies to fetch: every covered company with a symbol that the provider's list holds for the company's own dates and that is not on disk (or on disk without a row of prices, current in the key and still open at the second provider) | counted 8028 | in the tables 8028 | pass
+C02 | the same companies, one by one, and no company twice in the queue | counted True | in the tables True | pass
+C03 | different symbols to fetch equal the last count of the queue | counted 9761 | in the tables 9761 | pass
+C04 | the symbols listed beside each company are exactly its missing symbols by the rule of C01 | counted True | in the tables True | pass
+C16 | the companies with the state 'prices on disk' are exactly those with no symbol missing and a file on disk whose dates fit their rows of the key | counted True | in the tables True | pass
+C17 | the column of current symbols holds, for each company, exactly its symbols to fetch whose own row of the key says current | counted True | in the tables True | pass
+C18 | the flag table holds exactly the pairs of company and symbol in the provider's list that are neither to fetch nor held by a file with fitting dates: pairs | counted 0 | in the tables 0 | pass
+C05 | side, home economy, industry division, kind and listing beside each company equal the companies table | counted True | in the tables True | pass
+C06 | the gain per symbol never rises along the queue | counted True | in the tables True | pass
+C07 | first 493 symbols: companies | counted 400 | in the tables 400 | pass
+C08 | first 493 symbols: home economies | counted 31 | in the tables 31 | pass
+C09 | first 493 symbols: companies outside the United States | counted 331 | in the tables 331 | pass
+C10 | first 493 symbols: ended listings | counted 74 | in the tables 74 | pass
+C11 | first 493 symbols: companies of the test side | counted 78 | in the tables 78 | pass
+C12 | first 493 symbols: percent of F, worked out here as 90.5176 and stated in the tables as 90.5: within 0.06 of each other | counted True | in the tables True | pass
+C13 | first 1,250 symbols: companies | counted 1041 | in the tables 1041 | pass
+C14 | first 1,250 symbols: percent of F, worked out here as 98.0037 and stated in the tables as 98.0: within 0.06 of each other | counted True | in the tables True | pass
+C15 | the weights lie between 0 and 1 and there is one for each feature | counted True | in the tables True | pass
+checks | 18 | failed | 0

@@ -1,0 +1,2 @@
+company_number	rule	evidence	found_on	found_in	ordered_in
+1680228	R6 every fiscal year end of the company holds values that cannot be true together, and the files on disk do not say which value is wrong: the company has no row	fiscal year end 2016-05-31: equity above total assets; fiscal year end 2017-05-31: equity above total assets	2026-12-01 07:57	Processed data/Company item values/fiscal years corrected or left out.tsv	decision record, entry 465 (the student's answer of 2026-12-01, 07:22)

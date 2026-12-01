@@ -1,0 +1,138 @@
+pass | values without a scale on the tables of 15:30 | 2892 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 2,892: yes
+pass | companies with such a value, 15:30 | 519 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 519: yes
+pass | text run, equity | 359 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 359: yes
+pass | text run, total assets | 355 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 355: yes
+pass | text run, total liabilities and equity | 338 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 338: yes
+pass | text run, cash from operations | 297 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 297: yes
+pass | text run, net income | 243 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 243: yes
+pass | text run, physical assets | 204 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 204: yes
+pass | text run, revenue | 165 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 165: yes
+pass | text run, capital expenditure | 152 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 152: yes
+pass | text run, interest or investment income | 147 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 147: yes
+pass | read again, total liabilities | 309 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 309: yes
+pass | read again, current liabilities | 273 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 273: yes
+pass | read again, non-current liabilities | 50 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 50: yes
+pass | E2 agrees, an agent's scale | 3076 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 3,076: yes
+pass | E2 agrees, program readers' words | 1308 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 1,308: yes
+pass | E2 agrees, the reader of 2026-12-01 | 582 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 582: yes
+pass | E4 agrees, program readers' words | 6 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 6: yes
+pass | E4 agrees, the reader of 2026-12-01 | 11 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 11: yes
+pass | E3 agrees, an agent's scale | 20 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 20: yes
+pass | E3 agrees, program readers' words | 13 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 13: yes
+pass | E3 agrees, the reader of 2026-12-01 | 2 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 2: yes
+pass | E3 differs, millions for units | 3 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 3: yes
+pass | E3 differs, thousands for units | 4 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 4: yes
+pass | no words found, the agent read units | 1386 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 1,386: yes
+pass | no words found, the agent read thousands | 179 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 179: yes
+pass | no words found, the agent read millions | 54 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 54: yes
+pass | values whose size allows one scale only | 2 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 2: yes
+pass | companies with all five items in a row | 604 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 604: yes
+pass | of them with a value without a scale, 15:30 | 273 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 273: yes
+pass | of them with one in a complete row, 15:30 | 250 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 250: yes
+pass | of them with a complete row in units, 15:30 | 354 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 15.30 | used in the other sections as 354: yes
+pass | values without a scale on the tables of 16:30 | 2203 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 2,203: yes
+pass | companies with such a value, 16:30 | 449 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 449: yes
+pass | of the 604, with a value without a scale, 16:30 | 236 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 236: yes
+pass | of the 604, with one in a complete row, 16:30 | 222 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 222: yes
+pass | of the 604, with a complete row in units, 16:30 | 382 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 382: yes
+pass | companies of the tagged facts with all four business measures | 12078 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 12,078: yes
+pass | their rows | 92414 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 92,414: yes
+pass | C01 empty for want of a scale | 127 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 127: yes
+pass | C02 empty for want of a scale | 290 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 290: yes
+pass | C03 empty for want of a scale | 293 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 293: yes
+pass | C04 empty for want of a scale | 270 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 270: yes
+pass | C07 empty for want of a scale | 143 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 143: yes
+pass | C11 empty for want of a scale | 92 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 92: yes
+pass | C12 empty for want of a scale | 176 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 176: yes
+pass | H03 as read empty for want of a scale | 221 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 221: yes
+pass | C17 as read empty for want of a scale | 217 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 217: yes
+pass | C18 as read empty for want of a scale | 35 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 35: yes
+pass | C13 left empty | 143 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 143: yes
+pass | H03 calculated left empty | 287 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 287: yes
+pass | C18 calculated left empty | 156 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 156: yes
+pass | C14 held from printed numbers | 126 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 126: yes
+pass | C14 not held | 192 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 192: yes
+pass | C15 held from printed numbers | 131 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 131: yes
+pass | C15 not held | 186 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 186: yes
+pass | C16 held from printed numbers | 276 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 276: yes
+pass | C16 not held | 11 | file found: values without a scale, run of 2026-12-01 16.39 on the tables of 16.30 | used in the other sections as 11: yes
+pass | values scaled by E2 | 681 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 681: yes
+pass | values scaled by E4 | 7 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 7: yes
+pass | values scaled by E1 | 1 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 1: yes
+pass | rows with current liabilities tagged | 103660 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 103,660: yes
+pass | rows with no current section | 24886 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 24,886: yes
+pass | rows with current assets only | 2371 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 2,371: yes
+pass | rows without a report of stage 6 | 4 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 4: yes
+pass | report-text rows with C14 | 633 | file found: stage 14, company tables, the build of 2026-12-01 16.30 | used in the other sections as 633: yes
+pass | report-text rows with C14 in the superseded build of 16:15 | 563 | file found: stage 14, company tables, a superseded build of 2026-12-01 16.15 | used in the other sections as 563: yes
+pass | C01 gained in report text | 116 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 116: yes
+pass | C02 gained | 65 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 65: yes
+pass | C03 gained | 66 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 66: yes
+pass | C04 gained | 27 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 27: yes
+pass | C11 gained | 73 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 73: yes
+pass | C12 gained | 28 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 28: yes
+pass | H03 as read gained | 88 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 88: yes
+pass | C17 as read gained | 56 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 56: yes
+pass | C14 gained | 44 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 44: yes
+pass | C15 gained | 73 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 73: yes
+pass | C16 gained | 43 | file found: tables from report text of 15.30 and 16.30 compared | used in the other sections as 43: yes
+pass | A rows on the table of 15:30 | 94 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 94: yes
+pass | D rows on the table of 15:30 | 178 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 178: yes
+pass | rows with a total only | 24187 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 24,187: yes
+pass | D, assets less equity reach current liabilities | 107 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 107: yes
+pass | D, they do not | 70 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 70: yes
+pass | C, current liabilities at other dates only, in no filing at the row's date | 384 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 384: yes
+pass | C, at the row's date in another filing | 11 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 11: yes
+pass | C, current assets only, current liabilities in another filing | 111 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 111: yes
+pass | C, current assets only, in no other filing | 1320 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 1,320: yes
+pass | banks with a total only | 9499 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 9,499: yes
+pass | of them with deposits | 7665 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 7,665: yes
+pass | of them with time deposits due within a year | 5229 | file found: survey for the options A to G, run of 2026-12-01 15.58 | used in the other sections as 5,229: yes
+pass | item values written | 2164534 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 2,164,534: yes
+pass | option A | 93 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 93: yes
+pass | option D, replaced | 93 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 93: yes
+pass | option D, marked doubtful | 85 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 85: yes
+pass | option F, fiscal years | 5087 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 5,087: yes
+pass | option F, companies | 704 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 704: yes
+pass | C17 fiscal years | 94910 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 94,910: yes
+pass | H03 fiscal years | 118801 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 118,801: yes
+pass | reports with current liabilities tagged | 89478 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 89,478: yes
+pass | reports with no current section | 22185 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 22,185: yes
+pass | reports with current assets only | 1858 | file found: stage 6, run of 2026-12-01 16.24 | used in the other sections as 1,858: yes
+pass | statement data set, a company's own tag | 11 | file found: current liability lines in the statement data set | used in the other sections as 11: yes
+pass | statement data set, standard tag | 5040 | file found: current liability lines in the statement data set | used in the other sections as 5,040: yes
+pass | statement data set, in all | 5051 | file found: current liability lines in the statement data set | used in the other sections as 5,051: yes
+pass | E group, rows | 2664 | file found: samples for the trials of options E and G | used in the other sections as 2,664: yes
+pass | E group, companies | 647 | file found: samples for the trials of options E and G | used in the other sections as 647: yes
+pass | G group, rows | 5611 | file found: samples for the trials of options E and G | used in the other sections as 5,611: yes
+pass | G drawn without an annual report | 15 | file found: samples for the trials of options E and G | used in the other sections as 15: yes
+pass | C group, rows | 1431 | file found: samples for the trial of option C | used in the other sections as 1,431: yes
+pass | C group, companies | 598 | file found: samples for the trial of option C | used in the other sections as 598: yes
+pass | E, tied, no current liabilities | 19 | file found: trials of options C, E and G measured | used in the other sections as 19: yes
+pass | C, current liabilities found | 3 | file found: trials of options C, E and G measured | used in the other sections as 3: yes
+pass | C, tied, none found | 16 | file found: trials of options C, E and G measured | used in the other sections as 16: yes
+pass | C, not tied | 4 | file found: trials of options C, E and G measured | used in the other sections as 4: yes
+pass | C, no balance sheet | 2 | file found: trials of options C, E and G measured | used in the other sections as 2: yes
+pass | G, tied | 15 | file found: trials of options C, E and G measured | used in the other sections as 15: yes
+pass | G, not tied | 10 | file found: trials of options C, E and G measured | used in the other sections as 10: yes
+pass | G, total liabilities | 13 | file found: trials of options C, E and G measured | used in the other sections as 13: yes
+pass | G, current liabilities | 6 | file found: trials of options C, E and G measured | used in the other sections as 6: yes
+pass | first years to read | 2835 | file found: first years to read, run of | used in the other sections as 2,835: yes
+pass | first years without an annual report in the index | 2751 | file found: first years to read, run of | used in the other sections as 2,751: yes
+pass | order, prices on disk | 130 | file found: order of the first years to read, run of | used in the other sections as 130: yes
+pass | order, in the stretch | 63 | file found: order of the first years to read, run of | used in the other sections as 63: yes
+pass | order, later in the queue | 1426 | file found: order of the first years to read, run of | used in the other sections as 1,426: yes
+pass | order, no row in the queue | 1216 | file found: order of the first years to read, run of | used in the other sections as 1,216: yes
+pass | C17 cells filled in the company table | 93 | file found: company tables of 15.30 and 16.30 compared | used in the other sections as 93: yes
+pass | missing changed | 186 | file found: company tables of 15.30 and 16.30 compared | used in the other sections as 186: yes
+pass | checks of the tables passed | 29 | file found: check of the tables of measures in force | used in the other sections as 29: yes
+pass | K29 on the run of 16:08 | 2 | file found: check of the tables of measures, a run of 2026-12-01 16.24 on the item values of 16.08 | used in the other sections as 2: yes
+pass | entries not verified | 0 | file found: raw-file check on the item values of 16.24 | used in the other sections as 0: yes
+pass | item values found as stated | 2058856 | file found: raw-file check on the item values of 16.24 | used in the other sections as 2,058,856: yes
+pass | liabilities checked by their formulas | 105282 | file found: raw-file check on the item values of 16.24 | used in the other sections as 105,282: yes
+pass | numbers of report text found as printed | 8349 | file found: raw-file check on the item values of 16.24 | used in the other sections as 8,349: yes
+pass | findings of the column check | 2 | file found: column check on the item values of 16.24 | used in the other sections as 2: yes
+pass | tests | 559 | file found: unit tests of the general tools, run of 2026-12-01 16.32 | used in the other sections as 559: yes
+pass | reports read in each trial | 25 | file found: reading of the trial of option C | used in the other sections as 25: yes
+rows | 136 | failed | 0 | values not used in the other sections | 0
+exit 0

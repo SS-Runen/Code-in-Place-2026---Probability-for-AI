@@ -74,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         taken = wanted[:PLANNED_SYMBOLS]
         print(f"queue | {label} | symbols still to fetch {len(wanted)} | the first {PLANNED_SYMBOLS} symbols reach rank {taken[-1][0] if taken else 'none'} | companies among them {len({company for _rank, company, _symbol in taken})} | "
               f"of the {PLANNED_SYMBOLS} symbols, for companies left out {sum(1 for _rank, company, _symbol in taken if company in left_out)}")
+    covered = {row["company_number"] for row in table(PROCESSED / "Collection coverage" / "companies.tsv") if row["covered"] == "yes"}   # added 2026-12-01 at 13:10 by Claude Opus 5.5
+    print(f"coverage | rows of the new queue still to fetch whose company is not covered now {sum(1 for line in kept[1:] if line.split(chr(9))[position] not in covered and line.split(chr(9))[lines[0].split(chr(9)).index('state')] == 'to fetch')} | companies of the queue {len({line.split(chr(9))[position] for line in kept[1:]})}")
     read_of_22_40 = [(row["rank"], row["company_number"]) for row in tool.rows_to_fetch(QUEUE_OF_22_40)]
     print(f"the loop's own reading | the file of 22:40 on 2026-11-30 | rows to fetch that the loop reads {len(read_of_22_40)} | rows it passes over because their company is listed {sum(1 for row in of_22_40 if row['state'] == 'to fetch' and row['company_number'] in left_out)}")
     if target.exists():

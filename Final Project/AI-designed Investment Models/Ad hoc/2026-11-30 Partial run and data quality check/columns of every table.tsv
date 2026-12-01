@@ -1,107 +1,159 @@
 folder	table	position	column	rows	empty	whole_numbers	numbers_with_a_point	dates	months	quarters	other_text	different_values	the_values_if_few	rule_from_the_name	cells_that_break_the_rule	mixed
-Tables of measures	company measures by fiscal year.tsv	0	company_number	127899	0	127899	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Tables of measures	company measures by fiscal year.tsv	1	side	127899	0	0	0	0	0	0	127899	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Tables of measures	company measures by fiscal year.tsv	2	home_economy	127899	0	0	0	0	0	0	127899	more than 40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
-Tables of measures	company measures by fiscal year.tsv	3	tier	127899	0	0	0	0	0	0	127899	3	A ; B ; C	none	0	
-Tables of measures	company measures by fiscal year.tsv	4	kind	127899	0	0	0	0	0	0	127899	5	all other companies ; banks and lenders ; insurers ; no code ; other finance	none	0	
-Tables of measures	company measures by fiscal year.tsv	5	industry_division	127899	0	0	0	0	0	0	127899	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
-Tables of measures	company measures by fiscal year.tsv	6	fiscal_year_end	127899	0	0	0	127899	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	company measures by fiscal year.tsv	7	period_start	127899	1114	0	0	126785	0	0	0	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	8	year_of_accrual	127899	1114	126785	0	0	0	0	0	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	9	days_in_the_year_of_accrual	127899	1114	126785	0	0	0	0	0	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	10	fiscal_year_before	127899	18019	0	0	109880	0	0	0	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	11	days_between_the_fiscal_year_before_and_this_period	127899	18019	109880	0	0	0	0	0	13		none	0	
-Tables of measures	company measures by fiscal year.tsv	12	days_shared_with_another_period	127899	1791	126108	0	0	0	0	0	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	13	report	127899	1	0	0	0	0	0	127898	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	14	date_filed	127899	1	0	0	127898	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	company measures by fiscal year.tsv	15	currency	127899	111	0	0	0	0	0	127788	29		none	0	
-Tables of measures	company measures by fiscal year.tsv	16	C01_net_income	127899	1791	0	126108	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	17	C01_method	127899	1791	0	0	0	0	0	126108	8	1 read: net income ; 2 read: profit including minority owners ; 3 read: profit under international standards ; 4 read: net income available to common shareholders ; 6 read: income from continuing operations ; 7 calculated: income before tax minus income tax ; 8 calculated: comprehensive income minus other comprehensive income ; 9 calculated: earnings per share times average shares	none	0	
-Tables of measures	company measures by fiscal year.tsv	18	C02_total_assets	127899	11963	0	115936	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	19	C03_equity	127899	1794	0	126105	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	20	C03_equity_of_the_owners	127899	10053	0	117846	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	21	C04_cash_from_operations	127899	7044	0	120855	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	22	C05_share_pay	127899	36741	0	91158	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	23	C06_buybacks	127899	84250	0	43649	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	24	C07_capital_expenditure	127899	30943	0	96956	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	25	C07_candidate_of_the_wide_net	127899	126243	0	1656	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	26	C08_purchase_obligations_total	127899	118593	0	9306	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	27	C09_operating_lease_liability	127899	97978	0	29921	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	28	C09_lease_liabilities_international	127899	125088	0	2811	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	29	C09_finance_lease_liability	127899	117602	0	10297	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	30	C09_future_minimum_operating_lease_payments	127899	97792	0	30107	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	31	C10_shares_balance_sheet	127899	40964	0	86935	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	32	C10_shares_cover_page	127899	36484	0	91415	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	33	C10_cover_page_count_date	127899	36484	0	0	91415	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	company measures by fiscal year.tsv	34	C10_shares_weighted_average_basic	127899	43091	0	84808	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	35	C10_shares_weighted_average_diluted	127899	48022	0	79877	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	36	C10_shares_issued	127899	35377	0	92522	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	37	C11_revenue	127899	36547	0	91352	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	38	C11_candidate_of_the_wide_net	127899	110774	0	17125	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	39	C12_physical_assets	127899	30306	0	97593	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	40	H03_total_liabilities	127899	32611	0	95288	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	41	B_net_interest_income_as_tagged	127899	106894	0	21005	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	42	B_interest_income	127899	117807	0	10092	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	43	B_interest_expense	127899	57281	0	70618	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	44	B_noninterest_income	127899	118773	0	9126	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	45	B_noninterest_expense	127899	118642	0	9257	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	46	B_amortization_of_intangibles	127899	75697	0	52202	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	47	B_deposits	127899	117999	0	9900	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	48	I_premiums_earned	127899	125722	0	2177	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	49	I_claims_and_benefits	127899	125482	0	2417	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	50	C13_free_cash_flow	127899	31082	0	96817	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	51	C14_return_on_assets	127899	14438	0	113461	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	52	C15_return_on_equity	127899	3251	0	124648	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	53	C16_equity_against_total_assets	127899	13724	0	114175	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	54	B_net_interest_income	127899	106090	0	21809	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	55	B_net_interest_income_how	127899	106090	0	0	0	0	0	21809	2	as tagged ; calculated: interest and dividend income less interest expense	none	0	
-Tables of measures	company measures by fiscal year.tsv	56	B01_efficiency_ratio	127899	119201	0	8698	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	57	B01_amortization_of_intangibles_taken_out	127899	119201	0	0	0	0	0	8698	2	no: not tagged ; yes	none	0	
-Tables of measures	company measures by fiscal year.tsv	58	B02_net_interest_income_against_total_assets	127899	107174	0	20725	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	59	B03_deposits_against_total_assets	127899	118007	0	9892	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	60	I01_claims_against_premiums	127899	126031	0	1868	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures by fiscal year.tsv	61	shows_physical_assets_in_any_filing	127899	0	0	0	0	0	0	127899	2	no ; yes	none	0	
-Tables of measures	company measures by fiscal year.tsv	62	missing	127899	29084	0	0	0	0	0	98815	more than 40		none	0	
-Tables of measures	company measures by fiscal year.tsv	63	notes	127899	92627	0	0	0	0	0	35272	more than 40		none	0	
-Tables of measures	company measures from report text.tsv	0	company_number	1031	0	1031	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Tables of measures	company measures from report text.tsv	1	side	1031	0	0	0	0	0	0	1031	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Tables of measures	company measures from report text.tsv	2	home_economy	1031	0	0	0	0	0	0	1031	33		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
-Tables of measures	company measures from report text.tsv	3	tier	1031	0	0	0	0	0	0	1031	3	A ; B ; C	none	0	
-Tables of measures	company measures from report text.tsv	4	kind	1031	0	0	0	0	0	0	1031	1	no code	none	0	
-Tables of measures	company measures from report text.tsv	5	year_as_named_in_the_text_run	1031	85	946	0	0	0	0	0	19		none	0	
-Tables of measures	company measures from report text.tsv	6	period_end	1031	167	0	0	863	0	0	1	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	1	1 of 864 filled cells are not of the class date
-Tables of measures	company measures from report text.tsv	7	months_of_the_flows	1031	36	304	1	0	0	0	690	19		none	0	
-Tables of measures	company measures from report text.tsv	8	period_start_by_the_months	1031	727	0	0	304	0	0	0	more than 40		none	0	
-Tables of measures	company measures from report text.tsv	9	year_of_accrual	1031	727	304	0	0	0	0	0	16		none	0	
-Tables of measures	company measures from report text.tsv	10	currency	1031	167	0	0	0	0	0	864	20		none	0	
-Tables of measures	company measures from report text.tsv	11	scale_basis	1031	0	0	0	0	0	0	1031	3	as printed: no scale is stated, the levels are left empty and a ratio assumes one scale ; in units: every scale is known ; mixed: some scales are known, some are not stated	none	0	
-Tables of measures	company measures from report text.tsv	12	C01_net_income	1031	347	0	684	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	13	C02_total_assets	1031	462	0	569	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	14	C03_equity	1031	464	0	567	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	15	C04_cash_from_operations	1031	422	0	609	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	16	C07_capital_expenditure_as_read	1031	528	0	503	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	17	C11_revenue	1031	433	0	598	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	18	C12_physical_assets	1031	574	0	457	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	19	C13_if_capital_expenditure_is_its_absolute_value	1031	557	0	474	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	20	C14_return_on_assets	1031	442	0	589	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	21	C15_return_on_equity	1031	437	0	594	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	22	C16_equity_against_total_assets	1031	230	0	801	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company measures from report text.tsv	23	missing	1031	487	0	0	0	0	0	544	more than 40		none	0	
-Tables of measures	company measures from report text.tsv	24	notes	1031	899	0	0	0	0	0	132	4	a flow of this row covers fewer or more than 12 months ; corrected from -753598 to -75359 (decision record, entry 459): the report prints the closing equity with a comma in the wrong place, as (75,3598); its own lines give the opening equity (69,208) and the loss of the period (6,151), which add to (75,359), and the same line gives (69,208) for the year before ; read as a legitimate missing item (	none	0	
-Tables of measures	company values from report text.tsv	0	company_number	7166	0	7166	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Tables of measures	company values from report text.tsv	1	side	7166	0	0	0	0	0	0	7166	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Tables of measures	company values from report text.tsv	2	home_economy	7166	0	0	0	0	0	0	7166	33		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
-Tables of measures	company values from report text.tsv	3	kind	7166	0	0	0	0	0	0	7166	1	no code	none	0	
-Tables of measures	company values from report text.tsv	4	item	7166	0	0	0	0	0	0	7166	9	capital_expenditure ; cash_from_operations ; equity ; interest_or_investment_income ; net_income ; physical_assets ; revenue ; total_assets ; total_liabilities_and_equity	none	0	
-Tables of measures	company values from report text.tsv	5	source	7166	0	0	0	0	0	0	7166	2	accepted by the two program readers ; spot check by an agent	none	0	
-Tables of measures	company values from report text.tsv	6	number_with_its_sign	7166	3	7012	151	0	0	0	0	more than 40		none	0	
-Tables of measures	company values from report text.tsv	7	scale	7166	0	0	0	0	0	0	7166	4	millions ; not stated ; thousands ; units	none	0	
-Tables of measures	company values from report text.tsv	8	value_in_units	7166	2263	0	4903	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	company values from report text.tsv	9	currency	7166	3596	0	0	0	0	0	3570	20		none	0	
-Tables of measures	company values from report text.tsv	10	period_end	7166	3596	0	0	3570	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	company values from report text.tsv	11	year	7166	160	7006	0	0	0	0	0	19		classes ('whole number',); form ^(19|20)\d\d$	0	
-Tables of measures	company values from report text.tsv	12	months	7166	4971	2193	2	0	0	0	0	9	1 ; 12 ; 3 ; 5 ; 6 ; 7 ; 8 ; 9 ; 9.5	none	0	
-Tables of measures	company values from report text.tsv	13	note	7166	7162	0	0	0	0	0	4	2	corrected from -753598 to -75359 (decision record, entry 459): the report prints the closing equity with a comma in the wrong place, as (75,3598); its own lines give the opening equity (69,208) and the loss of the period (6,151), which add to (75,359), and the same line gives (69,208) for the year before ; read as a legitimate missing item (decision record, entry 344): no value	none	0	
+Tables of measures	company measures by fiscal year.tsv	0	company_number	130816	0	130816	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Tables of measures	company measures by fiscal year.tsv	1	side	130816	0	0	0	0	0	0	130816	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Tables of measures	company measures by fiscal year.tsv	2	home_economy	130816	0	0	0	0	0	0	130816	more than 40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Tables of measures	company measures by fiscal year.tsv	3	tier	130816	0	0	0	0	0	0	130816	3	A ; B ; C	none	0	
+Tables of measures	company measures by fiscal year.tsv	4	kind	130816	0	0	0	0	0	0	130816	5	all other companies ; banks and lenders ; insurers ; no code ; other finance	none	0	
+Tables of measures	company measures by fiscal year.tsv	5	industry_division	130816	0	0	0	0	0	0	130816	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Tables of measures	company measures by fiscal year.tsv	6	fiscal_year_end	130816	0	0	0	130816	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	company measures by fiscal year.tsv	7	period_start	130816	1121	0	0	129695	0	0	0	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	8	year_of_accrual	130816	1121	129695	0	0	0	0	0	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	9	days_in_the_year_of_accrual	130816	1121	129695	0	0	0	0	0	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	10	fiscal_year_before	130816	18377	0	0	112439	0	0	0	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	11	days_between_the_fiscal_year_before_and_this_period	130816	18377	112439	0	0	0	0	0	13		none	0	
+Tables of measures	company measures by fiscal year.tsv	12	days_shared_with_another_period	130816	1829	128987	0	0	0	0	0	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	13	report	130816	1	0	0	0	0	0	130815	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	14	date_filed	130816	1	0	0	130815	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	company measures by fiscal year.tsv	15	currency	130816	111	0	0	0	0	0	130705	32		none	0	
+Tables of measures	company measures by fiscal year.tsv	16	C01_net_income	130816	1829	0	128987	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	17	C01_method	130816	1829	0	0	0	0	0	128987	8	1 read: net income ; 2 read: profit including minority owners ; 3 read: profit under international standards ; 4 read: net income available to common shareholders ; 6 read: income from continuing operations ; 7 calculated: income before tax minus income tax ; 8 calculated: comprehensive income minus other comprehensive income ; 9 calculated: earnings per share times average shares	none	0	
+Tables of measures	company measures by fiscal year.tsv	18	C02_total_assets	130816	10649	0	120167	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	19	C03_equity	130816	1639	0	129177	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	20	C03_equity_of_the_owners	130816	10579	0	120237	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	21	C04_cash_from_operations	130816	7194	0	123622	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	22	C05_share_pay	130816	37434	0	93382	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	23	C06_buybacks	130816	86510	0	44306	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	24	C07_capital_expenditure	130816	31484	0	99332	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	25	C07_candidate_of_the_wide_net	130816	129108	0	1708	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	26	C08_purchase_obligations_total	130816	121323	0	9493	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	27	C09_operating_lease_liability	130816	100249	0	30567	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	28	C09_lease_liabilities_international	130816	127595	0	3221	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	29	C09_finance_lease_liability	130816	120363	0	10453	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	30	C09_future_minimum_operating_lease_payments	130816	100219	0	30597	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	31	C10_shares_balance_sheet	130816	42225	0	88591	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	32	C10_shares_cover_page	130816	37520	0	93296	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	33	C10_cover_page_count_date	130816	37520	0	0	93296	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	company measures by fiscal year.tsv	34	C10_shares_weighted_average_basic	130816	43779	0	87037	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	35	C10_shares_weighted_average_diluted	130816	48990	0	81826	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	36	C10_shares_issued	130816	36621	0	94195	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	37	C11_revenue	130816	37260	0	93556	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	38	C11_candidate_of_the_wide_net	130816	113414	0	17402	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	39	C12_physical_assets	130816	30755	0	100061	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	40	H03_total_liabilities	130816	10431	0	120385	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	41	B_net_interest_income_as_tagged	130816	109566	0	21250	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	42	B_interest_income	130816	120668	0	10148	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	43	B_interest_expense	130816	58859	0	71957	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	44	B_noninterest_income	130816	121676	0	9140	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	45	B_noninterest_expense	130816	121523	0	9293	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	46	B_amortization_of_intangibles	130816	77659	0	53157	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	47	B_deposits	130816	120812	0	10004	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	48	I_premiums_earned	130816	128624	0	2192	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	49	I_claims_and_benefits	130816	128387	0	2429	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	50	C17_current_liabilities	130816	34791	0	96025	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	51	C18_noncurrent_liabilities	130816	35122	0	95694	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	52	B04_liabilities_due_on_demand_or_within_a_year_approximated	130816	125729	0	5087	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	53	B05_liabilities_due_after_a_year_approximated_as_total_less_b04	130816	125729	0	5087	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	54	C19_current_liabilities_from_the_lines_of_the_balance_sheet	130816	129122	0	1694	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	55	C13_free_cash_flow	130816	31625	0	99191	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	56	C14_return_on_assets	130816	13174	0	117642	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	57	C15_return_on_equity	130816	3121	0	127695	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	58	C16_equity_against_total_assets	130816	12357	0	118459	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	59	B_net_interest_income	130816	108744	0	22072	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	60	B_net_interest_income_how	130816	108744	0	0	0	0	0	22072	2	as tagged ; calculated: interest and dividend income less interest expense	none	0	
+Tables of measures	company measures by fiscal year.tsv	61	B01_efficiency_ratio	130816	122113	0	8703	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	62	B01_amortization_of_intangibles_taken_out	130816	122113	0	0	0	0	0	8703	2	no: not tagged ; yes	none	0	
+Tables of measures	company measures by fiscal year.tsv	63	B02_net_interest_income_against_total_assets	130816	109456	0	21360	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	64	B03_deposits_against_total_assets	130816	120820	0	9996	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	65	I01_claims_against_premiums	130816	128948	0	1868	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	66	shows_physical_assets_in_any_filing	130816	0	0	0	0	0	0	130816	2	no ; yes	none	0	
+Tables of measures	company measures by fiscal year.tsv	67	missing	130816	25639	0	0	0	0	0	105177	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	68	notes	130816	90639	0	0	0	0	0	40177	more than 40		none	0	
+Tables of measures	company measures by fiscal year.tsv	69	C01_net_income_usd	130816	1829	0	128987	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	70	C02_total_assets_usd	130816	10649	0	120167	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	71	C03_equity_usd	130816	1639	0	129177	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	72	C03_equity_of_the_owners_usd	130816	10579	0	120237	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	73	C04_cash_from_operations_usd	130816	7194	0	123622	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	74	C05_share_pay_usd	130816	37434	0	93382	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	75	C06_buybacks_usd	130816	86510	0	44306	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	76	C07_capital_expenditure_usd	130816	31484	0	99332	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	77	C07_candidate_of_the_wide_net_usd	130816	129108	0	1708	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	78	C08_purchase_obligations_total_usd	130816	121323	0	9493	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	79	C09_operating_lease_liability_usd	130816	100249	0	30567	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	80	C09_lease_liabilities_international_usd	130816	127595	0	3221	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	81	C09_finance_lease_liability_usd	130816	120363	0	10453	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	82	C09_future_minimum_operating_lease_payments_usd	130816	100219	0	30597	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	83	C11_revenue_usd	130816	37260	0	93556	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	84	C11_candidate_of_the_wide_net_usd	130816	113414	0	17402	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	85	C12_physical_assets_usd	130816	30755	0	100061	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	86	H03_total_liabilities_usd	130816	10431	0	120385	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	87	B_net_interest_income_as_tagged_usd	130816	109566	0	21250	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	88	B_interest_income_usd	130816	120668	0	10148	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	89	B_interest_expense_usd	130816	58859	0	71957	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	90	B_noninterest_income_usd	130816	121676	0	9140	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	91	B_noninterest_expense_usd	130816	121523	0	9293	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	92	B_amortization_of_intangibles_usd	130816	77659	0	53157	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	93	B_deposits_usd	130816	120812	0	10004	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	94	I_premiums_earned_usd	130816	128624	0	2192	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	95	I_claims_and_benefits_usd	130816	128387	0	2429	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	96	C17_current_liabilities_usd	130816	34791	0	96025	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	97	C18_noncurrent_liabilities_usd	130816	35122	0	95694	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	98	B04_liabilities_due_on_demand_or_within_a_year_approximated_usd	130816	125729	0	5087	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	99	B05_liabilities_due_after_a_year_approximated_as_total_less_b04_usd	130816	125729	0	5087	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	100	C19_current_liabilities_from_the_lines_of_the_balance_sheet_usd	130816	129122	0	1694	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	101	C13_free_cash_flow_usd	130816	31625	0	99191	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures by fiscal year.tsv	102	values_calculated	130816	48748	0	0	0	0	0	82068	12	C01 ; C01 C18 ; C01 C18 H03 ; C01 H03 ; C03 C03_owners ; C03 C03_owners C18 ; C03 C18 ; C17 ; C17 H03 ; C18 ; C18 H03 ; H03	none	0	
+Tables of measures	company measures by fiscal year.tsv	103	values_not_convertible	130816	130813	0	0	0	0	0	3	3	C08 total: purchase obligations: 1.00 Aircraft ; C08 total: purchase obligations: 204.00 aircraft ; C08 total: purchase obligations: 240.00 aircraft	none	0	
+Tables of measures	company measures by fiscal year.tsv	104	levels_without_a_dollar_value	130816	130816	0	0	0	0	0	0	0		none	0	
+Tables of measures	company measures by fiscal year.tsv	105	values_read_from_report_text	130816	129043	0	0	0	0	0	1773	11	C02 ; C02 C03 C17 C18 H03 ; C02 C03 H03 ; C02 C17 ; C02 C17 C18 ; C02 C17 C18 H03 ; C02 C17 H03 ; C02 C18 H03 ; C02 H03 ; C03 ; C17 C18	none	0	
+Tables of measures	company measures by fiscal year.tsv	106	current_section_tagged_in_the_report	130816	4	0	0	0	0	0	130812	3	current assets tagged, current liabilities not tagged ; current liabilities tagged ; no current section tagged	none	0	
+Tables of measures	company measures by fiscal year.tsv	107	C19_how	130816	129122	0	0	0	0	0	1694	3	all liability lines marked current: total liabilities ; the balance sheet's own line of total current liabilities ; the lines marked current, summed: a lower bound	none	0	
+Tables of measures	company measures by fiscal year.tsv	108	reports_of_the_values	130816	95791	0	0	0	0	0	35025	more than 40		none	0	
+Tables of measures	company measures from report text.tsv	0	company_number	563	0	563	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Tables of measures	company measures from report text.tsv	1	side	563	0	0	0	0	0	0	563	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Tables of measures	company measures from report text.tsv	2	home_economy	563	0	0	0	0	0	0	563	30		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Tables of measures	company measures from report text.tsv	3	tier	563	0	0	0	0	0	0	563	3	A ; B ; C	none	0	
+Tables of measures	company measures from report text.tsv	4	kind	563	0	0	0	0	0	0	563	1	no code	none	0	
+Tables of measures	company measures from report text.tsv	5	year_as_named_in_the_text_run	563	37	526	0	0	0	0	0	19		none	0	
+Tables of measures	company measures from report text.tsv	6	period_end	563	63	0	0	499	0	0	1	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	1	1 of 500 filled cells are not of the class date
+Tables of measures	company measures from report text.tsv	7	months_of_the_flows	563	10	240	1	0	0	0	312	15		none	0	
+Tables of measures	company measures from report text.tsv	8	period_start_by_the_months	563	323	0	0	240	0	0	0	more than 40		none	0	
+Tables of measures	company measures from report text.tsv	9	year_of_accrual	563	323	240	0	0	0	0	0	16		none	0	
+Tables of measures	company measures from report text.tsv	10	currency	563	58	0	0	0	0	0	505	40		none	0	
+Tables of measures	company measures from report text.tsv	11	scale_basis	563	0	0	0	0	0	0	563	3	as printed: no scale is stated, the levels are left empty and a ratio assumes one scale ; in units: every scale is known ; mixed: some scales are known, some are not stated	none	0	
+Tables of measures	company measures from report text.tsv	12	levels_with_the_scale_of_another_row	563	447	0	0	0	0	0	116	more than 40		none	0	
+Tables of measures	company measures from report text.tsv	13	C01_net_income	563	43	0	520	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	14	C02_total_assets	563	44	0	519	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	15	C03_equity	563	44	0	519	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	16	C04_cash_from_operations	563	62	0	501	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	17	C07_capital_expenditure_as_read	563	139	0	424	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	18	C11_revenue	563	140	0	423	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	19	C12_physical_assets	563	137	0	426	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	20	H03_total_liabilities_calculated_as_total_assets_less_equity	563	49	0	514	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	21	H03_total_liabilities_as_read	563	268	0	295	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	22	C17_current_liabilities_as_read	563	256	0	307	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	23	C18_noncurrent_liabilities_as_read	563	507	0	56	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	24	C18_noncurrent_liabilities_calculated_as_total_less_current	563	402	0	161	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	25	report_read_again	563	157	0	0	0	0	0	406	more than 40		none	0	
+Tables of measures	company measures from report text.tsv	26	C13_if_capital_expenditure_is_its_absolute_value	563	142	0	421	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	27	C14_return_on_assets	563	91	0	472	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	28	C15_return_on_equity	563	80	0	483	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	29	C16_equity_against_total_assets	563	72	0	491	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company measures from report text.tsv	30	missing	563	181	0	0	0	0	0	382	more than 40		none	0	
+Tables of measures	company measures from report text.tsv	31	notes	563	348	0	0	0	0	0	215	18		none	0	
+Tables of measures	company values from report text.tsv	0	company_number	4831	0	4831	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Tables of measures	company values from report text.tsv	1	side	4831	0	0	0	0	0	0	4831	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Tables of measures	company values from report text.tsv	2	home_economy	4831	0	0	0	0	0	0	4831	30		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Tables of measures	company values from report text.tsv	3	kind	4831	0	0	0	0	0	0	4831	1	no code	none	0	
+Tables of measures	company values from report text.tsv	4	item	4831	0	0	0	0	0	0	4831	12	capital_expenditure ; cash_from_operations ; current_liabilities ; equity ; interest_or_investment_income ; net_income ; noncurrent_liabilities ; physical_assets ; revenue ; total_assets ; total_liabilities ; total_liabilities_and_equity	none	0	
+Tables of measures	company values from report text.tsv	5	source	4831	0	0	0	0	0	0	4831	more than 40		none	0	
+Tables of measures	company values from report text.tsv	6	number_with_its_sign	4831	3	4657	171	0	0	0	0	more than 40		none	0	
+Tables of measures	company values from report text.tsv	7	scale	4831	0	0	0	0	0	0	4831	4	millions ; not stated ; thousands ; units	none	0	
+Tables of measures	company values from report text.tsv	8	value_in_units	4831	6	0	4825	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	company values from report text.tsv	9	currency	4831	2183	0	0	0	0	0	2648	35		none	0	
+Tables of measures	company values from report text.tsv	10	period_end	4831	2287	0	0	2544	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	company values from report text.tsv	11	year	4831	71	4760	0	0	0	0	0	19		classes ('whole number',); form ^(19|20)\d\d$	0	
+Tables of measures	company values from report text.tsv	12	months	4831	3305	1524	2	0	0	0	0	7	12 ; 3 ; 5 ; 6 ; 8 ; 9 ; 9.5	none	0	
+Tables of measures	company values from report text.tsv	13	note	4831	4316	0	0	0	0	0	515	8	corrected from -753598 to -75359 (decision record, entry 459): the report prints the closing equity with a comma in the wrong place, as (75,3598); its own lines give the opening equity (69,208) and the loss of the period (6,151), which add to (75,359), and the same line gives (69,208) for the year before ; read as a legitimate missing item (decision record, entry 344): no value ; the scale (millio	none	0	
 Tables of measures	debt measures in columns, by the quarter.tsv	0	economy	4200	0	0	0	0	0	0	4200	40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
 Tables of measures	debt measures in columns, by the quarter.tsv	1	period	4200	0	0	0	0	0	4200	0	more than 40		none	0	
 Tables of measures	debt measures in columns, by the quarter.tsv	2	E01 | BIS | by the quarter	4200	148	0	4052	0	0	0	0	more than 40		none	0	
@@ -141,79 +193,92 @@ Tables of measures	economy measures.tsv	7	period	200040	0	11613	0	0	108549	79878
 Tables of measures	economy measures.tsv	8	value	200040	0	0	200040	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
 Tables of measures	economy measures.tsv	9	unit	200040	0	0	0	0	0	0	200040	15		none	0	
 Tables of measures	economy measures.tsv	10	file	200040	0	0	0	0	0	0	200040	37		none	0	
-Tables of measures	month-end prices and price changes.tsv.gz	0	company_number	59936	0	59936	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Tables of measures	month-end prices and price changes.tsv.gz	1	side	59936	0	0	0	0	0	0	59936	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Tables of measures	month-end prices and price changes.tsv.gz	2	symbol	59936	0	0	0	0	0	0	59936	more than 40		none	0	
-Tables of measures	month-end prices and price changes.tsv.gz	3	provider	59936	0	0	0	0	0	0	59936	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
-Tables of measures	month-end prices and price changes.tsv.gz	4	month	59936	0	0	0	0	59936	0	0	more than 40		classes ('month',); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	5	date	59936	0	0	0	59936	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	month-end prices and price changes.tsv.gz	6	price_as_traded	59936	0	0	59936	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	7	adjusted_price	59936	0	0	59936	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	8	dividend_cash	59936	0	0	59936	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	9	split_factor	59936	5603	0	54333	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	10	P01_1m	59936	6472	0	53464	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	11	P01_3m	59936	7366	0	52570	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	12	P01_6m	59936	8704	0	51232	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	13	P01_12m	59936	11340	0	48596	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	14	P01_24m	59936	16457	0	43479	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	15	P01_36m	59936	21223	0	38713	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	16	P01_60m	59936	29999	0	29937	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	17	P02_1m	59936	106	0	59830	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	18	P02_3m	59936	1102	0	58834	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	19	P02_6m	59936	2592	0	57344	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	20	P02_12m	59936	5527	0	54409	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	21	P02_24m	59936	11213	0	48723	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	22	P02_36m	59936	16526	0	43410	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	month-end prices and price changes.tsv.gz	23	P02_60m	59936	26321	0	33615	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Tables of measures	price files by company and symbol.tsv	0	company_number	518	0	518	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Tables of measures	price files by company and symbol.tsv	1	side	518	0	0	0	0	0	0	518	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Tables of measures	price files by company and symbol.tsv	2	symbol	518	0	0	0	0	0	0	518	more than 40		none	0	
-Tables of measures	price files by company and symbol.tsv	3	provider	518	0	0	0	0	0	0	518	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
-Tables of measures	price files by company and symbol.tsv	4	file	518	0	0	0	0	0	0	518	more than 40		none	0	
-Tables of measures	price files by company and symbol.tsv	5	first_date_in_the_file	518	0	0	0	518	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	price files by company and symbol.tsv	6	last_date_in_the_file	518	0	0	0	518	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Tables of measures	price files by company and symbol.tsv	7	key_first_trading_date	518	379	0	0	132	0	0	7	more than 40		classes ('date', 'text'); form ^(\d{4}-\d{2}-\d{2}|no date)(; (\d{4}-\d{2}-\d{2}|no date))*$	0	
-Tables of measures	price files by company and symbol.tsv	8	key_last_trading_date	518	379	0	0	132	0	0	7	more than 40		classes ('date', 'text'); form ^(\d{4}-\d{2}-\d{2}|no date)(; (\d{4}-\d{2}-\d{2}|no date))*$	0	
-Tables of measures	price files by company and symbol.tsv	9	months_in_the_window	518	0	518	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
-Tables of measures	price files by company and symbol.tsv	10	split_test_months_that_agree	518	0	518	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
-Tables of measures	price files by company and symbol.tsv	11	split_test_months_that_disagree	518	0	518	0	0	0	0	0	3	0 ; 1 ; 11	classes ('whole number',); form any	0	
-Tables of measures	price files by company and symbol.tsv	12	P01_written	518	0	0	0	0	0	0	518	2	no ; yes	none	0	
-Tables of measures	price files by company and symbol.tsv	13	file_overlaps_the_key_trading_dates	518	0	0	0	0	0	0	518	3	no ; not checked: the key has no trading date ; yes	none	0	
-Tables of measures	price files by company and symbol.tsv	14	the_file_is_the_company_s_own	518	0	0	0	0	0	0	518	5	no: the file does not lie within the key's trading dates ; no: the provider's newest row for the symbol is another holder's ; not checked: the key has no trading date ; yes: the file lies within the key's trading dates ; yes: the provider's newest row for the symbol has the key's trading dates	none	0	
-Company item values	companies and items.tsv	0	company_number	15878	0	15878	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Company item values	companies and items.tsv	1	has_file_of_tagged_facts	15878	0	0	0	0	0	0	15878	2	no ; yes	none	0	
-Company item values	companies and items.tsv	2	fiscal_year_ends_with_a_value	15878	0	15878	0	0	0	0	0	33		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	3	years_with_C02	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	4	years_with_C03	15878	0	15878	0	0	0	0	0	33		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	5	years_with_C03_owners	15878	0	15878	0	0	0	0	0	33		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	6	years_with_C04	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	7	years_with_C05	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	8	years_with_C06	15878	0	15878	0	0	0	0	0	22		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	9	years_with_C09_operating_lease_liability	15878	0	15878	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	10	years_with_C09_lease_liabilities_international	15878	0	15878	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	11	years_with_C09_finance_lease_liability	15878	0	15878	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	12	years_with_C09_future_minimum_operating_lease_payments	15878	0	15878	0	0	0	0	0	15		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	13	years_with_C10_balance_sheet_count	15878	0	15878	0	0	0	0	0	24		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	14	years_with_C10_issued	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	15	years_with_C10_weighted_average_basic	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	16	years_with_C10_weighted_average_diluted	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	17	years_with_C12	15878	0	15878	0	0	0	0	0	22		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	18	years_with_H03	15878	0	15878	0	0	0	0	0	22		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	19	years_with_B_net_interest_income	15878	0	15878	0	0	0	0	0	21		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	20	years_with_B_interest_income	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	21	years_with_B_interest_expense	15878	0	15878	0	0	0	0	0	22		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	22	years_with_B_noninterest_income	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	23	years_with_B_noninterest_expense	15878	0	15878	0	0	0	0	0	21		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	24	years_with_B_amortization_of_intangibles	15878	0	15878	0	0	0	0	0	21		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	25	years_with_B_deposits	15878	0	15878	0	0	0	0	0	19		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	26	years_with_I_premiums_earned	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	27	years_with_I_claims_and_benefits	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	28	years_with_C07	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	29	years_with_C07_wide_net	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	30	years_with_C11	15878	0	15878	0	0	0	0	0	23		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	31	years_with_C11_wide_net	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	32	years_with_C10_cover_page_count	15878	0	15878	0	0	0	0	0	19		classes ('whole number',); form any	0	
-Company item values	companies and items.tsv	33	years_with_C08 (any family)	15878	0	15878	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	0	company_number	105901	0	105901	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Tables of measures	month-end prices and price changes.tsv.gz	1	side	105901	0	0	0	0	0	0	105901	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Tables of measures	month-end prices and price changes.tsv.gz	2	symbol	105901	0	0	0	0	0	0	105901	more than 40		none	0	
+Tables of measures	month-end prices and price changes.tsv.gz	3	provider	105901	0	0	0	0	0	0	105901	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
+Tables of measures	month-end prices and price changes.tsv.gz	4	month	105901	0	0	0	0	105901	0	0	more than 40		classes ('month',); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	5	date	105901	0	0	0	105901	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	month-end prices and price changes.tsv.gz	6	price_as_traded	105901	0	0	105901	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	7	adjusted_price	105901	0	0	105901	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	8	dividend_cash	105901	0	0	105901	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	9	split_factor	105901	8648	0	97253	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	10	P01_1m	105901	10341	0	95560	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	11	P01_3m	105901	12077	0	93824	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	12	P01_6m	105901	14663	0	91238	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	13	P01_12m	105901	19746	0	86155	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	14	P01_24m	105901	29444	0	76457	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	15	P01_36m	105901	38338	0	67563	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	16	P01_60m	105901	54465	0	51436	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	17	P02_1m	105901	234	0	105667	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	18	P02_3m	105901	2140	0	103761	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	19	P02_6m	105901	4980	0	100921	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	20	P02_12m	105901	10566	0	95335	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	21	P02_24m	105901	21221	0	84680	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	22	P02_36m	105901	31022	0	74879	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	month-end prices and price changes.tsv.gz	23	P02_60m	105901	48803	0	57098	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Tables of measures	price files by company and symbol.tsv	0	company_number	991	0	991	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Tables of measures	price files by company and symbol.tsv	1	side	991	0	0	0	0	0	0	991	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Tables of measures	price files by company and symbol.tsv	2	symbol	991	0	0	0	0	0	0	991	more than 40		none	0	
+Tables of measures	price files by company and symbol.tsv	3	provider	991	0	0	0	0	0	0	991	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
+Tables of measures	price files by company and symbol.tsv	4	file	991	0	0	0	0	0	0	991	more than 40		none	0	
+Tables of measures	price files by company and symbol.tsv	5	first_date_in_the_file	991	0	0	0	991	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	price files by company and symbol.tsv	6	last_date_in_the_file	991	0	0	0	991	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Tables of measures	price files by company and symbol.tsv	7	key_first_trading_date	991	692	0	0	284	0	0	15	more than 40		classes ('date', 'text'); form ^(\d{4}-\d{2}-\d{2}|no date)(; (\d{4}-\d{2}-\d{2}|no date))*$	0	
+Tables of measures	price files by company and symbol.tsv	8	key_last_trading_date	991	692	0	0	284	0	0	15	more than 40		classes ('date', 'text'); form ^(\d{4}-\d{2}-\d{2}|no date)(; (\d{4}-\d{2}-\d{2}|no date))*$	0	
+Tables of measures	price files by company and symbol.tsv	9	months_in_the_window	991	0	991	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Tables of measures	price files by company and symbol.tsv	10	split_test_months_that_agree	991	0	991	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Tables of measures	price files by company and symbol.tsv	11	split_test_months_that_disagree	991	0	991	0	0	0	0	0	6	0 ; 1 ; 11 ; 184 ; 2 ; 20	classes ('whole number',); form any	0	
+Tables of measures	price files by company and symbol.tsv	12	P01_written	991	0	0	0	0	0	0	991	2	no ; yes	none	0	
+Tables of measures	price files by company and symbol.tsv	13	file_overlaps_the_key_trading_dates	991	0	0	0	0	0	0	991	3	no ; not checked: the key has no trading date ; yes	none	0	
+Tables of measures	price files by company and symbol.tsv	14	the_file_is_the_company_s_own	991	0	0	0	0	0	0	991	5	no: the file does not lie within the key's trading dates ; no: the provider's newest row for the symbol is another holder's ; not checked: the key has no trading date ; yes: the file lies within the key's trading dates ; yes: the provider's newest row for the symbol has the key's trading dates	none	0	
+Company item values	companies and items.tsv	0	company_number	15755	0	15755	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company item values	companies and items.tsv	1	has_file_of_tagged_facts	15755	0	0	0	0	0	0	15755	2	no ; yes	none	0	
+Company item values	companies and items.tsv	2	fiscal_year_ends_with_a_value	15755	0	15755	0	0	0	0	0	34		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	3	years_with_C02	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	4	years_with_C03	15755	0	15755	0	0	0	0	0	34		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	5	years_with_C03_owners	15755	0	15755	0	0	0	0	0	34		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	6	years_with_C04	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	7	years_with_C05	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	8	years_with_C06	15755	0	15755	0	0	0	0	0	22		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	9	years_with_C09_operating_lease_liability	15755	0	15755	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	10	years_with_C09_lease_liabilities_international	15755	0	15755	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	11	years_with_C09_finance_lease_liability	15755	0	15755	0	0	0	0	0	11	0 ; 1 ; 10 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9	classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	12	years_with_C09_future_minimum_operating_lease_payments	15755	0	15755	0	0	0	0	0	15		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	13	years_with_C10_balance_sheet_count	15755	0	15755	0	0	0	0	0	24		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	14	years_with_C10_issued	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	15	years_with_C10_weighted_average_basic	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	16	years_with_C10_weighted_average_diluted	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	17	years_with_C12	15755	0	15755	0	0	0	0	0	22		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	18	years_with_H03	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	19	years_with_C17	15755	0	15755	0	0	0	0	0	22		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	20	years_with_C18	15755	0	15755	0	0	0	0	0	22		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	21	years_with_B_net_interest_income	15755	0	15755	0	0	0	0	0	21		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	22	years_with_B_interest_income	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	23	years_with_B_interest_expense	15755	0	15755	0	0	0	0	0	22		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	24	years_with_B_noninterest_income	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	25	years_with_B_noninterest_expense	15755	0	15755	0	0	0	0	0	21		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	26	years_with_B_amortization_of_intangibles	15755	0	15755	0	0	0	0	0	21		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	27	years_with_B_deposits	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	28	years_with_B_time_deposits	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	29	years_with_B_time_deposits_due_within_a_year	15755	0	15755	0	0	0	0	0	17		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	30	years_with_B_short_term_borrowings	15755	0	15755	0	0	0	0	0	21		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	31	years_with_B_repurchase_agreements_and_federal_funds	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	32	years_with_B_repurchase_agreements	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	33	years_with_B_federal_funds_purchased	15755	0	15755	0	0	0	0	0	18		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	34	years_with_B_other_short_term_borrowings	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	35	years_with_B_debt_due_within_a_year	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	36	years_with_I_premiums_earned	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	37	years_with_I_claims_and_benefits	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	38	years_with_C07	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	39	years_with_C07_wide_net	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	40	years_with_C11	15755	0	15755	0	0	0	0	0	23		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	41	years_with_C11_wide_net	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	42	years_with_C10_cover_page_count	15755	0	15755	0	0	0	0	0	19		classes ('whole number',); form any	0	
+Company item values	companies and items.tsv	43	years_with_C08 (any family)	15755	0	15755	0	0	0	0	0	20		classes ('whole number',); form any	0	
+Company item values	current section of each report.tsv	0	company_number	113431	0	113431	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company item values	current section of each report.tsv	1	report	113431	0	0	0	0	0	0	113431	more than 40		none	0	
+Company item values	current section of each report.tsv	2	current_section	113431	0	0	0	0	0	0	113431	3	current assets tagged, current liabilities not tagged ; current liabilities tagged ; no current section tagged	none	0	
 Company item values	fiscal years corrected or left out.tsv	0	company_number	107	0	107	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 Company item values	fiscal years corrected or left out.tsv	1	fiscal_year_end	107	0	0	0	107	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
 Company item values	fiscal years corrected or left out.tsv	2	outcome	107	0	0	0	0	0	0	107	3	corrected: the equity is the one that fits the balance sheet of the same annual report (total assets less total liabilities) ; corrected: the row is read from another annual report ; left out: no annual report states values for this day that can be true together	none	0	
@@ -221,63 +286,63 @@ Company item values	fiscal years corrected or left out.tsv	3	contradictions	107	
 Company item values	fiscal years corrected or left out.tsv	4	values_that_contradict_each_other	107	0	0	0	0	0	0	107	more than 40		none	0	
 Company item values	fiscal years corrected or left out.tsv	5	report_with_the_contradiction	107	0	0	0	0	0	0	107	more than 40		none	0	
 Company item values	fiscal years corrected or left out.tsv	6	report_read_instead	107	36	0	0	0	0	0	71	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	0	company_number	1842086	0	1842086	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Company item values	item values by company and fiscal year.tsv.gz	1	fiscal_year_end	1842086	0	0	0	1842086	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company item values	item values by company and fiscal year.tsv.gz	2	item	1842086	0	0	0	0	0	0	1842086	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	3	value	1842086	0	0	1842086	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Company item values	item values by company and fiscal year.tsv.gz	4	unit	1842086	0	0	0	0	0	0	1842086	30		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	5	taxonomy	1842086	0	0	0	0	0	0	1842086	3	dei ; ifrs-full ; us-gaap	none	0	
-Company item values	item values by company and fiscal year.tsv.gz	6	tag	1842086	0	0	0	0	0	0	1842086	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	7	method	1842086	0	0	0	0	0	0	1842086	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	8	date_filed	1842086	0	0	0	1842086	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company item values	item values by company and fiscal year.tsv.gz	9	form	1842086	0	0	0	0	0	0	1842086	23		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	10	note	1842086	1592109	0	0	0	0	0	249977	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	11	report	1842086	0	0	0	0	0	0	1842086	more than 40		none	0	
-Company item values	item values by company and fiscal year.tsv.gz	12	period_start	1842086	1036274	0	0	805812	0	0	0	more than 40		none	0	
-Company item values	items.tsv	0	item	44	0	0	0	0	0	0	44	more than 40		none	0	
-Company item values	items.tsv	1	what_it_is	44	0	0	0	0	0	0	44	32		none	0	
-Company item values	items.tsv	2	period	44	0	0	0	0	0	0	44	4	date ; date of its own ; either ; year	none	0	
-Company item values	items.tsv	3	unit	44	0	0	0	0	0	0	44	2	money ; shares	none	0	
-Company item values	items.tsv	4	rule_and_tags_in_their_order	44	0	0	0	0	0	0	44	more than 40		none	0	
-Company item values	values in another unit than the row's currency.tsv	0	company_number	0	0	0	0	0	0	0	0	0		classes ('whole number',); form ^\d{1,10}$	0	
-Company item values	values in another unit than the row's currency.tsv	1	fiscal_year_end	0	0	0	0	0	0	0	0	0		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company item values	values in another unit than the row's currency.tsv	2	item	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	3	value	0	0	0	0	0	0	0	0	0		classes ('whole number', 'number'); form any	0	
-Company item values	values in another unit than the row's currency.tsv	4	unit	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	5	currency_of_the_row	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	6	taxonomy	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	7	tag	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	8	date_filed	0	0	0	0	0	0	0	0	0		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company item values	values in another unit than the row's currency.tsv	9	form	0	0	0	0	0	0	0	0	0		none	0	
-Company item values	values in another unit than the row's currency.tsv	10	report	0	0	0	0	0	0	0	0	0		none	0	
-Company profit	companies and profit.tsv	0	company_number	21024	0	21024	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Company profit	companies and profit.tsv	1	latest_name	21024	0	0	0	0	0	0	21024	more than 40		none	0	
-Company profit	companies and profit.tsv	2	industry_division	21024	0	0	0	0	0	0	21024	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
-Company profit	companies and profit.tsv	3	first_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
-Company profit	companies and profit.tsv	4	last_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
-Company profit	companies and profit.tsv	5	state	21024	0	0	0	0	0	0	21024	4	no file of tagged facts ; profit for other periods only ; profit found ; tagged facts but no profit for any period	none	0	
-Company profit	companies and profit.tsv	6	fiscal_years_with_profit	21024	0	21024	0	0	0	0	0	33		none	0	
-Company profit	companies and profit.tsv	7	first_fiscal_year_end	21024	5745	0	0	15279	0	0	0	more than 40		none	0	
-Company profit	companies and profit.tsv	8	last_fiscal_year_end	21024	5745	0	0	15279	0	0	0	more than 40		none	0	
-Company profit	companies and profit.tsv	9	methods_used	21024	5745	0	0	0	0	0	15279	32		none	0	
-Company profit	companies and profit.tsv	10	tags_in_the_file	21024	0	21024	0	0	0	0	0	more than 40		none	0	
-Company profit	companies and profit.tsv	11	other_periods_with_profit	21024	0	21024	0	0	0	0	0	23		none	0	
-Company profit	companies and profit.tsv	12	kinds_of_other_periods	21024	19612	0	0	0	0	0	1412	6	A ; A; B; C ; A; C ; B ; B; C ; C	none	0	
-Company profit	profit by company and year.tsv	0	company_number	128305	0	128305	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Company profit	profit by company and year.tsv	1	fiscal_year_end	128305	0	0	0	128305	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company profit	profit by company and year.tsv	2	profit	128305	0	0	128305	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
-Company profit	profit by company and year.tsv	3	unit	128305	0	0	0	0	0	0	128305	30		none	0	
-Company profit	profit by company and year.tsv	4	method	128305	0	0	0	0	0	0	128305	8	1 read: net income ; 2 read: profit including minority owners ; 3 read: profit under international standards ; 4 read: net income available to common shareholders ; 6 read: income from continuing operations ; 7 calculated: income before tax minus income tax ; 8 calculated: comprehensive income minus other comprehensive income ; 9 calculated: earnings per share times average shares	none	0	
-Company profit	profit by company and year.tsv	5	date_filed	128305	0	0	0	128305	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company profit	profit by company and year.tsv	6	form	128305	0	0	0	0	0	0	128305	8	10-K ; 10-K/A ; 10-KT ; 10-KT/A ; 20-F ; 20-F/A ; 40-F ; 40-F/A	none	0	
-Company profit	profit by company and year.tsv	7	period_start	128305	0	0	0	128305	0	0	0	more than 40		none	0	
-Company profit	profit by company and year.tsv	8	days_from_first_to_last_day	128305	0	128305	0	0	0	0	0	31		none	0	
-Company profit	profit by company and year.tsv	9	year_of_accrual	128305	0	128305	0	0	0	0	0	more than 40		none	0	
-Company profit	profit by company and year.tsv	10	days_in_the_year_of_accrual	128305	0	128305	0	0	0	0	0	more than 40		none	0	
-Company profit	profit by company and year.tsv	11	report	128305	0	0	0	0	0	0	128305	more than 40		none	0	
-Company profit	profit by company and year.tsv	12	fiscal_year_before	128305	16583	0	0	111722	0	0	0	more than 40		none	0	
-Company profit	profit by company and year.tsv	13	days_between_the_fiscal_year_before_and_this_period	128305	16583	111722	0	0	0	0	0	13		none	0	
-Company profit	profit by company and year.tsv	14	days_shared_with_another_period	128305	0	128305	0	0	0	0	0	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	0	company_number	2163897	0	2163897	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company item values	item values by company and fiscal year.tsv.gz	1	fiscal_year_end	2163897	0	0	0	2163897	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company item values	item values by company and fiscal year.tsv.gz	2	item	2163897	0	0	0	0	0	0	2163897	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	3	value	2163897	0	0	2163897	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Company item values	item values by company and fiscal year.tsv.gz	4	unit	2163897	0	0	0	0	0	0	2163897	33		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	5	taxonomy	2163897	0	0	0	0	0	0	2163897	3	dei ; ifrs-full ; us-gaap	none	0	
+Company item values	item values by company and fiscal year.tsv.gz	6	tag	2163897	0	0	0	0	0	0	2163897	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	7	method	2163897	0	0	0	0	0	0	2163897	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	8	date_filed	2163897	0	0	0	2163897	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company item values	item values by company and fiscal year.tsv.gz	9	form	2163897	0	0	0	0	0	0	2163897	23		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	10	note	2163897	1880765	0	0	0	0	0	283132	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	11	report	2163897	0	0	0	0	0	0	2163897	more than 40		none	0	
+Company item values	item values by company and fiscal year.tsv.gz	12	period_start	2163897	1340587	0	0	823310	0	0	0	more than 40		none	0	
+Company item values	items.tsv	0	item	54	0	0	0	0	0	0	54	more than 40		none	0	
+Company item values	items.tsv	1	what_it_is	54	0	0	0	0	0	0	54	more than 40		none	0	
+Company item values	items.tsv	2	period	54	0	0	0	0	0	0	54	4	date ; date of its own ; either ; year	none	0	
+Company item values	items.tsv	3	unit	54	0	0	0	0	0	0	54	2	money ; shares	none	0	
+Company item values	items.tsv	4	rule_and_tags_in_their_order	54	0	0	0	0	0	0	54	more than 40		none	0	
+Company item values	values in another unit than the row's currency.tsv	0	company_number	3	0	3	0	0	0	0	0	2	1362988 ; 766421	classes ('whole number',); form ^\d{1,10}$	0	
+Company item values	values in another unit than the row's currency.tsv	1	fiscal_year_end	3	0	0	0	3	0	0	0	3	2011-12-31 ; 2022-12-31 ; 2023-12-31	classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company item values	values in another unit than the row's currency.tsv	2	item	3	0	0	0	0	0	0	3	1	C08 total: purchase obligations	none	0	
+Company item values	values in another unit than the row's currency.tsv	3	value	3	0	0	3	0	0	0	0	3	1.00 ; 204.00 ; 240.00	classes ('whole number', 'number'); form any	0	
+Company item values	values in another unit than the row's currency.tsv	4	unit	3	0	0	0	0	0	0	3	2	Aircraft ; aircraft	none	0	
+Company item values	values in another unit than the row's currency.tsv	5	currency_of_the_row	3	0	0	0	0	0	0	3	1	USD	none	0	
+Company item values	values in another unit than the row's currency.tsv	6	taxonomy	3	0	0	0	0	0	0	3	1	us-gaap	none	0	
+Company item values	values in another unit than the row's currency.tsv	7	tag	3	0	0	0	0	0	0	3	1	UnrecordedUnconditionalPurchaseObligationMinimumQuantityRequired	none	0	
+Company item values	values in another unit than the row's currency.tsv	8	date_filed	3	0	0	0	3	0	0	0	3	2012-02-29 ; 2023-02-13 ; 2024-02-14	classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company item values	values in another unit than the row's currency.tsv	9	form	3	0	0	0	0	0	0	3	1	10-K	none	0	
+Company item values	values in another unit than the row's currency.tsv	10	report	3	0	0	0	0	0	0	3	3	0000766421-23-000009 ; 0000766421-24-000012 ; 0001193125-12-088439	none	0	
+Company profit	companies and profit.tsv	0	company_number	20901	0	20901	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company profit	companies and profit.tsv	1	latest_name	20901	0	0	0	0	0	0	20901	more than 40		none	0	
+Company profit	companies and profit.tsv	2	industry_division	20901	0	0	0	0	0	0	20901	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Company profit	companies and profit.tsv	3	first_quarter	20901	0	0	0	0	0	20901	0	more than 40		none	0	
+Company profit	companies and profit.tsv	4	last_quarter	20901	0	0	0	0	0	20901	0	more than 40		none	0	
+Company profit	companies and profit.tsv	5	state	20901	0	0	0	0	0	0	20901	4	no file of tagged facts ; profit for other periods only ; profit found ; tagged facts but no profit for any period	none	0	
+Company profit	companies and profit.tsv	6	fiscal_years_with_profit	20901	0	20901	0	0	0	0	0	34		none	0	
+Company profit	companies and profit.tsv	7	first_fiscal_year_end	20901	5338	0	0	15563	0	0	0	more than 40		none	0	
+Company profit	companies and profit.tsv	8	last_fiscal_year_end	20901	5338	0	0	15563	0	0	0	more than 40		none	0	
+Company profit	companies and profit.tsv	9	methods_used	20901	5338	0	0	0	0	0	15563	32		none	0	
+Company profit	companies and profit.tsv	10	tags_in_the_file	20901	0	20901	0	0	0	0	0	more than 40		none	0	
+Company profit	companies and profit.tsv	11	other_periods_with_profit	20901	0	20901	0	0	0	0	0	23		none	0	
+Company profit	companies and profit.tsv	12	kinds_of_other_periods	20901	19489	0	0	0	0	0	1412	6	A ; A; B; C ; A; C ; B ; B; C ; C	none	0	
+Company profit	profit by company and year.tsv	0	company_number	131184	0	131184	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company profit	profit by company and year.tsv	1	fiscal_year_end	131184	0	0	0	131184	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company profit	profit by company and year.tsv	2	profit	131184	0	0	131184	0	0	0	0	more than 40		classes ('whole number', 'number'); form any	0	
+Company profit	profit by company and year.tsv	3	unit	131184	0	0	0	0	0	0	131184	32		none	0	
+Company profit	profit by company and year.tsv	4	method	131184	0	0	0	0	0	0	131184	8	1 read: net income ; 2 read: profit including minority owners ; 3 read: profit under international standards ; 4 read: net income available to common shareholders ; 6 read: income from continuing operations ; 7 calculated: income before tax minus income tax ; 8 calculated: comprehensive income minus other comprehensive income ; 9 calculated: earnings per share times average shares	none	0	
+Company profit	profit by company and year.tsv	5	date_filed	131184	0	0	0	131184	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company profit	profit by company and year.tsv	6	form	131184	0	0	0	0	0	0	131184	8	10-K ; 10-K/A ; 10-KT ; 10-KT/A ; 20-F ; 20-F/A ; 40-F ; 40-F/A	none	0	
+Company profit	profit by company and year.tsv	7	period_start	131184	0	0	0	131184	0	0	0	more than 40		none	0	
+Company profit	profit by company and year.tsv	8	days_from_first_to_last_day	131184	0	131184	0	0	0	0	0	31		none	0	
+Company profit	profit by company and year.tsv	9	year_of_accrual	131184	0	131184	0	0	0	0	0	more than 40		none	0	
+Company profit	profit by company and year.tsv	10	days_in_the_year_of_accrual	131184	0	131184	0	0	0	0	0	more than 40		none	0	
+Company profit	profit by company and year.tsv	11	report	131184	0	0	0	0	0	0	131184	more than 40		none	0	
+Company profit	profit by company and year.tsv	12	fiscal_year_before	131184	16903	0	0	114281	0	0	0	more than 40		none	0	
+Company profit	profit by company and year.tsv	13	days_between_the_fiscal_year_before_and_this_period	131184	16903	114281	0	0	0	0	0	13		none	0	
+Company profit	profit by company and year.tsv	14	days_shared_with_another_period	131184	0	131184	0	0	0	0	0	more than 40		none	0	
 Company profit	profit for other periods.tsv	0	company_number	10318	0	10318	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 Company profit	profit for other periods.tsv	1	period_start	10318	0	0	0	10318	0	0	0	more than 40		none	0	
 Company profit	profit for other periods.tsv	2	period_end	10318	0	0	0	10318	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
@@ -313,7 +378,7 @@ Collection coverage	companies.tsv	5	group	21317	0	0	0	0	0	0	21317	7	no data on a
 Collection coverage	companies.tsv	6	processed	21317	0	0	0	0	0	0	21317	2	no ; yes	none	0	
 Collection coverage	companies.tsv	7	profit_figure	21317	0	0	0	0	0	0	21317	2	no ; yes	none	0	
 Collection coverage	companies.tsv	8	covered	21317	0	0	0	0	0	0	21317	2	no ; yes	none	0	
-Collection coverage	companies.tsv	9	reason	21317	0	0	0	0	0	0	21317	13		none	0	
+Collection coverage	companies.tsv	9	reason	21317	0	0	0	0	0	0	21317	11	in coverage ; left out at the student's order (entries 459, 461 and 465): R6 every fiscal year end of the company holds values that cannot be true together, and the files on disk do not say which value is wrong: the company has no row ; left out at the student's order (entries 459, 461 and 465): R7 a measure value read from the report's text has no scale that the files on disk establish reliably ;	none	0	
 Collection coverage	companies.tsv	10	data_path	21317	0	0	0	0	0	0	21317	5	none of these ; report text ; statement files only ; tagged facts, no profit by fiscal year ; tagged facts, profit by fiscal year	none	0	
 Collection coverage	economies.tsv	0	home_economy	77	0	0	0	0	0	0	77	more than 40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
 Collection coverage	economies.tsv	1	name	77	0	0	0	0	0	0	77	more than 40		none	0	
@@ -323,7 +388,7 @@ Collection coverage	economies.tsv	4	tier_covered	77	0	0	0	0	0	0	77	2	no ; yes	no
 Collection coverage	economies.tsv	5	covered	77	0	0	0	0	0	0	77	2	no ; yes	none	0	
 Collection coverage	economies.tsv	6	reason	77	0	0	0	0	0	0	77	7	in coverage ; no home economy ; tier A is covered, but none of its companies is (entry 394) ; tier B is covered, but none of its companies is (entry 394) ; tier C is covered, but none of its companies is (entry 394) ; tier D: yearly series only ; tier E: less than yearly series	none	0	
 Collection coverage	economies.tsv	7	companies	77	0	77	0	0	0	0	0	37		none	0	
-Collection coverage	economies.tsv	8	companies_covered	77	0	77	0	0	0	0	0	37		none	0	
+Collection coverage	economies.tsv	8	companies_covered	77	0	77	0	0	0	0	0	36		none	0	
 Collection coverage	economies.tsv	9	with_profit_by_fiscal_year	77	0	77	0	0	0	0	0	35		none	0	
 Collection coverage	economies.tsv	10	with_5_or_more_fiscal_years_of_profit_and_price	77	0	77	0	0	0	0	0	28		none	0	
 Collection coverage	economies.tsv	11	bis_quarters_of_64_government_debt	77	0	77	0	0	0	0	0	2	0 ; 64	none	0	
@@ -369,6 +434,42 @@ Company list	companies (as it stood until 2026-12-01 07.58, with the 128 compani
 Company list	companies (as it stood until 2026-12-01 07.58, with the 128 companies that were then taken out as left out; superseded).tsv	9	size_category	21152	4420	0	0	0	0	0	16732	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
 Company list	companies (as it stood until 2026-12-01 07.58, with the 128 companies that were then taken out as left out; superseded).tsv	10	labels_from_statement_file	21152	4490	0	0	0	0	0	16662	more than 40		none	0	
 Company list	companies (as it stood until 2026-12-01 07.58, with the 128 companies that were then taken out as left out; superseded).tsv	11	names_with_quarters	21152	0	0	0	0	0	0	21152	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	0	company_number	21024	0	21024	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	1	latest_name	21024	0	0	0	0	0	0	21024	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	2	first_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	3	last_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	4	quarters_with_report	21024	0	21024	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	5	first_leaving_form_date	21024	8944	0	0	12080	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	6	industry_code	21024	4490	16534	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	7	industry_division	21024	0	0	0	0	0	0	21024	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	8	country_of_business_address	21024	4414	0	0	0	0	0	16610	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	9	size_category	21024	4415	0	0	0	0	0	16609	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	10	labels_from_statement_file	21024	4490	0	0	0	0	0	16534	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 12.58, before 292 companies were put back; superseded).tsv	11	names_with_quarters	21024	0	0	0	0	0	0	21024	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	0	company_number	21316	0	21316	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	1	latest_name	21316	0	0	0	0	0	0	21316	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	2	first_quarter	21316	0	0	0	0	0	21316	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	3	last_quarter	21316	0	0	0	0	0	21316	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	4	quarters_with_report	21316	0	21316	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	5	first_leaving_form_date	21316	9104	0	0	12212	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	6	industry_code	21316	4490	16826	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	7	industry_division	21316	0	0	0	0	0	0	21316	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	8	country_of_business_address	21316	4414	0	0	0	0	0	16902	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	9	size_category	21316	4430	0	0	0	0	0	16886	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	10	labels_from_statement_file	21316	4490	0	0	0	0	0	16826	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 17.41, with the 407 companies that were then taken out as left out; superseded).tsv	11	names_with_quarters	21316	0	0	0	0	0	0	21316	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	0	company_number	20909	0	20909	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	1	latest_name	20909	0	0	0	0	0	0	20909	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	2	first_quarter	20909	0	0	0	0	0	20909	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	3	last_quarter	20909	0	0	0	0	0	20909	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	4	quarters_with_report	20909	0	20909	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	5	first_leaving_form_date	20909	8906	0	0	12003	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	6	industry_code	20909	4083	16826	0	0	0	0	0	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	7	industry_division	20909	0	0	0	0	0	0	20909	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	8	country_of_business_address	20909	4007	0	0	0	0	0	16902	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	9	size_category	20909	4023	0	0	0	0	0	16886	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	10	labels_from_statement_file	20909	4083	0	0	0	0	0	16826	more than 40		none	0	
+Company list	companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv	11	names_with_quarters	20909	0	0	0	0	0	0	20909	more than 40		none	0	
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	0	company_number	21317	0	21317	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	1	latest_name	21317	0	0	0	0	0	0	21317	more than 40		none	0	
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	2	first_quarter	21317	0	0	0	0	0	21317	0	more than 40		none	0	
@@ -381,34 +482,58 @@ Company list	companies (industry codes from one file a year; superseded 2026-11-
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	9	size_category	21317	6475	0	0	0	0	0	14842	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	10	labels_from_statement_file	21317	6327	0	0	0	0	0	14990	18		none	0	
 Company list	companies (industry codes from one file a year; superseded 2026-11-25 18.55).tsv	11	names_with_quarters	21317	0	0	0	0	0	0	21317	more than 40		none	0	
-Company list	companies.tsv	0	company_number	21024	0	21024	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Company list	companies.tsv	1	latest_name	21024	0	0	0	0	0	0	21024	more than 40		none	0	
-Company list	companies.tsv	2	first_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
-Company list	companies.tsv	3	last_quarter	21024	0	0	0	0	0	21024	0	more than 40		none	0	
-Company list	companies.tsv	4	quarters_with_report	21024	0	21024	0	0	0	0	0	more than 40		none	0	
-Company list	companies.tsv	5	first_leaving_form_date	21024	8944	0	0	12080	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
-Company list	companies.tsv	6	industry_code	21024	4490	16534	0	0	0	0	0	more than 40		none	0	
-Company list	companies.tsv	7	industry_division	21024	0	0	0	0	0	0	21024	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
-Company list	companies.tsv	8	country_of_business_address	21024	4414	0	0	0	0	0	16610	more than 40		none	0	
-Company list	companies.tsv	9	size_category	21024	4415	0	0	0	0	0	16609	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
-Company list	companies.tsv	10	labels_from_statement_file	21024	4490	0	0	0	0	0	16534	more than 40		none	0	
-Company list	companies.tsv	11	names_with_quarters	21024	0	0	0	0	0	0	21024	more than 40		none	0	
+Company list	companies.tsv	0	company_number	20901	0	20901	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Company list	companies.tsv	1	latest_name	20901	0	0	0	0	0	0	20901	more than 40		none	0	
+Company list	companies.tsv	2	first_quarter	20901	0	0	0	0	0	20901	0	more than 40		none	0	
+Company list	companies.tsv	3	last_quarter	20901	0	0	0	0	0	20901	0	more than 40		none	0	
+Company list	companies.tsv	4	quarters_with_report	20901	0	20901	0	0	0	0	0	more than 40		none	0	
+Company list	companies.tsv	5	first_leaving_form_date	20901	8901	0	0	12000	0	0	0	more than 40		classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
+Company list	companies.tsv	6	industry_code	20901	4083	16818	0	0	0	0	0	more than 40		none	0	
+Company list	companies.tsv	7	industry_division	20901	0	0	0	0	0	0	20901	11	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; public administration and other ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Company list	companies.tsv	8	country_of_business_address	20901	4007	0	0	0	0	0	16894	more than 40		none	0	
+Company list	companies.tsv	9	size_category	20901	4023	0	0	0	0	0	16878	5	1-LAF ; 2-ACC ; 3-SRA ; 4-NON ; 5-SML	none	0	
+Company list	companies.tsv	10	labels_from_statement_file	20901	4083	0	0	0	0	0	16818	more than 40		none	0	
+Company list	companies.tsv	11	names_with_quarters	20901	0	0	0	0	0	0	20901	more than 40		none	0	
 Price collection	feature weights.tsv	0	feature	22	0	0	0	0	0	0	22	7	(a company's years) ; (price outcome) ; home_economy ; industry_division ; kind ; listing ; size	none	0	
 Price collection	feature weights.tsv	1	outcome	22	0	0	0	0	0	0	22	6	O1 share of fiscal years with a profit above zero ; O2 share of pairs of fiscal years in which profit rose ; O3 share of calendar years in which the adjusted price rose ; rho: correlation between the fiscal years of one company, profit above zero ; training companies with O3 on disk; it joins the weights from 200 ; weight used by the queue: mean of the shares	none	0	
-Price collection	feature weights.tsv	2	training_companies	22	5	17	0	0	0	0	0	4	10203 ; 11389 ; 337 ; 8988	classes ('whole number',); form any	0	
-Price collection	feature weights.tsv	3	levels	22	7	15	0	0	0	0	0	8	10 ; 11 ; 2 ; 3 ; 44 ; 5 ; 52 ; 57	classes ('whole number',); form any	0	
+Price collection	feature weights.tsv	2	training_companies	22	5	17	0	0	0	0	0	4	10427 ; 11615 ; 615 ; 9198	classes ('whole number',); form any	0	
+Price collection	feature weights.tsv	3	levels	22	7	15	0	0	0	0	0	8	10 ; 11 ; 2 ; 3 ; 45 ; 5 ; 52 ; 58	classes ('whole number',); form any	0	
 Price collection	feature weights.tsv	4	variance_between_levels	22	7	0	15	0	0	0	0	15		none	0	
 Price collection	feature weights.tsv	5	variance_within_levels	22	7	0	15	0	0	0	0	15		none	0	
 Price collection	feature weights.tsv	6	share_between_levels	22	1	0	21	0	0	0	0	21		none	0	
-Price collection	fetch log.tsv	0	moment	543	0	543	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
-Price collection	fetch log.tsv	1	time	543	0	0	0	0	0	0	543	more than 40		none	0	
-Price collection	fetch log.tsv	2	provider	543	0	0	0	0	0	0	543	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
-Price collection	fetch log.tsv	3	rank	543	0	543	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
-Price collection	fetch log.tsv	4	company_number	543	0	543	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Price collection	fetch log.tsv	5	symbol	543	0	0	0	0	0	0	543	more than 40		none	0	
-Price collection	fetch log.tsv	6	outcome	543	0	0	0	0	0	0	543	2	accepted ; no such symbol	none	0	
-Price collection	fetch log.tsv	7	file	543	1	0	0	0	0	0	542	more than 40		none	0	
-Price collection	fetch log.tsv	8	note	543	0	0	0	0	0	0	543	more than 40		none	0	
+Price collection	fetch log.tsv	0	moment	968	0	968	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Price collection	fetch log.tsv	1	time	968	0	0	0	0	0	0	968	more than 40		none	0	
+Price collection	fetch log.tsv	2	provider	968	0	0	0	0	0	0	968	2	Alpha Vantage ; Tiingo	classes ('text',); form ^(Tiingo|Alpha Vantage)$	0	
+Price collection	fetch log.tsv	3	rank	968	0	968	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Price collection	fetch log.tsv	4	company_number	968	0	968	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Price collection	fetch log.tsv	5	symbol	968	0	0	0	0	0	0	968	more than 40		none	0	
+Price collection	fetch log.tsv	6	outcome	968	0	0	0	0	0	0	968	2	accepted ; no such symbol	none	0	
+Price collection	fetch log.tsv	7	file	968	1	0	0	0	0	0	967	more than 40		none	0	
+Price collection	fetch log.tsv	8	note	968	0	0	0	0	0	0	968	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	0	rank	8181	0	8181	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	1	company_number	8181	0	8181	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	2	state	8181	0	0	0	0	0	0	8181	1	to fetch	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	3	side	8181	0	0	0	0	0	0	8181	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	4	home_economy	8181	0	0	0	0	0	0	8181	33		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	5	industry_division	8181	0	0	0	0	0	0	8181	10	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	6	size	8181	0	0	0	0	0	0	8181	6	1 to 10 billion ; 10 billion or more ; 10 to 100 million ; 100 million to 1 billion ; below 10 million ; not on file	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	7	kind	8181	0	0	0	0	0	0	8181	5	all other companies ; banks and lenders ; insurers ; no code ; other finance	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	8	listing	8181	0	0	0	0	0	0	8181	2	current ticker ; ended stock only	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	9	fiscal_years_with_profit_and_a_listed_price	8181	0	8181	0	0	0	0	0	21		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	10	band_of_years	8181	0	0	0	0	0	0	8181	5	1 to 2 years ; 11 years or more ; 3 to 5 years ; 6 to 10 years ; no year	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	11	fifth_of_return_on_assets	8181	397	0	0	0	0	0	7784	6	1st fifth ; 2nd fifth ; 3rd fifth ; 4th fifth ; 5th fifth ; no value	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	12	fifth_of_return_on_equity	8181	397	0	0	0	0	0	7784	6	1st fifth ; 2nd fifth ; 3rd fifth ; 4th fifth ; 5th fifth ; no value	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	13	fifth_of_equity_against_total_assets	8181	397	0	0	0	0	0	7784	6	1st fifth ; 2nd fifth ; 3rd fifth ; 4th fifth ; 5th fifth ; no value	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	14	fifth_of_free_cash_flow_against_total_assets	8181	397	0	0	0	0	0	7784	6	1st fifth ; 2nd fifth ; 3rd fifth ; 4th fifth ; 5th fifth ; no value	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	15	symbols_to_fetch	8181	0	0	0	0	0	0	8181	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	16	symbols_to_fetch_so_far	8181	0	8181	0	0	0	0	0	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	17	symbols_to_fetch_that_are_current_in_the_key	8181	2616	0	0	0	0	0	5565	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	18	chance_at_the_symbols_planned	8181	0	0	8181	0	0	0	0	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	19	keyed_fraction	8181	0	0	8181	0	0	0	0	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	20	place_in_the_draw_keyed_fraction_divided_by_chance	8181	397	0	7784	0	0	0	0	more than 40		none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	21	symbols_planned_when_built	8181	0	8181	0	0	0	0	0	1	568	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	22	power	8181	0	0	8181	0	0	0	0	1	1.0	none	0	
+Price collection	price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv	23	in_the_stretch_planned	8181	0	0	0	0	0	0	8181	2	no ; yes	none	0	
 Price collection	price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv	0	rank	8071	0	8071	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
 Price collection	price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv	1	company_number	8071	0	8071	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 Price collection	price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv	2	state	8071	0	0	0	0	0	0	8071	1	to fetch	none	0	
@@ -505,46 +630,46 @@ Price collection	price queue of the keyed draw.tsv	20	place_in_the_draw_keyed_fr
 Price collection	price queue of the keyed draw.tsv	21	symbols_planned_when_built	8181	0	8181	0	0	0	0	0	1	568	none	0	
 Price collection	price queue of the keyed draw.tsv	22	power	8181	0	0	8181	0	0	0	0	1	1.0	none	0	
 Price collection	price queue of the keyed draw.tsv	23	in_the_stretch_planned	8181	0	0	0	0	0	0	8181	2	no ; yes	none	0	
-Price collection	price queue.tsv	0	rank	8336	0	8336	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
-Price collection	price queue.tsv	1	company_number	8336	0	8336	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Price collection	price queue.tsv	2	state	8336	0	0	0	0	0	0	8336	2	prices on disk ; to fetch	none	0	
-Price collection	price queue.tsv	3	side	8336	0	0	0	0	0	0	8336	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Price collection	price queue.tsv	4	home_economy	8336	0	0	0	0	0	0	8336	more than 40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
-Price collection	price queue.tsv	5	industry_division	8336	0	0	0	0	0	0	8336	10	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
-Price collection	price queue.tsv	6	size	8336	0	0	0	0	0	0	8336	6	1 to 10 billion ; 10 billion or more ; 10 to 100 million ; 100 million to 1 billion ; below 10 million ; not on file	none	0	
-Price collection	price queue.tsv	7	kind	8336	0	0	0	0	0	0	8336	5	all other companies ; banks and lenders ; insurers ; no code ; other finance	none	0	
-Price collection	price queue.tsv	8	listing	8336	0	0	0	0	0	0	8336	2	current ticker ; ended stock only	none	0	
-Price collection	price queue.tsv	9	fiscal_years_with_profit_and_a_listed_price	8336	0	8336	0	0	0	0	0	21		none	0	
-Price collection	price queue.tsv	10	effective_count	8336	0	0	8336	0	0	0	0	21		none	0	
-Price collection	price queue.tsv	11	symbols_to_fetch	8336	480	0	0	0	0	0	7856	more than 40		none	0	
-Price collection	price queue.tsv	12	symbols_to_fetch_so_far	8336	0	8336	0	0	0	0	0	more than 40		none	0	
-Price collection	price queue.tsv	13	symbols_to_fetch_that_are_current_in_the_key	8336	3024	0	0	0	0	0	5312	more than 40		none	0	
-Price collection	price queue.tsv	14	gain_of_F_per_symbol_when_taken	8336	0	0	8336	0	0	0	0	more than 40		none	0	
-Price collection	price queue.tsv	15	percent_of_F_so_far	8336	8169	0	167	0	0	0	0	more than 40		none	0	
+Price collection	price queue.tsv	0	rank	8542	0	8542	0	0	0	0	0	more than 40		classes ('whole number',); form any	0	
+Price collection	price queue.tsv	1	company_number	8542	0	8542	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Price collection	price queue.tsv	2	state	8542	0	0	0	0	0	0	8542	2	prices on disk ; to fetch	none	0	
+Price collection	price queue.tsv	3	side	8542	0	0	0	0	0	0	8542	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Price collection	price queue.tsv	4	home_economy	8542	0	0	0	0	0	0	8542	more than 40		classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Price collection	price queue.tsv	5	industry_division	8542	0	0	0	0	0	0	8542	10	construction ; farming, forestry, fishing ; finance, insurance, real estate ; manufacturing ; mining ; no code ; retail trade ; services ; transport and utilities ; wholesale trade	none	0	
+Price collection	price queue.tsv	6	size	8542	0	0	0	0	0	0	8542	6	1 to 10 billion ; 10 billion or more ; 10 to 100 million ; 100 million to 1 billion ; below 10 million ; not on file	none	0	
+Price collection	price queue.tsv	7	kind	8542	0	0	0	0	0	0	8542	5	all other companies ; banks and lenders ; insurers ; no code ; other finance	none	0	
+Price collection	price queue.tsv	8	listing	8542	0	0	0	0	0	0	8542	2	current ticker ; ended stock only	none	0	
+Price collection	price queue.tsv	9	fiscal_years_with_profit_and_a_listed_price	8542	0	8542	0	0	0	0	0	21		none	0	
+Price collection	price queue.tsv	10	effective_count	8542	0	0	8542	0	0	0	0	21		none	0	
+Price collection	price queue.tsv	11	symbols_to_fetch	8542	907	0	0	0	0	0	7635	more than 40		none	0	
+Price collection	price queue.tsv	12	symbols_to_fetch_so_far	8542	0	8542	0	0	0	0	0	more than 40		none	0	
+Price collection	price queue.tsv	13	symbols_to_fetch_that_are_current_in_the_key	8542	3343	0	0	0	0	0	5199	more than 40		none	0	
+Price collection	price queue.tsv	14	gain_of_F_per_symbol_when_taken	8542	0	0	8542	0	0	0	0	more than 40		none	0	
+Price collection	price queue.tsv	15	percent_of_F_so_far	8542	8371	0	171	0	0	0	0	more than 40		none	0	
 Price collection	queue - what a stretch from the start holds.tsv	0	order	18	0	0	0	0	0	0	18	2	a keyed random order of the same companies ; this queue	none	0	
-Price collection	queue - what a stretch from the start holds.tsv	1	symbols_allowed	18	0	18	0	0	0	0	0	9	100 ; 1000 ; 1250 ; 250 ; 2500 ; 493 ; 500 ; 5000 ; 9550	none	0	
-Price collection	queue - what a stretch from the start holds.tsv	2	symbols_used	18	0	18	0	0	0	0	0	11	100 ; 1000 ; 1250 ; 249 ; 250 ; 2500 ; 491 ; 493 ; 500 ; 5000 ; 9550	none	0	
-Price collection	queue - what a stretch from the start holds.tsv	3	companies	18	0	18	0	0	0	0	0	16		none	0	
-Price collection	queue - what a stretch from the start holds.tsv	4	home_economies	18	0	18	0	0	0	0	0	10	13 ; 16 ; 17 ; 19 ; 24 ; 27 ; 29 ; 30 ; 32 ; 9	none	0	
-Price collection	queue - what a stretch from the start holds.tsv	5	home_economies_with_5_or_more	18	0	18	0	0	0	0	0	10	1 ; 13 ; 17 ; 18 ; 20 ; 3 ; 5 ; 6 ; 8 ; 9	none	0	
-Price collection	queue - what a stretch from the start holds.tsv	6	outside_the_united_states	18	0	18	0	0	0	0	0	17		none	0	
-Price collection	queue - what a stretch from the start holds.tsv	7	industry_divisions	18	0	18	0	0	0	0	0	3	10 ; 7 ; 9	none	0	
+Price collection	queue - what a stretch from the start holds.tsv	1	symbols_allowed	18	0	18	0	0	0	0	0	9	100 ; 1000 ; 1250 ; 250 ; 2500 ; 493 ; 500 ; 5000 ; 9336	none	0	
+Price collection	queue - what a stretch from the start holds.tsv	2	symbols_used	18	0	18	0	0	0	0	0	12	100 ; 1000 ; 1250 ; 248 ; 250 ; 2500 ; 493 ; 498 ; 4999 ; 500 ; 5000 ; 9336	none	0	
+Price collection	queue - what a stretch from the start holds.tsv	3	companies	18	0	18	0	0	0	0	0	17		none	0	
+Price collection	queue - what a stretch from the start holds.tsv	4	home_economies	18	0	18	0	0	0	0	0	10	12 ; 15 ; 16 ; 18 ; 23 ; 28 ; 30 ; 31 ; 33 ; 8	none	0	
+Price collection	queue - what a stretch from the start holds.tsv	5	home_economies_with_5_or_more	18	0	18	0	0	0	0	0	8	13 ; 17 ; 2 ; 20 ; 4 ; 5 ; 8 ; 9	none	0	
+Price collection	queue - what a stretch from the start holds.tsv	6	outside_the_united_states	18	0	18	0	0	0	0	0	16		none	0	
+Price collection	queue - what a stretch from the start holds.tsv	7	industry_divisions	18	0	18	0	0	0	0	0	4	10 ; 7 ; 8 ; 9	none	0	
 Price collection	queue - what a stretch from the start holds.tsv	8	sizes	18	0	18	0	0	0	0	0	2	5 ; 6	none	0	
 Price collection	queue - what a stretch from the start holds.tsv	9	kinds	18	0	18	0	0	0	0	0	2	4 ; 5	none	0	
 Price collection	queue - what a stretch from the start holds.tsv	10	ended_listings	18	0	18	0	0	0	0	0	16		none	0	
-Price collection	queue - what a stretch from the start holds.tsv	11	test_side	18	0	18	0	0	0	0	0	17		none	0	
+Price collection	queue - what a stretch from the start holds.tsv	11	test_side	18	0	18	0	0	0	0	0	15		none	0	
 Price collection	queue - what a stretch from the start holds.tsv	12	percent_of_F_of_the_whole_order	18	0	0	18	0	0	0	0	17		none	0	
-Price collection	symbols without prices of their company.tsv	0	company_number	184	0	184	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
-Price collection	symbols without prices of their company.tsv	1	side	184	0	0	0	0	0	0	184	2	test ; training	classes ('text',); form ^(training|test)$	0	
-Price collection	symbols without prices of their company.tsv	2	home_economy	184	0	0	0	0	0	0	184	10	CA ; CH ; CL ; CN ; GB ; HK ; IE ; IL ; SG ; US	classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
-Price collection	symbols without prices of their company.tsv	3	listing	184	0	0	0	0	0	0	184	2	current ticker ; ended stock only	none	0	
-Price collection	symbols without prices of their company.tsv	4	symbol	184	0	0	0	0	0	0	184	more than 40		none	0	
-Price collection	symbols without prices of their company.tsv	5	reason	184	0	0	0	0	0	0	184	3	not asked for: the provider's list holds the symbol only for dates outside the company's trading dates in the key ; the file on disk holds no row of prices ; the file on disk holds other dates than the company's trading dates in the key	none	0	
-Price collection	symbols without prices of their company.tsv	6	trading_dates_in_the_key	184	0	0	0	0	0	0	184	more than 40		none	0	
-Price collection	symbols without prices of their company.tsv	7	dates_in_the_providers_list	184	0	0	0	0	0	0	184	more than 40		none	0	
-Price collection	symbols without prices of their company.tsv	8	file_on_disk	184	171	0	0	0	0	0	13	13		none	0	
-Price collection	symbols without prices of their company.tsv	9	dates_in_the_file	184	173	0	0	0	0	0	11	11	2018-07-31 to 2026-11-25 ; 2019-04-30 to 2026-11-27 ; 2020-06-30 to 2026-11-30 ; 2021-03-31 to 2022-12-30 ; 2021-06-30 to 2026-11-30 ; 2021-07-30 to 2026-11-30 ; 2024-07-24 to 2026-05-07 ; 2024-10-31 to 2026-11-30 ; 2025-03-31 to 2026-11-30 ; 2025-07-31 to 2026-11-30 ; 2025-09-30 to 2026-11-30	none	0	
-Price collection	symbols without prices of their company.tsv	10	state_of_the_company	184	0	0	0	0	0	0	184	3	no prices of its own from the two providers ; prices on disk under another symbol ; to fetch under another symbol	none	0	
+Price collection	symbols without prices of their company.tsv	0	company_number	190	0	190	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Price collection	symbols without prices of their company.tsv	1	side	190	0	0	0	0	0	0	190	2	test ; training	classes ('text',); form ^(training|test)$	0	
+Price collection	symbols without prices of their company.tsv	2	home_economy	190	0	0	0	0	0	0	190	11	AU ; CA ; CH ; CL ; CN ; GB ; HK ; IE ; IL ; SG ; US	classes ('text',); form ^([A-Z]{2}|\(none\))$	0	
+Price collection	symbols without prices of their company.tsv	3	listing	190	0	0	0	0	0	0	190	2	current ticker ; ended stock only	none	0	
+Price collection	symbols without prices of their company.tsv	4	symbol	190	0	0	0	0	0	0	190	more than 40		none	0	
+Price collection	symbols without prices of their company.tsv	5	reason	190	0	0	0	0	0	0	190	3	not asked for: the provider's list holds the symbol only for dates outside the company's trading dates in the key ; the file on disk holds no row of prices ; the file on disk holds other dates than the company's trading dates in the key	none	0	
+Price collection	symbols without prices of their company.tsv	6	trading_dates_in_the_key	190	0	0	0	0	0	0	190	more than 40		none	0	
+Price collection	symbols without prices of their company.tsv	7	dates_in_the_providers_list	190	0	0	0	0	0	0	190	more than 40		none	0	
+Price collection	symbols without prices of their company.tsv	8	file_on_disk	190	167	0	0	0	0	0	23	23		none	0	
+Price collection	symbols without prices of their company.tsv	9	dates_in_the_file	190	170	0	0	0	0	0	20	20		none	0	
+Price collection	symbols without prices of their company.tsv	10	state_of_the_company	190	0	0	0	0	0	0	190	3	no prices of its own from the two providers ; prices on disk under another symbol ; to fetch under another symbol	none	0	
 Economy series	extracted series, all areas, from 2000 (packed).tsv.gz	0	measure	331059	0	0	0	0	0	0	331059	8	E01 ; E02 ; E03 ; E04 ; E05 ; E06 ; E07 ; S	none	0	
 Economy series	extracted series, all areas, from 2000 (packed).tsv.gz	1	what_it_is	331059	0	0	0	0	0	0	331059	more than 40		none	0	
 Economy series	extracted series, all areas, from 2000 (packed).tsv.gz	2	source	331059	0	0	0	0	0	0	331059	13		none	0	
@@ -803,6 +928,10 @@ Values from report text	companies of the sample of 10.tsv	2	form	10	0	0	0	0	0	0	
 Values from report text	companies of the sample of 10.tsv	3	date_filed	10	0	0	0	10	0	0	0	10	2010-03-16 ; 2010-03-30 ; 2010-06-09 ; 2010-06-14 ; 2010-08-13 ; 2010-11-05 ; 2011-04-22 ; 2011-06-27 ; 2011-07-22 ; 2018-08-14	classes ('date', 'whole number'); form ^(\d{4}-\d{2}-\d{2}|(19|20)\d{6})$	0	
 Values from report text	companies of the sample of 10.tsv	4	address	10	0	0	0	0	0	0	10	10	https://www.sec.gov/Archives/edgar/data/1336747/0001477932-10-000525.txt ; https://www.sec.gov/Archives/edgar/data/1372902/0001144204-11-041628.txt ; https://www.sec.gov/Archives/edgar/data/1408501/0001193125-10-138875.txt ; https://www.sec.gov/Archives/edgar/data/1490895/0001193125-10-250282.txt ; https://www.sec.gov/Archives/edgar/data/1501176/0000950103-11-002495.txt ; https://www.sec.gov/Archi	none	0	
 Values from report text	companies of the sample of 10.tsv	5	bytes_when_read_before	10	0	10	0	0	0	0	0	10	1057494 ; 1569380 ; 1795597 ; 2161773 ; 2904231 ; 37204 ; 378030 ; 385788 ; 502359 ; 526166	none	0	
+Values from report text	readings for the company table.tsv	0	folder	5	0	0	0	0	0	0	5	5	current liabilities read on 2026-12-01 ; first years read on 2026-12-01 ; trial of option C on 2026-12-01 ; trial of option E on 2026-12-01 ; trial of option G on 2026-12-01	none	0	
+Values from report text	readings for the company table.tsv	1	picks	5	0	0	0	0	0	0	5	5	Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the first years to read from report text, 2026-12-01.tsv ; Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the reports of option C to read from report text, 2026-12-01.tsv ; Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without 	none	0	
+Values from report text	readings for the company table.tsv	2	tie	5	0	0	0	0	0	0	5	2	net income ; total assets	none	0	
+Values from report text	readings for the company table.tsv	3	decided_in	5	0	0	0	0	0	0	5	2	decision record, entries 479 to 484 (the AI's rule of the tie, by the student's orders) ; decision record, entries 482 to 484 (the AI's rule of the tie, by the student's orders)	none	0	
 Values from report text	reports read (first run, ended 01.53, superseded).tsv	0	cik	2014	0	2014	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 Values from report text	reports read (first run, ended 01.53, superseded).tsv	1	name	2014	0	0	0	0	0	0	2014	more than 40		none	0	
 Values from report text	reports read (first run, ended 01.53, superseded).tsv	2	form	2014	0	0	0	0	0	0	2014	4	10-K ; 10-Q ; 20-F ; 40-F	none	0	
@@ -857,6 +986,18 @@ Values from report text	reports read.tsv	5	bytes	2013	0	2013	0	0	0	0	0	more than
 Values from report text	reports read.tsv	6	text_documents	2013	0	2013	0	0	0	0	0	22		none	0	
 Values from report text	reports read.tsv	7	candidate_rows	2013	0	2013	0	0	0	0	0	more than 40		none	0	
 Values from report text	reports read.tsv	8	outcome	2013	0	0	0	0	0	0	2013	1	read	none	0	
+Values from report text	scales found in the report texts.tsv	0	company_number	2871	0	2871	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
+Values from report text	scales found in the report texts.tsv	1	source	2871	0	0	0	0	0	0	2871	2	read again ; text run	none	0	
+Values from report text	scales found in the report texts.tsv	2	item	2871	0	0	0	0	0	0	2871	12	capital_expenditure ; cash_from_operations ; current_liabilities ; equity ; interest_or_investment_income ; net_income ; noncurrent_liabilities ; physical_assets ; revenue ; total_assets ; total_liabilities ; total_liabilities_and_equity	none	0	
+Values from report text	scales found in the report texts.tsv	3	year	2871	122	2749	0	0	0	0	0	17		classes ('whole number',); form ^(19|20)\d\d$	0	
+Values from report text	scales found in the report texts.tsv	4	number_as_printed	2871	0	2860	11	0	0	0	0	more than 40		none	0	
+Values from report text	scales found in the report texts.tsv	5	scale_of_its_own	2871	0	0	0	0	0	0	2871	1	not stated	none	0	
+Values from report text	scales found in the report texts.tsv	6	row_in_the_text	2871	0	2871	0	0	0	0	0	more than 40		none	0	
+Values from report text	scales found in the report texts.tsv	7	statement	2871	0	0	0	0	0	0	2871	5	BS ; CF ; IS ; none ; other	none	0	
+Values from report text	scales found in the report texts.tsv	8	statement_rows	2871	0	0	0	0	0	0	2871	more than 40		none	0	
+Values from report text	scales found in the report texts.tsv	9	evidence	2871	1959	0	0	0	0	0	912	1	C	none	0	
+Values from report text	scales found in the report texts.tsv	10	scale_found	2871	1959	0	0	0	0	0	912	3	millions ; thousands ; units	none	0	
+Values from report text	scales found in the report texts.tsv	11	all_evidence	2871	1846	0	0	0	0	0	1025	15		none	0	
 SEC filer labels	2010q1.tsv	0	company_number	495	0	495	0	0	0	0	0	more than 40		classes ('whole number',); form ^\d{1,10}$	0	
 SEC filer labels	2010q1.tsv	1	industry_code	495	0	495	0	0	0	0	0	more than 40		none	0	
 SEC filer labels	2010q1.tsv	2	country_of_business_address	495	0	0	0	0	0	0	495	13		none	0	

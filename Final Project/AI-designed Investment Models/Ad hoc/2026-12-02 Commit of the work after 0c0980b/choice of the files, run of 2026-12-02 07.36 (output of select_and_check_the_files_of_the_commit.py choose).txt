@@ -1,0 +1,156 @@
+rule | C | chosen | git state ?? | files 324 | code, a helper file, a split or a register
+rule | C | chosen | git state M | files 35 | code, a helper file, a split or a register
+rule | H1 | chosen | git state ?? | files 1 | a record of a check of sources
+rule | H2 | chosen | git state M | files 1 | the column check's report
+rule | L1 | left out | git state D | files 5 | deleted by the student on 2026-11-27; a deletion is not committed without the student's word
+rule | L3 | left out | git state ?? | files 1204 | the data set for training and testing and the tables it is built from
+rule | L4 | left out | git state ?? | files 1832 | a raw source file
+rule | L5 | left out | git state ?? | files 7319 | left out since 2026-11-27 (report texts, the agents' answers and requests, the sampling frame)
+rule | L6 | left out | git state ?? | files 13 | a table of companies, values, orders, inputs or samples
+rule | L6 | left out | git state M | files 1 | a table of companies, values, orders, inputs or samples
+rule | R1 | chosen | git state M | files 3 | a register of the downloads
+rule | R2 | chosen | git state ?? | files 2 | a dated copy of the register of companies left out
+left out | L1 | Gemini Deep Research Report.pdf
+left out | L1 | Gemini report stock-take.md
+left out | L1 | Measures register (readable view, as written first, superseded 2026-11-26).md
+left out | L1 | Measures register (readable view, written before the economy readers of 2026-11-27, superseded 2026-11-27).md
+left out | L1 | Measures register (readable view, written before the revenue ruling of entry 344, superseded 2026-11-26).md
+left out | L3 | Processed data/Collection coverage/ | files 8
+left out | L3 | Processed data/Collection coverage, all companies of tiers A to C, built 14.44 (superseded 2026-11-27)/ | files 3
+left out | L3 | Processed data/Collection coverage, as limited on 2026-11-27 16.03 with 16,103 companies (superseded 2026-11-30, widened by the student's decision of 09.57)/ | files 3
+left out | L3 | Processed data/Collection coverage, of 15,763 companies as built 2026-12-01 17.45 (superseded 2026-12-01, 8 trusts left out under rule R8)/ | files 4
+left out | L3 | Processed data/Collection coverage, of 15,878 companies as built 2026-12-01 07.57 (superseded 2026-12-01, 292 companies put back at the student's answers of 12.47)/ | files 6
+left out | L3 | Processed data/Collection coverage, of 16,006 companies as built 2026-11-30 22.27 (superseded 2026-12-01, 128 more companies left out at the student's answer of 07.22)/ | files 6
+left out | L3 | Processed data/Collection coverage, of 16,012 companies as built 2026-11-30 20.58 (superseded 2026-11-30, six more companies left out at the student's order of 21.42)/ | files 5
+left out | L3 | Processed data/Collection coverage, of 16,170 companies as built 2026-12-01 12.58 (superseded 2026-12-01, 407 companies left out under rule R7)/ | files 6
+left out | L3 | Processed data/Collection coverage, of 16,171 companies as built 2026-11-30 10.01 (superseded 2026-11-30, 159 companies left out at the student's order of 20.48)/ | files 4
+left out | L3 | Processed data/Commitments/ | files 5
+left out | L3 | Processed data/Commitments, first pass 21.33 (superseded)/ | files 7
+left out | L3 | Processed data/Companies left out/ | files 8
+left out | L3 | Processed data/Company item values/ | files 7
+left out | L3 | Processed data/Company item values, run of 2026-11-27 17.32 for 16,103 companies (superseded 2026-11-30, the coverage was widened)/ | files 5
+left out | L3 | Processed data/Company item values, run of 2026-11-30 10.02 for 16,171 companies (superseded 2026-11-30, 159 companies left out at the student's order of 20.48)/ | files 5
+left out | L3 | Processed data/Company item values, run of 2026-11-30 21.03 for 16,012 companies (superseded 2026-11-30, each item was read from the report filed first for its tag)/ | files 5
+left out | L3 | Processed data/Company item values, run of 2026-11-30 22.22 for 16,012 companies with one report for each fiscal year (superseded 2026-11-30, six more companies were left out)/ | files 7
+left out | L3 | Processed data/Company item values, run of 2026-11-30 22.27 for 16,006 companies (superseded 2026-12-01, no item was read from another filing and no equity was corrected from the report's own balance sheet)/ | files 7
+left out | L3 | Processed data/Company item values, run of 2026-12-01 07.50 for 16,006 companies with items read from other filings (superseded 2026-12-01, 128 more companies were left out)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 08.02 for 15,878 companies (superseded 2026-12-01, no conversion of values in another currency, and 292 companies were put back)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 13.02 for 16,170 companies with the conversion (superseded 2026-12-01, current and non-current liabilities and the calculated totals were added)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 13.13 for 16,170 companies with the liabilities (superseded 2026-12-01, a calculated liability named the report of its first input, which can be another filing)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 13.25 for 16,170 companies with each calculated liability under its row's report (superseded 2026-12-01, the method of a calculated liability said 'of the same report' where an input was read from another filing)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 13.42 for 16,170 companies (superseded 2026-12-01, the note of a calculated value with an input from another filing did not name that filing)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 14.33 for 16,170 companies (superseded 2026-12-01, the program's text was changed after it in a comment only, the time of a change)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 14.50 for 16,170 companies (superseded 2026-12-01, options A, B, D and F of entry 479 were added)/ | files 6
+left out | L3 | Processed data/Company item values, run of 2026-12-01 16.08 for 16,170 companies (superseded 2026-12-01, the approximated split took the date filed and form of a value read from another filing)/ | files 7
+left out | L3 | Processed data/Company item values, run of 2026-12-01 16.24 for 16,170 companies (superseded 2026-12-01, 407 companies were left out under rule R7)/ | files 7
+left out | L3 | Processed data/Company item values, run of 2026-12-01 17.45 for 15,763 companies (superseded 2026-12-01, 8 trusts left out under rule R8, and the split of banks renamed B04 and B05)/ | files 7
+left out | L3 | Processed data/Company list/ | files 14
+left out | L3 | Processed data/Company profit/ | files 15
+left out | L3 | Processed data/Company profit, first run 20.00 (superseded)/ | files 3
+left out | L3 | Processed data/Company profit, run of 2026-11-25 20.06 (superseded 2026-11-30, the method was chosen before the report and no period was written)/ | files 4
+left out | L3 | Processed data/Company profit, run of 2026-11-30 22.18 for 21,158 companies with the report chosen first (superseded 2026-11-30, six more companies were left out)/ | files 5
+left out | L3 | Processed data/Company profit, run of 2026-11-30 22.32 for 21,152 companies (superseded 2026-12-01, 128 more companies were left out at the student's answer of 07.22)/ | files 5
+left out | L3 | Processed data/Company profit, run of 2026-12-01 07.58 for 21,024 companies (superseded 2026-12-01, 292 companies were put back at the student's answers of 12.47)/ | files 5
+left out | L3 | Processed data/Company profit, run of 2026-12-01 12.58 for 21,316 companies (superseded 2026-12-01, 407 companies were left out under rule R7)/ | files 5
+left out | L3 | Processed data/Company profit, run of 2026-12-01 17.41 for 20,909 companies (superseded 2026-12-01, 8 trusts left out under rule R8)/ | files 5
+left out | L3 | Processed data/Current liabilities from balance-sheet lines/ | files 317
+left out | L3 | Processed data/Data quality check of 2026-11-30/ | files 1
+left out | L3 | Processed data/Economy collection/ | files 3
+left out | L3 | Processed data/Economy series/ | files 2
+left out | L3 | Processed data/Essential items/ | files 7
+left out | L3 | Processed data/Partial run of 2026-11-30 18.57 (stages 6 and 14 built again for a check; these tables are not in force)/ | files 22
+left out | L3 | Processed data/Price collection/ | files 55
+left out | L3 | Processed data/SEC filer labels/ | files 67
+left out | L3 | Processed data/Statement files/ | files 268
+left out | L3 | Processed data/Statement files joined/ | files 3
+left out | L3 | Processed data/Statement files joined, first run 00.00 (superseded, some subsidiary names tied wrongly)/ | files 3
+left out | L3 | Processed data/Superseded documents/ | files 7
+left out | L3 | Processed data/Tables of measures/ | files 17
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-11-27 17.41 for 16,103 companies (superseded 2026-11-30, the coverage was widened)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-11-30 10.06 for 16,171 companies (superseded 2026-11-30, 159 companies left out at the student's order of 20.48; one value from report text corrected)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-11-30 21.03 for 16,012 companies (superseded 2026-11-30, a row's values came from several reports and no period was written)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-11-30 22.36 (superseded 2026-11-30, its record counted five companies without a row as companies of the table; the rows are the same)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-11-30 22.48 for 16,006 companies (superseded 2026-12-01, no item was read from another filing, no equity was corrected from the report's own balance sheet, and 128 more companies were left out)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 08.07 for 15,878 companies (superseded 2026-12-01, 292 companies were put back, and the liabilities, the dollar columns and the flags were added)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 13.19 for 16,170 companies (superseded 2026-12-01, a calculated liability named the report of its first input, and 9 rows in Canadian dollars before 1999 had no dollar value)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 13.31 for 16,170 companies (superseded 2026-12-01, built on the item values of 13.25, whose calculated liabilities said 'of the same report')/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 13.53 for 16,170 companies (superseded 2026-12-01, no column naming every report of a row, no liabilities read again from report text, and built on the item values of 13.42)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 15.16 (superseded 2026-12-01, scales taken from outside the balance sheet, and numbers kept to 6 significant digits)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 15.30 for 16,170 companies (superseded 2026-12-01, options A, B, D and F and scales from other rows of a report were added)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 16.15 (superseded 2026-12-01, built on the item values of 16.08, whose approximated split took the date filed of another filing)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 16.30 (superseded 2026-12-01, scales of report text taken from rows that did not line up across a report's documents)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 17.37 (superseded 2026-12-01, 407 companies left out under rule R7, and values placed from report text)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 17.51 (superseded 2026-12-01, the full readings of options G and C at the SEC were added)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 20.06 (superseded 2026-12-01, 8 trusts left out under rule R8, the split of banks renamed B04 and B05, and the column of the row's own year)/ | files 5
+left out | L3 | Processed data/Tables of measures, company tables of the build of 2026-12-01 21.25 (superseded 2026-12-01, column C19 added at the student's order of 22.15)/ | files 5
+left out | L3 | Processed data/Tables of measures, economy tables of the build of 2026-11-27 17.41 (superseded 2026-11-30, the IMF series were added)/ | files 4
+left out | L3 | Processed data/Tables of measures, economy tables of the build of 2026-11-30 09.40 (superseded 2026-11-30, projections of five economies stood in the IMF column of E01)/ | files 8
+left out | L3 | Processed data/Tables of measures, economy tables of the build of 2026-11-30 09.43 for 40 economies (superseded 2026-11-30, the coverage was widened)/ | files 4
+left out | L3 | Processed data/Tables of measures, economy tables of the build of 2026-11-30 10.02 (superseded 2026-11-30, household income of the OECD sector accounts was added)/ | files 8
+left out | L3 | Processed data/Tables of measures, economy tables of the build of 2026-11-30 10.16 (superseded 2026-11-30, government debt by the quarter of the World Bank was added)/ | files 10
+left out | L3 | Processed data/Tables of measures, price tables of the build of 17.43 (superseded 2026-11-27, a company with two rows of the key for one symbol got no price row)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-11-27 18.21 (superseded 2026-11-30, the prices fetched on 2026-11-30 were added)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-11-30 15.50 (superseded 2026-11-30, nine companies had rows from a file of another holder)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-11-30 17.41 (superseded 2026-11-30, 159 companies left out at the student's order of 20.48)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-11-30 21.03 (superseded 2026-11-30, six more companies left out at the student's order of 21.42)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-11-30 22.36 (superseded 2026-12-01, 128 more companies left out at the student's answer of 07.22)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-12-01 08.07 (superseded 2026-12-01, 292 companies were put back)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the build of 2026-12-01 13.19 (superseded 2026-12-02, the prices of the run of 2026-12-01 23.14 were added, and companies left out since 13.19 are no longer covered)/ | files 4
+left out | L3 | Processed data/Tables of measures, price tables of the first build 17.41 (superseded 2026-11-27, two rows came from a later holder of a symbol)/ | files 4
+left out | L3 | Processed data/Ticker to company key/ | files 4
+left out | L3 | Processed data/Values from report text/ | files 42
+left out | L4 | Data downloads/Alpha Vantage/ | files 78
+left out | L4 | Data downloads/BEA/ | files 4
+left out | L4 | Data downloads/BIS/ | files 11
+left out | L4 | Data downloads/BLS/ | files 1
+left out | L4 | Data downloads/Checks against the sources/ | files 22
+left out | L4 | Data downloads/DBnomics/ | files 437
+left out | L4 | Data downloads/FDIC/ | files 1
+left out | L4 | Data downloads/IMF/ | files 27
+left out | L4 | Data downloads/Kenneth French data library/ | files 1
+left out | L4 | Data downloads/PSA/ | files 11
+left out | L4 | Data downloads/SEC company facts/ | files 1
+left out | L4 | Data downloads/SEC company lists/ | files 3
+left out | L4 | Data downloads/SEC filings/ | files 144
+left out | L4 | Data downloads/SEC financial statement data sets/ | files 62
+left out | L4 | Data downloads/SEC frames/ | files 26
+left out | L4 | Data downloads/SEC full index/ | files 67
+left out | L4 | Data downloads/SEC notes data sets/ | files 1
+left out | L4 | Data downloads/Tiingo/ | files 902
+left out | L4 | Data downloads/World Bank/ | files 30
+left out | L4 | Data downloads/_incoming/ | files 2
+left out | L4 | Data downloads/filings.xbrl.org/ | files 1
+left out | L5 | Ad hoc/2026-11-26 Search methods/ | files 7318
+left out | L5 | Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/ | files 1
+left out | L6 | Ad hoc/2026-11-30 Partial run and data quality check/sample of entries traced to their raw records (the price providers' values left out).tsv
+left out | L6 | Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/review of the list under the rules of 2026-12-01 12.47, run of 2026-12-01 12.58 (copy of the table in Processed data, Companies left out).tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/companies whose measure values cannot be reliably scaled.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/first years to read (input of the order).tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the first years to read from report text, 2026-12-01.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the reports of option C to read from report text, 2026-12-01.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/picks of the trial of option C.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/picks of the trial of option E.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/picks of the trial of option G.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/reports of option C to read (input of the order).tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/trials of options C, E and G, value by value.tsv
+left out | L6 | Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/trials of options E and G, value by value.tsv
+left out | L6 | Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/companies of the report text to read again for liabilities (input of the order).tsv
+left out | L6 | Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/order of the reading of liabilities from report text, 2026-12-01.tsv
+chosen | (top of the variant) | .md | files 13
+chosen | (top of the variant) | .tsv | files 2
+chosen | Ad hoc | .js | files 1
+chosen | Ad hoc | .md | files 7
+chosen | Ad hoc | .py | files 40
+chosen | Ad hoc | .tsv | files 4
+chosen | Ad hoc | .txt | files 251
+chosen | Checks | .py | files 1
+chosen | Data downloads | .md | files 1
+chosen | Data downloads | .sha256 | files 1
+chosen | Data downloads | .tsv | files 1
+chosen | Data splits | .csv | files 3
+chosen | Data splits | .json | files 1
+chosen | Data splits | .md | files 1
+chosen | General tools | .py | files 19
+chosen | Log evidence | .md | files 20
+chosen | files 366 | bytes 20422138
+written | the chosen paths | paths for the commit of 2026-12-02.nul

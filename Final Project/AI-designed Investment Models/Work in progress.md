@@ -851,3 +851,256 @@ ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.1
 - Whether the 127 companies of rule R4 stay out. 81 of them have only totals of commitments in another currency, which enter no measure; General Electric is among them (note, section 4.3). To put a company back: note, section 4.5.
 - The points that the note lists in its sections 2.4, 2.5, 3.4 and 9 (two counts on jurisdiction; share counts after a split; rows that the files could still correct; very large returns on assets).
 - From before: return on equity where equity is below zero; the four checks of earlier notes that no longer match the tables; the price files on disk of the listed companies (41 files of 36 companies now, named in `Processed data/Companies left out/`; the AI deletes none).
+
+## Added 2026-12-01 at 09:17: WORK OF FABLE 5.2 PRESERVED IN COMMIT 0c0980b; THE SESSION GOES ON WITH OPUS 5.5; THE RUN OF 2026-12-01 AT 16:00 IS UNCHANGED (decision record, entries 468 to 472)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** Nothing about the run has changed since the section of 08:23: the list of companies left out still has 293 rows, and the queue file and the command are those of that section. The command, repeated so that the last section of this file always holds it:
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 293 companies left out by 07.57 on 2026-12-01 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+The first lines of the output must name this queue file, then say `left out | companies in the list of companies left out 293 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider. After the run, the steps of the section of 08:23.
+
+**What happened after 08:23.**
+
+- 08:35, 08:38 and 08:46: the student's order of an exemption for companies with details that do not affect a measure; the order to read `Measures register.tsv` and `Measures catalogue.md`; and the ruling: total liabilities is a measure, every item off the balance sheet counts, and a value in another currency is converted to a universal unit (U.S. dollars, exact or approximated) or removed if that is impossible (entries 468 to 470).
+- Claude Fable 5.2 began the ruling and stopped at 08:56, when its usage credits ran out. Commit 0c0980b (09:13) holds its work as it stood. Changes after that commit are Claude Opus 5.5's (entries 471 and 472).
+
+**State of the ruling of entry 470: nothing of it is in force in the tables.**
+
+- Written and tested by program, NOT run on the data: `General tools/exchange_rates.py` (the BIS's rates by the month on disk; conversion through the U.S. dollar; `General tools/test_exchange_rates.py`, 11 tests) and its use in `General tools/find_item_values.py` (a value that the row's report states only in another currency is converted into the row's currency; it is set aside only if it cannot be converted; options `--no-conversion` and `--rates-folder`; 49 tests).
+- The tables under `Processed data/` are those built between 08:02 and 08:08. A rerun of stage 6 now converts, because conversion is the program's default.
+- The exemption of entry 468 covers no value under the ruling of entry 470, in the AI's reading of that entry: total liabilities and every family of commitments affect a measure.
+
+**Next steps, in order, with who does each.** Fable 5.2 is not available, so the agent model guide's column for that case applies (`2026-11-26 13-46 Agent model selection for the investment-models project/Agent model assignment guide.md`, section 2.2, at the top of the repository): code, tables and analysis go to Opus 5.5; records and rote work go to no agent.
+
+1. **The student's answers, where a step depends on them.** (a) Whether the run of 16:00 waits for companies to be put back, or runs on the queue file above. (b) Whether a company with a value that cannot be converted leaves as a whole (the rule in force) or only loses that value (entry 470, point 4). (c) Whether the companies of rules R1 and R3 come back now that values can be converted (entry 470, point 6). Cell 39 of the student's notebook counts the reporting currency among the non-material changes that the measures are adjusted for.
+2. **Register and catalogue** (records; the main session, no agent). In `Measures register.tsv`, row H03 moves from "helper, no measure" to "in use", with the student's reason, and row C08 counts every family of commitments. Then `Measures catalogue.md`, section 13 and its list of changes, and `Checks/check_measures_register.py` with its readable view.
+3. **Code** (the main session). Add the levels in U.S. dollars to the company table (entry 470, point 3). Change the texts of rules R4 and R5 in `General tools/find_companies_to_leave_out.py` to "cannot be converted". Add a step that puts a listed company back: its row leaves `Companies left out of the collection.tsv` (entry 470, point 5), its row returns to `Processed data/Company list/companies.tsv`, and its unit returns to `Data splits/master/units.csv` with the side recorded in `Data splits/master/units taken out.csv`. That needs a new command of `General tools/split_tool.py`, with tests. Add checks of converted values to `Checks/check_measure_tables.py`.
+4. **Rerun** (programs), in the order of `Data collection pipeline.md`, section 9.3: stage 6 with the conversion, stage 6b, the put-back, the coverage, the split check, stage 4, stage 14, the price tool's weights and queue, a new queue file for the run if the list changed, then the checks and the two data checks.
+5. **Records.** A note with its numbers and their check; then `Data collection pipeline.md`, `Collection coverage.md`, `File index.md`, this file and the decision record.
+
+**Open from before:** return on equity where equity is below zero; the four checks of earlier notes; the 41 price files of 36 listed companies on disk (the AI deletes none); the points of sections 2.4, 2.5, 3.4 and 9 of `Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/note (written by the AI, 2026-12-01).md`.
+
+**NOT COMMITTED after 0c0980b:** the records and helper files of entries 471 and 472.
+
+## Added 2026-12-01 at 13:09: THE RUN OF 2026-12-01 AT 16:00 READS A FIFTH QUEUE FILE, FINAL; 292 companies were put back (decision record, entries 474 and 475)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps are those of the section above titled "THE RUN OF 2026-12-01 AT 16:00", with one change: the queue file. The files named in the sections of 21:24 and 22:46 on 2026-11-30 and of 08:23 and 09:17 on 2026-12-01 are superseded. The student ordered the queue to be final before the run (entry 474).
+
+- **Why.** At the student's answers of 12:47 (entry 474) a value that cannot be converted no longer takes its company out, and the companies of rules R1 and R3 come back where every value they hold can be converted into U.S. dollars and no other rule holds. The review of the 293 listed companies (`General tools/find_companies_to_leave_out.py review`) put 292 back at 12:58; one company stays listed (rule R6, no symbol in the key). Stages 4 and 6 and the coverage were run again: 16,170 covered companies.
+- **The file:** `Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv` (8,181 rows; its SHA-256 begins 54c93d2452c5ca14). It has the same bytes as the queue of the keyed draw of 13:40 on 2026-11-30, because the one listed company has no row in it. Order, ranks and chances are those of the keyed draw. Do not build it anew.
+- **The command:**
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name this file, then say `left out | companies in the list of companies left out 1 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider.
+- **While the run goes on,** no session builds the price tables or the price tool's own weights and queue; those steps come after the run, as the section above says.
+- **After the run,** as before: `General tools/price_collection.py queue --overwrite`, the price tables set aside and `General tools/build_measure_tables.py prices`, then `Checks/check_measure_tables.py` and `Checks/check_price_queue.py`, then a log entry. No further loop.
+
+**Still going on in the session of the AI after this section was written (entry 474):** total liabilities as a measure, current and non-current liabilities as items, the levels in U.S. dollars, the flags of missing values, the register and the catalogue, and the company tables built anew. None of it changes the queue or the list.
+
+## Added 2026-12-01 at 14:05: THE RUN OF 2026-12-01 AT 16:00 IS UNCHANGED (same queue file, same command); the work of entry 474 is done and checked (decision record, entry 476)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps, the queue file and the command are those of the section of 13:09 above. Nothing done after 13:09 changes the queue or the list of companies left out. The command, the same as there:
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name the queue file, then say `left out | companies in the list of companies left out 1 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider.
+- **While the run goes on,** no session builds the price tables or the price tool's own weights and queue. After the run: `General tools/price_collection.py queue --overwrite`, the price tables set aside and `General tools/build_measure_tables.py prices`, then `Checks/check_measure_tables.py` and `Checks/check_price_queue.py`, then a log entry. No further loop.
+
+**Done since 13:09 (entry 476; the AI's note: `Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/note on the rulings of 12.47 (written by the AI, 2026-12-01).md`):**
+- Total liabilities (H03) is a measure; current (C17) and non-current (C18) liabilities are items, read and, where a report tags none, calculated (the AI's rule). Every money level of the company table also stands in U.S. dollars; empty cells mean no value, and the flag columns say why.
+- Four faults found by the checks and fixed: a calculated liability named the report of its first input (fixed 13:21); the check K18 stated a rule that the answers of 12:47 overtook (restated); the exchange rates were kept only from 1999-01, so 9 rows in Canadian dollars had no dollar value (fixed 13:29, rates from 1970-01); the method text of a calculated liability said "of the same report" (exact since 13:40).
+- In force: the item values of the run of 13:42 and the company tables of the build of 13:53 (`Processed data/`). The price tables of 13:19 and the price tool's queue of 13:20 stay in force: neither reads what changed.
+- Checks on the tables in force: `Checks/check_measure_tables.py` 26 of 26; `Checks/check_price_queue.py` 18 of 18; `Checks/check_measures_register.py` 9 of 9; the split check 0 failures; the column check the same 2 findings as at 08:11 (one cell with two dates, explained on 2026-11-30); the raw-file check: 1,997,728 item values found in the SEC's file as stated, 369 converted values in the unit their note names, the 94,829 calculated liabilities checked by their formula (K25), no entry of the sample unverified; 520 tests of the 16 test programs, none failed.
+
+**The student's to decide, nothing started:** whether the calculated liabilities stay; whether the reports of the 927 companies read from report text are fetched again to read their liabilities (up to 927 requests to the SEC, ordered by the estimated contribution to information gain; 392 of them have no total liabilities now, and none has current or non-current liabilities); whether the queue is drawn anew on today's tables after the run (the draw of 2026-11-30 used the tables of that day).
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 476 (git status shows the changed and new files).
+
+## Added 2026-12-01 at 14:31: THE RUN OF 2026-12-01 AT 16:00 IS UNCHANGED (same queue file, same command); a redraw was measured and not taken; the reports of the 927 companies read from report text are read again at the SEC (decision record, entry 477)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** The steps, the queue file and the command are those of the section of 13:09 above. The command, the same as there:
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **The first lines of the output** must name the queue file, then say `left out | companies in the list of companies left out 1 | rows of the queue still to fetch that are passed over because their company is in that list 0`, then show a batch of 50 at the first provider.
+- **While the run goes on,** no session builds the price tables or the price tool's own weights and queue. After the run: `General tools/price_collection.py queue --overwrite`, the price tables set aside and `General tools/build_measure_tables.py prices`, then `Checks/check_measure_tables.py` and `Checks/check_price_queue.py`, then a log entry. No further loop.
+- **The queue is final; a redraw was measured and not taken.** The student's answer of 14:16:44 (entry 477): "if there is benefit to reordering or redrawing the queue before the [run], do it now"; "Finalize the queue order before starting the queue." The AI measured a draw by the same rule on the files in force at 14:20 against the queue of the run, both on those files (`Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/compare_queue_with_a_redraw.py`, output beside it). The run can fetch 425 symbols (400 at the first provider, 25 at the second, played through at 14:20 without a request). The companies still to fetch are the same 8,047 as in the queue. 358 of them have another fifth of a business measure now. A redraw with the same seed text would change 6 of the 391 companies of the run's stretch. Information of the companies with prices and the stretch: 103.43 bits with a redraw against 103.30 with the queue; loss 0.04373 against 0.04385. Over 30 other keys the two designs give 103.42 and 103.40 bits on average, while single draws differ by 0.34 bits (standard deviation). The AI took that as no benefit and kept the queue. A redraw would also split the draw of 2026-11-30 into two designs with different chances. After the run, the student's answer asks for a redraw "if the order needs to be changed or recalculated"; the AI will measure that again on the files of then.
+- **A second fetch, at the SEC, began at 14:29 and may still run at 16:00.** `General tools/read_values_from_report_text.py run` reads the reports of the 927 companies of the table from report text again, for total, current and non-current liabilities, one report a company, in the order of `Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/order of the reading of liabilities from report text, 2026-12-01.tsv`. Output: `Processed data/Values from report text/liabilities read again on 2026-12-01/`. It sends no request to a price provider. About 3.6 seconds a report, so it should end at about 15:25. Both runs use the download gate, which lets one fetch through at a time; if both run, they take turns and neither stops the other. The price run need not wait for it.
+
+**Done between 14:17 and 14:31 (entry 477):** the measurement of the redraw; the reader of report text extended by three liability totals and by a folder of its own for a reading again (51 tests); a new tool, `General tools/order_by_information_gain.py` (10 tests), that orders a targeted collection by price state, values missing, the bits of estimate 5 and a keyed fraction; the order of the 927 companies (75 later in the price queue first, then 852 with no row in it; none has prices on disk or is in the run's stretch).
+
+**Still to do in the session of the AI (entry 477), none of it touching the price run:** the choice of the liability rows read again and their place in the table from report text; the names of every source filing in the company table where a row's values come from more than one report; the counts of the firms without current or non-current liabilities, for the student, with what can still be calculated.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 477.
+
+## Added 2026-12-01 at 15:35: THE RUN OF 2026-12-01 AT 16:00 IS STILL UNCHANGED (same queue file, same command as in the section of 14:31); the work of entry 477 is done (decision record, entry 478)
+
+**For the session that the student prompts at 16:00 on 2026-12-01.** Use the command of the section of 14:31 above, unchanged. The SEC fetch of that section ended at 15:16:10: no other fetch runs. The price queue check passed at 14:54 (18 of 18).
+
+**Done (entry 478; the AI's note: `Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/note on the answers of 14.16 (written by the AI, 2026-12-01).md`):**
+- In force: the item values of the run of 14:50 (the same rows as the run of 14:33, whose notes name the filings of a calculated value's inputs) and the company tables of the build of 15:30. The company table has a last column, reports_of_the_values. The table from report text has five liability columns from the reports read again.
+- The 927 reports read again: liabilities placed for 768 companies. Current liabilities for 277, non-current for 200 (none before); 632 of the 1,243 values have no known scale and stand as printed numbers.
+- Two faults of the AI found and fixed: digits lost in numbers with a decimal part, and a scale taken from outside a value's balance sheet. The superseded tables are kept under names that say so.
+- The firms without current or non-current liabilities are counted for the student, with options A to G (note, sections 3 and 4); none is applied.
+
+**After the run of 16:00,** besides the steps of the section of 13:09: measure again whether the order needs a redraw (the student's answer of entry 477), with `Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/compare_queue_with_a_redraw.py` on the files of then.
+
+**The student's to decide:** the options A to G for more liabilities; the 632 values read again without a known scale.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 478.
+
+## Added 2026-12-01 at 16:40: THE RUN OF 2026-12-01 AT 16:00 IS STILL UNCHANGED (same queue file, same command); liabilities filled from the files on disk, scales from other rows of a report, and a reading of first years at the SEC running in the background (decision record, entries 479 to 481)
+
+**For the session that the student prompts for the price run.** Use the command of the section of 14:31 above, unchanged; it is repeated here:
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- Nothing done after 15:35 changes the queue file, the list of companies left out or the price tables; `Checks/check_price_queue.py` passed 18 of 18 at 16:17.
+- **An SEC reading runs in the background since 16:39** (the AI's, entry 480): `General tools/read_values_from_report_text.py run` reads 2,835 annual reports of first fiscal years (option G) into `Processed data/Values from report text/first years read on 2026-12-01/`, one request every 3 seconds or more, through the download gate with the SEC contact as User-Agent, each report deleted after its reading; 133 reports were read in its first 7 minutes (16:39 to 16:46), so it should end between about 19:00 and 22:00, as the reports' sizes allow. It sends no request to a price provider. The gate lets one fetch through at a time: if the price run starts, the two take turns and neither stops the other. To stop the reading, end its process; what it has read stays, and the same command (in the AI's note, section 4) goes on where it stopped.
+- After the price run, the steps of the section of 13:09, and the measurement of a redraw (section of 15:35), as before.
+
+**Done since 15:35 (entries 479 to 481; the AI's note: `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/note on the order of 15.46 (written by the AI, 2026-12-01).md`):**
+- In force: the item values of the run of 16:24 and the company tables of the build of 16:30 (`Processed data/`). The price tables of 13:19 and the price tool's queue of 13:20 stay in force.
+- Stage 6: options A (93 current liabilities as total less non-current), D (93 totals replaced by total assets less equity, 85 marked as doubtful), F (an approximated split for 5,087 bank fiscal years, in columns of its own), B (the current section of each report; new column current_section_tagged_in_the_report).
+- Stage 14: 689 values of report text got the scale of another row of the same report; 2,203 stay without one.
+- Trials at the SEC (75 reports): E gave nothing, C 3 of 25, G 15 of 25.
+- Two faults of the AI fixed (the date filed of the approximated split; ratios lost in the first build with the new scales), and times written without the clock in four file names and in entry 480 (corrected in entry 481).
+- Checks on the tables in force: table check 29 of 29; raw-file check 0 unverified; column check the same 2 findings; register 9 of 9; split 0 failures; 559 tests, none failed.
+
+**The student's to decide:** see the decision record, section 5, the addition of 16:40.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 481.
+
+## Added 2026-12-01 at 18:02: THE RUN OF 2026-12-01 AT 16:00 USES THE SAME COMMAND, BUT ITS FIRST LINE NOW NAMES 408 COMPANIES LEFT OUT; 407 companies whose measure values cannot be reliably scaled were left out; values read from report text fill the company table; SEC readings by program go on (decision record, entries 482 to 485)
+
+**For the session that the student prompts for the price run.** The command is unchanged:
+
+```
+ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/price_collection.py" collect --hours 8 --queue-file "Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv" --second-provider-takes-next > "Processed data/Price collection/collection loop run of 2026-12-01 16.00 by the queue of the keyed draw (output of the program).txt" 2>&1
+```
+
+- **Its first lines** name the queue file, then say `left out | companies in the list of companies left out 408 | rows of the queue still to fetch that are passed over because their company is in that list 18` (no longer 1 and 0: rule R7 of entry 483), then show a batch of 50 at the first provider. None of the 18 rows lies in the stretch that the run can fetch, so the run fetches the same symbols as before.
+- The price tool's own weights and queue were built anew at 17:57 for the coverage without rule R7's companies (`Checks/check_price_queue.py` 18 of 18); the run reads its own queue file, not these. After the run, the steps of the section of 13:09 as before.
+- **SEC readings by program run in the background, one at a time through the download gate** (two at once collide in the gate; entry 484): the reading of 2,835 first years (option G) since 16:39; after it, the AI retries its reports that were not fetched (not those stopped for their size) and goes on with the reading of option C (`Processed data/Values from report text/current liabilities read on 2026-12-01/`, stopped at 17:58 after 114 reports; command in `Data collection pipeline.md`, section 14). They send no request to a price provider. If the price run starts meanwhile, the gate lets the two take turns.
+
+**Done since 16:41 (entries 482 to 485; the AI's note: `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/note on the orders of 17.24 (written by the AI, 2026-12-01).md`):**
+- In force: the profit table of the run of 17:41, the coverage of 17:45 (15,763 covered), the item values of the run of 17:45 (the same bytes as at 16:24), the company tables of the build of 17:51, the list of companies (20,909) and the master split (20,909 units in force, 4,170 on the test side) without rule R7's companies.
+- Scales from the texts on disk (`General tools/find_scales_in_report_text.py`): 912 values; the 407 companies whose measure values still have none are left out (rule R7).
+- Values read from report text placed into the company table (READINGS_TABLE of the builder): 59 values of 20 rows from the trials so far; the full readings follow.
+- Checks: 30 of 30; raw-file check 0 unverified; column check the same 2 findings; price queue 18 of 18; register 9 of 9; split 0 failures.
+
+**The student's to decide:** the two proposals of new measures (decision record, section 5, the addition of 18:02).
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 485.
+
+## Added 2026-12-01 at 19:14: THE PRICE RUN OF 2026-12-01 AT 16:00 HAS NOT BEEN STARTED; ITS COMMAND IS STILL THAT OF THE SECTION OF 18:02; the reading of G is done, the reading of C runs (decision record, entry 487)
+
+- **Price run.** No output file of it and no loop running between 19:05 and 19:10. The command in the section of 18:02 is the one to use; nothing of this section changes it (the run reads its own fixed queue file; stage 14 and the readings of report text change nothing it reads).
+- **Reading of G** (2,835 first years): done; 2,831 reports read, 4 stopped for their size; `choose` written (`Processed data/Values from report text/first years read on 2026-12-01/chosen values.tsv`).
+- **Reading of C** runs in the background since 19:10 (1,074 reports to read; about an hour), with the command of `Data collection pipeline.md` section 14.3. A stop loses at most the report in work: the same command goes on where it stopped. Since 19:08 the reader fetches a report at most once in a run (entry 487; the order of C names 225 reports on two or more rows).
+- **After C, in this order:** `choose --output-folder "Processed data/Values from report text/current liabilities read on 2026-12-01"`; `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/measure_the_columns_of_other_years.py` (counts only); set the 5 company-table files of the build of 17:51 aside, file by file (entry 486); stage 14 (`build_measure_tables.py companies`); rule R7 as a dry run (`find_companies_to_leave_out.py find`, without `--write`); the checks; a records entry. The scale tool (`find_scales_in_report_text.py`) needs no new run: it reads neither reading.
+
+## Added 2026-12-01 at 20:23: THE PRICE RUN OF 2026-12-01 AT 16:00 HAS STILL NOT BEEN STARTED; ITS COMMAND IS STILL THAT OF THE SECTION OF 18:02; the readings of G and C are done and in the company tables (decision record, entry 488)
+
+- **Price run.** No output file of it and no loop running at 20:23. Use the command of the section of 18:02 unchanged. Its first lines still name 408 companies left out and 18 rows passed over: rule R7 added no company.
+- **Done since 19:14 (the AI's note: section 11 of `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/note on the orders of 17.24 (written by the AI, 2026-12-01).md`):**
+  - The reading of C ended at 20:04 (1,169 of 1,170 reports), and both readings' values were chosen.
+  - In force: the company tables of the build of 20:06, with values placed into 1,641 rows of first years and 94 rows of C. The item values of 17:45, the coverage of 17:45 (15,763 covered), the list of companies (20,909) and the master split (20,909 units, 4,170 on the test side) are unchanged.
+  - Rule R7 (dry run): no company more; `Companies left out of the collection.tsv` keeps 408 rows.
+  - Fixed: the leave-out tool's misplaced `else` (test L29) and K30's search for the report read.
+  - Checks: tables 30 of 30; raw-file check 0 unverified; column check the same 2 findings; price queue 18 of 18; split 0 failures; tests 580, none failed.
+- **The student's to decide:**
+  1. the two proposals of new measures (decision record, section 5, the addition of 18:02);
+  2. whether to tie by the column of the row's own year (4 + 30 rows);
+  3. whether MESABI TRUST and the 7 CurrencyShares trusts, whose placed equity is 3 or 0 as printed, stay among the companies;
+  4. whether to restore the committed version of the raw-file check's sample, which the AI's run of 20:13 wrote anew.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 488.
+
+## Added 2026-12-01 at 21:37: THE PRICE RUN OF 2026-12-01 AT 16:00 HAS STILL NOT BEEN STARTED; ITS COMMAND IS STILL THAT OF THE SECTION OF 18:02, BUT ITS FIRST LINE NOW NAMES 416 COMPANIES LEFT OUT AND 19 ROWS PASSED OVER (decision record, entries 490 and 491)
+
+- **Price run.** No loop running at 21:37. The command of the section of 18:02 is unchanged. Its first lines now say `left out | companies in the list of companies left out 416 | rows of the queue still to fetch that are passed over because their company is in that list 19`: MESABI TRUST (MSB, rank 1803) is the 19th, far past the about 425 symbols the run can fetch, so the run fetches the same symbols as before.
+- **Done at the student's answers of 21:02 (entry 490):**
+  - Rule R8 took out MESABI TRUST and 7 CurrencyShares trusts (`Companies left out of the collection.tsv` 416 rows; list of companies 20,901; master split 20,901 units, 4,169 on the test side; coverage 15,755).
+  - The split of banks is register rows B04 and B05 (items B04 and B05; new column names).
+  - Stage 14 ties a report also by the column of the row's own year, from the readings' tables on disk.
+- **In force:** the profit table of the run of 21:15, the coverage of 21:15, the item values of 21:20, the company tables of the build of 21:25 (written 21:26), and the price tool's own queue of 21:26.
+- **Checks:** tables 30 of 30; raw-file check (parts S and T) 0 unverified; column check the same 2 findings; price queue 18 of 18; split 0 failures; register 9 of 9; tests 585, none failed.
+- **The student's to decide:** proposal 2 (current liabilities summed from their tagged line items), after the AI's answer on where it applies; whether to restore the committed version of the raw-file check's sample (entry 488).
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 491.
+
+## Added 2026-12-01 at 22:07: THE PRICE RUN OF 2026-12-01 AT 16:00 HAS STILL NOT BEEN STARTED; ITS COMMAND IS STILL THAT OF THE SECTION OF 18:02, AND ITS FIRST LINE STILL NAMES 416 COMPANIES LEFT OUT AND 19 ROWS PASSED OVER (decision record, entries 491 and 492)
+
+- **Price run.** No process of `General tools/price_collection.py` was running at 22:07. Nothing that the run reads has changed since the section of 21:37.
+- **Done since 21:37:**
+  - Section 6.1 of `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/note on the answers of 21.02 (written by the AI, 2026-12-01).md` answers the student's question on proposal 2: other jurisdictions, filing formats, the files on disk and companies.
+    - Its sources were found by a helper agent (its report is saved in that folder).
+    - The AI looked the agent's quotations up in their pages in the app's browser.
+    - The sources are S087 to S096 of `SOURCES.md`.
+  - Entry 491 (the AI's work since 21:02) and entry 492 (the student's message of 21:24:41, logged late).
+  - The decision record's section 5 has an addition of 22:04.
+  - Rows were added to `File index.md` and `Folder guide.md`, and the row of the five folders set aside was split into five.
+- **Checks:** the note's numbers 57 of 57; register 9 of 9; helper files 47 warnings, of which only 2 are new since 20:24 (two program names in entry 491 written without their folder; the entry stays as written).
+- **The student's to decide:**
+  - proposal 2, with the answer of sections 6 and 6.1 of the note;
+  - whether to restore the committed version of the raw-file check's sample (entry 488);
+  - the disagreement between `Data source catalogue.md` (section 9.8: PSE EDGE read in the browser) and `SOURCES.md` (S027, S028: never accessed by the AI).
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 492.
+
+## Added 2026-12-01 at 23:18: THE PRICE RUN STARTED AT 23:14 (decision record, entries 493 and 494); proposal 2 built as register row C19
+
+- **Price run.** Started at 23:14:57 with the command of the section of 18:02. Only its output file is named for its real start: `Processed data/Price collection/collection loop run of 2026-12-01 23.14 by the queue of the keyed draw (output of the program).txt`.
+  - Its first lines: the keyed draw's queue; `left out | companies in the list of companies left out 416 | rows of the queue still to fetch that are passed over because their company is in that list 19`; Tiingo's allowance 50 for the hour, 50 chosen.
+  - It runs for up to 8 hours (`--hours 8`, `timeout 30000`), and the AI's session is notified when it ends. To stop it earlier, put a file named STOP into `Processed data/Price collection/`.
+  - After the run: the steps of the section of 13:09 as before (build the price tables, run their checks, write a log entry with the counts that the programs printed).
+- **Done at the student's answers of 22:15 (entry 493):**
+  - The raw-file check's sample stays as written at 20:13. `Data source catalogue.md` and `SOURCES.md` were not changed after 22:15 (the order on the catalogues until PSE EDGE is confirmed).
+  - Proposal 2 built (it costs only programs and their runs):
+    - `General tools/current_liabilities_from_balance_sheet_lines.py` (stage 14a) and its output folder `Processed data/Current liabilities from balance-sheet lines/`;
+    - register row C19, and the columns C19_current_liabilities_from_the_lines_of_the_balance_sheet, its dollar column and C19_how in the company table;
+    - 1,694 of 2,355 target rows have a value;
+    - 61 statement files of the SEC fetched through the gate (5,569,617,536 bytes), kept in `Data downloads/SEC financial statement data sets/`; none deleted.
+- **In force:** the company tables of the build of 22:56 (those of 21:25 set aside); the result table of C19 built at 22:56. The profit table, coverage, item values and the price tool's queue are unchanged since the section of 21:37.
+- **Checks:** tables 31 of 31 (K31 new); raw files 0 unverified; column check the same 2 findings; master split 0 failures; rules R1 to R8 no company more; price queue 18 of 18; register 9 of 9; tests 605, none failed. The note: `Ad hoc/2026-12-01 Current liabilities from balance-sheet lines (proposal 2)/note on the answers of 22.15 (written by the AI, 2026-12-01).md`.
+- **The student's to decide:**
+  - whether C19 (or which of its kinds) may fill C17;
+  - whether the 61 statement files stay on disk;
+  - whether S003 may get a note on this use;
+  - the disagreement on PSE EDGE, until it is confirmed by the way.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 494.
+
+## Added 2026-12-02 at 06:48: THE PRICE RUN OF 2026-12-01 AT 23:14 HAS ENDED; THE STEPS AFTER IT ARE DONE; NO FURTHER LOOP (decision record, entry 497)
+
+- **The run** ended at 06:41:13 on 2026-12-02 ("the time given is over"). 425 requests, all accepted: 400 at Tiingo (8 batches), 25 at Alpha Vantage (1 batch); 424 files hold prices, Tiingo's answer for AGII holds none. 391 companies, ranks 132 to 522 of the queue of the keyed draw. This was the last price fetch of the project (entry 431): no loop is to be started.
+- **Done after the run, as the section of 13:09 on 2026-12-01 says:**
+  - the price tool's own queue built anew at 06:43 (907 companies with prices on disk, 516 before); its tables of 21:26 copied aside into `Processed data/Price collection/queue tables of the build of 2026-12-01 21.26 (superseded 2026-12-02, the prices of the run of 2026-12-01 23.14 were added)/`;
+  - the price tables built anew at 06:43 (974 price files, 105,901 rows, 893 covered companies with a row, 507 before); those of 13:19 moved into `Processed data/Tables of measures, price tables of the build of 2026-12-01 13.19 (superseded 2026-12-02, the prices of the run of 2026-12-01 23.14 were added, and companies left out since 13.19 are no longer covered)/`;
+  - checks: tables 31 of 31; price queue 18 of 18; raw-file check part P 0 unverified; column check 30 findings (the 2 known ones, and 28 in the Tiingo file of CAB, which gives the price table no row);
+  - the redraw measured again, as the section of 15:35 on 2026-12-01 said; nothing was redrawn.
+- **The outputs:** `Ad hoc/2026-12-02 After the price run of 2026-12-01 23.14/` (the counts of the run and their program, the checks, the measurement of a redraw).
+- **In force:** the price tables of 06:43 and the price tool's queue of 06:43 on 2026-12-02; the company tables of the build of 22:56 on 2026-12-01; the profit table, coverage and item values as in the section of 23:18.
+- **Seen, not acted on:** 10 pairs of Tiingo fail the split test (223 months, 184 of them of AWRE), so they have P02 and no P01; the CAB file has empty and out-of-order cells but gives no row.
+
+**NOT COMMITTED after 0c0980b:** everything of entries 471 to 497.
+
+## Added 2026-12-02 at 07:36: the commit of the work after 0c0980b, ordered at 07:26 (decision record, entry 498)
+
+- The student ordered a commit of all code and helper files needed for replication and judgment, with the splits and registers, and without data files, raw source files or the data set for training and testing (entry 498).
+- The files are chosen and checked by `Ad hoc/2026-12-02 Commit of the work after 0c0980b/select_and_check_the_files_of_the_commit.py`; what is in and what stays out is in `File index.md`, section "What is in git", the addition of 2026-12-02.
+- The commit is made on the branch main, without a push; its hash is in the entry of the decision record that follows entry 498.
+- Nothing else changed: the price fetch is over (section of 06:48), and no loop runs.

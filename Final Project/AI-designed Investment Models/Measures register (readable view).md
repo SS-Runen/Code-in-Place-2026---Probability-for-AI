@@ -2,7 +2,7 @@
 
 Written by the program `Checks/check_measures_register.py --write-view` from `Measures register.tsv`; do not edit this view by hand, edit the register and write the view anew (move this file aside first). The register is the one list of measures of the project: what each is, whether it is in use, who decided it, which program reads it and where its values are. Rulings are the student's; definitions marked as the AI's are the AI's reading. Narrative, worked examples and counts stay in `Measures catalogue.md` (section 13 is the list of rulings in force; sections 2 to 4 hold the examples).
 
-## Status: in use (28)
+## Status: in use (34)
 
 ### C01 Net income (profit) (company item)
 
@@ -21,7 +21,7 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Decided in:** `Coverage and spreads.md`, section 1 (ruling of 19:38 on 2026-11-25); decision record, entry 233 ("Read them first")
 - **Source of the definition:** S029, S051, S053
 - **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.; since 2026-12-01 (entry 484) a row of the company table whose cell is empty may get the value read from the text of a report at the SEC and tied to the row (since 2026-12-01 at 21:10, entry 490, also from the column of the row's own year where the report read is of a later year: the readings' tables on disk keep every column's number as printed; nothing is fetched for it) (column values_read_from_report_text; `Processed data/Values from report text/readings for the company table.tsv` names the readings)
 - **Used in the project:** one of the ten items; denominator of return on assets, of the bank columns and of equity against total assets; a company is left out only if nothing discloses it directly or indirectly
 
 ### C03 Equity (company item)
@@ -31,7 +31,7 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Decided in:** `Coverage and spreads.md`, section 1; decision record, entry 233
 - **Source of the definition:** S029, S051, S053
 - **Program:** `General tools/find_essential_items.py`; `General tools/extract_from_statement_files.py`, `General tools/join_statement_files.py`; from report text `General tools/read_values_from_report_text.py` and, since 2026-11-26, `Ad hoc/2026-11-26 Search methods/independent_reader.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
-- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
+- **Values on disk:** `Processed data/Essential items/items by company.tsv`, `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv` (picks from text, error rates in `Values from report text.md`) UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.; since 2026-12-01 (entry 484) a row of the company table whose cell is empty may get the value read from the text of a report at the SEC and tied to the row (since 2026-12-01 at 21:10, entry 490, also from the column of the row's own year where the report read is of a later year: the readings' tables on disk keep every column's number as printed; nothing is fetched for it) (column values_read_from_report_text; `Processed data/Values from report text/readings for the company table.tsv` names the readings)
 - **Used in the project:** one of the ten items; denominator of return on equity; numerator of equity against total assets
 
 ### C04 Cash from operations (company item)
@@ -76,12 +76,12 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 
 ### C08 Purchase obligations off the balance sheet (company item)
 
-- **Definition:** commitments disclosed outside the balance sheet; how they enter a measure is open (the student's to decide)
+- **Definition:** commitments disclosed outside the balance sheet; how they enter a measure is open (the student's to decide) UPDATE 2026-12-01 (decision record, entries 470 and 474): every family of commitments counts (the student's words: “All off-balance-sheet items should be counted.”); a total that the report states in another currency than its row's is converted into the row's currency, and one that cannot be converted is set aside and named in the column values_not_convertible of the company table; how commitments enter a measure is still open
 - **Built from:** commitment tags sorted into families; passages of report text
 - **Decided in:** `Banks and insurers.md`, section 6; `Coverage and spreads.md`, section 1; `Work in progress.md`, section 3
 - **Source of the definition:** S029
 - **Program:** `General tools/find_commitment_facts.py`, `General tools/choose_commitment_tags.py`, `General tools/search_filing_text_for_commitments.py` UPDATE 2026-11-27 (entry 401): values by fiscal year by `General tools/find_item_values.py`; table by `General tools/build_measure_tables.py`.
-- **Values on disk:** `Processed data/Commitments/commitment tags.tsv`; no values table UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values of the total tags of each family are in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (items named C08 total); no measure is built from them.
+- **Values on disk:** `Processed data/Commitments/commitment tags.tsv`; no values table UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: the values of the total tags of each family are in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (items named C08 total); no measure is built from them. UPDATE 2026-12-01: the purchase obligations also in U.S. dollars (column C08_purchase_obligations_total_usd); the totals of the other families stay in the table of item values, each in its row's currency
 - **Used in the project:** one of the ten items
 
 ### C09 Lease liabilities (company item)
@@ -144,6 +144,36 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Values on disk:** `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv`
 - **Used in the project:** column for all companies
 
+### C17 Current liabilities (company item)
+
+- **Definition:** the balance-sheet total of current liabilities (due within a year or the operating cycle) Since 2026-12-01 (entry 479, option A): where the report tags total and non-current liabilities and no current ones, stage 6 calculates it as total liabilities less non-current liabilities, marked as calculated (the AI's rule). A balance sheet without a current section (a bank's) gets an approximated split of its own, never in C17 (option F, the AI's construction; register rows B04 and B05 since 2026-12-01 at 21:07, entry 490); the column current_section_tagged_in_the_report says whether the row's report tags a current section (option B)
+- **Built from:** tagged facts (`LiabilitiesCurrent`; ifrs-full `CurrentLiabilities`); H03, C18 (option A)
+- **Decided in:** decision record, entry 474 (the student's words: “If possible, include short term and long-term liabilities in the list of measures for businesses and companies.”); entry 479 (the student's order: “Attempt all options to fill in liability information using a synthesis of options A to G”)
+- **Source of the definition:** S029
+- **Program:** `General tools/find_item_values.py` (values by fiscal year); `General tools/build_measure_tables.py` (table, and in U.S. dollars)
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item C17) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns C17_current_liabilities and C17_current_liabilities_usd); for the companies read from report text, since 2026-12-01 (entry 477), `Processed data/Tables of measures/company measures from report text.tsv` (column C17_current_liabilities_as_read: the row "total current liabilities" of the report's balance sheet read again by `General tools/read_values_from_report_text.py`); since 2026-12-01 (entry 479) also the column current_section_tagged_in_the_report (from `Processed data/Company item values/current section of each report.tsv`, option B); the approximated split of option F stood here as the columns C17_current_liabilities_approximated_from_maturities and its dollar column (item C17_approximation) until 2026-12-01 at 21:07, and is register rows B04 and B05 since (entry 490); since 2026-12-01 (entry 484) a row of the company table whose cell is empty may get the value read from the text of a report at the SEC and tied to the row (since 2026-12-01 at 21:10, entry 490, also from the column of the row's own year where the report read is of a later year: the readings' tables on disk keep every column's number as printed; nothing is fetched for it) (column values_read_from_report_text; `Processed data/Values from report text/readings for the company table.tsv` names the readings)
+- **Used in the project:** a measure since 2026-12-01; a missing value is an empty cell, and its id stands in the column missing of the company table (the student's permission of entry 474 to flag missing values)
+
+### C18 Non-current liabilities (company item)
+
+- **Definition:** the balance-sheet total of liabilities not due within a year. Where the report tags none, stage 6 calculates it as total liabilities less current liabilities, marked as calculated (the AI's rule; the student can turn it off) Since 2026-12-01 (entry 479): a balance sheet without a current section gets the approximated non-current part in a column of its own (option F, total liabilities less the approximated current part), never in C18; register row B05 since 2026-12-01 at 21:07 (entry 490)
+- **Built from:** tagged facts (`LiabilitiesNoncurrent`; ifrs-full `NoncurrentLiabilities`); H03, C17
+- **Decided in:** decision record, entry 474; entry 479
+- **Source of the definition:** S029
+- **Program:** `General tools/find_item_values.py` (values by fiscal year); `General tools/build_measure_tables.py` (table, and in U.S. dollars)
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item C18) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns C18_noncurrent_liabilities and C18_noncurrent_liabilities_usd); for the companies read from report text, since 2026-12-01 (entry 477), `Processed data/Tables of measures/company measures from report text.tsv` (columns C18_noncurrent_liabilities_as_read, the row "total non-current" or "total long-term liabilities" read again, and C18_noncurrent_liabilities_calculated_as_total_less_current); the approximated non-current part of option F stood here as the column C18_noncurrent_liabilities_approximated_as_total_less_that and its dollar column (item C18_approximation) from 2026-12-01 (entry 479) until 21:07, and is register row B05 since (entry 490); since 2026-12-01 (entry 484) a row of the company table whose cell is empty may get the value read from the text of a report at the SEC and tied to the row (since 2026-12-01 at 21:10, entry 490, also from the column of the row's own year where the report read is of a later year: the readings' tables on disk keep every column's number as printed; nothing is fetched for it) (column values_read_from_report_text; `Processed data/Values from report text/readings for the company table.tsv` names the readings)
+- **Used in the project:** a measure since 2026-12-01; a missing value is flagged as for C17
+
+### C19 Current liabilities from the lines of the balance sheet (company item)
+
+- **Definition:** for a row whose report tags current assets but no total of current liabilities (column current_section_tagged_in_the_report): from the lines of the report's balance sheet as the SEC's financial statement data sets present them, (1) the balance sheet's own line of total current liabilities, under any tag; else (2) total liabilities, where every line of the liabilities is marked current by its tag or label; else (3) the lines marked current, summed: a lower bound. Column C19_how names the kind. The kinds, the marks and the subtotals left out are the AI's rules (entry 493). Never in C17; a row may hold both
+- **Built from:** the SEC's financial statement data sets of the quarters in which the reports were filed (members sub.txt, pre.txt and num.txt: the lines of each balance sheet, with their tags, labels and values, the filer's own tags included)
+- **Decided in:** decision record, entry 482 (proposal 2: a new measure is built only after the student is consulted); entry 490 (the student's question on where it applies); entry 493 (the student's order: “If the proposal 2 costs exceed that of scripts and code execution, skip it. Otherwise, build it”)
+- **Source of the definition:** S003
+- **Program:** `General tools/current_liabilities_from_balance_sheet_lines.py` (targets, statement files, kinds); `General tools/build_measure_tables.py` (table, and in U.S. dollars)
+- **Values on disk:** `Processed data/Current liabilities from balance-sheet lines/current liabilities from the lines of the balance sheet.tsv` (one row per target row, with the lines used and left out) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns C19_current_liabilities_from_the_lines_of_the_balance_sheet, C19_current_liabilities_from_the_lines_of_the_balance_sheet_usd and C19_how)
+- **Used in the project:** a separate column beside C17 for the rows whose report tags current assets but no total of current liabilities; a value of kind 3 is a lower bound, not a total
+
 ### B01 Efficiency ratio (banks and lenders)
 
 - **Definition:** non-interest expense / (net interest income + non-interest income), without the amortization of intangibles
@@ -173,6 +203,26 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Program:** `General tools/build_measure_tables.py` (command companies); raw items by `General tools/find_item_values.py`
 - **Values on disk:** the ratio in `Processed data/Tables of measures/company measures by fiscal year.tsv`, since 2026-11-27 (decision record, entry 401); its raw items in `Processed data/Company item values/item values by company and fiscal year.tsv.gz`
 - **Used in the project:** separate column for banks and lenders
+
+### B04 Liabilities due on demand or within a year, approximated (banks and lenders)
+
+- **Definition:** for a balance sheet that shows no current section (a bank's): deposits less time deposits (payable on demand), plus time deposits due within a year, plus the larger of short-term borrowings and the sum of their tagged kinds, plus long-term debt due within a year (option F; the AI's construction: the firm states no such split). Liabilities due on demand or within twelve months count as due within a year, the test of a current liability in IAS 1.69 as the AI recalls it, not checked against the text. Never in C17
+- **Built from:** tagged facts of the bank's notes: `Deposits` (family "bank_deposits"), `TimeDeposits`, `TimeDepositMaturitiesYearOne` or `TimeDepositMaturitiesNextRollingTwelveMonths`, `ShortTermBorrowings` and its tagged kinds (securities sold under agreements to repurchase, federal funds purchased, other short-term borrowings), `LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths`; H03
+- **Decided in:** decision record, entry 479 (option F, the AI's construction, under the student's order “Attempt all options to fill in liability information using a synthesis of options A to G”); entry 482 (the split of banks kept apart from values of other meaning); entry 490 (the student's permission: “I permit renaming the measures.”)
+- **Source of the definition:** S029
+- **Program:** `General tools/find_item_values.py` (values by fiscal year, item B04); `General tools/build_measure_tables.py` (table, and in U.S. dollars)
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item B04; item C17_approximation until 2026-12-01 at 21:07) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns B04_liabilities_due_on_demand_or_within_a_year_approximated and B04_liabilities_due_on_demand_or_within_a_year_approximated_usd; until 21:07 C17_current_liabilities_approximated_from_maturities and its dollar column)
+- **Used in the project:** a separate column for banks and lenders, apart from C17 and C18, whose meaning it does not share (the student's answer of entry 482); a row with current or non-current liabilities gets none
+
+### B05 Liabilities due after a year, approximated (banks and lenders)
+
+- **Definition:** total liabilities less B04, for the rows that have B04 (option F; the AI's construction: the firm states no such split). Never in C18
+- **Built from:** H03; B04
+- **Decided in:** decision record, entry 479 (option F, the AI's construction, under the student's order “Attempt all options to fill in liability information using a synthesis of options A to G”); entry 482 (the split of banks kept apart from values of other meaning); entry 490 (the student's permission: “I permit renaming the measures.”)
+- **Source of the definition:** S029
+- **Program:** `General tools/find_item_values.py` (values by fiscal year, item B05); `General tools/build_measure_tables.py` (table, and in U.S. dollars)
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item B05; item C18_approximation until 2026-12-01 at 21:07) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns B05_liabilities_due_after_a_year_approximated_as_total_less_b04 and B05_liabilities_due_after_a_year_approximated_as_total_less_b04_usd; until 21:07 C18_noncurrent_liabilities_approximated_as_total_less_that and its dollar column)
+- **Used in the project:** a separate column for banks and lenders, apart from C17 and C18, whose meaning it does not share (the student's answer of entry 482); a row with current or non-current liabilities gets none
 
 ### I01 Claims against premiums (insurers)
 
@@ -284,6 +334,16 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Values on disk:** `Processed data/Tables of measures/month-end prices and price changes.tsv.gz`: as P01, from the files of both providers; since 2026-11-27 (decision record, entry 401)
 - **Used in the project:** the second of the two outcomes
 
+### H03 Total liabilities (company item)
+
+- **Definition:** the balance-sheet total of liabilities. Where the report tags no total, stage 6 calculates it from current plus non-current liabilities, or from total assets less total equity (less a non-controlling interest that the report tags, where the equity read is the owners' alone); such a value is marked as calculated (the AI's rule; the student can turn it off). The id H03 is kept from the time when it was a helper item of the readers Since 2026-12-01 (entry 479, option D): where a tagged total is smaller than the current liabilities of the same row and no non-current liabilities are tagged, total assets less equity take its place if they reach current liabilities, marked as calculated, and the note in the item values names the tagged value; otherwise the tagged total stays and its note says that it is doubtful
+- **Built from:** tagged facts (`Liabilities` in us-gaap and ifrs-full); C17, C18; C02, C03
+- **Decided in:** decision record, entries 470 and 474 (the student's ruling of 2026-12-01: “Total liabilities should be included as a measure since it affects companies' profitability ratings.”); entry 479 (option D)
+- **Source of the definition:** S029
+- **Program:** `General tools/find_item_values.py` (values by fiscal year, with the calculation); `General tools/build_measure_tables.py` (table, and in U.S. dollars); before 2026-12-01 also `General tools/find_essential_items.py`, `General tools/extract_from_statement_files.py`
+- **Values on disk:** `Processed data/Company item values/item values by company and fiscal year.tsv.gz` (item H03) and `Processed data/Tables of measures/company measures by fiscal year.tsv` (columns H03_total_liabilities and H03_total_liabilities_usd); for the companies read from report text `Processed data/Tables of measures/company measures from report text.tsv` (column H03_total_liabilities_calculated_as_total_assets_less_equity; since 2026-12-01, entry 477, also H03_total_liabilities_as_read, the row "total liabilities" of the report's balance sheet read again by `General tools/read_values_from_report_text.py`); since 2026-12-01 (entry 484) a row of the company table whose cell is empty may get the value read from the text of a report at the SEC and tied to the row (since 2026-12-01 at 21:10, entry 490, also from the column of the row's own year where the report read is of a later year: the readings' tables on disk keep every column's number as printed; nothing is fetched for it) (column values_read_from_report_text; `Processed data/Values from report text/readings for the company table.tsv` names the readings)
+- **Used in the project:** a measure since 2026-12-01. The student's reason (entry 470): “High profit and high liabilities could indicate healthy aggressive growth or the use of liabilities to prop up a failing company.” Also used by stage 6 to correct an equity that stands above total assets
+
 ## Status: used by a rule (2)
 
 ### C11 Revenue (company item used by a rule)
@@ -306,7 +366,7 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Values on disk:** `Processed data/Essential items/physical assets and capital expenditure by company.tsv` UPDATE 2026-11-27 (decision record, entry 401), which replaces what this cell says above about tables or files that do not exist: values by fiscal year in `Processed data/Company item values/item values by company and fiscal year.tsv.gz` and `Processed data/Tables of measures/company measures by fiscal year.tsv`.
 - **Used in the project:** evidence for the rule on capital expenditure: whether a company legitimately has no long-lived physical assets
 
-## Status: helper, no measure (3)
+## Status: helper, no measure (2)
 
 ### H01 Total liabilities and equity (helper item of the readers)
 
@@ -327,16 +387,6 @@ Written by the program `Checks/check_measures_register.py --write-view` from `Me
 - **Program:** `General tools/extract_from_statement_files.py`; readers of report text
 - **Values on disk:** `Processed data/Statement files joined/states by company.tsv`, `Processed data/Values from report text/chosen values.tsv`
 - **Used in the project:** evidence for the revenue rule (C11); raw item of the bank columns
-
-### H03 Total liabilities (helper item of the readers)
-
-- **Definition:** the balance-sheet total of liabilities
-- **Built from:** tagged facts (family "liabilities"); statement lines
-- **Decided in:** no ruling
-- **Source of the definition:** S029, S053
-- **Program:** `General tools/find_essential_items.py`, `General tools/extract_from_statement_files.py`
-- **Values on disk:** `Processed data/Statement files joined/states by company.tsv`
-- **Used in the project:** to deduce equity or total assets where they are not tagged
 
 ## Status: defined, not ruled on (16)
 

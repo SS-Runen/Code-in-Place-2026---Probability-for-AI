@@ -365,3 +365,233 @@ That of section 9.3. Stage 6 reads the coverage, so the search of stage 6b is ru
 | Months in the price table (companies) | 60,891 (484) | 59,936 (471) |
 
 **The numbers of sections 1, 2, 8 and 9 above are those of their day.**
+
+### 10.5 Changed in code after the numbers of 10.4, not yet run (added 2026-12-01 at 09:17; decision record, entries 470 to 472)
+
+- Stage 6 (`General tools/find_item_values.py`) now converts a value that the row's report states only in another currency into the currency of its row, through the U.S. dollar, with the BIS's rates by the month on disk (`General tools/exchange_rates.py`). Only a value that cannot be converted is set aside; the option `--no-conversion` gives back the rule of sections 9.1 and 10.
+- This is the start of the student's ruling of 08:46 on 2026-12-01 (entry 470). The code is tested by program; it was NOT run on the data. The tables in force are those of section 10.4, and their record of stage 6 names an earlier version of the program.
+- What is still to do, and in which order: `Work in progress.md`, last section.
+
+## 11. Values that cannot be converted, companies put back, liabilities, one universal unit and flags of missing values (added 2026-12-01 at 13:19 by Claude Opus 5.5; decision record, entries 470 to 475)
+
+The student's ruling of 08:46 and answers of 12:47 and 12:48 on 2026-12-01, in the student's words: values “should be converted to a universal unit (e.g., approximated or exact US dollar values) or removed if that is impossible to engineer into the pipeline”; when a value cannot be converted, “Only the value” leaves, with “a system for flagging when a value is missing and shouldn't be treated like a numeric value”; the companies of rules R1 and R3 come back “Only if they have no other defects and if the values they hold can be converted”; “Total liabilities should be included as a measure”; and “If possible, include short term and long-term liabilities”. Section 10.5 is overtaken: the conversion runs now. The numbers are in `Ad hoc/2026-12-01 Items from other reports, values that cannot be converted, and the five companies without a row/note on the rulings of 12.47 (written by the AI, 2026-12-01).md`.
+
+### 11.1 Stage 6
+
+- **Conversion.** A value that the row's report states only in another currency is converted into the currency of its row through the U.S. dollar (`General tools/exchange_rates.py`: the BIS's rates by the month on disk, source S086). Only a value that cannot be converted is set aside: a unit that is no currency, a currency or month without a rate, or a converted value that would contradict the row's other values. A converted value is marked in its note.
+- **Liabilities.** Total liabilities (H03), current liabilities (C17) and non-current liabilities (C18) are read as items. Where the report tags no total, it is calculated from current plus non-current liabilities, or from total assets less total equity (less a tagged non-controlling interest where the equity read is the owners' alone). Where it tags no non-current liabilities, they are calculated as total less current. A calculated value has a method that begins "calculated". This is the AI's rule; `item_values(..., calculated=False)` leaves it out. Since the change of the code at 13:21 (tables of the rerun of 13:25 on), a calculated value names the row's own report, with the date filed and form of a value of that report; where an input was read from another filing, its note says so (before, it named the report of its first input, which could be another filing; checks K15 and K21 found 1,782 and 3,167 such cases in the run of 13:13; decision record, entry 476).
+
+### 11.2 Stage 6b: the rules since 12:47
+
+| Rule | What it finds | Takes the company out? |
+|---|---|---|
+| R1 | the profit stands in more than one currency over the fiscal years, and a money value of the company cannot be converted into U.S. dollars | yes |
+| R2 | a purchase obligation in a unit that is no currency | no: the value is set aside and flagged |
+| R3 | the money values stand in more than one currency otherwise, and a value cannot be converted | yes |
+| R4 | a value that stage 6 could not convert into the row's currency | no: set aside and flagged |
+| R5 | another money item in a unit that is no currency | no: set aside and flagged |
+| R6 | every fiscal year end left out by stage 6, so that the company has no row | yes |
+
+- **Review and put-back.** `General tools/find_companies_to_leave_out.py review` applies these rules to every listed company from the SEC's file; `put-back --overwrite` takes the companies that the review marks "put back" out of the list, writes the list of companies of stage 1 anew from the full list kept on 2026-11-30 without the companies that stay listed, and puts their units back into the master split with the side they were drawn (`General tools/split_tool.py put-back`; `Data splits/master/units put back.csv`). The command find still only adds rows.
+
+### 11.3 Stage 14 and the loader
+
+- **One universal unit.** Every money level of the company table also stands in U.S. dollars (columns ending in "_usd"): a value at a date at the end-of-month rate nearest to the fiscal year end, a flow at the average rates of its months weighted by days. Ratios are free of the unit. The rates are read from 1970-01 on since the change of the code at 13:29; until then they were read from 1999-01 on, and 9 rows in Canadian dollars whose periods have months before 1999 had no dollar value although the files hold their rates (check K24; decision record, entry 476). The table from report text has no dollar columns: its currencies are words of the text, and its scale is not always known.
+- **Flags.** An empty cell is no value and never a zero. The column missing lists the ids among C01 to C07, C11, C12, H03, C17 and C18 without a value; values_calculated lists calculated items; values_not_convertible names the values set aside; levels_without_a_dollar_value lists the levels without a rate into U.S. dollars.
+- **The loader.** `General tools/data_loader.py` reads an empty cell as None with a mask (numbers_with_a_mask). It uses None and not NaN, because in plain Python None stops arithmetic at once while NaN spreads silently through sums, derivatives and weight updates. numpy (dtype float) and pandas turn a None into NaN without an error, so the mask is what keeps a gap known. A model decides how to treat the gaps when it is built.
+
+### 11.4 The order of the stages after a change
+
+That of section 9.3, with two steps more: after a change of the rules, `General tools/find_companies_to_leave_out.py review --write` and `put-back --overwrite` come before stage 4, because the put-back changes the list of companies that stage 4 reads; after stage 4, the coverage (`build --overwrite --covered-set-may-change`), then stage 6 and the search again.
+
+**The numbers of sections 1, 2 and 8 to 10 above are those of their day.**
+
+## 12. Targeted collection, liabilities from report text, and the sources of each value (added 2026-12-01 at 14:38 by Claude Opus 5.5; decision record, entries 477 and 478)
+
+The student's answer of 14:16:44 on 2026-12-01, in the student's words: the reports of the companies read from report text are fetched again (“Yes, add them to the queue as well. If they do not need information from the limited pricing API calls, don't waste API calls on them. The data pipeline functions should be modularized and flexible enough to accommodate such targeted data collection or augmentation.”); the queue is redrawn “if there is benefit”; “If several data sources need to be listed for certain values, do it.” The numbers are in `Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/`.
+
+### 12.1 A targeted collection in four steps
+
+A collection that completes some items for some companies, without a new program:
+
+1. **The list.** A table with a column company_number, a column values_missing (how many of the wanted values each company lacks), and whatever the fetching program needs (for the reader of report text: cik, name, form, date_filed, address). A one-off program writes it; for the liabilities of 2026-12-01: `Ad hoc/2026-12-01 Redraw of the price queue, liabilities by filing, and the report-text companies/companies_to_read_again_for_liabilities.py`.
+2. **The order.** `General tools/order_by_information_gain.py order --input <list> --output <ordered list> --name "<name of the order>"` (tests: `General tools/test_order_by_information_gain.py`). Keys, in this order: the price state (prices on disk; in the stretch of the next price run; later in the price queue; no row in it), values missing (more first), the information that the company adds in estimate 5 of the keyed draw at the set of companies that have prices after the next run (log2(1 + h) / 2 bits), and a keyed fraction. It reads the price queue and changes nothing in it.
+3. **The fetch.** For reports: `General tools/read_values_from_report_text.py run --picks <ordered list> --contact-file "Keys (never commit)/sec contact header.txt" --output-folder <a folder of its own> --file-prefix "<words>" --order-entry <entry>`, then `choose --output-folder <the same folder>`. The reader reads, since 2026-12-01, the totals of liabilities, of current liabilities and of non-current liabilities beside its earlier items, and keeps every digit of a number with a decimal part (until then 6 significant digits; `choose` gives the digits back from the row's text for tables written before). A stop loses at most the report in work; the same command goes on where it stopped. Each report is deleted through the gate after its reading (entry 189).
+4. **The tables.** Stage 14 (`build_measure_tables.py companies`, after the company tables in force are set aside), then the checks of section 9.3, step 7.
+
+### 12.2 Liabilities from report text
+
+`General tools/build_measure_tables.py companies` reads the chosen values of `Processed data/Values from report text/liabilities read again on 2026-12-01/` where that folder holds them. A company's three totals join the year of the text run whose total assets were printed as the same number as the total assets read again, or agree with them in units within rounding: the same balance sheet and column. A value has a level in units only where its own row has words on the scale, or where it and the total assets read again both stand inside the balance sheet that balances and that scale is known; otherwise it stands as a printed number in the long table only (rule of the build of 15:30; the build of 15:16 also took the scale from total assets outside the value's balance sheet, for 71 values). The table from report text has five columns more: H03_total_liabilities_as_read, C17_current_liabilities_as_read, C18_noncurrent_liabilities_as_read, C18_noncurrent_liabilities_calculated_as_total_less_current, report_read_again. Its column missing lists H03, C17 and C18 where they have no value, as in the table by fiscal year.
+
+### 12.3 The sources of each value
+
+- **Stage 6.** A calculated value whose input was read from another filing names that filing by its accession number in its note (before 14:32 on 2026-12-01 the code wrote only that an input came from another filing; the rerun of stage 6 at 14:33 wrote the new notes).
+- **Stage 14.** The company table has a last column, reports_of_the_values. It is filled where the values of a row name more than one report: every report with its date filed and the ids of the values it gave, the earliest filed first. Empty means that every value of the row names the report in the column report.
+
+## 13. Liabilities filled from the files on disk (options A, B, D and F), scales from other rows of a report, and trials of options E and G (added 2026-12-01 by Claude Opus 5.5; decision record, entries 479 and 480)
+
+The student's order of 15:46:23 on 2026-12-01, in the student's words: “Perform as much data fills as you can given data on disk. Attempt all options to fill in liability information using a synthesis of options A to G except parts where new downloads that require token consumption or consumption of finite API call "slots" is required. If an action can be done mostly through scripts, code, or API calls without a limit, you may do it.” The options are those of section 4 of the AI's note on the answers of 14.16. Every rule below is the AI's. The numbers, with the output that printed each, are in `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/` and its note.
+
+### 13.1 Stage 6 (`General tools/find_item_values.py`)
+
+- **A.** Where a row holds total and non-current liabilities and no current ones, current liabilities are the total less non-current liabilities (method "calculated: total liabilities less non-current liabilities of the row's report"), the mirror of the rule for C18.
+- **D.** Where a tagged total is smaller than the current liabilities of the same row and the row holds no non-current liabilities, total assets less equity take its place if they reach current liabilities (method "calculated: total assets less total equity of the row's report, in place of a tagged total liabilities that is smaller than current liabilities"; the note names the tagged value). Otherwise the tagged total stays and its note says that it is doubtful; no part is calculated from it.
+- **F.** Where a row holds total liabilities and neither part, and the report tags deposits, time deposits and the time deposits due within a year (a bank's notes), an approximated split is written as two items of their own, C17_approximation and C18_approximation: deposits less time deposits (payable on demand), plus time deposits due within a year, plus the larger of short-term borrowings and the sum of their tagged kinds, plus long-term debt due within a year; the rest of total liabilities is the non-current part. The test of a current liability behind it is IAS 1.69 (due within twelve months, or no right to defer settlement), as the AI recalls it; it was not checked against the text. The eight parts are items of stage 6 (B_time_deposits, B_time_deposits_due_within_a_year, B_short_term_borrowings, B_repurchase_agreements_and_federal_funds, B_repurchase_agreements, B_federal_funds_purchased, B_other_short_term_borrowings, B_debt_due_within_a_year). The approximation never fills C17 or C18. No split is approximated for insurers and other finance companies: the tags on disk give no maturity of their reserves, payables or other liabilities.
+- **B.** For every report that a value names, whether it tags current liabilities, current assets only, or no current section, in a new table beside the item values: `Processed data/Company item values/current section of each report.tsv`.
+- **Not rules of stage 6:** C (the 395 rows whose report tags current liabilities only for other dates are early years whose balance sheet no tagged filing on disk states, so they belong to G; the 1,431 rows whose report tags current assets only hold no tagged total of current liabilities, and a company's own tag for that total is rare in the SEC's statement data set on disk); E and G (they need the text of reports at the SEC; trials in 13.4).
+
+### 13.2 Stage 14 (`General tools/build_measure_tables.py companies`)
+
+- The company table has two columns of levels more, C17_current_liabilities_approximated_from_maturities and C18_noncurrent_liabilities_approximated_as_total_less_that, each with its dollar column, and the column current_section_tagged_in_the_report (from the table of 13.1, B). The column reports_of_the_values stays last.
+- **Report text: scales from other rows of the same report** (scales_from_other_rows). A printed number without words on its scale gets the scale of the same row read by the reader of 2026-12-01 or by an agent (E1), else of another row of the same statement within 150 rows (E2), else of the other numbers of a sum that holds on the same balance sheet in printed numbers (E4). Measured on the values of known scale before the rule was used: E2 agreed in 4,966 of 4,966 values and E4 in 17 of 17; a test of the same amount elsewhere in the report differed in 7 of 42 and is not used. The long table names the scale and, in its note, where it came from; the table by company and year lists such levels in levels_with_the_scale_of_another_row. A value without such evidence keeps no level.
+
+### 13.3 Checks
+
+`Checks/check_measure_tables.py`: K25 also checks current liabilities calculated by option A; K27 works the approximated split out anew from its parts; K28 checks the table of current sections and the new column. The raw-file check (`Ad hoc/2026-11-30 Partial run and data quality check/verify_against_raw_files.py`) counts C17 calculated and the approximated split apart from the facts it looks up, as it does for the other calculated liabilities (their formulas are K25 and K27).
+
+### 13.4 Trials of options E and G
+
+`Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/pick_samples_for_options_e_and_g.py` draws 25 fiscal years of each group (C, E, G) by a keyed hash; the reader of 12.1 step 3 read their reports at the SEC into `Processed data/Values from report text/trial of option C on 2026-12-01/`, `Processed data/Values from report text/trial of option E on 2026-12-01/` and `Processed data/Values from report text/trial of option G on 2026-12-01/`; `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/measure_the_trials_of_options_e_and_g.py` counts what could be tied to the rows: E 0 of 25 (the balance sheets tied by total assets show no current section), C 3 of 25, G 15 of 25 (tied by net income; total assets and equity 15, total liabilities 13, current liabilities 6). Nothing of the trials enters a table of measures: placing values read from report text into the company table needs a rule of stage 14 of its own, which is not written.
+
+The reading of G in full runs since 16:39 on 2026-12-01 (entry 480): the list of `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/list_the_first_years_to_read.py` (2,835 first years whose company filed an annual report within 400 days in the SEC's full index on disk), its order by `General tools/order_by_information_gain.py`, and the reader's run into `Processed data/Values from report text/first years read on 2026-12-01/`. Its command, to go on where it stopped:
+
+```
+ulimit -v 4000000 && timeout 36000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/read_values_from_report_text.py" run --picks "Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the first years to read from report text, 2026-12-01.tsv" --contact-file "Keys (never commit)/sec contact header.txt" --output-folder "Processed data/Values from report text/first years read on 2026-12-01" --file-prefix "first years" --order-entry 479 --seconds 3
+```
+
+Then `choose --output-folder` on the same folder.
+
+### 13.5 The order of the stages after a change
+
+As in 11.4. Stage 6 writes one table more, which stage 14 reads; the price tables and the price tool's queue read nothing that changed here.
+
+## 14. Fills from disk first, scales from the texts of reports, rule R7, values read from report text in the company table, and readings at the SEC by program (added 2026-12-01 at 18:03 by Claude Opus 5.5; decision record, entries 482 to 485)
+
+The student's orders of 17:24, 17:26 and 17:29 on 2026-12-01, in the student's words: "the priority before starting any queue to download data and expend tokens on data collection is to fill in data based on information available on disk. Check if the pipeline is flexible enough to execute both methods, then start filling using data already on disk."; "Any values without a scale after the cheap data collection and filling attempts are to be mapped to their companies and removed from the training subset, test subset, and the list or lists of companies and businesses for which to collect data."; "Remove the measure values of companies with information that cannot be reliably scaled. Those companies are to be excluded from the data collection targets." The numbers are in `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/` and its note on the orders of 17.24.
+
+### 14.1 Both ways of filling, as the pipeline does them since 2026-12-01
+
+- **From the files on disk.**
+  - Stage 6 fills and flags liabilities from the SEC's file of tagged facts (section 13).
+  - `General tools/find_scales_in_report_text.py --write` finds the scale of a value of report text in the texts of the reports kept on disk (`Ad hoc/2026-11-26 Search methods/run on the remaining reports/texts/`). It writes `Processed data/Values from report text/scales found in the report texts.tsv`, which stage 14 reads.
+  - Stage 14 places values read from report text into empty cells of the company table, by the readings that `Processed data/Values from report text/readings for the company table.tsv` names.
+  - Rule R7 of stage 6b (`General tools/find_companies_to_leave_out.py`), with `take-out` and the coverage, removes a company whose measure values cannot be reliably scaled.
+- **By a program at the SEC** (no agent, no token for a report, no call of a limited service), in the steps of section 12.1:
+  1. the list;
+  2. its order (`General tools/order_by_information_gain.py`);
+  3. `General tools/read_values_from_report_text.py run` with `--output-folder`, and `--per-report` where a company has several reports to read;
+  4. `choose`;
+  5. a row of the table of readings;
+  6. stage 14.
+- **Limits found on 2026-12-01:**
+  - The download gate takes one reading at a time. Two readings at once collide when two fetches start in the same second (entry 199; 4 reports not fetched on 2026-12-01).
+  - A reading keeps the candidate rows, not the report's text: a later need of a text means fetching it again. The text run of 2026-11-26 kept its texts, and they gave the scales of 2026-12-01.
+  - A new measure is built only after the student is consulted (entry 482).
+
+### 14.2 The order of the stages after a change
+
+As in 11.4, with three steps more:
+- `find_scales_in_report_text.py --write` before stage 14, where the report text or its readings changed;
+- `choose` on a reading before stage 14 reads it;
+- rule R7 (`find --write`, then `take-out --overwrite`, then the coverage with `--covered-set-may-change`, stage 4, stage 6, stage 14, and the price tool's own weights and queue) after stage 14 has written the long table of report text.
+
+### 14.3 The readings that go on (commands, one at a time)
+
+After the reading of G (section 13.4) has ended:
+1. Its reports not fetched, again (a report stopped for its size is not asked again): the command of section 13.4 with `--retry-not-fetched`.
+2. The reading of option C, going on where it stopped at 17:58:
+
+```
+ulimit -v 4000000 && timeout 36000 /home/joachim/Downloads/python_venv/.venv-3.14/bin/python -I -B "General tools/read_values_from_report_text.py" run --per-report --retry-not-fetched --picks "Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/order of the reports of option C to read from report text, 2026-12-01.tsv" --contact-file "Keys (never commit)/sec contact header.txt" --output-folder "Processed data/Values from report text/current liabilities read on 2026-12-01" --file-prefix "current liabilities" --order-entry 482 --seconds 3
+```
+
+3. `choose --output-folder` on both folders, then stage 14 and the checks.
+
+## 15. The readings of G and C done, and the company tables built with them (added 2026-12-01 at 20:23 by Claude Opus 5.5; decision record, entries 487 and 488)
+
+The steps of 14.3 are done. The numbers, with the output that printed each, are in section 11 of the AI's note on the orders of 17.24 (`Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/`).
+
+### 15.1 What the readings gave
+
+- **Reading of G** (`Processed data/Values from report text/first years read on 2026-12-01/`): 2,831 of 2,835 reports read; 4 were stopped for their size and are not asked for again.
+- **Reading of C** (`Processed data/Values from report text/current liabilities read on 2026-12-01/`): 1,169 of 1,170 reports read; 1 was stopped for its size.
+- **Build of 20:06** (stage 14): values placed into 1,641 rows of first years and 94 rows of C.
+  - Most of C's balance sheets show no row of current liabilities: 840 of its rows tie by total assets and have nothing to fill.
+  - Rule R7, as a dry run after the build, found no company more.
+
+### 15.2 Changes of the programs
+
+- **`General tools/read_values_from_report_text.py run`** fetches a report (with `--per-report`) or a company (without it) at most once in a run, also where the picks name it on several rows (reports_to_read; tests V58 and V59).
+- **`General tools/find_companies_to_leave_out.py`**: the lines of rule R7 stand after the `if`/`else` on the item table again (test L29). From 17:39 to 20:08 they made that `else` the `else` of a loop: every run printed that the item table is not on disk and printed R6's count as 0, though no list was changed by it.
+- **`Checks/check_measure_tables.py`, K30**: a reading's report may be the row's own report (column `report`), not only one named in reports_of_the_values, which the builder fills only where a row's values name more than one report.
+
+### 15.3 The order of the stages after a new reading
+
+1. The reading (`run`), then `choose --output-folder` on its folder.
+2. A row for it in `Processed data/Values from report text/readings for the company table.tsv`, if it has none.
+3. Stage 14, after the company tables in force are set aside file by file.
+4. Rule R7 as a dry run (`find_companies_to_leave_out.py find`). If it lists a company, follow the steps of rule R7 in 14.2.
+5. The checks. The raw-file check with `--parts S,T` writes no sample; with all five parts, its default, it writes its sample of entries traced anew (entry 488).
+
+`General tools/find_scales_in_report_text.py` needs no new run for a reading of other reports: it reads the texts of 2026-11-26 and the folder read again.
+
+### 15.4 Measured, not built
+
+A report that is the row's report for the year before states the row's values in its column of the year before, but the tie of stage 14 reads the column of the latest year. Tying by the column of the row's own year would fill 4 rows more of first years and 30 of C (`Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/measure_the_columns_of_other_years.py`). It is the student's to decide.
+
+## 16. The answers of 21:02 on 2026-12-01: rule R8, the split of banks as measures of its own, and the column of the row's own year (added 2026-12-01 at 21:36 by Claude Opus 5.5; decision record, entries 490 and 491)
+
+The student's answers of 21:02:33, in the student's words: on MESABI TRUST and seven CurrencyShares trusts, whose equity placed from report text was 3 or 0 as printed, "Exclude these extremes."; on tying a report by the column of the row's own year, "Only do it for files that are already on disk."; on the bank split, "I permit renaming the measures." The numbers are in `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/` and its note on the answers of 21.02.
+
+### 16.1 What changed in the programs
+
+- **Rule R8** of stage 6b (`General tools/find_companies_to_leave_out.py`, test L30): a company leaves when an equity placed from report text is below a thousandth of its row's total assets (EQUITY_FRACTION). It reads the company table (`--company-table`). It found the 8 trusts; after their take-out it finds none.
+- **The split of banks** (option F of section 13.1) is register rows B04 and B05 since 21:07. The items of stage 6 are B04 and B05 (until then C17_approximation and C18_approximation). The columns of the company table are B04_liabilities_due_on_demand_or_within_a_year_approximated and B05_liabilities_due_after_a_year_approximated_as_total_less_b04, each with its dollar column (until then C17_current_liabilities_approximated_from_maturities and C18_noncurrent_liabilities_approximated_as_total_less_that). Checks K27 and K29 and the raw-file check read the new names. Two one-off programs of the folder of section 13 read the old column names; they ran before the change and are kept as they ran.
+- **The column of the row's own year** (`General tools/build_measure_tables.py`, values_for_the_row, columns_of, own_year_of_the_row; tests T64 to T67):
+  - Where the column that `choose` read (the latest year) does not tie, the column whose heading names the row's own year is tried with the same tie. It is taken from the numbers of every column that the readings keep on disk, and nothing is fetched.
+  - Fiscal years ending in January to March are left out, since their year in a heading is not certain.
+  - The balance sheet must balance in that column, and every value comes from that column of its own row. The verdict, the method and the note name the column.
+  - Check K30 explains such values by its own reading of the columns.
+
+### 16.2 The order of the stages, as run from 21:15
+
+`find --write` (R8), `take-out --overwrite`, coverage `build --overwrite --covered-set-may-change` (15,755 covered), stage 4, stage 6, stage 14 (the build of 21:25, written at 21:26), rules R7 and R8 as a dry run (no company more), `price_collection.py queue --overwrite`, and the checks. The files replaced by each step stand in folders whose names say why.
+
+### 16.3 The price run of 16:00
+
+Its command is unchanged. Its first line now names 416 companies left out and 19 rows passed over (MSB, rank 1803, is the 19th). The run can fetch about 425 symbols, so it fetches the same symbols as before.
+
+## 17. Current liabilities from the lines of the balance sheet (C19), and the price run (added 2026-12-01 at 23:19 by Claude Opus 5.5; decision record, entries 493 and 494)
+
+The student's answers of 22:15:14, in the student's words: "Do not restore the committed raw file sample."; on PSE EDGE, "Do not change the data source catalogues until confirmation is incidentally found whether the PSE EDGE system is accessible. For now, don't expend tokens on it."; and "If the proposal 2 costs exceed that of scripts and code execution, skip it. Otherwise, build it, then once data is filled in properly and the queue for data collection is sound, start the price data collection." The numbers are in `Ad hoc/2026-12-01 Current liabilities from balance-sheet lines (proposal 2)/` and its note on the answers of 22.15.
+
+### 17.1 The new stage 14a
+
+`General tools/current_liabilities_from_balance_sheet_lines.py` (tests U01 to U19) writes into `Processed data/Current liabilities from balance-sheet lines/`:
+- `targets`: the rows of the company table whose report tags current assets but no total of current liabilities (2,355 rows; those already filled from report text included, for the comparison), with the quarter of their date filed (`Processed data/Current liabilities from balance-sheet lines/targets.tsv`).
+- `run-all --contact-file "Keys (never commit)/sec contact header.txt" --last 2026q3`: for each quarter of the targets without output, the SEC's financial statement data set from `Data downloads/SEC financial statement data sets/`, or fetched through the download gate, then `extract`. Nothing is deleted. On 2026-12-01 it fetched 61 files (5,569,617,536 bytes).
+- `extract --zip Z --quarter Q [--only-check]`: `Processed data/Current liabilities from balance-sheet lines/filings <quarter>.tsv`, `Processed data/Current liabilities from balance-sheet lines/lines <quarter>.tsv` (every line of the balance sheet of each target report, with its value at each target date) and `Processed data/Current liabilities from balance-sheet lines/check <quarter>.tsv` (the annual balance sheets of every filer of the quarter that show a standard total of current liabilities).
+- `build [--overwrite]`: `Processed data/Current liabilities from balance-sheet lines/current liabilities from the lines of the balance sheet.tsv`, one row per target row, with its kind:
+  - kind 1: the balance sheet's own line of total current liabilities;
+  - kind 2: all liability lines marked current, so that total liabilities are current;
+  - kind 3: the lines marked current, summed, a lower bound;
+  - or no value, with its reason.
+
+Stage 14 (`General tools/build_measure_tables.py`, LINES_TABLE, with_lines_value, test T68) places a value as item C19 only beside the row's own report: column C19_current_liabilities_from_the_lines_of_the_balance_sheet, its dollar column, and C19_how. C19 never fills C17. Check K31 of `Checks/check_measure_tables.py` reads it anew from the kept lines; the raw-file check counts its cells apart.
+
+### 17.2 The order after a change
+
+`targets` (after a build of stage 14 whose rows change), `run-all` (only quarters without output; the files on disk are read, not fetched again), `build --overwrite`, then stage 14 and the checks as in 16.2.
+- The price tool's own queue reads neither the company tables nor C19, and needs no new build for it.
+- The rules of the kinds and of the check may change without a new fetch: the lines are kept, and `extract --only-check` writes the check files again from the files on disk.
+
+### 17.3 The price run
+
+It started at 23:14:57 with the command of `Work in progress.md` (section of 18:02); only its output file is named for its real start. Its first line named 416 companies left out and 19 rows passed over, as foreseen in 16.3.
+
+## 18. The price run ended, and the steps after it (added 2026-12-02 at 06:49 by Claude Opus 5.5; decision record, entry 497)
+
+- **The run of 17.3** ended at 06:41:13 on 2026-12-02 because the eight hours were over. It made 425 requests (400 at Tiingo, 25 at Alpha Vantage), all accepted, for 391 companies; Tiingo's answer for AGII holds no row of prices. It was the last price fetch of the project (entry 431); no loop is to be started.
+- **The steps after a fetch** (section 6.1, step 9 of its table) were run at 06:43: `General tools/price_collection.py queue --overwrite`, then `General tools/build_measure_tables.py prices`, each after the tables it replaces were set aside under a name that says why; then `Checks/check_measure_tables.py`, `Checks/check_price_queue.py`, the column check and the raw-file check with part P only (it does not write the sample).
+- **What the price tables hold now:** 974 price files, 991 pairs of company and symbol, 953 pairs with rows, 105,901 rows, 893 covered companies with a row. 10 pairs of Tiingo fail the split test in a month and so have P02 but no P01, as the builder's text says.
+- **Counts and outputs:** `Ad hoc/2026-12-02 After the price run of 2026-12-01 23.14/` (`Ad hoc/2026-12-02 After the price run of 2026-12-01 23.14/count_the_run.py` counts the run from its printed output and judges each file again with the price tool's own tests of an answer).

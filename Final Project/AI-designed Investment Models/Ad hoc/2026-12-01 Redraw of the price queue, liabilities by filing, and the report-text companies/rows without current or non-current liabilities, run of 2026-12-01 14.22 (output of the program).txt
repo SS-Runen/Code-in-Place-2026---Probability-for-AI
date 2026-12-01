@@ -1,0 +1,99 @@
+rows of the company table | 130921
+rows by what they hold | H03 + C17 + C18 | 94342
+rows by what they hold | H03 | 24187
+rows by what they hold | none of the three | 11821
+rows by what they hold | C17 | 297
+rows by what they hold | H03 + C17 | 178
+rows by what they hold | H03 + C18 | 94
+rows by what they hold | C18 | 2
+rows by kind | all other companies | C17 | 176
+rows by kind | all other companies | C18 | 2
+rows by kind | all other companies | H03 | 3569
+rows by kind | all other companies | H03 + C17 | 156
+rows by kind | all other companies | H03 + C17 + C18 | 87886
+rows by kind | all other companies | H03 + C18 | 79
+rows by kind | all other companies | none of the three | 9517
+rows by kind | banks and lenders | H03 | 9499
+rows by kind | banks and lenders | H03 + C17 | 9
+rows by kind | banks and lenders | H03 + C17 + C18 | 1387
+rows by kind | banks and lenders | none of the three | 796
+rows by kind | insurers | H03 | 1952
+rows by kind | insurers | H03 + C17 | 1
+rows by kind | insurers | H03 + C17 + C18 | 560
+rows by kind | insurers | H03 + C18 | 1
+rows by kind | insurers | none of the three | 208
+rows by kind | no code | H03 | 686
+rows by kind | no code | H03 + C17 | 2
+rows by kind | no code | H03 + C17 + C18 | 12
+rows by kind | no code | none of the three | 199
+rows by kind | other finance | C17 | 121
+rows by kind | other finance | H03 | 8481
+rows by kind | other finance | H03 + C17 | 10
+rows by kind | other finance | H03 + C17 + C18 | 4497
+rows by kind | other finance | H03 + C18 | 14
+rows by kind | other finance | none of the three | 1101
+rows by the standards of their total assets | ifrs-full | H03 | 682
+rows by the standards of their total assets | ifrs-full | H03 + C17 | 6
+rows by the standards of their total assets | ifrs-full | H03 + C17 + C18 | 4771
+rows by the standards of their total assets | ifrs-full | H03 + C18 | 71
+rows by the standards of their total assets | no total assets read | C17 | 165
+rows by the standards of their total assets | no total assets read | C18 | 2
+rows by the standards of their total assets | no total assets read | H03 | 119
+rows by the standards of their total assets | no total assets read | H03 + C17 | 1
+rows by the standards of their total assets | no total assets read | H03 + C17 + C18 | 279
+rows by the standards of their total assets | no total assets read | none of the three | 11746
+rows by the standards of their total assets | us-gaap | C17 | 132
+rows by the standards of their total assets | us-gaap | H03 | 23386
+rows by the standards of their total assets | us-gaap | H03 + C17 | 171
+rows by the standards of their total assets | us-gaap | H03 + C17 + C18 | 89292
+rows by the standards of their total assets | us-gaap | H03 + C18 | 23
+rows by the standards of their total assets | us-gaap | none of the three | 75
+rows by the form of the report of their total assets (20 rows or more) | 10-K | H03 + C17 + C18 | 81542
+rows by the form of the report of their total assets (20 rows or more) | 10-K | H03 | 22718
+rows by the form of the report of their total assets (20 rows or more) | no total assets read | none of the three | 11746
+rows by the form of the report of their total assets (20 rows or more) | 20-F | H03 + C17 + C18 | 8900
+rows by the form of the report of their total assets (20 rows or more) | 40-F | H03 + C17 + C18 | 1355
+rows by the form of the report of their total assets (20 rows or more) | 10-K/A | H03 + C17 + C18 | 1258
+rows by the form of the report of their total assets (20 rows or more) | 20-F | H03 | 792
+rows by the form of the report of their total assets (20 rows or more) | 20-F/A | H03 + C17 + C18 | 533
+rows by the form of the report of their total assets (20 rows or more) | no total assets read | H03 + C17 + C18 | 279
+rows by the form of the report of their total assets (20 rows or more) | 10-K/A | H03 | 240
+rows by the form of the report of their total assets (20 rows or more) | 10-KT | H03 + C17 + C18 | 213
+rows by the form of the report of their total assets (20 rows or more) | no total assets read | C17 | 165
+rows by the form of the report of their total assets (20 rows or more) | 40-F | H03 | 163
+rows by the form of the report of their total assets (20 rows or more) | 10-K | H03 + C17 | 143
+rows by the form of the report of their total assets (20 rows or more) | 10-K | C17 | 126
+rows by the form of the report of their total assets (20 rows or more) | 10-Q | H03 + C17 + C18 | 122
+rows by the form of the report of their total assets (20 rows or more) | no total assets read | H03 | 119
+rows by the form of the report of their total assets (20 rows or more) | 40-F/A | H03 + C17 + C18 | 88
+rows by the form of the report of their total assets (20 rows or more) | 10-K | none of the three | 68
+rows by the form of the report of their total assets (20 rows or more) | 20-F/A | H03 | 68
+rows by the form of the report of their total assets (20 rows or more) | 20-F | H03 + C18 | 54
+rows by the form of the report of their total assets (20 rows or more) | 10-KT | H03 | 41
+rows by the form of the report of their total assets (20 rows or more) | 10-Q | H03 | 30
+rows by the form of the report of their total assets (20 rows or more) | 8-K | H03 + C17 + C18 | 25
+rows by the form of the report of their total assets (20 rows or more) | 20-F | H03 + C17 | 21
+values by how they were found | C17 | read | 94817
+values by how they were found | C18 | calculated | 73475
+values by how they were found | C18 | read | 20963
+values by how they were found | H03 | calculated | 21354
+values by how they were found | H03 | read | 97447
+rows with H03 and C18 but no C17 | one unit | all other companies | 79
+rows with H03 and C18 but no C17 | one unit | insurers | 1
+rows with H03 and C18 but no C17 | one unit | other finance | 14
+companies of the company table | all other companies | no row with C17 | no row with C18 | 290
+companies of the company table | all other companies | no row with C17 | some row with C18 | 4
+companies of the company table | all other companies | some row with C17 | no row with C18 | 15
+companies of the company table | all other companies | some row with C17 | some row with C18 | 11111
+companies of the company table | banks and lenders | no row with C17 | no row with C18 | 1051
+companies of the company table | banks and lenders | some row with C17 | some row with C18 | 207
+companies of the company table | insurers | no row with C17 | no row with C18 | 174
+companies of the company table | insurers | some row with C17 | some row with C18 | 71
+companies of the company table | no code | no row with C17 | no row with C18 | 185
+companies of the company table | no code | some row with C17 | no row with C18 | 1
+companies of the company table | no code | some row with C17 | some row with C18 | 6
+companies of the company table | other finance | no row with C17 | no row with C18 | 963
+companies of the company table | other finance | no row with C17 | some row with C18 | 2
+companies of the company table | other finance | some row with C17 | no row with C18 | 9
+companies of the company table | other finance | some row with C17 | some row with C18 | 1154
+table from report text | rows 1031 | companies 927 | companies with total liabilities in some row 535 | without 392 | columns of current or non-current liabilities in the table 0

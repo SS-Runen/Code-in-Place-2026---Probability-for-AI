@@ -22,6 +22,10 @@ Commands
           from the smaller list, the number of test units of a stratum could change and units near the cut could change sides; that is why the draw is kept and units are only taken out.
           After it, check decides the sides again for the units in force together with the units taken out, and builds the units file as drawn again from the two files; its SHA-256 must be the one of the entry.
           A copy of a table (command copy) leaves the rows of a unit that was taken out in neither copy, as for any unit that is not in the split.
+  put-back  (added 2026-12-01 by Claude Opus 5.5 at the student's answers of 12:47 that day; decision record, entry 474: companies that were left out come back when the rules no longer hold for them)
+          Put units that were taken out back into the split, each with the side it was drawn, WITHOUT deciding any side again. The units named in a list that are out of the split now are written back into units.csv
+          and recorded, with their stratum, side and time, in "units put back.csv" beside it; "units taken out.csv" is not changed. A unit is out of the split when its last event in the two files is a take-out.
+          The entry of the split and the register get the new counts (a new line in the register). Check then works as after a take-out: the units in force and the units out now together must give the draw.
 
 Nothing is replaced unless the person running the script passes --overwrite.
 
@@ -46,6 +50,8 @@ SIDES = ("training", "test")
 SIDE_FOLDERS = {"training": "training", "test": "test (locked)"}
 TAKEN_OUT_FILE = "units taken out.csv"
 TAKEN_OUT_COLUMNS = ["unit", "stratum", "side_as_drawn", "taken_out_on", "reason"]
+PUT_BACK_FILE = "units put back.csv"
+PUT_BACK_COLUMNS = ["unit", "stratum", "side_as_drawn", "put_back_on", "reason"]
 
 
 def order_key(seed_text: str, split_name: str, stratum: str, unit: str) -> str:
@@ -105,12 +111,18 @@ def read_sides(split_folder: Path) -> dict[str, tuple[str, str]]:
 
 
 def read_taken_out(split_folder: Path) -> dict[str, tuple[str, str]]:
-    """Return {unit: (stratum, side as drawn)} of the units that were taken out of a split after it was drawn; {} if none were."""
-    path = split_folder / TAKEN_OUT_FILE
-    if not path.is_file():
-        return {}
-    with open(path, newline="", encoding="utf-8") as handle:
-        return {row["unit"]: (row["stratum"], row["side_as_drawn"]) for row in csv.DictReader(handle)}
+    """Return {unit: (stratum, side as drawn)} of the units that are out of a split now: taken out after it was drawn and not put back since; {} if none are.
+    Since 2026-12-01 a unit can be put back (command put-back): its last event in "units taken out.csv" and "units put back.csv" decides. Times are written to the microsecond since then (to the second before);
+    a time to the second sorts before every time with microseconds in the same second. Of two events with the same time the put-back counts as the later."""
+    events: dict[str, list[tuple]] = {}
+    for name, time_column, order, kind in ((TAKEN_OUT_FILE, "taken_out_on", 0, "out"), (PUT_BACK_FILE, "put_back_on", 1, "back")):
+        path = split_folder / name
+        if path.is_file():
+            with open(path, newline="", encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    events.setdefault(row["unit"], []).append((row[time_column], order, kind, row["stratum"], row["side_as_drawn"]))
+    current = {unit: max(found) for unit, found in events.items()}
+    return {unit: (stratum, side) for unit, (_time, _order, kind, stratum, side) in current.items() if kind == "out"}
 
 
 def units_file_text(units: dict[str, tuple[str, str]]) -> str:
@@ -217,7 +229,7 @@ def command_take_out(arguments: argparse.Namespace) -> int:
     if not arguments.overwrite:
         print(f"refused | units.csv would be written again without {len(to_take)} units; pass --overwrite to do so")
         return 2
-    now = dt.datetime.now().isoformat(timespec="seconds")
+    now = dt.datetime.now().isoformat(timespec="microseconds")   # microseconds since 2026-12-01, so that a take-out and a put-back in one second keep their order (read_taken_out)
     taken_file = split_folder / TAKEN_OUT_FILE
     is_new = not taken_file.is_file()
     with open(taken_file, "a", encoding="utf-8", newline="") as handle:
@@ -239,6 +251,51 @@ def command_take_out(arguments: argparse.Namespace) -> int:
         handle.write(f"| {entry['split']} | {now}: {len(to_take)} units taken out of the split made {entry['made']}; no side was decided again | {entry['unit']} | {entry['stratum']} | {entry['share']} | {entry['seed_text']} | {entry['units_in_force']} | "
                      f"{entry['test_units_in_force']} | `units.csv` in force ({entry['units_file_in_force_sha256'][:16]}) | {arguments.decided_by} |\n")
     print(f"written | {split_folder / 'units.csv'} | units in force {entry['units_in_force']} | on the test side {entry['test_units_in_force']} | taken out now {len(to_take)} | taken out in all {entry['units_taken_out']}")
+    return 0
+
+
+def command_put_back(arguments: argparse.Namespace) -> int:
+    """Put units that are out of the split now back into units.csv, each with the side it was drawn (see the program's text)."""
+    splits_folder = Path(arguments.splits_folder)
+    split_folder = splits_folder / arguments.split_name
+    with open(split_folder / "split entry.json", encoding="utf-8") as handle:
+        entry = json.load(handle)
+    stored = read_sides(split_folder)
+    out_now = read_taken_out(split_folder)
+    list_file = Path(arguments.list)
+    with open(list_file, newline="", encoding="utf-8") as handle:
+        wanted = list(dict.fromkeys(row[arguments.unit_column] for row in csv.DictReader(handle, delimiter=arguments.delimiter)))
+    to_put = [unit for unit in wanted if unit in out_now]
+    print(f"list | {list_file.name} | units named {len(wanted)} | out of the split now and to put back {len(to_put)} | in the split already {sum(1 for unit in wanted if unit in stored)} | "
+          f"never in the split {sum(1 for unit in wanted if unit not in stored and unit not in out_now)}")
+    if not to_put:
+        print("nothing to put back | units.csv is left as it is")
+        return 0
+    if not arguments.overwrite:
+        print(f"refused | units.csv would be written again with {len(to_put)} more units; pass --overwrite to do so")
+        return 2
+    now = dt.datetime.now().isoformat(timespec="microseconds")
+    back_file = split_folder / PUT_BACK_FILE
+    is_new = not back_file.is_file()
+    with open(back_file, "a", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        if is_new:
+            writer.writerow(PUT_BACK_COLUMNS)
+        for unit in to_put:
+            writer.writerow([unit, out_now[unit][0], out_now[unit][1], now, arguments.reason])
+    in_force = {**stored, **{unit: out_now[unit] for unit in to_put}}
+    with open(split_folder / "units.csv", "w", encoding="utf-8", newline="") as handle:
+        handle.write(units_file_text(in_force))
+    entry.update(units_in_force=len(in_force), test_units_in_force=sum(1 for _stratum, side in in_force.values() if side == "test"), units_file_in_force_sha256=sha256_of(split_folder / "units.csv"),
+                 units_taken_out=len(out_now) - len(to_put), units_put_back=entry.get("units_put_back", 0) + len(to_put), units_put_back_file_sha256=sha256_of(back_file))
+    entry.setdefault("put_back", []).append({"on": now, "units": len(to_put), "of_them_on_the_test_side": sum(1 for unit in to_put if out_now[unit][1] == "test"), "list": list_file.name, "list_sha256": sha256_of(list_file),
+                                             "reason": arguments.reason, "decided_by": arguments.decided_by})
+    with open(split_folder / "split entry.json", "w", encoding="utf-8") as handle:
+        json.dump(entry, handle, indent=1)
+    with open(splits_folder / "Split register.md", "a", encoding="utf-8") as handle:
+        handle.write(f"| {entry['split']} | {now}: {len(to_put)} units put back into the split made {entry['made']}, each with the side it was drawn; no side was decided again | {entry['unit']} | {entry['stratum']} | {entry['share']} | {entry['seed_text']} | "
+                     f"{entry['units_in_force']} | {entry['test_units_in_force']} | `units.csv` in force ({entry['units_file_in_force_sha256'][:16]}) | {arguments.decided_by} |\n")
+    print(f"written | {split_folder / 'units.csv'} | units in force {entry['units_in_force']} | on the test side {entry['test_units_in_force']} | put back now {len(to_put)} | out of the split now {entry['units_taken_out']}")
     return 0
 
 
@@ -302,12 +359,19 @@ def main() -> int:
     take_out.add_argument("--delimiter", default="\t")
     take_out.add_argument("--reason", required=True, help="why the units are taken out, for the file of units taken out")
     take_out.add_argument("--decided-by", required=True, help="who decided it and where it is recorded, for the register")
-    for command in (make, check, copy, take_out):
+    put_back = commands.add_parser("put-back")
+    put_back.add_argument("--split-name", required=True)
+    put_back.add_argument("--list", required=True, help="a table with one row for each unit to put back")
+    put_back.add_argument("--unit-column", required=True, help="the column of the list that holds the unit")
+    put_back.add_argument("--delimiter", default="\t")
+    put_back.add_argument("--reason", required=True, help="why the units are put back, for the file of units put back")
+    put_back.add_argument("--decided-by", required=True, help="who decided it and where it is recorded, for the register")
+    for command in (make, check, copy, take_out, put_back):
         command.add_argument("--splits-folder", default=str(DEFAULT_SPLITS_FOLDER))
-    for command in (make, copy, take_out):
+    for command in (make, copy, take_out, put_back):
         command.add_argument("--overwrite", action="store_true", help="replace existing output; only the person running the script decides this")
     arguments = parser.parse_args()
-    return {"make": command_make, "check": command_check, "copy": command_copy, "take-out": command_take_out}[arguments.command](arguments)
+    return {"make": command_make, "check": command_check, "copy": command_copy, "take-out": command_take_out, "put-back": command_put_back}[arguments.command](arguments)
 
 
 if __name__ == "__main__":

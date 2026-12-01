@@ -26,6 +26,37 @@ Command companies
       jurisdiction, and time window.") stage 6 reads an item that the row's report lacks from another filing of the company that states the same main values for the same day and period (`find_item_values.py`, FALLBACK).
       Such a value keeps the number of the filing it was read from in the table of item values, and its note says that it was read there; here it counts as a value of the row's report: a measure is built from it and
       a value of the row's report, the columns report and date_filed name the row's report, and the column notes lists the items that were read from another filing.
+      Since 2026-12-01 (Claude Opus 5.5, at the student's ruling of 08:46 and answers of 12:47 and 12:48; decision record, entries 470 and 474):
+      Total liabilities (H03) is a measure, and current liabilities (C17) and non-current liabilities (C18) are columns too; stage 6 calculates a total that the report does not tag (`find_item_values.py`).
+      Every money level also stands in U.S. dollars, the universal unit of the ruling of entry 470, in a column named like the level with "_usd" at its end: a value at a date at the end-of-month rate nearest to
+      the fiscal year end, a value of a period (the profit and the other flows) at the average rates of its months weighted by days (`exchange_rates.py`; the BIS's rates by the month on disk). A total of
+      commitments counts as a value at the fiscal year end. C13_free_cash_flow_usd is C13 converted at the rates of the period of cash from operations. Ratios need no dollar column: they are free of the unit.
+      Flags (entry 474: a missing value is flagged and is never a zero): an empty cell means no value; the column missing lists the ids among C01 to C07, C11, C12, H03, C17 and C18 without a value;
+      values_calculated lists the items whose value stage 4 or 6 calculated rather than read; values_not_convertible names each value that the report states in a unit or currency that could not be converted
+      into the row's currency (stage 6 set it aside; the item has no value in this row); levels_without_a_dollar_value lists the items that have a value in the row's currency but no rate into U.S. dollars.
+      Sources (added 2026-12-01 at the student's answer of 14:16:44; decision record, entry 477: "as long as all data sources are recorded and attributed. If several data sources need to be listed for certain values, do it."):
+      reports_of_the_values, the last column, is filled where the values of a row name more than one report. It lists every report with its date filed and the ids of the values it gave, the earliest filed first:
+      "<report> (filed <date>): <ids>; ...". The profit (C01) names its report in the profit table. An item names the report of its row of item values; for a value that stage 6 read by FALLBACK, that is the filing it was read from.
+      Empty: every value of the row names the report of the column report. A calculated value names the row's report; its note in the table of item values names the filings of its inputs where they are other filings.
+      Added 2026-12-01 by Claude Opus 5.5 at the student's order of the afternoon (decision record, entry 479: "Attempt all options to fill in liability information using a synthesis of options A to G"):
+      current_section_tagged_in_the_report (option B): whether the row's report tags current liabilities, current assets only, or no current section (stage 6's `current section of each report.tsv`; section_of_the_row).
+      Where it says "no current section tagged", C17 and C18 are missing because the balance sheet, as tagged, shows no split, not because a value was not found; the column missing still lists them.
+      B04_liabilities_due_on_demand_or_within_a_year_approximated and B05_liabilities_due_after_a_year_approximated_as_total_less_b04 (option F), with their dollar columns: the split that stage 6 approximates for a balance sheet
+      without a current section from deposits, time deposits due within a year, short-term borrowings and debt due within a year (`find_item_values.py`, with_the_split_approximated). They are the AI's construction;
+      the firm states no such split, and they never fill C17 or C18. Until 2026-12-01 at 21:07 they were named C17_current_liabilities_approximated_from_maturities and
+      C18_noncurrent_liabilities_approximated_as_total_less_that; the student permitted renaming them as measures of banks and lenders of their own, register rows B04 and B05 (decision record, entries 490 and 491).
+      C19_current_liabilities_from_the_lines_of_the_balance_sheet, its dollar column and C19_how (added 2026-12-01 by Claude Opus 5.5 at the student's order of 22:15, entry 493: proposal 2, "build it"): for the rows
+      whose report tags current assets but no total of current liabilities, the value that `current_liabilities_from_balance_sheet_lines.py` finds on the lines of the report's balance sheet in the SEC's financial
+      statement data sets (LINES_TABLE), placed only where that table names the row's own report (with_lines_value). C19_how names the kind: the balance sheet's own line of total current liabilities; all liability
+      lines marked current, so that total liabilities are current; or the lines marked current, summed, which is a lower bound. C19 never fills C17; a row may hold both (C17 read from report text).
+      Options A and D change values of C17 and H03 in stage 6; their methods there say so, and values_calculated lists them.
+      Values read from report text for rows of this table (added 2026-12-01 by Claude Opus 5.5 at the student's orders of the evening, entries 482 and 483: "start filling using data already on disk"; options C, E
+      and G): READINGS_TABLE names each reading of `read_values_from_report_text.py` (its folder), the table of picks it read (company, fiscal year end, address of the report) and the tie that joins a report to its
+      row: "net income" (the printed net income times exactly one scale is the row's profit, in the column of the row's year: a first fiscal year whose balance sheet no tagged filing states) or "total assets" (the
+      printed total assets times exactly one scale is the row's total assets: a balance sheet that tags no current liabilities). Only the empty cells of C02, C03, H03, C17 and C18 are filled, only from the balance
+      sheet that balances, each in the scale of its own words, or of the tie (see values_for_the_row); total, current and non-current liabilities are then worked out as stage 6 does. Such a value names the report
+      read, its note says how it was tied, and it counts as a value of the row's own report when a measure is built (as a value that stage 6 read from another filing). The column values_read_from_report_text
+      lists them. A reading whose chosen values are not written yet (still running) places nothing.
   `company values from report text.tsv`: for the covered companies whose data path is the report text, every value of the text run (`Ad hoc/2026-11-26 Search methods/run on the remaining reports/spot checks/`):
       the values the two program readers accepted and the agents' answers with the status found, with number, sign, scale, currency, period end and months as recorded. value_in_units is filled only where the scale is known.
       A revenue answer listed as a legitimate missing item (decision record, entry 344) keeps its row without a value.
@@ -38,6 +69,23 @@ Command companies
       values are not recorded). Levels are in units and filled only where the scale is known. A ratio is built where both numbers have a known scale, or where neither has
       (it then assumes that both are printed in one scale; the column scale_basis says so). The flows of a row may cover fewer than 12 months (column months_of_the_flows); for the accepted values the months are not recorded.
       C13 is given only under its stated assumption: C13_if_capital_expenditure_is_its_absolute_value = C04 - |C07| (the sign of capital expenditure in the text answers is an open point).
+      Liabilities read again (added 2026-12-01 at the student's answer of 14:16:44; decision record, entry 477: "Yes, add them to the queue as well"): the report of each such company was fetched again and its total liabilities,
+      total current liabilities and total non-current liabilities were read by `read_values_from_report_text.py` (folder LIABILITIES_READ_AGAIN). A company's three values join the year of the text run whose total assets were
+      printed as the same number as the total assets read again, so that they come from the same balance sheet and column (values_read_again); the long table lists them with the source "read again on 2026-12-01" and the report.
+      Columns: H03_total_liabilities_as_read, C17_current_liabilities_as_read, C18_noncurrent_liabilities_as_read (levels in units where the scale is known); C18_noncurrent_liabilities_calculated_as_total_less_current where
+      no non-current total was read (the rule of stage 6); report_read_again, the accession number of the report. H03_total_liabilities_calculated_as_total_assets_less_equity stays as it was. Since then the column missing
+      also lists H03 (neither read nor calculated), C17 (not read) and C18 (neither read nor calculated), and the notes name a row where total liabilities as read differ by more than 0.5 percent from total assets less
+      equity, or from current plus non-current liabilities as read.
+      Scales from other rows of the same report (added 2026-12-01, entry 479; scales_from_other_rows): a printed number without words on its scale gets the scale of the same row read by the reader of 2026-12-01 or by
+      an agent (E1), else of another row of the same statement within 150 rows (E2), else of the other numbers of a sum that holds on the same balance sheet in printed numbers (E4). Its level in units is then filled,
+      the long table's column scale names the scale and its note says where it came from, and the column levels_with_the_scale_of_another_row of the table by company and year lists such levels. A value without such
+      evidence keeps no level. The checks of the rule against values of known scale are in `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/`.
+      Changed on 2026-12-01 at 17:35 (entry 484): E1 and E2 above compared the reader's positions, counted anew in each document of a report, with the rows of the text run, counted on through the documents; the two
+      agree only in a report's first document. Since then the build takes the scale of a value without its own from the table of `find_scales_in_report_text.py` (scales_from_the_texts), which works in the rows of
+      the texts kept on disk and takes a scale only where every word on the scale and every scale read for another row of the same statement agree (kind C), or where words state whole currency units (kind U);
+      then E4 alone, on the values' own scales. The functions' E1 and E2 are kept and tested but no longer called by the build.
+      For a ratio, a scale taken from another row does not count as the row's own (entry 480): such a value beside a value without any scale gives the ratio from the printed numbers, as before the rule,
+      and the notes of the row name the ratio; two values with scales, their own or taken, give the ratio in units.
 
 Command prices
   `month-end prices and price changes.tsv.gz`: one row per covered company, symbol of the project's key and month-end from 2009-12 to 2025-11, from the price files of Tiingo and, for a symbol without one, of Alpha Vantage.
@@ -93,7 +141,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ElementTree
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -122,15 +170,26 @@ LEVELS = (("C02_total_assets", "C02"), ("C03_equity", "C03"), ("C03_equity_of_th
           ("C10_shares_balance_sheet", "C10_balance_sheet_count"), ("C10_shares_cover_page", "C10_cover_page_count"), ("C10_shares_weighted_average_basic", "C10_weighted_average_basic"), ("C10_shares_weighted_average_diluted", "C10_weighted_average_diluted"),
           ("C10_shares_issued", "C10_issued"), ("C11_revenue", "C11"), ("C11_candidate_of_the_wide_net", "C11_wide_net"), ("C12_physical_assets", "C12"), ("H03_total_liabilities", "H03"), ("B_net_interest_income_as_tagged", "B_net_interest_income"),
           ("B_interest_income", "B_interest_income"), ("B_interest_expense", "B_interest_expense"), ("B_noninterest_income", "B_noninterest_income"), ("B_noninterest_expense", "B_noninterest_expense"),
-          ("B_amortization_of_intangibles", "B_amortization_of_intangibles"), ("B_deposits", "B_deposits"), ("I_premiums_earned", "I_premiums_earned"), ("I_claims_and_benefits", "I_claims_and_benefits"))
-MISSING_IDS = (("C02", "C02"), ("C03", "C03"), ("C04", "C04"), ("C05", "C05"), ("C06", "C06"), ("C07", "C07"), ("C11", "C11"), ("C12", "C12"))
+          ("B_amortization_of_intangibles", "B_amortization_of_intangibles"), ("B_deposits", "B_deposits"), ("I_premiums_earned", "I_premiums_earned"), ("I_claims_and_benefits", "I_claims_and_benefits"),
+          ("C17_current_liabilities", "C17"), ("C18_noncurrent_liabilities", "C18"),
+          ("B04_liabilities_due_on_demand_or_within_a_year_approximated", "B04"), ("B05_liabilities_due_after_a_year_approximated_as_total_less_b04", "B05"),   # these two added 2026-12-01 (entry 479, option F)
+          ("C19_current_liabilities_from_the_lines_of_the_balance_sheet", "C19"))   # added 2026-12-01 (entry 493, proposal 2)
+MISSING_IDS = (("C02", "C02"), ("C03", "C03"), ("C04", "C04"), ("C05", "C05"), ("C06", "C06"), ("C07", "C07"), ("C11", "C11"), ("C12", "C12"), ("H03", "H03"), ("C17", "C17"), ("C18", "C18"))
 BUILT = ("C13_free_cash_flow", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "B_net_interest_income", "B_net_interest_income_how", "B01_efficiency_ratio", "B01_amortization_of_intangibles_taken_out",
          "B02_net_interest_income_against_total_assets", "B03_deposits_against_total_assets", "I01_claims_against_premiums")
 PERIOD_COLUMNS = ("period_start", "year_of_accrual", "days_in_the_year_of_accrual", "fiscal_year_before", "days_between_the_fiscal_year_before_and_this_period", "days_shared_with_another_period", "report", "date_filed")
 LEFT_OUT_NAME = "fiscal years corrected or left out.tsv"   # written by stage 6 beside the table of item values; an outcome that begins with "left out" gives the fiscal year end no row here
 COMPANY_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "industry_division", "fiscal_year_end") + PERIOD_COLUMNS + ("currency", "C01_net_income", "C01_method") + tuple(column for column, _item in LEVELS[:15]) + ("C10_cover_page_count_date",) + tuple(column for column, _item in LEVELS[15:]) + BUILT + ("shows_physical_assets_in_any_filing", "missing", "notes")
 TEXT_ITEMS = (("C01_net_income", "net_income"), ("C02_total_assets", "total_assets"), ("C03_equity", "equity"), ("C04_cash_from_operations", "cash_from_operations"), ("C07_capital_expenditure_as_read", "capital_expenditure"), ("C11_revenue", "revenue"), ("C12_physical_assets", "physical_assets"))
-TEXT_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "year_as_named_in_the_text_run", "period_end", "months_of_the_flows", "period_start_by_the_months", "year_of_accrual", "currency", "scale_basis") + tuple(column for column, _item in TEXT_ITEMS) + ("C13_if_capital_expenditure_is_its_absolute_value", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "missing", "notes")
+TEXT_LIABILITY_COLUMNS = ("H03_total_liabilities_as_read", "C17_current_liabilities_as_read", "C18_noncurrent_liabilities_as_read", "C18_noncurrent_liabilities_calculated_as_total_less_current", "report_read_again")   # added 2026-12-01 (entry 477)
+TEXT_COLUMNS = ("company_number", "side", "home_economy", "tier", "kind", "year_as_named_in_the_text_run", "period_end", "months_of_the_flows", "period_start_by_the_months", "year_of_accrual", "currency", "scale_basis", "levels_with_the_scale_of_another_row") + tuple(column for column, _item in TEXT_ITEMS) + ("H03_total_liabilities_calculated_as_total_assets_less_equity",) + TEXT_LIABILITY_COLUMNS + ("C13_if_capital_expenditure_is_its_absolute_value", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "missing", "notes")
+SCALES_TABLE = PROJECT / "Processed data" / "Values from report text" / "scales found in the report texts.tsv"   # written by `find_scales_in_report_text.py` (entry 484); an absent table gives no scale but E4
+LINES_TABLE = PROJECT / "Processed data" / "Current liabilities from balance-sheet lines" / "current liabilities from the lines of the balance sheet.tsv"   # written by `current_liabilities_from_balance_sheet_lines.py build` (C19, entry 493); an absent table fills nothing
+LIABILITIES_READ_AGAIN = PROJECT / "Processed data" / "Values from report text" / "liabilities read again on 2026-12-01"   # the folder of `read_values_from_report_text.py run` and `choose` for the reading of 2026-12-01 (entry 477); an absent folder adds nothing
+READ_AGAIN_ITEMS = ("total_liabilities", "current_liabilities", "noncurrent_liabilities")
+READ_AGAIN_SOURCE = "read again on 2026-12-01 by read_values_from_report_text.py"
+NEAR_THE_BALANCE_SHEET = "near the balance sheet that balances"   # the text with which `read_values_from_report_text.py choose` marks a row taken inside the balance sheet whose total assets equal its closing line
+DIFFERENCE_TO_NOTE = 0.005   # a share: two figures of liabilities that should agree and differ by more than this are named in the notes of the row
 FLOWS = ("net_income", "cash_from_operations", "capital_expenditure", "revenue")
 
 
@@ -144,6 +203,17 @@ def load(name: str):
 
 
 PERIODS = load("find_company_profit")   # for year_of_accrual: the one definition of the year in which a period was accrued
+EXCHANGE = load("exchange_rates")         # the BIS's rates by the month and the conversion through the U.S. dollar (2026-12-01)
+SHARE_ITEMS = ("C10_balance_sheet_count", "C10_cover_page_count", "C10_weighted_average_basic", "C10_weighted_average_diluted", "C10_issued")
+MONEY_LEVELS = tuple((column, item) for column, item in LEVELS if item not in SHARE_ITEMS)
+DOLLAR_COLUMNS = ("C01_net_income_usd",) + tuple(f"{column}_usd" for column, _item in MONEY_LEVELS) + ("C13_free_cash_flow_usd",)
+FLAG_COLUMNS = ("values_calculated", "values_not_convertible", "levels_without_a_dollar_value")
+SOURCE_COLUMNS = ("reports_of_the_values",)   # added 2026-12-01 (entry 477); see the program's text
+SECTION_COLUMNS = ("current_section_tagged_in_the_report",)   # added 2026-12-01 (entry 479, option B); see the program's text
+C19_COLUMNS = ("C19_how",)   # added 2026-12-01 (entry 493); see the program's text
+SECTIONS_NAME = "current section of each report.tsv"   # written by stage 6 beside the table of item values (find_item_values.SECTIONS_NAME)
+COMPANY_COLUMNS = COMPANY_COLUMNS + DOLLAR_COLUMNS + FLAG_COLUMNS + ("values_read_from_report_text",) + SECTION_COLUMNS + C19_COLUMNS + SOURCE_COLUMNS   # reports_of_the_values stays the last column; values_read_from_report_text added 2026-12-01 (entry 484)
+SET_ASIDE_NAME = "values in another unit than the row's currency.tsv"   # written by stage 6 beside the table of item values: the values that could not be converted into the row's currency
 
 
 def read_table(path: Path, delimiter: str = "\t"):
@@ -299,6 +369,87 @@ def company_row(profit: tuple | None, items: dict[str, tuple]) -> dict[str, str]
     return row
 
 
+def in_dollars(rates: dict, value: float, unit: str, end: str, first_day: str = "") -> float | None:
+    """A value in U.S. dollars: at the end-of-month rate nearest to `end` for a value at a date, at the day-weighted average rates of the months of its period for a value of a period; None where the rates hold
+    no rate for its unit and time, or the unit is no currency. Pure."""
+    if unit == "USD":
+        return value
+    try:
+        found = EXCHANGE.convert(rates, value, unit, "USD", end, first_day)
+    except ValueError:   # a period that ends before it begins: no rate can be found for it
+        return None
+    return None if found is None else found[0]
+
+
+def reports_of_the_values(profit: tuple | None, items: dict[str, tuple]) -> str:
+    """The column reports_of_the_values of one company and fiscal year end (added 2026-12-01, entry 477). Pure.
+    Where the values of the row name more than one report: every report with its date filed and the ids of the values it gave, the earliest filed first, as "<report> (filed <date>): <ids>; ...".
+    The profit (C01) names its report in the profit table; an item names the report of its row of item values (for a value that stage 6 read by FALLBACK, the filing it was read from). '' where all name one report."""
+    by_report: dict[tuple[str, str], list[str]] = defaultdict(list)
+    if profit is not None and len(profit) > 5 and profit[3]:
+        by_report[(profit[5], profit[3])].append("C01")
+    for item, found in sorted(items.items()):
+        if len(found) > 6 and found[4]:
+            by_report[(found[6], found[4])].append(item)
+    if len(by_report) <= 1:
+        return ""
+    return "; ".join(f"{report} (filed {filed}): {', '.join(ids)}" for (filed, report), ids in sorted(by_report.items()))
+
+
+def with_lines_value(items: dict[str, tuple], from_lines: dict | None, own_report: str) -> tuple[dict[str, tuple], str]:
+    """(items, outcome) for C19 (entry 493): the items with C19 added from a row of LINES_TABLE that has a kind and a value and names the row's own report (the report that the row names without C19); else the items
+    unchanged. The added value has the long form of an item (value, unit, method = its kind, note, report, '', date filed). outcome: 'placed | <kind>', 'not placed: the row names another report', or ''. Pure."""
+    if from_lines is None or not from_lines.get("kind") or not from_lines.get("value"):
+        return items, ""
+    if from_lines["report"] != own_report:
+        return items, "not placed: the row names another report"
+    found = (float(from_lines["value"]), from_lines["currency"], from_lines["kind"], from_lines["note"], from_lines["report"], "", from_lines["date_filed"])
+    return {**items, "C19": found}, f"placed | {from_lines['kind']}"
+
+
+def section_of_the_row(company: str, report: str, items: dict[str, tuple], sections: dict[tuple[str, str], str]) -> str:
+    """The column current_section_tagged_in_the_report (added 2026-12-01, entry 479, option B). Pure. The state that stage 6 wrote for the row's report (the column report); where that report has none (the profit was
+    read from a report that names no item value), the state of the report of the row's total assets, else of its total liabilities. '' where no report of the row has a state."""
+    if (company, report) in sections:
+        return sections[(company, report)]
+    for item in ("C02", "H03"):
+        found = items.get(item)
+        if found is not None and len(found) > 4 and (company, found[4]) in sections:
+            return sections[(company, found[4])]
+    return ""
+
+
+def dollar_and_flag_columns(profit: tuple | None, items: dict[str, tuple], end: str, rates: dict, set_aside: tuple | list = (), built: dict | None = None) -> dict[str, str]:
+    """The columns of DOLLAR_COLUMNS and FLAG_COLUMNS of one company and fiscal year end (see the program's text). Pure.
+    profit and items as for company_row (a short form has no first day, and counts as a value at the date); set_aside: texts of the values that stage 6 could not convert for this row;
+    built: the row of company_row, for C13 and the period of cash from operations."""
+    row: dict[str, str] = {}
+    lacking: list[str] = []
+    if profit:
+        dollars = in_dollars(rates, profit[0], profit[1], end, profit[4] if len(profit) > 4 else "")
+        row["C01_net_income_usd"] = money(dollars)
+        lacking += [] if dollars is not None else ["C01"]
+    else:
+        row["C01_net_income_usd"] = ""
+    for column, item in MONEY_LEVELS:
+        found = items.get(item)
+        if found is None:
+            row[f"{column}_usd"] = ""
+            continue
+        first = found[5] if len(found) > 5 and not item.startswith("C08 total: ") else ""
+        dollars = in_dollars(rates, found[0], found[1], end, first)
+        row[f"{column}_usd"] = money(dollars)
+        lacking += [] if dollars is not None else [item]
+    c13 = (built or {}).get("C13_free_cash_flow", "")
+    c04 = items.get("C04")
+    row["C13_free_cash_flow_usd"] = money(in_dollars(rates, float(c13), c04[1], end, c04[5] if len(c04) > 5 else "")) if c13 and c04 else ""
+    calculated = sorted(item for item, found in items.items() if len(found) > 2 and str(found[2]).startswith("calculated"))
+    row["values_calculated"] = " ".join((["C01"] if profit and "calculated" in str(profit[2]) else []) + calculated)
+    row["values_not_convertible"] = "; ".join(set_aside)
+    row["levels_without_a_dollar_value"] = " ".join(lacking)
+    return row
+
+
 def text_number(text: str, sign: str = "") -> float | None:
     """A number as the text run writes it ('1,234.5', '-62'), with the sign word of an agent's answer. Pure."""
     try:
@@ -332,7 +483,8 @@ def text_values(folder: Path, wanted: set[str], corrections: list[dict] | None =
     rows = []
     for row in read_table(folder / "accepted values.tsv"):
         if row["cik"] in wanted:
-            rows.append({"company_number": row["cik"], "item": row["item"], "source": "accepted by the two program readers", "number": text_number(row["number"]), "scale": row["scale"].strip().lower(), "currency": "", "period_end": "", "year": row["year"], "months": "", "note": ""})
+            rows.append({"company_number": row["cik"], "item": row["item"], "source": "accepted by the two program readers", "number": text_number(row["number"]), "scale": row["scale"].strip().lower(), "currency": "", "period_end": "", "year": row["year"], "months": "", "note": "",
+                         "row": int(row["row"]) if row.get("row", "").strip().isdigit() else None})   # the row of the report (counted from 1), kept since 2026-12-01 for scales_from_other_rows
     for path in sorted((folder / "answers").glob("*.tsv"), key=lambda item: item.stem):
         if path.stem not in wanted:
             continue
@@ -341,7 +493,8 @@ def text_values(folder: Path, wanted: set[str], corrections: list[dict] | None =
                 row = {key: (value or "") for key, value in row.items() if key}
                 if row.get("status") == "found" and row.get("number_as_printed", "").strip():
                     rows.append({"company_number": path.stem, "item": row.get("item", ""), "source": "spot check by an agent", "number": text_number(row["number_as_printed"], row.get("sign", "")), "scale": row.get("scale", "").strip().lower(),
-                                 "currency": row.get("currency", "").strip(), "period_end": row.get("period_end", "").strip(), "year": row.get("period_end", "")[:4], "months": row.get("months", "").strip(), "note": ""})
+                                 "currency": row.get("currency", "").strip(), "period_end": row.get("period_end", "").strip(), "year": row.get("period_end", "")[:4], "months": row.get("months", "").strip(), "note": "",
+                                 "row": int(row["row"]) if row.get("row", "").strip().isdigit() else None})
     apply_corrections(rows, corrections or [])
     for row in rows:
         row["value_in_units"] = None if row["number"] is None or row["scale"] not in SCALES else row["number"] * SCALES[row["scale"]]
@@ -350,27 +503,358 @@ def text_values(folder: Path, wanted: set[str], corrections: list[dict] | None =
     return rows
 
 
+def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: list[dict]) -> tuple[list[dict], dict[str, int]]:
+    """Rows in the form of text_values for the liability totals read again on 2026-12-01 (entry 477), each placed in the row of the text run whose total assets it shares, and counts of what was placed. Pure.
+    chosen: the rows of the chosen values of the reading again (columns of `read_values_from_report_text.py choose`); reports: {company: accession number of the report read again}; text_run: the rows of text_values.
+    A company's liabilities join the year of the text run whose total assets were printed as the same number as the total assets read again (the same balance sheet and column), or, where both scales are known, have the same
+    value in units to within half of the coarser unit (one printed in thousands, the other in full; added after a preview of the first 215 companies at 14:40, where 10 were not placed for that reason). Where both scales are
+    known and differ, or no year or more than one year matches, nothing is placed and the count says why.
+    The scale of a value placed: its own, where the reader found words on the scale for its row. Else, only where the row and the total assets read again were both chosen inside the balance sheet that balances (the same
+    statement): the scale of the total assets read again, or that of the text run's total assets where they were printed as the same number. Otherwise the value stands as printed, with no level in units.
+    (Changed on 2026-12-01, entry 478: before, a row without words on the scale took the scale of the text run's total assets wherever it stood. In the build of 15:16, 71 values took a scale so although the value
+    and the total assets read again were not both chosen inside the balance sheet that balances; whether each of those scales was right was not checked. A scale of another table can be wrong by a factor of a thousand or a million.)"""
+    by_company: dict[str, dict[str, dict]] = defaultdict(dict)
+    for row in chosen:
+        by_company[row["cik"]][row["item"]] = row
+    assets_of: dict[str, list[dict]] = defaultdict(list)
+    for row in text_run:
+        if row["item"] == "total_assets" and row["number"] is not None:
+            assets_of[row["company_number"]].append(row)
+    placed, counts = [], Counter()
+    for company, items in sorted(by_company.items()):
+        wanted = [item for item in READ_AGAIN_ITEMS if item in items]
+        if not wanted:
+            counts["companies read again without a liability total"] += 1
+            continue
+        if "total_assets" not in items:
+            counts["companies with a liability total read again but no total assets read again: not placed"] += 1
+            continue
+        printed = text_number(items["total_assets"]["number_as_printed"])
+        scale = items["total_assets"]["scale"].strip().lower()
+
+        def agrees(row: dict) -> bool:
+            """The same total assets: printed as the same number (in no other known scale), or, where both scales are known, the same value in units to within half of the coarser unit (one figure rounded to thousands, the other printed in full)."""
+            if printed is None:
+                return False
+            if row["number"] == printed and (scale not in SCALES or row["scale"] not in SCALES or row["scale"] == scale):
+                return True
+            return scale in SCALES and row["scale"] in SCALES and abs(printed * SCALES[scale] - row["number"] * SCALES[row["scale"]]) <= max(SCALES[scale], SCALES[row["scale"]]) / 2
+
+        years = sorted({row["year"] for row in assets_of.get(company, []) if agrees(row)})
+        if len(years) != 1:
+            counts["companies whose total assets read again match " + ("no year" if not years else "more than one year") + " of the text run: not placed"] += 1
+            continue
+        anchor = next(row for row in assets_of[company] if row["year"] == years[0] and agrees(row))
+        counts["companies placed by the same printed number" if anchor["number"] == printed else "companies placed by the same value in units, rounded differently"] += 1
+        counts["companies placed"] += 1
+        for item in wanted:
+            own_scale = items[item]["scale"].strip().lower()
+            same_statement = items[item].get("how_chosen") == NEAR_THE_BALANCE_SHEET and items["total_assets"].get("how_chosen") == NEAR_THE_BALANCE_SHEET
+            if own_scale in SCALES:
+                used, note = own_scale, ""
+            elif same_statement and scale in SCALES:
+                used, note = scale, "the scale of the total assets read again is taken: the reader found no words on the scale for this row, which stands in the same balance sheet"
+            elif same_statement and anchor["number"] == printed and anchor["scale"] in SCALES:
+                used, note = anchor["scale"], "the scale of the row's total assets is taken: the reader found no words on the scale for this row, which stands in the same balance sheet as total assets printed as the same number"
+            else:   # since the change of entry 478: a row outside that balance sheet, or total assets matched only within rounding, gives no scale; the value stands as printed, without a level
+                used, note = own_scale or "not stated", ""
+            counts["values placed | with a level in units" if used in SCALES else "values placed | without a known scale (printed number only)"] += 1
+            placed.append({"company_number": company, "item": item, "source": f"{READ_AGAIN_SOURCE} (report {reports.get(company, 'not named')})", "number": text_number(items[item]["number_as_printed"]), "scale": used,
+                           "currency": items[item].get("currency_note", ""), "period_end": "", "year": years[0], "months": "", "note": note, "report": reports.get(company, ""), "row_text": items[item].get("row", ""),
+                           "value_in_units": None if used not in SCALES or text_number(items[item]["number_as_printed"]) is None else text_number(items[item]["number_as_printed"]) * SCALES[used]})
+            counts[f"values placed | {item}"] += 1
+    return placed, dict(counts)
+
+
+STATEMENT_SPAN = 150   # rows: the span within which `read_values_from_report_text.choose` looks for the closing line of a balance sheet; here the span of "the same statement"
+STATEMENT_OF = {"total_assets": "BS", "total_liabilities_and_equity": "BS", "equity": "BS", "physical_assets": "BS", "total_liabilities": "BS", "current_liabilities": "BS", "noncurrent_liabilities": "BS",
+                "net_income": "IS", "revenue": "IS", "interest_or_investment_income": "IS", "cash_from_operations": "CF", "capital_expenditure": "CF"}   # the statement of each item, as in the reader's ITEMS
+ID_OF_TEXT_ITEM = {"net_income": "C01", "total_assets": "C02", "equity": "C03", "cash_from_operations": "C04", "capital_expenditure": "C07", "revenue": "C11", "physical_assets": "C12", "total_liabilities": "H03",
+                   "current_liabilities": "C17", "noncurrent_liabilities": "C18", "total_liabilities_and_equity": "H01", "interest_or_investment_income": "H02"}
+BALANCES = (("total_assets", ("total_liabilities", "equity")), ("total_liabilities", ("current_liabilities", "noncurrent_liabilities")))   # sums that hold on one balance sheet, for E4
+SCALE_FROM_ANOTHER_ROW = "the scale ({scale}) is that of {how}; the row itself states none (added 2026-12-01, entry 479)"
+
+
+def one_scale(scales) -> str | None:
+    """The scale if all the scales given that are known are one and the same; None if none is known or two differ. Pure."""
+    known = {scale for scale in scales if scale in SCALES}
+    return known.pop() if len(known) == 1 else None
+
+
+def scales_from_other_rows(values: list[dict], candidates: list[dict], answers: list[dict]) -> tuple[list[dict], Counter]:
+    """The values of the report text, with a scale and a level in units for a printed number that has no scale of its own where another row of the same report gives one, and counts. Pure.
+    (Added 2026-12-01 by Claude Opus 5.5 at the student's questions of the afternoon, decision record, entry 479: "Can they be scaled to compare properly with other items in the data set?")
+    values: the rows of text_values and values_read_again (a text-run value carries its row of the report, counted from 1, under "row"; a value read again carries its row's text under "row_text");
+    candidates: the candidate rows of the reading of 2026-12-01 (`read_values_from_report_text.py`; position counted from 0, so that row = position + 1, as seen in every case compared on 2026-12-01);
+    answers: the agents' answers of the text run, each {"company_number", "row", "item", "scale"}.
+    The evidence, in this order; the first that gives one scale is taken, and every reading it rests on must agree:
+      E1 the same row of the report read with words on the scale (by the reader of 2026-12-01, or by an agent);
+      E2 another row of the same statement: the same document, a statement heading of the item's kind (balance sheet, income statement, cash flows), at most STATEMENT_SPAN rows away, read with words on the scale;
+      E4 the balance of one balance sheet in printed numbers (total liabilities plus equity equal total assets, or current plus non-current liabilities equal total liabilities, to 2 printed units), the other numbers
+         of the sum with known scales that agree (their own scales, not those given here).
+    Measured on 2026-12-01 on the values whose scale is known (`Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/count_values_without_a_scale.py`): E2 agreed in 4,966 of 4,966
+    values and E4 in 17 of 17. A test of the same amount elsewhere in the report (E3 there) differed in 7 of 42 and is not used. A value that no evidence scales keeps no level."""
+    by_company: dict[str, list[dict]] = defaultdict(list)
+    for row in candidates:
+        if row["item"] != "shares":
+            by_company[row["cik"]].append(row)
+    agents: dict[str, list[dict]] = defaultdict(list)
+    for answer in answers:
+        if answer["scale"] in SCALES and answer["row"] is not None:
+            agents[answer["company_number"]].append(answer)
+    by_year: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+    for value in values:
+        if value["number"] is not None:
+            by_year[(value["company_number"], value["year"])].setdefault(value["item"], value)
+    counts, result = Counter(), []
+    for value in values:
+        if value["number"] is None or value["scale"] in SCALES:
+            result.append(value)
+            continue
+        company, item = value["company_number"], value["item"]
+        rows_of_company = by_company.get(company, [])
+        if value.get("row"):
+            documents = sorted({c["document"] for c in rows_of_company if int(c["position"]) == value["row"] - 1 and c["item"] == item})
+            spots = [(document, value["row"] - 1) for document in documents] or [("", value["row"] - 1)]
+        elif value.get("row_text"):
+            spots = sorted({(c["document"], int(c["position"])) for c in rows_of_company if c["item"] == item and c["row"] == value["row_text"]})
+        else:
+            spots = []
+        found, how = None, ""
+        if spots:
+            same = [(c["scale"], "the reader of 2026-12-01") for c in rows_of_company if c["item"] == item and any(int(c["position"]) == position and (not document or c["document"] == document) for document, position in spots)]
+            same += [(answer["scale"], "an agent") for answer in agents.get(company, []) if any(answer["row"] == position + 1 for _document, position in spots)]
+            found = one_scale(scale for scale, _by in same)
+            how = f"the same row of the report as read by {' and '.join(sorted({by for scale, by in same if scale == found}))} (E1)" if found else ""
+            if found is None:
+                near = []
+                for document, position in spots:
+                    near += [(c["scale"], "the reader of 2026-12-01") for c in rows_of_company if (not document or c["document"] == document) and abs(int(c["position"]) - position) <= STATEMENT_SPAN and c["heading"] == STATEMENT_OF.get(item)]
+                    near += [(answer["scale"], "an agent") for answer in agents.get(company, []) if abs(answer["row"] - 1 - position) <= STATEMENT_SPAN and STATEMENT_OF.get(answer["item"]) == STATEMENT_OF.get(item)]
+                found = one_scale(scale for scale, _by in near)
+                how = f"another row of the same statement as read by {' and '.join(sorted({by for scale, by in near if scale == found}))} (E2)" if found else ""
+        if found is None:
+            row = by_year[(company, value["year"])]
+            for whole, parts in BALANCES:
+                members = (whole,) + parts
+                if item not in members or not all(name in row for name in members):
+                    continue
+                if abs(row[whole]["number"] - sum(row[name]["number"] for name in parts)) <= 2:
+                    found = one_scale(row[name]["scale"] for name in members if name != item and not row[name].get("scale_from_another_row"))   # own scales only (as validated), also where the table of scales gave one
+                    if found and any(row[name]["scale"] != found for name in members if name != item and row[name].get("scale_from_another_row")):
+                        found = None   # a scale taken for another number of the sum differs: the numbers of a sum that holds share one scale, so the evidence conflicts (2026-12-01, entry 484)
+                    if found:
+                        how = "the other numbers of a sum of the same balance sheet, which hold in the printed numbers (E4)"
+                        break
+        counts[f"values without a scale of their own | {'given the scale of ' + how.split(' (E')[0].split(' as read by')[0] + ' (E' + how.split(' (E')[1] if found else 'no scale from another row'}"] += 1
+        if found is None:
+            result.append(value)
+            continue
+        result.append({**value, "scale": found, "value_in_units": value["number"] * SCALES[found], "scale_from_another_row": True, "scale_stated": value["scale"],
+                       "note": "; ".join(part for part in (value["note"], SCALE_FROM_ANOTHER_ROW.format(scale=found, how=how)) if part)})
+    return result, counts
+
+
+SCALE_FROM_THE_TEXT = "the scale ({scale}) is that of its statement in the report's text, where every word on the scale and every scale read for another row agree ({evidence}, find_scales_in_report_text.py); the row itself states none (2026-12-01, entry 484)"
+# Values read from report text for rows of the company table (added 2026-12-01 by Claude Opus 5.5, entry 484; options C, E and G of the AI's note on the answers of 14.16). READINGS_TABLE names each reading
+# (a folder of `read_values_from_report_text.py`), the table of picks it read (company, fiscal year end, address), and the tie by which a report is joined to its row of the company table.
+READINGS_TABLE = PROJECT / "Processed data" / "Values from report text" / "readings for the company table.tsv"
+PLACED_ITEMS = (("total_assets", "C02"), ("equity", "C03"), ("total_liabilities", "H03"), ("current_liabilities", "C17"), ("noncurrent_liabilities", "C18"))
+TIES = {"net income": ("net_income", "C01"), "total assets": ("total_assets", "C02")}
+TEXT_PLACED_NOTE = "read from the text of a report that states the same {tie} as the row"   # such a value counts as a value of the row's report when a measure is built (FROM_ANOTHER_FILING)
+FROM_ANOTHER_FILING = FROM_ANOTHER_FILING + ("read from the text of a report that states the same",)
+TEXT_COLUMNS_OF_THE_COMPANY_TABLE = ("values_read_from_report_text",)
+
+
+def tie_scale(printed: float | None, own_scale: str, target: float | None) -> str | None:
+    """The one scale s for which the printed number times s is the row's value (to half of the printed unit, or 0.1 percent of the value); a scale stated for the printed row must be that one. Pure."""
+    if printed is None or target is None:
+        return None
+    fits = [scale for scale, factor in SCALES.items() if abs(printed * factor - target) <= max(factor / 2, abs(target) * 0.001)]
+    if len(fits) != 1 or (own_scale in SCALES and own_scale != fits[0]):
+        return None
+    return fits[0]
+
+
+def readings_for_the_company_table() -> tuple[dict[tuple[str, str], tuple], list[dict]]:
+    """({(company, fiscal year end): (tie, {item: chosen row}, report, date filed, folder)}, [what was read of each reading]) from READINGS_TABLE (added 2026-12-01, entry 484).
+    A row of READINGS_TABLE: folder (under `Processed data/Values from report text/`), picks (a table of picks with cik, fiscal_year_end and address, relative to the variant folder), tie (a key of TIES).
+    A pick joins the report read for it (outcome "read" in the folder's table of reports read) to its row; a folder whose chosen values have a column report (a reading of several reports of one company) is joined
+    by company and report, else by company. The first reading of the table that joins a row is the one used. An absent table gives nothing."""
+    placements: dict[tuple[str, str], tuple] = {}
+    read: list[dict] = []
+    if not READINGS_TABLE.is_file():
+        return placements, read
+    for reading in read_table(READINGS_TABLE):
+        folder = READINGS_TABLE.parent / reading["folder"]
+        chosen_path, reports_path, picks_path = folder / "chosen values.tsv", folder / "reports read.tsv", PROJECT / reading["picks"]
+        if not (chosen_path.is_file() and reports_path.is_file() and picks_path.is_file()):
+            read.append({"folder": reading["folder"], "used": "no: a table of the reading is missing (it may still be running)"})
+            continue
+        reports = {row["address"]: row for row in read_table(reports_path) if row["outcome"] == "read"}
+        with open(chosen_path, encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\")
+            per_report = "report" in (reader.fieldnames or [])
+            chosen: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+            for row in reader:
+                chosen[(row["cik"], row["report"] if per_report else "")][row["item"]] = row
+        joined = 0
+        for pick in read_table(picks_path):
+            report_read = reports.get(pick["address"])
+            accession = pick["address"].rsplit("/", 1)[-1].removesuffix(".txt")
+            items = chosen.get((pick["cik"], accession if per_report else ""))
+            if report_read is None or items is None or (pick["cik"], pick["fiscal_year_end"]) in placements:
+                continue
+            placements[(pick["cik"], pick["fiscal_year_end"])] = (reading["tie"], items, accession, report_read.get("date_filed", ""), reading["folder"])
+            joined += 1
+        read.append({"folder": reading["folder"], "picks": reading["picks"], "tie": reading["tie"], "reports read": len(reports), "rows joined": joined, "chosen values sha256": sha256_of(chosen_path)})
+    return placements, read
+
+
+OWN_YEAR_VERDICT = "placed by the column of the row's own year"   # added 2026-12-01 at 21:10 (entry 491); see values_for_the_row
+
+
+def columns_of(chosen_row: dict) -> dict[str, str]:
+    """{year of a column: the number printed in it} of a chosen row of a reading (its columns numbers and years), after the reference to a note that `choose` dropped (column
+    first_number_dropped_as_a_reference_to_a_note); {} where the numbers are fewer than the years of the headings or a year stands twice. Pure. Added 2026-12-01 at 21:10 (entry 491)."""
+    numbers, years = chosen_row.get("numbers", "").split(), chosen_row.get("years", "").split()
+    if chosen_row.get("first_number_dropped_as_a_reference_to_a_note") == "yes":
+        numbers = numbers[1:]
+    if not years or len(numbers) < len(years) or len(set(years)) != len(years):
+        return {}
+    return dict(zip(years, numbers))
+
+
+def own_year_of_the_row(end: str) -> str:
+    """The year that a column heading names for the balance sheet of a fiscal year ending on `end`, where that is certain: the year of the end for an end in April to December; "" for an end in January to March,
+    which a company may name by the year of its end or by the year before (the rule of the net income tie allows both). Pure. Added 2026-12-01 at 21:10 (entry 491)."""
+    return end[:4] if end[5:7] >= "04" else ""
+
+
+def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, tuple], profit: tuple | None, end: str, report: str, date_filed: str, folder: str) -> tuple[dict[str, tuple], str]:
+    """({item: value in the long form of company_row} to place into an empty cell of the row, verdict) for one report read from text and its row of the company table. Pure.
+    chosen: {item of the reader: its chosen row}; row_items: the row's values of stage 6 in their long form; profit: the row's profit (value, unit, method, report, first day, date filed) or None.
+    The tie (TIES) joins the report to the row: the printed number of the tie's item times exactly one scale is the row's value (tie_scale), and, for net income, the column read is that of the row's fiscal
+    year (where the headings name a year). The balance sheet must balance (the reader's choice "near the balance sheet that balances"). A value's scale: its own words; else that of the tie where the tie is the
+    balance sheet's total assets; else, for a tie by net income, the equity tied to the row's own equity where the row has one, else the scale of the income statement (the two statements of a report shared
+    their scale in 543 of 543 rows of the report text measured on 2026-12-01). Only empty cells are filled; then total liabilities, current and non-current liabilities are worked out as stage 6 does.
+    The column of the row's own year (added 2026-12-01 at 21:10 by Claude Opus 5.5, at the student's answer of 21:02:33, decision record, entry 490: "Only do it for files that are already on disk"): where the
+    column that `choose` read (the latest year) does not tie, the column whose heading names the row's own year (own_year_of_the_row; ends in January to March are left out) is tried by the same tie, from the
+    numbers of every column that the chosen rows keep on disk; nothing is fetched. Then the balance sheet must balance in that column too, and every value placed is taken from that column of its own row; the
+    verdict says OWN_YEAR_VERDICT and each value's method and note name the column."""
+    item_of_tie, column_of_tie = TIES[tie]
+    tie_row = chosen.get(item_of_tie)
+    if tie_row is None:
+        return {}, f"no {tie} read"
+    target = (profit[0] if profit else None) if column_of_tie == "C01" else (row_items[column_of_tie][0] if column_of_tie in row_items else None)
+    unit = (profit[1] if profit else None) if column_of_tie == "C01" else (row_items[column_of_tie][1] if column_of_tie in row_items else None)
+    year = tie_row.get("year_of_the_column", "")
+    latest_fits = not (tie == "net income" and year and year not in ({end[:4], str(int(end[:4]) - 1)} if end[5:7] <= "03" else {end[:4]}))
+    scale_of_tie = tie_scale(text_number(tie_row["number_as_printed"]), tie_row.get("scale", ""), target) if latest_fits else None
+    column_year = ""   # "": the column that `choose` read; else the year of the column of the row's own year
+    if scale_of_tie is None:
+        own_year = own_year_of_the_row(end)
+        own_number = columns_of(tie_row).get(own_year) if own_year and own_year != year else None
+        own_scale = tie_scale(text_number(own_number), tie_row.get("scale", ""), target) if own_number is not None else None
+        if own_scale is None:
+            return {}, "the column read is of another year" if not latest_fits else f"not tied by {tie}"
+        scale_of_tie, column_year = own_scale, own_year
+    if chosen.get("total_assets", {}).get("how_chosen") != NEAR_THE_BALANCE_SHEET:
+        return {}, f"tied by {tie}, but no balance sheet that balances"
+    if column_year and not (columns_of(chosen["total_assets"]).get(column_year) is not None
+                            and columns_of(chosen["total_assets"]).get(column_year) == columns_of(chosen.get("total_liabilities_and_equity", {})).get(column_year)):
+        return {}, f"tied by {tie} in the column of the row's own year, but the balance sheet does not balance in that column"
+    printed_of = lambda found: found["number_as_printed"] if not column_year else columns_of(found).get(column_year)
+    in_the_column = f", in the column of {column_year} (the row's own year, not the report's latest)" if column_year else ""
+    balance_scale, how_balance = None, ""
+    if tie == "total assets":
+        balance_scale, how_balance = scale_of_tie, "the scale of total assets, tied to the row's total assets"
+    else:
+        equity_row = chosen.get("equity")
+        if "C03" in row_items and equity_row is not None and equity_row.get("how_chosen") == NEAR_THE_BALANCE_SHEET and printed_of(equity_row) is not None:
+            balance_scale = tie_scale(text_number(printed_of(equity_row)), equity_row.get("scale", ""), row_items["C03"][0])
+            how_balance = "the scale of equity, tied to the row's own equity" if balance_scale else ""
+        if balance_scale is None and chosen["total_assets"].get("scale", "") in SCALES:
+            balance_scale, how_balance = chosen["total_assets"]["scale"], "words on the scale of the balance sheet"
+        if balance_scale is None:
+            balance_scale, how_balance = scale_of_tie, "the scale of the income statement, tied to the row's profit (the two statements of a report shared their scale in 543 of 543 rows measured)"
+    placed: dict[str, tuple] = {}
+    note = TEXT_PLACED_NOTE.format(tie=tie) + f" ({folder}, report {report}{in_the_column}); "
+    for item, column in PLACED_ITEMS:
+        found = chosen.get(item)
+        printed = printed_of(found) if found is not None else None
+        if column in row_items or found is None or found.get("how_chosen") != NEAR_THE_BALANCE_SHEET or printed is None or text_number(printed) is None:
+            continue
+        own = found.get("scale", "")
+        if own in SCALES and own != balance_scale:
+            continue   # words on its own row name another scale than the balance sheet's: not placed
+        placed[column] = (text_number(printed) * SCALES[balance_scale], unit, f"read from the report's text: {item.replace('_', ' ')}" + (f", the column of {column_year}" if column_year else ""),
+                          note + f"printed {printed}, scale {balance_scale} ({'its own words' if own in SCALES else how_balance})", report, "", date_filed)
+    have = lambda column: placed.get(column) or row_items.get(column)
+    worked = lambda value, method: (value, unit, method, note + "worked out from the values placed and the row's own, as stage 6 works them out", report, "", date_filed)
+    if not have("H03") and have("C02") and have("C03") and ("C02" in placed or "C03" in placed) and have("C02")[0] - have("C03")[0] >= -0.5:
+        placed["H03"] = worked(have("C02")[0] - have("C03")[0], "calculated: total assets less total equity, of values read from the report's text")
+    if not have("C18") and have("H03") and have("C17") and ("H03" in placed or "C17" in placed) and have("H03")[0] - have("C17")[0] >= -0.5:
+        placed["C18"] = worked(have("H03")[0] - have("C17")[0], "calculated: total liabilities less current liabilities, of values read from the report's text")
+    if not have("C17") and have("H03") and have("C18") and ("H03" in placed or "C18" in placed) and have("H03")[0] - have("C18")[0] >= -0.5:
+        placed["C17"] = worked(have("H03")[0] - have("C18")[0], "calculated: total liabilities less non-current liabilities, of values read from the report's text")
+    if not placed:
+        return placed, f"tied by {tie}, nothing to fill" + (" in the column of the row's own year" if column_year else "")
+    return placed, (OWN_YEAR_VERDICT if column_year else "placed") + ": " + " ".join(sorted(placed))
+
+
+def scales_from_the_texts(values: list[dict], table: list[dict]) -> tuple[list[dict], Counter]:
+    """The values of the report text, with the scale that the table of `find_scales_in_report_text.py` found for a value without a scale of its own (added 2026-12-01, entry 484), and counts. Pure.
+    A row of the table names a value by company, item, year and printed number; only a row with a scale found counts. A value with a scale of its own is left as it is."""
+    found = {(row["company_number"], row["item"], row["year"], row["number_as_printed"]): row for row in table if row["scale_found"] in SCALES}
+    counts, result = Counter(), []
+    for value in values:
+        if value["number"] is None or value["scale"] in SCALES:
+            result.append(value)
+            continue
+        row = found.get((value["company_number"], value["item"], value["year"], f"{value['number']:.15g}"))
+        if row is None:
+            counts["values without a scale of their own | no scale in the table of the texts"] += 1
+            result.append(value)
+            continue
+        counts[f"values without a scale of their own | given the scale of the table of the texts ({row['evidence']}) | {row['scale_found']}"] += 1
+        result.append({**value, "scale": row["scale_found"], "value_in_units": value["number"] * SCALES[row["scale_found"]], "scale_from_another_row": True, "scale_stated": value["scale"],
+                       "note": "; ".join(part for part in (value["note"], SCALE_FROM_THE_TEXT.format(scale=row["scale_found"], evidence=row["evidence"])) if part)})
+    return result, counts
+
+
 def text_row(values: dict[str, dict]) -> dict[str, str]:
     """The measure columns of one company and year from the text run. Pure. values: {item: its row of text_values}; a row with number None counts as no value."""
     held = {item: row for item, row in values.items() if row["number"] is not None}
     level = lambda item: held[item]["value_in_units"] if item in held else None
     printed = lambda item: held[item]["number"] if item in held else None
     known = {item for item in held if held[item]["value_in_units"] is not None}
+    as_printed: list[str] = []
 
-    def of_two(first: str, second: str, combine) -> float | None:
-        """`combine` of two items where both scales are known (in units) or both are not stated (as printed: one scale is assumed)."""
+    def of_two(first: str, second: str, combine, name: str = "") -> float | None:
+        """`combine` of two items where both scales are known (in units) or neither row states its own (as printed: one scale is assumed). A scale taken from another row (scales_from_other_rows) does not
+        count as the row's own here: until 2026-12-01 such a pair was built as printed, and it still is where the other value has no scale at all (changed 2026-12-01 at 16:26, entry 480, after the first
+        build with those scales left 26 more rows without return on assets than before). `name` is listed in the notes where a ratio of a row with some known scales is built as printed."""
         if first in known and second in known:
             return combine(level(first), level(second))
-        if first in held and second in held and first not in known and second not in known and held[first]["scale"] == held[second]["scale"]:
+        own_unknown = lambda item: item not in known or held[item].get("scale_from_another_row", False)
+        stated = lambda item: held[item].get("scale_stated", held[item]["scale"])
+        if first in held and second in held and own_unknown(first) and own_unknown(second) and stated(first) == stated(second):
+            as_printed.append(name)
             return combine(printed(first), printed(second))
         return None
 
     row = {column: money(level(item)) for column, item in TEXT_ITEMS}
     row["C13_if_capital_expenditure_is_its_absolute_value"] = money(level("cash_from_operations") - abs(level("capital_expenditure"))) if {"cash_from_operations", "capital_expenditure"} <= known else ""
-    row["C14_return_on_assets"] = share(of_two("net_income", "total_assets", ratio))
-    row["C15_return_on_equity"] = share(of_two("net_income", "equity", ratio))
-    row["C16_equity_against_total_assets"] = share(of_two("equity", "total_assets", ratio))
+    row["H03_total_liabilities_calculated_as_total_assets_less_equity"] = money(level("total_assets") - level("equity")) if {"total_assets", "equity"} <= known else ""   # 2026-12-01, entry 474; the AI's rule
+    row["H03_total_liabilities_as_read"], row["C17_current_liabilities_as_read"], row["C18_noncurrent_liabilities_as_read"] = (money(level(item)) for item in READ_AGAIN_ITEMS)   # 2026-12-01, entry 477
+    row["C18_noncurrent_liabilities_calculated_as_total_less_current"] = money(level("total_liabilities") - level("current_liabilities")) if "noncurrent_liabilities" not in known and {"total_liabilities", "current_liabilities"} <= known else ""   # the rule of stage 6 for C18
+    row["report_read_again"] = " ".join(sorted({held[item]["report"] for item in held if held[item].get("report")}))
+    row["C14_return_on_assets"] = share(of_two("net_income", "total_assets", ratio, "C14"))
+    row["C15_return_on_equity"] = share(of_two("net_income", "equity", ratio, "C15"))
+    row["C16_equity_against_total_assets"] = share(of_two("equity", "total_assets", ratio, "C16"))
     row["scale_basis"] = "" if not held else ("in units: every scale is known" if len(known) == len(held) else ("as printed: no scale is stated, the levels are left empty and a ratio assumes one scale" if not known else "mixed: some scales are known, some are not stated"))
+    row["levels_with_the_scale_of_another_row"] = " ".join(sorted(ID_OF_TEXT_ITEM.get(item, item) for item in held if held[item].get("scale_from_another_row")))   # 2026-12-01, entry 479
     row["months_of_the_flows"] = " ".join(sorted({held[item]["months"] or "not recorded" for item in FLOWS if item in held}))
     periods = {(held[item]["period_end"], held[item]["months"]) for item in FLOWS if item in held}
     row["period_start_by_the_months"] = row["year_of_accrual"] = ""
@@ -381,10 +865,19 @@ def text_row(values: dict[str, dict]) -> dict[str, str]:
             row["year_of_accrual"] = str(PERIODS.year_of_accrual(row["period_start_by_the_months"], flow_end)[0])
     row["currency"] = " ".join(sorted({held[item]["currency"] for item in held if held[item]["currency"]}))
     row["period_end"] = " ".join(sorted({held[item]["period_end"] for item in held if held[item]["period_end"]}))
-    row["missing"] = " ".join(column[:3] for column, item in TEXT_ITEMS if item not in held)
+    lacking_liabilities = (["H03"] if not row["H03_total_liabilities_as_read"] and not row["H03_total_liabilities_calculated_as_total_assets_less_equity"] else []) + (["C17"] if not row["C17_current_liabilities_as_read"] else []) + \
+        (["C18"] if not row["C18_noncurrent_liabilities_as_read"] and not row["C18_noncurrent_liabilities_calculated_as_total_less_current"] else [])
+    row["missing"] = " ".join([column[:3] for column, item in TEXT_ITEMS if item not in held] + lacking_liabilities)   # H03, C17 and C18 since 2026-12-01 (entry 477), as in the table by fiscal year
     notes = sorted({row["note"] for row in values.values() if row["note"]})
     if any(held[item]["months"] not in ("", "12") for item in FLOWS if item in held):
         notes.append("a flow of this row covers fewer or more than 12 months")
+    differs = lambda first, second: abs(first - second) > DIFFERENCE_TO_NOTE * max(abs(first), abs(second), 1.0)
+    if {"total_liabilities", "total_assets", "equity"} <= known and differs(level("total_liabilities"), level("total_assets") - level("equity")):
+        notes.append("total liabilities as read differ from total assets less equity by more than 0.5 percent (a non-controlling interest or temporary equity, or a misread)")
+    if {"total_liabilities", "current_liabilities", "noncurrent_liabilities"} <= known and differs(level("total_liabilities"), level("current_liabilities") + level("noncurrent_liabilities")):
+        notes.append("total liabilities as read differ from current plus non-current liabilities as read by more than 0.5 percent")
+    if known and as_printed:   # a row with some known scales whose ratio was built from printed numbers (2026-12-01, entry 480); in a row without any known scale the column scale_basis says so
+        notes.append("built from the printed numbers, assuming that both stand in one scale: " + " ".join(as_printed))
     row["notes"] = "; ".join(notes)
     return row
 
@@ -403,6 +896,17 @@ def command_companies(arguments: argparse.Namespace) -> int:
             relations[(row["company_number"], row["fiscal_year_end"])] = (row["fiscal_year_before"], row["days_between_the_fiscal_year_before_and_this_period"], row["days_shared_with_another_period"])
     outcomes_file = ITEM_VALUES.parent / LEFT_OUT_NAME
     left_out = {(row["company_number"], row["fiscal_year_end"]) for row in read_table(outcomes_file) if row["outcome"].startswith("left out")} if outcomes_file.is_file() else set()
+    placements, readings_read = readings_for_the_company_table()   # values read from report text for rows of the company table (entry 484); an absent table places nothing
+    placed_counts: Counter = Counter()
+    sections_file = ITEM_VALUES.parent / SECTIONS_NAME   # option B (entry 479); an absent file leaves the column empty
+    sections = {(row["company_number"], row["report"]): row["current_section"] for row in read_table(sections_file)} if sections_file.is_file() else {}
+    lines_values = {(row["company_number"], row["fiscal_year_end"]): row for row in read_table(LINES_TABLE)} if LINES_TABLE.is_file() else {}   # C19 (entry 493)
+    lines_counts: Counter = Counter()
+    rates = EXCHANGE.load()
+    set_aside_file = ITEM_VALUES.parent / SET_ASIDE_NAME
+    not_convertible: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for set_aside_row in (read_table(set_aside_file) if set_aside_file.is_file() else ()):
+        not_convertible[(set_aside_row["company_number"], set_aside_row["fiscal_year_end"])].append(f"{set_aside_row['item']}: {set_aside_row['value']} {set_aside_row['unit']}")
     counts_of_rows = defaultdict(int)
     physical = {row["company_number"]: "yes" if int(row["physical_period_ends_not_zero"] or 0) > 0 or int(row["wear_period_ends_not_zero"] or 0) > 0 else "no" for row in read_table(PHYSICAL)}
     filled, rows_written, with_row, in_the_table = defaultdict(int), 0, set(), set()   # with_row: the companies that were handled; in_the_table: those of them with at least one row written
@@ -418,8 +922,28 @@ def command_companies(arguments: argparse.Namespace) -> int:
                     counts_of_rows["fiscal year ends that got no row because stage 6 left them out"] += 1
                     counts_of_rows["of those, fiscal year ends with a profit in the profit table"] += end in profit.get(company, {})
                     continue
-                row = company_row(profit.get(company, {}).get(end), by_end.get(end, {}))
-                row.update(row_source(profit.get(company, {}).get(end), by_end.get(end, {})))
+                items_of_the_row, placed = by_end.get(end, {}), {}
+                if (company, end) in placements:
+                    tie, chosen_items, report, date_filed, folder = placements[(company, end)]
+                    placed, verdict = values_for_the_row(tie, chosen_items, items_of_the_row, profit.get(company, {}).get(end), end, report, date_filed, folder)
+                    placed_counts[f"{folder} | {verdict.split(':')[0]}"] += 1
+                    for column in placed:
+                        placed_counts[f"{folder} | values placed | {column}"] += 1
+                    items_of_the_row = {**items_of_the_row, **placed}
+                if (company, end) in lines_values:   # C19 (entry 493): only beside the row's own report
+                    items_of_the_row, outcome = with_lines_value(items_of_the_row, lines_values[(company, end)], row_source(profit.get(company, {}).get(end), items_of_the_row)["report"])
+                    lines_counts[outcome or "rows of the table without a value"] += 1
+                row = company_row(profit.get(company, {}).get(end), items_of_the_row)
+                row.update(row_source(profit.get(company, {}).get(end), items_of_the_row))
+                row.update(dollar_and_flag_columns(profit.get(company, {}).get(end), items_of_the_row, end, rates, not_convertible.get((company, end), ()), row))
+                row["values_read_from_report_text"] = " ".join(sorted(placed))
+                for flag in FLAG_COLUMNS:
+                    counts_of_rows[f"rows with a flag in {flag}"] += row[flag] != ""
+                row["reports_of_the_values"] = reports_of_the_values(profit.get(company, {}).get(end), items_of_the_row)
+                counts_of_rows["rows whose values name more than one report (column reports_of_the_values)"] += row["reports_of_the_values"] != ""
+                row["C19_how"] = items_of_the_row["C19"][2] if "C19" in items_of_the_row else ""
+                row["current_section_tagged_in_the_report"] = section_of_the_row(company, row["report"], by_end.get(end, {}), sections)   # the sections of stage 6's reports, not of a report read from text
+                counts_of_rows[f"rows by the current section tagged in their report | {row['current_section_tagged_in_the_report'] or '(no report of stage 6 named)'}"] += 1
                 row["year_of_accrual"], row["days_in_the_year_of_accrual"] = PERIODS.year_of_accrual(row["period_start"], end) if row["period_start"] else ("", "")
                 row["fiscal_year_before"], row["days_between_the_fiscal_year_before_and_this_period"], row["days_shared_with_another_period"] = relations.get((company, end), ("", "", ""))
                 counts_of_rows["rows with a period (a first day and a last day)"] += row["period_start"] != ""
@@ -434,7 +958,10 @@ def command_companies(arguments: argparse.Namespace) -> int:
                 writer.writerow(row)
                 rows_written += 1
                 in_the_table.add(company)
-                for column in ("C01_net_income", "C02_total_assets", "C03_equity", "C04_cash_from_operations", "C05_share_pay", "C06_buybacks", "C07_capital_expenditure", "C11_revenue", "C12_physical_assets") + BUILT[:4] + BUILT[6:7] + BUILT[8:]:
+                for column in ("C01_net_income", "C02_total_assets", "C03_equity", "C04_cash_from_operations", "C05_share_pay", "C06_buybacks", "C07_capital_expenditure", "C11_revenue", "C12_physical_assets",
+                               "H03_total_liabilities", "C17_current_liabilities", "C18_noncurrent_liabilities", "B04_liabilities_due_on_demand_or_within_a_year_approximated", "B05_liabilities_due_after_a_year_approximated_as_total_less_b04",
+                               "C19_current_liabilities_from_the_lines_of_the_balance_sheet", "C19_current_liabilities_from_the_lines_of_the_balance_sheet_usd",
+                               "C01_net_income_usd", "C02_total_assets_usd", "H03_total_liabilities_usd") + BUILT[:4] + BUILT[6:7] + BUILT[8:]:
                     filled[column] += row[column] != ""
             with_row.add(company)
 
@@ -452,6 +979,21 @@ def command_companies(arguments: argparse.Namespace) -> int:
     corrected_values = sum(1 for row in values if row["note"].startswith(CORRECTED_NOTE))
     not_applied = [f"{c['company_number']} {c['item']} {c['year']} {c['period_end']}" for c in corrections
                    if not any(row["company_number"] == c["company_number"] and row["item"] == c["item"] and row["year"] == c["year"] and row["period_end"] == c["period_end"] and row["note"].startswith(CORRECTED_NOTE) for row in values)]
+    read_again_counts: dict[str, int] = {}
+    read_again_inputs = [LIABILITIES_READ_AGAIN / "chosen values.tsv", LIABILITIES_READ_AGAIN / "reports read.tsv"]
+    if all(path.is_file() for path in read_again_inputs):   # the liabilities read again on 2026-12-01 (entry 477)
+        with open(read_again_inputs[0], encoding="utf-8", newline="") as handle:
+            chosen = [row for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\") if row["cik"] in wanted]
+        reports_again = {row["cik"]: row["address"].rsplit("/", 1)[-1].removesuffix(".txt") for row in read_table(read_again_inputs[1]) if row["outcome"] == "read"}
+        read_again, read_again_counts = values_read_again(chosen, reports_again, values)
+        values = values + read_again
+    # Since 2026-12-01 at 17:35 (entry 484): the scales of the table that `find_scales_in_report_text.py` writes from the texts on disk, in the rows of the texts; then only E4 of scales_from_other_rows. Its E1 and E2
+    # compared the reader's positions (counted anew in each document of a report) with the rows of the texts (counted on through the documents), which agree only in a report's first document.
+    scale_counts: Counter = Counter()
+    if SCALES_TABLE.is_file():
+        values, scale_counts = scales_from_the_texts(values, list(read_table(SCALES_TABLE)))
+    values, balance_counts = scales_from_other_rows(values, [], [])
+    scale_counts.update({label.replace("values without a scale of their own | ", "after the table | "): count for label, count in balance_counts.items()})
     with open(text_long, "w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
         writer.writerow(["company_number", "side", "home_economy", "kind", "item", "source", "number_with_its_sign", "scale", "value_in_units", "currency", "period_end", "year", "months", "note"])
@@ -472,16 +1014,28 @@ def command_companies(arguments: argparse.Namespace) -> int:
             about, row = companies[company], text_row(items)
             row.update(company_number=company, side=about["side"], home_economy=about["home_economy"], tier=about["tier"], kind=about["kind"], year_as_named_in_the_text_run=year)
             writer.writerow(row)
-            for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "year_of_accrual"):
+            for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "year_of_accrual", "H03_total_liabilities_calculated_as_total_assets_less_equity", "levels_with_the_scale_of_another_row") + TEXT_LIABILITY_COLUMNS[:4]:
                 text_filled[column] += row[column] != ""
-    record = {"what": "company measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "covered companies": len(companies), "rows of the table by fiscal year": rows_written,
+    record = {"what": "company measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "exchange_rate_files": rates["files"], "covered companies": len(companies), "rows of the table by fiscal year": rows_written,
               "companies in the table by fiscal year": len(in_the_table), "covered companies whose fiscal year ends were all left out by stage 6 (no row)": len(with_row - in_the_table), "rows with a value, by column": dict(filled), "rows by what their period and report are": dict(counts_of_rows), "companies whose data path is the report text": len(wanted), "values of the text run for them": len(values),
               "items with an accepted value and an agent's answer (the accepted one is used)": twice, "rows of the table from report text": len(by_company_year), "companies in the table from report text": len({company for company, _year in by_company_year}),
               "rows from report text with a value, by column": dict(text_filled), "corrections in the table of corrections": len(corrections), "values written with a corrected number": corrected_values,
               "corrections that found no value to correct (the company is not covered, or the run holds another number)": not_applied,
-              "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL) + ((outcomes_file,) if outcomes_file.is_file() else ()) + ((CORRECTIONS,) if CORRECTIONS.is_file() else ())]}
+              "liabilities read again on 2026-12-01 (entry 477)": read_again_counts, "scales from other rows of the same report (entry 479)": dict(scale_counts),
+              "values read from report text for rows of the company table (entry 484)": dict(placed_counts), "readings for the company table": readings_read,
+              "current liabilities from the lines of the balance sheet, C19 (entry 493)": dict(lines_counts),
+              "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL) + ((outcomes_file,) if outcomes_file.is_file() else ()) + ((set_aside_file,) if set_aside_file.is_file() else ()) + ((CORRECTIONS,) if CORRECTIONS.is_file() else ())
+                         + ((sections_file,) if sections_file.is_file() else ()) + (tuple(read_again_inputs) if read_again_counts else ()) + ((SCALES_TABLE,) if SCALES_TABLE.is_file() else ()) + ((LINES_TABLE,) if LINES_TABLE.is_file() else ())]}
     (OUT / "record of the company tables.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
     print(f"companies | covered {len(companies)} | in the table by fiscal year {len(in_the_table)} | rows {rows_written} | whose data path is the report text {len(wanted)} | in the table from report text {record['companies in the table from report text']} | rows {len(by_company_year)}")
+    for label, count in read_again_counts.items():
+        print(f"liabilities read again on 2026-12-01 | {label} | {count}")
+    for label, count in sorted(scale_counts.items()):
+        print(f"scales from other rows of the same report | {label} | {count}")
+    for label, count in sorted(placed_counts.items()):
+        print(f"values read from report text for the company table | {label} | {count}")
+    for label, count in sorted(lines_counts.items()):
+        print(f"current liabilities from the lines of the balance sheet (C19) | {label} | {count}")
     print(f"companies | covered, in neither table | {len(set(companies) - in_the_table - {company for company, _year in by_company_year})} | of them, companies whose fiscal year ends were all left out by stage 6 | {len(with_row - in_the_table)}")
     for column, count in filled.items():
         print(f"fiscal years with a value | {column} | {count}")

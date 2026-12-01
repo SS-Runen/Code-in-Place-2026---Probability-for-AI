@@ -491,3 +491,27 @@ Added at 17:27, on your order of 17:18 (decision record, entry 103).
 - **The fourth fiscal quarter has no value of its own.** Apple's file holds three quarters a year; the fourth is only inside the annual figure. Earnings per share cannot be subtracted exactly, because the share count changes.
 - **The paper's form relates earnings to later price moves.** The AI computed the change in earnings only, not its relation to any price.
 
+---
+
+# Fifth round: rulings of 2026-12-01 on items, units and missing values
+
+Added by the AI (Claude Opus 5.5) on 2026-12-01 at 13:18 (decision record, entries 465, 470 and 474). Sections 1 to 31 above are left as written. Where a ruling below changes a measure, `Measures catalogue.md`, section 13, and `Measures register.tsv` were changed in step; how the pipeline carries it out is `Data collection pipeline.md`, sections 10 and 11.
+
+## 32. The rulings
+
+| Point | The student's ruling (entry) | What the AI did |
+|---|---|---|
+| An item that a row's report lacks | taken from another filing that reports on the same company, jurisdiction and time window (465) | stage 6 reads it from another filing that states the same main values for the same day and period, in the row's currency |
+| Values that cannot be converted into one measure | the company leaves (465); changed: “Only the value” leaves, flagged (474) | the value is set aside and named in the column values_not_convertible; its company stays |
+| Total liabilities | “Total liabilities should be included as a measure since it affects companies' profitability ratings.” (470) | register row H03 is in use; where the report tags no total it is calculated and marked (the AI's rule) |
+| Items off the balance sheet | “All off-balance-sheet items should be counted.” (470) | every family of commitments counts under C08; how they enter a measure stays open |
+| A universal unit | values “should be converted to a universal unit (e.g., approximated or exact US dollar values) or removed if that is impossible to engineer into the pipeline.” (470) | conversion through the U.S. dollar at the BIS's rates by the month; every money level also in U.S. dollars |
+| Companies whose reporting currency changed (R1, R3) | back “Only if they have no other defects and if the values they hold can be converted.” (474) | 161 came back on 2026-12-01 (156 listed under R1, 5 under R3), each with every value convertible; R1 and R3 now hold only for a company with a value that cannot be converted |
+| Short-term and long-term liabilities | “If possible, include short term and long-term liabilities in the list of measures for businesses and companies.” (474) | register rows C17 and C18; non-current liabilities calculated as total less current where untagged, marked |
+| Missing values | “I permit the use of flags to differentiate missing, unknown, or otherwise undefined values from zeroes.” (474) | an empty cell is no value, never a zero; four columns of the company table say why; the loader gives None with a mask |
+
+## 33. What stays open
+
+- Whether the calculated liabilities (from total assets less total equity, or total less current liabilities) are kept, or only tagged values count. They are marked, so either is possible without collecting anything again.
+- How commitments enter a measure (open since 2026-11-25).
+- Current and non-current liabilities of the companies read from report text: not read; their cells are empty and flagged.

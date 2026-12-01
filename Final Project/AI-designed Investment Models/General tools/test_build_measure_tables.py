@@ -30,12 +30,12 @@ ROW = tool.company_row((20.0, "USD", "1 read: net income"), ITEMS)
 check("T01", "built company measures: C13 = C04 - C07, C14 = C01 / C02, C15 = C01 / C03, C16 = C03 / C02", (ROW["C13_free_cash_flow"], ROW["C14_return_on_assets"], ROW["C15_return_on_equity"], ROW["C16_equity_against_total_assets"]), ("18.00", "0.100000", "0.250000", "0.400000"))
 check("T02", "bank and insurer measures: net interest income calculated where it is not tagged; B01 without the amortization of intangibles; B02, B03, I01", (ROW["B_net_interest_income"], ROW["B_net_interest_income_how"], ROW["B01_efficiency_ratio"], ROW["B01_amortization_of_intangibles_taken_out"], ROW["B02_net_interest_income_against_total_assets"], ROW["B03_deposits_against_total_assets"], ROW["I01_claims_against_premiums"]),
       ("5.00", "calculated: interest and dividend income less interest expense", "0.600000", "yes", "0.025000", "0.600000", "0.700000"))
-check("T03", "missing ids, the date of the cover-page count, the currency", (ROW["missing"], ROW["C10_cover_page_count_date"], ROW["currency"], ROW["C10_shares_cover_page"]), ("C05 C06 C12", "2022-01-25", "USD", "1000.00"))
+check("T03", "missing ids, the date of the cover-page count, the currency", (ROW["missing"], ROW["C10_cover_page_count_date"], ROW["currency"], ROW["C10_shares_cover_page"]), ("C05 C06 C12 H03 C17 C18", "2022-01-25", "USD", "1000.00"))
 EMPTY = tool.company_row(None, {"C02": item(200.0), "C03": item(0.0)})
-check("T04", "no profit: no return; a missing value stays empty and is never a zero; every id without a value is listed", (EMPTY["C14_return_on_assets"], EMPTY["C13_free_cash_flow"], EMPTY["C07_capital_expenditure"], EMPTY["C16_equity_against_total_assets"], EMPTY["missing"]), ("", "", "", "0.000000", "C01 C04 C05 C06 C07 C11 C12"))
+check("T04", "no profit: no return; a missing value stays empty and is never a zero; every id without a value is listed", (EMPTY["C14_return_on_assets"], EMPTY["C13_free_cash_flow"], EMPTY["C07_capital_expenditure"], EMPTY["C16_equity_against_total_assets"], EMPTY["missing"]), ("", "", "", "0.000000", "C01 C04 C05 C06 C07 C11 C12 H03 C17 C18"))
 MIXED = tool.company_row((20.0, "USD", "m"), {"C02": item(200.0, "EUR"), "C03": item(0.0), "C04": item(5.0), "C07": item(-3.0, "USD", "largest of the other tags of the family (it may be a part of the spending)")})
 check("T05", "two currencies: no ratio across them; a divisor of zero gives no ratio; a negative C07 and a C07 from the family are noted and C13 uses the value as tagged", (MIXED["C14_return_on_assets"], MIXED["C15_return_on_equity"], MIXED["C13_free_cash_flow"], MIXED["notes"].count(";"), "EUR, USD" in MIXED["notes"]), ("", "", "8.00", 2, True))
-check("T06", "every row has exactly the columns of the table that the row function fills", sorted(set(tool.COMPANY_COLUMNS) - set(ROW)), sorted(["company_number", "fiscal_year_end", "home_economy", "industry_division", "kind", "shows_physical_assets_in_any_filing", "side", "tier"] + list(tool.PERIOD_COLUMNS)))
+check("T06", "every row has exactly the columns of the table that the row function fills", sorted(set(tool.COMPANY_COLUMNS) - set(ROW)), sorted(["company_number", "fiscal_year_end", "home_economy", "industry_division", "kind", "shows_physical_assets_in_any_filing", "side", "tier"] + list(tool.PERIOD_COLUMNS) + list(tool.DOLLAR_COLUMNS) + list(tool.FLAG_COLUMNS) + list(tool.SOURCE_COLUMNS) + list(tool.SECTION_COLUMNS) + list(tool.C19_COLUMNS) + ['values_read_from_report_text']))   # SOURCE_COLUMNS added 2026-12-01 (entry 477): filled by reports_of_the_values (T47); SECTION_COLUMNS (entry 479) by section_of_the_row (T52); C19_COLUMNS (entry 493) by the writer from the kind of C19 (T68)
 check("T07", "numbers of the text run: thousands separators, a minus sign, the sign word of an agent, no number", (tool.text_number("3,627.0"), tool.text_number("-62"), tool.text_number("234.0", "negative"), tool.text_number("n/a")), (3627.0, -62.0, -234.0, None))
 
 
@@ -45,7 +45,7 @@ def text(number, scale: str, months: str = "", note: str = "") -> dict:
 
 KNOWN = tool.text_row({"net_income": text(-234.0, "millions", "12"), "total_assets": text(3627.0, "millions"), "equity": text(3238.7, "millions"), "cash_from_operations": text(500.0, "millions", "12"), "capital_expenditure": text(-120.0, "millions", "12")})
 check("T08", "report text, scales known: levels in units, ratios, C13 under its stated assumption", (KNOWN["C01_net_income"], KNOWN["C14_return_on_assets"], KNOWN["C13_if_capital_expenditure_is_its_absolute_value"], KNOWN["scale_basis"], KNOWN["months_of_the_flows"], KNOWN["missing"]),
-      ("-234000000.00", f"{-234.0 / 3627.0:.6f}", "380000000.00", "in units: every scale is known", "12", "C11 C12"))
+      ("-234000000.00", f"{-234.0 / 3627.0:.6f}", "380000000.00", "in units: every scale is known", "12", "C11 C12 C17 C18"))   # C17 and C18 in missing since 2026-12-01 (entry 477); H03 is calculated here from total assets less equity
 UNKNOWN = tool.text_row({"net_income": text(10.0, "not stated"), "total_assets": text(200.0, "not stated"), "equity": text(50.0, "thousands"), "revenue": text(None, "thousands", "3", "read as a legitimate missing item (decision record, entry 344): no value")})
 check("T09", "report text, scale not stated: no level; a ratio only of two numbers without a scale; none across a known and an unknown scale; a legitimate missing revenue has no value and its note", (UNKNOWN["C01_net_income"], UNKNOWN["C14_return_on_assets"], UNKNOWN["C15_return_on_equity"], UNKNOWN["C03_equity"], UNKNOWN["C11_revenue"], UNKNOWN["scale_basis"][:5], "entry 344" in UNKNOWN["notes"], UNKNOWN["months_of_the_flows"]),
       ("", "0.050000", "", "50000.00", "", "mixed", True, "not recorded"))
@@ -160,10 +160,168 @@ item_tool_spec = importlib.util.spec_from_file_location("find_item_values_for_th
 item_tool = importlib.util.module_from_spec(item_tool_spec)
 sys.modules["find_item_values_for_the_test"] = item_tool
 item_tool_spec.loader.exec_module(item_tool)
-check("T41", "the two notes by which a value read from another filing is known are the texts that stage 6 writes", tool.FROM_ANOTHER_FILING, (item_tool.FALLBACK_NOTE, item_tool.FALLBACK_NOTE_OTHER_FORM))
+check("T41", "the notes by which a value read from another filing is known: the two texts that stage 6 writes, and since 2026-12-01 (entry 484) the start of the note of a value placed from report text",
+      tool.FROM_ANOTHER_FILING, (item_tool.FALLBACK_NOTE, item_tool.FALLBACK_NOTE_OTHER_FORM, tool.TEXT_PLACED_NOTE.split(" {tie}")[0]))
 unmarked = tool.company_row(long_profit(20.0, "R1"), {"C02": long_item(200.0, "R1"), "C03": elsewhere(80.0, "R2", "another note")})
+
+# added 2026-12-01 by Claude Opus 5.5 (decision record, entry 474): levels in U.S. dollars, and the flags of values that are calculated, not convertible or without a dollar value; made-up rates
+RATES = {tool.EXCHANGE.END: {"CAD": {"2020-12": 1.25}, "USD": {}}, tool.EXCHANGE.AVERAGE: {"CAD": {f"2020-{month:02d}": 1.30 for month in range(1, 12)} | {"2020-12": 1.20}, "USD": {}}}
+cad_item = lambda value, start="", method="read": (value, "CAD", method, "", "R1", start, "2021-02-01")
+cad_profit = (26.0, "CAD", "1 read: net income", "R1", "2020-01-01", "2021-02-01")
+cad_items = {"C02": cad_item(250.0), "C04": cad_item(39.0, "2020-01-01"), "C07": cad_item(13.0, "2020-01-01"), "H03": cad_item(100.0, "", "calculated: total assets less total equity of the row's report"),
+             "C08 total: purchase obligations": cad_item(50.0, "2020-01-01"), "C10_issued": (1000.0, "shares", "read", "", "R1", "", "2021-02-01")}
+cad_built = tool.company_row(cad_profit, cad_items)
+dollars = tool.dollar_and_flag_columns(cad_profit, cad_items, "2020-12-31", RATES, ["C05: 7.00 EUR"], cad_built)
+year_factor = (sum(days / 366 / 1.30 for days in (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30)) + 31 / 366 / 1.20)
+check("T43", "levels in U.S. dollars: a value at a date at the end-of-month rate (total assets, total liabilities, a total of commitments); a flow at the months' average rates weighted by days (profit, cash from operations); C13 from C13 at the rates of cash from operations; a share count gets no dollar column",
+      (dollars["C02_total_assets_usd"], dollars["H03_total_liabilities_usd"], dollars["C08_purchase_obligations_total_usd"], dollars["C01_net_income_usd"], dollars["C04_cash_from_operations_usd"], dollars["C13_free_cash_flow_usd"], "C10_shares_issued_usd" in tool.DOLLAR_COLUMNS),
+      ("200.00", "80.00", "40.00", tool.money(26.0 * year_factor), tool.money(39.0 * year_factor), tool.money(26.0 * year_factor), False))
+check("T44", "the flags: the items calculated, the values that could not be converted (as stage 6 set them aside), the levels without a rate into U.S. dollars; a missing value stays an empty cell",
+      (dollars["values_calculated"], dollars["values_not_convertible"], tool.dollar_and_flag_columns(cad_profit, cad_items, "2020-12-31", {tool.EXCHANGE.END: {"USD": {}}, tool.EXCHANGE.AVERAGE: {"USD": {}}})["levels_without_a_dollar_value"], dollars["C05_share_pay_usd"]),
+      ("H03", "C05: 7.00 EUR", "C01 C02 C04 C07 C08 total: purchase obligations H03", ""))
+check("T45", "a value in U.S. dollars is written as it stands, and a profit calculated by stage 4 is flagged", (tool.dollar_and_flag_columns((5.0, "USD", "7 calculated: income before tax minus income tax", "R1", "2020-01-01", "2021-02-01"), {"C02": (9.0, "USD", "read", "", "R1", "", "2021-02-01")}, "2020-12-31", RATES)[key] for key in ("C01_net_income_usd", "C02_total_assets_usd", "values_calculated")),
+      None)
+results[-1] = ("T45", results[-1][1], tuple(results[-1][2]), ("5.00", "9.00", "C01"))
+text_liabilities = tool.text_row({"total_assets": text(13.0, "millions"), "equity": text(5.0, "millions")})
+check("T46", "report text: total liabilities calculated as total assets less equity where both have a known scale, else empty", (text_liabilities["H03_total_liabilities_calculated_as_total_assets_less_equity"],
+      tool.text_row({"total_assets": text(13.0, "")})["H03_total_liabilities_calculated_as_total_assets_less_equity"]), ("8000000.00", ""))
 check("T42", "a value from another report without the note of stage 6 is not taken as a value of the row's report: no measure is built with it (the rule of T32 stands)",
       (unmarked["C15_return_on_equity"], unmarked["C16_equity_against_total_assets"], unmarked["notes"]), ("", "", "the items were read from 2 annual reports"))
+SOURCES_ITEMS = {"C02": (9.0, "USD", "read", "", "R2", "", "2022-02-01"), "C03": (4.0, "USD", "read", "", "R2", "", "2022-02-01"), "C17": (1.0, "USD", "read", "read from another filing", "R3", "", "2021-06-01")}
+check("T47", "sources (added 2026-12-01): every report of a row whose values name more than one report, the earliest filed first, with the ids of its values; empty where all name one report",
+      (tool.reports_of_the_values((5.0, "USD", "read", "R1", "2020-01-01", "2021-02-01"), SOURCES_ITEMS), tool.reports_of_the_values((5.0, "USD", "read", "R2", "2020-01-01", "2022-02-01"), {key: SOURCES_ITEMS[key] for key in ("C02", "C03")}),
+       tool.reports_of_the_values(None, {"C02": SOURCES_ITEMS["C02"]})),
+      ("R1 (filed 2021-02-01): C01; R3 (filed 2021-06-01): C17; R2 (filed 2022-02-01): C02, C03", "", ""))
+check("T48", "sources (added 2026-12-01): the column stands last in the company table", tool.COMPANY_COLUMNS[-1], "reports_of_the_values")
+RUN = [{"company_number": "7", "item": "total_assets", "number": 1500.0, "scale": "thousands", "year": "2010", "value_in_units": 1.5e6}, {"company_number": "7", "item": "total_assets", "number": 1400.0, "scale": "thousands", "year": "2009", "value_in_units": 1.4e6},
+       {"company_number": "8", "item": "total_assets", "number": 90.0, "scale": "", "year": "2012", "value_in_units": None}, {"company_number": "9", "item": "total_assets", "number": 47578627.0, "scale": "units", "year": "2016", "value_in_units": 47578627.0},
+       {"company_number": "10", "item": "total_assets", "number": 300.0, "scale": "millions", "year": "2011", "value_in_units": 3e8}]
+NEAR = tool.NEAR_THE_BALANCE_SHEET
+CHOSEN = [{"cik": "7", "item": "total_assets", "number_as_printed": "1500", "scale": "not stated", "currency_note": "", "how_chosen": NEAR}, {"cik": "7", "item": "total_liabilities", "number_as_printed": "900", "scale": "not stated", "currency_note": "", "how_chosen": NEAR},
+          {"cik": "7", "item": "current_liabilities", "number_as_printed": "400", "scale": "thousands", "currency_note": "", "how_chosen": "first row under the fitting heading"},
+          {"cik": "8", "item": "total_assets", "number_as_printed": "95", "scale": "not stated", "currency_note": "", "how_chosen": NEAR}, {"cik": "8", "item": "total_liabilities", "number_as_printed": "50", "scale": "not stated", "currency_note": "", "how_chosen": NEAR},
+          {"cik": "9", "item": "total_assets", "number_as_printed": "47579", "scale": "thousands", "currency_note": "", "how_chosen": NEAR}, {"cik": "9", "item": "total_liabilities", "number_as_printed": "20000", "scale": "thousands", "currency_note": "", "how_chosen": NEAR},
+          {"cik": "10", "item": "total_assets", "number_as_printed": "300", "scale": "not stated", "currency_note": "", "how_chosen": NEAR}, {"cik": "10", "item": "current_liabilities", "number_as_printed": "120000000", "scale": "not stated", "currency_note": "", "how_chosen": "first row under the fitting heading"}]
+PLACED, PLACED_COUNTS = tool.values_read_again(CHOSEN, {"7": "0000000007-11-000001"}, RUN)
+check("T49", "liabilities read again (added 2026-12-01): they join the year whose total assets were printed as the same number, or have the same value in units within rounding where both scales are known; a row without words on the scale takes the scale of the total assets only inside the same balance sheet that balances, else it stands as printed without a level (changed later that day); a company whose total assets match no year gets nothing",
+      ([(row["company_number"], row["item"], row["year"], row["scale"], row["value_in_units"], row["report"]) for row in PLACED], PLACED_COUNTS.get("companies placed"), PLACED_COUNTS.get("companies placed by the same value in units, rounded differently"),
+       PLACED_COUNTS.get("companies whose total assets read again match no year of the text run: not placed"), PLACED_COUNTS.get("values placed | without a known scale (printed number only)")),
+      ([("10", "current_liabilities", "2011", "not stated", None, ""), ("7", "total_liabilities", "2010", "thousands", 900000.0, "0000000007-11-000001"), ("7", "current_liabilities", "2010", "thousands", 400000.0, "0000000007-11-000001"),
+        ("9", "total_liabilities", "2016", "thousands", 20000000.0, "")], 3, 1, 1, 1))
+LIABILITY_ROW = tool.text_row({"total_assets": text(1500.0, "thousands"), "equity": text(600.0, "thousands"), "total_liabilities": {**text(880.0, "thousands"), "report": "R9"}, "current_liabilities": {**text(400.0, "thousands"), "report": "R9"}})
+check("T50", "report text (added 2026-12-01): liabilities as read; non-current liabilities calculated as total less current where none was read; the report named; a difference from total assets less equity noted; missing lists only what has no value",
+      tuple(LIABILITY_ROW[column] for column in ("H03_total_liabilities_as_read", "C17_current_liabilities_as_read", "C18_noncurrent_liabilities_as_read", "C18_noncurrent_liabilities_calculated_as_total_less_current", "report_read_again", "H03_total_liabilities_calculated_as_total_assets_less_equity", "missing", "notes")),
+      ("880000.00", "400000.00", "", "480000.00", "R9", "900000.00", "C01 C04 C07 C11 C12", "total liabilities as read differ from total assets less equity by more than 0.5 percent (a non-controlling interest or temporary equity, or a misread)"))
+check("T51", "report text (added 2026-12-01): without liabilities read again, missing lists C17 and C18, and H03 only where total assets less equity cannot be calculated either",
+      (tool.text_row({"total_assets": text(13.0, "millions"), "equity": text(5.0, "millions")})["missing"], tool.text_row({"total_assets": text(13.0, "")})["missing"]), ("C01 C04 C07 C11 C12 C17 C18", "C01 C03 C04 C07 C11 C12 H03 C17 C18"))
+
+# ---- entry 479 (2026-12-01, Claude Opus 5.5): the current section of the row's report (option B), the approximated split (option F), scales from other rows of the same report
+SECTIONS = {("1", "R1"): "no current section tagged", ("1", "R2"): "current liabilities tagged"}
+check("T52", "the current section of the row's report; else that of the report of the row's total assets; else empty",
+      (tool.section_of_the_row("1", "R1", {}, SECTIONS), tool.section_of_the_row("1", "R9", {"C02": (1.0, "USD", "read", "", "R2", "", "2021-01-01")}, SECTIONS), tool.section_of_the_row("1", "R9", {}, SECTIONS)),
+      ("no current section tagged", "current liabilities tagged", ""))
+SPLIT = tool.company_row((5.0, "USD", "1 read: net income"), {**ITEMS, "H03": item(100.0), "B04": item(70.0, method="approximated: x"), "B05": item(30.0, method="approximated: y")})
+check("T53", "the approximated split stands in two columns of its own, with columns in dollars, and is not counted as current or non-current liabilities",
+      (SPLIT["B04_liabilities_due_on_demand_or_within_a_year_approximated"], SPLIT["B05_liabilities_due_after_a_year_approximated_as_total_less_b04"], SPLIT["C17_current_liabilities"], "B04_liabilities_due_on_demand_or_within_a_year_approximated_usd" in tool.DOLLAR_COLUMNS, "C17" in SPLIT["missing"]),
+      ("70.00", "30.00", "", True, True))
+
+
+def printed(item_name: str, number: float, scale: str = "not stated", row=None, row_text: str = "", source: str = "accepted by the two program readers", year: str = "2010") -> dict:
+    return {"company_number": "7", "item": item_name, "source": source, "number": number, "scale": scale, "value_in_units": number * tool.SCALES[scale] if scale in tool.SCALES else None, "year": year, "note": "", "row": row, "row_text": row_text,
+            "currency": "", "months": "", "period_end": ""}
+
+
+CANDIDATES = [{"cik": "7", "item": "total_assets", "document": "10-K", "position": "10", "heading": "BS", "scale": "thousands", "row": "Total assets 500"},
+              {"cik": "7", "item": "equity", "document": "10-K", "position": "40", "heading": "BS", "scale": "not stated", "row": "Total equity 200"},
+              {"cik": "7", "item": "current_liabilities", "document": "10-K", "position": "30", "heading": "BS", "scale": "not stated", "row": "Total current liabilities 120"},
+              {"cik": "7", "item": "net_income", "document": "10-K", "position": "400", "heading": "IS", "scale": "not stated", "row": "Net income 50"}]
+scaled, scale_counts = tool.scales_from_other_rows([printed("total_assets", 500.0, row=11), printed("equity", 200.0, row=41), printed("current_liabilities", 120.0, row_text="Total current liabilities 120", source="read again on 2026-12-01 by read_values_from_report_text.py (report R)"),
+                                                    printed("net_income", 50.0, row=401)], CANDIDATES, [{"company_number": "7", "row": 900, "item": "cash_from_operations", "scale": "units"}])
+check("T54", "scales from other rows: E1 the same row read with a scale today; E2 a row of the same statement within the span (also for a value read again, found by its row's text); none from a row of another statement",
+      [(row["item"], row["scale"], row["value_in_units"], row.get("scale_from_another_row", False)) for row in scaled],
+      [("total_assets", "thousands", 500000.0, True), ("equity", "thousands", 200000.0, True), ("current_liabilities", "thousands", 120000.0, True), ("net_income", "not stated", None, False)])
+two_scales, _counts = tool.scales_from_other_rows([printed("equity", 200.0, row=41)], CANDIDATES[1:] + [{**CANDIDATES[0], "position": "20"}, {**CANDIDATES[0], "position": "60", "scale": "millions"}], [])
+agent_scaled, _counts = tool.scales_from_other_rows([printed("net_income", 50.0, row=401)], CANDIDATES, [{"company_number": "7", "row": 450, "item": "revenue", "scale": "units"}])
+check("T55", "E2: two rows of the same statement with different scales give none; an agent's row of the same kind of statement within the span gives its scale",
+      (two_scales[0]["scale"], agent_scaled[0]["scale"], agent_scaled[0]["note"]), ("not stated", "units", "the scale (units) is that of another row of the same statement as read by an agent (E2); the row itself states none (added 2026-12-01, entry 479)"))
+balanced, _counts = tool.scales_from_other_rows([printed("total_assets", 500.0, "thousands", year="2011"), printed("equity", 200.0, "thousands", year="2011"), printed("total_liabilities", 300.0, year="2011"),
+                                                 printed("total_liabilities", 301.0, year="2012"), printed("total_assets", 500.0, "thousands", year="2012"), printed("equity", 190.0, "thousands", year="2012")], [], [])
+check("T56", "E4: total liabilities plus equity equal total assets in printed numbers (to 2 printed units), with the other scales known: the scale follows; a sum off by more gives none; text_row lists the level",
+      ([row["scale"] for row in balanced if row["item"] == "total_liabilities"], tool.text_row({row["item"]: row for row in balanced if row["year"] == "2011"})["levels_with_the_scale_of_another_row"]),
+      (["thousands", "not stated"], "H03"))
+
+from_another_row = lambda number, scale: {**text(number, scale), "scale_from_another_row": True, "scale_stated": "not stated"}
+mixed = tool.text_row({"net_income": from_another_row(5.0, "units"), "total_assets": text(50.0, "not stated"), "equity": text(20.0, "thousands")})
+both = tool.text_row({"net_income": from_another_row(5.0, "units"), "total_assets": from_another_row(50.0, "thousands")})
+check("T57", "a scale from another row does not count as the row's own: paired with a value without a scale, a ratio is still built from the printed numbers, with a note; two values with scales give the ratio in units; a scale of its own beside none gives no ratio (fixed 2026-12-01, entry 480)",
+      (mixed["C14_return_on_assets"], mixed["C16_equity_against_total_assets"], "built from the printed numbers, assuming that both stand in one scale: C14" in mixed["notes"], both["C14_return_on_assets"]),
+      ("0.100000", "", True, f"{5.0 / 50000.0:.6f}"))
+
+TABLE_OF_SCALES = [{"company_number": "7", "item": "total_assets", "year": "2010", "number_as_printed": "500", "scale_found": "units", "evidence": "C"},
+                   {"company_number": "7", "item": "equity", "year": "2010", "number_as_printed": "200", "scale_found": "", "evidence": ""}]
+from_texts, text_counts = tool.scales_from_the_texts([printed("total_assets", 500.0), printed("equity", 200.0), printed("net_income", 5.0, "thousands")], TABLE_OF_SCALES)
+check("T58", "scales from the table of the texts (2026-12-01, entry 484): a value without its own scale takes the scale found; a row without a scale found gives none; a value with its own scale is left as it is",
+      [(row["item"], row["scale"], row["value_in_units"], row.get("scale_from_another_row", False)) for row in from_texts],
+      [("total_assets", "units", 500.0, True), ("equity", "not stated", None, False), ("net_income", "thousands", 5000.0, False)])
+taken = lambda scale: {**printed("equity", 200.0, scale, year="2013"), "scale_from_another_row": True, "scale_stated": "not stated"}
+conflict, _counts = tool.scales_from_other_rows([printed("total_assets", 500.0, year="2013"), taken("units"), printed("total_liabilities", 300.0, "thousands", year="2013")], [], [])
+agreeing, _counts = tool.scales_from_other_rows([printed("total_assets", 500.0, year="2013"), taken("thousands"), printed("total_liabilities", 300.0, "thousands", year="2013")], [], [])
+only_taken, _counts = tool.scales_from_other_rows([printed("total_assets", 500.0, year="2013"), taken("thousands"), printed("total_liabilities", 300.0, year="2013")], [], [])
+check("T59", "E4 decides by the own scales of the other numbers of the sum; a scale taken from the texts for one of them that differs gives none; taken scales alone give none (2026-12-01, entry 484)",
+      [row["scale"] for rows in (conflict, agreeing, only_taken) for row in rows if row["item"] == "total_assets"], ["not stated", "thousands", "not stated"])
+
+# ---- values read from report text for rows of the company table (2026-12-01, entry 484)
+chosen_row = lambda number, scale="not stated", how=tool.NEAR_THE_BALANCE_SHEET, year="2009": {"number_as_printed": number, "scale": scale, "how_chosen": how, "year_of_the_column": year}
+G_CHOSEN = {"net_income": chosen_row("120", year="2009"), "total_assets": chosen_row("1500"), "equity": chosen_row("600"), "total_liabilities": chosen_row("900"), "current_liabilities": chosen_row("400")}
+PROFIT_G = (120000.0, "USD", "1 read: net income", "R2", "2009-01-01", "2011-03-01")
+placed_g, verdict_g = tool.values_for_the_row("net income", G_CHOSEN, {}, PROFIT_G, "2009-12-31", "R0", "2010-03-01", "folder")
+check("T60", "a first year tied by net income (120 printed, 120,000 in the row: thousands): total assets, equity, total and current liabilities placed in thousands, the non-current part worked out; each names the report read",
+      ({column: value[0] for column, value in placed_g.items()}, verdict_g, placed_g["C02"][4], tool.from_another_filing(placed_g["C02"])),
+      ({"C02": 1500000.0, "C03": 600000.0, "H03": 900000.0, "C17": 400000.0, "C18": 500000.0}, "placed: C02 C03 C17 C18 H03", "R0", True))
+check("T61", "no placement: net income of another year's column, a net income that ties to no scale, a balance sheet that does not balance",
+      (tool.values_for_the_row("net income", {**G_CHOSEN, "net_income": chosen_row("120", year="2007")}, {}, PROFIT_G, "2009-12-31", "R0", "", "f")[1],
+       tool.values_for_the_row("net income", {**G_CHOSEN, "net_income": chosen_row("121")}, {}, PROFIT_G, "2009-12-31", "R0", "", "f")[1],
+       tool.values_for_the_row("net income", {**G_CHOSEN, "total_assets": chosen_row("1500", how="first row anywhere")}, {}, PROFIT_G, "2009-12-31", "R0", "", "f")[1]),
+      ("the column read is of another year", "not tied by net income", "tied by net income, but no balance sheet that balances"))
+ROW_C = {"C02": (1500000.0, "USD", "read: total assets", "", "R5", "", "2011-03-01"), "H03": (900000.0, "USD", "read: total liabilities", "", "R5", "", "2011-03-01")}
+placed_c, verdict_c = tool.values_for_the_row("total assets", {"total_assets": chosen_row("1,500"), "current_liabilities": chosen_row("400", "thousands")}, ROW_C, None, "2010-12-31", "R5", "2011-03-01", "f")
+check("T62", "a row tied by its total assets: only the empty cells are filled (current liabilities, and non-current worked out from the row's own total); a row's own values stay",
+      ({column: value[0] for column, value in placed_c.items()}, verdict_c), ({"C17": 400000.0, "C18": 500000.0}, "placed: C17 C18"))
+check("T63", "the tie gives one scale only; a printed row that states another scale than the one that ties gives none",
+      (tool.tie_scale(1500.0, "not stated", 1500000.0), tool.tie_scale(1500.0, "millions", 1500000.0), tool.tie_scale(1500.0, "", 1500.4), tool.tie_scale(1500.0, "", 2000.0)),
+      ("thousands", None, "units", None))
+
+# ---- the column of the row's own year (2026-12-01 at 21:10, entry 491; the student's answer of entry 490)
+with_columns = lambda number, numbers, years, how=tool.NEAR_THE_BALANCE_SHEET, dropped="", scale="not stated": {**chosen_row(number, scale, how, years.split()[0]), "numbers": numbers, "years": years,
+                                                                                                                   "first_number_dropped_as_a_reference_to_a_note": dropped}
+ROW_2010 = {"C02": (1400000.0, "USD", "read: total assets", "", "R6", "", "2012-03-01"), "H03": (900000.0, "USD", "read: total liabilities", "", "R6", "", "2012-03-01")}
+OWN = {"total_assets": with_columns("1500", "1500 1400", "2011 2010"), "total_liabilities_and_equity": with_columns("1500", "1500 1400", "2011 2010"), "current_liabilities": with_columns("450", "450 400", "2011 2010")}
+placed_own, verdict_own = tool.values_for_the_row("total assets", OWN, ROW_2010, None, "2010-12-31", "R6", "2012-03-01", "f")
+check("T64", "a report of the next year: its latest column (2011) does not tie the row of 2010, the column of 2010 does (1,400 thousands); current liabilities from that column, non-current worked out; the method names the column",
+      ({column: value[0] for column, value in placed_own.items()}, verdict_own, placed_own["C17"][2]),
+      ({"C17": 400000.0, "C18": 500000.0}, "placed by the column of the row's own year: C17 C18", "read from the report's text: current liabilities, the column of 2010"))
+check("T65", "no placement by the column of the row's own year: the balance sheet does not balance in that column; a fiscal year ending in January to March (its year is not certain); no column of the row's year",
+      (tool.values_for_the_row("total assets", {**OWN, "total_liabilities_and_equity": with_columns("1500", "1500 1390", "2011 2010")}, ROW_2010, None, "2010-12-31", "R6", "", "f")[1],
+       tool.values_for_the_row("total assets", OWN, ROW_2010, None, "2011-01-31", "R6", "", "f")[1],
+       tool.values_for_the_row("total assets", {**OWN, "total_assets": with_columns("1500", "1500 1400", "2011 2009")}, ROW_2010, None, "2010-12-31", "R6", "", "f")[1]),
+      ("tied by total assets in the column of the row's own year, but the balance sheet does not balance in that column", "not tied by total assets", "not tied by total assets"))
+G_OWN = {"net_income": with_columns("130", "130 120", "2010 2009"), "total_assets": with_columns("1600", "1600 1500", "2010 2009"), "total_liabilities_and_equity": with_columns("1600", "1600 1500", "2010 2009"),
+         "equity": with_columns("650", "650 600", "2010 2009"), "current_liabilities": with_columns("410", "410", "2010")}
+placed_g_own, verdict_g_own = tool.values_for_the_row("net income", G_OWN, {}, PROFIT_G, "2009-12-31", "R0", "2011-03-01", "folder")
+check("T66", "a first year tied by net income in the column of its own year (2009), the latest column (2010) being of another year: values from the 2009 column; a value whose row has no 2009 column is not placed",
+      ({column: value[0] for column, value in placed_g_own.items()}, verdict_g_own), ({"C02": 1500000.0, "C03": 600000.0, "H03": 900000.0}, "placed by the column of the row's own year: C02 C03 H03"))
+check("T67", "the columns of a chosen row: a reference to a note that choose dropped is dropped again; fewer numbers than years or a year twice give none; the own year of a row is certain only for ends in April to December",
+      (tool.columns_of(with_columns("1500", "5 1500 1400", "2011 2010", dropped="yes")), tool.columns_of(with_columns("1500", "1500", "2011 2010")), tool.columns_of(with_columns("1500", "1500 1400", "2011 2011")),
+       tool.own_year_of_the_row("2010-12-31"), tool.own_year_of_the_row("2010-04-30"), tool.own_year_of_the_row("2011-03-31")),
+      ({"2011": "1500", "2010": "1400"}, {}, {}, "2010", "2010", ""))
+# T68 (added 2026-12-01 by Claude Opus 5.5, entry 493): C19 from the lines of the balance sheet is placed only beside the row's own report, in the long form of an item, and comes out as its column and C19_how's kind.
+LINES_ROW = {"company_number": "5", "fiscal_year_end": "2012-12-31", "report": "R1", "date_filed": "2013-03-01", "currency": "USD", "kind": "all liability lines marked current: total liabilities", "value": "250.00", "note": "total liabilities 250.00"}
+placed_items, placed_outcome = tool.with_lines_value({"C02": (1000.0, "USD", "read", "", "R1", "", "2013-03-01")}, LINES_ROW, "R1")
+check("T68", "C19 placed beside the row's own report (its column filled); not placed beside another report; a row of the table without a kind or value places nothing",
+      (placed_outcome, placed_items["C19"], tool.company_row(None, placed_items)["C19_current_liabilities_from_the_lines_of_the_balance_sheet"],
+       tool.with_lines_value({"C02": (1.0, "USD", "read", "", "R2", "", "")}, LINES_ROW, "R2")[1], tool.with_lines_value({}, {**LINES_ROW, "kind": "", "value": ""}, "R1")),
+      ("placed | all liability lines marked current: total liabilities", (250.0, "USD", "all liability lines marked current: total liabilities", "total liabilities 250.00", "R1", "", "2013-03-01"), "250.00",
+       "not placed: the row names another report", ({}, "")))
 
 failed = 0
 for identifier, what, found, expected in results:

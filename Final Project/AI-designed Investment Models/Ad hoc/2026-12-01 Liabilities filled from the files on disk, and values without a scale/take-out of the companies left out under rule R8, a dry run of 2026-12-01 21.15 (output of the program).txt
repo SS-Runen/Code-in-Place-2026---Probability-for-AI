@@ -1,0 +1,4 @@
+list of companies | companies.tsv | rows 20909 | of companies left out 8 | rows without them 20901
+dry run | nothing was written; pass --overwrite to write the list of companies without them and to take them out of the master split
+split | master | units of the split that are companies left out | 8
+exit 0

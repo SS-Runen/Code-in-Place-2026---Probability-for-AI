@@ -1,0 +1,61 @@
+pass | target rows | 2355 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 2,355: yes
+pass | with current liabilities from report text | 669 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 669: yes
+pass | without | 1686 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 1,686: yes
+pass | reports | 1620 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 1,620: yes
+pass | companies | 788 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 788: yes
+pass | quarters | 63 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 63: yes
+pass | target rows of 2026q4 | 5 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 5: yes
+pass | statement files fetched | 61 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 61: yes
+pass | their bytes | 5569617536 | file found: targets and statement files, run of 2026-12-01 23.15 | used in the other sections as 5,569,617,536: yes
+pass | quarters extracted by the run | 61 | file found: run-all from 2026-12-01 22.25 | used in the other sections as 61: yes
+pass | balance sheets of 2026q3 without heading or total line | 62 | file found: balance sheets without a current total, run of 2026-12-01 22.35 | used in the other sections as 62: yes
+pass | with a total line by label | 9 | file found: balance sheets without a current total, run of 2026-12-01 22.35 | used in the other sections as 9: yes
+pass | with a heading only | 1 | file found: balance sheets without a current total, run of 2026-12-01 22.35 | used in the other sections as 1: yes
+pass | heading lines in the data set | 0 | file found: balance sheets without a current total, run of 2026-12-01 22.35 | used in the other sections as 0: yes
+pass | rows with a value | 1694 | file found: build of 2026-12-01 22.56 | used in the other sections as 1,694: yes
+pass | kind 1 | 160 | file found: build of 2026-12-01 22.56 | used in the other sections as 160: yes
+pass | kind 2 | 869 | file found: build of 2026-12-01 22.56 | used in the other sections as 869: yes
+pass | kind 3 | 665 | file found: build of 2026-12-01 22.56 | used in the other sections as 665: yes
+pass | no line marked current with a value | 518 | file found: build of 2026-12-01 22.56 | used in the other sections as 518: yes
+pass | no line of total liabilities | 87 | file found: build of 2026-12-01 22.56 | used in the other sections as 87: yes
+pass | not in the files read | 32 | file found: build of 2026-12-01 22.56 | used in the other sections as 32: yes
+pass | no line of total assets | 24 | file found: build of 2026-12-01 22.56 | used in the other sections as 24: yes
+pass | rows without a value, in stage 14 | 661 | file found: company tables, build of 2026-12-01 22.56 | used in the other sections as 661: yes
+pass | kind 1 within one percent of the text's value | 123 | file found: build of 2026-12-01 22.56 | used in the other sections as 123: yes
+pass | kind 1 above | 6 | file found: build of 2026-12-01 22.56 | used in the other sections as 6: yes
+pass | kind 1 below | 7 | file found: build of 2026-12-01 22.56 | used in the other sections as 7: yes
+pass | kind 2 within one percent | 229 | file found: build of 2026-12-01 22.56 | used in the other sections as 229: yes
+pass | kind 2 above | 7 | file found: build of 2026-12-01 22.56 | used in the other sections as 7: yes
+pass | kind 2 below | 1 | file found: build of 2026-12-01 22.56 | used in the other sections as 1: yes
+pass | kind 3 within one percent | 65 | file found: build of 2026-12-01 22.56 | used in the other sections as 65: yes
+pass | kind 3 above | 6 | file found: build of 2026-12-01 22.56 | used in the other sections as 6: yes
+pass | kind 3 below | 130 | file found: build of 2026-12-01 22.56 | used in the other sections as 130: yes
+pass | balance sheets checked | 84421 | file found: build of 2026-12-01 22.56 | used in the other sections as 84,421: yes
+pass | current section within one percent | 80706 | file found: build of 2026-12-01 22.56 | used in the other sections as 80,706: yes
+pass | current section below | 2965 | file found: build of 2026-12-01 22.56 | used in the other sections as 2,965: yes
+pass | current section above | 750 | file found: build of 2026-12-01 22.56 | used in the other sections as 750: yes
+pass | with a line of total liabilities | 64597 | file found: build of 2026-12-01 22.56 | used in the other sections as 64,597: yes
+pass | kind 2 would be wrong | 68 | file found: build of 2026-12-01 22.56 | used in the other sections as 68: yes
+pass | kind 2 would be right | 3240 | file found: build of 2026-12-01 22.56 | used in the other sections as 3,240: yes
+pass | kind 2 would be wrong under the first marks | 204 | file found: build of 2026-12-01 22.48 | used in the other sections as 204: yes
+pass | kind 3 within one percent of the total | 46858 | file found: build of 2026-12-01 22.56 | used in the other sections as 46,858: yes
+pass | kind 3 below the total | 17167 | file found: build of 2026-12-01 22.56 | used in the other sections as 17,167: yes
+pass | kind 3 above the total | 572 | file found: build of 2026-12-01 22.56 | used in the other sections as 572: yes
+pass | rows of the company table | 130816 | file found: company tables compared with the build of 21.25, run of 2026-12-01 22.57 (output | used in the other sections as 130,816: yes
+pass | cells of reports_of_the_values that differ | 712 | file found: company tables compared with the build of 21.25, run of 2026-12-01 22.57 (output | used in the other sections as 712: yes
+pass | checks of the tables | 31 | file found: check of the tables of measures in force, run of 2026-12-01 22.58 | used in the other sections as 31: yes
+pass | rows with C19 checked by K31 | 1694 | file found: check of the tables of measures in force, run of 2026-12-01 22.58 | used in the other sections as 1,694: yes
+pass | failed with a planted error | 1 | file found: check of the tables of measures, a run of 2026-12-01 22.59 | used in the other sections as 1: yes
+pass | entries not verified | 0 | file found: raw-file check on the item values of 21.20 and the tables of 22.56, run of 2026-12-01 23.08 | used in the other sections as 0: yes
+pass | findings of the column check | 2 | file found: column check on the item values of 21.20 and the tables of 22.56, run of 2026-12-01 23.05 | used in the other sections as 2: yes
+pass | failures of the split check | 0 | file found: check of the master split, run of 2026-12-01 23.14 | used in the other sections as 0: yes
+pass | companies found by R8 | 0 | file found: search for companies to leave out, a dry run of 2026-12-01 23.14 | used in the other sections as 0: yes
+pass | checks of the price queue | 18 | file found: check of the price queue, run of 2026-12-01 23.14 | used in the other sections as 18: yes
+pass | checks of the register | 9 | file found: check of the measures register, run of 2026-12-01 23.14 | used in the other sections as 9: yes
+pass | measures in use | 34 | file found: check of the measures register, run of 2026-12-01 23.14 | used in the other sections as 34: yes
+pass | tests | 605 | file found: tests of the 19 programs with tests, run of 2026-12-01 23.16 | used in the other sections as 605: yes
+pass | programs with tests | 19 | file found: tests of the 19 programs with tests, run of 2026-12-01 23.16 | used in the other sections as 19: yes
+pass | companies left out, by the price run | 416 | file found: price run of 2026-12-01 from 23.14 | used in the other sections as 416: yes
+pass | rows passed over by the price run | 19 | file found: price run of 2026-12-01 from 23.14 | used in the other sections as 19: yes
+pass | Tiingo's allowance for the hour | 50 | file found: price run of 2026-12-01 from 23.14 | used in the other sections as 50: yes
+rows | 60 | failed | 0 | values not used in the other sections | 0

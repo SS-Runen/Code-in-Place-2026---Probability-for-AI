@@ -1,0 +1,11 @@
+note | the item table is not on disk, so the rules R2 and R3 and the counts M3 and M4 were not looked at | item values by company and fiscal year.tsv.gz
+found | R1, profit in more than one currency over the fiscal years | companies 155 | of them with a value that cannot be converted (the rule holds) 0 | of those not yet in the list 0
+found | R3, money values in more than one currency over the fiscal years, outside R1 | companies 5 | of them with a value that cannot be converted (the rule holds) 0 | of those not yet in the list 0
+counted, the company stays (entry 474) | R2, a purchase obligation in a unit that is no currency, set aside and flagged | companies 2
+counted, the company stays (entry 474) | R4, a money value only in another currency than its row's that stage 6 could not convert, set aside and flagged | companies 0
+counted, the company stays (entry 474) | R5, another money item in a unit that is no currency | companies 0
+found | R6, every fiscal year end left out by stage 6, so that the company has no row | companies 0 | of them not yet in the list 0
+found | R7, a measure value read from report text without a scale that the files on disk establish | companies 407 | of them not yet in the list 407
+list | Companies left out of the collection.tsv | rows before 1 | rows to add 407 | rows of the list that these tables do not show under a rule (the command find never takes a row out; see the command review) 1
+written | Companies left out of the collection.tsv | rows now 408
+exit 0

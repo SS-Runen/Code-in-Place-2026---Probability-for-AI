@@ -11,11 +11,11 @@
  "test_units": 4264,
  "units_file_sha256": "07cd151515aa9f1c939b1250ebb39e1298dcadc1cf4819cd520fc8c08bd69672",
  "decided_by": "the student; decision record, entries 33, 126, 127, 143 and 153",
- "units_in_force": 21024,
- "test_units_in_force": 4205,
- "units_file_in_force_sha256": "97f3165bd374700c1f3e0b2dce3bbdc6fa5f81568b379bc2d27b536f0f78d3a1",
- "units_taken_out": 293,
- "units_taken_out_file_sha256": "aca2404c07352a4a18e5cc1ca659e1058c080c738873058ecaf4f7baf597b7a4",
+ "units_in_force": 20901,
+ "test_units_in_force": 4169,
+ "units_file_in_force_sha256": "dc080f51fdff1cf293047958c205a174866c6bbd1980704d0888908c16947d57",
+ "units_taken_out": 416,
+ "units_taken_out_file_sha256": "2fb1e238e6d28dd0e37f453c9f91fd062d8867d313ade547c14fe3070b42bc34",
  "taken_out": [
   {
    "on": "2026-11-30T22:32:30",
@@ -34,6 +34,37 @@
    "list_sha256": "fbbe566cac0ba634199eea60ce5bbcd6d8b011a7a212357afa103eeaa0ab7e1d",
    "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
    "decided_by": "the student; decision record, entries 459, 461 and 465"
+  },
+  {
+   "on": "2026-12-01T17:41:02.818067",
+   "units": 407,
+   "of_them_on_the_test_side": 94,
+   "list": "Companies left out of the collection.tsv",
+   "list_sha256": "1c2eabbc2ce2d9138bed284089e7cf77a7b1a50f7a4d6046b89f7e06c7cbdccf",
+   "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
+   "decided_by": "the student; decision record, entries 459, 461, 465, 482 and 483"
+  },
+  {
+   "on": "2026-12-01T21:15:41.901320",
+   "units": 8,
+   "of_them_on_the_test_side": 1,
+   "list": "Companies left out of the collection.tsv",
+   "list_sha256": "782877133b8562a9e67864a22ef31004ee88e3137214bc24845705a1392ce9fb",
+   "reason": "left out of the collection: a row of `Companies left out of the collection.tsv`",
+   "decided_by": "the student; decision record, entries 459, 461, 465, 482, 483 and 490"
+  }
+ ],
+ "units_put_back": 292,
+ "units_put_back_file_sha256": "75e42ba80797ce861cdbbe30dc55e1e8cc67980319d6eed84b6b06612b1332f7",
+ "put_back": [
+  {
+   "on": "2026-12-01T12:58:38.113221",
+   "units": 292,
+   "of_them_on_the_test_side": 59,
+   "list": "companies put back on 2026-12-01 12.58.tsv",
+   "list_sha256": "428c74641c715e327e43541cde1f397f3521e1315608d46918b50d7ab54b9dc1",
+   "reason": "put back: the rules of the decision record, entry 474, no longer hold for the company (review table named in the split entry)",
+   "decided_by": "the student; decision record, entry 474"
   }
  ]
 }

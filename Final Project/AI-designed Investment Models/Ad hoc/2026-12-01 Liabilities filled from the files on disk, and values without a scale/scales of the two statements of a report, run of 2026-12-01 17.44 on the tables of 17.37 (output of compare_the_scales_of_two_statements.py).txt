@@ -1,0 +1,3 @@
+rows of the report text (company and year) with both statements' own scales | more than one scale within a statement | 1
+rows of the report text (company and year) with both statements' own scales | one scale in each statement | the same | 543
+exit 0

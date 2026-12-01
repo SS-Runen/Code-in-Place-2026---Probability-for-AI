@@ -1,0 +1,10 @@
+group G | rows 5611 | companies 5611
+rows listed | form 10-K | 2412
+rows listed | form 10-K/A | 40
+rows listed | form 20-F | 351
+rows listed | form 20-F/A | 5
+rows listed | form 40-F | 27
+rows of the group read in the trial (not listed again) | 25
+rows of the group whose company filed no annual report within 400 days in the index on disk (not listed) | 2751
+written | first years to read (input of the order).tsv | rows 2835
+exit 0

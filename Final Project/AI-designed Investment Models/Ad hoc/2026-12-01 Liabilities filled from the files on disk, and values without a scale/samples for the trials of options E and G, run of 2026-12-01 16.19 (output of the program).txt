@@ -1,0 +1,8 @@
+E | companies of the group | 647
+E | rows of the group | 2664
+E | rows picked | 25
+G | companies of the group | 5611
+G | rows drawn whose company filed no annual report within 400 days in the index on disk (not picked) | 15
+G | rows of the group | 5611
+G | rows picked | 25
+exit 0

@@ -14,6 +14,17 @@ Changed on 2026-11-26 at about 02:10 after a sample of 10 companies of the first
 
 Changed again on 2026-11-26 after the first scoring of search methods against reference reads (decision record, entries 272 and 276 and the entry that reports this change): word variants added for the closing total, equity, physical assets, revenue and capital expenditure; scale words with a currency ("USD thousands", "€ million"); the rest of a tag at the start of a row is cut off; a name that runs over two rows is joined; amounts inside a name ("net of accumulated depreciation of $146,729") are no cells; a minus sign counts only right before the number; column headings with a "Note" column and day-first dates are read, and a leading reference to a note is dropped where the statement has a column of notes. The text of the program as it stood before is kept beside it under a name that says so. The tables of the second run in `Processed data/Values from report text/` were made with the earlier text.
 
+Changed on 2026-12-01 by Claude Opus 5.5 at the student's answers of 12:48 ("If possible, include short term and long-term liabilities in the list of measures") and of the afternoon ("add them to the queue as well"; "The data pipeline functions should be modularized and flexible enough to accommodate
+such targeted data collection or augmentation"; decision record, entries 474 and 477): three items more, the totals of liabilities, of current liabilities and of non-current (long-term) liabilities (patterns below, rows of a part or of the closing line are not taken); `run` and `choose`
+take `--output-folder`, so that a reading of some companies again writes tables of its own and leaves those of the first reading as they are; `run` takes `--file-prefix` (the name under which the gate keeps a report until it is deleted) and `--order-entry` (the entry of the student's order,
+written into the reason of each deletion). The rule of choice is unchanged: a liability total is a balance-sheet item and is taken, like the others, inside the balance sheet that balances where one is found.
+Changed again on 2026-12-01 (entry 484): `run --per-report` reads several reports of one company into a new folder, each kept apart by its accession number (column report of the candidate rows and of the chosen
+values), for a targeted reading of several fiscal years of a company (option C of the AI's note on the answers of 14.16); `choose` then chooses one row per company, report and item. A folder written without it stays
+one report a company, and --per-report refuses such a folder.
+Changed again on 2026-12-01 at 19:08 (entry 487): `run` fetches a report (with --per-report) or a company (without it) at most once in a run, also where the picks list it on several rows (reports_to_read).
+Changed again on 2026-12-01 (entry 478), after the raw-file check found two numbers read again that do not stand in the report as printed: the column numbers of a candidate row now keeps every digit of a number with a
+decimal part (numbers_text; until then 6 significant digits, so that 650,959,325.56 stood as 6.50959e+08), and `choose` gives the digits back from the row's text for candidate rows written before (exact_numbers).
+
 What is NOT done here: no number is multiplied by the scale, and no value is given a period, at the reading stage; `choose` does both by stated rules (a number with no scale stated near its statement is taken as printed, and the table says so) and marks whether the row stood under the fitting statement heading. The reading is by fixed patterns; it finds rows, it does not understand a report. Rows that the patterns miss are not found, and a row may be taken from a table that is not the statement (the heading column says so).
 
 Bounds: one report in memory at a time, at most 80,000,000 bytes; at most MAX_PER_ITEM candidate rows per item and report.
@@ -36,7 +47,8 @@ CHOSEN = TARGET / "chosen values.tsv"
 REPORTS = TARGET / "reports read.tsv"
 PARTIALS = TARGET / "partial files deleted.tsv"
 MAX_PER_ITEM = 8
-OWNERS = r"(?:stockholders|shareholders|shareowners|share\s+holders|members|partners|owners|unitholders|unit\s+holders|common\s+stockholders|common\s+shareholders|shareholder|stockholder|member|parent)"
+LIABILITY_EXCLUSIONS = r"(?![^0-9]{0,140}?(?:\band\b|&|equity|deficit|capital|deficiency|net\s+assets|investment|corpus|subject\s+to\s+compromise|discontinued|held\s+for\s+sale|assumed|acquired))"
+OWNERS =r"(?:stockholders|shareholders|shareowners|share\s+holders|members|partners|owners|unitholders|unit\s+holders|common\s+stockholders|common\s+shareholders|shareholder|stockholder|member|parent)"
 ITEMS = {
     "total_assets": ("BS", re.compile(r"^\W{0,6}total\s+assets\b", re.I)),
     "total_liabilities_and_equity": ("BS", re.compile(r"^\W{0,6}(?:total\s+liabilities\b[^0-9]{0,140}?(?:equity|deficit|capital|deficiency|net\s+assets|investment|corpus)|total\s+(?:\w+\W+){0,3}?equity\s+and\s+(?:total\s+)?liabilities)", re.I)),
@@ -50,6 +62,11 @@ ITEMS = {
     "interest_or_investment_income": ("IS", re.compile(r"^\W{0,6}(?:total\s+)?(?:net\s+)?(?:interest|investment|dividend)\s+(?:and\s+(?:dividend|other|fee)\s+)?income\b", re.I)),
     "cash_from_operations": ("CF", re.compile(r"^\W{0,6}(?:net\s+)?(?:cash|increase|decrease|\(decrease\)|\(increase\))(?![^0-9]{0,90}(?:investing|financing|discontinued|net\s+assets))[^0-9]{0,90}operati(?:ng|ons)", re.I)),
     "capital_expenditure": ("CF", re.compile(r"^\W{0,6}(?:(?:purchases?|acquisitions?|additions?|payments?|expenditures?|investments?|cash\s+paid|capital\s+expenditures?)\s*(?:of|to|for|in|on)?[^0-9]{0,80}(?:property|equipment|plant|fixed\s+assets|premises|capital\s+assets|oil\s+and\s+gas|mineral|real\s+estate|buildings?|vessels?|aircraft|vehicles?|construction|leasehold|furniture|land\b)|capital\s+expenditures?\b|(?:property|plant|equipment|fixed\s+assets?|capital\s+assets?)[^0-9]{0,40}\badditions\b|purchases?\s+of\s+non-?\s?current\s+assets|(?:net\s+cash\s+used\s+for\s+)?asset\s+purchases?\b)", re.I)),
+    # The three liability totals, added 2026-12-01 by Claude Opus 5.5 at the student's answers of 12:48 and of the afternoon (decision record, entries 474 and 477). A row is a total of the whole balance sheet's liabilities, or of its current or non-current part;
+    # rows that go on to equity (the closing line), that name a part only (subject to compromise, of discontinued operations, held for sale) or that come from a note on an acquisition (assumed, acquired) are not taken.
+    "total_liabilities": ("BS", re.compile(r"^\W{0,6}(?:total\s+liabilities|liabilities,?\s+total)\b" + LIABILITY_EXCLUSIONS, re.I)),
+    "current_liabilities": ("BS", re.compile(r"^\W{0,6}(?:total\s+current\s+liabilities|current\s+liabilities,?\s+total)\b" + LIABILITY_EXCLUSIONS, re.I)),
+    "noncurrent_liabilities": ("BS", re.compile(r"^\W{0,6}(?:total\s+(?:non-?\s?current|long-?\s?term)\s+liabilities|(?:non-?\s?current|long-?\s?term)\s+liabilities,?\s+total)\b" + LIABILITY_EXCLUSIONS, re.I)),
 }
 HEADINGS = {
     "BS": re.compile(r"^\W{0,6}(?:(?:condensed|consolidated|combined|unaudited|audited|interim|comparative)\W{1,3}){0,3}(?:balance\s+sheets?|statements?\s+of\s+(?:financial\s+(?:condition|position)|assets\s+and\s+liabilities|assets,\s+liabilities|net\s+assets\b(?!\s+in)))", re.I),
@@ -113,6 +130,26 @@ def tokens_in(text: str) -> tuple[str, list[tuple[float, int]]]:
             continue
         result.append((-value if ("(" in token and ")" in token) or "-" in token else value, match.start()))
     return text, result
+
+
+def numbers_text(numbers: list[float]) -> str:
+    """Pure: the numbers of a candidate row as written in its column numbers, every digit kept (repr of a number with a decimal part). Until 2026-12-01 a number with a decimal part was written with 6 significant
+    digits (f"{n:g}"), so that 650,959,325.56 stood as 6.50959e+08 (found by the raw-file check of 2026-12-01, entry 478); exact_numbers gives the digits back from the row's text for tables written before."""
+    return " ".join(repr(n) if n != int(n) else str(int(n)) for n in numbers)
+
+
+def exact_numbers(item: str, text: str, stored: str) -> str:
+    """Pure: the numbers of a candidate row with every digit, worked out again from its text (the column row) where the column numbers was written with 6 significant digits. The text is matched again against
+    the item's pattern and its numbers are read as candidates_of reads them. They are taken only if, written the old way, they are the numbers stored; otherwise (a row cut at 300 characters, an item without a pattern)
+    the stored numbers are kept."""
+    pattern = ITEMS.get(item, ("", None))[1]
+    match = pattern.match(text) if pattern is not None else None
+    if match is None:
+        return stored
+    _cleaned, tokens = tokens_in(text[match.end():])
+    found = [value for value, _place in tokens][:8]
+    old_way = " ".join(f"{n:g}" if n != int(n) else str(int(n)) for n in found)
+    return numbers_text(found) if old_way == stored else stored
 
 
 def numbers_in(text: str) -> list[float]:
@@ -206,7 +243,7 @@ def candidates_of(rows, kind: str = "", cap: int | None = None) -> list[dict]:
             if counts.get(key, 0) >= (cap if cap is not None else MAX_PER_ITEM if heading == statement else 3):
                 continue
             counts[key] = counts.get(key, 0) + 1
-            found.append({"item": item, "document": kind, "position": position, "heading": heading or "none", "heading_fits": heading == statement, "scale": scale or "not stated", "currency_note": currency, "notes_column": "yes" if notes_column else "", "years": " ".join(years), "numbers": " ".join(f"{n:g}" if n != int(n) else str(int(n)) for n in numbers[:8]), "row": text[:300]})
+            found.append({"item": item, "document": kind, "position": position, "heading": heading or "none", "heading_fits": heading == statement, "scale": scale or "not stated", "currency_note": currency, "notes_column": "yes" if notes_column else "", "years": " ".join(years), "numbers": numbers_text(numbers[:8]), "row": text[:300]})
     return found
 
 
@@ -341,18 +378,54 @@ def choose(rows_of_company: list[dict]) -> dict[str, dict]:
     return chosen
 
 
+def tried_again(outcome: str) -> bool:
+    """Whether `run --retry-not-fetched` asks again for a report with this outcome: one that was not fetched, unless it was stopped for its size (it would only be stopped again; added 2026-12-01, entry 484). Pure."""
+    return outcome.startswith("not fetched") and "bytes arrived" not in outcome
+
+
+def reports_to_read(picks: list[dict], done: set, per_report: bool) -> tuple[list[dict], int]:
+    """The rows of the picks that `run` fetches, in their order, and the number of rows passed over because their key stands earlier in the picks. Pure.
+
+    The key is (cik, address) with --per-report, else cik. A key in `done` (read in an earlier run) is not fetched, and a key is fetched at most once in a run. Added 2026-12-01 at 19:08 (entry 487):
+    the order of option C lists 1,397 fiscal years with 1,170 reports, since a report states two balance sheets and can be the report of two fiscal years; until then each such row fetched the report again
+    (18 of the first 114 rows of that reading, of which 15 were read twice with identical candidate rows and 3 found the waiting folder of that second taken)."""
+    seen = set(done)
+    wanted, passed_over = [], 0
+    for row in picks:
+        key = (row["cik"], row["address"]) if per_report else row["cik"]
+        if key in seen:
+            passed_over += key not in done
+            continue
+        seen.add(key)
+        wanted.append(row)
+    return wanted, passed_over
+
+
+def paths_in(folder: Path) -> dict[str, Path]:
+    """The tables of one reading in a folder: candidate rows, chosen values, reports read, partial files deleted. Pure. The folder of the first reading is TARGET; a targeted reading of some companies again (added 2026-12-01) writes into a folder of its own, so that no earlier table changes."""
+    return {"candidates": folder / CANDIDATES.name, "chosen": folder / CHOSEN.name, "reports": folder / REPORTS.name, "partials": folder / PARTIALS.name}
+
+
 def command_choose(arguments: argparse.Namespace) -> int:
-    if CHOSEN.exists():
-        print(f"refused | the file exists; this command replaces nothing | {CHOSEN.relative_to(PROJECT)}")
+    paths = paths_in(Path(arguments.output_folder))
+    if paths["chosen"].exists():
+        print(f"refused | the file exists; this command replaces nothing | {paths['chosen'].relative_to(PROJECT) if paths['chosen'].is_relative_to(PROJECT) else paths['chosen']}")
         return 2
-    by_company: dict[str, list[dict]] = {}
-    with open(CANDIDATES, newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
-            by_company.setdefault(row["cik"], []).append(row)
-    with open(CHOSEN, "w", newline="", encoding="utf-8") as handle:
+    by_company: dict[tuple[str, str], list[dict]] = {}
+    given_back = 0
+    with open(paths["candidates"], newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)
+        per_report = "report" in (reader.fieldnames or [])   # a reading with --per-report (2026-12-01, entry 484): one choice for each report, not for each company
+        for row in reader:
+            exact = exact_numbers(row["item"], row["row"], row["numbers"])   # since 2026-12-01 (entry 478): every digit of a number with a decimal part, from the row's text
+            given_back += exact != row["numbers"]
+            row["numbers"] = exact
+            by_company.setdefault((row["cik"], row.get("report", "") if per_report else ""), []).append(row)
+    print(f"candidate rows whose numbers were given back with every digit from the row's text | {given_back}")
+    with open(paths["chosen"], "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
-        writer.writerow(["cik", "item", "number_as_printed", "scale", "value_in_units", "how_the_scale_is_known", "year_of_the_column", "how_the_column_was_picked", "first_number_dropped_as_a_reference_to_a_note", "currency_note", "scales_of_the_statement_rows_agree", "numbers", "years", "how_chosen", "under_the_fitting_statement_heading", "total_assets_equals_total_liabilities_and_equity", "row"])
-        for cik, rows in by_company.items():
+        writer.writerow(["cik", "item", "number_as_printed", "scale", "value_in_units", "how_the_scale_is_known", "year_of_the_column", "how_the_column_was_picked", "first_number_dropped_as_a_reference_to_a_note", "currency_note", "scales_of_the_statement_rows_agree", "numbers", "years", "how_chosen", "under_the_fitting_statement_heading", "total_assets_equals_total_liabilities_and_equity", "row"] + (["report"] if per_report else []))
+        for (cik, report), rows in by_company.items():
             picked = choose(rows)
             balance = ""
             if "total_assets" in picked and "total_liabilities_and_equity" in picked:
@@ -365,7 +438,7 @@ def command_choose(arguments: argparse.Namespace) -> int:
                 else:
                     number, year, how_column, dropped = pick_column(row["numbers"].split(), row["years"].split(), row.get("notes_column", "") == "yes")
                 factor = SCALE_FACTOR.get(row["scale"])
-                writer.writerow([cik, item, number, row["scale"], f"{float(number) * (factor or 1):.0f}", "stated in a short row near the statement" if factor else "not stated; the number is taken as printed", year, how_column, dropped, row.get("currency_note", ""), agree if item != "shares" else "", row["numbers"], row["years"], row["how_chosen"], row["heading_fits"], balance if item in ("total_assets", "total_liabilities_and_equity") else "", row["row"]])
+                writer.writerow([cik, item, number, row["scale"], f"{float(number) * (factor or 1):.0f}", "stated in a short row near the statement" if factor else "not stated; the number is taken as printed", year, how_column, dropped, row.get("currency_note", ""), agree if item != "shares" else "", row["numbers"], row["years"], row["how_chosen"], row["heading_fits"], balance if item in ("total_assets", "total_liabilities_and_equity") else "", row["row"]] + ([report] if per_report else []))
     print(f"companies with a candidate row | {len(by_company)}")
     return 0
 
@@ -385,28 +458,37 @@ def command_run(arguments: argparse.Namespace) -> int:
     contact = Path(arguments.contact_file).read_text(encoding="utf-8").strip().split(" ", 1)[1]
     with open(arguments.picks, newline="", encoding="utf-8") as handle:
         picks = list(csv.DictReader(handle, delimiter="\t"))
-    TARGET.mkdir(parents=True, exist_ok=True)
+    folder = Path(arguments.output_folder)
+    paths = paths_in(folder)
+    folder.mkdir(parents=True, exist_ok=True)
     done: set[str] = set()
-    if REPORTS.exists():
-        with open(REPORTS, newline="", encoding="utf-8") as handle:
-            done = {row["cik"] for row in csv.DictReader(handle, delimiter="\t") if not (arguments.retry_not_fetched and row["outcome"].startswith("not fetched"))}  # with the flag, a company whose report was not fetched is tried again and gets a second row in the table of reports read
-    wanted = [row for row in picks if row["cik"] not in done]
+    if paths["reports"].exists():
+        with open(paths["reports"], newline="", encoding="utf-8") as handle:
+            done = {(row["cik"], row["address"]) if arguments.per_report else row["cik"] for row in csv.DictReader(handle, delimiter="\t") if not (arguments.retry_not_fetched and tried_again(row["outcome"]))}  # with the flag, a company whose report was not fetched is tried again and gets a second row in the table of reports read
+    if arguments.per_report and paths["candidates"].exists():
+        with open(paths["candidates"], newline="", encoding="utf-8") as handle:
+            if "report" not in next(csv.reader(handle, delimiter="\t")):
+                print("refused | --per-report needs a folder whose candidate rows have the column report (a new folder); this folder was written one report a company")
+                return 2
+    wanted, passed_over = reports_to_read(picks, done, arguments.per_report)
     if arguments.limit:
         wanted = wanted[:arguments.limit]
-    new_reports, new_candidates = not REPORTS.exists(), not CANDIDATES.exists()
-    with open(REPORTS, "a", newline="", encoding="utf-8") as report_handle, open(CANDIDATES, "a", newline="", encoding="utf-8") as candidate_handle:
+    print(f"run | picks {len(picks)} | to read now {len(wanted)} | output folder {folder.relative_to(PROJECT) if folder.is_relative_to(PROJECT) else folder} | name of each fetched file begins {arguments.file_prefix!r} | pause {arguments.seconds} seconds", flush=True)
+    print(f"rows of the picks passed over because their {'report' if arguments.per_report else 'company'} stands earlier in the picks | {passed_over}", flush=True)
+    new_reports, new_candidates = not paths["reports"].exists(), not paths["candidates"].exists()
+    with open(paths["reports"], "a", newline="", encoding="utf-8") as report_handle, open(paths["candidates"], "a", newline="", encoding="utf-8") as candidate_handle:
         reports = csv.writer(report_handle, delimiter="\t", lineterminator="\n")
         candidates = csv.writer(candidate_handle, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
         if new_reports:
             reports.writerow(["cik", "name", "form", "date_filed", "address", "bytes", "text_documents", "candidate_rows", "outcome"])
         if new_candidates:
-            candidates.writerow(COLUMNS)
+            candidates.writerow(COLUMNS + (["report"] if arguments.per_report else []))
         for pick in wanted:
             started = time.monotonic()
             cik, address = pick["cik"], pick["address"]
             accession = address.rsplit("/", 1)[-1].removesuffix(".txt")
             waiting_before = set(tool.WAITING.iterdir()) if tool.WAITING.is_dir() else set()
-            answer = tool.gate(["fetch", "--url", address, "--source", tool.SOURCE_FOLDER, "--name", f"values from text {cik} {accession}.txt", "--terms", "SEC: public data; fair-access rule read (S005)", "--who", "AI (Claude), read_values_from_report_text.py", "--max-bytes", str(tool.MAX_FILE_BYTES), "--contact", contact])
+            answer = tool.gate(["fetch", "--url", address, "--source", tool.SOURCE_FOLDER, "--name", f"{arguments.file_prefix} {cik} {accession}.txt", "--terms", "SEC: public data; fair-access rule read (S005)", "--who", "AI (Claude), read_values_from_report_text.py", "--max-bytes", str(tool.MAX_FILE_BYTES), "--contact", contact])
             head = [cik, pick["name"], pick["form"], pick["date_filed"], address]
             saved = answer.split(" | ")[1] if answer.startswith("accepted") and " | " in answer else ""
             path = tool.DOWNLOADS / saved if saved else None
@@ -415,7 +497,7 @@ def command_run(arguments: argparse.Namespace) -> int:
                 for folder in (set(tool.WAITING.iterdir()) - waiting_before if tool.WAITING.is_dir() else ()):
                     for partial in folder.iterdir():
                         if partial.is_file():
-                            with open(PARTIALS, "a", newline="", encoding="utf-8") as partial_handle:
+                            with open(paths["partials"], "a", newline="", encoding="utf-8") as partial_handle:
                                 csv.writer(partial_handle, delimiter="\t", lineterminator="\n").writerow([str(partial.relative_to(tool.DOWNLOADS)), partial.stat().st_size, time.strftime("%Y-%m-%d %H:%M:%S")])
                             partial.unlink()
             else:
@@ -423,9 +505,9 @@ def command_run(arguments: argparse.Namespace) -> int:
                 with open(path, encoding="latin-1") as source:
                     found, documents = candidates_of_submission(tool, source.read(tool.MAX_FILE_BYTES))
                 for row in found:
-                    candidates.writerow([cik] + [str(row[name]).replace("\t", " ") for name in COLUMNS[1:]])
+                    candidates.writerow([cik] + [str(row[name]).replace("\t", " ") for name in COLUMNS[1:]] + ([accession] if arguments.per_report else []))
                 reports.writerow(head + [size, documents, len(found), "read"])
-                tool.gate(["retire", "--reason", "read by read_values_from_report_text.py on the student's order of entry 252; the student permitted fetching and deleting such files (entry 189); its address stays in the manifest and in the table of reports read", "--yes-delete", saved])
+                tool.gate(["retire", "--reason", f"read by read_values_from_report_text.py on the student's order of entry {arguments.order_entry}; the student permitted fetching and deleting such files (entry 189); its address stays in the manifest and in the table of reports read", "--yes-delete", saved])
             report_handle.flush()
             candidate_handle.flush()
             wait = arguments.seconds - (time.monotonic() - started)
@@ -444,10 +526,15 @@ def main() -> int:
     run.add_argument("--seconds", type=float, default=3.0)
     run.add_argument("--limit", type=int, default=0)
     run.add_argument("--retry-not-fetched", action="store_true", help="try again the companies whose report was not fetched in an earlier run")
+    run.add_argument("--output-folder", default=str(TARGET), help="where the tables of this reading go (added 2026-12-01): a targeted reading of some companies again names a folder of its own, so that the tables of the first reading stay as they are")
+    run.add_argument("--file-prefix", default="values from text", help="the first words of the name under which the gate keeps each fetched report until it is deleted (added 2026-12-01)")
+    run.add_argument("--per-report", action="store_true", help="(added 2026-12-01, entry 484) read every report of the picks, also several of one company, each kept apart by its accession number in a column report of a new folder; without it a company is read once")
+    run.add_argument("--order-entry", default="252", help="the entry of the decision record with the student's order for this reading; it goes into the reason recorded when a report is deleted (added 2026-12-01)")
     rows = commands.add_parser("rows")
     rows.add_argument("--file", required=True)
     rows.add_argument("--cik", default="")
-    commands.add_parser("choose")
+    choose_command = commands.add_parser("choose")
+    choose_command.add_argument("--output-folder", default=str(TARGET), help="the folder whose candidate rows are read and into which the chosen values are written (added 2026-12-01)")
     arguments = parser.parse_args()
     return {"run": command_run, "rows": command_rows, "choose": command_choose}[arguments.command](arguments)
 

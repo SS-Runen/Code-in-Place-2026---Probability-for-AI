@@ -1,0 +1,4 @@
+usage: split_tool.py check [-h] --split-name SPLIT_NAME
+                           [--splits-folder SPLITS_FOLDER]
+split_tool.py check: error: the following arguments are required: --split-name
+exit 2

@@ -1,0 +1,22 @@
+count | companies in the list, without those left out | 21316
+count | companies of the list that were passed over because they are left out | 0
+count | no file of tagged facts | 4177
+count | file of tagged facts but no profit for any period | 156
+count | profit for other periods only | 1412
+count | profit found for at least one fiscal year | 15571
+periods | fiscal years | 131284
+periods | fiscal years with a fiscal year before among the listed periods | 114369
+periods | of those, fiscal years that begin on the day after the fiscal year before ends | 114067
+periods | fiscal years that share days with another listed period of the company | 2278
+periods | fiscal years whose year of accrual is not the calendar year of the fiscal year end | 20199
+fiscal years | 1 read: net income | 114815
+fiscal years | 2 read: profit including minority owners | 7631
+fiscal years | 3 read: profit under international standards | 6283
+fiscal years | 4 read: net income available to common shareholders | 2246
+fiscal years | 6 read: income from continuing operations | 125
+fiscal years | 7 calculated: income before tax minus income tax | 133
+fiscal years | 8 calculated: comprehensive income minus other comprehensive income | 6
+fiscal years | 9 calculated: earnings per share times average shares | 45
+other periods | kind A | periods 336 | companies 133
+other periods | kind B | periods 302 | companies 256
+other periods | kind C | periods 9680 | companies 1407

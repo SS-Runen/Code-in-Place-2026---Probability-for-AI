@@ -139,6 +139,18 @@ def main() -> int:
         outcome = "refused"
     report("S5.8", "a table that has no copy is refused", "refused", outcome)
 
+    # 9. Missing values (added 2026-12-01): an empty cell is None with a mask, never a zero or a silent NaN.
+    numbers, mask = loader.numbers_with_a_mask([{"x": "1.5"}, {"x": ""}, {"x": "0"}, {}], "x")
+    report("S9.1", "an empty or absent cell is None with a False in the mask; a zero is a number", ([1.5, None, 0.0, None], [True, False, True, False]), (numbers, mask))
+    refused = []
+    for cell in ("nan", "abc", "inf"):
+        try:
+            loader.number_or_none(cell)
+            refused.append("accepted")
+        except ValueError:
+            refused.append("refused")
+    report("S9.2", "a cell that holds NaN, a word or an infinity is refused, not read as a number", ["refused", "refused", "refused"], refused)
+
     # 7. Units taken out of a split (added 2026-11-30): a second split on the same units, so that the copies and readings above stay as they are.
     quiet(split.command_make, argparse.Namespace(**{**vars(make), "split_name": "taken"}))
     drawn = split.read_sides(splits / "taken")
@@ -160,6 +172,30 @@ def main() -> int:
     quiet(split.command_copy, argparse.Namespace(**{**vars(copy), "split_name": "taken"}))
     copied = [row["company_number"] for side_folder in ("training", "test (locked)") for row in csv.DictReader(open(splits / "taken" / side_folder / data.name, newline="", encoding="utf-8"), delimiter="\t")]
     report("S7.9", "a copy of a table holds no row of a unit that was taken out", (2 * (127 - 8), False), (len(copied), any(unit in copied for unit in going)))
+    # 8. Units put back into a split (added 2026-12-01): a third split on the same units.
+    quiet(split.command_make, argparse.Namespace(**{**vars(make), "split_name": "back"}))
+    drawn_back = split.read_sides(splits / "back")
+    quiet(split.command_take_out, argparse.Namespace(**{**vars(take), "split_name": "back"}))
+    coming = going[:4] + ["NEVER-IN-THE-SPLIT", units[50][0]]
+    back_list = folder / "units to put back.tsv"
+    back_list.write_text("company_number\twhy\n" + "".join(f"{unit}\tmade up\n" for unit in coming), encoding="utf-8")
+    back = argparse.Namespace(split_name="back", list=str(back_list), unit_column="company_number", delimiter="\t", reason="simulated", decided_by="test", splits_folder=str(splits), overwrite=False)
+    before_back = split.read_sides(splits / "back")
+    report("S8.1", "putting units back without --overwrite is refused and changes nothing", (2, before_back), (quiet(split.command_put_back, back), split.read_sides(splits / "back")))
+    back.overwrite = True
+    report("S8.2", "putting units back succeeds", 0, quiet(split.command_put_back, back))
+    after_back = split.read_sides(splits / "back")
+    report("S8.3", "the units put back are in force again, each with the side it was drawn; a unit in the split already and a unit never in it change nothing; the others stay out",
+           (len(before_back) + 4, {unit: drawn_back[unit] for unit in going[:4]}, sorted(split.read_taken_out(splits / "back"))), (len(after_back), {unit: after_back[unit] for unit in going[:4]}, sorted(going[4:8])))
+    report("S8.4", "check passes after the put-back: the units in force and the units out now together give the draw, with its SHA-256", 0, quiet(split.command_check, argparse.Namespace(split_name="back", splits_folder=str(splits))))
+    report("S8.5", "putting the same units back again changes nothing", (0, after_back), (quiet(split.command_put_back, back), split.read_sides(splits / "back")))
+    again_list = folder / "units to take out again.tsv"
+    again_list.write_text("company_number\n" + going[0] + "\n", encoding="utf-8")
+    quiet(split.command_take_out, argparse.Namespace(**{**vars(take), "split_name": "back", "list": str(again_list)}))
+    report("S8.6", "a unit put back and taken out again is out: its last event counts, and check still passes", (True, False, 0),
+           (going[0] in split.read_taken_out(splits / "back"), going[0] in split.read_sides(splits / "back"), quiet(split.command_check, argparse.Namespace(split_name="back", splits_folder=str(splits)))))
+    report("S8.7", "the register has four lines for this split: the draw, the take-out, the put-back and the second take-out", 4, sum(1 for line in open(splits / "Split register.md", encoding="utf-8") if line.startswith("| back |")))
+
     taken_path = splits / "taken" / split.TAKEN_OUT_FILE
     taken_text = taken_path.read_text(encoding="utf-8")
     taken_path.write_text(taken_text.replace(",training,", ",test,", 1) if ",training," in taken_text else taken_text.replace(",test,", ",training,", 1), encoding="utf-8")

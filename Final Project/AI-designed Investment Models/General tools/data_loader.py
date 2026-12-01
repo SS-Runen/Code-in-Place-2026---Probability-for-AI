@@ -18,6 +18,14 @@ What the loader does to keep that rule checkable:
 Use from code:
     rows, receipt = open_table("master", "training", "companies.tsv", who="model X", purpose="fit")
     for row in rows: ...
+Missing values (added 2026-12-01 by Claude Opus 5.5 at the student's answer of 12:47; decision record, entry 474: a missing value must be flagged and "shouldn't be treated like a numeric value"; "Undefined or NaN is
+more appropriate conceptually than 0, but use data dypes with caution and with the entire research pipeline and potential calculations in context").
+  In the tables an empty cell means no value: not reported, not convertible, or not calculable. It is never a zero. Columns such as missing, values_not_convertible and levels_without_a_dollar_value of the
+  company table say why a value is absent. The function numbers_with_a_mask turns a column into two lists of the same length: the numbers, with None where a cell is empty, and a mask that is True where a
+  number stands. None is used, not float("nan"): in plain Python None stops any arithmetic with an error at once, while a NaN passes silently through sums, means, derivatives and the updates of weights in
+  gradient descent (one NaN in a batch turns every weight it touches into NaN). Caution (added 2026-12-01 at 14:05, tried in the project's environment with numpy 2.5.4 and pandas 3.1.1): numpy, for an array
+  of dtype float, and pandas turn a None into NaN without an error, so after such a step only the mask says where the gaps are. A model chooses what to do with the gaps (leave the rows out, or fill them
+  and give the model the mask as a further input) when it is built; the loader fills nothing. number_or_none reads one cell the same way.
 Command line (prints a receipt and reads nothing else):
     python -I -B data_loader.py receipt --split-name master --side test --table companies.tsv --who "..." --purpose "..."
 Output: labels and data only.
@@ -89,6 +97,22 @@ def open_table(split_name: str, side: str, table: str, who: str, purpose: str, d
     if side == "test":
         record_test_reading(splits_folder, receipt)
     return rows_of(path, delimiter), receipt
+
+
+def number_or_none(text: str | None) -> float | None:
+    """The number of a cell, or None for an empty cell; a cell that is not a number raises ValueError (no text is taken for a number by mistake). Pure."""
+    if text is None or text.strip() == "":
+        return None
+    value = float(text)
+    if value != value or value in (float("inf"), float("-inf")):
+        raise ValueError(f"a cell holds {text!r}, which is no finite number")
+    return value
+
+
+def numbers_with_a_mask(rows: list[dict], column: str) -> tuple[list[float | None], list[bool]]:
+    """(the numbers of a column, with None where a cell is empty; True where a number stands) for rows already read. Pure. See the program's text on missing values."""
+    numbers = [number_or_none(row.get(column)) for row in rows]
+    return numbers, [number is not None for number in numbers]
 
 
 def main() -> int:

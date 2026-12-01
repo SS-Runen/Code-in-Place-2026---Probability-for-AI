@@ -1,0 +1,13 @@
+rows with total liabilities and neither part | all other companies | the row's report tags a current section | 1564
+rows with total liabilities and neither part | all other companies | the row's report tags no current section | 2005
+rows with total liabilities and neither part | banks and lenders | the row's report tags a current section | 36
+rows with total liabilities and neither part | banks and lenders | the row's report tags no current section | 9463
+rows with total liabilities and neither part | insurers | the row's report tags a current section | 2
+rows with total liabilities and neither part | insurers | the row's report tags no current section | 1950
+rows with total liabilities and neither part | no code | the row's report tags a current section | 2
+rows with total liabilities and neither part | no code | the row's report tags no current section | 684
+rows with total liabilities and neither part | other finance | the row's report tags a current section | 222
+rows with total liabilities and neither part | other finance | the row's report tags no current section | 8259
+rows with total liabilities and neither part | all kinds | the row's report tags a current section | 1826
+rows with total liabilities and neither part | all kinds | the row's report tags no current section | 22361
+companies with such rows | 3779 | companies none of whose rows of this kind has a report with a current section 2811

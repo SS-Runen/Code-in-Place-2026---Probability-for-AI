@@ -1,0 +1,23 @@
+earlier | Tables of measures, company tables of the build of 2026-12-01 15.30 for 16,170 companies (superseded 2026-12-01, options A, B, D and F and scales from other rows of a report were added) | rows 1031
+later | Tables of measures | rows 1031
+rows | the same companies and years True | columns only in the later build levels_with_the_scale_of_another_row
+column | scale_basis | a value in the earlier build only 0 | in the later build only 0 | another value in both 100
+column | C01_net_income | a value in the earlier build only 0 | in the later build only 116 | another value in both 0
+column | C02_total_assets | a value in the earlier build only 0 | in the later build only 65 | another value in both 0
+column | C03_equity | a value in the earlier build only 0 | in the later build only 66 | another value in both 0
+column | C04_cash_from_operations | a value in the earlier build only 0 | in the later build only 27 | another value in both 0
+column | C07_capital_expenditure_as_read | a value in the earlier build only 0 | in the later build only 9 | another value in both 0
+column | C11_revenue | a value in the earlier build only 0 | in the later build only 73 | another value in both 0
+column | C12_physical_assets | a value in the earlier build only 0 | in the later build only 28 | another value in both 0
+column | H03_total_liabilities_calculated_as_total_assets_less_equity | a value in the earlier build only 0 | in the later build only 87 | another value in both 0
+column | H03_total_liabilities_as_read | a value in the earlier build only 0 | in the later build only 88 | another value in both 0
+column | C17_current_liabilities_as_read | a value in the earlier build only 0 | in the later build only 56 | another value in both 0
+column | C18_noncurrent_liabilities_as_read | a value in the earlier build only 0 | in the later build only 15 | another value in both 0
+column | C18_noncurrent_liabilities_calculated_as_total_less_current | a value in the earlier build only 1 | in the later build only 31 | another value in both 0
+column | C13_if_capital_expenditure_is_its_absolute_value | a value in the earlier build only 0 | in the later build only 32 | another value in both 0
+column | C14_return_on_assets | a value in the earlier build only 0 | in the later build only 44 | another value in both 0
+column | C15_return_on_equity | a value in the earlier build only 0 | in the later build only 73 | another value in both 0
+column | C16_equity_against_total_assets | a value in the earlier build only 0 | in the later build only 43 | another value in both 0
+column | missing | a value in the earlier build only 31 | in the later build only 0 | another value in both 71
+column | notes | a value in the earlier build only 0 | in the later build only 334 | another value in both 112
+exit 0

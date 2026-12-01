@@ -17,7 +17,7 @@ spec.loader.exec_module(tool)
 
 PLANT = "--plant-error" in sys.argv
 row = lambda area, currency, month, value: {"REF_AREA": area, "CURRENCY": currency, "TIME_PERIOD": month, "OBS_VALUE": value}
-ROWS = [row("CA", "CAD", "2020-01", "1.30"), row("CA", "CAD", "2020-02", "1.40"), row("CA", "CAD", "1998-12", "1.50"), row("CA", "CAD", "2020-03", "NaN"),
+ROWS = [row("CA", "CAD", "2020-01", "1.30"), row("CA", "CAD", "2020-02", "1.40"), row("CA", "CAD", "1969-12", "1.50"), row("CA", "CAD", "2020-03", "NaN"),   # 1969-12: the month before FIRST_MONTH (1998-12 until 2026-12-01, when the bound was 1999-01)
         row("XM", "EUR", "2020-01", "0.90"), row("XM", "EUR", "2020-02", "0.80"), row("LT", "EUR", "2020-01", "3.11"),                 # a member's series holds other numbers; the euro area's is used
         row("BF", "XOF", "2020-01", "590"), row("SN", "XOF", "2020-01", "590"), row("BF", "XOF", "2020-02", "600"), row("SN", "XOF", "2020-02", "610"),   # two areas agree in January and not in February
         row("AU", "AUD", "2020-01", "1.45"), row("KI", "AUD", "2020-01", "1.46"), row("JP", "JPY", "2020-01", "0"), row("JP", "JPY", "2020-02", "110")]
@@ -73,6 +73,9 @@ try:
           ({"2020-01": 1.31}, {"2020-01": 1.29}, ["exchange rates by the month end of month all areas (2026-11-27).csv", "exchange rates by the month average all areas (2026-11-27).csv"]))
 finally:
     shutil.rmtree(folder)
+early = tool.series_of([row("CA", "CAD", f"1998-{month:02d}", "1.5") for month in range(1, 13)])
+check("X12", "the 12 months of 1998 are kept (added 2026-12-01 by Claude Opus 5.5: until then the bound was 1999-01, and 9 rows of the company table in Canadian dollars had no dollar value); a value of the period 1998-01-01 to 1998-12-31 is converted",
+      (len(early["CAD"]), close(tool.convert({tool.END: early, tool.AVERAGE: early}, 150.0, "CAD", "USD", "1998-12-31", "1998-01-01")[0], 100.0)), (12, True))
 
 failed = 0
 for index, (identifier, what, found, expected) in enumerate(results):

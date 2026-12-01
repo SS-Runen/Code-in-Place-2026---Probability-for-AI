@@ -1,0 +1,4 @@
+run | picks 1397 | to read now 1074 | output folder Processed data/Values from report text/current liabilities read on 2026-12-01 | name of each fetched file begins 'current liabilities' | pause 3.0 seconds
+rows of the picks passed over because their report stands earlier in the picks | 209
+companies asked for | 1074 | skipped, already in the output | 96
+exit 0 at 20:04:44

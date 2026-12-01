@@ -69,7 +69,7 @@ Named by the Gemini report or remembered by the AI; nothing below was read at it
 - Paid, so outside the student's answer on cost: EODHD (G: from $19.99 a month, with delisted companies), Massive (G), Nasdaq Data Link premium tables (G), SimFin paid plans (G), CRSP and Norgate (G).
 - Free tiers named by the report: SimFin (G: 5 years), Massive (G: 2 years).
 - Remembered by the AI (M): the SEC's Form N-PORT data sets (month-end holdings of funds, with value and number of shares, also for foreign shares); price series published by exchanges themselves; data sets on Kaggle and Hugging Face, whose licences differ.
-- **Philippines, given by the student on 2026-11-25 to be kept for later:** PSE EDGE (S027) and its company directory (S028). Not opened yet.
+- **Philippines, given by the student on 2026-11-25 to be kept for later:** PSE EDGE (S027) and its company directory (S028). Not opened yet. Added 2026-12-01 at 23:37 (entry 496): a company's pages were read in the browser at the student's order (S097); see section 9.8.
 
 ## 6. Differences from the Gemini report
 
@@ -104,7 +104,7 @@ Written by the AI on 2026-11-25 at 17:36, on the student's order of 17:32 (decis
 
 ### 9.1 Financial statements with filing dates
 
-**SEC, Financial Statement Data Sets** (C, S053). One file a quarter; the one for the third quarter of 2026 was fetched (65 MB) and read as a stream.
+**SEC, Financial Statement Data Sets** (C, S053). One file a quarter; the one for the third quarter of 2026 was fetched (65 MB) and read as a stream. Added 2026-12-01 at 23:37 (entries 494 to 496): 61 more quarterly files, 2010q1 to 2026q2, fetched for register row C19 and kept on the student's order (S098; 5,569,617,536 bytes).
 
 | What | Count |
 |---|---|
@@ -164,7 +164,7 @@ All 5 [D42] of the Philippines, South Korea, Taiwan, Japan and China are in the 
 |---|---|---|---|
 | Foreign companies that file with the SEC | the same SEC files | 101 [D5] annual reports on forms 20-F and 40-F in one quarter; same tags, same filing dates | only companies listed in the U.S. |
 | Open machine-readable filings | `filings.xbrl.org`, European filings (C, S059) | 27,817 [D50] filings in its index; the first record is an annual report for 2021 from Sweden | from about 2021; from the AI's memory, notes are tagged only as text; no filing was opened |
-| Philippines | PSE EDGE, the site the student named (read in the browser, C, S027, S028) | a company list with "Total 284", giving name, symbol, sector, subsector and listing date | statements are documents, not data files, as far as seen; nothing downloaded |
+| Philippines | PSE EDGE, the site the student named (S027, S028; read in the browser on 2026-12-01, C, S097) | a company's page of financial reports shows a short annual summary as an HTML table (balance sheet: current assets, total assets, current liabilities, total liabilities, retained earnings, equity, equity of the parent, book value per share; an income statement table), in the currency and units it names. The company list with "Total 284" written here before has no reading behind it in the record and is not confirmed (entry 496) | a summary, not whole statements; other years and access by program not looked at; nothing downloaded. Until 2026-12-01 at 23:37 this row said the site was read and that statements are documents; no reading stood behind that (entry 496) |
 | Japan, Korea | EDINET, Open DART | not opened | both need a key (M) |
 
 ### 9.9 What stage 4 leaves for the report of stage 5
@@ -561,3 +561,11 @@ Source S079. The AI's note with the numbers and their check: `Ad hoc/2026-11-30 
 - **After this section was written** the student decided (09:57 on 2026-11-30, decision record, entry 413) that the IMF's yearly debt series may stand in for the BIS's quarterly one in tiers B and C. 64 economies are covered since then; `Collection coverage.md` has the rule and the numbers. The two points around this one describe the state before that decision.
 - **Economies outside coverage.** None reaches tier B or C under the tier rule, which asks for the BIS's quarterly series of private debt. With the IMF's yearly debt series in its place, 16 economies would have everything else that tier B asks for and 12 more what tier C asks for; 8 would not (Taiwan and Puerto Rico among them). Counts of companies: the note, point 5.
 - **Addition to section 16:** its last list says that Taiwan is in the IMF's consumer prices at DBnomics. The IMF's own consumer price data set, read on 2026-11-30, holds no series for Taiwan; the two statements are about two different copies of the IMF's data.
+
+## 18. Added 2026-12-01: exchange rates by the month, read by the pipeline to convert values (decision record, entries 470 to 472)
+
+Source S086. These are the BIS's exchange rates against the U.S. dollar by the month, for all areas. Two files were fetched on 2026-11-27 by `General tools/fetch_economy_series.py` (rows 9998 and 9999 of `Data downloads/Download manifest.md`): one holds the average of each month, the other the rate at the end of each month. Section 9.6 above names only the yearly averages (S057).
+
+- **What reads them.** `General tools/exchange_rates.py`, new on 2026-12-01; its text gives every rule. It keeps the months from 1999-01 (its constant FIRST_MONTH). It reads the euro from the series of the euro area (XM). For a currency that several areas share, it counts a month only where the areas agree.
+- **What uses them.** Stage 6 (`General tools/find_item_values.py`) converts a value that a report states only in another currency into the currency of its row. A value at a date uses the end-of-month rate nearest to that date; a value of a period uses the average rates of its months, weighted by days. This follows the student's ruling of 08:46 on 2026-12-01 (entry 470). The conversion was tested on made-up rates and has NOT been run on the data (state at 09:17 on 2026-12-01).
+- **Not yet counted by a saved program:** for how many of the values that stage 6 sets aside the files hold a rate.

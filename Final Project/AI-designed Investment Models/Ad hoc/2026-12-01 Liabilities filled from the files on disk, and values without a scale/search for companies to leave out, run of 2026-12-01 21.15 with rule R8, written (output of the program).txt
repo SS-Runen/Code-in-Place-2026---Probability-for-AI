@@ -1,0 +1,19 @@
+found | R1, profit in more than one currency over the fiscal years | companies 155 | of them with a value that cannot be converted (the rule holds) 0 | of those not yet in the list 0
+found | R3, money values in more than one currency over the fiscal years, outside R1 | companies 5 | of them with a value that cannot be converted (the rule holds) 0 | of those not yet in the list 0
+counted, the company stays (entry 474) | R2, a purchase obligation in a unit that is no currency, set aside and flagged | companies 2
+counted, the company stays (entry 474) | R4, a money value only in another currency than its row's that stage 6 could not convert, set aside and flagged | companies 0
+counted, the company stays (entry 474) | R5, another money item in a unit that is no currency | companies 0
+found | R6, every fiscal year end left out by stage 6, so that the company has no row | companies 0 | of them not yet in the list 0
+found | R7, a measure value read from report text without a scale that the files on disk establish | companies 0 | of them not yet in the list 0
+found | R8, an equity placed from report text below a thousandth of total assets | companies 8 | of them not yet in the list 8
+found | R8 | company 65172 | 7 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2012-01-31: equity 3.00 against total assets 11169040.00
+found | R8 | company 1353611 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 139836896.00
+found | R8 | company 1353612 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 560327680.00
+found | R8 | company 1353613 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 417115901.00
+found | R8 | company 1353615 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 369716518.00
+found | R8 | company 1353616 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 49548513.00
+found | R8 | company 1353617 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 41951874.00
+found | R8 | company 1433995 | 1 fiscal years with an equity placed from report text below a thousandth of total assets, for example 2009-10-31: equity 0.00 against total assets 5159237.00
+list | Companies left out of the collection.tsv | rows before 408 | rows to add 8 | rows of the list that these tables do not show under a rule (the command find never takes a row out; see the command review) 408
+written | Companies left out of the collection.tsv | rows now 416
+exit 0

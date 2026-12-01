@@ -18,7 +18,8 @@ What "looked up" means for each table (each rule is the AI's choice; where a rul
   S2  profit of stage 4 (`Processed data/Company profit/profit by company and year.tsv`), every row whose method begins with a number and "read": some fact of the company with the row's unit, end date, value, date filed and form
       must exist; the tags under which it stands are counted. Rows whose method says "calculated" are not single facts and are counted apart.
   S3  company measures of stage 14 (`Processed data/Tables of measures/company measures by fiscal year.tsv`), every row: the profit cell is the profit table's value, and each of the 31 level cells is the item table's value for the item
-      that the builder's own list LEVELS ties to the column (the list is read from the builder as data; the comparison is done here).
+      that the builder's own list LEVELS ties to the column (the list is read from the builder as data; the comparison is done here). Cells placed from report text (K30) and, since 2026-12-01 (entry 494), cells of C19
+      from the lines of the balance sheet (K31) have no row in the item table; they are counted apart and left to those checks.
   E   economy measures of stage 14 (`economy measures.tsv`), every row: the raw file named in the row's column file must hold an observation of the row's area and period with the row's value (to the table's six decimals), and the row's series
       must be that observation's series. Rows whose source says "computed here" are computed again from the raw values by the rule in the builder's text.
   K   the key from stock symbols to companies of stage 1 (`Processed data/Ticker to company key/key.tsv`), every row: a current symbol must stand in the SEC's list of tickers with the same company number; an ended symbol must stand in the
@@ -165,6 +166,14 @@ def grouped_by_company(path: Path, opener):
 
 
 CALCULATED_EQUITY = "an equity that stage 6 worked out from the balance sheet of the report; the fact of the row's tag stands in the SEC's file with the other sign, as the row's note says"
+# Added 2026-12-01 by Claude Opus 5.5 (decision record, entry 474): two more kinds of value that are no single fact of the file.
+PLACED_FROM_TEXT = "a level cell that stage 14 placed from a report's text (column values_read_from_report_text); not in the item table; Checks/check_measure_tables.py, K30, checks it against the reading"
+C19_COLUMN = "C19_current_liabilities_from_the_lines_of_the_balance_sheet"   # added 2026-12-01 by Claude Opus 5.5 (decision record, entries 493 and 494)
+FROM_THE_LINES = ("a cell of C19, current liabilities from the lines of the balance sheet (stage 14a); not in the item table; Checks/check_measure_tables.py, K31, checks it against the lines that "
+                  "`General tools/current_liabilities_from_balance_sheet_lines.py` kept from the SEC's statement data sets; not traced here to those raw files")
+CALCULATED_LIABILITY = "a liability that stage 6 calculated from other values of its row (its method says how); not looked up as one fact; Checks/check_measure_tables.py, K25, checks the formula"
+CONVERTED_VALUE = "a value that stage 6 converted into the row's currency; the fact stands in the SEC's file in the unit and with the value that the row's note names, with the same tag, end date, date filed and form"
+CONVERTED_NOTE = "converted into the currency of the row: the report states "
 
 
 def part_s(sample: Sample, plant: str | None) -> int:
@@ -181,6 +190,8 @@ def part_s(sample: Sample, plant: str | None) -> int:
         for row in csv.DictReader(handle, delimiter="\t"):
             profit_by_company[row["company_number"]].append(row)
     level_cells: dict[str, dict[tuple[str, str], str]] = defaultdict(dict)   # company -> {(fiscal year end, column): cell}, filled cells only
+    placed_cells: dict[str, set[tuple[str, str]]] = defaultdict(set)          # company -> cells placed from report text (2026-12-01, entry 484); Checks/check_measure_tables.py, K30, checks them
+    lines_cells: dict[str, set[tuple[str, str]]] = defaultdict(set)           # company -> cells of C19 (2026-12-01, entry 494); Checks/check_measure_tables.py, K31, checks them
     profit_cells: dict[str, dict[str, tuple[str, str]]] = defaultdict(dict)  # company -> {fiscal year end: (C01 cell, C01 method)}
     company_rows = 0
     with open(COMPANY_TABLE, encoding="utf-8", newline="") as handle:
@@ -188,8 +199,15 @@ def part_s(sample: Sample, plant: str | None) -> int:
             company_rows += 1
             if row["C01_net_income"] != "":
                 profit_cells[row["company_number"]][row["fiscal_year_end"]] = (row["C01_net_income"], row["C01_method"])
-            for column, _item in levels:
+            placed_here = set(row.get("values_read_from_report_text", "").split())   # since 2026-12-01 (entry 484): values that stage 14 placed from report text; they have no row in the item table
+            for column, item in levels:
                 if row[column] != "":
+                    if column == C19_COLUMN:   # since 2026-12-01 (entry 494): C19 comes from the lines of the balance sheet, not from the item table
+                        lines_cells[row["company_number"]].add((row["fiscal_year_end"], column))
+                        continue
+                    if item in placed_here:
+                        placed_cells[row["company_number"]].add((row["fiscal_year_end"], column))
+                        continue
                     level_cells[row["company_number"]][(row["fiscal_year_end"], column)] = row[column]
     item_of_column = {item: column for column, item in levels}
 
@@ -271,6 +289,16 @@ def part_s(sample: Sample, plant: str | None) -> int:
                 if facts is None:
                     s1.add("the archive has no file for the company", f"{company}")
                     continue
+                if (row["item"] in ("H03", "C17", "C18") and row["method"].startswith("calculated")) or (row["item"] in ("B04", "B05") and row["method"].startswith("approximated")):
+                    s1.add(CALCULATED_LIABILITY)   # C17 calculated (option A) and the approximated split (option F) added 2026-12-01 (entry 479); K25 and K27 of Checks/check_measure_tables.py check their formulas; the split's items are B04 and B05 since 21:07 (entry 491)
+                    continue
+                if row["note"].startswith(CONVERTED_NOTE):
+                    stated_value, stated_unit = row["note"][len(CONVERTED_NOTE):].split(";")[0].split(" ")
+                    stated_facts = facts.get(row["taxonomy"], {}).get(row["tag"], {}).get("units", {}).get(stated_unit, [])
+                    found_stated = [fact for fact in stated_facts if fact.get("end") == row["fiscal_year_end"] and isinstance(fact.get("val"), (int, float)) and abs(fact["val"] - float(stated_value)) <= MONEY_TOLERANCE
+                                    and fact.get("filed") == row["date_filed"] and fact.get("form") == row["form"]]
+                    s1.add(CONVERTED_VALUE if found_stated else "a value that stage 6 converted, and no fact with the unit and value of its note stands in the SEC's file", f"{company} {row['fiscal_year_end']} {row['item']} {row['note'][:80]}")
+                    continue
                 unit_facts = facts.get(row["taxonomy"], {}).get(row["tag"], {}).get("units", {}).get(row["unit"])
                 if unit_facts is None:
                     s1.add("the company's file has no facts under that taxonomy, tag and unit", f"{company} {row['taxonomy']}:{row['tag']} [{row['unit']}]")
@@ -306,9 +334,15 @@ def part_s(sample: Sample, plant: str | None) -> int:
         for company in sorted(set(profit_by_company) - seen_profit_companies, key=int):   # companies with a profit row and no item row
             check_profit(company, facts_of(company))
     print(f"S | companies of the item table {companies} | rows of the company table {company_rows} | companies of the profit table {len(profit_by_company)} | seconds {time.time() - started:.0f}")
-    not_verified = s1.show(("the fact stands in the SEC's file with the same tag, unit, end date, value, date filed and form", CALCULATED_EQUITY))
+    not_verified = s1.show(("the fact stands in the SEC's file with the same tag, unit, end date, value, date filed and form", CALCULATED_EQUITY, CALCULATED_LIABILITY, CONVERTED_VALUE))
     not_verified += s2.show(("a fact with the same unit, end date, value, date filed and form stands in the SEC's file", "calculated from several facts by the method named in the row; not looked up as one fact"))
-    not_verified += s3.show(("the profit cell is the profit table's value and method", "a level cell is the item table's value"))
+    for company, cells in placed_cells.items():
+        for _cell in cells:
+            s3.add(PLACED_FROM_TEXT)
+    for company, cells in lines_cells.items():
+        for _cell in cells:
+            s3.add(FROM_THE_LINES)
+    not_verified += s3.show(("the profit cell is the profit table's value and method", "a level cell is the item table's value", PLACED_FROM_TEXT, FROM_THE_LINES))
     by_method = defaultdict(list)
     for (method, tag), count in sorted(profit_tags.items(), key=lambda item: -item[1]):
         by_method[method].append(f"{tag} {count}")

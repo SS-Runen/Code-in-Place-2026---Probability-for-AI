@@ -1,0 +1,12 @@
+1 | reports of option C | 1193
+1 | 2026q3.zip | reports of option C in it 4 | their balance-sheet lines that name current liabilities 0
+1 | 2026_04_notes.zip | reports of option C in it 4 | their balance-sheet lines that name current liabilities 2
+2 | values scaled from another row in the build of 16:30 | no scale in the table of the texts | 39
+2 | values scaled from another row in the build of 16:30 | the same scale | 650
+3 | Company profit/profit by company and year.tsv | the same bytes as before rule R7 | yes
+3 | Company profit/profit for other periods.tsv | the same bytes as before rule R7 | yes
+3 | Company item values/item values by company and fiscal year.tsv.gz | the same bytes as before rule R7 | yes
+3 | Company item values/current section of each report.tsv | the same bytes as before rule R7 | yes
+3 | Company item values/fiscal years corrected or left out.tsv | the same bytes as before rule R7 | yes
+3 | Company item values/values in another unit than the row's currency.tsv | the same bytes as before rule R7 | yes
+exit 0

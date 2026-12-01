@@ -1,0 +1,6 @@
+left out | companies in the list of companies left out 416 | rows of the queue still to fetch that are passed over because their company is in that list 19
+passed over | lowest rank among them 1803
+rule R8 | company 65172 | rank 1803 | state to fetch
+rule R8 | companies of the rule with a row in the queue | 1 | of 8
+capacity | requests of the run by the play-through of 14:20 | 400 + 25 | symbols 425
+exit 0

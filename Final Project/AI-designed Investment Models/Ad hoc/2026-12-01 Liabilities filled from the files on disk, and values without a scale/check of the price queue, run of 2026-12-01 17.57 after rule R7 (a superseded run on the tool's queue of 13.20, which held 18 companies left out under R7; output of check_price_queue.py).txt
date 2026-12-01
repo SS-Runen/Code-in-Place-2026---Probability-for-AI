@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Checks/check_price_queue.py", line 141, in <module>
+    ("C04", "the symbols listed beside each company are exactly its missing symbols by the rule of C01", all(parts(row["symbols_to_fetch"]) == missing[row["company_number"]] for row in to_fetch), True),
+                                                                                                         ^^^
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Checks/check_price_queue.py", line 141, in <genexpr>
+    ("C04", "the symbols listed beside each company are exactly its missing symbols by the rule of C01", all(parts(row["symbols_to_fetch"]) == missing[row["company_number"]] for row in to_fetch), True),
+                                                                                                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: '1496371'
+exit 1

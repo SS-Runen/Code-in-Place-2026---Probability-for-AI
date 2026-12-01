@@ -55,6 +55,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the Gemini report (its reference 6)
 - used in: plan version 3, section 11.4; `Data source catalogue.md`
 - note: January 2009 to September 2026; one ZIP file a quarter; numbers "as filed"; no data file was downloaded
+- note (added 2026-12-01 at 23:37, entry 496): the data sets of this page are the source of register row C19 (current liabilities from the lines of the balance sheet); the files fetched for it are S098.
 
 ## S004
 
@@ -408,6 +409,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - terms: not read
 - first named by: the student
 - used in: `Data source catalogue.md`
+- note (added 2026-12-01 at 23:37, decision record, entries 495 and 496): the student said on 2026-12-01 that PSE EDGE is accessible in the browser and named a page; the AI read it then (S097). Until then this block said that the AI had not accessed the site, while `Data source catalogue.md` (section 9.8) marked it as read; no entry of the decision record tells of an earlier reading, so that mark had no reading behind it.
 
 ## S028
 
@@ -422,6 +424,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - terms: not read
 - first named by: the student
 - used in: `Data source catalogue.md`
+- note (added 2026-12-01 at 23:37, entry 496): the company directory itself was still not opened by the AI on 2026-12-01; see S027 and S097.
 
 ## S029
 
@@ -805,6 +808,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - used in: `Data source catalogue.md`, section 9.1, 9.3
 - note: the fair-access rule was read (S005)
 - files on disk: the files of 49 quarters were fetched and deleted again on 2026-11-25 after their lists of filings were kept in `Processed data/SEC filer labels/`; of the 18 files then kept, the 17 of the first quarters 2010 to 2026 were DELETED at 22:08 on 2026-11-25 on the student's order (decision record, entries 217 and 218) and `2026q3.zip` is kept; to read one again: fetch `https://www.sec.gov/files/dera/data/financial-statement-data-sets/` plus the file name (for example `2015q1.zip`; the full address is in its row of `Data downloads/Download manifest.md`, rows 191 to 207) through `General tools/download_gate.py` and compare the SHA-256 with the row; if the SEC has reissued the file the hash differs; every address is in the manifest
+- note (added 2026-12-01 at 23:37, entry 496): 61 further quarterly files of this series were fetched on 2026-12-01 and are kept; see S098.
 
 ## S054
 
@@ -1308,3 +1312,201 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the AI; read under the student's order of 18:47 on 2026-11-30 (decision record, entry 452)
 - used in: `API rules of the data sources.md`, section 8
 - note: data queries return data in the form of SDMX 2.1; the server is https://stats.bis.org/api/v2; the page names no key and no limit on requests.
+
+## S086
+
+- kind: data files
+- author: Bank for International Settlements
+- date: fetched 2026-11-27
+- title: Exchange rates against the U.S. dollar by the month, all areas: average of the month, and end of the month
+- publisher: Bank for International Settlements
+- address: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M...A?format=csv ; https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M...E?format=csv
+- accessed: 2026-11-27
+- how read: fetched through the download gate by `General tools/fetch_economy_series.py` (C); read by program, `General tools/exchange_rates.py`
+- terms: not read (S085 names a page of terms of permitted use of BIS statistics)
+- first named by: the AI
+- used in: `Data source catalogue.md`, section 18; `General tools/exchange_rates.py`
+- note: rows 9998 and 9999 of `Data downloads/Download manifest.md`. Entered here on 2026-12-01 (decision record, entry 472); until then the two files stood in the manifest only.
+
+## S087
+
+- kind: a document written by a helper agent of the AI from web research (not a source itself: each of its items names its own source by address)
+- author: a helper agent (Claude Sonnet 5.5 at maximum effort), started by the AI on 2026-12-01 at 21:21 (the time of its task file)
+- date: 2026-12-01
+- title: Sources on current liabilities across jurisdictions and filing formats: the report of a helper agent
+- publisher: none (a file of this project)
+- address: `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/sources on current liabilities across jurisdictions, report of a helper agent (Sonnet 5.5, 2026-12-01).md`
+- accessed: 2026-12-01
+- how read: by the helper agent with web search and web fetch tools; the agent says for each page how much of it it read. The AI looked the quotations of the pages that opened in its browser up in the pages' text (S088 to S096; the answers are in the table `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/quotations of the helper agent looked up in the pages, 2026-12-01 21.51 to 21.55 (answers of look_up_quotations_in_the_open_page.js).tsv`). The pages of ifrs.org did not open in the AI's browser, and the AI opened none of the PDF files: what they say is known from this report only (R).
+- terms: not read
+- first named by: the AI, for the student's question of 21:02 on 2026-12-01 (decision record, entry 490)
+- used in: `Ad hoc/2026-12-01 Liabilities filled from the files on disk, and values without a scale/note on the answers of 21.02 (written by the AI, 2026-12-01).md`, section 6.1
+- note: items used with the mark R: IFRS 18 replaces IAS 1 for annual periods beginning on or after 1 January 2027, with its paragraphs 96 and 101(d) (item 1c); the dates of ESEF (items 3a-iii and 3a-iv); EDINET's Inline XBRL and its taxonomies (items 6a-ii, 6b and 6c); the CSA's notice of 25 June 2026 (item 7c). The report also names sources that the note does not use (items 3a-ii, 4a, 4b, 4c, 5a-ii and 5b-ii).
+- files on disk: the report
+
+## S088
+
+- kind: regulation (the text of an accounting standard as adopted in the EU)
+- author: European Commission
+- date: 2008-12-17
+- title: Commission Regulation (EC) No 1274/2008 of 17 December 2008 amending Regulation (EC) No 1126/2008 adopting certain international accounting standards in accordance with Regulation (EC) No 1606/2002 of … (the title as the browser's tab showed it, cut short); its annex holds the text of IAS 1
+- publisher: legislation.gov.uk
+- address: https://www.legislation.gov.uk/eur/2008/1274/annex/adopted/data.xht?view=snippet&wrap=true
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, items 1a and 1b: the text of IAS 1 in full) and C (the AI looked the quotations of paragraphs 60, 63 and 69 up in the page's text in the built-in browser, and read the paragraph number before each; all found; the page's text had 134,004 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: the EU text of 2008; later amendments of IAS 1 were not read. Paragraph 60: current and non-current assets and liabilities as separate classifications, except when a presentation based on liquidity is reliable and more relevant. Paragraph 63: financial institutions as an example of such entities. Paragraph 69: the four criteria of a current liability.
+
+## S089
+
+- kind: regulation (three sections of Regulation S-X)
+- author: U.S. Securities and Exchange Commission (Code of Federal Regulations, title 17, part 210)
+- date: the edition of the Code of 2025; the file of § 210.5-02 holds the date 2025-04-01
+- title: § 210.5-02 Balance sheets (under the heading Commercial and Industrial Companies); § 210.7-03 Balance sheets (Insurance Companies); § 210.9-03 Balance sheets (Bank Holding Companies)
+- publisher: U.S. Government Publishing Office, govinfo.gov
+- address: https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-5-02.xml ; https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-7-03.xml ; https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-9-03.xml
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, items 2a and 2b) and C (the browser showed each XML file as text; the AI looked the quotations up in it, counted the word "current" in the two rules of insurers and banks, and read each section's number, subject and heading)
+- terms: not read (U.S. government publication)
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: § 210.5-02 has the heading "Current Liabilities, When Appropriate" and the caption "Total current liabilities, when appropriate."; the word "current" occurs 0 times in § 210.7-03 and 0 times in § 210.9-03 (markup included); § 210.9-03 has "Short-term borrowing."; § 210.7-03 asks that notes payable, bonds, mortgages and similar obligations be stated as "(1) short-term debt and (2) long-term debt including capitalized leases." The U.S. definition of a current liability in the accounting standards was not read.
+
+## S090
+
+- kind: web page
+- author: European Securities and Markets Authority (ESMA)
+- date: no date read
+- title: Electronic Reporting
+- publisher: ESMA
+- address: https://www.esma.europa.eu/issuer-disclosure/electronic-reporting (the address the helper agent gave, https://www.esma.europa.eu/policy-activities/corporate-disclosure/european-single-electronic-format, leads there)
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, items 3a-i, 3b and 3c) and C (the AI looked the quotations up in the page's text: four of the agent's five stand as written; the fifth stands with a space before its closing parenthesis; the page's text had 8,186 characters and holds no "2020")
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: the European Single Electronic Format (ESEF): annual financial reports in XHTML; IFRS consolidated statements tagged with Inline XBRL; the primary statements marked up in detail, the notes in blocks as of 1 January 2022; the taxonomy an extension of the IFRS Accounting Taxonomy
+
+## S091
+
+- kind: web page
+- author: Financial Conduct Authority (United Kingdom)
+- date: last updated 10/03/2026, as the page prints it
+- title: Company annual financial reporting in electronic format
+- publisher: FCA
+- address: https://www.fca.org.uk/markets/company-annual-financial-reporting-electronic-format
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 5a-i) and C (the AI looked the quotation up in the page's text: found; 5,034 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: the group financials of listed issuers prepared under IFRS must be tagged with iXBRL
+
+## S092
+
+- kind: guidance page
+- author: not read on the page (a page on GOV.UK on filing accounts with Companies House)
+- date: updated 23 October 2026, as the page says
+- title: Preparing and filing Companies House accounts
+- publisher: GOV.UK
+- address: https://www.gov.uk/government/publications/filing-your-companies-house-accounts/life-of-a-company-part-1-accounts (the address the helper agent gave, https://www.gov.uk/government/publications/life-of-a-company-annual-requirements/life-of-a-company-part-1-accounts, leads there)
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 5a-iii) and C (the AI looked the quotation up in the page's text: found; 79,964 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: from 1 April 2028 accounts can be filed with Companies House only with commercial software, in iXBRL
+
+## S093
+
+- kind: regulation (a schedule of a statutory instrument of the United Kingdom)
+- author: not read on the page (a statutory instrument of the United Kingdom, 2008 No. 410)
+- date: 2008 (the helper agent reports a latest amendment shown of 31/12/2020; not checked by the AI)
+- title: The Large and Medium-sized Companies and Groups (Accounts and Reports) Regulations 2008, Schedule 1
+- publisher: legislation.gov.uk
+- address: https://www.legislation.gov.uk/uksi/2008/410/schedule/1
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 5b-i) and C (the AI looked the three captions up in the page's text: all found; 88,562 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: balance-sheet Format 1 has "Creditors: amounts falling due within one year", "Total assets less current liabilities" and "Creditors: amounts falling due after more than one year"
+
+## S094
+
+- kind: press release (provisional translation)
+- author: Financial Services Agency (Japan)
+- date: 2008-03-17, as the page prints it ("March 17, 2008")
+- title: FSA launches new electronic corporate disclosure system (EDINET)
+- publisher: Financial Services Agency
+- address: https://www.fsa.go.jp/en/news/2008/20080317.html
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 6a-i) and C (the AI looked the quotation up in the page's text: found, with the rest of its sentence; 3,100 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: filers submit the financial statements of their annual and other securities reports in XBRL "for fiscal years starting in or after April 2008"
+
+## S095
+
+- kind: web page
+- author: Ontario Securities Commission
+- date: no date on the page
+- title: XBRL
+- publisher: OSC
+- address: https://www.osc.ca/en/xbrl
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 7a) and C (the AI looked the quotation up in the page's text: found; 3,988 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: voluntary XBRL filings are supplementary; issuers must file their financial statements in PDF. The page names SEDAR, the filing system before SEDAR+, so it may be old.
+
+## S096
+
+- kind: web page
+- author: Alberta Securities Commission
+- date: the notice is marked withdrawn, "06/09/2023" as printed (the page does not say whether the day or the month comes first)
+- title: Regulatory Instrument Details: 51-323 XBRL Filing Program and Request for Volunteers [CSA Notice] - Withdrawn
+- publisher: ASC
+- address: https://www.asc.ca/securities-law-and-policy/regulatory-instruments/51-323
+- accessed: 2026-12-01
+- how read: R (the helper agent, S087, item 7b) and C (the AI looked the heading up in the page's text: it stands there in capitals; the page's table reads "51-323 Withdrawn - XBRL Filing Program and Request for Volunteers Withdrawn - CSA Notice - 06/09/2023"; 854 characters)
+- terms: not read
+- first named by: the helper agent (S087)
+- used in: the note on the answers of 21.02, section 6.1
+- note: the page also lists a news release of Jan 19, 2007: "Canada's securities regulators launch eXtensible Business Reporting Language (XBRL) voluntary filing program"
+
+## S097
+
+- kind: web pages
+- author: The Philippine Stock Exchange, Inc.
+- date: the page shows the annual report "For the fiscal year ended : Dec 31, 2025"; no date of the page read
+- title: PSE EDGE, Company Information and Financial Reports of company 197 (First Philippine Holdings Corporation)
+- publisher: edge.pse.com.ph
+- address: https://edge.pse.com.ph/companyInformation/form.do?cmpy_id=197 ; https://edge.pse.com.ph/companyPage/financial_reports_view.do?cmpy_id=197
+- accessed: 2026-12-01
+- how read: C; in the built-in browser at the student's order (decision record, entry 495); the page text of both pages (2,419 and 2,682 characters), read by a line of program in the page; nothing downloaded
+- terms: not read
+- first named by: the student (message of 23:36:35 on 2026-12-01, with a table of the second page selected)
+- used in: `Data source catalogue.md`, section 9.8; the decision record, entry 496
+- note: the page of financial reports shows, as an HTML table and not as a document, a short annual summary: "Currency(and units, if applicable) : PHP IN MILLION"; balance sheet items current assets, total assets, current liabilities, total liabilities, retained earnings, stockholders' equity, equity of the parent and book value per share, for the current and the previous year; and an income statement table. Only the summary was read; whether PSE EDGE also offers whole statements, other years or a way for programs to fetch the tables was not looked at.
+
+## S098
+
+- kind: data files
+- author: U.S. Securities and Exchange Commission
+- date: fetched 2026-12-01 from 22:25
+- title: Financial Statement Data Sets, 61 quarterly files (the quarters from 2010q1 to 2026q2 in which the target reports of register row C19 were filed)
+- publisher: U.S. Securities and Exchange Commission
+- address: https://www.sec.gov/files/dera/data/financial-statement-data-sets/ plus the quarter's file name (for example 2012q1.zip); each address is in its row of `Data downloads/Download manifest.md`
+- accessed: 2026-12-01
+- how read: fetched by `General tools/current_liabilities_from_balance_sheet_lines.py` through the download gate with the student's contact text (C); read as streams (members sub.txt, pre.txt and num.txt), nothing unpacked
+- terms: not read; the fair-access rule was read (S005)
+- first named by: the AI (proposal 2; decision record, entries 493 and 494)
+- used in: register row C19; `Processed data/Current liabilities from balance-sheet lines/`; `Data source catalogue.md`, section 9.1; `Data collection pipeline.md`, section 17
+- note: 5,569,617,536 bytes together; kept on the student's order of 23:36 on 2026-12-01 ("Retain the 61 SEC files for now. List them as data sources."; entry 495)
+- files on disk: the 61 files in `Data downloads/SEC financial statement data sets/`, beside `2026q3.zip` (S053)
+
