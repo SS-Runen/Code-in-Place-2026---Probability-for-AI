@@ -1,0 +1,41 @@
+{
+ "what": "key from stock symbols to SEC company numbers; ended stocks by name match (exactly one company), current tickers from the SEC's list",
+ "inputs": [
+  {
+   "file": "Processed data/Company list/companies.tsv",
+   "sha256": "d69a2abac429a6b5ead45f8da262f22a7c423d19b8f121a29d5e5061aacaeb4b"
+  },
+  {
+   "file": "Data downloads/Alpha Vantage/listing status delisted (second request).csv",
+   "sha256": "cea4f7d4a73aba1a275cbd3ed7499c569a0ce5596ea98b5689ad484c4eeb6c56"
+  },
+  {
+   "file": "Data downloads/SEC company lists/company_tickers_exchange.json",
+   "sha256": "a4549a73d027584e90490c5b8ff207de3e6a607768c7de416144ef52e6474c84"
+  }
+ ],
+ "counts": {
+  "delisted stocks from 2010": 7550,
+  "one company": 3981,
+  "several companies": 133,
+  "no company": 3302,
+  "no name": 134
+ },
+ "rule": "name_key() of this script; a match needs the name's quarters to overlap the stock's trading dates; several or no matches are left out",
+ "table": "key.tsv",
+ "columns": [
+  "symbol",
+  "state",
+  "how_tied",
+  "company_number",
+  "name_in_source",
+  "first_trading_date",
+  "last_trading_date",
+  "exchange"
+ ],
+ "rows": 14381,
+ "sha256": "304223b7a2e3e087e8115578911f371518d351f9e1b115f87f8052bcdbb2b04e",
+ "code": "build_company_list.py",
+ "code_sha256": "73cd117984938542073c288e0135b1774e293f4617d19be44e17dae29492c11b",
+ "written": "2026-11-25T18:55:38"
+}

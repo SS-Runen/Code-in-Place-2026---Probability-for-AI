@@ -1,0 +1,14 @@
+{
+ "what": "the list of companies of stage 1 without the companies of the list of companies left out; the rows that stay are unchanged",
+ "table": "companies.tsv",
+ "rows": 20901,
+ "sha256": "90b500b9945ead05af7542e58bcbe352e42c91843b53cf8204ff8013b7ad1737",
+ "rows_taken_out": 8,
+ "earlier_table": "companies (as it stood until 2026-12-01 21.15, with the 8 companies that were then taken out as left out; superseded).tsv",
+ "earlier_sha256": "1854dd4f0cc7a16baddf649621e2cbcba83278565fe9e089682c4ea4f33338ed",
+ "list_of_companies_left_out_sha256": "782877133b8562a9e67864a22ef31004ee88e3137214bc24845705a1392ce9fb",
+ "decided_by": "the student; decision record, entries 459, 461, 465, 482, 483 and 490",
+ "code": "find_companies_to_leave_out.py",
+ "code_sha256": "79efe54c5b933c05a4972f7ddead4e21e9355ee4381071b2d8d4dad642620837",
+ "written": "2026-12-01T21:15:41"
+}

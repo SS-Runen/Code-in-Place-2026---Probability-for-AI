@@ -1,0 +1,928 @@
+order	price_state	rank_in_the_price_queue	information_bits	keyed_fraction	company_number	values_missing	total_liabilities_in_the_table_now	cik	name	form	date_filed	address
+1	later in the price queue	8114	0.360211	0.731736946	1468944	3	no	1468944	CHINA METRO-RURAL HOLDINGS Ltd	20-F	2016-08-01	https://www.sec.gov/Archives/edgar/data/1468944/0001193125-16-665797.txt
+2	later in the price queue	8103	0.355710	0.229596011	1500689	3	no	1500689	CHINA MING YANG WIND POWER GROUP LTD	20-F	2016-05-02	https://www.sec.gov/Archives/edgar/data/1500689/0001193125-16-571039.txt
+3	later in the price queue	7827	0.353539	0.135828993	877019	3	no	877019	PURE NICKEL INC.	20-F	2010-03-05	https://www.sec.gov/Archives/edgar/data/877019/0001204459-10-000432.txt
+4	later in the price queue	8020	0.353539	0.728817077	1113260	3	no	1113260	RADIUS GOLD INC.	20-F	2015-05-15	https://www.sec.gov/Archives/edgar/data/1113260/0001217160-15-000166.txt
+5	later in the price queue	7968	0.353539	0.747505975	942149	3	no	942149	MIRANDA GOLD CORP	20-F	2018-12-26	https://www.sec.gov/Archives/edgar/data/942149/0001552781-18-000531.txt
+6	later in the price queue	7851	0.345268	0.373748912	803352	3	no	803352	CONTINUCARE CORP	10-K	2011-09-07	https://www.sec.gov/Archives/edgar/data/803352/0001193125-11-241770.txt
+7	later in the price queue	8044	0.345268	0.424504389	1559909	3	no	1559909	Harvest Capital Credit Corp	10-K	2018-04-02	https://www.sec.gov/Archives/edgar/data/1559909/0001559909-18-000006.txt
+8	later in the price queue	8033	0.345268	0.451625548	1577791	3	no	1577791	Oaktree Strategic Income Corp	10-K	2018-11-29	https://www.sec.gov/Archives/edgar/data/1577791/0001577791-18-000013.txt
+9	later in the price queue	7952	0.345268	0.460882725	1099941	3	no	1099941	MVC CAPITAL, INC.	10-K	2018-01-16	https://www.sec.gov/Archives/edgar/data/1099941/0001104659-18-002418.txt
+10	later in the price queue	7859	0.345268	0.539660783	746834	3	no	746834	NGAS Resources Inc	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/746834/0000950123-11-020710.txt
+11	later in the price queue	8007	0.345268	0.579228258	1445356	3	no	1445356	Muscato Group, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1445356/0001213900-10-001238.txt
+12	later in the price queue	7996	0.342057	0.124546544	1395005	3	no	1395005	PURIO INC.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1395005/0001415408-10-000146.txt
+13	later in the price queue	7828	0.342057	0.397991647	918545	3	no	918545	BALTIC INTERNATIONAL USA INC	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/918545/0000918545-18-000002.txt
+14	later in the price queue	8148	0.342057	0.506667047	890725	3	no	890725	GELSTAT CORP	10-K	2012-10-22	https://www.sec.gov/Archives/edgar/data/890725/0001264931-12-000743.txt
+15	later in the price queue	7992	0.342057	0.738099239	1565146	3	no	1565146	Gulf Coast Ultra Deep Royalty Trust	10-K	2018-03-23	https://www.sec.gov/Archives/edgar/data/1565146/0001565146-18-000006.txt
+16	later in the price queue	8122	0.392798	0.244906995	1579695	2	yes	1579695	Biotie Therapies Corp.	20-F	2016-03-22	https://www.sec.gov/Archives/edgar/data/1579695/0000950103-16-012042.txt
+17	later in the price queue	8095	0.375326	0.340538376	1089496	2	yes	1089496	AIXTRON SE	20-F	2016-02-23	https://www.sec.gov/Archives/edgar/data/1089496/0001047469-16-010318.txt
+18	later in the price queue	8001	0.372043	0.134183421	1539042	2	yes	1539042	BlueNRGY Group Ltd	20-F	2017-10-27	https://www.sec.gov/Archives/edgar/data/1539042/0001575705-17-000115.txt
+19	later in the price queue	8080	0.372043	0.966700278	1603429	2	yes	1603429	Parnell Pharmaceuticals Holdings Ltd	20-F	2017-03-31	https://www.sec.gov/Archives/edgar/data/1603429/0001171843-17-001859.txt
+20	later in the price queue	8142	0.371366	0.945663423	946770	2	yes	946770	DEUTSCHE TELEKOM AG	20-F	2010-02-25	https://www.sec.gov/Archives/edgar/data/946770/0000946770-10-000006.txt
+21	later in the price queue	8062	0.371327	0.147345150	1609653	2	yes	1609653	Cnova N.V.	20-F	2016-07-22	https://www.sec.gov/Archives/edgar/data/1609653/0001558370-16-006717.txt
+22	later in the price queue	7974	0.370504	0.330061549	1103838	2	yes	1103838	ICICI BANK LTD	20-F	2018-07-31	https://www.sec.gov/Archives/edgar/data/1103838/0000950103-18-009134.txt
+23	later in the price queue	7839	0.363603	0.535652910	1597426	2	yes	1597426	Lombard Medical, Inc.	20-F	2017-05-01	https://www.sec.gov/Archives/edgar/data/1597426/0001513162-17-000132.txt
+24	later in the price queue	7998	0.360211	0.539908778	1492966	2	yes	1492966	Nord Anglia Education, Inc.	20-F	2016-11-29	https://www.sec.gov/Archives/edgar/data/1492966/0001104659-16-159385.txt
+25	later in the price queue	7920	0.359850	0.414527347	1140022	2	yes	1140022	AVIVA PLC	20-F	2016-03-29	https://www.sec.gov/Archives/edgar/data/1140022/0001019687-16-005603.txt
+26	later in the price queue	7931	0.359842	0.363848542	1606012	2	yes	1606012	Macrocure Ltd.	20-F	2016-04-19	https://www.sec.gov/Archives/edgar/data/1606012/0001178913-16-005095.txt
+27	later in the price queue	8093	0.359842	0.853002341	1598696	2	yes	1598696	NeuroDerm Ltd.	20-F	2017-03-29	https://www.sec.gov/Archives/edgar/data/1598696/0001144204-17-017335.txt
+28	later in the price queue	7805	0.357680	0.106446487	201283	2	yes	201283	REPSOL OIL & GAS CANADA INC.	40-F	2017-02-23	https://www.sec.gov/Archives/edgar/data/201283/0001104659-17-011130.txt
+29	later in the price queue	8154	0.357680	0.310920135	748213	2	yes	748213	Norsat International Inc.	20-F	2017-03-23	https://www.sec.gov/Archives/edgar/data/748213/0001176256-17-000066.txt
+30	later in the price queue	7845	0.357680	0.625269159	1537063	2	yes	1537063	Brookfield Canada Office Properties	40-F	2017-03-02	https://www.sec.gov/Archives/edgar/data/1537063/0001144204-17-012347.txt
+31	later in the price queue	8177	0.357680	0.647550947	1550910	2	yes	1550910	SEARS CANADA INC.	40-F	2017-04-26	https://www.sec.gov/Archives/edgar/data/1550910/0001047469-17-002934.txt
+32	later in the price queue	8031	0.357680	0.798800913	1275166	2	yes	1275166	SILVERCREST MINES INC	40-F	2015-03-31	https://www.sec.gov/Archives/edgar/data/1275166/0001279569-15-000614.txt
+33	later in the price queue	7906	0.355710	0.450871595	1048098	2	yes	1048098	YANZHOU COAL MINING CO LTD	20-F	2016-04-26	https://www.sec.gov/Archives/edgar/data/1048098/0001193125-16-555311.txt
+34	later in the price queue	7973	0.345268	0.064654860	1289434	2	yes	1289434	Cogent, Inc.	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1289434/0001193125-10-055713.txt
+35	later in the price queue	8081	0.345268	0.107808785	1444706	2	yes	1444706	CROSSROADS LIQUIDATING TRUST	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1444706/0001157523-10-001791.txt
+36	later in the price queue	7937	0.345268	0.112592513	1410637	2	yes	1410637	RHI Entertainment, Inc.	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/1410637/0000950123-10-028862.txt
+37	later in the price queue	7959	0.345268	0.129801835	1089787	2	yes	1089787	BAY NATIONAL CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1089787/0000950159-10-000256.txt
+38	later in the price queue	7785	0.345268	0.188518535	1045769	2	yes	1045769	HYPERCOM CORP	10-K	2011-03-10	https://www.sec.gov/Archives/edgar/data/1045769/0001045769-11-000017.txt
+39	later in the price queue	7918	0.345268	0.208123348	1120916	2	yes	1120916	AMERICAN OIL & GAS INC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1120916/0000950123-10-024780.txt
+40	later in the price queue	8021	0.345268	0.211763931	1344705	2	yes	1344705	Crystal River Capital, Inc.	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/1344705/0001047469-10-002748.txt
+41	later in the price queue	8150	0.345268	0.215772264	1165921	2	yes	1165921	LAW ENFORCEMENT ASSOCIATES CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1165921/0001193125-10-073208.txt
+42	later in the price queue	8131	0.345268	0.270911900	26537	2	yes	26537	ARGON ST, Inc.	10-Q	2010-08-12	https://www.sec.gov/Archives/edgar/data/26537/0000950123-10-076704.txt
+43	later in the price queue	8023	0.345268	0.306221139	1409012	2	yes	1409012	Abraxis BioScience, Inc.	10-K	2010-03-12	https://www.sec.gov/Archives/edgar/data/1409012/0001193125-10-055402.txt
+44	later in the price queue	7807	0.345268	0.365381620	840216	2	yes	840216	CALIFORNIA COASTAL COMMUNITIES INC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/840216/0001047469-10-002976.txt
+45	later in the price queue	7904	0.345268	0.387798769	92472	2	yes	92472	SOUTHWEST WATER CO	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/92472/0001104659-10-014278.txt
+46	later in the price queue	8117	0.345268	0.398972415	54991	2	yes	54991	KEITHLEY INSTRUMENTS INC	10-K	2010-12-15	https://www.sec.gov/Archives/edgar/data/54991/0000950123-10-113897.txt
+47	later in the price queue	7820	0.345268	0.446900796	1203748	2	yes	1203748	GERDAU AMERISTEEL CORP	40-F	2010-03-29	https://www.sec.gov/Archives/edgar/data/1203748/0000950123-10-029424.txt
+48	later in the price queue	7829	0.345268	0.497688226	726990	2	yes	726990	AMERICANWEST BANCORPORATION	10-K	2010-03-04	https://www.sec.gov/Archives/edgar/data/726990/0001193125-10-047944.txt
+49	later in the price queue	7905	0.345268	0.512093284	1371782	2	yes	1371782	MV Oil Trust	10-K	2018-03-14	https://www.sec.gov/Archives/edgar/data/1371782/0001047469-18-001644.txt
+50	later in the price queue	7930	0.345268	0.562708491	924940	2	yes	924940	DIAMOND MANAGEMENT & TECHNOLOGY CONSULTANTS, INC.	10-K	2010-06-09	https://www.sec.gov/Archives/edgar/data/924940/0000950123-10-056940.txt
+51	later in the price queue	7884	0.345268	0.573649166	1253710	2	yes	1253710	CANO PETROLEUM, INC	10-K	2011-10-20	https://www.sec.gov/Archives/edgar/data/1253710/0001104659-11-056993.txt
+52	later in the price queue	7995	0.345268	0.602749196	1105982	2	yes	1105982	OTIX GLOBAL, INC.	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/1105982/0001193125-10-058615.txt
+53	later in the price queue	7928	0.345268	0.660550660	1368802	2	yes	1368802	Atlas Energy Resources, LLC	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/1368802/0001193125-10-042938.txt
+54	later in the price queue	7889	0.345268	0.676178030	1525759	2	yes	1525759	FS KKR Capital Corp. II	10-K	2018-03-09	https://www.sec.gov/Archives/edgar/data/1525759/0001144204-18-013804.txt
+55	later in the price queue	7969	0.345268	0.709130964	1411583	2	yes	1411583	WILLIAMS PIPELINE PARTNERS L.P.	10-K	2010-02-23	https://www.sec.gov/Archives/edgar/data/1411583/0000950123-10-015799.txt
+56	later in the price queue	7862	0.345268	0.750179484	947397	2	yes	947397	EVERGREEN SOLAR INC	10-K	2011-03-09	https://www.sec.gov/Archives/edgar/data/947397/0001193125-11-061043.txt
+57	later in the price queue	7936	0.345268	0.787596923	41133	2	yes	41133	GERBER SCIENTIFIC INC	10-K	2011-06-29	https://www.sec.gov/Archives/edgar/data/41133/0000041133-11-000026.txt
+58	later in the price queue	8146	0.345268	0.791331204	1496371	2	yes	1496371	Moko Social Media Ltd	20-F	2016-10-31	https://www.sec.gov/Archives/edgar/data/1496371/0001571049-16-019232.txt
+59	later in the price queue	7858	0.345268	0.802772738	78536	2	yes	78536	REWARDS NETWORK INC	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/78536/0001193125-10-058414.txt
+60	later in the price queue	7816	0.345268	0.825518995	1058444	2	yes	1058444	SAVVIS, Inc.	10-K	2011-03-04	https://www.sec.gov/Archives/edgar/data/1058444/0001193125-11-056435.txt
+61	later in the price queue	7941	0.345268	0.875148867	793044	2	yes	793044	CKX, Inc.	10-K	2011-03-09	https://www.sec.gov/Archives/edgar/data/793044/0000950123-11-023316.txt
+62	later in the price queue	7826	0.345268	0.900782594	1086467	2	yes	1086467	DRUGSTORE COM INC	10-K	2011-03-18	https://www.sec.gov/Archives/edgar/data/1086467/0001193125-11-071305.txt
+63	later in the price queue	7900	0.345268	0.971958576	1357227	2	yes	1357227	FGX International Holdings LTD	10-K	2010-03-08	https://www.sec.gov/Archives/edgar/data/1357227/0001047469-10-001883.txt
+64	later in the price queue	7843	0.345268	0.976234405	1202157	2	yes	1202157	BROOKFIELD HOMES CORP	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/1202157/0000950123-11-020731.txt
+65	later in the price queue	7810	0.345268	0.985630105	1016152	2	yes	1016152	CORNELL COMPANIES INC	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/1016152/0001104659-10-010293.txt
+66	later in the price queue	7818	0.342057	0.159354422	319654	2	yes	319654	PERMIAN BASIN ROYALTY TRUST	10-K	2018-03-15	https://www.sec.gov/Archives/edgar/data/319654/0001193125-18-083816.txt
+67	later in the price queue	7814	0.342057	0.242675223	313364	2	yes	313364	MESA ROYALTY TRUST/TX	10-K	2018-04-02	https://www.sec.gov/Archives/edgar/data/313364/0001047469-18-002446.txt
+68	later in the price queue	7831	0.342057	0.287677297	1363598	2	yes	1363598	Regal Group, Inc.	10-K	2010-05-25	https://www.sec.gov/Archives/edgar/data/1363598/0001355808-10-000005.txt
+69	later in the price queue	8035	0.342057	0.412252859	319655	2	yes	319655	SAN JUAN BASIN ROYALTY TRUST	10-K	2018-03-16	https://www.sec.gov/Archives/edgar/data/319655/0001193125-18-084390.txt
+70	later in the price queue	7945	0.342057	0.431498986	1128252	2	yes	1128252	SIPP International Industries, Inc.	10-K	2020-08-24	https://www.sec.gov/Archives/edgar/data/1128252/0001213900-20-023338.txt
+71	later in the price queue	7939	0.342057	0.587766573	1059689	2	yes	1059689	BrightRock Gold Corp	10-K	2025-03-14	https://www.sec.gov/Archives/edgar/data/1059689/0001683168-25-001606.txt
+72	later in the price queue	7994	0.342057	0.672868945	1285828	2	yes	1285828	NowAuto Group, Inc.	10-K	2010-10-07	https://www.sec.gov/Archives/edgar/data/1285828/0001144204-10-052759.txt
+73	later in the price queue	7897	0.342057	0.917535901	1505413	2	yes	1505413	VOC Energy Trust	10-K	2018-03-14	https://www.sec.gov/Archives/edgar/data/1505413/0001047469-18-001645.txt
+74	later in the price queue	8005	0.342057	0.972321178	1524769	2	yes	1524769	CHESAPEAKE GRANITE WASH TRUST	10-K	2018-03-21	https://www.sec.gov/Archives/edgar/data/1524769/0001524769-18-000009.txt
+75	later in the price queue	7794	0.342057	0.980408918	62362	2	yes	62362	MARINE PETROLEUM TRUST	10-K	2018-09-28	https://www.sec.gov/Archives/edgar/data/62362/0001193125-18-286914.txt
+76	no row in the price queue		0.474348	0.475017331	1433654	3	no	1433654	MIDEX GOLD CORP.	10-Q	2010-03-26	https://www.sec.gov/Archives/edgar/data/1433654/0001478446-10-000085.txt
+77	no row in the price queue		0.468817	0.031945672	1279740	3	no	1279740	TRAI THIEN USA INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1279740/0001078782-10-000832.txt
+78	no row in the price queue		0.464625	0.660186114	856569	3	no	856569	ENCORIUM GROUP INC	10-K	2011-10-03	https://www.sec.gov/Archives/edgar/data/856569/0001214659-11-003329.txt
+79	no row in the price queue		0.464496	0.016799094	1223550	3	no	1223550	BEKEM METALS INC	10-K	2010-04-14	https://www.sec.gov/Archives/edgar/data/1223550/0001038838-10-000115.txt
+80	no row in the price queue		0.460886	0.815990680	1672882	3	no	1672882	Finn Power Energy Corp	10-Q	2016-08-15	https://www.sec.gov/Archives/edgar/data/1672882/0001021432-16-001439.txt
+81	no row in the price queue		0.447220	0.502914211	1497590	3	no	1497590	CATCH BY GENE, INC.	10-Q	2010-11-15	https://www.sec.gov/Archives/edgar/data/1497590/0001477932-10-000891.txt
+82	no row in the price queue		0.447031	0.354766905	1552696	3	no	1552696	E C CONSULTING INTERNATIONAL, INC.	10-K	2013-07-01	https://www.sec.gov/Archives/edgar/data/1552696/0001078782-13-001287.txt
+83	no row in the price queue		0.447031	0.758815369	1078858	3	no	1078858	SES SOLAR INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1078858/0001144204-10-020298.txt
+84	no row in the price queue		0.446259	0.060678785	1096620	3	no	1096620	ADVANCED MEDICAL INSTITUTE INC.	10-Q	2010-03-04	https://www.sec.gov/Archives/edgar/data/1096620/0001144204-10-011358.txt
+85	no row in the price queue		0.446259	0.087921416	1341995	3	no	1341995	Virtual Medical Centre, Inc.	10-K	2010-10-13	https://www.sec.gov/Archives/edgar/data/1341995/0001144204-10-053557.txt
+86	no row in the price queue		0.446259	0.231479973	1673731	3	no	1673731	Atlan Media, Inc.	10-Q	2016-12-28	https://www.sec.gov/Archives/edgar/data/1673731/0001062993-16-012851.txt
+87	no row in the price queue		0.446259	0.439105191	880419	3	no	880419	ORBITAL CORP LTD	20-F	2014-10-29	https://www.sec.gov/Archives/edgar/data/880419/0001193125-14-385955.txt
+88	no row in the price queue		0.440453	0.464300561	1094036	3	no	1094036	CRYPTOLOGIC LTD	20-F	2012-03-16	https://www.sec.gov/Archives/edgar/data/1094036/0000912282-12-000247.txt
+89	no row in the price queue		0.440453	0.577228781	1102301	3	no	1102301	Rahaxi, Inc.	10-Q	2010-05-24	https://www.sec.gov/Archives/edgar/data/1102301/0001185185-10-000616.txt
+90	no row in the price queue		0.438555	0.842595139	1607721	3	no	1607721	Arazu, Inc	10-K	2018-09-19	https://www.sec.gov/Archives/edgar/data/1607721/0001391609-18-000236.txt
+91	no row in the price queue		0.434988	0.352814670	1384451	3	no	1384451	Asia Document Transition, Inc.	10-K	2010-09-29	https://www.sec.gov/Archives/edgar/data/1384451/0001144204-10-051571.txt
+92	no row in the price queue		0.434988	0.703857821	1445186	3	no	1445186	GREEN SOLUTIONS CHINA, INC.	10-K	2010-10-13	https://www.sec.gov/Archives/edgar/data/1445186/0001213900-10-004145.txt
+93	no row in the price queue		0.434988	0.738840372	1415543	3	no	1415543	Greatmat Technology Corp	10-K	2013-04-10	https://www.sec.gov/Archives/edgar/data/1415543/0001391609-13-000239.txt
+94	no row in the price queue		0.434988	0.937087288	1066961	3	no	1066961	Infosmart Group, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1066961/0001144204-10-020385.txt
+95	no row in the price queue		0.434988	0.981364045	1059885	3	no	1059885	HONG KONG WINALITE GROUP, INC.	10-Q	2010-03-23	https://www.sec.gov/Archives/edgar/data/1059885/0000908737-10-000086.txt
+96	no row in the price queue		0.433060	0.081445585	1447873	3	no	1447873	Link Scaffold Products North America	10-K	2010-10-22	https://www.sec.gov/Archives/edgar/data/1447873/0001264931-10-000388.txt
+97	no row in the price queue		0.433060	0.141554096	1048701	3	no	1048701	AVANI INTERNATIONAL GROUP INC //	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1048701/0001020229-10-000024.txt
+98	no row in the price queue		0.433060	0.163329720	1445314	3	no	1445314	TRIMEX EXPLORATION INC.	10-K	2010-12-22	https://www.sec.gov/Archives/edgar/data/1445314/0001062993-10-004337.txt
+99	no row in the price queue		0.433060	0.209734328	1379377	3	no	1379377	MAXLIFE FUND CORP.	10-K	2010-11-16	https://www.sec.gov/Archives/edgar/data/1379377/0001213900-10-004818.txt
+100	no row in the price queue		0.433060	0.319619003	1357594	3	no	1357594	CLEAN POWER CONCEPTS INC.	10-K	2011-08-16	https://www.sec.gov/Archives/edgar/data/1357594/0001171520-11-000626.txt
+101	no row in the price queue		0.433060	0.351721634	788340	3	no	788340	AMFIL TECHNOLOGIES, INC.	10-K	2015-05-12	https://www.sec.gov/Archives/edgar/data/788340/0001157523-15-001762.txt
+102	no row in the price queue		0.433060	0.383536451	1072019	3	no	1072019	American Bonanza Gold Corp.	20-F	2014-03-18	https://www.sec.gov/Archives/edgar/data/1072019/0001062993-14-001444.txt
+103	no row in the price queue		0.433060	0.413722838	1402394	3	no	1402394	Bow Valley Ventures Inc.	10-K	2010-09-20	https://www.sec.gov/Archives/edgar/data/1402394/0001096350-10-000106.txt
+104	no row in the price queue		0.433060	0.418302126	1281216	3	no	1281216	POWERNOVA TECHNOLOGIES CORP	20-F	2010-11-30	https://www.sec.gov/Archives/edgar/data/1281216/0001273511-10-000224.txt
+105	no row in the price queue		0.433060	0.470682620	1484457	3	no	1484457	Alderon Iron Ore Corp.	20-F	2015-03-27	https://www.sec.gov/Archives/edgar/data/1484457/0001287121-15-000016.txt
+106	no row in the price queue		0.433060	0.546859525	1094816	3	no	1094816	VOICE MOBILITY INTERNATIONAL INC	10-K	2011-04-13	https://www.sec.gov/Archives/edgar/data/1094816/0001062993-11-001462.txt
+107	no row in the price queue		0.433060	0.550934232	1368505	3	no	1368505	SILICA RESOURCES CORP	10-K	2010-06-29	https://www.sec.gov/Archives/edgar/data/1368505/0001199835-10-000433.txt
+108	no row in the price queue		0.433060	0.563751956	913659	3	no	913659	SPOT MOBILE INTERNATIONAL LTD.	10-K	2012-03-21	https://www.sec.gov/Archives/edgar/data/913659/0001102624-12-000222.txt
+109	no row in the price queue		0.433060	0.566279711	894561	3	no	894561	Neuro Biotech Corp	10-K	2010-07-02	https://www.sec.gov/Archives/edgar/data/894561/0001144204-10-036427.txt
+110	no row in the price queue		0.433060	0.669419575	784012	3	no	784012	CONSOLIDATED MERCANTILE INC	20-F	2010-06-29	https://www.sec.gov/Archives/edgar/data/784012/0000943763-10-000008.txt
+111	no row in the price queue		0.433060	0.679275503	1507474	3	no	1507474	MILL CITY GOLD CORP.	20-F	2011-05-11	https://www.sec.gov/Archives/edgar/data/1507474/0000949353-11-000124.txt
+112	no row in the price queue		0.433060	0.682158927	1266833	3	no	1266833	AMADOR GOLD CORP	20-F	2010-04-29	https://www.sec.gov/Archives/edgar/data/1266833/0001170918-10-000086.txt
+113	no row in the price queue		0.433060	0.745081111	1445196	3	no	1445196	Cedar Creek Mines Ltd.	10-K	2010-09-13	https://www.sec.gov/Archives/edgar/data/1445196/0001144204-10-049103.txt
+114	no row in the price queue		0.433060	0.782665822	317158	3	no	317158	POLYDEX PHARMACEUTICALS LTD/BAHAMAS	10-K	2010-05-03	https://www.sec.gov/Archives/edgar/data/317158/0001204459-10-000960.txt
+115	no row in the price queue		0.433060	0.809713232	1428267	3	no	1428267	Clifton Star Resources Inc.	20-F	2015-10-29	https://www.sec.gov/Archives/edgar/data/1428267/0001217160-15-000320.txt
+116	no row in the price queue		0.433060	0.826818617	1338118	3	no	1338118	Gemco Minerals, Inc.	10-Q	2010-01-14	https://www.sec.gov/Archives/edgar/data/1338118/0001079973-10-000021.txt
+117	no row in the price queue		0.433060	0.830717589	1052204	3	no	1052204	GETTY COPPER INC	20-F	2012-04-30	https://www.sec.gov/Archives/edgar/data/1052204/0001176256-12-000297.txt
+118	no row in the price queue		0.433060	0.832031649	1052671	3	no	1052671	Welwind Energy International CORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1052671/0001078782-10-000826.txt
+119	no row in the price queue		0.433060	0.898992520	1354901	3	no	1354901	Canadian Satellite Radio Holdings Inc.	20-F	2010-11-19	https://www.sec.gov/Archives/edgar/data/1354901/0001279569-10-001381.txt
+120	no row in the price queue		0.433060	0.926578364	1313974	3	no	1313974	Grandview Gold, Inc.	20-F	2012-08-28	https://www.sec.gov/Archives/edgar/data/1313974/0001062993-12-003296.txt
+121	no row in the price queue		0.433060	0.930460273	1482605	3	no	1482605	Plycrete, Inc.	10-Q	2011-06-27	https://www.sec.gov/Archives/edgar/data/1482605/0001469299-11-000421.txt
+122	no row in the price queue		0.433060	0.963285878	1123839	3	no	1123839	HIP ENERGY Corp	20-F	2012-05-02	https://www.sec.gov/Archives/edgar/data/1123839/0001085037-12-000076.txt
+123	no row in the price queue		0.433060	0.990776713	1423468	3	no	1423468	ANIMAS RESOURCES LTD	20-F	2013-04-30	https://www.sec.gov/Archives/edgar/data/1423468/0001217160-13-000138.txt
+124	no row in the price queue		0.433060	0.997317468	1049861	3	no	1049861	ASPIRE INTERNATIONAL, INC.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1049861/0001213900-11-002022.txt
+125	no row in the price queue		0.431379	0.008758105	1389476	3	no	1389476	XINHUA SPORTS & ENTERTAINMENT Ltd	20-F	2010-07-15	https://www.sec.gov/Archives/edgar/data/1389476/0000950123-10-065648.txt
+126	no row in the price queue		0.431379	0.016954035	95302	3	no	95302	Worldwide Biotech & Pharmaceutical CO	10-K	2011-04-01	https://www.sec.gov/Archives/edgar/data/95302/0001437749-11-001993.txt
+127	no row in the price queue		0.431379	0.045250760	1393109	3	no	1393109	China Wind Energy Inc.	10-K	2010-12-09	https://www.sec.gov/Archives/edgar/data/1393109/0001415408-10-000668.txt
+128	no row in the price queue		0.431379	0.120544460	1080908	3	no	1080908	BIOPHARM ASIA, INC.	10-K	2010-05-12	https://www.sec.gov/Archives/edgar/data/1080908/0001437749-10-001435.txt
+129	no row in the price queue		0.431379	0.132228233	1488580	3	no	1488580	Jago China Holding Ltd	10-K	2011-05-31	https://www.sec.gov/Archives/edgar/data/1488580/0001144204-11-033161.txt
+130	no row in the price queue		0.431379	0.148184164	1429426	3	no	1429426	Pacific Bepure Industry Inc	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1429426/0001165527-11-000288.txt
+131	no row in the price queue		0.431379	0.151929777	1473652	3	no	1473652	China Teletech Ltd	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1473652/0001213900-11-002042.txt
+132	no row in the price queue		0.431379	0.224543844	1311185	3	no	1311185	New Taohuayuan Culture Tourism Co., Ltd.	10-K	2010-04-13	https://www.sec.gov/Archives/edgar/data/1311185/0001004878-10-000076.txt
+133	no row in the price queue		0.431379	0.236782359	1392446	3	no	1392446	China Sports Holding Co Ltd	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1392446/0001213900-11-001986.txt
+134	no row in the price queue		0.431379	0.294443836	1423023	3	no	1423023	CHINA SLP FILTRATION TECHNOLOGY, INC.	10-K	2011-01-03	https://www.sec.gov/Archives/edgar/data/1423023/0001144204-11-000049.txt
+135	no row in the price queue		0.431379	0.308370048	1472688	3	no	1472688	GHN Agrispan Holding Co	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1472688/0001144204-11-019261.txt
+136	no row in the price queue		0.431379	0.375528745	1430682	3	no	1430682	Rongfu Aquaculture, Inc.	10-Q	2010-12-22	https://www.sec.gov/Archives/edgar/data/1430682/0001144204-10-067764.txt
+137	no row in the price queue		0.431379	0.384842835	1403612	3	no	1403612	Sinobiopharma, Inc.	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/1403612/0001393905-10-000528.txt
+138	no row in the price queue		0.431379	0.400461536	1415592	3	no	1415592	China Redstone Group, Inc.	10-K	2010-07-15	https://www.sec.gov/Archives/edgar/data/1415592/0000950123-10-065595.txt
+139	no row in the price queue		0.431379	0.527680315	1169354	3	no	1169354	DAHUA INC	10-K	2011-05-04	https://www.sec.gov/Archives/edgar/data/1169354/0001144204-11-025905.txt
+140	no row in the price queue		0.431379	0.531412117	1475960	3	no	1475960	Asia Growth Private Equity 3, Ltd	20-F	2010-12-20	https://www.sec.gov/Archives/edgar/data/1475960/0001437749-10-004477.txt
+141	no row in the price queue		0.431379	0.554597672	1337615	3	no	1337615	China Intelligence Information Systems Inc.	10-K	2011-03-29	https://www.sec.gov/Archives/edgar/data/1337615/0001144204-11-017701.txt
+142	no row in the price queue		0.431379	0.609336598	1502505	3	no	1502505	SinoTech Energy Ltd	20-F	2011-03-31	https://www.sec.gov/Archives/edgar/data/1502505/0001047469-11-002928.txt
+143	no row in the price queue		0.431379	0.614130312	1448500	3	no	1448500	China Power Technology, Inc.	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/1448500/0001204459-11-000800.txt
+144	no row in the price queue		0.431379	0.636929340	810534	3	no	810534	CLEOPATRA INTERNATIONAL GROUP, INC.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/810534/0001023175-11-000209.txt
+145	no row in the price queue		0.431379	0.678799414	1168556	3	no	1168556	TIENS BIOTECH GROUP USA INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1168556/0001144204-11-019093.txt
+146	no row in the price queue		0.431379	0.682702579	1472353	3	no	1472353	China Real Estate Information Corp	20-F	2011-04-26	https://www.sec.gov/Archives/edgar/data/1472353/0000950123-11-039360.txt
+147	no row in the price queue		0.431379	0.688263609	1368256	3	no	1368256	K's Media	10-K	2010-08-16	https://www.sec.gov/Archives/edgar/data/1368256/0001062993-10-002679.txt
+148	no row in the price queue		0.431379	0.697726004	1088005	3	no	1088005	NextMart Inc.	10-K	2011-01-13	https://www.sec.gov/Archives/edgar/data/1088005/0001020229-11-000003.txt
+149	no row in the price queue		0.431379	0.707150598	1475955	3	no	1475955	Asia Private Equity SPAC 1, Ltd	20-F	2010-12-20	https://www.sec.gov/Archives/edgar/data/1475955/0001437749-10-004456.txt
+150	no row in the price queue		0.431379	0.713776193	705868	3	no	705868	Benda Pharmaceutical, Inc.	10-K	2010-05-18	https://www.sec.gov/Archives/edgar/data/705868/0001144204-10-028531.txt
+151	no row in the price queue		0.431379	0.734776755	1472485	3	no	1472485	NewEnergy Enterprise Management, Inc.	10-K	2011-09-28	https://www.sec.gov/Archives/edgar/data/1472485/0001213900-11-005299.txt
+152	no row in the price queue		0.431379	0.769835949	1475959	3	no	1475959	Asia Growth Private Equity 2, Ltd	20-F	2010-12-20	https://www.sec.gov/Archives/edgar/data/1475959/0001437749-10-004475.txt
+153	no row in the price queue		0.431379	0.865193926	1503385	3	no	1503385	China Complant Group Inc	10-Q	2011-05-20	https://www.sec.gov/Archives/edgar/data/1503385/0001503385-11-000017.txt
+154	no row in the price queue		0.431379	0.909388719	1104040	3	no	1104040	Asia Cork Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1104040/0001144204-11-022592.txt
+155	no row in the price queue		0.431379	0.960813755	1370823	3	no	1370823	Jade Art Group Inc.	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1370823/0001144204-10-028490.txt
+156	no row in the price queue		0.431379	0.972753334	1444855	3	no	1444855	Dongsheng Pharmaceutical International Co., Ltd.	10-K	2010-09-22	https://www.sec.gov/Archives/edgar/data/1444855/0001213900-10-003869.txt
+157	no row in the price queue		0.431379	0.983708530	1365669	3	no	1365669	FRANKLIN TOWERS ENTERPRISES INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1365669/0001144204-10-020609.txt
+158	no row in the price queue		0.422338	0.001081024	1003640	3	no	1003640	AML COMMUNICATIONS INC	10-K	2010-06-25	https://www.sec.gov/Archives/edgar/data/1003640/0001144204-10-035036.txt
+159	no row in the price queue		0.422338	0.003736360	770461	3	no	770461	National Investment Managers Inc.	10-K	2010-04-30	https://www.sec.gov/Archives/edgar/data/770461/0001144204-10-023420.txt
+160	no row in the price queue		0.422338	0.006835459	1092302	3	no	1092302	JAVO BEVERAGE CO INC	10-K	2010-03-17	https://www.sec.gov/Archives/edgar/data/1092302/0001019687-10-000993.txt
+161	no row in the price queue		0.422338	0.009949611	1431884	3	no	1431884	LIFESTYLE CHOICE MEALS, INC.	10-Q	2010-02-01	https://www.sec.gov/Archives/edgar/data/1431884/0001092306-10-000041.txt
+162	no row in the price queue		0.422338	0.012718816	1427433	3	no	1427433	Arrin CORP	10-K	2010-09-24	https://www.sec.gov/Archives/edgar/data/1427433/0001165527-10-000695.txt
+163	no row in the price queue		0.422338	0.014177781	1383148	3	no	1383148	DB US DOLLAR INDEX BEARISH MASTER FUND	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1383148/0001193125-10-038984.txt
+164	no row in the price queue		0.422338	0.020102841	1495239	3	no	1495239	China Rising I, Inc.	10-Q	2010-11-15	https://www.sec.gov/Archives/edgar/data/1495239/0001292814-10-003475.txt
+165	no row in the price queue		0.422338	0.024206541	1139950	3	no	1139950	Vyteris, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1139950/0001144204-11-022333.txt
+166	no row in the price queue		0.422338	0.024296278	872544	3	no	872544	NATIONAL QUALITY CARE INC	10-K	2012-04-03	https://www.sec.gov/Archives/edgar/data/872544/0001144204-12-019664.txt
+167	no row in the price queue		0.422338	0.029689470	1393284	3	no	1393284	FORZA ENVIRONMENTAL BUILDING PRODUCTS, INC.	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/1393284/0001062993-10-003021.txt
+168	no row in the price queue		0.422338	0.030631630	1326688	3	no	1326688	155 East Tropicana, LLC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1326688/0001104659-10-017649.txt
+169	no row in the price queue		0.422338	0.033123609	1377963	3	no	1377963	WESTMONT RESOURCES INC.	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/1377963/0001393905-10-000532.txt
+170	no row in the price queue		0.422338	0.037352823	895474	3	no	895474	EASTERN AMERICAN NATURAL GAS TRUST	10-K	2013-03-15	https://www.sec.gov/Archives/edgar/data/895474/0001047469-13-002834.txt
+171	no row in the price queue		0.422338	0.041903469	1414490	3	no	1414490	Octavian Global Technologies, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1414490/0001144204-10-017406.txt
+172	no row in the price queue		0.422338	0.043431166	1614173	3	no	1614173	SIGULER GUFF SMALL BUSINESS CREDIT OPPORTUNITIES FUND, IN	10-K	2016-03-29	https://www.sec.gov/Archives/edgar/data/1614173/0001140361-16-059276.txt
+173	no row in the price queue		0.422338	0.044977326	1449527	3	no	1449527	YESDTC HOLDINGS, INC.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1449527/0001213900-11-001988.txt
+174	no row in the price queue		0.422338	0.045591865	1413581	3	no	1413581	TEEN EDUCATION GROUP, INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1413581/0001092306-10-000204.txt
+175	no row in the price queue		0.422338	0.057233918	1494919	3	no	1494919	Triple Dragon Acquisition Corp.	10-Q	2011-02-14	https://www.sec.gov/Archives/edgar/data/1494919/0001213900-11-000744.txt
+176	no row in the price queue		0.422338	0.059799856	1100779	3	no	1100779	Millennium Prime, Inc.	10-K	2010-02-11	https://www.sec.gov/Archives/edgar/data/1100779/0001144204-10-006631.txt
+177	no row in the price queue		0.422338	0.062808753	813389	3	no	813389	AMERICAN HOME ALLIANCE CORP	10-K	2015-04-15	https://www.sec.gov/Archives/edgar/data/813389/0001086380-15-000003.txt
+178	no row in the price queue		0.422338	0.068910402	1286218	3	no	1286218	EXCELLENCY INVESTMENT REALTY TRUST, INC.	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/1286218/0001185185-10-000411.txt
+179	no row in the price queue		0.422338	0.071640640	1071991	3	no	1071991	NEXT INC/TN	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1071991/0001071991-10-000006.txt
+180	no row in the price queue		0.422338	0.073590095	722567	3	no	722567	CAPRIUS INC	10-K	2010-12-17	https://www.sec.gov/Archives/edgar/data/722567/0001193805-10-003107.txt
+181	no row in the price queue		0.422338	0.078394175	1613489	3	no	1613489	Lockbox Link, Inc.	10-K	2018-02-26	https://www.sec.gov/Archives/edgar/data/1613489/0001078782-18-000228.txt
+182	no row in the price queue		0.422338	0.078982936	1326355	3	no	1326355	SRKP 3, INC	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/1326355/0001144204-11-010380.txt
+183	no row in the price queue		0.422338	0.083399244	1145906	3	no	1145906	HEREUARE INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1145906/0001144204-10-020642.txt
+184	no row in the price queue		0.422338	0.091130171	1336747	3	no	1336747	BELLTOWER ENTERTAINMENT CORP.	10-K	2010-08-13	https://www.sec.gov/Archives/edgar/data/1336747/0001477932-10-000525.txt
+185	no row in the price queue		0.422338	0.091904556	1550959	3	no	1550959	Whoopass Poker Corp	10-K	2013-05-28	https://www.sec.gov/Archives/edgar/data/1550959/0001021432-13-000171.txt
+186	no row in the price queue		0.422338	0.093419113	1446885	3	no	1446885	Alternative Energy Development Corp	10-Q	2010-06-21	https://www.sec.gov/Archives/edgar/data/1446885/0001002014-10-000452.txt
+187	no row in the price queue		0.422338	0.093919007	65224	3	no	65224	HuntMountain Resources	10-K	2010-11-10	https://www.sec.gov/Archives/edgar/data/65224/0001140361-10-044710.txt
+188	no row in the price queue		0.422338	0.098881260	949371	3	no	949371	Geos Communications, Inc.	10-K	2011-04-08	https://www.sec.gov/Archives/edgar/data/949371/0001144204-11-020854.txt
+189	no row in the price queue		0.422338	0.104798074	1140382	3	no	1140382	SUNRIDGE INTERNATIONAL, INC.	10-K	2010-11-15	https://www.sec.gov/Archives/edgar/data/1140382/0001076542-10-000150.txt
+190	no row in the price queue		0.422338	0.104916238	1923	3	no	1923	SERVIDYNE, INC.	10-K	2011-07-29	https://www.sec.gov/Archives/edgar/data/1923/0000950123-11-070238.txt
+191	no row in the price queue		0.422338	0.108307417	823070	3	no	823070	NOFIRE TECHNOLOGIES INC	10-K	2010-01-12	https://www.sec.gov/Archives/edgar/data/823070/0000823070-10-000002.txt
+192	no row in the price queue		0.422338	0.110113411	1436089	3	no	1436089	VizStar, Inc.	10-K	2010-09-16	https://www.sec.gov/Archives/edgar/data/1436089/0001019056-10-001107.txt
+193	no row in the price queue		0.422338	0.120238030	783209	3	no	783209	EUROGAS INC	10-K	2010-05-26	https://www.sec.gov/Archives/edgar/data/783209/0001062993-10-001799.txt
+194	no row in the price queue		0.422338	0.127810690	1458191	3	no	1458191	REM BUSINESS SOLUTIONS, INC.	10-K	2010-08-16	https://www.sec.gov/Archives/edgar/data/1458191/0001078782-10-001872.txt
+195	no row in the price queue		0.422338	0.128217574	1342053	3	no	1342053	Claire Coast CORP	10-K	2010-10-01	https://www.sec.gov/Archives/edgar/data/1342053/0001079974-10-000522.txt
+196	no row in the price queue		0.422338	0.128561406	1036292	3	no	1036292	SIGNATURE EYEWEAR INC	10-K	2011-01-27	https://www.sec.gov/Archives/edgar/data/1036292/0001072613-11-000058.txt
+197	no row in the price queue		0.422338	0.129899480	1389871	3	no	1389871	Texas Sweet Crude Oil Corp	10-K	2010-06-30	https://www.sec.gov/Archives/edgar/data/1389871/0001157523-10-003884.txt
+198	no row in the price queue		0.422338	0.135559644	1368218	3	no	1368218	Tootie Pie Company, Inc.	10-K	2012-10-05	https://www.sec.gov/Archives/edgar/data/1368218/0001185185-12-002160.txt
+199	no row in the price queue		0.422338	0.138780797	1383150	3	no	1383150	DB US DOLLAR INDEX BULLISH MASTER FUND	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1383150/0001193125-10-038999.txt
+200	no row in the price queue		0.422338	0.140470758	1439142	3	no	1439142	BLUEWAVE GROUP, INC	10-K	2010-09-13	https://www.sec.gov/Archives/edgar/data/1439142/0001213900-10-003745.txt
+201	no row in the price queue		0.422338	0.141258964	1343750	3	no	1343750	Itokk, Inc.	10-Q	2010-02-12	https://www.sec.gov/Archives/edgar/data/1343750/0001165527-10-000097.txt
+202	no row in the price queue		0.422338	0.146049652	854092	3	no	854092	REDWOOD MORTGAGE INVESTORS VII	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/854092/0000889123-11-000014.txt
+203	no row in the price queue		0.422338	0.158074815	1332052	3	no	1332052	RAVEN GOLD CORP	10-Q	2011-03-14	https://www.sec.gov/Archives/edgar/data/1332052/0001350071-11-000028.txt
+204	no row in the price queue		0.422338	0.163521669	1476692	3	no	1476692	Pathmark Charter Corp	10-K	2010-12-10	https://www.sec.gov/Archives/edgar/data/1476692/0001171520-10-000785.txt
+205	no row in the price queue		0.422338	0.163524782	74925	3	no	74925	ORIGINAL SIXTEEN TO ONE MINE INC /CA/	10-K	2018-04-25	https://www.sec.gov/Archives/edgar/data/74925/0000074925-18-000001.txt
+206	no row in the price queue		0.422338	0.168746623	1358652	3	no	1358652	TapSlide, Inc.	10-Q	2010-10-28	https://www.sec.gov/Archives/edgar/data/1358652/0001477932-10-000804.txt
+207	no row in the price queue		0.422338	0.169139781	1744179	3	no	1744179	Oaktree Strategic Income II, Inc.	10-K	2018-12-20	https://www.sec.gov/Archives/edgar/data/1744179/0001744179-18-000005.txt
+208	no row in the price queue		0.422338	0.169734253	1084702	3	no	1084702	INCA Designs Inc	10-K	2010-11-15	https://www.sec.gov/Archives/edgar/data/1084702/0001193125-10-260886.txt
+209	no row in the price queue		0.422338	0.172412194	1326686	3	no	1326686	155 East Tropicana Finance Corp.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1326686/0001104659-10-017649.txt
+210	no row in the price queue		0.422338	0.176636709	1458725	3	no	1458725	Eco Energy Pumps, Inc.	10-K	2011-02-14	https://www.sec.gov/Archives/edgar/data/1458725/0001437749-11-000855.txt
+211	no row in the price queue		0.422338	0.179735284	822434	3	no	822434	ALLIANCE HEALTH INC	10-Q	2011-04-22	https://www.sec.gov/Archives/edgar/data/822434/0001165527-11-000381.txt
+212	no row in the price queue		0.422338	0.180226166	1210536	3	no	1210536	GAZOO ENERGY GROUP, INC.	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1210536/0001463967-11-000076.txt
+213	no row in the price queue		0.422338	0.181851030	1398667	3	no	1398667	GetFugu, Inc.	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/1398667/0001144204-10-020653.txt
+214	no row in the price queue		0.422338	0.183058054	319008	3	no	319008	STATMON TECHNOLOGIES CORP	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/319008/0001144204-10-037838.txt
+215	no row in the price queue		0.422338	0.184737730	1508102	3	no	1508102	Lakeside Ventures, Inc.	10-Q	2011-04-14	https://www.sec.gov/Archives/edgar/data/1508102/0001023175-11-000198.txt
+216	no row in the price queue		0.422338	0.186869901	1176337	3	no	1176337	RIVAL TECHNOLOGIES INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1176337/0001023175-10-000104.txt
+217	no row in the price queue		0.422338	0.189003124	716054	3	no	716054	CYPRESS BIOSCIENCE INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/716054/0000950123-10-030260.txt
+218	no row in the price queue		0.422338	0.189130256	1174228	3	no	1174228	NURX PHARMACEUTICALS, INC.	10-Q	2010-08-23	https://www.sec.gov/Archives/edgar/data/1174228/0001144204-10-046166.txt
+219	no row in the price queue		0.422338	0.191505909	1003929	3	no	1003929	VIA Pharmaceuticals, Inc.	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/1003929/0000950123-11-028637.txt
+220	no row in the price queue		0.422338	0.197378640	1381806	3	no	1381806	Lunar Growth CORP	10-K	2010-10-13	https://www.sec.gov/Archives/edgar/data/1381806/0000943440-10-000565.txt
+221	no row in the price queue		0.422338	0.208684591	752789	3	no	752789	Xcorporeal, Inc.	10-K	2011-04-20	https://www.sec.gov/Archives/edgar/data/752789/0001144204-11-023254.txt
+222	no row in the price queue		0.422338	0.208924724	722617	3	no	722617	MEDICAL NUTRITION USA INC	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/722617/0001019056-10-000469.txt
+223	no row in the price queue		0.422338	0.210309264	1470336	3	no	1470336	PB Capital International, Inc	10-K	2010-11-10	https://www.sec.gov/Archives/edgar/data/1470336/0001049107-10-000050.txt
+224	no row in the price queue		0.422338	0.213523886	1421524	3	no	1421524	SRKP 23 Inc	10-K	2010-01-22	https://www.sec.gov/Archives/edgar/data/1421524/0001144204-10-003250.txt
+225	no row in the price queue		0.422338	0.222492830	782149	3	no	782149	SOUTHWEST ROYALTIES INC INCOME FUND V	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/782149/0000782149-11-000001.txt
+226	no row in the price queue		0.422338	0.224692426	1111697	3	no	1111697	DOBI MEDICAL INTERNATIONAL INC	10-Q	2012-08-14	https://www.sec.gov/Archives/edgar/data/1111697/0001144204-12-045785.txt
+227	no row in the price queue		0.422338	0.224978560	812880	3	no	812880	NATIONAL DATACOMPUTER INC	10-K	2011-04-07	https://www.sec.gov/Archives/edgar/data/812880/0001072613-11-000375.txt
+228	no row in the price queue		0.422338	0.229320849	1432244	3	no	1432244	Waste2Energy Holdings, Inc.	10-K	2010-07-12	https://www.sec.gov/Archives/edgar/data/1432244/0001104659-10-037680.txt
+229	no row in the price queue		0.422338	0.234828762	1138462	3	no	1138462	ACIES CORP	10-K	2010-08-16	https://www.sec.gov/Archives/edgar/data/1138462/0001432093-10-000534.txt
+230	no row in the price queue		0.422338	0.238146653	1057327	3	no	1057327	MONKEY ROCK GROUP, INC.	10-K	2012-01-19	https://www.sec.gov/Archives/edgar/data/1057327/0001144204-12-002899.txt
+231	no row in the price queue		0.422338	0.241377620	1371531	3	no	1371531	DB US Dollar Index Master Trust	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1371531/0001193125-10-038999.txt
+232	no row in the price queue		0.422338	0.244827815	1455982	3	no	1455982	RIDER EXPLORATION INC	10-K	2012-02-15	https://www.sec.gov/Archives/edgar/data/1455982/0001214659-12-000679.txt
+233	no row in the price queue		0.422338	0.246222140	1368310	3	no	1368310	SRKP 12 INC	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/1368310/0001144204-11-010396.txt
+234	no row in the price queue		0.422338	0.250068357	1420070	3	no	1420070	RESEARCH PHARMACEUTICAL SERVICES, INC.	10-K	2010-03-24	https://www.sec.gov/Archives/edgar/data/1420070/0000950123-10-027588.txt
+235	no row in the price queue		0.422338	0.272498399	878547	3	no	878547	AMERICAN TECHNOLOGIES GROUP INC	10-Q	2010-06-21	https://www.sec.gov/Archives/edgar/data/878547/0001145443-10-001336.txt
+236	no row in the price queue		0.422338	0.273461312	1353268	3	no	1353268	LIBERTY BANCORP INC	10-Q	2010-02-12	https://www.sec.gov/Archives/edgar/data/1353268/0001157523-10-000882.txt
+237	no row in the price queue		0.422338	0.273728211	1419260	3	no	1419260	Andina Group Inc.	10-K	2010-01-06	https://www.sec.gov/Archives/edgar/data/1419260/0001023175-10-000004.txt
+238	no row in the price queue		0.422338	0.274056806	1383056	3	no	1383056	DB Gold Master Fund	10-K	2010-03-08	https://www.sec.gov/Archives/edgar/data/1383056/0001193125-10-049935.txt
+239	no row in the price queue		0.422338	0.276853766	1128949	3	no	1128949	Global Resource CORP	10-K	2010-12-28	https://www.sec.gov/Archives/edgar/data/1128949/0001144204-10-068488.txt
+240	no row in the price queue		0.422338	0.282556193	1309055	3	no	1309055	Juma Technology Corp.	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1309055/0001144204-11-018437.txt
+241	no row in the price queue		0.422338	0.283098916	1099332	3	no	1099332	TIRE INTERNATIONAL ENVIRONMENTAL SOLUTIONS INC.	10-K	2011-02-24	https://www.sec.gov/Archives/edgar/data/1099332/0001471242-11-000052.txt
+242	no row in the price queue		0.422338	0.283545851	1394778	3	no	1394778	Daytona Systems Inc.	10-K	2010-04-14	https://www.sec.gov/Archives/edgar/data/1394778/0001352392-10-000095.txt
+243	no row in the price queue		0.422338	0.284065812	885317	3	no	885317	OPHTHALMIC IMAGING SYSTEMS	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/885317/0000910680-11-000167.txt
+244	no row in the price queue		0.422338	0.287026094	1421527	3	no	1421527	SRKP 20 Inc	10-K	2010-01-22	https://www.sec.gov/Archives/edgar/data/1421527/0001144204-10-003247.txt
+245	no row in the price queue		0.422338	0.288424376	770034	3	no	770034	ADVANCE DISPLAY TECHNOLOGIES INC	10-Q	2010-05-24	https://www.sec.gov/Archives/edgar/data/770034/0001140361-10-022839.txt
+246	no row in the price queue		0.422338	0.289341872	1317838	3	no	1317838	ASPIRE JAPAN, INC.	10-K	2011-05-13	https://www.sec.gov/Archives/edgar/data/1317838/0001213900-11-002550.txt
+247	no row in the price queue		0.422338	0.299250340	1144347	3	no	1144347	INTERLINK-US-NETWORK, LTD.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1144347/0001052918-10-000135.txt
+248	no row in the price queue		0.422338	0.300878578	1373797	3	no	1373797	ANASAZI CAPITAL CORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1373797/0001108017-10-000084.txt
+249	no row in the price queue		0.422338	0.301872623	1346248	3	no	1346248	Wellstar International, Inc.	10-K	2010-11-15	https://www.sec.gov/Archives/edgar/data/1346248/0001213900-10-004746.txt
+250	no row in the price queue		0.422338	0.303038193	908177	3	no	908177	BRAZAURO RESOURCES CORP	20-F	2010-07-12	https://www.sec.gov/Archives/edgar/data/908177/0000947871-10-000764.txt
+251	no row in the price queue		0.422338	0.305146749	318716	3	no	318716	U.S. Aerospace, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/318716/0001144204-10-020507.txt
+252	no row in the price queue		0.422338	0.306443170	1407412	3	no	1407412	Great Spirits Inc	10-K	2010-09-28	https://www.sec.gov/Archives/edgar/data/1407412/0001079974-10-000511.txt
+253	no row in the price queue		0.422338	0.308146479	1443824	3	no	1443824	Mondo Acquisition VI, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1443824/0001013762-11-001030.txt
+254	no row in the price queue		0.422338	0.318108501	1041633	3	no	1041633	MISSION MINING Co	10-K	2020-06-24	https://www.sec.gov/Archives/edgar/data/1041633/0001213900-20-015606.txt
+255	no row in the price queue		0.422338	0.319177628	1308319	3	no	1308319	Placer Gold Corp.	10-Q	2010-01-04	https://www.sec.gov/Archives/edgar/data/1308319/0001144204-10-000007.txt
+256	no row in the price queue		0.422338	0.322471210	1497126	3	no	1497126	PDK ENERGY INC.	10-K	2012-09-19	https://www.sec.gov/Archives/edgar/data/1497126/0001497126-12-000008.txt
+257	no row in the price queue		0.422338	0.323038471	847431	3	no	847431	NYMAGIC INC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/847431/0000950123-10-024512.txt
+258	no row in the price queue		0.422338	0.325863274	1326540	3	no	1326540	PDC 2005-B Limited Partnership	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1326540/0001140361-11-019376.txt
+259	no row in the price queue		0.422338	0.326706388	1358342	3	no	1358342	SCOUT ACQUISITION INC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1358342/0001144204-10-016677.txt
+260	no row in the price queue		0.422338	0.326768597	38824	3	no	38824	FRAWLEY CORP	10-K	2013-10-15	https://www.sec.gov/Archives/edgar/data/38824/0001144204-13-055100.txt
+261	no row in the price queue		0.422338	0.328722702	1007018	3	no	1007018	BIOFIELD CORP \DE\	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1007018/0001144204-10-020565.txt
+262	no row in the price queue		0.422338	0.331876898	870069	3	no	870069	REGAN HOLDING CORP	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/870069/0000950005-10-000166.txt
+263	no row in the price queue		0.422338	0.335036764	1444183	3	no	1444183	China Golf Group, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1444183/0001437749-10-000878.txt
+264	no row in the price queue		0.422338	0.344455961	1430286	3	no	1430286	Future Canada China Environment Inc.	10-Q	2010-01-19	https://www.sec.gov/Archives/edgar/data/1430286/0001062993-10-000169.txt
+265	no row in the price queue		0.422338	0.344921823	1300578	3	no	1300578	INNOVATIVE CARD TECHNOLOGIES INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1300578/0001144204-10-017512.txt
+266	no row in the price queue		0.422338	0.355255627	1320934	3	no	1320934	International Coal Group, Inc.	10-K	2011-02-17	https://www.sec.gov/Archives/edgar/data/1320934/0001320934-11-000004.txt
+267	no row in the price queue		0.422338	0.357293865	1513904	3	no	1513904	CHARLOTTE CAPITAL CORP	10-Q	2012-05-21	https://www.sec.gov/Archives/edgar/data/1513904/0001078782-12-001470.txt
+268	no row in the price queue		0.422338	0.360433158	1461901	3	no	1461901	Brooklin Systems, Inc.	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/1461901/0001352392-10-000128.txt
+269	no row in the price queue		0.422338	0.361192183	825881	3	no	825881	SOUTHWEST OIL & GAS INCOME FUND VIII-A L P	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/825881/0000825881-11-000001.txt
+270	no row in the price queue		0.422338	0.362291353	1326539	3	no	1326539	PDC 2005-A Limited Partnership	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1326539/0001140361-11-019372.txt
+271	no row in the price queue		0.422338	0.366702187	202953	3	no	202953	PUBLIC STORAGE PROPERTIES LTD	10-K	2011-03-25	https://www.sec.gov/Archives/edgar/data/202953/0000202953-11-000002.txt
+272	no row in the price queue		0.422338	0.366779773	1289231	3	no	1289231	WII Components, Inc.	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1289231/0001104659-11-017616.txt
+273	no row in the price queue		0.422338	0.368615658	1376742	3	no	1376742	Cavico Corp	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1376742/0001144204-10-020519.txt
+274	no row in the price queue		0.422338	0.368665663	1495238	3	no	1495238	China Rising II, Inc.	10-Q	2010-11-15	https://www.sec.gov/Archives/edgar/data/1495238/0001292814-10-003477.txt
+275	no row in the price queue		0.422338	0.373329917	1604962	3	no	1604962	Forum Acquisitions I, Inc.	10-Q	2014-11-06	https://www.sec.gov/Archives/edgar/data/1604962/0001597891-14-000025.txt
+276	no row in the price queue		0.422338	0.376400746	1172852	3	no	1172852	VCG HOLDING CORP	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1172852/0000950123-11-030479.txt
+277	no row in the price queue		0.422338	0.381436990	1415734	3	no	1415734	Global Industries Corp.	10-K	2011-03-09	https://www.sec.gov/Archives/edgar/data/1415734/0001432093-11-000108.txt
+278	no row in the price queue		0.422338	0.387842037	1550958	3	no	1550958	Go Green Smokeless Oil International Inc.	10-K	2013-04-16	https://www.sec.gov/Archives/edgar/data/1550958/0001021432-13-000137.txt
+279	no row in the price queue		0.422338	0.389940435	1058786	3	no	1058786	ONLINE VACATION CENTER HOLDINGS CORP	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/1058786/0001099910-10-000013.txt
+280	no row in the price queue		0.422338	0.390386932	1138932	3	no	1138932	Wentworth Energy, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1138932/0001078782-10-000809.txt
+281	no row in the price queue		0.422338	0.393047460	795824	3	no	795824	DATASCENSION INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/795824/0001144204-10-020549.txt
+282	no row in the price queue		0.422338	0.399937515	1415600	3	no	1415600	Add-on Exchange, Inc.	10-Q	2010-08-23	https://www.sec.gov/Archives/edgar/data/1415600/0001213900-10-003512.txt
+283	no row in the price queue		0.422338	0.408444204	1020186	3	no	1020186	CAPITAL BEVERAGE CORP	10-K	2018-04-13	https://www.sec.gov/Archives/edgar/data/1020186/0001213900-18-004421.txt
+284	no row in the price queue		0.422338	0.409154136	796489	3	no	796489	SOUTHWEST ROYALTIES INC INCOME FUND VI	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/796489/0000796489-11-000001.txt
+285	no row in the price queue		0.422338	0.414317685	716749	3	no	716749	NATURAL BLUE RESOURCES, INC.	10-K	2010-04-02	https://www.sec.gov/Archives/edgar/data/716749/0001185185-10-000361.txt
+286	no row in the price queue		0.422338	0.416605479	1158201	3	no	1158201	LEXICON UNITED INC	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1158201/0001144204-10-028161.txt
+287	no row in the price queue		0.422338	0.417812408	27613	3	no	27613	DECORATOR INDUSTRIES INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/27613/0001354488-10-001049.txt
+288	no row in the price queue		0.422338	0.420322748	1096915	3	no	1096915	SAVANNA EAST AFRICA, INC.	10-K	2010-10-25	https://www.sec.gov/Archives/edgar/data/1096915/0001078782-10-002376.txt
+289	no row in the price queue		0.422338	0.421871121	1427187	3	no	1427187	GLOBAL HOLDINGS INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1427187/0001213900-10-001505.txt
+290	no row in the price queue		0.422338	0.424538112	1350567	3	no	1350567	Rockies Region Private LP	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1350567/0001140361-11-019367.txt
+291	no row in the price queue		0.422338	0.430509528	1341327	3	no	1341327	SMARTLINX INC.	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/1341327/0001062993-10-002321.txt
+292	no row in the price queue		0.422338	0.431945733	1486018	3	no	1486018	Northeast Island Corp.	10-K	2011-05-10	https://www.sec.gov/Archives/edgar/data/1486018/0001213900-11-002429.txt
+293	no row in the price queue		0.422338	0.433683200	352988	3	no	352988	COMTEX NEWS NETWORK INC	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/352988/0001188112-10-001306.txt
+294	no row in the price queue		0.422338	0.437444345	1402273	3	no	1402273	Sterling Oil & Gas CO	10-K	2010-05-28	https://www.sec.gov/Archives/edgar/data/1402273/0001002014-10-000405.txt
+295	no row in the price queue		0.422338	0.439465165	1385952	3	no	1385952	Central Iowa Energy, LLC	10-Q	2010-02-16	https://www.sec.gov/Archives/edgar/data/1385952/0000950123-10-013430.txt
+296	no row in the price queue		0.422338	0.448953468	1137417	3	no	1137417	GLOBAL PARI-MUTUEL SERVICES, INC.	10-K	2011-03-18	https://www.sec.gov/Archives/edgar/data/1137417/0000921895-11-000552.txt
+297	no row in the price queue		0.422338	0.450305427	821356	3	no	821356	Cistera Networks, Inc.	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/821356/0000939802-10-000213.txt
+298	no row in the price queue		0.422338	0.450593572	32870	3	no	32870	QUIXOTE CORP	10-Q	2010-02-04	https://www.sec.gov/Archives/edgar/data/32870/0001104659-10-004904.txt
+299	no row in the price queue		0.422338	0.452457580	1419681	3	no	1419681	China Private Equity Acquisition Corp.	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1419681/0001437749-10-000851.txt
+300	no row in the price queue		0.422338	0.455955733	1094320	3	no	1094320	JESUP & LAMONT, INC.	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/1094320/0001144204-10-016274.txt
+301	no row in the price queue		0.422338	0.456511923	925956	3	no	925956	Tix CORP	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/925956/0001144204-10-013800.txt
+302	no row in the price queue		0.422338	0.467705907	1369748	3	no	1369748	FNDS3000 Corp	10-K	2010-11-29	https://www.sec.gov/Archives/edgar/data/1369748/0001193125-10-270289.txt
+303	no row in the price queue		0.422338	0.468117830	1271245	3	no	1271245	FREMONT MICHIGAN INSURACORP INC	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1271245/0001193125-11-082103.txt
+304	no row in the price queue		0.422338	0.468890991	826444	3	no	826444	AMERICAN METAL & TECHNOLOGY, INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/826444/0001199835-10-000238.txt
+305	no row in the price queue		0.422338	0.490731809	1345444	3	no	1345444	PERF Go-Green Holdings, Inc	10-Q	2010-03-22	https://www.sec.gov/Archives/edgar/data/1345444/0001213900-10-001008.txt
+306	no row in the price queue		0.422338	0.494378668	1303531	3	no	1303531	ROYAL FINANCIAL, INC.	10-Q	2010-05-17	https://www.sec.gov/Archives/edgar/data/1303531/0000913849-10-000297.txt
+307	no row in the price queue		0.422338	0.498915135	1440821	3	no	1440821	QUARTZ VENTURES INC.	10-Q	2010-03-17	https://www.sec.gov/Archives/edgar/data/1440821/0001165527-10-000214.txt
+308	no row in the price queue		0.422338	0.502971694	846775	3	no	846775	SIMTROL INC	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/846775/0001144204-10-015862.txt
+309	no row in the price queue		0.422338	0.504273699	1411085	3	no	1411085	MIKOJO Inc	10-K	2010-11-22	https://www.sec.gov/Archives/edgar/data/1411085/0001144204-10-062964.txt
+310	no row in the price queue		0.422338	0.521390320	1433605	3	no	1433605	FOUR STAR HOLDINGS, INC.	10-K	2010-02-05	https://www.sec.gov/Archives/edgar/data/1433605/0001117768-10-000021.txt
+311	no row in the price queue		0.422338	0.525024112	1892091	3	no	1892091	AFC BDC Inc.	10-Q	2022-08-12	https://www.sec.gov/Archives/edgar/data/1892091/0001892091-22-000008.txt
+312	no row in the price queue		0.422338	0.526787578	1444185	3	no	1444185	Alpine Alpha 3, Ltd.	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/1444185/0001437749-11-001714.txt
+313	no row in the price queue		0.422338	0.532789318	1523526	3	no	1523526	Sierra Income Corp	10-K	2018-03-13	https://www.sec.gov/Archives/edgar/data/1523526/0001523526-18-000005.txt
+314	no row in the price queue		0.422338	0.536031386	830821	3	no	830821	Advanced Mineral Technologies, Inc	10-Q	2010-12-30	https://www.sec.gov/Archives/edgar/data/830821/0001387308-10-000190.txt
+315	no row in the price queue		0.422338	0.539569823	1448569	3	no	1448569	PB PROPERTIES, INC.	10-K	2010-04-06	https://www.sec.gov/Archives/edgar/data/1448569/0001078782-10-000704.txt
+316	no row in the price queue		0.422338	0.540435188	1349532	3	no	1349532	Panglobal Brands Inc.	10-K	2010-02-16	https://www.sec.gov/Archives/edgar/data/1349532/0001062993-10-000459.txt
+317	no row in the price queue		0.422338	0.546803468	1070181	3	no	1070181	San West, Inc	10-K	2011-04-06	https://www.sec.gov/Archives/edgar/data/1070181/0001091818-11-000160.txt
+318	no row in the price queue		0.422338	0.548593281	1298663	3	no	1298663	Clearpoint Business Resources, Inc	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1298663/0001144204-10-020628.txt
+319	no row in the price queue		0.422338	0.551075103	1300128	3	no	1300128	BIOTEL INC.	10-K	2010-09-28	https://www.sec.gov/Archives/edgar/data/1300128/0000897101-10-001876.txt
+320	no row in the price queue		0.422338	0.554901016	1366404	3	no	1366404	ASSOCIATED MEDIA HOLDINGS INC	10-K	2010-04-07	https://www.sec.gov/Archives/edgar/data/1366404/0001366404-10-000009.txt
+321	no row in the price queue		0.422338	0.556581118	1853	3	no	1853	MotivNation, Inc.	10-Q	2010-10-19	https://www.sec.gov/Archives/edgar/data/1853/0001266068-10-000058.txt
+322	no row in the price queue		0.422338	0.556675131	351809	3	no	351809	WIND ENERGY AMERICA INC.	10-K	2010-10-12	https://www.sec.gov/Archives/edgar/data/351809/0000897101-10-001961.txt
+323	no row in the price queue		0.422338	0.557902909	799268	3	no	799268	MPM TECHNOLOGIES INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/799268/0001157523-10-002067.txt
+324	no row in the price queue		0.422338	0.560832179	1286690	3	no	1286690	PULMO BIOTECH INC.	10-Q	2010-03-22	https://www.sec.gov/Archives/edgar/data/1286690/0001243875-10-000001.txt
+325	no row in the price queue		0.422338	0.562811177	1093819	3	no	1093819	CARGO CONNECTION LOGISTICS HOLDING, INC.	10-K	2010-12-17	https://www.sec.gov/Archives/edgar/data/1093819/0001213900-10-005304.txt
+326	no row in the price queue		0.422338	0.565138565	811036	3	no	811036	TaxMasters, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/811036/0001214782-11-000088.txt
+327	no row in the price queue		0.422338	0.566261702	351498	3	no	351498	US 1 INDUSTRIES INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/351498/0001144204-11-018954.txt
+328	no row in the price queue		0.422338	0.571529539	1108064	3	no	1108064	SPUR RANCH, INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1108064/0001199835-10-000240.txt
+329	no row in the price queue		0.422338	0.573497813	1518510	3	no	1518510	Netco Investments, Inc.	10-Q	2011-11-22	https://www.sec.gov/Archives/edgar/data/1518510/0001165527-11-001136.txt
+330	no row in the price queue		0.422338	0.575177062	1335249	3	no	1335249	HIGHBURY FINANCIAL INC	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/1335249/0001144204-10-015911.txt
+331	no row in the price queue		0.422338	0.575719061	1094363	3	no	1094363	AIMS WORLDWIDE INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1094363/0001078782-10-000828.txt
+332	no row in the price queue		0.422338	0.580154480	1403602	3	no	1403602	Omnimmune Holdings, Inc.	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1403602/0001185185-10-000564.txt
+333	no row in the price queue		0.422338	0.581366605	1453114	3	no	1453114	Ready Welder Corp	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1453114/0001300110-10-000012.txt
+334	no row in the price queue		0.422338	0.586773539	1362659	3	no	1362659	TETRAGENEX PHARMACEUTICALS, INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1362659/0001096906-10-000470.txt
+335	no row in the price queue		0.422338	0.592745139	793160	3	no	793160	IGENE BIOTECHNOLOGY INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/793160/0000793160-10-000002.txt
+336	no row in the price queue		0.422338	0.600948222	1002520	3	no	1002520	SPEEDUS CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1002520/0001140361-10-014474.txt
+337	no row in the price queue		0.422338	0.602005598	912086	3	no	912086	SYMBOLLON CORP	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/912086/0000912086-11-000009.txt
+338	no row in the price queue		0.422338	0.602186203	1380457	3	no	1380457	Sino Fibre Communications, Inc.	10-Q	2011-07-18	https://www.sec.gov/Archives/edgar/data/1380457/0001140905-11-000052.txt
+339	no row in the price queue		0.422338	0.606658515	1379396	3	no	1379396	GCA I ACQUISITION CORP	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/1379396/0001144204-10-049164.txt
+340	no row in the price queue		0.422338	0.607167745	1419982	3	no	1419982	Stalar 4, Inc.	10-K	2010-12-17	https://www.sec.gov/Archives/edgar/data/1419982/0001193125-10-283426.txt
+341	no row in the price queue		0.422338	0.608326914	777516	3	no	777516	Healthsport, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/777516/0000950123-10-030872.txt
+342	no row in the price queue		0.422338	0.611557385	749290	3	no	749290	SYNTHETECH INC	10-K	2010-06-10	https://www.sec.gov/Archives/edgar/data/749290/0001437749-10-001820.txt
+343	no row in the price queue		0.422338	0.619815399	1096560	3	no	1096560	SULPHCO INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1096560/0001144204-11-019065.txt
+344	no row in the price queue		0.422338	0.620769487	823130	3	no	823130	SYNERGX SYSTEMS INC	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/823130/0001013762-10-001151.txt
+345	no row in the price queue		0.422338	0.621332793	1111816	3	no	1111816	WORLDWIDE ENERGY & MANUFACTURING USA INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1111816/0001013762-10-000846.txt
+346	no row in the price queue		0.422338	0.633472394	1475146	3	no	1475146	Total Apparel Group , Inc.	10-Q	2012-02-02	https://www.sec.gov/Archives/edgar/data/1475146/0001213900-12-000392.txt
+347	no row in the price queue		0.422338	0.634257606	1301369	3	no	1301369	PANOSHAN	20-F	2011-01-14	https://www.sec.gov/Archives/edgar/data/1301369/0001369270-11-000012.txt
+348	no row in the price queue		0.422338	0.636028777	1384356	3	no	1384356	Xenacare Holdings, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1384356/0000943440-11-000169.txt
+349	no row in the price queue		0.422338	0.638395180	1030485	3	no	1030485	NEOMAGIC CORP	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1030485/0001437749-10-001572.txt
+350	no row in the price queue		0.422338	0.640363882	1435947	3	no	1435947	Bethesda C0801, Inc.	10-K	2011-09-28	https://www.sec.gov/Archives/edgar/data/1435947/0001144204-11-055160.txt
+351	no row in the price queue		0.422338	0.649882523	1407591	3	no	1407591	Masterbeat Corp	10-K	2010-04-26	https://www.sec.gov/Archives/edgar/data/1407591/0001165527-10-000326.txt
+352	no row in the price queue		0.422338	0.650702159	1430057	3	no	1430057	PRECISION PETROLEUM Corp	10-K	2011-01-13	https://www.sec.gov/Archives/edgar/data/1430057/0001350071-11-000004.txt
+353	no row in the price queue		0.422338	0.654944023	927454	3	no	927454	Allied Security Innovations, Inc.	10-K	2010-04-14	https://www.sec.gov/Archives/edgar/data/927454/0001144204-10-020110.txt
+354	no row in the price queue		0.422338	0.671449194	1290785	3	no	1290785	AMERICAN ENVIRONMENTAL, INC.	10-K	2012-08-31	https://www.sec.gov/Archives/edgar/data/1290785/0001290785-12-000009.txt
+355	no row in the price queue		0.422338	0.681029115	1101093	3	no	1101093	Safer Shot, Inc.	10-K	2011-02-14	https://www.sec.gov/Archives/edgar/data/1101093/0001453623-11-000004.txt
+356	no row in the price queue		0.422338	0.690172683	841360	3	no	841360	Insulcrete, Inc.	10-K	2017-08-21	https://www.sec.gov/Archives/edgar/data/841360/0001086380-17-000002.txt
+357	no row in the price queue		0.422338	0.691596626	1386262	3	no	1386262	AXIS TECHNOLOGIES GROUP INC	10-Q	2010-04-30	https://www.sec.gov/Archives/edgar/data/1386262/0001140361-10-018346.txt
+358	no row in the price queue		0.422338	0.697116901	793043	3	no	793043	IR BIOSCIENCES HOLDINGS INC	10-K	2011-05-24	https://www.sec.gov/Archives/edgar/data/793043/0001185185-11-000797.txt
+359	no row in the price queue		0.422338	0.697420341	1383083	3	no	1383083	DB BASE METALS MASTER FUND	10-K	2010-03-08	https://www.sec.gov/Archives/edgar/data/1383083/0001193125-10-049970.txt
+360	no row in the price queue		0.422338	0.698570580	793986	3	no	793986	CITY CAPITAL CORP	10-K	2010-06-15	https://www.sec.gov/Archives/edgar/data/793986/0001023175-10-000175.txt
+361	no row in the price queue		0.422338	0.702876347	1376866	3	no	1376866	8888 Acquisition CORP	10-K	2010-10-15	https://www.sec.gov/Archives/edgar/data/1376866/0001165527-10-000753.txt
+362	no row in the price queue		0.422338	0.703558461	20199	3	no	20199	CHURCH LOANS & INVESTMENTS TRUST	10-Q	2010-02-12	https://www.sec.gov/Archives/edgar/data/20199/0000020199-10-000013.txt
+363	no row in the price queue		0.422338	0.704039538	1097575	3	no	1097575	AcuNetx, Inc.	10-K	2010-04-12	https://www.sec.gov/Archives/edgar/data/1097575/0001019687-10-001379.txt
+364	no row in the price queue		0.422338	0.705178464	908652	3	no	908652	LANDRYS RESTAURANTS INC	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/908652/0001193125-11-068593.txt
+365	no row in the price queue		0.422338	0.707109975	1335795	3	no	1335795	FUND.COM INC.	10-K	2010-04-23	https://www.sec.gov/Archives/edgar/data/1335795/0001213900-10-001617.txt
+366	no row in the price queue		0.422338	0.707764047	880584	3	no	880584	GDT TEK, Inc.	10-K	2011-07-26	https://www.sec.gov/Archives/edgar/data/880584/0001019687-11-002327.txt
+367	no row in the price queue		0.422338	0.710290967	1106181	3	no	1106181	WESTSTAR FINANCIAL SERVICES CORP	10-K	2010-04-14	https://www.sec.gov/Archives/edgar/data/1106181/0000914317-10-000603.txt
+368	no row in the price queue		0.422338	0.715244387	1879008	3	no	1879008	Lafayette Square Mid-Atlantic BDC, Inc.	10-K	2022-03-25	https://www.sec.gov/Archives/edgar/data/1879008/0001879008-22-000003.txt
+369	no row in the price queue		0.422338	0.716265058	1380765	3	no	1380765	ONEPAK INC	10-K	2010-04-23	https://www.sec.gov/Archives/edgar/data/1380765/0001193125-10-091908.txt
+370	no row in the price queue		0.422338	0.718000049	1368309	3	no	1368309	SRKP 14 INC	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/1368309/0001144204-11-010402.txt
+371	no row in the price queue		0.422338	0.718313994	53540	3	no	53540	JILCO INDUSTRIES INC	10-K	2010-04-08	https://www.sec.gov/Archives/edgar/data/53540/0001193125-10-079417.txt
+372	no row in the price queue		0.422338	0.719938116	915127	3	no	915127	PHC INC /MA/	10-K	2011-08-18	https://www.sec.gov/Archives/edgar/data/915127/0000915127-11-000031.txt
+373	no row in the price queue		0.422338	0.720924465	1168738	3	no	1168738	ARTFEST INTERNATIONAL INC	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1168738/0001432093-11-000224.txt
+374	no row in the price queue		0.422338	0.721941211	1024464	3	no	1024464	PARADISE MUSIC & ENTERTAINMENT INC	10-K	2010-01-28	https://www.sec.gov/Archives/edgar/data/1024464/0001013762-10-000175.txt
+375	no row in the price queue		0.422338	0.725278454	277925	3	no	277925	PUBLIC STORAGE PROPERTIES V LTD	10-K	2011-03-25	https://www.sec.gov/Archives/edgar/data/277925/0000277925-11-000002.txt
+376	no row in the price queue		0.422338	0.725414240	1469741	3	no	1469741	Mint Capital, Inc	10-K	2010-11-10	https://www.sec.gov/Archives/edgar/data/1469741/0001049107-10-000049.txt
+377	no row in the price queue		0.422338	0.725629779	1312623	3	no	1312623	Marani Brands, Inc.	10-Q	2010-05-24	https://www.sec.gov/Archives/edgar/data/1312623/0001185185-10-000622.txt
+378	no row in the price queue		0.422338	0.728801512	1709560	3	no	1709560	Hubper Group Inc.	10-K	2018-04-04	https://www.sec.gov/Archives/edgar/data/1709560/0001021432-18-000106.txt
+379	no row in the price queue		0.422338	0.730175267	1667364	3	no	1667364	Opportunity Acquis Corp.	10-K	2017-08-02	https://www.sec.gov/Archives/edgar/data/1667364/0001437749-17-013558.txt
+380	no row in the price queue		0.422338	0.732435116	1298327	3	no	1298327	EQUITY VENTURES GROUP, INC.	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1298327/0001213900-10-001092.txt
+381	no row in the price queue		0.422338	0.733612155	891462	3	no	891462	OCTUS INC	10-K	2011-09-13	https://www.sec.gov/Archives/edgar/data/891462/0001437749-11-006772.txt
+382	no row in the price queue		0.422338	0.735760154	1392573	3	no	1392573	New York Residential, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1392573/0001214659-10-001093.txt
+383	no row in the price queue		0.422338	0.736292614	1439569	3	no	1439569	Niusule Biotech Corp.	10-Q	2010-05-24	https://www.sec.gov/Archives/edgar/data/1439569/0001144204-10-029718.txt
+384	no row in the price queue		0.422338	0.736998671	773588	3	no	773588	KINGS ROAD ENTERTAINMENT INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/773588/0001144204-11-019142.txt
+385	no row in the price queue		0.422338	0.747801943	1451298	3	no	1451298	E & M Group, Inc.	10-K	2012-03-06	https://www.sec.gov/Archives/edgar/data/1451298/0001077048-12-000092.txt
+386	no row in the price queue		0.422338	0.750358104	1107699	3	no	1107699	SUBJEX CORP	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1107699/0001131754-11-000057.txt
+387	no row in the price queue		0.422338	0.753872172	1029402	3	no	1029402	ENERGAS RESOURCES INC	10-K	2010-05-17	https://www.sec.gov/Archives/edgar/data/1029402/0001144204-10-028469.txt
+388	no row in the price queue		0.422338	0.757890862	1047540	3	no	1047540	IMAGIN MOLECULAR CORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1047540/0001140361-10-016652.txt
+389	no row in the price queue		0.422338	0.760419094	1404641	3	no	1404641	FIDUS MEZZANINE CAPITAL LP	10-Q	2011-11-03	https://www.sec.gov/Archives/edgar/data/1404641/0001193125-11-295415.txt
+390	no row in the price queue		0.422338	0.764983948	1482728	3	no	1482728	Northtech Industries Inc.	10-Q	2010-08-23	https://www.sec.gov/Archives/edgar/data/1482728/0001482728-10-000031.txt
+391	no row in the price queue		0.422338	0.767639859	1346222	3	no	1346222	FIRST UNITED ETHANOL LLC	10-Q	2011-05-23	https://www.sec.gov/Archives/edgar/data/1346222/0000950123-11-053078.txt
+392	no row in the price queue		0.422338	0.768645664	1322734	3	no	1322734	Advanced Life Sciences Holdings, Inc.	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/1322734/0001047469-11-002603.txt
+393	no row in the price queue		0.422338	0.776051951	1474227	3	no	1474227	Audience Productions, Inc.	10-K	2010-12-30	https://www.sec.gov/Archives/edgar/data/1474227/0001474227-10-000038.txt
+394	no row in the price queue		0.422338	0.776582235	788206	3	no	788206	EMPIRE ENERGY CORP	10-K	2010-06-04	https://www.sec.gov/Archives/edgar/data/788206/0001078782-10-001338.txt
+395	no row in the price queue		0.422338	0.783615925	1430744	3	no	1430744	INTERNATIONAL DEVELOPMENT & ENVIRONMENTAL HOLDINGS	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1430744/0001144204-11-022438.txt
+396	no row in the price queue		0.422338	0.789313286	1092945	3	no	1092945	METISCAN, INC.	10-K	2011-04-12	https://www.sec.gov/Archives/edgar/data/1092945/0001437749-11-002264.txt
+397	no row in the price queue		0.422338	0.792713737	1461912	3	no	1461912	Kona Coast Systems, Inc.	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/1461912/0001352392-10-000133.txt
+398	no row in the price queue		0.422338	0.792735845	711303	3	no	711303	MESA OFFSHORE TRUST	10-Q	2010-11-15	https://www.sec.gov/Archives/edgar/data/711303/0001047469-10-009784.txt
+399	no row in the price queue		0.422338	0.793492777	1096935	3	no	1096935	American BioCare, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1096935/0001374135-11-000018.txt
+400	no row in the price queue		0.422338	0.797686376	64647	3	no	64647	SensiVida Medical Technologies, Inc.	10-K	2011-06-15	https://www.sec.gov/Archives/edgar/data/64647/0001144204-11-035952.txt
+401	no row in the price queue		0.422338	0.802079772	1375336	3	no	1375336	OSAGE BANCSHARES, INC.	10-Q	2010-02-16	https://www.sec.gov/Archives/edgar/data/1375336/0000946275-10-000119.txt
+402	no row in the price queue		0.422338	0.803779674	1437494	3	no	1437494	SINO CEMENT, INC	10-K	2010-08-26	https://www.sec.gov/Archives/edgar/data/1437494/0001086380-10-000036.txt
+403	no row in the price queue		0.422338	0.811262711	1372200	3	no	1372200	Tropical PC, Inc.	10-Q	2010-03-31	https://www.sec.gov/Archives/edgar/data/1372200/0001350071-10-000014.txt
+404	no row in the price queue		0.422338	0.815954179	1444703	3	no	1444703	CATALYST GROUP HOLDINGS CORP.	10-Q	2010-08-04	https://www.sec.gov/Archives/edgar/data/1444703/0001185185-10-000840.txt
+405	no row in the price queue		0.422338	0.822723256	1343504	3	no	1343504	True North Finance Corp	10-Q	2011-05-05	https://www.sec.gov/Archives/edgar/data/1343504/0001091818-11-000229.txt
+406	no row in the price queue		0.422338	0.832442830	1120817	3	no	1120817	INTRAOP MEDICAL CORP	10-Q	2010-02-16	https://www.sec.gov/Archives/edgar/data/1120817/0001157523-10-000914.txt
+407	no row in the price queue		0.422338	0.838281727	831491	3	no	831491	TOWER PARK MARINA INVESTORS LP	10-K	2016-03-28	https://www.sec.gov/Archives/edgar/data/831491/0001193125-16-518376.txt
+408	no row in the price queue		0.422338	0.838916108	1444377	3	no	1444377	Blue Gem Enterprise, Inc.	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/1444377/0001432093-10-000623.txt
+409	no row in the price queue		0.422338	0.840297813	1106643	3	no	1106643	Solargy Systems Inc	10-Q	2010-10-13	https://www.sec.gov/Archives/edgar/data/1106643/0001471242-10-000110.txt
+410	no row in the price queue		0.422338	0.844938518	1354582	3	no	1354582	eLuxuryHouse, Inc.	10-K	2010-12-27	https://www.sec.gov/Archives/edgar/data/1354582/0001354488-10-004017.txt
+411	no row in the price queue		0.422338	0.848972702	1452206	3	no	1452206	Ad Systems Communications, Inc.	10-Q	2010-11-22	https://www.sec.gov/Archives/edgar/data/1452206/0001255294-10-000997.txt
+412	no row in the price queue		0.422338	0.853856505	1076886	3	no	1076886	AMERICAN ASSET DEVELOPMENT, INC.	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/1076886/0001076886-11-000006.txt
+413	no row in the price queue		0.422338	0.856931523	1423041	3	no	1423041	Victory Park Acquisition Corp. I	10-K	2011-02-25	https://www.sec.gov/Archives/edgar/data/1423041/0001398432-11-000175.txt
+414	no row in the price queue		0.422338	0.865852201	1306756	3	no	1306756	PDC 2004-D Limited Partnership	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1306756/0001140361-10-011915.txt
+415	no row in the price queue		0.422338	0.866526961	1410725	3	no	1410725	COVENANT GROUP OF CHINA INC	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1410725/0001213900-11-002016.txt
+416	no row in the price queue		0.422338	0.877816139	1399113	3	no	1399113	Secure Path Technology Holdings, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1399113/0001165527-10-000300.txt
+417	no row in the price queue		0.422338	0.879094827	1367922	3	no	1367922	LYNX ACQUISITION INC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1367922/0001144204-10-016686.txt
+418	no row in the price queue		0.422338	0.882122379	1392488	3	no	1392488	Hyperion Energy, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1392488/0001144204-11-018792.txt
+419	no row in the price queue		0.422338	0.887784079	1403915	3	no	1403915	AEI Income & Growth Fund 27 LLC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1403915/0000819577-10-000020.txt
+420	no row in the price queue		0.422338	0.888504837	1116734	3	no	1116734	UNITED ENERGY CORP /NV/	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/1116734/0001144204-10-037854.txt
+421	no row in the price queue		0.422338	0.896389702	1436351	3	no	1436351	Pure Earth, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1436351/0001144204-10-020631.txt
+422	no row in the price queue		0.422338	0.898831767	1462360	3	no	1462360	Hartman & Associates, Inc.	10-Q	2010-05-14	https://www.sec.gov/Archives/edgar/data/1462360/0001352392-10-000130.txt
+423	no row in the price queue		0.422338	0.905678888	202932	3	no	202932	PRO-FAC COOPERATIVE INC	10-Q	2010-02-05	https://www.sec.gov/Archives/edgar/data/202932/0000930413-10-000619.txt
+424	no row in the price queue		0.422338	0.910620490	1123871	3	no	1123871	ARENA RESOURCES INC	10-K	2010-03-01	https://www.sec.gov/Archives/edgar/data/1123871/0001026608-10-000020.txt
+425	no row in the price queue		0.422338	0.913455351	1500304	3	no	1500304	GREENTECH TRANSPORTATION INDUSTRIES INC.	10-Q	2011-06-09	https://www.sec.gov/Archives/edgar/data/1500304/0001165527-11-000532.txt
+426	no row in the price queue		0.422338	0.919386541	1172635	3	no	1172635	New Media Lottery Services Inc	10-K	2010-09-02	https://www.sec.gov/Archives/edgar/data/1172635/0001144204-10-048009.txt
+427	no row in the price queue		0.422338	0.920148521	1393614	3	no	1393614	Kentucky USA Energy, Inc.	10-K	2010-02-16	https://www.sec.gov/Archives/edgar/data/1393614/0001144204-10-008409.txt
+428	no row in the price queue		0.422338	0.921055777	1442513	3	no	1442513	Compound Natural Foods Inc.	10-K	2010-11-08	https://www.sec.gov/Archives/edgar/data/1442513/0001263279-10-000136.txt
+429	no row in the price queue		0.422338	0.922882572	1368286	3	no	1368286	iTech Medical, Inc.	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1368286/0001493152-11-000102.txt
+430	no row in the price queue		0.422338	0.926271034	1428211	3	no	1428211	Home School Holdings, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1428211/0001161697-10-000272.txt
+431	no row in the price queue		0.422338	0.932778182	1057232	3	no	1057232	INTERPLAY ENTERTAINMENT CORP	10-K	2011-05-24	https://www.sec.gov/Archives/edgar/data/1057232/0001437749-11-003556.txt
+432	no row in the price queue		0.422338	0.935271337	1468500	3	no	1468500	USA REAL ESTATE HOLDING Co	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1468500/0001477932-11-000398.txt
+433	no row in the price queue		0.422338	0.935405864	1180743	3	no	1180743	CERAGENIX PHARMACEUTICALS, INC.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1180743/0001104659-10-019903.txt
+434	no row in the price queue		0.422338	0.942116842	712757	3	no	712757	CAMBRIDGE HOLDINGS LTD	10-K	2011-08-25	https://www.sec.gov/Archives/edgar/data/712757/0001079973-11-000727.txt
+435	no row in the price queue		0.422338	0.946355527	1662640	3	no	1662640	Franklin Hill Acquisition Corp	10-K	2018-04-02	https://www.sec.gov/Archives/edgar/data/1662640/0001213900-18-003909.txt
+436	no row in the price queue		0.422338	0.948088764	1408095	3	no	1408095	PREMIER ENERGY CORP.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1408095/0001013762-10-000841.txt
+437	no row in the price queue		0.422338	0.949074015	861058	3	no	861058	Ingen Technologies, Inc.	10-Q	2010-10-05	https://www.sec.gov/Archives/edgar/data/861058/0001019687-10-003586.txt
+438	no row in the price queue		0.422338	0.949432350	1122887	3	no	1122887	JAVA DETOUR INC.	10-K	2010-02-05	https://www.sec.gov/Archives/edgar/data/1122887/0001013762-10-000238.txt
+439	no row in the price queue		0.422338	0.950010276	1312402	3	no	1312402	CALECO PHARMA CORP.	10-K	2011-03-02	https://www.sec.gov/Archives/edgar/data/1312402/0001062993-11-000787.txt
+440	no row in the price queue		0.422338	0.959430802	1170833	3	no	1170833	COMMUNITY VALLEY BANCORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1170833/0001104659-10-019900.txt
+441	no row in the price queue		0.422338	0.963311674	887426	3	no	887426	SOUTHWEST ROYALTIES INSTITUTIONAL INCOME FUND X-C LP	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/887426/0000887426-11-000001.txt
+442	no row in the price queue		0.422338	0.969406718	887708	3	no	887708	CARACO PHARMACEUTICAL LABORATORIES LTD	10-K	2010-06-09	https://www.sec.gov/Archives/edgar/data/887708/0001140361-10-024874.txt
+443	no row in the price queue		0.422338	0.972846115	1284609	3	no	1284609	SUMMIT HOTEL PROPERTIES, LLC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1284609/0001144204-10-017104.txt
+444	no row in the price queue		0.422338	0.976004990	710597	3	no	710597	AXCESS INTERNATIONAL INC/TX	10-K	2010-04-14	https://www.sec.gov/Archives/edgar/data/710597/0001104659-10-019624.txt
+445	no row in the price queue		0.422338	0.976482363	1383060	3	no	1383060	DB Oil Master Fund	10-K	2010-03-08	https://www.sec.gov/Archives/edgar/data/1383060/0001193125-10-049908.txt
+446	no row in the price queue		0.422338	0.977828820	1213662	3	no	1213662	ALLEGHENY BANCSHARES INC	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/1213662/0000950123-10-028188.txt
+447	no row in the price queue		0.422338	0.981909215	1096187	3	no	1096187	SHEERVISION, INC.	10-Q	2010-07-20	https://www.sec.gov/Archives/edgar/data/1096187/0001144204-10-038609.txt
+448	no row in the price queue		0.422338	0.983964591	742550	3	no	742550	XETA TECHNOLOGIES INC	10-K	2011-01-25	https://www.sec.gov/Archives/edgar/data/742550/0000950123-11-004920.txt
+449	no row in the price queue		0.422338	0.987921255	1365983	3	no	1365983	GWS Technologies, Inc.	10-K	2010-02-16	https://www.sec.gov/Archives/edgar/data/1365983/0001213900-10-000598.txt
+450	no row in the price queue		0.422338	0.990968961	1090701	3	no	1090701	WORLD MONITOR TRUST II SERIES E	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/1090701/0001193125-10-067298.txt
+451	no row in the price queue		0.422338	0.991246249	1324152	3	no	1324152	PrimeCare Systems, Inc.	10-K	2010-10-12	https://www.sec.gov/Archives/edgar/data/1324152/0001324152-10-000010.txt
+452	no row in the price queue		0.422338	0.991961839	868756	3	no	868756	Eternal Image Inc	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/868756/0001052918-10-000138.txt
+453	no row in the price queue		0.474348	0.169304833	1450598	2	yes	1450598	Invitel Holdings A/S	20-F	2010-06-24	https://www.sec.gov/Archives/edgar/data/1450598/0001193125-10-146124.txt
+454	no row in the price queue		0.464446	0.949584086	700978	2	yes	700978	EKSPORTFINANS ASA	20-F	2017-04-25	https://www.sec.gov/Archives/edgar/data/700978/0000891092-17-003379.txt
+455	no row in the price queue		0.458425	0.262729082	1161785	2	yes	1161785	ABENGOA, S.A.	20-F	2015-02-23	https://www.sec.gov/Archives/edgar/data/1161785/0001047469-15-001061.txt
+456	no row in the price queue		0.458425	0.546142913	1257803	2	yes	1257803	TELVENT GIT S A	20-F	2011-04-07	https://www.sec.gov/Archives/edgar/data/1257803/0000950123-11-033776.txt
+457	no row in the price queue		0.457368	0.449749864	1168351	2	yes	1168351	TORM A/S	20-F	2013-04-30	https://www.sec.gov/Archives/edgar/data/1168351/0000919574-13-002929.txt
+458	no row in the price queue		0.453534	0.617556653	931588	2	yes	931588	PROVIDA PENSION FUND ADMINISTRATOR	20-F	2015-04-30	https://www.sec.gov/Archives/edgar/data/931588/0000950103-15-003446.txt
+459	no row in the price queue		0.453534	0.964112207	1544856	2	yes	1544856	Cencosud S.A.	20-F	2017-04-28	https://www.sec.gov/Archives/edgar/data/1544856/0001104659-17-027625.txt
+460	no row in the price queue		0.453292	0.065837951	930309	2	yes	930309	DELHAIZE GROUP	20-F	2016-04-22	https://www.sec.gov/Archives/edgar/data/930309/0001193125-16-551581.txt
+461	no row in the price queue		0.453020	0.981606057	1404424	2	yes	1404424	Modern Times Group MTG AB	20-F	2013-04-25	https://www.sec.gov/Archives/edgar/data/1404424/0000950103-13-002541.txt
+462	no row in the price queue		0.451634	0.071603522	1072483	2	yes	1072483	SAPPI LTD	20-F	2012-12-10	https://www.sec.gov/Archives/edgar/data/1072483/0001047469-12-011101.txt
+463	no row in the price queue		0.449967	0.297965785	1551975	2	yes	1551975	Santander Mexico Financial Group, S.A.B. de C.V.	20-F	2017-04-28	https://www.sec.gov/Archives/edgar/data/1551975/0000950103-17-004025.txt
+464	no row in the price queue		0.449967	0.382439314	885012	2	yes	885012	ICA CORP	20-F	2016-05-17	https://www.sec.gov/Archives/edgar/data/885012/0001193125-16-593342.txt
+465	no row in the price queue		0.449168	0.290838186	931069	2	yes	931069	METROGAS INC	20-F	2014-04-28	https://www.sec.gov/Archives/edgar/data/931069/0001193125-14-162111.txt
+466	no row in the price queue		0.449168	0.330710443	914242	2	yes	914242	TELEFONICA OF ARGENTINA INC	20-F	2010-04-09	https://www.sec.gov/Archives/edgar/data/914242/0000950103-10-001053.txt
+467	no row in the price queue		0.449168	0.663636653	1449877	2	yes	1449877	Petrobras Argentina S.A.	20-F	2018-04-30	https://www.sec.gov/Archives/edgar/data/1449877/0001292814-18-001514.txt
+468	no row in the price queue		0.449009	0.725160743	1439449	2	yes	1439449	Fresenius Kabi Pharmaceuticals Holding, Inc.	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/1439449/0001193125-11-042501.txt
+469	no row in the price queue		0.449009	0.942426432	1359736	2	yes	1359736	Kabel Deutschland GmbH	20-F	2010-07-27	https://www.sec.gov/Archives/edgar/data/1359736/0001193125-10-167111.txt
+470	no row in the price queue		0.447220	0.357441070	1266467	2	yes	1266467	WEBZEN INC	20-F	2010-06-30	https://www.sec.gov/Archives/edgar/data/1266467/0000950103-10-001930.txt
+471	no row in the price queue		0.446524	0.150857075	1523749	2	yes	1523749	Pinafore Holdings B.V.	20-F	2014-02-20	https://www.sec.gov/Archives/edgar/data/1523749/0001193125-14-060868.txt
+472	no row in the price queue		0.446259	0.010546668	943502	2	yes	943502	PROGEN PHARMACEUTICALS LTD	20-F	2015-10-30	https://www.sec.gov/Archives/edgar/data/943502/0001437749-15-019164.txt
+473	no row in the price queue		0.446134	0.547589251	1604929	2	yes	1604929	MOL Global, Inc.	20-F	2016-05-02	https://www.sec.gov/Archives/edgar/data/1604929/0001193125-16-572038.txt
+474	no row in the price queue		0.445377	0.025309053	1190713	2	yes	1190713	COCA-COLA HELLENIC BOTTLING CO SA	20-F	2013-03-06	https://www.sec.gov/Archives/edgar/data/1190713/0001047469-13-002287.txt
+475	no row in the price queue		0.445377	0.311099193	1395593	2	yes	1395593	OCEANFREIGHT INC.	20-F	2011-04-14	https://www.sec.gov/Archives/edgar/data/1395593/0000919574-11-002717.txt
+476	no row in the price queue		0.445377	0.904158157	1481055	2	yes	1481055	CRUDE CARRIERS CORP.	20-F	2011-04-18	https://www.sec.gov/Archives/edgar/data/1481055/0000891836-11-000074.txt
+477	no row in the price queue		0.445216	0.000040139	1353691	2	yes	1353691	TAM S.A.	20-F	2012-03-26	https://www.sec.gov/Archives/edgar/data/1353691/0001292814-12-000685.txt
+478	no row in the price queue		0.445216	0.241449281	1024446	2	yes	1024446	NET SERVICOS DE COMUNICACAO S A	20-F	2013-04-23	https://www.sec.gov/Archives/edgar/data/1024446/0001292814-13-000866.txt
+479	no row in the price queue		0.445216	0.591812996	1415934	2	yes	1415934	TAM CAPITAL INC.	20-F	2012-03-26	https://www.sec.gov/Archives/edgar/data/1415934/0001292814-12-000685.txt
+480	no row in the price queue		0.445216	0.634065594	1071337	2	yes	1071337	Vivo Participacoes S.A.	20-F	2011-02-28	https://www.sec.gov/Archives/edgar/data/1071337/0001292814-11-000503.txt
+481	no row in the price queue		0.445216	0.968563511	1113172	2	yes	1113172	AMERICAN BEVERAGE CO AMBEV	20-F	2013-04-30	https://www.sec.gov/Archives/edgar/data/1113172/0001193125-13-184204.txt
+482	no row in the price queue		0.440735	0.153514046	1586549	2	yes	1586549	Alife Air Inc.	10-K	2015-04-14	https://www.sec.gov/Archives/edgar/data/1586549/0001021432-15-000114.txt
+483	no row in the price queue		0.440735	0.494712131	2046954	2	yes	2046954	Ultratrex Inc.	20-F	2025-11-14	https://www.sec.gov/Archives/edgar/data/2046954/0001213900-25-110936.txt
+484	no row in the price queue		0.440735	0.784788573	1376403	2	yes	1376403	Avago Technologies Finance Pte. Ltd.	10-Q	2010-09-02	https://www.sec.gov/Archives/edgar/data/1376403/0001193125-10-203906.txt
+485	no row in the price queue		0.440453	0.186603672	1529938	2	yes	1529938	Azur Pharma Public Ltd Co	10-K	2012-02-28	https://www.sec.gov/Archives/edgar/data/1529938/0001193125-12-085830.txt
+486	no row in the price queue		0.440453	0.454925304	850364	2	yes	850364	ALLIED IRISH BANKS PLC	20-F	2014-04-25	https://www.sec.gov/Archives/edgar/data/850364/0001193125-14-158778.txt
+487	no row in the price queue		0.438555	0.122383514	1269527	2	yes	1269527	GLOBAL CROSSING UK TELECOMMUNICATIONS LTD	20-F	2011-04-22	https://www.sec.gov/Archives/edgar/data/1269527/0001193125-11-105926.txt
+488	no row in the price queue		0.438555	0.524904554	1057997	2	yes	1057997	ARM HOLDINGS PLC	20-F	2016-02-18	https://www.sec.gov/Archives/edgar/data/1057997/0000950103-16-011224.txt
+489	no row in the price queue		0.435332	0.096033030	1487525	2	yes	1487525	D. MEDICAL INDUSTRIES LTD.	20-F	2012-04-30	https://www.sec.gov/Archives/edgar/data/1487525/0001178913-12-001254.txt
+490	no row in the price queue		0.435332	0.212086939	1026266	2	yes	1026266	TTI TEAM TELECOM INTERNATIONAL LTD	20-F	2010-03-24	https://www.sec.gov/Archives/edgar/data/1026266/0001178913-10-000830.txt
+491	no row in the price queue		0.435332	0.584471630	5337	2	yes	5337	Hadera Paper Ltd	20-F	2011-04-11	https://www.sec.gov/Archives/edgar/data/5337/0001178913-11-001073.txt
+492	no row in the price queue		0.434988	0.436794473	1399067	2	yes	1399067	China MediaExpress Holdings, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1399067/0001144204-10-017463.txt
+493	no row in the price queue		0.434988	0.694643595	1352482	2	yes	1352482	Beijing Century Health Medical, Inc.	10-K	2011-02-18	https://www.sec.gov/Archives/edgar/data/1352482/0001137050-11-000040.txt
+494	no row in the price queue		0.434988	0.766908103	1412494	2	yes	1412494	LONGTOP FINANCIAL TECHNOLOGIES LTD	20-F	2010-07-16	https://www.sec.gov/Archives/edgar/data/1412494/0000950123-10-065856.txt
+495	no row in the price queue		0.434988	0.938552659	904350	2	yes	904350	MOQIZONE HOLDING Corp	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/904350/0001144204-10-020637.txt
+496	no row in the price queue		0.433957	0.145310410	1363731	2	yes	1363731	Ecoss Inc.	20-F	2010-02-26	https://www.sec.gov/Archives/edgar/data/1363731/0001078782-10-000376.txt
+497	no row in the price queue		0.433957	0.797788068	1431048	2	yes	1431048	MS&AD Insurance Group Holdings, Inc.	20-F	2010-09-29	https://www.sec.gov/Archives/edgar/data/1431048/0000950123-10-089853.txt
+498	no row in the price queue		0.433957	0.807393571	1622143	2	yes	1622143	Concordia Financial Group, Ltd.	20-F	2016-07-28	https://www.sec.gov/Archives/edgar/data/1622143/0001193125-16-661143.txt
+499	no row in the price queue		0.433060	0.011680358	926479	2	yes	926479	MINEFINDERS CORP LTD.	40-F	2012-02-24	https://www.sec.gov/Archives/edgar/data/926479/0001176256-12-000113.txt
+500	no row in the price queue		0.433060	0.012367651	1122081	2	yes	1122081	ALTERRUS SYSTEMS INC.	20-F	2013-07-31	https://www.sec.gov/Archives/edgar/data/1122081/0001199835-13-000461.txt
+501	no row in the price queue		0.433060	0.014779478	1100868	2	yes	1100868	CORUS ENTERTAINMENT INC	40-F	2010-11-05	https://www.sec.gov/Archives/edgar/data/1100868/0001279569-10-001303.txt
+502	no row in the price queue		0.433060	0.029656827	1427645	2	yes	1427645	COUGAR OIL & GAS CANADA INC.	20-F	2011-03-31	https://www.sec.gov/Archives/edgar/data/1427645/0001096906-11-000625.txt
+503	no row in the price queue		0.433060	0.035174249	1483741	2	yes	1483741	Gibson Energy ULC	20-F	2011-04-29	https://www.sec.gov/Archives/edgar/data/1483741/0001104659-11-024140.txt
+504	no row in the price queue		0.433060	0.042843880	1350573	2	yes	1350573	UOMO Media Inc.	10-Q	2010-04-20	https://www.sec.gov/Archives/edgar/data/1350573/0001350573-10-000009.txt
+505	no row in the price queue		0.433060	0.049010154	1488533	2	yes	1488533	Bridgeport Ventures Inc.	20-F	2012-07-19	https://www.sec.gov/Archives/edgar/data/1488533/0001204459-12-001642.txt
+506	no row in the price queue		0.433060	0.076554801	1331092	2	yes	1331092	BAJA MINING CORP.	20-F	2013-04-30	https://www.sec.gov/Archives/edgar/data/1331092/0001176256-13-000277.txt
+507	no row in the price queue		0.433060	0.117183849	1164099	2	yes	1164099	BESRA GOLD INC.	20-F	2013-09-18	https://www.sec.gov/Archives/edgar/data/1164099/0001445305-13-002283.txt
+508	no row in the price queue		0.433060	0.144908855	1079171	2	yes	1079171	NORTHCORE TECHNOLOGIES INC.	20-F	2013-04-02	https://www.sec.gov/Archives/edgar/data/1079171/0001199073-13-000311.txt
+509	no row in the price queue		0.433060	0.182086191	1029509	2	yes	1029509	ARC RESOURCES LTD.	40-F	2017-03-15	https://www.sec.gov/Archives/edgar/data/1029509/0000950142-17-000585.txt
+510	no row in the price queue		0.433060	0.242341339	1515805	2	yes	1515805	Postmedia Network Canada Corp.	20-F	2015-11-25	https://www.sec.gov/Archives/edgar/data/1515805/0001193125-15-388680.txt
+511	no row in the price queue		0.433060	0.264005713	947994	2	yes	947994	GLOBETECH VENTURES CORP	20-F	2011-02-10	https://www.sec.gov/Archives/edgar/data/947994/0001165527-11-000143.txt
+512	no row in the price queue		0.433060	0.268190546	1177293	2	yes	1177293	Perpetual Energy Inc.	40-F	2012-03-13	https://www.sec.gov/Archives/edgar/data/1177293/0001279569-12-000327.txt
+513	no row in the price queue		0.433060	0.286014152	1056512	2	yes	1056512	PACIFIC RIM MINING CORP	20-F	2013-07-26	https://www.sec.gov/Archives/edgar/data/1056512/0001062993-13-003594.txt
+514	no row in the price queue		0.433060	0.290954993	1408986	2	yes	1408986	Edge Resources Inc.	20-F	2011-09-01	https://www.sec.gov/Archives/edgar/data/1408986/0001144204-11-051000.txt
+515	no row in the price queue		0.433060	0.307560654	1003470	2	yes	1003470	WORLD COLOR PRESS INC.	40-F	2010-03-01	https://www.sec.gov/Archives/edgar/data/1003470/0001047469-10-001673.txt
+516	no row in the price queue		0.433060	0.320334754	1277576	2	yes	1277576	GLOBAL GREEN SOLUTIONS INC.	10-K	2011-03-15	https://www.sec.gov/Archives/edgar/data/1277576/0001062993-11-000983.txt
+517	no row in the price queue		0.433060	0.387464661	1142462	2	yes	1142462	ALBERTA STAR DEVELOPMENT CORP	20-F	2014-03-31	https://www.sec.gov/Archives/edgar/data/1142462/0001144204-14-019482.txt
+518	no row in the price queue		0.433060	0.439664194	813634	2	yes	813634	INTERNATIONAL ABSORBENTS INC	10-K	2010-04-29	https://www.sec.gov/Archives/edgar/data/813634/0001354488-10-001330.txt
+519	no row in the price queue		0.433060	0.470252614	839435	2	yes	839435	COPERNIC INC	20-F	2010-04-01	https://www.sec.gov/Archives/edgar/data/839435/0001199073-10-000262.txt
+520	no row in the price queue		0.433060	0.514833209	1075206	2	yes	1075206	DRAGON PHARMACEUTICAL INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1075206/0001176256-10-000285.txt
+521	no row in the price queue		0.433060	0.518009341	912500	2	yes	912500	CRYSTALLEX INTERNATIONAL CORP	20-F	2013-01-31	https://www.sec.gov/Archives/edgar/data/912500/0001193125-13-032676.txt
+522	no row in the price queue		0.433060	0.520107527	1465126	2	yes	1465126	Telesat Canada	20-F	2012-02-22	https://www.sec.gov/Archives/edgar/data/1465126/0001144204-12-010306.txt
+523	no row in the price queue		0.433060	0.542100985	1123425	2	yes	1123425	SYNTEC BIOFUEL INC	10-K	2010-04-01	https://www.sec.gov/Archives/edgar/data/1123425/0001472375-10-000007.txt
+524	no row in the price queue		0.433060	0.545318220	1333849	2	yes	1333849	Jaguar Mining Inc	20-F	2015-05-01	https://www.sec.gov/Archives/edgar/data/1333849/0001102624-15-000675.txt
+525	no row in the price queue		0.433060	0.553004414	352435	2	yes	352435	ZARLINK SEMICONDUCTOR INC	20-F	2011-06-06	https://www.sec.gov/Archives/edgar/data/352435/0000352435-11-000010.txt
+526	no row in the price queue		0.433060	0.553438008	1326107	2	yes	1326107	PCL Employees Holdings Ltd.	20-F	2011-01-21	https://www.sec.gov/Archives/edgar/data/1326107/0001193125-11-011838.txt
+527	no row in the price queue		0.433060	0.587184165	1028277	2	yes	1028277	ATLATSA RESOURCES CORP	20-F	2016-03-30	https://www.sec.gov/Archives/edgar/data/1028277/0001193125-16-523068.txt
+528	no row in the price queue		0.433060	0.639006067	1177446	2	yes	1177446	OPTI CANADA INC	40-F	2011-03-17	https://www.sec.gov/Archives/edgar/data/1177446/0001199073-11-000275.txt
+529	no row in the price queue		0.433060	0.649081392	1497270	2	yes	1497270	Extorre Gold Mines Ltd	40-F	2012-04-02	https://www.sec.gov/Archives/edgar/data/1497270/0001144204-12-019342.txt
+530	no row in the price queue		0.433060	0.690958635	1173503	2	yes	1173503	ANDERSON ENERGY LTD	40-F	2012-03-22	https://www.sec.gov/Archives/edgar/data/1173503/0000950142-12-000695.txt
+531	no row in the price queue		0.433060	0.701638290	1286799	2	yes	1286799	Veris Gold Corp.	20-F	2014-05-07	https://www.sec.gov/Archives/edgar/data/1286799/0001279569-14-000788.txt
+532	no row in the price queue		0.433060	0.703741044	1310261	2	yes	1310261	POWER AIR CORP	10-K	2010-01-13	https://www.sec.gov/Archives/edgar/data/1310261/0001183740-10-000027.txt
+533	no row in the price queue		0.433060	0.752158622	1364326	2	yes	1364326	Pure Minerals, Inc.	10-K	2011-01-25	https://www.sec.gov/Archives/edgar/data/1364326/0001062993-11-000285.txt
+534	no row in the price queue		0.433060	0.784493155	913955	2	yes	913955	AURIZON MINES LTD	40-F	2013-04-02	https://www.sec.gov/Archives/edgar/data/913955/0001137171-13-000132.txt
+535	no row in the price queue		0.433060	0.805172314	1286798	2	yes	1286798	MERCATOR MINERALS LTD	40-F	2012-04-02	https://www.sec.gov/Archives/edgar/data/1286798/0000912282-12-000292.txt
+536	no row in the price queue		0.433060	0.822881258	1703253	2	yes	1703253	BEARING LITHIUM CORP.	20-F	2018-05-21	https://www.sec.gov/Archives/edgar/data/1703253/0001640334-18-001046.txt
+537	no row in the price queue		0.433060	0.840948034	1309799	2	yes	1309799	HARVEST ENERGY TRUST	20-F	2010-04-30	https://www.sec.gov/Archives/edgar/data/1309799/0001204459-10-000937.txt
+538	no row in the price queue		0.433060	0.862233803	1022518	2	yes	1022518	CARTHEW BAY TECHNOLOGIES INC	20-F	2011-12-09	https://www.sec.gov/Archives/edgar/data/1022518/0001144204-11-069083.txt
+539	no row in the price queue		0.433060	0.905096203	1042053	2	yes	1042053	DRUCKER INC	10-K	2012-09-19	https://www.sec.gov/Archives/edgar/data/1042053/0001137171-12-000380.txt
+540	no row in the price queue		0.433060	0.924726091	1632559	2	yes	1632559	New Fuel Systems Inc.	10-K	2016-04-18	https://www.sec.gov/Archives/edgar/data/1632559/0001062993-16-009023.txt
+541	no row in the price queue		0.433060	0.975949089	1027162	2	yes	1027162	ROYAL STANDARD MINERALS INC	20-F	2018-08-08	https://www.sec.gov/Archives/edgar/data/1027162/0001493152-18-011193.txt
+542	no row in the price queue		0.431379	0.085051360	1463398	2	yes	1463398	Chemspec International Ltd	20-F	2010-06-17	https://www.sec.gov/Archives/edgar/data/1463398/0001193125-10-141249.txt
+543	no row in the price queue		0.431379	0.138165136	1491496	2	yes	1491496	China Dongfang Healthcare Group Inc.	10-Q	2010-11-15	https://www.sec.gov/Archives/edgar/data/1491496/0001144204-10-060483.txt
+544	no row in the price queue		0.431379	0.163090986	1107563	2	yes	1107563	Sinoenergy CORP	10-Q	2010-08-23	https://www.sec.gov/Archives/edgar/data/1107563/0001213900-10-003524.txt
+545	no row in the price queue		0.431379	0.165721620	1465317	2	yes	1465317	DUOYUAN GLOBAL WATER INC.	20-F	2010-06-18	https://www.sec.gov/Archives/edgar/data/1465317/0000950123-10-059117.txt
+546	no row in the price queue		0.431379	0.336828787	1375494	2	yes	1375494	China Shuangji Cement Ltd.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1375494/0001013762-10-000847.txt
+547	no row in the price queue		0.431379	0.361997822	1386608	2	yes	1386608	TONGJITANG CHINESE MEDICINES CO	20-F	2010-06-30	https://www.sec.gov/Archives/edgar/data/1386608/0000950123-10-062524.txt
+548	no row in the price queue		0.431379	0.380812364	1110396	2	yes	1110396	CH LIGHTING INTERNATIONAL CORP	10-Q	2010-05-17	https://www.sec.gov/Archives/edgar/data/1110396/0001144204-10-027936.txt
+549	no row in the price queue		0.431379	0.404608426	1377895	2	yes	1377895	Tia I, Inc	10-K	2011-01-13	https://www.sec.gov/Archives/edgar/data/1377895/0001144204-11-002182.txt
+550	no row in the price queue		0.431379	0.495726910	1490460	2	yes	1490460	PRECISE STRATEGY ACQUISITION CORP. 1	10-Q	2011-02-11	https://www.sec.gov/Archives/edgar/data/1490460/0001062993-11-000526.txt
+551	no row in the price queue		0.431379	0.496604633	1550880	2	yes	1550880	Maxclean Holdings Ltd	20-F	2013-04-29	https://www.sec.gov/Archives/edgar/data/1550880/0001214659-13-002291.txt
+552	no row in the price queue		0.431379	0.509424404	1139570	2	yes	1139570	SUBAYE, INC.	10-K	2010-12-23	https://www.sec.gov/Archives/edgar/data/1139570/0001144204-10-068023.txt
+553	no row in the price queue		0.431379	0.551045692	1081944	2	yes	1081944	CHINA ORGANIC FERTILIZER, INC.	10-K	2012-12-28	https://www.sec.gov/Archives/edgar/data/1081944/0001096906-12-003071.txt
+554	no row in the price queue		0.431379	0.561635192	1399233	2	yes	1399233	A-Power Energy Generation Systems, Ltd.	20-F	2010-03-31	https://www.sec.gov/Archives/edgar/data/1399233/0001144204-10-017467.txt
+555	no row in the price queue		0.431379	0.654753702	1421526	2	yes	1421526	CHINA ELECTRIC MOTOR, INC.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1421526/0001144204-10-016950.txt
+556	no row in the price queue		0.431379	0.724978798	1500252	2	yes	1500252	SKY-MOBI Ltd	20-F	2016-04-29	https://www.sec.gov/Archives/edgar/data/1500252/0001144204-16-097361.txt
+557	no row in the price queue		0.431379	0.779666003	1326059	2	yes	1326059	China Medical Technologies, Inc.	20-F	2011-07-18	https://www.sec.gov/Archives/edgar/data/1326059/0001193125-11-190109.txt
+558	no row in the price queue		0.431379	0.781962135	1337826	2	yes	1337826	CHINA ORGANIC AGRICULTURE, INC.	10-K	2010-05-14	https://www.sec.gov/Archives/edgar/data/1337826/0001437749-10-001488.txt
+559	no row in the price queue		0.431379	0.784551070	1386607	2	yes	1386607	Qiao Xing Mobile Communication Co., Ltd.	20-F	2011-06-30	https://www.sec.gov/Archives/edgar/data/1386607/0000950123-11-063251.txt
+560	no row in the price queue		0.431379	0.805304496	1411169	2	yes	1411169	China Capital Finance Corp. Inc.	10-Q	2011-06-13	https://www.sec.gov/Archives/edgar/data/1411169/0001144204-11-035245.txt
+561	no row in the price queue		0.431379	0.807354623	1372902	2	yes	1372902	China Culture Resorts Holdings, Inc.	10-K	2011-07-22	https://www.sec.gov/Archives/edgar/data/1372902/0001144204-11-041628.txt
+562	no row in the price queue		0.431379	0.809834326	1297024	2	yes	1297024	Orsus Xelent Technologies Inc	10-K	2011-04-15	https://www.sec.gov/Archives/edgar/data/1297024/0001144204-11-022508.txt
+563	no row in the price queue		0.431379	0.881266090	1162862	2	yes	1162862	Wonder Auto Technology, Inc	10-K	2010-03-04	https://www.sec.gov/Archives/edgar/data/1162862/0001144204-10-011542.txt
+564	no row in the price queue		0.431379	0.881551718	1162747	2	yes	1162747	Puda Coal, Inc.	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/1162747/0001144204-11-015305.txt
+565	no row in the price queue		0.431379	0.896515361	766659	2	yes	766659	ENERGROUP HOLDINGS CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/766659/0001144204-10-017242.txt
+566	no row in the price queue		0.422338	0.000433415	1431659	2	yes	1431659	OSI Recovery Solutions, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431659/0001104659-11-017992.txt
+567	no row in the price queue		0.422338	0.001124551	817717	2	yes	817717	CABINET ACQUISITION CORP	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/817717/0001021432-10-000017.txt
+568	no row in the price queue		0.422338	0.001216379	1023957	2	yes	1023957	WESTERN PENNSYLVANIA ADVENTURE CAPITAL FUND	10-K	2011-02-18	https://www.sec.gov/Archives/edgar/data/1023957/0001193125-11-039682.txt
+569	no row in the price queue		0.422338	0.003966806	1156293	2	yes	1156293	International Aerospace Enterprises, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1156293/0001188112-10-000973.txt
+570	no row in the price queue		0.422338	0.004343021	724024	2	yes	724024	AMERICAN PHYSICIANS SERVICE GROUP INC	10-K	2010-03-03	https://www.sec.gov/Archives/edgar/data/724024/0001158957-10-000042.txt
+571	no row in the price queue		0.422338	0.011039681	1116694	2	yes	1116694	CAPITAL GROWTH SYSTEMS INC /FL/	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1116694/0001193125-10-073681.txt
+572	no row in the price queue		0.422338	0.011617565	1144686	2	yes	1144686	WACCAMAW BANKSHARES INC	10-K	2012-03-01	https://www.sec.gov/Archives/edgar/data/1144686/0001144204-12-012199.txt
+573	no row in the price queue		0.422338	0.012467092	1272547	2	yes	1272547	FREESCALE SEMICONDUCTOR INC	10-K	2010-02-05	https://www.sec.gov/Archives/edgar/data/1272547/0001193125-10-022620.txt
+574	no row in the price queue		0.422338	0.015627697	869369	2	yes	869369	MERIDIAN RESOURCE CORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/869369/0000950123-10-035264.txt
+575	no row in the price queue		0.422338	0.016044218	1586552	2	yes	1586552	SGREP Inc.	10-K	2014-03-26	https://www.sec.gov/Archives/edgar/data/1586552/0001021432-14-000115.txt
+576	no row in the price queue		0.422338	0.020989157	1396888	2	yes	1396888	NCOP II, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396888/0001104659-11-017992.txt
+577	no row in the price queue		0.422338	0.024735400	1128383	2	yes	1128383	NEVADA CLASSIC THOROUGHBREDS INC	10-K	2018-10-01	https://www.sec.gov/Archives/edgar/data/1128383/0001128383-18-000010.txt
+578	no row in the price queue		0.422338	0.029596848	1397293	2	yes	1397293	ALW Financial, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397293/0001104659-11-017992.txt
+579	no row in the price queue		0.422338	0.029620603	808918	2	yes	808918	EDCI HOLDINGS, INC.	10-K	2010-03-05	https://www.sec.gov/Archives/edgar/data/808918/0000808918-10-000013.txt
+580	no row in the price queue		0.422338	0.048626239	1174872	2	yes	1174872	MIDCAROLINA FINANCIAL CORP	10-K	2011-03-15	https://www.sec.gov/Archives/edgar/data/1174872/0001193125-11-067056.txt
+581	no row in the price queue		0.422338	0.049225496	1014669	2	yes	1014669	STERLING CHEMICALS INC	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/1014669/0000950123-11-020726.txt
+582	no row in the price queue		0.422338	0.052779628	1279172	2	yes	1279172	DUANE READE HOLDINGS INC	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/1279172/0001193125-10-067608.txt
+583	no row in the price queue		0.422338	0.053463059	1672888	2	yes	1672888	Opal Island Acquisition Corp	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/1672888/0001021432-18-000126.txt
+584	no row in the price queue		0.422338	0.057476685	1108185	2	yes	1108185	OCCAM NETWORKS INC/DE	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1108185/0001047469-10-001176.txt
+585	no row in the price queue		0.422338	0.059044517	1138412	2	yes	1138412	GENOPTIX INC	10-K	2010-02-25	https://www.sec.gov/Archives/edgar/data/1138412/0001193125-10-040687.txt
+586	no row in the price queue		0.422338	0.062309656	913015	2	yes	913015	TOWNSQUARE MEDIA, INC.	10-K	2010-05-14	https://www.sec.gov/Archives/edgar/data/913015/0000950123-10-049623.txt
+587	no row in the price queue		0.422338	0.066418269	1297014	2	yes	1297014	Wise Metals Group LLC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1297014/0001193125-10-073657.txt
+588	no row in the price queue		0.422338	0.070611759	1337913	2	yes	1337913	AHERN RENTALS INC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1337913/0001104659-10-017413.txt
+589	no row in the price queue		0.422338	0.078356765	1354636	2	yes	1354636	KACHING KACHING, INC.	10-K	2010-03-03	https://www.sec.gov/Archives/edgar/data/1354636/0001354488-10-000621.txt
+590	no row in the price queue		0.422338	0.078615922	1407384	2	yes	1407384	Film Department Holdings, Inc.	10-Q	2010-06-10	https://www.sec.gov/Archives/edgar/data/1407384/0000950123-10-057309.txt
+591	no row in the price queue		0.422338	0.082180467	1559050	2	yes	1559050	Fordgate Acquisition Corp	10-K	2013-04-15	https://www.sec.gov/Archives/edgar/data/1559050/0001021432-13-000119.txt
+592	no row in the price queue		0.422338	0.084065226	20	2	yes	20	K TRON INTERNATIONAL INC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/20/0000950123-10-024631.txt
+593	no row in the price queue		0.422338	0.085593417	769882	2	yes	769882	ENCOMPASS HOLDINGS, INC.	10-Q	2010-01-29	https://www.sec.gov/Archives/edgar/data/769882/0001477639-10-000012.txt
+594	no row in the price queue		0.422338	0.091892524	828747	2	yes	828747	SPORT SUPPLY GROUP, INC.	10-Q	2010-05-06	https://www.sec.gov/Archives/edgar/data/828747/0001144204-10-025013.txt
+595	no row in the price queue		0.422338	0.092107710	1050690	2	yes	1050690	MERCER INSURANCE GROUP INC	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/1050690/0000950159-11-000180.txt
+596	no row in the price queue		0.422338	0.092132178	735993	2	yes	735993	BAKBONE SOFTWARE INC	10-K	2010-06-25	https://www.sec.gov/Archives/edgar/data/735993/0001193125-10-146227.txt
+597	no row in the price queue		0.422338	0.096619743	768262	2	yes	768262	SYBASE INC	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/768262/0000950123-10-018098.txt
+598	no row in the price queue		0.422338	0.097205420	1294017	2	yes	1294017	JER Investors Trust Inc	10-K	2010-12-20	https://www.sec.gov/Archives/edgar/data/1294017/0001193125-10-283578.txt
+599	no row in the price queue		0.422338	0.098039786	1038459	2	yes	1038459	O A K FINANCIAL CORP	10-K	2010-02-12	https://www.sec.gov/Archives/edgar/data/1038459/0000926044-10-000108.txt
+600	no row in the price queue		0.422338	0.101497371	1359111	2	yes	1359111	Fox Chase Bancorp Inc	10-K	2010-03-12	https://www.sec.gov/Archives/edgar/data/1359111/0001193125-10-054738.txt
+601	no row in the price queue		0.422338	0.102477373	745456	2	yes	745456	MONROE BANCORP	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/745456/0000926274-10-000018.txt
+602	no row in the price queue		0.422338	0.102719835	1104206	2	yes	1104206	NEVTAH CAPITAL MANAGEMENT CORP	10-K	2020-04-17	https://www.sec.gov/Archives/edgar/data/1104206/0001213900-20-009401.txt
+603	no row in the price queue		0.422338	0.111737751	1537058	2	yes	1537058	Whiting USA Trust II	10-K	2018-03-22	https://www.sec.gov/Archives/edgar/data/1537058/0001537058-18-000010.txt
+604	no row in the price queue		0.422338	0.113921360	1283236	2	yes	1283236	WLG INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1283236/0001144204-11-018523.txt
+605	no row in the price queue		0.422338	0.116160945	1436612	2	yes	1436612	DJSP Enterprises, Inc.	20-F	2010-04-02	https://www.sec.gov/Archives/edgar/data/1436612/0001213900-10-001275.txt
+606	no row in the price queue		0.422338	0.116709950	916235	2	yes	916235	SONIC SOLUTIONS/CA/	10-K	2010-06-07	https://www.sec.gov/Archives/edgar/data/916235/0001144204-10-032026.txt
+607	no row in the price queue		0.422338	0.121483058	1586510	2	yes	1586510	RS Soda Holdings Inc.	10-K	2014-03-26	https://www.sec.gov/Archives/edgar/data/1586510/0001021432-14-000110.txt
+608	no row in the price queue		0.422338	0.129303326	1305399	2	yes	1305399	First Business Financial Services, Inc.	10-K	2011-03-11	https://www.sec.gov/Archives/edgar/data/1305399/0000950123-11-024864.txt
+609	no row in the price queue		0.422338	0.129662288	946842	2	yes	946842	AMBASSADORS INTERNATIONAL INC	10-K	2011-04-22	https://www.sec.gov/Archives/edgar/data/946842/0000899681-11-000145.txt
+610	no row in the price queue		0.422338	0.130021541	1394780	2	yes	1394780	Grand Monarch Holdings, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1394780/0001144204-10-020627.txt
+611	no row in the price queue		0.422338	0.130027239	1068912	2	yes	1068912	FIRST PLACE FINANCIAL CORP /DE/	10-K	2010-09-22	https://www.sec.gov/Archives/edgar/data/1068912/0001144204-10-050477.txt
+612	no row in the price queue		0.422338	0.130492026	720671	2	yes	720671	HALIFAX CORP OF VIRGINIA	10-Q	2010-02-16	https://www.sec.gov/Archives/edgar/data/720671/0000950123-10-012818.txt
+613	no row in the price queue		0.422338	0.135828811	885780	2	yes	885780	GLOBAL ENTERTAINMENT CORP	10-K	2010-09-14	https://www.sec.gov/Archives/edgar/data/885780/0001165527-10-000673.txt
+614	no row in the price queue		0.422338	0.137718432	1693691	2	yes	1693691	Golden Rush, Inc.	10-Q	2017-05-23	https://www.sec.gov/Archives/edgar/data/1693691/0001021432-17-000212.txt
+615	no row in the price queue		0.422338	0.137822227	1402364	2	yes	1402364	Ultimate Escapes, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1402364/0001144204-10-020598.txt
+616	no row in the price queue		0.422338	0.141484952	1279176	2	yes	1279176	CPI INTERNATIONAL, INC.	10-K	2010-12-10	https://www.sec.gov/Archives/edgar/data/1279176/0001279176-10-000055.txt
+617	no row in the price queue		0.422338	0.146051469	1542774	2	yes	1542774	Sentech, Inc.	10-Q	2012-05-15	https://www.sec.gov/Archives/edgar/data/1542774/0001144204-12-029379.txt
+618	no row in the price queue		0.422338	0.148672500	943653	2	yes	943653	SIPP INDUSTRIES, INC.	10-Q	2010-10-08	https://www.sec.gov/Archives/edgar/data/943653/0000943653-10-000006.txt
+619	no row in the price queue		0.422338	0.150823531	1138804	2	yes	1138804	UNICA CORP	10-Q	2010-08-05	https://www.sec.gov/Archives/edgar/data/1138804/0000950123-10-073470.txt
+620	no row in the price queue		0.422338	0.157601236	1099932	2	yes	1099932	CENTRA FINANCIAL HOLDINGS INC	10-K	2011-03-18	https://www.sec.gov/Archives/edgar/data/1099932/0000950123-11-026908.txt
+621	no row in the price queue		0.422338	0.161387503	1627515	2	yes	1627515	GOLUB CAPITAL INVESTMENT Corp	10-K	2018-11-28	https://www.sec.gov/Archives/edgar/data/1627515/0001627515-18-000080.txt
+622	no row in the price queue		0.422338	0.161815662	1176231	2	yes	1176231	SHAKA SHOES, INC.	10-K	2011-07-19	https://www.sec.gov/Archives/edgar/data/1176231/0001023175-11-000376.txt
+623	no row in the price queue		0.422338	0.163022202	1471038	2	yes	1471038	GLOBAL DEFENSE TECHNOLOGY & SYSTEMS, INC.	10-K	2011-03-11	https://www.sec.gov/Archives/edgar/data/1471038/0000950123-11-024795.txt
+624	no row in the price queue		0.422338	0.171496762	1341315	2	yes	1341315	SOUTHERN STAR ENERGY INC.	10-Q	2010-01-14	https://www.sec.gov/Archives/edgar/data/1341315/0000912282-10-000072.txt
+625	no row in the price queue		0.422338	0.172304706	1086939	2	yes	1086939	NOVAMED INC	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/1086939/0001104659-11-014617.txt
+626	no row in the price queue		0.422338	0.172612522	1432994	2	yes	1432994	Ecoemissions Solutions Inc.	10-K	2010-06-16	https://www.sec.gov/Archives/edgar/data/1432994/0001062993-10-002086.txt
+627	no row in the price queue		0.422338	0.177759494	1502628	2	yes	1502628	Northam Acquisition Corp.	10-K	2014-02-18	https://www.sec.gov/Archives/edgar/data/1502628/0001502628-14-000001.txt
+628	no row in the price queue		0.422338	0.179071386	794929	2	yes	794929	CINDERELLA TARGET VALUE ZONES INC	10-K	2019-09-18	https://www.sec.gov/Archives/edgar/data/794929/0000794929-19-000006.txt
+629	no row in the price queue		0.422338	0.180615584	840886	2	yes	840886	FIRST LITCHFIELD FINANCIAL CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/840886/0000914317-10-000549.txt
+630	no row in the price queue		0.422338	0.180846111	1397773	2	yes	1397773	JDR Holdings, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397773/0001104659-11-017992.txt
+631	no row in the price queue		0.422338	0.187266472	1321730	2	yes	1321730	Kraton Polymers LLC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1321730/0001193125-10-056996.txt
+632	no row in the price queue		0.422338	0.195126847	1644808	2	yes	1644808	Khang Gia Holding, Inc.	10-K	2016-04-13	https://www.sec.gov/Archives/edgar/data/1644808/0001021432-16-001137.txt
+633	no row in the price queue		0.422338	0.195412349	1144515	2	yes	1144515	AJS BANCORP INC	10-K	2010-03-24	https://www.sec.gov/Archives/edgar/data/1144515/0000914317-10-000472.txt
+634	no row in the price queue		0.422338	0.197427622	353567	2	yes	353567	ICO INC	10-Q	2010-02-04	https://www.sec.gov/Archives/edgar/data/353567/0000353567-10-000006.txt
+635	no row in the price queue		0.422338	0.198989189	1178575	2	yes	1178575	K-SEA TRANSPORTATION PARTNERS LP	10-K	2010-09-13	https://www.sec.gov/Archives/edgar/data/1178575/0001047469-10-008040.txt
+636	no row in the price queue		0.422338	0.199064244	1439600	2	yes	1439600	Local Insight Regatta Holdings, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1439600/0001193125-10-073631.txt
+637	no row in the price queue		0.422338	0.206350287	814055	2	yes	814055	YOUBET COM INC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/814055/0000950123-10-024790.txt
+638	no row in the price queue		0.422338	0.207954985	918112	2	yes	918112	NEUROBIOLOGICAL TECHNOLOGIES INC /CA/	10-K	2010-09-28	https://www.sec.gov/Archives/edgar/data/918112/0000950123-10-089405.txt
+639	no row in the price queue		0.422338	0.212971045	1080359	2	yes	1080359	ALLOY INC	10-K	2010-04-12	https://www.sec.gov/Archives/edgar/data/1080359/0001193125-10-081647.txt
+640	no row in the price queue		0.422338	0.213295231	1083750	2	yes	1083750	CHANDLER USA INC	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1083750/0001083750-10-000005.txt
+641	no row in the price queue		0.422338	0.217922475	2601	2	yes	2601	AEROFLEX INC	10-K	2010-09-02	https://www.sec.gov/Archives/edgar/data/2601/0001104659-10-047121.txt
+642	no row in the price queue		0.422338	0.220570459	1405045	2	yes	1405045	Easy Scripts, Inc.	10-Q	2010-02-22	https://www.sec.gov/Archives/edgar/data/1405045/0001387131-10-000213.txt
+643	no row in the price queue		0.422338	0.224220479	1579552	2	yes	1579552	Nexus Dadta Technologies Corp	10-Q	2013-11-14	https://www.sec.gov/Archives/edgar/data/1579552/0001021432-13-000284.txt
+644	no row in the price queue		0.422338	0.225184287	1067125	2	yes	1067125	NORTH SHORE AGENCY INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1067125/0001104659-10-017786.txt
+645	no row in the price queue		0.422338	0.226910187	1586551	2	yes	1586551	Trail Run Acquisition Corp	10-K	2014-03-26	https://www.sec.gov/Archives/edgar/data/1586551/0001021432-14-000122.txt
+646	no row in the price queue		0.422338	0.232128246	855906	2	yes	855906	SILICON STORAGE TECHNOLOGY INC	10-K	2010-03-18	https://www.sec.gov/Archives/edgar/data/855906/0001193125-10-059731.txt
+647	no row in the price queue		0.422338	0.234671008	1219097	2	yes	1219097	Enable Holdings, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1219097/0001144204-10-017438.txt
+648	no row in the price queue		0.422338	0.236112983	1487907	2	yes	1487907	EVER THRIVE ENERGY TECHNOLOGY CO., INC.	10-Q	2011-07-19	https://www.sec.gov/Archives/edgar/data/1487907/0001213900-11-003750.txt
+649	no row in the price queue		0.422338	0.236827944	1295172	2	yes	1295172	RiskMetrics Group Inc	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1295172/0001047469-10-001246.txt
+650	no row in the price queue		0.422338	0.238514655	1041858	2	yes	1041858	RCN CORP /DE/	10-K	2010-03-09	https://www.sec.gov/Archives/edgar/data/1041858/0000950123-10-022641.txt
+651	no row in the price queue		0.422338	0.241026837	1317872	2	yes	1317872	TomoTherapy Inc	10-K	2011-03-03	https://www.sec.gov/Archives/edgar/data/1317872/0000950123-11-021699.txt
+652	no row in the price queue		0.422338	0.243332006	1491826	2	yes	1491826	Euramerica Holdings Corp.	10-K	2011-01-28	https://www.sec.gov/Archives/edgar/data/1491826/0001491826-11-000005.txt
+653	no row in the price queue		0.422338	0.244251827	1047040	2	yes	1047040	PERKINS & MARIE CALLENDER'S INC	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/1047040/0001047040-10-000004.txt
+654	no row in the price queue		0.422338	0.246388171	1373671	2	yes	1373671	Isilon Systems, Inc.	10-K	2010-02-05	https://www.sec.gov/Archives/edgar/data/1373671/0001193125-10-023436.txt
+655	no row in the price queue		0.422338	0.246853494	1436040	2	yes	1436040	Brink's Home Security Holdings, Inc.	10-K	2010-02-24	https://www.sec.gov/Archives/edgar/data/1436040/0001193125-10-038854.txt
+656	no row in the price queue		0.422338	0.246946901	764241	2	yes	764241	INTEGRA BANK CORP	10-K	2011-03-15	https://www.sec.gov/Archives/edgar/data/764241/0001144204-11-014788.txt
+657	no row in the price queue		0.422338	0.248086766	1586611	2	yes	1586611	Smarter App World International Corp	10-K	2014-03-26	https://www.sec.gov/Archives/edgar/data/1586611/0001021432-14-000116.txt
+658	no row in the price queue		0.422338	0.248214892	99249	2	yes	99249	REGENCY AFFILIATES INC	10-K	2010-07-26	https://www.sec.gov/Archives/edgar/data/99249/0001193805-10-001984.txt
+659	no row in the price queue		0.422338	0.248917608	1097136	2	yes	1097136	SENORX INC	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/1097136/0001019687-10-000990.txt
+660	no row in the price queue		0.422338	0.250784827	1084230	2	yes	1084230	PEPSIAMERICAS INC/IL/	10-K	2010-02-22	https://www.sec.gov/Archives/edgar/data/1084230/0000950123-10-015186.txt
+661	no row in the price queue		0.422338	0.253388228	1425905	2	yes	1425905	NanoTech Entertainment, Inc.	10-Q	2010-05-25	https://www.sec.gov/Archives/edgar/data/1425905/0001144204-10-030095.txt
+662	no row in the price queue		0.422338	0.256976094	837583	2	yes	837583	GOVERNMENT TRUST 1 D	10-K	2013-03-08	https://www.sec.gov/Archives/edgar/data/837583/0001051170-13-000002.txt
+663	no row in the price queue		0.422338	0.257434249	947986	2	yes	947986	ICON CASH FLOW PARTNERS L P SEVEN	10-K	2011-03-24	https://www.sec.gov/Archives/edgar/data/947986/0000947986-11-000029.txt
+664	no row in the price queue		0.422338	0.262610858	1534101	2	yes	1534101	XTREME HEALTHCARE Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1534101/0001021432-12-000026.txt
+665	no row in the price queue		0.422338	0.269023427	1693693	2	yes	1693693	Timber Sound Acquisition Corp	10-Q	2017-11-20	https://www.sec.gov/Archives/edgar/data/1693693/0001021432-17-000374.txt
+666	no row in the price queue		0.422338	0.271522326	1077634	2	yes	1077634	IA GLOBAL INC	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/1077634/0001161697-10-000633.txt
+667	no row in the price queue		0.422338	0.274723879	1284077	2	yes	1284077	ATLANTIC COAST FEDERAL CORP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1284077/0001144204-10-017451.txt
+668	no row in the price queue		0.422338	0.280255345	1370314	2	yes	1370314	Double-Take Software, Inc.	10-K	2010-03-12	https://www.sec.gov/Archives/edgar/data/1370314/0001370314-10-000006.txt
+669	no row in the price queue		0.422338	0.280978236	1448242	2	yes	1448242	Pepper Rock Resources Corp.	10-K	2010-11-12	https://www.sec.gov/Archives/edgar/data/1448242/0001165527-10-000836.txt
+670	no row in the price queue		0.422338	0.293829448	1091530	2	yes	1091530	XM SATELLITE RADIO HOLDINGS INC	10-K	2010-02-25	https://www.sec.gov/Archives/edgar/data/1091530/0000950123-10-017183.txt
+671	no row in the price queue		0.422338	0.294918741	1293413	2	yes	1293413	Naugatuck Valley Financial Corp	10-K	2011-03-14	https://www.sec.gov/Archives/edgar/data/1293413/0001193125-11-065965.txt
+672	no row in the price queue		0.422338	0.297695135	1610794	2	yes	1610794	Green Field Energy, Inc.	10-K	2015-04-14	https://www.sec.gov/Archives/edgar/data/1610794/0001021432-15-000112.txt
+673	no row in the price queue		0.422338	0.297699490	1725917	2	yes	1725917	Hidden Forest Acquisition Corp	10-Q	2018-08-14	https://www.sec.gov/Archives/edgar/data/1725917/0001021432-18-000286.txt
+674	no row in the price queue		0.422338	0.298093142	1231074	2	yes	1231074	KOHLER CAPITAL III CORP	10-Q	2011-05-11	https://www.sec.gov/Archives/edgar/data/1231074/0001231074-11-000003.txt
+675	no row in the price queue		0.422338	0.298403342	879884	2	yes	879884	T-3 ENERGY SERVICES INC	10-K	2010-03-05	https://www.sec.gov/Archives/edgar/data/879884/0000950123-10-021686.txt
+676	no row in the price queue		0.422338	0.303769074	881665	2	yes	881665	DA-LITE SCREEN CO INC	10-K	2011-02-23	https://www.sec.gov/Archives/edgar/data/881665/0001193125-11-043297.txt
+677	no row in the price queue		0.422338	0.304064167	940510	2	yes	940510	BORDERS GROUP INC	10-K	2011-04-29	https://www.sec.gov/Archives/edgar/data/940510/0001140361-11-024036.txt
+678	no row in the price queue		0.422338	0.305149794	1502658	2	yes	1502658	Sherwood Acquisition Corp	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1502658/0001021432-11-000027.txt
+679	no row in the price queue		0.422338	0.307063157	928366	2	yes	928366	Sims Metal Management Ltd	20-F	2013-10-16	https://www.sec.gov/Archives/edgar/data/928366/0001193125-13-401021.txt
+680	no row in the price queue		0.422338	0.312253601	859792	2	yes	859792	Solar Thin Films, Inc.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/859792/0001144204-10-020607.txt
+681	no row in the price queue		0.422338	0.316633887	1470177	2	yes	1470177	Axiologix Education Corp	10-K	2011-10-14	https://www.sec.gov/Archives/edgar/data/1470177/0001517126-11-000268.txt
+682	no row in the price queue		0.422338	0.317649990	102588	2	yes	102588	SONOMAWEST HOLDINGS INC	10-K	2010-09-28	https://www.sec.gov/Archives/edgar/data/102588/0000102588-10-000006.txt
+683	no row in the price queue		0.422338	0.321373689	1879017	2	yes	1879017	Lafayette Square Far West BDC, Inc.	10-K	2022-03-25	https://www.sec.gov/Archives/edgar/data/1879017/0001879017-22-000004.txt
+684	no row in the price queue		0.422338	0.323378054	26820	2	yes	26820	PHOENIX FOOTWEAR GROUP INC	10-K	2011-04-14	https://www.sec.gov/Archives/edgar/data/26820/0001193125-11-097751.txt
+685	no row in the price queue		0.422338	0.326643793	891178	2	yes	891178	EPICOR SOFTWARE CORP	10-K	2011-03-14	https://www.sec.gov/Archives/edgar/data/891178/0001193125-11-065923.txt
+686	no row in the price queue		0.422338	0.326754439	1356628	2	yes	1356628	ViewPoint Financial Group	10-K	2010-03-04	https://www.sec.gov/Archives/edgar/data/1356628/0000950123-10-021079.txt
+687	no row in the price queue		0.422338	0.336637210	1088144	2	yes	1088144	ROME BANCORP INC	10-K	2011-03-18	https://www.sec.gov/Archives/edgar/data/1088144/0000930413-11-002044.txt
+688	no row in the price queue		0.422338	0.337551596	205462	2	yes	205462	HYNES & HOWES INSURANCE COUNSELORS INC	10-Q	2010-07-26	https://www.sec.gov/Archives/edgar/data/205462/0000205462-10-000016.txt
+689	no row in the price queue		0.422338	0.337743119	1082423	2	yes	1082423	RUBIOS RESTAURANTS INC	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/1082423/0001144204-10-016074.txt
+690	no row in the price queue		0.422338	0.338699466	1072341	2	yes	1072341	PLAYBOY ENTERPRISES INC	10-K	2010-03-12	https://www.sec.gov/Archives/edgar/data/1072341/0001140361-10-011433.txt
+691	no row in the price queue		0.422338	0.340325667	1410012	2	yes	1410012	Baron Energy Inc.	10-K	2012-08-13	https://www.sec.gov/Archives/edgar/data/1410012/0001165527-12-000846.txt
+692	no row in the price queue		0.422338	0.340725911	1366925	2	yes	1366925	Ben Franklin Financial, Inc.	10-Q	2010-11-12	https://www.sec.gov/Archives/edgar/data/1366925/0001193125-10-258384.txt
+693	no row in the price queue		0.422338	0.341072167	902272	2	yes	902272	ALDILA INC	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/902272/0001047469-10-002861.txt
+694	no row in the price queue		0.422338	0.342060942	947425	2	yes	947425	PROFESSIONAL VETERINARY PRODUCTS LTD /NE/	10-Q	2010-06-21	https://www.sec.gov/Archives/edgar/data/947425/0000950123-10-059588.txt
+695	no row in the price queue		0.422338	0.352086750	1527385	2	yes	1527385	VII Peaks Co-Optivist Income BDC II, Inc.	10-K	2018-11-06	https://www.sec.gov/Archives/edgar/data/1527385/0001144204-18-057383.txt
+696	no row in the price queue		0.422338	0.355316230	718074	2	yes	718074	NU HORIZONS ELECTRONICS CORP	10-K	2010-05-07	https://www.sec.gov/Archives/edgar/data/718074/0001144204-10-025298.txt
+697	no row in the price queue		0.422338	0.356385511	1431671	2	yes	1431671	Credit Receivables CORP I	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431671/0001104659-11-017992.txt
+698	no row in the price queue		0.422338	0.358090178	1431674	2	yes	1431674	NCOP X, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431674/0001104659-11-017992.txt
+699	no row in the price queue		0.422338	0.360841109	1315320	2	yes	1315320	InfoLogix Inc	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/1315320/0001104659-10-019919.txt
+700	no row in the price queue		0.422338	0.361070511	1084750	2	yes	1084750	NAVISITE INC	10-K	2010-10-22	https://www.sec.gov/Archives/edgar/data/1084750/0000950123-10-095253.txt
+701	no row in the price queue		0.422338	0.366397364	797574	2	yes	797574	GNB FINANCIAL SERVICES INC	10-K	2015-03-24	https://www.sec.gov/Archives/edgar/data/797574/0001104659-15-022019.txt
+702	no row in the price queue		0.422338	0.366458965	1295557	2	yes	1295557	BARE ESCENTUALS INC	10-K	2010-02-25	https://www.sec.gov/Archives/edgar/data/1295557/0001193125-10-039350.txt
+703	no row in the price queue		0.422338	0.367883637	1397295	2	yes	1397295	NCOP Financing, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397295/0001104659-11-017992.txt
+704	no row in the price queue		0.422338	0.369945717	1162245	2	yes	1162245	FPB BANCORP INC	10-K	2011-04-14	https://www.sec.gov/Archives/edgar/data/1162245/0001162245-11-000006.txt
+705	no row in the price queue		0.422338	0.371440520	1540698	2	yes	1540698	Lightwood Acquisition Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1540698/0001021432-12-000032.txt
+706	no row in the price queue		0.422338	0.371523190	1531271	2	yes	1531271	CityCenter Holdings, LLC	10-K	2013-03-14	https://www.sec.gov/Archives/edgar/data/1531271/0001104659-13-020685.txt
+707	no row in the price queue		0.422338	0.373296374	1303276	2	yes	1303276	Marquee Holdings Inc.	10-K	2010-06-15	https://www.sec.gov/Archives/edgar/data/1303276/0001047469-10-005920.txt
+708	no row in the price queue		0.422338	0.373518318	1091418	2	yes	1091418	No Borders, Inc.	10-Q	2010-11-23	https://www.sec.gov/Archives/edgar/data/1091418/0001091418-10-000005.txt
+709	no row in the price queue		0.422338	0.375939363	1610680	2	yes	1610680	Dinoco Oil, Inc	10-Q	2016-06-15	https://www.sec.gov/Archives/edgar/data/1610680/0001610680-16-000025.txt
+710	no row in the price queue		0.422338	0.380437494	1043914	2	yes	1043914	ORE PHARMACEUTICAL HOLDINGS INC.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1043914/0001157523-10-001855.txt
+711	no row in the price queue		0.422338	0.382757742	1034239	2	yes	1034239	RC2 CORP	10-K	2011-03-02	https://www.sec.gov/Archives/edgar/data/1034239/0001042167-11-000048.txt
+712	no row in the price queue		0.422338	0.400351187	1450185	2	yes	1450185	CORPORATE SECURITY CONSULTANTS INC	10-K	2010-08-11	https://www.sec.gov/Archives/edgar/data/1450185/0001078782-10-001770.txt
+713	no row in the price queue		0.422338	0.401295912	1321507	2	yes	1321507	SUPER DEAL.COM, INC.	10-K	2010-09-13	https://www.sec.gov/Archives/edgar/data/1321507/0001321507-10-000014.txt
+714	no row in the price queue		0.422338	0.401308104	1446727	2	yes	1446727	Bloggerwave, Inc.	10-K	2010-04-01	https://www.sec.gov/Archives/edgar/data/1446727/0001328759-10-000062.txt
+715	no row in the price queue		0.422338	0.405075171	21212	2	yes	21212	ALL AMERICAN GROUP INC	10-Q	2010-11-12	https://www.sec.gov/Archives/edgar/data/21212/0000021212-10-000097.txt
+716	no row in the price queue		0.422338	0.407671022	1045560	2	yes	1045560	ENHERENT CORP	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/1045560/0001193125-10-071427.txt
+717	no row in the price queue		0.422338	0.409648439	1396889	2	yes	1396889	NCOP I, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396889/0001104659-11-017992.txt
+718	no row in the price queue		0.422338	0.416291816	1222497	2	yes	1222497	MAINE & MARITIMES CORP	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/1222497/0001193125-10-067218.txt
+719	no row in the price queue		0.422338	0.421474450	1029319	2	yes	1029319	ASSET RECOVERY & MANAGEMENT CORP	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029319/0001104659-11-017992.txt
+720	no row in the price queue		0.422338	0.422708841	1559057	2	yes	1559057	Live Brands, Inc.	10-K	2013-04-15	https://www.sec.gov/Archives/edgar/data/1559057/0001021432-13-000120.txt
+721	no row in the price queue		0.422338	0.424757875	105729	2	yes	105729	WESCO FINANCIAL CORP	10-K	2011-02-28	https://www.sec.gov/Archives/edgar/data/105729/0000950123-11-019120.txt
+722	no row in the price queue		0.422338	0.426966105	1398741	2	yes	1398741	AssetCare, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1398741/0001104659-11-017992.txt
+723	no row in the price queue		0.422338	0.428016594	1143848	2	yes	1143848	LSB CORP	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1143848/0000950123-10-024476.txt
+724	no row in the price queue		0.422338	0.429917372	1105360	2	yes	1105360	SALARY. COM, INC.	10-K	2010-06-29	https://www.sec.gov/Archives/edgar/data/1105360/0001193125-10-150002.txt
+725	no row in the price queue		0.422338	0.430762822	1610795	2	yes	1610795	Summer Valley Acquisition Corp	10-K	2015-04-14	https://www.sec.gov/Archives/edgar/data/1610795/0001021432-15-000111.txt
+726	no row in the price queue		0.422338	0.432988941	883476	2	yes	883476	CRESCENT BANKING CO	10-K	2010-04-01	https://www.sec.gov/Archives/edgar/data/883476/0001193125-10-075243.txt
+727	no row in the price queue		0.422338	0.434713899	849240	2	yes	849240	HAWK CORP	10-K	2010-03-10	https://www.sec.gov/Archives/edgar/data/849240/0000950123-10-022859.txt
+728	no row in the price queue		0.422338	0.435289105	1486786	2	yes	1486786	China Manufacturing Acquisition III Corp.	10-Q	2011-04-14	https://www.sec.gov/Archives/edgar/data/1486786/0001511164-11-000029.txt
+729	no row in the price queue		0.422338	0.437610418	1192305	2	yes	1192305	LECG CORP	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1192305/0001047469-10-002167.txt
+730	no row in the price queue		0.422338	0.442604280	940181	2	yes	940181	SKILLSOFT PUBLIC LIMITED CO	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/940181/0000940181-10-000007.txt
+731	no row in the price queue		0.422338	0.445638722	1397958	2	yes	1397958	Compass Teleservices, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397958/0001104659-11-017992.txt
+732	no row in the price queue		0.422338	0.446421935	1540697	2	yes	1540697	Rezilient Direct Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1540697/0001021432-12-000030.txt
+733	no row in the price queue		0.422338	0.450423089	1361579	2	yes	1361579	Virtual Radiologic CORP	10-K	2010-02-19	https://www.sec.gov/Archives/edgar/data/1361579/0000950123-10-014227.txt
+734	no row in the price queue		0.422338	0.451348187	1486788	2	yes	1486788	China Clean Energy Acquisition Corp.	10-K	2011-08-31	https://www.sec.gov/Archives/edgar/data/1486788/0001511164-11-000071.txt
+735	no row in the price queue		0.422338	0.455758407	1222792	2	yes	1222792	VIBE RECORDS, INC. NEVADA	10-K	2012-01-11	https://www.sec.gov/Archives/edgar/data/1222792/0001437749-12-000411.txt
+736	no row in the price queue		0.422338	0.456470998	1491831	2	yes	1491831	Neptunus Ventures, Inc.	10-K	2012-02-09	https://www.sec.gov/Archives/edgar/data/1491831/0001491831-12-000001.txt
+737	no row in the price queue		0.422338	0.458002795	1375814	2	yes	1375814	MxEnergy Holdings Inc	10-K	2010-09-28	https://www.sec.gov/Archives/edgar/data/1375814/0001104659-10-050293.txt
+738	no row in the price queue		0.422338	0.465797116	1362120	2	yes	1362120	Pinnacle Gas Resources, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1362120/0001047469-10-003049.txt
+739	no row in the price queue		0.422338	0.468240232	1662672	2	yes	1662672	Perry Hill Acquisition Corp	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/1662672/0001021432-18-000128.txt
+740	no row in the price queue		0.422338	0.468987568	1364436	2	yes	1364436	ZipGlobal Holdings, Inc.	10-K	2010-06-29	https://www.sec.gov/Archives/edgar/data/1364436/0001144204-10-035632.txt
+741	no row in the price queue		0.422338	0.476295171	1540701	2	yes	1540701	Timberwood Acquisition Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1540701/0001021432-12-000035.txt
+742	no row in the price queue		0.422338	0.476924314	1079574	2	yes	1079574	ROYAL INVEST INTERNATIONAL CORP.	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1079574/0001178924-10-000039.txt
+743	no row in the price queue		0.422338	0.481761404	821536	2	yes	821536	HEARUSA INC	10-K	2011-04-11	https://www.sec.gov/Archives/edgar/data/821536/0001144204-11-021298.txt
+744	no row in the price queue		0.422338	0.485352759	1431669	2	yes	1431669	Union Settlement Administrator, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431669/0001104659-11-017992.txt
+745	no row in the price queue		0.422338	0.486113602	1143997	2	yes	1143997	Trinity Capital Partners Inc.	10-Q	2020-07-31	https://www.sec.gov/Archives/edgar/data/1143997/0001213900-20-019502.txt
+746	no row in the price queue		0.422338	0.486250881	1681292	2	yes	1681292	Robin Street Acquisition Corp	10-K	2017-04-10	https://www.sec.gov/Archives/edgar/data/1681292/0001021432-17-000118.txt
+747	no row in the price queue		0.422338	0.486517188	1623022	2	yes	1623022	ECI Canada, Inc.	10-K	2015-03-31	https://www.sec.gov/Archives/edgar/data/1623022/0001021432-15-000104.txt
+748	no row in the price queue		0.422338	0.490380563	1263400	2	yes	1263400	CRANE EQUIPMENT & SERVICE INC	10-K	2010-05-28	https://www.sec.gov/Archives/edgar/data/1263400/0001140361-10-023475.txt
+749	no row in the price queue		0.422338	0.491636383	1368961	2	yes	1368961	Allegiant Professional Business Services, Inc.	10-K	2010-01-06	https://www.sec.gov/Archives/edgar/data/1368961/0001019687-10-000026.txt
+750	no row in the price queue		0.422338	0.492570598	1478914	2	yes	1478914	China High Technology Acquisition Corp.	10-K	2011-04-07	https://www.sec.gov/Archives/edgar/data/1478914/0001511164-11-000019.txt
+751	no row in the price queue		0.422338	0.493131209	1420836	2	yes	1420836	Kurrant Mobile Catering, Inc.	10-K	2010-02-01	https://www.sec.gov/Archives/edgar/data/1420836/0001079974-10-000053.txt
+752	no row in the price queue		0.422338	0.504859134	1391723	2	yes	1391723	Sloud Inc	10-K	2010-03-24	https://www.sec.gov/Archives/edgar/data/1391723/0001086380-10-000015.txt
+753	no row in the price queue		0.422338	0.505872536	721237	2	yes	721237	NOBEL LEARNING COMMUNITIES INC	10-K	2010-09-16	https://www.sec.gov/Archives/edgar/data/721237/0001193125-10-211489.txt
+754	no row in the price queue		0.422338	0.514065300	1029715	2	yes	1029715	OSI PORTFOLIO SERVICES INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029715/0001104659-11-017992.txt
+755	no row in the price queue		0.422338	0.515993548	1431673	2	yes	1431673	Tempest Recovery Services, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431673/0001104659-11-017992.txt
+756	no row in the price queue		0.422338	0.520196518	1502638	2	yes	1502638	SGreenTech Group Ltd	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/1502638/0001021432-11-000030.txt
+757	no row in the price queue		0.422338	0.521109699	1396892	2	yes	1396892	NCOP/Marlin, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396892/0001104659-11-017992.txt
+758	no row in the price queue		0.422338	0.523612161	1368506	2	yes	1368506	R&R ACQUISITION X, INC	10-K	2010-09-23	https://www.sec.gov/Archives/edgar/data/1368506/0001144204-10-050677.txt
+759	no row in the price queue		0.422338	0.524102738	87799	2	yes	87799	TRANSTECH INDUSTRIES INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/87799/0000087799-10-000003.txt
+760	no row in the price queue		0.422338	0.526388145	1108058	2	yes	1108058	MICROTUNE INC	10-K	2010-02-16	https://www.sec.gov/Archives/edgar/data/1108058/0001193125-10-032492.txt
+761	no row in the price queue		0.422338	0.526393531	726845	2	yes	726845	CAPITAL GOLD CORP	10-K	2010-10-14	https://www.sec.gov/Archives/edgar/data/726845/0001144204-10-053844.txt
+762	no row in the price queue		0.422338	0.530541585	1483055	2	yes	1483055	AJ Acquisition Corp. II, Inc.	10-K	2011-05-17	https://www.sec.gov/Archives/edgar/data/1483055/0001213900-11-002748.txt
+763	no row in the price queue		0.422338	0.531298515	1396884	2	yes	1396884	NCOP VI, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396884/0001104659-11-017992.txt
+764	no row in the price queue		0.422338	0.531310215	1610839	2	yes	1610839	Winter Valley Acquisition Corp	10-Q	2014-11-17	https://www.sec.gov/Archives/edgar/data/1610839/0001021432-14-000276.txt
+765	no row in the price queue		0.422338	0.534645938	863680	2	yes	863680	Cardiogenesis Corp /CA	10-K	2011-03-21	https://www.sec.gov/Archives/edgar/data/863680/0000950123-11-027363.txt
+766	no row in the price queue		0.422338	0.537008232	912030	2	yes	912030	TORCH ENERGY ROYALTY TRUST	10-K	2014-02-03	https://www.sec.gov/Archives/edgar/data/912030/0001193125-14-033204.txt
+767	no row in the price queue		0.422338	0.537639790	1295879	2	yes	1295879	CommunitySouth Financial CORP	10-K	2010-03-01	https://www.sec.gov/Archives/edgar/data/1295879/0001104659-10-010397.txt
+768	no row in the price queue		0.422338	0.538644849	1263074	2	yes	1263074	PORTEC RAIL PRODUCTS INC	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1263074/0000950123-10-024758.txt
+769	no row in the price queue		0.422338	0.549137652	276400	2	yes	276400	BANCINSURANCE CORP	10-K	2010-03-01	https://www.sec.gov/Archives/edgar/data/276400/0000950123-10-019244.txt
+770	no row in the price queue		0.422338	0.551697322	1579550	2	yes	1579550	Mountainwalk Acquisition Corp	10-Q	2013-11-14	https://www.sec.gov/Archives/edgar/data/1579550/0001021432-13-000273.txt
+771	no row in the price queue		0.422338	0.551972407	1429859	2	yes	1429859	THERAPY CELLS INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1429859/0001092306-10-000208.txt
+772	no row in the price queue		0.422338	0.552909670	706465	2	yes	706465	HENRY COUNTY BANCSHARES INC	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/706465/0001387131-11-000480.txt
+773	no row in the price queue		0.422338	0.553222247	1303804	2	yes	1303804	Reef Global Energy IV, L.P.	10-K	2010-04-02	https://www.sec.gov/Archives/edgar/data/1303804/0001144204-10-018351.txt
+774	no row in the price queue		0.422338	0.553398989	786344	2	yes	786344	GAINSCO INC	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/786344/0001193125-10-073212.txt
+775	no row in the price queue		0.422338	0.556263243	1559060	2	yes	1559060	Treegate Acquisition Corp	10-K	2013-04-15	https://www.sec.gov/Archives/edgar/data/1559060/0001021432-13-000124.txt
+776	no row in the price queue		0.422338	0.558078882	1063561	2	yes	1063561	PROSPECT MEDICAL HOLDINGS INC	10-K	2010-12-20	https://www.sec.gov/Archives/edgar/data/1063561/0001047469-10-010504.txt
+777	no row in the price queue		0.422338	0.574887662	1644761	2	yes	1644761	Soul Delicious3 Corp.	10-K	2016-04-13	https://www.sec.gov/Archives/edgar/data/1644761/0001021432-16-001134.txt
+778	no row in the price queue		0.422338	0.576256950	1913721	2	yes	1913721	AGTB Private BDC	10-Q	2022-11-10	https://www.sec.gov/Archives/edgar/data/1913721/0001913721-22-000026.txt
+779	no row in the price queue		0.422338	0.576888305	709255	2	yes	709255	TEXTRON FINANCIAL CORP	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/709255/0000950123-11-020273.txt
+780	no row in the price queue		0.422338	0.577037946	1162638	2	yes	1162638	CNB BANCORP INC/VA	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1162638/0001193125-11-084024.txt
+781	no row in the price queue		0.422338	0.580094677	1292580	2	yes	1292580	SI Financial Group, Inc.	10-K	2010-03-24	https://www.sec.gov/Archives/edgar/data/1292580/0001193125-10-065846.txt
+782	no row in the price queue		0.422338	0.581268003	1410703	2	yes	1410703	Danvers Bancorp, Inc.	10-K	2011-03-15	https://www.sec.gov/Archives/edgar/data/1410703/0001047469-11-002162.txt
+783	no row in the price queue		0.422338	0.581640245	805054	2	yes	805054	TECHTEAM GLOBAL INC	10-Q	2010-11-09	https://www.sec.gov/Archives/edgar/data/805054/0001144204-10-058674.txt
+784	no row in the price queue		0.422338	0.582370478	1100313	2	yes	1100313	STRATEGIC PARTNERS INC	10-K	2011-01-18	https://www.sec.gov/Archives/edgar/data/1100313/0001023175-11-000019.txt
+785	no row in the price queue		0.422338	0.584042783	1015483	2	yes	1015483	DYNAMEX INC	10-K	2010-09-22	https://www.sec.gov/Archives/edgar/data/1015483/0000950123-10-088167.txt
+786	no row in the price queue		0.422338	0.586129474	1431670	2	yes	1431670	University Accounting Service, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431670/0001104659-11-017992.txt
+787	no row in the price queue		0.422338	0.593062835	1844684	2	yes	1844684	NC SLF Inc.	10-K	2022-03-11	https://www.sec.gov/Archives/edgar/data/1844684/0001628280-22-005860.txt
+788	no row in the price queue		0.422338	0.593893425	1467233	2	yes	1467233	Green Carbon Technologies Corp.	10-K	2010-10-13	https://www.sec.gov/Archives/edgar/data/1467233/0001144204-10-053463.txt
+789	no row in the price queue		0.422338	0.595620856	1323115	2	yes	1323115	Cardiac Science CORP	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/1323115/0000950123-10-024929.txt
+790	no row in the price queue		0.422338	0.600610528	1540700	2	yes	1540700	Roundwood Acquisition Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1540700/0001021432-12-000033.txt
+791	no row in the price queue		0.422338	0.613325857	34151	2	yes	34151	JO-ANN STORES INC	10-K	2011-03-10	https://www.sec.gov/Archives/edgar/data/34151/0000950123-11-023956.txt
+792	no row in the price queue		0.422338	0.614463441	54502	2	yes	54502	KINDER MORGAN, INC.	10-K	2010-03-08	https://www.sec.gov/Archives/edgar/data/54502/0000054502-10-000002.txt
+793	no row in the price queue		0.422338	0.620820884	1338916	2	yes	1338916	DYNCORP INTERNATIONAL INC.	10-K	2010-06-04	https://www.sec.gov/Archives/edgar/data/1338916/0001193125-10-133106.txt
+794	no row in the price queue		0.422338	0.624820665	1040416	2	yes	1040416	INSPIRE PHARMACEUTICALS INC	10-K	2011-02-25	https://www.sec.gov/Archives/edgar/data/1040416/0001193125-11-047354.txt
+795	no row in the price queue		0.422338	0.625818633	919583	2	yes	919583	Strasbaugh	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/919583/0001019687-10-001240.txt
+796	no row in the price queue		0.422338	0.630465726	874482	2	yes	874482	UNION NATIONAL FINANCIAL CORP / PA	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/874482/0001144204-11-019210.txt
+797	no row in the price queue		0.422338	0.633142529	1540699	2	yes	1540699	Hardwood Acquisition Corp	10-K	2012-03-28	https://www.sec.gov/Archives/edgar/data/1540699/0001021432-12-000031.txt
+798	no row in the price queue		0.422338	0.633427435	1586654	2	yes	1586654	American-Swiss Capital, Inc.	10-K	2015-04-14	https://www.sec.gov/Archives/edgar/data/1586654/0001021432-15-000115.txt
+799	no row in the price queue		0.422338	0.638985531	1674786	2	yes	1674786	GUGGENHEIM CREDIT INCOME FUND 2021	10-K	2017-03-24	https://www.sec.gov/Archives/edgar/data/1674786/0001674786-17-000005.txt
+800	no row in the price queue		0.422338	0.639988829	74273	2	yes	74273	OLD STONE CORP	10-K	2012-05-22	https://www.sec.gov/Archives/edgar/data/74273/0001144204-12-031276.txt
+801	no row in the price queue		0.422338	0.643875773	1029630	2	yes	1029630	GS FINANCIAL CORP	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029630/0001065407-11-000226.txt
+802	no row in the price queue		0.422338	0.648332323	1409941	2	yes	1409941	Southfield Energy CORP	10-K	2010-04-08	https://www.sec.gov/Archives/edgar/data/1409941/0001144204-10-019102.txt
+803	no row in the price queue		0.422338	0.650747427	709878	2	yes	709878	UNIVERSAL AMERICAN CORP.	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/709878/0001047469-11-001585.txt
+804	no row in the price queue		0.422338	0.651920604	1179352	2	yes	1179352	Behringer Harvard Mid-Term Value Enhancement Liquidating	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1179352/0001144204-10-017330.txt
+805	no row in the price queue		0.422338	0.653195431	1029315	2	yes	1029315	OSI COLLECTION SERVICES INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029315/0001104659-11-017992.txt
+806	no row in the price queue		0.422338	0.655570094	842900	2	yes	842900	GOVERNMENT TRUST 2 F	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/842900/0001051170-11-000002.txt
+807	no row in the price queue		0.422338	0.657759014	1397246	2	yes	1397246	RMH Teleservices Asia Pacific, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397246/0001104659-11-017992.txt
+808	no row in the price queue		0.422338	0.658404056	943061	2	yes	943061	US ONCOLOGY INC	10-K	2010-03-04	https://www.sec.gov/Archives/edgar/data/943061/0001193125-10-047932.txt
+809	no row in the price queue		0.422338	0.662256650	921549	2	yes	921549	TRICO MARINE SERVICES INC	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/921549/0000950123-10-025299.txt
+810	no row in the price queue		0.422338	0.663034229	1286045	2	yes	1286045	GENERAL NUTRITION CENTERS, INC.	10-K	2011-02-25	https://www.sec.gov/Archives/edgar/data/1286045/0001047469-11-001421.txt
+811	no row in the price queue		0.422338	0.663883183	1009463	2	yes	1009463	GLOBAL MED TECHNOLOGIES INC	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/1009463/0000950123-10-025178.txt
+812	no row in the price queue		0.422338	0.664023463	897861	2	yes	897861	FIRST STATE BANCORPORATION	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/897861/0001193125-10-073335.txt
+813	no row in the price queue		0.422338	0.664551396	1443105	2	yes	1443105	Supatcha Resources Inc.	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/1443105/0001144204-10-037814.txt
+814	no row in the price queue		0.422338	0.670934944	1169424	2	yes	1169424	PACIFIC STATE BANCORP	10-K	2010-04-16	https://www.sec.gov/Archives/edgar/data/1169424/0001169424-10-000010.txt
+815	no row in the price queue		0.422338	0.672064266	1083318	2	yes	1083318	INTERACTIVE INTELLIGENCE INC	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/1083318/0001083318-11-000010.txt
+816	no row in the price queue		0.422338	0.674227216	1397292	2	yes	1397292	NCOCRM Funding, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397292/0001104659-11-017992.txt
+817	no row in the price queue		0.422338	0.687009023	1681312	2	yes	1681312	Heron Street Acquisition Corp	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/1681312/0001021432-18-000124.txt
+818	no row in the price queue		0.422338	0.688094790	1045739	2	yes	1045739	ETELOS, INC.	10-K	2010-03-17	https://www.sec.gov/Archives/edgar/data/1045739/0001104659-10-014818.txt
+819	no row in the price queue		0.422338	0.691028959	1623028	2	yes	1623028	Montbriar, Inc.	10-K	2016-04-27	https://www.sec.gov/Archives/edgar/data/1623028/0001021432-16-001223.txt
+820	no row in the price queue		0.422338	0.691482272	1509228	2	yes	1509228	SandRidge Mississippian Trust I	10-K	2018-03-09	https://www.sec.gov/Archives/edgar/data/1509228/0001509228-18-000005.txt
+821	no row in the price queue		0.422338	0.692472923	1644823	2	yes	1644823	Riding Ridge Acquisition Corp	10-K	2016-04-13	https://www.sec.gov/Archives/edgar/data/1644823/0001021432-16-001133.txt
+822	no row in the price queue		0.422338	0.692491760	799526	2	yes	799526	FLANDERS CORP	10-K	2010-03-23	https://www.sec.gov/Archives/edgar/data/799526/0001193125-10-063332.txt
+823	no row in the price queue		0.422338	0.696487182	1431664	2	yes	1431664	PAE Leasing, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431664/0001104659-11-017992.txt
+824	no row in the price queue		0.422338	0.697231318	215639	2	yes	215639	DVL INC /DE/	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/215639/0001193805-10-000894.txt
+825	no row in the price queue		0.422338	0.708274322	734089	2	yes	734089	DRAYTON RICHDALE CORP	10-K	2011-03-14	https://www.sec.gov/Archives/edgar/data/734089/0000734089-11-000004.txt
+826	no row in the price queue		0.422338	0.708815172	1118941	2	yes	1118941	ENDWAVE CORP	10-K	2011-02-25	https://www.sec.gov/Archives/edgar/data/1118941/0000950123-11-018526.txt
+827	no row in the price queue		0.422338	0.718379701	1623020	2	yes	1623020	Aquilarts, Inc.	10-K	2015-03-31	https://www.sec.gov/Archives/edgar/data/1623020/0001021432-15-000105.txt
+828	no row in the price queue		0.422338	0.719491184	101116	2	yes	101116	UNITED COMPONENTS INC	10-K	2010-03-19	https://www.sec.gov/Archives/edgar/data/101116/0001144204-10-014539.txt
+829	no row in the price queue		0.422338	0.720643889	1486994	2	yes	1486994	NCOP XII, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1486994/0001104659-11-017992.txt
+830	no row in the price queue		0.422338	0.726796926	1431672	2	yes	1431672	Systems & Services Technology, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431672/0001104659-11-017992.txt
+831	no row in the price queue		0.422338	0.737355066	764843	2	yes	764843	SEDONA CORP	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/764843/0001104659-10-019913.txt
+832	no row in the price queue		0.422338	0.739014442	1079028	2	yes	1079028	VARIAN INC	10-Q	2010-05-12	https://www.sec.gov/Archives/edgar/data/1079028/0001193125-10-116737.txt
+833	no row in the price queue		0.422338	0.740017077	1368507	2	yes	1368507	R&R ACQUISITION IX, INC	10-K	2010-09-23	https://www.sec.gov/Archives/edgar/data/1368507/0001144204-10-050675.txt
+834	no row in the price queue		0.422338	0.742851610	1360944	2	yes	1360944	ONE EARTH ENERGY LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1360944/0000950123-11-031593.txt
+835	no row in the price queue		0.422338	0.751913524	898660	2	yes	898660	STATION CASINOS INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/898660/0001047469-11-003009.txt
+836	no row in the price queue		0.422338	0.754996740	1397531	2	yes	1397531	NCO Funding, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397531/0001104659-11-017992.txt
+837	no row in the price queue		0.422338	0.762044366	1561528	2	yes	1561528	NF Investment Corp.	10-K	2017-03-22	https://www.sec.gov/Archives/edgar/data/1561528/0001193125-17-090987.txt
+838	no row in the price queue		0.422338	0.768528536	1029318	2	yes	1029318	OSI EDUCATION SERVICES INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029318/0001104659-11-017992.txt
+839	no row in the price queue		0.422338	0.769654576	916230	2	yes	916230	PROTECTION ONE INC	10-K	2010-03-24	https://www.sec.gov/Archives/edgar/data/916230/0001047469-10-002636.txt
+840	no row in the price queue		0.422338	0.771010800	1662671	2	yes	1662671	Scott Hill Acquisition Corp	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/1662671/0001021432-18-000127.txt
+841	no row in the price queue		0.422338	0.771192129	1271808	2	yes	1271808	VENTURE LENDING & LEASING IV INC	10-K	2011-03-25	https://www.sec.gov/Archives/edgar/data/1271808/0001271808-11-000002.txt
+842	no row in the price queue		0.422338	0.772707541	1431665	2	yes	1431665	Perimeter Credit, L.L.C.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431665/0001104659-11-017992.txt
+843	no row in the price queue		0.422338	0.774513192	1662633	2	yes	1662633	Global Marine Minerals, Inc.	10-K	2016-08-02	https://www.sec.gov/Archives/edgar/data/1662633/0001021432-16-001418.txt
+844	no row in the price queue		0.422338	0.774682276	723889	2	yes	723889	MICROFLUIDICS INTERNATIONAL CORP	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/723889/0001047469-10-002865.txt
+845	no row in the price queue		0.422338	0.778090609	1263401	2	yes	1263401	AUDUBON EUROPE S A R L	10-Q	2010-01-29	https://www.sec.gov/Archives/edgar/data/1263401/0001005229-10-000008.txt
+846	no row in the price queue		0.422338	0.789852901	1095276	2	yes	1095276	TIGRENT INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1095276/0001104659-11-017812.txt
+847	no row in the price queue		0.422338	0.790199351	1382041	2	yes	1382041	Preferential Equities Corp.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1382041/0001221508-11-000002.txt
+848	no row in the price queue		0.422338	0.792980895	1298521	2	yes	1298521	Trubion Pharmaceuticals, Inc	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1298521/0000950123-10-024662.txt
+849	no row in the price queue		0.422338	0.794407559	1046817	2	yes	1046817	COMPASS INTERNATIONAL SERVICES CORP	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1046817/0001104659-11-017992.txt
+850	no row in the price queue		0.422338	0.795185157	874444	2	yes	874444	RETAIL VENTURES INC	10-K	2011-03-28	https://www.sec.gov/Archives/edgar/data/874444/0000950123-11-029783.txt
+851	no row in the price queue		0.422338	0.796584829	894267	2	yes	894267	COWLITZ BANCORPORATION	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/894267/0001193125-10-073121.txt
+852	no row in the price queue		0.422338	0.797308646	1610074	2	yes	1610074	GLP Financing II, Inc.	10-K	2015-02-27	https://www.sec.gov/Archives/edgar/data/1610074/0001575965-15-000004.txt
+853	no row in the price queue		0.422338	0.799324459	1084876	2	yes	1084876	RAE SYSTEMS INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1084876/0000950123-11-031625.txt
+854	no row in the price queue		0.422338	0.799557525	1444313	2	yes	1444313	LADYBUG RESOURCE GROUP, INC.	10-K	2010-10-12	https://www.sec.gov/Archives/edgar/data/1444313/0001078782-10-002292.txt
+855	no row in the price queue		0.422338	0.809068386	910646	2	yes	910646	OMOPLATA CORP.	10-Q	2010-11-17	https://www.sec.gov/Archives/edgar/data/910646/0000910646-10-000006.txt
+856	no row in the price queue		0.422338	0.811395757	928911	2	yes	928911	CASCADE FINANCIAL CORP	10-K	2011-03-25	https://www.sec.gov/Archives/edgar/data/928911/0000928911-11-000010.txt
+857	no row in the price queue		0.422338	0.813567949	275858	2	yes	275858	Optelecom-NKF, Inc.	10-K	2010-03-30	https://www.sec.gov/Archives/edgar/data/275858/0001047469-10-002965.txt
+858	no row in the price queue		0.422338	0.814030946	1431662	2	yes	1431662	Outsourcing Solutions Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431662/0001104659-11-017992.txt
+859	no row in the price queue		0.422338	0.819936048	1006637	2	yes	1006637	TICKETMASTER ENTERTAINMENT LLC	10-K	2010-02-25	https://www.sec.gov/Archives/edgar/data/1006637/0001047469-10-001369.txt
+860	no row in the price queue		0.422338	0.820482103	66479	2	yes	66479	MILLIPORE CORP /MA	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/66479/0001193125-10-042703.txt
+861	no row in the price queue		0.422338	0.825705706	766004	2	yes	766004	SBARRO INC	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/766004/0001193125-10-068771.txt
+862	no row in the price queue		0.422338	0.828516089	1542706	2	yes	1542706	Constella Group, LLC	10-Q	2012-05-15	https://www.sec.gov/Archives/edgar/data/1542706/0001144204-12-029379.txt
+863	no row in the price queue		0.422338	0.829137321	1374756	2	yes	1374756	Oritani Financial Corp.	10-Q	2010-05-10	https://www.sec.gov/Archives/edgar/data/1374756/0000950123-10-047370.txt
+864	no row in the price queue		0.422338	0.831033637	1283073	2	yes	1283073	Answers CORP	10-K	2011-03-17	https://www.sec.gov/Archives/edgar/data/1283073/0001283073-11-000007.txt
+865	no row in the price queue		0.422338	0.831320145	1302901	2	yes	1302901	HOME FEDERAL BANCORP, INC. OF LOUISIANA	10-K	2010-09-03	https://www.sec.gov/Archives/edgar/data/1302901/0000950123-10-083891.txt
+866	no row in the price queue		0.422338	0.836857626	1401434	2	yes	1401434	North Penn Bancorp Inc	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1401434/0001144204-11-018721.txt
+867	no row in the price queue		0.422338	0.841595429	1359055	2	yes	1359055	Buckeye GP Holdings L.P.	10-K	2010-03-02	https://www.sec.gov/Archives/edgar/data/1359055/0000950123-10-020084.txt
+868	no row in the price queue		0.422338	0.844115852	1384086	2	yes	1384086	Oak Tree Educational Partners, Inc.	10-K	2011-04-12	https://www.sec.gov/Archives/edgar/data/1384086/0001144204-11-021539.txt
+869	no row in the price queue		0.422338	0.848660593	1397247	2	yes	1397247	FCA Funding, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397247/0001104659-11-017992.txt
+870	no row in the price queue		0.422338	0.852204383	1392922	2	yes	1392922	Hometown Bancorp,Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1392922/0000914317-10-000547.txt
+871	no row in the price queue		0.422338	0.854904407	1022570	2	yes	1022570	CARDIMA INC	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/1022570/0001013762-10-000621.txt
+872	no row in the price queue		0.422338	0.854930585	1093885	2	yes	1093885	SONICWALL INC	10-K	2010-03-05	https://www.sec.gov/Archives/edgar/data/1093885/0001093885-10-000006.txt
+873	no row in the price queue		0.422338	0.880778555	934280	2	yes	934280	CYBERSOURCE CORP	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/934280/0001193125-10-042764.txt
+874	no row in the price queue		0.422338	0.881801140	1534098	2	yes	1534098	Rosewood Acquisition Corp	10-K	2012-04-09	https://www.sec.gov/Archives/edgar/data/1534098/0001021432-12-000048.txt
+875	no row in the price queue		0.422338	0.883846627	1275791	2	yes	1275791	MediaMind Technologies Inc.	10-K	2011-03-08	https://www.sec.gov/Archives/edgar/data/1275791/0001178913-11-000710.txt
+876	no row in the price queue		0.422338	0.885230086	1376067	2	yes	1376067	Venture Lending & Leasing V, Inc.	10-K	2014-03-21	https://www.sec.gov/Archives/edgar/data/1376067/0001376067-14-000002.txt
+877	no row in the price queue		0.422338	0.886415373	1366540	2	yes	1366540	Grace 3, Inc.	10-Q	2010-05-19	https://www.sec.gov/Archives/edgar/data/1366540/0001144204-10-029027.txt
+878	no row in the price queue		0.422338	0.892084692	1002531	2	yes	1002531	TOLLGRADE COMMUNICATIONS INC \PA\	10-K	2011-03-10	https://www.sec.gov/Archives/edgar/data/1002531/0000950123-11-024007.txt
+879	no row in the price queue		0.422338	0.892899190	1281696	2	yes	1281696	BMP Sunstone CORP	10-K	2010-03-15	https://www.sec.gov/Archives/edgar/data/1281696/0001193125-10-057014.txt
+880	no row in the price queue		0.422338	0.896010043	1431661	2	yes	1431661	OSI Support Services, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431661/0001104659-11-017992.txt
+881	no row in the price queue		0.422338	0.897953221	1502656	2	yes	1502656	Bristol Rhace Natural Resource Corp	10-K	2012-03-30	https://www.sec.gov/Archives/edgar/data/1502656/0001021432-12-000038.txt
+882	no row in the price queue		0.422338	0.899917329	912888	2	yes	912888	VITAL IMAGES INC	10-K	2011-03-14	https://www.sec.gov/Archives/edgar/data/912888/0000912888-11-000007.txt
+883	no row in the price queue		0.422338	0.900993424	1496903	2	yes	1496903	OICCO ACQUISITION III, INC.	10-Q	2012-01-30	https://www.sec.gov/Archives/edgar/data/1496903/0001078782-12-000245.txt
+884	no row in the price queue		0.422338	0.901256696	1281223	2	yes	1281223	SENSUS USA INC	10-K	2010-05-10	https://www.sec.gov/Archives/edgar/data/1281223/0001193125-10-113705.txt
+885	no row in the price queue		0.422338	0.905373823	1398633	2	yes	1398633	POLAR WIRELESS CORP.	10-K	2010-08-16	https://www.sec.gov/Archives/edgar/data/1398633/0001477932-10-000527.txt
+886	no row in the price queue		0.422338	0.906749045	1041665	2	yes	1041665	PMA CAPITAL CORP	10-K	2010-03-16	https://www.sec.gov/Archives/edgar/data/1041665/0000950159-10-000207.txt
+887	no row in the price queue		0.422338	0.908058294	40518	2	yes	40518	GENERAL DATACOMM INDUSTRIES INC	10-K	2010-01-13	https://www.sec.gov/Archives/edgar/data/40518/0001144204-10-001813.txt
+888	no row in the price queue		0.422338	0.911079183	1422127	2	yes	1422127	Bethesda C0701, Inc.	10-Q	2010-05-12	https://www.sec.gov/Archives/edgar/data/1422127/0001144204-10-026424.txt
+889	no row in the price queue		0.422338	0.913720822	909992	2	yes	909992	BEARD CO /OK	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/909992/0000909334-10-000088.txt
+890	no row in the price queue		0.422338	0.915410766	1478913	2	yes	1478913	China Education Acquisition Corp.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1478913/0001511164-11-000013.txt
+891	no row in the price queue		0.422338	0.916615289	30140	2	yes	30140	LASERCARD CORP	10-K	2010-06-15	https://www.sec.gov/Archives/edgar/data/30140/0001188112-10-001641.txt
+892	no row in the price queue		0.422338	0.923664625	23341	2	yes	23341	CONGOLEUM CORP	10-K	2010-03-19	https://www.sec.gov/Archives/edgar/data/23341/0001171520-10-000214.txt
+893	no row in the price queue		0.422338	0.924551977	1371011	2	yes	1371011	Switch & Data Facilities Company, Inc.	10-K	2010-02-22	https://www.sec.gov/Archives/edgar/data/1371011/0001193125-10-036368.txt
+894	no row in the price queue		0.422338	0.926499973	1396882	2	yes	1396882	NCOP VIII, LLC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1396882/0001104659-11-017992.txt
+895	no row in the price queue		0.422338	0.930772574	1360555	2	yes	1360555	Stanley, Inc.	10-K	2010-05-20	https://www.sec.gov/Archives/edgar/data/1360555/0001047469-10-005472.txt
+896	no row in the price queue		0.422338	0.932272347	1085734	2	yes	1085734	BLOCKBUSTER INC	10-K	2011-07-13	https://www.sec.gov/Archives/edgar/data/1085734/0001193125-11-186981.txt
+897	no row in the price queue		0.422338	0.935413435	12355	2	yes	12355	BLACK & DECKER CORP	10-K	2010-02-19	https://www.sec.gov/Archives/edgar/data/12355/0000012355-10-000010.txt
+898	no row in the price queue		0.422338	0.935481467	1397294	2	yes	1397294	NCO Holdings, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1397294/0001104659-11-017992.txt
+899	no row in the price queue		0.422338	0.936444152	872545	2	yes	872545	MCINTOSH BANCSHARES INC /GA/	10-K	2010-03-26	https://www.sec.gov/Archives/edgar/data/872545/0001193125-10-068441.txt
+900	no row in the price queue		0.422338	0.936486843	1385436	2	yes	1385436	III TO I MARITIME PARTNERS CAYMAN I LP	10-K	2011-08-31	https://www.sec.gov/Archives/edgar/data/1385436/0001144204-11-050709.txt
+901	no row in the price queue		0.422338	0.938280249	1282393	2	yes	1282393	BIOFORM MEDICAL INC	10-Q	2010-02-16	https://www.sec.gov/Archives/edgar/data/1282393/0001193125-10-031967.txt
+902	no row in the price queue		0.422338	0.939815673	795757	2	yes	795757	DAVIDSON GROWTH PLUS LP	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/795757/0000711642-10-000107.txt
+903	no row in the price queue		0.422338	0.940074587	1109219	2	yes	1109219	DEFI GLOBAL, INC	10-K	2010-05-18	https://www.sec.gov/Archives/edgar/data/1109219/0001091818-10-000203.txt
+904	no row in the price queue		0.422338	0.945548860	1125536	2	yes	1125536	CONVERA Corp	10-K	2010-05-18	https://www.sec.gov/Archives/edgar/data/1125536/0001125536-10-000010.txt
+905	no row in the price queue		0.422338	0.951919623	65358	2	yes	65358	UNITED CAPITAL CORP /DE/	10-K	2011-03-30	https://www.sec.gov/Archives/edgar/data/65358/0000921895-11-000645.txt
+906	no row in the price queue		0.422338	0.954360145	923808	2	yes	923808	MACC PEI LIQUIDATING TRUST	10-K	2015-10-30	https://www.sec.gov/Archives/edgar/data/923808/0001140361-15-039053.txt
+907	no row in the price queue		0.422338	0.956635429	754597	2	yes	754597	HABERSHAM BANCORP	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/754597/0001140361-10-013990.txt
+908	no row in the price queue		0.422338	0.958022197	1644819	2	yes	1644819	UNITED ENERGIES DEVELOPMENT Corp	10-K	2018-04-17	https://www.sec.gov/Archives/edgar/data/1644819/0001021432-18-000130.txt
+909	no row in the price queue		0.422338	0.962303662	1405419	2	yes	1405419	GULFSTREAM INTERNATIONAL GROUP INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1405419/0001354488-10-001197.txt
+910	no row in the price queue		0.422338	0.962990143	47035	2	yes	47035	HERLEY INDUSTRIES INC /NEW	10-K	2010-10-14	https://www.sec.gov/Archives/edgar/data/47035/0001193125-10-229534.txt
+911	no row in the price queue		0.422338	0.966297563	1356711	2	yes	1356711	CPG INTERNATIONAL INC.	10-K	2010-03-25	https://www.sec.gov/Archives/edgar/data/1356711/0001356711-10-000010.txt
+912	no row in the price queue		0.422338	0.967155141	1031980	2	yes	1031980	NOTIFY TECHNOLOGY CORP	10-K	2010-12-21	https://www.sec.gov/Archives/edgar/data/1031980/0001144204-10-067444.txt
+913	no row in the price queue		0.422338	0.972100127	1122099	2	yes	1122099	VILLAGEEDOCS INC	10-K	2010-04-15	https://www.sec.gov/Archives/edgar/data/1122099/0001144204-10-020487.txt
+914	no row in the price queue		0.422338	0.972167598	823072	2	yes	823072	Tirex CORP	10-K	2011-03-01	https://www.sec.gov/Archives/edgar/data/823072/0001204459-11-000553.txt
+915	no row in the price queue		0.422338	0.976245928	1324570	2	yes	1324570	Volcom Inc	10-K	2011-03-16	https://www.sec.gov/Archives/edgar/data/1324570/0001193125-11-068691.txt
+916	no row in the price queue		0.422338	0.977333967	1426804	2	yes	1426804	Laufer Bridge Enterprises, Inc.	10-K	2010-01-13	https://www.sec.gov/Archives/edgar/data/1426804/0001078782-10-000068.txt
+917	no row in the price queue		0.422338	0.979102246	1375083	2	yes	1375083	Meruelo Maddux Properties, Inc.	10-K	2010-06-21	https://www.sec.gov/Archives/edgar/data/1375083/0001375083-10-000014.txt
+918	no row in the price queue		0.422338	0.979491224	1283552	2	yes	1283552	JACKSON HEWITT TAX SERVICE INC	10-K	2010-07-14	https://www.sec.gov/Archives/edgar/data/1283552/0001193125-10-158336.txt
+919	no row in the price queue		0.422338	0.979820044	1334127	2	yes	1334127	Harry & David Holdings, Inc.	10-K	2010-09-16	https://www.sec.gov/Archives/edgar/data/1334127/0001193125-10-211365.txt
+920	no row in the price queue		0.422338	0.982862188	1364085	2	yes	1364085	Mirant North America, LLC	10-K	2010-02-26	https://www.sec.gov/Archives/edgar/data/1364085/0001193125-10-041621.txt
+921	no row in the price queue		0.422338	0.983270909	1431658	2	yes	1431658	OSI Outsourcing Services International, Inc.	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1431658/0001104659-11-017992.txt
+922	no row in the price queue		0.422338	0.983582355	1023516	2	yes	1023516	EF Johnson Technologies, Inc.	10-K	2010-03-31	https://www.sec.gov/Archives/edgar/data/1023516/0001047469-10-003063.txt
+923	no row in the price queue		0.422338	0.984503943	1029390	2	yes	1029390	PROFESSIONAL RECOVERIES INC	10-K	2011-03-31	https://www.sec.gov/Archives/edgar/data/1029390/0001104659-11-017992.txt
+924	no row in the price queue		0.422338	0.996403907	1125057	2	yes	1125057	ENCORE ACQUISITION CO	10-K	2010-02-25	https://www.sec.gov/Archives/edgar/data/1125057/0000950123-10-016609.txt
+925	no row in the price queue		0.422338	0.997069654	742054	2	yes	742054	CADENCE FINANCIAL CORP	10-K	2010-03-29	https://www.sec.gov/Archives/edgar/data/742054/0001193125-10-069617.txt
+926	no row in the price queue		0.373219	0.935035972	1123661	2	yes	1123661	SYNGENTA AG	20-F	2017-02-16	https://www.sec.gov/Archives/edgar/data/1123661/0000950103-17-001494.txt
+927	no row in the price queue		0.345268	0.099847784	1042134	2	yes	1042134	CHORDIANT SOFTWARE INC	10-Q	2010-01-28	https://www.sec.gov/Archives/edgar/data/1042134/0001042134-10-000006.txt

@@ -1,0 +1,294 @@
+company_number	rule_in_the_list	outcome	reason	fiscal_year_ends_with_a_value	currencies	values_set_aside_by_stage_6	values_without_a_rate_into_US_dollars	example_of_a_value_that_cannot_be_converted
+3453	R2	put back	values in one currency	18	USD	0	0	
+6769	R4	put back	values in one currency	17	USD	0	0	
+7039	R4	put back	values in one currency	13	USD	0	0	
+7332	R4	put back	values in one currency	17	USD	0	0	
+13156	R4	put back	values in one currency	16	USD	0	0	
+40545	R4	put back	values in one currency	19	USD	0	0	
+56978	R4	put back	values in one currency	18	USD	0	0	
+98246	R4	put back	values in one currency	12	USD	0	0	
+311471	R4	put back	values in one currency	5	USD	0	0	
+313838	R4	put back	values in one currency	18	JPY	0	0	
+749098	R4	put back	values in one currency	17	USD	0	0	
+766421	R2	put back	values in one currency; 2 values that cannot be converted are set aside and flagged	18	USD	2	0	C08 total: purchase obligations, fiscal year end 2022-12-31: 240.00 aircraft
+790652	R4	put back	values in one currency	25	USD	0	0	
+793628	R4	put back	values in one currency	10	CNY	0	0	
+813639	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+814904	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	12	CAD USD	0	0	
+816159	R2	put back	values in one currency	9	USD	0	0	
+820313	R4	put back	values in one currency	19	USD	0	0	
+835403	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	GBP USD	0	0	
+844538	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	14	CAD USD	0	0	
+846546	R4	put back	values in one currency	19	USD	0	0	
+849395	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	EUR USD	0	0	
+855654	R4	put back	values in one currency	14	USD	0	0	
+865415	R4	put back	values in one currency	5	USD	0	0	
+868822	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+872589	R4	put back	values in one currency	18	USD	0	0	
+875045	R4	put back	values in one currency	19	USD	0	0	
+879526	R4	put back	values in one currency	17	USD	0	0	
+882361	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CAD USD	0	0	
+884247	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	15	CAD USD	0	0	
+884614	R4	put back	values in one currency	19	USD	0	0	
+885740	R4	put back	values in one currency	16	USD	0	0	
+899460	R4	put back	values in one currency	34	USD	0	0	
+904851	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	ARS USD	0	0	
+923796	R4	put back	values in one currency	18	USD	0	0	
+927761	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	23	CHF EUR	0	0	
+930157	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	GBP USD	0	0	
+932470	R4	put back	values in one currency	11	ARS	0	0	
+938323	R4	put back	values in one currency	11	GBP	0	0	
+949858	R4	put back	values in one currency	17	USD	0	0	
+1001838	R4	put back	values in one currency	19	USD	0	0	
+1004530	R4	put back	values in one currency	6	CAD	0	0	
+1009922	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	CAD USD	0	0	
+1020569	R4	put back	values in one currency	18	USD	0	0	
+1023514	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	USD ZAR	0	0	
+1027662	R4	put back	values in one currency	4	ILS	0	0	
+1037962	R4	put back	values in one currency	3	EUR	0	0	
+1038683	R4	put back	values in one currency	10	EUR	0	0	
+1041934	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	EUR USD	0	0	
+1045986	R4	put back	values in one currency	16	USD	0	0	
+1048055	R4	put back	values in one currency	7	HKD	0	0	
+1049659	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	BRL USD	0	0	
+1060990	R4	put back	values in one currency	7	USD	0	0	
+1061630	R4	put back	values in one currency	17	USD	0	0	
+1068084	R4	put back	values in one currency	3	EUR	0	0	
+1076378	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	MXN USD	0	0	
+1076784	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CNY USD	0	0	
+1080709	R3	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	14	CHF USD	0	0	
+1081568	R4	put back	values in one currency	5	CAD	0	0	
+1098880	R4	put back	values in one currency	14	USD	0	0	
+1098996	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	28	CNY USD	0	0	
+1111863	R4	put back	values in one currency	13	USD	0	0	
+1115837	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	RUB USD	0	0	
+1116578	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	GBP USD	0	0	
+1124198	R4	put back	values in one currency	19	USD	0	0	
+1126874	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	CAD USD	0	0	
+1128173	R4	put back	values in one currency	6	ARS	0	0	
+1129928	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CAD USD	0	0	
+1158387	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1158838	R4	put back	values in one currency	7	JPY	0	0	
+1159019	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1164771	R4	put back	values in one currency	10	CAD	0	0	
+1165002	R4	put back	values in one currency	17	USD	0	0	
+1168981	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1172724	R4	put back	values in one currency	19	USD	0	0	
+1173313	R3	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	19	TWD USD	0	0	
+1173643	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CAD USD	0	0	
+1174169	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	CAD USD	0	0	
+1175596	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1178377	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	KRW USD	0	0	
+1179821	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	CAD USD	0	0	
+1191070	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	AUD USD	0	0	
+1211805	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	ILS USD	0	0	
+1231346	R4	put back	values in one currency	10	CAD	0	0	
+1235468	R4	put back	values in one currency	18	USD	0	0	
+1257640	R4	put back	values in one currency	17	USD	0	0	
+1259942	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1285786	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1294404	R4	put back	values in one currency	16	USD	0	0	
+1294662	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	CAD USD	0	0	
+1296774	R4	put back	values in one currency	17	CNY	0	0	
+1302362	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	14	RUB USD	0	0	
+1304409	R4	put back	values in one currency	15	USD	0	0	
+1321851	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	CNY USD	0	0	
+1323885	R4	put back	values in one currency	17	USD	0	0	
+1329394	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	18	TWD USD	0	0	
+1333141	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	19	EUR USD	0	0	
+1333274	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	EUR USD	0	0	
+1333513	R4	put back	values in one currency	7	USD	0	0	
+1334325	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	12	EUR USD	0	0	
+1340677	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CAD USD	0	0	
+1345016	R4	put back	values in one currency	16	USD	0	0	
+1347557	R4	put back	values in one currency	10	MXN	0	0	
+1350593	R4	put back	values in one currency	19	USD	0	0	
+1358654	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	20	CAD USD	0	0	
+1362988	R2	put back	values in one currency; 1 values that cannot be converted are set aside and flagged	17	USD	1	0	C08 total: purchase obligations, fiscal year end 2011-12-31: 1.00 Aircraft
+1364128	R4	put back	values in one currency	6	CAD	0	0	
+1368275	R4	put back	values in one currency	12	USD	0	0	
+1371541	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CNY USD	0	0	
+1375205	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	22	CAD USD	0	0	
+1381074	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	20	CNY USD	0	0	
+1385799	R4	put back	values in one currency	17	USD	0	0	
+1389034	R4	put back	values in one currency	16	USD	0	0	
+1394029	R4	put back	values in one currency	11	CNY	0	0	
+1398453	R4	put back	values in one currency	16	USD	0	0	
+1401395	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1402902	R4	put back	values in one currency	5	BRL	0	0	
+1409036	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1409175	R4	put back	values in one currency	15	USD	0	0	
+1410181	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1413257	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CNY USD	0	0	
+1414295	R4	put back	values in one currency	4	USD	0	0	
+1415020	R4	put back	values in one currency	8	USD	0	0	
+1417370	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CNY USD	0	0	
+1421642	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	2	CAD USD	0	0	
+1422105	R4	put back	values in one currency	7	USD	0	0	
+1423417	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	AUD USD	0	0	
+1424768	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	EUR USD	0	0	
+1424864	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	19	CAD USD	0	0	
+1430162	R4	put back	values in one currency	7	BRL	0	0	
+1434265	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	DKK USD	0	0	
+1442620	R4	put back	values in one currency	16	CNY	0	0	
+1444192	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CAD USD	0	0	
+1447028	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	CAD USD	0	0	
+1450973	R3	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CNY USD	0	0	
+1463000	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	CAD USD	0	0	
+1464165	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	18	CAD USD	0	0	
+1469395	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	ARS USD	0	0	
+1470683	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CNY USD	0	0	
+1474835	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	CAD USD	0	0	
+1479615	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	GBP USD	0	0	
+1481513	R4	put back	values in one currency	17	CNY	0	0	
+1487843	R4	put back	values in one currency	9	USD	0	0	
+1489136	R4	put back	values in one currency	9	USD	0	0	
+1494558	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	CNY USD	0	0	
+1497165	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1499543	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	CNY USD	0	0	
+1501010	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	3	CAD USD	0	0	
+1502555	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CAD USD	0	0	
+1510130	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	EUR USD	0	0	
+1513845	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	17	RUB USD	0	0	
+1514597	R4	put back	values in one currency	10	CAD	0	0	
+1517496	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	15	CNY USD	0	0	
+1520504	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	MXN USD	0	0	
+1525494	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CNY USD	0	0	
+1529192	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	CNY USD	0	0	
+1530238	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	16	CNY USD	0	0	
+1537137	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CAD USD	0	0	
+1538789	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1551206	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1561694	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	USD ZAR	0	0	
+1563411	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	EUR USD	0	0	
+1572621	R3	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	PEN USD	0	0	
+1576914	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	USD ZAR	0	0	
+1588084	R4	put back	values in one currency	13	USD	0	0	
+1592560	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	14	CNY USD	0	0	
+1597680	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CNY USD	0	0	
+1597835	R4	put back	values in one currency	14	CNY	0	0	
+1599298	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	GBP USD	0	0	
+1601936	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	CHF USD	0	0	
+1609804	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	EUR USD	0	0	
+1610520	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CHF USD	0	0	
+1610601	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	14	CNY USD	0	0	
+1610820	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CAD USD	0	0	
+1611747	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	ILS USD	0	0	
+1613780	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	EUR USD	0	0	
+1616212	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1616291	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CNY USD	0	0	
+1627272	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1628808	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+1631487	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	ILS USD	0	0	
+1631761	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	CNY USD	0	0	
+1633438	R4	put back	values in one currency	9	INR	0	0	
+1637736	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+1640251	R4	put back	values in one currency	10	USD	0	0	
+1651311	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	EUR USD	0	0	
+1653821	R4	put back	values in one currency	8	USD	0	0	
+1656472	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CAD USD	0	0	
+1657312	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	GBP USD	0	0	
+1659494	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	12	CNY USD	0	0	
+1659520	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CAD USD	0	0	
+1660046	R4	put back	values in one currency	10	AUD	0	0	
+1668438	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	AUD USD	0	0	
+1671502	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	ILS USD	0	0	
+1671927	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	GBP USD	0	0	
+1680228	R6	stays out	R6: no fiscal year end with values that can be true together	0		0	0	
+1684425	R4	put back	values in one currency	11	USD	0	0	
+1689662	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	EUR USD	0	0	
+1695519	R4	put back	values in one currency	6	CAD	0	0	
+1697862	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	EUR USD	0	0	
+1698039	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	EUR USD	0	0	
+1701963	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+1705338	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	EUR USD	0	0	
+1707919	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	13	NZD USD	0	0	
+1716338	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CNY USD	0	0	
+1719714	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	GBP USD	0	0	
+1720446	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	11	CNY USD	0	0	
+1722380	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CNY USD	0	0	
+1722387	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CAD USD	0	0	
+1722606	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CAD USD	0	0	
+1725123	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	CNY USD	0	0	
+1728190	R4	put back	values in one currency	10	CNY	0	0	
+1734768	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1737422	R4	put back	values in one currency	5	CNY	0	0	
+1737806	R4	put back	values in one currency	10	CNY	0	0	
+1741534	R4	put back	values in one currency	10	USD	0	0	
+1750019	R4	put back	values in one currency	5	USD	0	0	
+1753673	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CNY USD	0	0	
+1754323	R4	put back	values in one currency	10	USD	0	0	
+1756708	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	EUR USD	0	0	
+1762303	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	10	AUD USD	0	0	
+1762506	R4	put back	values in one currency	7	USD	0	0	
+1769731	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	HKD USD	0	0	
+1771885	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+1773250	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	CAD USD	0	0	
+1778016	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CNY USD	0	0	
+1780652	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	9	CNY USD	0	0	
+1780731	R4	put back	values in one currency	8	USD	0	0	
+1783407	R4	put back	values in one currency	9	CNY	0	0	
+1785680	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CNY USD	0	0	
+1789299	R4	put back	values in one currency	8	CNY	0	0	
+1791725	R4	put back	values in one currency	8	USD	0	0	
+1793862	R4	put back	values in one currency	7	CNY	0	0	
+1796514	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CNY USD	0	0	
+1809691	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	HKD USD	0	0	
+1813783	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	CAD USD	0	0	
+1814067	R4	put back	values in one currency	8	CNY	0	0	
+1815021	R4	put back	values in one currency	8	CNY	0	0	
+1815436	R4	put back	values in one currency	3	AUD	0	0	
+1817740	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1819074	R4	put back	values in one currency	5	CAD	0	0	
+1819794	R1	put back	values in one currency	6	EUR	0	0	
+1826376	R4	put back	values in one currency	6	USD	0	0	
+1826660	R4	put back	values in one currency	7	USD	0	0	
+1828316	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	EUR USD	0	0	
+1830487	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	EUR USD	0	0	
+1834048	R4	put back	values in one currency	7	BRL	0	0	
+1834974	R4	put back	values in one currency	5	USD	0	0	
+1834975	R4	put back	values in one currency	4	USD	0	0	
+1835268	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	CNY USD	0	0	
+1840425	R4	put back	values in one currency	5	USD	0	0	
+1841209	R4	put back	values in one currency	6	USD	0	0	
+1841675	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	GBP USD	0	0	
+1845123	R4	put back	values in one currency	5	USD	0	0	
+1845842	R4	put back	values in one currency	3	CAD	0	0	
+1848309	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1849296	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	GBP USD	0	0	
+1851682	R4	put back	values in one currency	4	CNY	0	0	
+1852551	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	AUD USD	0	0	
+1859795	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	8	AUD USD	0	0	
+1861974	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CNY USD	0	0	
+1868995	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	7	BRL USD	0	0	
+1873723	R4	put back	values in one currency	3	USD	0	0	
+1877333	R4	put back	values in one currency	6	CNY	0	0	
+1892500	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1896084	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	AUD USD	0	0	
+1898643	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	AUD USD	0	0	
+1903995	R4	put back	values in one currency	6	USD	0	0	
+1904856	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CAD USD	0	0	
+1913510	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	USD VND	0	0	
+1920092	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	3	AUD USD	0	0	
+1922097	R4	put back	values in one currency	5	EUR	0	0	
+1930021	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	CAD USD	0	0	
+1932770	R4	put back	values in one currency	6	CNY	0	0	
+1936258	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	6	EUR USD	0	0	
+1938186	R4	put back	values in one currency	6	CNY	0	0	
+1939965	R4	put back	values in one currency	5	EUR	0	0	
+1944399	R4	put back	values in one currency	6	JPY	0	0	
+1944552	R4	put back	values in one currency	4	USD	0	0	
+1944712	R4	put back	values in one currency	4	USD	0	0	
+1960208	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	AUD EUR	0	0	
+1966233	R4	put back	values in one currency	3	USD	0	0	
+1968043	R4	put back	values in one currency	4	USD	0	0	
+1975641	R4	put back	values in one currency	4	CNY	0	0	
+1976443	R4	put back	values in one currency	4	USD	0	0	
+1978527	R4	put back	values in one currency	5	USD	0	0	
+2003061	R4	put back	values in one currency	4	CNY	0	0	
+2007191	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	AUD USD	0	0	
+2011458	R4	put back	values in one currency	3	USD	0	0	
+2012600	R4	put back	values in one currency	3	USD	0	0	
+2015691	R3	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	5	CNY USD	0	0	
+2023153	R1	put back	values in 2 currencies, every one of which can be converted into U.S. dollars	4	SGD USD	0	0	
+2038378	R4	put back	values in one currency	4	USD	0	0	

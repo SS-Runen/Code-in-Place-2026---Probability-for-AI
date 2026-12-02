@@ -1,0 +1,293 @@
+company_number	rule_in_the_list	reason
+3453	R2	values in one currency
+6769	R4	values in one currency
+7039	R4	values in one currency
+7332	R4	values in one currency
+13156	R4	values in one currency
+40545	R4	values in one currency
+56978	R4	values in one currency
+98246	R4	values in one currency
+311471	R4	values in one currency
+313838	R4	values in one currency
+749098	R4	values in one currency
+766421	R2	values in one currency; 2 values that cannot be converted are set aside and flagged
+790652	R4	values in one currency
+793628	R4	values in one currency
+813639	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+814904	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+816159	R2	values in one currency
+820313	R4	values in one currency
+835403	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+844538	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+846546	R4	values in one currency
+849395	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+855654	R4	values in one currency
+865415	R4	values in one currency
+868822	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+872589	R4	values in one currency
+875045	R4	values in one currency
+879526	R4	values in one currency
+882361	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+884247	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+884614	R4	values in one currency
+885740	R4	values in one currency
+899460	R4	values in one currency
+904851	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+923796	R4	values in one currency
+927761	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+930157	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+932470	R4	values in one currency
+938323	R4	values in one currency
+949858	R4	values in one currency
+1001838	R4	values in one currency
+1004530	R4	values in one currency
+1009922	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1020569	R4	values in one currency
+1023514	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1027662	R4	values in one currency
+1037962	R4	values in one currency
+1038683	R4	values in one currency
+1041934	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1045986	R4	values in one currency
+1048055	R4	values in one currency
+1049659	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1060990	R4	values in one currency
+1061630	R4	values in one currency
+1068084	R4	values in one currency
+1076378	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1076784	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1080709	R3	values in 2 currencies, every one of which can be converted into U.S. dollars
+1081568	R4	values in one currency
+1098880	R4	values in one currency
+1098996	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1111863	R4	values in one currency
+1115837	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1116578	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1124198	R4	values in one currency
+1126874	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1128173	R4	values in one currency
+1129928	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1158387	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1158838	R4	values in one currency
+1159019	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1164771	R4	values in one currency
+1165002	R4	values in one currency
+1168981	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1172724	R4	values in one currency
+1173313	R3	values in 2 currencies, every one of which can be converted into U.S. dollars
+1173643	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1174169	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1175596	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1178377	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1179821	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1191070	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1211805	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1231346	R4	values in one currency
+1235468	R4	values in one currency
+1257640	R4	values in one currency
+1259942	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1285786	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1294404	R4	values in one currency
+1294662	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1296774	R4	values in one currency
+1302362	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1304409	R4	values in one currency
+1321851	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1323885	R4	values in one currency
+1329394	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1333141	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1333274	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1333513	R4	values in one currency
+1334325	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1340677	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1345016	R4	values in one currency
+1347557	R4	values in one currency
+1350593	R4	values in one currency
+1358654	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1362988	R2	values in one currency; 1 values that cannot be converted are set aside and flagged
+1364128	R4	values in one currency
+1368275	R4	values in one currency
+1371541	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1375205	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1381074	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1385799	R4	values in one currency
+1389034	R4	values in one currency
+1394029	R4	values in one currency
+1398453	R4	values in one currency
+1401395	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1402902	R4	values in one currency
+1409036	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1409175	R4	values in one currency
+1410181	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1413257	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1414295	R4	values in one currency
+1415020	R4	values in one currency
+1417370	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1421642	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1422105	R4	values in one currency
+1423417	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1424768	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1424864	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1430162	R4	values in one currency
+1434265	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1442620	R4	values in one currency
+1444192	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1447028	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1450973	R3	values in 2 currencies, every one of which can be converted into U.S. dollars
+1463000	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1464165	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1469395	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1470683	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1474835	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1479615	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1481513	R4	values in one currency
+1487843	R4	values in one currency
+1489136	R4	values in one currency
+1494558	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1497165	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1499543	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1501010	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1502555	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1510130	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1513845	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1514597	R4	values in one currency
+1517496	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1520504	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1525494	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1529192	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1530238	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1537137	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1538789	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1551206	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1561694	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1563411	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1572621	R3	values in 2 currencies, every one of which can be converted into U.S. dollars
+1576914	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1588084	R4	values in one currency
+1592560	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1597680	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1597835	R4	values in one currency
+1599298	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1601936	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1609804	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1610520	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1610601	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1610820	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1611747	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1613780	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1616212	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1616291	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1627272	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1628808	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1631487	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1631761	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1633438	R4	values in one currency
+1637736	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1640251	R4	values in one currency
+1651311	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1653821	R4	values in one currency
+1656472	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1657312	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1659494	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1659520	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1660046	R4	values in one currency
+1668438	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1671502	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1671927	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1684425	R4	values in one currency
+1689662	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1695519	R4	values in one currency
+1697862	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1698039	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1701963	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1705338	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1707919	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1716338	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1719714	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1720446	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1722380	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1722387	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1722606	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1725123	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1728190	R4	values in one currency
+1734768	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1737422	R4	values in one currency
+1737806	R4	values in one currency
+1741534	R4	values in one currency
+1750019	R4	values in one currency
+1753673	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1754323	R4	values in one currency
+1756708	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1762303	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1762506	R4	values in one currency
+1769731	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1771885	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1773250	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1778016	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1780652	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1780731	R4	values in one currency
+1783407	R4	values in one currency
+1785680	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1789299	R4	values in one currency
+1791725	R4	values in one currency
+1793862	R4	values in one currency
+1796514	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1809691	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1813783	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1814067	R4	values in one currency
+1815021	R4	values in one currency
+1815436	R4	values in one currency
+1817740	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1819074	R4	values in one currency
+1819794	R1	values in one currency
+1826376	R4	values in one currency
+1826660	R4	values in one currency
+1828316	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1830487	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1834048	R4	values in one currency
+1834974	R4	values in one currency
+1834975	R4	values in one currency
+1835268	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1840425	R4	values in one currency
+1841209	R4	values in one currency
+1841675	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1845123	R4	values in one currency
+1845842	R4	values in one currency
+1848309	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1849296	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1851682	R4	values in one currency
+1852551	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1859795	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1861974	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1868995	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1873723	R4	values in one currency
+1877333	R4	values in one currency
+1892500	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1896084	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1898643	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1903995	R4	values in one currency
+1904856	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1913510	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1920092	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1922097	R4	values in one currency
+1930021	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1932770	R4	values in one currency
+1936258	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1938186	R4	values in one currency
+1939965	R4	values in one currency
+1944399	R4	values in one currency
+1944552	R4	values in one currency
+1944712	R4	values in one currency
+1960208	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+1966233	R4	values in one currency
+1968043	R4	values in one currency
+1975641	R4	values in one currency
+1976443	R4	values in one currency
+1978527	R4	values in one currency
+2003061	R4	values in one currency
+2007191	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+2011458	R4	values in one currency
+2012600	R4	values in one currency
+2015691	R3	values in 2 currencies, every one of which can be converted into U.S. dollars
+2023153	R1	values in 2 currencies, every one of which can be converted into U.S. dollars
+2038378	R4	values in one currency
