@@ -633,6 +633,33 @@ checks += [
     ("K31", f"the {c19_rows} rows with C19, current liabilities from the lines of the balance sheet (entry 493): values that are not the result table's for the row and report or not the line they name, and values of the result table for a row's own report that were not placed", c19_faults, 0),
     ("K28", f"the current section of each report (option B, entry 479): pairs of company and report named by a value of the item values ({len(named_reports)}) without a row in stage 6's table, and rows of the company table whose report has a row there and whose column is empty", (sections_missing, section_cells_empty), (0, 0)),
 ]
+# ---- Zeros read from a dash (added 2026-12-02 by Claude Fable 5.2; decision record, entries 564 to 568): the helper file `Dashes not resolved.tsv` against the table that the build writes, and the cells of the
+# dashes that were not taken as zero. The helper file is written by `General tools/build_measure_tables.py unresolved-dashes`; a failure of K32 after a new build means that it has to be written again.
+from collections import Counter   # noqa: E402 (kept beside the two checks that use it)
+
+dash_table_path, dash_helper_path = TABLES / "zeros read from a dash in report text, each with its verdict.tsv", PROJECT / "Dashes not resolved.tsv"
+dash_rows = list(table(dash_table_path)) if dash_table_path.is_file() else []
+dash_key = lambda row, reason: (row["company_number"], row["table"], row["fiscal_year_end_or_year"], row["column_or_item"], row[reason])
+dashes_not_taken = Counter(dash_key(row, "verdict") for row in dash_rows if row["taken_as_zero"] != "yes")
+dashes_listed = Counter(dash_key(row, "why_not_resolved") for row in table(dash_helper_path)) if dash_helper_path.is_file() else Counter()
+DASH_CELLS = {"C02": "C02_total_assets", "C03": "C03_equity", "H03": "H03_total_liabilities", "C17": "C17_current_liabilities", "C18": "C18_noncurrent_liabilities"}
+cells_not_taken: dict[tuple[str, str], set[str]] = defaultdict(set)
+numbers_not_taken: set[tuple[str, str, str]] = set()
+for row in dash_rows:
+    if row["taken_as_zero"] == "yes":
+        continue
+    if row["table"] == "company measures by fiscal year.tsv":
+        cells_not_taken[(row["company_number"], row["fiscal_year_end_or_year"])].add(DASH_CELLS[row["column_or_item"].split(" ")[0]])
+    else:
+        numbers_not_taken.add((row["company_number"], row["fiscal_year_end_or_year"], row["column_or_item"]))
+cells_still_zero = sum(1 for row in wide for column in cells_not_taken.get((row["company_number"], row["fiscal_year_end"]), ()) if row[column] != "" and float(row[column]) == 0)
+numbers_still_zero = sum(1 for row in table(TABLES / "company values from report text.tsv")
+                         if (row["company_number"], row["year"], row["item"]) in numbers_not_taken and row["number_with_its_sign"].strip() != "" and float(row["number_with_its_sign"]) == 0)
+checks += [
+    ("K32", f"the helper file of dashes not resolved against the {len(dash_rows)} zeros read from a dash that the build lists ({sum(dashes_not_taken.values())} of them not taken as zero): such dashes that the helper file lacks, and rows of the helper file that are no such dash",
+     (sum((dashes_not_taken - dashes_listed).values()), sum((dashes_listed - dashes_not_taken).values())), (0, 0)),
+    ("K33", f"the {sum(dashes_not_taken.values())} dashes not taken as zero: cells of the company table, and numbers of the table of values from report text, that still hold a zero for them", (cells_still_zero, numbers_still_zero), (0, 0)),
+]
 failed = 0
 for identifier, what, counted, stated in checks:
     if identifier == PLANT:

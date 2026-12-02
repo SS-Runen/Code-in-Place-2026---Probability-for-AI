@@ -76,6 +76,17 @@ Command companies
       no non-current total was read (the rule of stage 6); report_read_again, the accession number of the report. H03_total_liabilities_calculated_as_total_assets_less_equity stays as it was. Since then the column missing
       also lists H03 (neither read nor calculated), C17 (not read) and C18 (neither read nor calculated), and the notes name a row where total liabilities as read differ by more than 0.5 percent from total assets less
       equity, or from current plus non-current liabilities as read.
+  `zeros read from a dash in report text, each with its verdict.tsv` (added 2026-12-02 by Claude Fable 5.2 at the student's order; decision record, entries 564 and 565): the reader reads a dash that stands
+      alone in a row of a statement as the number 0. Such a 0 is taken as a value, in the company table and among the liabilities read again, only where a sum of the same balance sheet confirms it with values
+      that were not themselves read from a dash (dash_verdicts); otherwise it is a value not found: the cell stays empty and nothing is worked out from it. A zero printed with a digit is taken as before.
+      The table has one row for each such zero of both tables: the company and its side, the table and the fiscal year end or year, the column or item, the reading and the report, the year of the column read,
+      how the number is printed, the verdict, whether it is taken as zero, the sum that decided, and the kept text of the row.
+      The values of the text run answered by agents or accepted by the two program readers (since 2026-12-02, entries 567 and 568; text_run_dashes): a zero among them is looked up in the row of the report that
+      it names, in the report texts on disk. Printed with a digit it stays. Printed as a dash it stays only where a sum of the same company and year confirms it; otherwise its number is taken out and the row
+      keeps a note. An item without any sum (revenue, capital expenditure, cash from operations, interest or investment income, net income) has no program that could say what its dash means: it is treated as
+      not found. Without the report texts on disk every zero of the text run counts as printed in a way that is not known and is treated like a dash.
+Command unresolved-dashes (added 2026-12-02, entry 568): writes `Dashes not resolved.tsv` in the variant folder, the helper file that keeps track of every dash that was not taken as zero (the student's words:
+      "keep track in an appropriate helper file or new file of which dashes you could not resolve"), from the table above. The check of the tables compares the two.
       Scales from other rows of the same report (added 2026-12-01, entry 479; scales_from_other_rows): a printed number without words on its scale gets the scale of the same row read by the reader of 2026-12-01 or by
       an agent (E1), else of another row of the same statement within 150 rows (E2), else of the other numbers of a sum that holds on the same balance sheet in printed numbers (E4). Its level in units is then filled,
       the long table's column scale names the scale and its note says where it came from, and the column levels_with_the_scale_of_another_row of the table by company and year lists such levels. A value without such
@@ -503,8 +514,12 @@ def text_values(folder: Path, wanted: set[str], corrections: list[dict] | None =
     return rows
 
 
-def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: list[dict]) -> tuple[list[dict], dict[str, int]]:
-    """Rows in the form of text_values for the liability totals read again on 2026-12-01 (entry 477), each placed in the row of the text run whose total assets it shares, and counts of what was placed. Pure.
+def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: list[dict]) -> tuple[list[dict], dict[str, int], list[dict]]:
+    """Rows in the form of text_values for the liability totals read again on 2026-12-01 (entry 477), each placed in the row of the text run whose total assets it shares, counts of what was placed, and the zeros
+    read from a dash, each with its verdict (since 2026-12-02, entry 564; see the comment above dash_verdicts further down). Pure.
+    A dash here: a liability total whose number 0 the report prints as a dash (or whose printing the kept text does not show) is placed only where a sum confirms it. The sums are formed in printed numbers, with a
+    tolerance of half a printed unit, among the rows of the same report that were chosen inside the balance sheet that balances, for the same year of the column as its total assets, and only where their own words
+    on the scale do not differ; a row outside that balance sheet has no sum to test it.
     chosen: the rows of the chosen values of the reading again (columns of `read_values_from_report_text.py choose`); reports: {company: accession number of the report read again}; text_run: the rows of text_values.
     A company's liabilities join the year of the text run whose total assets were printed as the same number as the total assets read again (the same balance sheet and column), or, where both scales are known, have the same
     value in units to within half of the coarser unit (one printed in thousands, the other in full; added after a preview of the first 215 companies at 14:40, where 10 were not placed for that reason). Where both scales are
@@ -520,7 +535,7 @@ def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: lis
     for row in text_run:
         if row["item"] == "total_assets" and row["number"] is not None:
             assets_of[row["company_number"]].append(row)
-    placed, counts = [], Counter()
+    placed, counts, dashes = [], Counter(), []
     for company, items in sorted(by_company.items()):
         wanted = [item for item in READ_AGAIN_ITEMS if item in items]
         if not wanted:
@@ -547,7 +562,27 @@ def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: lis
         anchor = next(row for row in assets_of[company] if row["year"] == years[0] and agrees(row))
         counts["companies placed by the same printed number" if anchor["number"] == printed else "companies placed by the same value in units, rounded differently"] += 1
         counts["companies placed"] += 1
+        sheet = {column: items[name] for name, column in PLACED_ITEMS if name in items and items[name].get("how_chosen") == NEAR_THE_BALANCE_SHEET
+                 and items[name].get("year_of_the_column", "") == items["total_assets"].get("year_of_the_column", "") and text_number(items[name]["number_as_printed"]) is not None}
+        if len({row["scale"].strip().lower() for row in sheet.values() if row["scale"].strip().lower() in SCALES}) > 1:
+            sheet = {}   # the rows state different scales: their printed numbers are not summed
+        item_of_column = {column: name for name, column in PLACED_ITEMS}
+        printing = {column: PRINTED_WITH_DIGITS if text_number(row["number_as_printed"]) != 0 else how_the_number_is_printed(item_of_column[column], row, place_of_the_number(row)) for column, row in sheet.items()}
+        from_a_dash = {column for column, how in printing.items() if how != PRINTED_WITH_DIGITS}
+        judged = dash_verdicts(from_a_dash, {column: text_number(row["number_as_printed"]) for column, row in sheet.items() if column not in from_a_dash}, 0.5)
         for item in wanted:
+            dash_note = ""
+            if text_number(items[item]["number_as_printed"]) == 0:
+                column = dict(PLACED_ITEMS)[item]
+                how_printed = printing.get(column) or how_the_number_is_printed(item, items[item], place_of_the_number(items[item]))
+                if how_printed != PRINTED_WITH_DIGITS:
+                    verdict, the_sum = judged.get(column, (DASH_NOT_TESTED, ""))
+                    dashes.append({"company_number": company, "year": years[0], "item": item, "report": reports.get(company, ""), "how_the_number_is_printed": how_printed, "verdict": verdict, "the_sum_that_decided": the_sum,
+                                   "year_of_the_column_read": items[item].get("year_of_the_column", ""), "row_as_kept": items[item].get("row", "")})
+                    if verdict != DASH_CONFIRMED:
+                        counts["values read from a dash that no sum confirms: not placed (entry 564)"] += 1
+                        continue
+                    dash_note = f"the report prints {how_printed}, taken as zero because a sum confirms it: {the_sum}"
             own_scale = items[item]["scale"].strip().lower()
             same_statement = items[item].get("how_chosen") == NEAR_THE_BALANCE_SHEET and items["total_assets"].get("how_chosen") == NEAR_THE_BALANCE_SHEET
             if own_scale in SCALES:
@@ -560,10 +595,10 @@ def values_read_again(chosen: list[dict], reports: dict[str, str], text_run: lis
                 used, note = own_scale or "not stated", ""
             counts["values placed | with a level in units" if used in SCALES else "values placed | without a known scale (printed number only)"] += 1
             placed.append({"company_number": company, "item": item, "source": f"{READ_AGAIN_SOURCE} (report {reports.get(company, 'not named')})", "number": text_number(items[item]["number_as_printed"]), "scale": used,
-                           "currency": items[item].get("currency_note", ""), "period_end": "", "year": years[0], "months": "", "note": note, "report": reports.get(company, ""), "row_text": items[item].get("row", ""),
+                           "currency": items[item].get("currency_note", ""), "period_end": "", "year": years[0], "months": "", "note": "; ".join(part for part in (note, dash_note) if part), "report": reports.get(company, ""), "row_text": items[item].get("row", ""),
                            "value_in_units": None if used not in SCALES or text_number(items[item]["number_as_printed"]) is None else text_number(items[item]["number_as_printed"]) * SCALES[used]})
             counts[f"values placed | {item}"] += 1
-    return placed, dict(counts)
+    return placed, dict(counts), dashes
 
 
 STATEMENT_SPAN = 150   # rows: the span within which `read_values_from_report_text.choose` looks for the closing line of a balance sheet; here the span of "the same statement"
@@ -731,8 +766,218 @@ def own_year_of_the_row(end: str) -> str:
     return end[:4] if end[5:7] >= "04" else ""
 
 
+# ---- A dash in a column of a statement (added 2026-12-02 by Claude Fable 5.2 at the student's order of 21:56:36, decision record, entry 564: "If it is possible to infer whether a dash means zero, not applicable to
+# the business, etc., infer the correct treatment agentically, using scripts and code, or both methods. When the meaning of a dash is ambiguous, treat it as a value that is not found or unknown.")
+# The reader (`read_values_from_report_text.py`, tokens_in) reads a dash that stands alone in a row as the number 0. Since this change such a 0 is taken as a value only where a sum of the balance sheet confirms it
+# with values that were not themselves read from a dash; otherwise it counts as a value not found: the cell stays empty, and no other value is worked out from it. A zero printed with digits is a stated zero and is
+# taken as before. A zero whose printing the kept text of the row does not show is treated like a dash. The table DASHES_NAME lists every such zero with its verdict. The rule and its sums are the AI's.
+READER = load("read_values_from_report_text")   # the reader's patterns of the items and its tokens, so that the kept text of a row is read again exactly as the reader read it; loading it fetches nothing
+PRINTED_AS_A_DASH, PRINTED_WITH_DIGITS, PRINTING_NOT_KNOWN = "a dash", "digits", "not known: the kept text of the row does not give its numbers again"
+DASH_CONFIRMED, DASH_NOT_ZERO, DASH_NOT_TESTED = "zero: a sum confirms it", "not zero by a sum: treated as not found", "no sum to test it: treated as not found"
+DASHES_NAME = "zeros read from a dash in report text, each with its verdict.tsv"
+DASH_COLUMNS = ["company_number", "side", "table", "fiscal_year_end_or_year", "column_or_item", "reading", "report", "year_of_the_column_read", "how_the_number_is_printed", "verdict", "taken_as_zero", "the_sum_that_decided", "row_as_kept"]
+BALANCE_NAMES = {"C02": "total assets", "C03": "equity", "H03": "total liabilities", "C17": "current liabilities", "C18": "non-current liabilities",
+                 "LE": "total liabilities and equity (the closing line)", "C12": "physical assets"}   # the last two only for the values of the text run (text_run_dashes)
+# The zeros of the text run (added 2026-12-02 at the student's words of 22:53:50 and of the message after them; decision record, entries 567 and 568: "If you can work through them with scripts, work through them."
+# and "If you cannot work through what a dash means, treat it as an unknown value but keep track in an appropriate helper file or new file of which dashes you could not resolve in a token-efficient way.")
+TEXTS_OF_THE_RUN = TEXT_RUN.parent / "texts"   # the texts of the reports of the run of 2026-11-26, one file for each company, every row with its number (not in git)
+NO_SUM_FOR_THE_ITEM = "no sum exists for this item: treated as not found"
+TEXT_RUN_COLUMNS = {"total_assets": "C02", "equity": "C03", "total_liabilities": "H03", "current_liabilities": "C17", "noncurrent_liabilities": "C18", "total_liabilities_and_equity": "LE", "physical_assets": "C12"}
+UNRESOLVED = PROJECT / "Dashes not resolved.tsv"   # the helper file that keeps track of the dashes a program could not resolve; written by the command unresolved-dashes from DASHES_NAME
+UNRESOLVED_COLUMNS = ["company_number", "side", "table", "fiscal_year_end_or_year", "column_or_item", "reading", "report_or_text_row", "how_the_number_is_printed", "why_not_resolved", "row_as_kept"]
+
+
+def place_of_the_number(chosen_row: dict, column_year: str = "") -> int | None:
+    """The place (counted from 0) in the column numbers of a chosen row of the number that is taken from it: for the column that `choose` read, the place that its column how_the_column_was_picked names
+    ("first number ..." or "number N; ..."); for the column of a year (column_year), the place of that year among the years of the headings. A reference to a note that `choose` dropped stands before both.
+    None where the row does not say which number was taken. Pure."""
+    offset = 1 if chosen_row.get("first_number_dropped_as_a_reference_to_a_note") == "yes" else 0
+    if column_year:
+        return chosen_row.get("years", "").split().index(column_year) + offset if column_year in columns_of(chosen_row) else None
+    how = chosen_row.get("how_the_column_was_picked", "")
+    if how.startswith("first number"):
+        return offset
+    named = re.match(r"number (\d+)", how)
+    return int(named.group(1)) - 1 + offset if named else None
+
+
+def how_the_number_is_printed(item: str, chosen_row: dict, place: int | None) -> str:
+    """Whether the number at `place` of a chosen row is printed as a dash that stands alone (PRINTED_AS_A_DASH) or with digits (PRINTED_WITH_DIGITS), read again from the kept text of the row (its column row, at most
+    300 characters) with the reader's own pattern of the item and its own tokens. PRINTING_NOT_KNOWN where the text does not give the row's stored numbers again up to that place: a row cut at 300 characters, a row
+    without kept text, an item without a pattern, no place. Pure."""
+    pattern = READER.ITEMS.get(item, ("", None))[1]
+    kept, stored = chosen_row.get("row", ""), chosen_row.get("numbers", "").split()
+    match = pattern.match(kept) if pattern is not None and kept else None
+    if match is None or place is None or place >= len(stored):
+        return PRINTING_NOT_KNOWN
+    cleaned, tokens = READER.tokens_in(kept[match.end():])
+    if place >= len(tokens) or any(text_number(stored[index]) != value for index, (value, _start) in enumerate(tokens[:place + 1])):
+        return PRINTING_NOT_KNOWN
+    token = READER.TOKEN.match(cleaned, tokens[place][1])
+    return PRINTED_AS_A_DASH if token is not None and token.group(0).strip() in ("-", "\u2013", "\u2014") else PRINTED_WITH_DIGITS
+
+
+def dash_verdicts(dashes: set[str], known: dict[str, float], tolerance: float) -> dict[str, tuple[str, str]]:
+    """{column: (verdict, the sum that decided)} for the columns of one balance sheet whose number is read from a dash (dashes; columns C02, C03, H03, C17, C18), judged with the values that are known otherwise
+    (known: {column: value}, all in one unit; no value read from a dash among them). Pure. The sums:
+      total assets = total liabilities + equity;   total liabilities = current liabilities + non-current liabilities;
+      liabilities are not negative, so total liabilities are at least one known part of them, total assets are at least an equity above zero, and a part of total liabilities that are zero is zero.
+      For the values of the text run two more columns are judged (added 2026-12-02, entry 568): LE, the closing line of the balance sheet (total liabilities and equity), which equals total assets; and C12,
+      physical assets, which are a part of total assets, so that they are zero where total assets are zero. No sum can refute a dash for physical assets.
+    A dash is DASH_CONFIRMED where such a sum gives a value of at most `tolerance` in size (half of the printed unit, as the caller passes it), DASH_NOT_ZERO where it gives a larger one, and DASH_NOT_TESTED where
+    no sum can be formed. A confirmed dash counts as a known zero for the sums of the other dashes. Total liabilities that are neither known nor read from a dash (or read from a dash that a sum refuted) are worked
+    out from the known values, as stage 6 works them out, only to test their parts. A balance sheet may hold temporary equity between liabilities and equity; then total assets less equity is larger than total
+    liabilities, and a dash for total liabilities is not confirmed although it may be right: it is then treated as a value not found, which is the careful side."""
+    known, verdicts = dict(known), {}
+    shown = lambda column: f"{BALANCE_NAMES[column]} {known[column]:.15g}"
+    while True:
+        before = (len(known), len(verdicts))
+        if "C02" not in known and ("C02" not in dashes or "C02" in verdicts) and "LE" in known:
+            known["C02"] = known["LE"]   # the closing line of a balance sheet is its total assets
+        if "H03" not in known and ("H03" not in dashes or "H03" in verdicts):
+            if "C02" in known and "C03" in known:
+                known["H03"] = known["C02"] - known["C03"]
+            elif "C17" in known and "C18" in known:
+                known["H03"] = known["C17"] + known["C18"]
+        for column in sorted(dashes - set(verdicts)):
+            value, the_sum = None, ""
+            have = lambda *columns: all(name in known for name in columns)
+            if column == "H03":
+                if have("C02", "C03"):
+                    value, the_sum = known["C02"] - known["C03"], f"{shown('C02')} less {shown('C03')}"
+                elif have("C17", "C18"):
+                    value, the_sum = known["C17"] + known["C18"], f"{shown('C17')} plus {shown('C18')}"
+                else:
+                    part = next((name for name in ("C17", "C18") if name in known and known[name] > tolerance), None)
+                    if part is not None:
+                        value, the_sum = known[part], f"{shown(part)} alone; total liabilities are at least a part of them"
+            elif column in ("C17", "C18"):
+                other = "C18" if column == "C17" else "C17"
+                if have("H03", other):
+                    value, the_sum = known["H03"] - known[other], f"{shown('H03')} less {shown(other)}"
+                elif "H03" in known and abs(known["H03"]) <= tolerance:
+                    value, the_sum = 0.0, f"{shown('H03')}; a part of total liabilities that are zero is zero"
+            elif column == "C03":
+                if have("C02", "H03"):
+                    value, the_sum = known["C02"] - known["H03"], f"{shown('C02')} less {shown('H03')}"
+            elif column in ("C02", "LE"):
+                other = "LE" if column == "C02" else "C02"
+                if other in known:
+                    value, the_sum = known[other], f"{shown(other)}; total assets and the closing line of a balance sheet are equal"
+                elif have("H03", "C03"):
+                    value, the_sum = known["H03"] + known["C03"], f"{shown('H03')} plus {shown('C03')}"
+                elif "C03" in known and known["C03"] > tolerance:
+                    value, the_sum = known["C03"], f"{shown('C03')} alone; {BALANCE_NAMES[column]} are at least an equity above zero, liabilities being not negative"
+            elif column == "C12":
+                if "C02" in known and abs(known["C02"]) <= tolerance:
+                    value, the_sum = 0.0, f"{shown('C02')}; a part of total assets that are zero is zero"
+            if value is None:
+                continue
+            if abs(value) <= tolerance:
+                verdicts[column], known[column] = (DASH_CONFIRMED, the_sum + f" gives {value:.15g}"), 0.0
+            else:
+                verdicts[column] = (DASH_NOT_ZERO, the_sum + f" gives {value:.15g}")
+        if (len(known), len(verdicts)) == before:
+            break
+    for column in dashes - set(verdicts):
+        verdicts[column] = (DASH_NOT_TESTED, "")
+    return verdicts
+
+
+def rows_of_the_texts(folder: Path, wanted: dict[str, set[int]]) -> dict[tuple[str, int], str]:
+    """{(company, number of the row): the text of that row} for the rows wanted of the report texts of the run of 2026-11-26 (one file `<company>.txt` for each company; a row is its number, a tab and its text).
+    A file or a row that is not there gives no entry. Reads the files of the companies wanted row by row and keeps only the rows wanted."""
+    found: dict[tuple[str, int], str] = {}
+    for company, numbers in sorted(wanted.items()):
+        path = folder / f"{company}.txt"
+        if not numbers or not path.is_file():
+            continue
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                head, tab, rest = line.partition("\t")
+                if tab and head.isdigit() and int(head) in numbers:
+                    found[(company, int(head))] = rest.rstrip("\n")
+    return found
+
+
+def how_a_zero_of_the_text_run_is_printed(item: str, row_text: str | None) -> str:
+    """How the row of a report prints the zero that the text run took from it: PRINTED_AS_A_DASH where every zero among the numbers of the row is a dash that stands alone, PRINTED_WITH_DIGITS where every one is
+    written with a digit, PRINTING_NOT_KNOWN where the row prints both, prints no zero, or is not on disk. The numbers are the reader's own tokens, taken after the name of the item where the reader's pattern of
+    the item fits the beginning of the row, else from the whole row (an agent may have named a row with another wording). The text run does not record which column of the row it read. Pure."""
+    if not row_text:
+        return PRINTING_NOT_KNOWN
+    pattern = READER.ITEMS.get(item, ("", None))[1]
+    match = pattern.match(row_text) if pattern is not None else None
+    cleaned, tokens = READER.tokens_in(row_text[match.end():] if match else row_text)
+    marks = {PRINTED_AS_A_DASH if READER.TOKEN.match(cleaned, place).group(0).strip() in ("-", "\u2013", "\u2014") else PRINTED_WITH_DIGITS for value, place in tokens if value == 0}
+    return next(iter(marks)) if len(marks) == 1 else PRINTING_NOT_KNOWN
+
+
+def text_run_dashes(values: list[dict], texts: dict[tuple[str, int], str]) -> tuple[list[dict], list[dict]]:
+    """(the values of the table from report text with every zero of the text run judged, [those zeros that a report prints as a dash, each with its verdict]). Pure: the rows given are not changed.
+    values: the rows of text_values and values_read_again (after the scales); texts: {(company, row number): the text of that row of the report} from rows_of_the_texts.
+    A value of the text run (answered by an agent or accepted by the two program readers) whose number is 0 is looked up in the row of the report that it names (how_a_zero_of_the_text_run_is_printed). Printed
+    with a digit, it is a stated zero and stays. Printed as a dash, or in a way that is not known, it is judged like the dashes of the company table (dash_verdicts) with the other values of the same company
+    and year as the known values: the values printed with digits, and the liabilities read again that values_read_again placed. It stays a zero only where a sum confirms it. Otherwise its number is taken
+    out (the row stays, with a note and the mark number_taken_out_as_a_dash, so that text_row still reads the period, the months and the currency that the text run recorded for it), which the tables read as a
+    value not found: where a sum refutes it, where no sum can be formed, and for an item that has no sum at all (revenue, capital expenditure, cash
+    from operations, interest or investment income, net income), verdict NO_SUM_FOR_THE_ITEM.
+    Amounts for the sums: the levels in units where every value of the company and year that is not zero has one (tolerance: half of the coarsest scale among them); else the printed numbers where none has a
+    level and all state the same scale (tolerance 0.5); else only the zeros printed with digits are known. Of two values of one item the first is used, as the table of measures uses it."""
+    groups: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for index, row in enumerate(values):
+        groups[(row["company_number"], row["year"])].append(index)
+    result = [dict(row) for row in values]
+    dashes: list[dict] = []
+    for (company, year), indexes in groups.items():
+        printing = {index: how_a_zero_of_the_text_run_is_printed(values[index]["item"], texts.get((company, values[index].get("row"))))
+                    for index in indexes if values[index]["number"] == 0 and not values[index]["source"].startswith(READ_AGAIN_SOURCE)}
+        candidates = [index for index, how in printing.items() if how != PRINTED_WITH_DIGITS]
+        if not candidates:
+            continue
+        others = [values[index] for index in indexes if index not in candidates and values[index]["number"] is not None and values[index]["item"] in TEXT_RUN_COLUMNS]
+        not_zero = [row for row in others if row["number"] != 0]
+        if all(row["value_in_units"] is not None for row in not_zero):
+            amount, tolerance = (lambda row: row["value_in_units"] if row["number"] != 0 else 0.0), max([SCALES[row["scale"]] for row in not_zero if row["scale"] in SCALES] or [1.0]) / 2
+        elif all(row["value_in_units"] is None for row in not_zero) and len({row["scale"] for row in not_zero}) == 1:
+            amount, tolerance = (lambda row: row["number"]), 0.5
+        else:
+            amount, tolerance, others = (lambda row: 0.0), 0.5, [row for row in others if row["number"] == 0]
+        known: dict[str, float] = {}
+        for row in others:
+            known.setdefault(TEXT_RUN_COLUMNS[row["item"]], amount(row))
+        columns = {TEXT_RUN_COLUMNS[values[index]["item"]] for index in candidates if values[index]["item"] in TEXT_RUN_COLUMNS}
+        judged = dash_verdicts(columns - set(known), known, tolerance)
+        for index in candidates:
+            row, column = values[index], TEXT_RUN_COLUMNS.get(values[index]["item"])
+            verdict, the_sum = (NO_SUM_FOR_THE_ITEM, "") if column is None else judged.get(column, (DASH_NOT_TESTED, ""))
+            where = f"row {row['row']} of the report's text" if row.get("row") is not None else "no row recorded"
+            dashes.append({"company_number": company, "year": year, "item": row["item"], "source": row["source"], "where": where, "how_the_number_is_printed": printing[index], "verdict": verdict,
+                           "the_sum_that_decided": the_sum, "row_as_kept": (texts.get((company, row.get("row"))) or "")[:300]})
+            said = f"the report prints {printing[index]} ({where})"
+            if verdict == DASH_CONFIRMED:
+                result[index]["note"] = "; ".join(part for part in (row["note"], f"{said}, taken as zero because a sum confirms it: {the_sum}") if part)
+            else:
+                result[index].update(number=None, value_in_units=None, number_taken_out_as_a_dash=True, note="; ".join(part for part in (row["note"], f"{said}; {verdict} (decision record, entries 564, 567 and 568): no value") if part))
+    return result, dashes
+
+
+def unresolved_dashes(rows: list[dict]) -> list[dict]:
+    """The rows of the helper file UNRESOLVED from the rows of the table DASHES_NAME: every zero read from a dash that was not taken as zero, in the order of that table, with the verdict as the reason. Pure."""
+    return [{"company_number": row["company_number"], "side": row["side"], "table": row["table"], "fiscal_year_end_or_year": row["fiscal_year_end_or_year"], "column_or_item": row["column_or_item"], "reading": row["reading"],
+             "report_or_text_row": row["report"], "how_the_number_is_printed": row["how_the_number_is_printed"], "why_not_resolved": row["verdict"], "row_as_kept": row["row_as_kept"]} for row in rows if row["taken_as_zero"] != "yes"]
+
+
 def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, tuple], profit: tuple | None, end: str, report: str, date_filed: str, folder: str) -> tuple[dict[str, tuple], str]:
-    """({item: value in the long form of company_row} to place into an empty cell of the row, verdict) for one report read from text and its row of the company table. Pure.
+    """The first two parts of values_and_dashes_for_the_row (the values to place and the verdict), for callers that do not list the dashes. Pure."""
+    return values_and_dashes_for_the_row(tie, chosen, row_items, profit, end, report, date_filed, folder)[:2]
+
+
+def values_and_dashes_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, tuple], profit: tuple | None, end: str, report: str, date_filed: str, folder: str) -> tuple[dict[str, tuple], str, list[dict]]:
+    """({item: value in the long form of company_row} to place into an empty cell of the row, verdict, [the zeros read from a dash, each with its verdict]) for one report read from text and its row of the company
+    table. Pure. A dash (since 2026-12-02, entry 564; see the comment above dash_verdicts): a number 0 that the report prints as a dash, or whose printing the kept text does not show, is placed only where a sum
+    confirms it, with the row's own values and the values that the report prints with digits as the known values and half of the balance sheet's printed unit as the tolerance; otherwise it is not placed, and
+    nothing is worked out from it. Each list entry: column, item, how_the_number_is_printed, verdict, the_sum_that_decided, year_of_the_column_read, row_as_kept.
     chosen: {item of the reader: its chosen row}; row_items: the row's values of stage 6 in their long form; profit: the row's profit (value, unit, method, report, first day, date filed) or None.
     The tie (TIES) joins the report to the row: the printed number of the tie's item times exactly one scale is the row's value (tie_scale), and, for net income, the column read is that of the row's fiscal
     year (where the headings name a year). The balance sheet must balance (the reader's choice "near the balance sheet that balances"). A value's scale: its own words; else that of the tie where the tie is the
@@ -745,7 +990,7 @@ def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, t
     item_of_tie, column_of_tie = TIES[tie]
     tie_row = chosen.get(item_of_tie)
     if tie_row is None:
-        return {}, f"no {tie} read"
+        return {}, f"no {tie} read", []
     target = (profit[0] if profit else None) if column_of_tie == "C01" else (row_items[column_of_tie][0] if column_of_tie in row_items else None)
     unit = (profit[1] if profit else None) if column_of_tie == "C01" else (row_items[column_of_tie][1] if column_of_tie in row_items else None)
     year = tie_row.get("year_of_the_column", "")
@@ -757,13 +1002,13 @@ def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, t
         own_number = columns_of(tie_row).get(own_year) if own_year and own_year != year else None
         own_scale = tie_scale(text_number(own_number), tie_row.get("scale", ""), target) if own_number is not None else None
         if own_scale is None:
-            return {}, "the column read is of another year" if not latest_fits else f"not tied by {tie}"
+            return {}, "the column read is of another year" if not latest_fits else f"not tied by {tie}", []
         scale_of_tie, column_year = own_scale, own_year
     if chosen.get("total_assets", {}).get("how_chosen") != NEAR_THE_BALANCE_SHEET:
-        return {}, f"tied by {tie}, but no balance sheet that balances"
+        return {}, f"tied by {tie}, but no balance sheet that balances", []
     if column_year and not (columns_of(chosen["total_assets"]).get(column_year) is not None
                             and columns_of(chosen["total_assets"]).get(column_year) == columns_of(chosen.get("total_liabilities_and_equity", {})).get(column_year)):
-        return {}, f"tied by {tie} in the column of the row's own year, but the balance sheet does not balance in that column"
+        return {}, f"tied by {tie} in the column of the row's own year, but the balance sheet does not balance in that column", []
     printed_of = lambda found: found["number_as_printed"] if not column_year else columns_of(found).get(column_year)
     in_the_column = f", in the column of {column_year} (the row's own year, not the report's latest)" if column_year else ""
     balance_scale, how_balance = None, ""
@@ -780,6 +1025,7 @@ def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, t
             balance_scale, how_balance = scale_of_tie, "the scale of the income statement, tied to the row's profit (the two statements of a report shared their scale in 543 of 543 rows measured)"
     placed: dict[str, tuple] = {}
     note = TEXT_PLACED_NOTE.format(tie=tie) + f" ({folder}, report {report}{in_the_column}); "
+    candidates: dict[str, tuple[str, dict, str, str]] = {}   # column: (item, chosen row, printed number, the row's own words on the scale)
     for item, column in PLACED_ITEMS:
         found = chosen.get(item)
         printed = printed_of(found) if found is not None else None
@@ -788,8 +1034,23 @@ def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, t
         own = found.get("scale", "")
         if own in SCALES and own != balance_scale:
             continue   # words on its own row name another scale than the balance sheet's: not placed
+        candidates[column] = (item, found, printed, own)
+    printing = {column: PRINTED_WITH_DIGITS if text_number(printed) != 0 else how_the_number_is_printed(item, found, place_of_the_number(found, column_year)) for column, (item, found, printed, _own) in candidates.items()}
+    from_a_dash = {column for column, how in printing.items() if how != PRINTED_WITH_DIGITS}
+    known = {column: row_items[column][0] for column in BALANCE_NAMES if column in row_items}
+    known.update({column: text_number(printed) * SCALES[balance_scale] for column, (_item, _found, printed, _own) in candidates.items() if column not in from_a_dash})
+    judged = dash_verdicts(from_a_dash, known, max(SCALES[balance_scale] / 2, 0.5))
+    dashes: list[dict] = []
+    for column, (item, found, printed, own) in candidates.items():
+        how_scaled = f"printed {printed}, scale {balance_scale} ({'its own words' if own in SCALES else how_balance})"
+        if column in from_a_dash:
+            dashes.append({"column": column, "item": item, "how_the_number_is_printed": printing[column], "verdict": judged[column][0], "the_sum_that_decided": judged[column][1],
+                           "year_of_the_column_read": column_year or found.get("year_of_the_column", ""), "row_as_kept": found.get("row", "")})
+            if judged[column][0] != DASH_CONFIRMED:
+                continue   # a dash that no sum confirms is a value not found (entry 564): the cell stays empty
+            how_scaled += f"; the report prints {printing[column]}, taken as zero because a sum confirms it: {judged[column][1]}"
         placed[column] = (text_number(printed) * SCALES[balance_scale], unit, f"read from the report's text: {item.replace('_', ' ')}" + (f", the column of {column_year}" if column_year else ""),
-                          note + f"printed {printed}, scale {balance_scale} ({'its own words' if own in SCALES else how_balance})", report, "", date_filed)
+                          note + how_scaled, report, "", date_filed)
     have = lambda column: placed.get(column) or row_items.get(column)
     worked = lambda value, method: (value, unit, method, note + "worked out from the values placed and the row's own, as stage 6 works them out", report, "", date_filed)
     if not have("H03") and have("C02") and have("C03") and ("C02" in placed or "C03" in placed) and have("C02")[0] - have("C03")[0] >= -0.5:
@@ -799,8 +1060,8 @@ def values_for_the_row(tie: str, chosen: dict[str, dict], row_items: dict[str, t
     if not have("C17") and have("H03") and have("C18") and ("H03" in placed or "C18" in placed) and have("H03")[0] - have("C18")[0] >= -0.5:
         placed["C17"] = worked(have("H03")[0] - have("C18")[0], "calculated: total liabilities less non-current liabilities, of values read from the report's text")
     if not placed:
-        return placed, f"tied by {tie}, nothing to fill" + (" in the column of the row's own year" if column_year else "")
-    return placed, (OWN_YEAR_VERDICT if column_year else "placed") + ": " + " ".join(sorted(placed))
+        return placed, f"tied by {tie}, " + ("nothing placed, only a dash that no sum confirms" if dashes else "nothing to fill") + (" in the column of the row's own year" if column_year else ""), dashes
+    return placed, (OWN_YEAR_VERDICT if column_year else "placed") + ": " + " ".join(sorted(placed)), dashes
 
 
 def scales_from_the_texts(values: list[dict], table: list[dict]) -> tuple[list[dict], Counter]:
@@ -824,8 +1085,11 @@ def scales_from_the_texts(values: list[dict], table: list[dict]) -> tuple[list[d
 
 
 def text_row(values: dict[str, dict]) -> dict[str, str]:
-    """The measure columns of one company and year from the text run. Pure. values: {item: its row of text_values}; a row with number None counts as no value."""
+    """The measure columns of one company and year from the text run. Pure. values: {item: its row of text_values}; a row with number None counts as no value.
+    A row whose number was taken out because the report prints a dash that no sum confirms (text_run_dashes; mark number_taken_out_as_a_dash) gives no value either, but the period end, the months and the
+    currency that the text run recorded for it still count for the row's period, months and currency: the report states that period, only the meaning of the dash is not known (added 2026-12-02, entry 570)."""
     held = {item: row for item, row in values.items() if row["number"] is not None}
+    dated = {item: row for item, row in values.items() if row["number"] is not None or row.get("number_taken_out_as_a_dash")}
     level = lambda item: held[item]["value_in_units"] if item in held else None
     printed = lambda item: held[item]["number"] if item in held else None
     known = {item for item in held if held[item]["value_in_units"] is not None}
@@ -855,16 +1119,16 @@ def text_row(values: dict[str, dict]) -> dict[str, str]:
     row["C16_equity_against_total_assets"] = share(of_two("equity", "total_assets", ratio, "C16"))
     row["scale_basis"] = "" if not held else ("in units: every scale is known" if len(known) == len(held) else ("as printed: no scale is stated, the levels are left empty and a ratio assumes one scale" if not known else "mixed: some scales are known, some are not stated"))
     row["levels_with_the_scale_of_another_row"] = " ".join(sorted(ID_OF_TEXT_ITEM.get(item, item) for item in held if held[item].get("scale_from_another_row")))   # 2026-12-01, entry 479
-    row["months_of_the_flows"] = " ".join(sorted({held[item]["months"] or "not recorded" for item in FLOWS if item in held}))
-    periods = {(held[item]["period_end"], held[item]["months"]) for item in FLOWS if item in held}
+    row["months_of_the_flows"] = " ".join(sorted({dated[item]["months"] or "not recorded" for item in FLOWS if item in dated}))
+    periods = {(dated[item]["period_end"], dated[item]["months"]) for item in FLOWS if item in dated}
     row["period_start_by_the_months"] = row["year_of_accrual"] = ""
     if len(periods) == 1:
         (flow_end, flow_months), = periods
         if flow_end and flow_months.isdigit() and int(flow_months) > 0:
             row["period_start_by_the_months"] = first_day_of(flow_end, int(flow_months))
             row["year_of_accrual"] = str(PERIODS.year_of_accrual(row["period_start_by_the_months"], flow_end)[0])
-    row["currency"] = " ".join(sorted({held[item]["currency"] for item in held if held[item]["currency"]}))
-    row["period_end"] = " ".join(sorted({held[item]["period_end"] for item in held if held[item]["period_end"]}))
+    row["currency"] = " ".join(sorted({dated[item]["currency"] for item in dated if dated[item]["currency"]}))
+    row["period_end"] = " ".join(sorted({dated[item]["period_end"] for item in dated if dated[item]["period_end"]}))
     lacking_liabilities = (["H03"] if not row["H03_total_liabilities_as_read"] and not row["H03_total_liabilities_calculated_as_total_assets_less_equity"] else []) + (["C17"] if not row["C17_current_liabilities_as_read"] else []) + \
         (["C18"] if not row["C18_noncurrent_liabilities_as_read"] and not row["C18_noncurrent_liabilities_calculated_as_total_less_current"] else [])
     row["missing"] = " ".join([column[:3] for column, item in TEXT_ITEMS if item not in held] + lacking_liabilities)   # H03, C17 and C18 since 2026-12-01 (entry 477), as in the table by fiscal year
@@ -883,8 +1147,8 @@ def text_row(values: dict[str, dict]) -> dict[str, str]:
 
 
 def command_companies(arguments: argparse.Namespace) -> int:
-    main_table, text_long, text_wide = OUT / "company measures by fiscal year.tsv", OUT / "company values from report text.tsv", OUT / "company measures from report text.tsv"
-    if refuse([main_table, text_long, text_wide], arguments.overwrite):
+    main_table, text_long, text_wide, dash_table = OUT / "company measures by fiscal year.tsv", OUT / "company values from report text.tsv", OUT / "company measures from report text.tsv", OUT / DASHES_NAME
+    if refuse([main_table, text_long, text_wide, dash_table], arguments.overwrite):
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
     companies = covered_companies()
@@ -898,6 +1162,7 @@ def command_companies(arguments: argparse.Namespace) -> int:
     left_out = {(row["company_number"], row["fiscal_year_end"]) for row in read_table(outcomes_file) if row["outcome"].startswith("left out")} if outcomes_file.is_file() else set()
     placements, readings_read = readings_for_the_company_table()   # values read from report text for rows of the company table (entry 484); an absent table places nothing
     placed_counts: Counter = Counter()
+    dash_rows: list[dict] = []   # every zero read from a dash, with its verdict (entry 564); written to DASHES_NAME
     sections_file = ITEM_VALUES.parent / SECTIONS_NAME   # option B (entry 479); an absent file leaves the column empty
     sections = {(row["company_number"], row["report"]): row["current_section"] for row in read_table(sections_file)} if sections_file.is_file() else {}
     lines_values = {(row["company_number"], row["fiscal_year_end"]): row for row in read_table(LINES_TABLE)} if LINES_TABLE.is_file() else {}   # C19 (entry 493)
@@ -925,7 +1190,10 @@ def command_companies(arguments: argparse.Namespace) -> int:
                 items_of_the_row, placed = by_end.get(end, {}), {}
                 if (company, end) in placements:
                     tie, chosen_items, report, date_filed, folder = placements[(company, end)]
-                    placed, verdict = values_for_the_row(tie, chosen_items, items_of_the_row, profit.get(company, {}).get(end), end, report, date_filed, folder)
+                    placed, verdict, dashes_of_the_row = values_and_dashes_for_the_row(tie, chosen_items, items_of_the_row, profit.get(company, {}).get(end), end, report, date_filed, folder)
+                    dash_rows.extend({"company_number": company, "side": about["side"], "table": main_table.name, "fiscal_year_end_or_year": end, "column_or_item": f"{dash['column']} ({dash['item']})", "reading": folder, "report": report,
+                                      "year_of_the_column_read": dash["year_of_the_column_read"], "how_the_number_is_printed": dash["how_the_number_is_printed"], "verdict": dash["verdict"],
+                                      "taken_as_zero": "yes" if dash["verdict"] == DASH_CONFIRMED else "no", "the_sum_that_decided": dash["the_sum_that_decided"], "row_as_kept": dash["row_as_kept"]} for dash in dashes_of_the_row)
                     placed_counts[f"{folder} | {verdict.split(':')[0]}"] += 1
                     for column in placed:
                         placed_counts[f"{folder} | values placed | {column}"] += 1
@@ -985,14 +1253,27 @@ def command_companies(arguments: argparse.Namespace) -> int:
         with open(read_again_inputs[0], encoding="utf-8", newline="") as handle:
             chosen = [row for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\") if row["cik"] in wanted]
         reports_again = {row["cik"]: row["address"].rsplit("/", 1)[-1].removesuffix(".txt") for row in read_table(read_again_inputs[1]) if row["outcome"] == "read"}
-        read_again, read_again_counts = values_read_again(chosen, reports_again, values)
+        read_again, read_again_counts, read_again_dashes = values_read_again(chosen, reports_again, values)
         values = values + read_again
+        dash_rows.extend({"company_number": dash["company_number"], "side": companies[dash["company_number"]]["side"], "table": text_long.name, "fiscal_year_end_or_year": dash["year"], "column_or_item": dash["item"],
+                          "reading": LIABILITIES_READ_AGAIN.name, "report": dash["report"], "year_of_the_column_read": dash["year_of_the_column_read"], "how_the_number_is_printed": dash["how_the_number_is_printed"],
+                          "verdict": dash["verdict"], "taken_as_zero": "yes" if dash["verdict"] == DASH_CONFIRMED else "no", "the_sum_that_decided": dash["the_sum_that_decided"], "row_as_kept": dash["row_as_kept"]} for dash in read_again_dashes)
     # Since 2026-12-01 at 17:35 (entry 484): the scales of the table that `find_scales_in_report_text.py` writes from the texts on disk, in the rows of the texts; then only E4 of scales_from_other_rows. Its E1 and E2
     # compared the reader's positions (counted anew in each document of a report) with the rows of the texts (counted on through the documents), which agree only in a report's first document.
     scale_counts: Counter = Counter()
     if SCALES_TABLE.is_file():
         values, scale_counts = scales_from_the_texts(values, list(read_table(SCALES_TABLE)))
     values, balance_counts = scales_from_other_rows(values, [], [])
+    # The zeros of the text run that a report prints as a dash (entries 567 and 568): judged after the scales, because the sums use the levels in units.
+    rows_wanted: dict[str, set[int]] = defaultdict(set)
+    for row in values:
+        if row["number"] == 0 and row.get("row") is not None and not row["source"].startswith(READ_AGAIN_SOURCE):
+            rows_wanted[row["company_number"]].add(row["row"])
+    zeros_of_the_text_run = sum(1 for row in values if row["number"] == 0 and not row["source"].startswith(READ_AGAIN_SOURCE))
+    values, text_run_dash_rows = text_run_dashes(values, rows_of_the_texts(TEXTS_OF_THE_RUN, rows_wanted))
+    dash_rows.extend({"company_number": dash["company_number"], "side": companies[dash["company_number"]]["side"], "table": text_long.name, "fiscal_year_end_or_year": dash["year"], "column_or_item": dash["item"],
+                      "reading": dash["source"], "report": dash["where"], "year_of_the_column_read": dash["year"], "how_the_number_is_printed": dash["how_the_number_is_printed"],
+                      "verdict": dash["verdict"], "taken_as_zero": "yes" if dash["verdict"] == DASH_CONFIRMED else "no", "the_sum_that_decided": dash["the_sum_that_decided"], "row_as_kept": dash["row_as_kept"]} for dash in text_run_dash_rows)
     scale_counts.update({label.replace("values without a scale of their own | ", "after the table | "): count for label, count in balance_counts.items()})
     with open(text_long, "w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
@@ -1016,6 +1297,16 @@ def command_companies(arguments: argparse.Namespace) -> int:
             writer.writerow(row)
             for column in ("C01_net_income", "C02_total_assets", "C14_return_on_assets", "C15_return_on_equity", "C16_equity_against_total_assets", "year_of_accrual", "H03_total_liabilities_calculated_as_total_assets_less_equity", "levels_with_the_scale_of_another_row") + TEXT_LIABILITY_COLUMNS[:4]:
                 text_filled[column] += row[column] != ""
+    dash_rows.sort(key=lambda row: (row["table"], int(row["company_number"]), row["fiscal_year_end_or_year"], row["column_or_item"]))
+    with open(dash_table, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, DASH_COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(dash_rows)
+    dash_counts = Counter(f"{row['table']} | {row['verdict']}" for row in dash_rows)
+    dash_counts.update(f"{row['table']} | printed as | {row['how_the_number_is_printed']}" for row in dash_rows)
+    dash_counts.update(f"{row['table']} | all zeros read from a dash" for row in dash_rows)
+    dash_counts[f"{text_long.name} | zeros of the text run (answered by an agent or accepted by the two program readers) | all"] = zeros_of_the_text_run
+    dash_counts[f"{text_long.name} | zeros of the text run (answered by an agent or accepted by the two program readers) | printed with a digit: a stated zero"] = zeros_of_the_text_run - len(text_run_dash_rows)
     record = {"what": "company measures; see the program's text", "written": time.strftime("%Y-%m-%dT%H:%M:%S"), "code_sha256": sha256_of(Path(__file__)), "exchange_rate_files": rates["files"], "covered companies": len(companies), "rows of the table by fiscal year": rows_written,
               "companies in the table by fiscal year": len(in_the_table), "covered companies whose fiscal year ends were all left out by stage 6 (no row)": len(with_row - in_the_table), "rows with a value, by column": dict(filled), "rows by what their period and report are": dict(counts_of_rows), "companies whose data path is the report text": len(wanted), "values of the text run for them": len(values),
               "items with an accepted value and an agent's answer (the accepted one is used)": twice, "rows of the table from report text": len(by_company_year), "companies in the table from report text": len({company for company, _year in by_company_year}),
@@ -1024,6 +1315,7 @@ def command_companies(arguments: argparse.Namespace) -> int:
               "liabilities read again on 2026-12-01 (entry 477)": read_again_counts, "scales from other rows of the same report (entry 479)": dict(scale_counts),
               "values read from report text for rows of the company table (entry 484)": dict(placed_counts), "readings for the company table": readings_read,
               "current liabilities from the lines of the balance sheet, C19 (entry 493)": dict(lines_counts),
+              "zeros read from a dash in report text, by table and verdict, both sides together (entry 564)": dict(sorted(dash_counts.items())),
               "inputs": [{"file": str(path.relative_to(PROJECT)), "sha256": sha256_of(path)} for path in (COVERAGE, COMPANIES, PROFIT_TABLE, ITEM_VALUES, PHYSICAL) + ((outcomes_file,) if outcomes_file.is_file() else ()) + ((set_aside_file,) if set_aside_file.is_file() else ()) + ((CORRECTIONS,) if CORRECTIONS.is_file() else ())
                          + ((sections_file,) if sections_file.is_file() else ()) + (tuple(read_again_inputs) if read_again_counts else ()) + ((SCALES_TABLE,) if SCALES_TABLE.is_file() else ()) + ((LINES_TABLE,) if LINES_TABLE.is_file() else ())]}
     (OUT / "record of the company tables.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
@@ -1036,6 +1328,8 @@ def command_companies(arguments: argparse.Namespace) -> int:
         print(f"values read from report text for the company table | {label} | {count}")
     for label, count in sorted(lines_counts.items()):
         print(f"current liabilities from the lines of the balance sheet (C19) | {label} | {count}")
+    for label, count in sorted(dash_counts.items()):
+        print(f"zeros read from a dash in report text, both sides together | {label} | {count}")
     print(f"companies | covered, in neither table | {len(set(companies) - in_the_table - {company for company, _year in by_company_year})} | of them, companies whose fiscal year ends were all left out by stage 6 | {len(with_row - in_the_table)}")
     for column, count in filled.items():
         print(f"fiscal years with a value | {column} | {count}")
@@ -1059,17 +1353,24 @@ def month_of(index: int) -> str:
     return f"{index // 12:04d}-{index % 12 + 1:02d}"
 
 
+def stated_number(text: str | None) -> float | None:
+    """The number of a cell of a price file; None for an empty cell. Pure. (Added 2026-12-02 by Claude Fable 5.2 at the student's ruling of 16:37:43, decision record, entry 533: a zero stands only where a source
+    states it. Until then an empty dividend cell was read as 0 and an empty split factor as 1; in the price files on disk on 2026-12-02 no such cell was empty, so no value of the price table came from that rule.)"""
+    return None if text is None or text.strip() == "" else float(text)
+
+
 def monthly_prices(path: Path, provider: str) -> dict[int, dict]:
-    """{month index: date, close (as traded), adjusted, dividend, split} for the last row of each calendar month of a price file; split is None for Alpha Vantage, whose monthly file has no split factor."""
+    """{month index: date, close (as traded), adjusted, dividend, split} for the last row of each calendar month of a price file; split is None for Alpha Vantage, whose monthly file has no split factor.
+    A dividend or a split factor whose cell is empty is None (see stated_number): it is not stated, which is not the same as a dividend of 0 or a factor of 1."""
     if path.stat().st_size > 5_000_000:
         raise ValueError(f"{path.name} is larger than 5 MB")
     months: dict[int, dict] = {}
     for row in read_table(path, ","):
         try:
             if provider == "Tiingo":
-                entry = {"date": row["date"][:10], "close": float(row["close"]), "adjusted": float(row["adjClose"]), "dividend": float(row["divCash"] or 0), "split": float(row["splitFactor"] or 1)}
+                entry = {"date": row["date"][:10], "close": float(row["close"]), "adjusted": float(row["adjClose"]), "dividend": stated_number(row["divCash"]), "split": stated_number(row["splitFactor"])}
             else:
-                entry = {"date": row["timestamp"][:10], "close": float(row["close"]), "adjusted": float(row["adjusted close"]), "dividend": float(row["dividend amount"] or 0), "split": None}
+                entry = {"date": row["timestamp"][:10], "close": float(row["close"]), "adjusted": float(row["adjusted close"]), "dividend": stated_number(row["dividend amount"]), "split": None}
             index = month_index(entry["date"])
         except (KeyError, ValueError, TypeError):
             continue
@@ -1079,11 +1380,12 @@ def monthly_prices(path: Path, provider: str) -> dict[int, dict]:
 
 
 def split_test(months: dict[int, dict]) -> tuple[int, int]:
-    """(months that agree, months that disagree) with: adjusted price ratio = price ratio x split factor, over the months without a dividend whose month before is in the file. Pure."""
+    """(months that agree, months that disagree) with: adjusted price ratio = price ratio x split factor, over the months with a stated dividend of 0 whose month before is in the file. Pure.
+    A month whose dividend or split factor is not stated is not tested."""
     agree = disagree = 0
     for index, now in months.items():
         before = months.get(index - 1)
-        if before is None or now["split"] is None or now["dividend"] != 0 or min(before["close"], before["adjusted"], now["close"], now["adjusted"]) <= 0:
+        if before is None or now["split"] is None or now["dividend"] is None or now["dividend"] != 0 or min(before["close"], before["adjusted"], now["close"], now["adjusted"]) <= 0:
             continue
         if abs((now["adjusted"] / before["adjusted"]) / (now["close"] * now["split"] / before["close"]) - 1) <= 1e-6:
             agree += 1
@@ -1223,7 +1525,7 @@ def command_prices(arguments: argparse.Namespace) -> int:
                     without, with_dividends = price_changes(months, start, holding, with_split) if usable else (None, None)
                     first_set.append(share(without))
                     second_set.append(share(with_dividends))
-                writer.writerow([company, companies[company]["side"], key["symbol"], provider, month_of(start), now["date"], f"{now['close']:.6f}", f"{now['adjusted']:.6f}", f"{now['dividend']:.6f}", "" if now["split"] is None else f"{now['split']:.6f}"] + first_set + second_set)
+                writer.writerow([company, companies[company]["side"], key["symbol"], provider, month_of(start), now["date"], f"{now['close']:.6f}", f"{now['adjusted']:.6f}", "" if now["dividend"] is None else f"{now['dividend']:.6f}", "" if now["split"] is None else f"{now['split']:.6f}"] + first_set + second_set)
                 written += 1
             files_writer.writerow([company, companies[company]["side"], key["symbol"], provider, path.name, first_date, last_date, first_key, last_key, written, agree, disagree, "yes" if with_split else "no", overlap, own])
             with_rows.update([company] if written else [])
@@ -1601,16 +1903,42 @@ def command_columns(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def command_unresolved_dashes(arguments: argparse.Namespace) -> int:
+    """Writes the helper file UNRESOLVED from the table DASHES_NAME of the last build of the company tables: the dashes that were not taken as zero. A file that already holds exactly these rows is left as it
+    is; one that holds other rows is replaced only with --overwrite (set the earlier file aside first; the program deletes and moves nothing)."""
+    table = OUT / DASHES_NAME
+    if not table.is_file():
+        print(f"refused | {table.name} is not there; run the command companies first")
+        return 2
+    rows = unresolved_dashes(list(read_table(table)))
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, UNRESOLVED_COLUMNS, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    by_table = Counter(row["table"] for row in rows)
+    counts = " | ".join(f"{name} {count}" for name, count in sorted(by_table.items()))
+    if UNRESOLVED.is_file() and UNRESOLVED.read_text(encoding="utf-8") == buffer.getvalue():
+        print(f"unresolved dashes | {UNRESOLVED.name} already holds these rows | rows {len(rows)} | {counts}")
+        return 0
+    if UNRESOLVED.exists() and not arguments.overwrite:
+        print(f"refused | {UNRESOLVED.name} exists and holds other rows; pass --overwrite to replace it")
+        return 2
+    UNRESOLVED.write_text(buffer.getvalue(), encoding="utf-8")
+    print(f"unresolved dashes | written {UNRESOLVED.name} | rows {len(rows)} | {counts}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("companies", "prices", "economies", "columns", "extract"):
+    for name in ("companies", "prices", "economies", "columns", "extract", "unresolved-dashes"):
         sub = commands.add_parser(name)
         sub.add_argument("--overwrite", action="store_true", help="replace this command's own tables; only the person running the program decides this")
         if name == "economies":
             sub.add_argument("--from-store", action="store_true", help="build from the store of extracted series (command extract) and not from the raw files")
     arguments = parser.parse_args(argv)
-    return {"companies": command_companies, "prices": command_prices, "economies": command_economies, "columns": command_columns, "extract": command_extract}[arguments.command](arguments)
+    return {"companies": command_companies, "prices": command_prices, "economies": command_economies, "columns": command_columns, "extract": command_extract,
+            "unresolved-dashes": command_unresolved_dashes}[arguments.command](arguments)
 
 
 if __name__ == "__main__":

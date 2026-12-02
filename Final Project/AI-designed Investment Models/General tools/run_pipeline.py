@@ -11,6 +11,8 @@ At the student's answer of 16:08:13 (entry 525, "Yes, add the guard") the rules 
 which `General tools/price_collection.py` reads too; this program loads that module and keeps its names for the functions.
 At the student's message of 16:27:58 and answers of entry 530 (entries 529 and 530): list and status also print the state of heavy collection (`Heavy collection settings.tsv`,
 read by the same module), and the messages for missing inputs say which downloads the gate refuses while either file does not say open.
+At the student's authorization of 16:37:43 (entries 533 and 534; Claude Fable 5.2): stage 16, three steps at the end of `all` (16-comparatives, 16-company-forms, 16-economy-forms) and the check
+non-material-changes: forms of the measures in which known non-material changes are taken out, estimated or flagged (`Data collection pipeline.md`, section 20). They write new tables and change none.
 
 Commands (run from any folder; paths are taken relative to the variant folder):
   list                      every step and check in the order of a run: what it runs, what it needs, what it writes
@@ -137,6 +139,9 @@ RAW = {
     "economy files": Need("Data downloads/DBnomics/*", "the economy series held by DBnomics", FETCH_RAW + "; or run the fetch step economy-series"),
     "bea": Need("Data downloads/BEA/*", "the BEA's files of U.S. accounts", FETCH_RAW + "; or run the fetch step economy-series"),
     "countries": Need("Data downloads/World Bank/countries.json", "the World Bank's list of countries", FETCH_RAW),
+    "consumer prices": Need("Data downloads/BIS/consumer prices by the month index all areas (*).csv", "the BIS's consumer price indexes by the month", FETCH_RAW + "; or run the fetch step economy-series"),
+    "imf consumer prices": Need("Data downloads/IMF/consumer price index_ all items_ all areas_ by the month from 2009 (*).xml", "the IMF's consumer price indexes by the month",
+                                FETCH_RAW + "; or run the fetch step economy-series. Without it a currency or an economy whose area has no index of the BIS gets no level at the prices of the base year and no real change", required=False),
 }
 GIT = {
     "register": Need("Companies left out of the collection.tsv", "the register of companies left out (stage 6b)", IN_GIT),
@@ -148,6 +153,8 @@ GIT = {
     "sizes": Need("Ad hoc/2026-11-27 Philippines, missing economy data, progress and cost/sizes in U.S. dollars of companies that report in another currency.tsv", "sizes of companies that report in another currency", IN_GIT),
     "scope program": Need("Ad hoc/2026-11-27 Scope of data collection (jurisdictions, economy measures, scripts)/scope_of_collection.py", "the program of stage 3 that the price tool loads", IN_GIT),
     "readings table": Need("Processed data/Values from report text/readings for the company table.tsv", "the table that names the readings at the SEC placed into the company table", IN_GIT + " (since commit ca6db9d)", required=False),
+    "non-material settings": Need("Non-material changes settings.tsv", "the settings of stage 16 (base year, tolerances, a missing month of a price index)", IN_GIT),
+    "presentation settings": Need("Presentation settings.tsv", "the settings of the table of keys (the largest age of an earlier fiscal year; which rows may be read)", IN_GIT),
 }
 LOCAL_ONLY = {
     "texts": Need("Ad hoc/2026-11-26 Search methods/run on the remaining reports/texts/*.txt", "the report texts of 2026-11-26",
@@ -187,6 +194,16 @@ TABLES = f"{P}/Tables of measures"
 COMPANY_TABLE = f"{TABLES}/company measures by fiscal year.tsv"
 C19 = f"{P}/Current liabilities from balance-sheet lines"
 QUEUE = f"{P}/Price collection"
+NON_MATERIAL = f"{P}/Non-material changes"   # stage 16 (added 2026-12-02 at the student's authorization of 16:37:43; decision record, entries 533 and 534)
+YEAR_PAIRS = f"{NON_MATERIAL}/values of each report for its own year and the year before.tsv.gz"
+LEASE_ITEMS = f"{NON_MATERIAL}/lease items of each report.tsv.gz"
+RULE_TAGS = f"{NON_MATERIAL}/first fiscal year with the tags of an accounting rule.tsv"
+ADJUSTED = f"{NON_MATERIAL}/company measures adjusted for non-material changes.tsv"
+ECONOMY_PERIODS = f"{NON_MATERIAL}/economy measures with their periods and changes.tsv"
+HOME_FOLDER = f"{P}/Home economy of each row"   # stage 17 (added 2026-12-02 at the student's order; decision record, entry 559)
+HOME_BY_ROW = f"{HOME_FOLDER}/home economy of each row.tsv"
+KEYS_FOLDER = f"{P}/Keys for models"   # stage 18 (added 2026-12-02 after the student's answer of entry 563)
+KEYS = f"{KEYS_FOLDER}/fiscal year that each company-month reads.tsv"
 
 STEPS: list[Step] = [
     Step("1-labels", "1", "SEC filer labels from the statement files", (f"{TOOLS}/build_company_list.py", "labels"),
@@ -243,8 +260,10 @@ STEPS: list[Step] = [
          needs=(made_by("3-coverage", COVERAGE, "the coverage"), made_by("4-profit", PROFIT, "the profit table"), made_by("6-item-values", ITEM_VALUES, "the item values"),
                 made_by("5-physical-assets", PHYSICAL, "the physical assets"), made_by("1-key", KEY, "the key"), GIT["home economies"], GIT["text run"], GIT["corrections"],
                 Need(SCALES, "the scales of values read from report text", "written by the step scales; without it a value read from report text gets no scale from the texts", required=False),
-                GIT["readings table"], LOCAL_ONLY["first years read"], LOCAL_ONLY["current liabilities read"], LOCAL_ONLY["liabilities read again"], RAW["exchange rates"]),
-         writes=(COMPANY_TABLE, f"{TABLES}/company measures from report text.tsv"), also_writes=(f"{TABLES}/company values from report text.tsv", f"{TABLES}/record of the company tables.json")),
+                GIT["readings table"], LOCAL_ONLY["first years read"], LOCAL_ONLY["current liabilities read"], LOCAL_ONLY["liabilities read again"], RAW["exchange rates"],
+                Need("Ad hoc/2026-11-26 Search methods/run on the remaining reports/texts/*.txt", "the report texts of 2026-11-26, for how a zero of the text run is printed",
+                     NOT_IN_GIT + "; without them every zero of the text run counts as printed in a way that is not known and is treated like a dash (entry 568)", required=False)),
+         writes=(COMPANY_TABLE, f"{TABLES}/company measures from report text.tsv"), also_writes=(f"{TABLES}/company values from report text.tsv", f"{TABLES}/record of the company tables.json", f"{TABLES}/zeros read from a dash in report text, each with its verdict.tsv")),
     Step("5-statement-files", "5", "items of each statement file", (f"{TOOLS}/extract_from_statement_files.py", "extract", "--zip", "{zip}", "--quarter", "{quarter}"),
          needs=(RAW["statement files"],), per_statement_file=True,
          writes=(f"{P}/Statement files/filings {{quarter}}.tsv", f"{P}/Statement files/tags by class {{quarter}}.tsv"),
@@ -264,7 +283,7 @@ STEPS: list[Step] = [
          writes=(f"{C19}/current liabilities from the lines of the balance sheet.tsv",), also_writes=(f"{C19}/record of the build.json",)),
     Step("14-company-tables-with-c19", "14", "company tables (built again, with C19)", (f"{TOOLS}/build_measure_tables.py", "companies", "--overwrite"),
          needs=(made_by("14-company-tables", COMPANY_TABLE, "the first build of the company table"), made_by("14a-build", f"{C19}/current liabilities from the lines of the balance sheet.tsv", "C19")),
-         writes=(COMPANY_TABLE, f"{TABLES}/company measures from report text.tsv"), also_writes=(f"{TABLES}/company values from report text.tsv", f"{TABLES}/record of the company tables.json"),
+         writes=(COMPANY_TABLE, f"{TABLES}/company measures from report text.tsv"), also_writes=(f"{TABLES}/company values from report text.tsv", f"{TABLES}/record of the company tables.json", f"{TABLES}/zeros read from a dash in report text, each with its verdict.tsv"),
          note="replaces only the first build of the same run; outputs of another run are set aside first (--set-aside) or the step is not run"),
     Step("14-prices", "14", "month-end prices and price changes", (f"{TOOLS}/build_measure_tables.py", "prices"),
          needs=(made_by("1-key", KEY, "the key"), made_by("3-coverage", COVERAGE, "the coverage"), RAW["tiingo prices"], RAW["alpha vantage prices"], RAW["tiingo list"]),
@@ -275,6 +294,34 @@ STEPS: list[Step] = [
          writes=(f"{QUEUE}/price queue.tsv", f"{QUEUE}/feature weights.tsv"),
          also_writes=(f"{QUEUE}/queue - what a stretch from the start holds.tsv", f"{QUEUE}/symbols without prices of their company.tsv"),
          note="while the price collection is closed (`Price collection settings.tsv`; closed since entry 431), the queue describes what a fetch would still take"),
+    # Stage 16 (added 2026-12-02 by Claude Fable 5.2 at the student's authorization of 16:37:43; decision record, entries 533 and 534): forms of the measures in which known non-material changes are taken
+    # out, estimated or flagged. The three steps write new tables beside the tables of measures and change none of them. `Data collection pipeline.md`, section 20, describes them.
+    Step("16-comparatives", "16", "what each row's own annual report states for its year and the year before; the lease items of each report; the first annual report with the tags of an accounting rule",
+         (f"{TOOLS}/comparatives_from_reports.py",),
+         needs=(RAW["company facts"], made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table")),
+         writes=(YEAR_PAIRS, LEASE_ITEMS, RULE_TAGS), also_writes=(f"{NON_MATERIAL}/record of the comparatives.json",)),
+    Step("16-company-forms", "16", "company measures adjusted for non-material changes", (f"{TOOLS}/resolve_non_material_changes.py", "companies"),
+         needs=(made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table"), made_by("6-item-values", ITEM_VALUES, "the item values"), made_by("16-comparatives", YEAR_PAIRS, "the values of the year before as each report states them"),
+                made_by("16-comparatives", LEASE_ITEMS, "the lease items of each report"), made_by("16-comparatives", RULE_TAGS, "the first annual reports with the tags of an accounting rule"),
+                GIT["non-material settings"], RAW["exchange rates"], RAW["consumer prices"], RAW["imf consumer prices"]),
+         writes=(ADJUSTED,), also_writes=(f"{NON_MATERIAL}/columns of the adjusted company table.tsv", f"{NON_MATERIAL}/record of the adjusted company table.json"),
+         note="no value is estimated here: the lease liability of a year before the lease rule is marked as absent (the student's order of entry 559)"),
+    Step("16-economy-forms", "16", "economy measures with the days of their periods, the day of their download, and their changes from a year before", (f"{TOOLS}/resolve_non_material_changes.py", "economies"),
+         needs=(made_by("14-economy-measures", f"{TABLES}/economy measures.tsv", "the economy measures"), GIT["non-material settings"], RAW["exchange rates"], RAW["consumer prices"], RAW["imf consumer prices"],
+                Need("Data downloads/Download manifest.md", "the download manifest (the day each file was downloaded)", NOT_IN_GIT + "; without it a file without a date in its name gets no day of download", required=False)),
+         writes=(ECONOMY_PERIODS,), also_writes=(f"{NON_MATERIAL}/record of the economy table with periods and changes.json",)),
+    Step("17-home-economy", "17", "the home economy of each row of the company table, from the row's own currency and the address stated by the day its report was filed", (f"{TOOLS}/home_economy_by_row.py", "build"),
+         needs=(made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table"), made_by("1-labels", LABELS, "the SEC filer labels")),
+         writes=(HOME_BY_ROW,), also_writes=(f"{HOME_FOLDER}/record of the home economy of each row.json",),
+         note="downloads nothing; the column home_economy of the company table stays as it is (the student's order of entry 559)"),
+    Step("18-keys", "18", "the table of keys for models: which fiscal year of a company each company-month with a price reads, the three ages, and the home economy of that row", (f"{TOOLS}/keys_for_models.py", "build"),
+         needs=(made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table"), made_by("14-prices", f"{TABLES}/month-end prices and price changes.tsv.gz", "the price table"),
+                made_by("17-home-economy", HOME_BY_ROW, "the home economy of each row"), GIT["presentation settings"]),
+         writes=(KEYS,), also_writes=(f"{KEYS_FOLDER}/record of the keys.json",),
+         note="keys and ages only, no value of a measure; a month reads the fiscal year it lies in (the student's answer of entry 563)"),
+    Step("14-unresolved-dashes", "14", "the helper file of the dashes that were not taken as zero", (f"{TOOLS}/build_measure_tables.py", "unresolved-dashes", "--overwrite"),
+         needs=(made_by("14-company-tables-with-c19", f"{TABLES}/zeros read from a dash in report text, each with its verdict.tsv", "the zeros read from a dash, each with its verdict"),), kind="by name",
+         note="only by name, after a build of the company tables changed which dashes are not resolved (check tables, K32, says so); it replaces `Dashes not resolved.tsv`, a helper file that git is meant to hold"),
     Step("6b-take-out", "6b", "apply the register to the list of companies and the units of the master split", (f"{TOOLS}/find_companies_to_leave_out.py", "take-out", "--overwrite"),
          needs=(GIT["register"], made_by("1-companies", COMPANY_LIST, "the list of companies")), kind="by name",
          note="only by name, after the student adds companies to the register; it changes `Data splits/master/units.csv`, which git holds"),
@@ -386,6 +433,10 @@ CHECKS: list[Step] = [
          needs=(made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table"), made_by("6-item-values", ITEM_VALUES, "the item values"), made_by("4-profit", PROFIT, "the profit table"),
                 made_by("14-economy-measures", ECONOMY, "the economy measures"), made_by("14-economy-columns", f"{TABLES}/debt measures in columns, by the quarter.tsv", "the debt measures in columns"),
                 made_by("14-prices", PRICES, "the price table"), made_by("14a-build", C19_RESULT, "C19"), GIT["register"], RAW["exchange rates"], RAW["imf"], RAW["bea"], RAW["tiingo list"])),
+    Step("non-material-changes", "16", "the tables of stage 16 against the tables and files they were built from", ("Checks/check_non_material_changes.py",), kind="check", group="data",
+         needs=(made_by("16-company-forms", ADJUSTED, "the adjusted company table"), made_by("16-economy-forms", ECONOMY_PERIODS, "the economy table with periods and changes"),
+                made_by("16-comparatives", YEAR_PAIRS, "the values of the year before as each report states them"), made_by("14-company-tables-with-c19", COMPANY_TABLE, "the company table"),
+                made_by("14-economy-measures", ECONOMY, "the economy measures"), GIT["non-material settings"], RAW["exchange rates"], RAW["consumer prices"])),
     Step("price-queue", "13", "the price tool's queue against its tables", ("Checks/check_price_queue.py",), kind="check", group="data",
          needs=(made_by("13-price-queue", f"{QUEUE}/price queue.tsv", "the price queue"), made_by("3-coverage", COVERAGE, "the coverage"), made_by("1-key", KEY, "the key"),
                 GIT["home economies"], RAW["tiingo list"])),

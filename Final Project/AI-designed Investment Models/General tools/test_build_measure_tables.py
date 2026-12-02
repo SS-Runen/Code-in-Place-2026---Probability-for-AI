@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Tests of the pure functions of `build_measure_tables.py` on made-up values. Written by the AI (Claude Fable 5.2) on 2026-11-27.
-Each line: test id | what is tested | value found | value expected | pass or FAIL. The last line counts the tests and the failures. Exit code 1 if a test fails. Nothing is read from the project's data and nothing is written.
+Each line: test id | what is tested | value found | value expected | pass or FAIL. The last line counts the tests and the failures. Exit code 1 if a test fails. Nothing is read from the project's data, and nothing is written into the project:
+T81 and T82 (added 2026-12-02) write made-up files into a temporary folder, which is removed at the end, and T82 points the program's two paths at that folder while it runs.
 """
+import csv
 import importlib.util
+import io
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -62,6 +67,23 @@ check("T11", "split test: a month without a dividend agrees if adjusted ratio = 
 check("T12", "split test: a split that the file does not state is found", tool.split_test({**MONTHS, START + 2: month("2010-03-31", 60.0, 60.0, 0.0, 1.0)}), (1, 1))
 check("T13", "price changes: P02 on adjusted prices; P01 on prices as traded times the split factors in between", tuple(round(value, 6) for value in tool.price_changes(MONTHS, START, 3, True)), (round(63.0 * 2.0 / 100.0 - 1, 6), round(64.0 / 50.0 - 1, 6)))
 check("T14", "price changes: no P01 without split factors or with a month missing in between; nothing without the month-end at the end", (tool.price_changes(MONTHS, START, 3, False)[0], tool.price_changes({key: value for key, value in MONTHS.items() if key != START + 1}, START, 3, True)[0], tool.price_changes(MONTHS, START, 12, True)), (None, None, (None, None)))
+# The three tests below were added on 2026-12-02 by Claude Fable 5.2 with the change of the price reader (decision record, entries 533 and 534): an empty cell of a price file is not a dividend of 0 and not a split factor of 1.
+check("T69", "a cell of a price file: a number where one stands, also a stated 0; None where the cell is empty", (tool.stated_number("0.0"), tool.stated_number(" 1.5 "), tool.stated_number(""), tool.stated_number("  "), tool.stated_number(None)), (0.0, 1.5, None, None, None))
+import tempfile as _tempfile   # noqa: E402  (a made-up price file in a temporary folder, removed below)
+_folder = Path(_tempfile.mkdtemp(prefix="price reader test "))
+try:
+    (_folder / "tiingo.csv").write_text("date,close,high,low,open,volume,adjClose,adjHigh,adjLow,adjOpen,adjVolume,divCash,splitFactor\n"
+                                         "2010-01-29T00:00:00.000Z,100.0,0,0,0,0,50.0,0,0,0,0,0.0,1.0\n2010-02-26T00:00:00.000Z,110.0,0,0,0,0,55.0,0,0,0,0,,\n", encoding="utf-8")
+    (_folder / "alpha.csv").write_text("timestamp,open,high,low,close,adjusted close,volume,dividend amount\n2010-01-29,0,0,0,100.0,50.0,0,0.0000\n2010-02-26,0,0,0,110.0,55.0,0,\n", encoding="utf-8")
+    _tiingo, _alpha = tool.monthly_prices(_folder / "tiingo.csv", "Tiingo"), tool.monthly_prices(_folder / "alpha.csv", "Alpha Vantage")
+    check("T70", "the price reader: a stated dividend of 0 and a stated split factor of 1 are numbers; an empty cell is None for both providers, never 0 or 1",
+          ((_tiingo[START]["dividend"], _tiingo[START]["split"]), (_tiingo[START + 1]["dividend"], _tiingo[START + 1]["split"]), (_alpha[START]["dividend"], _alpha[START]["split"]), _alpha[START + 1]["dividend"]),
+          ((0.0, 1.0), (None, None), (0.0, None), None))
+    check("T71", "a month whose dividend is not stated is not used by the split test, and a month whose split factor is not stated gives no price change without dividends across it",
+          (tool.split_test(_tiingo), tool.price_changes(_tiingo, START, 1, True)[0], round(tool.price_changes(_tiingo, START, 1, True)[1], 6)), ((0, 0), None, 0.1))
+finally:
+    import shutil as _shutil
+    _shutil.rmtree(_folder)
 check("T15", "trading dates of the key with a month of margin; an empty date sets no bound", (tool.inside("2018-03-15", "2015-11-11", "2018-02-20"), tool.inside("2018-04-15", "2015-11-11", "2018-02-20"), tool.inside("2030-01-01", "2015-11-11", ""), tool.inside("2015-09-01", "2015-11-11", "")), (True, False, True, False))
 check("T16", "economy codes: three letters by the list, the euro area, Greece and the United Kingdom as Eurostat writes them, an unknown area", [tool.economy_of(code, {"DEU": "DE"}) for code in ("DEU", "EA20", "XM", "EL", "UK", "jp", "EA19", "ZZZ")], ["DE", "XM", "XM", "GR", "GB", "JP", None, None])
 check("T17", "frequency by the form of the period", [tool.frequency_of(period) for period in ("2010", "2010-Q3", "2010-07")], ["year", "quarter", "month"])
@@ -202,7 +224,7 @@ CHOSEN = [{"cik": "7", "item": "total_assets", "number_as_printed": "1500", "sca
           {"cik": "8", "item": "total_assets", "number_as_printed": "95", "scale": "not stated", "currency_note": "", "how_chosen": NEAR}, {"cik": "8", "item": "total_liabilities", "number_as_printed": "50", "scale": "not stated", "currency_note": "", "how_chosen": NEAR},
           {"cik": "9", "item": "total_assets", "number_as_printed": "47579", "scale": "thousands", "currency_note": "", "how_chosen": NEAR}, {"cik": "9", "item": "total_liabilities", "number_as_printed": "20000", "scale": "thousands", "currency_note": "", "how_chosen": NEAR},
           {"cik": "10", "item": "total_assets", "number_as_printed": "300", "scale": "not stated", "currency_note": "", "how_chosen": NEAR}, {"cik": "10", "item": "current_liabilities", "number_as_printed": "120000000", "scale": "not stated", "currency_note": "", "how_chosen": "first row under the fitting heading"}]
-PLACED, PLACED_COUNTS = tool.values_read_again(CHOSEN, {"7": "0000000007-11-000001"}, RUN)
+PLACED, PLACED_COUNTS, _PLACED_DASHES = tool.values_read_again(CHOSEN, {"7": "0000000007-11-000001"}, RUN)
 check("T49", "liabilities read again (added 2026-12-01): they join the year whose total assets were printed as the same number, or have the same value in units within rounding where both scales are known; a row without words on the scale takes the scale of the total assets only inside the same balance sheet that balances, else it stands as printed without a level (changed later that day); a company whose total assets match no year gets nothing",
       ([(row["company_number"], row["item"], row["year"], row["scale"], row["value_in_units"], row["report"]) for row in PLACED], PLACED_COUNTS.get("companies placed"), PLACED_COUNTS.get("companies placed by the same value in units, rounded differently"),
        PLACED_COUNTS.get("companies whose total assets read again match no year of the text run: not placed"), PLACED_COUNTS.get("values placed | without a known scale (printed number only)")),
@@ -322,6 +344,149 @@ check("T68", "C19 placed beside the row's own report (its column filled); not pl
        tool.with_lines_value({"C02": (1.0, "USD", "read", "", "R2", "", "")}, LINES_ROW, "R2")[1], tool.with_lines_value({}, {**LINES_ROW, "kind": "", "value": ""}, "R1")),
       ("placed | all liability lines marked current: total liabilities", (250.0, "USD", "all liability lines marked current: total liabilities", "total liabilities 250.00", "R1", "", "2013-03-01"), "250.00",
        "not placed: the row names another report", ({}, "")))
+
+# ---- a dash in a column of a statement (added 2026-12-02 by Claude Fable 5.2 at the student's order, decision record, entry 564): a zero read from a dash is a value only where a sum confirms it
+FIRST = "first number; it is the column of the latest year"
+kept = lambda number, numbers, row, how=FIRST, years="2010 2009", dropped="": {**chosen_row(number), "numbers": numbers, "years": years, "row": row, "how_the_column_was_picked": how, "first_number_dropped_as_a_reference_to_a_note": dropped}
+check("T69", "the place of the number taken from a chosen row: the first number, number 2, both after a dropped reference to a note, the column of a year, and none where the row does not say",
+      (tool.place_of_the_number(kept("5", "5 6", "")), tool.place_of_the_number(kept("6", "5 6", "", how="number 2; the column of the latest year")), tool.place_of_the_number(kept("5", "3 5 6", "", dropped="yes")),
+       tool.place_of_the_number(kept("6", "3 5 6", "", how="number 2; the column of the latest year", dropped="yes")), tool.place_of_the_number(kept("5", "5 6", ""), "2009"), tool.place_of_the_number(kept("5", "5 6", ""), "2008"),
+       tool.place_of_the_number({"numbers": "5"})), (0, 1, 1, 2, 1, None, None))
+NIL_ROW = kept("0", "0 28521", "Total non-current liabilities - 28,521")
+check("T70", "how a number is printed, read again from the kept text of its row: a dash that stands alone (also a long dash), digits, a zero written with a digit; not known for a row without kept text, a place beyond the numbers, a kept text that does not give the stored numbers again, and no place",
+      (tool.how_the_number_is_printed("noncurrent_liabilities", NIL_ROW, 0), tool.how_the_number_is_printed("noncurrent_liabilities", NIL_ROW, 1),
+       tool.how_the_number_is_printed("current_liabilities", kept("0", "400 0", "Total current liabilities 400 \u2014"), 1), tool.how_the_number_is_printed("current_liabilities", kept("0", "0 5", "Total current liabilities 0 5"), 0),
+       tool.how_the_number_is_printed("total_liabilities", chosen_row("0"), 0), tool.how_the_number_is_printed("noncurrent_liabilities", NIL_ROW, 2),
+       tool.how_the_number_is_printed("total_liabilities", kept("900", "0 900", "Total liabilities - 9"), 1), tool.how_the_number_is_printed("noncurrent_liabilities", NIL_ROW, None)),
+      (tool.PRINTED_AS_A_DASH, tool.PRINTED_WITH_DIGITS, tool.PRINTED_AS_A_DASH, tool.PRINTED_WITH_DIGITS, tool.PRINTING_NOT_KNOWN, tool.PRINTING_NOT_KNOWN, tool.PRINTING_NOT_KNOWN, tool.PRINTING_NOT_KNOWN))
+first_parts = lambda verdicts: {column: verdict for column, (verdict, _sum) in sorted(verdicts.items())}
+OK, NOT_ZERO, NO_SUM = tool.DASH_CONFIRMED, tool.DASH_NOT_ZERO, tool.DASH_NOT_TESTED
+check("T71", "a dash confirmed by a sum: total liabilities where total assets equal equity, and then its part; non-current liabilities where total liabilities equal the current ones; total assets where liabilities and a deficit cancel; a confirmed dash serves the next sum",
+      (first_parts(tool.dash_verdicts({"H03", "C17"}, {"C02": 1365.0, "C03": 1365.0}, 0.5)), first_parts(tool.dash_verdicts({"C18"}, {"H03": 97.0, "C17": 97.0}, 0.5)),
+       first_parts(tool.dash_verdicts({"C02"}, {"H03": 2675.0, "C03": -2675.0}, 0.5)), first_parts(tool.dash_verdicts({"C17"}, {"C02": 18894.0, "C03": 18894.0}, 0.5)),
+       tool.dash_verdicts({"C18"}, {"H03": 97.0, "C17": 97.0}, 0.5)["C18"][1]),
+      ({"C17": OK, "H03": OK}, {"C18": OK}, {"C02": OK}, {"C17": OK}, "total liabilities 97 less current liabilities 97 gives 0"))
+check("T72", "a dash that a sum refutes: total assets beside an equity above zero, total liabilities where total assets less equity are not zero (their part is then tested with the worked total), total liabilities beside a known part above zero; half a printed unit is the tolerance",
+      (first_parts(tool.dash_verdicts({"C02"}, {"C03": 303134.0}, 0.5)), first_parts(tool.dash_verdicts({"H03", "C17"}, {"C02": 1500.0, "C03": 1000.0, "C18": 500.0}, 0.5)),
+       first_parts(tool.dash_verdicts({"H03"}, {"C17": 40.0}, 0.5)), first_parts(tool.dash_verdicts({"C03"}, {"C02": 10.4, "H03": 10.0}, 0.5)), first_parts(tool.dash_verdicts({"C03"}, {"C02": 10.6, "H03": 10.0}, 0.5))),
+      ({"C02": NOT_ZERO}, {"C17": OK, "H03": NOT_ZERO}, {"H03": NOT_ZERO}, {"C03": OK}, {"C03": NOT_ZERO}))
+check("T73", "a dash that no sum can test: current liabilities beside total liabilities above zero and no non-current ones; two parts both read from a dash beside a total above zero; a balance sheet of dashes only; total assets beside a deficit alone",
+      (first_parts(tool.dash_verdicts({"C17"}, {"C02": 135200.0, "C03": 54400.0, "H03": 80800.0}, 0.5)), first_parts(tool.dash_verdicts({"C17", "C18"}, {"H03": 80.0}, 0.5)),
+       first_parts(tool.dash_verdicts({"C02", "C03", "C17"}, {}, 0.5)), first_parts(tool.dash_verdicts({"C02"}, {"C03": -5.0}, 0.5))),
+      ({"C17": NO_SUM}, {"C17": NO_SUM, "C18": NO_SUM}, {"C02": NO_SUM, "C03": NO_SUM, "C17": NO_SUM}, {"C02": NO_SUM}))
+TIED = {"total_assets": kept("1,500", "1500 1400", "Total assets 1,500 1,400")}
+row_of = lambda **values: {column: (value, "USD", "read", "", "R7", "", "2011-03-01") for column, value in values.items()}
+dash_cl = kept("0", "0 0", "Total current liabilities - -")
+placed_nil, verdict_nil, dashes_nil = tool.values_and_dashes_for_the_row("total assets", {**TIED, "current_liabilities": dash_cl}, row_of(C02=1500000.0, C03=1500000.0, H03=0.0), None, "2010-12-31", "R7", "2011-03-01", "f")
+placed_open, verdict_open, dashes_open = tool.values_and_dashes_for_the_row("total assets", {**TIED, "current_liabilities": dash_cl}, row_of(C02=1500000.0, H03=900000.0), None, "2010-12-31", "R7", "2011-03-01", "f")
+placed_digit, verdict_digit, dashes_digit = tool.values_and_dashes_for_the_row("total assets", {**TIED, "current_liabilities": kept("0", "0 0", "Total current liabilities 0 0")}, row_of(C02=1500000.0, H03=900000.0), None, "2010-12-31", "R7", "2011-03-01", "f")
+check("T74", "the company table: a dash for current liabilities is placed as zero where the row's total liabilities are zero (and the non-current part is worked out); beside total liabilities above zero it is not placed and nothing is worked out from it; a zero written with a digit is placed as before",
+      (({column: value[0] for column, value in placed_nil.items()}, verdict_nil, [(dash["column"], dash["verdict"]) for dash in dashes_nil], "taken as zero because a sum confirms it" in placed_nil["C17"][3]),
+       (placed_open, verdict_open, [(dash["column"], dash["how_the_number_is_printed"], dash["verdict"], dash["row_as_kept"]) for dash in dashes_open]),
+       ({column: value[0] for column, value in placed_digit.items()}, verdict_digit, dashes_digit)),
+      (({"C17": 0.0, "C18": 0.0}, "placed: C17 C18", [("C17", OK)], True),
+       ({}, "tied by total assets, nothing placed, only a dash that no sum confirms", [("C17", tool.PRINTED_AS_A_DASH, NO_SUM, "Total current liabilities - -")]),
+       ({"C17": 0.0, "C18": 900000.0}, "placed: C17 C18", [])))
+SHELL_2009 = {"net_income": kept("120", "120 90", "Net income 120 90"), "total_assets": kept("0", "0 0", "Total assets $ - $ -"), "total_liabilities_and_equity": kept("0", "0 0", "Total liabilities and stockholders' deficit $ - $ -"),
+              "equity": kept("-2675", "-2675 0", "Total stockholders' deficit (2,675 ) -"), "total_liabilities": kept("2675", "2675 0", "Total liabilities 2,675 -")}   # the made-up reader names 2009 as the year of the column read, although the headings say 2010 first
+SHELL = {item: {**found, "year_of_the_column": "2010"} for item, found in SHELL_2009.items()}
+placed_shell_own = tool.values_and_dashes_for_the_row("net income", SHELL_2009, {}, (120.0, "USD", "1 read: net income", "R2", "2010-01-01", "2011-03-01"), "2010-12-31", "R8", "2011-03-01", "f")
+placed_shell, verdict_shell, dashes_shell = tool.values_and_dashes_for_the_row("net income", SHELL, {}, (120.0, "USD", "1 read: net income", "R2", "2010-01-01", "2011-03-01"), "2010-12-31", "R8", "2011-03-01", "f")
+PLAN = {**SHELL, "equity": kept("0", "0 35", "Total stockholders' equity - 35"), "total_liabilities": kept("0", "0 0", "Total liabilities - -")}
+placed_plan, verdict_plan, dashes_plan = tool.values_and_dashes_for_the_row("net income", PLAN, {"C03": (303134.0, "USD", "read", "", "R2", "", "2011-03-01")}, (120.0, "USD", "1 read: net income", "R2", "2010-01-01", "2011-03-01"), "2010-12-31", "R8", "2011-03-01", "f")
+check("T75", "the company table, a first year tied by net income: total assets printed as a dash are placed as zero where the liabilities and the deficit printed with digits cancel, also in the column of the row's own year; beside the row's own equity above zero they are not placed, and total liabilities printed as a dash have then no sum to test them",
+      (({column: value[0] for column, value in placed_shell.items()}, verdict_shell, [(dash["column"], dash["verdict"]) for dash in dashes_shell]),
+       ({column: value[0] for column, value in placed_plan.items()}, verdict_plan, sorted((dash["column"], dash["verdict"]) for dash in dashes_plan)),
+       ({column: value[0] for column, value in placed_shell_own[0].items()}, placed_shell_own[1], [(dash["column"], dash["verdict"], dash["year_of_the_column_read"]) for dash in placed_shell_own[2]])),
+      (({"C02": 0.0, "C03": -2675.0, "H03": 2675.0}, "placed: C02 C03 H03", [("C02", OK)]),
+       ({}, "tied by net income, nothing placed, only a dash that no sum confirms", [("C02", NOT_ZERO), ("H03", NO_SUM)]),
+       ({"C02": 0.0, "C03": -2675.0, "H03": 2675.0}, "placed by the column of the row's own year: C02 C03 H03", [("C02", OK, "2010")])))
+RUN_DASH = [{"company_number": "21", "item": "total_assets", "number": 1500.0, "scale": "not stated", "year": "2012", "value_in_units": None}, {"company_number": "22", "item": "total_assets", "number": 700.0, "scale": "not stated", "year": "2012", "value_in_units": None}]
+again = lambda cik, item, number, numbers, row: {"cik": cik, "item": item, "scale": "not stated", "currency_note": "", **kept(number, numbers, row)}
+CHOSEN_DASH = [again("21", "total_assets", "1500", "1500 1400", "Total assets 1,500 1,400"), again("21", "equity", "1500", "1500 500", "Total stockholders' equity 1,500 500"), again("21", "total_liabilities", "0", "0 900", "Total liabilities - 900"),
+               again("21", "current_liabilities", "0", "0 400", "Total current liabilities \u2014 400"), again("22", "total_assets", "700", "700 600", "Total assets 700 600"), again("22", "total_liabilities", "0", "0 300", "Total liabilities - 300")]
+PLACED_DASH, COUNTS_DASH, DASHES_DASH = tool.values_read_again(CHOSEN_DASH, {"21": "R21", "22": "R22"}, RUN_DASH)
+check("T76", "the liabilities read again for the table from report text: a dash for total liabilities and for their current part is placed as zero where total assets equal equity in the same balance sheet; without an equity read there is no sum, the value is not placed, and the count says so",
+      ([(row["company_number"], row["item"], row["number"], "taken as zero because a sum confirms it" in row["note"]) for row in PLACED_DASH], COUNTS_DASH.get("values read from a dash that no sum confirms: not placed (entry 564)"),
+       [(dash["company_number"], dash["item"], dash["verdict"]) for dash in DASHES_DASH]),
+      ([("21", "total_liabilities", 0.0, True), ("21", "current_liabilities", 0.0, True)], 1, [("21", "total_liabilities", OK), ("21", "current_liabilities", OK), ("22", "total_liabilities", NO_SUM)]))
+
+# ---- the zeros of the text run that a report prints as a dash, and the helper file of dashes not resolved (added 2026-12-02 by Claude Fable 5.2; decision record, entries 567 and 568)
+check("T77", "how the row of a report prints a zero of the text run: only dashes; only digits; a wording that the reader's pattern does not fit; both a dash and a digit, no zero at all, and no row give 'not known'",
+      (tool.how_a_zero_of_the_text_run_is_printed("revenue", "Net Sales $ - $ -"), tool.how_a_zero_of_the_text_run_is_printed("total_assets", "Total assets $ 0 $ 833"),
+       tool.how_a_zero_of_the_text_run_is_printed("revenue", "Wagering revenue, net of payouts $ \u2013 $ \u2013"), tool.how_a_zero_of_the_text_run_is_printed("equity", "Total stockholders' equity - 0"),
+       tool.how_a_zero_of_the_text_run_is_printed("revenue", "Revenues 100 200"), tool.how_a_zero_of_the_text_run_is_printed("revenue", None)),
+      (tool.PRINTED_AS_A_DASH, tool.PRINTED_WITH_DIGITS, tool.PRINTED_AS_A_DASH, tool.PRINTING_NOT_KNOWN, tool.PRINTING_NOT_KNOWN, tool.PRINTING_NOT_KNOWN))
+check("T78", "the closing line and physical assets in the sums: total assets printed as a dash beside a closing line of 0 and of 833; a closing line printed as a dash beside total assets; physical assets beside total assets of zero and above zero; a closing line that stands in for total assets in the sum of the liabilities",
+      (first_parts(tool.dash_verdicts({"C02"}, {"LE": 0.0}, 0.5)), first_parts(tool.dash_verdicts({"C02"}, {"LE": 833.0}, 0.5)), first_parts(tool.dash_verdicts({"LE"}, {"C02": 0.0}, 0.5)),
+       first_parts(tool.dash_verdicts({"C12"}, {"C02": 0.0}, 0.5)), first_parts(tool.dash_verdicts({"C12"}, {"C02": 500.0}, 0.5)), first_parts(tool.dash_verdicts({"C17"}, {"LE": 100.0, "C03": 100.0}, 0.5)),
+       first_parts(tool.dash_verdicts({"C02", "LE"}, {"H03": 2675.0, "C03": -2675.0}, 0.5))),
+      ({"C02": OK}, {"C02": NOT_ZERO}, {"LE": OK}, {"C12": OK}, {"C12": NO_SUM}, {"C17": OK}, {"C02": OK, "LE": OK}))
+run_value = lambda company, item, number, row, year="2010", scale="not stated", units=None, source="spot check by an agent": {"company_number": company, "item": item, "source": source, "number": number, "scale": scale,
+                                                                                                                           "value_in_units": units, "year": year, "note": "", "row": row}
+RUN_ZEROS = [run_value("31", "total_assets", 0.0, 5), run_value("31", "total_liabilities_and_equity", 0.0, 9), run_value("31", "equity", -2675.0, 8), run_value("31", "revenue", 0.0, 12), run_value("31", "physical_assets", 0.0, 3),
+             run_value("31", "total_liabilities", 2675.0, None, source=tool.READ_AGAIN_SOURCE + " (report R31)"),
+             run_value("32", "total_assets", 0.0, 4, year="2011"), run_value("32", "equity", 500.0, 6, year="2011", scale="thousands", units=500000.0),
+             run_value("33", "total_assets", 0.0, 7), run_value("33", "capital_expenditure", 0.0, 8),
+             run_value("34", "total_assets", 0.0, 2), run_value("34", "equity", -5.0, 3, scale="thousands", units=-5000.0), run_value("34", "total_liabilities", 5.0, None, source=tool.READ_AGAIN_SOURCE + " (report R34)")]
+RUN_TEXTS = {("31", 5): "Total assets $ - $ -", ("31", 9): "Total liabilities and stockholders' deficit $ - $ -", ("31", 12): "Revenues - -", ("31", 3): "Equipment, net 0 0", ("32", 4): "Total assets \u2014 900",
+             ("33", 8): "Purchases of equipment 0 (5)", ("34", 2): "TOTAL ASSETS -- --"}
+JUDGED, RUN_DASHES = tool.text_run_dashes(RUN_ZEROS, RUN_TEXTS)
+check("T79", "the zeros of the text run, by company: (31) total assets and the closing line printed as dashes stay zero where the liabilities read again and the deficit cancel, revenue printed as a dash has no sum and loses its number, "
+             "physical assets written with a digit stay; (32) total assets beside an equity above zero are refuted; (33) a zero whose row is not on disk is treated like a dash, one written with a digit stays; "
+             "(34) values with and without a level in units are not summed; the rows given are not changed",
+      ([(row["company_number"], row["item"], row["number"]) for row in JUDGED if row["item"] in ("total_assets", "total_liabilities_and_equity", "revenue", "physical_assets", "capital_expenditure")],
+       [(dash["company_number"], dash["item"], dash["how_the_number_is_printed"] == tool.PRINTED_AS_A_DASH, dash["verdict"]) for dash in RUN_DASHES],
+       [row["number"] for row in RUN_ZEROS if row["item"] == "revenue"], "taken as zero because a sum confirms it" in JUDGED[0]["note"], JUDGED[3]["note"]),
+      ([("31", "total_assets", 0.0), ("31", "total_liabilities_and_equity", 0.0), ("31", "revenue", None), ("31", "physical_assets", 0.0), ("32", "total_assets", None), ("33", "total_assets", None), ("33", "capital_expenditure", 0.0),
+        ("34", "total_assets", None)],
+       [("31", "total_assets", True, OK), ("31", "total_liabilities_and_equity", True, OK), ("31", "revenue", True, tool.NO_SUM_FOR_THE_ITEM), ("32", "total_assets", True, NOT_ZERO), ("33", "total_assets", False, NO_SUM),
+        ("34", "total_assets", True, NO_SUM)],
+       [0.0], True, "the report prints a dash (row 12 of the report's text); no sum exists for this item: treated as not found (decision record, entries 564, 567 and 568): no value"))
+dash_table_row = lambda company, taken, verdict: {"company_number": company, "side": "training", "table": "t.tsv", "fiscal_year_end_or_year": "2010", "column_or_item": "revenue", "reading": "spot check by an agent", "report": "row 12 of the report's text",
+                                                    "year_of_the_column_read": "2010", "how_the_number_is_printed": "a dash", "verdict": verdict, "taken_as_zero": taken, "the_sum_that_decided": "", "row_as_kept": "Revenues - -"}
+check("T80", "the helper file of dashes not resolved lists the dashes that were not taken as zero, with the verdict as the reason, and no other",
+      tool.unresolved_dashes([dash_table_row("31", "yes", OK), dash_table_row("32", "no", tool.NO_SUM_FOR_THE_ITEM)]),
+      [{"company_number": "32", "side": "training", "table": "t.tsv", "fiscal_year_end_or_year": "2010", "column_or_item": "revenue", "reading": "spot check by an agent", "report_or_text_row": "row 12 of the report's text",
+        "how_the_number_is_printed": "a dash", "why_not_resolved": tool.NO_SUM_FOR_THE_ITEM, "row_as_kept": "Revenues - -"}])
+flow = lambda number, **more: {"number": number, "scale": "thousands", "value_in_units": None if number is None else number * 1000.0, "currency": "USD", "period_end": "2010-12-31", "months": "12", "note": "", **more}
+DASHED_ROW = tool.text_row({"total_assets": {**flow(1500.0), "months": ""}, "revenue": flow(None, number_taken_out_as_a_dash=True, note="the report prints a dash"), "net_income": flow(None)})
+PLAIN_ROW = tool.text_row({"total_assets": {**flow(1500.0), "months": "", "period_end": "", "currency": ""}, "revenue": flow(None)})
+check("T83", "a value whose number was taken out as a dash gives no revenue and stands among the missing, but its period end, months and currency still date the row; a value that is missing for another reason dates nothing",
+      ((DASHED_ROW["C11_revenue"], "C11" in DASHED_ROW["missing"].split(), DASHED_ROW["period_end"], DASHED_ROW["months_of_the_flows"], DASHED_ROW["year_of_accrual"], DASHED_ROW["currency"], DASHED_ROW["period_start_by_the_months"]),
+       (PLAIN_ROW["period_end"], PLAIN_ROW["months_of_the_flows"], PLAIN_ROW["year_of_accrual"], PLAIN_ROW["currency"])),
+      (("", True, "2010-12-31", "12", "2010", "USD", "2010-01-01"), ("", "", "", "")))
+folder = Path(tempfile.mkdtemp(prefix="build_measure_tables_test_"))
+saved_paths = (tool.OUT, tool.UNRESOLVED)
+try:
+    (folder / "31.txt").write_text("=== DOCUMENT 10-K ===\n1\tFORM 10-K\n2\tRevenues - -\n3\tTotal assets 0 5\n", encoding="utf-8")
+    check("T81", "the rows of the report texts: only the rows wanted of the companies wanted, by their numbers; a heading line without a number, a company without a file and a row that is not there give nothing",
+          tool.rows_of_the_texts(folder, {"31": {2, 3, 9}, "32": {1}, "33": set()}), {("31", 2): "Revenues - -", ("31", 3): "Total assets 0 5"})
+    tool.OUT, tool.UNRESOLVED = folder, folder / "Dashes not resolved.tsv"
+
+    def write_dash_table(rows: list[dict]) -> None:
+        with open(folder / tool.DASHES_NAME, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, tool.DASH_COLUMNS, delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+    kept_output, sys.stdout = sys.stdout, io.StringIO()
+    try:
+        without_table = tool.main(["unresolved-dashes"])
+        write_dash_table([dash_table_row("31", "yes", OK), dash_table_row("32", "no", tool.NO_SUM_FOR_THE_ITEM)])
+        first, second = tool.main(["unresolved-dashes"]), tool.main(["unresolved-dashes"])
+        write_dash_table([dash_table_row("32", "no", tool.NO_SUM_FOR_THE_ITEM), dash_table_row("33", "no", NO_SUM)])
+        third = tool.main(["unresolved-dashes"])
+        rows_after_the_refusal = len(list(tool.read_table(tool.UNRESOLVED)))
+        fourth = tool.main(["unresolved-dashes", "--overwrite"])
+    finally:
+        sys.stdout = kept_output
+    check("T82", "the command unresolved-dashes: refused without the table of the build; writes the helper file; leaves a file with the same rows as it is; refuses to replace a file with other rows unless --overwrite is passed",
+          (without_table, first, second, third, rows_after_the_refusal, fourth, [row["company_number"] for row in tool.read_table(tool.UNRESOLVED)], list(next(iter(tool.read_table(tool.UNRESOLVED)))) == tool.UNRESOLVED_COLUMNS),
+          (2, 0, 0, 2, 1, 0, ["32", "33"], True))
+finally:
+    tool.OUT, tool.UNRESOLVED = saved_paths
+    shutil.rmtree(folder)
 
 failed = 0
 for identifier, what, found, expected in results:

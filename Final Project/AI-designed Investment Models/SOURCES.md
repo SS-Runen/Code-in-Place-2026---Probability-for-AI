@@ -1220,6 +1220,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the student (message of 09:25 on 2026-11-30; decision record, entry 411). The quarterly accounts of the same interface were first fetched on 2026-11-27 for three economies (entry 387).
 - used in: `Measures register.tsv`, rows E01, E02 and E05; `Processed data/Tables of measures/economy measures.tsv` (source "IMF"); `Ad hoc/2026-11-30 IMF data for the gaps of the economies/note (written by the AI, 2026-11-30).md`; `Data source catalogue.md`, section 17; `Collection coverage.md`, section 5, point 7
 - note: this interface answers the download gate, unlike the IMF's DataMapper (S040), which refuses it. The World Economic Outlook's series run on into projections; the file names each area's latest actual year, for 29 areas as a fiscal year ("FY2024/25"). The interface lists some series without any value (Hong Kong's quarterly accounts). The data set "National Accounts Main Aggregates" gave no series for the four areas asked. The portal has no data set of household accounts.
+- note (added 2026-12-02; decision record, entries 533 and 534): since stage 16 two more things are read from these files. `General tools/price_indexes.py` reads the consumer price index by the month for an area that has no index of the BIS (S099). `General tools/resolve_non_material_changes.py` reads, in the World Economic Outlook file, the notes of each area on its reporting year (the attributes START_END_MONTHS_OF_REPORTING_YEAR and METHODOLOGY_NOTES): for 6 of the 64 covered economies they say that a year of the debt series is a fiscal year, or name a rule of filing.
 - files on disk: `Data downloads/IMF/` (27 files: one of 2026-11-27 and 26 of 2026-11-30; six of the 26 are data files, the others are the list of data flows, structures, code lists and lists of series keys)
 
 ## S080
@@ -1327,6 +1328,7 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - first named by: the AI
 - used in: `Data source catalogue.md`, section 18; `General tools/exchange_rates.py`
 - note: rows 9998 and 9999 of `Data downloads/Download manifest.md`. Entered here on 2026-12-01 (decision record, entry 472); until then the two files stood in the manifest only.
+- note (added 2026-12-02; decision record, entries 533 and 534): since stage 16 the file of the monthly averages is also read by `General tools/resolve_non_material_changes.py` (the mean rate of the base year) and by `General tools/price_indexes.py` (only its columns CURRENCY and REF_AREA, to learn which area issues a currency).
 
 ## S087
 
@@ -1510,3 +1512,323 @@ Variant "Evaluation of AI-designed Investment Models". One block per source, wri
 - note: 5,569,617,536 bytes together; kept on the student's order of 23:36 on 2026-12-01 ("Retain the 61 SEC files for now. List them as data sources."; entry 495)
 - files on disk: the 61 files in `Data downloads/SEC financial statement data sets/`, beside `2026q3.zip` (S053)
 
+## S099
+
+- kind: data file
+- author: Bank for International Settlements
+- date: fetched 2026-11-27
+- title: Consumer prices by the month, index, all areas (data set WS_LONG_CPI, unit 628)
+- publisher: Bank for International Settlements
+- address: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M..628?format=csv
+- accessed: 2026-11-27 (the download); read by program for stage 16 on 2026-12-02
+- how read: fetched through the download gate by `General tools/fetch_economy_series.py` (C); read by program: `General tools/build_measure_tables.py` (the economy table, series kept beside the measures) and, since 2026-12-02, `General tools/price_indexes.py`
+- terms: not read (S085 names a page of terms of permitted use of BIS statistics)
+- first named by: the AI
+- used in: `General tools/price_indexes.py`; `Processed data/Non-material changes/` (the levels at the prices of the base year and the real changes of stage 16); `Data collection pipeline.md`, section 20
+- note: row 9995 of `Data downloads/Download manifest.md`; entered here on 2026-12-02 (decision record, entries 533 and 534); until then the file stood in the manifest only. The file marks the index of the United States for October 2025 as missing (the value NaN with the status M); no other month of a row currency of the company table is missing between its first and its last month from 2000 on. `Non-material changes settings.tsv` says what the programs do with that month.
+- files on disk: `Data downloads/BIS/consumer prices by the month index all areas (2026-11-27).csv`
+
+## S100
+
+- kind: accounting standards, named and not read
+- author: Financial Accounting Standards Board (United States); International Accounting Standards Board
+- date: the standards' first fiscal years as the AI recalls them: revenue 2018, leases 2019, equity investments at fair value 2018, expected credit losses 2020 to 2023, IFRS 9 2018, IFRS 17 2023, long-duration insurance contracts 2023
+- title: ASC 606 and IFRS 15 (revenue from contracts with customers); ASC 842 and IFRS 16 (leases); ASU 2016-01 (equity investments at fair value through net income); ASU 2016-13 (expected credit losses); IFRS 9 (financial instruments); IFRS 17 (insurance contracts); ASU 2018-12 (long-duration insurance contracts); ASC 260 (earnings per share: share counts restated for a split)
+- publisher: Financial Accounting Standards Board; IFRS Foundation
+- address: none read
+- accessed: not accessed
+- how read: M; the AI named these rules, their first years, what each changed, and the tags that mark them from its memory. No text of a standard and no list of tags was read for this work
+- terms: not applicable
+- first named by: the AI (stage 16; decision record, entries 533 and 534)
+- used in: `General tools/comparatives_from_reports.py` (the list RULES and its tag patterns); `General tools/resolve_non_material_changes.py`; `Data collection pipeline.md`, section 20; `Measures catalogue.md`, sections 6 and 13.13
+- note: what the files on disk show about these statements is in `Data collection pipeline.md`, section 20.5: the calendar years in which the companies' annual reports first use the tags of each rule. That count supports the first years named here; it does not show what a standard says. Statements that rest on this block alone: that operating lease payments stay in cash from operations under U.S. standards; that international standards put the repayment of lease liabilities among the financing cash flows; that a company may apply the revenue rule and the lease rule without restating the year before; that weighted average share counts are restated for a split.
+
+## S101
+
+- kind: web page (release calendar)
+- author: Bank for International Settlements
+- date: no date on the page; its 944 entries have release days from 2022-09-30 to 2027-05-27
+- title: Release calendar of BIS statistics
+- publisher: Bank for International Settlements (BIS Data Portal)
+- address: https://data.bis.org/release-calendar
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the address that the AI remembered (www.bis.org/statistics/relcal.htm) led to this page. The page says of its days: "Data are released no later than the specified date." Each entry has a topic, a release day, a kind of release and the period it is for. Kept: 182 of the 944 entries, those of the topics TOTAL_CREDIT (credit to the non-financial sector, the data set of E01 and E02 by the quarter), DSR, CPI, CBPOL, XRU and EER; for the last three only the earliest entry of each period. Counted from the kept file: credit and debt service ratios 6 months after the quarter in each of 13 past releases (2023-Q1 to 2026-Q1); consumer prices 1 month after the month in each of 32 past releases (2024-03 to 2026-10); policy rates and bilateral exchange rates 1 month in 31 of 32 past first releases and 0 months in one. The calendar holds no release before 2022-09-30, and none of these six topics before 2023-09-18.
+- files on disk: `Pages kept as extracted text/BIS/Release calendar of BIS statistics, entries of six topics (kept on 2026-12-02 at 18.32).txt` (SHA-256 403cfad5e2ff58e071e28a5837252d8f143287acf2f64b1b2dfb21d9c65f7b8a)
+
+## S102
+
+- kind: web pages (release schedule of two years)
+- author: U.S. Bureau of Economic Analysis
+- date: no date on the pages; the schedules of the years 2025 and 2026
+- title: Release Schedule (the page of the year 2026 and the page "2025 Schedule")
+- publisher: U.S. Bureau of Economic Analysis
+- address: https://www.bea.gov/news/schedule/full and https://www.bea.gov/news/schedule/full-2025
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: kept: every row that names "Personal Income and Outlays", "Gross Domestic Product" or "GDP (": 28 of the 66 release rows of 2026 and 25 of the 58 of 2025. Of the kept rows, 10 of 2026 and 2 of 2025 are marked "New Date", and the advance estimate of GDP of the third quarter of 2025 is marked "Cancelled". Counted from the kept files: personal income and outlays 1 month after the month in 18 of 24 months, 2 months in 4 and 3 months in 2 (September and October 2025); first estimate of GDP 1 month after the quarter in 6 of 8 quarters, 2 months in one and 3 months in one (the third quarter of 2025). The pages hold no schedule of a year before 2025; a page for 2027 exists and was not read.
+- files on disk: `Pages kept as extracted text/BEA/Release schedule of 2026, rows on GDP and on personal income and outlays (kept on 2026-12-02 at 18.33).txt` (SHA-256 dc287f6591652d6c0fed5f1cd08129fdba7ecc811c57216c537328cf3b882c4b); `Pages kept as extracted text/BEA/Release schedule of 2025, rows on GDP and on personal income and outlays (kept on 2026-12-02 at 18.33).txt` (SHA-256 4481889cad85643bc3ad367db18fcc1882a2d16da684b4f1db773496edc61258)
+
+## S103
+
+- kind: web page (release schedule)
+- author: U.S. Bureau of Labor Statistics
+- date: no date on the page; releases from 2026-10-21 to 2027-10-20
+- title: Schedule of Releases for the Usual Weekly Earnings of Wage and Salary Workers
+- publisher: U.S. Bureau of Labor Statistics
+- address: https://www.bls.gov/schedule/news_release/wkyeng.htm
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: kept: the 5 rows of the schedule (third quarter of 2026 to third quarter of 2027), each released 20 or 21 days after the end of its quarter, which is 1 month in whole months; 1 of the 5 releases lay before the day of the reading. The page links to schedules of earlier years and names a calendar file; neither was read or fetched.
+- files on disk: `Pages kept as extracted text/BLS/Schedule of releases for the usual weekly earnings of wage and salary workers (kept on 2026-12-02 at 18.34).txt` (SHA-256 508671c28594a6deb4f5dd7cabca9be75556f7f7611a8278d35f78d63a44a3b8)
+
+## S104
+
+- kind: web page
+- author: International Monetary Fund
+- date: no date on the page (a copyright line of 2026)
+- title: World Economic Outlook Databases
+- publisher: International Monetary Fund
+- address: https://www.imf.org/en/publications/sprolls/world-economic-outlook-databases
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the page says that the database is made in a twice-yearly exercise and published with the reports of April and of September or October, and that since October 2025 it is found through the IMF's data portal. The page showed no list of editions and no publication day. Kept: 3 of its 7 lines of visible text.
+- files on disk: `Pages kept as extracted text/IMF/World Economic Outlook databases, the page's text on when the database is made (kept on 2026-12-02 at 18.34).txt` (SHA-256 6ed24c8a9aca194f14561b810ce068cb4287ea78e2b77aeb2c15db9071a86501)
+
+## S105
+
+- kind: web page (list of reports)
+- author: International Monetary Fund
+- date: no date on the page; its list runs to the report of 2026-10-13
+- title: World Economic Outlook Reports
+- publisher: International Monetary Fund
+- address: https://www.imf.org/en/publications/weo
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the list has 10 pages of 10 reports each; pages 1 to 7 were read: 70 reports with days from 2009-07-08 to 2026-10-13. Kept: the day, the title and the address of each of the 70. Counted from the kept file for the years 2010 to 2026: the year's report of spring has a day in April in 16 years and in March in one; the report of autumn in October in 15 years and in September in two. The day is the one the page shows beside a report; for some reports the address of the report holds another day (for the report of April 2020 the page shows April 6 and the address 2020/04/14), so the day on the page is not in every case the day on which the database came out. Which report first holds an economy's value of the year before as an actual value is not on the page.
+- files on disk: `Pages kept as extracted text/IMF/World Economic Outlook reports, the list of reports with their days, 2009 to 2026 (kept on 2026-12-02 at 18.37).txt` (SHA-256 86a6643d5d37ce049f2a649282569b50ab6baf879f95c1e107d6787bb3a24e80)
+
+## S106
+
+- kind: web page (data set)
+- author: International Monetary Fund
+- date: no date on the page (a copyright line of 2026)
+- title: Global Debt Database
+- publisher: International Monetary Fund (DataMapper)
+- address: https://www.imf.org/external/datamapper/datasets/GDD
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: on 2026-12-02 the page names its private debt and its public debt indicators with the years "1950 - 2024" and its latest monitor as "2025 Global Debt Monitor" (a PDF file, not fetched). It states no day of an update. So the values of 2025 were not on the page 11 months after the end of that year. Kept: 5 of its 65 lines of visible text. The download gate was refused by this host on an earlier day; the browser was not.
+- files on disk: `Pages kept as extracted text/IMF/Global Debt Database, the years its page names and its latest monitor (kept on 2026-12-02 at 18.37).txt` (SHA-256 f66aae85de0c3befc25b653eef64dc65786228c6ce9a7e692c97b4adf8102ef0)
+- note (added 2026-12-02; decision record, entries 557 and 558): the student read the file "2025 Global Debt Monitor" and found that it bears the month September 2025 and no day; the AI has not opened the file. The months in which the values of 2020 to 2024 were published are dated by five blogs of the IMF (S116).
+
+## S107
+
+- kind: web page (list of data updates)
+- author: World Bank
+- date: no date on the page; its updates run from December 2010 to December 2024
+- title: Data Updates and Errata
+- publisher: World Bank Data Help Desk
+- address: https://datahelpdesk.worldbank.org/knowledgebase/articles/906522-data-updates-and-errata
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the page lists 106 updates of the World Development Indicators under headings of a month and a year, and says that from January 2025 the announcements are in new release notes. The address that the AI remembered for those notes (datatopics.worldbank.org/world-development-indicators/release-note/) answered with the HTTP status 403 and was not read. Kept: 21 sentences. Counted from the kept file: the national accounts of a year were released in July of the next year for 11 of the 14 data years 2010 to 2023 and in June for 3. The page names monetary indicators, to which domestic credit to the private sector belongs, together with the July update in the six years 2012 to 2017, and in August 2016 an update of all monetary series for 2015.
+- files on disk: `Pages kept as extracted text/World Bank/Data updates and errata of the World Development Indicators, sentences on yearly national accounts and monetary data (kept on 2026-12-02 at 18.39).txt` (SHA-256 2381b7ff7826aa2a3e941e44e43eada9a9dfb7a35a13d488a3c12feea57768ab)
+- note (added 2026-12-02; decision record, entry 554): the address named above as answering with the status 403 was one that the AI remembered wrongly. The release notes stand at another address, which this page links; they were read, and two of them are kept (S115).
+
+## S108
+
+- kind: web page (release dates)
+- author: Organisation for Economic Co-operation and Development
+- date: 19 November 2026; updated on 24 November 2026
+- title: Release dates for OECD statistics news releases
+- publisher: OECD
+- address: https://www.oecd.org/en/data/insights/statistical-releases/release-dates-for-oecd-statistics-news-releases.html
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the page gives release days of 2026 by kind of news release and does not say which quarter or month a day is for. Kept: the days of the sections on household income ("Growth and economic well-being": 4 days), OECD GDP growth (4 days), G20 GDP growth (5 days) and inflation (12 days). The OECD's site had refused the download gate on 2026-11-25; the browser was not refused.
+- files on disk: `Pages kept as extracted text/OECD/Release dates for OECD statistics news releases, sections on household income, GDP and inflation (kept on 2026-12-02 at 18.40).txt` (SHA-256 bcfcc21bcfffdaf5da0ed10b2f3665f11e648fdea401ac572e65ae45f49f58dc)
+
+## S109
+
+- kind: web page (list of news releases)
+- author: Organisation for Economic Co-operation and Development
+- date: the entries read have days from 15 October to 19 November 2026
+- title: Insights (OECD Data Insights), the list under the heading "Statistics news releases"
+- publisher: OECD
+- address: https://www.oecd.org/en/data/insights.html
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: kept: 3 of the 8 entries that the list showed, those that name GDP growth, household income or inflation. They tie three release days of S108 to their periods: GDP growth of the third quarter of 2026 on 2026-11-19 (2 months after the quarter), household income of the second quarter of 2026 on 2026-11-16 (5 months), inflation of September 2026 on 2026-11-06 (2 months).
+- files on disk: `Pages kept as extracted text/OECD/Insights page, three news releases of November 2026 with the period each names (kept on 2026-12-02 at 18.40).txt` (SHA-256 b096df41bb5145f9c6b3f0eee3401c55c335e84b374432fd05d14138cb1ce931)
+
+## S110
+
+- kind: web page (release calendar)
+- author: Eurostat
+- date: no date on the page; the week of 28 September to 2 October 2026
+- title: Release calendar
+- publisher: Eurostat (European Commission)
+- address: https://ec.europa.eu/eurostat/news/release-calendar?start=1790546400000&type=dayGridWeek
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: the calendar shows one week at a time. Three weeks were opened (30 November to 4 December 2026, 5 to 9 October 2026, 28 September to 2 October 2026); the last holds the entry "First release sector accounts (households and businesses), Q2/2026" on 2026-10-02, which is 94 days or 4 whole months after the quarter. Kept: the 6 entries of the theme "Economy and finance" of that week. No other release of the sector accounts was read. The page showed a notice on cookies, which was neither accepted nor refused.
+- files on disk: `Pages kept as extracted text/Eurostat/Release calendar, week of 28 September to 2 October 2026, theme Economy and finance (kept on 2026-12-02 at 18.42).txt` (SHA-256 0dd64669f5f5ed8e809c87385cb53e0103526479e01fcdf5c4576f8a4ecd8d38)
+
+## S111
+
+- kind: web page (release calendar)
+- author: National Bureau of Statistics of China
+- date: 2025-12-26, as the bureau's list of calendars dates it
+- title: Regular Press Release Calendar of NBS in 2026
+- publisher: National Bureau of Statistics of China
+- address: https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. An excerpt was kept as extracted text by `General tools/keep_page_text.py`; the kept file says how its text was taken out of the page and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI (the list of calendars in the open questions of 2026-12-02); read under the student's order of entry 539 and answer of entry 541 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/measure_delays_from_the_kept_release_calendars.py`; `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 8
+- note: reached from the bureau's list of calendars (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/), which names a calendar for each year back to 2017 at least; only the calendar of 2026 was read. Kept: the heading row, the rows on the national economic performance, the consumer price index and the quarterly report on households' income and consumption expenditure, and notes 1 to 3 of 15. Note 1 says that the dates are preliminary; note 2 that a release presents the data of the month, quarter or year before. Counted from the kept file: the quarterly report on households' income comes 15 to 19 days after the quarter in each of its 4 releases of 2026, which is 1 whole month.
+- files on disk: `Pages kept as extracted text/National Bureau of Statistics of China/Regular press release calendar of 2026, rows on the economy, consumer prices and household income (kept on 2026-12-02 at 18.43).txt` (SHA-256 d3ada47c97fd3721cdc2288ef9554006192f1d06913a4f3ba1254a91f51ba238)
+
+## S112
+
+- kind: web pages (release schedules of 17 years)
+- author: U.S. Bureau of Labor Statistics
+- date: no date on the pages; the schedules of the years 2010 to 2026
+- title: Schedule of Releases for 2010 (and each year to 2016); Schedule of Selected Releases 2017 (and each year to 2026)
+- publisher: U.S. Bureau of Labor Statistics
+- address: https://www.bls.gov/schedule/2010/home.htm and the same address with each year to 2026; they are linked from https://www.bls.gov/bls/archived_sched.htm
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. Excerpts were kept as extracted text by `General tools/keep_page_text.py`, one file for each page; each kept file says how its text was taken out and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI; read under the student's order of entry 553 of the decision record ("Read older schedules")
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 10.5
+- note: kept from each page: the rows whose release names the usual weekly earnings, 4 a year, 68 in all, for the fourth quarter of 2009 to the third quarter of 2026. The days are the real days of past releases: the third quarter of 2013 stands on 2013-11-01 and the third quarter of 2025 on 2025-12-04. The page of 2026 names its first release "Annual 2025" and has no row for the fourth quarter of 2025. The list of prior years reaches back to 2000; the years before 2010 were not read.
+- files on disk: `Pages kept as extracted text/BLS/` (17 files whose names begin with "Schedule of releases of"; the SHA-256 of each stands in `Pages kept as extracted text/List of pages kept.tsv`)
+
+## S113
+
+- kind: web pages (release calendars of nine years)
+- author: National Bureau of Statistics of China
+- date: each calendar carries the day of its posting in the bureau's list; the calendars of the years 2017 to 2025
+- title: Regular Press Release Calendar of NBS in 2017 (and each year to 2025)
+- publisher: National Bureau of Statistics of China
+- address: the nine addresses that the bureau's list https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/ gives for these years; each kept file names its own
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. Excerpts were kept as extracted text by `General tools/keep_page_text.py`, one file for each page; each kept file says how its text was taken out and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI; read under the student's order of entry 553 of the decision record ("Read older schedules")
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 10.5
+- note: kept from each page: the heading row, the row on the monthly report on the consumer price index and the row on the quarterly report on income (named "Quarterly Report on Residents Income and Expenditure" until 2023 and "Quarterly Report on Households' Income and Consumption Expenditure" from 2024); for 2025 also the row on the national economic performance. In the calendar of 2017 the quarterly report has no day in January. The days are the bureau's plan for the year, which its notes call preliminary. The calendars of 2015 and 2016 were read and not kept: the AI's filter found no row on the quarterly report on income in them. Calendars before 2015 stand on a further page of the list, which was not opened.
+- files on disk: `Pages kept as extracted text/National Bureau of Statistics of China/` (9 files whose names begin with "Regular press release calendar of" and name the years 2017 to 2025; SHA-256 values in `Pages kept as extracted text/List of pages kept.tsv`)
+
+## S114
+
+- kind: web pages (ten pages of a news archive)
+- author: U.S. Bureau of Economic Analysis
+- date: no date on the pages; rows published from 2010-03-01 to 2026-10-29
+- title: Archive (news releases whose title holds the words Personal Income and Outlays)
+- publisher: U.S. Bureau of Economic Analysis
+- address: https://www.bea.gov/news/archive?field_related_product_target_id=All&created_1=All&title=Personal%20Income%20and%20Outlays&page=0 and the same address with page=1 to page=9
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. Excerpts were kept as extracted text by `General tools/keep_page_text.py`, one file for each page; each kept file says how its text was taken out and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI; read under the student's order of entry 553 of the decision record ("Read older schedules")
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 10.5
+- note: the archive lists 20 releases to a page, newest first, each with a day in its column Published. Kept: all 200 rows of the first ten pages, for the months 2010-01 to 2026-09. Seen and not looked into: the row for December 2018 carries the day 2019-02-19; the months January and February 2019 have no row under this title; one row of April 2011 stands twice; the newest row is September 2026 although the schedule of 2026 (S102) names 2026-11-25 for October 2026. The rows of 2025 and 2026 agree with the days of the schedules in S102. The archive's pages for the first estimates of GDP were not read.
+- files on disk: `Pages kept as extracted text/BEA/` (10 files whose names begin with "News archive, releases named Personal Income and Outlays"; SHA-256 values in `Pages kept as extracted text/List of pages kept.tsv`)
+
+## S115
+
+- kind: web pages (a list of release notes and two notes)
+- author: World Bank
+- date: the notes of July 2025 and July 2026
+- title: WDI Technical and Release Notes; WDI Quarterly Update: July 2025; WDI Quarterly Update: July 2026
+- publisher: World Bank
+- address: https://datatopics.worldbank.org/world-development-indicators/release-note-toc.html ; https://datatopics.worldbank.org/world-development-indicators/release-note/jul-2025.html ; https://datatopics.worldbank.org/world-development-indicators/release-note/jul-2026.html
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. Excerpts were kept as extracted text by `General tools/keep_page_text.py`, one file for each page; each kept file says how its text was taken out and what was left out, and holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the AI; read under the student's order of entry 553 of the decision record ("Read older schedules")
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 10.5
+- note: the list names 12 release notes, from December 2024 to November 2026. Read: the two notes of July. Each says that the database was updated on July 1 of its year and that the national accounts of the year before were released with it (2024 on 2025-07-01, 2025 on 2026-07-01). Kept: that one line of each note. The list itself and the ten other notes were not kept. This is the page that S107 says could not be read: the address that the AI had remembered was wrong, and the right one, which the help-desk page links, answered the browser.
+- files on disk: `Pages kept as extracted text/World Bank/` (2 files whose names begin with "Release note of the World Development Indicators of July"; SHA-256 values in `Pages kept as extracted text/List of pages kept.tsv`)
+
+## S116
+
+- kind: web pages (five articles of a blog)
+- author: International Monetary Fund (IMF Blog)
+- date: 2021-12-15; 2022-12-12; 2023-09-13; 2024-12-02; 2025-09-17
+- title: Global Debt Reaches a Record $226 Trillion; Riding the Global Debt Rollercoaster; Global Debt Is Returning to its Rising Trend; Persistent Fall in Private Borrowing Brings Global Debt Down; Global Debt Remains Above 235% of World GDP
+- publisher: International Monetary Fund
+- address: https://www.imf.org/en/Blogs/Articles/2021/12/15/blog-global-debt-reaches-a-record-226-trillion ; https://www.imf.org/en/Blogs/Articles/2022/12/12/riding-the-global-debt-rollercoaster ; https://www.imf.org/en/Blogs/Articles/2023/09/13/global-debt-is-returning-to-its-rising-trend ; https://www.imf.org/en/blogs/articles/2024/12/02/persistent-fall-in-private-borrowing-brings-global-debt-down ; https://www.imf.org/en/blogs/articles/2025/09/17/global-debt-remains-above-235-of-world-gdp
+- accessed: 2026-12-02
+- how read: C; in the built-in browser. The heading, the day and one line of each article were kept as extracted text by `General tools/keep_page_text.py`; each kept file holds the SHA-256 that a script computed inside the page for the same text
+- terms: not read
+- first named by: the student named the article of 2025-09-17 (decision record, entry 557); that article links the one of 2024-12-02; the AI remembered the addresses of the three earlier ones, and they answered the browser
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 10.7
+- note: each article gives its figures according to the latest update of the IMF's Global Debt Database, and the article of 2024-12-02 says that the values for 2023 are now available from the just released database. By the student's rule of evidence (entry 557) the day of each article dates the update: the values of 2020 in December 2021, of 2021 in December 2022, of 2022 in September 2023, of 2023 in December 2024, of 2024 in September 2025. Only one line of each article was read for this; the articles were not read whole. No such document was looked for for the values of 2019 and earlier.
+- files on disk: `Pages kept as extracted text/IMF/` (5 files whose names begin with "Blog of"; SHA-256 values in `Pages kept as extracted text/List of pages kept.tsv`)
+
+## S117
+
+- kind: web page
+- author: International Monetary Fund
+- date: no date on the page
+- title: World Economic Outlook (WEO) - Frequently Asked Questions
+- publisher: International Monetary Fund
+- address: https://www.imf.org/en/publications/weo/frequently-asked-questions
+- accessed: 2026-12-02
+- how read: C; in the built-in browser; the passages around the words "fiscal year" were read (the page's text has 294,775 characters; it was not read whole and nothing of it was kept on disk)
+- terms: not read
+- first named by: the AI, looking up question Q8 under the student's permission of entry 559 of the decision record
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 11
+- note: the page does not say under which calendar year a fiscal year of a country is filed in the database. It says that the date of the last update and the notes for a country and series stand in the column of country and series notes of the file by country, and it names the statistical appendix. It explains the series of GDP corresponding to the fiscal year as the GDP over the same months as the fiscal data. The statistical appendix was not read.
+- files on disk: none
+
+## S118
+
+- kind: report (a PDF file, the statistical appendix of a publication)
+- author: International Monetary Fund
+- date: 2026-10-13 (the title in the file's properties: "World Economic Outlook, October 2026; Statistical Appendix; October 13, 2026")
+- title: World Economic Outlook, October 2026: Online Statistical Appendix
+- publisher: International Monetary Fund
+- address: https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf
+- accessed: 2026-12-02
+- how read: C; the student downloaded the file by hand after the site refused the download gate with HTTP 403; the AI took it in and searched its extracted text (pdftotext) for the names of three economies and the words "fiscal year"; the 27 pages were not read one by one
+- terms: not read
+- first named by: the AI (question Q8); the address of the file as downloaded was given by the student (decision record, entry 569)
+- used in: `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/open questions before the presentation to models is built (written by the AI, 2026-12-02).md`, section 13; `Data collection pipeline.md`, section 25 does not use it
+- note: Online Table F gives the reporting period of government finance data as April to March for Hong Kong SAR and Singapore and as October to September for Thailand, and none for their national accounts. Online Table G gives the latest actual year of government finance as 2025/26, 2024/25 and 2024/25. Online Box A1 speaks of Singapore's FY2025 as the year whose budget was carried out through the end of 2025. The places read do not say under which year of the database a fiscal year of the three is filed.
+- files on disk: `Data downloads/IMF/ONLINE STATISTICAL APPENDIX - IMF.org.pdf` (not in git); the lines used, as extracted text: `Pages kept as extracted text/IMF/World Economic Outlook of October 2026, online statistical appendix, the lines on the reporting periods of Hong Kong, Singapore and Thailand (kept on 2026-12-02 at 23.06).txt`

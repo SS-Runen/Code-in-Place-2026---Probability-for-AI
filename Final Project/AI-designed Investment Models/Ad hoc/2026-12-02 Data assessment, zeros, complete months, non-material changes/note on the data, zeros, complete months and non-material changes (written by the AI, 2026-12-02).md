@@ -33,6 +33,7 @@ Written by the AI (Claude Opus 5.5) on 2026-12-02 at 13:00, for the student's me
 - **What may skew an analysis** (recheck note, section 4):
   - the companies with prices are 52.6% U.S. against 81.8% of all training companies;
   - ratios have heavy tails: 14.9% of the training values of return on assets lie beyond ±1, and equity is at or below zero in 21.3% of the training company-years of 2010 to 2025;
+  - *clarified on 2026-12-02 at 15:57, after the student's rule of entry 522 that each sentence names its sets and scales:* in the two lines above, 52.6% is the share in the United States of the 713 training-side companies with prices, and 81.8% that share of all 12,190 training-side companies; of the 180 test-side companies with prices, 52.2% are in the United States (recheck note, N18 and N34). "Beyond ±1" means a return on assets below −1 or above 1 in units of the ratio itself (profit divided by total assets), that is a loss or a profit larger than total assets, not a number of standard deviations: 13,463 of the 90,577 training-side values of 2010 to 2025 (recheck note, N21);
   - values are not missing at random;
   - later years hold the survivors;
   - every level is nominal;

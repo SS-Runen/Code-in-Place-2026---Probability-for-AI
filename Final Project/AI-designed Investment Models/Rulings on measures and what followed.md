@@ -515,3 +515,88 @@ Added by the AI (Claude Opus 5.5) on 2026-12-01 at 13:18 (decision record, entri
 - Whether the calculated liabilities (from total assets less total equity, or total less current liabilities) are kept, or only tagged values count. They are marked, so either is possible without collecting anything again.
 - How commitments enter a measure (open since 2026-11-25).
 - Current and non-current liabilities of the companies read from report text: not read; their cells are empty and flagged.
+
+---
+
+# Sixth round: rulings of 2026-12-02 on zeros, on non-material changes and on the presentation to models
+
+Added by the AI (Claude Fable 5.2) on 2026-12-02 at 17:37 (decision record, entries 522, 533 and 534). Sections 1 to 33 above are left as written. Where a ruling below changes what a measure document says, `Measures register.tsv`, its readable view and `Measures catalogue.md` (sections 6, 13.2, 13.7, 13.8 and 13.13) were changed in step; how the pipeline carries the rulings out is `Data collection pipeline.md`, section 20.
+
+## 34. The rulings
+
+| Point | The student's ruling (entry) | What the AI did |
+|---|---|---|
+| A reported zero and a value not found | “I am content with the models being able to tell the difference between a reported zero and a value not found regardless of the reason a value was not found.” (522) | recorded on 2026-12-02: an empty cell stays "not found", whatever the reason, and nothing is filled in |
+| Rules that put a zero where no value was found | “If any rules permit or require a zero value to be placed in a cell, row, or column for which a value could not be found by the current pipeline, I declare that such rules are superseded so that models can differentiate between true zero values declared by information sources versus values for which a measure or quantity could not be found, derived, or calculated.” (533) | looked for every such rule in the programs and the helper files; section 35 lists what was found and what was done |
+| Non-material changes | “I authorize you to extend or update the pipeline to include sections or modules for resolving all currently known non-material changes so that companies or businesses and economic information values reflect changes to the underlying measured idea or concept.” and “If you believe such a reconciliation is impossible, take note and explain.” (533) | stage 16 of the pipeline: forms of the measures in which each known change is taken out, estimated or flagged, in tables of their own; what cannot be reconciled and why is section 20.4 of the pipeline document. No measure was added, dropped or redefined |
+| The presentation to models | “Plan how company values and economic metrics can be presented to models. If it is possible to keep them in separate tables while still allowing models to know the economic metric associated with the company or business information and the time window for the economic measure, that is an acceptable solution.” (533) | a plan with five decisions for the student, `Ad hoc/2026-12-02 Non-material changes resolved, rules on zeros, and the plan for presenting data to models/plan for presenting company values and economy measures to models (written by the AI, 2026-12-02).md`; nothing of it is built |
+
+## 35. Rules that put a zero where no value was found, or counted a part that was not found as nothing
+
+Counts name their set. "Training-side rows" are rows of the company table whose company is on the training side of the master split.
+
+| # | Rule | Where it stands | How often it acted on a value on disk | What was done |
+|---|---|---|---|---|
+| 1 | A missing capital expenditure is set to zero where the company has legitimately no long-lived physical assets; a doubtful zero puts the company on the list of companies left out (the student's order of 23:02 on 2026-11-25, entry 234; the register names entries 234 and 239) | register row C07; `Measures catalogue.md`, section 13.2 | never: no program applied it, and the company table has an empty cell for every missing capital expenditure | **superseded.** The register and the catalogue say so. The column shows_physical_assets_in_any_filing stands beside the empty cell |
+| 2 | An empty dividend cell of a price file is read as 0, and an empty split factor as 1 | `General tools/build_measure_tables.py`, the price reader | never: in the 976 files of the two price folders the reader before and the reader after the change give the same months, dividends, split factors and split test. Every dividend of 0 and every split factor of 1 of the price table is stated by its provider | **changed in the program:** an empty cell is not stated (None), and its cell of the price table would be empty. The price table in force was not built again |
+| 3 | The parts of the approximated split of a bank that the report does not tag (short-term borrowings; long-term debt due within a year) count as nothing inside the sum B04 | `General tools/find_item_values.py`, with_the_split_approximated | in 3,361 of the 3,989 training-side rows with B04 at least one of the two parts is not found | B04 and B05 are unchanged: they are approximations by their definition. **New column** B04_parts_not_found in the adjusted company table names the parts, so that a part not found is not taken for a part of zero |
+| 4 | A dash that stands alone in a column of a statement is read as 0 | `General tools/read_values_from_report_text.py`, tokens_in | of the 5,728 values that the company table places from report text (both sides together), 231 are 0. In the three readings of 2026-12-01 that feed them, 2,086 chosen values are 0: 1,892 printed as a dash, 190 as a digit 0, 3 as both, and 1 not in the kept text. In the table of values from report text, 201 of 4,831 rows are 0 (44 accepted by the two program readers, 19 read again on 2026-12-01, 138 by agents); for those the tables do not keep how the zero was printed | **not changed.** The AI reads a dash that a report prints in the item's own column as the report's mark for nil: a zero that the source states. This reading is the AI's; the student may rule that a dash is a value not found, and the cells would then be emptied |
+| 5 | The efficiency ratio of a bank takes out the amortization of intangibles only where it is tagged | `General tools/build_measure_tables.py` (B01) | wherever B01 is built without the tag | not changed: the column B01_amortization_of_intangibles_taken_out already says "no: not tagged" |
+| 6 | Income from continuing operations is taken as the profit where no discontinued operations are tagged | `General tools/find_company_profit.py`, method 6 | wherever the profit's method is 6 | not changed: the method stands beside the profit (C01_method) |
+| 7 | Current liabilities summed from the lines of a balance sheet that are marked current | `General tools/current_liabilities_from_balance_sheet_lines.py` (C19, third kind) | wherever C19_how names the third kind | not changed: C19_how says that the value is a lower bound |
+
+- **A calculated zero is kept.** Where a report states total and current liabilities as the same amount, non-current liabilities are calculated as 0. The ruling names a value that could not be "found, derived, or calculated"; this one is derived from two stated values, and the column values_calculated lists it.
+- **Stage 16 puts in no zero.** Every form is empty where an input was not found; the check of the stage counts that no adjusted level stands where the company table has no value (`Checks/check_non_material_changes.py`, K05 and K09).
+- **The loader fills nothing** (`General tools/data_loader.py`): an empty cell is None with a mask.
+
+## 36. What stays open after the sixth round
+
+- Whether a dash in a statement column counts as a zero that the source states (row 4 of section 35).
+- The parameters and rules of stage 16, all of them the AI's: the base year 2017; the consumer price index of the area that issues a currency; the interpolation of one missing month of a price index; the lease ratio and its bounds; the two tolerances; the tag patterns that mark an accounting rule.
+- The five decisions of the plan for the presentation to models (D1 to D5 of the plan).
+- From before: how commitments enter a measure; whether the calculated liabilities are kept; whether insurers are cut in two.
+
+# Seventh round: rulings of the evening of 2026-12-02 on how data are aligned and presented to models
+
+Written by the AI (Claude Fable 5.2) on 2026-12-02 at 21:25 (a time that the writing program read from the clock). Decision record, entries 553 to 562.
+
+## 37. The rulings
+
+- **The general rule (entry 561):** “Alignment of economic and business information is more important than restricting model knowledge to the knowledge accessible to economic and business entities. That is my general rule. Remember it and write it down if needed.”
+- **Economy values (entries 553, 556, 560):** a value is aligned with the period that it measures and a model may read it for that period, whenever it was published; a value of a year may be read for months inside that year; where a series has no value for the period of the month, the latest earlier value may be read if it is at most 24 months old, with its period and age.
+- **The month of publication (entries 553, 559):** a data point beside the value, masked or marked as missing where no well-sourced month can be given; no rhythm is assumed.
+- **Company values (entry 559):** a row is handed to a model by the row's own report, with the values in it that were read from a later filing; the 9,816 rows filed more than 24 months after their fiscal year end stay in the tables and never apply; a model is told the age of company values by three numbers.
+- **Estimates (entry 559):** “I order you to replace estimates of measures required in the future with features or features with a corresponding flag that marks the measure as absent or unknown, similar to the treatment of measures that could not be calculated or determined by the data pipeline.”
+- **The home economy (entry 559):** worked out for each row where the data on disk allow it; a home economy holds until a newer one is known.
+- **Stage 16 (entry 559):** the base year 2017 stays; the columns that use later reports may stay.
+- **Layout (entry 559):** both forms of a measure side by side in separate columns; one economy table for both sides; the keys as a table; the split tool may read and make the copies as long as no model can use test data for training.
+
+## 38. What followed
+
+- **No estimate of the lease liability** (measures C09 and H03): the estimated liability before the lease rule and total liabilities with it are taken out of the adjusted table; C09_operating_lease_liability_state says whether the liability is stated, absent or unknown (`Data collection pipeline.md`, section 20.8). This also removes the lease ratio and its two bounds from the parameters of stage 16 that section 36 lists as the AI's.
+- **A home economy for each row** (measure E08): a new table beside the company table (`Data collection pipeline.md`, section 22). Of the 104,230 training-side rows, 3,356 have another home economy than the company table gives their company.
+- **Release calendars and release notes** are kept as text for the month of publication (`Data collection pipeline.md`, section 21); they decide nothing about what a model may read.
+- **Not built yet:** the table of publication months, the table of keys, the copies for models and the loader function.
+
+## 39. What stays open after the seventh round
+
+- Whether a company's month reads the latest fiscal year whose report was filed by then (entry 539) or the fiscal year that the month lies in; the AI asks because of the general rule.
+- Under which calendar year the IMF files the fiscal years of Hong Kong, Singapore and Thailand (the IMF's page of frequently asked questions does not say).
+- The AI's proposal that the 49 rows with a day filed before their fiscal year end and the one row without a day never apply.
+- From before: whether a dash in a statement column is a stated zero; whether the outcomes on the price side get a form in real terms; how commitments enter a measure; whether the calculated liabilities are kept; whether insurers are cut in two.
+
+## 40. The ruling on dashes of 2026-12-02 and what followed (added 2026-12-02 at 22:40 by Claude Fable 5.2; decision record, entries 564 and 565)
+
+**The ruling:** “If it is possible to infer whether a dash means zero, not applicable to the business, etc., infer the correct treatment agentically, using scripts and code, or both methods. When the meaning of a dash is ambiguous, treat it as a value that is not found or unknown.” It settles the open point of row 4 of section 35 and of sections 36 and 39.
+
+- **What followed:** stage 14 takes a zero read from a dash only where a sum of the same balance sheet confirms it; otherwise the cell is empty. The rule and its sums are the AI's; `Data collection pipeline.md`, section 24, gives them with the counts.
+- **In numbers, both sides together:** of 54 such zeros in the company table 43 stay, and 9 of its 130,816 rows changed; of 15 among the liabilities read again for the table from report text 2 stay.
+- **The numbers of row 4 of section 35** (231 zeros among 5,728 values placed from report text) describe the tables as they were before this ruling.
+- **Open:** 182 further zeros of the table from report text, for which the tables do not record how the report prints them; the 23 dashes without a sum, which a reading of their reports could settle.
+
+## 41. The student's words of 22:53 and 22:55 on 2026-12-02 on dashes that a program cannot resolve, and what followed (added 2026-12-02 at 23:55 by Claude Fable 5.2; decision record, entries 567, 568 and 570)
+
+**The ruling:** “If you cannot work through what a dash means, treat it as an unknown value but keep track in an appropriate helper file or new file of which dashes you could not resolve in a token-efficient way.”
+
+- **What followed:** the 182 zeros of the text run were looked up in the report texts on disk. 27 are written with a digit and stay; 11 dashes are confirmed by a sum and stay; 144 dashes are unknown values now. With the 24 of section 40 that makes 168 dashes not taken as zero, listed in `Dashes not resolved.tsv`. `Data collection pipeline.md`, section 25.
+- **This closes** the first open point of section 40. The second stays: a reading of the reports could settle the 168; no agent reads them unless the student orders it.

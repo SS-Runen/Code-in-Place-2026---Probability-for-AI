@@ -7,7 +7,7 @@ the real steps is tested as data only. Prints labels and data only. With `--plan
 passes, the two temporary folders are removed; after a failure they are kept and named.
 Added on 2026-12-02 at the student's order of 15:40:25 (decision record, entry 522): tests of the switch of the price collection (R04, R05, Q01 to Q07, C01, C09 to C13) and of a
 step's own time limit (S09). They use a third temporary folder with a made-up `Price collection settings.tsv` and made-up stand-ins of the price loop's inputs, key files
-included (the text "made up"); no request is sent, since the price loop is only ever reached as a dry run. R05 reads the variant's own settings file and checks only that it is valid. R07 (added 2026-12-02 at the student's answers of entry 530) does the same for `Heavy collection settings.tsv`.
+included (the text "made up"); no request is sent, since the price loop is only ever reached as a dry run. R05 reads the variant's own settings file and checks only that it is valid. R07 (added 2026-12-02 at the student's answers of entry 530) does the same for `Heavy collection settings.tsv`. R08 and R09 (added 2026-12-02 at the student's authorization of entry 533) test the place and the inputs of the three steps of stage 16.
 """
 import contextlib
 import gzip
@@ -85,6 +85,24 @@ cases.append(("R06", "this program and `price_collection.py` read the settings f
 heavy_settings, heavy_problems = pipeline.SWITCH.heavy_settings(pipeline.VARIANT)
 cases.append(("R07", "the variant's own `Heavy collection settings.tsv` is read without a problem and its bound is a whole number of bytes (added 2026-12-02, entry 530)",
               (heavy_problems, heavy_settings.get("state") in ("open", "closed"), heavy_settings.get("largest file while closed", "").isdigit()), ([], True, True)))
+local_ids = [step.id for step in pipeline.STEPS if step.kind == "local"]
+cases.append(("R08", "stage 16 (added 2026-12-02, entries 533 and 534): its three steps stand in the order in which each writes what the next reads, directly before the steps of stages 17 and 18, which are the last two of the end-to-end run "
+                      "(stage 17 added 2026-12-02, entry 559; stage 18, entry 563), and none of the steps of stage 16 writes into the folder of the tables of measures",
+              (local_ids[-5:-2], [any(path.startswith(pipeline.TABLES) for path in step.writes + step.also_writes) for step in pipeline.STEPS if step.stage == "16"],
+               sorted(check.id for check in pipeline.CHECKS if check.stage == "16")),
+              (["16-comparatives", "16-company-forms", "16-economy-forms"], [False, False, False], ["non-material-changes"])))
+cases.append(("R10", "stage 17 (added 2026-12-02, entry 559): its one step is the last but one of the end-to-end run, reads the company table and the SEC filer labels, and writes into a folder of its own, not into the folder of the tables of measures",
+              (local_ids[-2], [step.id for step in pipeline.STEPS if step.stage == "17"], [any(path.startswith(pipeline.TABLES) for path in step.writes + step.also_writes) for step in pipeline.STEPS if step.stage == "17"],
+               [sorted(need.path for need in step.needs) for step in pipeline.STEPS if step.stage == "17"]),
+              ("17-home-economy", ["17-home-economy"], [False], [sorted([pipeline.COMPANY_TABLE, pipeline.LABELS])])))
+cases.append(("R11", "stage 18 (added 2026-12-02, entry 563): the step of the table of keys is the last of the end-to-end run, reads the company table, the price table, the home economy of each row and its settings file, which is a file in git, "
+                      "and writes into a folder of its own",
+              (local_ids[-1], [sorted(need.path for need in step.needs) for step in pipeline.STEPS if step.stage == "18"],
+               [any(need.path == "Presentation settings.tsv" and need.how == pipeline.IN_GIT for need in step.needs) for step in pipeline.STEPS if step.stage == "18"],
+               [any(path.startswith(pipeline.TABLES) for path in step.writes + step.also_writes) for step in pipeline.STEPS if step.stage == "18"]),
+              ("18-keys", [sorted([pipeline.COMPANY_TABLE, pipeline.PRICES, pipeline.HOME_BY_ROW, "Presentation settings.tsv"])], [True], [False])))
+cases.append(("R09", "the settings of stage 16 are an input of its two building steps, and a file in git", [any(need.path == "Non-material changes settings.tsv" and need.how == pipeline.IN_GIT for need in step.needs) for step in pipeline.STEPS if step.stage == "16"],
+              [False, True, True]))
 
 # the settings of the price collection (pure functions; added 2026-12-02, entry 522)
 HEADING = "setting\tvalue\tallowed values\twhat the value does\tset by\n"

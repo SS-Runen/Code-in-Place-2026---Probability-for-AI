@@ -19,6 +19,7 @@ Nothing in force was changed: no stage was run on the data of this computer, not
 5. **Skew.** Large effects, in the AI's judgement:
    - **The companies with prices** are not like the covered companies: 52.6% of them are in the United States, against 81.8% of all training companies. They are larger, and fewer of their company-years are losses.
    - **Ratios have very heavy tails:** equity is at or below zero in 21.3% of the training company-years, and 14.9% of the returns on assets lie beyond ±1.
+   - *Clarified on 2026-12-02 at 15:57, after the student's rule of entry 522 that each sentence names its sets and scales:* 52.6% is the share in the United States of the 713 training-side companies with prices, and 81.8% that share of all 12,190 training-side companies (N18); of the 180 test-side companies with prices, 52.2% are in the United States (N34). "Beyond ±1" means a return on assets below −1 or above 1 in units of the ratio itself (profit divided by total assets), that is a loss or a profit larger than total assets, not a number of standard deviations: 13,463 of the 90,577 training-side values of 2010 to 2025 (N21).
    - **Values are not missing at random.** A company-year without buybacks is a loss in 64.4% of cases, one with buybacks in 24.7%.
    - **The panel loses companies over time:** 4,649 of 12,190 training companies have no row after 2019.
 
