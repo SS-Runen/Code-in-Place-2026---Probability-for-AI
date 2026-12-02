@@ -1,0 +1,17 @@
+PAGE KEPT AS EXTRACTED TEXT. This file is not the page as its source served it: it holds text that was taken out of the page in a browser.
+source | National Bureau of Statistics of China
+title | Regular press release calendar of 2017, rows on consumer prices and household income
+address | https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/201612/t20161230_1448613.html
+kept on | 2026-12-02 at 20:26 (read from the clock of this computer by the program that wrote this file; the page was read shortly before)
+read by | the AI (Claude Fable 5.2), in the built-in browser of the Claude desktop app
+how the text was taken out | taken from the one table of the page. The first line is the page's title with the address added in parentheses by the script. Each further line is one row of the table, its cells with their runs of spaces made one space and parted by tabs. A script run inside the page built the lines and computed their SHA-256; the lines were then written to disk from the browser tool's answer
+whole or excerpt | excerpt: 3 of the table's 18 rows: the heading row and the rows on the consumer price index and on the quarterly report on income. The other rows and the notes below the table are left out
+bytes of the text below the marker line | 550
+SHA-256 of the text below the marker line | 5adbeaa7ac0855fccd5ccd5802e6499dfa40d09ef932222339d53eed1a291970
+SHA-256 of the same text, computed inside the page before it was copied out | 5adbeaa7ac0855fccd5ccd5802e6499dfa40d09ef932222339d53eed1a291970 (equal)
+written by | General tools/keep_page_text.py
+----- the text of the page begins below this line -----
+Regular Press Release Calendar of NBS in 2017 (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/201612/t20161230_1448613.html)
+Content	Jan.	Feb.	Mar.	Apr.	May	Jun.	Jul.	Aug.	Sep.	Oct.	Nov.	Dec.
+6.Monthly Report on Consumer Price Index (CPI)	10/Tue 9:30	14/Tue 9:30	9/Thu 9:30	12/Wed 9:30	10/Wed 9:30	9/Fri 9:30	10/Mon 9:30	9/Wed 9:30	9/Sat 9:30	16/Mon 9:30	9/Thu 9:30	9/Sat 9:30
+13.Quarterly Report on Residents Income and Expenditure	……	……	……	17/Mon 10:00	……	……	17/Mon 10:00	……	……	19/Thu 10:00	……	……
