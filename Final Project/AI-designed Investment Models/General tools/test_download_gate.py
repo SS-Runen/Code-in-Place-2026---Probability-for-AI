@@ -13,6 +13,14 @@ constants are pointed at the temporary folder.
 
 Run:  python -I -B test_download_gate.py
 Output: one line per test: id | what is tested | expected | got | pass or FAIL. Exit code 1 if any test fails.
+
+Added 2026-12-02 by the AI (Claude Opus 5.5) at the student's answer "Yes, guard the gate" (decision record, entry 527): T32 and T33 test rule 7 (no request to a price
+provider while the price collection is closed) with made-up settings files in the temporary folder. During them urllib's opener is replaced by a stand-in that
+records each address it is asked to open and answers with an error, so that no request can reach the network even if the rule failed.
+
+Added 2026-12-02 by the AI (Claude Opus 5.5) at the student's message of 16:27:58 and answers of entry 530 (decision record, entries 529 and 530): T34 and T35 test the
+narrowed rule 7 (the providers' lists of symbols pass, price information stays blocked); T36 tests rule 8 (no file larger than the bound of `Heavy collection settings.tsv`
+while it is closed). During T36 urllib's opener is replaced by a stand-in that serves 801 made-up bytes, so no request reaches the network there either.
 """
 from __future__ import annotations
 
@@ -27,6 +35,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.request
 import zipfile
 import zlib
 from pathlib import Path
@@ -214,7 +224,161 @@ def main() -> int:
     again.close()
     report("T31.2", "two fetches start at least the gap apart", True, 0.3 <= second_wait < 1.5)
 
-    print(f"tests | {len(screening_cases) + 1 + len(host_cases) + 2 + 2 + 1 + 3 + 6 + 3 + 3 + 3 + 2} | failures | {failures}")
+    # Rule 7, the switch of the price collection (added 2026-12-02, decision record, entry 527). No test here reaches the network (see the docstring).
+    switch_folder = folder / "switch"
+    switch_folder.mkdir()
+    gate.SETTINGS_FOLDER = switch_folder
+    settings_file = switch_folder / "Price collection settings.tsv"
+
+    def settings_text(state: str) -> str:
+        return ("setting\tvalue\tallowed values\twhat the value does\tset by\n" f"state\t{state}\t\t\tthe tests (made up)\n"
+                "queue\tProcessed data/Price collection/price queue.tsv\t\t\t\nsecond provider takes next\tno\t\t\t\nproviders\tTiingo,Alpha Vantage\t\t\t\n")
+
+    asked: list[str] = []
+
+    class StandInOpener:
+        """Records the address of each request it is asked to open and answers with an error: no request leaves the computer."""
+        def open(self, request, timeout=None):
+            asked.append(getattr(request, "full_url", str(request)))
+            raise urllib.error.URLError("stand-in opener of the tests: no network")
+
+    def fetch(url: str, source: str) -> tuple[int, str]:
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            code = gate.command_fetch(argparse.Namespace(url=url, source=source, name="", terms="simulated", who="test", max_bytes=1000, room_factor=1, max_unpacked_bytes=0,
+                                                         contact="", auth_header_file="", key_in_address_file="", skip_size_request=True))
+        return code, captured.getvalue()
+
+    tiingo = "https://api.tiingo.com/tiingo/daily/SIMULATED/prices?resampleFreq=monthly&format=csv"
+    alpha = "https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED&symbol=SIMULATED&datatype=csv&apikey=KEY_FROM_FILE"
+    true_build_opener, true_take_fetch_lock = urllib.request.build_opener, gate.take_fetch_lock
+    urllib.request.build_opener = lambda *handlers: StandInOpener()
+    # the lock's default folder was bound to the real "Data downloads/_incoming" when the gate was loaded; the tests that pass rule 7 take the lock in the temporary folder
+    gate.take_fetch_lock = lambda lock_folder=None, gap=0.0: true_take_fetch_lock(gate.INCOMING, 0.0)
+    try:
+        price_host_cases = [("api.tiingo.com", True), ("tiingo.com", True), ("apimedia.tiingo.com", True), ("www.alphavantage.co", True), ("ALPHAVANTAGE.CO.", True),
+                            ("tiingo.com.evil.example", False), ("nottiingo.com", False), ("fred.stlouisfed.org", False), (None, False)]
+        for number, (host, expected) in enumerate(price_host_cases, start=1):
+            report(f"T32.{number}", f"price-provider host rule for {host}", expected, gate.collection_switch().is_price_provider_host(host))
+        settings_file.write_text(settings_text("closed"), encoding="utf-8")
+        code, printed = fetch(tiingo, "Simulated source A")
+        report("T33.1", "closed: a request to Tiingo is refused (code 2) before any request, and the line says why", (2, True, []),
+               (code, "refused | the address asks the price provider api.tiingo.com for price information, and the price collection is closed (set by: the tests (made up)" in printed, list(asked)))
+        code, printed = fetch(alpha, "Simulated source B")
+        report("T33.2", "closed: a request to Alpha Vantage is refused (code 2) before any request", (2, True, []), (code, "the price provider www.alphavantage.co for price information" in printed, list(asked)))
+        settings_file.unlink()
+        code, printed = fetch(tiingo, "Simulated source C")
+        report("T33.3", "an absent settings file counts as closed: refused (code 2) before any request", (2, True, []), (code, "is absent" in printed, list(asked)))
+        settings_file.write_text(settings_text("closed"), encoding="utf-8")
+        code, printed = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SIMULATED", "Simulated source D")
+        report("T33.4", "closed: a request to another host is not refused by rule 7 (it reaches the stand-in opener, which answers with an error)",
+               (2, False, ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=SIMULATED"]), (code, "price provider" in printed, list(asked)))
+        asked.clear()
+        settings_file.write_text(settings_text("open"), encoding="utf-8")
+        code, printed = fetch(tiingo, "Simulated source E")
+        report("T33.5", "open: a request to Tiingo passes rule 7 (it reaches the stand-in opener)", (2, False, [tiingo]), (code, "price provider" in printed, list(asked)))
+        settings_file.write_text(settings_text("closed"), encoding="utf-8")
+        try:
+            gate.TrustedRedirects().redirect_request(urllib.request.Request("https://fred.stlouisfed.org/x"), None, 302, "Found", {}, "https://api.tiingo.com/x")
+            redirect_closed = "followed"
+        except urllib.error.URLError as error:
+            redirect_closed = "refused" if "price provider" in str(error.reason) else f"refused for another reason: {error.reason}"
+        report("T33.6", "closed: a redirect from another host to a price provider is refused", "refused", redirect_closed)
+        settings_file.write_text(settings_text("open"), encoding="utf-8")
+        followed = gate.TrustedRedirects().redirect_request(urllib.request.Request("https://fred.stlouisfed.org/x"), None, 302, "Found", {}, "https://api.tiingo.com/x")
+        report("T33.7", "open: the same redirect is followed", "https://api.tiingo.com/x", getattr(followed, "full_url", None))
+
+        # Rule 7 narrowed at the student's message of 16:27:58 (entry 529): the providers' lists of symbols pass while the price collection is closed.
+        tiingo_list = "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
+        alpha_list = "https://www.alphavantage.co/query?function=LISTING_STATUS&state=delisted&apikey=KEY_FROM_FILE"
+        information_cases = [(tiingo_list, False), (alpha_list, False), ("https://www.alphavantage.co/query?function=listing_status&apikey=KEY_FROM_FILE", False),
+                             (tiingo, True), (alpha, True), ("https://api.tiingo.com/tiingo/daily/SIMULATED", True), ("https://apimedia.tiingo.com/docs/other.zip", True),
+                             ("https://www.alphavantage.co/query?function=LISTING_STATUS&function=TIME_SERIES_MONTHLY&apikey=KEY_FROM_FILE", True),
+                             ("https://www.alphavantage.co/query?symbol=SIMULATED", True), ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SIMULATED", False),
+                             ("https://tiingo.com.evil.example/docs/tiingo/daily/supported_tickers.zip", False)]
+        for number, (address, expected) in enumerate(information_cases, start=1):
+            report(f"T34.{number}", f"price-information rule for {address}", expected, gate.collection_switch().is_price_information_request(address))
+        settings_file.write_text(settings_text("closed"), encoding="utf-8")
+        asked.clear()
+        code, printed = fetch(tiingo_list, "Simulated source F")
+        report("T35.1", "closed: Tiingo's list of symbols passes rule 7 (it reaches the stand-in opener)", (2, False, [tiingo_list]), (code, "refused" in printed, list(asked)))
+        asked.clear()
+        code, printed = fetch(alpha_list, "Simulated source G")
+        report("T35.2", "closed: Alpha Vantage's list passes rule 7 (it reaches the stand-in opener, with the placeholder, since no key file is given)",
+               (2, False, [alpha_list]), (code, "refused" in printed, list(asked)))
+        asked.clear()
+        code, printed = fetch(tiingo, "Simulated source H")
+        report("T35.3", "closed: a request for Tiingo prices is still refused, and the line names price information", (2, True, []),
+               (code, "asks the price provider api.tiingo.com for price information" in printed, list(asked)))
+    finally:
+        urllib.request.build_opener, gate.take_fetch_lock = true_build_opener, true_take_fetch_lock
+
+    # Rule 8, the switch of heavy collection (added 2026-12-02, decision record, entry 530). The opener is a stand-in that serves made-up bytes: no network.
+    heavy_file = switch_folder / "Heavy collection settings.tsv"
+
+    def heavy_text(state: str, bound: str, set_by: str = "the tests (made up)") -> str:
+        return ("setting\tvalue\tallowed values\twhat the value does\tset by\n" f"state\t{state}\t\t\t{set_by}\n" f"largest file while closed\t{bound}\t\t\t\n")
+
+    served = b"year,value\n" + b"2020,1\n" * 113   # 801 bytes of plain text, made up
+
+    class ServedResponse:
+        def __init__(self, stated: str | None):
+            self.headers, self.left = ({"Content-Length": stated} if stated else {}), served
+        def __enter__(self):
+            return self
+        def __exit__(self, *exception):
+            return False
+        def read(self, size: int = -1) -> bytes:
+            block, self.left = self.left[:size], self.left[size:]
+            return block
+
+    methods: list[str] = []
+
+    class ServingOpener:
+        """Records the method of each request and serves the made-up bytes; the size request gets the stated size."""
+        def __init__(self, stated: str | None):
+            self.stated = stated
+        def open(self, request, timeout=None):
+            methods.append(request.get_method())
+            return ServedResponse(self.stated)
+
+    def fetch_served(source: str, stated: str | None, max_bytes: int) -> tuple[int, str]:
+        urllib.request.build_opener = lambda *handlers: ServingOpener(stated)
+        methods.clear()
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            code = gate.command_fetch(argparse.Namespace(url="https://fred.stlouisfed.org/graph/fredgraph.csv?id=SIMULATED", source=source, name=f"{source}.csv", terms="simulated",
+                                                         who="test", max_bytes=max_bytes, room_factor=1, max_unpacked_bytes=0, contact="", auth_header_file="", key_in_address_file="",
+                                                         skip_size_request=stated is None))
+        return code, captured.getvalue()
+
+    gate.take_fetch_lock = lambda lock_folder=None, gap=0.0: true_take_fetch_lock(gate.INCOMING, 0.0)
+    try:
+        bound, text = gate.heavy_collection_bound()
+        report("T36.1", "an absent heavy settings file keeps the bound of 100000000 bytes", (100_000_000, True), (bound, "is absent" in text))
+        heavy_file.write_text(heavy_text("closed", "500"), encoding="utf-8")
+        code, printed = fetch_served("Simulated heavy A", str(len(served)), 1000)
+        report("T36.2", "closed with the bound 500: a stated size of 801 bytes is refused after the size request and before the download", (2, True, True, ["HEAD"]),
+               (code, "the byte limit of this fetch is lowered to 500" in printed, "heavy collection is closed" in printed, list(methods)))
+        code, printed = fetch_served("Simulated heavy B", None, 1000)
+        report("T36.3", "closed with the bound 500: a download without a stated size is stopped once more than 500 bytes arrive", (2, True, ["GET"]),
+               (code, "stopped | more than 500 bytes arrived (heavy collection is closed)" in printed, list(methods)))
+        heavy_file.write_text(heavy_text("closed", "5000"), encoding="utf-8")
+        code, printed = fetch_served("Simulated heavy C", str(len(served)), 1000)
+        report("T36.4", "a bound above --max-bytes changes nothing: the file of 801 bytes is accepted", (0, False), (code, "heavy collection" in printed))
+        heavy_file.write_text(heavy_text("open", "500"), encoding="utf-8")
+        code, printed = fetch_served("Simulated heavy D", str(len(served)), 1000)
+        report("T36.5", "open: the bound does not apply; the file of 801 bytes is accepted", (0, False), (code, "heavy collection" in printed))
+        heavy_file.write_text(heavy_text("open", "500", set_by=""), encoding="utf-8")
+        bound, text = gate.heavy_collection_bound()
+        report("T36.6", "open with an empty column set by counts as closed with the bound 100000000", (100_000_000, True), (bound, "set by is empty" in text))
+        heavy_file.write_text(heavy_text("closed", "a lot"), encoding="utf-8")
+        bound, text = gate.heavy_collection_bound()
+        report("T36.7", "a bound that is not a whole number counts as closed with the bound 100000000", (100_000_000, True), (bound, "not a whole number" in text))
+    finally:
+        urllib.request.build_opener, gate.take_fetch_lock = true_build_opener, true_take_fetch_lock
+
+    print(f"tests | {len(screening_cases) + 1 + len(host_cases) + 2 + 2 + 1 + 3 + 6 + 3 + 3 + 3 + 2 + len(price_host_cases) + 7 + len(information_cases) + 3 + 7} | failures | {failures}")
     if arguments.remove_temporary_files:
         for path in folder.rglob("*"):
             if path.is_file():

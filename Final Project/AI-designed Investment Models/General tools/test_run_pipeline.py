@@ -5,6 +5,9 @@ Written by the AI (Claude Opus 5.5) on 2026-12-02 (decision record, entry 509).
 The runner is tested on made-up programs in two temporary folders (made-up steps, never the steps of the pipeline), so no table of the project is read or written. The order of
 the real steps is tested as data only. Prints labels and data only. With `--plant-error` one expected value is made wrong, to show that the tests can fail. When every test
 passes, the two temporary folders are removed; after a failure they are kept and named.
+Added on 2026-12-02 at the student's order of 15:40:25 (decision record, entry 522): tests of the switch of the price collection (R04, R05, Q01 to Q07, C01, C09 to C13) and of a
+step's own time limit (S09). They use a third temporary folder with a made-up `Price collection settings.tsv` and made-up stand-ins of the price loop's inputs, key files
+included (the text "made up"); no request is sent, since the price loop is only ever reached as a dry run. R05 reads the variant's own settings file and checks only that it is valid. R07 (added 2026-12-02 at the student's answers of entry 530) does the same for `Heavy collection settings.tsv`.
 """
 import contextlib
 import gzip
@@ -71,7 +74,56 @@ first = Step("first", "1", "first", ("General tools/writer.py", "Processed data/
 second = Step("second", "2", "second", ("General tools/writer.py", "Processed data/y.tsv", "row"), needs=(Need("Processed data/x.tsv", "x", "run first"),), writes=("Processed data/y.tsv",))
 cases.append(("R02", "an order with a step before the step that writes its input is found", pipeline.order_problems([second, first]), ["second needs Processed data/x.tsv, which only a later step writes"]))
 cases.append(("R03", "every step id is used once", len({step.id for step in pipeline.STEPS + pipeline.FETCHES + pipeline.CHECKS}), len(pipeline.STEPS + pipeline.FETCHES + pipeline.CHECKS)))
-cases.append(("R04", "the price fetch is closed", [step.kind for step in pipeline.FETCHES if step.id == "prices"], ["closed"]))
+cases.append(("R04", "the price fetch is a fetch step whose state comes from the settings file, not from the code (changed 2026-12-02, entry 522)",
+              [(step.kind, step.argv) for step in pipeline.FETCHES if step.id == "prices"], [("fetch", ("General tools/price_collection.py", "collect"))]))
+real_settings, real_problems = pipeline.price_settings(pipeline.VARIANT)
+cases.append(("R05", "the variant's own `Price collection settings.tsv` is read without a problem (whether it says open or closed)", (real_problems, real_settings.get("state") in ("open", "closed")), ([], True)))
+import price_collection  # noqa: E402  (only its loading of the switch is used; nothing is fetched)
+cases.append(("R06", "this program and `price_collection.py` read the settings file with one and the same module, `price_collection_switch.py` (added 2026-12-02, entry 525)",
+              (pipeline.read_price_settings.__module__, price_collection.collection_switch() is pipeline.SWITCH, pipeline.price_settings is pipeline.SWITCH.price_settings),
+              ("price_collection_switch", True, True)))
+heavy_settings, heavy_problems = pipeline.SWITCH.heavy_settings(pipeline.VARIANT)
+cases.append(("R07", "the variant's own `Heavy collection settings.tsv` is read without a problem and its bound is a whole number of bytes (added 2026-12-02, entry 530)",
+              (heavy_problems, heavy_settings.get("state") in ("open", "closed"), heavy_settings.get("largest file while closed", "").isdigit()), ([], True, True)))
+
+# the settings of the price collection (pure functions; added 2026-12-02, entry 522)
+HEADING = "setting\tvalue\tallowed values\twhat the value does\tset by\n"
+def settings_text(state="closed", queue="Processed data/Price collection/price queue of the keyed draw.tsv", second="yes", providers="Tiingo,Alpha Vantage", set_by="a test") -> str:
+    return HEADING + f"state\t{state}\t\t\t{set_by}\nqueue\t{queue}\t\t\t\nsecond provider takes next\t{second}\t\t\t\nproviders\t{providers}\t\t\t\n"
+
+
+def state_and_count(text):
+    settings, problems = pipeline.read_price_settings(text)
+    return pipeline.price_collection_state(settings, problems), len(problems)
+
+
+cases.append(("Q01", "an absent settings file counts as closed, with one problem", state_and_count(None), ("closed", 1)))
+cases.append(("Q02", "a valid file that says closed is closed, without a problem", state_and_count(settings_text()), ("closed", 0)))
+cases.append(("Q03", "a valid file that says open is open, without a problem; a byte-order mark before the heading is ignored", (state_and_count(settings_text("open")), state_and_count("﻿" + settings_text("open"))),
+              (("open", 0), ("open", 0))))
+cases.append(("Q04", "open with an empty column set by, an unknown state, an unknown provider, a provider named twice, a queue outside the folder, a queue that is no table, "
+                     "and a rule of the second provider that is neither yes nor no: each keeps the collection closed with one problem",
+              [state_and_count(text) for text in (settings_text("open", set_by=""), settings_text("opened"), settings_text("open", providers="Tiingo,Yahoo"),
+                                                   settings_text("open", providers="Tiingo,Tiingo"), settings_text("open", queue="../queue.tsv"), settings_text("open", queue="/queue.tsv"),
+                                                   settings_text("open", queue="Processed data/queue.csv"), settings_text("open", second="maybe"))],
+              [("closed", 1)] * 8))
+cases.append(("Q05", "a missing row, two rows of one setting, and a file without the heading keep the collection closed",
+              [state_and_count(text) for text in (settings_text("open").replace("providers\tTiingo,Alpha Vantage\t\t\t\n", ""), settings_text("open") + "state\topen\t\t\tagain\n", "state\topen\n")],
+              [("closed", 1), ("closed", 1), ("closed", 1)]))
+base_step = next(step for step in pipeline.FETCHES if step.id == "prices")
+open_settings, _none = pipeline.read_price_settings(settings_text("open"))
+built = pipeline.price_fetch_step(base_step, open_settings, 8)
+cases.append(("Q06", "the step as it runs, from the settings of the last run: the hours, both providers, the queue of the draw as --queue-file, the second provider taking the next symbols; "
+                     "a time limit of 8 hours and one more",
+              (list(built.argv), built.time_limit),
+              (["General tools/price_collection.py", "collect", "--hours", "8", "--providers", "Tiingo,Alpha Vantage", "--queue-file", "Processed data/Price collection/price queue of the keyed draw.tsv",
+                "--second-provider-takes-next"], 9 * 3600)))
+own_settings, _none = pipeline.read_price_settings(settings_text("open", queue=pipeline.OWN_QUEUE, second="no", providers="Tiingo"))
+own = pipeline.price_fetch_step(base_step, own_settings, 2.5)
+cases.append(("Q07", "with the tool's own queue: no --queue-file (the loop orders its queue anew), no rule of the second provider, only Tiingo's key file and the inputs of step 13-price-queue among the needs",
+              (list(own.argv), own.time_limit, [need.path for need in own.needs if need.path.startswith("Keys")], pipeline.COVERAGE in [need.path for need in own.needs],
+               pipeline.COVERAGE in [need.path for need in built.needs]),
+              (["General tools/price_collection.py", "collect", "--hours", "2.5", "--providers", "Tiingo"], int(2.5 * 3600) + 3600, ["Keys (never commit)/tiingo auth header.txt"], True, False)))
 
 # presence and data
 (root / "empty.txt").write_text("")
@@ -113,6 +165,10 @@ slow = Step("slow", "9", "sleeps", ("General tools/sleeper.py",))
 slow_text = message(lambda: pipeline.run_step(new_run(root, timeout=1), slow, 4))
 cases.append(("S05", "a program past its time limit stops the run with code 3, and the message says so", (outcome(lambda: pipeline.run_step(new_run(root, timeout=1), slow, 4)), "time limit" in slow_text),
               (EXIT["failed"], True)))
+own_limit = Step("own-limit", "9", "sleeps, with a time limit of its own", ("General tools/sleeper.py",), time_limit=1)
+own_limit_text = message(lambda: pipeline.run_step(new_run(root, timeout=100), own_limit, 40))
+cases.append(("S09", "a step with a time limit of its own is stopped at that limit, not at the run's (added 2026-12-02, entry 522)",
+              (outcome(lambda: pipeline.run_step(new_run(root, timeout=100), own_limit, 41)), "time limit of 1 seconds" in own_limit_text), (EXIT["failed"], True)))
 broken = Step("broken", "9", "a step whose command is not text", (None,))
 broken_text = message(lambda: pipeline.guarded(new_run(root), broken, 5))
 cases.append(("S06", "an unexpected error inside a step is caught with code 70 and names the step", (outcome(lambda: pipeline.guarded(new_run(root), broken, 5)), "step broken" in broken_text),
@@ -192,7 +248,29 @@ def quiet_main(arguments: list[str]):
 
 
 bare = made_up_root()
-cases.append(("C01", "the closed price fetch is refused (code 7)", quiet_main(["fetch", "prices", "--root", str(bare)])[0], EXIT["refused"]))
+code, printed = quiet_main(["fetch", "prices", "--allow-requests", "--hours", "1", "--root", str(bare)])
+cases.append(("C01", "without the settings file the price fetch counts as closed and is refused (code 7), even with --allow-requests; the message names the file",
+              (code, "Price collection settings.tsv" in printed and "is absent" in printed), (EXIT["refused"], True)))
+opened = made_up_root()
+(opened / pipeline.PRICE_SETTINGS).write_text(settings_text("closed", set_by="the student, entry 431"))
+code, printed = quiet_main(["fetch", "prices", "--allow-requests", "--hours", "1", "--root", str(opened)])
+cases.append(("C09", "a settings file that says closed refuses the price fetch (code 7); the message says who closed it and how to open it",
+              (code, "entry 431" in printed, "To open it" in printed), (EXIT["refused"], True, True)))
+(opened / pipeline.PRICE_SETTINGS).write_text(settings_text("open"))
+cases.append(("C10", "open, but without --allow-requests: refused (code 7)", quiet_main(["fetch", "prices", "--hours", "1", "--root", str(opened)])[0], EXIT["refused"]))
+code, printed = quiet_main(["fetch", "prices", "--allow-requests", "--root", str(opened)])
+cases.append(("C11", "open, with --allow-requests but without --hours: code 2, and the message names --hours", (code, "--hours" in printed), (EXIT["prerequisite"], True)))
+code, printed = quiet_main(["fetch", "prices", "--allow-requests", "--hours", "2", "--root", str(opened)])
+cases.append(("C12", "open, but the queue and the key files are absent: code 2, and the message names the queue and each key file; nothing runs",
+              (code, "price queue of the keyed draw.tsv" in printed, "tiingo auth header.txt" in printed, "alpha vantage key.txt" in printed), (EXIT["prerequisite"], True, True, True)))
+for need in pipeline.price_fetch_step(base_step, open_settings, 2).needs:   # made-up stand-ins of every input, inside the temporary folder only
+    (opened / need.path).parent.mkdir(parents=True, exist_ok=True)
+    (opened / need.path).write_text("made up\n")
+code, printed = quiet_main(["fetch", "prices", "--allow-requests", "--hours", "2", "--dry-run", "--root", str(opened)])
+cases.append(("C13", "open, with every input present, as a dry run: it says what it would run (the hours, the providers, the queue, the rule of the second provider) and runs nothing (code 0)",
+              (code, "would run | prices | " in printed, "collect --hours 2 --providers 'Tiingo,Alpha Vantage' --queue-file" in printed, "--second-provider-takes-next" in printed,
+               "time limit 10800 seconds" in printed, (opened / "Processed data" / "Price collection" / "fetch log.tsv").read_text()),
+              (EXIT["ok"], True, True, True, True, "made up\n")))
 cases.append(("C02", "a fetch without --allow-requests is refused (code 7)", quiet_main(["fetch", "economy-series", "--root", str(bare)])[0], EXIT["refused"]))
 cases.append(("C03", "an unknown step is named in the message (code 2)", quiet_main(["run", "no-such-step", "--root", str(bare)])[0], EXIT["prerequisite"]))
 cases.append(("C04", "--from with an unknown step (code 2)", quiet_main(["all", "--from", "no-such-step", "--root", str(bare)])[0], EXIT["prerequisite"]))
@@ -237,9 +315,10 @@ for identifier, what, got, expected in cases:
     failed += not ok
     print(f"{identifier} | {what} | {got!r} | {expected!r} | {'pass' if ok else 'FAIL'}")
 if failed:   # the made-up folders are kept for a look at what failed
-    print(f"tests | {len(cases)} | failed | {failed} | temporary folders | kept | {root} | {bare}")
-else:        # every test passed: the two made-up folders that this program made are removed, so that no run leaves data behind (the student's order of entry 510)
+    print(f"tests | {len(cases)} | failed | {failed} | temporary folders | kept | {root} | {bare} | {opened}")
+else:        # every test passed: the three made-up folders that this program made are removed, so that no run leaves data behind (the student's order of entry 510)
     shutil.rmtree(root)
     shutil.rmtree(bare)
+    shutil.rmtree(opened)
     print(f"tests | {len(cases)} | failed | {failed} | temporary folders | removed")
 sys.exit(1 if failed else 0)

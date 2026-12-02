@@ -18,6 +18,16 @@ entry 18). This program is how that condition is kept:
   5. A file that passes is moved to its source's folder, set read-only, and written into
      "Download manifest.md" and "originals.sha256". An existing file is never overwritten.
   6. A file that fails stays unopened in the waiting folder. Nothing is deleted.
+  7. No request for price information goes to a price provider (the hosts tiingo.com and alphavantage.co and their subdomains) while
+     `Price collection settings.tsv` does not say state open; nor does a redirect lead to one. Added 2026-12-02 by the AI (Claude Opus 5.5) at the student's
+     answer of 16:17:19, "Yes, guard the gate" (decision record, entry 527). The file is read by `General tools/price_collection_switch.py`, by the same rules
+     as in `General tools/run_pipeline.py` and `General tools/price_collection.py`; an absent or invalid file counts as closed. Other hosts are not affected.
+     Narrowed at the student's message of 16:27:58 (entry 529): the providers' lists of symbols (Tiingo's supported_tickers.zip, Alpha Vantage's LISTING_STATUS)
+     pass; every other request to a provider counts as price information, also a kind not named, so an unknown kind stays blocked.
+  8. While `Heavy collection settings.tsv` does not say state open, no file larger than its row "largest file while closed" (100,000,000 bytes as written)
+     is taken from any host: a larger stated size is refused before the download, and a download without a stated size is stopped once more bytes arrive
+     (the partial file stays in the waiting folder; nothing is deleted). An absent or invalid file keeps the bound of 100,000,000 bytes. Added 2026-12-02 by
+     the AI (Claude Opus 5.5) at the student's answers of entry 530. The bound only lowers --max-bytes, never raises it.
 
 Commands (run with: python -I -B download_gate.py ...):
 
@@ -35,6 +45,7 @@ import csv
 import datetime as dt
 import gzip
 import hashlib
+import importlib.util
 import os
 import re
 import shutil
@@ -79,6 +90,9 @@ TRUSTED_HOST_SUFFIXES = (
 )
 # Hosts that ask automated clients to name a contact. The gate refuses them until the person gives one with --contact.
 HOSTS_THAT_ASK_FOR_A_CONTACT = ("sec.gov",)
+# The switch of the price collection (rule 7; added 2026-12-02, entry 527).
+SETTINGS_FOLDER = VARIANT_FOLDER   # the folder of `Price collection settings.tsv`; another folder only in tests
+SWITCH_MODULE = "price_collection_switch"   # `General tools/price_collection_switch.py`
 
 REFUSED_NAME_ENDINGS = (
     ".exe", ".dll", ".so", ".dylib", ".msi", ".apk", ".deb", ".rpm", ".dmg", ".iso", ".app", ".scr", ".com", ".lnk", ".hta", ".wsf",
@@ -111,6 +125,34 @@ def host_is_trusted(host: str, suffixes: tuple[str, ...] = TRUSTED_HOST_SUFFIXES
 
 def host_asks_for_contact(host: str, hosts: tuple[str, ...] = HOSTS_THAT_ASK_FOR_A_CONTACT) -> bool:
     return host_is_trusted(host, hosts)
+
+
+def collection_switch():
+    """`General tools/price_collection_switch.py`, loaded by its path once per process (under `python -I` this folder is not on the module path). Rule 7."""
+    if SWITCH_MODULE not in sys.modules:
+        spec = importlib.util.spec_from_file_location(SWITCH_MODULE, Path(__file__).resolve().parent / f"{SWITCH_MODULE}.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[SWITCH_MODULE] = module
+        spec.loader.exec_module(module)
+    return sys.modules[SWITCH_MODULE]
+
+
+def price_provider_refusal(address: str) -> str | None:
+    """Rule 7: None if the address does not ask a price provider for price information (a list of symbols passes, entry 529), or if `Price collection settings.tsv`
+    in SETTINGS_FOLDER says open; otherwise one line on why the price collection counts as closed, beginning with "closed". The file is read at each call."""
+    switch = collection_switch()
+    if not switch.is_price_information_request(address):
+        return None
+    settings, problems = switch.price_settings(SETTINGS_FOLDER)
+    return None if switch.price_collection_state(settings, problems) == "open" else switch.price_state_text(settings, problems)
+
+
+def heavy_collection_bound() -> tuple[int | None, str]:
+    """Rule 8: (None, text) while `Heavy collection settings.tsv` in SETTINGS_FOLDER says open; otherwise (the largest file in bytes the gate takes, text).
+    The file is read at each call."""
+    switch = collection_switch()
+    settings, problems = switch.heavy_settings(SETTINGS_FOLDER)
+    return switch.heavy_byte_bound(settings, problems), switch.heavy_state_text(settings, problems)
 
 
 def room_decision(free_bytes: int, needed_bytes: int, reserve_bytes: int = RESERVE_FREE_BYTES) -> tuple[bool, int]:
@@ -348,6 +390,9 @@ class TrustedRedirects(urllib.request.HTTPRedirectHandler):
         host = urllib.parse.urlsplit(new_url).hostname or ""
         if not host_is_trusted(host):
             raise urllib.error.URLError(f"redirect to a host that is not on the list: {host}")
+        closed = price_provider_refusal(new_url)   # rule 7
+        if closed:
+            raise urllib.error.URLError(f"redirect to a price provider ({host}) while the price collection is {closed}")
         return super().redirect_request(request, file_pointer, code, message, headers, new_url)
 
 
@@ -422,6 +467,15 @@ def command_fetch(arguments: argparse.Namespace) -> int:
     if not host_is_trusted(host):
         print(f"refused | host is not on the list of trusted hosts | {host}")
         return 2
+    closed = price_provider_refusal(arguments.url)   # rule 7, before any request (the size request included) and before a key file is read
+    if closed:
+        print(f"refused | the address asks the price provider {host} for price information, and the price collection is {closed} | it is opened only in that file (`Data collection pipeline.md`, section 19.9) | no request was sent")
+        return 2
+    heavy_bound, heavy_text = heavy_collection_bound()   # rule 8
+    limit = arguments.max_bytes
+    if heavy_bound is not None and heavy_bound < limit:
+        limit = heavy_bound
+        print(f"heavy collection | {heavy_text} | the byte limit of this fetch is lowered to {limit}")
     user_agent = USER_AGENT
     if host_asks_for_contact(host):
         if not arguments.contact:
@@ -453,10 +507,12 @@ def command_fetch(arguments: argparse.Namespace) -> int:
                     stated_size = int(response.headers["Content-Length"])
         except (urllib.error.URLError, OSError) as error:
             print(f"note | the size could not be read before the download ({type(error).__name__}); the byte limit applies")
-    limit = arguments.max_bytes
     print(f"size stated by the server | {stated_size if stated_size is not None else 'not stated'} | byte limit {limit}")
     if stated_size is not None and stated_size > limit:
-        print("refused | the file is larger than the byte limit; pass a larger --max-bytes if the student's disk rule allows it")
+        if limit < arguments.max_bytes:
+            print(f"refused | the file is larger than {limit} bytes, and heavy collection is closed | it is opened only in `{collection_switch().HEAVY_SETTINGS_FILE}` (`Data collection pipeline.md`, section 19.10)")
+        else:
+            print("refused | the file is larger than the byte limit; pass a larger --max-bytes if the student's disk rule allows it")
         return 2
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
     fits, left = room_decision(shutil.disk_usage(DOWNLOADS).free, (stated_size or limit) * arguments.room_factor)
@@ -476,7 +532,7 @@ def command_fetch(arguments: argparse.Namespace) -> int:
                     break
                 received += len(block)
                 if received > limit:
-                    print(f"stopped | more than {limit} bytes arrived; the partial file stays in the waiting folder")
+                    print(f"stopped | more than {limit} bytes arrived{' (heavy collection is closed)' if limit < arguments.max_bytes else ''}; the partial file stays in the waiting folder")
                     return 2
                 handle.write(block)
     except (urllib.error.URLError, OSError) as error:

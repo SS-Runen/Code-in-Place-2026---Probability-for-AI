@@ -3,8 +3,12 @@
 
 The fetch loop is run against a stand-in for the download gate that writes a small made-up price file into a temporary folder; the real gate, the real key and the real folders are not touched.
 Prints labels and data only. With `--plant-error` one expected value is made wrong, to show that the tests can fail.
+Added 2026-12-02 by the AI (Claude Opus 5.5) at the student's answer "Yes, add the guard" (decision record, entry 525): the tests of fetching read a made-up
+`Price collection settings.tsv` in the temporary folder that says open; T44 to T47 test the switch (closed, absent, closed during a run). The variant's own settings file is not read.
 """
 import calendar
+import contextlib
+import io
 import itertools
 import sys
 import tempfile
@@ -16,6 +20,8 @@ import price_collection as P  # noqa: E402
 
 PLANT = "--plant-error" in sys.argv
 WEIGHTS = {"economy": 0.2, "industry": 0.05}
+SETTINGS_TEXT = ("setting\tvalue\tallowed values\twhat the value does\tset by\nstate\topen\t\t\tthe tests (made up)\nqueue\tProcessed data/Price collection/price queue.tsv\t\t\t\n"
+                 "second provider takes next\tno\t\t\t\nproviders\tTiingo,Alpha Vantage\t\t\t\n")   # a made-up switch that says open (added 2026-12-02, entry 525)
 
 
 def unit(identifier: str, economy: str, industry: str, count: float = 1.0, cost: int = 1) -> dict:
@@ -67,6 +73,9 @@ with tempfile.TemporaryDirectory() as folder:
         "assert ('KEY_FROM_FILE' in arguments[arguments.index('--url') + 1]) == ('--key-in-address-file' in arguments)\n"
         f"folder = Path({str(downloads)!r}) / source\n"
         "folder.mkdir(parents=True, exist_ok=True)\n"
+        f"settings = Path({str(root / 'Price collection settings.tsv')!r})\n"
+        "if ' CLOSER ' in name:  # the made-up switch is closed while this request is answered, as if the student closed it during a run\n"
+        "    settings.write_text(settings.read_text(encoding='utf-8').replace('state\\topen', 'state\\tclosed'), encoding='utf-8')\n"
         "if ' BAD ' in name:\n    print('refused | made-up failure')\n    sys.exit(3)\n"
         "content = 'date,close,adjClose\\n'\n"
         "if source == 'Alpha Vantage':\n"
@@ -78,6 +87,9 @@ with tempfile.TemporaryDirectory() as folder:
                   {"rank": 3, "company_number": "3", "state": "to fetch", "symbols_to_fetch": "NEW2, NEW3", "symbols_to_fetch_so_far": 5, "percent_of_F_so_far": "100.00"}]
     saved = (P.OUT, P.DOWNLOADS, P.TIINGO_HEADER_FILE, P.LIMITS)
     P.OUT, P.DOWNLOADS, P.TIINGO_HEADER_FILE = out, downloads, header
+    saved_settings_folder, P.SETTINGS_FOLDER = P.SETTINGS_FOLDER, root
+    switch_file = root / "Price collection settings.tsv"
+    switch_file.write_text(SETTINGS_TEXT, encoding="utf-8")
     P.write_table(out / "price queue.tsv", queue_rows, False)
     dry = P.main(["fetch", "--max-requests", "5", "--gate", str(stand_in)])
     after_dry = sorted(path.name for path in (downloads / "Tiingo").iterdir()), (out / "fetch log.tsv").exists()
@@ -118,6 +130,28 @@ with tempfile.TemporaryDirectory() as folder:
     time.sleep(1.1)
     limited_again = P.main(["fetch", "--max-requests", "5", "--run", "--pause", "0", "--gate", str(stand_in)])
     limit_files = len(list((downloads / "Tiingo").glob("monthly prices TLIM *")))
+    # the switch (added 2026-12-02, entry 525): no request while the made-up `Price collection settings.tsv` does not say open
+    P.write_table(out / "price queue.tsv", [{"rank": 1, "company_number": "1", "state": "to fetch", "symbols_to_fetch": "CLOSER, AFTER1", "symbols_to_fetch_so_far": 2, "percent_of_F_so_far": ""}], True)
+    rows_before, files_before = len(list(P.table(out / "fetch log.tsv"))), sorted(path.name for path in (downloads / "Tiingo").iterdir())
+    switch_file.write_text(SETTINGS_TEXT.replace("state\topen", "state\tclosed"), encoding="utf-8")
+    printed = io.StringIO()
+    with contextlib.redirect_stdout(printed):
+        closed_fetch = P.main(["fetch", "--max-requests", "5", "--run", "--pause", "0", "--gate", str(stand_in)])
+        closed_collect = P.main(["collect", "--hours", "0", "--no-rebuild", "--pause", "0", "--gate", str(stand_in)])
+        closed_dry = P.main(["fetch", "--max-requests", "5", "--gate", str(stand_in)])
+    closed_printed = printed.getvalue()
+    after_closed = (len(list(P.table(out / "fetch log.tsv"))) - rows_before, sorted(path.name for path in (downloads / "Tiingo").iterdir()) == files_before)
+    switch_file.unlink()
+    with contextlib.redirect_stdout(io.StringIO()):
+        absent_collect = P.main(["collect", "--hours", "0", "--no-rebuild", "--pause", "0", "--gate", str(stand_in)])
+        absent_fetch = P.main(["fetch", "--max-requests", "5", "--run", "--pause", "0", "--gate", str(stand_in)])
+    after_absent = len(list(P.table(out / "fetch log.tsv"))) - rows_before
+    switch_file.write_text(SETTINGS_TEXT, encoding="utf-8")
+    open_reason = P.collection_closed()
+    closing = P.main(["fetch", "--max-requests", "5", "--run", "--pause", "0", "--gate", str(stand_in)])
+    closing_log = [(row["symbol"], row["outcome"]) for row in P.table(out / "fetch log.tsv")][rows_before:]
+    closed_reason = P.collection_closed()
+    P.SETTINGS_FOLDER = saved_settings_folder
     P.OUT, P.DOWNLOADS, P.TIINGO_HEADER_FILE, P.LIMITS = saved
     P.ALPHA_VANTAGE_KEY_FILE = saved_key
     made_up_prices = root / "monthly prices QQQ whole history fetched 2026-11-27 16.00.00.csv"
@@ -242,6 +276,15 @@ with tempfile.TemporaryDirectory() as list_folder:
     finally:
         P.LEFT_OUT = true_list
 CASES.append(("T43", "rows to fetch: only rows whose state is to fetch, and none of a company that stands in the list of companies left out; without a list no row is passed over", (with_list, without_list), (["1", "4"], ["1", "2", "4"])))
+# the switch of the price collection (added 2026-12-02 at the student's answer "Yes, add the guard", decision record, entry 525)
+CASES.append(("T44", "a settings file that says closed: fetch --run and collect are refused (code 2) and say why; fetch without --run is a dry run (code 0) and says that --run would be refused; "
+                     "no request is logged and no file is written",
+              (closed_fetch, closed_collect, closed_dry, "refused | the price collection is closed (set by: the tests (made up)" in closed_printed,
+               "with --run the command is refused" in closed_printed, after_closed), (2, 2, 0, True, True, (0, True))))
+CASES.append(("T45", "an absent settings file counts as closed: collect and fetch --run are refused (code 2), and no request is logged", (absent_collect, absent_fetch, after_absent), (2, 2, 0)))
+CASES.append(("T46", "the switch closed during a run: the request being answered ends, the next one is not sent (the file is read before every request), and the command ends without an error",
+              (open_reason, closing, closing_log), (None, 0, [("CLOSER", "accepted")])))
+CASES.append(("T47", "the reason given once the file says closed names who set it", (closed_reason or "").startswith("closed (set by: the tests (made up)"), True))
 CASES.append(("T42", "profit outcomes: two fiscal years that end in one calendar year both count; a fiscal year accrued before the window does not; a pair is a fiscal year and its fiscal year before, never two years with a gap between them, "
                      "and never two currencies; a company that was not asked for is not read",
               (outcomes[0], outcomes[1], outcomes[2]), ({"1": 5 / 6, "2": 1.0}, {"1": 1.0}, {"1": [1.0, 0.0, 1.0, 1.0, 1.0, 1.0], "2": [1.0, 1.0, 1.0, 1.0]})))

@@ -32,6 +32,12 @@ Across the end of a month (added on 2026-11-30, after the student's decision tha
   So the month's symbols are counted on each clock of PROVIDER_CLOCKS (UTC, U.S. Eastern, U.S. Pacific) and the largest count binds: a loop that runs across the end of a month waits until the new month has begun on all of them.
   An answer that the gate accepted is judged by its content at both providers: a note on a limit is logged as "limit", is no price file, leaves the symbol wanted, and makes the loop leave that provider alone for REST_SECONDS.
 
+The switch of the price collection (added 2026-12-02 by the AI, Claude Opus 5.5, at the student's answer of 16:08:13, "Yes, add the guard"; decision record, entry 525).
+  The commands collect and fetch --run send no request while `Price collection settings.tsv` (in the variant folder) does not say state open, whether this tool is run by hand or by
+  `General tools/run_pipeline.py`. The file is read by `General tools/price_collection_switch.py`, by the same rules as in `General tools/run_pipeline.py`; an absent or invalid file
+  counts as closed. Both commands refuse at their start (exit code 2), and the file is read again before every request and during every wait, so a loop that is running stops
+  sending requests once the file no longer says open. The commands weights, queue, plan and fetch without --run send no request and are not affected.
+
 Commands (tables go to `Processed data/Price collection/`; a table is replaced only with --overwrite):
   weights   writes `feature weights.tsv`
   queue     writes `price queue.tsv`, `queue - what a stretch from the start holds.tsv` (this queue against a keyed random order) and `symbols without prices of their company.tsv`
@@ -73,6 +79,8 @@ SCOPE_PROGRAM = PROJECT / "Ad hoc" / "2026-11-27 Scope of data collection (juris
 KEY_TABLE = PROJECT / "Processed data" / "Ticker to company key" / "key.tsv"
 PROFIT_TABLE = PROJECT / "Processed data" / "Company profit" / "profit by company and year.tsv"
 LEFT_OUT = PROJECT / "Companies left out of the collection.tsv"   # the list of stage 6b; the loop sends no request for a company that stands in it
+SETTINGS_FOLDER = PROJECT   # the folder of `Price collection settings.tsv`, the switch of the price collection; another folder only in tests (added 2026-12-02, entry 525)
+SWITCH_MODULE = "price_collection_switch"   # `General tools/price_collection_switch.py`, which reads that file by the same rules as `General tools/run_pipeline.py`
 PROVIDER_LIST = DOWNLOADS / "Tiingo" / "supported_tickers.zip (unpacked)" / "supported_tickers.csv"
 TIINGO_HEADER_FILE = PROJECT / "Keys (never commit)" / "tiingo auth header.txt"
 ALPHA_VANTAGE_KEY_FILE = PROJECT / "Keys (never commit)" / "alpha vantage key.txt"  # never opened by this tool: the download gate reads it for the request alone
@@ -688,6 +696,30 @@ def gate_call(provider: str, gate: Path, symbol: str, moment: float) -> tuple[li
     return [sys.executable, "-I", "-B", str(gate), "fetch", "--url", address, "--source", provider, "--name", name, "--terms", terms, "--who", who, "--max-bytes", str(MAX_PRICE_BYTES), *key, "--skip-size-request"], name
 
 
+def collection_switch():
+    """`General tools/price_collection_switch.py`, loaded by its path once per process (under `python -I` this folder is not on the module path). Added 2026-12-02 (entry 525)."""
+    if SWITCH_MODULE not in sys.modules:
+        spec = importlib.util.spec_from_file_location(SWITCH_MODULE, Path(__file__).resolve().parent / f"{SWITCH_MODULE}.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[SWITCH_MODULE] = module
+        spec.loader.exec_module(module)
+    return sys.modules[SWITCH_MODULE]
+
+
+def collection_closed() -> str | None:
+    """None while `Price collection settings.tsv` in SETTINGS_FOLDER says state open; otherwise one line on why the collection counts as closed, beginning with "closed"
+    (for example "closed (set by: ...; `Price collection settings.tsv`)" or "closed: `Price collection settings.tsv` is absent ..."). The file is read at each call,
+    so that a loop that is running stops sending requests once the file no longer says open. Added 2026-12-02 at the student's answer "Yes, add the guard" (entry 525)."""
+    switch = collection_switch()
+    settings, problems = switch.price_settings(SETTINGS_FOLDER)
+    return None if switch.price_collection_state(settings, problems) == "open" else switch.price_state_text(settings, problems)
+
+
+def refusal_line(reason: str) -> str:
+    """The line printed when a command that sends requests is refused because the collection is closed. Pure."""
+    return f"refused | the price collection is {reason} | it is opened only in that file (`Data collection pipeline.md`, section 19.9) | no request was sent"
+
+
 def companies_left_out() -> set[str]:
     """The company numbers of the list of companies left out (stage 6b, `Companies left out of the collection.tsv`); an absent file is an empty list."""
     return {row["company_number"] for row in table(LEFT_OUT)} if LEFT_OUT.is_file() else set()
@@ -726,6 +758,10 @@ def fetch_batch(provider: str, max_requests: int, run: bool, pause: float, gate:
         if (OUT / "STOP").exists() or failures >= 3:
             reason = "a file named STOP lies in the folder" if (OUT / "STOP").exists() else "three requests in a row failed"
             break
+        closed = collection_closed()   # read before every request (added 2026-12-02, entry 525)
+        if closed:
+            reason = f"the price collection is {closed}"
+            break
         if allowance(time.time(), request_history(provider), LIMITS[provider])["requests now"] < 1:
             reason = "the allowance is used up"
             break
@@ -757,6 +793,12 @@ def fetch_batch(provider: str, max_requests: int, run: bool, pause: float, gate:
 
 
 def command_fetch(arguments: argparse.Namespace) -> int:
+    closed = collection_closed()
+    if closed and arguments.run:
+        print(refusal_line(closed))
+        return 2
+    if closed:
+        print(f"note | the price collection is {closed} | this dry run sends no request; with --run the command is refused")
     _made, _accepted, reason = fetch_batch(arguments.provider, arguments.max_requests, arguments.run, arguments.pause, Path(arguments.gate), Path(arguments.queue_file) if arguments.queue_file else None, not arguments.second_provider_takes_next)
     return 2 if reason == "the key file is not on disk" else 0
 
@@ -768,7 +810,12 @@ def rebuild_tables() -> None:
 
 
 def command_collect(arguments: argparse.Namespace) -> int:
-    """The paced loop: batch after batch at each provider as its limits allow, until nothing is left inside the month's limits, the time given is over, or a file named STOP lies in the folder."""
+    """The paced loop: batch after batch at each provider as its limits allow, until nothing is left inside the month's limits, the time given is over, or a file named STOP lies in the folder.
+    Since 2026-12-02 (entry 525) also until `Price collection settings.tsv` no longer says open; while it does not, the loop does not start."""
+    closed = collection_closed()
+    if closed:
+        print(refusal_line(closed))
+        return 2
     OUT.mkdir(parents=True, exist_ok=True)
     guard = open(OUT / "collection loop is running.lock", "a")
     if fcntl is not None:
@@ -788,6 +835,10 @@ def command_collect(arguments: argparse.Namespace) -> int:
     while True:
         if (OUT / "STOP").exists():
             print("ended | a file named STOP lies in the folder")
+            break
+        closed = collection_closed()
+        if closed:
+            print(f"ended | the price collection is {closed}")
             break
         queue, waits = rows_to_fetch(queue_file), {}
         for provider in providers:
@@ -819,7 +870,7 @@ def command_collect(arguments: argparse.Namespace) -> int:
             break
         print(f"waiting | {wait:.0f} seconds, until {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time.time() + wait))} | " + " | ".join(f"{provider}: next batch in {seconds:.0f} seconds" for provider, seconds in waits.items()), flush=True)
         until = time.time() + wait
-        while time.time() < until and not (OUT / "STOP").exists():
+        while time.time() < until and not (OUT / "STOP").exists() and not collection_closed():
             time.sleep(min(20.0, max(0.0, until - time.time())))
     if since_rebuild and not arguments.no_rebuild:
         rebuild_tables()

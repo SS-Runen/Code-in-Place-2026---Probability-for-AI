@@ -4,13 +4,21 @@ end to end, from the raw files on disk to the tables of measures, followed by th
 
 Written by the AI (Claude Opus 5.5) on 2026-12-02 at the student's order of 10:37:31 (decision record, entry 509). It calls the existing programs of the stages and checks,
 each as a process of its own, in the order of `Data collection pipeline.md` (section 19, which describes this program), and changes none of them.
+Changed by the AI on 2026-12-02 at the student's order of 15:40:25 (decision record, entry 522: "revise the pipeline so I can "open" price data collection in the future"):
+the fetch step prices is no longer closed in this code. It runs only while `Price collection settings.tsv` (in git) says state open, with --hours H; the queue, the providers
+and the rule of the second provider come from that file; a step may have a time limit of its own (the price loop gets H hours and one hour more). Section 19.9 describes it.
+At the student's answer of 16:08:13 (entry 525, "Yes, add the guard") the rules by which that file is read were moved, unchanged, into `General tools/price_collection_switch.py`,
+which `General tools/price_collection.py` reads too; this program loads that module and keeps its names for the functions.
+At the student's message of 16:27:58 and answers of entry 530 (entries 529 and 530): list and status also print the state of heavy collection (`Heavy collection settings.tsv`,
+read by the same module), and the messages for missing inputs say which downloads the gate refuses while either file does not say open.
 
 Commands (run from any folder; paths are taken relative to the variant folder):
   list                      every step and check in the order of a run: what it runs, what it needs, what it writes
   status [STEP ...]         for each step: whether its prerequisites are present and whether its outputs exist; nothing is run
   run STEP [STEP ...]       run the steps named, in the order of the pipeline (a stage number such as 14 names all its steps)
   check [CHECK ...]         run checks by name; without a name, the data checks (group "data") and the tests; "documents" runs the checks of documents
-  fetch STEP [STEP ...]     run fetch steps, which send requests to outside sources; only with --allow-requests
+  fetch STEP [STEP ...]     run fetch steps, which send requests to outside sources; only with --allow-requests. The step prices runs only while
+                            `Price collection settings.tsv` says state open, and only with --hours H
   all                       the main method: every local step in order, then the data checks and the tests
 Options:
   --set-aside               before a step runs, move its existing outputs into a folder beside theirs whose name says when and before which step they were set aside;
@@ -20,8 +28,10 @@ Options:
   --dry-run                 say what would run, what is missing and what would be set aside; run, move and write nothing. The outputs of earlier steps of the
                             same dry run count as written, as they would be in a real run
   --allow-requests          permit the steps of the command fetch; they read the keys or the SEC contact from `Keys (never commit)/`, which is never printed
+  --hours H                 for the fetch step prices only: the price loop ends when its next batch would start later than H hours from now; its time limit is
+                            H hours and one hour more, whatever --step-timeout says
   --memory-gb N             the cap on the address space of each program (default 4), as the project's rule on bounded memory asks
-  --step-timeout SECONDS    the time limit of each program (default 3600)
+  --step-timeout SECONDS    the time limit of each program (default 3600), except a step with a time limit of its own
 
 What it does on an error (exit codes):
   2   a prerequisite is missing: the message names each missing input, what it is, and how to obtain it (the step that writes it, the fetch and its address from
@@ -31,7 +41,8 @@ What it does on an error (exit codes):
   4   a program ended without an error but wrote an empty or missing output (some programs do so when an input is absent, or when they refuse to replace a file)
   5   outputs exist that this run did not write: the message lists them and names --set-aside
   6   a check failed (the checks after it still run); this code comes before code 2 of a check that was not run
-  7   a fetch step was asked for without --allow-requests, or is closed by the student's decision
+  7   a fetch step was asked for without --allow-requests, or is closed by the student's decision: the step prices is closed while `Price collection settings.tsv`
+      does not say state open, or is absent, or holds a setting that is not valid (the message names it)
   70  an unexpected error of this program; the message names it and the report of the run keeps its traceback
   130 stopped by the person running it
 Every run writes the output of each program, and a report of the run, into `Processed data/Pipeline runs/<date and time> <command>/`. A check that writes a file again (the
@@ -43,6 +54,7 @@ import argparse
 import csv
 import fnmatch
 import glob
+import importlib.util
 import resource
 import shlex
 import shutil
@@ -95,6 +107,7 @@ class Step:
     group: str = ""                # for checks: data | tests | documents | records
     note: str = ""
     skip_without: tuple = ()       # required needs whose absence makes the end-to-end run skip the step with a message, instead of stopping
+    time_limit: int = 0            # seconds; 0 = the run's --step-timeout (added 2026-12-02 for the price loop, entry 522)
 
 
 # ---------------------------------------------------------------- inputs that do not come from a step of this program
@@ -102,17 +115,23 @@ STATEMENT_ZIPS = "Data downloads/SEC financial statement data sets/20??q?.zip"
 COMPANYFACTS = "Data downloads/SEC company facts/companyfacts.zip"
 FETCH_RAW = "a downloaded file, not in git: fetch it again through `General tools/download_gate.py` (the address of each file is in `Data downloads/Download manifest.md`)"
 IN_GIT = "a file in git: check out the repository again"
+PRICE_HOSTS_CLOSED = ("; the download gate sends no request for price information to a price provider (Tiingo, Alpha Vantage) while `Price collection settings.tsv` does not "
+                      "say state open (decision record, entries 527 and 529); the providers' lists of symbols pass")
+HEAVY_CLOSED = ("; while `Heavy collection settings.tsv` does not say state open, the download gate takes no file larger than its row largest file while closed "
+                "(100,000,000 bytes as written; decision record, entry 530), from any source")
 NOT_IN_GIT = "a file of the computer that made the data, which git does not hold"
 
 RAW = {
-    "statement files": Need(STATEMENT_ZIPS, "the SEC's quarterly financial statement data sets", FETCH_RAW + "; or run the fetch step statement-files"),
+    "statement files": Need(STATEMENT_ZIPS, "the SEC's quarterly financial statement data sets", FETCH_RAW + "; or run the fetch step statement-files" + HEAVY_CLOSED),
     "full index": Need("Data downloads/SEC full index/full-index * form.gz", "the SEC's full index of filings by quarter", FETCH_RAW),
-    "company facts": Need(COMPANYFACTS, "the SEC's file of all tagged company facts", FETCH_RAW + " (about 1.4 GB; read as a stream, never unpacked)"),
+    "company facts": Need(COMPANYFACTS, "the SEC's file of all tagged company facts", FETCH_RAW + " (about 1.4 GB; read as a stream, never unpacked)" + HEAVY_CLOSED),
     "tickers": Need("Data downloads/SEC company lists/company_tickers_exchange.json", "the SEC's list of current symbols", FETCH_RAW),
     "delisted": Need("Data downloads/Alpha Vantage/listing status delisted (second request).csv", "Alpha Vantage's list of delisted stocks", FETCH_RAW + " (it needs a key of Alpha Vantage)"),
     "tiingo list": Need("Data downloads/Tiingo/supported_tickers.zip (unpacked)/supported_tickers.csv", "Tiingo's list of symbols, unpacked", FETCH_RAW + ", then unpack it with `General tools/download_gate.py unpack`"),
-    "tiingo prices": Need("Data downloads/Tiingo/monthly prices *.csv", "Tiingo's month-end price files", FETCH_RAW + "; the price fetch is closed by the student's decision (entry 431)"),
-    "alpha vantage prices": Need("Data downloads/Alpha Vantage/monthly prices *.csv", "Alpha Vantage's month-end price files", FETCH_RAW + "; the price fetch is closed by the student's decision (entry 431)"),
+    "tiingo prices": Need("Data downloads/Tiingo/monthly prices *.csv", "Tiingo's month-end price files",
+                          FETCH_RAW + "; or run the fetch step prices, which runs only while `Price collection settings.tsv` says state open (closed since the student's decision of entry 431)" + PRICE_HOSTS_CLOSED),
+    "alpha vantage prices": Need("Data downloads/Alpha Vantage/monthly prices *.csv", "Alpha Vantage's month-end price files",
+                                 FETCH_RAW + "; or run the fetch step prices, which runs only while `Price collection settings.tsv` says state open (closed since the student's decision of entry 431)" + PRICE_HOSTS_CLOSED),
     "exchange rates": Need("Data downloads/BIS/exchange rates by the month * all areas (*).csv", "the BIS's exchange rates by the month", FETCH_RAW + "; or run the fetch step economy-series"),
     "imf": Need("Data downloads/IMF/*", "the IMF's files of economy series", FETCH_RAW + "; or run the fetch step economy-series"),
     "economy files": Need("Data downloads/DBnomics/*", "the economy series held by DBnomics", FETCH_RAW + "; or run the fetch step economy-series"),
@@ -255,7 +274,7 @@ STEPS: list[Step] = [
                 GIT["scope program"], RAW["tiingo list"], LOCAL_ONLY["fetch log"]),
          writes=(f"{QUEUE}/price queue.tsv", f"{QUEUE}/feature weights.tsv"),
          also_writes=(f"{QUEUE}/queue - what a stretch from the start holds.tsv", f"{QUEUE}/symbols without prices of their company.tsv"),
-         note="the price fetch is over (entry 431); the queue describes what a fetch would still take"),
+         note="while the price collection is closed (`Price collection settings.tsv`; closed since entry 431), the queue describes what a fetch would still take"),
     Step("6b-take-out", "6b", "apply the register to the list of companies and the units of the master split", (f"{TOOLS}/find_companies_to_leave_out.py", "take-out", "--overwrite"),
          needs=(GIT["register"], made_by("1-companies", COMPANY_LIST, "the list of companies")), kind="by name",
          note="only by name, after the student adds companies to the register; it changes `Data splits/master/units.csv`, which git holds"),
@@ -279,10 +298,12 @@ READINGS = (
 FETCHES: list[Step] = [
     Step("statement-files", "5", "fetch the SEC's quarterly statement files that are not on disk, and extract them",
          (f"{TOOLS}/extract_from_statement_files.py", "run-all", "--contact-file", CONTACT), needs=SEC_FETCH_NEEDS, kind="fetch",
-         note="the files stay on disk (stage 14a reads them); the earlier runs deleted them after reading"),
+         note="the files stay on disk (stage 14a reads them); the earlier runs deleted them after reading. 42 of the 194 quarterly files accepted so far are larger than "
+              "100,000,000 bytes; while `Heavy collection settings.tsv` does not say open, the gate refuses those (entry 530)"),
     Step("statement-files-for-c19", "14a", "fetch the statement files of the quarters that C19 needs",
          (f"{TOOLS}/current_liabilities_from_balance_sheet_lines.py", "run-all", "--contact-file", CONTACT, "--last", "2026q3"),
-         needs=SEC_FETCH_NEEDS + (made_by("14a-targets", f"{C19}/targets.tsv", "the targets of C19"),), kind="fetch"),
+         needs=SEC_FETCH_NEEDS + (made_by("14a-targets", f"{C19}/targets.tsv", "the targets of C19"),), kind="fetch",
+         note="quarterly files larger than 100,000,000 bytes are refused by the gate while `Heavy collection settings.tsv` does not say open (entry 530)"),
     Step("economy-series", "12", "fetch the economy series of the program's list that are not on disk", (f"{TOOLS}/fetch_economy_series.py", "fetch"), kind="fetch",
          note="several sources refuse scripts; the program's list names the ones it can fetch"),
 ] + [
@@ -293,9 +314,66 @@ FETCHES: list[Step] = [
          note=f"then run `{TOOLS}/read_values_from_report_text.py choose --output-folder \"{P}/Values from report text/{folder}\"` to choose the values")
     for reading_id, title, picks, folder, prefix, entry, extra in READINGS
 ] + [
-    Step("prices", "13", "fetch month-end prices", (f"{TOOLS}/price_collection.py", "collect"), kind="closed",
-         note="closed: the student decided that the price fetch ends with the run of 2026-12-01 (decision record, entry 431); this program never runs it"),
+    Step("prices", "13", "fetch month-end prices", (f"{TOOLS}/price_collection.py", "collect"), kind="fetch",
+         note="runs only while `Price collection settings.tsv` says state open (closed since the student's decision of entry 431), and only with --hours H; the queue, the providers "
+              "and the rule of the second provider come from that file. Afterwards: `run 14-prices 13-price-queue --set-aside`, then `check price-queue raw-files-prices columns`"),
 ]
+
+# ---------------------------------------------------------------- the switch of the price collection (added 2026-12-02 at the student's order of 15:40:25, decision record, entry 522)
+# The rules by which `Price collection settings.tsv` is read live in `General tools/price_collection_switch.py` since the student's answer of 16:08:13 (entry 525), so that
+# `General tools/price_collection.py` reads the file by the same rules; they were moved there from this program without a change of what they do.
+
+
+def load_sibling(name: str):
+    """A program of this folder, loaded by its path (under `python -I` the folder is not on the module path); loaded once per process."""
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parent / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return sys.modules[name]
+
+
+SWITCH = load_sibling("price_collection_switch")
+PRICE_STEP = "prices"
+PRICE_SETTINGS = SWITCH.SETTINGS_FILE
+PRICE_KEY_FILES = SWITCH.KEY_FILES
+OWN_QUEUE = f"{QUEUE}/price queue.tsv"
+PRICE_TIME_MARGIN = 3600   # seconds beyond --hours: the last batch starts before the hours are over and may end after them
+read_price_settings, price_settings = SWITCH.read_price_settings, SWITCH.price_settings
+price_collection_state, price_state_text = SWITCH.price_collection_state, SWITCH.price_state_text
+
+
+def price_refusal(settings: dict[str, str], problems: list[str]) -> str:
+    """The message when the fetch step prices is asked for while the collection is closed. Pure."""
+    how = (f"To open it: in `{PRICE_SETTINGS}`, write open in the column value of the row state, and who opened it with the entry of the decision record in its column set by; "
+           f"check the rows queue, providers and second provider takes next; then run `fetch prices --allow-requests --hours H`, after reading `API rules of the data sources.md`. "
+           f"No request was sent.")
+    if problems:
+        return f"the fetch step prices is refused: `{PRICE_SETTINGS}` " + "; ".join(problems) + f". Until the file is valid, the price collection counts as closed. {how}"
+    return f"the fetch step prices is closed: `{PRICE_SETTINGS}` says state closed (set by: {settings.get('state set by') or 'not said'}). {how}"
+
+
+def price_fetch_step(base: Step, settings: dict[str, str], hours: float) -> Step:
+    """The fetch step prices as it runs, from the settings of an open price collection and the hours given. Pure.
+    With the price tool's own queue the loop measures its weights and orders its queue anew after every 100 new price files (so it needs what step 13-price-queue needs);
+    with any other queue the queue is passed as --queue-file and its order stays fixed."""
+    providers = [name.strip() for name in settings["providers"].split(",")]
+    queue = settings["queue"]
+    argv = [f"{TOOLS}/price_collection.py", "collect", "--hours", format(hours, "g"), "--providers", ",".join(providers)]
+    if queue != OWN_QUEUE:
+        argv += ["--queue-file", queue]
+    if settings["second provider takes next"] == "yes":
+        argv.append("--second-provider-takes-next")
+    queue_how = ("written by the step 13-price-queue: run it first (`run 13-price-queue`)" if queue == OWN_QUEUE else
+                 "a queue in the form of the price tool's queue; the queue of the keyed draw is written by `General tools/price_draw.py build --symbols N --write --overwrite`")
+    needs = [Need(queue, "the queue that the price loop reads (setting queue)", queue_how)]
+    needs += [Need(PRICE_KEY_FILES[name], f"the key of {name}", "write it yourself, as `API rules of the data sources.md` says; it is never committed and never printed") for name in providers]
+    needs += [Need(f"{TOOLS}/download_gate.py", "the download gate, which sends each request", IN_GIT), GIT["register"], LOCAL_ONLY["fetch log"]]
+    if queue == OWN_QUEUE:
+        needs += [made_by("3-coverage", COVERAGE, "the coverage"), made_by("4-profit", PROFIT, "the profit table"), made_by("1-key", KEY, "the key"), GIT["home economies"], GIT["sizes"],
+                  GIT["scope program"], RAW["tiingo list"]]
+    return Step(base.id, base.stage, base.title, tuple(argv), needs=tuple(needs), kind="fetch", note=base.note, time_limit=int(hours * 3600) + PRICE_TIME_MARGIN)
 
 ADHOC_QC = "Ad hoc/2026-11-30 Partial run and data quality check"
 ECONOMY = f"{TABLES}/economy measures.tsv"
@@ -563,19 +641,25 @@ def limit_memory(limit: int):
     return apply
 
 
+def time_limit_of(run: Run, step: Step) -> int:
+    """The time limit of a step's program in seconds: its own, if it has one, otherwise the run's (--step-timeout). Pure."""
+    return step.time_limit or run.timeout
+
+
 def run_program(run: Run, step: Step, argv: list[str], number: int) -> tuple[int, str]:
     """Runs one program; returns (exit code, its last lines). Its whole output is kept in the folder of the run."""
     command = [PYTHON, "-I", "-B", *argv]
     log = run.folder / f"{number:03d} {step.id} (output of {Path(argv[0]).name}).txt"
     run.folder.mkdir(parents=True, exist_ok=True)
+    limit = time_limit_of(run, step)
     try:
         with open(log, "w", encoding="utf-8") as handle:
-            result = subprocess.run(command, cwd=run.root, stdout=handle, stderr=subprocess.STDOUT, timeout=run.timeout, preexec_fn=limit_memory(run.memory_bytes))
+            result = subprocess.run(command, cwd=run.root, stdout=handle, stderr=subprocess.STDOUT, timeout=limit, preexec_fn=limit_memory(run.memory_bytes))
         code = result.returncode
     except subprocess.TimeoutExpired:
         code = -9
         with open(log, "a", encoding="utf-8") as handle:
-            handle.write(f"\nstopped by run_pipeline.py: the time limit of {run.timeout} seconds was reached\n")
+            handle.write(f"\nstopped by run_pipeline.py: the time limit of {limit} seconds was reached\n")
     lines = [line for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()]
     return code, " // ".join(lines[-3:])[:700]
 
@@ -622,7 +706,7 @@ def run_step(run: Run, step: Step, number: int, skip_allowed: bool = False) -> s
         code, last = run_program(run, step, argv, number * 1000 + index if len(runs) > 1 else number)
         seconds = time.time() - start
         if code != 0:
-            reason = f"the time limit of {run.timeout} seconds was reached" if code == -9 else f"exit code {code}"
+            reason = f"the time limit of {time_limit_of(run, step)} seconds was reached" if code == -9 else f"exit code {code}"
             raise PipelineError(f"step {label} ({step.title}) failed: {reason}.\n  command: " + " ".join(shlex.quote(part) for part in argv)
                                 + f"\n  its last lines: {last}\n  its whole output: {run.folder.relative_to(run.root)}", EXIT["failed"])
         empty = without_data(run.root, check)
@@ -760,13 +844,15 @@ def command_list(root: Path) -> int:
         if step.note:
             print(f"     note | {step.note}")
     for step in FETCHES:
-        print(f"fetch | {step.id} | stage {step.stage} | {step.kind} | {step.title} | runs: {' '.join(step.argv)}" + (f" | note: {step.note}" if step.note else ""))
+        state = f" | price collection: {price_state_text(*price_settings(root))}" if step.id == PRICE_STEP else ""
+        print(f"fetch | {step.id} | stage {step.stage} | {step.kind} | {step.title} | runs: {' '.join(step.argv)}" + state + (f" | note: {step.note}" if step.note else ""))
     for check in all_checks(root):
         print(f"check | {check.id} | group {check.group} | {check.title} | runs: {' '.join(check.argv)}" + (f" | note: {check.note}" if check.note else ""))
         for need in check.needs:
             print(f"     needs{'' if need.required else ' (optional)'} | {need.path} | {need.what}")
         for path in check.also_writes:
             print(f"     writes again (a copy of the earlier file is kept in the folder of the run) | {path}")
+    print(f"heavy collection | {SWITCH.heavy_state_text(*SWITCH.heavy_settings(root))}")
     problems = order_problems([step for step in STEPS if step.kind == "local"])
     print("order | " + ("no step needs an input that only a later step writes" if not problems else "PROBLEMS: " + "; ".join(problems)))
     return EXIT["ok"]
@@ -788,6 +874,8 @@ def command_status(root: Path, names: list[str]) -> int:
         for need in optional:
             print(f"     absent (optional) | {how_to_get(root, need)}")
     print(f"status | steps {len(steps)} | with every required prerequisite {ready}")
+    print(f"price collection | {price_state_text(*price_settings(root))}")
+    print(f"heavy collection | {SWITCH.heavy_state_text(*SWITCH.heavy_settings(root))}")
     return EXIT["ok"]
 
 
@@ -801,6 +889,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--to", dest="end")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--allow-requests", action="store_true")
+    parser.add_argument("--hours", type=float, default=None, help="for the fetch step prices: the hours the price loop may take")
     parser.add_argument("--memory-gb", type=float, default=4.0)
     parser.add_argument("--step-timeout", type=int, default=3600)
     parser.add_argument("--root", default=str(VARIANT), help="another variant folder, only for the tests of this program")
@@ -827,14 +916,30 @@ def main(argv: list[str] | None = None) -> int:
             if not arguments.names:
                 raise PipelineError("name the fetch steps to run: " + ", ".join(step.id for step in FETCHES), EXIT["refused"])
             steps = steps_by_name(arguments.names, FETCHES)
+            open_settings = None
             for step in steps:
                 if step.kind == "closed":
                     raise PipelineError(f"the fetch step {step.id} is closed: {step.note}", EXIT["refused"])
+                if step.id == PRICE_STEP:
+                    settings, problems = price_settings(root)
+                    if price_collection_state(settings, problems) != "open":
+                        raise PipelineError(price_refusal(settings, problems), EXIT["refused"])
+                    open_settings = settings
             if not arguments.allow_requests:
                 raise PipelineError("the fetch steps send requests to outside sources; run them only with --allow-requests, after reading `API rules of the data sources.md`", EXIT["refused"])
+            if open_settings is not None:
+                if arguments.hours is None or not 0 < arguments.hours < float("inf"):
+                    raise PipelineError("the fetch step prices needs --hours H, a number above 0: the price loop ends when its next batch would start later than H hours from now. "
+                                        "No request was sent.", EXIT["prerequisite"])
+                steps = [price_fetch_step(step, open_settings, arguments.hours) if step.id == PRICE_STEP else step for step in steps]
+                run.say(f"price collection | open (set by: {open_settings.get('state set by')}) | queue {open_settings['queue']} | providers {open_settings['providers']} | "
+                        f"second provider takes next {open_settings['second provider takes next']} | hours {arguments.hours:g} | time limit {int(arguments.hours * 3600) + PRICE_TIME_MARGIN} seconds")
             for number, step in enumerate(steps, start=1):
                 guarded(run, step, number)
-            run.say(f"end | fetch steps {len(steps)} | done")
+            run.say(f"end | fetch steps {len(steps)} | {'dry run, nothing was run' if run.dry_run else 'done'}")
+            if open_settings is not None and not run.dry_run:
+                run.say("next | after the price fetch: `run 14-prices 13-price-queue --set-aside`, then `check price-queue raw-files-prices columns`; "
+                        f"the collection stays open until `{PRICE_SETTINGS}` says state closed again")
             return EXIT["ok"]
         local = [step for step in STEPS if step.kind == "local"]
         if arguments.command == "run":
