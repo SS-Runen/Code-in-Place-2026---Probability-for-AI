@@ -595,3 +595,184 @@ It started at 23:14:57 with the command of `Work in progress.md` (section of 18:
 - **The steps after a fetch** (section 6.1, step 9 of its table) were run at 06:43: `General tools/price_collection.py queue --overwrite`, then `General tools/build_measure_tables.py prices`, each after the tables it replaces were set aside under a name that says why; then `Checks/check_measure_tables.py`, `Checks/check_price_queue.py`, the column check and the raw-file check with part P only (it does not write the sample).
 - **What the price tables hold now:** 974 price files, 991 pairs of company and symbol, 953 pairs with rows, 105,901 rows, 893 covered companies with a row. 10 pairs of Tiingo fail the split test in a month and so have P02 but no P01, as the builder's text says.
 - **Counts and outputs:** `Ad hoc/2026-12-02 After the price run of 2026-12-01 23.14/` (`Ad hoc/2026-12-02 After the price run of 2026-12-01 23.14/count_the_run.py` counts the run from its printed output and judges each file again with the price tool's own tests of an answer).
+
+## 19. The pipeline in one program: `General tools/run_pipeline.py` (added 2026-12-02 at 11:04 by Claude Opus 5.5; decision record, entries 509 and 511; section 19.7 added at 12:11, entries 511 and 512)
+
+The student's order of 10:37:31 (entry 509), in the student's words: “Centralize the data collection pipeline into one script with a main method and functions for executing parts of the pipeline. Identify the pipeline stages, permit running stages and checks separately where possible without changing the pipeline, implement error handling that includes informative error messages that explain what prerequisites are missing and which catch unexpected errors, permit running integrity or quality checks on their own, and use the main method to run the data collection pipeline end-to-end. You may put this script in the @"Final Project/AI-designed Investment Models/" folder or in an appropriate sub-folder.”
+
+`General tools/run_pipeline.py` runs the programs of the stages and checks of this document, each as a process of its own, and changes none of them. The order of the steps, what each needs and what each writes are written in the program as data (its lists STEPS, FETCHES and CHECKS), so that the command `list` prints them and a test checks the order. Its tests: `General tools/test_run_pipeline.py` (41 tests on made-up programs in two temporary folders, which it removes when every test passes and keeps, naming them, after a failure; with `--plant-error` one expected value is made wrong, and that test fails). How it was tested in clones: section 19.7. It is run from the variant folder, for example:
+
+```
+python -I -B "General tools/run_pipeline.py" status
+python -I -B "General tools/run_pipeline.py" all --set-aside
+python -I -B "General tools/run_pipeline.py" check
+```
+
+### 19.1 Commands and options
+
+| Command | What it does |
+|---|---|
+| `list` | every step, fetch step and check: the program with its arguments, what it needs and what it writes; last, whether a step needs an input that only a later step writes |
+| `status [STEP ...]` | for each step: whether its prerequisites are present, with a message for each one missing, and how many of its outputs exist; it runs nothing |
+| `run STEP [STEP ...]` | the steps named, in the order of the pipeline; a stage number (for example `14`) names all the steps of that stage |
+| `check [NAME ...]` | checks by name or by group (data, tests, records, documents); without a name, the data checks and the tests |
+| `fetch STEP [STEP ...]` | the steps that send requests; only with `--allow-requests` |
+| `all` | the main method: the 25 local steps in order, then the 9 data checks and the 20 test programs |
+
+| Option | What it does |
+|---|---|
+| `--set-aside` | before a step runs, its outputs that exist are moved into a folder beside theirs named "<folder>, set aside on <date and time> before step <step> of run_pipeline.py"; nothing is deleted. Without it, a step whose outputs exist is not run (code 5), unless the same run wrote them |
+| `--keep-going` | after a failed step, the steps after it run if their prerequisites are present; the run still ends with the code of the first failure |
+| `--from STEP`, `--to STEP` | a part of the order of `all`, both ends included |
+| `--dry-run` | says what would run, what is missing and what would be set aside, taking the outputs of the steps before it in the same dry run as written; it runs, moves and writes nothing, not even the report of the run |
+| `--allow-requests` | permits the command `fetch` |
+| `--memory-gb N` | the cap on the address space of each program (default 4) |
+| `--step-timeout SECONDS` | the time limit of each program (default 3600) |
+
+### 19.2 The steps of `all`, in order
+
+The order is the one the AI put together on 2026-12-02 from sections 9.3, 11.4, 14.2, 15.3, 16.2 and 17.2 and from the programs' inputs; it rebuilt the tables of measures in a clone (`Ad hoc/2026-12-02 Pipeline recheck, reproducibility and the data extracted/note on the pipeline recheck (written by the AI, 2026-12-02).md`, sections 1.1 and 2.3). No step sends a request. The outputs are named relative to the folder Processed data.
+
+| # | Step | Stage | Program and arguments | Writes |
+|---|---|---|---|---|
+| 1 | 1-labels | 1 | `General tools/build_company_list.py` labels | SEC filer labels/<quarter>.tsv for each statement file on disk |
+| 2 | 1-companies | 1 | `General tools/build_company_list.py` companies | Company list/companies.tsv |
+| 3 | 1-key | 1 | `General tools/build_company_list.py` key | Ticker to company key/key.tsv |
+| 4 | 3-coverage | 3 | `General tools/collection_coverage.py` build --overwrite | Collection coverage/ (companies, economies, record) |
+| 5 | 5-commitment-facts | 5 | `General tools/find_commitment_facts.py` | Commitments/tag catalogue.tsv and the candidate facts |
+| 6 | 5-commitment-tags | 5 | `General tools/choose_commitment_tags.py` | Commitments/commitment tags.tsv |
+| 7 | 5-essential-items | 5 | `General tools/find_essential_items.py` | Essential items/items by company.tsv |
+| 8 | 5-revenue | 5 | `General tools/find_revenue.py` | Essential items/revenue by company.tsv |
+| 9 | 5-physical-assets | 5 | `General tools/find_physical_assets_and_capex.py` | Essential items/physical assets and capital expenditure by company.tsv |
+| 10 | 4-profit | 4 | `General tools/find_company_profit.py` | Company profit/ (profit by company and year, and two more tables) |
+| 11 | 5-states | 5 | `General tools/sort_companies_by_essential_items.py` | Essential items/states by company.tsv |
+| 12 | 6-item-values | 6 | `General tools/find_item_values.py` | Company item values/ |
+| 13 | scales | 14 | `General tools/find_scales_in_report_text.py` --write | Values from report text/scales found in the report texts.tsv |
+| 14 | 14-economy-store | 14 | `General tools/build_measure_tables.py` extract | Economy series/ (the packed store) |
+| 15 | 14-economy-measures | 14 | `General tools/build_measure_tables.py` economies | Tables of measures/economy measures.tsv |
+| 16 | 14-economy-columns | 14 | `General tools/build_measure_tables.py` columns | the economy measures in columns, and the debt measures by the quarter and by the year |
+| 17 | 14-company-tables | 14 | `General tools/build_measure_tables.py` companies | the company tables, a first build without C19 |
+| 18 | 5-statement-files | 5 | `General tools/extract_from_statement_files.py` extract, once for each statement file on disk | Statement files/ (four tables for each quarter) |
+| 19 | 5-statement-files-joined | 5 | `General tools/join_statement_files.py` | Statement files joined/ |
+| 20 | 14a-targets | 14a | `General tools/current_liabilities_from_balance_sheet_lines.py` targets | Current liabilities from balance-sheet lines/targets.tsv |
+| 21 | 14a-lines | 14a | the same program, extract, once for each statement file on disk | the same folder, three tables for each quarter |
+| 22 | 14a-build | 14a | the same program, build | the same folder: C19 |
+| 23 | 14-company-tables-with-c19 | 14 | `General tools/build_measure_tables.py` companies --overwrite | the company tables again, with C19; it replaces only the first build of the same run |
+| 24 | 14-prices | 14 | `General tools/build_measure_tables.py` prices | the price tables |
+| 25 | 13-price-queue | 13 | `General tools/price_collection.py` queue --overwrite | Price collection/ (the four queue tables) |
+
+- **By name only:** 6b-take-out (`General tools/find_companies_to_leave_out.py` take-out --overwrite), after the student adds companies to `Companies left out of the collection.tsv`. It changes `Data splits/master/units.csv`, which git holds.
+- **Skipped by `all` with a message:** 5-states, when `Processed data/Company profit/Text search/companies by class.tsv` is absent. No program writes that table, and no table of measures reads the output of the step. Run by name, the step stops with code 2 instead.
+- **Outputs named by quarter:** only the tables of the statement files on disk are outputs of steps 1, 18 and 21. The tables of a quarter whose statement file is no longer on disk (2010q2 to 2011q2 on the computer that made the data) cannot be written again: they are never set aside, and the steps after them read them where they stand.
+- **The coverage (step 4):** the coverage program refuses to build while its folder holds any file, its saved outputs included, unless it is given `--overwrite`. The pipeline program gives it that option only after it has set the program's three tables aside or found none, and it never gives `--covered-set-may-change`. When it has set the earlier table aside, it compares the covered sets itself and stops the run if they differ (code 3), so that the student's list does not change unnoticed.
+
+### 19.3 Steps that send requests
+
+The command `fetch` with `--allow-requests` runs them by name; `all` never runs them. `API rules of the data sources.md` is read first. Each step reads its key or the SEC contact from its file in `Keys (never commit)/`; the program names the files and never prints what they hold.
+
+| Step | Stage | Program and arguments |
+|---|---|---|
+| statement-files | 5 | `General tools/extract_from_statement_files.py` run-all with the SEC contact file; without `--delete-after-reading`, so the files stay on disk for stage 14a |
+| statement-files-for-c19 | 14a | `General tools/current_liabilities_from_balance_sheet_lines.py` run-all with the SEC contact file and `--last 2026q3` |
+| economy-series | 12 | `General tools/fetch_economy_series.py` fetch |
+| reading-first-years, reading-option-c, reading-liabilities-again, reading-trial-c, reading-trial-e, reading-trial-g | 14 | `General tools/read_values_from_report_text.py` run, with the picks, output folder, file prefix and order entry of each reading of 2026-12-01, and at least 3 seconds from one request to the next; then its command choose |
+| prices | 13 | closed: the price fetch ended with the run of 2026-12-01 (entry 431), and the program refuses it (code 7) |
+
+None of these steps was run in the tests: no request was sent.
+
+### 19.4 Checks
+
+| Group | Checks | Run by `check` without a name and at the end of `all` |
+|---|---|---|
+| data | tables, price-queue, register, split, leave-out (the search of stage 6b as a dry run), raw-files (parts S and T), raw-files-economy-and-key (parts E and K), raw-files-prices (part P), columns | yes |
+| tests | the 20 test programs of `General tools/` | yes |
+| records | helper-files (`General tools/check_helper_files.py`) | no |
+| documents | api-rules and the 11 number checks of documents in `Checks/` | no: each checks a document of its date, and a failure can mean that the document describes an earlier state |
+
+- A check whose prerequisites are missing is not run; the message names each missing input as for a step, and the checks after it still run.
+- The column check writes its profile of every column again, into `Ad hoc/2026-11-30 Partial run and data quality check/columns of every table.tsv`, which git holds. Before it runs, the pipeline program keeps a copy of the earlier profile in the folder of the run.
+- The raw-file check runs by parts, so it does not write its sample anew (it does that only with all five parts).
+- **The column check ends with code 1 whenever it has a finding.** On the tables in force since 06:44 on 2026-12-02 it has 30 findings that stand: the 2 known ones in `Processed data/Tables of measures/company measures from report text.tsv` and 28 in the Tiingo file of CAB, which gives the price table no row (section 18; entry 497). So `all`, and `check` without a name, end with code 6 on these tables as long as those findings stand.
+- **The register check needs every file the register names in backticks.** Among them is `Processed data/Values from report text/chosen values.tsv`, the chosen values of the first reading at the SEC on 2026-11-26. No step writes or reads that table, and git does not hold it. On a computer without it, check K4 of the register check fails (section 19.7).
+
+### 19.5 Errors and their messages
+
+| Code | When | What the message says |
+|---|---|---|
+| 0 | every step and check passed | |
+| 2 | a prerequisite is missing; or a step, check or group is unknown | each missing input, what it is and how to get it: the step that writes it; for a downloaded file, the number of rows of `Data downloads/Download manifest.md` for it, up to two of its addresses with the command of the download gate and the options its host needs (the SEC's contact, a price provider's key file, no request for the size), and whether a file was downloaded by hand in a browser, which no program can repeat; for a file in git, to check out the repository again; for a file that only the computer that made the data holds, what made it |
+| 3 | a program ended with an error or went past its time limit; or the covered set changed | the step, the command, the program's last lines and the folder of its whole output |
+| 4 | a program ended without an error but wrote an empty or missing output | the outputs without data and the program's last lines (some programs end so when an input is absent, or when they refuse to replace a file) |
+| 5 | outputs exist that the run did not write | the outputs (up to 20) and the option `--set-aside` |
+| 6 | a check failed | the check and its last lines; this code comes before code 2 of a check that was not run |
+| 7 | a fetch step without `--allow-requests`, or the closed price fetch | why it is refused |
+| 70 | an unexpected error of the pipeline program | the error's type and message, with the step; the report of the run keeps the traceback |
+| 130 | stopped by the person running it | that the step in progress may have left partial outputs |
+
+Each run writes the output of each program, and a report of the run, into a folder under Processed data/Pipeline runs named with its date, time and command (the first run makes the folder; a second run of the same command in the same minute gets a folder of its own). The report is written line by line, so that a run stopped from outside leaves it. Each program runs under a cap on its address space and a time limit, as the project's rule on bounded memory asks.
+
+### 19.6 What the program does not do
+
+- **Commands of one-time use** are not in it (the note above, section 1.2): the making and the changes of the master split; the searches, review and put-back of stage 6b (its search runs as the check leave-out, as a dry run); the keyed draw; the order by information gain; the two text searches; and the programs of `Ad hoc/` of stages 3 and 7 to 11.
+- **Inputs that no step writes** are named in its messages with how they were made: the classes of the profit text search of 2026-11-25, the report texts of 2026-11-26 and the outputs of the readings at the SEC of 2026-12-01. The chosen values of the first reading at the SEC of 2026-11-26 are no input of any step; only the register check (section 19.4) and the document check `Checks/check_values_from_report_text.py` read them.
+
+### 19.7 How it was tested (added 2026-12-02 at 12:11 by Claude Opus 5.5; decision record, entries 511 and 512)
+
+The programs and printed outputs are in `Ad hoc/2026-12-02 Central pipeline program, tests in clones/`. The clones were made by `Ad hoc/2026-12-02 Central pipeline program, tests in clones/test_run_pipeline_in_clones.py` at 11:01 on 2026-12-02 with the version of `General tools/run_pipeline.py` whose SHA-256 begins fd6db12d. No request was sent.
+
+- **Tests on made-up programs:** `General tools/test_run_pipeline.py`, 41 tests, all pass; with `--plant-error`, test S03 fails, as planned.
+- **A clone as git holds it, without the data of this computer:**
+
+  | Command | Code | What it said |
+  |---|---|---|
+  | `list`, `status` | 0 | `status` found one step with every required prerequisite |
+  | `all` | 2 | it named the missing statement files, with the commands of the download gate |
+  | `run 3-coverage`, `run 14-prices` | 2 | each named its missing inputs |
+  | `run no-such-step` | 2 | the step is unknown |
+  | `check split` | 0 | |
+  | `check tables` | 2 | not run: its tables are missing, and it named them |
+  | `fetch prices`, `fetch economy-series` | 7 | the price fetch is closed; the other needs `--allow-requests` |
+
+- **A clone given every input of this computer by hard links.** The inputs were:
+  - the 1,830 downloaded files;
+  - the 1,869 report texts of 2026-11-26;
+  - the outputs of the six readings at the SEC of 2026-12-01;
+  - the profit text search's table of classes.
+
+  `all --set-aside` ran from 11:01:46 to 11:57:29. All 25 steps ran, none failed and none was skipped (5-states ran, since its table of classes was given). Of the 29 checks, 27 passed and 2 failed, and the run ended with code 6:
+  - **register:** check K4 failed on one path, `Processed data/Values from report text/chosen values.tsv`, which the clone was not given (19.4). On this computer the same check passed 9 of 9 at 11:59.
+  - **columns:** 30 findings, in the same lines as the column check on this computer at 06:44 (19.4).
+- **The tables of that run** were compared at 11:59 with the tables in force and with those of the clone of 09:04 (`Ad hoc/2026-12-02 Pipeline recheck, reproducibility and the data extracted/note on the pipeline recheck (written by the AI, 2026-12-02).md`, section 2.3). Of the 539 tables that the run's steps write:
+  - **462 have the same bytes as in force.** Among them are every table of measures (the company table by fiscal year, the two tables of report text, the five economy and debt tables, the two price tables), the item values, the two tables of C19, the coverage, the profit table and the price tool's four queue tables. The clone of 09:04 built three of the queue tables otherwise, because it lacked the fetch log, which git holds since commit ca6db9d.
+  - **63 have the same lines in other bytes:** 62 packed quarterly tables of the statement files and the packed store of economy series. For 3 of the 62 tables, the unpacked bytes were compared and are equal.
+  - **14 differ.** 10 of them differ for the reasons that section 2.3 of the recheck note found: the five statement files deleted here, tables built before companies were left out, and a key built by an earlier version of its program. The other 4 were not compared at 09:53; their differing rows were looked at:
+    - **candidate facts of commitments:** 9 rows only in force, all of company 65172 (MESABI TRUST). Rule R8 left that company out on 2026-12-01, after these tables were built at 21:47 on 2026-11-25.
+    - **tags in the wide net not chosen:** the same build; for 3 tags, the count of companies in the clone is lower by one, the same company.
+    - **states by essential items** (built at 22:49 on 2026-11-25): 416 of the 460 rows only in force are of the companies left out since. The other 44 rows, and the 44 rows only in the clone, show an industry code in force and none in the clone in the 6 rows printed, as for the 44 companies of section 2.3; the 44 company numbers were not matched one by one.
+    - **further registrants matched by name:** its count takes in the five quarters 2010q2 to 2011q2, whose tables the clone lacks. For the three names checked, those quarters give exactly the difference: 36, 36 and 214 in force against 10, 10 and 192 in the clone.
+  - **Against the clone of 09:04:** 470 tables have the same bytes and 64 the same lines. 3 differ: three of the four queue tables, for the fetch log. 2 are absent there, because step 5-states failed in that clone.
+- **Seen, not acted on:** in `Processed data/Statement files joined/further registrants matched by name.tsv`, the column filings_with_this_name counts runs of consecutive value rows of one filing and one name, not filings. For company 4962 it holds 214 for 9 filings (`Ad hoc/2026-12-02 Central pipeline program, tests in clones/count_runs_and_filings_of_further_registrants.py`). No step reads the table as an input.
+- **Not tested in a clone:** the program as it stands now (SHA-256 beginning 133fd616). It differs from the tested version in the dry run (the outputs of earlier steps count as written) and in its docstring; tests D01 and D02 cover the change. The steps that send requests were not run.
+- **After the tests:**
+  - the temporary folders that the test programs left in `/tmp` were deleted;
+  - it was checked that no clone held the last copy of a file of this computer and that no run in a clone wrote through a hard link: 0 and 0;
+  - the clones were deleted at 11:39 and 12:07, at the student's order of 11:34 (entries 510 and 512).
+- **Corrected in this section at 12:11:**
+  - the heading named entries 509 and 510, but entry 510 is the order to delete the clones;
+  - the tests were 39 when the section was written at 11:04;
+  - the row of `--dry-run` did not say that the outputs of earlier steps count as written.
+
+### 19.8 What a copy of the repository needs to run the pipeline (added 2026-12-02 at 13:38 by Claude Opus 5.5; decision record, entries 519 and 520)
+
+Written for the student's order of 13:35:03 (entry 519): “Commit all files necessary for the pipeline to be documented and fully replicable for anyone who clones this repository.” Git holds every program, test, check, record and decision file that the steps of section 19.2 read, among them, since the commit of entry 520, `Processed data/Company profit/Text search/companies by class.tsv` (the classes of the profit text search of 2026-11-25, which no program writes). By the student's rules of entry 498 and of 10:15 on 2026-12-02 (entry 507), git holds no raw source file and no table of the data set. Someone with a copy of the repository therefore has to make the rest:
+
+| What | How | Will it have the same bytes as on the computer that made the data? |
+|---|---|---|
+| `Keys (never commit)/` with `Keys (never commit)/sec contact header.txt`, `Keys (never commit)/alpha vantage key.txt` and `Keys (never commit)/tiingo auth header.txt` | their own SEC contact (the User-Agent the SEC asks for) and their own keys of Alpha Vantage and Tiingo; read `API rules of the data sources.md` first. Git holds no file of this folder, so a copy has to make the folder itself | — |
+| the downloaded files (`Data downloads/`) | `General tools/download_gate.py`, with the address of each file in `Data downloads/Download manifest.md`; or the fetch steps statement-files, statement-files-for-c19 and economy-series (section 19.3). `Data downloads/originals.sha256` lists the SHA-256 of the files used here, so a new download can be compared | The quarterly statement data sets of the SEC are files of past quarters. Files that their sources publish anew (the SEC's company facts and lists of symbols and companies, the economy series, the prices) can differ. The AI has not tested a rebuild from new downloads |
+| the 2,013 report texts of 2026-11-26 | `Ad hoc/2026-11-26 Search methods/fetch_remaining_and_write_texts.py` (requests to the SEC) | not tested |
+| the outputs of the six readings at the SEC of 2026-12-01 | the fetch steps reading-first-years, reading-option-c, reading-liabilities-again, reading-trial-c, reading-trial-e and reading-trial-g (section 19.3); their picks and orders are in git (commit 0f7856e) | not tested |
+| the price files of Tiingo and Alpha Vantage | the program refuses the fetch step prices (the price fetch is closed, entry 431); a copy can be fetched only through `General tools/download_gate.py`, file by file, with the addresses of the manifest. No value of a price provider is in git (the providers' terms; the student's rule) | Adjusted prices change after each later split or dividend, and providers can revise past values, so the values can differ. Not tested |
+| `Processed data/Values from report text/chosen values.tsv` (the first reading at the SEC of 2026-11-26) | no step writes it; only check K4 of the register check reads it, and that check fails without it (section 19.4) | — |
+
+Then `General tools/run_pipeline.py status` names what is still missing, and `all` builds the tables (section 19.2). With every input of the computer that made the data, a clone rebuilt every table of measures with the same bytes (section 19.7); from new downloads that has not been tried.

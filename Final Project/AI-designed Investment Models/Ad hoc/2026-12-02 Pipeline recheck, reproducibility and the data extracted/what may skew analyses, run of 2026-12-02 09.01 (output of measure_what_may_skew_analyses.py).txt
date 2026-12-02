@@ -1,0 +1,38 @@
+A | queue, training side | companies with a symbol in the provider's list 6777 | with prices on disk 725
+A | prices on disk against all of the queue | home_economy | distance 0.283 | United States: 52.7% against 81.0% | other economies: 47.3% against 19.0%
+A | prices on disk against all of the queue | industry_division | distance 0.135 | manufacturing: 28.0% against 35.6% | finance, insurance, real estate: 19.3% against 23.2% | services: 17.2% against 19.2% | transport and utilities: 10.1% against 7.1% | mining: 6.8% against 5.6% | retail trade: 6.6% against 4.4%
+A | prices on disk against all of the queue | size | distance 0.099 | 100 million to 1 billion: 28.4% against 32.8% | 1 to 10 billion: 25.1% against 29.9% | 10 to 100 million: 15.7% against 13.9% | 10 billion or more: 13.9% against 13.6% | below 10 million: 16.8% against 9.0% | not on file: 0.0% against 0.7%
+A | prices on disk against all of the queue | kind | distance 0.050 | all other companies: 77.9% against 75.4% | other finance: 7.9% against 11.7% | banks and lenders: 8.3% against 9.4% | insurers: 3.2% against 2.1% | no code: 2.8% against 1.4%
+A | prices on disk against all of the queue | listing | distance 0.042 | current ticker: 73.0% against 68.8% | ended stock only: 27.0% against 31.2%
+A | company table, training side | companies 12190 | with a row in the price table 713
+A | with a row in the price table against all training companies | home_economy | distance 0.292 | United States: 52.6% against 81.8% | other economies: 47.4% against 18.2%
+A | with a row in the price table against all training companies | kind | distance 0.061 | all other companies: 78.0% against 75.0% | other finance: 7.7% against 13.8% | banks and lenders: 8.4% against 8.3% | insurers: 3.1% against 1.6% | no code: 2.8% against 1.3%
+A | with a row in the price table against all training companies | industry_division | distance 0.123 | manufacturing: 28.1% against 32.2% | finance, insurance, real estate: 19.2% against 23.7% | services: 17.3% against 20.1% | mining: 6.7% against 7.4% | transport and utilities: 10.0% against 6.8% | retail trade: 6.6% against 4.5%
+A | with a row in the price table against all training companies | tier | distance 0.166 | A: 73.1% against 89.7% | C: 8.3% against 5.3% | B: 18.7% against 5.0%
+A | fundamentals | companies with prices | company-years with a loss 43.0% of 6788 | median of the latest total assets in dollars 6.273e+08 | median return on assets 0.009116
+A | fundamentals | companies without prices | company-years with a loss 51.3% of 87885 | median of the latest total assets in dollars 1.833e+08 | median return on assets -0.001105
+B | C01 | training rows with a value 102731 | calculated 139 (0.1%) | read from report text 0 (0.0%)
+B | C02 | training rows with a value 95751 | calculated 0 (0.0%) | read from report text 1324 (1.4%)
+B | C03 | training rows with a value 102884 | calculated 5 (0.0%) | read from report text 87 (0.1%)
+B | C17 | training rows with a value 76553 | calculated 64 (0.1%) | read from report text 945 (1.2%)
+B | C18 | training rows with a value 76286 | calculated 59423 (77.9%) | read from report text 944 (1.2%)
+B | H03 | training rows with a value 95945 | calculated 17444 (18.2%) | read from report text 1305 (1.4%)
+B | profit methods | 1 read: net income 90074 | 2 read: profit including minority owners 5914 | 3 read: profit under international standards 4749 | 4 read: net income available to common shareholders 1754 | (none) 1499 | 6 read: income from continuing operations 101 | 7 calculated: income before tax minus income tax 96 | 9 calculated: earnings per share times average shares 37 | 8 calculated: comprehensive income minus other comprehensive income 6
+B | currency of the row | U.S. dollar 98946 (94.9%) | another currency 5284 (5.1%)
+C | month of the fiscal year end | 01 2.6% | 02 1.3% | 03 4.3% | 04 1.4% | 05 1.1% | 06 5.1% | 07 1.2% | 08 1.2% | 09 4.5% | 10 1.5% | 11 0.9% | 12 75.0%
+C | training rows whose year of accrual is not the calendar year of the fiscal year end 16315 of 104230 (15.7%) | rows outside the years 2010 to 2025 9044 (8.7%)
+C | price table | first month 2009-12 | last month 2025-11 | last month with P02_12m 2024-12 | last month with P02_1m 2025-11 | last month with P02_24m 2023-12 | last month with P02_36m 2022-12 | last month with P02_3m 2025-09 | last month with P02_60m 2020-12 | last month with P02_6m 2025-06
+D | training rows of 2010 to 2025 95186 | equity at or below zero 20265 (21.3%) | of them with a return on equity 20128
+D | return on assets | rows 90577 | q1 -174.6 | q5 -8.475 | q50 2e-06 | q95 0.1635 | q99 0.5599 | beyond -1 or 1 13463 (14.9%)
+D | return on equity | rows 93934 | q1 -11.03 | q5 -1.973 | q50 0.06979 | q95 2.049 | q99 13.58 | beyond -1 or 1 16532 (17.6%) | beyond -10 or 10 2315
+D | equity against total assets | rows 90434 | q1 -356.3 | q5 -10.48 | q50 0.3594 | q95 0.9174 | q99 0.9899 | below 0 17964 | above 1 5
+E | training companies by years with a row in 2010 to 2025 | 1 year 556 | 10 to 16 years 4074 | 2 to 4 years 3516 | 5 to 9 years 4027
+E | training companies by their last year with a row | last year 2010 to 2019 4649 | last year 2020 to 2023 2033 | last year 2024 669 | last year 2025 4822
+F | C05 | company-years with a loss: rows with a value 48.1% of 69752 | rows without 58.0% of 24921
+F | C06 | company-years with a loss: rows with a value 24.7% of 32606 | rows without 64.4% of 62067
+F | C07 | company-years with a loss: rows with a value 45.6% of 74156 | rows without 69.1% of 20517
+F | C17 | company-years with a loss: rows with a value 56.0% of 73522 | rows without 32.2% of 21151
+G | covered companies 15755 | in the United States 81.6%
+G | left out under R7 | companies 407 | with a row of the coverage table 407 | in the United States 82.1%
+G | left out under R8 | companies 8 | with a row of the coverage table 8 | in the United States 100.0%
+G | left out under R6 | companies 1 | with a row of the coverage table 1 | in the United States 0.0%

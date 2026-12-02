@@ -1,0 +1,47 @@
+list of companies left out | column company_number | companies 416
+table | Processed data/Commitments/candidate facts.tsv.gz | only in force 9 | naming a company left out in one of the first four cells 9
+  only in force | 65172	us-gaap	LitigationSettlementAmountAwardedFromOtherParty		2021-10-29	USD	2312106	2022-04-27	10-K
+  only in force | 65172	us-gaap	LitigationSettlementAmountAwardedFromOtherParty		2024-09-06	USD	59799977	2025-04-24	10-K
+  only in force | 65172	us-gaap	LitigationSettlementAmountAwardedFromOtherParty	2021-07-01	2021-07-31	USD	2312106	2022-04-27	10-K
+  only in force | 65172	us-gaap	LitigationSettlementInterest		2021-10-29	USD	521581	2022-04-27	10-K
+  only in force | 65172	us-gaap	LitigationSettlementInterest		2024-09-06	USD	11385052	2025-04-24	10-K
+  only in force | 65172	us-gaap	LitigationSettlementInterest	2021-06-01	2021-06-30	USD	430710	2024-04-24	10-K
+table | Processed data/Commitments/candidate facts.tsv.gz | only in the clone 0 | naming a company left out in one of the first four cells 0
+table | Processed data/Commitments/tags in the wide net not chosen.tsv | only in force 3 | naming a company left out in one of the first four cells 0
+  only in force | us-gaap	LitigationSettlementAmountAwardedFromOtherParty	243	Litigation Settlement, Amount Awarded from Other Party
+  only in force | us-gaap	LitigationSettlementInterest	89	Litigation Settlement Interest
+  only in force | us-gaap	LitigationSettlementGain	52	
+table | Processed data/Commitments/tags in the wide net not chosen.tsv | only in the clone 3 | naming a company left out in one of the first four cells 0
+  only in the clone | us-gaap	LitigationSettlementAmountAwardedFromOtherParty	242	Litigation Settlement, Amount Awarded from Other Party
+  only in the clone | us-gaap	LitigationSettlementInterest	88	Litigation Settlement Interest
+  only in the clone | us-gaap	LitigationSettlementGain	51	
+table | Processed data/Statement files joined/further registrants matched by name.tsv | only in force 676 | naming a company left out in one of the first four cells 0
+  only in force | 2969	NoncontrollingInterest			not tied	36
+  only in force | 2969	ParentCompany			not tied	36
+  only in force | 4281	ParentCompany			not tied	8
+  only in force | 4962	ParentCompany			not tied	214
+  only in force | 4977	ParentCompany			not tied	154
+  only in force | 5513	ColonialLife			not tied	72
+table | Processed data/Statement files joined/further registrants matched by name.tsv | only in the clone 496 | naming a company left out in one of the first four cells 0
+  only in the clone | 2969	NoncontrollingInterest			not tied	10
+  only in the clone | 2969	ParentCompany			not tied	10
+  only in the clone | 4281	ParentCompany			not tied	4
+  only in the clone | 4962	ParentCompany			not tied	192
+  only in the clone | 4977	ParentCompany			not tied	132
+  only in the clone | 5513	ColonialLife			not tied	63
+table | Processed data/Essential items/states by company.tsv | only in force 460 | naming a company left out in one of the first four cells 416
+  only in force | 1853	MotivNation, Inc.		no code		2010Q2	2010Q4	2	0	no tagged facts	no tagged facts	in the text of a report	no tagged facts	no tagged facts	no tagged facts	no	no	no	no	no	no	no
+  only in force | 1923	SERVIDYNE, INC.		no code		2010Q1	2011Q3	5	0	no tagged facts	no tagged facts	in the text of a report	no tagged facts	no tagged facts	no tagged facts	no	no	no	no	no	no	no
+  only in force | 9342	BALDOR ELECTRIC CO	3621	all other companies		2010Q1	2010Q4	4	112	tag	tag	tag, other period	tag	tag	tag	no	no	no	no	yes	no	no
+  only in force | 27613	DECORATOR INDUSTRIES INC		no code		2010Q1	2010Q4	4	0	no tagged facts	no tagged facts	in the text of a report	no tagged facts	no tagged facts	no tagged facts	no	no	no	no	no	no	no
+  only in force | 38824	FRAWLEY CORP		no code		2012Q3	2013Q4	3	0	no tagged facts	no tagged facts	in the text of a report	no tagged facts	no tagged facts	no tagged facts	no	no	no	no	no	no	no
+  only in force | 53540	JILCO INDUSTRIES INC		no code		2010Q1	2010Q2	2	0	no tagged facts	no tagged facts	in the text of a report	no tagged facts	no tagged facts	no tagged facts	no	no	no	no	no	no	no
+table | Processed data/Essential items/states by company.tsv | only in the clone 44 | naming a company left out in one of the first four cells 0
+  only in the clone | 9342	BALDOR ELECTRIC CO		no code		2010Q1	2010Q4	4	112	tag	tag	tag, other period	tag	tag	tag	no	no	no	no	yes	no	no
+  only in the clone | 67099	MITSUI & CO LTD		no code		2010Q3	2010Q3	1	148	tag	tag	tag, fiscal year	tag	tag	tag	no	no	no	no	yes	no	no
+  only in the clone | 94610	SMURFIT-STONE CONTAINER Corp		no code		2010Q1	2011Q2	6	71	tag	tag	tag, other period	tag	tag	tag	no	no	no	no	no	no	no
+  only in the clone | 106926	WHITNEY HOLDING CORP		no code		2010Q1	2011Q2	6	126	tag	tag	tag, fiscal year	tag	tag	tag	yes	yes	yes	yes	yes	no	no
+  only in the clone | 110430	FRONTIER OIL CORP /NEW/		no code		2010Q1	2011Q2	6	115	tag	tag	tag, fiscal year	tag	tag	tag	no	no	no	no	yes	no	no
+  only in the clone | 319687	UNITED AIRLINES, INC.		no code		2010Q1	2026Q3	67	78	tag	tag	tag, other period	tag	tag	tag	no	no	no	no	no	no	no
+further registrants | filings_with_this_name as the join counts it | the five quarters without a statement file on this computer | quarters 5 | 2969 NoncontrollingInterest 26 | 2969 ParentCompany 26 | 4962 ParentCompany 22
+further registrants | filings_with_this_name as the join counts it | all quarters of this computer | quarters 67 | 2969 NoncontrollingInterest 36 | 2969 ParentCompany 36 | 4962 ParentCompany 214

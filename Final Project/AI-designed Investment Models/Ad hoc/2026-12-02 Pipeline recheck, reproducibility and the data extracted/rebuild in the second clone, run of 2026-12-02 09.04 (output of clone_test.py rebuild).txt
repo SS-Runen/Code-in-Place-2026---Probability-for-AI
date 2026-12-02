@@ -1,0 +1,149 @@
+step 1 | stage 1: SEC filer labels | exit 0 | 14 s | written | Processed data/SEC filer labels/2026q2.tsv | filings 7714 // written | Processed data/SEC filer labels/2026q3.tsv | filings 6516 // label tables written now | 62 | label tables on disk | 62
+step 2 | stage 1: list of companies | exit 0 | 24 s | written | Processed data/Company list/companies.tsv | rows 20901 | sha256 82357b03b3b335ed // companies left out | in the index and given no row | 416 | companies in the list of companies left out | 416 // companies | 20901 | with an industry code | 16774 | index files 67 | statement files 62
+step 3 | stage 1: key from symbols to companies | exit 0 | 0 s | count | no company | 3316 // count | no name | 134 // count | current tickers from the SEC's list | 10400
+step 4 | stage 3: coverage | exit 0 | 2 s | economies covered | US CA GB JP AU IE DE GR NL FR XM CL ES SE BE IT DK FI NO HU CZ HK IL SG BR CH MX LU IN KR AR ZA CO PE CY DO ID PH NZ TH TR SK UA AL BG CR EC LV MT NG RO CN MY AE RU GE UY VN KZ TZ BB JO KH LB // economies of a covered tier without a covered company | PT SV GD MD // economies of tiers that are not covered | MO AM ME TW PR VI GU JG
+step 5 | stage 5: commitment facts | exit 0 | 280 s | companies read | 17131 | tags | 13601 | tags in the wide net | 1118 | candidate fact rows | 1144164
+step 6 | stage 5: commitment tags | exit 0 | 0 s | family | lending and funding commitments | tags marked total 8 | tags marked part 0 // family | possible gains | tags marked total 1 | tags marked part 3 // family | lease payments not yet started | tags marked total 2 | tags marked part 0
+step 7 | stage 5: essential items | exit 0 | 233 s | companies | 20901 | with a file of tagged facts | 17131
+step 8 | stage 5: revenue | exit 0 | 217 s | companies with tagged facts | 17131
+step 9 | stage 5: physical assets and capital expenditure | exit 0 | 200 s | companies with tagged facts | 17131
+step 10 | stage 4: profit | exit 0 | 221 s | other periods | kind A | periods 336 | companies 133 // other periods | kind B | periods 302 | companies 256 // other periods | kind C | periods 9680 | companies 1407
+step 11 | stage 5: states by essential items | exit 1 | 0 s |     with open(PROFIT / "Text search" / "companies by class.tsv", newline="", encoding="utf-8") as handle: //          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ // FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/-home-joachim-Documents-GitHub-Code-in-Place-2026---Probability-for-AI/97b6682f-ae4a-407c-b30f-d36e98536ea0/scratchpad/clone-2026-12-02-b/Final Project/AI-designed Investment Models/Processed data/Company profit/Text search/companies by class.tsv'
+step 12 | stage 6: item values | exit 0 | 315 s | item | H03 | fiscal years with a value 118753 | companies 15205 // item | I_claims_and_benefits | fiscal years with a value 2429 | companies 260 // item | I_premiums_earned | fiscal years with a value 2192 | companies 247
+step 13 | stage 6b: search for companies to leave out (dry run) | exit 0 | 25 s | found | R8, an equity placed from report text below a thousandth of total assets | companies 0 | of them not yet in the list 0 // list | Companies left out of the collection.tsv | rows before 416 | rows to add 0 | rows of the list that these tables do not show under a rule (the command find never takes a row out; see the command review) 416 // dry run | nothing was written; pass --write to add the new companies to the list
+step 14 | scales of values read from report text | exit 0 | 8 s | values without a scale of their own | scale found | units | 397 // values without a scale of their own | text run | 304 // written | Processed data/Values from report text/scales found in the report texts.tsv | rows 411
+step 15 | stage 14: economy store | exit 0 | 11 s | extract | series 3135 | rows 331059 | raw files read 37 | their bytes 174806236 | bytes of the store 2650074 | series that differ from a second reading of the raw files 0
+step 16 | stage 14: economy measures | exit 0 | 5 s | economies | S | IMF, as DBnomics holds it | covered economies with a value 45 | without AE AL BB CN DO GE JO KH KZ LB MY NG PE RU TZ UA UY VN XM // economies | S | OECD, as DBnomics holds it | covered economies with a value 33 | without AE AL AR BB BR CN CY DO EC GE HK ID IN JO KH KZ LB MT MY NG PE PH RU SG TH TZ UA UY VN XM ZA // economies | S | World Bank, quarterly public sector debt | covered economies with a value 43 | without AE AR BB CL CN EC HK IN JO KH KZ LB MY NZ RU SG TZ UA UY VN XM
+step 17 | stage 14: economy columns | exit 0 | 1 s | columns | debt measures by the quarter | rows 4200 | economies 40 | columns: E01 | BIS | by the quarter; E02 | BIS | by the quarter // columns | debt measures by the year | rows 1660 | economies 64 | columns: E01 | IMF | by the year; E02 | IMF | by the year; E02 | World Bank | by the year // columns | list of columns | rows 182 | two series of one column for the same economy and period in the debt tables 0
+step 18 | stage 14: company tables, first build (without C19) | exit 0 | 27 s | rows from report text with a value | C18_noncurrent_liabilities_calculated_as_total_less_current | 161 // report text | values 4831 | items with an accepted value and an agent's answer 0 // report text | corrections in the table of corrections 1 | values written with a corrected number 1 | corrections that found no value to correct 0
+step 19 | stage 14a: targets of C19 | exit 0 | 2 s | targets | rows 2355 | of them with current liabilities in the company table 669 | reports 1620 | companies 788 | quarters 63 // targets by quarter | 2010q1:2 2011q3:3 2011q4:43 2012q1:217 2012q2:244 2012q3:84 2012q4:88 2013q1:70 2013q2:104 2013q3:35 2013q4:29 2014q1:81 2014q2:65 2014q3:44 2014q4:11 2015q1:58 2015q2:46 2015q3:29 2015q4:20 2016q1:46 2016q2:38 2016q3:18 2016q4:12 2017q1:48 2017q2:35 2017q3:16 2017q4:21 2018q1:43 2018q2:69 2018q3:13 2018q4:16 2019q1:51 2019q2:54 2019q3:13 2019q4:17 2020q1:44 2020q2:24 2020q3:12 2020q4:11 2021q1:49 2021q2:28 2021q3:5 2021q4:12 2022q1:62 2022q2:43 2
+step 20 | stage 5: statement file 2010q1 | exit 0 | 1 s | quarter | 2010q1 | filings | 495 | classified lines | 5311 | value rows written | 20235
+step 21 | stage 14a: lines of 2010q1 | exit 0 | 1 s | quarter | 2010q1 | target reports found 1 | their lines 42 | of them with a value 39 | balance sheets checked 330
+step 22 | stage 5: statement file 2011q3 | exit 0 | 10 s | quarter | 2011q3 | filings | 7102 | classified lines | 67758 | value rows written | 293190
+step 23 | stage 14a: lines of 2011q3 | exit 0 | 4 s | quarter | 2011q3 | target reports found 2 | their lines 43 | of them with a value 29 | balance sheets checked 121
+step 24 | stage 5: statement file 2011q4 | exit 0 | 11 s | quarter | 2011q4 | filings | 7585 | classified lines | 72198 | value rows written | 315829
+step 25 | stage 14a: lines of 2011q4 | exit 0 | 4 s | quarter | 2011q4 | target reports found 11 | their lines 494 | of them with a value 308 | balance sheets checked 317
+step 26 | stage 5: statement file 2012q1 | exit 0 | 12 s | quarter | 2012q1 | filings | 7418 | classified lines | 71049 | value rows written | 342851
+step 27 | stage 14a: lines of 2012q1 | exit 0 | 7 s | quarter | 2012q1 | target reports found 69 | their lines 4344 | of them with a value 2608 | balance sheets checked 3459
+step 28 | stage 5: statement file 2012q2 | exit 0 | 13 s | quarter | 2012q2 | filings | 9193 | classified lines | 86440 | value rows written | 334307
+step 29 | stage 14a: lines of 2012q2 | exit 0 | 5 s | quarter | 2012q2 | target reports found 71 | their lines 4247 | of them with a value 2351 | balance sheets checked 1277
+step 30 | stage 5: statement file 2012q3 | exit 0 | 13 s | quarter | 2012q3 | filings | 8002 | classified lines | 75491 | value rows written | 362229
+step 31 | stage 14a: lines of 2012q3 | exit 0 | 6 s | quarter | 2012q3 | target reports found 29 | their lines 1509 | of them with a value 896 | balance sheets checked 608
+step 32 | stage 5: statement file 2012q4 | exit 0 | 13 s | quarter | 2012q4 | filings | 8115 | classified lines | 77003 | value rows written | 376058
+step 33 | stage 14a: lines of 2012q4 | exit 0 | 6 s | quarter | 2012q4 | target reports found 33 | their lines 1529 | of them with a value 920 | balance sheets checked 651
+step 34 | stage 5: statement file 2013q1 | exit 0 | 13 s | quarter | 2013q1 | filings | 6788 | classified lines | 65001 | value rows written | 381030
+step 35 | stage 14a: lines of 2013q1 | exit 0 | 7 s | quarter | 2013q1 | target reports found 51 | their lines 1285 | of them with a value 1039 | balance sheets checked 3082
+step 36 | stage 5: statement file 2013q2 | exit 0 | 14 s | quarter | 2013q2 | filings | 8954 | classified lines | 84897 | value rows written | 369945
+step 37 | stage 14a: lines of 2013q2 | exit 0 | 6 s | quarter | 2013q2 | target reports found 77 | their lines 1863 | of them with a value 1527 | balance sheets checked 1568
+step 38 | stage 5: statement file 2013q3 | exit 0 | 13 s | quarter | 2013q3 | filings | 8038 | classified lines | 76066 | value rows written | 378048
+step 39 | stage 14a: lines of 2013q3 | exit 0 | 6 s | quarter | 2013q3 | target reports found 27 | their lines 558 | of them with a value 425 | balance sheets checked 674
+step 40 | stage 5: statement file 2013q4 | exit 0 | 13 s | quarter | 2013q4 | filings | 7846 | classified lines | 74887 | value rows written | 369964
+step 41 | stage 14a: lines of 2013q4 | exit 0 | 6 s | quarter | 2013q4 | target reports found 22 | their lines 469 | of them with a value 376 | balance sheets checked 619
+step 42 | stage 5: statement file 2014q1 | exit 0 | 14 s | quarter | 2014q1 | filings | 7158 | classified lines | 68908 | value rows written | 401536
+step 43 | stage 14a: lines of 2014q1 | exit 0 | 8 s | quarter | 2014q1 | target reports found 53 | their lines 1333 | of them with a value 1013 | balance sheets checked 3467
+step 44 | stage 5: statement file 2014q2 | exit 0 | 13 s | quarter | 2014q2 | filings | 8550 | classified lines | 81129 | value rows written | 344271
+step 45 | stage 14a: lines of 2014q2 | exit 0 | 6 s | quarter | 2014q2 | target reports found 44 | their lines 1129 | of them with a value 843 | balance sheets checked 1193
+step 46 | stage 5: statement file 2014q3 | exit 0 | 13 s | quarter | 2014q3 | filings | 7790 | classified lines | 73919 | value rows written | 349611
+step 47 | stage 14a: lines of 2014q3 | exit 0 | 6 s | quarter | 2014q3 | target reports found 29 | their lines 762 | of them with a value 496 | balance sheets checked 607
+step 48 | stage 5: statement file 2014q4 | exit 0 | 13 s | quarter | 2014q4 | filings | 7713 | classified lines | 73376 | value rows written | 344212
+step 49 | stage 14a: lines of 2014q4 | exit 0 | 6 s | quarter | 2014q4 | target reports found 10 | their lines 221 | of them with a value 193 | balance sheets checked 587
+step 50 | stage 5: statement file 2015q1 | exit 0 | 14 s | quarter | 2015q1 | filings | 6995 | classified lines | 67527 | value rows written | 381454
+step 51 | stage 14a: lines of 2015q1 | exit 0 | 8 s | quarter | 2015q1 | target reports found 49 | their lines 1098 | of them with a value 953 | balance sheets checked 3525
+step 52 | stage 5: statement file 2015q2 | exit 0 | 12 s | quarter | 2015q2 | filings | 8212 | classified lines | 77830 | value rows written | 313021
+step 53 | stage 14a: lines of 2015q2 | exit 0 | 5 s | quarter | 2015q2 | target reports found 42 | their lines 886 | of them with a value 779 | balance sheets checked 1064
+step 54 | stage 5: statement file 2015q3 | exit 0 | 12 s | quarter | 2015q3 | filings | 7455 | classified lines | 71034 | value rows written | 325614
+step 55 | stage 14a: lines of 2015q3 | exit 0 | 5 s | quarter | 2015q3 | target reports found 24 | their lines 513 | of them with a value 402 | balance sheets checked 571
+step 56 | stage 5: statement file 2015q4 | exit 0 | 12 s | quarter | 2015q4 | filings | 7234 | classified lines | 69054 | value rows written | 317511
+step 57 | stage 14a: lines of 2015q4 | exit 0 | 5 s | quarter | 2015q4 | target reports found 13 | their lines 342 | of them with a value 303 | balance sheets checked 500
+step 58 | stage 5: statement file 2016q1 | exit 0 | 13 s | quarter | 2016q1 | filings | 6532 | classified lines | 63484 | value rows written | 357294
+step 59 | stage 14a: lines of 2016q1 | exit 0 | 7 s | quarter | 2016q1 | target reports found 45 | their lines 848 | of them with a value 788 | balance sheets checked 3349
+step 60 | stage 5: statement file 2016q2 | exit 0 | 11 s | quarter | 2016q2 | filings | 7518 | classified lines | 71500 | value rows written | 282913
+step 61 | stage 14a: lines of 2016q2 | exit 0 | 5 s | quarter | 2016q2 | target reports found 35 | their lines 731 | of them with a value 654 | balance sheets checked 978
+step 62 | stage 5: statement file 2016q3 | exit 0 | 10 s | quarter | 2016q3 | filings | 6139 | classified lines | 59025 | value rows written | 263346
+step 63 | stage 14a: lines of 2016q3 | exit 0 | 4 s | quarter | 2016q3 | target reports found 11 | their lines 285 | of them with a value 261 | balance sheets checked 332
+step 64 | stage 5: statement file 2016q4 | exit 0 | 11 s | quarter | 2016q4 | filings | 6752 | classified lines | 64669 | value rows written | 289899
+step 65 | stage 14a: lines of 2016q4 | exit 0 | 5 s | quarter | 2016q4 | target reports found 12 | their lines 191 | of them with a value 175 | balance sheets checked 466
+step 66 | stage 5: statement file 2017q1 | exit 0 | 12 s | quarter | 2017q1 | filings | 6270 | classified lines | 61030 | value rows written | 338814
+step 67 | stage 14a: lines of 2017q1 | exit 0 | 7 s | quarter | 2017q1 | target reports found 42 | their lines 853 | of them with a value 771 | balance sheets checked 3243
+step 68 | stage 5: statement file 2017q2 | exit 0 | 11 s | quarter | 2017q2 | filings | 7226 | classified lines | 68707 | value rows written | 265533
+step 69 | stage 14a: lines of 2017q2 | exit 0 | 5 s | quarter | 2017q2 | target reports found 30 | their lines 623 | of them with a value 517 | balance sheets checked 889
+step 70 | stage 5: statement file 2017q3 | exit 0 | 10 s | quarter | 2017q3 | filings | 6508 | classified lines | 62383 | value rows written | 263842
+step 71 | stage 14a: lines of 2017q3 | exit 0 | 5 s | quarter | 2017q3 | target reports found 15 | their lines 279 | of them with a value 241 | balance sheets checked 457
+step 72 | stage 5: statement file 2017q4 | exit 0 | 10 s | quarter | 2017q4 | filings | 6549 | classified lines | 62920 | value rows written | 263752
+step 73 | stage 14a: lines of 2017q4 | exit 0 | 5 s | quarter | 2017q4 | target reports found 15 | their lines 378 | of them with a value 332 | balance sheets checked 465
+step 74 | stage 5: statement file 2018q1 | exit 0 | 12 s | quarter | 2018q1 | filings | 5984 | classified lines | 58313 | value rows written | 296920
+step 75 | stage 14a: lines of 2018q1 | exit 0 | 7 s | quarter | 2018q1 | target reports found 35 | their lines 799 | of them with a value 703 | balance sheets checked 3129
+step 76 | stage 5: statement file 2018q2 | exit 0 | 12 s | quarter | 2018q2 | filings | 7484 | classified lines | 71648 | value rows written | 261680
+step 77 | stage 14a: lines of 2018q2 | exit 0 | 6 s | quarter | 2018q2 | target reports found 50 | their lines 1284 | of them with a value 1049 | balance sheets checked 1261
+step 78 | stage 5: statement file 2018q3 | exit 0 | 11 s | quarter | 2018q3 | filings | 6493 | classified lines | 62847 | value rows written | 256171
+step 79 | stage 14a: lines of 2018q3 | exit 0 | 5 s | quarter | 2018q3 | target reports found 11 | their lines 230 | of them with a value 195 | balance sheets checked 465
+step 80 | stage 5: statement file 2018q4 | exit 0 | 10 s | quarter | 2018q4 | filings | 6418 | classified lines | 62283 | value rows written | 258543
+step 81 | stage 14a: lines of 2018q4 | exit 0 | 5 s | quarter | 2018q4 | target reports found 15 | their lines 274 | of them with a value 223 | balance sheets checked 467
+step 82 | stage 5: statement file 2019q1 | exit 0 | 11 s | quarter | 2019q1 | filings | 5708 | classified lines | 56415 | value rows written | 282777
+step 83 | stage 14a: lines of 2019q1 | exit 0 | 7 s | quarter | 2019q1 | target reports found 42 | their lines 976 | of them with a value 838 | balance sheets checked 3082
+step 84 | stage 5: statement file 2019q2 | exit 0 | 12 s | quarter | 2019q2 | filings | 7232 | classified lines | 70171 | value rows written | 276432
+step 85 | stage 14a: lines of 2019q2 | exit 0 | 6 s | quarter | 2019q2 | target reports found 46 | their lines 1080 | of them with a value 1012 | balance sheets checked 1227
+step 86 | stage 5: statement file 2019q3 | exit 0 | 11 s | quarter | 2019q3 | filings | 6274 | classified lines | 61037 | value rows written | 294075
+step 87 | stage 14a: lines of 2019q3 | exit 0 | 6 s | quarter | 2019q3 | target reports found 11 | their lines 236 | of them with a value 209 | balance sheets checked 467
+step 88 | stage 5: statement file 2019q4 | exit 0 | 12 s | quarter | 2019q4 | filings | 6211 | classified lines | 60728 | value rows written | 313214
+step 89 | stage 14a: lines of 2019q4 | exit 0 | 6 s | quarter | 2019q4 | target reports found 15 | their lines 325 | of them with a value 303 | balance sheets checked 445
+step 90 | stage 5: statement file 2020q1 | exit 0 | 12 s | quarter | 2020q1 | filings | 5816 | classified lines | 57478 | value rows written | 295300
+step 91 | stage 14a: lines of 2020q1 | exit 0 | 7 s | quarter | 2020q1 | target reports found 41 | their lines 839 | of them with a value 769 | balance sheets checked 3205
+step 92 | stage 5: statement file 2020q2 | exit 0 | 11 s | quarter | 2020q2 | filings | 6561 | classified lines | 64054 | value rows written | 258309
+step 93 | stage 14a: lines of 2020q2 | exit 0 | 5 s | quarter | 2020q2 | target reports found 23 | their lines 492 | of them with a value 452 | balance sheets checked 978
+step 94 | stage 5: statement file 2020q3 | exit 0 | 11 s | quarter | 2020q3 | filings | 6302 | classified lines | 61252 | value rows written | 299870
+step 95 | stage 14a: lines of 2020q3 | exit 0 | 5 s | quarter | 2020q3 | target reports found 12 | their lines 228 | of them with a value 212 | balance sheets checked 460
+step 96 | stage 5: statement file 2020q4 | exit 0 | 12 s | quarter | 2020q4 | filings | 6260 | classified lines | 60508 | value rows written | 315438
+step 97 | stage 14a: lines of 2020q4 | exit 0 | 6 s | quarter | 2020q4 | target reports found 11 | their lines 189 | of them with a value 178 | balance sheets checked 427
+step 98 | stage 5: statement file 2021q1 | exit 0 | 12 s | quarter | 2021q1 | filings | 6316 | classified lines | 61449 | value rows written | 296985
+step 99 | stage 14a: lines of 2021q1 | exit 0 | 7 s | quarter | 2021q1 | target reports found 46 | their lines 917 | of them with a value 800 | balance sheets checked 3587
+step 100 | stage 5: statement file 2021q2 | exit 0 | 12 s | quarter | 2021q2 | filings | 7810 | classified lines | 73217 | value rows written | 304243
+step 101 | stage 14a: lines of 2021q2 | exit 0 | 6 s | quarter | 2021q2 | target reports found 26 | their lines 578 | of them with a value 518 | balance sheets checked 1160
+step 102 | stage 5: statement file 2021q3 | exit 0 | 13 s | quarter | 2021q3 | filings | 7499 | classified lines | 69921 | value rows written | 357159
+step 103 | stage 14a: lines of 2021q3 | exit 0 | 6 s | quarter | 2021q3 | target reports found 5 | their lines 91 | of them with a value 84 | balance sheets checked 494
+step 104 | stage 5: statement file 2021q4 | exit 0 | 14 s | quarter | 2021q4 | filings | 7556 | classified lines | 70614 | value rows written | 392351
+step 105 | stage 14a: lines of 2021q4 | exit 0 | 6 s | quarter | 2021q4 | target reports found 11 | their lines 209 | of them with a value 185 | balance sheets checked 531
+step 106 | stage 5: statement file 2022q1 | exit 0 | 13 s | quarter | 2022q1 | filings | 7237 | classified lines | 68672 | value rows written | 323694
+step 107 | stage 14a: lines of 2022q1 | exit 0 | 8 s | quarter | 2022q1 | target reports found 55 | their lines 1154 | of them with a value 1046 | balance sheets checked 4233
+step 108 | stage 5: statement file 2022q2 | exit 0 | 14 s | quarter | 2022q2 | filings | 8509 | classified lines | 79651 | value rows written | 346070
+step 109 | stage 14a: lines of 2022q2 | exit 0 | 6 s | quarter | 2022q2 | target reports found 34 | their lines 813 | of them with a value 720 | balance sheets checked 1249
+step 110 | stage 5: statement file 2022q3 | exit 0 | 14 s | quarter | 2022q3 | filings | 7474 | classified lines | 70459 | value rows written | 387708
+step 111 | stage 14a: lines of 2022q3 | exit 0 | 6 s | quarter | 2022q3 | target reports found 5 | their lines 107 | of them with a value 99 | balance sheets checked 481
+step 112 | stage 5: statement file 2022q4 | exit 0 | 14 s | quarter | 2022q4 | filings | 7280 | classified lines | 68884 | value rows written | 402089
+step 113 | stage 14a: lines of 2022q4 | exit 0 | 7 s | quarter | 2022q4 | target reports found 9 | their lines 167 | of them with a value 144 | balance sheets checked 481
+step 114 | stage 5: statement file 2023q1 | exit 0 | 14 s | quarter | 2023q1 | filings | 6754 | classified lines | 65652 | value rows written | 312151
+step 115 | stage 14a: lines of 2023q1 | exit 0 | 9 s | quarter | 2023q1 | target reports found 40 | their lines 862 | of them with a value 756 | balance sheets checked 4032
+step 116 | stage 5: statement file 2023q2 | exit 0 | 14 s | quarter | 2023q2 | filings | 8039 | classified lines | 76704 | value rows written | 337156
+step 117 | stage 14a: lines of 2023q2 | exit 0 | 7 s | quarter | 2023q2 | target reports found 26 | their lines 550 | of them with a value 508 | balance sheets checked 1237
+step 118 | stage 5: statement file 2023q3 | exit 0 | 14 s | quarter | 2023q3 | filings | 7067 | classified lines | 67858 | value rows written | 367989
+step 119 | stage 14a: lines of 2023q3 | exit 0 | 7 s | quarter | 2023q3 | target reports found 4 | their lines 74 | of them with a value 71 | balance sheets checked 453
+step 120 | stage 5: statement file 2023q4 | exit 0 | 14 s | quarter | 2023q4 | filings | 6882 | classified lines | 66267 | value rows written | 384034
+step 121 | stage 14a: lines of 2023q4 | exit 0 | 7 s | quarter | 2023q4 | target reports found 7 | their lines 136 | of them with a value 131 | balance sheets checked 434
+step 122 | stage 5: statement file 2024q1 | exit 0 | 13 s | quarter | 2024q1 | filings | 6028 | classified lines | 59380 | value rows written | 285084
+step 123 | stage 14a: lines of 2024q1 | exit 0 | 8 s | quarter | 2024q1 | target reports found 32 | their lines 611 | of them with a value 534 | balance sheets checked 3325
+step 124 | stage 5: statement file 2024q2 | exit 0 | 14 s | quarter | 2024q2 | filings | 7675 | classified lines | 74110 | value rows written | 326106
+step 125 | stage 14a: lines of 2024q2 | exit 0 | 7 s | quarter | 2024q2 | target reports found 18 | their lines 370 | of them with a value 313 | balance sheets checked 1403
+step 126 | stage 5: statement file 2024q3 | exit 0 | 14 s | quarter | 2024q3 | filings | 6699 | classified lines | 64895 | value rows written | 344830
+step 127 | stage 14a: lines of 2024q3 | exit 0 | 7 s | quarter | 2024q3 | target reports found 7 | their lines 179 | of them with a value 141 | balance sheets checked 512
+step 128 | stage 5: statement file 2024q4 | exit 0 | 14 s | quarter | 2024q4 | filings | 6491 | classified lines | 63252 | value rows written | 361990
+step 129 | stage 14a: lines of 2024q4 | exit 0 | 7 s | quarter | 2024q4 | target reports found 8 | their lines 159 | of them with a value 138 | balance sheets checked 452
+step 130 | stage 5: statement file 2025q1 | exit 0 | 13 s | quarter | 2025q1 | filings | 6231 | classified lines | 61635 | value rows written | 293637
+step 131 | stage 14a: lines of 2025q1 | exit 0 | 9 s | quarter | 2025q1 | target reports found 30 | their lines 557 | of them with a value 488 | balance sheets checked 3478
+step 132 | stage 5: statement file 2025q2 | exit 0 | 12 s | quarter | 2025q2 | filings | 7009 | classified lines | 68101 | value rows written | 293726
+step 133 | stage 14a: lines of 2025q2 | exit 0 | 6 s | quarter | 2025q2 | target reports found 11 | their lines 217 | of them with a value 189 | balance sheets checked 1053
+step 134 | stage 5: statement file 2025q3 | exit 0 | 14 s | quarter | 2025q3 | filings | 6541 | classified lines | 63375 | value rows written | 336496
+step 135 | stage 14a: lines of 2025q3 | exit 0 | 7 s | quarter | 2025q3 | target reports found 10 | their lines 258 | of them with a value 198 | balance sheets checked 471
+step 136 | stage 5: statement file 2025q4 | exit 0 | 12 s | quarter | 2025q4 | filings | 6304 | classified lines | 61235 | value rows written | 346089
+step 137 | stage 14a: lines of 2025q4 | exit 0 | 6 s | quarter | 2025q4 | target reports found 8 | their lines 177 | of them with a value 157 | balance sheets checked 399
+step 138 | stage 5: statement file 2026q1 | exit 0 | 12 s | quarter | 2026q1 | filings | 6169 | classified lines | 59804 | value rows written | 278642
+step 139 | stage 14a: lines of 2026q1 | exit 0 | 8 s | quarter | 2026q1 | target reports found 20 | their lines 444 | of them with a value 342 | balance sheets checked 3553
+step 140 | stage 5: statement file 2026q2 | exit 0 | 11 s | quarter | 2026q2 | filings | 7714 | classified lines | 69619 | value rows written | 298281
+step 141 | stage 14a: lines of 2026q2 | exit 0 | 6 s | quarter | 2026q2 | target reports found 6 | their lines 112 | of them with a value 103 | balance sheets checked 956
+step 142 | stage 5: statement file 2026q3 | exit 0 | 12 s | quarter | 2026q3 | filings | 6516 | classified lines | 62746 | value rows written | 341097
+step 143 | stage 14a: lines of 2026q3 | exit 0 | 7 s | quarter | 2026q3 | target reports found 4 | their lines 70 | of them with a value 59 | balance sheets checked 435
+step 144 | stage 5: statement files joined | exit 0 | 135 s | names of further registrants | equal name | 201 // names of further registrants | not tied | 11872 // names of further registrants | similar name | 13
+step 145 | stage 14a: build of C19 | exit 0 | 1 s | check | the rule of kind 2 | all lines marked current, no long-term liabilities shown: kind 2 would be right | 3240 // check | the rule of kind 2 | not all lines marked current, long-term liabilities shown: kind 3, as due | 55863 // check | the rule of kind 2 | not all lines marked current, no long-term liabilities shown: kind 3 where kind 2 was due | 5426
+step 146 | stage 14: company tables, second build (with C19) | exit 0 | 27 s | rows from report text with a value | C18_noncurrent_liabilities_calculated_as_total_less_current | 161 // report text | values 4831 | items with an accepted value and an agent's answer 0 // report text | corrections in the table of corrections 1 | values written with a corrected number 1 | corrections that found no value to correct 0
+step 147 | stage 14: price tables | exit 0 | 7 s | prices | pairs with a file of Alpha Vantage | 77 // prices | covered companies with a price file under one of their symbols (the file may hold another holder's prices) | 927 // prices | covered companies with a row in the price table | 893
+step 148 | stage 13: price tool's weights and queue | exit 0 | 5 s | stretch | order a keyed random order of the same companies | symbols_allowed 2500 | symbols_used 2500 | companies 2054 | home_economies 23 | home_economies_with_5_or_more 13 | outside_the_united_states 320 | industry_divisions 10 | sizes 6 | kinds 5 | ended_listings 638 | test_side 417 | percent_of_F_of_the_whole_order 86.7 // stretch | order a keyed random order of the same companies | symbols_allowed 5000 | symbols_used 5000 | companies 4117 | home_economies 30 | home_economies_with_5_or_more 20 | outside_the_united_states 623 | industry_divisions 10 | sizes 6 | kinds 5 | ended_listings 1302
+rebuild | steps 148 | not exit 0 1

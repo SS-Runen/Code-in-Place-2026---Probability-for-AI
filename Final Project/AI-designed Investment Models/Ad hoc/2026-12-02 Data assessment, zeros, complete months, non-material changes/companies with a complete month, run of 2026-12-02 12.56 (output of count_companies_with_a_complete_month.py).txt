@@ -1,0 +1,22 @@
+test | companies with prices | 180
+test | companies with a month of P02_1m in 2010 to 2025 | 180
+test | of them without a row in the company table | 0
+test | main | companies with at least one complete month | 109 | complete company-months | 9961
+test | V1 also P01_1m | companies with at least one complete month | 100 | complete company-months | 9579
+test | V2 the row whose own period holds the month | companies with at least one complete month | 108 | complete company-months | 10995
+test | V3 no limit on the age of the row | companies with at least one complete month | 109 | complete company-months | 10043
+test | V4 a C19 lower bound does not count | companies with at least one complete month | 109 | complete company-months | 9961
+test | V5 economy by the calendar year only | companies with at least one complete month | 109 | complete company-months | 10009
+test | V6 without E04 | companies with at least one complete month | 130 | complete company-months | 12155
+test | main | companies with a month of P02_1m and no complete month, by what their best month lacks | E04 35 | C13 26 | C07 26 | CL 9 | C18 9 | B05 7 | B04 7 | B02 7 | B01 7 | C10 7 | I01 5 | no row of the company table for the month 5 | B03 4 | E05 3
+training | companies with prices | 713
+training | companies with a month of P02_1m in 2010 to 2025 | 712
+training | of them without a row in the company table | 0
+training | main | companies with at least one complete month | 437 | complete company-months | 37053
+training | V1 also P01_1m | companies with at least one complete month | 404 | complete company-months | 34149
+training | V2 the row whose own period holds the month | companies with at least one complete month | 443 | complete company-months | 41696
+training | V3 no limit on the age of the row | companies with at least one complete month | 439 | complete company-months | 37512
+training | V4 a C19 lower bound does not count | companies with at least one complete month | 437 | complete company-months | 37053
+training | V5 economy by the calendar year only | companies with at least one complete month | 438 | complete company-months | 37240
+training | V6 without E04 | companies with at least one complete month | 551 | complete company-months | 46177
+training | main | companies with a month of P02_1m and no complete month, by what their best month lacks | E04 143 | C13 85 | C07 84 | B05 34 | B04 34 | B01 31 | C18 30 | CL 28 | B02 26 | no row of the company table for the month 18 | B03 17 | C10 16 | I01 9 | E05 8 | C14 7 | C04 6

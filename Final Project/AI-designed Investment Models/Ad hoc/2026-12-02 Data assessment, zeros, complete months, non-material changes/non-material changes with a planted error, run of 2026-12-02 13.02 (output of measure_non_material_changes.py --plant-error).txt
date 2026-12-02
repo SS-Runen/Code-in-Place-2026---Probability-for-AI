@@ -1,0 +1,19 @@
+N1 | training rows 104230 | rows not in USD 5284 | by currency | USD 98946 | CNY 1465 | CAD 1186 | EUR 661 | BRL 299 | JPY 248 | GBP 239 | HKD 134
+N1 | training companies 12190 | with rows in more than one currency 132
+N2 | CNY | series of CN | 2010 6.7692 | 2025 7.1883 | lowest yearly 6.1486 | highest yearly 7.1966 | highest over lowest 1.170
+N2 | CAD | series of CA | 2010 1.0302 | 2025 1.3983 | lowest yearly 0.9891 | highest yearly 1.3983 | highest over lowest 1.414
+N2 | EUR | series of FR | 2010 0.7553 | 2025 0.8872 | lowest yearly 0.7193 | highest yearly 0.9510 | highest over lowest 1.322
+N2 | BRL | series of BR | 2010 1.7602 | 2025 5.5912 | lowest yearly 1.6738 | highest yearly 5.5912 | highest over lowest 3.340
+N2 | JPY | series of JP | 2010 87.7975 | 2025 149.6516 | lowest yearly 79.7596 | highest yearly 151.4453 | highest over lowest 1.899
+N2 | GBP | series of GB | 2010 0.6476 | 2025 0.7595 | lowest yearly 0.6074 | highest yearly 0.8114 | highest over lowest 1.336
+N2 | HKD | series of HK | 2010 7.7693 | 2025 7.7961 | lowest yearly 7.7524 | highest yearly 7.8375 | highest over lowest 1.011
+N2 | AUD | series of AU | 2010 1.0900 | 2025 1.5521 | lowest yearly 0.9658 | highest yearly 1.5521 | highest over lowest 1.607
+N3 | U.S. consumer prices (BIS index) | 2010 100.00 | 2025 147.64 | ratio 1.476
+N4 | companies whose operating lease liability first stands in a fiscal year ending 2019-01-01 to 2020-06-30, with a row the year before | 2828 | median of total liabilities over the year before 1.117
+N4 | companies of the same years without an operating lease liability in either year | 2787 | median of total liabilities over the year before 1.096
+N5 | training companies with item values under both us-gaap and ifrs-full | 147 | under ifrs-full only | 588
+N6 | companies with revenue in 2016 or 2017 and in 2019 or 2020 | 3812 | whose tag of the later years is none of the earlier | 1721
+N7 | companies whose method of net income changes between rows | 1555 | of 12190
+N8 | companies whose fiscal year ends in more than one month of the year | 1150 | rows with a period start 103312 | under 330 days 0 | over 400 days 0
+N9 | training companies with prices and a month with a split factor other than 1 | 184 | such months 313
+N9 | training companies whose balance-sheet share count changes by a factor of 1.9 or more between two fiscal years | 3830 | such pairs of years 7270

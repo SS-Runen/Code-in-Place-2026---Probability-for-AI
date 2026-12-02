@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py", line 474, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py", line 458, in main
+    got = compute(arguments.variant, arguments.here)
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py", line 208, in compute
+    got["text path companies with an industry code"] = sum(1 for c in text_path if by_company[c]["industry_code"])
+                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Ad hoc/2026-11-27 Extraction check preparation and jurisdiction scan/check_report_numbers.py", line 208, in <genexpr>
+    got["text path companies with an industry code"] = sum(1 for c in text_path if by_company[c]["industry_code"])
+                                                                                   ~~~~~~~~~~^^^
+KeyError: '1281216'

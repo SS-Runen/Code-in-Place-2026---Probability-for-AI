@@ -1,0 +1,44 @@
+test | covered companies 3152 | of them read from report text (own table, no row of the company table) 107
+test | companies of the company table with a company-year of 2010 to 2025 | 3040
+test | ALL | L1 every one of the 34 measures in some company-year | 0
+test | THEIR | L1 each measure in some company-year | without prices | 256
+test | THEIR | L1 each measure in some company-year | with prices | 18
+test | THEIR | L2 one complete company-year | without prices | 199
+test | THEIR | L2 one complete company-year | with a price change over 12 months from the month of filing | 12
+test | THEIR | L3 every company-year complete | without prices | 1
+test | THEIR | L3 every company-year complete | with prices | 0
+test | THEIR | company-years complete without prices | 860
+test | THEIR | company-years complete with a price change over 12 months | 49
+test | THEIR without the items a company may have none of | L1 each measure in some company-year | without prices | 1973
+test | THEIR without the items a company may have none of | L1 each measure in some company-year | with prices | 108
+test | THEIR without the items a company may have none of | L2 one complete company-year | without prices | 1951
+test | THEIR without the items a company may have none of | L2 one complete company-year | with a price change over 12 months from the month of filing | 96
+test | THEIR without the items a company may have none of | L3 every company-year complete | without prices | 831
+test | THEIR without the items a company may have none of | L3 every company-year complete | with prices | 2
+test | THEIR without the items a company may have none of | company-years complete without prices | 14201
+test | THEIR without the items a company may have none of | company-years complete with a price change over 12 months | 808
+test | company-years of 2010 to 2025 | 24211
+test | companies with a price change in some month | 180
+test | the most measures in use that one company has in some company-year | 29 of 34
+training | covered companies 12603 | of them read from report text (own table, no row of the company table) 413
+training | companies of the company table with a company-year of 2010 to 2025 | 12173
+training | ALL | L1 every one of the 34 measures in some company-year | 0
+training | THEIR | L1 each measure in some company-year | without prices | 889
+training | THEIR | L1 each measure in some company-year | with prices | 53
+training | THEIR | L2 one complete company-year | without prices | 693
+training | THEIR | L2 one complete company-year | with a price change over 12 months from the month of filing | 28
+training | THEIR | L3 every company-year complete | without prices | 13
+training | THEIR | L3 every company-year complete | with prices | 0
+training | THEIR | company-years complete without prices | 3238
+training | THEIR | company-years complete with a price change over 12 months | 134
+training | THEIR without the items a company may have none of | L1 each measure in some company-year | without prices | 7817
+training | THEIR without the items a company may have none of | L1 each measure in some company-year | with prices | 440
+training | THEIR without the items a company may have none of | L2 one complete company-year | without prices | 7738
+training | THEIR without the items a company may have none of | L2 one complete company-year | with a price change over 12 months from the month of filing | 390
+training | THEIR without the items a company may have none of | L3 every company-year complete | without prices | 3398
+training | THEIR without the items a company may have none of | L3 every company-year complete | with prices | 8
+training | THEIR without the items a company may have none of | company-years complete without prices | 56115
+training | THEIR without the items a company may have none of | company-years complete with a price change over 12 months | 2994
+training | company-years of 2010 to 2025 | 95186
+training | companies with a price change in some month | 712
+training | the most measures in use that one company has in some company-year | 29 of 34

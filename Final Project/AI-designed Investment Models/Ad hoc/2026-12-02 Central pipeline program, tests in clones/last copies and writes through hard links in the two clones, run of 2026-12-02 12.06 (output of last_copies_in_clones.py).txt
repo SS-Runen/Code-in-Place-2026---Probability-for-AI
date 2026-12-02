@@ -1,0 +1,6 @@
+clone | clone-2026-12-02-b | made 2026-12-02 09:04:38 | files with link count 2 or more 3726 | files written in the clone (link count 1, changed after it was made) 8962
+clone | clone-2026-12-02-b | files with link count 2 or more changed after the clone was made (a write through a hard link would change this computer's file too) | 0
+clone | clone-2026-12-02-b | files with link count 1 older than the clone | 0
+clone | clone-run-pipeline-full | made 2026-12-02 11:01:25 | files with link count 2 or more 3715 | files written in the clone (link count 1, changed after it was made) 9195
+clone | clone-run-pipeline-full | files with link count 2 or more changed after the clone was made (a write through a hard link would change this computer's file too) | 0
+clone | clone-run-pipeline-full | files with link count 1 older than the clone | 0

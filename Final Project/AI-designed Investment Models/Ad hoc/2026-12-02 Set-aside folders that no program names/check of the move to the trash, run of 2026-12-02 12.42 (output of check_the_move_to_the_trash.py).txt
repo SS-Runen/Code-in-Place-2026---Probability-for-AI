@@ -1,0 +1,6 @@
+T1 no folder at its place under Processed data (of 53) | pass | 0
+T2 each folder in the trash | pass | 0
+T3 each entry of the trash has its record naming its place in the variant (entries 53) | pass | 0
+T4 every file in the trash with its bytes and SHA-256 (files 381, bytes 1493688880) | pass | 0
+T5 the folders of groups G1 to G3 still in place (of 5) | pass | 0
+checks | 5 | failed | 0

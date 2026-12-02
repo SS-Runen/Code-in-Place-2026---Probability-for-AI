@@ -1104,3 +1104,68 @@ ulimit -v 4000000 && timeout 30000 /home/joachim/Downloads/python_venv/.venv-3.1
 - The files are chosen and checked by `Ad hoc/2026-12-02 Commit of the work after 0c0980b/select_and_check_the_files_of_the_commit.py`; what is in and what stays out is in `File index.md`, section "What is in git", the addition of 2026-12-02.
 - The commit is made on the branch main, without a push; its hash is in the entry of the decision record that follows entry 498.
 - Nothing else changed: the price fetch is over (section of 06:48), and no loop runs.
+
+**Added 2026-12-02 at 07:37: commit 8b3c9ac (07:37:30, branch main, not pushed; decision record, entry 499).** It holds the work of entries 471 to 498 as chosen in the section above. NOT COMMITTED after 8b3c9ac: entry 499 and this line.
+
+## Added 2026-12-02 at 09:57: the pipeline rechecked, a clone tested, the data counted (decision record, entries 500 to 503); nothing in force changed
+
+- The note: `Ad hoc/2026-12-02 Pipeline recheck, reproducibility and the data extracted/note on the pipeline recheck (written by the AI, 2026-12-02).md`; its number check passes 37 of 37.
+- A clone cannot run the pipeline end to end from the repository alone. Given every input of this computer, a clone rebuilt every table of measures with the same bytes (note, section 2).
+- Companies with prices and every measure that applies to them in every year of their life within 2010 to 2025: 39 test and 180 training companies, under the AI's reading of the student's rules of 09:44 (note, section 10).
+- A correction of the AI's own work: commit 8b3c9ac left out five tables of picks and orders that stage 14 reads (note, section 5); the student's options are listed there.
+- The student's to decide: the note's section 6.
+- Two throwaway clones lie in the AI's scratch folder; the second holds hard links to 3,726 files of this computer.
+- Found at 09:58 (entry 504): four superseded readable views of the measures register are no longer in the working folder (on disk at about 08:50; in git since c6cbf8a). The AI deleted none and restored none; who deleted them is not known to it.
+
+NOT COMMITTED after 8b3c9ac: entries 499 to 504 and the work of entries 500 to 503.
+
+**Added 2026-12-02 at 10:12: commit 0f7856e (10:11:40, branch main, not pushed; decision record, entries 505 and 506).** It holds only the five tables of picks and orders that stage 14 reads to place the readings at the SEC (note on the pipeline recheck, section 5). Commit 8b3c9ac was pushed at 08:18 on 2026-12-02, not by the AI (entry 506 corrects entry 500). Still not in git: the table of readings in `Processed data/` (its options remain open), and the note, programs, records and helper files written after 8b3c9ac. NOT COMMITTED after 0f7856e: entries 499 to 506 and the work of entries 500 to 506.
+
+**Added 2026-12-02 at 10:19: commit ca6db9d (10:19:20, branch main, not pushed; decision record, entries 507 and 508).** At the student's order of 10:15 it holds the 46 files that govern the collection order, the draws and the decisions on what is collected: the price tool's fetch log and queues, the queues of the keyed draw, the coverage, the decisions on companies left out and put back, the table of readings and the reports read, the reports to read of the profit text search, the list of companies and the key from symbols to companies, and the inputs of the orders of 2026-12-01 under `Ad hoc/`. These are the first files of `Processed data/` in git; datasets and raw files stay out (the list of what stayed out is in entry 508). The branch is two commits ahead of origin/main. NOT COMMITTED after ca6db9d: entries 499 to 508 and the work of entries 500 to 508.
+
+## Added 2026-12-02 at 12:14: the pipeline in one program (entries 509 and 511); the clones deleted (entries 510 and 512); nothing in force changed
+
+- **The program:** `General tools/run_pipeline.py`, the data collection pipeline in one program, with the main method `all` (the 25 local steps in order, then 9 data checks and 20 test programs). How to use it: `Data collection pipeline.md`, section 19. Its tests: `General tools/test_run_pipeline.py`, 41 of 41.
+- **Tested in clones** (section 19.7): given every input of this computer, `all --set-aside` ran the 25 steps without a failure, and every table of measures came out with the same bytes as in force. 27 of 29 checks passed. The register check fails without the chosen values of 2026-11-26, which the clone was not given. The column check has the 30 findings that stand on this computer since 06:44, so `all` ends with code 6 on the tables in force.
+- **Not run on this computer's tables:** that would set aside every table it rebuilds, and needs the student's yes (rule 9 of `Folder guide.md`).
+- **Deleted at the student's order of 11:34:** all five clones of the day (the last two at 12:07, after the comparison of their tables), the scratch copies, and the test folders left in `/tmp`. Before that, a check found no file of this computer whose last copy lay in a clone. The line of the section of 09:57 on two clones in the AI's scratch folder no longer holds. The 76 folders set aside under `Processed data/`, the raw downloads and the files in git are kept.
+- **Open for the student:** the decision record, section 5, the addition of 12:14.
+
+NOT COMMITTED after ca6db9d: entries 499 to 512 and the work of entries 500 to 512.
+
+## Added 2026-12-02 at 12:37: what relies on the 58 set-aside folders (decision record, entries 513 and 514); nothing moved or deleted
+
+- The student asked whether the files that no program names are essential to any ad hoc or data-filling task. The answer is `Ad hoc/2026-12-02 Set-aside folders that no program names/note on what relies on the set-aside folders (written by the AI, 2026-12-02).md`.
+- Data collection and filling need none of the 58: the clone run of section 19.7 of `Data collection pipeline.md` held none of them.
+- By the AI's reading, ad hoc tasks rely on 5 folders (249.3 MB):
+  - G1: the state of four notes of 2026-11-30 whose checks fail;
+  - G2: the tables of three collection decisions;
+  - G3: the only record of a count that register row P01 states.
+
+  Nothing relies on the other 53 (1,424.5 MB).
+- The checks of notes, run today: 11 of 23 pass. Of the others, only the 4 of G1 fail for want of one of these folders.
+- Open for the student: which folders are kept (the note, section 5); whether the four checks of 2026-11-30 are changed to read the kept tables.
+
+NOT COMMITTED after ca6db9d: entries 499 to 514 and the work of entries 500 to 514.
+
+## Added 2026-12-02 at 12:45: the 53 set-aside folders moved into the trash (decision record, entries 515 and 516)
+
+- **The move:** at the student's order of 12:38 ("Delete files that are known to be unnecessary."), the 53 folders under `Processed data/` on which nothing relies were moved into the user's trash. The 5 folders of groups G1 to G3 stay.
+- **The checks:** `Ad hoc/2026-12-02 Set-aside folders that no program names/check_the_move_to_the_trash.py` passes 5 of 5, and the pipeline's `status` finds every prerequisite.
+- **The trash:** it was not emptied. The 1,424.5 MB are freed only when it is, and the folders can be restored until then. One folder lies in the trash inside a wrapper folder, because its name was too long for the trash's record.
+- **The helper files:** 50 rows of `File index.md` were taken out and kept word for word in the Ad hoc folder. The helper check shows 62 warnings: the 56 of before, and 6 for entries of the decision record that name moved folders.
+- **Open for the student:** whether the trash is emptied of these folders; whether the four checks of 2026-11-30 are changed to read the kept tables.
+
+NOT COMMITTED after ca6db9d: entries 499 to 516 and the work of entries 500 to 516.
+
+## Added 2026-12-02 at 13:05: the data assessed; empty entries and zeros; complete months; non-material changes (decision record, entries 517 and 518); nothing changed
+
+- **The trash:** the student deleted the 53 folders from the trash. At 12:50 the trash was empty and 17,013,563,392 bytes were free.
+- **The note:** `Ad hoc/2026-12-02 Data assessment, zeros, complete months, non-material changes/note on the data, zeros, complete months and non-material changes (written by the AI, 2026-12-02).md`; its number check passes 72 of 72.
+- **Empty entry or zero:** kept apart in the files and by the loader (None and a mask against 0). In meaning, an empty cell of share pay, buybacks, capital expenditure, purchase obligations or lease liabilities can be a zero that the report did not state.
+- **At least one complete month:** 109 of 180 test and 437 of 713 training companies with prices, by the AI's reading; the variants give 100 to 130 and 404 to 551.
+- **Non-material changes:** sixteen kinds. The pipeline adjusts only ratios for the currency. The changes each kind would need are flags, new columns from files on disk (new measures, which need the student's consultation), or new downloads for vintages of economy series.
+- **Correction of the morning's note:** 131 training companies, not 168, have rows in more than one stated currency.
+- **Open for the student:** empty cells read as zero, item by item; which changes of section 4 of the note are made; which reading of a complete month counts.
+
+NOT COMMITTED after ca6db9d: entries 499 to 518 and the work of entries 500 to 518.
