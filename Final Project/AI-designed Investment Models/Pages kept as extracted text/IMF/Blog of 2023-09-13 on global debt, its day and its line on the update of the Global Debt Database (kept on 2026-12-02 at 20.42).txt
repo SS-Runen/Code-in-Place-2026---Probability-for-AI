@@ -1,0 +1,16 @@
+PAGE KEPT AS EXTRACTED TEXT. This file is not the page as its source served it: it holds text that was taken out of the page in a browser.
+source | IMF
+title | Blog of 2023-09-13 on global debt, its day and its line on the update of the Global Debt Database
+address | https://www.imf.org/en/Blogs/Articles/2023/09/13/global-debt-is-returning-to-its-rising-trend
+kept on | 2026-12-02 at 20:42 (read from the clock of this computer by the program that wrote this file; the page was read shortly before)
+read by | the AI (Claude Fable 5.2), in the built-in browser of the Claude desktop app
+how the text was taken out | taken from the visible text of the page, split at its line ends, each line with its runs of spaces made one space. The first line is the page's heading with the address added in parentheses by the script; the second is the day that the page shows for the article; the third is the first line of the article that names the Global Debt Database. A script run inside the page built the lines and computed their SHA-256; the lines were then written to disk from the browser tool's answer
+whole or excerpt | excerpt: the heading, the day and one line of the article, which speaks of the debt of 2022 and of the latest update of the database; the rest of the article, its charts and the menus are left out. The AI remembered the address and the page answered it
+bytes of the text below the marker line | 563
+SHA-256 of the text below the marker line | 634994e639708fd7a999b87c94c165b625f636f1235acba09f5fc8d800140947
+SHA-256 of the same text, computed inside the page before it was copied out | 634994e639708fd7a999b87c94c165b625f636f1235acba09f5fc8d800140947 (equal)
+written by | General tools/keep_page_text.py
+----- the text of the page begins below this line -----
+Global Debt Is Returning to its Rising Trend (https://www.imf.org/en/Blogs/Articles/2023/09/13/global-debt-is-returning-to-its-rising-trend)
+September 13, 2023
+The global debt burden retreated for the second year in a row, even though it remains above its already-high pre-pandemic level, according to the latest update of our Global Debt Database. The total debt stood at 238 percent of global gross domestic product last year, 9 percentage points higher than in 2019. In US dollar terms, debt amounted to $235 trillion, or $200 billion above its level in 2021.

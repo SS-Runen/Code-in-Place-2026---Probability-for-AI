@@ -1,0 +1,16 @@
+PAGE KEPT AS EXTRACTED TEXT. This file is not the page as its source served it: it holds text that was taken out of the page in a browser.
+source | IMF
+title | Blog of 2024-12-02 on global debt, its day and its line on the values of 2023 in the Global Debt Database
+address | https://www.imf.org/en/blogs/articles/2024/12/02/persistent-fall-in-private-borrowing-brings-global-debt-down
+kept on | 2026-12-02 at 20:41 (read from the clock of this computer by the program that wrote this file; the page was read shortly before)
+read by | the AI (Claude Fable 5.2), in the built-in browser of the Claude desktop app
+how the text was taken out | taken from the visible text of the page, split at its line ends, each line with its runs of spaces made one space. The first line is the page's heading with the address added in parentheses by the script; the second is the day that the page shows for the article; the third is the first line of the article that names the Global Debt Database. A script run inside the page built the lines and computed their SHA-256; the lines were then written to disk from the browser tool's answer
+whole or excerpt | excerpt: the heading, the day and one line of the article; the rest of the article, its charts and the menus are left out. The page is linked from the blog of 2025-09-17
+bytes of the text below the marker line | 350
+SHA-256 of the text below the marker line | cf44b28837da539e44e0111add8f184e38d09f8a39e1f392442ef69ea490989a
+SHA-256 of the same text, computed inside the page before it was copied out | cf44b28837da539e44e0111add8f184e38d09f8a39e1f392442ef69ea490989a (equal)
+written by | General tools/keep_page_text.py
+----- the text of the page begins below this line -----
+Persistent Fall in Private Borrowing Brings Global Debt Down (https://www.imf.org/en/blogs/articles/2024/12/02/persistent-fall-in-private-borrowing-brings-global-debt-down)
+December 2, 2024
+Global debt decreased about one percentage point to 237 percent GDP. The values for 2023 are now available from the just released IMF’s Global Debt Database.
