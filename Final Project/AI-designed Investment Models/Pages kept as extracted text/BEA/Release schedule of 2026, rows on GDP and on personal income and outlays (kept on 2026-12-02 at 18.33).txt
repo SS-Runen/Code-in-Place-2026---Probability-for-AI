@@ -1,0 +1,43 @@
+PAGE KEPT AS EXTRACTED TEXT. This file is not the page as its source served it: it holds text that was taken out of the page in a browser.
+source | BEA
+title | Release schedule of 2026, rows on GDP and on personal income and outlays
+address | https://www.bea.gov/news/schedule/full
+kept on | 2026-12-02 at 18:33 (read from the clock of this computer by the program that wrote this file; the page was read shortly before)
+read by | the AI (Claude Fable 5.2), in the built-in browser of the Claude desktop app
+how the text was taken out | taken from the one table of the page. The first line is the page's heading with the address added in parentheses by the script. Each further line is one row of the table: its first three cells (date and time, kind of release, release), each with its runs of spaces and line ends made one space, parted by tabs. A script run inside the page built the lines and computed their SHA-256; the lines were then written to disk from the browser tool's answer
+whole or excerpt | excerpt: 29 of the table's 67 rows: the heading row, and every row whose release names 'Personal Income and Outlays', 'Gross Domestic Product' or 'GDP ('. The fourth cell of a row (a link named View) is left out
+bytes of the text below the marker line | 2403
+SHA-256 of the text below the marker line | 8ae1c2107c6e38e357c8693c4b7a2073fefca052256a6745246bb8374bbd1345
+SHA-256 of the same text, computed inside the page before it was copied out | 8ae1c2107c6e38e357c8693c4b7a2073fefca052256a6745246bb8374bbd1345 (equal)
+written by | General tools/keep_page_text.py
+----- the text of the page begins below this line -----
+Release Schedule (https://www.bea.gov/news/schedule/full)
+Year 2026		Release
+New Date January 22 8:30 AM	N	Gross Domestic Product, 3rd Quarter 2025 (Updated Estimate), GDP by Industry, and Corporate Profits (Revised)
+New Date January 22 10:00 AM	N	Personal Income and Outlays, October and November 2025
+New Date January 23 8:30 AM	N	Gross Domestic Product by State and Personal Income by State, 3rd Quarter 2025
+New Date February 5 8:30 AM	N	Gross Domestic Product by County and Personal Income by County, 2024
+New Date February 20 8:30 AM	N	GDP (Advance Estimate), 4th Quarter and Year 2025
+New Date February 20 8:30 AM	N	Personal Income and Outlays, December 2025
+New Date March 13 8:30 AM	N	GDP (Second Estimate), 4th Quarter and Year 2025
+New Date March 13 8:30 AM	N	Personal Income and Outlays, January 2026
+New Date April 9 8:30 AM	N	Personal Income and Outlays, February 2026
+New Date April 9 8:30 AM	N	GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2025
+April 30 8:30 AM	N	GDP (Advance Estimate), 1st Quarter 2026
+April 30 8:30 AM	N	Personal Income and Outlays, March 2026
+May 28 8:30 AM	N	Personal Income and Outlays, April 2026
+May 28 8:30 AM	N	GDP (Second Estimate) and Corporate Profits, 1st Quarter 2026
+June 25 8:30 AM	N	GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2026
+June 25 8:30 AM	N	Personal Income and Outlays, May 2026
+July 30 8:30 AM	N	GDP (Advance Estimate), 2nd Quarter 2026
+July 30 8:30 AM	N	Personal Income and Outlays, June 2026
+August 26 8:30 AM	N	GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2026
+August 26 8:30 AM	N	Personal Income and Outlays, July 2026
+September 30 8:30 AM	N	GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2026; State PCE, 2025
+September 30 8:30 AM	N	Personal Income and Outlays, August 2026
+October 29 8:30 AM	N	GDP (Advance Estimate), 3rd Quarter 2026
+October 29 8:30 AM	N	Personal Income and Outlays, September 2026
+November 25 8:30 AM	N	GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026
+November 25 8:30 AM	N	Personal Income and Outlays, October 2026
+December 23 8:30 AM	N	GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026
+December 23 8:30 AM	N	Personal Income and Outlays, November 2026

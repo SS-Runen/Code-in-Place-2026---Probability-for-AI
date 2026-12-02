@@ -1,0 +1,84 @@
+PAGE KEPT AS EXTRACTED TEXT. This file is not the page as its source served it: it holds text that was taken out of the page in a browser.
+source | IMF
+title | World Economic Outlook reports, the list of reports with their days, 2009 to 2026
+address | https://www.imf.org/en/publications/weo
+kept on | 2026-12-02 at 18:37 (read from the clock of this computer by the program that wrote this file; the page was read shortly before)
+read by | the AI (Claude Fable 5.2), in the built-in browser of the Claude desktop app
+how the text was taken out | taken from the list of reports on the page, whose 10 pages of 10 reports each are reached by the button Next Page; pages 1 to 7 were opened one after another. The first line is the page's heading with the address and the pages read added in parentheses by the script. Each further line is one report of the list: the day the page shows for it, its title and the address of its link, parted by tabs; runs of spaces were made one space, and a mark-up tag that three titles show as text was replaced by a space. A script run inside the page built the lines and computed their SHA-256; the lines were then written to disk from the browser tool's answer
+whole or excerpt | excerpt: the 70 reports of pages 1 to 7 of the list (July 2009 to October 2026): day, title and address of each. The summary below each title, the three last pages of the list (reports before July 2009) and the rest of the page are left out
+bytes of the text below the marker line | 11107
+SHA-256 of the text below the marker line | c0380c41120c330714f704e2a236b3b02c02ee5cf9496d906a34a58bfa165675
+SHA-256 of the same text, computed inside the page before it was copied out | c0380c41120c330714f704e2a236b3b02c02ee5cf9496d906a34a58bfa165675 (equal)
+written by | General tools/keep_page_text.py
+----- the text of the page begins below this line -----
+WORLD ECONOMIC OUTLOOK REPORTS (https://www.imf.org/en/publications/weo, pages 1 to 7 of 10 of its list)
+October 13, 2026	Resilience Under Strain, Urgent Choices	https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026
+July 8, 2026	Global Economy in Crosscurrents of War and Technology	https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026
+April 14, 2026	Global Economy in the Shadow of War	https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026
+January 19, 2026	Global Economy: Steady amid Divergent Forces	https://www.imf.org/en/publications/weo/issues/2026/01/19/world-economic-outlook-update-january-2026
+October 14, 2025	Global Economy in Flux, Prospects Remain Dim	https://www.imf.org/en/publications/weo/issues/2025/10/14/world-economic-outlook-october-2025
+July 29, 2025	Global Economy: Tenuous Resilience amid Persistent Uncertainty	https://www.imf.org/en/publications/weo/issues/2025/07/29/world-economic-outlook-update-july-2025
+April 22, 2025	A Critical Juncture amid Policy Shifts	https://www.imf.org/en/publications/weo/issues/2025/04/22/world-economic-outlook-april-2025
+January 17, 2025	Global Growth: Divergent and Uncertain	https://www.imf.org/en/publications/weo/issues/2025/01/17/world-economic-outlook-update-january-2025
+October 22, 2024	World Economic Outlook, October 2024: Policy Pivot, Rising Threats	https://www.imf.org/en/publications/weo/issues/2024/10/22/world-economic-outlook-october-2024
+July 16, 2024	The Global Economy in a Sticky Spot	https://www.imf.org/en/publications/weo/issues/2024/07/16/world-economic-outlook-update-july-2024
+April 16, 2024	Steady but Slow: Resilience amid Divergence	https://www.imf.org/en/publications/weo/issues/2024/04/16/world-economic-outlook-april-2024
+January 30, 2024	World Economic Outlook Update, January 2024: Moderating Inflation and Steady Growth Open Path to Soft Landing	https://www.imf.org/en/publications/weo/issues/2024/01/30/world-economic-outlook-update-january-2024
+October 10, 2023	World Economic Outlook, October 2023: Navigating Global Divergences	https://www.imf.org/en/publications/weo/issues/2023/10/10/world-economic-outlook-october-2023
+July 25, 2023	World Economic Outlook Update, July 2023: Near-Term Resilience, Persistent Challenges	https://www.imf.org/en/publications/weo/issues/2023/07/10/world-economic-outlook-update-july-2023
+April 11, 2023	World Economic Outlook, April 2023: A Rocky Recovery	https://www.imf.org/en/publications/weo/issues/2023/04/11/world-economic-outlook-april-2023
+January 31, 2023	Inflation Peaking amid Low Growth	https://www.imf.org/en/publications/weo/issues/2023/01/31/world-economic-outlook-update-january-2023
+October 11, 2022	World Economic Outlook, October 2022: Countering the Cost-of-Living Crisis	https://www.imf.org/en/publications/weo/issues/2022/10/11/world-economic-outlook-october-2022
+July 26, 2022	World Economic Outlook Update, July 2022	https://www.imf.org/en/publications/weo/issues/2022/07/26/world-economic-outlook-update-july-2022
+April 19, 2022	World Economic Outlook | April 2022	https://www.imf.org/en/publications/weo/issues/2022/04/19/world-economic-outlook-april-2022
+January 25, 2022	World Economic Outlook Update, January 2022	https://www.imf.org/en/publications/weo/issues/2022/01/25/world-economic-outlook-update-january-2022
+October 12, 2021	World Economic Outlook, October 2021: Recovery During A Pandemic	https://www.imf.org/en/publications/weo/issues/2021/10/12/world-economic-outlook-october-2021
+July 27, 2021	World Economic Outlook Update, July 2021: Fault Lines Widen in the Global Recovery	https://www.imf.org/en/publications/weo/issues/2021/07/27/world-economic-outlook-update-july-2021
+March 23, 2021	World Economic Outlook, April 2021: Managing Divergent Recoveries	https://www.imf.org/en/publications/weo/issues/2021/03/23/world-economic-outlook-april-2021
+January 21, 2021	World Economic Outlook Update	https://www.imf.org/en/publications/weo/issues/2021/01/26/2021-world-economic-outlook-update
+October 8, 2020	World Economic Outlook, October 2020: A Long and Difficult Ascent	https://www.imf.org/en/publications/weo/issues/2020/09/30/world-economic-outlook-october-2020
+June 24, 2020	World Economic Outlook Update, June 2020	https://www.imf.org/en/publications/weo/issues/2020/06/24/weoupdatejune2020
+April 6, 2020	World Economic Outlook, April 2020: The Great Lockdown	https://www.imf.org/en/publications/weo/issues/2020/04/14/weo-april-2020
+January 9, 2020	World Economic Outlook, January 2020	https://www.imf.org/en/publications/weo/issues/2020/01/20/weo-update-january2020
+October 15, 2019	World Economic Outlook, October 2019 Global Manufacturing Downturn, Rising Trade Barriers	https://www.imf.org/en/publications/weo/issues/2019/10/01/world-economic-outlook-october-2019
+July 18, 2019	World Economic Outlook, July 2019	https://www.imf.org/en/publications/weo/issues/2019/07/18/weoupdatejuly2019
+April 3, 2019	World Economic Outlook, April 2019 Growth Slowdown, Precarious Recovery	https://www.imf.org/en/publications/weo/issues/2019/03/28/world-economic-outlook-april-2019
+January 12, 2019	World Economic Outlook Update, January 2019	https://www.imf.org/en/publications/weo/issues/2019/01/11/weo-update-january-2019
+October 3, 2018	Challenges to Steady Growth	https://www.imf.org/en/publications/weo/issues/2018/09/24/world-economic-outlook-october-2018
+July 3, 2018	World Economic Outlook Update, July 2018	https://www.imf.org/en/publications/weo/issues/2018/07/02/world-economic-outlook-update-july-2018
+April 10, 2018	World Economic Outlook, April 2018 Cyclical Upswing, Structural Change	https://www.imf.org/en/publications/weo/issues/2018/03/20/world-economic-outlook-april-2018
+January 12, 2018	World Economic Outlook Update, January 2018	https://www.imf.org/en/publications/weo/issues/2018/01/11/world-economic-outlook-update-january-2018
+October 10, 2017	World Economic Outlook, October 2017 Seeking Sustainable Growth: Short-Term Recovery, Long-Term Challenges	https://www.imf.org/en/publications/weo/issues/2017/09/19/world-economic-outlook-october-2017
+July 25, 2017	IMF World Economic Outlook (WEO) Update, July 2017: A Firming Recovery	https://www.imf.org/en/publications/weo/issues/2017/07/07/world-economic-outlook-update-july-2017
+April 18, 2017	World Economic Outlook, April 2017: Gaining Momentum?	https://www.imf.org/en/publications/weo/issues/2017/04/04/world-economic-outlook-april-2017
+January 16, 2017	A Shifting Global Economic Landscape	https://www.imf.org/en/publications/weo/issues/2016/12/27/a-shifting-global-economic-landscape
+October 4, 2016	Subdued Demand:Symptoms and Remedies	https://www.imf.org/en/publications/weo/issues/2016/12/31/subdued-demand-symptoms-and-remedies
+July 19, 2016	Uncertainty in the Aftermath of the U.K. Referendum	https://www.imf.org/en/publications/weo/issues/2016/12/31/uncertainty-in-the-aftermath-of-the-u-k
+April 12, 2016	Too Slow for Too Long	https://www.imf.org/en/publications/weo/issues/2016/12/31/too-slow-for-too-long
+January 19, 2016	Subdued Demand, Diminished Prospects	https://www.imf.org/en/publications/weo/issues/2016/12/31/subdued-demand-diminished-prospects
+September 28, 2015	Adjusting to Lower Commodity Prices	https://www.imf.org/en/publications/weo/issues/2016/12/31/adjusting-to-lower-commodity-prices
+July 9, 2015	Slower Growth in Emerging Markets, a Gradual Pickup in Advanced Economies	https://www.imf.org/en/publications/weo/issues/2016/12/31/slower-growth-in-emerging-markets-a-gradual-pickup-in-advanced-economies
+April 7, 2015	Uneven Growth: Short-and Long Term Factors	https://www.imf.org/en/publications/weo/issues/2016/12/31/uneven-growth-short-and-long-term-factors
+January 20, 2015	Cross Currents	https://www.imf.org/en/publications/weo/issues/2016/12/31/cross-currents
+October 7, 2014	Legacies, Clouds, Uncertainties	https://www.imf.org/en/publications/weo/issues/2016/12/31/legacies-clouds-uncertainties
+July 24, 2014	An Uneven Global Recovery Continues	https://www.imf.org/en/publications/weo/issues/2016/12/31/an-uneven-global-recovery-continues
+April 3, 2014	Recovery Strengthens, Remains Uneven	https://www.imf.org/en/publications/weo/issues/2016/12/31/recovery-strengthens-remains-uneven
+January 21, 2014	Is the Tide Rising?	https://www.imf.org/en/publications/weo/issues/2016/12/31/is-the-tide-rising
+October 7, 2013	Transitions and Tensions	https://www.imf.org/en/publications/weo/issues/2016/12/31/transitions-tensions
+July 9, 2013	Growing Pains	https://www.imf.org/en/publications/weo/issues/2016/12/31/growing-pains
+April 16, 2013	Hopes, Realities, Risks	https://www.imf.org/en/publications/weo/issues/2016/12/31/hopes-realities-risks
+January 23, 2013	Gradual Upturn in Global Growth During 2013	https://www.imf.org/en/publications/weo/issues/2016/12/31/gradual-upturn-in-global-growth-during-2013
+October 9, 2012	Coping with High Debt and Sluggish Growth	https://www.imf.org/en/publications/weo/issues/2016/12/31/coping-with-high-debt-and-sluggish-growth
+July 16, 2012	New Setbacks, Further Policy Action Needed	https://www.imf.org/en/publications/weo/issues/2016/12/31/new-setbacks-further-policy-action-needed
+April 17, 2012	Growth Resuming, Dangers Remain	https://www.imf.org/en/publications/weo/issues/2016/12/31/growth-resuming-dangers-remain
+January 24, 2012	Global Recovery Stalls, Downside Risks Intensify	https://www.imf.org/en/publications/weo/issues/2016/12/31/global-recovery-stalls-downside-risks-intensify
+September 21, 2011	Slowing Growth, Rising Risks	https://www.imf.org/en/publications/weo/issues/2016/12/31/slowing-growth-rising-risks
+June 17, 2011	Mild Slowdown of the Global Expansion, and Increasing Risks	https://www.imf.org/en/publications/weo/issues/2016/12/31/mild-slowdown-of-the-global-expansion-and-increasing-risks
+April 11, 2011	Tensions from the Two-Speed Recovery: Unemployment, Commodities, and Capital Flows	https://www.imf.org/en/publications/weo/issues/2016/12/31/tensions-from-the-two-speed-recovery-unemployment-commodities-and-capital-flows
+January 25, 2011	Global Recovery Advances but Remains Uneven	https://www.imf.org/en/publications/weo/issues/2016/12/31/global-recovery-advances-but-remains-uneven
+October 6, 2010	Recovery, Risk, and Rebalancing	https://www.imf.org/en/publications/weo/issues/2016/12/31/recovery-risk-and-rebalancing
+July 7, 2010	Restoring Confidence without Harming Recovery	https://www.imf.org/en/publications/weo/issues/2016/12/31/restoring-confidence-without-harming-recovery
+April 14, 2010	Rebalancing Growth	https://www.imf.org/en/publications/weo/issues/2016/12/31/rebalancing-growth
+January 26, 2010	A Policy-Driven, Multispeed Recovery	https://www.imf.org/en/publications/weo/issues/2016/12/31/a-policy-driven-multispeed-recovery
+October 1, 2009	Sustaining the Recovery	https://www.imf.org/en/publications/weo/issues/2016/12/31/sustaining-the-recovery
+July 8, 2009	Contractionary Forces Receding But Weak Recovery Ahead	https://www.imf.org/en/publications/weo/issues/2016/12/31/contractionary-forces-receding-but-weak-recovery-ahead
