@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 497-530) has no property and equipment line; note 5 (rows 714-715) says all property and equipment was assumed by Pacer in the May 2008 foreclosure.
-revenue	not disclosed								Statement of operations (rows 534-555) has no revenue or net sales line, only operating expenses; MD&A rows 403-404 state revenues from ongoing operations of $-0- in 2009 and 2008 (not taken, as not a statement line).
-interest_or_investment_income	not disclosed								Statement of operations rows 534-555 shows only Interest expense, net (38,146) and Rental income (2008 only); no interest or investment income line; no search hits.
-cash_from_operations	found	2,076	negative	units	USD	2009-12-31	12	602	Total including discontinued operations (entry 302 ruling): Net cash used in operating activities (2,076); continuing (2,176) row 600 plus discontinued 100 row 601; scale not stated so units.
-capital_expenditure	not disclosed								Cash flow statement rows 583-626 has no capital expenditure line; investing activities for 2009 are dashes (rows 605-607); no search hits.

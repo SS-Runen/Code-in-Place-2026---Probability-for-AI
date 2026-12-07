@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,368.1	positive	millions	USD	2016-08-31		2399	Consolidated Balance Sheet (rows 2378-2399), August 31, 2016 column; the 291.9 picked by one program is net assets, not total assets
-total_liabilities_and_equity	not disclosed								Balance sheet is in net-assets form: rows 2399-2438 show total assets, total liabilities (2,076.2) and net assets 291.9 (equity on the next page) but print no closing total of liabilities plus equity; the 291.9 picked by programs is total equity; read rows 2378-2438
-equity	found	291.9	positive	millions	USD	2016-08-31		2437	Total equity incl. non-controlling interest 5.4 (shareholders funds 286.5), printed without label at row 2437 and equal to Net assets at row 2421; the -365.7 picked by programs is only the shareholder deficit line
-revenue	found	856.0	positive	millions	USD	2016-08-31	12	2332	Consolidated Income Statement, year ended August 31, 2016
-cash_from_operations	found	125.1	positive	millions	USD	2016-08-31	12	2542	Net cash generated from operating activities, after interest and tax paid; 221.5 at row 2538 is cash generated from operations before those payments
-capital_expenditure	found	94.3	negative	millions	USD	2016-08-31	12	2547	Acquisition of property, plant and equipment; purchase of intangible assets (1.4) at row 2545 not taken

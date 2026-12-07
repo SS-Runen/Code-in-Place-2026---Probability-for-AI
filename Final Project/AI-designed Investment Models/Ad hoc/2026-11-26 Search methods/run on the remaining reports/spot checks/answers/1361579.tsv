@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	13,489	positive	thousands	USD	2009-12-31		3214	Consolidated balance sheet line Property, plant and equipment, net; ties to note row 4160
-interest_or_investment_income	found	220	positive	thousands	USD	2009-12-31	12	3265	Consolidated statements of operations line Interest income, year 2009
-net_income	found	7,915	positive	thousands	USD	2009-12-31	12	3272	Net income attributable to Virtual Radiologic Corporation (owners part); total net income 7,893 at row 3270 and cash flow start row 3346; total assets 94,462 = liabilities and equity 94,462 tie
-cash_from_operations	found	25,975	positive	thousands	USD	2009-12-31	12	3363	Net cash provided by operating activities, consolidated cash flow statement, 2009
-capital_expenditure	found	5,775	negative	thousands	USD	2009-12-31	12	3365	Purchases of property, plant and equipment, printed in brackets

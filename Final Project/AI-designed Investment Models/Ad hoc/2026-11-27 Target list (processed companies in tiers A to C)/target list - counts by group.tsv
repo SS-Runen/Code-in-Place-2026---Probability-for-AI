@@ -1,7 +1,0 @@
-group	processed_so_far	companies	tier_A	tier_B	tier_C	home_economies	in_the_united_states	with_a_profit_figure	with_a_symbol_in_the_key	different_symbols	of_them_in_the_provider_list	training_side
-profit by fiscal year in the table	yes	15179	13679	721	779	40	12495	15179	8706	10854	10291	12145
-report text, read by an agent	yes	894	799	38	57	30	680	887	76	82	82	702
-report text, no request to an agent written	yes	37	34	0	3	4	31	37	2	2	2	30
-tagged facts, no profit by fiscal year	yes	1370	1266	36	68	25	1199	0	407	740	653	1097
-statement files only	yes	10	8	1	1	4	7	0	2	2	2	9
-report text, waiting for an agent read	no	715	638	33	44	28	542	0	49	51	51	571

@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	638	positive	units	USD	2010-12-31		543	Property, Plant & Equipment, net on the consolidated balance sheet (rows 531-562); the 2G,4 before 638 are note references; the program pick 2 is a note reference
-revenue	found	14,655,224	positive	units	USD	2010-12-31	12	571	Sales on the consolidated statement of operations (rows 566-588) for the year ended 2010-12-31
-cash_from_operations	found	528,334	positive	units	USD	2010-12-31	12	637	Cash Sourced/(Used) in Operating Activities on the consolidated cash flow statement (rows 626-650); equals the reconciliation total at row 675; net income 183,111 at row 588 ties through the reconciliation
-capital_expenditure	found	0	positive	units	USD	2010-12-31	12	640	Purchase of Property, Plant, and Equipment printed as a dash for 2010 (24,947 in 2009); printed as a dash

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	18,631,912	positive	units	USD	2010-12-31	12	708	Net revenues line of consolidated statements of operations (F-5)
-interest_or_investment_income	found	32,605	positive	units	USD	2010-12-31	12	723	Interest income line in other income (expense)
-net_income	found	2,424,944	negative	units	USD	2010-12-31	12	730	Net loss attributable to Ophthalmic Imaging Systems; total net loss incl. noncontrolling interest is 2,472,359 (row 728)
-cash_from_operations	found	3,269,151	negative	units	USD	2010-12-31	12	805	Net cash used in operating activities, consolidated cash flow statement (F-8)
-capital_expenditure	found	267,885	negative	units	USD	2010-12-31	12	808	Acquisition of furniture and equipment

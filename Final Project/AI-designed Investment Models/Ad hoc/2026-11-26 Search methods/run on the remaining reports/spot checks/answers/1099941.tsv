@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed			units	USD	2017-10-31			Investment company balance sheet (row 1215-1242) has no property or equipment line
-revenue	found	20,104,100	positive	units	USD	2017-10-31	12	1482	Total operating income of the consolidated Statements of Operations; 173687 is an investee's statement and 1137844 is only a fee sub-line
-capital_expenditure	not disclosed			units	USD	2017-10-31	12		Cash flow statement (rows 1535-1558) has no purchase of property and equipment line; purchases are of investments

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2010-03-31			No property, plant or equipment line on the balance sheet (only prepaid expenses as an asset, printed as a dash for 2010-03-31).
-revenue	found	0	positive	units	USD	2010-03-31	3	125	Printed as a dash for the three months ended March 31, 2010 (REVENUE row).
-interest_or_investment_income	not disclosed				USD	2010-03-31			No interest or investment income line in the statement of operations.
-net_income	found	5,000	negative	units	USD	2010-03-31	3	147	NET (LOSS) for the three months ended March 31, 2010, printed in brackets; nine months figure is (10,000).
-cash_from_operations	found	5,500	negative	units	USD	2010-03-31	9	184	Net cash (used) by operating activities, nine months ended March 31, 2010; label starts on row 183 and the number is on row 184.
-capital_expenditure	not disclosed				USD	2010-03-31			No purchase of property or equipment line in the cash flow statement.

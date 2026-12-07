@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed								Read income statement rows 999-1023 (consolidated statements of operations): no interest, investment or dividend income line; only "Other expense, net 841" (row 1013); search hits listed no rows for this item
-net_income	found	2,396	negative	thousands	USD	2009-12-31	12	1016	Net (loss) income, consolidated statements of operations; ties to cash flow statement first line row 1072 and equity statement row 1054

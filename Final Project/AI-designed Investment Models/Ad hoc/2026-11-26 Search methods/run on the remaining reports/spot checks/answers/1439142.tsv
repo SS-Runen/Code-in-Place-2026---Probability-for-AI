@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 268-287) shows only cash as an asset; no property or equipment line
-revenue	found	0	positive	units	USD	2010-04-30	12	297	Sales printed as a dash for the year ended April 30 2010
-interest_or_investment_income	not disclosed								Income statement shows only interest expense (row 307); no interest or investment income line
-net_income	found	78,059	negative	units	USD	2010-04-30	12	309	Net loss in brackets; ties to first line of cash flow row 339
-cash_from_operations	found	34,914	negative	units	USD	2010-04-30	12	344	Net cash used in operating activities in brackets
-capital_expenditure	found	0	positive	units	USD	2010-04-30	12	345	Investing activities printed as a dash; no capital expenditure line

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	359,050	positive	thousands	USD	2009-12-31	12	2065	Net revenue in Consolidated and Combined Statements of Operations (rows 2058-2092); the patterns pick 72582 is wrong
-cash_from_operations	found	4,488	positive	thousands	USD	2009-12-31	12	2181	Net cash provided by (used in) operating activities, consolidated cash flow statement (row 2149 on); net loss row 2155 ties to income statement row 2083; no discontinued operations line
-capital_expenditure	found	94,473	negative	thousands	USD	2009-12-31	12	2184	Purchases of property, plant and equipment, printed in brackets; single main capex line; balance sheet checked rows 2006-2050 (total assets 1,068,380 equals total liabilities and equity)

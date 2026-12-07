@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	129,583	positive	thousands	USD	2009-12-31	12	1887	Total revenues, consolidated statements of income, 2009 column
-interest_or_investment_income	found	10,531	positive	thousands	USD	2009-12-31	12	1901	Interest income under other income, 2009 column
-net_income	found	32,460	positive	thousands	USD	2009-12-31	12	1906	Net income; ties to first line of cash flow statement row 1968
-cash_from_operations	found	58,250	positive	thousands	USD	2009-12-31	12	1987	Net cash provided by operating activities, 2009 column of the consolidated cash flow statement
-capital_expenditure	found	2,789	negative	thousands	USD	2009-12-31	12	1994	Purchase of property and equipment, printed in brackets, 2009 column

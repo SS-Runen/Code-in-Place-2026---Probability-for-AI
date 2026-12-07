@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	166.0	positive	millions	USD	2010-03-31		87	Balance sheet of BWAY Holding Company (row 76 heading), Property, plant and equipment, net, March 31, 2010
-revenue	found	248.0	positive	millions	USD	2010-03-31	3	119	Net sales, three months ended March 31, 2010, income statement of BWAY Holding Company (row 114 heading); six months were 467.0
-interest_or_investment_income	not disclosed								Row 125 is Interest, net 8.8 inside costs and expenses (net interest expense); income statement rows 114-135 read, no interest or investment income line
-net_income	found	4.4	positive	millions	USD	2010-03-31	3	132	Net income, three months ended March 31, 2010; six months were 5.2 (row 146 of the cash flow statement)

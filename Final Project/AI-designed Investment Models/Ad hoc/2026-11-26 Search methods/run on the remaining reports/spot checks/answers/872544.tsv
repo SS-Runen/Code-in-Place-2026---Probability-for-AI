@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed							1272	Balance sheet (rows 1260-1290) has no property, plant or equipment line; only cash, money market funds, receivables, prepaid expenses
-cash_from_operations	found	1,077,635	positive	units	USD	2010-12-31	12	1380	Total including discontinued operations; continuing operations alone 1,214,563 at row 1366 (the programs' pick)
-capital_expenditure	not disclosed							1381	Investing activities (rows 1381-1384) show only proceeds from sale of assets and increase in money market funds; no capital expenditure line

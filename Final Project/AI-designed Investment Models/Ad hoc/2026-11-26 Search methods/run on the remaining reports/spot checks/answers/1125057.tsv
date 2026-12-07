@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 5247-5307) prints two separate net lines, properties 3,241,956 (row 5267) and other property and equipment 15,462 (row 5270), and no combined total; per the item rule of parts without a total answered not disclosed. Rows read 5247-5307 and 5805-5817.
-revenue	found	685,416	positive	thousands	USD	2009-12-31	12	5323	Total revenues, consolidated statement of operations (rows 5315-5354); ties to the selected data row 2634.
-interest_or_investment_income	not disclosed								Statement of operations rows 5315-5354 shows no interest or investment income line: interest (79,017) is an expense and other income of 2,447 is not labelled interest or investment income; the only hit (row 10077) is a definition of EBITDAX.
-net_income	found	81,135	negative	thousands	USD	2009-12-31	12	5346	Owners' part: net loss attributable to EAC stockholders; consolidated net loss including noncontrolling interest is (97,887) at row 5344; ties to the first line of the cash flow statement (row 5426) and equity statement (row 5410).

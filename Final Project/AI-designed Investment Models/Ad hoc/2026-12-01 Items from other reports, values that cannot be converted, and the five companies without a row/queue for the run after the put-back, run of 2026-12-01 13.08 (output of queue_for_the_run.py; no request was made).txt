@@ -1,7 +1,0 @@
-queue | rows 8181 | rows of the 1 companies left out 0 | rows kept 8181 | rows of the file of 22:40 on 2026-11-30 8071 | of them, rows of companies left out since 0
-queue | the queue as it was drawn | symbols still to fetch 9782 | the first 425 symbols reach rank 522 | companies among them 391 | of the 425 symbols, for companies left out 0
-queue | the file of 22:40 on 2026-11-30 | symbols still to fetch 9649 | the first 425 symbols reach rank 524 | companies among them 391 | of the 425 symbols, for companies left out 0
-queue | the queue without the companies left out | symbols still to fetch 9782 | the first 425 symbols reach rank 522 | companies among them 391 | of the 425 symbols, for companies left out 0
-coverage | rows of the new queue still to fetch whose company is not covered now 0 | companies of the queue 8181
-the loop's own reading | the file of 22:40 on 2026-11-30 | rows to fetch that the loop reads 8071 | rows it passes over because their company is listed 0
-written | Processed data/Price collection/price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv | rows 8181 | rows to fetch that the loop reads 8181 | the same rows as from the file of 22:40 False | SHA-256 begins 54c93d2452c5ca14

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	13,759	positive	units	CAD	2010-09-30		629	Consolidated balance sheet (rows 619-644), 2010 column; statement says expressed in Canadian dollars; ties to row 644
-total_liabilities_and_equity	found	13,759	positive	units	CAD	2010-09-30		644	Total liabilities and shareholders' deficiency, 2010 column; equals total assets
-equity	found	101,220	negative	units	CAD	2010-09-30		643	Total shareholders' deficiency printed in brackets; ties to row 705 of the equity statement
-physical_assets	found	13,000	positive	units	CAD	2010-09-30		628	Mineral properties (Note 4), the only non-current asset line; no separate property, plant and equipment line on the balance sheet
-revenue	not disclosed								Income statement (rows 653-681) has no revenue line, only expenses and other items; the selected data table row 120 prints Revenue Nil and row 202 says no sales revenue, but the statement itself shows none
-capital_expenditure	found	0	positive	units	CAD	2010-09-30	12	734	Purchase of equipment printed as a dash for year ended 2010 (cash flow statement rows 710-738); amount appears only in the 2008 column

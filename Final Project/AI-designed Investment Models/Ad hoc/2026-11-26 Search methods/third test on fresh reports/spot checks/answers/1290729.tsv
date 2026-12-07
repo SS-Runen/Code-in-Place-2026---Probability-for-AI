@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	23,795	positive	thousands	USD	2009-12-31		1446	Consolidated balance sheet, 2009 column (columns are 2008 then 2009)
-total_liabilities_and_equity	found	23,795	positive	thousands	USD	2009-12-31		1477	Consolidated balance sheet, 2009 column
-equity	found	23,780	positive	thousands	USD	2009-12-31		1476	Total stockholders' equity, 2009 column
-physical_assets	found	0	positive	thousands	USD	2009-12-31		1440	Property, plant and equipment net printed as a dash for 2009 (223,034 in 2008 column); printed as a dash
-cash_from_operations	found	18,931	positive	thousands	USD	2009-12-31	12	1557	Net cash provided by operating activities, 2009 column
-capital_expenditure	found	13,902	negative	thousands	USD	2009-12-31	12	1559	Purchases of property, plant and equipment, printed in brackets, 2009 column

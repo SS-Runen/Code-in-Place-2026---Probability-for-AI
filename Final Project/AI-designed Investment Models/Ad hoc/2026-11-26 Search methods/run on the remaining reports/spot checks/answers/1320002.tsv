@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	571,947,519	positive	units	USD	2009-12-31		2384	Consolidated balance sheet F-2 (rows 2364-2406); unlabeled total after Other assets; ties to total liabilities and equity at row 2406; rows 4099 and 4103 are the parent-only statements
-total_liabilities_and_equity	found	571,947,519	positive	units	USD	2009-12-31		2406	Consolidated balance sheet; unlabeled closing total after Total stockholders' equity 60,816,841; equals total assets
-physical_assets	found	15,590,120	positive	units	USD	2009-12-31		2377	Premises and equipment, net on the consolidated balance sheet; row 4097 is the parent-only statement; Premises held for sale 1,080,000 (row 2378) not included
-revenue	not disclosed							2410	Bank holding company; no total revenue line; legitimate missing item (entry 344). Read consolidated statements of operations rows 2410-2458: only total interest income, net interest income and total noninterest income lines are printed
-interest_or_investment_income	found	23,400,810	positive	units	USD	2009-12-31	12	2419	Unlabeled total interest income line of the consolidated statements of operations (rows 2413-2419); matches Total interest income $23,401 thousand at row 1268; row 2424 is net interest income
-cash_from_operations	found	2,436,597	positive	units	USD	2009-12-31	12	2539	Consolidated statements of cash flows F-6; row 4143 is the parent-only statement
-capital_expenditure	found	691,749	negative	units	USD	2009-12-31	12	2550	Purchases of premises and equipment, printed in brackets; consolidated statements of cash flows; row 4146 is the parent-only statement

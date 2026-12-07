@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	358,359	positive	thousands	USD	2010-12-31		1595	Total fixed assets net (vessels 311,144 + vessels under construction 46,618 + other fixed assets 597)
-revenue	found	97,848	positive	thousands	USD	2010-12-31	12	1635	Total of REVENUES block (voyage revenue 100,632 + FFA loss 4,342 + imputed deferred revenue 1,558); unlabeled subtotal line
-capital_expenditure	found	40,196	negative	thousands	USD	2010-12-31	12	1713	Additions to vessel cost (excluding sellers credit) printed in brackets; separate line advances for vessels acquisition and under construction 46,618 not taken as main line

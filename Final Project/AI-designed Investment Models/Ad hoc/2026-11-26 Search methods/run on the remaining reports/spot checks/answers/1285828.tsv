@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	4,337,340	positive	units	USD	2010-06-30		1049	Consolidated Balance Sheets, rows 1039-1064; no scale stated; ties to row 1064
-total_liabilities_and_equity	found	4,337,340	positive	units	USD	2010-06-30		1064	Total Liabilities and Stockholders' Deficit; equals total assets
-equity	found	8,412,871	negative	units	USD	2010-06-30		1063	Total Stockholders' Deficit printed in brackets; also ties to row 1108 of the statement of changes; 12,750,211 liabilities minus 8,412,871 deficit gives total
-physical_assets	found	53,094	positive	units	USD	2010-06-30		1048	Equipment - net on balance sheet; agrees with note 4 net equipment row 1414
-interest_or_investment_income	found	1,166,794	positive	units	USD	2010-06-30	12	1079	Finance Income line of Statements of Operations (income from sales-type leases financing); only interest-like income line shown; year ended June 30, 2010

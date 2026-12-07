@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Business development company; statement of assets and liabilities (rows 1158-1195) has no property, plant and equipment line; hit rows 718, 1389, 1465, 1497 are text or industry labels not a balance sheet line
-revenue	not disclosed								Business development company (closed-end investment fund); no total revenue line; legitimate missing item (entry 344). Statement of operations rows 1199-1249 prints Total investment income 18,704,260 (row 1216), not a line named revenue; not taken
-capital_expenditure	not disclosed								Business development company; cash flow statement rows 1284-1330 has purchases of investments but no purchase of property, plant and equipment line; no search hits

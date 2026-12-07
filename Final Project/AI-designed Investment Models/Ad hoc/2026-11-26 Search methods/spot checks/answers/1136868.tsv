@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	166,523	positive	units	USD	2009-12-31		374	Fixed assets net on consolidated balance sheet; full dollars printed, no scale words; row 717 pick not the statement
-interest_or_investment_income	found	71	positive	units	USD	2009-12-31	12	411	Interest income line in statement of operations
-net_income	found	11,264,849	negative	units	USD	2009-12-31	12	417	NET LOSS printed in brackets

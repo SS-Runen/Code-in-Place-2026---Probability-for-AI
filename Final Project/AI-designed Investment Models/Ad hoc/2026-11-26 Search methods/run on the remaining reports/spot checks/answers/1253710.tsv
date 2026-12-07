@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	59,563	positive	thousands	USD	2011-06-30		1160	Net oil and gas properties (successful efforts); fixed assets and other, net 1,085 (row 1161) is a separate line and no total of the two is printed, so only the oil and gas line is taken
-interest_or_investment_income	not disclosed								Read income statement rows 1193-1232 and cash flow rows 1266-1313: no interest or investment income line; row 1213 is interest expense and other (expense)
-net_income	found	185,701	negative	thousands	USD	2011-06-30	12	1222	Net loss for year ended June 30 2011 (equals loss from continuing operations; no discontinued operations in 2011); ties to cash flow row 1270
-cash_from_operations	found	2,576	positive	thousands	USD	2011-06-30	12	1291	Net cash provided by (used in) operations, year ended June 30 2011
-capital_expenditure	found	1,992	negative	thousands	USD	2011-06-30	12	1293	Additions to oil and gas properties, fixed assets and other (main investing outflow line)

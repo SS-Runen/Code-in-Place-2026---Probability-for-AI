@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	64,000	positive	units	USD	2015-12-31		579	Balance sheet line "Tower Park Marina, net (Note 2)"; the program pick 253000 at row 915 is not a balance sheet line
-interest_or_investment_income	not disclosed								Income statement shows only slip rental, dry storage, fuel service and other income; no interest or investment income line
-capital_expenditure	found	32,000	negative	units	USD	2015-12-31	12	661	Cash flow line "Improvements to marina facilities" printed in brackets; the only investing line

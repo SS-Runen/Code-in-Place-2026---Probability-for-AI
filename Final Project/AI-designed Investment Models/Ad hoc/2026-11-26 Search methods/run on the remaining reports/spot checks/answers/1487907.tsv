@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2011-05-31		41	printed as a dash on the balance sheet of the 10-Q for the quarter ended May 31, 2011 (shell company, no assets)
-total_liabilities_and_equity	unclear					2011-05-31		51	the closing total line is printed with "$ $" and no number or dash; total liabilities (row 44) and total shareholders' deficit (row 50) are both printed as dashes and total assets is a dash, so the total is implied as nil but not printed
-equity	found	0	positive	units	USD	2011-05-31		50	TOTAL SHAREHOLDERS' DEFICIT printed as a dash for May 31, 2011 (prior year column (243))
-physical_assets	not disclosed							41	no property, plant and equipment line; the balance sheet (rows 37 to 51) shows only TOTAL ASSETS printed as a dash
-interest_or_investment_income	not disclosed							54	income statement rows 54 to 64 show revenues, general and administrative expenses and net loss only; no interest or investment income line
-capital_expenditure	not disclosed							78	cash flow statement rows 67 to 87: investing activities rows 78 to 80 printed as dashes with no line for purchases of property or equipment

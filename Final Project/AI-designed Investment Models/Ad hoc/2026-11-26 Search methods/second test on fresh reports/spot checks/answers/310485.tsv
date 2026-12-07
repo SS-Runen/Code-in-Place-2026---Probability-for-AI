@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	20,927	positive	thousands	USD	2009-12-31		1305	Balance sheet total, unlabelled line after net investment property; statements say in thousands
-total_liabilities_and_equity	found	20,927	positive	thousands	USD	2009-12-31		1320	Closing total of Liabilities and Partners' Deficit
-equity	found	24,478	negative	thousands	USD	2009-12-31		1319	Total partners' deficit (general plus limited partners), printed in brackets
-physical_assets	found	19,841	positive	thousands	USD	2009-12-31		1304	Investment property net of accumulated depreciation (49,117 less 29,276); the 2,093 is land only
-interest_or_investment_income	not disclosed				USD	2009-12-31	12	1358	Statement of operations shows only rental income and other income; no interest or investment income line
-capital_expenditure	found	1,545	negative	thousands	USD	2009-12-31	12	1460	Property improvements and replacements, investing section of the cash flow statement

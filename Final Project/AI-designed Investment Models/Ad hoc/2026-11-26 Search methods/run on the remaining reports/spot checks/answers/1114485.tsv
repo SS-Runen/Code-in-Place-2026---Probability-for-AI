@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Statement of Financial Condition (rows 2144-2174) has no property, plant or equipment line; Item 2 (row 759) says the Registrant uses no physical properties
-revenue	not disclosed								Commodity trading trust (fund); no total revenue line; legitimate missing item (entry 344). Statement of Operations rows 2179-2207 read
-interest_or_investment_income	found	94,974	positive	units	USD	2010-12-31	12	2199	Total investment income line of the Statements of Operations; its part Interest income is 90,271 at row 2196; statement prints no scale word so units
-net_income	found	3,817,397	positive	units	USD	2010-12-31	12	2205	Statements of Operations NET INCOME (LOSS) for 2010; ties to cash flow row 2217 and to changes in capital row 2262; the Item 6 heading says dollars in thousands but its numbers are the same full-dollar figures
-cash_from_operations	found	12,681,956	positive	units	USD	2010-12-31	12	2228	Net cash from (for) operating activities for 2010, Statements of Cash Flows rows 2213-2242; no scale word printed so units
-capital_expenditure	not disclosed								Statements of Cash Flows rows 2216-2228 read: no purchase of property or equipment (only purchases of fixed income securities at row 2226, an operating line); Item 1 row 851 says the trust makes no capital expenditures

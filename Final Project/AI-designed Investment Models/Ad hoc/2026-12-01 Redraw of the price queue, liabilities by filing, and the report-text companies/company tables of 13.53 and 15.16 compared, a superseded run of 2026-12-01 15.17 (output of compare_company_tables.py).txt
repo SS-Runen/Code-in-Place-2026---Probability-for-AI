@@ -1,8 +1,0 @@
-earlier | Tables of measures, company tables of the build of 2026-12-01 13.53 for 16,170 companies (superseded 2026-12-01, no column naming every report of a row, no liabilities read again from report text, and built on the item values of 13.42)
-later | Tables of measures
-table by fiscal year | columns the same False | rows earlier 130921 | rows later 130921 | the same companies and fiscal year ends True
-cells that differ | columns with a difference 0 | cells 0
-table from report text | company measures from report text.tsv | the same bytes False
-table from report text | company values from report text.tsv | the same bytes False
-report of a row against the report of its profit (Processed data/Company profit) | earlier | rows with a profit 129087 | of them naming another report 59 | by the outcome of stage 6 in force {'corrected: the row is read from another annual report': 33, 'no outcome in the table of stage 6 in force': 26}
-report of a row against the report of its profit (Processed data/Company profit) | later | rows with a profit 129087 | of them naming another report 59 | by the outcome of stage 6 in force {'corrected: the row is read from another annual report': 33, 'no outcome in the table of stage 6 in force': 26}

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	62,212,252	positive	units	USD	2009-12-31	12	1043	Sales line of the consolidated statements of operations (rows 1038-1078); no total revenue line other than Sales
-interest_or_investment_income	found	17,448	positive	units	USD	2009-12-31	12	1054	Interest income under Other Income (Expenses); dividend income for 2009 printed as a dash (row 1058)
-net_income	found	577,003	negative	units	USD	2009-12-31	12	1068	Owners part chosen: Net income (loss) attributable to Worldwide; total incl. non-controlling interest is (172,744) at row 1066; ties to equity statement row 1107
-cash_from_operations	found	4,961,546	positive	units	USD	2009-12-31	12	1145	Net cash provided by operating activities, consolidated cash flow statement (rows 1114-1163); starts from net income (172,744) at row 1120; no discontinued line
-capital_expenditure	found	2,116,197	negative	units	USD	2009-12-31	12	1147	Capital expenditures line in investing activities, printed in brackets

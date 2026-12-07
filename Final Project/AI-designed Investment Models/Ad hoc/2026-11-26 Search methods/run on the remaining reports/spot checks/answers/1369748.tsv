@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	484,119	positive	units	USD	2010-08-31	12	2169	Consolidated statements of operations (F-3), line Revenue, net; scale not stated so units; ties to MD&A text at row 1180
-cash_from_operations	found	3,228,128	negative	units	USD	2010-08-31	12	2237	Consolidated statements of cash flows (F-4), Net cash used in operating activities; independent reader pick 0 at row 2236 is wrong (that row is discontinued operations, dash for 2010); net loss -4,527,840 plus adjustments reconciles to -3,228,128

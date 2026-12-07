@@ -1,2 +1,0 @@
-run | picks 927 | to read now 926 | output folder Processed data/Values from report text/liabilities read again on 2026-12-01 | name of each fetched file begins 'liabilities read again' | pause 3.0 seconds
-companies asked for | 926 | skipped, already in the output | 1

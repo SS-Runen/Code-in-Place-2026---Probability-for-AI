@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	251,217	positive	thousands	USD	2010-06-30		123	Balance sheet Capital section shows only Retained earnings 251,217 (equals Ending capital balance row 161); no separate total line; Dollars in Thousands
-net_income	found	24,106	positive	thousands	USD	2010-06-30	3	158	Quarterly report; three months ended June 30 2010 column; nine months is 52,511

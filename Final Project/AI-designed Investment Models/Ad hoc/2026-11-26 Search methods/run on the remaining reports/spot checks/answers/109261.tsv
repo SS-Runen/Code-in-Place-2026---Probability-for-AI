@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Consolidated balance sheet (rows 1902-1943) has no property and equipment line; Note 5 (rows 2673-2682) says properties and equipment are included in other assets, total 54,354 thousand at 2009-12-31; not a balance sheet line. Program pick 66829 (row 1459) not found on the statement.
-interest_or_investment_income	found	85,514	positive	thousands	USD	2009-12-31	12	1958	Net investment income on the consolidated statements of operations (rows 1951-1982), year ended 2009-12-31

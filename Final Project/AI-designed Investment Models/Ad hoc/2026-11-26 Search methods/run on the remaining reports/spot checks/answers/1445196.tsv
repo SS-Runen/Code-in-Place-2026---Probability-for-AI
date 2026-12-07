@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-05-31	12	1251	printed as a dash; statements of operations (rows 1244-1259); exploration stage company with no revenue; expressed in US dollars (note 2a, row 1394)
-interest_or_investment_income	not disclosed								no interest, investment or dividend income line in the statement of operations (rows 1244-1259); supplemental disclosures show interest paid as a dash
-net_income	found	132,651	negative	units	USD	2010-05-31	12	1259	NET LOSS printed in brackets; equals first line of cash flow statement (row 1334); owners' part not shown separately
-cash_from_operations	found	100,664	negative	units	USD	2010-05-31	12	1343	Net cash used by operating activities printed in brackets; no discontinued operations; first-column pick of programs is right, 297,377 is the inception-to-date column
-capital_expenditure	not disclosed								cash flow statement rows 1326-1354 read: investing section shows only acquisition of subsidiary (inception-to-date column), no cash paid for property and equipment; balance sheet property and equipment of 424 (row 1216) is not a cash paid line

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	13,764,886	positive	units	USD	2009-12-31	12	2293	NET SALES line of the consolidated statements of operations (rows 2287-2332); statement states no scale
-net_income	found	2,976,892	positive	units	USD	2009-12-31	12	2317	net income attributable to HFGB common stockholders (owners' part; label starts row 2316, number on row 2317); total net income 3,042,860 at row 2314; matches first line of cash flow statement row 2387
-cash_from_operations	found	565,623	positive	units	USD	2009-12-31	12	2409	net cash provided by operating activities including discontinued operations (continuing 548,870 row 2407 plus discontinued 16,753 row 2408)

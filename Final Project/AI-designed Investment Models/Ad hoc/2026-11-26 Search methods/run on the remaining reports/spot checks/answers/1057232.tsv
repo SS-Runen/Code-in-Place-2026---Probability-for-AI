@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,380,000	positive	units	USD	2010-12-31	12	652	Consolidated Statements of Operations (rows 649-667) prints full dollars with no scale words; the selected-data table (row 271) shows the same 1,380 in thousands
-interest_or_investment_income	not disclosed								Read the Consolidated Statements of Operations rows 649-667: only Interest expense (row 662), Other (row 663) and Total other income (expense); no interest, investment or dividend income line; search hits listed 0 rows
-net_income	found	1,034,000	negative	units	USD	2010-12-31	12	667	Net loss line of the Consolidated Statements of Operations; ties to row 711 (cash flow statement first line) and row 699 (equity statement); no owners-only split shown

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 55-79 show only cash and subscriptions receivable as assets; no property or equipment line (shell company)
-revenue	found	0	positive	units	USD	2010-12-31	3	88	Printed as a dash for the three months ended 2010-12-31 (also a dash for nine months and inception to date); MD&A row 169 says no revenues; the program pick of 4 at row 47 is a table of contents page number
-interest_or_investment_income	not disclosed								Statement of operations rows 83-93 shows only revenues, operating expenses and net loss; no interest or investment income line
-net_income	found	4,512	negative	units	USD	2010-12-31	3	90	Net loss for the three months ended 2010-12-31 (quarterly report: three months used); nine months 34,541, inception to date 35,866
-cash_from_operations	found	33,116	negative	units	USD	2010-12-31	9	109	Net cash used in operating activities for the nine months ended 2010-12-31 (cash flow statement shows nine months and inception to date, both 33,116); ties: -34,541 + 1,425 = -33,116, and cash 6,884 equals balance sheet cash
-capital_expenditure	not disclosed								Cash flow statement rows 98-122 has no investing activities and no capital expenditure line; supplemental non-cash activities none

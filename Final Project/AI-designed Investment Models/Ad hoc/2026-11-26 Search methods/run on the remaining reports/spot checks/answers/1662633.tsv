@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2015-12-31		594	printed as a dash; balance sheet rows 587-615; statement shows no scale words so units
-total_liabilities_and_equity	found	0	positive	units	USD	2015-12-31		613	printed as a dash; ties to total assets (dash) and to liabilities 3,750 plus deficit (3,750)
-equity	found	3,750	negative	units	USD	2015-12-31		611	Total stockholders' deficit printed in brackets
-physical_assets	not disclosed								rows read 587-615: balance sheet shows only cash; no property, plant or equipment line; no hit rows for this item
-revenue	found	0	positive	units	USD	2015-12-31	1	625	printed as a dash; period is 21 days from inception 2015-12-11 to 2015-12-31 (under one month, months cell rounded up to 1); shell company
-interest_or_investment_income	not disclosed								rows read 620-643: statement of operations shows no interest or investment income line; no hit rows
-capital_expenditure	not disclosed								rows read 669-711: cash flow statement shows no investing activities and no capital expenditure line; no hit rows

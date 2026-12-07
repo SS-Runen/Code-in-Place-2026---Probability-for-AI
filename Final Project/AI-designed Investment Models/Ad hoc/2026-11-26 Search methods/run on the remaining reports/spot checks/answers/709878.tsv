@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2010-12-31			Balance sheet (rows 4239-4284) has no property/equipment line; fixed assets sit inside Other assets 144,234 (row 4254); notes 1-27 read, no fixed-asset balance; only cash flow lines purchase of fixed assets 8,825 (row 4412) and depreciation 15,615 (row 4394)
-revenue	found	5,687,225	positive	thousands	USD	2010-12-31	12	4304	Total revenues, consolidated statements of operations; independent reader's 5,629,700 (row 4295) is net premium only, a part of revenue; ties to segment total (note 26) 5,687,225
-interest_or_investment_income	found	42,857	positive	thousands	USD	2010-12-31	12	4296	Net investment income line of the income statement; gross investment income 45,535 less expenses 2,678 per note 5 (row 5169-5171 area)

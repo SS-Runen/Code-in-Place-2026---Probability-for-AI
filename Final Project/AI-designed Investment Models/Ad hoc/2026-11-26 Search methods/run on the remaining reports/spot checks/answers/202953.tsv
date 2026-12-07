@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	3,135,000	positive	units	USD	2010-12-31		499	Real estate facilities net of accumulated depreciation (12,873,000 cost less 9,738,000); unlabeled subtotal line on the balance sheet; 10,397,000 is only the buildings line at cost
-interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12		Income statement (rows 517-528) has no interest income line; 379 thousand at row 650 is STOR-Re's net investment income, not the Partnership's
-net_income	found	5,259,000	positive	units	USD	2010-12-31	12	528	Total net income of the Partnership; limited partners' share 3,707,000 (row 530) is not the owners' total; ties to cash flow row 560
-cash_from_operations	found	6,013,000	positive	units	USD	2010-12-31	12	569	Net cash provided by operating activities; no discontinued operations
-capital_expenditure	found	101,000	negative	units	USD	2010-12-31	12	571	Additions to real estate facilities, printed in brackets

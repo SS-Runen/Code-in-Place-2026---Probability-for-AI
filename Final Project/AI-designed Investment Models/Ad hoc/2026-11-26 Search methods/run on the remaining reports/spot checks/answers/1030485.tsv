@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,547	positive	thousands	USD	2010-01-31	12	390	Consolidated Statements of Operations (rows 386-412), only revenue line is Product revenue; fiscal 2010 is a 53-week year ended January 31, 2010; programs picked row 395 (SG&A) and 757 (note), both wrong
-capital_expenditure	found	5	negative	thousands	USD	2010-01-31	12	483	Purchases of property, plant and equipment, printed (5 ) in cash flow statement rows 454-501; investing activities total (5) ties; 53-week year

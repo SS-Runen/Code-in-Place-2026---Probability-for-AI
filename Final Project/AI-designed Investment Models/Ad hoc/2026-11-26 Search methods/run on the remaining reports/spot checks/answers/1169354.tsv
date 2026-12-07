@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-12-31	12	343	Sales revenues printed as a dash for 2010 (2009: 2,545,171); statement rows 338-373 read
-net_income	found	1,156,574	negative	units	USD	2010-12-31	12	363	Net loss attributable to Dahua Inc. (owners' part); total incl. non-controlling interest is (1,445,717) at row 361; the cash flow statement starts with Net loss (1,275,632) at row 381, which does not equal the income statement figure (tie fails; unresolved in the text)
-capital_expenditure	found	177,146	negative	units	USD	2010-12-31	12	397	Cash flow statement investing line Property, plant & equipment; balance sheet and cash flow rows 299-412 read

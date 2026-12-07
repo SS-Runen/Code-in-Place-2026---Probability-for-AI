@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,482	positive	millions	USD	2009-12-31		2754	Successor consolidated balance sheet at 2009-12-31 (rows 2736-2779); ties to total liabilities and shareholders' equity 2,482; the 2,635 and 2,552 picks are from reconciliation/Canadian-US GAAP tables, not the primary statement
-total_liabilities_and_equity	found	2,482	positive	millions	USD	2009-12-31		2778	Same balance sheet; equals total assets
-equity	found	709	positive	millions	USD	2009-12-31		2775	Unlabeled subtotal under Shareholders' equity (deficit) on the balance sheet (row 2775); ties to statement of shareholders' equity row 2663 (709); the -4,189 and -1,798 picks are old or pro forma figures
-physical_assets	found	1,113	positive	millions	USD	2009-12-31		2749	Property, plant and equipment line on the balance sheet
-revenue	found	1,337	positive	millions	USD	2009-12-31	5	2576	Operating revenues of the successor five months ended 2009-12-31 (predecessor seven months to July 31 2009 was 1,735)
-interest_or_investment_income	not disclosed								Income statement rows 2569-2602 shows no interest or investment income line (only financial expenses); the interest income hit at row 3468 is a pro forma/discontinued-operations table of a prior year, not used
-net_income	found	21	positive	millions	USD	2009-12-31	5	2592	Net income of the successor five months ended 2009-12-31; ties to first line of cash flow statement row 2679 and equity statement row 2661
-capital_expenditure	found	41	negative	millions	USD	2009-12-31	5	2719	Additions to property, plant and equipment, five months ended 2009-12-31, printed in brackets

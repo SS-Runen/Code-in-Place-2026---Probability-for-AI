@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 386-414 (F-3): only asset line is Cash, total assets 7,085; no property, plant or equipment line. Hit rows 297-299, 335, 442, 443, 490 are not balance sheet lines.
-revenue	found	0	positive	units	USD	2010-12-31	12	423	REVENUES printed as a dash for year ended Dec 31 2010 (statement of expenses; development stage company). Scale not stated so units.
-interest_or_investment_income	not disclosed								Read statement of expenses rows 419-425: only lines are REVENUES, EXPENSES and NET LOSS; no interest or investment income line.
-net_income	found	29,343	negative	units	USD	2010-12-31	12	425	NET LOSS ATTRIBUTABLE TO COMMON STOCKHOLDERS (29,343); ties to cash flow row 462 and equity statement row 451. Scale not stated so units.
-capital_expenditure	not disclosed								Read cash flow statement rows 457-479: operating and financing sections only, no investing activities and no purchase of property or equipment. Program pick at row 442 is a share acquisition in the equity statement, not capital expenditure.

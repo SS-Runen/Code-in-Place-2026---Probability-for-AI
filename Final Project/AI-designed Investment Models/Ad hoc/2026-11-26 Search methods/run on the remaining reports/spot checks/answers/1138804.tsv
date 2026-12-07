@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	30,705	positive	thousands	USD	2010-06-30	3	121	Total revenue, statements of operations (rows 113-151), three months ended June 30 2010; quarterly report; row 126 (8,517) is total cost of revenue
-interest_or_investment_income	found	34	positive	thousands	USD	2010-06-30	3	139	Interest income, net, three months ended June 30 2010, statements of operations row 139; printed net
-net_income	found	1,187	positive	thousands	USD	2010-06-30	3	144	Net income (loss) three months ended June 30 2010; nine-month figure 3,319 ties to cash flow row 160; no owners/non-controlling split shown

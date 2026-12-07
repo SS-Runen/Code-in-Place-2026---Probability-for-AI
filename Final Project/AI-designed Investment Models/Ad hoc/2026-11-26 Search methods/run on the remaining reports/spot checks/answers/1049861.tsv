@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-12-31	12	241	SALES printed as a dash for 2010 (71,169 in 2009); consolidated statements of operations rows 238-255
-interest_or_investment_income	not disclosed					2010-12-31	12		Statement of operations rows 238-255 read; no interest or investment income line; the Interest line (row 246, 882,235) is an expense
-net_income	found	2,513,582	negative	units	USD	2010-12-31	12	252	NET LOSS in the statement of operations; ties to cash flow row 292 and stockholders deficit statement row 282

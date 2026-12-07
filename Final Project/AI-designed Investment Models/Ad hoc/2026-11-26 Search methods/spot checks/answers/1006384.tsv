@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	found	10,756,523	negative	units	USD	2009-12-31	12	1622	Printed as Net loss from continuing operations (no separate total line; same figure on comprehensive loss line 10,788,706 at row 1625); statements stated in US Dollars
-capital_expenditure	found	1,334,376	negative	units	USD	2009-12-31	12	1676	Line Payments to acquire property plant and equipment (row 1675) is printed as a dash for 2009 (0); the only nonzero 2009 capex line is Payment for construction in progress, taken as the main one; judgement call

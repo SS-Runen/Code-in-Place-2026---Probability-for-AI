@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 58-89 (Total Assets 1,137,841 = current assets 1,127,586 + Deposits 10,255): no property, plant or equipment line; no search hit rows for this item
-revenue	found	25,685	positive	units	USD	2010-03-31	3	98	Sales, three months ended March 31 2010 (nine months 170,986); scale not stated so units
-interest_or_investment_income	found	2,469	positive	units	USD	2010-03-31	3	107	Interest Income, three months ended March 31 2010 (nine months 12,166)
-net_income	found	579,709	negative	units	USD	2010-03-31	3	113	Net Income (Loss), three months ended March 31 2010, printed in brackets; nine months is income of 4,793,502 (row 113, also cash flow row 129); no non-controlling interest shown
-cash_from_operations	found	525,726	negative	units	USD	2010-03-31	9	142	Net Cash Used in Operating Activities, nine months ended March 31 2010 (cash flow statement shows nine months only); no discontinued operations shown
-capital_expenditure	not disclosed								Read cash flow statement rows 122-158: no investing activities section and no purchase of property or equipment line; no search hit rows for this item

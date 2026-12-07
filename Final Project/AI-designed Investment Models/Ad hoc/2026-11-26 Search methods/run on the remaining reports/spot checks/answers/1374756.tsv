@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	14,888	positive	thousands	USD	2010-03-31		102	Office properties and equipment, net, consolidated balance sheet at March 31, 2010 (rows 83-121); real estate held for investment (row 100) is a separate investment line, not taken
-revenue	not disclosed								Bank holding company (Oritani Financial); income statement rows 127-170 read; no total revenue line; legitimate missing item (entry 344)
-interest_or_investment_income	found	27,020	positive	thousands	USD	2010-03-31	3	141	Total interest income, three months ended March 31, 2010 (nine months: 78,266); quarterly report so three-month column taken
-net_income	found	5,012	positive	thousands	USD	2010-03-31	3	168	Net income, three months ended March 31, 2010 (nine months: 12,424); row 169 net income available to common stockholders is a different measure and not taken; nine-month figure ties to cash flow row 224
-capital_expenditure	found	1,709	negative	thousands	USD	2010-03-31	9	258	Purchase of fixed assets, nine months ended March 31, 2010 cash flow statement (rows 217-271); printed in brackets

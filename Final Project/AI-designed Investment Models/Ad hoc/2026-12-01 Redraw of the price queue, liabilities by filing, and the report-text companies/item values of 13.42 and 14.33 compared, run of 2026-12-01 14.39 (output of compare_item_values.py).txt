@@ -1,6 +1,0 @@
-earlier | Company item values, run of 2026-12-01 13.42 for 16,170 companies (superseded 2026-12-01, the note of a calculated value with an input from another filing did not name that filing)
-later | Company item values
-columns the same | True
-rows | compared 2092935 | left over in the earlier file 0 | left over in the later file 0
-rows in which a column differs | note | 2833 | example 1961 2015-12-31 H03 | earlier 'an input was read from another filing that states the same values as the row's report' | later 'an input was read from another filing that states the same values as the row's report: 0001264931-17-000036'
-rows that differ | calculated liabilities 2833 | other rows 0

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	19,952,422	positive	units	USD	2010-09-30	12	4611	Net Sales line of the consolidated statements of operations (F-4); no scale stated, so units; ties to MD&A net sales
-cash_from_operations	found	4,411,689	positive	units	USD	2010-09-30	12	4687	Net cash provided by (used in) operating activities, consolidated cash flow statement (F-6); no discontinued operations; first line net income 2,221,077 ties to income statement row 4626
-capital_expenditure	found	1,185,582	negative	units	USD	2010-09-30	12	4689	Addition-property, equipment, and land use rights, printed in brackets; a separate line Deposits for purchase of equipment (4,819,447) at row 4691 not taken as the main line

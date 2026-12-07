@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,095.0	positive	millions	USD	2010-03-31		1147	Consolidated balance sheet of Sensus (Bermuda 2) Ltd. at March 31, 2010; ties to total liabilities and equity (row 1173)
-total_liabilities_and_equity	found	1,095.0	positive	millions	USD	2010-03-31		1173	Consolidated balance sheet; equals total assets
-revenue	found	865.6	positive	millions	USD	2010-03-31	12	1182	Net sales, consolidated statements of operations, year ended March 31, 2010; row 717 is the selected data table (fiscal 2006 column 613.9 is an old year)
-interest_or_investment_income	not disclosed							1195	Read statement rows 1182-1201 and the cash flow statement; the only interest line is Interest expense net (43.6) in non-operating expense, not an income line; row 1294 is cash paid for interest
-net_income	found	7.5	negative	millions	USD	2010-03-31	12	1201	Net loss attributable to controlling interest (owners' part) year ended March 31, 2010; consolidated net loss (5.0) at row 1199; ties to cash flow first line (5.0) at row 1255

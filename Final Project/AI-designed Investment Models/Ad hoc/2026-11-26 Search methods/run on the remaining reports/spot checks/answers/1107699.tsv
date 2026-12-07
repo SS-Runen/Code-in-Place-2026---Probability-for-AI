@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	0	positive	units	USD	2010-12-31		363	Balance sheet has no PP&E line; Note 3 Property and Equipment net printed as $0 (after impairment); 14,231 is only the furniture and fixtures gross line. Statements for 2010 are unaudited.
-interest_or_investment_income	not disclosed						12		Income statement shows only interest expense (2,268) in other income (expense); no interest or investment income line.
-net_income	found	137,066	negative	units	USD	2010-12-31	12	287	NET LOSS printed in brackets; unaudited year ended Dec 31 2010.
-capital_expenditure	not disclosed						12		Investing activities show only a deposits line (dash for 2010) and no purchase of property or equipment.

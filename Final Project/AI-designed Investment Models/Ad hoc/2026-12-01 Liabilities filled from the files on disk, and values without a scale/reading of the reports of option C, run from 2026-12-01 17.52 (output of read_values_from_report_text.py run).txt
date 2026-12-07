@@ -1,1 +1,0 @@
-run | picks 1397 | to read now 1397 | output folder Processed data/Values from report text/current liabilities read on 2026-12-01 | name of each fetched file begins 'current liabilities' | pause 3.0 seconds

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 973-1004) shows only cash as an asset; no property, plant or equipment line (item 690 also says the company owns no plant or property)
-interest_or_investment_income	not disclosed								Statement of operations (rows 1010-1034) shows only interest expense (170,318); no interest or investment income line
-net_income	found	253,700	negative	units	USD	2010-09-30	9	1034	NET LOSS for the nine months ended 2010-09-30; ties to row 1247 of the cash flow statement; no scale words so units
-cash_from_operations	found	65,777	negative	units	USD	2010-09-30	9	1262	NET CASH FLOWS USED IN OPERATING ACTIVITIES nine months ended 2010-09-30; discontinued operations line is a dash so total equals continuing (65,777)
-capital_expenditure	not disclosed								Cash flow statement (rows 1241-1280) shows investing activities as dashes (rows 1264-1267) and no purchase of property line; no capital expenditure line

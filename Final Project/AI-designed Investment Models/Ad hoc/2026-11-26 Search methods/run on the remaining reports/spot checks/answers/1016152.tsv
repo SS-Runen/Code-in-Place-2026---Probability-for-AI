@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	650,565	positive	thousands	USD	2009-12-31		3458	Consolidated balance sheet; ties to total liabilities and equity (row 3480); the 213,514 pick (row 5093) is the parent-only column of the guarantor table
-total_liabilities_and_equity	found	650,565	positive	thousands	USD	2009-12-31		3480	Consolidated balance sheet; equals total assets
-physical_assets	found	455,523	positive	thousands	USD	2009-12-31		3452	PROPERTY AND EQUIPMENT, net as one line on the consolidated balance sheet; the pick 7 (row 5088) is the parent-only column
-revenue	found	412,377	positive	thousands	USD	2009-12-31	12	3492	REVENUES of the consolidated income statement, year ended 2009
-interest_or_investment_income	found	657	negative	thousands	USD	2009-12-31	12	3499	INTEREST INCOME printed in brackets (657 ) as a deduction below interest expense in the income statement
-net_income	found	24,626	positive	thousands	USD	2009-12-31	12	3504	INCOME AVAILABLE TO CORNELL COMPANIES, INC. (owners' part); total net income incl. non-controlling interest is 26,573 (row 3502), which ties to cash flow row 3567
-cash_from_operations	found	51,932	positive	thousands	USD	2009-12-31	12	3586	Net cash provided by operating activities 2009 on the consolidated cash flow statement; no discontinued operations line
-capital_expenditure	found	22,301	negative	thousands	USD	2009-12-31	12	3588	Capital expenditures printed in brackets (22,301 ) in investing activities

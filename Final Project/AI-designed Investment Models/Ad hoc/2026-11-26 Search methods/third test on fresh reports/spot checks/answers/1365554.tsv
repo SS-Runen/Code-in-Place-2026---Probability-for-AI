@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	23,120	positive	units	USD	2010-04-30		1409	Unlabelled total of current assets (only assets shown), balance sheet April 30 2010
-total_liabilities_and_equity	found	23,120	positive	units	USD	2010-04-30		1423	Closing total of liabilities and stockholders deficiency
-equity	found	93,097	negative	units	USD	2010-04-30		1422	Stockholders deficiency printed in brackets
-physical_assets	not disclosed			units	USD	2010-04-30		1224	No property, plant or equipment line on the balance sheet; 4,053 picked by programs is mineral property exploration costs expensed in the income statement (row 1450)
-interest_or_investment_income	not disclosed			units	USD	2010-04-30	12	1445	Income statement shows no interest or investment income line; revenue printed as a dash
-cash_from_operations	found	239,110	negative	units	USD	2010-04-30	12	1487	Unlabelled subtotal of operating activities in brackets; net loss year ended April 30 2010
-capital_expenditure	not disclosed			units	USD	2010-04-30	12	1487	No investing activities or capital expenditure line in the cash flow statement

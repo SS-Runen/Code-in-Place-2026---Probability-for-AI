@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	found	243,458	negative	units	USD	2009-12-31	12	556	Net loss for the year, consolidated statement of operations; ties to first line of cash flow statement (row 584)
-cash_from_operations	found	530,037	negative	units	USD	2009-12-31	12	597	Net cash used in operating activities; sum of adjustments ties; cash decrease (547,173) ties to cash end 401,300 at row 601
-capital_expenditure	not disclosed								Cash flow statement rows 579-601 has no investing section and no property and equipment purchase line; balance sheet and note 3 rows 512 and 712 are balances not cash paid

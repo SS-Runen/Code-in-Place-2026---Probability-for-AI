@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	3,484,154	positive	units	CAD	2010-03-31		962	Balance sheet total (unlabelled line after Property and equipment); 700,346 + 2,783,808 ties; statements say $ only, introduction rows 88 says dollars are Canadian dollars
-total_liabilities_and_equity	found	3,484,154	positive	units	CAD	2010-03-31		976	Closing total after shareholders' equity; 322,120 + 3,162,034 ties to total assets
-equity	found	3,162,034	positive	units	CAD	2010-03-31		975	Unlabelled subtotal of shareholders' equity (share capital, warrants, contributed surplus, deficit); no non-controlling interests
-physical_assets	found	2,783,808	positive	units	CAD	2010-03-31		961	Property and equipment (Note 4) as one line on the balance sheet
-revenue	found	0	positive	units	CAD	2010-03-31	12	989	Statement of loss shows heading Revenues with only Interest income printed as a dash for 2010 (row 989); no total revenue line; selected data row 105 also shows no revenue
-net_income	found	1,377,493	negative	units	CAD	2010-03-31	12	1005	Loss and comprehensive loss for the year (bracketed); ties to first line of cash flow statement row 1016
-cash_from_operations	found	1,127,031	negative	units	CAD	2010-03-31	12	1028	Unlabelled total of operating activities (-877,726 before working capital, -249,305 working capital); 1,127,031 bracketed; ties to cash change 158,336 with investing -2,673,222 and financing 3,958,589; no discontinued operations
-capital_expenditure	found	2,707,452	negative	units	CAD	2010-03-31	12	1031	Expenditures on property and equipment in investing activities (bracketed)

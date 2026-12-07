@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	4,797,711	positive	units	USD	2009-12-31	12	2287	Sales line of consolidated statements of operations; no scale stated so units
-interest_or_investment_income	not disclosed			units	USD	2009-12-31	12		No interest or investment income line in the statements of operations (only interest expense); notes not searched (no Grep available)
-cash_from_operations	found	412,459	negative	units	USD	2009-12-31	12	2367	Net cash used by operating activities; net loss 1,143,368 ties to first cash flow line
-capital_expenditure	found	8,399	negative	units	USD	2009-12-31	12	2369	Capital expenditures; equals net cash used by investing activities

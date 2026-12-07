@@ -1,5 +1,0 @@
-set of the estimate | companies with prices on disk 516 | stretch of the next run 391 (symbols 425 of 425) | positions 99
-price state | prices on disk 0 | in the stretch of the next price run 0 | later in the price queue 75 | no row in the price queue 852
-values missing within each state | later in the price queue, 3: 15 | later in the price queue, 2: 60 | no row in the price queue, 3: 377 | no row in the price queue, 2: 475
-information bits | companies with bits 927 | without 0 | smallest 0.3421 | largest 0.4743
-table | order of the reading of liabilities from report text, 2026-12-01.tsv | rows 927

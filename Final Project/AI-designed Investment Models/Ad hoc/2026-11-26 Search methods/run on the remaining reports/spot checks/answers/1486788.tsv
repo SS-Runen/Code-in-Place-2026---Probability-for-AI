@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2011-05-31		185	Balance sheet of 2011-05-31 prints $ 0; shell company; notes say all amounts in US Dollar; ties to row 197
-total_liabilities_and_equity	found	0	positive	units	USD	2011-05-31		197	Total Liabilities and Stockholder's Deficit $ 0 (liabilities 38,660 plus deficit (38,660)); ties to total assets
-equity	found	38,660	negative	units	USD	2011-05-31		196	Total Stockholder's Deficit (38,660); ties to statement of stockholder's deficit row 243
-physical_assets	not disclosed								Balance sheet rows 183-185 show only Current Assets $ 0 and Total Assets $ 0; no property, plant or equipment line
-revenue	not disclosed								Statement of operations rows 202-207 shows only general and administrative expenses; no revenue line (audit report row 173 says no revenues since inception); shell company, no revenue line
-interest_or_investment_income	not disclosed								Statement of operations rows 202-207 shows no interest or investment income line
-net_income	found	27,861	negative	units	USD	2011-05-31	12	207	Net Loss for year ended 2011-05-31 printed (27,861); ties to cash flow row 219
-capital_expenditure	not disclosed								Cash flow statement rows 216-225 shows only net loss, other payables and net cash from operating activities 0; no investing section or capital expenditure line

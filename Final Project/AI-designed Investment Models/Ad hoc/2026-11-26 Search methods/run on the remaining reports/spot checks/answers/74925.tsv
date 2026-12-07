@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	88,845	positive	units	USD	2017-12-31		570	Net fixed assets line (equipment, buildings, vehicles less accumulated depreciation); the separate Total Mining Property 278,377 (row 559; real estate 230,401 row 556 and mineral property 47,976 row 557) is a distinct line and is not included; there is no combined total of both
-interest_or_investment_income	not disclosed			units	USD	2017-12-31	12		Statement of Operations has no interest or investment income line; only Other Income 96,000 (row 611) and 5,861 (row 632), not described as interest; Interest Expense is the only interest line
-capital_expenditure	found	0	positive	units	USD	2017-12-31	12	662	Line sale (Purchase) of fixed assets printed as a dash for 2017 (21,225 purchase in 2015 only); printed as a dash

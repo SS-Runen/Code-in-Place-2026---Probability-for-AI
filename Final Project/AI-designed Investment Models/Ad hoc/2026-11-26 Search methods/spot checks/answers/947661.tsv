@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	25,885,000	positive	units	USD	2010-03-03	3	114	Total revenue, twelve weeks ended March 3, 2010 (quarterly report; about 3 months)
-interest_or_investment_income	found	42,000	negative	units	USD	2010-03-03	3	124	Line "Interest and other income, net" printed in brackets in a cost-presentation (brackets mean income); twelve weeks
-net_income	found	778,000	negative	units	USD	2010-03-03	3	131	Net income (loss) printed in brackets; twelve weeks ended March 3, 2010

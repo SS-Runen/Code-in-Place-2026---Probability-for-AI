@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-07-31	12	450	Total Revenue printed as "- 0 -" for FY2010 on the consolidated statements of operations (rows 444-470); both revenue lines also nil; statement states no scale
-cash_from_operations	found	893,003	negative	units	USD	2010-07-31	12	515	Net Cash Used in Operating Activities, FY2010, consolidated cash flow statement; net loss 3,108,468 at row 502 ties to row 468; cash change (29,564) at row 527 ties to 29,564 opening cash; no scale stated
-capital_expenditure	found	29,329	negative	units	USD	2010-07-31	12	517	Purchase of Equipment, FY2010; a separate line Development of New Medical Camera (380,893) at row 518 not taken as it is not PP&E purchase; no scale stated

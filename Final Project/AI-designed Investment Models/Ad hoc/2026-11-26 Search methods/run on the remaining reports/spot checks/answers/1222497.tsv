@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	123,247	positive	thousands	USD	2009-12-31		1597	Consolidated Balance Sheets Assets, Total Assets; ties to row 1637
-total_liabilities_and_equity	found	123,247	positive	thousands	USD	2009-12-31		1637	Total Capitalization and Liabilities, equals total assets at row 1597
-equity	found	46,708	positive	thousands	USD	2009-12-31		1611	Shareholders' Equity line; ties to equity statement balance at 2009-12-31 (row 1670); no non-controlling interest shown
-physical_assets	found	70,041	positive	thousands	USD	2009-12-31		1571	Total Plant Assets (net plant in service 69,140 at row 1569 plus construction work-in-progress 901 at row 1570); single total line for plant net of accumulated depreciation
-capital_expenditure	found	7,030	negative	thousands	USD	2009-12-31	12	1541	Investment in Fixed Assets, printed in brackets, year ended 2009-12-31

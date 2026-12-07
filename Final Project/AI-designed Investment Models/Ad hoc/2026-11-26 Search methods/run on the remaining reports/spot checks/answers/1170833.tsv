@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	5,271,000	positive	units	USD	2009-12-31		4706	Premises and equipment, net, consolidated balance sheet rows 4693-4728; Total assets 538,462,000 equals total liabilities and equity 538,462,000 (rows 4710, 4728)
-revenue	not disclosed								bank holding company; no total revenue line; legitimate missing item (entry 344); read the consolidated statement of operations rows 4734-4776 (total interest income row 4744 and total non-interest income row 4760 not taken)
-net_income	found	27,508,000	negative	units	USD	2009-12-31	12	4771	Net (loss) income, consolidated statement of operations; ties to first line of cash flow statement row 4833 and to equity statement row 4811
-cash_from_operations	found	2,279,000	positive	units	USD	2009-12-31	12	4850	Net cash provided by operating activities, consolidated cash flow statement rows 4828-4890; ending cash 58,654,000 agrees with balance sheet row 4699
-capital_expenditure	found	182,000	negative	units	USD	2009-12-31	12	4863	Purchases of premises and equipment, investing activities; the programs' 371,000 (row 4861) is acquisition of other real estate, not taken

@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	142,499	positive	thousands	USD	2010-12-31		2265	Balance sheets of Inspire Pharmaceuticals, Inc., December 31, 2010; ties to total liabilities and stockholders' equity
-total_liabilities_and_equity	found	142,499	positive	thousands	USD	2010-12-31		2283	Same balance sheet; equals total assets
-equity	found	95,238	positive	thousands	USD	2010-12-31		2282	Total stockholders' equity; 47,261 total liabilities + 95,238 = 142,499
-physical_assets	found	7,896	positive	thousands	USD	2010-12-31		2259	Property and equipment, net, balance sheet line; matches note 7 at row 2866

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 95-111) shows only cash and cash equivalents as an asset; no property, plant and equipment line
-interest_or_investment_income	not disclosed								Statement of operations (rows 117-124) shows only an Other income (expense) line printed as a dash (row 121); no interest or investment income line
-net_income	found	5	negative	units	USD	2009-12-31	12	122	Net income (loss) $ (5) for 2009; scale not stated so units; ties to cash flow row 145 and equity statement row 136
-cash_from_operations	found	5	negative	units	USD	2009-12-31	12	149	Net cash provided (used) by operating activities (5) for 2009; scale not stated so units; cash 81 to 76 ties (row 155 to 157)
-capital_expenditure	not disclosed								Cash flow statement shows investing activities as a dash (row 150) with no purchase of property line

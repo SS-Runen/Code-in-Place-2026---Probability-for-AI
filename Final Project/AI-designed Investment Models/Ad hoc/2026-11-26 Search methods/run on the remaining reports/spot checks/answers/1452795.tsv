@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	36,916	positive	thousands	USD	2009-12-31		1205	Consolidated statement of financial position (rows 1189-1224); picks of 36 and 916 were a split of 36 916; space-separated thousands printed as 36 916
-total_liabilities_and_equity	found	36,916	positive	thousands	USD	2009-12-31		1224	Same statement; equals total assets; equity 32 610 + liabilities 1 767 + 2 539 ties
-equity	found	32,610	positive	thousands	USD	2009-12-31		1223	Total equity row 1223; no non-controlling interests (dash, row 1222); tie to statement of changes in equity row 1295
-revenue	found	0	positive	thousands	USD	2009-12-31	12	1239	Total income printed as a dash for 2009 (345 in 2008); read statement rows 1234-1247
-net_income	found	632	negative	thousands	USD	2009-12-31	12	1247	Net income/(loss) printed in brackets; no owners/non-controlling split in amounts (non-controlling interests dash)
-cash_from_operations	found	182	positive	thousands	USD	2009-12-31	12	1318	Net cash provided by (used in) operating activities 2009 = 182; cash flow statement rows 1306-1333; cash end 13 ties to balance sheet
-capital_expenditure	found	0	positive	thousands	USD	2009-12-31	12	1320	Acquisition of plant property and equipment printed as a dash for 2009 (34 in 2008); construction in progress (7 109) is a separate line for trading property not taken

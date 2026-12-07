@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,208,753	positive	thousands	USD	2009-12-31		1246	Consolidated balance sheet total printed without a label; ties to row 1272
-total_liabilities_and_equity	found	2,208,753	positive	thousands	USD	2009-12-31		1272	Closing total printed without a label; equals total assets
-equity	found	974,482	positive	thousands	USD	2009-12-31		1271	Total owner's/members' equity including non-controlling interests of 169
-interest_or_investment_income	not disclosed								Read consolidated statement of operations rows 1279-1322 and balance sheet; no interest or investment income line (only interest expense row 1304); no hit rows
-net_income	found	90,665	negative	thousands	USD	2009-12-31	12	1307	Owners' part attributable to owner's/members' interests; total net loss 90,602 at row 1305; ties to cash flow first line row 1396

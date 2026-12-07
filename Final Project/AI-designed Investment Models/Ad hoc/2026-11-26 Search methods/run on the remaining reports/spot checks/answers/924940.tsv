@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	3,667	positive	thousands	USD	2010-03-31		2977	Balance sheet line "Computers, equipment, leasehold improvements and software, net" (rows 2962-3004); ties to Note 7 net total at row 3647.
-revenue	found	209,944	positive	thousands	USD	2010-03-31	12	3019	Consolidated statement of operations (rows 3011-3019), "Total revenue" incl. reimbursable expenses; net revenue is 177,245 (row 3017).

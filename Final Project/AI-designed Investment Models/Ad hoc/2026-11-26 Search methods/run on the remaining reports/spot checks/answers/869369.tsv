@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	found	15	positive	thousands	USD	2009-12-31	12	2702	Line "Interest and other" in revenues of the consolidated statements of operations (rows 2695-2732); combined line, interest not separated from other; 2008 549, 2007 1,448
-net_income	found	72,636	negative	thousands	USD	2009-12-31	12	2724	NET EARNINGS (LOSS) (72,636) in consolidated statements of operations; equals applicable to common stockholders (row 2725) and first line of cash flow statement (row 2804); no non-controlling interest line; read rows 2685-2814

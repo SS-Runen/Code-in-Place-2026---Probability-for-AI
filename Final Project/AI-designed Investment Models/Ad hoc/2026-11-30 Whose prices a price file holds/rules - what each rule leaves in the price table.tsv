@@ -1,4 +1,0 @@
-rule	pairs_with_rows	companies_with_rows	of_them_training_side	of_them_test_side	of_them_with_ended_symbols_only	months_of_prices	pairs_that_lose_their_rows	companies_that_lose_all_rows	months_that_leave
-as now: the dates of the file share a day with the company's trading dates in the key	545	516	414	102	123	64632	0	0	0
-only a company's own row counts	536	507	407	100	114	64043	9	9	589
-only a company's own row counts, and only current symbols (no ended stock tied by its name)	416	393	322	71	0	51545	129	123	13087

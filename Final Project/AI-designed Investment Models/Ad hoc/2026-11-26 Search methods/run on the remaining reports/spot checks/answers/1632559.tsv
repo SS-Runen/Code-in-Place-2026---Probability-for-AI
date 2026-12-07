@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	825,302	positive	units	CAD	2015-12-31		1212	Consolidated Statements of Financial Position, stated in Canadian dollars; ties to row 1227
-total_liabilities_and_equity	found	825,302	positive	units	CAD	2015-12-31		1227	Closing total of the same statement; equals total assets
-equity	found	739,725	positive	units	CAD	2015-12-31		1226	Total shareholders' equity including non-controlling interest 901 (row 1225); owners' part 738,824 at row 1224
-revenue	not disclosed								Consolidated statement of operations (rows 1241-1277) has no revenue line, expenses only; only the MD&A table at row 798 prints Revenue as a dash for 2015 and 2014; read rows 1196-1342 and 785-810
-interest_or_investment_income	not disclosed								No interest or investment income line in the statement of operations (rows 1241-1277); read rows 1196-1342
-net_income	found	243,705	negative	units	CAD	2015-12-31	12	1267	Owners' part of net loss (total net loss 244,834 at rows 1263 and 1269 includes non-controlling interest loss 1,129); statement of changes in equity row 1339 agrees
-cash_from_operations	found	248,731	negative	units	CAD	2015-12-31	12	1298	Net cash used in operating activities; cash flow statement starts from loss 244,834 (row 1290)
-capital_expenditure	found	1,368	negative	units	CAD	2015-12-31	12	1300	Additions to equipment, only investing line; ties to net cash used in investing activities row 1301

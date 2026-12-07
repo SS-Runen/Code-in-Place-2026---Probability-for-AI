@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	179,187	negative	units	USD	2010-12-31		216	Total deficiency in stockholders' equity
-physical_assets	not disclosed					2010-12-31		201	Balance sheet shows only cash; total assets equal cash
-revenue	found	0	positive	units	USD	2010-12-31	12	228	Fees - consulting printed as a dash for 2010
-interest_or_investment_income	not disclosed					2010-12-31	12	236	Only interest expense, net (1,442) shown; no interest income line

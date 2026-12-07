@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2012-12-31		1160	Balance sheet of Treegate Acquisition Corporation; cash only; ties to total liabilities and equity
-total_liabilities_and_equity	found	2,000	positive	units	USD	2012-12-31		1183	Total Liabilities and Stockholders' Equity; 350 + 1,650 = 2,000
-equity	found	1,650	positive	units	USD	2012-12-31		1180	Total Stockholders' Equity; ties to statement of changes in equity
-physical_assets	not disclosed				USD	2012-12-31		1160	Balance sheet shows only cash; no property or equipment line
-revenue	found	0	positive	units	USD	2012-12-31	5	1197	Printed as a dash; period July 23 2012 (inception) to Dec 31 2012
-interest_or_investment_income	not disclosed				USD	2012-12-31	5	1197	No interest or investment income line in the statement of operations
-capital_expenditure	not disclosed				USD	2012-12-31	5	1253	No investing activities in the cash flow statement

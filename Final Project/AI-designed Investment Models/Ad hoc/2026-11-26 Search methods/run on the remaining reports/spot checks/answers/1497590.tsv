@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	16,367	positive	units	USD	2010-09-30	3	102	Sales, three months ended Sept 30 2010 column of the statements of operations (10-Q); statement states no scale; nine-month figure is 97,656
-interest_or_investment_income	found	1	positive	units	USD	2010-09-30	3	108	Interest income line under non operating incomes, three months ended Sept 30 2010; statement states no scale
-net_income	found	87,063	negative	units	USD	2010-09-30	3	119	Net income (Loss) printed in brackets, three months; nine-month figure is (248,558) and ties to first line of cash flow statement at row 130
-cash_from_operations	found	47,617	negative	units	USD	2010-09-30	9	146	Line named net cash provided by operating activities printed in brackets, nine months ended Sept 30 2010; cash roll-forward ties to cash 510 at row 167
-capital_expenditure	found	38,112	negative	units	USD	2010-09-30	9	153	Acquisition of property, plant and equipment, printed in brackets, nine months ended Sept 30 2010

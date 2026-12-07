@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	85,406	positive	thousands	RMB	2010-12-31		3085	Property and equipment, net; consolidated balance sheet F-3; RMB column (a USD convenience column also printed)
-revenue	found	345,575	positive	thousands	RMB	2010-12-31	12	3124	Total net revenues 2010 RMB column
-interest_or_investment_income	found	7,507	positive	thousands	RMB	2010-12-31	12	3131	Interest income 2010; investment income line printed as a dash for 2010
-net_income	found	56,644	positive	thousands	RMB	2010-12-31	12	3140	Net income attributable to the company; equals net income at row 3138 (noncontrolling interest dash)
-cash_from_operations	found	100,200	positive	thousands	RMB	2010-12-31	12	3221	Net cash provided by operating activities 2010
-capital_expenditure	found	7,944	negative	thousands	RMB	2010-12-31	12	3227	Purchase of property and equipment 2010

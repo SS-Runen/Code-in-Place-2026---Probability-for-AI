@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	7,592,866	positive	units	USD	2010-12-31		2594	Consolidated balance sheet (rows 2578-2626), Properties, plant and equipment, net - Note 7; statement says Stated in US Dollars, no scale words so units; program pick 0 (row 2595) was wrong
-revenue	found	36,376,209	positive	units	USD	2010-12-31	12	2638	Consolidated statement of income, Sales revenue, year ended 2010-12-31 (rows 2631-2674); ties: net income 7,534,039 equals first cash flow line at row 2683
-interest_or_investment_income	not disclosed							2651	Income statement (rows 2631-2674) shows no interest or investment income line, only Other income - Note 16 of 164,488; Note 16 (row 3443) splits out bank interest income 3,883 (2010) but that is a note line not a statement line; balance sheet total assets 35,489,537 equals total liabilities and equity 35,489,537 (rows 2598 and 2626)

@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	153,558	positive	thousands	USD	2010-12-31	12	1509	Consolidated Statements of Earnings (Mercer Insurance Group), line Total revenue, year ended 2010-12-31; heading says Dollars in thousands; rows 1496-1523 read
-interest_or_investment_income	found	13,878	positive	thousands	USD	2010-12-31	12	1502	Consolidated Statements of Earnings, line Investment income, net of expenses, year 2010; heading says Dollars in thousands

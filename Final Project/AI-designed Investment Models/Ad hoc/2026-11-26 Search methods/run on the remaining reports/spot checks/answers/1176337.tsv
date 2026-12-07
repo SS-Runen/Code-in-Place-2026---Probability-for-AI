@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	7,359	positive	units	USD	2009-12-31		318	Printed "7,35 9" (stray space in the text); 8,324 + 7,359 + 11,797 = 27,480 total assets confirms 7,359
-cash_from_operations	found	69,751	negative	units	USD	2009-12-31	12	698	Net Cash Used by Operating Activities, bracketed; first line of the cash flow is net loss (235,791) as in the income statement
-capital_expenditure	found	0	positive	units	USD	2009-12-31	12	700	Payments on purchase of equipment printed as a dash for 2009; patents 4,276 and trademarks 7,521 (rows 701-702) are intangibles not PP&E

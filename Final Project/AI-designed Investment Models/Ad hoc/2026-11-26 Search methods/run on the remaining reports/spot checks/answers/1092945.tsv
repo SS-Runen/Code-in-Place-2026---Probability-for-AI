@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	2,529,356	positive	units	USD	2010-12-31	12	501	Consolidated statements of operations (audited), line REVENUES; statement states no scale, so units; also printed at row 212 in selected data; rows read 450-690
-interest_or_investment_income	not disclosed		positive	units	USD	2010-12-31	12		Statement of operations (rows 495-514) shows no interest or investment income line; only OTHER INCOME (EXPENSE), NET (523,576) at row 508, which is not interest income; no search hits for this item; notes rows 585-666 read
-net_income	found	438,374	negative	units	USD	2010-12-31	12	509	NET INCOME (LOSS) printed in brackets; ties to first line of cash flow statement row 548; only one total shown so no owners-only part; the equity statement row 539 shows a different net loss 387,689 (inconsistency inside the report, not used)
-cash_from_operations	found	41,114	negative	units	USD	2010-12-31	12	563	Line is named NET CASH PROVIDED BY OPERATING ACTIVITIES but printed in brackets (41,114); no discontinued operations total shown on the statement
-capital_expenditure	found	98,736	negative	units	USD	2010-12-31	12	566	Purchase of property and equipment, printed in brackets; equals total investing cash used row 567

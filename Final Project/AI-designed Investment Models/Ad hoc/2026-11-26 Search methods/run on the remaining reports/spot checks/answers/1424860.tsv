@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Statement of Operations (rows 1317-1331) has no revenue line, only operating expenses and net loss; MD&A table row 1030 prints Revenue as a dash and row 1042 says no revenues since inception (development stage company), but that is not the primary statement
-interest_or_investment_income	not disclosed								Statement of Operations rows 1317-1331 and cash flow rows 1383-1426 show no interest, investment or dividend income line; no search hits for it
-net_income	found	273,057	negative	units	USD	2009-12-31	12	1330	NET LOSS in Statement of Operations for year ended 2009-12-31 (printed in brackets); ties to cash flow row 1392 and equity statement row 1376; "$" taken as USD

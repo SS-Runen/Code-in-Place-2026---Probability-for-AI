@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed		positive	units	USD	2009-09-30		61	Balance sheet has no property, plant or equipment line; only Cash, Investment and Deposit (both dashes at 2009-09-30)
-revenue	found	0	positive	units	USD	2009-09-30	3	87	Printed as a dash for the three months ended 2009-09-30; nine months also a dash (row 110)
-interest_or_investment_income	found	0	positive	units	USD	2009-09-30	3	91	Line Interest and other income (expense), net printed as a dash for the three months; nine months is (69,361) at row 114
-net_income	found	42,060	negative	units	USD	2009-09-30	3	96	Net loss for the three months ended 2009-09-30; nine months net loss is (3,324,246) at row 117/209; no non-owner part shown
-cash_from_operations	found	101	negative	units	USD	2009-09-30	9	227	Printed as 101 with no sign on a line named Net cash used in operating activities; by the rule the sign is negative, but net increase in cash is also 101 (row 242) and cash rose from 137 to 238, so the printed figure may really be a cash inflow; flag for review
-capital_expenditure	not disclosed		positive	units	USD	2009-09-30	9	228	Investing activities in the nine-month statement show dashes only for 2009; no purchase of property, plant or equipment line

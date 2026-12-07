@@ -1,3 +1,0 @@
-sources | tables of pairs read 7 | pairs of a company left out and a price file named in one of them 41 | of them with the file on disk 41 | companies 36 | files 41 | of the files, also the file of a covered company 1
-sources | pairs by the rule of the company | {'R1': 26, 'R3': 1, 'R4': 14}
-written | Processed data/Companies left out/price files on disk of the 293 companies left out by 07.57 on 2026-12-01 (source files marked as dropped; none was deleted).tsv | rows 41

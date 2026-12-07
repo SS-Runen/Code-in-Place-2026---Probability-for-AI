@@ -1,7 +1,0 @@
-company measures by fiscal year.tsv | rows now 130816 | rows of the build of 21.25 130816 | rows only now 0 | rows only then 0
-company measures by fiscal year.tsv | columns now 109 | then 106 | columns added C19_current_liabilities_from_the_lines_of_the_balance_sheet C19_current_liabilities_from_the_lines_of_the_balance_sheet_usd C19_how | columns dropped none
-company measures by fiscal year.tsv | cells of the shared columns that differ | 712 | reports_of_the_values 712
-company measures by fiscal year.tsv | cells of reports_of_the_values that differ | 712 | of them equal to the old text once ', C19' is taken out of the new one | 712
-company measures from report text.tsv | rows now 563 | rows of the build of 21.25 563 | rows only now 0 | rows only then 0
-company measures from report text.tsv | columns now 32 | then 32 | columns added none | columns dropped none
-company measures from report text.tsv | cells of the shared columns that differ | 0

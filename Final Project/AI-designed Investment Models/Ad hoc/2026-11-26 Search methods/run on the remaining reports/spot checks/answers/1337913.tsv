@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	628,073	positive	thousands	USD	2009-12-31		2404	Balance sheet of Ahern Rentals, Inc. (rows 2392-2418); total printed without a label; equals total liabilities and equity at row 2417
-total_liabilities_and_equity	found	628,073	positive	thousands	USD	2009-12-31		2417	Closing total of the balance sheet after row 2405 heading; ties to total assets
-equity	found	18,893	negative	thousands	USD	2009-12-31		2416	Total stockholders' equity (deficit), printed in brackets without a label; ties: 646,966 liabilities + (18,893) = 628,073
-physical_assets	not disclosed							2400	Balance sheet (rows 2392-2418) shows two separate lines, rental equipment net 473,065 (row 2400) and other property and equipment net 64,113 (row 2401), and no total line; Note 4 rows 2715-2726 also shows the two parts separately; row 1779 is real estate in a selected table, not the line
-revenue	found	284,321	positive	thousands	USD	2009-12-31	12	2432	Total of revenues printed without a label in the income statement (rows 2423-2453); sum of rentals 250,056, sales of rental equipment 11,811, new equipment and other 22,454
-interest_or_investment_income	not disclosed								Income statement rows 2423-2453 shows no interest, investment or dividend income line (only interest expense and Other, net); search hits found 0 rows
-net_income	found	70,887	negative	thousands	USD	2009-12-31	12	2448	Net income (loss) in brackets, income statement; equals first line of cash flow statement (row 2463)

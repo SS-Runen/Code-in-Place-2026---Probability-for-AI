@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed		positive	units	USD	2011-09-30		86	Investment company (Fidus Mezzanine Capital); statement of assets and liabilities has no property or equipment line; program pick 4.4 (row 911) is an industry percentage of portfolio (furniture rental)
-revenue	found	5,945,455	positive	units	USD	2011-09-30	3	125	Total investment income for the three months ended Sept 30 2011 (statement of operations row 125); program pick 136017 (row 123) is total dividend income only
-cash_from_operations	found	28,592,411	negative	units	USD	2011-09-30	9	183	Net cash (used in) provided by operating activities, nine months ended Sept 30 2011, printed in brackets
-capital_expenditure	not disclosed		positive	units	USD	2011-09-30	9	183	No purchase of property or equipment line in the cash flow statement (rows 165-193); purchase of investments is operating activity not capex

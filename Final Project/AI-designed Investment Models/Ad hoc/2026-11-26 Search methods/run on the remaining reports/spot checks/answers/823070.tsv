@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	228,238	positive	units	USD	2009-08-31		752	Unlabeled total under Security deposits on the balance sheet at August 31, 2009; ties to the closing total at row 776
-total_liabilities_and_equity	found	228,238	positive	units	USD	2009-08-31		776	Unlabeled closing total after Total Stockholders' Deficiency (6,409,014); equals total assets
-physical_assets	not disclosed								Balance sheet rows 738-776 has no property or equipment line (assets: cash, receivables, inventories, prepaids, security deposits); note at rows 957-961 says depreciation was 0; read rows 735-975
-interest_or_investment_income	not disclosed								Statement of operations rows 781-814 shows only interest expense (row 806) and Other income (18) (row 807), no interest or investment income line; read rows 781-814
-capital_expenditure	not disclosed								Cash flow statement rows 850-910 investing section shows only Security deposits (175) (row 876), no purchase of property or equipment; read rows 850-910

@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Bank holding company; consolidated statements of operations (rows 635-691) show no total revenue line; legitimate missing item (entry 344); no total revenue line; Total Interest Income (row 646) and Total Non-Interest Income (row 668) not taken as revenue
-net_income	found	1,879	negative	thousands	USD	2010-12-31	12	685	Net (Loss) Income of the consolidated statements of operations; ties to first line of cash flow statement (row 737) and statement of equity (row 721); the line Net (Loss) Income Available to Common Stockholders (1,914) at row 687 is after preferred dividends of 35, not a non-controlling interest split, so not taken

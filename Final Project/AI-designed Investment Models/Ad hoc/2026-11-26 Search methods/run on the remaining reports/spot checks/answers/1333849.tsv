@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	116,362	positive	thousands	USD	2014-12-31	12	2061	Gold Sales, consolidated statement of operations; only revenue line
-interest_or_investment_income	not disclosed			thousands	USD	2014-12-31	12		No interest or investment income line in the income statement, Note 19 or Note 20 (only interest expense 9,220 in Note 20)
-capital_expenditure	found	21,762	negative	thousands	USD	2014-12-31	12	2140	Purchase of property, plant and equipment in investing activities; separate line Mineral exploration projects (659) not taken

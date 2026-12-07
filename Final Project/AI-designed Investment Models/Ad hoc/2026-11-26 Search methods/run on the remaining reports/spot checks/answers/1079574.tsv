@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	97,495,151	positive	units	USD	2009-12-31		530	Consolidated balance sheet (rows 512-559); no scale stated; ties to total liabilities (150,611,563) plus equity (-53,116,412)
-total_liabilities_and_equity	found	97,495,151	positive	units	USD	2009-12-31		559	Printed as 'Total Liablities and Stockholders' Equity (Deficit)' (typo in report); equals total assets
-equity	found	53,116,412	negative	units	USD	2009-12-31		558	Total Stockholders' Equity (Deficit) including non-controlling interests 568,250; printed in brackets; owners' part is (53,684,662) at row 556
-physical_assets	found	93,239,921	positive	units	USD	2009-12-31		524	Net Investment in Rental Property (land, buildings, improvements, equipment less accumulated depreciation 5,621,426); rental property is the company's property line
-interest_or_investment_income	not disclosed								rows 568-595 read: statement of operations has revenues (base rents, other income) and no interest or investment income line
-capital_expenditure	found	250,722	negative	units	USD	2009-12-31	12	636	Property Acquired in investing activities of the cash flow statement; printed in brackets

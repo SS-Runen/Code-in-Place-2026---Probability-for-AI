@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	found	880,502	negative	units	USD	2009-12-31	12	553	Consolidated Statements of Income; owners' part (Net Income (Loss) Attributable to American Metal & Technology, Inc. and Subsidiaries) equals total net income (loss) of row 551 (880,502 loss); statement states no scale; $ in U.S. company report taken as USD
-cash_from_operations	found	1,389,028	positive	units	USD	2009-12-31	12	639	Consolidated Statements of Cash Flows; total including entity held for disposal (continuing 1,320,001 row 637 plus 69,026 row 638; printed total copied as 1,389,028); statement states no scale

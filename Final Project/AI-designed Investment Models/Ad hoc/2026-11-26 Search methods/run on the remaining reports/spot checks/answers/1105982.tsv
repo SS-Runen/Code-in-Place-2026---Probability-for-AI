@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	95,814	positive	thousands	USD	2009-12-31	12	2128	Net sales line of the consolidated statements of operations (rows 2123-2150), Otix Global
-interest_or_investment_income	not disclosed								Statement of operations rows 2127-2142 read: no interest or investment income line, only Other income, net 234 (row 2137); interest income 346 appears only in the other income note and MD&A (rows 1435 and 2814), not on the statement
-cash_from_operations	found	2,158	positive	thousands	USD	2009-12-31	12	2221	Net cash provided by operating activities, total including discontinued operations (entry 302); continuing operations alone is 2,224 at row 2219

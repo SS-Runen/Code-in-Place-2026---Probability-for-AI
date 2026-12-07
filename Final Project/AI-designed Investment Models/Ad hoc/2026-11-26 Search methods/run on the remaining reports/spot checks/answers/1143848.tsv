@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	816,598	positive	thousands	USD	2009-12-31		1998	consolidated balance sheet; 790,023 of the patterns is not this statement
-total_liabilities_and_equity	found	816,598	positive	thousands	USD	2009-12-31		2019	ties to total assets
-equity	found	60,520	positive	thousands	USD	2009-12-31		2018	total stockholders' equity; ties to statement of changes in equity
-revenue	found	40,842	positive	thousands	USD	2009-12-31	12	2031	total interest and dividend income; the statement shows no single total revenue line (non-interest income 3,796 at row 2049 is separate)
-net_income	found	5,037	positive	thousands	USD	2009-12-31	12	2062	net income before preferred dividends and accretion; ties to first line of cash flow statement; the line attributable to common shareholders is 3,792 at row 2064 after 1,245 preferred dividends and accretion; no non-controlling interest shown
-cash_from_operations	found	1,492	positive	thousands	USD	2009-12-31	12	2137	net cash provided by operating activities
-capital_expenditure	found	2,300	negative	thousands	USD	2009-12-31	12	2147	purchases of premises and equipment; printed in brackets

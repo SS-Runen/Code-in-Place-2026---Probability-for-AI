@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed				USD				Statements show only "Interest expense, net" as other expense; no interest or investment income line
-net_income	found	681,836	negative	units	USD	2010-09-30	3	168	Quarterly report; three-month statement of operations, Net loss line; nine-month figure is 3,436,918 (row 139)
-cash_from_operations	found	790,922	negative	units	USD	2010-09-30	9	199	Cash flow statement covers nine months; Net cash used in operating activities
-capital_expenditure	found	28,500	negative	units	USD	2010-09-30	9	201	Purchase of property and equipment, nine months

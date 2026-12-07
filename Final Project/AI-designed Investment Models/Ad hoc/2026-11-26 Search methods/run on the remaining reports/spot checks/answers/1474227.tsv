@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								balance sheet rows 220-252 read: only Cash 1,640 and Total Current Assets 1,640; Other Assets printed as a dash (row 229); no property or equipment line
-interest_or_investment_income	not disclosed								statement of operations rows 260-278 read: Revenues printed as a dash, only Interest Expense 787 (row 273); no interest or investment income line
-net_income	found	21,937	negative	units	USD	2010-09-30	12	276	statement of operations Net Loss for year ended 2010-09-30 (row 276); equity statement row 297 also 21,937; cash flow row 317 prints 21,973 (apparent typo in the report); programs picks 83,573 (prior period) and 105,510 (inception to date) are other columns
-cash_from_operations	found	20,817	negative	units	USD	2010-09-30	12	323	Net Cash from Operating Activities, 12 months column of cash flow statement (rows 309-330); ties to net change in cash 183 = -20,817 + 21,000; programs picks 1,573 (prior period) and 22,390 (inception to date) are other columns
-capital_expenditure	not disclosed								cash flow statement rows 309-330 read: only operating and financing activities, no investing activities or purchase of property

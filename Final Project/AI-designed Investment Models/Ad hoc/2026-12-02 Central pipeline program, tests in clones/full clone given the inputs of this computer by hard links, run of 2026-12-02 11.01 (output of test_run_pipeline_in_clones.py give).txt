@@ -1,8 +1,0 @@
-given | downloaded files | linked | 1830
-given | downloaded files | held by the clone from git, not linked | 3
-given | report texts of 2026-11-26 | linked | 1869
-given | report texts of 2026-11-26 | held by the clone from git, not linked | 0
-given | outputs of the readings at the SEC of 2026-12-01 | linked | 15
-given | outputs of the readings at the SEC of 2026-12-01 | held by the clone from git, not linked | 6
-given | classes of the profit text search | linked | 1
-given | classes of the profit text search | held by the clone from git, not linked | 0

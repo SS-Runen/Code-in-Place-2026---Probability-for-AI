@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2001-06-30	12	659	printed as a dash for FY2001; prior year 42,743
-interest_or_investment_income	not disclosed				USD	2001-06-30	12		no interest or investment income line; only interest expense and Other income (dash)
-net_income	found	0	positive	units	USD	2001-06-30	12	687	printed as a dash for FY2001; prior year (3,408,461); statements marked unaudited
-capital_expenditure	found	0	positive	units	USD	2001-06-30	12	735	Property and Equipment line in investing activities printed as a dash for FY2001

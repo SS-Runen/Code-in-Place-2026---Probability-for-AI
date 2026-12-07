@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	51,848	positive	thousands	USD	2009-12-31		2049	Consolidated balance sheet (rows 2024-2065), unlabeled total line; ties to total liabilities and partners' capital 51,848. Search pick 49,628 at row 3771 is a segment table, not the statement.
-total_liabilities_and_equity	found	51,848	positive	thousands	USD	2009-12-31		2065	Closing total under Liabilities and Partners' Capital (Deficiency); equals total assets.
-equity	found	63,856	negative	thousands	USD	2009-12-31		2064	Total partners' capital (deficiency) printed in brackets (63,856); general partner 114 plus limited partners (63,970); matches the statement of changes at row 2214.
-physical_assets	found	48,658	positive	thousands	USD	2009-12-31		2047	Investment properties net of accumulated depreciation (90,397 less 41,739), a single printed subtotal line.
-interest_or_investment_income	not disclosed							2087	Consolidated statement of operations read (rows 2087-2145): revenues are rental income and other income only; no interest, investment or dividend income line. Search hit row 1420 is text about cash balances, not a statement line.
-net_income	found	5,738	negative	thousands	USD	2009-12-31	12	2124	Net (loss) income, the total, bracketed; the partnership has no non-controlling interest, the general partner share (57) is only an allocation; ties to cash flow statement first line at row 2242.
-capital_expenditure	found	3,834	negative	thousands	USD	2009-12-31	12	2266	Property improvements and replacements in investing activities (cash flow statement rows 2232-2288), printed in brackets as a cash outflow; row 3773 (2,914) is a segment table.

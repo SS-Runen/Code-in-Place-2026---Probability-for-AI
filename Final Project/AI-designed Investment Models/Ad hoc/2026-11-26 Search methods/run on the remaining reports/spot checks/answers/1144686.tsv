@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	548,221,618	positive	units	USD	2010-12-31		1853	Consolidated Balance Sheets (rows 1836-1877); statement prints no scale words so units; ties to total liabilities and equity at row 1875; the 564,566 at row 1005 is a thousands table of average balances/selected data, not the statement
-total_liabilities_and_equity	found	548,221,618	positive	units	USD	2010-12-31		1875	Consolidated Balance Sheets; equals total assets at row 1853
-equity	found	14,139,311	positive	units	USD	2010-12-31		1874	Total stockholders' equity; ties to equity statement row 1956 (14,139,311); total liabilities 534,082,307 plus equity equals total assets
-physical_assets	found	16,410,961	positive	units	USD	2010-12-31		1847	Property and equipment, net on the consolidated balance sheet
-revenue	not disclosed								Bank holding company; Consolidated Statements of Operations (rows 1878-1924) read: no total revenue line; legitimate missing item (entry 344); total interest income 20,680,720 and total noninterest income 6,724,042 not taken as revenue
-cash_from_operations	found	9,698,620	positive	units	USD	2010-12-31	12	1980	Net cash provided by operating activities, consolidated cash flow statement rows 1959-2012; starts from net loss (15,237,685) at row 1963 which ties to row 1919
-capital_expenditure	found	218,134	negative	units	USD	2010-12-31	12	1989	Purchases of property and equipment printed in brackets in the investing section

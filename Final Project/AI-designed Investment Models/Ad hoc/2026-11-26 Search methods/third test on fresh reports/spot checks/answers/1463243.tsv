@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed		positive	units	USD	2011-03-31		64	Balance sheet shows only cash; total assets equal cash; no property or equipment line
-revenue	not disclosed		positive	units	USD	2011-03-31	3	91	Statement of operations starts with operating expenses and has no revenue line; note 1 (row 161) says no revenues generated
-interest_or_investment_income	not disclosed		positive	units	USD	2011-03-31	3	94	Only interest expense - related party is shown (237); no interest or investment income line
-capital_expenditure	not disclosed		positive	units	USD	2011-03-31	3	142	Cash flow statement has operating and financing activities only; no capital expenditure line

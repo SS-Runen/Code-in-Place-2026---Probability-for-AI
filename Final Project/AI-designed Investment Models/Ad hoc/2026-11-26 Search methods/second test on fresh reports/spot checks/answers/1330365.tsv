@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	1,860	positive	thousands	USD	2010-03-31		94	Office premises and equipment at depreciated cost; row 95 (72) is real estate acquired through foreclosure, not PP&E
-revenue	unclear	1,555	positive	thousands	USD	2010-03-31	3	134	No total revenue line; this is Total interest income for the three months; total other income is separate (192, row 146)
-net_income	found	110	positive	thousands	USD	2010-03-31	3	174	NET INCOME (LOSS) three months ended March 31 2010

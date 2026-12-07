@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 288-312: only cash, other receivables, prepaid legal fees; no property or equipment line; hit rows 159 and 206 are risk factor and property text (no owned property)
-interest_or_investment_income	not disclosed								Read statement of operations rows 316-327: only interest expense (704) is shown, no interest or investment income line; search hits listed none
-cash_from_operations	found	34,954	negative	units	USD	2017-12-31	12	359	Net cash used in operating activities (34,954); ties: net loss (19,737) in row 354 plus adjustments gives (34,954); with financing 30,950 gives change in cash (4,004) in row 367
-capital_expenditure	not disclosed								Read cash flow statement rows 350-374: investing activities printed as dashes (rows 361-362) for both years, no purchase of property or equipment line; row 272 only says no significant equipment purchase is intended

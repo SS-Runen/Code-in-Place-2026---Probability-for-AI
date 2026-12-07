@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	16,696	positive	thousands	USD	2010-09-30	3	102	Total net sales (Products 15,993 + Delivery and set 703), printed without a label under the Net sales heading in the three months ended Sept 30 2010 column of the consolidated statement of operations (rows 93-136); programs' picks 862 (sales and property taxes, row 284) and 17,285 (total cost of sales, row 106) are wrong; ties to segment table consolidated total net sales row 208
-net_income	found	8,451	negative	thousands	USD	2010-09-30	3	128	Net income (loss) three months ended Sept 30 2010 printed in brackets, consolidated statement of operations; nine months is (23,753) and ties to the cash flow statement first line row 147

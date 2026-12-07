@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,420,785	positive	thousands	USD	2010-12-31		852	Integra Bank Corporation consolidated balance sheet (rows 832-877), column 2010; the 2,852,103 at row 411 is an average balance table, not the statement
-total_liabilities_and_equity	found	2,420,785	positive	thousands	USD	2010-12-31		876	Same balance sheet; ties to total assets at row 852 (total liabilities 2,439,624 plus equity (18,839))
-physical_assets	found	34,019	positive	thousands	USD	2010-12-31		847	Premises and equipment line of the consolidated balance sheet; premises and equipment held for sale (1,387) and other real estate owned (49,238) are separate lines and not included
-revenue	not disclosed								Bank holding company; no total revenue line; legitimate missing item (entry 344). Read the consolidated statements of operations rows 880-941 (total interest income 91,963 and total non-interest income 61,450 not taken as revenue)

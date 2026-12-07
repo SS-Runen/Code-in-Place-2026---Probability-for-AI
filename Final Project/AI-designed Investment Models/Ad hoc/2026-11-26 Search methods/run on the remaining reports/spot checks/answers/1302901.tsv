@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	185,145	positive	thousands	USD	2010-06-30		2858	Consolidated Balance Sheets (rows 2844-2879) of Home Federal Bancorp, Inc. of Louisiana; the 168,709 at row 2432 is an average-balance table, not the balance sheet
-total_liabilities_and_equity	found	185,145	positive	thousands	USD	2010-06-30		2877	Consolidated Balance Sheets; ties to total assets 185,145 at row 2858 (liabilities 151,780 plus equity 33,365)
-equity	found	33,365	positive	thousands	USD	2010-06-30		2876	Total Stockholders' Equity on the consolidated balance sheet, no non-controlling interests shown; ties to row 2971 of the equity statement; 32,015 at row 2443 is an average-balance table
-revenue	not disclosed					2010-06-30	12		bank holding company (savings bank), no total revenue line; legitimate missing item (entry 344); read the statement of operations rows 2884-2922; row 4683 Total Income 875 is the parent-only statement
-interest_or_investment_income	found	9,169	positive	thousands	USD	2010-06-30	12	2894	Total Interest Income on the consolidated statement of operations (rows 2884-2922), year ended June 30, 2010; row 4682 value 50 is parent-only
-net_income	found	670	positive	thousands	USD	2010-06-30	12	2918	Net Income on the consolidated statement of operations; ties to first line of cash flow statement row 2984 and to equity statement row 2969

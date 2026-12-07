@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 62-75 read: only cash and cash equivalents (100); no property, plant or equipment line
-revenue	not disclosed								Profit & Loss rows 78-86 read: only Expense and Net Ordinary Income lines; no revenue or net sales line (shell company with no operations)
-interest_or_investment_income	not disclosed								Profit & Loss rows 78-86 read: no interest, investment or dividend income line
-net_income	found	425	negative	units	USD	2010-03-31	3	86	Profit & Loss bottom line Net Income (425) for three months ended 2010-03-31; the balance sheet row 73 also shows (425); the cash flow statement row 95 prints (450), which does not tie (company's own inconsistency); statement states no scale
-cash_from_operations	found	450	negative	units	USD	2010-03-31	3	98	Net cash provided by Operating Activities printed (450) for three months ended 2010-03-31 (cash flow heading says March 21, apparent typo); financing 450 offsets it; no scale stated
-capital_expenditure	not disclosed								Cash flow statement rows 90-105 read: only operating and financing activities; no investing section and no purchase of property, plant or equipment

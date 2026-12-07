@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 566-589: no property, plant and equipment line (only prepaid directors fees, deposit, investment, patent related costs); hit rows 1038-1044 are biography text
-revenue	found	0	positive	units	USD	2009-09-30	12	604	Statement of operations row 604 prints Revenues $ 0; scale not stated so units
-interest_or_investment_income	not disclosed								Read statement of operations rows 603-612: no interest, investment or dividend income line
-net_income	found	503,574	negative	units	USD	2009-09-30	12	612	Net loss printed in brackets; ties to cash flow statement first line row 654
-cash_from_operations	found	15,050	negative	units	USD	2009-09-30	12	660	Net Cash Used in Operating Activities printed in brackets; ties: -503,574 + 113,930 + 108,800 + 158,480 + 107,314 = -15,050
-capital_expenditure	not disclosed								Read cash flow statement rows 652-671: no investing activities and no purchase of property, plant or equipment

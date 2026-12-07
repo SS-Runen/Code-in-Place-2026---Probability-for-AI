@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 883-913 lists only cash and refundable taxes; no property, plant or equipment line (hit row 459 is narrative text, not read as a balance line)
-interest_or_investment_income	found	0	positive	units	USD	2010-12-31	12	936	Interest Revenue printed as a dash for year ended 2010 (cumulative since inception column 17,096 not used)
-cash_from_operations	found	1,290	negative	units	USD	2010-12-31	12	1041	Unlabelled total line under operating activities of the cash flow statement, printed in brackets; ties to net decrease in cash (1,290) with no investing or financing flows
-capital_expenditure	not disclosed								Cash flow statement rows 1017-1052 shows only operating and financing activities; no investing activities or purchases of property or equipment

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	133,482,962	positive	units	USD	2009-12-31		3554	consolidated balance sheet F-2; statements stated in US dollars
-total_liabilities_and_equity	found	133,482,962	positive	units	USD	2009-12-31		3590	ties to total assets
-equity	found	91,224,251	positive	units	USD	2009-12-31		3589	total stockholders equity; ties to statement of changes in equity row 3664; no non-controlling interest shown
-physical_assets	found	23,727,484	positive	units	USD	2009-12-31		3550	Property Plant & Equipment net; program pick 7 was the note number 7
-revenue	found	213,545,175	positive	units	USD	2009-12-31	12	3606	Sales line of statement of operations; program pick 22 was the note number 22
-capital_expenditure	found	3,702,716	negative	units	USD	2009-12-31	12	3690	Payments for Purchases of Equipment & Construction of Plant; printed in brackets

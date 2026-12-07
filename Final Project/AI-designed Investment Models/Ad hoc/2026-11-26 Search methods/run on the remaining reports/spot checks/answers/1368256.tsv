@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	3,545,508	positive	units	USD	2010-04-30	12	2206	Top line of the consolidated statement of operations (rows 2198-2220) is "Advertising revenues at contracted amounts"; rental and broadcasting fees due entertainment clubs are deducted below it to reach gross profit; no line named total revenue; statement says Expressed in U.S. Dollars
-net_income	found	3,854,270	negative	units	USD	2010-04-30	12	2220	Net Loss in the statement of operations (row 2220); ties to first line of cash flow statement (row 2281) and to the equity statement (row 2258)
-cash_from_operations	found	1,070,642	negative	units	USD	2010-04-30	12	2296	Net cash used in operating activities, year ended April 30 2010, cash flow statement rows 2270-2309; first column is the year 2010
-capital_expenditure	found	4,935	negative	units	USD	2010-04-30	12	2298	Purchase of fixed assets, year ended April 30 2010, cash flow statement; only such line

@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	106,826,941	positive	units	USD	2009-12-31		2057	Consolidated balance sheet 12/31/2009 (rows 2038-2080); ties to total liabilities and equity; no scale words printed so units
-total_liabilities_and_equity	found	106,826,941	positive	units	USD	2009-12-31		2080	Equals total assets at row 2057
-equity	found	72,064,256	positive	units	USD	2009-12-31		2079	Total stockholders equity including noncontrolling interest 15,028,596; CNOA part is 57,035,660 (row 2077); total taken; ties to equity statement row 2229
-physical_assets	found	12,478,943	positive	units	USD	2009-12-31		2052	Property, plant & equipment, net, one line on the balance sheet
-revenue	found	143,856,835	positive	units	USD	2009-12-31	12	2094	Sales on consolidated statement of operations, year ended 12/31/2009
-interest_or_investment_income	not disclosed								No interest or investment income line on the income statement; read rows 2087-2113; only Interest expense (1,294,020) at row 2103 and Other income, net 1,071,989 at row 2102; row 2112 hit is income attributed to noncontrolling interest, not interest income
-net_income	found	10,875,921	positive	units	USD	2009-12-31	12	2113	Net Income attributable to CNOA (owners part); total net income 21,206,999 at row 2111; cash flow statement starts with 10,875,921 at row 2139 and adds noncontrolling interest 10,331,078

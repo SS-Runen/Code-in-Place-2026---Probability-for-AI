@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2014-09-30		65	Condensed balance sheet at September 30, 2014 (rows 55-89); ties to total liabilities and equity.
-total_liabilities_and_equity	found	2,000	positive	units	USD	2014-09-30		88	Number printed on row 88 (label starts row 87); ties to total assets.
-equity	found	1,600	positive	units	USD	2014-09-30		85	Total stockholders' equity (2,000 + 307 - 707 = 1,600 as printed); total liabilities 400 plus equity 1,600 = 2,000.
-physical_assets	not disclosed								Balance sheet rows 55-89 shows only cash (current assets); no property, plant or equipment line.
-revenue	found	0	positive	units	USD	2014-09-30	3	102	Printed as a dash for the three months ended September 30, 2014 (the inception-to-date column is also a dash).
-interest_or_investment_income	not disclosed								Statement of operations rows 95-117 has no interest, investment or dividend income line.
-net_income	found	0	positive	units	USD	2014-09-30	3	112	Net loss printed as a dash for the three months ended September 30, 2014; the inception (May 20, 2014) to September 30, 2014 column shows (707) and the cash flow statement starts from (707) for the inception period (row 131).
-capital_expenditure	not disclosed								Cash flow statement rows 123-151 has only operating and financing activities; no purchase of property, plant or equipment.

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 103-135 (as of 2009-11-30) shows only cash, prepaid expenses and deposits; no property, plant or equipment line
-revenue	found	0	positive	units	USD	2009-11-30	3	152	Printed as a dash in the three-months column of the statement of operations (quarterly report, development stage company)
-interest_or_investment_income	not disclosed								Statement of operations rows 143-164 has no interest, investment or dividend income line (only debt forgiven by related party)
-net_income	found	54,406	negative	units	USD	2009-11-30	3	160	Net loss for the three months ended 30-Nov-09 shown in brackets; nine-month net loss is 286,636 (row 213 ties to cash flow statement)
-capital_expenditure	not disclosed								Cash flow statement rows 203-235 (nine months) has no purchase of property or equipment line

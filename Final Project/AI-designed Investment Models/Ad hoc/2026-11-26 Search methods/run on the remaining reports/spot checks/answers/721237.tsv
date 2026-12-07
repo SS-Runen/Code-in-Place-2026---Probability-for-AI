@@ -1,2 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed								Consolidated Statements of Income (rows 2065-2096) has no interest or investment income line; it shows only "Other income, net (30) (78) (326)" at row 2079 (in brackets because it is income shown within the expense section). Note 13 at row 2653 breaks that line down as interest income (30) for FY ended 2010-07-03, 52/53 weeks, thousands USD; that is a note, not a statement line, so not taken (note rows read 2649-2656; also checked 2499)

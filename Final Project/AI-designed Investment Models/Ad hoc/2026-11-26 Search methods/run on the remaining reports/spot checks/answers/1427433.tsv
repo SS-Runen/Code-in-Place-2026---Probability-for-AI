@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	4,310	negative	units	USD	2010-06-30		757	Unlabeled total row under the stockholders' equity section of the balance sheet (rows 734-759); ties to the statement of stockholders' equity total at row 819 and to total liabilities and equity 250,753 = 255,063 - 4,310; statement states no scale and no currency word other than $
-physical_assets	not disclosed							736	Balance sheet rows 734-759 read: only Cash and Other Current Assets, no property, plant and equipment line; hit row 259 is text on net tangible assets of a listing rule, not a balance sheet line
-capital_expenditure	not disclosed							842	Cash flow statement rows 825-863 read: investing activities printed as a dash (no purchase of property or equipment line); hit list had no rows for this item

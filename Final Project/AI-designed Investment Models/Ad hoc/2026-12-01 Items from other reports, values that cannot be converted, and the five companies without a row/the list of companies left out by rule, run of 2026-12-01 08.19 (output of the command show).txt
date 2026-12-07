@@ -1,6 +1,0 @@
-list | Companies left out of the collection.tsv | companies 293
-list | R1 the profit by fiscal year stands in more than one currency over the fiscal years | 156
-list | R2 a purchase obligation is tagged in a unit that is no currency | 4
-list | R3 the money values of the fiscal years (the profit or another item) stand in more than one currency | 5
-list | R4 an annual report states a money value only in another currency than the currency of its row, and no other filing states the item in the row's currency | 127
-list | R6 every fiscal year end of the company holds values that cannot be true together, and the files on disk do not say which value is wrong: the company has no row | 1

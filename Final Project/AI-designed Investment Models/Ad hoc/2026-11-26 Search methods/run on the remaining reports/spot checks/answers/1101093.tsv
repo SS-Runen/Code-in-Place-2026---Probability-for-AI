@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-09-30	12	676	printed as a dash; statements of operations (development stage company), no scale stated
-interest_or_investment_income	not disclosed							668	statements of operations rows 668-700 read: only interest expense (row 690) and no interest or investment income line
-net_income	found	602,595	negative	units	USD	2010-09-30	12	694	Net Income or (Loss) printed in brackets; ties to cash flow row 857 (602,595); equity statement row 840 shows 602,594
-cash_from_operations	found	71,835	negative	units	USD	2010-09-30	12	868	line named Net Cash provided by Operating Activities but printed in brackets
-capital_expenditure	found	0	positive	units	USD	2010-09-30	12	871	Purchase of fixed assets printed as a dash for fiscal 2010 (71,148 only in cumulative column)

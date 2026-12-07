@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	1,264,180	positive	units	USD	2009-12-31		1668	Balance sheet line Building, equipment, and leasehold improvements, net; total assets 3,303,867 ties to total liabilities and deficit 3,303,867 (rows 1676, 1702); the 825060 pick is not on the balance sheet
-interest_or_investment_income	not disclosed							1658	Income statement (rows 1706-1731) shows no interest or investment income line; only interest expense; row 1772 is a cash flow adjustment (accrued interest on loans to individual 189,034), not income
-net_income	found	73,996	negative	units	USD	2009-12-31	12	1730	Owners' part (net loss attributable to Lexicon United) taken; total net loss incl. non-controlling interest is (11,788) at row 1728; cash flow starts from (11,788) at row 1766

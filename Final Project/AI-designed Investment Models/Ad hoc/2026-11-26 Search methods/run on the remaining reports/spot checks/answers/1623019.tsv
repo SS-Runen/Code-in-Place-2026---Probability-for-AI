@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	17,000,000	positive	units	USD	2017-12-31	12	482	Consolidated Statements of Operations (rows 480-510): the only income line is Consulting Fees; no separate total revenue line; statement states no scale and no currency, $ taken as USD
-interest_or_investment_income	not disclosed	 	 	 	 	 	 	 	Rows 480-508 read: income statement shows no interest or investment income line (only interest expense and loss from investment in unconsolidated entity); search hits had no rows for this item
-capital_expenditure	found	94,610.00	negative	units	USD	2017-12-31	12	550	Cash flow statement investing line Increase in capitalized/development costs (94,610.00); no line named purchase of property and equipment; the 0 pick at row 564 is a non-cash fixed asset purchase line and is not used; balance sheet shows Development costs 94,610

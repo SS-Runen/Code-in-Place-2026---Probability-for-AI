@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	101	positive	units	USD	2010-03-31		894	Consolidated balance sheet March 31 2010; scale not stated so units; ties to row 908 and to cash of 101 at row 1001
-total_liabilities_and_equity	found	101	positive	units	USD	2010-03-31		908	Total Liabilities and Stockholders' Deficit; equals total assets (row 894)
-equity	found	269,140	negative	units	USD	2010-03-31		907	Total Stockholders' Deficit printed in brackets; 269,241 liabilities less 101 assets ties; same figure in statement of stockholders' deficit row 965
-physical_assets	not disclosed								Balance sheet rows 890-908 shows only cash as an asset; no property, plant or equipment line; notes and hit rows (row 348 is boilerplate text) do not show one
-interest_or_investment_income	not disclosed								Statement of operations rows 915-940 has net sales of dash, Other Income 14,014 (not described as interest) and Interest expense; no interest or investment income line
-cash_from_operations	found	13,345	negative	units	USD	2010-03-31	12	986	Net cash used in operating activities, total including discontinued operations (dash for 2010, so equals continuing operations at row 984); net loss at row 976 is 571,253 with adjustments 466,824 + 44,224 + 46,860 giving 13,345
-capital_expenditure	not disclosed								Cash flow statement rows 972-1001 shows investing activities as dash for 2010 (rows 987-991); no purchase of property, plant or equipment line; row 792 hit is text only

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 69-77 read: assets are cash, prepaid expenses and Intellectual Property (a dash at 2009-07-31); no property, plant and equipment, fixed assets or mineral property line at the latest date; the mineral property impairment is in the income statement only
-revenue	found	0	positive	units	USD	2009-07-31	3	104	Printed as a dash for the three months ended July 31, 2009; statement states no scale; USD assumed from $ in a U.S. (Nevada) company report
-interest_or_investment_income	not disclosed								Income statement rows 101-121 read: only an interest expense line (row 118); no interest, investment or dividend income line
-net_income	found	215,318	negative	units	USD	2009-07-31	3	119	Net loss for the three months ended July 31, 2009 in brackets; six-month net loss 275,181 (row 119) ties to the cash flow statement row 156
-cash_from_operations	found	98,003	negative	units	USD	2009-07-31	6	165	Net cash used by operating activities for the six months ended July 31, 2009; statement shows six months and the inception-to-date column only
-capital_expenditure	found	0	positive	units	USD	2009-07-31	6	167	Printed as a dash for the six months ended July 31, 2009: Mineral rights acquisition costs is the only investing line (160,879 appears only in the inception-to-date column); no purchase of property, plant and equipment line

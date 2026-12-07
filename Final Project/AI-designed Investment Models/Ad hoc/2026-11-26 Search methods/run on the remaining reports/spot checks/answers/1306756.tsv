@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,536,201	positive	units	USD	2009-12-31	12	830	Total revenues of the statements of operations (natural gas and oil sales 2,465,463 plus commodity price risk management loss of 929,262)
-net_income	found	3,001,567	negative	units	USD	2009-12-31	12	840	Net loss allocated to partners; equals the total, printed in brackets; ties to first line of cash flow statement (row 868)
-cash_from_operations	found	4,379,812	positive	units	USD	2009-12-31	12	879	Net cash provided by operating activities
-capital_expenditure	found	6,150	negative	units	USD	2009-12-31	12	881	Capital expenditures for oil and gas properties, printed in brackets

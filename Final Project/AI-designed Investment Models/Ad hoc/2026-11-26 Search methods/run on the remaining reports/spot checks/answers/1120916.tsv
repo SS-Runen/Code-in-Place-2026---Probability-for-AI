@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	84,771,902	positive	units	USD	2009-12-31		1839	consolidated balance sheet F-3; unlabeled total line; selected data table (row 1200) is in thousands
-total_liabilities_and_equity	found	84,771,902	positive	units	USD	2009-12-31		1857	consolidated balance sheet; unlabeled closing total; ties to total assets
-equity	found	83,303,167	positive	units	USD	2009-12-31		1856	line printed as Total equity; 1,032,248 + 436,487 + 83,303,167 = 84,771,902
-physical_assets	found	39,089,668	positive	units	USD	2009-12-31		1834	line Net property and equipment on balance sheet (oil and gas properties full cost plus other, less accumulated DD&A)
-revenue	found	1,885,136	positive	units	USD	2009-12-31	12	1868	line Total revenues of the statements of operations
-interest_or_investment_income	found	57,763	positive	units	USD	2009-12-31	12	1881	line Investment income in other income of the statements of operations
-net_income	found	10,341,380	negative	units	USD	2009-12-31	12	1890	line NET LOSS; no non-controlling interest; same as net loss attributable to common stockholders (row 1893); equals first line of cash flow statement (row 1908)
-capital_expenditure	found	12,097,454	negative	units	USD	2009-12-31	12	1928	main line Cash paid for oil and gas properties in investing activities; other line: office equipment and software 39,919

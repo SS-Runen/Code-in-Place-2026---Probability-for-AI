@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	14,808	positive	units	CAD	2009-11-30		3516	Consolidated balance sheet line "Fixed assets (Note 6)"; mineral properties (39,071,469, row 3517) are a separate line and not taken; statements state Canadian dollars, no scale stated
-revenue	found	0	positive	units	CAD	2009-11-30	12	3554	Revenues printed as a dash in the consolidated statement of operations (exploration stage company); row 3554
-cash_from_operations	found	1,512,680	negative	units	CAD	2009-11-30	12	3600	Total cash flows used in operating activities, consolidated cash flow statement; net loss 1,411,188 on row 3587 ties through the listed adjustments; no discontinued operations

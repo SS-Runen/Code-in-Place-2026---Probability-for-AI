@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-cash_from_operations	found	6,623,106	negative	units	USD	2010-12-31	12	678	Net cash used in operating activities, year 2010 column of the statements of cash flows (development-stage company; first column; the inception-to-date column is not used); net loss on row 667 ties to row 652 and ending cash to the balance sheet row 604; statement shows no scale words so units
-capital_expenditure	found	37,553	negative	units	USD	2010-12-31	12	680	Purchase of property and equipment, year 2010 column of the statements of cash flows (main line; investments in intangible assets on row 682 not taken); no scale words so units

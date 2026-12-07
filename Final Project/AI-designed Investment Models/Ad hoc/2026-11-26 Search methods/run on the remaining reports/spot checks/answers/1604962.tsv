@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 87-106) shows only cash 100 as an asset; no property, plant and equipment line; search hits had 0 rows
-interest_or_investment_income	not disclosed								Statement of Operations (rows 111-121) has revenues and general and administrative expenses only; no interest or investment income line
-net_income	found	1,750	negative	units	USD	2014-09-30	3	119	Net Loss for the three months ended 2014-09-30, printed (1,750); the second column (5,500) is the inception period 2014-03-12 to 2014-09-30; no scale stated so units
-cash_from_operations	found	0	positive	units	USD	2014-09-30	3	133	Three-month column printed as a dash (0), ties to net loss 1,750 offset by increase in due to stockholder 1,750 (rows 129-132); the inception-to-date column is (5,500)
-capital_expenditure	not disclosed								Cash flow statement (rows 126-146) has no capital expenditure line; investing activities total printed as a dash (row 135)

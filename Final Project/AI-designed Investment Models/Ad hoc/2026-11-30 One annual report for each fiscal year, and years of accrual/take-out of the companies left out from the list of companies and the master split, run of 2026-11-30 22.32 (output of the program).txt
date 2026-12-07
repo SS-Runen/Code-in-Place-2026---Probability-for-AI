@@ -1,4 +1,0 @@
-list of companies | companies.tsv | rows 21317 | of companies left out 165 | rows without them 21152
-written | companies.tsv | rows 21152 | the earlier table is kept as | companies (as it stood until 2026-11-30 22.32, with the 165 companies that were then taken out as left out; superseded).tsv
-list | Companies left out of the collection.tsv | units named 165 | in the split and to take out 165 | taken out before 0 | never in the split 0
-written | /home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Data splits/master/units.csv | units in force 21152 | on the test side 4235 | taken out now 165 | taken out in all 165

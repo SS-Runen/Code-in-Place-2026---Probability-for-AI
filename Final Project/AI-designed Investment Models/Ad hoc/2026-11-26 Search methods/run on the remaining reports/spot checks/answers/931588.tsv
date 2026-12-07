@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	422,953	positive	millions	CLP	2014-12-31		1649	Consolidated statement of financial position, Total Assets; MCh$ (millions of Chilean pesos); ties to total liabilities and equity row 1681
-total_liabilities_and_equity	found	422,953	positive	millions	CLP	2014-12-31		1681	Consolidated statement of financial position, Total Liabilities and Equity; MCh$
-equity	found	305,185	positive	millions	CLP	2014-12-31		1680	Total Equity (no non-controlling interests; equals equity attributable to owners of parent row 1678); MCh$
-physical_assets	found	24,645	positive	millions	CLP	2014-12-31		1645	Property, plant and equipment, net (note 15) on the statement of financial position; MCh$
-revenue	found	219,139	positive	millions	CLP	2014-12-31	12	1694	Total Revenues from Operations (Revenue 184,093 plus Mandatory investments 35,046); pension fund administrator income statement prints this total line; MCh$
-interest_or_investment_income	found	1,247	positive	millions	CLP	2014-12-31	12	1705	Financial income line of the income statement; MCh$; the line Mandatory investments 35,046 (row 1693) is part of revenue and not taken here
-net_income	found	94,150	positive	millions	CLP	2014-12-31	12	1717	Profit attributable to owners of parent; equals Profit row 1715; ties to net income in statement of changes in equity row 1757; MCh$

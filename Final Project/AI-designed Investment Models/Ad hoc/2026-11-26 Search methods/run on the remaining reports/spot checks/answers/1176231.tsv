@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-12-31		288	printed as a dash on the balance sheet (rows 284-301); 2009 column also a dash; row 190 selected-data table (904,180 for 2009) is not the statement
-total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		301	printed as a dash; ties to total assets; liabilities 1,602,586 plus deficit (1,602,586) sum to nil
-equity	found	1,602,586	negative	units	USD	2010-12-31		300	Total stockholders' deficit (1,602,586); ties to statement of changes row 338 and to total current liabilities row 294
-physical_assets	not disclosed							288	read balance sheet rows 284-301: no property, plant or equipment line, total assets nil; note B row 401 says carrying value of equipment is $0
-interest_or_investment_income	found	13,702	negative	units	USD	2010-12-31	12	318	line is Interest Income (Expense) (13,702) in other income (expenses), a net expense; printed in brackets
-capital_expenditure	not disclosed							356	read cash flow statement rows 342-361: investing activities shown as a dash, no line for cash paid for property or equipment; row 220 hit is plan-of-operation text, not a cash flow

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 590-615) has only cash and prepaid expenses as assets; no property, plant and equipment line
-revenue	found	0	positive	units	USD	2009-12-31	12	626	Printed as a dash for year ended 2009 (statement of operations row 626); development stage shell, no revenue
-interest_or_investment_income	not disclosed								Statement of operations rows 625-633 shows no interest or investment income line (only interest expense, row 630)
-net_income	found	42,091	negative	units	USD	2009-12-31	12	631	NET (LOSS) in brackets; ties to cash flow row 669 and stockholders deficiency row 656
-cash_from_operations	found	34,544	negative	units	USD	2009-12-31	12	675	Net cash used in operating activities; ties: -42,091 -1,250 -240 +9,037 = -34,544; cash 7,563 agrees with balance sheet
-capital_expenditure	not disclosed								Cash flow statement rows 667-682 has no investing activities section and no capital expenditure line

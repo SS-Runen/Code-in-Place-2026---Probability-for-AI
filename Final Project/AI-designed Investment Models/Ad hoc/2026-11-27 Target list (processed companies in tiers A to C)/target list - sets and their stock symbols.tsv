@@ -1,9 +1,0 @@
-set	companies	tier_A	tier_B	tier_C	home_economies	in_the_united_states	outside_the_united_states	with_a_symbol_in_the_key	different_symbols	of_them_in_the_provider_list	symbols_tied_to_more_than_one_company_of_the_set	fiscal_years_with_profit	with_prices_on_disk	training_side
-S1 processed so far	17490	15786	796	908	40	14412	3078	9193	11654	11004	167	117619	4	13983
-S2 processed so far, with a profit figure	16103	14505	759	839	40	13203	2900	8783	10932	10369	144	117619	4	12870
-S3 profit by fiscal year in the table	15179	13679	721	779	40	12495	2684	8706	10854	10291	140	117619	4	12145
-S4 of S2: with a stock symbol in the key	8783	7893	481	409	39	7169	1614	8783	10932	10369	144	82036	4	6976
-S5 of S3: 1 or more fiscal years with profit and a listed price	8281	7476	425	380	38	6806	1475	8281	10379	9961	125	79526	4	6572
-S6 of S3: 5 or more such fiscal years and an operating business	5904	5447	243	214	37	4981	923	5904	7570	7191	42	69799	4	4666
-S7 of S6: home economy outside the United States	923	466	243	214	36	0	923	923	1305	1238	0	9516	0	728
-not processed: report text, waiting for an agent read	715	638	33	44	28	542	173	49	51	51	0	0	0	571

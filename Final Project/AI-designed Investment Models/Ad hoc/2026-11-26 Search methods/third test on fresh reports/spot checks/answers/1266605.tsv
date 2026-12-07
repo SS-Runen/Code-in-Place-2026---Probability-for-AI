@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,735	positive	millions	USD	2010-03-31	3	127	REVENUES line of consolidated statements of operations, three months ended March 31, 2010
-interest_or_investment_income	not disclosed			millions	USD	2010-03-31	3		Income statement shows only Interest expense, net (row 136); no interest or investment income line
-net_income	found	28	positive	millions	USD	2010-03-31	3	144	Net income attributable to CCH II member; consolidated total of 37 is on row 142
-cash_from_operations	found	547	positive	millions	USD	2010-03-31	3	168	Net cash flows from operating activities, three months ended March 31, 2010
-capital_expenditure	found	310	negative	millions	USD	2010-03-31	3	170	Purchases of property, plant and equipment

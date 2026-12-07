@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	55,882	positive	thousands	USD	2010-12-31	12	1566	Revenues line of consolidated statements of income, year 2010
-interest_or_investment_income	found	328	positive	thousands	USD	2010-12-31	12	1578	Line is named "Interest and other income" (interest not shown separately)
-net_income	found	9,897	positive	thousands	USD	2010-12-31	12	1580	Net income 2010; ties to first line of cash flow statement (row 1620)
-cash_from_operations	found	18,755	positive	thousands	USD	2010-12-31	12	1634	Net cash provided by operating activities 2010; no discontinued operations shown
-capital_expenditure	found	399,274	negative	thousands	USD	2010-12-31	12	1636	Main line is Vessels' acquisition (investing); the programs' pick 24 (row 1658) is a non-cash accrual, not cash paid

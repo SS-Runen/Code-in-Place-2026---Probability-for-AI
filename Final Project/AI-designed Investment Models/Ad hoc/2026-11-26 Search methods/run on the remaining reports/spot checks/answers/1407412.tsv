@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 554-580 read: only cash and total current assets, total assets is cash only; no property, plant and equipment line.
-revenue	found	0	positive	units	USD	2010-06-30	12	591	Printed as a dash in the statement of operations (rows 585-601); development stage company with no operations (note, row 703).
-interest_or_investment_income	not disclosed								Statement of operations rows 585-601 read: only interest expense (68) under other income (expense); no interest or investment income line.
-net_income	found	68	negative	units	USD	2010-06-30	12	601	Net income (loss) printed (68); ties to cash flow statement first line row 633 and to equity statement row 620.
-cash_from_operations	found	7,755	negative	units	USD	2010-06-30	12	642	Net cash provided by (used for) operating activities (7,755); label on rows 641-642; ties: net loss (68) plus accounts payable (7,649) plus interest payable (38) equals (7,755).
-capital_expenditure	not disclosed								Cash flow statement rows 626-669 read: investing activities show only officer advances net (65); no purchase of property, plant and equipment.

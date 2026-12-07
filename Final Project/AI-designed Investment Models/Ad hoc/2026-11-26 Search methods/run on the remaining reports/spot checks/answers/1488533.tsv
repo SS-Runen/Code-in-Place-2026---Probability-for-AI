@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	22,220,877	positive	units	CAD	2012-04-30		6075	Consolidated Statements of Financial Position, Expressed in Canadian dollars, no scale words; ties to total equity and liabilities row 6085
-total_liabilities_and_equity	found	22,220,877	positive	units	CAD	2012-04-30		6085	Total equity and liabilities; ties to total assets
-equity	found	22,123,644	positive	units	CAD	2012-04-30		6084	Total equity; 22,123,644 + liabilities 97,233 = 22,220,877; ties to statement of changes in equity row 6241
-revenue	not disclosed								Income statement rows 6102-6131 shows no revenue or sales line (only interest income 257,151 and expenses); revenue of nil appears only in the selected data table rows 415 and 452; mining exploration company, not a bank; no total revenue line in the primary statement
-net_income	found	8,386,262	negative	units	CAD	2012-04-30	12	6120	Net loss for the year (includes loss from discontinued operation 1,194,061); no owners-only part shown; net loss and comprehensive loss is 8,565,137 at row 6126; cash flow statement starts from continuing-operations loss 7,192,201 at row 6148
-capital_expenditure	found	3,147,106	negative	units	CAD	2012-04-30	12	6161	Expenditure on exploration properties (main investing outflow of continuing operations); additions to equipment printed as a dash (nil) for 2012 at row 6164; discontinued operation investing flows (447,164) not included

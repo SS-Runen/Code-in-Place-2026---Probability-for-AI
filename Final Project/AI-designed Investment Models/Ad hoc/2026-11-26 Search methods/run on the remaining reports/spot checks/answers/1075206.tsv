@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	186,638	positive	thousands	USD	2009-12-31		698	Consolidated balance sheet; ties to total liabilities and equity (row 720)
-total_liabilities_and_equity	found	186,638	positive	thousands	USD	2009-12-31		720	Consolidated balance sheet closing total; equals total assets
-equity	found	65,651	positive	thousands	USD	2009-12-31		719	Total Stockholders' Equity; 120,987 liabilities + 65,651 = 186,638
-physical_assets	found	118,730	positive	thousands	USD	2009-12-31		691	PROPERTY AND EQUIPMENT, NET one line (row 691); programs' pick 410 was the note references 4,10 read as a number
-revenue	found	165,772	positive	thousands	USD	2009-12-31	12	728	SALES line of consolidated statements of operations (rows 724-728)
-interest_or_investment_income	not disclosed								Read income statement rows 724-759; only interest expense (row 739) and other income (row 740) shown; no interest or investment income line
-capital_expenditure	found	39,004	negative	thousands	USD	2009-12-31	12	817	Purchase of long-lived assets in cash flow statement investing activities (rows 790-825); printed in brackets

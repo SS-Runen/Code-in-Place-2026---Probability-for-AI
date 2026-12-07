@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	143,253,121	positive	units	USD	2011-03-31		87	Net property and equipment after accumulated depreciation of 21,915,009 (gross 165,168,130 at row 85); the 2,508,148 pick is only the land line
-net_income	found	4,611,145	negative	units	USD	2011-03-31	3	137	Three months ended March 31 2011; six months is 9,687,821 negative (ties to cash flow row 149)

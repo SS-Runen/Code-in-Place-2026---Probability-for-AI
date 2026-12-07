@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed				USD	2010-09-30	12	4167	Consolidated statement of operations has no interest or investment income line; only 'Interest expense and amortization of deferred financing costs, net' (row 4167); whole report not read
-net_income	found	10,372	positive	thousands	USD	2010-09-30	12	4176	Owners' part (attributable to Prospect Medical Holdings, Inc.) per rule; total net income 8,416 at row 4174 incl. noncontrolling interest (1,956); ties to equity statement row 4207 and cash flow row 4222

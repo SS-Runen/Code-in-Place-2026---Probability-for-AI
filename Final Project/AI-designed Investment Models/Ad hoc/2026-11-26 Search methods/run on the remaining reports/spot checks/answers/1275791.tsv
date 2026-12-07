@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	80,846	positive	thousands	USD	2010-12-31	12	837	Consolidated statements of income, Revenues, year 2010 (rows 833-859 read)
-interest_or_investment_income	found	577	positive	thousands	USD	2010-12-31	12	846	Income statement shows only the line Financial income, net (Note 12); it includes foreign currency differences; gross interest on bank deposits and marketable securities is 665 in Note 12 row 1397 (not on the income statement)
-net_income	found	9,952	positive	thousands	USD	2010-12-31	12	849	Bottom line of the income statement; no non-controlling interest; 8,660 at row 851 is the common stockholders amount after preferred stock accretion (EPS numerator), not taken; ties to first line of cash flow statement row 899
-cash_from_operations	found	11,824	positive	thousands	USD	2010-12-31	12	913	Consolidated statements of cash flows, net cash provided by operating activities, 2010; no discontinued operations

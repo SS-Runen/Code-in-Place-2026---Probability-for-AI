@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	1,463,765	positive	units	USD	2009-12-31		836	Property and equipment net on balance sheet; statements print no scale words
-revenue	found	8,423,365	positive	units	USD	2009-12-31	12	870	Sales net of returns and allowances in statements of operations; statements print no scale words

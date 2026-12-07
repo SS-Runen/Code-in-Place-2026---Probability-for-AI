@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-cash_from_operations	found	619,546	negative	units	USD	2009-10-31	12	1605	Net Cash Used in Operating Activities, total including discontinued operations (continuing (752,536) plus discontinued 132,990); ties: -619,546 + 0 + 612,446 = -7,100 net decrease in cash; statement shows no scale words so units
-capital_expenditure	found	0	positive	units	USD	2009-10-31	12	1607	Property and equipment purchased printed as a dash for FY2009 (prior year 1,140); statement rows 1606-1608 read

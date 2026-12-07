@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	2,452,379	positive	units	USD	2017-12-31		424	Trust corpus at 2017-12-31 (2016 column 3,507,430 was the pattern pick); ties: 1,006,324 + 2,452,379 = 3,458,703 = total
-physical_assets	found	1,995,048	positive	units	USD	2017-12-31		419	Overriding royalty interests in subject interests, net; the trust's only property-like asset (modified cash basis statement)
-revenue	found	1,376,758	positive	units	USD	2017-12-31	12	432	Royalty income, statement of distributable income
-interest_or_investment_income	found	2,276	positive	units	USD	2017-12-31	12	433	Interest income and other
-net_income	found	356,486	positive	units	USD	2017-12-31	12	436	Distributable income (bottom line; income in excess of administrative expenses is 844,949 at row 435)
-cash_from_operations	not disclosed					2017-12-31	12		No cash flow statement; trust reports on modified cash basis with statements of assets/liabilities/corpus, distributable income, changes in corpus
-capital_expenditure	not disclosed					2017-12-31	12		No cash flow statement and no capital expenditure line

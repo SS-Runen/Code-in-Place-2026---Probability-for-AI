@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	265,136	positive	thousands	USD	2009-12-31	12	1269	Consolidated Statements of Income, Revenues line, year ended Dec 31 2009; read rows 1255-1353
-interest_or_investment_income	found	257	positive	thousands	USD	2009-12-31	12	1279	Consolidated Statements of Income, Interest income line (separate from Other income, net 208)
-net_income	found	10,965	positive	thousands	USD	2009-12-31	12	1282	Consolidated Statements of Income bottom line; ties to first line of cash flow statement (row 1341)

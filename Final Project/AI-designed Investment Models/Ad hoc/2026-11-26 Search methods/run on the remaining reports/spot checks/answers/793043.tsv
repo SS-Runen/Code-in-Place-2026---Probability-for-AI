@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	20,866	positive	units	USD	2010-12-31		1102	Furniture and equipment, net (note 3), one line on the balance sheet (label rows 1101-1102); total assets 65,796 ties to row 1103 and total liabilities and deficit 65,796 at row 1126
-revenue	found	0	positive	units	USD	2010-12-31	12	1140	Revenue printed as a dash for 2010 (development stage company); also row 885 says no revenues since inception
-interest_or_investment_income	not disclosed					2010-12-31	12		Income statement rows 1132-1163 read: no interest or investment income line; only Interest expense, net (row 1153); no line in the cash flow statement rows 1476-1522 either
-net_income	found	5,278,144	negative	units	USD	2010-12-31	12	1157	Net loss printed in brackets; net loss attributed to common stockholders after preferred dividend is 5,407,144 (row 1159); ties to first line of cash flow statement row 1485

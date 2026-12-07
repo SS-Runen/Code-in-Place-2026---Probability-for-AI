@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	6,363,028	positive	units	USD	2009-12-31	3	140	Consolidated statements of operations, NET REVENUE, three months ended 2009-12-31 (quarterly report; six-month figure is 20,870,739); no scale stated
-interest_or_investment_income	found	2,262	positive	units	USD	2009-12-31	3	146	Line 'Bank interest' under other income and expense, three months ended 2009-12-31 (six months 3,998); no scale stated; the program pick 0 at row 639 is from a held-for-disposal entity note
-net_income	found	4,247,227	negative	units	USD	2009-12-31	3	157	NET INCOME (LOSS) printed in brackets, three months ended 2009-12-31 (six months (3,430,675)); no scale stated; accumulated deficit moves by the six-month figure, tie ok

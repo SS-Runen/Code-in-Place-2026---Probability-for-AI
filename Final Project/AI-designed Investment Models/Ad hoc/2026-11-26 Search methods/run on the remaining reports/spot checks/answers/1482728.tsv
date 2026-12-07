@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	12,881	negative	units	USD	2010-06-30		136	Unlabeled total line after accumulated deficit in the consolidated balance sheet (row 136, printed in brackets); ties: components 15,079 + 500 + 919,943 - 948,403 = -12,881; total assets 759,323 - total liabilities 772,203 = -12,880 (rounding); total liabilities and equity row 137
-revenue	found	533,103	positive	units	USD	2010-06-30	3	156	REVENUES line of the Statements of Operations, three months ended June 30, 2010 column (quarterly report); nine-month figure 1,584,710 not taken; row 163 (417,639) is total cost of revenues, not revenue
-interest_or_investment_income	not disclosed							146	Read the income statement rows 146 to 178 and the cash flow statement rows 186 to 226: no interest, investment or dividend income line; only finance fees and interest expense (row 172); search hits had 0 rows

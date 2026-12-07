@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	45,309,674	positive	units	USD	2010-09-30	12	4091	Sales, consolidated statement of operations, fiscal year ended September 30, 2010 (last column); programs picked earlier-year columns
-interest_or_investment_income	found	238,623	positive	units	USD	2010-09-30	12	4107	Interest income, same statement, fiscal year ended September 30, 2010
-net_income	found	13,684,726	negative	units	USD	2010-09-30	12	4114	Net income (loss) for the period printed in brackets, a net loss; no separate owners' part shown; ties to cash flow first line row 4185
-cash_from_operations	found	14,479,507	positive	units	USD	2010-09-30	12	4200	Net cash provided by (used in) operating activities, fiscal year ended September 30, 2010 (last column); no discontinued operations line
-capital_expenditure	found	51,133,508	negative	units	USD	2010-09-30	12	4203	Purchase of property and equipment printed in brackets, fiscal year ended September 30, 2010; purchase of intangible assets (469,792) at row 4205 not included

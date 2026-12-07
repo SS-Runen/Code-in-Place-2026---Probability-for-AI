@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	18,688,652	positive	units	USD	2009-12-31	12	1631	Statements of Operations (F-4) rows 1627-1647; Net sales taken (gross sales 23,097,334 less returns and allowances 4,408,682); no line named total revenue; net loss 13,657,570 ties to cash flow row 1730
-cash_from_operations	found	4,606,553	negative	units	USD	2009-12-31	12	1746	Statements of Cash Flows (F-8) rows 1725-1764; printed in brackets; no discontinued operations line
-capital_expenditure	found	3,459,333	negative	units	USD	2009-12-31	12	1750	Purchases of property and equipment, main investing line; printed in brackets; ending cash 1,604,578 ties to balance sheet row 1584

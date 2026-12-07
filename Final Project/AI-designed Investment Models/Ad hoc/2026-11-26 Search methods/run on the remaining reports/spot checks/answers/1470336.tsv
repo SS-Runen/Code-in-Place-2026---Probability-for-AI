@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2010-07-31		377	Balance sheet (rows 374-391) has only cash as current asset; total assets is cash only; no property or equipment line
-interest_or_investment_income	not disclosed				USD	2010-07-31	12	406	Statement of operations has no interest or investment income line; row 406 'Interest expense' is blank
-cash_from_operations	found	1,440	negative	units	USD	2010-07-31	12	444	Net cash used in operating activities for year ended July 31 2010 (1,440) in brackets; ties to net loss (4,000) plus 2,560 payables change; statements say nothing on scale; unaudited development-stage shell
-capital_expenditure	not disclosed				USD	2010-07-31	12	446	Investing activities line printed as a dash for all periods; no capital expenditure line

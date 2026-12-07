@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	5,755,517	positive	units	USD	2009-09-30		176	consolidated balance sheet
-total_liabilities_and_equity	found	5,755,517	positive	units	USD	2009-09-30		207	
-equity	found	3,985,910	positive	units	USD	2009-09-30		206	total stockholders equity
-physical_assets	found	7,048	positive	units	USD	2009-09-30		173	Fixed assets, net
-net_income	found	714,723	negative	units	USD	2009-09-30	3	102	three months; six months is 1,510,775

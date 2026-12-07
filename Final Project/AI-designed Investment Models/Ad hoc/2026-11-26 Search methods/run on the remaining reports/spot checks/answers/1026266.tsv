@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	42,535	positive	thousands	USD	2009-12-31	12	1503	Total revenues in consolidated statements of operations (F-5); 19,614 is total cost of revenues, row 1507. Ties: gross profit 22,921.
-interest_or_investment_income	unclear	301	positive	thousands	USD	2009-12-31	12	2222	Income statement shows only Financial income (expenses) net 522 (row 1516); no separate interest line. Note 13 line 'Interest and others' 301 mixes interest with other items.
-cash_from_operations	found	6,628	positive	thousands	USD	2009-12-31	12	1584	Net cash provided by operating activities 2009; single total, no separate discontinued line; starts from net income 2,679 (row 1566) matching income statement.
-capital_expenditure	found	980	negative	thousands	USD	2009-12-31	12	1588	Purchase of property and equipment 2009 printed in brackets (980).

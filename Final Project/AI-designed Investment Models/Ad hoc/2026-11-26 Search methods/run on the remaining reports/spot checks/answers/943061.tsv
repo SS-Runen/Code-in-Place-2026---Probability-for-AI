@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,888,227	positive	thousands	USD	2009-12-31		3260	US Oncology Holdings consolidated balance sheet total (unlabelled total line); programs' 234452 is wrong
-total_liabilities_and_equity	found	1,888,227	positive	thousands	USD	2009-12-31		3287	Total liabilities and (deficit) equity; ties to total assets
-equity	found	290,873	negative	thousands	USD	2009-12-31		3286	Total (deficit) equity including noncontrolling interests; company stockholders' part is (306,478) at row 3284
-revenue	found	3,511,680	positive	thousands	USD	2009-12-31	12	3301	Total revenue, year 2009 of US Oncology Holdings
-interest_or_investment_income	not disclosed			thousands	USD	2009-12-31	12	3315	Income statement shows only Interest expense, net (139,591); programs' 11064 is dividends paid in the US Oncology Inc equity statement, not income
-net_income	found	51,590	negative	thousands	USD	2009-12-31	12	3323	Net loss attributable to the Company; total net loss (48,004) at row 3321
-cash_from_operations	found	161,796	positive	thousands	USD	2009-12-31	12	3439	Net cash provided by operating activities; first line net loss (48,004) ties to income statement

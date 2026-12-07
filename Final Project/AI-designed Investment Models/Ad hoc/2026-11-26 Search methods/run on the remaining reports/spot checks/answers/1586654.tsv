@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2014-12-31		600	Balance sheet row 600 prints $ 0 for 2014 (2,000 for 2013); only asset line is cash $ 0 (row 598).
-total_liabilities_and_equity	found	0	positive	units	USD	2014-12-31		620	Row 620 prints $ 0 for 2014 (2,000 for 2013); ties to total assets 0. Rows 592-622 read.
-equity	found	0	positive	units	USD	2014-12-31		617	Total stockholders' deficit printed 0 for 2014 (1,600 for 2013); the statement of changes (row 672) prints (1,150) for the 2014 balance, which does not tie to the balance sheet; balance sheet value taken.
-physical_assets	not disclosed								Rows 592 to 622 balance sheet read; only cash is shown, no property or equipment line.
-interest_or_investment_income	not disclosed								Statement of operations rows 626-637 read; only revenue (dash), operating expenses and income tax; no interest or investment income line.
-net_income	found	750	negative	units	USD	2014-12-31	12	636	Net loss $ (750) for year ended 2014; ties to cash flow row 686.
-cash_from_operations	found	0	positive	units	USD	2014-12-31	12	694	Net cash used in operating activities printed as a dash for 2014 (257 used in 2013 period); printed as a dash.
-capital_expenditure	not disclosed								Rows 696-699 investing section read; only a line Development of software with dashes, no cash paid for property or equipment.

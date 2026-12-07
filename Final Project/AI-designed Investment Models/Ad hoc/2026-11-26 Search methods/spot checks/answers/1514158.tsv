@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2011-07-31	3	124	Sales printed as a dash for the three months ended July 31, 2011
-interest_or_investment_income	not disclosed			units	USD	2011-07-31	3		No interest or investment income line in the statement of operations
-net_income	found	2,056	negative	units	USD	2011-07-31	3	142	NET INCOME (LOSS) three months ended July 31, 2011, printed in brackets; $ with no scale stated
-capital_expenditure	not disclosed			units	USD	2011-07-31	6		Investing activities show only a blank Proceeds from Notes Receivable line and a dash total; no capex line

@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	33,738,158	positive	units	USD	2009-12-06	3	161	Sales line of the three periods (12 weeks) ended Dec 6 2009; the nine-period figure is 105,159,067 at row 186
-net_income	found	3,843,927	negative	units	USD	2009-12-06	3	177	Net loss line of the three periods (12 weeks) ended Dec 6 2009; nine-period net loss 10,507,424 at row 202 (also first line of cash flow, row 225)

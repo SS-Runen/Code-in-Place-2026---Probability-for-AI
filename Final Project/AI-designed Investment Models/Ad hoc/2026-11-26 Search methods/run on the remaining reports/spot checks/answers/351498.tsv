@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	210,751,131	positive	units	USD	2010-12-31	12	387	Consolidated Statements of Operations (rows 383-411), OPERATING REVENUES; statement prints full dollars with no scale words; the selected-data table (row 185) shows 210,751 in thousands, consistent
-net_income	found	1,772,451	positive	units	USD	2010-12-31	12	406	Owners' part: NET INCOME ATTRIBUTABLE TO US 1 INDUSTRIES, INC.; total incl. noncontrolling interest is 4,005,402 (row 404); ties to equity statement row 431 and balance sheet total assets = total liabilities and equity 43,984,501

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed			units	USD	2009-12-31		510	balance sheet has only cash as current asset; no property line
-revenue	not disclosed			units	USD	2009-12-31	12	543	statement of operations shows only operating expenses and net loss; MD&A row 341 says no revenues since inception
-interest_or_investment_income	not disclosed			units	USD	2009-12-31	12	543	no interest or investment income line in statement of operations
-cash_from_operations	found	42,395	negative	units	USD	2009-12-31	12	598	cash flow statement; scale not stated so units
-capital_expenditure	not disclosed			units	USD	2009-12-31	12	598	cash flow statement has no investing section; MD&A row 335 shows investing activities as a dash

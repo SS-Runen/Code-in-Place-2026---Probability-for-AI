@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	found	512	positive	thousands	USD	2009-12-31	12	606	Interest income, net; the only such line in the income statement
-cash_from_operations	found	8,842	negative	thousands	USD	2009-12-31	12	666	Net cash flows from operating activities, printed in brackets; ties to net loss 8,383 first line
-capital_expenditure	found	23	negative	thousands	USD	2009-12-31	12	668	Purchases of property and equipment, printed in brackets

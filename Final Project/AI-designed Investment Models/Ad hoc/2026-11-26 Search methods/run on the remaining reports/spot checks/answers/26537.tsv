@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	64,130	positive	thousands	USD	2010-07-04	3	120	CONTRACT REVENUES, three months ended July 4, 2010 (nine-month column is 214,660); income statement rows 116-135 read
-interest_or_investment_income	found	20	positive	thousands	USD	2010-07-04	3	125	INTEREST INCOME (EXPENSE), NET, three months ended July 4, 2010; a net line, no separate interest income line
-net_income	found	4,778	negative	thousands	USD	2010-07-04	3	128	NET INCOME (LOSS) printed in brackets for the three months ended July 4, 2010 (nine months: 4,545 positive, ties to cash flow row 143)

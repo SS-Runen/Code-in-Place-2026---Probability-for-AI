@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,284,296	positive	units	USD	2010-12-31	12	784	Consolidated statements of operations (rows 781-799), year ended 2010; scale not stated, so units
-interest_or_investment_income	not disclosed								Consolidated statement of operations rows 781-799 shows no interest or investment income line (only interest expense, row 793); the program pick 409,567 at row 1192 is from the separate statement of the acquired Bermase LLC (rows 1164-1199), not the registrant
-net_income	found	3,139,971	negative	units	USD	2010-12-31	12	796	Owners' part (net loss attributable to Global Pari-Mutuel Services, Inc.) of consolidated statement of operations; total net loss 3,342,026 at row 794 ties to cash flow row 835
-cash_from_operations	found	1,232,039	negative	units	USD	2010-12-31	12	852	Net Cash Used in Operating Activities, consolidated cash flow statement (rows 831-876); no discontinued operations line
-capital_expenditure	not disclosed								Consolidated cash flow statement rows 831-876: investing activities show only cash acquired from Bermase LLC acquisition (row 854); no purchase of property and equipment line; balance sheet row 753 is net PP&E, not capex

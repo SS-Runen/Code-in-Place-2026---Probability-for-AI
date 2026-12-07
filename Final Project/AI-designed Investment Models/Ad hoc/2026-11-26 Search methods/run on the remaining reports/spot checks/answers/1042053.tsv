@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,657,422	positive	units	USD	2007-12-31		207	Balance sheet total line printed without a label; ties to row 222
-total_liabilities_and_equity	found	1,657,422	positive	units	USD	2007-12-31		222	Closing total printed without a label; equals total assets
-equity	found	1,587,750	positive	units	USD	2007-12-31		221	Total stockholders' equity line printed without a label; ties to row 285 of the statement of stockholders' equity
-revenue	not disclosed								Income statement rows 229-248 shows only expenses and other (income) expense, no revenue or sales line; auditor's report (row 189) says no revenues since inception
-interest_or_investment_income	found	13,784	positive	units	USD	2007-12-31	12	240	Interest income (Note 4) in other income; year ended 2007
-net_income	found	1,802,688	positive	units	USD	2007-12-31	12	246	NET INCOME (LOSS) year ended 2007; equals first line of cash flow statement row 293
-cash_from_operations	found	239,813	positive	units	USD	2007-12-31	12	303	Net cash flows provided by operating activities; discontinued operations cash line (row 304) is nil for 2007
-capital_expenditure	not disclosed								Read cash flow statement rows 290-328 and Note 3 rows 363-369: no purchase of equipment in 2007 (only disposal of fixed assets in 2006); no capex line

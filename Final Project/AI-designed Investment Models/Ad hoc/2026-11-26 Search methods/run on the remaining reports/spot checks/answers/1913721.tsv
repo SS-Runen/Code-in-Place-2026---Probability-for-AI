@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Business development company; read the statement of assets and liabilities rows 65-95: investments, cash, deferred financing costs, interest receivable, deferred offering costs only; no property, plant or equipment line.
-revenue	not disclosed								BDC (lender/investment fund); no total revenue line; legitimate missing item (entry 344). Income statement rows 100-134 read; it prints only Total investment income (row 109), not taken as revenue.
-interest_or_investment_income	found	8,926	positive	thousands	USD	2022-09-30	3	109	Total investment income, three months ended 2022-09-30 (income statement row 109); the period from inception shows 9,641; the sub-total at row 108 has the same value. Interest alone is 6,997 (row 106).
-net_income	found	4,725	positive	thousands	USD	2022-09-30	3	131	Net increase in net assets resulting from operations, three months ended 2022-09-30 (row 131); ties to the statement of changes in net assets row 148; inception-to-date 4,200 is the cash flow start line (row 167).
-capital_expenditure	not disclosed								Cash flow statement rows 162-197 read: no purchase of property, plant or equipment; only purchases of investments (573,964), not capital expenditure.

@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	4,811,492	positive	units	USD	2010-12-31		906	Balance sheet as of December 31, 2010 (rows 890-920); no scale stated; ties to row 920
-total_liabilities_and_equity	found	4,811,492	positive	units	USD	2010-12-31		920	Total Liabilities & Shareholder's Equity; equals total assets; 246,000 + 4,565,492 ties
-equity	found	4,565,492	positive	units	USD	2010-12-31		919	Total Shareholder's Equity at 2010-12-31 (row 919)
-physical_assets	found	0	positive	units	USD	2010-12-31		901	Plant & Equipment line printed as $0; office equipment and supplies of 6,489 is a separate line (row 902) and not taken
-revenue	found	0	positive	units	USD	2010-12-31	12	849	Income $0 under REVENUE for 2010 (last column, YEAR 2010) in the selected financial information income statement rows 848-860; row 437 says no revenue 2008-2010
-interest_or_investment_income	not disclosed								Income statement rows 848-860 and 306-318 show no interest or investment income line; only interest cost on the line of credit (an expense)
-net_income	found	32,772	negative	units	USD	2010-12-31	12	860	NET INCOME (LOSS) ($32,772) in the 2010 column (last) of rows 848-860; equals cash flow row 865 and row 869
-capital_expenditure	not disclosed								Cash flow statement rows 863-883 has no purchase of property or equipment line; uses of cash are Preliminary Research & Development and Organization Costs only

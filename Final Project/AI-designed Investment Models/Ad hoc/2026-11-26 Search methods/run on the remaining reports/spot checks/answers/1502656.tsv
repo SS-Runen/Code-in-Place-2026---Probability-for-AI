@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	86,050	positive	units	USD	2011-12-31		542	Balance sheet Dec 31 2011; equals total liabilities 400 plus total stockholders' equity 85,650
-total_liabilities_and_equity	found	85,050	positive	units	USD	2011-12-31		565	Printed as 85,050 at the closing total line; does not tie to total assets 86,050 (400 + 85,650 = 86,050), so the printed figure looks like a typo in the report; copied as printed
-equity	found	85,650	positive	units	USD	2011-12-31		562	Total stockholders' equity; agrees with the statement of changes in stockholders' equity row 652 (85,650)
-physical_assets	not disclosed								Balance sheet rows 534-566 show only cash and prepaid expense as assets; no property, plant and equipment line
-revenue	not disclosed								Statement of operations rows 572-582 shows only operating expenses and net loss; no revenue line; auditor note rows 522-523 says no revenues since inception
-interest_or_investment_income	not disclosed								Statement of operations rows 572-582 has no interest or investment income line
-capital_expenditure	not disclosed								Cash flow statement rows 593-622 has operating and financing activities only; no investing activities or capital expenditure line

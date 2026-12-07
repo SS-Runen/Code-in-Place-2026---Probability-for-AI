@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2013-12-31		560	Balance sheet rows 553-581 (Orange Run Acquisition Corporation, development stage shell); only asset is cash 2,000; ties to row 579
-total_liabilities_and_equity	found	2,000	positive	units	USD	2013-12-31		579	Closing total row 579; equals total assets; liabilities 400 (row 566) plus equity 1,600
-equity	found	1,600	positive	units	USD	2013-12-31		577	Total stockholders' equity row 577; common stock 2,000 + APIC 257 - deficit 657 = 1,600; matches statement of changes row 627
-physical_assets	not disclosed								Balance sheet rows 553-581 read: only line under assets is cash 2,000; no property, plant or equipment line; cash flow shows Capital Expenditures as a dash (row 650)
-revenue	found	0	positive	units	USD	2013-12-31	5	591	Printed as a dash (Revenue $ -) in statement of operations rows 586-607; period July 9, 2013 (inception) to Dec 31, 2013, about 5.7 months so months given as 5 whole months; note 1 row 692 says no revenue earned
-interest_or_investment_income	not disclosed								Statement of operations rows 586-607 read: no interest, investment or dividend income line; search hits listed no rows for this item

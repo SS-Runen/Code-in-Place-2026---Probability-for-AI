@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	88,744	positive	thousands	USD	2010-04-30	3	133	Condensed consolidated statements of loss, three months ended April 30 2010 column; net sales and other revenue; nine-month figure 245,841 not used
-net_income	found	3,646	negative	thousands	USD	2010-04-30	3	144	NET LOSS three months ended April 30 2010; the comprehensive-loss block at row 148 prints 3,671 for the same period (differs from 3,646; its nine-month 7,368 vs 7,343 on the cash flow statement and equity statement) so row 144 taken; no owners/non-controlling split

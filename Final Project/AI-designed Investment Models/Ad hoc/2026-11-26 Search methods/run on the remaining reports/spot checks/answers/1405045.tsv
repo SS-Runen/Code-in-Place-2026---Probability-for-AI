@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	684,183	positive	units	USD	2009-12-31		70	unlabeled total under Equipment; quarterly 10-Q balance sheet
-total_liabilities_and_equity	found	684,183	positive	units	USD	2009-12-31		89	ties to total assets
-equity	found	703,499	negative	units	USD	2009-12-31		88	stockholders' deficiency printed in brackets; ties to equity statement row 204
-revenue	found	126,691	positive	units	USD	2009-12-31	3	104	Sales, three months ended Dec 31 2009 (nine months 157,890)
-interest_or_investment_income	not disclosed				USD	2009-12-31	3		no interest or investment income line; only interest expense and a nil-prior foreign exchange gain
-net_income	found	483,857	negative	units	USD	2009-12-31	3	126	Net Loss for the three months; nine-month loss 703,399 ties to cash flow row 143
-cash_from_operations	found	977,436	negative	units	USD	2009-12-31	9	157	unlabeled subtotal of operating section (used); cash tie: -977,436-119,381+1,249,561=152,744
-capital_expenditure	found	119,381	negative	units	USD	2009-12-31	9	159	Purchases of equipments; sits under a mislabeled second heading, nine months

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	406	positive	thousands	USD	2009-12-31		1624	Consolidated balance sheet (rows 1606-1627), Property and equipment, net; total assets 299,772 ties to total liabilities and shareholders' equity 299,772 at row 1650.
-revenue	found	84,011	positive	thousands	USD	2009-12-31	12	1673	Consolidated statements of operations (rows 1654-1673), Total revenues, year ended 2009.
-interest_or_investment_income	found	10,109	positive	thousands	USD	2009-12-31	12	1667	Consolidated statements of operations, Investment income, net of investment expense, year 2009.
-cash_from_operations	found	29,858	positive	thousands	USD	2009-12-31	12	1813	Consolidated statements of cash flows (rows 1784-1837), Net cash provided by operating activities, 2009; starts from net income 22,865 which ties to the statement of operations; ending cash 18,277 ties to balance sheet.
-capital_expenditure	found	615	negative	thousands	USD	2009-12-31	12	1815	Consolidated statements of cash flows, Capital expenditures printed (615) for 2009.

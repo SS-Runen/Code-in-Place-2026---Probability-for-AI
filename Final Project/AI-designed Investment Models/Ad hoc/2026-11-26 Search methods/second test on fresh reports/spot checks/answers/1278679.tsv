@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,306,866	positive	thousands	USD	2010-01-02		1720	consolidated balance sheet closing total of assets, fiscal 2009
-total_liabilities_and_equity	found	1,306,866	positive	thousands	USD	2010-01-02		1740	closing total line of liabilities and shareholder's equity
-physical_assets	found	249,665	positive	thousands	USD	2010-01-02		1714	property, plant and equipment net of accumulated depreciation (unlabeled subtotal line)
-revenue	found	1,542,779	positive	thousands	USD	2010-01-02	12	1756	Net sales, 52-week fiscal 2009
-interest_or_investment_income	not disclosed			thousands	USD	2010-01-02	12	1762	only Interest expense, net 44,338 is shown; no interest or investment income line
-net_income	found	69,464	positive	thousands	USD	2010-01-02	12	1766	Net earnings, fiscal 2009

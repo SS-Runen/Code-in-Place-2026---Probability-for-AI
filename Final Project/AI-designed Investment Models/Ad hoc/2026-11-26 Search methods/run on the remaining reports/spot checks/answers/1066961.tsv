@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	22,652,681	positive	units	USD	2009-12-31		2916	Unlabeled total line after non-controlling interest (324,624) at row 2915; total stockholders' equity of owners 22,977,305 at row 2914; total including non-controlling interests taken; ties to 42,224,687 minus total liabilities 19,572,006
-physical_assets	found	31,126,578	positive	units	USD	2009-12-31		2878	Plant and equipment, net on consolidated balance sheet; statements stated in US Dollars, no scale words
-revenue	found	25,267,314	positive	units	USD	2009-12-31	12	2832	Net sales, consolidated statements of income, year ended 2009-12-31
-interest_or_investment_income	not disclosed								Income statement rows 2832-2848 shows no interest or investment income line (only interest expenses row 2842); note 6 Other Income row 3746 prints a dash for 2009 interest income (1,468 for 2008) but the note is not the source

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed								Income statement rows 1696-1714 shows no interest or investment income line (only 'Other (income) and expense' 70,770); interest income 126 appears only in the segment note reconciliation (row 2621) and the management discussion (row 958), not on the primary statement
-cash_from_operations	found	177,741	positive	thousands	USD	2010-12-31	12	1750	Net cash provided by operating activities, total including discontinued operations (continuing 177,120 at row 1748 plus discontinued 621 at row 1749); 2010 column of consolidated statements of cash flows
-capital_expenditure	found	202,554	negative	thousands	USD	2010-12-31	12	1752	Payments for capital expenditures, printed in brackets; 2010 column of consolidated statements of cash flows; ties to total capital expenditures 202,554 at row 2594

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_liabilities_and_equity	found	307,002	positive	thousands	USD	2010-01-03		3890	Closing total of consolidated balance sheet under Liabilities and Shareholders' Equity
-revenue	found	190,633	positive	thousands	USD	2010-01-03	12	3901	Net revenues, consolidated statements of operations, year ended Jan. 3, 2010
-interest_or_investment_income	found	3,263	positive	thousands	USD	2010-01-03	12	3910	Line is Interest income and other, net
-net_income	found	46,229	negative	thousands	USD	2010-01-03	12	3913	Net loss printed in brackets
-cash_from_operations	found	8,272	positive	thousands	USD	2010-01-03	12	3988	Net cash provided by operating activities
-capital_expenditure	found	5,808	negative	thousands	USD	2010-01-03	12	3990	Purchases of property and equipment, printed in brackets

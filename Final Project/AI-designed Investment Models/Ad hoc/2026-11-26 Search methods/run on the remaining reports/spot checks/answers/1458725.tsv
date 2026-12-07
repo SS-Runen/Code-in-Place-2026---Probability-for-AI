@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	3,016,893	positive	units	USD	2010-10-31		541	Unlabeled total under stockholders' equity on the consolidated balance sheet (continued); ties: total liabilities 1,885,072 (row 520) + 3,016,893 = total liabilities and equity 4,901,965 (row 543); also equals closing balance in the statement of stockholders' equity (row 585); the programs' 4,901,965 is total liabilities and equity, not equity
-revenue	found	6,638,632	positive	units	USD	2010-10-31	5	555	Net revenues on the consolidated statement of income and comprehensive income, period from June 3, 2010 (inception) to October 31, 2010 (about 5 months; months value is my count); net income 1,557,885 (row 563) ties to cash flow row 596
-interest_or_investment_income	not disclosed								Income statement rows 547-570 read: no interest, investment or dividend income line; zero search hits

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_liabilities_and_equity	found	981,307	positive	units	USD	2009-12-31		343	Consolidated balance sheet closing total; label starts on row 342
-interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	361	printed as a dash for 2009 (2,868 in 2008)
-capital_expenditure	not disclosed				USD	2009-12-31	12	429	Investing activities section shows only Return of equipment (dash for 2009); no line for cash paid for property and equipment

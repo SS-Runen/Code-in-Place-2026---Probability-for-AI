@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Development-stage pharma company; consolidated statements of comprehensive loss (rows 5623-5644) start with operating expenses and show no revenue or sales line; text rows 3200 and 6116 say no revenue from sales yet; hit rows 3200 and 6074 are not statement lines
-interest_or_investment_income	found	616	positive	thousands	USD	2016-12-31	12	5636	Income statement line Financial income (total finance income, includes exchange differences 41); note 15 row 6600 shows interest income on cash equivalents and deposits 575 for 2016; statement rows 5629-5639 read; 2016 is the last column
-net_income	found	32,496	negative	thousands	USD	2016-12-31	12	5639	Net loss printed without brackets in the income statement row 5639; ties to cash flow row 5713 (32,496) and equity statement row 5698; accumulated deficit 148,238 to 180,734

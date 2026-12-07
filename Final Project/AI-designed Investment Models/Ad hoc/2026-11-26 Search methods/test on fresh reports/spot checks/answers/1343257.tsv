@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	292,184	positive	units	USD	2010-12-31	12	1079	Crude Oil revenue is the only revenue line (Revenues heading at row 1078); statement does not state a scale
-interest_or_investment_income	not disclosed	 	positive	units	USD	2010-12-31	12	1089	Only Interest, net (10,179) printed as a net expense; no interest or investment income line
-net_income	found	129,470	negative	units	USD	2010-12-31	12	1091	Net loss in brackets; consolidated statement of operations
-capital_expenditure	found	0	positive	units	USD	2010-12-31	12	1135	Cash flows used in investing activities printed as a dash; PP&E acquired by assumption of debt (non-cash, rows 1146-1147)

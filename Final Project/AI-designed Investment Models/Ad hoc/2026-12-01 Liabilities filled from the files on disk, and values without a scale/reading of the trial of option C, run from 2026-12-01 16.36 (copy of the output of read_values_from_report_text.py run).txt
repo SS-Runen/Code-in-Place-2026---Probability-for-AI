@@ -1,3 +1,0 @@
-run | picks 25 | to read now 25 | output folder Processed data/Values from report text/trial of option C on 2026-12-01 | name of each fetched file begins 'trial of option C' | pause 3.0 seconds
-companies asked for | 25 | skipped, already in the output | 0
-exit 0

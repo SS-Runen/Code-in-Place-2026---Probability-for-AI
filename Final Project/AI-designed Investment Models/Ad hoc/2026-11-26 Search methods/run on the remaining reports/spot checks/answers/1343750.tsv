@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 44-84: assets are cash and a License of 2,000,000 (intangible, row 55); no property, plant and equipment line. Search hits had 0 rows for this item.
-interest_or_investment_income	not disclosed								Read statement of operations rows 91-114: only advertising revenue and expense lines; no interest or investment income line. Search hits had 0 rows.
-net_income	found	59,064	negative	units	USD	2009-12-31	3	113	Quarterly report (10-Q); NET LOSS for the three months ended Dec 31, 2009 (six months: 70,754 negative, row 113); ties to cash flow net loss for six months at row 138.
-capital_expenditure	not disclosed								Read cash flow statement rows 128-156: no investing activities section and no purchase of property or equipment; the license (row 163) was a non-cash stock issue. Search hits had 0 rows.

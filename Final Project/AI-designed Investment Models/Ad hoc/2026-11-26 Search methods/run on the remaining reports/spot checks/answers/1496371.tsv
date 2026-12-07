@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	3,709,641	positive	units	AUD	2016-06-30		3110	Consolidated statement of financial position (rows 3096-3126); Note 1 says presented in Australian dollars; the 6-column table at row 308 is selected data, not the statement
-total_liabilities_and_equity	not disclosed					2016-06-30			Balance sheet rows 3096-3126 prints Total liabilities 1,227,700 (row 3118), Net assets 2,481,941 and Total equity 2,481,941 but no closing line of liabilities plus equity; hit rows near the heading read
-equity	found	2,481,941	positive	units	AUD	2016-06-30		3125	Total equity including non-controlling interest (44,765) at 2016-06-30; equals Net assets row 3119
-revenue	found	84,830	positive	units	AUD	2016-06-30	12	3025	Line Revenue of the consolidated statement of profit or loss (continuing operations after restatement); other income lines are separate; row 5092 is a subsidiary schedule
-interest_or_investment_income	found	17,830	positive	units	AUD	2016-06-30	12	3026	Line Interest income (note 5) in the income statement
-net_income	found	21,457,299	negative	units	AUD	2016-06-30	12	3060	Loss attributable to owners of the Company; total loss after income tax incl. non-controlling interest is (21,541,811) at row 3050; row 279 selected-data figure -20212713 is continuing-operations comprehensive loss, not used
-cash_from_operations	found	14,309,124	negative	units	AUD	2016-06-30	12	3199	Net cash used in operating activities in the consolidated cash flow statement (note 21 reconciliation repeats it at row 4904)
-capital_expenditure	found	7,561	negative	units	AUD	2016-06-30	12	3205	Payment for property, plant and equipment in investing activities

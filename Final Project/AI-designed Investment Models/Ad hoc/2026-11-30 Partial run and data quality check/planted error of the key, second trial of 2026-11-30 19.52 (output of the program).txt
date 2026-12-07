@@ -1,4 +1,0 @@
-=== verify_against_raw_files.py --parts K --plant-error key-row (the planted error now changes the company number of the first current row and the last trading date of the first ended row)
-K symbol key | NOT VERIFIED | ended: the list of delisted stocks has no row with that symbol, name and dates | 1 | AAAP Advanced Accelerator Applications S.A. 2015-11-11 1999-01-01
-K symbol key | NOT VERIFIED | current: the SEC's list has no row with that symbol and company number | 1 | AAPL 320193
-total | entries not verified 2

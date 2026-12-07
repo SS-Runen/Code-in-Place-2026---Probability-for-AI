@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Statements of operations (rows 882-903) shows only operating expenses and other expense (income); no revenue or sales line; text row 374 says the development stage company has not generated revenues
-interest_or_investment_income	found	4	negative	units	USD	2010-04-30	12	894	Line "Interest earned (4)" under Other Expense (Income); printed in brackets (income shown as a negative expense); the amount is interest income of 4 in the year ended April 30, 2010
-net_income	found	2,097,438	negative	units	USD	2010-04-30	12	898	NET LOSS line of statements of operations, year ended April 30, 2010; same figure as first line of cash flow statement (row 919); statement states no scale so units
-cash_from_operations	found	1,472,800	negative	units	USD	2010-04-30	12	930	Net Cash Flows Used In Operating Activities, year ended April 30, 2010; line name says used and printed in brackets
-capital_expenditure	found	0	positive	units	USD	2010-04-30	12	932	Expenditures for equipment and prototype printed as a dash for the year ended April 30, 2010 (printed as a dash); cumulative column shows (1,361,534)

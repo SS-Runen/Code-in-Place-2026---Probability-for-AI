@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,379,504	positive	thousands	USD	2009-12-31		3761	Consolidated balance sheet (rows 3740-3785); 2,288,393 at row 3309 is a different table (average balances); ties to total liabilities and shareholders' equity at row 3784
-total_liabilities_and_equity	found	2,379,504	positive	thousands	USD	2009-12-31		3784	Consolidated balance sheet; ties to total assets row 3761 and to total liabilities 2,173,822 plus equity 205,682
-revenue	not disclosed								Bank holding company; income statement rows 3788-3841 read; no total revenue line; legitimate missing item (entry 344)
-interest_or_investment_income	found	108,301	positive	thousands	USD	2009-12-31	12	3798	Total interest and dividend income, unlabeled total line after the component lines of rows 3793-3797 in the consolidated statements of income; programs' 59,015 (row 3806) is net interest income, not taken

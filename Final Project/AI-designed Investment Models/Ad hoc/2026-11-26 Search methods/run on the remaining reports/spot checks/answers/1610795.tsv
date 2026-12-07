@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2014-12-31		512	Balance sheet of Summer Valley Acquisition Corporation row 512 prints Total assets $ 0 (only line is cash, 0); the independent reader's 19500000 at row 98 is not a balance sheet figure; ties to row 531
-total_liabilities_and_equity	found	0	positive	units	USD	2014-12-31		531	Balance sheet row 531 prints Total Liabilities and stockholders' equity $ 0; ties to total assets row 512
-equity	found	0	negative	units	USD	2014-12-31		529	Total stockholders' deficit printed as 0 (common stock 2,000, discount (2,000), paid-in capital 707, accumulated deficit (707)); sign negative only by the rule for a line named deficit, value is zero; row 577 statement of changes also totals 0
-physical_assets	not disclosed								Balance sheet rows 505-531 read: the only asset is cash of 0 (row 510); no property, plant or equipment line; no hit rows listed
-revenue	found	0	positive	units	USD	2014-12-31	7	542	Statement of operations row 542 prints Revenue $ - (printed as a dash) for the period May 20, 2014 (inception) to Dec 31, 2014, about 6.4 months so months given as 7
-interest_or_investment_income	not disclosed								Statement of operations rows 537-557 read: lines are revenue, cost of revenue, gross profit, operating expenses 707, loss; no interest or investment income line
-capital_expenditure	not disclosed								Statement of cash flows rows 583-605 read: operating activities and net increase in cash only; no investing activities and no purchase of property or equipment

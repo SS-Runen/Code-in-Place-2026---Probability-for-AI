@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	137,037,311	positive	units	CAD	2009-12-31		4776	Consolidated balance sheet total (unlabelled line under Investments)
-total_liabilities_and_equity	found	137,037,311	positive	units	CAD	2009-12-31		4793	Closing total of consolidated balance sheet
-equity	found	104,786,835	positive	units	CAD	2009-12-31		4789	Unlabelled subtotal of shareholders' equity on consolidated balance sheet
-physical_assets	found	217,227	positive	units	CAD	2009-12-31		4774	Property and equipment (note 7) line; mineral property interests 112,327,309 (row 4773) is a separate line and no combined total is printed
-revenue	not disclosed				CAD	2009-12-31	12		No revenue line in consolidated statement of operations; interest income (72,209) is shown within expenses
-cash_from_operations	found	14,367,020	negative	units	CAD	2009-12-31	12	4874	Cash used for operating activities
-capital_expenditure	found	8,844	negative	units	CAD	2009-12-31	12	4876	Acquisition of property and equipment

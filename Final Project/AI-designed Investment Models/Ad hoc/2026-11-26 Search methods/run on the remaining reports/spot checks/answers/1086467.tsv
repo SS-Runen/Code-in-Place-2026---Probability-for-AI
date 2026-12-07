@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	456,507	positive	thousands	USD	2011-01-02	12	1855	Net sales, consolidated statements of operations, fiscal year ended January 2, 2011
-interest_or_investment_income	found	432	negative	thousands	USD	2011-01-02	12	1864	Line is Interest (expense) income, net printed in brackets as (432); a net expense for the latest year
-net_income	found	3,550	negative	thousands	USD	2011-01-02	12	1867	Net loss; ties to first line of cash flow statement (row 1912) and to accumulated deficit change
-cash_from_operations	found	13,566	positive	thousands	USD	2011-01-02	12	1926	Net cash provided by operating activities including discontinued operations (continuing only is 15,960 row 1925)

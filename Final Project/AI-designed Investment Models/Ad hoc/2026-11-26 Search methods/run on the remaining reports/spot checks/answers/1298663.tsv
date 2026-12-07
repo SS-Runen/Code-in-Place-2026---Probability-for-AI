@@ -1,2 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	found	3,075,352	negative	units	USD	2009-12-31	12	4429	Consolidated statements of operations rows 4405-4433, NET LOSS; ties to cash flow statement row 4468 (3,075,352); statement prints no scale words so units; rows 1695-1698 are the same figure in thousands in selected data

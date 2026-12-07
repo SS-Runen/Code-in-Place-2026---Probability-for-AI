@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	unclear	18,073	positive	thousands	USD	2009-12-31	12	3344	Income statement (rows 7097-7145) has no total revenue line; the company's own 'Total revenue' in the selected performance table (net interest income 12,721 plus total noninterest income 5,352) is 18,073; alternative reading is total interest income 32,907 (row 7108) which is only interest income
-capital_expenditure	found	1,281	negative	thousands	USD	2009-12-31	12	7262	Net purchases of premises and equipment in the cash flow statement; printed in brackets

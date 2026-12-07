@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,011,131	positive	thousands	EUR	2009-12-31		9011	Consolidated statements of financial position (rows 8988-9029); Crucell N.V., amounts in thousands of Euro; ties to total liabilities and equity
-total_liabilities_and_equity	found	1,011,131	positive	thousands	EUR	2009-12-31		9028	Same statement; equals total assets
-equity	found	738,265	positive	thousands	EUR	2009-12-31		9013	Equity attributable to equity holders of the parent; no non-controlling interest shown; ties to statement of changes in equity row 9057
-physical_assets	found	192,615	positive	thousands	EUR	2009-12-31		8995	Property, plant and equipment line of the consolidated statement of financial position (note ref 5.6; the programs' 5.6 was the note number)
-interest_or_investment_income	found	9,020	positive	thousands	EUR	2009-12-31	12	8945	Income statement line Financial income (rows 8926-8957); note 5.2 row 10604 splits it with interest income 2,429; the statement line is taken
-net_income	found	23,938	positive	thousands	EUR	2009-12-31	12	8952	Profit for the year; all attributable to equity holders of the parent (row 8954); ties to cash flow start via profit before tax 37,966 less tax 14,028
-cash_from_operations	found	76,866	positive	thousands	EUR	2009-12-31	12	9089	Net cash flows from operating activities; programs' pick 5.27 was a note number; no discontinued operations line
-capital_expenditure	found	51,035	negative	thousands	EUR	2009-12-31	12	9091	Purchase of property, plant and equipment printed in brackets; main capital expenditure line

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	20,407,474	positive	units	USD	2010-12-31	12	818	Oil and gas sales, first line of the consolidated statements of operations; no separate total revenue line; continuing operations
-cash_from_operations	found	3,305,959	positive	units	USD	2010-12-31	12	892	Total cash provided by (used in) operating activities including discontinued operations; continuing operations alone is 4,610,998 at row 890
-capital_expenditure	found	1,672,440	negative	units	USD	2010-12-31	12	894	Purchases of property and equipment, printed in brackets

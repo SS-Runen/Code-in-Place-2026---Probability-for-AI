@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	48,430	positive	thousands	USD	2017-12-31		3024	Statements of Assets and Liabilities of VII Peaks Co-Optivist Income BDC II, Inc., Dec 31 2017; ties to total liabilities and net assets
-total_liabilities_and_equity	found	48,430	positive	thousands	USD	2017-12-31		3042	Printed as Total liabilities and net assets; total liabilities 797 plus net assets 47,633 equals 48,430
-equity	found	47,633	positive	thousands	USD	2017-12-31		3041	Total net assets (investment fund; no non-controlling interests); equals net assets at end of year in the statement of changes in net assets (row 3115)
-physical_assets	not disclosed								Fund (BDC); read the statement of assets and liabilities rows 3009 to 3043: only investments, interest receivable, prepaid expenses, due from related party and receivable for unsettled trades; no property, plant and equipment line
-revenue	not disclosed								Business development company (investment fund); no total revenue line; legitimate missing item (entry 344); the statement of operations (rows 3049 to 3088) prints Total investment income 4,234 at row 3065 (a sum of interest, fee and other income), not taken as revenue
-net_income	found	16,906	positive	thousands	USD	2017-12-31	12	3083	Net increase (decrease) in net assets resulting from operations; same figure is the first line of the cash flow statement (row 3130)
-cash_from_operations	found	9,177	positive	thousands	USD	2017-12-31	12	3154	Net cash provided by operating activities; financing activities show (9,177) so net change in cash is nil (rows 3161 to 3164)
-capital_expenditure	not disclosed								Fund; read the cash flow statement rows 3125 to 3171: only purchases of investments, no purchase of property, plant and equipment line

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								balance sheet rows 341-363 read: only cash and cash equivalents (total assets 14,785); no property, plant or equipment line
-interest_or_investment_income	not disclosed								statement of operations rows 368-377 read: revenue printed as a dash, only general and administrative expenses; no interest or investment income line
-net_income	found	52,809	negative	units	USD	2011-06-30	12	377	net loss for the year ended June 30, 2011 in brackets; ties to cash flow row 411 and equity statement row 400
-cash_from_operations	found	41,209	negative	units	USD	2011-06-30	12	417	net cash used in operating activities, year ended June 30, 2011; ties: 8,791 net increase in cash and 14,785 closing cash
-capital_expenditure	not disclosed								cash flow statement rows 406-424 read: no investing activities section and no purchase of property or equipment

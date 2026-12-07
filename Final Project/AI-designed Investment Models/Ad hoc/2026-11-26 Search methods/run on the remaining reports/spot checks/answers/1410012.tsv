@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	661,332	positive	units	USD	2011-07-31		796	Consolidated balance sheet at July 31 2011 (F-3); the 1,222,499 picks are from a quarterly or selected-data table; ties to total liabilities and stockholders' deficit
-total_liabilities_and_equity	found	661,332	positive	units	USD	2011-07-31		817	Consolidated balance sheet closing total; equals total assets
-equity	found	3,577,910	negative	units	USD	2011-07-31		816	Total stockholders' deficit printed in brackets; ties to statement of changes in stockholders' deficit row 868; total liabilities 4,239,242 less total assets 661,332 is consistent
-physical_assets	not disclosed								Balance sheet under PROPERTY AND EQUIPMENT shows only parts and no total: oil and gas properties net 447,183 (row 793) and property and equipment net 8,711 (row 794); read rows 782 to 818
-revenue	found	736,940	positive	units	USD	2011-07-31	12	825	OIL AND GAS REVENUES line of the statement of operations for the year ended July 31 2011; the row 1242 pick is a standardized measure item and not revenue
-interest_or_investment_income	not disclosed								Income statement row 835 is Interest (income) expense net 391,778 which is a net expense (loss before taxes is larger than operating loss); no interest or investment income line; read rows 821 to 843
-cash_from_operations	found	659,555	negative	units	USD	2011-07-31	12	894	Net cash used in operating activities; first line of the cash flow statement net loss 685,949 ties to income statement row 839
-capital_expenditure	found	61,858	negative	units	USD	2011-07-31	12	898	Main line is Purchase of oil and gas properties; the separate line Purchase of property and equipment is 4,521 at row 899

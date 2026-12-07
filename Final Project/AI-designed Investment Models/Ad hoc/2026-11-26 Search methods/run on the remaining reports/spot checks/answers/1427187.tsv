@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 167-188 (consolidated balance sheet, 2009): only cash and total current assets, total assets is a dash; no property, plant or equipment line; no search hit rows for this item
-revenue	found	0	positive	units	USD	2009-12-31	12	195	Revenues printed as a dash for 2009 (1,484 for 2008); income statement rows 192-197
-interest_or_investment_income	not disclosed								Read income statement rows 192-197: only revenues and general and administrative expenses; no interest or investment income line; no search hit rows
-net_income	found	66,261	negative	units	USD	2009-12-31	12	197	Net loss in brackets, income statement; ties to cash flow row 230 and statement of stockholders deficit row 221
-capital_expenditure	not disclosed								Read cash flow statement rows 226-249: only operating and financing activities, no investing section and no purchase of equipment line; no search hit rows

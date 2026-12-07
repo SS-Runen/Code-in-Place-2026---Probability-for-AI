@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	196,321	positive	units	USD	2010-02-28		1083	Balance sheets row 1073 onward; unlabeled total under cash 191,699, equipment net 4,622; development stage company; statement states no scale so units
-total_liabilities_and_equity	found	196,321	positive	units	USD	2010-02-28		1096	Closing total under stockholders' equity; equals total assets (row 1083)
-equity	found	174,881	positive	units	USD	2010-02-28		1095	Unlabeled total of stockholders' equity (46,816 + 891,117 - 763,052); ties to statement of stockholders' equity row 1169 and to 196,321 - 21,440 liabilities
-revenue	not disclosed								Statement of operations (rows 1104-1129) has no revenue line; development stage company, text rows 305, 997 say no revenues earned; not a bank or lender
-interest_or_investment_income	not disclosed								Statement of operations rows 1104-1129 shows no interest or investment income line; "Bank charges and interest" row 1114 is an expense; no hits for this item
-net_income	found	374,484	negative	units	USD	2010-02-28	12	1124	NET LOSS for year ended 2010-02-28 in statement of operations; ties to first line of cash flow statement row 1184 and to row 1168 of the equity statement

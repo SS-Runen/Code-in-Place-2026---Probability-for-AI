@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,822,376	positive	thousands	USD	2011-01-29	12	2733	Net sales line of the consolidated statements of operations of Retail Ventures, Inc. (rows 2728-2750); the program pick 6,628 (row 2747) is income from discontinued operations, wrong
-net_income	found	17,794	positive	thousands	USD	2011-01-29	12	2750	Net income attributable to Retail Ventures, Inc. (owners' part); total net income incl. noncontrolling interests is 58,448 (row 2748); owners' part taken per item table
-cash_from_operations	found	126,986	positive	thousands	USD	2011-01-29	12	2886	Net cash provided by operating activities from continuing operations; the statement prints no operating total including discontinued operations; discontinued operations operating cash (6,628) is shown separately at row 2915 under a separate heading (not added, nothing computed)
-capital_expenditure	found	46,735	negative	thousands	USD	2011-01-29	12	2888	Cash paid for property and equipment, printed in brackets

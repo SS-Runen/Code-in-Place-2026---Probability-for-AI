@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Finance company (finances real estate and other transactions with note proceeds); income statement rows 121-139 read: no total revenue line; legitimate missing item (entry 344); unlabeled subtotal 19,155 at row 124 is total interest and fee income, not taken as revenue; row 139 is a real estate held for sale result, not revenue
-net_income	found	1,435,544	negative	units	USD	2010-09-30	3	150	Three months ended 2010-09-30; net loss attributable to True North (row 150) equals net loss total (row 148); nine-month figure is income of 18,195,274 attributable (row 150) but the quarter is taken per instructions
-cash_from_operations	found	6,013,205	negative	units	USD	2010-09-30	9	181	Net cash used by operating activities, nine months ended 2010-09-30; reconciliation from net income 17,207,050 in rows 162-180 adds up to this figure
-capital_expenditure	found	0	positive	units	USD	2010-09-30	9	185	Purchase of fixed assets printed as a dash for the nine months of 2010 (prior-year column 20,124); printed as a dash

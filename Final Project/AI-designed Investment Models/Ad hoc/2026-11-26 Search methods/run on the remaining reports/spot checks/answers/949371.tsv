@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	18,044,007	negative	units	USD	2010-12-31		611	Total Stockhoders' Deficit incl. non-controlling interest (owners' part 17,992,757 at row 609); total liabilities and deficit at row 612 equals total assets 6,797,039 at row 588
-revenue	found	82,545	positive	units	USD	2010-12-31	12	619	Net Revenue, consolidated statements of operations; no scale stated
-interest_or_investment_income	not disclosed								Read consolidated statements of operations rows 616-643: only Other Income 14,790 (row 625) and Interest Expense (row 626); no interest or investment income line; hit rows 1120 and 1140 are quarterly selected data, not the statement
-net_income	found	12,219,056	negative	units	USD	2010-12-31	12	634	Net Loss attributable to Geos (owners' part); total net loss 12,403,535 at row 632 ties to first line of cash flow row 679
-capital_expenditure	found	218,512	negative	units	USD	2010-12-31	12	701	Property and Equipment Purchases in investing activities; printed in brackets

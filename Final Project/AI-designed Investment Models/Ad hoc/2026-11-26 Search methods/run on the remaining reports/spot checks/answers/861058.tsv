@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	5,402	positive	units	USD	2008-11-30	3	95	Line 'Sales' of the quarterly statement of operations, quarter ended 2008-11-30 (six-month column is 6,389); no scale stated so units; no total revenue line other than Sales
-interest_or_investment_income	not disclosed								Statement of operations rows 92-111 read: no interest or investment income line (only interest expense at row 102); no hit rows for this item
-net_income	found	1,733,033	negative	units	USD	2008-11-30	3	108	Net loss for the quarter ended 2008-11-30 (six-month net loss 3,701,852 at the same row, ties to cash flow statement row 118); same figure in going concern note row 210
-capital_expenditure	not disclosed								Cash flow statement rows 114-148 read: no line for purchases of property and equipment or other capital expenditure (only operating and financing sections); property and equipment is balance sheet row 57 and note 3 only

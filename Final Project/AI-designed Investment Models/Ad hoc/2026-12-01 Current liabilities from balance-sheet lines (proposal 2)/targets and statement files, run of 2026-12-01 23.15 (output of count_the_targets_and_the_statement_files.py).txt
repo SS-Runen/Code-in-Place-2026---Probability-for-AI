@@ -1,4 +1,0 @@
-targets | rows 2355 | of them with current liabilities in the company table 669 | of them without 1686 | reports 1620 | companies 788 | quarters 63
-targets | quarters after 2026q3 (no statement file published yet) | 2026q4 | rows 5
-statement files fetched by current_liabilities_from_balance_sheet_lines.py | 61 | bytes 5569617536 | on disk now 61
-statement files in Data downloads/SEC financial statement data sets/ | 62

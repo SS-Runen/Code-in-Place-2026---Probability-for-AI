@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-09-30		58	Total line printed as a dash ($ -); all balance sheet lines are dashes; the whole report was read
-total_liabilities_and_equity	found	0	positive	units	USD	2010-09-30		76	Closing total printed as a dash ($ -); equals total assets
-equity	found	0	positive	units	USD	2010-09-30		144	Statement of shareholders equity total printed $0 (balance sheet row 76 shows a dash); common stock 199,786 offset by APIC of -199,786
-physical_assets	found	0	positive	units	USD	2010-09-30		56	FIXED ASSETS - NBV printed as a dash
-interest_or_investment_income	not disclosed								No interest or investment income line in the income statement (row 96 OTHER INCOME & EXPENSES is a dash); not mentioned in the notes
-capital_expenditure	not disclosed								Row 116 Capital expenditures has no number printed in the cash flow statement; row 120 investing total is a dash

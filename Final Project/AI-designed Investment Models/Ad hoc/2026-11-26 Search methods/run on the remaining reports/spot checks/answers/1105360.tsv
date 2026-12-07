@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	60,006	positive	thousands	USD	2010-03-31		2034	consolidated balance sheet rows 2017-2058 read; independent reader's 29 is a signature-page number, not a value
-total_liabilities_and_equity	found	60,006	positive	thousands	USD	2010-03-31		2057	ties to total assets; total liabilities 59,188 plus equity 818 equals 60,006
-equity	found	818	positive	thousands	USD	2010-03-31		2056	total stockholders' equity; no non-controlling interest shown
-physical_assets	found	2,094	positive	thousands	USD	2010-03-31		2028	Property, equipment and software, net, one line on the balance sheet
-revenue	found	45,750	positive	thousands	USD	2010-03-31	12	2069	total revenues, consolidated statements of operations, fiscal year ended March 31, 2010
-interest_or_investment_income	found	12	positive	thousands	USD	2010-03-31	12	2082	interest income line under other income (expense)
-net_income	found	26,236	negative	thousands	USD	2010-03-31	12	2087	net loss printed in brackets; same figure is the first line of the cash flow statement at row 2155

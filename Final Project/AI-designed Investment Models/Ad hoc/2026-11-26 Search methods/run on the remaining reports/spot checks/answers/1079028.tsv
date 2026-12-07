@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	211,855	positive	thousands	USD	2010-04-02	3	77	Total sales, fiscal quarter ended April 2 2010 (first column of the condensed consolidated statement of earnings; six-month column is 413,035); 122,487 at row 81 is total cost of sales
-net_income	found	9,675	positive	thousands	USD	2010-04-02	3	92	Net earnings, fiscal quarter ended April 2 2010; six-month figure 17,746 ties to cash flow row 147

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Read balance sheet rows 56-71 (only cash 100, total assets 100); no property, plant or equipment line; no hit rows
-revenue	not disclosed								Profit and loss rows 74-82 show only Expense 425 and net ordinary income (425); no revenue line; shell company with no revenue (MD&A row 135 says no source of revenue)
-interest_or_investment_income	not disclosed								Read profit and loss rows 74-82; no interest or investment income line
-net_income	found	425	negative	units	USD	2010-03-31	3	82	Profit and loss row 82 prints (425; cash flow statement row 90 prints (450) so the two statements do not tie; income statement value taken; balance sheet retained earnings shows a dash and equity moved from 100 to (325) = 425 loss
-cash_from_operations	found	450	negative	units	USD	2010-03-31	3	93	Cash flow statement row 93 Net cash provided by Operating Activities (450); ties to row 90 net income (450) and financing 450 but not to income statement (425); cash unchanged at 100
-capital_expenditure	not disclosed								Read cash flow statement rows 86-101; no investing activities section

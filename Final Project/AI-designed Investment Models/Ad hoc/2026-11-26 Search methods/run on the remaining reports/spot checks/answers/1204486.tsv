@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	18,000	negative	units	USD	2010-06-30		115	Total Stockholders' Capital/Deficiency (18,000); ties: assets 25,000 = liabilities 43,000 + equity (18,000); Dec 31 2009 was 0
-physical_assets	not disclosed			units	USD	2010-06-30		103	Balance sheet shows only Other Receivables 25,000 as current assets; no property or equipment line
-revenue	found	0	positive	units	USD	2010-06-30	6	132	Oil and Gas Sales printed as a dash for both periods; MD&A row 250 says no oil and gas sales
-interest_or_investment_income	not disclosed			units	USD	2010-06-30	6	138	Interest Income line exists but has no amount printed; MD&A row 256 says no other income and expenses
-cash_from_operations	unclear			units	USD	2010-06-30	6	169	Net Cash Used in Operating Activities line has no amount printed; net loss (18,000) with 18,000 change in operating items implies 0 but nothing is printed; the filed original statement with its numbers would settle it
-capital_expenditure	not disclosed			units	USD	2010-06-30	6	171	Purchases of mineral interests, property and equipment line has no amount printed

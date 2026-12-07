@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2017-09-30		69	printed as a dash; shell company; balance sheet rows 60-95 read; only line is Cash, printed as a dash; ties to total liabilities and stockholders' deficit (dash)
-total_liabilities_and_equity	found	0	positive	units	USD	2017-09-30		94	printed as a dash on the line 'Total liabilities and stockholders' deficit' (rows 93-94); liabilities 750 plus deficit (750) = 0
-equity	found	750	negative	units	USD	2017-09-30		91	Total stockholders' deficit printed (750); December 31, 2016 value (1,000)
-physical_assets	not disclosed								balance sheet rows 60-95 read; only line is Cash, no property, plant and equipment line
-revenue	found	0	positive	units	USD	2017-09-30	3	107	printed as a dash for three months ended September 30, 2017 (nine months also a dash); quarterly report, three-month column taken
-interest_or_investment_income	not disclosed								statement of operations rows 101-122 read; no interest or investment income line
-cash_from_operations	found	0	positive	units	USD	2017-09-30	9	140	printed as a dash; net cash provided by (used in) operating activities, nine months; net loss (1,289) + 1,539 contributed capital + (250) accrued liability = 0
-capital_expenditure	not disclosed								cash flow statement rows 128-152 read; no investing activities section and no capital expenditure line

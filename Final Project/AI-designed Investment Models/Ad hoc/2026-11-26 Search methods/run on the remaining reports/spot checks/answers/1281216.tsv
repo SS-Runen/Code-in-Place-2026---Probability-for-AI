@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Statements of Operations and Deficit (rows 949-965) has no revenue line; development stage company; selected data row 96 and text rows 445 and 453 say no revenues (Nil) but the statement does not print a line; the program pick 31.2 at row 866 is an exhibit number (certification 31.2)
-interest_or_investment_income	not disclosed								Read income statement rows 949-965 and Schedule 1 rows 1058-1077: no interest or investment income line; no hits for this item
-net_income	found	60,689	negative	units	CAD	2010-05-31	12	960	Net loss for the year ended 31 May 2010 (2010 column; the 2,405,013 picked by programs is the cumulative-since-inception column of the same row); ties to cash flow statement row 974 and statement of changes row 1052
-cash_from_operations	found	103	negative	units	CAD	2010-05-31	12	987	Unlabeled subtotal of operating activities (103) for year ended 31 May 2010 in cash flow statement rows 969-1005; ties: net loss (60,689) plus adjustments gives (103); no discontinued operations
-capital_expenditure	found	0	positive	units	CAD	2010-05-31	12	991	Purchase of property, plant and equipment printed as a dash for year ended 31 May 2010; the 39,237 picked by programs is the cumulative column since inception

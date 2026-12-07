@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2005-12-31		474	printed as a dash; balance sheet rows 462-489 read (Brightrock Gold Corporation, formerly Go Call, Inc.; shell with all lines printed as dashes); ties with total liabilities and equity row 487
-total_liabilities_and_equity	found	0	positive	units	USD	2005-12-31		487	printed as a dash; equals total assets
-equity	found	0	positive	units	USD	2005-12-31		486	printed as a dash (Total stockholders' deficit); components rows 480-485 sum to zero; text row 424 says shareholders' equity of $0
-physical_assets	found	0	positive	units	USD	2005-12-31		470	Fixed Assets-at cost, net printed as a dash
-revenue	found	0	positive	units	USD	2005-12-31	12	498	Gross revenues printed as a dash (rows 497-498 wagering revenue and gross revenues, statement of operations rows 493-521)
-interest_or_investment_income	not disclosed								no interest or investment income line in the statement of operations rows 493-521
-cash_from_operations	found	0	positive	units	USD	2005-12-31	12	565	Net Cash (Used) in Operating activities printed as a dash; cash flow statement rows 557-583
-capital_expenditure	not disclosed								no investing activities section or capital expenditure line in the cash flow statement rows 557-583

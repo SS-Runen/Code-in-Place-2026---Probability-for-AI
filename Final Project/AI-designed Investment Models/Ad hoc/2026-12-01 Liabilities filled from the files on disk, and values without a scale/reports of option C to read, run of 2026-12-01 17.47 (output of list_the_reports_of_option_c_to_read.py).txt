@@ -1,3 +1,0 @@
-rows whose report was read in the trial (not listed again) | 34
-written | reports of option C to read (input of the order).tsv | rows 1397 | reports 1170 | companies 590
-exit 0

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	279,821	positive	thousands	USD	2009-12-31		3176	consolidated balance sheet rows 3158-3197 (header: in thousands); components sum to the total
-total_liabilities_and_equity	found	279,821	positive	thousands	USD	2009-12-31		3195	same balance sheet; equals total assets
-equity	found	239,096	positive	thousands	USD	2009-12-31		3194	total stockholders' equity; no non-controlling interest shown
-physical_assets	found	49,353	positive	thousands	USD	2009-12-31		3172	Property and equipment, net, one line on the balance sheet; agrees with note 3 row 4011
-revenue	found	218,461	positive	thousands	USD	2009-12-31	12	3209	unlabeled total under Revenues (products 186,075 + services 32,386) in the consolidated statements of operations rows 3202-3240

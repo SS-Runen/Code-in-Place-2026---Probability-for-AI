@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed								Bank holding company (CommunitySouth Financial Corporation); no total revenue line; legitimate missing item (entry 344). Read consolidated statements of operations rows 3986-4026.
-interest_or_investment_income	found	19,228	positive	thousands	USD	2009-12-31	12	3993	Total interest income, consolidated statements of operations, year ended 2009-12-31 (loans 16,959 and investments 2,269 are its parts)
-net_income	found	18,296	negative	thousands	USD	2009-12-31	12	4020	Net loss in brackets; ties to cash flow statement row 4065 and to retained deficit change; row 5028 of parent-only not used
-cash_from_operations	found	2,647	positive	thousands	USD	2009-12-31	12	4082	Net cash provided by operating activities, consolidated cash flow statement rows 4059-4110; the -602 at row 5507 is parent-only and not used; cash end of year 37,919 ties to balance sheet row 3948
-capital_expenditure	unclear	15	positive	thousands	USD	2009-12-31	12	4087	Only line is net 'Disposal (purchase) of property and equipment' 15 (net inflow in 2009, purchase 262 in 2008); no separate cash paid for property and equipment; no note shows gross purchases (rows 3935-4110 read)

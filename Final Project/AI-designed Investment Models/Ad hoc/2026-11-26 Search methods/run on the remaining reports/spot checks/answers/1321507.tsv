@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-05-31		338	Balance sheet Total Assets printed as $ 0; the 27 of the independent reader is not on the balance sheet
-total_liabilities_and_equity	found	0	positive	units	USD	2010-05-31		349	Total liabilities and stockholders' deficit printed as $ 0; ties to total assets
-equity	found	1,250	negative	units	USD	2010-05-31		348	Total stockholders' deficit printed (1,250); ties with liabilities 1,250 and assets 0
-physical_assets	not disclosed				USD	2010-05-31		338	No property or equipment line; total assets are 0
-revenue	found	0	positive	units	USD	2010-05-31	12	358	Net Sales printed $ 0 for year ended May 31 2010 (row 358, not 359)
-interest_or_investment_income	not disclosed				USD	2010-05-31	12	358	No interest or investment income line in statement of operations
-cash_from_operations	found	0	positive	units	USD	2010-05-31	12	392	Net cash provided by operating activities printed 0 for 2010; net loss 20,750 plus stock compensation 20,200 plus payables 550 ties to 0
-capital_expenditure	not disclosed				USD	2010-05-31	12	392	No investing activities in the cash flow statement

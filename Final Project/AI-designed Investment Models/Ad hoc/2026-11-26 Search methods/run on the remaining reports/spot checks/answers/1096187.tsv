@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	950,813	positive	units	USD	2010-05-31	3	132	Sales - net, three months ended May 31 2010 (nine months 2,228,258); 10-Q
-interest_or_investment_income	not disclosed								Income statement (rows 132-151) shows no interest, investment or dividend income line; other income 47 is not labelled as interest; interest expense only; rest of report not read
-net_income	found	400,810	positive	units	USD	2010-05-31	3	149	Net income three months; nine months is a loss of 125,890 (row 149); cash flow starts from the nine-month loss so tie holds on nine months
-cash_from_operations	found	33,075	negative	units	USD	2010-05-31	9	178	Net cash provided by (used in) operating activities, nine months ended May 31 2010; printed in brackets
-capital_expenditure	found	2,290	negative	units	USD	2010-05-31	9	180	Purchase of property and equipment, nine months; printed in brackets (row 181 is mislabelled as financing in the filing)

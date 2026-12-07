@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	9,209,122	positive	units	USD	2010-12-31	12	748	Net revenues line of the consolidated statements of operations (rows 739-779); no scale words printed, so units
-interest_or_investment_income	found	665,310	positive	units	USD	2010-12-31	12	767	Line "Other financial income" under other income (expenses); the only financial-income line of the statement, not labelled interest or investment income; interest expense is a separate line at row 762
-cash_from_operations	found	1,582,615	positive	units	USD	2010-12-31	12	814	Net cash provided by (used in) operations; the statement shows no separate continuing-operations line; net income 2,561,305 at row 789 ties to row 772
-capital_expenditure	found	322,380	negative	units	USD	2010-12-31	12	816	Purchase of property and equipment, printed in brackets; main capex line of the cash flow statement

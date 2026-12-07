@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	15,564,018	positive	units	CAD	2009-10-31		3518	Consolidated balance sheet line Mineral Properties (net, one line); statements in Canadian dollars; total assets 16,120,523 (row 3519) ties to liabilities 937,516 plus equity 15,183,007
-revenue	not disclosed							3560	Statement of operations (rows 3545-3568) has no revenue or sales line; text rows 2107 and 2137 say no revenue (Nil); mineral exploration company, not a bank or insurer
-net_income	found	450,407	negative	units	CAD	2009-10-31	12	3566	Net Loss And Comprehensive Loss For The Year, consolidated statement of operations; matches first line of cash flow statement row 3632
-cash_from_operations	found	1,208,433	negative	units	CAD	2009-10-31	12	3643	Unlabelled subtotal of operating activities in the consolidated cash flow statement (rows 3627-3658); no discontinued operations; cash end of year 253,627 ties to balance sheet
-capital_expenditure	found	2,341,557	negative	units	CAD	2009-10-31	12	3646	Mineral property acquisition and exploration expenditures, investing activities; no purchase of equipment line in this statement (Equipment purchase 1,826 at row 5306 is a cumulative-from-inception schedule, not the latest year)

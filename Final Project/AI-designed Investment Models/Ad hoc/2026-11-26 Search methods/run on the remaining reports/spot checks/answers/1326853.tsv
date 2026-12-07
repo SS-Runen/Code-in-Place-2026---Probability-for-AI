@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Rows 107 to 135 of the balance sheet read: assets are cash, receivables, VAT credit, intangible assets other, deferred tax assets and patents; no PP&E line; no search hits
-revenue	found	67,216	positive	units	USD	2013-12-31		144	Total Net Revenues of the consolidated statement of operations for the period ended December 31, 2013 (rows 138 to 144); months not stated by the statement (the prior column is the year ended July 31, 2013)
-interest_or_investment_income	not disclosed								Income statement rows 138 to 160 read: no interest, investment or dividend income line; no search hits
-net_income	found	204,679	positive	units	USD	2013-12-31		154	Net (Loss) Income of the income statement; tie fails: cash flow statement row 168 and equity statement row 216 print 204,649 (income statement value used); months not stated
-capital_expenditure	not disclosed								Cash flow statement rows 162 to 192 read: investing activity is only Acquisition of company - net (368,385) at row 182, no purchase of property, plant or equipment; no search hits

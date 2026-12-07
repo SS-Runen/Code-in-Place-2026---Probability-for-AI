@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	18,196,000	positive	units	USD	2010-03-31		1613	Unlabelled total after Deposits in the consolidated balance sheet (rows 1591-1633); ties to total liabilities and equity at row 1633; amounts printed in whole dollars
-total_liabilities_and_equity	found	18,196,000	positive	units	USD	2010-03-31		1633	Unlabelled closing total after Total stockholders' equity 15,149,000 (row 1632); equals total assets at row 1613
-interest_or_investment_income	not disclosed							1655	Read income statement rows 1639-1663: only Interest & other expense (78,000) at row 1655 (an expense) and no interest or investment income line; hit row 2521 is tax-note text

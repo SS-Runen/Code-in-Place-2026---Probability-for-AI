@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	found	9,374,645	negative	units	USD	2010-07-31	12	366	Owners' part (Net loss attributable to China Wind Energy Inc.) taken per the item rule; total net loss is 11,413,008 at row 364 and ties to cash flow row 398; statement states no scale and no currency, so units; USD assumed from the "$" signs of a U.S. registrant
-cash_from_operations	found	1,234,010	negative	units	USD	2010-07-31	12	415	NET CASH USED IN OPERATING ACTIVITIES printed in brackets; no discontinued operations line; no scale stated in the statement; USD from "$" signs
-capital_expenditure	found	319,896	negative	units	USD	2010-07-31	12	417	Purchase of property and equipment, main capex line (cash paid for construction in progress is a dash for the latest year); no scale stated; USD from "$" signs

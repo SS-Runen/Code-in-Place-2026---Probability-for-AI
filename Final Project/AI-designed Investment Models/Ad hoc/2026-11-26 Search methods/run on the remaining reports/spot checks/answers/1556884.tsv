@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	found	7,387	positive	thousands	USD	2014-06-30	12	2966	Income statement line "Finance income" (note 8 not read for its split); patterns pick 101 is pension scheme asset interest income at row 4484, not the income statement
-net_income	found	11,379	positive	thousands	USD	2014-06-30	12	2973	Net income of consolidated income statement; ties to cash flow starting line through pre-tax 16,781 and equity statement profit 11,379; 8,235 is total comprehensive income

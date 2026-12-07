@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	3,957,903	positive	units	USD	2009-12-31	12	1590	Consolidated Statements of Operations, line "Sales" under heading REVENUE (rows 1583-1590); no scale stated so units; ties to MD&A row 581.
-interest_or_investment_income	not disclosed								Read income statement rows 1583-1619: no interest or investment income line; only "OTHER INCOME 1,026,642" (row 1606, not interest income; gain on debt forgiveness 1,025,741 in cash flow row 1662) and interest expense (row 1608); row 704 is the MD&A text on interest expense net of interest income, no amount.
-net_income	found	140,747	negative	units	USD	2009-12-31	12	1610	NET (LOSS) printed in brackets, income statement row 1610; ties to cash flow first line row 1656 and equity statement row 1642; no separate owners' part shown.
-capital_expenditure	found	171,779	negative	units	USD	2009-12-31	12	1678	Cash used for purchase of property and equipment, cash flow statement row 1678, printed in brackets; equals net cash used in investing row 1680.

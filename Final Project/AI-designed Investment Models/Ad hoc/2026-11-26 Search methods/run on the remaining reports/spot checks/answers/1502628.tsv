@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2013-12-31		884	TOTAL ASSETS printed as a dash; cash line row 882 also a dash; read balance sheet rows 876-898 (tie: assets 0 = liabilities and equity 0)
-total_liabilities_and_equity	found	0	positive	units	USD	2013-12-31		898	TOTAL LIABILITIES & STOCKHOLDERS' EQUITY (DEFICIT) printed as a dash; common stock 3,139 offsets deficit (3,139)
-equity	found	0	positive	units	USD	2013-12-31		897	Total Stockholders' Equity (Deficit) printed as a dash; common stock 3,139 and accumulated deficit (3,139) net to zero
-physical_assets	not disclosed								balance sheet rows 880-884 show only cash and total current assets; no property, plant or equipment line; hit rows 741, 742, 517, 518 are text about people or policy, not a balance sheet line
-interest_or_investment_income	not disclosed								statements of operations rows 902-912 show revenues (dash) and organization expenses only; no interest or investment income line
-cash_from_operations	found	3,139	negative	units	USD	2013-12-31	12	941	Net cash provided by (used in) operating activities (3,139) in both columns (year column and cumulative since inception 2012-02-21 are equal; the equity statement dates the loss 2012); months 12 assumes the first column is the year
-capital_expenditure	not disclosed								investing section rows 942-943 shows only net cash from investing activities as a dash; no line for purchase of property or equipment

@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	102,259	positive	thousands	USD	2009-12-31		4423	Consolidated balance sheet, 2009 column; ties to total liabilities and equity (102,259)
-total_liabilities_and_equity	found	102,259	positive	thousands	USD	2009-12-31		4443	Consolidated balance sheet closing total, 2009 column; equals total assets
-equity	found	55,455	positive	thousands	USD	2009-12-31		4442	Total stockholders' equity; ties to equity statement balance at 2009-12-31 (row 4526); 46,804 liabilities + 55,455 = 102,259
-physical_assets	found	8,118	positive	thousands	USD	2009-12-31		4418	Property and equipment, less accumulated depreciation and amortization of 7,592; one line on the balance sheet

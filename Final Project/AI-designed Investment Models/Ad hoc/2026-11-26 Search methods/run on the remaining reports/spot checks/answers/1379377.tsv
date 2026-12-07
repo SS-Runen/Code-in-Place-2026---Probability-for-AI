@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 355-383) has no property, plant, equipment or similar line; only cash, securities, receivables and investment in life insurance policies (row 366, not PP&E)
-revenue	found	275,000	positive	units	USD	2010-08-31	12	391	Top line of income statement is SALE OF POLICIES 275,000 followed by cost of policies sold and gross profit; no line named total revenue; taken as net sales
-interest_or_investment_income	found	1,971	positive	units	USD	2010-08-31	12	406	INTEREST INCOME line of income statement, year ended 31 August 2010
-net_income	found	258,070	negative	units	USD	2010-08-31	12	407	NET LOSS printed in brackets; no non-controlling interest split; ties to cash flow row 464
-cash_from_operations	found	39,081	positive	units	USD	2010-08-31	12	479	CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES; positive for 2010; programs' -1,005,273 is the inception-to-date column
-capital_expenditure	not disclosed								Cash flow statement rows 480-483: investing activities show only joint venture contribution and acquisition (nil in 2010); no cash paid for property, plant or equipment

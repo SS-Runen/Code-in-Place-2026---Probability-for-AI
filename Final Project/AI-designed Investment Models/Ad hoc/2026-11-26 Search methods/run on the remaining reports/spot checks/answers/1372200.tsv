@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	41,667	positive	units	USD	2009-09-30	3	138	three months ended Sep 30 2009 column of the income statement; the nine months figure is 92,085
-interest_or_investment_income	not disclosed								income statement shows no interest or investment income line; only interest expense related party; text has none
-net_income	found	22,247	positive	units	USD	2009-09-30	3	165	three months column; the programs picked 21,565 which is the nine months figure; MD&A row 535 confirms 22,247
-cash_from_operations	found	61,449	positive	units	USD	2009-09-30	9	221	nine months cash flow statement; ties: net income 21,565 first line; ending cash 36,479 equals cash 18,204 plus escrow 18,275
-capital_expenditure	found	2,320	negative	units	USD	2009-09-30	9	224	purchase of fixed asset in brackets, nine months

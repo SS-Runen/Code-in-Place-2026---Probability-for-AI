@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	25	positive	units	USD	2012-12-31		563	Total stockholders' equity on the balance sheet (rows 534-567); ties to total liability and stockholders' equity 25 (row 566), total assets 25 (row 543) and to the equity statement closing balance (row 657)
-physical_assets	not disclosed								Balance sheet rows 534-567 shows only cash 25, prepaid expense and due from related party (dashes); no property, plant and equipment line; shell company
-revenue	found	0	positive	units	USD	2012-12-31	8	578	Printed as a dash; statement of operations rows 573-590 covers inception April 23, 2012 to December 31, 2012 (about 7.3 months, entered as 8); gross profit also a dash
-interest_or_investment_income	not disclosed								Statement of operations rows 573-590 has no interest or investment income line (only revenues, cost of revenues, operating expenses 750, income tax); no search hits
-capital_expenditure	not disclosed								Cash flow statement rows 600-627 has operating and financing activities only, no investing activities and no purchase of property or equipment; no search hits

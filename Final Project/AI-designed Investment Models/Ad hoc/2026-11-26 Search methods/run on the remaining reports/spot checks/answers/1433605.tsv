@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2009-12-31	12	1155	Net Sales printed as a dash for the year ended 2009-12-31 (1,241 is 2008 and the cumulative column); consolidated statements of operations rows 1150-1167 read
-interest_or_investment_income	not disclosed							1155	Income statement rows 1150-1167 show no interest, investment or dividend income line
-net_income	found	71,611	negative	units	USD	2009-12-31	12	1165	Net (loss) in brackets for year ended 2009-12-31; ties to net loss in cash flow statement row 1208
-capital_expenditure	found	0	positive	units	USD	2009-12-31	12	1216	Increase in equipment printed as a dash for 2009 (495 is 2008); cash flow statement rows 1202-1221 read

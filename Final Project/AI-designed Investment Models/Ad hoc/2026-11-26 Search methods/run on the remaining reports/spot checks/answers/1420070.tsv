@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	224,167,978	positive	units	USD	2009-12-31	12	1484	Total revenue line of the consolidated statements of operations (rows 1479-1504), statement prints full dollars with no scale words; service revenue 200,471,816 plus reimbursement revenue 23,696,162; the selected-data table (row 915) shows the same in thousands
-interest_or_investment_income	found	539,424	positive	units	USD	2009-12-31	12	1491	Interest income line of the consolidated statements of operations; full dollars, no scale words
-net_income	found	2,620,448	positive	units	USD	2009-12-31	12	1495	Net income (loss) line of the consolidated statements of operations; ties to first line of cash flow statement (row 1553) and to the equity statement (row 1542); no non-controlling interest shown

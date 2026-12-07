@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	5,323,214	positive	units	USD	2009-12-31		204	Consolidated balance sheet rows 194-225; unlabeled total line; ties to total liabilities and equity row 225; statements expressed in U.S. dollars (row 379)
-total_liabilities_and_equity	found	5,323,214	positive	units	USD	2009-12-31		225	Closing total under LIABILITIES AND STOCKHOLDERS' EQUITY (row 205); equals total assets row 204
-equity	found	3,595,183	positive	units	USD	2009-12-31		224	Unlabeled stockholders' equity subtotal; ties to row 364 of the statement of stockholders' equity (balance December 31, 2009 total 3,595,183); no non-controlling interest shown
-physical_assets	found	169,658	positive	units	USD	2009-12-31		201	Equipment (Note 4) net, single line on balance sheet row 201; Note 4 row 437 gives the detail
-revenue	not disclosed					2009-12-31			Read statement of operations rows 230-264: it shows expenses only, no revenue or sales line; auditor's report row 185 says the company has not generated revenues since inception
-interest_or_investment_income	not disclosed					2009-12-31			Read statement of operations rows 230-264: no interest, investment or dividend income line; only 'Other income' printed as a dash for 2009 (row 257) and 'Interest expense' row 245

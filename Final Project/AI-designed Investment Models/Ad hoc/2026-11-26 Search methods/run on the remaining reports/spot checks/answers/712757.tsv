@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	31,240	positive	units	USD	2011-06-30		351	Balance sheet rows 342-368; printed as "Total current and total assets"; ties to total liabilities and stockholders' equity (deficit) 31,240 at row 368; statement states no scale so units
-physical_assets	not disclosed								Read balance sheet rows 342-368 (assets are cash, investment securities, notes receivable, prepaid; no property, plant or equipment line) and notes rows 450-553; hit row 84 is a business text row about competition, not an asset line
-net_income	found	1,427,132	negative	units	USD	2011-06-30	12	390	Statements of operations rows 372-394, line NET (LOSS) for year ended June 30, 2011; ties to first line of cash flow statement row 415; no non-controlling interest or owners' split shown
-capital_expenditure	not disclosed								Read cash flow statement rows 411-448; investing activities show only investment in notes receivable (1,025,000, row 432), no cash paid for property, plant or equipment

@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	250,855	positive	units	USD	2009-12-31		1152	Balance sheet line "COMPUTER SOFTWARE AND EQUIPMENT, NET" (rows 1142-1171); total assets 503,757 = total liabilities and equity 503,757 ties; scale not stated so units
-revenue	found	1,010,576	positive	units	USD	2009-12-31	12	1180	Statements of Operations line "REVENUES" for year ended 2009-12-31 (rows 1176-1197); net loss 951,101 ties to cash flow row 1236; scale not stated so units

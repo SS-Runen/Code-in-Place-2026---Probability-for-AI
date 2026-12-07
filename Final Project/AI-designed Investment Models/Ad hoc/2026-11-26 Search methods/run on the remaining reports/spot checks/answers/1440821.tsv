@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 90-121) shows only cash as an asset (total assets 1,760); no property, plant, equipment or mineral property line; mineral property at row 141 is an expense line of the statement of losses, not an asset
-revenue	not disclosed								Statement of losses (rows 128-153) has no revenue line, only costs and expenses; text (rows 400, 822) says no revenue generated to date
-interest_or_investment_income	not disclosed								Statement of losses rows 138-152 shows no interest or investment income line; only bank charges and interest expense
-net_income	found	3,546	negative	units	USD	2010-01-31	3	152	Three months ended January 31 2010 net loss (nine months 27,045 and cumulative 86,240 also shown); quarterly report; ties to nine-month deficit change 59,195 to 86,240
-cash_from_operations	found	27,045	negative	units	USD	2010-01-31	9	222	Net cash used in operations for nine months ended January 31 2010 in the cash flow statement (rows 209-234); ties to nine-month net loss row 220
-capital_expenditure	not disclosed								Cash flow statement (rows 209-234) has only operating and financing sections, no purchase of property or equipment or other investing line

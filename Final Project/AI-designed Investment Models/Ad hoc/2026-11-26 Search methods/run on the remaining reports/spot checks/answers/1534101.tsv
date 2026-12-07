@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2011-12-31		938	Balance sheet (rows 929-962) Total Assets; cash only; scale not stated so units
-total_liabilities_and_equity	found	2,000	positive	units	USD	2011-12-31		961	Label "Total Liabilities and Stockholders' Equity" on rows 960-961; ties to total assets 2,000 (400 + 1,600)
-equity	found	1,600	positive	units	USD	2011-12-31		958	Total Stockholders' Equity; ties to statement of changes in equity row 1003
-physical_assets	not disclosed								Balance sheet rows 931-938 shows only cash as a current asset; no property or equipment line
-revenue	not disclosed								Statement of operations rows 967-983 shows only operating expenses 1,343 and net loss; no revenue line (text says no revenues, rows 919, 123)
-interest_or_investment_income	not disclosed								Statement of operations rows 967-983 has no interest or investment income line
-capital_expenditure	not disclosed								Cash flow statement rows 1009-1036 has no investing activities and no capital expenditure line

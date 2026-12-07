@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	2,050,000	positive	units	USD	2009-12-31		1734	Net Property and Equipment line of the condensed consolidated balance sheet (rows 1714-1750); statement states no scale; total assets 21,032,088 ties to its parts (read rows 1708-1940)
-interest_or_investment_income	found	80,000	positive	units	USD	2009-12-31	12	1774	Interest Income line of the condensed consolidated statement of operations for the year ended 2009-12-31 (rows 1759-1785); statement states no scale

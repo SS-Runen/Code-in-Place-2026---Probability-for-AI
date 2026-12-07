@@ -1,6 +1,0 @@
-order	draws_with_other_seed_texts	rounds_until_the_chances_stood_still	information_in_bits_mean	information_in_bits_standard_deviation	loss_mean	loss_standard_deviation	loss_mean_times_that_of_everyone_served	companies_in_the_stretch_mean	outside_the_united_states_mean	years_in_the_stretch_mean	information_of_the_draw_with_the_seed_text_of_the_master_split	loss_of_the_draw_with_the_seed_text_of_the_master_split
-keyed draw, power 0	30	0	99.93	0.53	0.04746	0.00080	6.23	463.8	70.2	4073	100.15	0.04748
-keyed draw, power 0.5	30	14	101.84	0.39	0.04520	0.00055	5.93	495.4	92.0	4188	101.85	0.04533
-keyed draw, power 1	30	16	103.38	0.34	0.04378	0.00044	5.75	515.1	115.7	4205	103.37	0.04395
-keyed draw, power 2	30	18	105.77	0.31	0.04226	0.00035	5.55	536.5	159.4	4117	105.93	0.04268
-keyed draw, power 4	30	18	108.71	0.17	0.04132	0.00022	5.43	551.6	234.8	3815	108.68	0.04171

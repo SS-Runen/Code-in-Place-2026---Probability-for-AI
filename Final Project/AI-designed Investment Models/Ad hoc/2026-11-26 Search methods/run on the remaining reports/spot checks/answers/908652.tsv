@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,123,797,394	positive	units	USD	2010-12-31	12	1913	Total revenue in consolidated statements of income (Landry's Restaurants); row 1912 is only net gaming revenue
-interest_or_investment_income	not disclosed				USD	2010-12-31	12		Income statement and the notes read show only Interest expense net (row 1933) and Other net; no interest or investment income line
-net_income	found	9,808,987	negative	units	USD	2010-12-31	12	1942	Net loss attributable to Landry's (owners' part); total net loss 8,785,590 incl. noncontrolling interests is row 1940 and ties to cash flow row 1987

@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2011-02-28		106	Balance sheet of 2011-02-28 (10-Q); printed as $ 0 (current assets 0, total assets 0); shell company
-total_liabilities_and_equity	found	0	positive	units	USD	2011-02-28		118	Total Liabilities and Stockholder's Deficit printed as $ 0; ties to total assets (liabilities 31,880 plus deficit (31,880))
-equity	found	31,880	negative	units	USD	2011-02-28		117	Total Stockholder's Deficit (31,880) at 2011-02-28; ties to deficit line row 116 and statement of stockholder's deficiency row 163
-physical_assets	not disclosed								Balance sheet rows 101-118 read: only current assets 0; no property or equipment line
-revenue	not disclosed								Statement of operations rows 123-132 read: only general and administrative expenses; no revenue line; development stage shell
-interest_or_investment_income	not disclosed								Statement of operations rows 123-132 read: no interest or investment income line
-net_income	found	4,483	negative	units	USD	2011-02-28	3	128	Net Loss (4,483) for the three months ended 2011-02-28 (quarterly report: three months); nine months (22,688) is in the next column; cash flow statement row 141 starts from the nine-month loss (22,688)
-capital_expenditure	not disclosed								Cash flow statement rows 137-147 read: only net loss, other payables, net change in cash 0; no capital expenditure line

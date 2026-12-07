@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	48,733	positive	thousands	EUR	2014-12-31		6754	consolidated statement of financial position F-4; the 59,167 of row 223 is the unaudited USD convenience translation in selected data, not the statement
-total_liabilities_and_equity	found	48,733	positive	thousands	EUR	2014-12-31		6775	ties to total assets 48,733; total liabilities 14,199 plus equity 34,534
-equity	found	34,534	positive	thousands	EUR	2014-12-31		6763	total equity attributable to equity holders of the company; no non-controlling interests shown; the 41,928 of row 227 is the USD convenience translation
-physical_assets	found	1,238	positive	thousands	EUR	2014-12-31		6748	property, plant and equipment as one line on the balance sheet; the pick 10 was the note number
-revenue	found	4,497	positive	thousands	EUR	2014-12-31	12	6721	income statement F-3 line Revenue; the 5,460 of row 192 is the USD convenience translation and -6766 was a USD cost of sales figure
-interest_or_investment_income	not disclosed			thousands	EUR	2014-12-31	12	6721	income statement F-3 rows 6721-6735 read: no interest or investment income line (only finance expense and other income 75); interest received 65 appears only in the cash flow statement row 6831
-cash_from_operations	found	12,700	negative	thousands	EUR	2014-12-31	12	6829	net cash used in operating activities, printed in brackets; ties to loss of 20,666 through listed adjustments
-capital_expenditure	found	909	negative	thousands	EUR	2014-12-31	12	6833	purchases of property, plant and equipment, printed in brackets

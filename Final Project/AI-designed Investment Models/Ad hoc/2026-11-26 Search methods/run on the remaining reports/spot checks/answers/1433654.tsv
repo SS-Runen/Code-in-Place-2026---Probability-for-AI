@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2009-12-31		74	Balance sheet (rows 70-85) has only a cash line; no property, plant or equipment line and no such note
-interest_or_investment_income	not disclosed				USD	2009-12-31	3	100	Statement of operations (rows 100-105) has no interest or investment income line
-net_income	found	10,004	negative	units	USD	2009-12-31	3	105	Net Loss for the Period, three months ended 2009-12-31 (nine months: 90,093); report is a 10-Q and scale is not stated so units
-cash_from_operations	found	81,291	negative	units	USD	2009-12-31	9	123	Net Cash Used In Operating Activities, nine months ended 2009-12-31; ties to net loss 90,093 plus accounts payable 8,802
-capital_expenditure	not disclosed				USD	2009-12-31	9	186	No investing section in cash flow statement; MD&A row 186 says no money used in investing activities

@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	4,051,527	positive	units	USD	2009-12-31		508	Real estate net of accumulated depreciation, unlabeled subtotal under Real Estate (land 811,402 + building 5,001,053 less accumulated depreciation 1,760,928); balance sheet rows 500-541 read; no scale stated, so units
-revenue	found	1,807,699	positive	units	USD	2009-12-31	12	549	Rental revenue, the only revenue line of the consolidated statements of operations (rows 546-567); no scale stated, so units
-interest_or_investment_income	not disclosed								Statement of operations rows 546-567 read: no interest, investment or dividend income line (only Other income 63,358 at row 558, not specified as interest); no hit rows for this item
-capital_expenditure	not disclosed								Cash flow statement rows 571-607 read: operating and financing sections only, no investing section and no line for cash paid for property or real estate; no hit rows for this item

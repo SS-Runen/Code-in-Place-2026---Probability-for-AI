@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	557,502	positive	thousands	USD	2010-01-03	12	2211	Sales, net on consolidated statements of operations (rows 2206-2230); fiscal year ended January 3, 2010
-interest_or_investment_income	not disclosed								income statement rows 2206-2230 read: no interest or investment income line, only Other income, net 1,216 (row 2220) which is not labelled interest; hit row 1701 is MD&A text only
-net_income	found	98,149	positive	thousands	USD	2010-01-03	12	2223	Net income on consolidated statements of operations; ties to first line of cash flow statement (row 2286) and equity statement (row 2270)

@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	84,046	positive	thousands	USD	2009-12-31	12	2520	Consolidated statements of operations (rows 2515-2547), year ended 2009-12-31; Revenue line; consolidated balance sheet rows 2475-2508 ties (total assets 83,162 = total liabilities and equity 83,162)
-interest_or_investment_income	found	227	positive	thousands	USD	2009-12-31	12	2533	Income statement line "Interest income, net" (net of interest expense; no gross interest income line on the face of the statement); gross interest income 267 appears in the MD&A at row 1882 only

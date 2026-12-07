@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	200,575	positive	thousands	USD	2009-12-31	12	3890	SonicWALL consolidated statements of operations, Total revenue line; the 57,912 pick is total cost of revenue (row 3895) and 54,147 is a quarterly figure
-interest_or_investment_income	found	3,164	positive	thousands	USD	2009-12-31	12	3906	Line is named Interest income and other expense, net (the only interest line on the income statement); the 787 pick is a quarterly figure
-net_income	found	13,154	positive	thousands	USD	2009-12-31	12	3909	Net income on the statement of operations; ties to first line of cash flow statement (row 3974) and the equity statement (row 3956); 4,959 pick is a quarterly figure

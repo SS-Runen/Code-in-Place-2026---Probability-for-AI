@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,356,140	positive	thousands	USD	2010-06-30		4687	Consolidated Balance Sheets of Aeroflex Incorporated, June 30, 2010; ties to total liabilities and stockholder's equity (row 4708)
-total_liabilities_and_equity	found	1,356,140	positive	thousands	USD	2010-06-30		4708	Consolidated Balance Sheets; equals total assets
-equity	found	150,984	positive	thousands	USD	2010-06-30		4707	Total stockholder's equity, June 30, 2010 (no non-controlling interest line); ties to rows 4784 and 4701 plus 4707 equals 4708
-physical_assets	found	101,662	positive	thousands	USD	2010-06-30		4680	Property, plant and equipment, net, as one line on the balance sheet
-interest_or_investment_income	not disclosed							4735	Read statements of operations rows 4715-4745: only interest expense (83,948) and other income (expense), net 532; no interest or investment income line. Hit rows 3562-3566, 3825-3828 are management discussion text only
-cash_from_operations	found	82,051	positive	thousands	USD	2010-06-30	12	4825	Net cash provided by operating activities, year ended June 30, 2010; no discontinued operations in this year; net loss (12,269) first line ties to income statement row 4744
-capital_expenditure	found	21,015	negative	thousands	USD	2010-06-30	12	4829	Capital expenditures, printed in brackets, year ended June 30, 2010

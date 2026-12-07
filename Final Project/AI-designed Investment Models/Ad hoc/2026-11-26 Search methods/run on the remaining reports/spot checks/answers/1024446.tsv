@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	7,939,196	positive	thousands	BRL	2012-12-31	12	1910	Net revenues, consolidated statements of income (F-5), R$ in thousands; programs' 3,885,097 is the US$ convenience translation in the selected data table, not the statement
-interest_or_investment_income	found	131,199	positive	thousands	BRL	2012-12-31	12	1921	Finance income line of the consolidated statements of income (F-5), R$ in thousands; programs' 64,203 is the US$ convenience translation
-net_income	found	393,702	positive	thousands	BRL	2012-12-31	12	1928	Net income, consolidated statements of income; fully attributable to the Company's stockholders; ties to first line of cash flow statement (row 2036); programs' 192,661 is the US$ convenience translation
-cash_from_operations	found	1,733,239	positive	thousands	BRL	2012-12-31	12	2056	Net cash provided by operating activities, consolidated statements of cash flows (F-10), R$ in thousands
-capital_expenditure	found	2,593,399	negative	thousands	BRL	2012-12-31	12	2058	Acquisition of property, plant and equipment and intangible assets, printed in brackets, cash flow statement (F-10)

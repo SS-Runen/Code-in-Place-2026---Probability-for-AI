@@ -1,4 +1,0 @@
-queue file | price queue of the keyed draw.tsv | rows to fetch as written 8181 | of companies left out 110 | rows the loop reads 8071 | of companies left out 0
-queue file | price queue of the keyed draw, without the companies left out on 2026-11-30 (rows left out, nothing else changed).tsv | rows to fetch as written 8075 | of companies left out 4 | rows the loop reads 8071 | of companies left out 0
-queue file | price queue of the keyed draw, without the 165 companies left out by 22.27 on 2026-11-30 (rows left out, nothing else changed).tsv | rows to fetch as written 8071 | of companies left out 0 | rows the loop reads 8071 | of companies left out 0
-list | companies left out 165

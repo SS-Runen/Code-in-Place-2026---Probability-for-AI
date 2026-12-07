@@ -1,8 +1,0 @@
-outcome | O1, share of fiscal years with a profit above zero | training companies with it as the tool computes it 10452 | with the pairs corrected 10470 | in both 10452 | of those, with another value 306 | largest change 0.2500 | mean absolute change over those in both 0.001378
-outcome | O2, share of year pairs in which profit rose | training companies with it as the tool computes it 9228 | with the pairs corrected 9203 | in both 9180 | of those, with another value 569 | largest change 0.4000 | mean absolute change over those in both 0.005371
-weight | home_economy | as the tool computes it 0.0618 | with the pairs corrected 0.0617 | change -0.0000
-weight | industry_division | as the tool computes it 0.0670 | with the pairs corrected 0.0663 | change -0.0006
-weight | size | as the tool computes it 0.2310 | with the pairs corrected 0.2297 | change -0.0013
-weight | kind | as the tool computes it 0.1621 | with the pairs corrected 0.1615 | change -0.0006
-weight | listing | as the tool computes it 0.0405 | with the pairs corrected 0.0402 | change -0.0003
-rho | as the tool computes it 0.5642 | with the pairs corrected 0.5645 | change +0.0003

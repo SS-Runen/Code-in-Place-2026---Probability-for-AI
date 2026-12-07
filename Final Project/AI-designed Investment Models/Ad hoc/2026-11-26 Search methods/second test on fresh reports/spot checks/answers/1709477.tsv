@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		576	printed as a dash; line Total liabilities and stockholders' deficit
-equity	found	2,000	negative	units	USD	2017-12-31		573	Total stockholders' deficit printed in brackets
-physical_assets	not disclosed			units	USD	2017-12-31		555	balance sheet has only cash and total assets; no property line
-revenue	found	0	positive	units	USD	2017-12-31	7	588	printed as a dash; period May 17 2017 (inception) to Dec 31 2017
-interest_or_investment_income	not disclosed			units	USD	2017-12-31	7	588	statement of operations shows no interest or investment income line
-capital_expenditure	not disclosed			units	USD	2017-12-31	7	646	cash flow statement has no investing section or capex line

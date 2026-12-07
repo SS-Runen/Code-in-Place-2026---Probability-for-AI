@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,717,479	positive	millions	JPY	2010-03-31	12	5517	Consolidated Statements of Operations, Total revenues, FY ended 2010; ties to rows 5509-5516 components
-interest_or_investment_income	found	127,733	positive	millions	JPY	2010-03-31	12	5510	Investment income, net of investment expenses (Note 4); the only investment income line of revenues; row 5524 (47,304) is an expense credited to policyholders, not taken
-net_income	found	49,983	positive	millions	JPY	2010-03-31	12	5534	Net income attributable to MSIG (owners' part); total net income incl. noncontrolling interests is 50,329 (row 5532); equity statement row 5576 agrees
-capital_expenditure	found	16,686	negative	millions	JPY	2010-03-31	12	5637	Cash flow statement, Purchases of Property and equipment, printed in brackets; rows 5620-5621 (745 and 5,295) are proceeds from sales, not capex

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	8,869	positive	units	USD	2010-09-30	3	130	Quarterly 10-QSB; three months ended Sept. 30 2010 column as the instructions require; the nine-month figure is 24,502 (the programs' pick). Statement states no scale.
-interest_or_investment_income	not disclosed			units	USD	2010-09-30		147	No interest or investment income line; only interest expense (row 148) and derivative (income) expense 156,867 (row 147) which is not interest income.
-capital_expenditure	found	0	negative	units	USD	2010-09-30	9	189	Purchases of furniture and equipment printed as (0) for the nine months; prior-year column also (0) although investing total shows (5,016); statement states no scale.

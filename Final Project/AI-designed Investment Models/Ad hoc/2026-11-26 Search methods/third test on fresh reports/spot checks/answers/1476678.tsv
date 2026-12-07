@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2009-12-31		172	Total Assets printed as $ 0; no scale stated; notes say all amounts in US Dollar
-total_liabilities_and_equity	found	0	positive	units	USD	2009-12-31		184	Total Liabilities and Stockholders' Deficit printed as $ 0
-equity	found	16,156	negative	units	USD	2009-12-31		183	Total Stockholders' Deficit printed in brackets
-physical_assets	not disclosed					2009-12-31		172	No property, plant or equipment line; the only asset line is Current Assets $ 0
-revenue	not disclosed					2009-12-31	4	191	No revenue line in the statement of operations; text says no revenue generated; period is inception Aug 14 2009 to Dec 31 2009 (about 4.5 months)
-interest_or_investment_income	not disclosed					2009-12-31	4	191	No interest or investment income line in the statement of operations
-cash_from_operations	found	0	positive	units	USD	2009-12-31	4	219	Net Cash from Operating Activities printed as 0; period inception Aug 14 2009 to Dec 31 2009 (about 4.5 months)
-capital_expenditure	not disclosed					2009-12-31	4	219	No capital expenditure line in the cash flow statement

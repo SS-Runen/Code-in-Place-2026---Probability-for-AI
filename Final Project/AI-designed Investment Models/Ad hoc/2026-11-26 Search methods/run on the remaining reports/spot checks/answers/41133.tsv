@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed								Consolidated Statements of Operations rows 1381-1413 show no interest or investment income line (only Other expense, net (155) row 1398 and Interest expense (1,798) row 1399); row 514 only says other expense, net included interest income without a figure
-net_income	found	23,616	negative	thousands	USD	2011-04-30	12	1404	Net (loss) income, fiscal year ended April 30 2011; ties to cash flow statement first line row 1461 and retained earnings change 96,204 to 72,588
-cash_from_operations	found	14,696	positive	thousands	USD	2011-04-30	12	1476	Net cash provided by operating activities, consolidated statement of cash flows row 1476; the 9,774 in the request is the 2009 column
-capital_expenditure	found	5,384	negative	thousands	USD	2011-04-30	12	1478	Capital expenditures, fiscal 2011 column; the 8,187 in the request is the 2009 column

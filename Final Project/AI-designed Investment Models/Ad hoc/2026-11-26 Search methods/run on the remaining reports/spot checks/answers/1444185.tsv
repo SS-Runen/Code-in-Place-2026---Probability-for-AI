@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,657	positive	units	USD	2010-12-31		375	Balance sheet line "Assets $ 1,657" (rows 369-394); ties to total liabilities and stockholders' deficiency at row 394
-physical_assets	not disclosed								Balance sheet rows 369-394 show only cash and prepaid expenses; no property, plant or equipment line (shell company)
-revenue	not disclosed								Statements of operations rows 400-415 show no revenue line, only operating expenses; row 41 says registrant revenues $0; development stage shell, not a bank or insurer
-interest_or_investment_income	not disclosed								Statements of operations rows 400-415 show only Interest Expense (row 410), no interest or investment income line
-net_income	found	135,445	negative	units	USD	2010-12-31	12	413	NET LOSS for year ended 2010 in statements of operations; ties to cash flow row 457 and equity statement row 446
-capital_expenditure	not disclosed								Statements of cash flows rows 453-479 show no purchase of property or equipment; operating and financing activities only

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 444-466 (September 30, 2010) has no property, plant and equipment line; only cash 150; row 256 is an Item 4 heading checked via hits list
-revenue	found	0	positive	units	USD	2010-09-30	12	473	Revenues printed as a dash in the Statements of Operations for the year ended September 30, 2010; blank check company, not a bank or insurer
-interest_or_investment_income	not disclosed								Statements of Operations rows 471-481 show only Revenues and expenses; no interest or investment income line
-net_income	found	245,800	negative	units	USD	2010-09-30	12	478	Net loss for the year ended September 30, 2010; ties to cash flow statement row 501 and to equity statement row 492
-capital_expenditure	not disclosed								Cash flow statement rows 498-513 shows cash flows from investing activities as a dash (no capital expenditure line)

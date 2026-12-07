@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed				USD	2009-12-31	3		Bank 10-Q: income statement has no total revenue or net sales line; it shows Total interest income 2,015,180 (row 149) and Total noninterest income 285,847 (row 163) separately; the program pick 2015180 is total interest income only, not a printed revenue total
-net_income	found	204,895	positive	units	USD	2009-12-31	3	176	Three months ended December 31 2009 column of Statements of Operations; six months is 477,715; also in EPS note row 361

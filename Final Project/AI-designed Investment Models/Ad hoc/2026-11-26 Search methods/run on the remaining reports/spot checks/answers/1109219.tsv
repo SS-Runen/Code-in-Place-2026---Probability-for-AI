@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,914,106	positive	units	USD	2009-12-31		336	consolidated balance sheet; no scale stated; the independent reader's 250000 is a share count or old note
-total_liabilities_and_equity	found	2,914,106	positive	units	USD	2009-12-31		364	ties to total assets
-equity	found	2,715,899	negative	units	USD	2009-12-31		363	total stockholders' deficit printed in brackets; ties: 5,630,005 liabilities less 2,715,899 equals 2,914,106
-physical_assets	found	266,271	positive	units	USD	2009-12-31		328	net property and equipment; the programs' 635,410 is the gross total before accumulated depreciation (369,139)

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 61-77) shows only cash and cash equivalents 100 as assets; no property, plant or equipment line; shell company with no operations
-revenue	not disclosed								Statement of operations (rows 80-88) shows only Expense 250 and Net Ordinary Income (250); no revenue or sales line; shell company with no operations
-interest_or_investment_income	not disclosed								Statement of operations (rows 80-88) has no interest, investment or dividend income line
-net_income	found	250	negative	units	USD	2010-03-31	3	88	Net Income (250) for three months ended March 31 2010 from the statement of operations (Profit & Loss); scale not stated so units; same figure in cash flow row 96 and balance sheet row 74
-cash_from_operations	found	250	negative	units	USD	2010-03-31	3	99	Net cash provided by Operating Activities (250) for three months ended March 31 2010; cash flow heading says March 21 but column headings say March 31; ties to net income row 96; no discontinued operations
-capital_expenditure	not disclosed								Cash flow statement (rows 92-106) has only operating and financing activities; no investing activities or capital expenditure line

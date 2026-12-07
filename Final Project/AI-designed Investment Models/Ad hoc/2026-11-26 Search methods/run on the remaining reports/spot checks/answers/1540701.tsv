@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2011-12-31		939	Balance sheet Dec 31 2011 (Timberwood Acquisition Corporation); cash only; ties to row 962
-total_liabilities_and_equity	found	2,000	positive	units	USD	2011-12-31		962	Total Liabilities and Stockholders' Equity (label row 961); equals total assets; 400 + 1,600
-equity	found	1,600	positive	units	USD	2011-12-31		959	Total Stockholders' Equity; ties to statement of changes in equity row 1004; the 2,000 of the program is common stock par amount
-physical_assets	not disclosed								No property or equipment line on the balance sheet; only cash
-revenue	not disclosed								Statement of operations shows only operating expenses 1,343 and net loss; no revenue line
-interest_or_investment_income	not disclosed								No interest or investment income line in the statement of operations
-capital_expenditure	not disclosed								Cash flow statement has no investing activities; only operating and financing

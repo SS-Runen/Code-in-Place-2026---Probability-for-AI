@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2009-08-31		581	Balance sheet shows only cash as current assets; no property, plant or equipment line
-revenue	found	0	positive	units	USD	2009-08-31	12	603	Printed as a dash
-interest_or_investment_income	found	6	positive	units	USD	2009-08-31	12	612	Interest income line under Other Income (Expense)
-net_income	found	32,796	negative	units	USD	2009-08-31	12	616	Net (Loss) in brackets
-cash_from_operations	found	1,825	negative	units	USD	2009-08-31	12	633	Net cash provided by operation activities printed in brackets
-capital_expenditure	not disclosed				USD	2009-08-31	12	635	Investing activities section shows only dashes and no capital expenditure line

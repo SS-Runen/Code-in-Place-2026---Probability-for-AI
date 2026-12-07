@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2017-12-31		634	printed as a dash (cash only line, also a dash); Scott Hill Acquisition Corporation balance sheet rows 626-660; ties to total liabilities and equity (dash)
-total_liabilities_and_equity	found	0	positive	units	USD	2017-12-31		658	printed as a dash on the line starting at row 658 and ending at row 659; total liabilities 1,000 plus total stockholders' deficit (1,000) = 0
-equity	found	1,000	negative	units	USD	2017-12-31		656	Total stockholders' deficit (1,000) at 2017-12-31, printed in brackets; ties to statement of stockholders' deficit row 711
-physical_assets	not disclosed					2017-12-31			balance sheet rows 626-660 shows only cash (a dash) as an asset; no property, plant or equipment line; notes rows 747-945 read, none
-revenue	found	0	positive	units	USD	2017-12-31	12	670	printed as a dash for year ended 2017-12-31; company states it has not earned any revenue (row 775)
-interest_or_investment_income	not disclosed					2017-12-31	12		statement of operations rows 665-680 has no interest or investment income line
-capital_expenditure	not disclosed					2017-12-31	12		cash flow statement rows 717-742 has only operating activities (net cash used in operating activities is a dash) and no investing section or capital expenditure line

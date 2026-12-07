@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	214,243	positive	units	USD	2009-12-31		75	Balance sheet line PROPERTY AND EQUIPMENT, net; rows 61-94 read; 10-Q, scale not stated so units
-revenue	not disclosed								Mortgage and church loan lender (REIT); income statement rows 101-125 print no total revenue line, only Interest and fee income; no total revenue line; legitimate missing item (entry 344)
-interest_or_investment_income	found	1,564,115	positive	units	USD	2009-12-31	3	108	Interest income line, three months ended 2009-12-31 (nine months 4,470,841); fee income is a separate line (row 109), total interest and fee income row 110 not taken
-net_income	found	563,194	positive	units	USD	2009-12-31	3	124	NET INCOME three months ended 2009-12-31 (nine months 1,919,783); no non-controlling interest
-cash_from_operations	found	2,370,498	positive	units	USD	2009-12-31	9	151	Net cash provided by operating activities, nine months ended 2009-12-31; first line row 138 net income 1,919,783 ties to nine-month income row 124
-capital_expenditure	not disclosed								Cash flow statement rows 133-168 read; investing section has only loan originations (row 153, 32,249,952) and loan repayments, no purchase of property and equipment line; loan investments are not capital expenditure

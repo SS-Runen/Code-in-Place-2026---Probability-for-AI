@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	11,935,000	positive	units	USD	2009-12-31		219	Net PP&E: at cost 38,101,000 (row 217) less accumulated depreciation 26,166,000 (row 218) = unlabelled net line at row 219; balance sheet rows 201-225 read; total assets 91,367,000 ties to total liabilities and equity 91,367,000 (rows 225, 250)
-revenue	found	17,626,000	positive	units	USD	2009-12-31	3	121	Net sales three months ended Dec 31 2009 (row 121); six-month figure 38,098,000 at row 164 not taken per quarterly rule
-interest_or_investment_income	found	2,000	positive	units	USD	2009-12-31	3	132	Interest income printed with one number only (2009 column; other income total (864,000) = 2,000 - 866,000 confirms); three months; six-month also 2,000 at row 175
-net_income	found	3,206,000	positive	units	USD	2009-12-31	3	142	Net earnings three months (row 142); no separate owners line; six months 3,833,000 at row 185 ties to cash flow first line row 262
-cash_from_operations	found	6,746,000	positive	units	USD	2009-12-31	6	283	Total including discontinued operations (continuing 9,682,000 at row 281, discontinued (2,936,000) at row 282) per entry 302 ruling; six months cash flow statement
-capital_expenditure	found	666,000	negative	units	USD	2009-12-31	6	285	Capital expenditures printed in brackets; six months cash flow statement

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	thousands	CAD	2014-12-31	12	212	No revenue line in the income statement (rows 1262-1294); selected data table (in $000s) prints Revenue as a dash for 2014; printed as a dash
-interest_or_investment_income	found	43,245	positive	units	CAD	2014-12-31	12	1291	Investment income line in other (expenses) income of the consolidated statements of profit or loss
-net_income	found	1,369,907	negative	units	CAD	2014-12-31	12	1294	Net (loss) income for the year; ties to cash flow row 1330 and equity changes row 1317
-cash_from_operations	found	1,917,992	negative	units	CAD	2014-12-31	12	1353	Cash used in operating activities
-capital_expenditure	found	6,507	negative	units	CAD	2014-12-31	12	1364	Purchase of property and equipment (Note 7); the 48,229 picked by patterns is the 2012 column

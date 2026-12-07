@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	28,425,097	positive	units	USD	2010-12-31		374	Statements of Assets and Liabilities rows 366-385; the 15,309,192 pick is net investment income, the 85,014,778 is the 2009 column
-total_liabilities_and_equity	not disclosed								Statements of Assets and Liabilities (rows 366-385) print total assets, total liabilities 269,811 and net assets only; no closing total of liabilities plus equity is printed
-equity	found	28,155,286	positive	units	USD	2010-12-31		379	Net assets of the fund (row 379, also row 384); the 35.92 pick is the 2009 per-share figure
-physical_assets	not disclosed								Read statement rows 369-374: loans, cash, other investment, other assets only; no property, plant and equipment line (row 53 is an investment-policy text)
-revenue	not disclosed								Fund (business development type); income statement rows 388-409 shows Total investment income (row 395) but no line named total revenue or net sales; no total revenue line; legitimate missing item (entry 344)
-net_income	found	554,993	negative	units	USD	2010-12-31	12	407	Net increase (decrease) in net assets resulting from operations; printed in brackets; ties to first line of cash flow statement row 438
-cash_from_operations	found	57,565,557	positive	units	USD	2010-12-31	12	451	Net cash provided by operating activities; no discontinued operations line
-capital_expenditure	not disclosed								Read cash flow statement rows 433-468: no purchase of property, plant and equipment line (row 457 is bank facility fees, not capital expenditure)

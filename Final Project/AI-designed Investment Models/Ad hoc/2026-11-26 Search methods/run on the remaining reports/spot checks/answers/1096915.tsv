@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-06-30	12	437	Printed as a dash for the year ended June 30, 2010 (development stage company; 276,599 shown only in the cumulative since-inception column); statements of operations rows 430-456; scale not stated, so units
-interest_or_investment_income	found	16	positive	units	USD	2010-06-30	12	450	Interest income line under Other Income (Expense), year ended June 30, 2010; cumulative column shows 1,691; scale not stated, so units
-net_income	found	1,913,298	negative	units	USD	2010-06-30	12	455	Net loss printed in brackets, year ended June 30, 2010; ties to loss before income tax row 453 and to net loss in cash flow statement row 508; scale not stated, so units

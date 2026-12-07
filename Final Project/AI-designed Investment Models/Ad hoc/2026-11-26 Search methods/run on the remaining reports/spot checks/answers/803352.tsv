@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	333,458,208	positive	units	USD	2011-06-30	12	1542	Consolidated statements of income, Continucare Corporation, year ended June 30 2011; full dollars; row 2090 pick of 78,941,845 is not the primary statement
-interest_or_investment_income	found	199,523	positive	units	USD	2011-06-30	12	1553	Line is 'Interest income (expense), net' (net of interest expense); prior year 2010 was a net expense (50,084)

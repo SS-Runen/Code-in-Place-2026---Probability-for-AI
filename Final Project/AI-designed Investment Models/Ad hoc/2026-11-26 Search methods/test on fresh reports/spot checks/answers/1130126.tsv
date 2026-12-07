@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	4,370,798	negative	units	USD	2010-12-31		486	Total deficiency in stockholders' equity, printed in brackets
-interest_or_investment_income	not disclosed				USD	2010-12-31	12		Only "Interest, net" (1,762,146) in row 506 is an expense; no interest or investment income line
-net_income	found	4,159,063	negative	units	USD	2010-12-31	12	509	Net loss, consolidated statements of operations, printed in brackets
-capital_expenditure	found	0	positive	units	USD	2010-12-31	12	569	Equipment purchased printed as a dash for 2010 (12,000 in 2009)

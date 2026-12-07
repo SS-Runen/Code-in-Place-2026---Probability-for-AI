@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	4,570	positive	millions	USD	2011-01-01		1126	Consolidated Balance Sheets of Textron Financial Corporation, rows 1107-1142; ties to row 1141
-total_liabilities_and_equity	found	4,570	positive	millions	USD	2011-01-01		1141	Total liabilities and shareholder's equity; equals total assets
-equity	found	501	positive	millions	USD	2011-01-01		1140	Total shareholder's equity; no noncontrolling interest at year end (row 1241 total equity also 501)
-physical_assets	found	177	positive	millions	USD	2011-01-01		1124	Equipment on operating leases - net; the only property-type line on the balance sheet
-revenue	found	207	positive	millions	USD	2011-01-01	12	1091	Total revenues printed on the Consolidated Statements of Operations (rows 1075-1103), fiscal 2010
-interest_or_investment_income	found	268	positive	millions	USD	2011-01-01	12	1080	Finance charges line (note 1, row 1336: includes interest on loans, capital and leveraged lease earnings); no line named interest income; judgement
-capital_expenditure	not disclosed								Cash flow statement rows 1146-1194 read: no line for purchases of property, plant or equipment or operating-lease equipment; only Other investments 17 (row 1174) and finance receivables originated; hit rows 1124, 2311, 3037 are balance or note rows

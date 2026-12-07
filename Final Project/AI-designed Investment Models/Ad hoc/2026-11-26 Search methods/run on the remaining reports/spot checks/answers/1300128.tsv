@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	7,294,221	positive	units	USD	2010-06-30		1289	Consolidated balance sheet total (unlabeled total line); 695,551 is goodwill; ties to row 1309
-total_liabilities_and_equity	found	7,294,221	positive	units	USD	2010-06-30		1309	Closing total line below Total Stockholders' Equity; equals total assets
-revenue	found	11,012,350	positive	units	USD	2010-06-30	12	1318	SALES AND SERVICES, year ended June 30 2010; 10,401,466 not used

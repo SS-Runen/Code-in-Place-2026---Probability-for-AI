@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	905,561	positive	thousands	USD	2009-12-31		4578	Consolidated balance sheet of Atlantic Coast Federal Corporation, December 31 2009 (rows 4558-4600); ties to total liabilities and equity; 975,143 and 978,001 at rows 3706 and 3996 are the Bank-level average balance tables, not the balance sheet
-total_liabilities_and_equity	found	905,561	positive	thousands	USD	2009-12-31		4600	Consolidated balance sheet closing total; equals total assets; total liabilities 849,020 plus equity 56,541 = 905,561
-equity	found	56,541	positive	thousands	USD	2009-12-31		4599	Total stockholders' equity of the consolidated balance sheet; no non-controlling interest line shown; 76,387 and 88,313 are average balances
-revenue	not disclosed								Bank holding company (savings and loan); income statement rows 4608-4659 read: no total revenue line; legitimate missing item (entry 344)
-interest_or_investment_income	found	48,718	positive	thousands	USD	2009-12-31	12	4617	Total interest and dividend income of the consolidated statement of operations, an unlabeled total line after loans 40,726 and securities 7,992; 21,783 at row 4624 is net interest income

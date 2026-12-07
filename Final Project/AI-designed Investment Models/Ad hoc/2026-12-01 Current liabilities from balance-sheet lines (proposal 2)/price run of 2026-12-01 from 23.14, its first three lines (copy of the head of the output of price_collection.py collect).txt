@@ -1,3 +1,0 @@
-queue | price queue of the keyed draw, without the 1 company left out on 2026-12-01 at 12.58 (rows left out, nothing else changed).tsv | its order is fixed: the weights and the queue of this tool are left as they are | the second provider takes the next current symbols of the queue
-left out | companies in the list of companies left out 416 | rows of the queue still to fetch that are passed over because their company is in that list 19
-fetch | Tiingo | symbols of the queue for this provider that are not on disk 9761 | allowance now 50 (new symbols this month 500 | requests this hour 50 | requests today 1000) | asked for at most 1000000 | chosen 50

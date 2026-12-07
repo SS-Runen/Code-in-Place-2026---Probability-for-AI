@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	134	positive	units	USD	2011-03-31		61	Balance sheet prints no line named total assets; the only asset is cash, shown as Total Current Assets $134 (row 61), which ties to TOTAL LIABILITIES AND STOCKHOLDERS' DEFICIT $134 (row 80); statement says nothing on scale so units
-physical_assets	not disclosed						2011-03-31		59	Balance sheet rows 58-80 show only cash on hand as an asset; no property, plant or equipment line; Note A says no operations or significant assets
-capital_expenditure	not disclosed						2011-03-31	6	131	Cash flow statement (rows 115-137) prints investing activities as a dash with no capital expenditure line; six months ended 2011-03-31

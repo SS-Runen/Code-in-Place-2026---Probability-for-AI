@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	118,813	positive	thousands	USD	2009-12-31		1139	Consolidated balance sheet rows 1119-1162; 142,165 at row 1008 is an average-balance table, not the balance sheet
-total_liabilities_and_equity	found	118,813	positive	thousands	USD	2009-12-31		1161	Consolidated balance sheet; ties to total assets 118,813 (liabilities 117,440 plus equity 1,373)
-equity	found	1,373	positive	thousands	USD	2009-12-31		1160	Total stockholders' equity at 2009-12-31 from the consolidated balance sheet; 16,982 at row 1017 is an average balance
-physical_assets	found	3,203	positive	thousands	USD	2009-12-31		1133	Premises and equipment, net, one line of the consolidated balance sheet
-revenue	not disclosed					2009-12-31			bank holding company; no total revenue line; legitimate missing item (entry 344); read income statement rows 1166-1208 (only total interest income 6,394 and total noninterest income 833); row 1981 Revenues 174 is the parent-only statement

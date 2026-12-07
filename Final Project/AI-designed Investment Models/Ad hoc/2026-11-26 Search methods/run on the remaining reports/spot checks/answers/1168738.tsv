@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	2,355,655	positive	units	USD	2010-12-31	12	530	Statement of income and expenses, line Revenue, 2010 column; no scale stated, units assumed; Delaware company so $ is USD
-interest_or_investment_income	not disclosed								Read income statement rows 526-540 (rows 530-536): no interest, investment or dividend income line; only Other Income (Expense), Net (11,276) at row 535 and the search hits found no row
-net_income	found	3,637,411	negative	units	USD	2010-12-31	12	536	Net Income (Loss) in brackets; ties to first line of cash flow statement row 548; no owners/non-controlling split shown
-cash_from_operations	found	3,314,944	negative	units	USD	2010-12-31	12	560	Net cash (used in) provided by operating activities, 2010 column, in brackets; no discontinued operations line
-capital_expenditure	found	64,109	negative	units	USD	2010-12-31	12	563	Purchase of property, plant and equipment, in brackets; only such line in investing activities

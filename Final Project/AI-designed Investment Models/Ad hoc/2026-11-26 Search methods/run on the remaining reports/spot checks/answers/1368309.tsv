@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	196	positive	units	USD	2010-12-31		697	No total assets line is printed; cash is the only asset line under current assets (row 697) and ties to the closing total at row 708 and to cash at end of period in the cash flow statement
-total_liabilities_and_equity	found	196	positive	units	USD	2010-12-31		708	Unlabeled closing total of the balance sheet; ties to 148,000 due to stockholders less 147,804 equity deficit
-physical_assets	not disclosed				USD	2010-12-31			Shell company; the only asset is cash
-interest_or_investment_income	not disclosed				USD	2010-12-31	12		Statement of operations shows no interest income line
-net_income	found	36,477	negative	units	USD	2010-12-31	12	724	Net (loss) in brackets for the year ended 2010-12-31
-cash_from_operations	found	36,477	negative	units	USD	2010-12-31	12	765	Net Cash (Used In) Operating Activities; equals net loss with no adjustments
-capital_expenditure	not disclosed				USD	2010-12-31	12		No investing activities in the cash flow statement

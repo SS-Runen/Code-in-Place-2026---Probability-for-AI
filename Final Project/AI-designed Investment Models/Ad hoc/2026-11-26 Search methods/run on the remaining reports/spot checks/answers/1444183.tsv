@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,380	positive	units	USD	2009-12-31		1810	Balance sheet (rows 1805-1828); line printed as "Assets $ 1,380" (cash only); equals total liabilities and stockholders' deficiency 1,380 at row 1828; no scale words so units
-physical_assets	not disclosed								Read balance sheet rows 1805-1828: only cash is an asset, no property, plant or equipment line; shell company
-revenue	not disclosed								Read statement of operations rows 1834-1847: starts with operating expenses, no revenue or sales line; shell with no operations; row 91 cover page says revenues $0 but that is not the statement
-interest_or_investment_income	not disclosed								Read statement of operations rows 1834-1847: only Interest Expense (593) shown, no interest or investment income line
-capital_expenditure	not disclosed								Read cash flow statement rows 1884-1907: operating and financing activities only, no investing section and no purchase of property or equipment

@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 1479-1503 has only cash and notes receivable (net, printed as dashes) under current assets; no property, plant or equipment line; total assets 416,622 equals cash. Hit rows listed for this item: none.
-revenue	found	0	positive	units	USD	2009-09-30	12	1512	Net sales printed as a dash for year ended 2009-09-30 (statement of operations rows 1509-1525); not a bank or similar business; tab-free; ties: net loss 846,638 equals first line of cash flow statement.
-capital_expenditure	not disclosed								Cash flow statement rows 1546-1569 shows no line for purchase of property, plant or equipment; net cash used in investing activities printed as a dash for year ended 2009-09-30. Hit rows listed for this item: none.

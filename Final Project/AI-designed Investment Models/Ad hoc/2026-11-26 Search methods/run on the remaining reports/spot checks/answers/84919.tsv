@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	17,220	positive	thousands	USD	2009-12-31		1996	Total of first balance sheet page (F-2); ties to row 2031
-total_liabilities_and_equity	found	17,220	positive	thousands	USD	2009-12-31		2031	Closing total of liabilities and stockholders' deficiency (F-3)
-equity	found	4,789	negative	thousands	USD	2009-12-31		2030	Total stockholders' deficiency (4,789); consolidated, ties to equity statement row 2091
-physical_assets	found	10	positive	thousands	USD	2009-12-31		1993	PP&E net of accumulated depreciation (121 less 111); not the 5,325 or 0 picked by programs
-interest_or_investment_income	not disclosed				USD	2009-12-31	12		Income statement shows only interest expense (57); no interest or investment income line
-cash_from_operations	found	915	negative	thousands	USD	2009-12-31	12	2124	Net Cash Used in Operating Activities incl. discontinued operations (915); continuing-only 1,352 at row 2121 not taken; ties to net loss 4,713 start
-capital_expenditure	found	4	negative	thousands	USD	2009-12-31	12	2126	Capital expenditures (4) in investing activities of continuing operations

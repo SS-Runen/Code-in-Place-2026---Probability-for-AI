@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 256-276) shows only cash as an asset; no property, plant or equipment line; total assets 184 equals cash 184
-revenue	found	0	positive	units	USD	2014-12-31	12	283	Total Revenues printed as a dash for the year ended 2014 (statement of operations rows 279-293); row 282 Revenues also a dash; no scale stated
-interest_or_investment_income	not disclosed								Statement of operations rows 279-293 shows no interest or investment income line; only interest expense (5,821) and other income of 0 for 2014
-net_income	found	23,242	negative	units	USD	2014-12-31	12	293	Net Loss (23,242) for 2014; ties to cash flow first line row 374 and statement of changes in equity row 366; no scale stated
-capital_expenditure	not disclosed								Cash flow statement rows 370-389 has no capital expenditure line; net cash from investing activities printed as a dash (row 381); read rows 370-393

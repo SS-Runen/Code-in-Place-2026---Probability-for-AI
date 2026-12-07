@@ -1,9 +1,0 @@
-the five quarters 2010q2 to 2011q2 | quarters 5 | filer 2969 | name NoncontrollingInterest | runs, as the join counts them 26 | different filings 3
-the five quarters 2010q2 to 2011q2 | quarters 5 | filer 2969 | name ParentCompany | runs, as the join counts them 26 | different filings 3
-the five quarters 2010q2 to 2011q2 | quarters 5 | filer 4962 | name ParentCompany | runs, as the join counts them 22 | different filings 1
-all quarters on disk | quarters 67 | filer 2969 | name NoncontrollingInterest | runs, as the join counts them 36 | different filings 4
-all quarters on disk | quarters 67 | filer 2969 | name ParentCompany | runs, as the join counts them 36 | different filings 4
-all quarters on disk | quarters 67 | filer 4962 | name ParentCompany | runs, as the join counts them 214 | different filings 9
-table in force | filer 2969 | name NoncontrollingInterest | filings_with_this_name 36
-table in force | filer 2969 | name ParentCompany | filings_with_this_name 36
-table in force | filer 4962 | name ParentCompany | filings_with_this_name 214

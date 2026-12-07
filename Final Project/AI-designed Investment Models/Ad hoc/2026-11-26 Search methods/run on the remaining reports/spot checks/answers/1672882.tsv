@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	1,250	negative	units	USD	2016-06-30		91	Total stockholders' deficit (1,250) in the balance sheet (rows 62-95); total liabilities 1,250, total assets 0, closing total printed as a dash (row 94); note 2 (row 367) gives a working capital deficit of 1,250; no scale stated
-physical_assets	not disclosed								Balance sheet rows 62-95 shows only cash of 0 as assets and no property, plant or equipment line; hit file lists no rows for this item
-revenue	found	0	positive	units	USD	2016-06-30	3	107	Revenue printed as a dash for the period from April 4, 2016 (inception) to June 30, 2016 (about 3 months); statement of operations rows 101-126; note 2 and MD&A row 444 say no revenue
-interest_or_investment_income	not disclosed								Statement of operations rows 101-126 has no interest or investment income line; hit file lists no rows
-capital_expenditure	not disclosed								Cash flow statement rows 130-160 has operating section only, no investing section and no capital expenditure line; hit file lists no rows

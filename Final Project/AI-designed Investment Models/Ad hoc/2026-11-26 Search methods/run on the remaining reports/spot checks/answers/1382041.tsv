@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-12-31		808	printed as a dash on the unlabeled total line under Total Other Assets (balance sheet rows 797-824); cash, current assets and other assets are all dashes
-total_liabilities_and_equity	found	0	positive	units	USD	2010-12-31		823	printed as a dash on "TOTAL LIABILITIES & STOCKHOLDERS' EQUITY (DEFICIT)"; ties to total assets (dash); liabilities 18,400 plus deficit (18,400) equals 0
-equity	found	18,400	negative	units	USD	2010-12-31		821	Total Stockholders' Equity (Deficit) printed (18,400); statement of changes row 864 agrees
-physical_assets	not disclosed								rows 797-824 read: balance sheet has no property, plant or equipment line (only cash and prepaid expenses, both dashes); no equipment in cash flow statement either
-revenue	found	0	positive	units	USD	2010-12-31	12	836	Total Revenues printed as a dash for the year ended 2010-12-31
-interest_or_investment_income	not disclosed								income statement rows 828-840 read: only revenues and administrative expenses; no interest or investment income line
-net_income	found	5,650	negative	units	USD	2010-12-31	12	840	Net Income (Loss) $ (5,650) for the year 2010; matches first line of cash flow statement row 876
-cash_from_operations	found	0	positive	units	USD	2010-12-31	12	882	Net cash provided by (used in) operating activities printed as a dash for 2010 (the (5,000) is the cumulative since-inception column); ties: -5,650 + 6,650 - 1,000 = 0

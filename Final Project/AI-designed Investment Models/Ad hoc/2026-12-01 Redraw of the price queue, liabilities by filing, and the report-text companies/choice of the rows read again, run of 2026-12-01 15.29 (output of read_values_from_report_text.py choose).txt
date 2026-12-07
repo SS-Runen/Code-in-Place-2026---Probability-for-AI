@@ -1,2 +1,0 @@
-candidate rows whose numbers were given back with every digit from the row's text | 34
-companies with a candidate row | 927

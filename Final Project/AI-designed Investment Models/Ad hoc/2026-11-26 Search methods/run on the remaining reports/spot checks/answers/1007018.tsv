@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2009-12-31	12	2161	printed as a dash for year ended 2009 (consolidated statements of operations, rows 2155-2185; cumulative column since inception shows 244,522)
-interest_or_investment_income	found	0	positive	units	USD	2009-12-31	12	2173	printed as a dash for year ended 2009; only the cumulative inception-to-date column shows 2,476,722
-net_income	found	935,301	negative	units	USD	2009-12-31	12	2180	net loss; ties to first line of cash flow statement row 2388 and to accumulated deficit change (85,192,953 to 86,128,254)

@@ -1,2 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	576,899,046	positive	units	USD	2009-12-31		2896	Net Property and Equipment line of the consolidated balance sheet (rows 2877-2918), after Total Property and Equipment 677,327,372 (row 2894, gross; the programs' pick) less accumulated DD&A 100,428,326; statement prints no scale words, so units; ties: total assets 657,070,934 equals total liabilities and equity 657,070,934

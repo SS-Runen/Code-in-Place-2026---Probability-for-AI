@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	42,507,747	positive	units	CAD	2011-02-28	12	5953	Rough diamond sales, consolidated statement of operations (rows 5943-5992), statements expressed in Canadian dollars; the programs' 60,383,011 (rows 739, 2734) is a table of another entity or a total, not this statement
-interest_or_investment_income	found	101,953	negative	units	CAD	2011-02-28	12	5977	Interest income printed in brackets within the expense and other items section of the statement of operations; also interest received 101,953 in the cash flow statement row 6118
-net_income	found	5,126,936	negative	units	CAD	2011-02-28	12	5986	Loss for the year after non-controlling interest (owners' part); loss before non-controlling interest is 5,215,033; ties to the cash flow statement first line row 6073 and the deficit roll-forward row 6012
-cash_from_operations	found	8,937,428	positive	units	CAD	2011-02-28	12	6096	Cash provided by (used in) operating activities, consolidated statement of cash flows; no discontinued operations line
-capital_expenditure	found	11,636,472	negative	units	CAD	2011-02-28	12	6102	Purchase of equipment and mineral properties, printed in brackets; main cash paid line in investing activities

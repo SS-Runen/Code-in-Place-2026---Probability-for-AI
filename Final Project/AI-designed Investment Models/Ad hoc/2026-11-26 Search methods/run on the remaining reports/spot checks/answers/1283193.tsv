@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	19,288,801	positive	units	USD	2010-12-31	12	409	Consolidated statements of operations and other comprehensive loss, REVENUE line; statement states no scale; $ read as USD for a Nevada company selling in Peru, statements do not name the currency
-interest_or_investment_income	not disclosed								Read income statement rows 404-434: only Interest and financing costs (an expense) and Other, net; no interest, investment or dividend income line
-cash_from_operations	found	12,614,523	negative	units	USD	2010-12-31	12	484	Net cash used in operating activities, consolidated statements of cash flows; no discontinued operations line; starts from net loss 25,636,002 tying to row 426
-capital_expenditure	found	93,063	negative	units	USD	2010-12-31	12	487	Purchase of equipment, the only capex line in investing activities (rows 485-488)

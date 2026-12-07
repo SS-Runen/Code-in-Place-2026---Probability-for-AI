@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 434-455 shows only cash, accounts receivable and total current assets; no property, plant and equipment line
-revenue	found	31,580	positive	units	USD	2009-06-30	12	470	Statements of operations rows 460-474; unlabeled total under Services lines (row 468 Services 31,580; row 469 related parties printed as a dash); program pick 37903 is sales and administrative expenses (row 472)
-interest_or_investment_income	not disclosed								Statements of operations rows 460-474 show no interest or investment income line
-net_income	found	6,323	negative	units	USD	2009-06-30	12	474	Printed in brackets; ties to cash flow statement row 522
-cash_from_operations	found	4,972	negative	units	USD	2009-06-30	12	527	Statements of cash flows rows 513-535; printed in brackets; net loss -6,323 plus 6,351 payables less 5,000 receivables = -4,972
-capital_expenditure	not disclosed								Cash flow statement row 528: investing activities printed as a dash with no capital expenditure line; no property or equipment on balance sheet

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	262,529	positive	thousands	EUR	2012-12-31		997	Total equity subtotal under Equity in the statement of financial position; ties: total assets 2,096,684 minus noncurrent liabilities 864,465 minus current liabilities 969,690. The reader's 969,690 is total current liabilities, not equity.
-revenue	found	1,362,845	positive	thousands	EUR	2012-12-31	6	940	Line Sales in the consolidated income statement for the six months 1 July to 31 December 2012
-interest_or_investment_income	found	36,114	positive	thousands	EUR	2012-12-31	6	945	Income statement line Finance income, net; note 11 (row 1331) shows it contains pension finance income 20,565 and other interest income 15,549 (row 1330); no loan interest from Sara Lee in the latest period (printed as a dash, row 1329)
-net_income	found	91,522	positive	thousands	EUR	2012-12-31	6	950	Profit for the period; no owners-only split shown; the reader's 69,630 is the prior-year column
-cash_from_operations	found	94,431	positive	thousands	EUR	2012-12-31	6	1049	Net cash provided by operating activities, six months; cash flow ties: 94,431 minus 31,997 plus 6,144 plus 5,283 equals 73,861 net increase
-capital_expenditure	found	39,945	negative	thousands	EUR	2012-12-31	6	1052	Purchases of property, plant and equipment printed in brackets; purchases of intangibles 8,664 is a separate line

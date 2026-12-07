@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,626,341	positive	units	USD	2013-03-31		992	Consolidated statement of financial position; the reader's 126,000 at row 1724 is stock-based compensation, wrong
-total_liabilities_and_equity	found	2,626,341	positive	units	USD	2013-03-31		1013	Total equity and liabilities; ties to total assets
-equity	found	4,492,816	negative	units	USD	2013-03-31		1012	Total shareholders' deficiency printed in brackets; ties to statement of changes in equity row 1074
-physical_assets	found	1,555,327	positive	units	USD	2013-03-31		990	Property, plant and equipment line (assets held for resale 433,254 is a separate line)
-revenue	found	42,016	positive	units	USD	2013-03-31	12	1024	Sales, year ended March 31 2013
-interest_or_investment_income	not disclosed				USD	2013-03-31	12		No interest or investment income line in the income statement or note 15; only interest and financing costs (expense)
-net_income	found	1,415,217	negative	units	USD	2013-03-31	12	1032	Net loss for the year in brackets; ties to first line of cash flow statement row 1084
-capital_expenditure	found	1,320,089	negative	units	USD	2013-03-31	12	1102	Investing activities, Property and equipment

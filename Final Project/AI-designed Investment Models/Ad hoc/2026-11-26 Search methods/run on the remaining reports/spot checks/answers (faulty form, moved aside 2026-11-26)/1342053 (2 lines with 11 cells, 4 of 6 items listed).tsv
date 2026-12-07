@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	24,849	negative	units	USD	2009-09-30		233	Balance sheet rows 204-234: Total stockholders' equity (24,849); ties to liabilities 24,849 and total assets 0 and to the equity statement ending balance row 277
-physical_assets	found	0	positive	units	USD	2009-09-30		216	Balance sheet line Net property and equipment printed as 0 (equipment 0, accumulated depreciation 0)
-revenue	found	0	positive	units	USD	2009-09-30	12	243	Income statement row 243 Revenues $ 0 for year ended 2009-09-30; text row 149 says no operating revenue
-interest_or_investment_income	not disclosed						2009-09-30	12		No interest or investment income line in the income statement (rows 239-251: revenues, expenses, net loss only)
-cash_from_operations	found	0	positive	units	USD	2009-09-30	12	293	Net cash used by operating activities printed as 0 for year 2009 (cash flow rows 282-300); net loss (24,849) offset by accrued liabilities increase 24,849
-capital_expenditure	not disclosed						2009-09-30	12		Cash flow statement rows 282-300 has operating and financing sections only, no investing section or purchase of equipment line; balance sheet equipment 0

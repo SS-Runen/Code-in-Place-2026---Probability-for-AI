@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	440,283	positive	thousands	USD	2010-12-31	12	2033	Total revenues line of the consolidated statements of operations (rows 2023-2061), year ended Dec 31 2010; other columns 2009 and 2008
-interest_or_investment_income	found	893	negative	thousands	USD	2010-12-31	12	2052	Only such line in the statement: Interest and other income (expense), net, printed in brackets (a net expense); no separate interest income line; interest expense is a separate line (20,020)

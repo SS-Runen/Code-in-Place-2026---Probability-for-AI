@@ -1,2 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	44,543	positive	units	USD	2010-12-31		1751	Property and equipment net on consolidated balance sheet (rows 1736-1781); the programs' pick 672,890 (row 1749) is the cost before accumulated depreciation of 628,347; statement heading states no scale so units; total assets 772,593 ties to total liabilities and equity 772,593

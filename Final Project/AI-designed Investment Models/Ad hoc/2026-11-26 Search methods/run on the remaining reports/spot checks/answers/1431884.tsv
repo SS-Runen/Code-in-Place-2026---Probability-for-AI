@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 55-88) holds only cash; total assets nil at 2009-12-31; no property or equipment line; hit-row search found none
-revenue	found	0	positive	units	USD	2009-12-31	3	101	Printed as a dash in the three-months column of the statement of operations (rows 92-114); shell development-stage company
-interest_or_investment_income	not disclosed								Statement of operations rows 92-114 shows only interest expense (row 109, dash for the three months) and exchange gain (loss); no interest or investment income line
-net_income	found	4,280	negative	units	USD	2009-12-31	3	114	NET LOSS three months ended 2009-12-31; six-month loss is 7,988; ties to first line of cash flow statement row 165
-cash_from_operations	found	38	negative	units	USD	2009-12-31	3	171	NET CASH USED IN OPERATING ACTIVITIES, three-months column (cash flow statement shows three, six and inception-to-date columns; six-month figure is 4,073); ties: net loss 4,280 less 4,242 accrued expense increase gives 38
-capital_expenditure	not disclosed								Cash flows from investing activities printed as dashes (row 173) with no capital expenditure line; balance sheet has no property or equipment

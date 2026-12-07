@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	31,432	positive	units	USD	2009-12-31		599	Balance sheet (rows 592-623) has no line named total assets; only Total current assets 31,432 at row 599 (cash 5,627 plus prepaid insurance 25,805, no other assets); the closing total at row 623 is also 31,432, so the tie holds
-total_liabilities_and_equity	found	31,432	positive	units	USD	2009-12-31		623	Closing total printed without a label at row 623 under Liabilities and stockholders' deficiency; ties to total current assets at row 599; liabilities 5,457,287 (row 613) plus deficiency (5,425,855) at row 622 = 31,432
-physical_assets	not disclosed								Read balance sheet rows 592-623: only cash and prepaid insurance as assets; no property, plant and equipment line; investing activities show none (rows 891-893)
-revenue	found	0	positive	units	USD	2009-12-31	12	635	Revenue printed as a dash for 2009; development stage company with no revenue (rows 279-280)
-interest_or_investment_income	not disclosed								Read income statement rows 629-651: only Interest expense, net 239,208 and no interest income line; the note at row 1086 shows interest income as a dash for 2009 (386 in 2008 only)
-net_income	found	1,761,268	negative	units	USD	2009-12-31	12	648	Net loss for 2009 per income statement; ties to first line of cash flow statement (row 878); no non-controlling interest shown
-cash_from_operations	found	252,427	negative	units	USD	2009-12-31	12	890	Net cash used in operating activities for 2009; cash flow statement rows 872-906; ending cash 5,627 ties to balance sheet; no discontinued operations
-capital_expenditure	not disclosed								Read cash flow statement investing section rows 891-893: only cash portion of investment in technology license printed as a dash for 2009; no purchase of property, plant and equipment line

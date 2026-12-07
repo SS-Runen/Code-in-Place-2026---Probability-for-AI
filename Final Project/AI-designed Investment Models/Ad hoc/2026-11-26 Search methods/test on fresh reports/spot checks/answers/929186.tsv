@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed		positive	thousands	USD	2009-12-31		3820	Consolidated balance sheet (rows 3820-3861) has no property, plant and equipment or fixed asset line; fixed assets appear only inside Other assets
-capital_expenditure	found	0	positive	thousands	USD	2009-12-31	12	4006	Line "Cost of fixed asset purchases" printed as a dash for 2009 (543 in 2008)

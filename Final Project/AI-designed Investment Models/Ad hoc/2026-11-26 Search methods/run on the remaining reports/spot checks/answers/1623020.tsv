@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2014-12-31		567	Balance sheet rows 560-588 read; Total assets $ 0 (cash $ 0); shell company, scale not stated
-total_liabilities_and_equity	found	0	positive	units	USD	2014-12-31		586	Total Liabilities and stockholders' deficit $ 0; ties to total assets 0
-equity	found	0	positive	units	USD	2014-12-31		584	Total stockholders' deficit printed as 0 (accumulated deficit (712) offset by paid-in 712 and 2,000 less 2,000 discount); sign positive because the value is zero
-physical_assets	not disclosed								Balance sheet rows 560-588 read: only cash is listed as an asset, no property, plant or equipment line
-revenue	found	0	positive	units	USD	2014-12-31	3	597	Printed as a dash on the statement of operations (rows 592-609); period Sept 25 2014 (inception) to Dec 31 2014, about 3 months
-interest_or_investment_income	not disclosed								Statement of operations rows 592-609 read: no interest or investment income line
-capital_expenditure	not disclosed								Cash flow statement rows 638-660 read: operating activities only, no investing section or capital expenditure line

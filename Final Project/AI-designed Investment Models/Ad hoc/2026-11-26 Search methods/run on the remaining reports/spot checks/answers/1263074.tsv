@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	92,221	positive	thousands	USD	2009-12-31	12	1843	Net sales line of the Consolidated Statements of Income (heading row 1839), year ended December 31, 2009; ties to the 2009 column of the selected data table at row 1011; bm25 pick (22164, row 3155) not used
-interest_or_investment_income	not disclosed							1839	Income statement rows 1839-1857 read: no interest, investment or dividend income line, only Other (income)/expense, net of (191) at row 1850; row 1210 hit is MD&A text on 2008 other income (interest income of $68,000), not the 2009 statement

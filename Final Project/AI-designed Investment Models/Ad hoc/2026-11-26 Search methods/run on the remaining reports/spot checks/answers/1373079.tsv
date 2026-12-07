@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	464,216,243	positive	units	USD	2009-12-31		3062	Consolidated Statements of Financial Condition (rows 3043-3081); printed in whole dollars with no scale statement; the 440,855 (thousands) at row 2593 is an older table of selected data and the 48,444,623 at row 4668 is the parent-only statement
-total_liabilities_and_equity	found	464,216,243	positive	units	USD	2009-12-31		3081	Same balance sheet; ties to total assets at row 3062; total liabilities 415,771,620 (row 3071) plus equity 48,444,623 equals it
-equity	found	48,444,623	positive	units	USD	2009-12-31		3080	Total stockholders' equity of the consolidated balance sheet; no non-controlling interest shown; ties to statement of changes in equity row 3159
-revenue	not disclosed								Savings bank holding company; income statement (rows 3088-3134) has total interest and dividend income and total other income but no total revenue line; legitimate missing item (entry 344); the 56,381 'Total income' at row 4680 is the parent-only statement

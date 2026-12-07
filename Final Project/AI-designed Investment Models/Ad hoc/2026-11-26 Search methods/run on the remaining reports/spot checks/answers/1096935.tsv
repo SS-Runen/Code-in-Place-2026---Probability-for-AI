@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 403-425) shows only cash and cash equivalents as assets (total assets 84,888); no property, plant or equipment line; search hits had 0 rows
-revenue	found	0	positive	units	USD	2010-12-31	12	433	Statement of operations (rows 430-449) has an INCOME heading with one line, Sale of investments, printed as a dash for 2010 (6,865 only in the inception-to-date column); no line named revenue; note 2 says no revenues from operations since inception; development stage company
-interest_or_investment_income	not disclosed								Statement of operations rows 430-449 read: no interest or investment income line for 2010 (only interest expense 9,211); the Sale of investments line is a dash for 2010
-net_income	found	1,146,441	negative	units	USD	2010-12-31	12	449	NET LOSS of the statement of operations, year ended 2010; ties to cash flow row 513 and equity statement row 501; no scale words stated
-capital_expenditure	not disclosed								Cash flow statement rows 507-545 read: investing section shows only Organizational costs, a dash for 2010 (100 inception to date); no cash paid for property, plant or equipment

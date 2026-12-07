@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 854-872) shows only cash, prepaid and total current assets; no property, plant or equipment line; hit rows 1514-1519 are law-firm biography text
-revenue	found	0	positive	units	USD	2009-09-30	12	883	Revenues printed as $ 0 for FY2009 (statement of operations rows 878-893)
-interest_or_investment_income	not disclosed								Statement of operations rows 878-893 shows no interest or investment income line
-net_income	found	2,071,380	negative	units	USD	2009-09-30	12	891	Net loss in brackets; ties to cash flow row 927 and equity statement row 913
-cash_from_operations	found	136,948	negative	units	USD	2009-09-30	12	936	Net Cash From (Used in) Operating Activities in brackets; cash flow rows 926-936; ending cash 257 ties to balance sheet row 856
-capital_expenditure	not disclosed								Cash flow statement rows 920-947 has operating and financing sections only, no investing activities and no purchase of property or equipment line

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 77-98 holds only cash as an asset; no property, plant or equipment line; note row 211 says the company owns no property
-revenue	found	0	positive	units	USD	2011-02-28	3	109	Printed as a dash for the three months ended 2011-02-28; note row 183 says no current source of revenue
-interest_or_investment_income	not disclosed								Statement of operations rows 103-114 shows no interest or investment income line
-net_income	found	1,774	negative	units	USD	2011-02-28	3	114	Net loss for the three months ended 2011-02-28 (inception-to-date column is 2,074); matches cash flow row 146; 10-Q with statements in dollars, no scale stated
-cash_from_operations	found	1,774	negative	units	USD	2011-02-28	3	152	Net cash provided by operating activities printed in brackets for the three months (inception-to-date column also 1,774); cash 28 - 1,774 + 1,800 = 54 ties to balance sheet row 83
-capital_expenditure	not disclosed								Cash flow statement rows 139-160 shows only a dash for net cash used in investing activities (row 154); no capital expenditure line

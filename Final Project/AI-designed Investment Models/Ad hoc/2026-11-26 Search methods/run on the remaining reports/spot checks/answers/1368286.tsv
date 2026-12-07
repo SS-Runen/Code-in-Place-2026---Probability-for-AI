@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,330,059	positive	units	USD	2010-12-31		649	Unlabelled total line after patent, consolidated balance sheet; ties to row 671 total
-total_liabilities_and_equity	found	1,330,059	positive	units	USD	2010-12-31		671	Unlabelled closing total after total shareholders' deficit (870,899); equals total assets
-physical_assets	found	12,960	positive	units	USD	2010-12-31		647	Furniture and equipment, net of accumulated depreciation; note 2 (rows 918-921) shows gross 63,209 less 50,249 which is not the net line
-revenue	not disclosed								Development stage company; no total revenue line; statements of operations rows 677-695 begin with costs and expenses; text row 345 says no revenues in 2009 or 2010
-cash_from_operations	found	1,734,290	negative	units	USD	2010-12-31	12	729	Net cash used by operating activities; first line of cash flow (row 717) net loss 3,908,668 ties to income statement row 695
-capital_expenditure	found	10,675	negative	units	USD	2010-12-31	12	731	Capital expenditures in investing activities

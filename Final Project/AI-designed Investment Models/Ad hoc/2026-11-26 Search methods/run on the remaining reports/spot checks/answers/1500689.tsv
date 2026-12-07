@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	4,428,723	positive	thousands	CNY	2015-12-31		4542	Consolidated statement of financial position, Total equity incl. non-controlling interests (owners part 4,344,957 row 4540); ties to total equity and liabilities 16,626,306 row 4558; header says RMB'000; currency written as CNY for RMB
-revenue	found	6,797,068	positive	thousands	CNY	2015-12-31	12	4566	Consolidated statement of operations, Revenue for year ended 2015; header RMB'000
-interest_or_investment_income	found	125,709	positive	thousands	CNY	2015-12-31	12	4575	Income statement line Finance income (a mix: interest income 32,428, amortization of discount 33,379, income from joint ventures 59,902 per note 8(a) rows 5559-5564); the statement has no line named interest income alone
-net_income	found	232,469	positive	thousands	CNY	2015-12-31	12	4586	Profit attributable to shareholders of the Company (owners part, per the item table); total profit for the year 235,915 at row 4584 incl. non-controlling interests 3,446; ties to the cash flow statement start 235,915
-cash_from_operations	found	225,171	positive	thousands	CNY	2015-12-31	12	4715	Net cash generated from operating activities 2015; first line of the cash flow statement is profit for the year 235,915 which ties to the income statement
-capital_expenditure	found	187,539	negative	thousands	CNY	2015-12-31	12	4718	Purchase of property, plant and equipment 2015 (printed in brackets); main such line

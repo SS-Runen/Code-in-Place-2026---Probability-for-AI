@@ -1,7 +1,0 @@
-earlier | Company item values, run of 2026-12-01 13.25 for 16,170 companies with each calculated liability under its row's report (superseded 2026-12-01, the method of a calculated liability said 'of the same report' where an input was read from another filing)
-later | Company item values
-columns the same | True
-rows | compared 2092935 | left over in the earlier file 0 | left over in the later file 0
-rows in which a column differs | method | 94829 | example 1750 2010-05-31 H03 | earlier 'calculated: current liabilities plus non-current liabilities of the same report' | later 'calculated: current liabilities plus non-current liabilities of the row's report'
-rows in which a column differs | note | 2833 | example 1961 2015-12-31 H03 | earlier 'an input was read from another filing' | later 'an input was read from another filing that states the same values as the row's report'
-rows that differ | calculated liabilities 94829 | other rows 0

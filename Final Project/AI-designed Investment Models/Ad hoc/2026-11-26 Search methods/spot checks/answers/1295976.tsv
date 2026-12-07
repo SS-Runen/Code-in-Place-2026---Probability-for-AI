@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed				USD	2010-02-28	12	1538	Consolidated statement of operations shows only "Interest expense, net" (39,593,747); no interest or investment income line
-cash_from_operations	found	55,192,165	positive	units	USD	2010-02-28	12	1604	Consolidated statements of cash flows, fiscal year ended Feb 28 2010; statements print no scale words
-capital_expenditure	found	26,993,044	negative	units	USD	2010-02-28	12	1607	Capital expenditures line, printed in brackets; consolidated statements of cash flows

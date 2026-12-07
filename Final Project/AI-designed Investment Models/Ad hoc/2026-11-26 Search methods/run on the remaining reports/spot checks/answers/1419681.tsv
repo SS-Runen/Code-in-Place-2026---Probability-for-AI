@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 433-457 read: only cash and cash equivalents, no property or equipment line; shell development stage company
-interest_or_investment_income	not disclosed								Statement of operations rows 462-475 read: only Revenues (printed as dashes) and expenses, no interest or investment income line
-net_income	found	145,104	negative	units	USD	2009-12-31	12	475	Net loss in the statement of operations; ties to the cash flow statement first line (row 521) and the equity statement (row 505)
-cash_from_operations	found	22,807	negative	units	USD	2009-12-31	12	525	Net cash used in operating activities; consistent with net loss 145,104 plus changes 2,297 and 120,000
-capital_expenditure	not disclosed								Cash flow statement rows 512-535 read: investing activities printed as dashes, no purchase of property line

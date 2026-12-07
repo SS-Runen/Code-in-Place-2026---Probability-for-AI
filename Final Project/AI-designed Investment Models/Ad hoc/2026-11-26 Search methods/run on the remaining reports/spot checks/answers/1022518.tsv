@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	461,247	positive	units	CAD	2010-12-31		788	Statement I balance sheet total of assets; current assets subtotal 461,246 at row 784; ties to row 799
-total_liabilities_and_equity	found	461,247	positive	units	CAD	2010-12-31		799	Closing total of the balance sheet; equals total assets
-equity	found	103,285	negative	units	CAD	2010-12-31		798	Shareholders' deficit printed in brackets; share capital 10,978,448 + contributed surplus 6,282,217 - deficit 17,363,950; liabilities 564,532 + (103,285) = 461,247
-physical_assets	not disclosed								Balance sheet rows 777-799 show no property, plant and equipment line; row 193 says the company has no fixed assets (sold 2007); no number given
-revenue	not disclosed								Statement II (rows 805-827) has no revenue or sales line; only interest income 60,316 under other income, not taken as revenue; selected data row 91 and MD&A row 202 say revenue NIL for 2010
-cash_from_operations	found	616,932	negative	units	CAD	2010-12-31	12	847	Subtotal of operating activities in Statement III, printed in brackets; recomputed from net loss and adjustments equals it; net cash change -195,184 ties to cash 211,389 to 16,205
-capital_expenditure	not disclosed								Statement III investing activities (rows 848-851) show only Investment in Colorep Inc. and loan receivable; no purchase of property, plant or equipment

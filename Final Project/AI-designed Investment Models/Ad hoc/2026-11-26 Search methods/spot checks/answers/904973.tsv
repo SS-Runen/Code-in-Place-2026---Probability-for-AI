@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-net_income	unclear	27,853	negative	thousands	USD	2010-01-03	12	1945	Statement shows Net loss 26,953 (row 1943) then Net loss attributable to common shareholders 27,853 after preferred dividends/accretion 900 (row 1945); no non-controlling interest; took last line (common shareholders) per owners-part rule but the net loss before preferred dividends is 26,953
-cash_from_operations	found	27,348	negative	thousands	USD	2010-01-03	12	2027	Net cash used in operating activities; consolidated statement of cash flows FY ended January 3 2010
-capital_expenditure	found	387	negative	thousands	USD	2010-01-03	12	2029	Purchase of property plant and equipment

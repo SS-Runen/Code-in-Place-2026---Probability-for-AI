@@ -1,5 +1,0 @@
-order | later in the price queue | values missing 2 | companies 60
-order | later in the price queue | values missing 3 | companies 15
-order | no row in the price queue | values missing 2 | companies 475
-order | no row in the price queue | values missing 3 | companies 377
-order | companies with a rank in the price queue 75 | smallest rank 7785 | largest rank 8177

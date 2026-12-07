@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	2,528,452	positive	units	CAD	2010-12-31		935	Unlabeled total of shareholders' equity on the consolidated balance sheet (Canadian GAAP, Canadian Dollars); ties to total 2,576,350 less liabilities 47,898; same as Net Assets in selected data row 158
-physical_assets	found	8,278	positive	units	CAD	2010-12-31		924	Balance sheet line EQUIPMENT (Note 4); the separate line UNPROVEN MINERAL INTERESTS 818,380 at row 925 is not included, no combined total printed
-revenue	not disclosed					2010-12-31	12		Statement of loss rows 945-973 has no revenue line (exploration-stage company; expenses only); only the selected data table row 154 prints Revenues as a dash for 2010, not a primary statement
-cash_from_operations	found	383,293	negative	units	CAD	2010-12-31	12	1026	Unlabeled total of operating activities on the consolidated statement of cash flows (Canadian GAAP, rows 1010-1026); net loss 1,658,308 at row 1014 ties to the statement of loss; US GAAP figure of 391,157 is only a reconciliation in the notes
-capital_expenditure	found	82,864	negative	units	CAD	2010-12-31	12	1033	Main investing line is Expenditures on unproven mineral interests (82,864), printed in brackets; the line Purchase of equipment at row 1032 is printed as a dash for 2010 (0)

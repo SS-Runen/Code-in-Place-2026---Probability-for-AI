@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2010-07-31		382	Balance sheet (rows 376-395) has only cash 26 as current asset; no property, plant or equipment line anywhere in statements or notes
-interest_or_investment_income	not disclosed				USD	2010-07-31	12	405	Statement of operations (rows 399-411) shows only revenues (dash) and G&A expenses; no interest or investment income line
-capital_expenditure	not disclosed				USD	2010-07-31	12	453	Cash flow statement has no capex line; net cash used in investing activities printed as a dash (nil) for the year; no investing items

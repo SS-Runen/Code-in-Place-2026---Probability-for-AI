@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	24,174	positive	units	USD	2010-03-31	12	941	total line under Customer Equipment 5,146 and Telephone services 19,028; statements marked unaudited
-cash_from_operations	found	196,588	negative	units	USD	2010-03-31	12	985	net cash used in operating activities, printed in brackets
-capital_expenditure	found	6,315	negative	units	USD	2010-03-31	12	987	equipment purchases in investing activities; the separate Intangible line 14,190 not taken

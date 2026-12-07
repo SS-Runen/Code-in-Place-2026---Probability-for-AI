@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,313	positive	thousands	USD	2010-09-30	3	132	Statement has no total revenue line; total interest income (unlabeled subtotal) for three months is 1,313; non-interest income total 35 is separate (row 144); 832 at row 216 is sales of repossessed assets (cash flow) and 960 is net interest income
-interest_or_investment_income	found	1,313	positive	thousands	USD	2010-09-30	3	132	Total interest income, three months ended Sep 30 2010 (unlabeled subtotal under Interest income: loans 1,288 + securities 23 + fed funds 2); 960 at row 137 is net interest income, not gross
-net_income	found	123	negative	thousands	USD	2010-09-30	3	156	Net loss for the three months; nine months is (31) at same row
-capital_expenditure	found	70	negative	thousands	USD	2010-09-30	9	218	Expenditures for premises and equipment, nine months (cash flow statement period); 61 at row 217 is expenditures to improve other real estate owned, not premises

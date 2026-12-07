@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	5,056,665	positive	units	AUD	2015-06-30		1306	Consolidated Statement of Financial Position (rows 1289-1322); statement says $ and states functional and presentation currency is Australian dollars; programs' picks 12,180,433 (selected data, row 167) and 397,068 (other row) are wrong
-total_liabilities_and_equity	not disclosed					2015-06-30			Balance sheet rows 1289-1322 presents net assets format: total liabilities 1,594,913 (row 1315), net assets 3,461,752 (row 1316), total equity 3,461,752 (row 1321); no printed closing total of liabilities plus equity (no hit rows exist for it)
-equity	found	3,461,752	positive	units	AUD	2015-06-30		1321	TOTAL EQUITY at 30 June 2015 (row 1321); equals net assets row 1316 and closing total in statement of changes in equity row 1357
-physical_assets	found	443,422	positive	units	AUD	2015-06-30		1304	Plant and equipment line (note 11) on the balance sheet at 30 June 2015
-revenue	found	3,443,201	positive	units	AUD	2015-06-30	12	1266	REVENUE line of the consolidated statement of comprehensive income (loss) for year ended 30 June 2015; column order 2015 2014 2013; the 3,610,695 pick (row 143) is an old selected-data column
-net_income	found	4,684,104	negative	units	AUD	2015-06-30	12	1280	NET LOSS FOR YEAR printed in brackets; ties to row 1848 of the cash flow reconciliation and to the equity statement row 1353; no owners-only split shown
-cash_from_operations	found	2,481,739	negative	units	AUD	2015-06-30	12	1373	NET CASH FLOWS (USED IN) OPERATING ACTIVITIES 2015 column printed in brackets; ties to row 1858 reconciliation; the 3,443,201 pick is revenue, not cash flow
-capital_expenditure	found	302,186	negative	units	AUD	2015-06-30	12	1376	Purchase of plant & equipment, 2015 column, printed in brackets (row 1376)

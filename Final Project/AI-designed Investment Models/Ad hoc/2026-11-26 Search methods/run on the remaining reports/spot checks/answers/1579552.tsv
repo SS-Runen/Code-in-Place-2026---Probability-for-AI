@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2013-09-30		70	Condensed balance sheet; cash only
-total_liabilities_and_equity	found	2,000	positive	units	USD	2013-09-30		92	Ties to total assets
-equity	found	850	positive	units	USD	2013-09-30		89	Total stockholders' equity; 2,000+193-1,343=850
-physical_assets	not disclosed							67	No property or equipment line; only cash and accrued liabilities
-interest_or_investment_income	not disclosed							106	No interest or investment income line in the statement of operations
-net_income	found	0	positive	units	USD	2013-09-30	3	110	Three months net loss printed as a dash; inception-to-date (May 1 to Sep 30 2013) net loss is (1,343) at rows 110 and 131
-capital_expenditure	not disclosed							138	No investing activities in the cash flow statement

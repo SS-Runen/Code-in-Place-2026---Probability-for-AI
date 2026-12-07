@@ -1,7 +1,0 @@
-left | R1 the profit by fiscal year stands in more than one currency over the fiscal years | companies 155 | training side 127 | test side 28 | home economies 25: CA 52, CN 29, US 14, GB 9, AU 9, FR 5, IL 4, AR 3 | with a price file on disk 22 | price files 26 | with a row in the price table before 22 | their months 3026
-left | R2 a purchase obligation is tagged in a unit that is no currency | companies 4 | training side 4 | test side 0 | home economies 1: US 4 | with a price file on disk 0 | price files 0 | with a row in the price table before 0 | their months 0
-left | R2 | company 3453 | Matson, Inc. | C08 total: purchase obligations, fiscal year end 2013-12-31: 2.00 item
-left | R2 | company 766421 | ALASKA AIR GROUP, INC. | C08 total: purchase obligations, fiscal year end 2022-12-31: 240.00 aircraft; C08 total: purchase obligations, fiscal year end 2023-12-31: 204.00 aircraft
-left | R2 | company 816159 | AIR METHODS CORP | C08 total: purchase obligations, fiscal year end 2010-12-31: 37.00 Decimal
-left | R2 | company 1362988 | Aircastle LTD | C08 total: purchase obligations, fiscal year end 2011-12-31: 1.00 Aircraft
-left | all rules | not covered now 159 of 159 | reason in the coverage table begins 'left out at the student's order' 159

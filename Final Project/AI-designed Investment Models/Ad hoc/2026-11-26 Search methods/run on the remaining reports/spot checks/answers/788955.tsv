@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	7,561	positive	thousands	USD	2009-12-31		1303	Balance sheet of U.S. Realty Partners LP, unlabeled total after net investment property 7,087; ties to row 1317
-total_liabilities_and_equity	found	7,561	positive	thousands	USD	2009-12-31		1317	Unlabeled closing total under Liabilities and Partners' Deficit; 12,625 liabilities plus (5,064) deficit equals 7,561
-equity	found	5,064	negative	thousands	USD	2009-12-31		1316	Total partners' deficit printed in brackets; ties to statement of changes in partners' deficit row 1437; the pattern pick 1,222,000 is the unit count
-physical_assets	found	7,087	positive	thousands	USD	2009-12-31		1302	Investment property net of accumulated depreciation of 8,542 (land 1,700 plus buildings 13,929 less depreciation); unlabeled net line
-revenue	found	2,515	positive	thousands	USD	2009-12-31	12	1366	Total revenues, statement of operations year ended 2009
-interest_or_investment_income	not disclosed							1363	Statement of operations rows 1363-1374 read: revenues are rental income and other income only; no interest or investment income line
-net_income	found	546	negative	thousands	USD	2009-12-31	12	1374	Net loss printed in brackets; ties to cash flow row 1473 and partners' deficit row 1435
-capital_expenditure	found	338	negative	thousands	USD	2009-12-31	12	1487	Property improvements and replacements in investing activities, printed in brackets (338); cash flow statement rows 1472-1498 read

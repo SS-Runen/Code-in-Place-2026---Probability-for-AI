@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	found	361	negative	thousands	USD	2009-12-31	3	156	Income statement line "Investment (income) loss"; three months ended Dec 31 2009 printed in brackets (361), which under the line name means investment income of 361; nine months (966) also in brackets; quarterly report so three months taken; no separate interest income line
-net_income	found	2,344	negative	thousands	USD	2009-12-31	3	163	Income statement "Net (loss) income" three months ended Dec 31 2009 (2,344); no non-controlling interest split; nine months (7,473); quarterly report so three months taken

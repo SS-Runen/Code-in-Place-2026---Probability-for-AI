@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	3,435,545	positive	thousands	USD	2009-12-31		8496	Midwest Banc Holdings consolidated balance sheet (rows 8474-8522); ties to total liabilities and equity
-total_liabilities_and_equity	found	3,435,545	positive	thousands	USD	2009-12-31		8522	Same consolidated balance sheet; equals total assets
-equity	found	56,476	positive	thousands	USD	2009-12-31		8521	Total stockholders' equity on the consolidated balance sheet; ties to the statement of stockholders' equity closing balance (row 8645)
-physical_assets	found	39,769	positive	thousands	USD	2009-12-31		8491	Premises and equipment, net, one line on the consolidated balance sheet
-revenue	not disclosed								Kind of business: bank holding company. Income statement rows 8529-8589 read; no total revenue line; legitimate missing item (entry 344)
-net_income	found	242,713	negative	thousands	USD	2009-12-31	12	8582	Net (loss) income of the consolidated statement of operations, bottom line before preferred dividends; the row 8585 line available to common stockholders is (248,770) and is not the owners' part in the minority-interest sense (no non-controlling interest shown); ties to first line of cash flow statement row 8657
-cash_from_operations	found	23,829	positive	thousands	USD	2009-12-31	12	8679	Net cash provided by operating activities, consolidated statement of cash flows (rows 8651-8679); row 11657 is the parent-only statement and was not used
-capital_expenditure	found	5,535	negative	thousands	USD	2009-12-31	12	8697	Additions to property and equipment, consolidated statement of cash flows

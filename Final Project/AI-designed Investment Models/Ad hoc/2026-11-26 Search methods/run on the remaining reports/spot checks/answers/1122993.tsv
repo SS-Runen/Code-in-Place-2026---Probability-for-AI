@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet rows 418-439 shows only cash as an asset (total assets 21,947); no property or equipment line. The hit row 454 (Mineral property costs 20,166) is an expense in the statement of operations, and Note 4 row 650 says all acquisition costs were expensed.
-revenue	found	0	positive	units	USD	2009-11-30	12	451	Printed as a dash (REVENUE: $ -) for year ended November 30, 2009.
-interest_or_investment_income	not disclosed								Statements of operations rows 444-457 show no interest or investment income line; Other income 4,677 (row 456) is a recovery of written-off advances (Note 3, row 642); row 668 interest on loans is interest paid to related parties, not income.
-net_income	found	365,506	negative	units	USD	2009-11-30	12	457	Net Income (loss) printed in brackets; ties to cash flow statement first line (row 568) and to the change in deficit accumulated (row 437 and 555).

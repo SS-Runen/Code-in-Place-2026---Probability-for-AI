@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	561,602.53	negative	units	USD	2009-11-30		85	Total Stockholders' Equity (Deficit) on the balance sheet (rows 57-86) at November 30, 2009; quarterly report; no scale stated; $ shown on total assets row 73; ties: row 79 liabilities 561,992.22 plus equity gives 389.69 = row 73 and row 86
-physical_assets	found	0.00	positive	units	USD	2009-11-30		69	Total Fixed Assets printed 0.00 (office equipment and software both 0.00); note row 302 also shows Property and Equipment net 0
-revenue	found	0	positive	units	USD	2009-11-30	3	103	REVENUES printed 0 for three months ended November 30, 2009 (income statement rows 95-124); no other total revenue line
-interest_or_investment_income	not disclosed								Income statement rows 95-124 read: no interest, investment or dividend income line; search hits found none
-net_income	found	66,329	negative	units	USD	2009-11-30	3	121	NET LOSS (66,329) for three months ended November 30, 2009; same figure at row 142 of the cash flow statement
-cash_from_operations	found	66,329	negative	units	USD	2009-11-30	3	149	Net cash used by operating activities (66,329) for three months ended November 30, 2009; equals net loss as printed (adjustments 0)
-capital_expenditure	found	0	positive	units	USD	2009-11-30	3	151	Purchase of office equipment printed 0 for three months; purchase of software (row 152) also 0; investing total row 153 is 0

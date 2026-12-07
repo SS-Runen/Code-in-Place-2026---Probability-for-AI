@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	967,718	positive	units	USD	2009-12-31		1360	Furniture, equipment and computer software at cost, less accumulated depreciation; the 2009 in the line is the year in the accumulated depreciation label, not the value
-revenue	found	14,650,203	positive	units	USD	2009-12-31	12	1388	Commissions and fees under Revenues; statements of Life Quotes, Inc. show no scale words
-interest_or_investment_income	found	281,259	positive	units	USD	2009-12-31	12	1398	Interest income line of the statement of operations
-net_income	found	14,172,959	positive	units	USD	2009-12-31	12	1402	Net income (loss) for 2009

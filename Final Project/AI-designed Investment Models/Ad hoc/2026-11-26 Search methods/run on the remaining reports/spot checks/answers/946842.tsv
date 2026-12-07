@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	59,105	positive	thousands	USD	2010-12-31	12	489	Unlabelled total under Revenues (passenger ticket 45,393 plus onboard and other 13,712) in the Consolidated Statements of Operations, rows 481-514; statement says in thousands
-interest_or_investment_income	not disclosed								Read the Consolidated Statements of Operations rows 481-514 and the search-hit rows; only interest expense (3,847) and Other, net (67) shown under Other income (expense); no interest or investment income line
-cash_from_operations	found	6,874	negative	thousands	USD	2010-12-31	12	583	Net cash used in operating activities; the total already includes the discontinued operations line (476); net loss 24,027 at row 563 ties to the statement of operations row 514
-capital_expenditure	found	834	negative	thousands	USD	2010-12-31	12	585	Purchase of property, vessels and equipment, investing section of the cash flow statement rows 558-598

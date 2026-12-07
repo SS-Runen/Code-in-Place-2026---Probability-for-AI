@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	752,069	positive	thousands	USD	2009-12-26		2270	Consolidated Balance Sheets of Duane Reade Holdings, Inc., rows 2256-2295; ties to total liabilities and stockholders' deficit
-total_liabilities_and_equity	found	752,069	positive	thousands	USD	2009-12-26		2294	Closing total of the consolidated balance sheet; equals total assets
-equity	found	226,690	negative	thousands	USD	2009-12-26		2293	Total stockholders' deficit printed in brackets; no non-controlling interest shown
-physical_assets	found	199,072	positive	thousands	USD	2009-12-26		2267	Property and equipment, net, one line on the balance sheet; same in note 6 row 2764
-interest_or_investment_income	not disclosed						2009-12-26	12	2243	Income statement rows 2230-2249 shows only Interest expense, net (66,581) and no interest or investment income line; not taken as income
-cash_from_operations	found	37,982	positive	thousands	USD	2009-12-26	12	2325	Net cash provided by operating activities, fiscal year 2009; first line net loss (124,296) ties to income statement row 2248
-capital_expenditure	found	51,583	negative	thousands	USD	2009-12-26	12	2327	Capital expenditures printed in brackets, main PP&E cash line of the investing section

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 85-122) shows only cash and investments, no property and equipment line; rows 534-536 are an accounting policy note only
-revenue	found	0	positive	units	USD	2011-09-30	3	134	10-Q; three months ended 2011-09-30 printed as a dash (--); nine-month column (headed Six Months in the report) shows 132
-interest_or_investment_income	not disclosed								Statement of operations rows 127-153 shows no interest or investment income line (only interest expense)
-net_income	found	55,164	negative	units	USD	2011-09-30	3	152	Net loss for three months ended 2011-09-30 in brackets; nine-month net loss 1,093,251 ties to cash flow row 221
-cash_from_operations	found	206,414	positive	units	USD	2011-09-30	9	230	Nine months ended 2011-09-30; as printed positive (net loss 1,093,251 plus non-cash and accrual adjustments)
-capital_expenditure	not disclosed								Cash flow statement rows 214-257 has no purchase of property and equipment line; only acquisition of investments (nil in 2011 period)

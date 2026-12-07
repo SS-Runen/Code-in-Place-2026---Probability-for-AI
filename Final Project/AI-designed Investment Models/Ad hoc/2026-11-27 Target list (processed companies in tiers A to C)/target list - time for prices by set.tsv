@@ -1,6 +1,0 @@
-set	companies	with_a_symbol_in_the_key	different_symbols_in_the_key	of_them_in_the_provider_list	free_plan_months_if_the_first_month_is_December_2026	last_month_then	free_plan_months_if_the_rest_of_November_2026_is_used	last_month_then_2	free_plan_hours_of_requests_in_all_at_50_an_hour	paid_plan_months	paid_plan_hours_of_requests_at_10000_an_hour	paid_plan_days_at_100000_requests_a_day
-S1 processed so far	17490	9193	11654	11004	23	2028-10	23	2028-09	220.1	1	1.10	1
-S2 processed so far, with a profit figure	16103	8783	10932	10369	21	2028-08	21	2028-07	207.4	1	1.04	1
-S5 of S3: 1 or more fiscal years with profit and a listed price	8281	8281	10379	9961	20	2028-07	20	2028-06	199.2	1	1.00	1
-S6 of S3: 5 or more such fiscal years and an operating business	5904	5904	7570	7191	15	2028-02	15	2028-01	143.8	1	0.72	1
-S7 of S6: home economy outside the United States	923	923	1305	1238	3	2027-02	3	2027-01	24.8	1	0.12	1

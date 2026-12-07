@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-11-30		197	printed as a dash (Total Assets $ -); balance sheet rows 193-209; scale not stated
-total_liabilities_and_equity	found	0	positive	units	USD	2010-11-30		209	printed as a dash (Total Liabilities and Stockholder's Deficit $ -); ties to total assets
-equity	found	44,842	negative	units	USD	2010-11-30		208	Total Stockholder's Deficit (44,842) printed in brackets; ties to statement of stockholder's deficit row 251
-physical_assets	not disclosed								balance sheet rows 193-209 show only current assets of dash and no property, plant or equipment line
-revenue	not disclosed								shell company; statement of operations rows 214-218 shows no revenue line; note 2 row 264 says no revenue since inception
-interest_or_investment_income	not disclosed								statement of operations rows 214-218 shows only general and administrative expenses, no interest or investment income line
-net_income	found	29,310	negative	units	USD	2010-11-30	12	218	Net Loss (29,310) for year ended Nov 30 2010; ties to cash flow row 229
-capital_expenditure	not disclosed								cash flow statement rows 225-235 has no capital expenditure line; net cash from operating activities is 0 and no investing section

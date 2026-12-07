@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed								Balance sheet (rows 167-187) shows only cash 2,381 and due from affiliate 150; no property or equipment line; note 5 row 314 says the company owns no property
-interest_or_investment_income	not disclosed								Statement of operations rows 208-221 shows only interest expense 400 (row 217); no interest or investment income line
-net_income	found	25,336	negative	units	USD	2012-07-31	12	218	Statements of operations NET (LOSS) for the year ended July 31, 2012; ties to cash flow row 230 and equity statement row 203
-cash_from_operations	found	19,986	negative	units	USD	2012-07-31	12	236	Net cash used in operating activities for the year ended July 31, 2012 (22,715 is the inception-to-date column); cash 2,381 ties to balance sheet row 172
-capital_expenditure	not disclosed								Cash flow statement rows 225-246 has operating and financing sections only; no investing section or purchase of equipment

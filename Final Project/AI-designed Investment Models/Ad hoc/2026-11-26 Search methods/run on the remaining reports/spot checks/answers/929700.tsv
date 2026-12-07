@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	55,140,009	positive	millions	IDR	2013-12-31		4922	Consolidated statements of financial position; latest column (December 31, 2013); rows 4874-4985 read; equals total liabilities and equity
-total_liabilities_and_equity	found	55,140,009	positive	millions	IDR	2013-12-31		4984	Same column; ties to total assets (liabilities 37,966,011 + equity 17,173,998)
-equity	found	17,173,998	positive	millions	IDR	2013-12-31		4983	TOTAL EQUITY including non-controlling interests 595,317; owners' part is 16,578,681 (row 4981)
-physical_assets	found	42,074,920	positive	millions	IDR	2013-12-31		4912	Property and equipment-net, one line on the balance sheet
-interest_or_investment_income	found	107,193	positive	millions	IDR	2013-12-31	12	5011	Interest income line of the consolidated statements of comprehensive income, 2013 column
-net_income	found	2,798,605	negative	millions	IDR	2013-12-31	12	5042	Loss for the year attributable to owners of the Company (owners' part taken); total loss incl. non-controlling interests is (2,682,647) at row 5021
-cash_from_operations	found	8,393,179	positive	millions	IDR	2013-12-31	12	5147	Net Cash Provided by Operating Activities, 2013 column; no discontinued operations line; cash flow statement is direct method so no tie to net income line
-capital_expenditure	found	9,322,410	negative	millions	IDR	2013-12-31	12	5151	Acquisitions of property and equipment, printed in brackets; acquisition of intangible assets (6,732) is a separate smaller line not taken

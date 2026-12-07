@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	1,142,671	positive	thousands	USD	2010-12-31	12	1620	Net revenue, consolidated statements of operations, year ended 2010 (successor column); statement says in thousands
-interest_or_investment_income	found	1,545	positive	thousands	USD	2010-12-31	12	1636	Line "Interest income and other, net" of the income statement, year 2010
-net_income	found	109,569	positive	thousands	USD	2010-12-31	12	1639	Net income (loss) 2010; single owner, no non-controlling interest line; ties to cash flow row 1706 and equity statement row 1692
-cash_from_operations	found	229,031	positive	thousands	USD	2010-12-31	12	1739	Net cash provided by (used in) operating activities, year 2010; no discontinued operations line; cash flow statement header rows 1702-1704, thousands per income statement and balance sheet
-capital_expenditure	found	13,474	negative	thousands	USD	2010-12-31	12	1741	Purchases of property, plant and equipment, printed in brackets, year 2010; purchases of intangible assets (100) not taken

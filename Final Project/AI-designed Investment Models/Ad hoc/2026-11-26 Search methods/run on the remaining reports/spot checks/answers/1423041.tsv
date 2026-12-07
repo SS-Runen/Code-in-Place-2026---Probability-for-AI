@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed			units	USD	2010-11-30		474	Only asset is prepaid expenses; no property or equipment line
-revenue	found	0	positive	units	USD	2010-11-30	12	492	Printed as a dash
-interest_or_investment_income	not disclosed			units	USD	2010-11-30	12	492	No interest or investment income line in the statement of operations
-net_income	found	34,432	negative	units	USD	2010-11-30	12	494	Net (loss) in brackets
-cash_from_operations	found	35,747	negative	units	USD	2010-11-30	12	528	Total of the operating section is mislabeled in the statement as net cash provided by financing activities; printed in brackets; the operating section precedes the financing heading
-capital_expenditure	not disclosed			units	USD	2010-11-30	12	528	No investing activities or capital expenditure in the cash flow statement

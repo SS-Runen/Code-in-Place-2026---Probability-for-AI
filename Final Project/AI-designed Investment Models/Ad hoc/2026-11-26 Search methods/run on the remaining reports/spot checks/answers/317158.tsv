@@ -1,3 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	3,470,343	positive	units	USD	2010-01-31		1517	Total shareholders' equity on the consolidated balance sheet; ties to the equity statement closing balance (row 1556); total liabilities 2,277,346 plus equity 3,470,343 equals total assets 5,747,689
-revenue	found	4,481,174	positive	units	USD	2010-01-31	12	1568	Sales, year ended January 31 2010, consolidated statement of operations; the 1,069,475 at row 1396 is the fourth quarter only

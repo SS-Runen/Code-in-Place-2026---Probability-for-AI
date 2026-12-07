@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,185,372	positive	thousands	USD	2009-12-31		5163	Consolidated balance sheet (OSI Pharmaceuticals), unlabeled total line after Deferred tax assets; rows 7662 (1,105,651) is a 2008 restatement table, not the statement
-total_liabilities_and_equity	found	1,185,372	positive	thousands	USD	2009-12-31		5189	Unlabeled closing total after Total stockholders' equity; ties to total assets at row 5163
-equity	found	711,748	positive	thousands	USD	2009-12-31		5188	Total stockholders' equity; ties to statement of stockholders' equity row 5285; row 7672 (571,546) is a restatement table for 2008
-revenue	found	428,148	positive	thousands	USD	2009-12-31	12	5203	Total revenues, consolidated statements of operations, year ended 2009
-interest_or_investment_income	found	8,148	positive	thousands	USD	2009-12-31	12	5214	Line Investment income - net, statements of operations
-net_income	found	75,931	positive	thousands	USD	2009-12-31	12	5221	Net income (total; no non-controlling split shown); ties to first line of cash flow statement row 5297

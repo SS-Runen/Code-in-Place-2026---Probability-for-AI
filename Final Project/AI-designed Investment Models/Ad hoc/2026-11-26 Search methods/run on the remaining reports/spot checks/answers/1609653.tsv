@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	1,718,651	positive	thousands	EUR	2015-12-31		3066	consolidated balance sheet rows 3051-3086; columns are Jan 1 2013, Dec 31 2013, Dec 31 2014, Dec 31 2015 (EUR thousands); the programs' 2,140,043 is the Dec 31 2014 column
-total_liabilities_and_equity	found	1,718,651	positive	thousands	EUR	2015-12-31		3085	same balance sheet; ties to total assets at Dec 31 2015
-equity	found	98,071	positive	thousands	EUR	2015-12-31		3084	total equity including non-controlling interests (7,430); owners' part 105,501 at row 3082; Dec 31 2015 column
-physical_assets	found	33,475	positive	thousands	EUR	2015-12-31		3062	Property and equipment, net, Dec 31 2015 column (note 18 at row 4038 shows 33,475)
-revenue	found	3,448,511	positive	thousands	EUR	2015-12-31	12	2997	Net sales in the consolidated income statement rows 2994-3029, year 2015 column
-interest_or_investment_income	found	34,602	positive	thousands	EUR	2015-12-31	12	3011	Financial income line of the income statement, year 2015 column
-net_income	found	244,223	negative	thousands	EUR	2015-12-31	12	3019	attributable to Cnova equity owners (printed in brackets); total net loss for the period is (259,048) at row 3018

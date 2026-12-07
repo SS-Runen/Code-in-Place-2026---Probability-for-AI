@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2010-07-31		79	printed as a dash; cash line also a dash; balance sheet heading misprints the comparative date as January 31, 2009 but the index says January 31, 2010
-total_liabilities_and_equity	found	0	positive	units	USD	2010-07-31		90	printed as a dash; ties to total assets
-equity	found	0	positive	units	USD	2010-07-31		89	printed as a dash (total stockholders' deficit); statement of equity row 140 shows balance of $ - at July 31, 2010
-physical_assets	not disclosed								no property or equipment line; balance sheet holds only cash, which is nil
-revenue	found	0	positive	units	USD	2010-07-31	3	99	printed as a dash; three months ended July 31, 2010; six-month column row 115 also a dash
-interest_or_investment_income	not disclosed								no interest or investment income line in the statements of operations
-cash_from_operations	found	4,000	negative	units	USD	2010-07-31	6	155	net cash used in operating activities, six months ended July 31, 2010; cash flow statement shows no quarterly column; ties: net loss 1,000 plus accrued expenses decrease 3,000
-capital_expenditure	not disclosed								no investing activities section in the cash flow statement

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	0	positive	units	USD	2010-03-31	12	678	Sales line printed as a dash for year ended March 31 2010 (development stage company, no revenue); statement says no scale so units
-interest_or_investment_income	not disclosed					2010-03-31			Read statement of operations rows 672-693 and balance sheet; only an Interest Expense line (row 684) and no interest or investment income line; hit search found no rows
-net_income	found	273,402	negative	units	USD	2010-03-31	12	693	Net Loss in brackets; ties to first line of cash flow statement row 745 and to equity roll-forward row 728
-cash_from_operations	found	231,771	negative	units	USD	2010-03-31	12	758	Net Cash Used For Operating Activites in brackets; no discontinued operations line in the year column
-capital_expenditure	found	7,500	negative	units	USD	2010-03-31	12	760	Acquisition of fixed assets in brackets is the main line; website development (16,156) at row 761 is a separate intangible line not taken

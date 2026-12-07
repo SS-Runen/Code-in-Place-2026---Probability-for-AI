@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	9,808	positive	units	USD	2010-06-30	12	1252	Statement of Operations line SALES for the year ended June 30, 2010; no scale stated so units; first of three columns (second is 2009, third is cumulative since inception)
-interest_or_investment_income	found	0	positive	units	USD	2010-06-30	12	1261	Interest income printed as a dash for the year ended June 30, 2010 (cumulative column shows 1)
-net_income	found	31,469	negative	units	USD	2010-06-30	12	1265	Net Loss printed in brackets in the Statement of Operations; ties to cash flow row 1306 and equity statement row 1292
-cash_from_operations	found	28,469	negative	units	USD	2010-06-30	12	1316	Net Cash Used in Operating Activities printed in brackets; ties: -31,469 + 1,329 depreciation + 1,671 receivables = -28,469
-capital_expenditure	found	0	positive	units	USD	2010-06-30	12	1318	Purchase of property and equipment printed as a dash for the year ended June 30, 2010 (cumulative column shows 48,144)

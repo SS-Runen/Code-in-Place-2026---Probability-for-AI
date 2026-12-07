@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	15,645	positive	thousands	USD	2010-12-31		3634	Property and equipment at cost less accumulated depreciation
-interest_or_investment_income	found	53,591	positive	thousands	USD	2010-12-31	12	3677	Net investment income
-net_income	found	134,420	positive	thousands	USD	2010-12-31	12	3693	Net income; row 3686 is net losses and loss adjustment expenses

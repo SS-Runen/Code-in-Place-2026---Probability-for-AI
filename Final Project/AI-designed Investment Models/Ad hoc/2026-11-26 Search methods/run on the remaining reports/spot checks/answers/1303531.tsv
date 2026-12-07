@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	not disclosed				USD	2010-03-31	3	123	Bank statement of operations has no total revenue line; it shows total interest income 1,071,299 (row 123) and total non-interest income 61,019 (row 136) for three months; the reader's 3,513,564 is the nine-month interest income
-interest_or_investment_income	found	1,071,299	positive	units	USD	2010-03-31	3	123	Total interest income, three months ended March 31, 2010 (10-Q; statement states no scale); nine-month figure is 3,513,564
-net_income	found	375,918	negative	units	USD	2010-03-31	3	150	Net loss, three months ended March 31, 2010, printed in brackets; nine-month net loss 1,809,464 ties to cash flow row 197; three-month figure repeated in EPS note row 328

@@ -1,5 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	not disclosed				USD	2009-12-31		280	Consolidated balance sheet (rows 274-292) has only cash and GST receivable as assets; no property or equipment line
-revenue	found	0	positive	units	USD	2009-12-31	12	298	Revenues printed as a dash for 2009 in the consolidated statement of operations; development stage company
-interest_or_investment_income	not disclosed				USD	2009-12-31		298	Income statement (rows 295-311) shows no interest or investment income line
-capital_expenditure	not disclosed				USD	2009-12-31		356	Cash flow statement (rows 342-367) has no investing activities section or capital expenditure line

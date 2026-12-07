@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-revenue	found	421,187	positive	thousands	USD	2009-12-31	8	1832	Net sales, consolidated statement of operations, successor eight months ended 2009-12-31 (latest period)
-interest_or_investment_income	not disclosed				USD	2009-12-31	8		No interest income line on the face of the consolidated income statement; only Other income (expense) net. Note 25 row 3606 shows interest income 42 (thousands) within other income.
-net_income	found	21,112	negative	thousands	USD	2009-12-31	8	1851	Net income (loss) printed (21,112); successor eight months ended 2009-12-31

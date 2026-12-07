@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	47,578,627	positive	units	AUD	2016-12-31		4784	Consolidated balance sheet F-3; no scale words, full AUD$ figures
-total_liabilities_and_equity	not disclosed				AUD	2016-12-31		4797	Balance sheet prints no closing total of liabilities plus equity; it shows TOTAL LIABILITIES 39,514,929 (row 4796) and NET ASSETS 8,063,698 (row 4797) which tie to total assets 47,578,627
-equity	found	8,063,698	positive	units	AUD	2016-12-31		4803	TOTAL EQUITY; equals NET ASSETS
-physical_assets	found	12,128,392	positive	units	AUD	2016-12-31		4781	Property, plant and equipment note 11
-revenue	found	19,048,651	positive	units	AUD	2016-12-31	12	4749	Revenue line; other income 916,358 not included
-interest_or_investment_income	not disclosed				AUD	2016-12-31	12		No interest income line in the income statement; only Interest received 11,173 in the cash flow statement (row 4843)
-net_income	found	21,691,443	negative	units	AUD	2016-12-31	12	4759	Loss for the period; ties to equity statement row 4811

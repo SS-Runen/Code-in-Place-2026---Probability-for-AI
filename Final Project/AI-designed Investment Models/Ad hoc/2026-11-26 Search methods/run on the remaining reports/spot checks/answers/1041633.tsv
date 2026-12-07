@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	4,373,546	negative	units	USD	2004-03-31		614	Total Stockholders' Deficit; statement states no scale
-physical_assets	not disclosed					2004-03-31			No property, plant or equipment line; total assets printed as a dash (row 599)
-revenue	found	0	positive	units	USD	2004-03-31	12	627	Total revenues line printed as a dash for the year ended 2004-03-31 (oil and gas sales also a dash, row 625)
-interest_or_investment_income	not disclosed					2004-03-31			No interest or investment income line; only interest expense (row 636)
-net_income	found	47,000	negative	units	USD	2004-03-31	12	641	Net loss attributable to common stockholders
-cash_from_operations	found	1,500	negative	units	USD	2004-03-31	12	680	Net cash provided by (used for) operating activities, printed in brackets
-capital_expenditure	not disclosed					2004-03-31			No capital expenditure line; the investing activities label at row 684 sits on financing items (advances from stockholders)

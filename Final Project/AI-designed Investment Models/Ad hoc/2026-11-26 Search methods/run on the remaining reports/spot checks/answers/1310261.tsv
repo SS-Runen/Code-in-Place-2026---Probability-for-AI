@@ -1,9 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	699,072	positive	units	USD	2009-09-30		501	Consolidated Balance Sheets rows 492-517; no scale stated; $ in U.S. company report; ties to row 517
-total_liabilities_and_equity	found	699,072	positive	units	USD	2009-09-30		517	Total Liabilities and Stockholders' Equity; equals total assets row 501
-equity	found	680,752	negative	units	USD	2009-09-30		516	Total Stockholders' Equity (Deficit) printed in brackets; ties to total assets less total current liabilities 1,379,824
-physical_assets	found	247,574	positive	units	USD	2009-09-30		500	Property and equipment (Note 3) net, one line on balance sheet
-revenue	not disclosed								Development stage technology company, not a bank or similar; I read the Statement of Operations rows 522-546 and it shows only expenses and other items with no revenue, sales or total revenue line; auditor row 488 says the company has not generated revenues since inception
-net_income	found	1,668,412	negative	units	USD	2009-09-30	12	543	Net Loss printed in brackets; same as first line of cash flow row 557
-cash_from_operations	found	902,071	negative	units	USD	2009-09-30	12	570	Net Cash Used in Operating Activities printed in brackets; no discontinued operations line
-capital_expenditure	found	57,635	negative	units	USD	2009-09-30	12	572	Purchases of property and equipment printed in brackets; equals Net Cash Used in Investing Activities row 573

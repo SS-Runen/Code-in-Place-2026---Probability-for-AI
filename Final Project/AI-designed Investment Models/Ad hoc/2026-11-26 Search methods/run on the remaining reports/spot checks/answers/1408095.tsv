@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	2,797,705	positive	units	USD	2009-12-31		452	unlabeled total of the stockholders' equity block of the consolidated balance sheet; ties to total assets 5,006,157 minus total liabilities 2,208,451 and to the equity statement closing balance; statement states no scale (the selected-data table at row 268 says thousands but the statements do not)
-physical_assets	found	4,193,146	positive	units	USD	2009-12-31		430	unlabeled net subtotal of Property, Plant and Equipment (oil and gas at cost less depletion plus other PP&E less depreciation); the 441 pick at row 722 is the cash figure; statement states no scale
-revenue	found	383,158	positive	units	USD	2009-12-31	12	463	unlabeled total of operating revenues (oil and gas production revenue 383,158 plus other revenue nil) of the consolidated statement of operations for 2009; statement states no scale
-interest_or_investment_income	not disclosed								income statement rows 460-481 read: no interest, investment or dividend income line (only interest expense (47,781)); no search hits for this item
-capital_expenditure	found	1,228	negative	units	USD	2009-12-31	12	531	Payments to Acquire Property, Plant and Equipment printed in brackets; the line for oil and gas properties is a dash (0); statement states no scale

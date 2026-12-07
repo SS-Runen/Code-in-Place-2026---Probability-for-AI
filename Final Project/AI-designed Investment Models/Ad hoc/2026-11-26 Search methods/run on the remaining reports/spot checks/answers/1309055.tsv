@@ -1,4 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-interest_or_investment_income	not disclosed								Statement of operations (rows 528-554) shows only 'Interest (expense), net' (1,965,260) at row 541 and no interest, investment or dividend income line; hit file had 0 rows for this item
-cash_from_operations	found	6,074,718	negative	units	USD	2010-12-31	12	604	Net cash flows (used) by operating activities; net loss row 587 (10,139,453) ties to income statement row 546; ending cash 452,897 ties to balance sheet row 491; no discontinued-operations split on the line
-capital_expenditure	found	54,438	negative	units	USD	2010-12-31	12	606	Acquisition of fixed assets, the only capex line in investing activities (row 606); equals net cash used by investing (row 608)

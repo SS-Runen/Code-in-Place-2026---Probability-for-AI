@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_liabilities_and_equity	found	140,681	positive	thousands	USD	2010-06-30		4698	closing total of consolidated balance sheet (unlabelled total line after stockholders deficit); also printed at row 4676 under assets
-revenue	found	190,938	positive	thousands	USD	2010-06-30	12	4720	Total revenues, consolidated statements of operations, year ended June 30 2010
-interest_or_investment_income	not disclosed	0	positive	thousands	USD	2010-06-30	12	4729	income statement shows only INTEREST EXPENSE net (25,599) and equity in earnings of partnerships; no interest or investment income line; row 4786 pick is an OCI line in the equity statement
-cash_from_operations	found	5,342	positive	thousands	USD	2010-06-30	12	4829	Net cash provided by (used in) operating activities; same figure as the line before reorganization items (row 4827)
-capital_expenditure	found	23,483	negative	thousands	USD	2010-06-30	12	4835	Additions to property and equipment

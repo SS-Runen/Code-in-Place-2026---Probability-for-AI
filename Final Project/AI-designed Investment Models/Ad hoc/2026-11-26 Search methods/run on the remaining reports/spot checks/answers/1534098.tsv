@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	2,000	positive	units	USD	2011-12-31		982	Balance sheet of Rosewood Acquisition Corporation as of December 31, 2011 (rows 973-1006); total assets is cash only; ties to total liabilities and equity 2,000 and to cash at end of period (row 1079).
-total_liabilities_and_equity	found	2,000	positive	units	USD	2011-12-31		1005	Label "Total Liabilities and" at row 1004, number on row 1005 as "Stockholders' Equity $ 2,000"; equals total assets; liabilities 400 plus equity 1,600.
-equity	found	1,600	positive	units	USD	2011-12-31		1002	Total Stockholders' Equity on the balance sheet; same figure in the statement of changes in stockholders' equity (row 1047).
-physical_assets	not disclosed								Balance sheet rows 973-1006 show only cash (row 980) as an asset; no property, plant or equipment line; shell company.
-revenue	not disclosed								Statement of operations (rows 1011-1027) shows only operating expenses 1,343 and a net loss; no revenue line; notes (row 963, 112) say the company had no revenues since inception; no number printed for revenue.
-interest_or_investment_income	not disclosed								Statement of operations rows 1011-1027 shows no interest, investment or dividend income line.
-capital_expenditure	not disclosed								Cash flow statement rows 1053-1080 has only operating and financing activities; no investing activities and no purchase of property or equipment.

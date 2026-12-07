@@ -1,4 +1,0 @@
-run | picks 2835 | to read now 3 | output folder Processed data/Values from report text/first years read on 2026-12-01 | name of each fetched file begins 'first years' | pause 3.0 seconds
-rows of the picks passed over because their company stands earlier in the picks | 0
-companies asked for | 3 | skipped, already in the output | 2832
-exit 0 at 19:10:13

@@ -1,7 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-equity	found	28,464	positive	units	USD	2010-12-31		258	Net Assets in Liquidation on the Statement of Net Assets (Liquidation Basis); liquidating trust, no equity section; ties to total assets 28,464 (row 254) and zero liabilities (row 256); scale not stated so units
-physical_assets	not disclosed					2010-12-31			Statement of Net Assets rows 243-258 read: only cash and cash equivalents 28,464 and royalties receivable (dash); no property, plant and equipment line; hit rows for the item: none
-revenue	found	119	positive	units	USD	2010-12-31	9	268	Total revenue on the Statement of Changes in Net Assets (royalties dash plus interest income 119); period 25 Mar 2010 (formation) to 31 Dec 2010, about 9 months; unaudited; scale not stated so units
-interest_or_investment_income	found	119	positive	units	USD	2010-12-31	9	267	Interest income line of the Statement of Changes in Net Assets; matches note 4 row 343; period 25 Mar to 31 Dec 2010, about 9 months
-net_income	found	4,236	negative	units	USD	2010-12-31	9	272	Net loss (4,236) on the Statement of Changes in Net Assets; equals first line of cash flow statement row 283; revenue 119 minus expenses 4,355; period 25 Mar to 31 Dec 2010, about 9 months
-capital_expenditure	not disclosed					2010-12-31			Cash flow statement rows 279-294 read: operating and financing sections only, no investing section and no purchase of property, plant and equipment; hit rows for the item: none

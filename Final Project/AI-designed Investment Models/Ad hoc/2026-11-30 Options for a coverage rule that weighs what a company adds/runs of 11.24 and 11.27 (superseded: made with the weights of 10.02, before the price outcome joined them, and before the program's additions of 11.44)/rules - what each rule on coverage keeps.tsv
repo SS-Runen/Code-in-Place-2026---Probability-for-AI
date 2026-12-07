@@ -1,8 +1,0 @@
-set	companies	training_side	test_side	home_economies	outside_the_united_states	not_an_operating_business	fiscal_years_of_profit_2010_to_2025	with_a_symbol_in_the_key	training_cells_with_GDP_growth	training_pairs_in_them	information_percent_of_the_widest_set_economy_levels	information_percent_of_the_widest_set_economy_and_year_levels	the_same_with_GDP_growth_held_within_its_5th_and_95th_percentile_economy_levels	the_same_held_economy_and_year_levels	information_percent_of_the_covered_set_held_economy_levels	information_percent_of_the_covered_set_held_economy_and_year_levels
-every company with a home economy and profit by fiscal year (no rule on tiers)	15304	12244	3060	71	2809	1259	118458	8771	696	81194	100.0	100.0	100.0	100.0	101.7	104.2
-the rule in force: the covered companies	16171	12924	3247	64	2968	1256	118003	8814	654	81063	85.9	74.2	98.3	95.9	100.0	100.0
-covered and an operating business	14915	11919	2996	64	2801	0	113011	8119	654	78062	84.6	72.8	96.4	93.4	98.1	97.4
-covered and two fiscal years of profit in a row	14524	11608	2916	63	2674	832	117297	8363	654	81063	85.9	74.2	98.3	95.9	100.0	100.0
-covered, an operating business and two fiscal years of profit in a row	13692	10946	2746	63	2538	0	112726	7945	654	78062	84.6	72.8	96.4	93.4	98.1	97.4
-covered and 5 or more fiscal years of profit	10123	8102	2021	54	1754	344	104103	6910	619	74117	81.8	69.1	93.1	87.6	94.7	91.3
-covered and a symbol that a provider serves	8563	6789	1774	49	1617	623	80538	8563	544	56248	68.4	56.0	79.2	71.9	80.6	74.9

@@ -1,6 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-physical_assets	found	1,040,118	positive	thousands	USD	2010-12-31		2078	Consolidated balance sheet line PROPERTY, PLANT, EQUIPMENT AND MINE DEVELOPMENT, net; ties to note 5 net total at row 2397; total assets 1,479,697 equals total liabilities and equity 1,479,697 (rows 2082 and 2110)
-interest_or_investment_income	not disclosed								Read income statement rows 2115 to 2151: only Loss on extinguishment of debt and Interest expense, net (40,736) under Total interest and other expense (70,145); no interest, investment or dividend income line; the net interest line is an expense
-net_income	found	30,111	positive	thousands	USD	2010-12-31	12	2144	Net income attributable to International Coal Group, Inc. (owners' part); total net income incl. noncontrolling interest is 30,114 at row 2142; the cash flow statement starts from 30,114 (row 2208) which ties
-cash_from_operations	found	187,431	positive	thousands	USD	2010-12-31	12	2228	Net cash from operating activities, consolidated cash flow statement rows 2202 to 2253; no discontinued operations line; ending cash 215,276 agrees with balance sheet row 2070
-capital_expenditure	found	102,912	negative	thousands	USD	2010-12-31	12	2231	Additions to property, plant, equipment and mine development, printed in brackets in the investing section

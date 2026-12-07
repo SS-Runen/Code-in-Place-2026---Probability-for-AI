@@ -1,8 +1,0 @@
-item	status	number_as_printed	sign	scale	currency	period_end	months	row	note
-total_assets	found	0	positive	units	USD	2012-08-31		1089	printed as a dash (nil) for 2012 in the balance sheet at rows 1083-1103; cash line row 1088 also a dash; no scale stated
-total_liabilities_and_equity	found	0	positive	units	USD	2012-08-31		1103	printed as a dash; ties to total assets (dash) and total liabilities (dash) plus total stockholders' equity (dash)
-equity	found	0	positive	units	USD	2012-08-31		1102	Total Stockholders' Equity printed as a dash; row 1099-1101 show common stock 10, APIC 6948, accumulated deficit (6,958) which net to zero in effect
-physical_assets	not disclosed								balance sheet rows 1083-1103 has only a cash line; no property, plant or equipment line; hit rows 628, 629, 1306-1310, 1406 are text about real estate and accounting standards
-interest_or_investment_income	not disclosed								income statement rows 1109-1121 has revenues (dash), general and administrative, income tax; no interest or investment income line; hit row 1264 is accounting policy text
-net_income	unclear	0	negative	units	USD	2012-08-31	12	1118	bottom line 'Net loss' printed as a dash at row 1118 (FY2012 column); but row 1116 shows 450, statement of stockholders' deficit row 1140 shows (450), and cash flow statement row 1150 shows (2,862) for 2012; statements do not tie, 450 is the most consistent figure but the printed bottom line is a dash
-capital_expenditure	not disclosed								cash flow statement rows 1146-1167 shows investing activities as a dash with no purchase of property or equipment line; no hit rows for the item
