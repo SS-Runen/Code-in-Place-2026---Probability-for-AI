@@ -1,0 +1,40 @@
+1. sample size for a one-sided test at level 0.05 with power 0.80
+   z values 1.6449 and 0.8416; (sum) squared = 6.1826
+   gain of 0.5 spreads of the per-company difference: n = 24.7 companies by the normal formula, 26.1 by the t test
+   gain of 0.454 spreads of the per-company difference: n = 30.0 companies by the normal formula, 31.4 by the t test
+   gain of 0.3 spreads of the per-company difference: n = 68.7 companies by the normal formula, 70.1 by the t test
+   gain of 0.2 spreads of the per-company difference: n = 154.6 companies by the normal formula, 155.9 by the t test
+   gain of 0.1 spreads of the per-company difference: n = 618.3 companies by the normal formula, 619.6 by the t test
+   with 30 companies the normal formula detects 0.454 spreads; exact power of the t test there = 0.783
+   simulated power, 40,000 simulated samples of 30: 0.783
+2. half-width of the range that holds 50% of a normal distribution, in spreads: 0.6745 ; one-sided probability at its edge: 0.75
+3. largest of K estimates when every true gain is zero (in spreads), 200,000 simulated draws each
+   K =   5: mean of the largest = 1.164; share of draws whose largest exceeds 1.645 = 0.226
+   K =  10: mean of the largest = 1.537; share of draws whose largest exceeds 1.645 = 0.401
+   K =  20: mean of the largest = 1.866; share of draws whose largest exceeds 1.645 = 0.641
+   K =  50: mean of the largest = 2.249; share of draws whose largest exceeds 1.645 = 0.923
+   K = 100: mean of the largest = 2.507; share of draws whose largest exceeds 1.645 = 0.994
+4. complete cases: share of entries that hold all of p measures when each is present with share c, missing values independent
+   c = 0.9, p = 5: 0.590
+   c = 0.9, p = 10: 0.349
+   c = 0.95, p = 10: 0.599
+   c = 0.98, p = 10: 0.817
+   c = 0.9, p = 20: 0.122
+   c needed for a joint share of 0.80 with p = 10: 0.9779; with p = 5: 0.9564
+5. allocation of 200 companies over three strata (the stratum sizes 3,000, 5,000 and 1,000 companies are MADE UP; the spreads 1.0, 1.5, 1.2 are ASSUMED for illustration)
+   proportional allocation [ 66.7 111.1  22.2] variance 0.008717
+   allocation by size times spread [ 51.3 128.2  20.5] variance 0.00845
+   best whole-number allocation found by trying all: (51, 128, 21) variance 0.008451
+6. pooling: true gains ~ Normal(0.02, 0.03), estimates = true + Normal(0, 0.05); 400,000 simulated pairs
+   weight on the estimate by the formula = 0.2647; slope of true on estimate in the simulation = 0.2654
+   mean squared error: raw estimate 0.002497, pooled 0.000662
+   among the top 5% of estimates: mean estimate 0.1400, mean true gain 0.0520, mean pooled value 0.0518
+7. range for a stratum not yet sampled: 8 sampled strata, between-strata spread 0.03, each estimated with spread 0.02; 100,000 simulated repetitions
+   90% range of the mean covers the new stratum in 0.480 of repetitions; the wider range with the between-strata spread covers it in 0.900
+8. effective number of companies under unequal weights, (sum w)^2 / sum w^2
+   200 companies sampled as 140, 30, 30 from strata of 3,000, 5,000, 1,000 companies (sizes MADE UP): effective number = 87.0
+   sampled as 70, 100, 30: effective number = 196.6
+9. fund a cell when the probability that it is valuable exceeds cost divided by value: simulated check with cost 1, value 4
+   probability 0.15: mean net result of funding = -0.401 (threshold cost/value = 0.25)
+   probability 0.25: mean net result of funding = +0.002 (threshold cost/value = 0.25)
+   probability 0.35: mean net result of funding = +0.401 (threshold cost/value = 0.25)
