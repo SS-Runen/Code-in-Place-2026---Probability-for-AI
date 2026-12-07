@@ -1,0 +1,4 @@
+key	address	what
+pypi-stirrup	https://pypi.org/pypi/stirrup/json	PyPI record of the Stirrup package: latest version and upload time
+hf-organization-cais	https://huggingface.co/api/organizations/cais/overview	Hugging Face record of the account that owns the HLE-Diamond dataset: its full name
+hf-organization-artificialanalysis	https://huggingface.co/api/organizations/ArtificialAnalysis/overview	Hugging Face record of the account that owns the two Artificial Analysis datasets: its full name

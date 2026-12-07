@@ -1,0 +1,84 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-B",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/delegation_hooks.py",
+              "check-helper-call",
+              "--agents-folder",
+              "${CLAUDE_PROJECT_DIR}/.claude/agents"
+            ],
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-B",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/delegation_hooks.py",
+              "refuse-direct-edit",
+              "--name-pattern",
+              "Record of helper agent calls*.tsv"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-B",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/delegation_hooks.py",
+              "record-helper-call",
+              "--agents-folder",
+              "${CLAUDE_PROJECT_DIR}/.claude/agents",
+              "--record",
+              "${CLAUDE_PROJECT_DIR}/Final Project/AI-designed Investment Models/Record of helper agent calls, begun 2026-12-07.tsv"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": ".+",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-B",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/delegation_hooks.py",
+              "record-helper-stop",
+              "--record",
+              "${CLAUDE_PROJECT_DIR}/Final Project/AI-designed Investment Models/Record of helper agent calls, begun 2026-12-07.tsv"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

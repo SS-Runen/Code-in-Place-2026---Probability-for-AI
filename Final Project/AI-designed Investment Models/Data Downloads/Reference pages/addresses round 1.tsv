@@ -1,0 +1,35 @@
+key	address	what
+aa-terminalbench-4-1	https://artificialanalysis.ai/evaluations/terminalbench-4-1	Artificial Analysis page on Terminal-Bench 4.1 (named by the student)
+aa-methodology-intelligence-benchmarking	https://artificialanalysis.ai/methodology/intelligence-benchmarking	Artificial Analysis methodology page for its intelligence benchmarks (named by the student with eight anchors)
+aa-briefcase	https://artificialanalysis.ai/evaluations/aa-briefcase	Artificial Analysis page on AA-Briefcase (named by the student)
+arxiv-api-six-papers	https://export.arxiv.org/api/query?id_list=2601.11868,2509.26574,2607.11192,2511.13029,2608.06305,2607.26497&max_results=10	arXiv's own record of the six papers (titles, authors, dates)
+arxiv-2601.11868v1-html	https://arxiv.org/html/2601.11868v1	Paper on Terminal-Bench (address named by the student)
+arxiv-2509.26574-abs	https://arxiv.org/abs/2509.26574	Abstract page of the CritPt paper
+arxiv-2509.26574-pdf	https://arxiv.org/pdf/2509.26574	CritPt paper as PDF (address named by the student)
+arxiv-2607.11192v3-html	https://arxiv.org/html/2607.11192v3	Paper on GDP-pdf (address named by the student)
+arxiv-2511.13029v1-html	https://arxiv.org/html/2511.13029v1	Paper on AA-Omniscience (address named by the student)
+arxiv-2608.06305v2-html	https://arxiv.org/html/2608.06305v2	Paper "Beyond Top-K" on agentic retrieval and BM25 (address named by the student)
+arxiv-2607.26497-abs	https://arxiv.org/abs/2607.26497	Abstract page of the paper "BM25 Wins at Scale"
+arxiv-2607.26497v3-pdf	https://arxiv.org/pdf/2607.26497v3	Paper "BM25 Wins at Scale" as PDF (address named by the student)
+lastexam-hle-diamond	https://lastexam.ai/blog/hle-diamond	Blog post on HLE Diamond (named by the student)
+cognition-frontier-code-2-0	https://cognition.com/blog/frontier-code-2.0	Blog post on FrontierCode 2.0 (named by the student)
+github-terminal-bench-readme	https://raw.githubusercontent.com/harbor-framework/terminal-bench/HEAD/README.md	README of the Terminal-Bench repository
+github-terminal-bench-details	https://api.github.com/repos/harbor-framework/terminal-bench	GitHub's record of the Terminal-Bench repository (owner, dates, licence)
+github-terminal-bench-science-readme	https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/HEAD/README.md	README of the Terminal-Bench-Science repository
+github-terminal-bench-science-details	https://api.github.com/repos/harbor-framework/terminal-bench-science	GitHub's record of the Terminal-Bench-Science repository
+github-stirrup-readme	https://raw.githubusercontent.com/ArtificialAnalysis/Stirrup/HEAD/README.md	README of the Stirrup harness
+github-stirrup-details	https://api.github.com/repos/ArtificialAnalysis/Stirrup	GitHub's record of the Stirrup repository
+hf-hle-diamond-details	https://huggingface.co/api/datasets/cais/hle-diamond	Hugging Face's record of the HLE Diamond dataset
+hf-hle-diamond-card	https://huggingface.co/datasets/cais/hle-diamond/raw/main/README.md	Dataset card of HLE Diamond
+hf-aa-omniscience-details	https://huggingface.co/api/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1	Hugging Face's record of the AA-Omniscience public dataset
+hf-aa-omniscience-card	https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/main/README.md	Dataset card of AA-Omniscience public v1.1
+hf-aa-briefcase-lite-details	https://huggingface.co/api/datasets/ArtificialAnalysis/AA-Briefcase-Lite	Hugging Face's record of the AA-Briefcase-Lite dataset
+hf-aa-briefcase-lite-card	https://huggingface.co/datasets/ArtificialAnalysis/AA-Briefcase-Lite/raw/main/README.md	Dataset card of AA-Briefcase-Lite
+academy-bm25-lexical-search	https://academy.claude.com/courses/building-with-the-claude-api/bm25-lexical-search	Course page on BM25 lexical search (named by the student)
+claude-code-docs-index	https://code.claude.com/docs/llms.txt	Index of the Claude Code documentation
+claude-code-how-claude-code-works	https://code.claude.com/docs/en/how-claude-code-works.md	Claude Code documentation: how Claude Code works (named by the student)
+claude-code-features-overview	https://code.claude.com/docs/en/features-overview.md	Claude Code documentation: features overview (named by the student)
+claude-code-skills	https://code.claude.com/docs/en/skills.md	Claude Code documentation: skills (named by the student)
+claude-code-sub-agents	https://code.claude.com/docs/en/sub-agents.md	Claude Code documentation: subagents (named by the student)
+apa-citations	https://apastyle.apa.org/style-grammar-guidelines/citations	APA Style: in-text citations (named by the student)
+apa-reference-examples	https://apastyle.apa.org/style-grammar-guidelines/references/examples	APA Style: reference examples (named by the student)

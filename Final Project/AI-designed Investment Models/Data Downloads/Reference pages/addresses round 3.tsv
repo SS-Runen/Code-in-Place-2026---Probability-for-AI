@@ -1,0 +1,20 @@
+key	address	what
+doi-handle-arxiv-2601.11868	https://doi.org/api/handles/10.48550/arXiv.2601.11868	DOI handle record: does the DOI of arXiv 2601.11868 exist
+doi-handle-arxiv-2509.26574	https://doi.org/api/handles/10.48550/arXiv.2509.26574	DOI handle record: does the DOI of arXiv 2509.26574 exist
+doi-handle-arxiv-2607.11192	https://doi.org/api/handles/10.48550/arXiv.2607.11192	DOI handle record: does the DOI of arXiv 2607.11192 exist
+doi-handle-arxiv-2511.13029	https://doi.org/api/handles/10.48550/arXiv.2511.13029	DOI handle record: does the DOI of arXiv 2511.13029 exist
+doi-handle-arxiv-2608.06305	https://doi.org/api/handles/10.48550/arXiv.2608.06305	DOI handle record: does the DOI of arXiv 2608.06305 exist
+doi-handle-arxiv-2607.26497	https://doi.org/api/handles/10.48550/arXiv.2607.26497	DOI handle record: does the DOI of arXiv 2607.26497 exist
+datacite-arxiv-2509.26574	https://api.datacite.org/dois/10.48550/arXiv.2509.26574	DataCite record of the CritPt paper (publication year)
+datacite-arxiv-2601.11868	https://api.datacite.org/dois/10.48550/arXiv.2601.11868	DataCite record of the Terminal-Bench paper
+doi-handle-zenodo-22110253	https://doi.org/api/handles/10.5281/zenodo.22110253	DOI handle record of Terminal-Bench-Science (concept DOI named in its README)
+doi-handle-zenodo-22110254	https://doi.org/api/handles/10.5281/zenodo.22110254	DOI handle record of Terminal-Bench-Science (DOI named on the Artificial Analysis methodology page)
+datacite-zenodo-22110253	https://api.datacite.org/dois/10.5281/zenodo.22110253	DataCite record of Terminal-Bench-Science (concept DOI)
+datacite-zenodo-22110254	https://api.datacite.org/dois/10.5281/zenodo.22110254	DataCite record of Terminal-Bench-Science (DOI on the Artificial Analysis page)
+github-terminal-bench-citation-cff	https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/CITATION.cff	Citation file of the Terminal-Bench repository
+github-terminal-bench-science-citation-cff	https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/CITATION.cff	Citation file of the Terminal-Bench-Science repository
+github-stirrup-citation-cff	https://raw.githubusercontent.com/ArtificialAnalysis/Stirrup/main/CITATION.cff	Citation file of the Stirrup repository, if it has one
+doi-handle-zenodo-22105680	https://doi.org/api/handles/10.5281/zenodo.22105680	DOI handle record of the Terminal-Bench repository release (DOI named in its CITATION.cff)
+datacite-zenodo-22105680	https://api.datacite.org/dois/10.5281/zenodo.22105680	DataCite record of the Terminal-Bench repository release
+datacite-zenodo-23931164	https://api.datacite.org/dois/10.5281/zenodo.23931164	DataCite record of a version of the Terminal-Bench repository release
+datacite-zenodo-22105681	https://api.datacite.org/dois/10.5281/zenodo.22105681	DataCite record of a version of the Terminal-Bench repository release

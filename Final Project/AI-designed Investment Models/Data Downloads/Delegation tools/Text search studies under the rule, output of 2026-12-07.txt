@@ -1,0 +1,32 @@
+comparison	Tamang et al. (2026), Table 7: one 780-page report, 51 questions, the same model in every system
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	no-outline: the reading agent Read without its outline tool	score 0.667	spread 0.0660	half_width 0.0445	equal_from 0.6225	cost_per_task 0.04 US dollars per question
+equal_rows	2	no-outline: the reading agent Read without its outline tool 0.667 0.04 US dollars per question; naive-grep: Read with raw regular expressions instead of normalized matching 0.667 0.043 US dollars per question
+cheapest_equal_row	no-outline: the reading agent Read without its outline tool	score 0.667	cost_per_task 0.04 US dollars per question
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: no-outline: the reading agent Read without its outline tool (2 equal)	around difference, spread tasks: no-outline: the reading agent Read without its outline tool (2 equal)	around difference, spread attempts: no-outline: the reading agent Read without its outline tool (2 equal)
+
+comparison	Wang et al. (2026), Table 1: 1,144 documents, 500 questions
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	File-System Agent: an agent that explores the files	score 0.774	spread 0.0187	half_width 0.0126	equal_from 0.7614	cost_per_task 226000 query tokens per question (tokens for building an index are not counted)
+equal_rows	1	File-System Agent: an agent that explores the files 0.774 226000 query tokens per question (tokens for building an index are not counted)
+cheapest_equal_row	File-System Agent: an agent that explores the files	score 0.774	cost_per_task 226000 query tokens per question (tokens for building an index are not counted)
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: File-System Agent: an agent that explores the files (1 equal)	around difference, spread tasks: File-System Agent: an agent that explores the files (1 equal)	around difference, spread attempts: File-System Agent: an agent that explores the files (1 equal)
+
+comparison	Wang et al. (2026), Table 4: 511,959 documents, the same 150 questions
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools	score 0.694	spread 0.0376	half_width 0.0254	equal_from 0.6686	cost_per_task 101000 tokens per question
+equal_rows	1	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools 0.694 101000 tokens per question
+cheapest_equal_row	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools	score 0.694	cost_per_task 101000 tokens per question
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)	around difference, spread tasks: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)	around difference, spread attempts: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)
+
+comparison	Wang et al. (2026), Table 4: 1,144 documents, the same 150 questions
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools	score 0.901	spread 0.0244	half_width 0.0164	equal_from 0.8846	cost_per_task (no cost given)
+equal_rows	1	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools 0.901 (no cost given)
+cheapest_equal_row	Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools	score 0.901	cost_per_task (no cost given)
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)	around difference, spread tasks: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)	around difference, spread attempts: Agent+BM25: the same agent with ranked BM25 search and chunk reading as its tools (1 equal)
+

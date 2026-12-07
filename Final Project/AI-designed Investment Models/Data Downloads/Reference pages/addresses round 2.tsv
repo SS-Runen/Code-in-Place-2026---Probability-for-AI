@@ -1,0 +1,17 @@
+key	address	what
+aa-model-claude-fable-5-2	https://artificialanalysis.ai/models/claude-fable-5-2	Artificial Analysis page of the model Claude Fable 5.2 (found through the release list embedded in the pages of round 1)
+aa-model-claude-opus-5-5	https://artificialanalysis.ai/models/claude-opus-5-5	Artificial Analysis page of the model Claude Opus 5.5
+aa-model-claude-sonnet-5-5	https://artificialanalysis.ai/models/claude-sonnet-5-5	Artificial Analysis page of the model Claude Sonnet 5.5
+aa-model-claude-haiku-5-5	https://artificialanalysis.ai/models/claude-haiku-5-5	Artificial Analysis page of the model Claude Haiku 5.5
+claude-code-memory	https://code.claude.com/docs/en/memory.md	Claude Code documentation: CLAUDE.md, AGENTS.md, rules and auto memory
+claude-code-claude-directory	https://code.claude.com/docs/en/claude-directory.md	Claude Code documentation: what lives in the .claude folder
+claude-code-agents	https://code.claude.com/docs/en/agents.md	Claude Code documentation: ways to run agents in parallel
+claude-code-hooks-guide	https://code.claude.com/docs/en/hooks-guide.md	Claude Code documentation: hooks guide
+claude-code-plugins-overview	https://code.claude.com/docs/en/plugins/overview.md	Claude Code documentation: plugins overview
+claude-code-best-practices	https://code.claude.com/docs/en/best-practices.md	Claude Code documentation: best practices
+claude-code-model-config	https://code.claude.com/docs/en/model-config.md	Claude Code documentation: model configuration and effort levels
+claude-code-settings	https://code.claude.com/docs/en/settings.md	Claude Code documentation: settings files and precedence
+claude-code-costs	https://code.claude.com/docs/en/costs.md	Claude Code documentation: managing costs
+claude-code-desktop	https://code.claude.com/docs/en/desktop.md	Claude Code documentation: desktop application
+claude-code-workflows	https://code.claude.com/docs/en/workflows.md	Claude Code documentation: dynamic workflows that orchestrate subagents from a script
+claude-code-headless	https://code.claude.com/docs/en/headless.md	Claude Code documentation: running Claude Code from programs
