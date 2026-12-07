@@ -1,0 +1,21 @@
+key	address	what
+livebench-site	https://livebench.ai/	LiveBench: the page that a browser loads for every address of the site (the part of an address after the sign # is not sent to the server); the student named https://livebench.ai/#/?sort=Data+Analysis&dir=desc and https://livebench.ai/#/methodology
+livebench-paper-arxiv-html-v2	https://arxiv.org/html/2406.19314v2	White et al., LiveBench: A Challenging, Contamination-Limited LLM Benchmark, version 2 of the arXiv paper as a web page (the address the student named)
+livebench-paper-arxiv-abs	https://arxiv.org/abs/2406.19314	The arXiv page of the same paper: its versions and their dates
+livebench-paper-datacite	https://api.datacite.org/dois/10.48550/arXiv.2406.19314	The registry record of the paper's DOI 10.48550/arXiv.2406.19314 (authors, title, year), for the reference list
+livebench-site-main-js	https://livebench.ai/static/js/main.c4466d1c.js	LiveBench: the program code that the site's page loads (named in the page fetched under the key livebench-site); it holds the text of the methodology page and the addresses of the leaderboard's data files
+livebench-2-0-20261106-table	https://livebench.ai/data/20261106/table.csv	LiveBench 2.0, release 20261106 (the newest release named in the site's code, key livebench-site-main-js): the scores of every model per task
+livebench-2-0-20261106-categories	https://livebench.ai/data/20261106/categories.json	LiveBench 2.0, release 20261106: which tasks belong to which suite, and the weights of the suites
+livebench-2-0-20261106-cost	https://livebench.ai/data/20261106/cost.csv	LiveBench 2.0, release 20261106: cost and task counts per suite and model
+livebench-2-0-20261106-llm-time	https://livebench.ai/data/20261106/llm_time.csv	LiveBench 2.0, release 20261106: model time per suite and model
+livebench-2-0-20261106-breakdown	https://livebench.ai/data/20261106/breakdown.json	LiveBench 2.0, release 20261106: the parts of each suite with their task counts and scores
+livebench-2-0-20261106-notes	https://livebench.ai/data/20261106/notes.json	LiveBench 2.0, release 20261106: the release notes shown on the methodology page
+livebench-2-0-20261014-table	https://livebench.ai/data/20261014/table.csv	LiveBench 2.0, earlier release 20261014, file table.csv: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261014-notes	https://livebench.ai/data/20261014/notes.json	LiveBench 2.0, earlier release 20261014, file notes.json: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261014-categories	https://livebench.ai/data/20261014/categories.json	LiveBench 2.0, earlier release 20261014, file categories.json: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261014-cost	https://livebench.ai/data/20261014/cost.csv	LiveBench 2.0, earlier release 20261014, file cost.csv: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261025-table	https://livebench.ai/data/20261025/table.csv	LiveBench 2.0, earlier release 20261025, file table.csv: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261025-notes	https://livebench.ai/data/20261025/notes.json	LiveBench 2.0, earlier release 20261025, file notes.json: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261025-categories	https://livebench.ai/data/20261025/categories.json	LiveBench 2.0, earlier release 20261025, file categories.json: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-2-0-20261025-cost	https://livebench.ai/data/20261025/cost.csv	LiveBench 2.0, earlier release 20261025, file cost.csv: fetched to see whether an earlier release holds the run of Claude Fable 5.2 at max effort
+livebench-paper-doi	https://doi.org/10.48550/arXiv.2406.19314	The DOI address of the paper (the address the student named), fetched to see that it leads to the arXiv record of the same work

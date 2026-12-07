@@ -1,0 +1,65 @@
+comparison	LiveBench 2.0 release 20261106, suite Long Agentic alone (18 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 0.829	spread 0.0887	half_width 0.0599	equal_from 0.7691	cost_per_task 160.928 US dollars per task
+equal_rows	1	Fable 5.2 xhigh 0.829 160.928 US dollars per task
+cheapest_equal_row	Fable 5.2 xhigh	score 0.829	cost_per_task 160.928 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 xhigh (1 equal)	around difference, spread tasks: Fable 5.2 xhigh (1 equal)	around difference, spread attempts: Fable 5.2 xhigh (1 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Reasoning alone (202 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Opus 5.5 max	score 0.922	spread 0.0189	half_width 0.0127	equal_from 0.9093	cost_per_task 0.2522 US dollars per task
+equal_rows	2	Sonnet 5.5 max 0.916 0.2091 US dollars per task; Opus 5.5 max 0.922 0.2522 US dollars per task
+cheapest_equal_row	Sonnet 5.5 max	score 0.916	cost_per_task 0.2091 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Sonnet 5.5 max (2 equal)	around difference, spread tasks: Sonnet 5.5 max (2 equal)	around difference, spread attempts: Sonnet 5.5 max (2 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Coding alone (24 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Opus 5.5 max	score 0.871	spread 0.0684	half_width 0.0462	equal_from 0.8248	cost_per_task 8.611 US dollars per task
+equal_rows	1	Opus 5.5 max 0.871 8.611 US dollars per task
+cheapest_equal_row	Opus 5.5 max	score 0.871	cost_per_task 8.611 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Opus 5.5 max (1 equal)	around difference, spread tasks: Opus 5.5 max (1 equal)	around difference, spread attempts: Opus 5.5 max (1 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Browser alone (25 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Sonnet 5.5 max	score 0.893	spread 0.0618	half_width 0.0417	equal_from 0.8513	cost_per_task 9.1031 US dollars per task
+equal_rows	3	Fable 5.2 xhigh 0.869 3.4434 US dollars per task; Sonnet 5.5 max 0.893 9.1031 US dollars per task; Opus 5.5 max 0.884 15.1889 US dollars per task
+cheapest_equal_row	Fable 5.2 xhigh	score 0.869	cost_per_task 3.4434 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 xhigh (3 equal)	around difference, spread tasks: Fable 5.2 xhigh (3 equal)	around difference, spread attempts: Fable 5.2 xhigh (3 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Data Analysis alone (150 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 0.815	spread 0.0317	half_width 0.0214	equal_from 0.7936	cost_per_task 0.4983 US dollars per task
+equal_rows	2	Fable 5.2 xhigh 0.815 0.4983 US dollars per task; Opus 5.5 max 0.803 0.8146 US dollars per task
+cheapest_equal_row	Fable 5.2 xhigh	score 0.815	cost_per_task 0.4983 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 xhigh (2 equal)	around difference, spread tasks: Fable 5.2 xhigh (2 equal)	around difference, spread attempts: Fable 5.2 xhigh (2 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Research alone (22 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 0.945	spread 0.0486	half_width 0.0328	equal_from 0.9122	cost_per_task 13.2676 US dollars per task
+equal_rows	1	Fable 5.2 xhigh 0.945 13.2676 US dollars per task
+cheapest_equal_row	Fable 5.2 xhigh	score 0.945	cost_per_task 13.2676 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 xhigh (1 equal)	around difference, spread tasks: Fable 5.2 xhigh (1 equal)	around difference, spread attempts: Fable 5.2 xhigh (1 equal)
+
+comparison	LiveBench 2.0 release 20261106, suite Design alone (25 tasks)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 0.851	spread 0.0712	half_width 0.0480	equal_from 0.8030	cost_per_task 7.2039 US dollars per task
+equal_rows	3	Sonnet 5.5 max 0.813 5.0166 US dollars per task; Opus 5.5 max 0.833 5.7483 US dollars per task; Fable 5.2 xhigh 0.851 7.2039 US dollars per task
+cheapest_equal_row	Sonnet 5.5 max	score 0.813	cost_per_task 5.0166 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: Sonnet 5.5 max (3 equal)	around difference, spread tasks: Haiku 5.5 max (4 equal)	around difference, spread attempts: Haiku 5.5 max (4 equal)
+
+comparison	LiveBench 2.0 release 20261106, overall (the site's weighted mean of the suites)
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 84.880	spread 2.8711	half_width 1.9365	equal_from 82.9435	cost_per_task 8.3607 US dollars per task
+equal_rows	3	Opus 5.5 max 83.440 5.6099 US dollars per task; Fable 5.2 xhigh 84.880 8.3607 US dollars per task; Fable 5.2 max 84.200 (no cost given)
+cheapest_equal_row	not decided: no cost is given for Fable 5.2 max
+cheapest_equal_row_among_those_with_a_cost	Opus 5.5 max	score 83.440	cost_per_task 5.6099 US dollars per task
+at_the_edge	none
+cheapest_under_other_settings	around best, spread attempts: not decided (3 equal)	around difference, spread tasks: not decided (3 equal)	around difference, spread attempts: not decided (3 equal)
+
