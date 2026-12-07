@@ -1,0 +1,22 @@
+time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_the_call	effort_named_in_the_call	model_the_helper_started_on	started_model_is_the_one_of_the_definition	effort_level_of_the_caller	effort_level_at_the_helpers_end	status	description_of_the_call	fields_of_the_call
+2026-12-07 14:14:10 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a8ee6d8a577ef3038	general-purpose	haiku	low	claude-haiku-5-5	not compared	max		async_launched	Live test: allowed trivial call	description, effort, model, prompt, subagent_type
+2026-12-07 14:14:13 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a8ee6d8a577ef3038	general-purpose						low			
+2026-12-07 14:14:15 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a8ee6d8a577ef3038	general-purpose						low			
+2026-12-07 14:25:14 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a89a9d240983659e6	general-purpose	fable	high	claude-fable-5-2	not compared	max		async_launched	Set-up test: alias fable, effort high	description, effort, model, prompt, subagent_type
+2026-12-07 14:25:14 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a85fc9d0b86411123	general-purpose	sonnet	max	claude-sonnet-5-5	not compared	max		async_launched	Set-up test: alias sonnet, effort max	description, effort, model, prompt, subagent_type
+2026-12-07 14:25:17 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a89a9d240983659e6	general-purpose						high			
+2026-12-07 14:25:26 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a85fc9d0b86411123	general-purpose						max			
+2026-12-07 14:26:00 +0800	stopped	66b0adfa-ed5f-4058-9629-cf56493a9f30	a8a2910c30958371b	long-document-reader						high			
+2026-12-07 14:26:00 +0800	called	66b0adfa-ed5f-4058-9629-cf56493a9f30	a8a2910c30958371b	long-document-reader	opus	high	claude-opus-5-5	yes	low		completed	Set-up test: long-document-reader	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 14:27:05 +0800	stopped	1ffc579e-841c-40d7-bbbf-edb794029d62	a1b54441c265c6ea1	blind-checker						max			
+2026-12-07 14:27:05 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a1b54441c265c6ea1	blind-checker	fable	max	claude-fable-5-2	yes	low		completed	Set-up test: blind-checker	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 14:27:10 +0800	stopped	1ffc579e-841c-40d7-bbbf-edb794029d62	a31b2aed87356fff1	program-writer						high			
+2026-12-07 14:27:10 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a31b2aed87356fff1	program-writer	fable	high	claude-fable-5-2	yes	low		completed	Set-up test: program-writer	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 14:27:18 +0800	stopped	1ffc579e-841c-40d7-bbbf-edb794029d62	a949eef6c7b1251b7	data-analyst						high			
+2026-12-07 14:27:18 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a949eef6c7b1251b7	data-analyst	fable	high	claude-fable-5-2	yes	low		completed	Set-up test: data-analyst	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 14:27:41 +0800	stopped	1ffc579e-841c-40d7-bbbf-edb794029d62	a8a3982402546e21e	terminal-operator						max			
+2026-12-07 14:27:41 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a8a3982402546e21e	terminal-operator	sonnet	max	claude-sonnet-5-5	yes	low		completed	Set-up test: terminal-operator	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 14:28:24 +0800	stopped	1ffc579e-841c-40d7-bbbf-edb794029d62	a29600f30b0a69548	many-files-reader						max			
+2026-12-07 14:28:24 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a29600f30b0a69548	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	low		completed	Set-up test: many-files-reader	description, effort, model, prompt, run_in_background, subagent_type
+2026-12-07 15:18:28 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a398c9daeeb3fff19	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	LiveBench overall into delegation tools	description, effort, model, prompt, subagent_type
+2026-12-07 15:38:33 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a398c9daeeb3fff19	program-writer						high			
