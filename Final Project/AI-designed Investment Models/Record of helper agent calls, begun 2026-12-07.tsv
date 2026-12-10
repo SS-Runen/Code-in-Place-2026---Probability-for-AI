@@ -20,3 +20,9 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-07 14:28:24 +0800	called	1ffc579e-841c-40d7-bbbf-edb794029d62	a29600f30b0a69548	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	low		completed	Set-up test: many-files-reader	description, effort, model, prompt, run_in_background, subagent_type
 2026-12-07 15:18:28 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a398c9daeeb3fff19	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	LiveBench overall into delegation tools	description, effort, model, prompt, subagent_type
 2026-12-07 15:38:33 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a398c9daeeb3fff19	program-writer						high			
+2026-12-10 18:45:11 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a6a93e29d3e773c54	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Inventory of plan differences	description, effort, model, prompt, subagent_type
+2026-12-10 19:56:09 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6a93e29d3e773c54	many-files-reader						max			
+2026-12-10 21:33:42 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a2aecc3916a994b9f	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Inventory third against revised fourth	description, effort, model, prompt, subagent_type
+2026-12-10 21:33:42 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a6799275b1221a649	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Status of the 60 revisions	description, effort, model, prompt, subagent_type
+2026-12-10 21:41:17 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6799275b1221a649	long-document-reader						high			
+2026-12-10 23:11:46 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a2aecc3916a994b9f	many-files-reader						max			
