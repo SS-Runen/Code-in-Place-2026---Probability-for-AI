@@ -205,11 +205,14 @@ def compute_log_series_distortion_metrics(log_series_by_month):
 
     p2t_log = max(vals) - min(vals)
     p2t_pct = (math.exp(p2t_log) - 1.0) * 100.0
-    jan_ratio = (
-        (sum(jan_abs) / len(jan_abs)) / (sum(non_jan_abs) / len(non_jan_abs))
-        if jan_abs and non_jan_abs and sum(non_jan_abs) > 0.0
-        else math.nan
-    )
+    mean_jan = (sum(jan_abs) / len(jan_abs)) if jan_abs else 0.0
+    mean_non_jan = (sum(non_jan_abs) / len(non_jan_abs)) if non_jan_abs else 0.0
+    if mean_non_jan > 1e-12:
+        jan_ratio = mean_jan / mean_non_jan
+    elif mean_jan <= 1e-12 and jan_abs and non_jan_abs:
+        jan_ratio = 1.0
+    else:
+        jan_ratio = math.nan
     return {
         "n_months": n,
         "status": "ok",
@@ -502,6 +505,7 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             # Method 1-PCE: Period Market FX -> BEA PCE Chained
             m1_pce_log = {}
             # Method 2a / 2b (Tier 1 BIS CPI or Tier 2 IMF log-linear CPI -> Fixed 2025 FX or PPP)
+            m2ab_log = {}
             # Also test Tier 2 IMF log-linear CPI explicitly AGAINST BIS monthly CPI to measure interpolation error!
             m2_imf_vs_bis_log = {}
             # Method 2c: Annual Time-Varying IMF PPPEX (stepped by year) -> US BEA PCE
@@ -516,6 +520,9 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
                 yr = int(m[:4])
                 # Nominal local value of a constant-real-value firm (= 100 in 2025 local currency)
                 nom_local = 100.0 * (ref_cpi[m] / ref_base)
+                if fx_2025 and fx_2025 > 0.0:
+                    val_m2ab = nom_local * (ref_base / ref_cpi[m]) / fx_2025
+                    m2ab_log[m] = math.log(val_m2ab)
                 if m in c_fx and m in bis_us_cpi:
                     val_m1 = (nom_local / c_fx[m]) * (us_cpi_base_2025 / bis_us_cpi[m])
                     m1_log[m] = math.log(val_m1)
@@ -536,16 +543,14 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
 
             rec["methods"]["method1_period_fx_us_cpi"] = compute_log_series_distortion_metrics(m1_log)
             rec["methods"]["method1_period_fx_us_pce"] = compute_log_series_distortion_metrics(m1_pce_log)
-            rec["methods"]["method2ab_local_cpi_fixed_2025_anchor"] = {
-                "n_months": len(m1_log),
-                "status": "ok",
-                "std_1m_pct": 0.0,
-                "std_12m_pct": 0.0,
-                "std_60m_pct": 0.0,
-                "peak_to_trough_pct": 0.0,
-                "jan_jump_ratio": 1.0,
-                "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-            }
+            m2ab_metrics = compute_log_series_distortion_metrics(m2ab_log)
+            m2ab_metrics["benchmark_scope"] = "relative_to_local_cpi_rer_drift_only"
+            m2ab_metrics["note"] = (
+                "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. "
+                "Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error "
+                "(e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies."
+            )
+            rec["methods"]["method2ab_local_cpi_fixed_2025_anchor"] = m2ab_metrics
             if m2_imf_vs_bis_log:
                 rec["methods"]["tier2_imf_cpi_loglin_error_vs_bis"] = compute_log_series_distortion_metrics(m2_imf_vs_bis_log)
             if m2c_ppp_step_log:

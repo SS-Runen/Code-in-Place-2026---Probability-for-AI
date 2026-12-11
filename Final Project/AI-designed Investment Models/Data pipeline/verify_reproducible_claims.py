@@ -21,9 +21,11 @@ if str(PIPELINE_DIR) not in sys.path:
     sys.path.insert(0, str(PIPELINE_DIR))
 
 from core.deflation_stability import run_full_g1_21_empirical_audit
+from core.locks import WINDOW_END_MONTH
 from core.paths import build_project_paths, find_repo_root
 from core.registry import load_source_registry
 from core.run_record import sha256_file
+from core.scoring import compute_realized_stratum_ipw_weights
 from core.stratification import collapse_seven_dimension_strata, compute_frame_balance_table
 from stages.stage3_lock_and_fetch import (
     CALENDAR_MASTER_COLUMNS,
@@ -362,10 +364,19 @@ def audit_stage3_checkpoint2_fetches(paths):
     us_total_months = 0
     us_total_splits = 0
     us_equal_hl_months = 0
+    us_dividend_months = 0
+    us_months_after_window_end = 0
+    fetched_entity_ids = []
+    for code in tw_syms_on_disk:
+        em = sym_to_em_tw.get(code)
+        if em and em["side"] == "train_company":
+            fetched_entity_ids.append(em["entity_id"])
     for sym in us_syms_on_disk:
         em = sym_to_em_us.get(sym)
         if not em or em["side"] != "train_company":
             us_locked_test_fetched += 1
+        else:
+            fetched_entity_ids.append(em["entity_id"])
         if not em or em["entity_id"] not in b1_ids:
             us_not_in_batch1 += 1
         adj_doc = json.loads((raw_s3 / "av_us" / f"{sym}_monthly_adj.json").read_text(encoding="utf-8"))
@@ -376,9 +387,16 @@ def audit_stage3_checkpoint2_fetches(paths):
         us_total_months += n_m
         us_total_splits += len(spl)
         if isinstance(ser, dict):
-            for vals in ser.values():
+            for dt_key, vals in ser.items():
+                if str(dt_key)[:7] > WINDOW_END_MONTH:
+                    us_months_after_window_end += 1
                 if str(vals.get("2. high", "")).strip() == str(vals.get("3. low", "")).strip():
                     us_equal_hl_months += 1
+                try:
+                    if float(vals.get("7. dividend amount", 0.0) or 0.0) > 0.0:
+                        us_dividend_months += 1
+                except (TypeError, ValueError):
+                    pass
         if n_m > 0:
             if em and em["active_or_delisted"] == "delisted":
                 us_delisted_ok += 1
@@ -400,6 +418,18 @@ def audit_stage3_checkpoint2_fetches(paths):
             if row.get("source_id") == "alpha_vantage" and str(row.get("requested_at", "")).startswith("2026-12-11") and "/query?" in str(row.get("redacted_url", "")):
                 av_calls_2026_12_11 += 1
 
+    realized_ipw_summary = {}
+    if fetched_entity_ids:
+        r_ipw = compute_realized_stratum_ipw_weights(fetched_entity_ids, em_rows, side="train_company", weight_basis="train")
+        realized_ipw_summary = {
+            "covered_strata_count": len(r_ipw["covered_strata"]),
+            "missing_strata_count": len(r_ipw["missing_strata"]),
+            "covered_train_companies": r_ipw["covered_side_entities"],
+            "total_train_companies": r_ipw["total_side_entities"],
+            "is_partial_frame": r_ipw["is_partial_frame"],
+            "scope_statement": r_ipw["scope_statement"],
+        }
+
     return {
         "twt49u_years_total": twt_ok + len(twt_non_ok),
         "twt49u_years_ok": twt_ok,
@@ -415,8 +445,11 @@ def audit_stage3_checkpoint2_fetches(paths):
         "us_empty": us_empty,
         "us_total_monthly_rows": us_total_months,
         "us_total_splits": us_total_splits,
+        "us_dividend_months_requiring_split_only_anchor": us_dividend_months,
+        "us_rows_after_2026_11_to_filter_in_align": us_months_after_window_end,
         "total_fetched_monthly_rows_tw_plus_us": tw_total_months + us_total_months,
         "equal_high_low_months_across_fetched_rows": tw_equal_hl_months + us_equal_hl_months,
+        "realized_partial_batch_ipw_audit": realized_ipw_summary,
         "dynamically_verified_locked_test_companies_fetched": tw_locked_test_fetched + us_locked_test_fetched,
         "dynamically_verified_non_batch1_companies_fetched": tw_not_in_batch1 + us_not_in_batch1,
         "download_index_stage3_requests": s3_rows,

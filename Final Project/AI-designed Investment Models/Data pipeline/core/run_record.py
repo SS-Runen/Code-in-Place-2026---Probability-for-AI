@@ -1,6 +1,6 @@
 """Deterministic run-record JSON writer (excluding clock times from compared content) and replay-run comparator.
 
-Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 12 and 18 item 2.
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 12 and 18 item 2; hardened on 2026-12-11 to record git working-tree dirty state and Python -I/-B flags, and to archive every run immutably under history/ so reruns never overwrite prior run summaries.
 """
 import datetime
 import hashlib
@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CLOCK_FORMAT = "%Y-%m-%d %H:%M:%S %z"
+ARCHIVE_STAMP_FORMAT = "%Y%m%dT%H%M%SZ"
 HASH_CHUNK_BYTES = 65_536
 MAX_RECORD_BYTES = 10_000_000
 
@@ -45,6 +46,24 @@ def current_git_commit(repo_root):
     return "unknown"
 
 
+def current_git_working_tree_dirty(repo_root):
+    """Returns True if tracked files under `repo_root` have uncommitted changes (or None if git is unavailable)."""
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if proc.returncode == 0:
+            return bool(proc.stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def build_run_record_dict(
     *,
     segment,
@@ -56,7 +75,7 @@ def build_run_record_dict(
     parameters_file=None,
     summary=None,
 ):
-    """Builds a structured run-record dictionary holding command, arguments, seed, git commit, Python/platform versions, and input/output SHA-256 hashes."""
+    """Builds a structured run-record dictionary holding command, arguments, seed, git commit & dirty status, Python version & isolation flags, and input/output SHA-256 hashes."""
     root = Path(repo_root).resolve()
 
     def hash_map(paths):
@@ -71,13 +90,16 @@ def build_run_record_dict(
         return result
 
     record = {
-        "schema_version": "run_record_v1",
+        "schema_version": "run_record_v2",
         "segment": segment,
         "recorded_at_clock_excluded_from_replay": datetime.datetime.now().astimezone().strftime(CLOCK_FORMAT),
         "command_argv": list(argv),
         "seed_text": str(seed_text),
         "git_commit": current_git_commit(root),
+        "git_working_tree_dirty": current_git_working_tree_dirty(root),
         "python_version": sys.version.split()[0],
+        "python_isolated": bool(sys.flags.isolated),
+        "python_dont_write_bytecode": bool(sys.flags.dont_write_bytecode),
         "platform": platform.platform(),
         "parameters_sha256": sha256_file(parameters_file) if parameters_file and Path(parameters_file).is_file() else "",
         "inputs_sha256": hash_map(input_paths),
@@ -87,12 +109,26 @@ def build_run_record_dict(
     return record
 
 
-def write_run_record(record_path, record_dict):
-    """Writes `record_dict` deterministically as sorted-key JSON to `record_path`."""
+def write_run_record(record_path, record_dict, *, archive_history=True):
+    """Writes `record_dict` deterministically as sorted-key JSON to `record_path` AND appends an immutable copy inside `history/` so later reruns never erase earlier run summaries (fixes S-3)."""
     path = Path(record_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(record_dict, indent=2, sort_keys=True) + "\n"
     path.write_text(text, encoding="utf-8")
+
+    if archive_history:
+        history_dir = path.parent / "history"
+        history_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime(ARCHIVE_STAMP_FORMAT)
+        short_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
+        seq = 1
+        while True:
+            suffix = "" if seq == 1 else f"_{seq:02d}"
+            hist_path = history_dir / f"{path.stem}_{stamp}_{short_hash}{suffix}{path.suffix}"
+            if not hist_path.exists():
+                hist_path.write_text(text, encoding="utf-8")
+                break
+            seq += 1
     return path
 
 
@@ -113,7 +149,7 @@ def compare_run_records_for_replay(expected_record, replayed_record):
     """
     differences = []
     env_warnings = []
-    for env_key in ("python_version", "platform", "git_commit"):
+    for env_key in ("python_version", "python_isolated", "python_dont_write_bytecode", "platform", "git_commit", "git_working_tree_dirty"):
         if expected_record.get(env_key) != replayed_record.get(env_key):
             env_warnings.append(f"{env_key} differs: expected={expected_record.get(env_key)!r}, replayed={replayed_record.get(env_key)!r}")
     for check_key in ("segment", "seed_text", "parameters_sha256", "inputs_sha256", "outputs_sha256", "summary"):

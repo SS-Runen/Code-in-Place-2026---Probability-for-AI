@@ -1,0 +1,142 @@
+problem	quantity	value	note
+P1a	months(1946-01..2026-11)	971	both end months counted
+P1a	months(2000-01..2026-11)	323	both end months counted
+P1b	months(W1)	95	W1 = 2019-01..2026-11, both end months counted
+P1b	B(W1,h=1)	94	
+P1b	B(W1,h=12)	83	
+P1b	B(W1,h=36)	59	
+P1b	B(W1,h=60)	35	
+P1b	K(W1,h=1)	94	
+P1b	K(W1,h=12)	7	
+P1b	K(W1,h=36)	2	
+P1b	K(W1,h=60)	1	
+P1b	months(W2)	84	W2 = 2019-01..2025-12, both end months counted
+P1b	B(W2,h=1)	83	
+P1b	B(W2,h=12)	72	
+P1b	B(W2,h=36)	48	
+P1b	B(W2,h=60)	24	
+P1b	K(W2,h=1)	83	
+P1b	K(W2,h=12)	6	
+P1b	K(W2,h=36)	2	
+P1b	K(W2,h=60)	1	
+P1b	months(W3)	47	W3 = 2023-01..2026-11, both end months counted
+P1b	B(W3,h=1)	46	
+P1b	B(W3,h=12)	35	
+P1b	B(W3,h=36)	11	
+P1b	B(W3,h=60)	0	
+P1b	K(W3,h=1)	46	
+P1b	K(W3,h=12)	3	
+P1b	K(W3,h=36)	1	
+P1b	K(W3,h=60)	0	
+P1b	months(W4)	36	W4 = 2023-01..2025-12, both end months counted
+P1b	B(W4,h=1)	35	
+P1b	B(W4,h=12)	24	
+P1b	B(W4,h=36)	0	
+P1b	B(W4,h=60)	0	
+P1b	K(W4,h=1)	35	
+P1b	K(W4,h=12)	2	
+P1b	K(W4,h=36)	0	
+P1b	K(W4,h=60)	0	
+P1b	months(W5)	228	W5 = 2000-01..2018-12, both end months counted
+P1b	B(W5,h=1)	227	
+P1b	B(W5,h=12)	216	
+P1b	B(W5,h=36)	192	
+P1b	B(W5,h=60)	168	
+P1b	K(W5,h=1)	227	
+P1b	K(W5,h=12)	18	
+P1b	K(W5,h=36)	6	
+P1b	K(W5,h=60)	3	
+P1b	months(W6)	276	W6 = 2000-01..2022-12, both end months counted
+P1b	B(W6,h=1)	275	
+P1b	B(W6,h=12)	264	
+P1b	B(W6,h=36)	240	
+P1b	B(W6,h=60)	216	
+P1b	K(W6,h=1)	275	
+P1b	K(W6,h=12)	22	
+P1b	K(W6,h=36)	7	
+P1b	K(W6,h=60)	4	
+P1b	months(W7)	120	W7 = 2009-01..2018-12, both end months counted
+P1b	B(W7,h=1)	119	
+P1b	B(W7,h=12)	108	
+P1b	B(W7,h=36)	84	
+P1b	B(W7,h=60)	60	
+P1b	K(W7,h=1)	119	
+P1b	K(W7,h=12)	9	
+P1b	K(W7,h=36)	3	
+P1b	K(W7,h=60)	1	
+P1b	months(W8)	168	W8 = 2009-01..2022-12, both end months counted
+P1b	B(W8,h=1)	167	
+P1b	B(W8,h=12)	156	
+P1b	B(W8,h=36)	132	
+P1b	B(W8,h=60)	108	
+P1b	K(W8,h=1)	167	
+P1b	K(W8,h=12)	13	
+P1b	K(W8,h=36)	4	
+P1b	K(W8,h=60)	2	
+P2	scored combinations, case (i)	18	Q3 and Q4 only; of the 2 x 5 x 2 = 20 combinations, horizon 60 at cutoff 2022-12 cannot be scored in Q3 or Q4 (2023-01..2026-11 is 47 months); the same-month pass is taken as scorable everywhere
+P2	scored combinations, case (ii)	27	Q2, Q3, Q4; of the 2 x 5 x 3 = 30 combinations, horizon 60 at cutoff 2022-12 is left out in Q2, Q3 and Q4
+P2	scored combinations, case (iii)	28	Q2, Q3, Q4; of the 30 combinations, horizon 60 at cutoff 2022-12 is left out in Q3 and Q4 only
+P2	combinations of case (i) before the condition on horizons is applied (other reading)	20	other reading of (i): every pass counted in Q3 and Q4, also the horizon that cannot be scored
+P3a	BH rank-1 threshold, formula	q/m = 0.10/m	step-up rule: reject ranks 1..k for the largest k with p_(k) <= k*q/m; only rank 1 rejected means p_(1) <= q/m
+P3a	BH rank-1 threshold (m=144)	0.000694444	
+P3a	BH rank-1 threshold (m=800)	0.000125000	
+P3a	BH rank-1 threshold (m=1440)	0.0000694444	
+P3a	BH rank-1 threshold (m=2880)	0.0000347222	
+P3b	smallest N (m=144)	1439	1/(N+1) <= 0.10/m in exact arithmetic; at this N the two are exactly equal, so a strict 'below' would give N+1
+P3b	smallest N (m=800)	7999	1/(N+1) <= 0.10/m in exact arithmetic; at this N the two are exactly equal, so a strict 'below' would give N+1
+P3b	smallest N (m=1440)	14399	1/(N+1) <= 0.10/m in exact arithmetic; at this N the two are exactly equal, so a strict 'below' would give N+1
+P3b	smallest N (m=2880)	28799	1/(N+1) <= 0.10/m in exact arithmetic; at this N the two are exactly equal, so a strict 'below' would give N+1
+P3c	smallest BH rank k (m=144,N=2200)	1	smallest k with 1/2201 <= k*0.10/m
+P3c	smallest BH rank k (m=800,N=2200)	4	smallest k with 1/2201 <= k*0.10/m
+P3c	smallest BH rank k (m=1440,N=2200)	7	smallest k with 1/2201 <= k*0.10/m
+P3c	smallest BH rank k (m=2880,N=2200)	14	smallest k with 1/2201 <= k*0.10/m
+P3d	mean shift at power 0.80 (alpha=0.05,n=30)	0.4540	one-sided z-test, shift = (z_(1-alpha) + z_0.80)/sqrt(30), in standard deviations of one observation
+P3d	mean shift at power 0.80 (alpha=0.10/144,n=30)	0.7373	one-sided z-test, shift = (z_(1-alpha) + z_0.80)/sqrt(30), in standard deviations of one observation
+P3d	mean shift at power 0.80 (alpha=0.10/800,n=30)	0.8223	one-sided z-test, shift = (z_(1-alpha) + z_0.80)/sqrt(30), in standard deviations of one observation
+P3d	mean shift at power 0.80 (alpha=0.10/1440,n=30)	0.8493	one-sided z-test, shift = (z_(1-alpha) + z_0.80)/sqrt(30), in standard deviations of one observation
+P3d	mean shift at power 0.80 (alpha=0.10/2880,n=30)	0.8800	one-sided z-test, shift = (z_(1-alpha) + z_0.80)/sqrt(30), in standard deviations of one observation
+P3d	(z_(1-alpha)+z_0.80)^2 (alpha=0.10/144)	16.31	
+P3d	z_(1-alpha) (alpha=0.10/144)	3.197	
+P3d	sample-size ratio n(alpha=0.10/144)/n(alpha=0.05), same shift, power 0.80	2.64	ratio of the sample sizes ((z_(1-alpha)+z_0.80)/shift)^2 before rounding up to whole observations; the shift cancels; with whole observations the ratio depends on the shift
+P3e	BH rank-10 threshold (m=144)	0.00694	10*0.10/144
+P4a	exact power (n=30,shift=0.45)	0.7769	P(T' > t_(0.95,29)), T' noncentral t with 29 degrees of freedom and noncentrality sqrt(30)*0.45
+P4a	normal-approximation power (n=30,shift=0.45)	0.7939	reading 1: Phi(sqrt(30)*0.45 - z_0.95), the power of the z-test with known standard deviation
+P4a	normal-approximation power (n=30,shift=0.45), other reading 2	0.7781	reading 2: Phi(sqrt(30)*0.45 - t_(0.95,29)), normal statistic with the critical value of the t-test
+P4a	normal-approximation power (n=30,shift=0.45), other reading 3	0.7768	reading 3: the noncentral t distribution approximated by a normal one, Phi((sqrt(30)*0.45 - t*(1 - 1/(4*29)))/sqrt(1 + t^2/(2*29))) with t = t_(0.95,29)
+P4b	smallest n, normal approximation (shift=0.30)	69	reading 1: smallest n with Phi(sqrt(n)*shift - z_0.95) >= 0.80, n = ceil(((z_0.95+z_0.80)/shift)^2)
+P4b	smallest n, exact noncentral t (shift=0.30)	71	smallest n with P(T' > t_(0.95,n-1)) >= 0.80, T' noncentral t with n-1 degrees of freedom and noncentrality sqrt(n)*shift
+P4b	smallest n, normal approximation (shift=0.30), other reading 2	70	reading 2: smallest n with Phi(sqrt(n)*shift - t_(0.95,n-1)) >= 0.80
+P4b	smallest n, normal approximation (shift=0.30), other reading 3	71	reading 3: smallest n with Phi((sqrt(n)*shift - t*(1 - 1/(4*(n-1))))/sqrt(1 + t^2/(2*(n-1)))) >= 0.80, t = t_(0.95,n-1)
+P4b	smallest n, normal approximation (shift=0.20)	155	reading 1: smallest n with Phi(sqrt(n)*shift - z_0.95) >= 0.80, n = ceil(((z_0.95+z_0.80)/shift)^2)
+P4b	smallest n, exact noncentral t (shift=0.20)	156	smallest n with P(T' > t_(0.95,n-1)) >= 0.80, T' noncentral t with n-1 degrees of freedom and noncentrality sqrt(n)*shift
+P4b	smallest n, normal approximation (shift=0.20), other reading 2	156	reading 2: smallest n with Phi(sqrt(n)*shift - t_(0.95,n-1)) >= 0.80
+P4b	smallest n, normal approximation (shift=0.20), other reading 3	156	reading 3: smallest n with Phi((sqrt(n)*shift - t*(1 - 1/(4*(n-1))))/sqrt(1 + t^2/(2*(n-1)))) >= 0.80, t = t_(0.95,n-1)
+P4b	smallest n, normal approximation (shift=0.10)	619	reading 1: smallest n with Phi(sqrt(n)*shift - z_0.95) >= 0.80, n = ceil(((z_0.95+z_0.80)/shift)^2)
+P4b	smallest n, exact noncentral t (shift=0.10)	620	smallest n with P(T' > t_(0.95,n-1)) >= 0.80, T' noncentral t with n-1 degrees of freedom and noncentrality sqrt(n)*shift
+P4b	smallest n, normal approximation (shift=0.10), other reading 2	620	reading 2: smallest n with Phi(sqrt(n)*shift - t_(0.95,n-1)) >= 0.80
+P4b	smallest n, normal approximation (shift=0.10), other reading 3	620	reading 3: smallest n with Phi((sqrt(n)*shift - t*(1 - 1/(4*(n-1))))/sqrt(1 + t^2/(2*(n-1)))) >= 0.80, t = t_(0.95,n-1)
+P4c	shift at power 0.80, normal approximation (n=30)	0.454	reading 1: (z_0.95 + z_0.80)/sqrt(30)
+P4c	shift at power 0.80, exact noncentral t (n=30)	0.465	solution of P(T' > t_(0.95,29)) = 0.80, T' noncentral t with 29 degrees of freedom and noncentrality sqrt(30)*shift
+P4c	shift at power 0.80, normal approximation (n=30), other reading 2	0.464	reading 2: (t_(0.95,29) + z_0.80)/sqrt(30)
+P4c	shift at power 0.80, normal approximation (n=30), other reading 3	0.465	reading 3: (t*(1 - 1/116) + z_0.80*sqrt(1 + t^2/58))/sqrt(30) with t = t_(0.95,29)
+P5	effective number, formula	n/(1+(n-1)*rho)	Var(mean) = sigma^2*(1+(n-1)*rho)/n, set equal to sigma^2/n_eff
+P5	effective number (rho=0.05,n=30)	12.2	
+P5	effective number (rho=0.05,n=200)	18.3	
+P5	effective number (rho=0.05,n=220)	18.4	
+P5	effective number (rho=0.05,n=12880)	20.0	
+P5	mean shift at power 0.80 (rho=0,n=30)	0.454	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(n), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0,n=200)	0.176	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(n), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0,n=220)	0.168	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(n), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0,n=12880)	0.022	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(n), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0.05,n=30)	0.711	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(effective number), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0.05,n=200)	0.582	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(effective number), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0.05,n=220)	0.580	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(effective number), in standard deviations of one observation
+P5	mean shift at power 0.80 (rho=0.05,n=12880)	0.556	one-sided z-test at level 0.05, (z_0.95+z_0.80)/sqrt(effective number), in standard deviations of one observation
+P5	limit of the effective number for n to infinity (rho=0.05)	20	1/rho, approached from below
+P6a	smallest delta/s (alpha=0.05)	3.2897	z_(1-alpha) + z_0.95; both rules are strict inequalities, so a value of G exists only for delta/s strictly above this number: it is the greatest lower bound and is not itself attained
+P6a	smallest delta/s with 4 decimals for which some G satisfies both rules (alpha=0.05), other reading	3.2898	other reading: the smallest number with 4 decimals that lies strictly above the bound z_(1-alpha) + z_0.95; the bound rounded to 4 decimals lies below the bound, and at that rounded value no G satisfies both rules
+P6a	smallest delta/s (alpha=0.10/144)	4.8418	z_(1-alpha) + z_0.95; both rules are strict inequalities, so a value of G exists only for delta/s strictly above this number: it is the greatest lower bound and is not itself attained
+P6a	smallest delta/s with 4 decimals for which some G satisfies both rules (alpha=0.10/144), other reading	4.8419	other reading: the smallest number with 4 decimals that lies strictly above the bound z_(1-alpha) + z_0.95; the bound rounded to 4 decimals lies below the bound, and at that rounded value no G satisfies both rules
+P6b	P(both rules) (alpha=0.05; s=0.0005,g=0.0025,delta=0.0043)	0.9743	Phi(delta/s - z_0.95 - g/s) - Phi(z_(1-alpha) - g/s)
+P6b	P(both rules) (alpha=0.10/144; s=0.0005,g=0.0025,delta=0.0043)	0.9390	Phi(delta/s - z_0.95 - g/s) - Phi(z_(1-alpha) - g/s)
+P7	z with P(|Z|<=z)=0.50	0.67448975	z = the 0.75 quantile of the standard normal distribution

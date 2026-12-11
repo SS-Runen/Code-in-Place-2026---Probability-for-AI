@@ -108,7 +108,13 @@ def compute_is_very_complete_v1(row):
 
 
 def build_cutoff_safe_model_stratum_id(row, cutoff_year):
-    """Builds a cutoff-safe model_stratum_id(c) using ONLY metadata known on or before `cutoff_year` (NEVER full-window delisting or full-window completeness). Pure function."""
+    """Builds a v1 cutoff-oriented model_stratum_id(c) excluding full-window delisting and full-window completeness.
+
+    AUDIT NOTE (S-9): `entity_master_v1.tsv` builds `exchange_group` and `domestic_vs_foreign_filer` from 2026
+    listing/SEC snapshot columns (~1.31%-1.53% of SEC-matched issuers switched domestic/foreign filer forms across
+    2018-12/2022-12 in submissions.zip). Downstream `align-entries` MUST recompute historical `domestic_vs_foreign_filer(c)`
+    strictly from SEC filing dates <= cutoff before any cutoff model consumes `model_stratum_id(c)`. Pure function.
+    """
     ex = str(row.get("exchange_group") or "unknown").strip() or "unknown"
     home = str(row.get("home_economy_group") or "unknown").strip() or "unknown"
     dom = str(row.get("domestic_vs_foreign_filer") or "unknown").strip() or "unknown"
@@ -662,6 +668,47 @@ def _year_bounds_for_tw_entity(row, start_year_floor=2004, end_year_cap=2026):
     return list(range(s_yr, e_yr + 1))
 
 
+def count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows):
+    """Dynamically audits fetched TWSE FMSRFK and Alpha Vantage US price files on disk against frozen `entity_master_rows` (fixes S-4).
+
+    Never relies on a hardcoded zero; inspects actual filenames in `tw_fms_dir` and `av_us_dir` and maps each symbol to its frozen `side`.
+    Returns dict(tw_companies_on_disk, us_companies_on_disk, locked_test_companies_touched, unknown_symbols_on_disk). Pure given directory state.
+    """
+    tw_side_by_sym = {
+        str(r["primary_symbol"]).strip(): str(r["side"]).strip()
+        for r in entity_master_rows
+        if r.get("jurisdiction_exchange") == "TW"
+    }
+    us_side_by_sym = {
+        str(r["primary_symbol"]).strip(): str(r["side"]).strip()
+        for r in entity_master_rows
+        if r.get("jurisdiction_exchange") == "US"
+    }
+    tw_syms = sorted({p.stem.split("_")[0] for p in Path(tw_fms_dir).glob("*.json")}) if Path(tw_fms_dir).is_dir() else []
+    us_syms = sorted({p.name.replace("_monthly_adj.json", "") for p in Path(av_us_dir).glob("*_monthly_adj.json")}) if Path(av_us_dir).is_dir() else []
+
+    locked_touched = 0
+    unknown = 0
+    for sym in tw_syms:
+        side = tw_side_by_sym.get(sym)
+        if side is None:
+            unknown += 1
+        elif side != "train_company":
+            locked_touched += 1
+    for sym in us_syms:
+        side = us_side_by_sym.get(sym)
+        if side is None:
+            unknown += 1
+        elif side != "train_company":
+            locked_touched += 1
+    return {
+        "tw_companies_on_disk": len(tw_syms),
+        "us_companies_on_disk": len(us_syms),
+        "locked_test_companies_touched": locked_touched,
+        "unknown_symbols_on_disk": unknown,
+    }
+
+
 def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     """Stage 3 `fetch-batch-1`: resumable, retain-by-default free-source price & split collector (TWSE TWT49U + FMSRFK, and daily-capped free Alpha Vantage US; STRICTLY train_company only, ZERO individual prices printed)."""
     err = _check_gate1_config_present(config)
@@ -691,7 +738,8 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
 
     # Build authoritative train-only entity verification set from frozen lock
     with open(entity_master_path, encoding="utf-8", newline="") as fh:
-        side_by_id = {r["entity_id"]: r["side"] for r in csv.DictReader(fh, delimiter="\t")}
+        entity_master_rows = list(csv.DictReader(fh, delimiter="\t"))
+    side_by_id = {r["entity_id"]: r["side"] for r in entity_master_rows}
     with open(batch1_path, encoding="utf-8", newline="") as fh:
         batch1_rows = list(csv.DictReader(fh, delimiter="\t"))
 
@@ -875,6 +923,16 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             fetched_this_run += 1
             us_companies_fetched += 1
 
+    disk_lock_audit = count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows)
+    if disk_lock_audit["locked_test_companies_touched"] > 0:
+        raise LockViolationError(
+            f"Refused: dynamic disk audit detected {disk_lock_audit['locked_test_companies_touched']} non-train price file(s) under {raw_stage3}"
+        )
+
+    master_seed = str(
+        config.get("decisions", {}).get("G1-05_locked_split", {}).get("master_seed")
+        or config.get("seed", "20261211")
+    )
     summary = {
         "segment": "fetch-batch-1",
         "status": "ok_quota_guarded" if av_stopped_quota else "ok",
@@ -888,14 +946,16 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "us_companies_retained": us_companies_retained,
         "us_av_calls_sent_now": us_av_calls_sent,
         "av_stopped_daily_cap": str(av_stopped_quota),
-        "locked_test_companies_touched": 0,
+        "locked_test_companies_touched": disk_lock_audit["locked_test_companies_touched"],
+        "dynamically_counted_tw_companies_on_disk": disk_lock_audit["tw_companies_on_disk"],
+        "dynamically_counted_us_companies_on_disk": disk_lock_audit["us_companies_on_disk"],
         "requests_sent": requests_sent,
     }
     g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     rec = build_run_record_dict(
         segment="fetch-batch-1",
         argv=argv,
-        seed_text=str(config.get("seed", "20261211")),
+        seed_text=master_seed,
         repo_root=paths["repo_root"],
         input_paths=(batch1_path,),
         output_paths=(),

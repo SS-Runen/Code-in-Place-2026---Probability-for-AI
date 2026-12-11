@@ -1,0 +1,289 @@
+
+==================== Q1 ====================
+PASS  Q1 null pmf sums to 1 exactly, N2=2000, k=0
+PASS  Q1 null pmf: rank route == mixture route (exact fractions), N2=2000, k=0
+PASS  Q1 null pmf sums to 1 exactly, N2=2000, k=5
+PASS  Q1 null pmf: rank route == mixture route (exact fractions), N2=2000, k=5
+PASS  Q1 null pmf sums to 1 exactly, N2=2000, k=10
+PASS  Q1 null pmf: rank route == mixture route (exact fractions), N2=2000, k=10
+PASS  Q1 null pmf sums to 1 exactly, N2=1239, k=5
+PASS  Q1 null pmf: rank route == mixture route (exact fractions), N2=1239, k=5
+PASS  Q1 brute force over all 40320 orderings == formula, N1=3, N2=4, k=0 | max over support of P(p<=a)-a = 0; distinct values = 7
+PASS  Q1 brute force over all 40320 orderings == formula, N1=3, N2=4, k=1 | max over support of P(p<=a)-a = 0; distinct values = 7
+PASS  Q1 brute force over all 40320 orderings == formula, N1=2, N2=5, k=1 | max over support of P(p<=a)-a = 0; distinct values = 8
+PASS  Q1 brute force over all 40320 orderings == formula, N1=4, N2=3, k=2 | max over support of P(p<=a)-a = 0; distinct values = 8
+PASS  Q1 brute force over all 6 orderings == formula, N1=1, N2=1, k=0 | max over support of P(p<=a)-a = 0; distinct values = 3
+PASS  Q1 brute force over all 362880 orderings == formula, N1=3, N2=5, k=2 | max over support of P(p<=a)-a = 0; distinct values = 9
+PASS  Q1 validity: max of P(p<=a)-a is exactly 0 in every one of 936 small designs (N1, N2 in 1..12, k in 0..N1-1)
+N2=2000, k=0: values of p: 2201; max diff = 0 at a = 1; max diff over a<1 = 0; number of values with diff > 0: 0; values with diff = 0: 1/2201, 61/67, 184/201, 185/201, 62/67, 187/201, 188/201, 63/67, 190/201, 191/201, 64/67, 193/201, 194/201, 65/67, 196/201, 197/201, 66/67, 199/201, 200/201, 1; min diff = -0.0052255031 at a = 21/2201 = 0.0095411177
+PASS  Q1a P(p<=a)-a is <= 0 at every one of the 2201 values that p can take, and its maximum is exactly 0, N2=2000, k=0
+PASS  Q1a the difference is exactly 0 at a=j/(N1+N2+1) for j=1..k+1 and at a=j/(N1+1) for j=183..201, and nowhere else, N2=2000, k=0 | 20 values with P(p<=a)=a
+PASS  Q1b count from the pmf == |stage-1 values| + |stage-2 values| - |common|, N2=2000, k=0 | 200 + 2001 - 0 = 2201; common values: []; gcd(201,2201) = 1; every value has a positive probability
+N2=2000, k=5: values of p: 2201; max diff = 0 at a = 1; max diff over a<1 = 0; number of values with diff > 0: 0; values with diff = 0: 1/2201, 2/2201, 3/2201, 4/2201, 5/2201, 6/2201, 184/201, 185/201, 62/67, 187/201, 188/201, 63/67, 190/201, 191/201, 64/67, 193/201, 194/201, 65/67, 196/201, 197/201, 66/67, 199/201, 200/201, 1; min diff = -0.0074372793 at a = 76/2201 = 0.0345297592
+PASS  Q1a P(p<=a)-a is <= 0 at every one of the 2201 values that p can take, and its maximum is exactly 0, N2=2000, k=5
+PASS  Q1a the difference is exactly 0 at a=j/(N1+N2+1) for j=1..k+1 and at a=j/(N1+1) for j=184..201, and nowhere else, N2=2000, k=5 | 24 values with P(p<=a)=a
+PASS  Q1b count from the pmf == |stage-1 values| + |stage-2 values| - |common|, N2=2000, k=5 | 195 + 2006 - 0 = 2201; common values: []; gcd(201,2201) = 1; every value has a positive probability
+N2=2000, k=10: values of p: 2201; max diff = 0 at a = 1; max diff over a<1 = 0; number of values with diff > 0: 0; values with diff = 0: 1/2201, 2/2201, 3/2201, 4/2201, 5/2201, 6/2201, 7/2201, 8/2201, 9/2201, 10/2201, 11/2201, 184/201, 185/201, 62/67, 187/201, 188/201, 63/67, 190/201, 191/201, 64/67, 193/201, 194/201, 65/67, 196/201, 197/201, 66/67, 199/201, 200/201, 1; min diff = -0.0089135659 at a = 131/2201 = 0.0595184007
+PASS  Q1a P(p<=a)-a is <= 0 at every one of the 2201 values that p can take, and its maximum is exactly 0, N2=2000, k=10
+PASS  Q1a the difference is exactly 0 at a=j/(N1+N2+1) for j=1..k+1 and at a=j/(N1+1) for j=184..201, and nowhere else, N2=2000, k=10 | 29 values with P(p<=a)=a
+PASS  Q1b count from the pmf == |stage-1 values| + |stage-2 values| - |common|, N2=2000, k=10 | 190 + 2011 - 0 = 2201; common values: []; gcd(201,2201) = 1; every value has a positive probability
+N2=1239, k=5: values of p: 1438; max diff = 0 at a = 1; max diff over a<1 = 0; number of values with diff > 0: 0; values with diff = 0: 1/1440, 1/720, 1/480, 1/360, 1/288, 1/240, 58/67, 175/201, 176/201, 59/67, 178/201, 179/201, 60/67, 181/201, 182/201, 61/67, 184/201, 185/201, 62/67, 187/201, 188/201, 63/67, 190/201, 191/201, 64/67, 193/201, 194/201, 65/67, 196/201, 197/201, 66/67, 199/201, 200/201, 1; min diff = -0.0074603271 at a = 5/144 = 0.0347222222
+PASS  Q1a P(p<=a)-a is <= 0 at every one of the 1438 values that p can take, and its maximum is exactly 0, N2=1239, k=5
+PASS  Q1a the difference is exactly 0 at a=j/(N1+N2+1) for j=1..k+1 and at a=j/(N1+1) for j=174..201, and nowhere else, N2=1239, k=5 | 34 values with P(p<=a)=a
+PASS  Q1b count from the pmf == |stage-1 values| + |stage-2 values| - |common|, N2=1239, k=5 | 195 + 1245 - 2 = 1438; common values: ['1/3', '2/3']; gcd(201,1440) = 3; every value has a positive probability
+Q1c exact: k=0, P(p<=0.10/144) = 0.0004543389
+Q1c exact: k=0, P(p<=0.05) = 0.0497511441
+Q1c exact: k=0, P(p<=0.10) = 0.0995024876
+Q1c exact: k=5, P(p<=0.10/144) = 0.0004543389
+Q1c exact: k=5, P(p<=0.05) = 0.0493429081
+Q1c exact: k=5, P(p<=0.10) = 0.0995023693
+Q1c exact: k=10, P(p<=0.10/144) = 0.0004543389
+Q1c exact: k=10, P(p<=0.05) = 0.0461741808
+Q1c exact: k=10, P(p<=0.10) = 0.0994561700
+PASS  Q1c P(p<=0.10/144) equals 1/2201 for k=0, 5, 10
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=0, P(p<=0.10/144)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=0, P(p<=0.05)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=0, P(p<=0.10)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=5, P(p<=0.10/144)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=5, P(p<=0.05)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=5, P(p<=0.10)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=10, P(p<=0.10/144)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=10, P(p<=0.05)
+PASS  Q1c the comparison in floats selects the same values of p as the exact comparison, k=10, P(p<=0.10)
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=0, P(p<=0.10/144) | integral 0.0004543389, exact 0.0004543389
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=0, P(p<=0.05) | integral 0.0497511441, exact 0.0497511441
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=0, P(p<=0.10) | integral 0.0995024876, exact 0.0995024876
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=5, P(p<=0.10/144) | integral 0.0004543389, exact 0.0004543389
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=5, P(p<=0.05) | integral 0.0493429081, exact 0.0493429081
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=5, P(p<=0.10) | integral 0.0995023693, exact 0.0995023693
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=10, P(p<=0.10/144) | integral 0.0004543389, exact 0.0004543389
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=10, P(p<=0.05) | integral 0.0461741808, exact 0.0461741808
+PASS  Q1c numerical integration over U agrees with the exact value to 1e-8, k=10, P(p<=0.10) | integral 0.0994561700, exact 0.0994561700
+Q1d exact: pi=0.001, r=1, k=0: 0.1106812607
+Q1d exact: pi=0.001, r=1, k=5: 0.1106812607
+Q1d exact: pi=0.001, r=1, k=10: 0.1106812607
+Q1d exact: pi=0.001, r=1, one-stage: 0.1106812607
+Q1d exact: pi=0.001, r=5, k=0: 0.8149569124
+Q1d exact: pi=0.001, r=5, k=5: 0.9925717765
+Q1d exact: pi=0.001, r=5, k=10: 0.9925717856
+Q1d exact: pi=0.001, r=5, one-stage: 0.9925717856
+Q1d exact: pi=0.001, r=10, k=0: 0.8186488264
+Q1d exact: pi=0.001, r=10, k=5: 0.9999999173
+Q1d exact: pi=0.001, r=10, k=10: 0.9999999870
+Q1d exact: pi=0.001, r=10, one-stage: 0.9999999870
+Q1d exact: pi=0.003, r=1, k=0: 0.0013469401
+Q1d exact: pi=0.003, r=1, k=5: 0.0013469401
+Q1d exact: pi=0.003, r=1, k=10: 0.0013469401
+Q1d exact: pi=0.003, r=1, one-stage: 0.0013469401
+Q1d exact: pi=0.003, r=5, k=0: 0.3324461518
+Q1d exact: pi=0.003, r=5, k=5: 0.5106985875
+Q1d exact: pi=0.003, r=5, k=10: 0.5106986699
+Q1d exact: pi=0.003, r=5, one-stage: 0.5106986699
+Q1d exact: pi=0.003, r=10, k=0: 0.5475636843
+Q1d exact: pi=0.003, r=10, k=5: 0.9966259159
+Q1d exact: pi=0.003, r=10, k=10: 0.9966565531
+Q1d exact: pi=0.003, r=10, one-stage: 0.9966565531
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=1, k=0 | 0.1106812607
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=1, k=5 | 0.1106812607
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=1, k=10 | 0.1106812607
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=1, one-stage | 0.1106812607
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=5, k=0 | 0.8149569124
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=5, k=5 | 0.9925717765
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=5, k=10 | 0.9925717856
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=5, one-stage | 0.9925717856
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=10, k=0 | 0.8186488264
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=10, k=5 | 0.9999999173
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=10, k=10 | 0.9999999870
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.001, r=10, one-stage | 0.9999999870
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=1, k=0 | 0.0013469401
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=1, k=5 | 0.0013469401
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=1, k=10 | 0.0013469401
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=1, one-stage | 0.0013469401
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=5, k=0 | 0.3324461518
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=5, k=5 | 0.5106985875
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=5, k=10 | 0.5106986699
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=5, one-stage | 0.5106986699
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=10, k=0 | 0.5475636843
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=10, k=5 | 0.9966259159
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=10, k=10 | 0.9966565531
+PASS  Q1d library floats agree with exact to 1e-10, pi=0.003, r=10, one-stage | 0.9966565531
+simulated (direct): seed 20261212, draws 400000, ties between the observed value and a copy: 0
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.10/144) | simulated 0.000423, exact 0.000454, tolerance 0.000135
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.05) | simulated 0.049888, exact 0.049751, tolerance 0.001375
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.10) | simulated 0.099712, exact 0.099502, tolerance 0.001893
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.10/144) | simulated 0.000423, exact 0.000454, tolerance 0.000135
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.05) | simulated 0.049500, exact 0.049343, tolerance 0.001370
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.10) | simulated 0.099712, exact 0.099502, tolerance 0.001893
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.10/144) | simulated 0.000423, exact 0.000454, tolerance 0.000135
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.05) | simulated 0.046148, exact 0.046174, tolerance 0.001327
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.10) | simulated 0.099672, exact 0.099456, tolerance 0.001893
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.10/144) | simulated 0.000663, exact 0.000694, tolerance 0.000167
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.05) | simulated 0.049537, exact 0.049384, tolerance 0.001370
+PASS  Q1 null, simulated (direct, seed 20261212, 400000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.10) | simulated 0.099712, exact 0.099502, tolerance 0.001893
+simulated (direct, seed 20261212, 400000 draws): N2=2000, k=0: largest simulated P(p<=a)-a over a=0.001..0.999 is +0.000652 (noise allowance about 0.003162)
+simulated (direct, seed 20261212, 400000 draws): N2=2000, k=5: largest simulated P(p<=a)-a over a=0.001..0.999 is +0.000652 (noise allowance about 0.003162)
+simulated (direct, seed 20261212, 400000 draws): N2=2000, k=10: largest simulated P(p<=a)-a over a=0.001..0.999 is +0.000652 (noise allowance about 0.003162)
+simulated (direct, seed 20261212, 400000 draws): N2=1239, k=5: largest simulated P(p<=a)-a over a=0.001..0.999 is +0.000652 (noise allowance about 0.003162)
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.10/144) | simulated 0.000457, exact 0.000454, tolerance 0.000027
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.05) | simulated 0.049743, exact 0.049751, tolerance 0.000275
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=0, P(p<=0.10) | simulated 0.099452, exact 0.099502, tolerance 0.000379
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.10/144) | simulated 0.000457, exact 0.000454, tolerance 0.000027
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.05) | simulated 0.049330, exact 0.049343, tolerance 0.000274
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=5, P(p<=0.10) | simulated 0.099452, exact 0.099502, tolerance 0.000379
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.10/144) | simulated 0.000457, exact 0.000454, tolerance 0.000027
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.05) | simulated 0.046145, exact 0.046174, tolerance 0.000265
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=2000, k=10, P(p<=0.10) | simulated 0.099407, exact 0.099456, tolerance 0.000379
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.10/144) | simulated 0.000692, exact 0.000694, tolerance 0.000033
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.05) | simulated 0.049364, exact 0.049384, tolerance 0.000274
+PASS  Q1 null, simulated (mixture, seed 20261213, 10000000 draws) within 4 standard errors of exact: N2=1239, k=5, P(p<=0.10) | simulated 0.099452, exact 0.099502, tolerance 0.000379
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=1, k=0 | simulated 0.1106094, exact 0.1106813, tolerance 0.0003968
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=1, k=5 | simulated 0.1106094, exact 0.1106813, tolerance 0.0003968
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=1, k=10 | simulated 0.1106094, exact 0.1106813, tolerance 0.0003968
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=1, k=one | simulated 0.1106094, exact 0.1106813, tolerance 0.0003968
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=5, k=0 | simulated 0.8149142, exact 0.8149569, tolerance 0.0004912
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=5, k=5 | simulated 0.9925678, exact 0.9925718, tolerance 0.0001086
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=5, k=10 | simulated 0.9925678, exact 0.9925718, tolerance 0.0001086
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=5, k=one | simulated 0.9925678, exact 0.9925718, tolerance 0.0001086
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=10, k=0 | simulated 0.8186059, exact 0.8186488, tolerance 0.0004874
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=10, k=5 | simulated 1.0000000, exact 0.9999999, tolerance 0.0000004
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=10, k=10 | simulated 1.0000000, exact 1.0000000, tolerance 0.0000001
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.001, r=10, k=one | simulated 1.0000000, exact 1.0000000, tolerance 0.0000001
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=1, k=0 | simulated 0.0013276, exact 0.0013469, tolerance 0.0000464
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=1, k=5 | simulated 0.0013276, exact 0.0013469, tolerance 0.0000464
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=1, k=10 | simulated 0.0013276, exact 0.0013469, tolerance 0.0000464
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=1, k=one | simulated 0.0013276, exact 0.0013469, tolerance 0.0000464
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=5, k=0 | simulated 0.3324701, exact 0.3324462, tolerance 0.0005959
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=5, k=5 | simulated 0.5106095, exact 0.5106986, tolerance 0.0006323
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=5, k=10 | simulated 0.5106097, exact 0.5106987, tolerance 0.0006323
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=5, k=one | simulated 0.5106097, exact 0.5106987, tolerance 0.0006323
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=10, k=0 | simulated 0.5474993, exact 0.5475637, tolerance 0.0006296
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=10, k=5 | simulated 0.9966287, exact 0.9966259, tolerance 0.0000734
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=10, k=10 | simulated 0.9966602, exact 0.9966566, tolerance 0.0000730
+PASS  Q1d simulated (seed 20261214, 10000000 draws) within 4 standard errors of exact: pi=0.003, r=10, k=one | simulated 0.9966602, exact 0.9966566, tolerance 0.0000730
+
+==================== Q2 ====================
+PASS  Q2a pmf sums to 1
+Q2a: mean 12; q05 7; q95 17; P(X<=6) 0.0308372838; P(X<=5) 0.0121061700; P(X<=7) 0.0669615748; P(X<=16) 0.9227613726; P(X<=17) 0.9573027006
+PASS  Q2a library: ppf(0.05), ppf(0.95), cdf(6) agree | library: 7.0, 17.0, 0.0308372838
+PASS  Q2b n* is the same with float arithmetic, p=0.10 | exact 300, float 300
+PASS  Q2b P(30<=X<=n-30) is nondecreasing in n for n=1..541 and stays >=0.95 from the first n on, p=0.10
+Q2b p=0.10: n*=300; P(X<30)=0.47185757; P(both)=0.52814243; first n=391 (0.94996824 -> 0.95159879)
+PASS  Q2b library values agree, p=0.10 | library: 0.47185757, 0.52814243, first n 391
+PASS  Q2b n* is the same with float arithmetic, p=0.20 | exact 150, float 150
+PASS  Q2b P(30<=X<=n-30) is nondecreasing in n for n=1..343 and stays >=0.95 from the first n on, p=0.20
+Q2b p=0.20: n*=150; P(X<30)=0.46745663; P(both)=0.53254337; first n=193 (0.94936464 -> 0.95280235)
+PASS  Q2b library values agree, p=0.20 | library: 0.46745663, 0.53254337, first n 193
+PASS  Q2b n* is the same with float arithmetic, p=0.25 | exact 120, float 120
+PASS  Q2b P(30<=X<=n-30) is nondecreasing in n for n=1..303 and stays >=0.95 from the first n on, p=0.25
+Q2b p=0.25: n*=120; P(X<30)=0.46500161; P(both)=0.53499839; first n=153 (0.94738444 -> 0.95192873)
+PASS  Q2b library values agree, p=0.25 | library: 0.46500161, 0.53499839, first n 153
+PASS  Q2b n* is the same with float arithmetic, p=0.30 | exact 100, float 100
+PASS  Q2b P(30<=X<=n-30) is nondecreasing in n for n=1..277 and stays >=0.95 from the first n on, p=0.30
+Q2b p=0.30: n*=100; P(X<30)=0.46233974; P(both)=0.53766026; first n=127 (0.94928094 -> 0.95469612)
+PASS  Q2b library values agree, p=0.30 | library: 0.46233974, 0.53766026, first n 127
+PASS  Q2b n* is the same with float arithmetic, p=0.50 | exact 60, float 60
+PASS  Q2b P(30<=X<=n-30) is nondecreasing in n for n=1..227 and stays >=0.95 from the first n on, p=0.50
+Q2b p=0.50: n*=60; P(X<30)=0.44871091; P(both)=0.10257817; first n=77 (0.94954759 -> 0.96046047)
+PASS  Q2b library values agree, p=0.50 | library: 0.44871091, 0.10257817, first n 77
+
+==================== Q3 ====================
+p=0.35, n=90: exact product 31.50; half up 32; the double nearest to p is 0.34999999999999997779553950749686919152736663818359375; float product repr 31.499999999999996 = 31.499999999999996447286321199499070644378662109375; plus 0.5 = 31.999999999999996447286321199499070644378662109375; floor = 31; built-in round(float product) = 31
+PASS  Q3 the double product is the correctly rounded product of the doubles, p=0.35, n=90 | exact product of the double p with n: 31.49999999999999800159855567
+p=0.29, n=50: exact product 14.50; half up 15; the double nearest to p is 0.289999999999999980015985556747182272374629974365234375; float product repr 14.499999999999998 = 14.4999999999999982236431605997495353221893310546875; plus 0.5 = 14.9999999999999982236431605997495353221893310546875; floor = 14; built-in round(float product) = 14
+PASS  Q3 the double product is the correctly rounded product of the doubles, p=0.29, n=50 | exact product of the double p with n: 14.49999999999999900079927784
+p=0.50, n=5: exact product 2.50; half up 3; the double nearest to p is 0.5; float product repr 2.5 = 2.5; plus 0.5 = 3; floor = 3; built-in round(float product) = 2
+PASS  Q3 the double product is the correctly rounded product of the doubles, p=0.50, n=5 | exact product of the double p with n: 2.5
+round(2.5) = 2 ; round(3.5) = 4 ; round(0.5) = 0
+PASS  Q3 round(2.5) is 2 and round(3.5) is 4 (half to even)
+
+==================== Q4 ====================
+PASS  Q4a 30 days are enough for 730 requests and 29 days are not
+Q4a: 730 requests -> 30 days
+PASS  Q4a 59 days are enough for 1460 requests and 58 days are not
+Q4a: 1460 requests -> 59 days
+PASS  Q4a 88 days are enough for 2190 requests and 87 days are not
+Q4a: 2190 requests -> 88 days
+PASS  Q4a 30 days are enough for 750 requests and 29 days are not
+Q4a: 750 requests -> 30 days
+PASS  Q4a 60 days are enough for 1500 requests and 59 days are not
+Q4a: 1500 requests -> 60 days
+PASS  Q4a 90 days are enough for 2250 requests and 89 days are not
+Q4a: 2250 requests -> 90 days
+PASS  Q4a 60 days are enough for 1480 requests and 59 days are not
+Q4a: 1480 requests -> 60 days
+PASS  Q4a 89 days are enough for 2210 requests and 88 days are not
+Q4a: 2210 requests -> 89 days
+Q4b: reading A (the one taken): 20 requests of the 750 requests of the 30 days are held back: 1 per company -> 730 (left over 0)
+Q4b: reading A (the one taken): 20 requests of the 750 requests of the 30 days are held back: 2 per company -> 365 (left over 0)
+Q4b: reading A (the one taken): 20 requests of the 750 requests of the 30 days are held back: 3 per company -> 243 (left over 1)
+Q4b: reading B: the requests of 20 of the 30 days are held back (10 days are left): 1 per company -> 250 (left over 0)
+Q4b: reading B: the requests of 20 of the 30 days are held back (10 days are left): 2 per company -> 125 (left over 0)
+Q4b: reading B: the requests of 20 of the 30 days are held back (10 days are left): 3 per company -> 83 (left over 1)
+Q4b: reading C: 20 of the 25 requests of every day are held back (5 per day are left): 1 per company -> 150 (left over 0)
+Q4b: reading C: 20 of the 25 requests of every day are held back (5 per day are left): 2 per company -> 75 (left over 0)
+Q4b: reading C: 20 of the 25 requests of every day are held back (5 per day are left): 3 per company -> 50 (left over 0)
+
+==================== Q5 ====================
+PASS  Q5a the squared standard errors are exactly 1/100 and 4/100
+Q5: (a) n = 100, 400; SE = 0.1, 0.2; (b) n = 29.411765, 470.588235; SE = 0.18439088914585774, 0.18439088914585774; (c) var a = 1/80 = 0.0125, var b = 17/1000 = 0.017; integer b: 0.01711326
+PASS  Q5c brute force over all integer splits n_1=1..499: the variance is smallest at n_1=100 | best n_1 = 100, variance 1/80
+PASS  Q5c brute force: the integer split with the closest standard errors is n_1=29 (500/17 = 29.41) | closest n_1 = 29
+PASS  Q5b the two standard errors are equal exactly (S_h^2/n_h equal)
+PASS  Q5d numeric: cost of the formula allocation equals the budget; its variance equals (sum W_h S_h sqrt(c_h))^2/C; none of 20000 random allocations of the same cost (seed 20261216) has a smaller variance | n_h = [387.0968, 290.3226, 161.2903], variance 0.0039547325, formula 0.0039547325, random allocations that beat it: 0
+PASS  Q5d numeric: a constrained optimiser (SLSQP) lands on the formula allocation | optimiser: [387.096, 290.323, 161.29]
+
+==================== Q6 ====================
+PASS  Q6a the determinant of d(m,w)/d(y_H,y_L) is -1, of the inverse map -1, and the two matrices are inverse to each other
+PASS  Q6a/b numeric: a normal density for (m,w) and the transformed normal for (y_H,y_L) are equal at corresponding points; numpy determinant -1 | e.g. 0.101038193961 and 0.101038193961
+Q6a simulated (seed 20261215, 4000000 draws of a non-normal forecast): box-average density around the point in (m,w): 0.13823; around the corresponding point in (y_H,y_L): 0.13750; density at the point: 0.13886
+PASS  Q6a simulated: the box-average densities in the two coordinate systems are within 3 percent of each other and of the density at the point (boxes of side 0.5, so only approximate)
+PASS  Q6c numeric: with rho=0.6 joint and sum of marginals differ by the stated term; with rho=0 they are equal | rho=0.6: joint -0.995514, sum of marginals -1.141410, gap 0.145895; rho=0: joint -1.141410
+PASS  Q6d numeric: share on w<0 by integration of the joint density equals Phi(-mu_w/sigma_w); the renormalised density integrates to 1 over w>=0 | formula 0.10564977, integral 0.10564977, mass of the renormalised density 1.00000000
+PASS  Q6d simulated (seed 20261217, 2000000 draws): share on w<0 within 4 standard errors | simulated 0.105499, formula 0.105650, tolerance 0.000869
+PASS  Q6d numeric: score gain of the renormalised density equals -log10(1-share) | gain 0.048492 at share 0.105650
+Q6d examples of -log10(1-share): {0.01: 0.0044, 0.05: 0.0223, 0.1: 0.0458, 0.5: 0.301}
+PASS  Q6e numeric: with c=100.0 the joint score changes by -2*log10(c) and a marginal score by -log10(c) | joint change -4.000000, marginal change -2.000000
+PASS  Q6e numeric: with c=0.001 the joint score changes by -2*log10(c) and a marginal score by -log10(c) | joint change 6.000000, marginal change 3.000000
+PASS  Q6e numeric: with c=7.5 the joint score changes by -2*log10(c) and a marginal score by -log10(c) | joint change -1.750123, marginal change -0.875061
+
+==================== Q7 ====================
+Q7b: Kish = 13230/121 = 109.33884298; sum w = 63000; sum w^2 = 36300000
+PASS  Q7b second route: 1/sum of squared normalised weights
+PASS  Q7b third route: n/(1+cv^2) with cv the coefficient of variation of the weights (population form)
+Q7a simulated (seed 20261218, 40000 samples of n=150 independent units): variance of D over the samples 0.011488; mean of v(D) without factor 0.011183; with factor n/(n-1) 0.011258
+PASS  Q7a simulated: the mean of v(D) (with factor) is within 3 percent of the variance of D over the samples | ratio 0.9800; without factor 0.9734
+PASS  Q7a with equal weights the estimator with the factor equals s^2/n
+
+==================== Q8 ====================
+Q8 small frame: N_h = [7, 8, 9], T_h = [1, 2, 2], R_h = [6, 6, 7], n_h = [4, 3, 5], j_h = [2, 1, 3]; stratum means ['4', '13', '95/3']; frame mean 139/8 = 17.375000
+PASS  Q8a enumeration of all 5040 outcomes, stratum 1: P(in the observed sample) = n_h/N_h for every company | n_h/N_h = 4/7; n_h/R_h = 2/3
+PASS  Q8c enumeration, stratum 1: P(among the first j_h) = j_h/N_h for every company | j_h/N_h = 2/7
+PASS  Q8 enumeration, stratum 1: the expected mean of the n_h sampled and of the first j_h observed both equal the mean of all N_h companies
+PASS  Q8a enumeration of all 20160 outcomes, stratum 2: P(in the observed sample) = n_h/N_h for every company | n_h/N_h = 3/8; n_h/R_h = 1/2
+PASS  Q8c enumeration, stratum 2: P(among the first j_h) = j_h/N_h for every company | j_h/N_h = 1/8
+PASS  Q8 enumeration, stratum 2: the expected mean of the n_h sampled and of the first j_h observed both equal the mean of all N_h companies
+PASS  Q8a enumeration of all 181440 outcomes, stratum 3: P(in the observed sample) = n_h/N_h for every company | n_h/N_h = 5/9; n_h/R_h = 5/7
+PASS  Q8c enumeration, stratum 3: P(among the first j_h) = j_h/N_h for every company | j_h/N_h = 1/3
+PASS  Q8 enumeration, stratum 3: the expected mean of the n_h sampled and of the first j_h observed both equal the mean of all N_h companies
+Q8 exact expectations in the small frame (frame mean 17.375000): complete sample, weights N_h/n_h: 17.375000; weights R_h/n_h: 17.035088; first j_h only, weights N_h/j_h: 17.375000; R_h/j_h: 17.035088; R_h/n_h: 18.586957; N_h/n_h: 18.991354
+PASS  Q8b small frame: with weights N_h/n_h the expectation is the frame mean; with R_h/n_h it is not (T_h/N_h differs between the strata) | T_h/N_h = ['1/7', '1/4', '2/9']
+PASS  Q8c small frame: with weights N_h/j_h the expectation is the frame mean; with R_h/j_h, R_h/n_h and N_h/n_h it is not
+PASS  Q8b with N_h = 5, 10, 20 (all multiples of 5, T_h/N_h = 0.2 in every stratum): weights R_h/n_h and N_h/n_h give the same weighted mean for 200 random data sets (seed 20261220)
+PASS  Q8c small frame with j_2=0: the weighted mean with N_h/j_h has the mean of the covered strata as expectation, not the frame mean | expectation 19.562500, frame mean 17.375000
+PASS  Q8b for N_h=1..200: round-half-up(0.20*N_h)/N_h equals 0.20 exactly if and only if N_h is a multiple of 5
+PASS  Q8b for N_h=1..100000: floor(0.20*N_h+0.5) in doubles equals the exact half-up rounding (0.20*N_h is never a half)
+Q8b: T_h/N_h for N_h = 1..12: [(1, '0'), (2, '0'), (3, '1/3'), (4, '1/4'), (5, '1/5'), (6, '1/6'), (7, '1/7'), (8, '1/4'), (9, '2/9'), (10, '1/5'), (11, '2/11'), (12, '1/6')] ; largest |T_h - 0.2 N_h| for N_h <= 200: 2/5
+PASS  Q8b for N_h=1..200: |T_h/N_h - 0.20| <= 0.4/N_h
+PASS  Q8 simulated (seed 20261219, 200000 replications of the whole design, weights applied unit by unit): mean of the weighted mean, complete N/n, within 4 standard errors of the exact expectation | simulated 17.37274, exact expectation 17.37500, frame mean 17.37500, tolerance 0.00738
+PASS  Q8 simulated (seed 20261219, 200000 replications of the whole design, weights applied unit by unit): mean of the weighted mean, complete R/n, within 4 standard errors of the exact expectation | simulated 17.03300, exact expectation 17.03509, frame mean 17.37500, tolerance 0.00719
+PASS  Q8 simulated (seed 20261219, 200000 replications of the whole design, weights applied unit by unit): mean of the weighted mean, partial N/j, within 4 standard errors of the exact expectation | simulated 17.37445, exact expectation 17.37500, frame mean 17.37500, tolerance 0.01326
+PASS  Q8 simulated (seed 20261219, 200000 replications of the whole design, weights applied unit by unit): mean of the weighted mean, partial R/j, within 4 standard errors of the exact expectation | simulated 17.03465, exact expectation 17.03509, frame mean 17.37500, tolerance 0.01287
+PASS  Q8 simulated (seed 20261219, 200000 replications of the whole design, weights applied unit by unit): mean of the weighted mean, partial R/n, within 4 standard errors of the exact expectation | simulated 18.58826, exact expectation 18.58696, frame mean 17.37500, tolerance 0.01263
+
+rows written: 132 (plus the header) to /home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/2026-12-11 13-39 Check of the accepted plan against the audit and survey of Stage 3 (reports of the AI)/helper output, not yet checked/blind derivations set 2.tsv
+simulations: run
+checks run: 188; passed: 188; failed: 0
+
+real	0m30.993s
+user	0m32.043s
+sys	0m1.274s

@@ -1,25 +1,26 @@
-"""Pure-function G1-19 scoring, invertible (m, w) target decomposition, IPW per-company mean log10 likelihood Score, cheapest-within-50%-bound winner selection, and log-return percentage-point MAE/RMSE diagnostics.
+"""Pure-function G1-19 scoring, invertible (m, w) target decomposition, IPW per-company mean log10 likelihood Score, realized partial-batch IPW weights, exact integer/Fraction BH/BY FDR, cheapest-within-50%-bound winner selection, and log-return percentage-point MAE/RMSE diagnostics.
 
-Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Section 7.5 and Student Entry 163 finalized G1-19 specifications.
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Section 7.5 and Student Entry 163 finalized G1-19 specifications; hardened on 2026-12-11 following independent audit verification (identical-company-set guard, Plan line 521 exact tie-break order, dynamic realized-sample IPW weights for partial batches, and exact rational BH/BY multiple-testing step).
 """
+from fractions import Fraction
 import math
 
 Z_50PCT_TWO_SIDED = 0.6744897501960817  # Phi^{-1}(0.75) for 50% paired-difference uncertainty band
 
 
 def compute_midpoint_and_gap_target(adj_high, adj_low, adj_anchor):
-    """Computes the invertible scale-free (m, w) target representation with |det J| = 1.
+    """Computes the invertible scale-free (m, w) target representation with |det J| = 1 using natural logarithms (ln).
 
-    Definitions:
-      y_high = log(adj_high / adj_anchor)
-      y_low  = log(adj_low  / adj_anchor)
-      m      = 0.5 * (y_high + y_low) = 0.5 * log((adj_high * adj_low) / adj_anchor**2)   [scale-free directional return]
-      w      = y_high - y_low         = log(adj_high / adj_low) >= 0                      [scale-free high-low amplitude / gap]
+    Definitions (all logs are natural logarithm `math.log` = ln; `adj_*` must be split-adjusted ONLY, never dividend-adjusted):
+      y_high = ln(adj_high / adj_anchor)
+      y_low  = ln(adj_low  / adj_anchor)
+      m      = 0.5 * (y_high + y_low) = 0.5 * ln((adj_high * adj_low) / adj_anchor**2)   [scale-free directional return]
+      w      = y_high - y_low         = ln(adj_high / adj_low) >= 0                      [scale-free high-low amplitude / gap]
 
     Because the linear map (y_high, y_low) -> (m, w) has Jacobian matrix [[0.5, 0.5], [1, -1]]
     whose determinant is -1 (|det J| = 1), any continuous joint density p(y_high, y_low) has the
     EXACT SAME joint log10 likelihood Score as p(m, w), while cleanly decomposing direction (m)
-    from scale-, currency-, and split-invariant high-low amplitude (w). Pure function.
+    from scale-, currency-, and split-invariant high-low amplitude (w >= 0). Pure function.
     """
     h, lo, a = float(adj_high), float(adj_low), float(adj_anchor)
     if h <= 0.0 or lo <= 0.0 or a <= 0.0 or lo > h:
@@ -34,6 +35,7 @@ def compute_midpoint_and_gap_target(adj_high, adj_low, adj_anchor):
         "m_direction": m,
         "w_gap": w,
         "abs_jacobian_det": 1.0,
+        "log_base": "e",
     }
 
 
@@ -46,13 +48,103 @@ def invert_midpoint_and_gap_target(m_direction, w_gap):
     return m + 0.5 * w_clamped, m - 0.5 * w_clamped
 
 
+def compute_realized_stratum_ipw_weights(observed_entity_ids, entity_master_rows, *, side="train_company", weight_basis="train"):
+    """Computes realized stratum inclusion probabilities and IPW weights strictly from the companies ACTUALLY observed/scored (fixes partial-batch weight bias S-6 and clarifies N_h/n_h vs R_h/n_h per Section 5.11).
+
+    `weight_basis`:
+      - 'train' (default): w_i = R_h / n_obs_h (inverse realized draw probability within the stratum's `side` pool).
+      - 'frame':           w_i = N_h / n_obs_h (weights directly to whole-frame stratum size N_h; differs from 'train' by <= 0.52% across the 26 strata due to half-up test rounding).
+    Returns realized `draw_prob_by_company`, `ipw_weight_by_company`, covered/missing strata lists, covered frame share, and an explicit scope notice whenever any stratum has zero observed companies. Pure function.
+    """
+    if weight_basis not in ("train", "frame"):
+        raise ValueError(f"weight_basis must be 'train' or 'frame', got {weight_basis!r}")
+    obs_set = {str(e) for e in observed_entity_ids}
+    if not obs_set:
+        raise ValueError("observed_entity_ids must be non-empty")
+
+    by_id = {}
+    stratum_side_counts = {}
+    stratum_frame_counts = {}
+    for row in entity_master_rows:
+        eid = str(row["entity_id"])
+        sid = str(row["sampling_stratum_id"])
+        by_id[eid] = row
+        stratum_frame_counts[sid] = stratum_frame_counts.get(sid, 0) + 1
+        if row.get("side") == side:
+            stratum_side_counts[sid] = stratum_side_counts.get(sid, 0) + 1
+
+    obs_by_stratum = {}
+    for eid in sorted(obs_set):
+        if eid not in by_id:
+            raise ValueError(f"Observed entity_id {eid!r} not found in entity_master_rows")
+        row = by_id[eid]
+        if row.get("side") != side:
+            raise ValueError(f"Observed entity_id {eid!r} has side={row.get('side')!r}, expected {side!r}")
+        sid = str(row["sampling_stratum_id"])
+        obs_by_stratum.setdefault(sid, []).append(eid)
+
+    all_strata = sorted(stratum_side_counts)
+    covered_strata = sorted(obs_by_stratum)
+    missing_strata = [s for s in all_strata if s not in obs_by_stratum]
+
+    draw_prob_by_company = {}
+    ipw_weight_by_company = {}
+    stratum_details = {}
+    for sid in covered_strata:
+        eids = obs_by_stratum[sid]
+        n_obs = len(eids)
+        r_h = stratum_side_counts[sid]
+        n_h = stratum_frame_counts[sid]
+        denom = float(r_h if weight_basis == "train" else n_h)
+        p_realized = n_obs / denom
+        w_realized = denom / n_obs
+        for eid in eids:
+            draw_prob_by_company[eid] = p_realized
+            ipw_weight_by_company[eid] = w_realized
+        stratum_details[sid] = {
+            "n_observed": n_obs,
+            "n_side_pool": r_h,
+            "n_frame_total": n_h,
+            "realized_draw_prob": p_realized,
+            "realized_ipw_weight": w_realized,
+        }
+
+    total_side = sum(stratum_side_counts.values())
+    covered_side = sum(stratum_side_counts[s] for s in covered_strata)
+    total_frame = sum(stratum_frame_counts.values())
+    covered_frame = sum(stratum_frame_counts[s] for s in covered_strata)
+    is_partial = len(missing_strata) > 0
+    scope_statement = (
+        f"Partial-frame estimate covering {len(covered_strata)}/{len(all_strata)} strata "
+        f"({covered_side}/{total_side} {side} entities; {len(missing_strata)} strata unobserved and excluded from numerator/denominator)."
+        if is_partial
+        else f"Full-frame coverage across all {len(all_strata)} strata ({covered_side}/{total_side} {side} entities)."
+    )
+    return {
+        "weight_basis": weight_basis,
+        "side": side,
+        "n_observed_companies": len(obs_set),
+        "covered_strata": covered_strata,
+        "missing_strata": missing_strata,
+        "covered_side_entities": covered_side,
+        "total_side_entities": total_side,
+        "covered_frame_entities": covered_frame,
+        "total_frame_entities": total_frame,
+        "is_partial_frame": is_partial,
+        "scope_statement": scope_statement,
+        "draw_prob_by_company": draw_prob_by_company,
+        "ipw_weight_by_company": ipw_weight_by_company,
+        "stratum_details": stratum_details,
+    }
+
+
 def compute_ipw_company_mean_score(entry_log10_scores_by_company, draw_prob_by_company):
     """Computes IPW per-company mean log10 likelihood Score.
 
     Step 1: Within each company i, average entry log10 likelihood scores over observed months: s_i = mean_t(score_{i,t}).
     Step 2: Weight company means by inverse draw probability w_i = 1 / draw_prob_i:
             Score_IPW = sum_i(w_i * s_i) / sum_i(w_i).
-    Also computes the Kish effective company count n_eff = (sum w_i)^2 / sum(w_i^2) and equal-per-company mean.
+    Also computes the Kish effective company count n_eff = (sum w_i)^2 / sum(w_i^2) (distinct from correlation design-effect n_eff) and equal-per-company mean.
     Pure function.
     """
     company_means = {}
@@ -71,27 +163,37 @@ def compute_ipw_company_mean_score(entry_log10_scores_by_company, draw_prob_by_c
     w_sq_sum = sum(w * w for w in weights.values())
     ipw_score = sum(weights[c] * company_means[c] for c in company_means) / w_sum
     equal_company_score = sum(company_means.values()) / len(company_means)
-    n_eff = (w_sum * w_sum) / w_sq_sum
+    n_eff_kish = (w_sum * w_sum) / w_sq_sum
     return {
         "ipw_company_mean_score": ipw_score,
         "equal_company_mean_score": equal_company_score,
         "n_companies": len(company_means),
-        "n_eff": n_eff,
+        "n_eff": n_eff_kish,
+        "n_eff_kish": n_eff_kish,
         "company_means": company_means,
     }
 
 
-def compute_paired_score_difference_se(company_means_candidate, company_means_best, draw_prob_by_company):
+def compute_paired_score_difference_se(company_means_candidate, company_means_best, draw_prob_by_company, *, require_identical_sets=True):
     """Computes IPW paired difference d = Score(candidate) - Score(best) and its company-clustered IPW standard error SE(d).
 
-    Using identical company sets C:
+    Using identical company sets C (enforced by default via `require_identical_sets=True`):
       d_i = s_{cand,i} - s_{best,i}
       w_i = 1 / draw_prob_i,  W = sum_i w_i
       d_hat = sum_i (w_i * d_i) / W
       SE(d_hat) = sqrt( (n / (n - 1)) * sum_i (w_i / W)^2 * (d_i - d_hat)^2 )
     Pure function.
     """
-    common = sorted(set(company_means_candidate) & set(company_means_best))
+    set_cand = set(company_means_candidate)
+    set_best = set(company_means_best)
+    if require_identical_sets and set_cand != set_best:
+        only_cand = len(set_cand - set_best)
+        only_best = len(set_best - set_cand)
+        raise ValueError(
+            f"Candidate and best models must be scored on identical company sets "
+            f"(candidate-only={only_cand}, best-only={only_best}, shared={len(set_cand & set_best)})"
+        )
+    common = sorted(set_cand & set_best)
     n = len(common)
     if n < 2:
         raise ValueError(f"Need at least 2 common companies for paired SE, got {n}")
@@ -110,46 +212,64 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
       - `model_id` (str)
       - `cost_rank` (float/int; lower is cheaper/simpler, e.g., collection cost / parameter count)
       - `company_means` (dict[entity_id -> mean log10 likelihood Score])
+      - `n_families` (optional int, default 0; used as Plan line 521 exact-tie breaker after `cost_rank` and before alphabetical `model_id`)
 
-    Rule (G1-19):
-      1. Identify `strictly_highest_score_model` with maximum IPW per-company mean log10 likelihood Score (diagnostic only).
-      2. For every candidate i, compute paired difference d_i = Score(i) - Score(best) <= 0 and paired SE(d_i) on identical companies.
-         (For `best` itself, d_best = 0 and SE(d_best) = 0, so it is always inside the band.)
-      3. Candidate i is treated as tied with `best` iff |d_i| <= z_bound * SE(d_i) (where z_bound = 0.67448975 for 50% bound).
-      4. Winner = candidate inside the tie band with minimum `cost_rank` (tie-broken by highest IPW Score, then model_id).
+    Enforces G1-19 identical-company-set invariant across ALL candidates (raises ValueError if any candidate's company set differs).
+    Exact-tie precedence (Version 4 Section 7.5 line 521):
+      - Selecting `best`: highest full-precision IPW Score -> lowest `cost_rank` -> fewest `n_families` -> alphabetical `model_id` (A before Z).
+      - Selecting `winner` inside the 50% paired-difference tie band: lowest `cost_rank` -> fewest `n_families` -> highest IPW Score -> alphabetical `model_id`.
     Pure function.
     """
     if not candidate_records:
         raise ValueError("candidate_records must be non-empty")
+
+    ref_company_set = set(candidate_records[0]["company_means"])
+    if not ref_company_set:
+        raise ValueError("company_means must be non-empty for every candidate")
+    if len(candidate_records) >= 2 and len(ref_company_set) < 2:
+        raise ValueError(f"Need at least 2 common companies to compare multiple candidates, got {len(ref_company_set)}")
+    for idx, rec in enumerate(candidate_records[1:], start=1):
+        cset = set(rec["company_means"])
+        if cset != ref_company_set:
+            raise ValueError(
+                f"All candidates must be scored on identical company sets: candidate[{idx}] ({rec.get('model_id')!r}) "
+                f"differs from candidate[0] ({candidate_records[0].get('model_id')!r}) "
+                f"(shared={len(cset & ref_company_set)}, cand0_only={len(ref_company_set - cset)}, cand{idx}_only={len(cset - ref_company_set)})"
+            )
+
     scored = []
     for rec in candidate_records:
         cmeans = rec["company_means"]
-        weights = {c: 1.0 / float(draw_prob_by_company[c]) for c in cmeans}
+        weights = {c: 1.0 / float(draw_prob_by_company[c]) for c in ref_company_set}
         w_sum = sum(weights.values())
-        ipw_score = sum(weights[c] * float(cmeans[c]) for c in cmeans) / w_sum
+        ipw_score = sum(weights[c] * float(cmeans[c]) for c in ref_company_set) / w_sum
         scored.append({
             "model_id": str(rec["model_id"]),
             "cost_rank": float(rec["cost_rank"]),
+            "n_families": int(rec.get("n_families", 0)),
             "ipw_score": ipw_score,
             "company_means": cmeans,
         })
 
-    # Step 1: Strictly highest mean log10 likelihood Score (diagnostic only!)
-    best = max(scored, key=lambda r: (r["ipw_score"], -r["cost_rank"], r["model_id"]))
+    # Step 1: Strictly highest mean log10 likelihood Score (diagnostic only; Plan line 521 tie order: lowest cost -> fewest families -> alphabetical A..Z)
+    best = min(scored, key=lambda r: (-r["ipw_score"], r["cost_rank"], r["n_families"], r["model_id"]))
 
-    # Step 2-3: Evaluate 50% paired-difference tie band against `best`
+    # Step 2-3: Evaluate 50% paired-difference tie band against `best` on identical company set
     ladder_rows = []
     tied = []
     for rec in scored:
         if rec["model_id"] == best["model_id"]:
             d_hat, se_hat, inside = 0.0, 0.0, True
         else:
-            pair = compute_paired_score_difference_se(rec["company_means"], best["company_means"], draw_prob_by_company)
+            pair = compute_paired_score_difference_se(
+                rec["company_means"], best["company_means"], draw_prob_by_company, require_identical_sets=True
+            )
             d_hat, se_hat = pair["paired_diff"], pair["paired_se"]
             inside = abs(d_hat) <= float(z_bound) * se_hat
         row = {
             "model_id": rec["model_id"],
             "cost_rank": rec["cost_rank"],
+            "n_families": rec["n_families"],
             "ipw_score": rec["ipw_score"],
             "paired_diff_vs_best": d_hat,
             "paired_se": se_hat,
@@ -160,18 +280,85 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
         if inside:
             tied.append(row)
 
-    # Step 4: Winner = cheapest inside the 50% tie band
-    winner = min(tied, key=lambda r: (r["cost_rank"], -r["ipw_score"], r["model_id"]))
+    # Step 4: Winner = cheapest inside the 50% tie band (ties broken by fewest families -> highest Score -> alphabetical)
+    winner = min(tied, key=lambda r: (r["cost_rank"], r["n_families"], -r["ipw_score"], r["model_id"]))
     return {
         "winner_selection_rule": "cheapest_within_50pct_bound_ladder",
         "winner_model_id": winner["model_id"],
         "winner_ipw_score": winner["ipw_score"],
         "winner_cost_rank": winner["cost_rank"],
+        "winner_n_families": winner["n_families"],
         "diagnostic_strictly_highest_model_id": best["model_id"],
         "diagnostic_strictly_highest_ipw_score": best["ipw_score"],
         "winner_differs_from_strictly_highest": winner["model_id"] != best["model_id"],
+        "n_common_companies": len(ref_company_set),
         "z_bound": float(z_bound),
         "ladder_table": ladder_rows,
+    }
+
+
+def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_level_text="0.10", dependence_mode="bh"):
+    """Exact rational/integer Benjamini-Hochberg ('bh') or Benjamini-Yekutieli ('by') step-up procedure over placebo p-values (b_i + 1) / (N_copies + 1).
+
+    Eliminates all IEEE-754 floating-point tie failures (where double precision misjudges 80/5,340 exact ties at N_total = 10*m - 1) by comparing exact `Fraction` inequalities:
+      Fraction(b_i + 1, N_copies + 1) <= Fraction(rank, m) * Fraction(fdr_level_text) / harmonic_divisor
+    where `harmonic_divisor = Fraction(1)` for 'bh' (assumes independence/PRDS) and `sum(Fraction(1, j) for j in 1..m)` for 'by' (valid under arbitrary dependence). Pure function.
+    """
+    if not exceedance_counts_by_test:
+        raise ValueError("exceedance_counts_by_test must be non-empty")
+    n_copies = int(n_placebo_copies)
+    if n_copies < 1:
+        raise ValueError(f"n_placebo_copies must be >= 1, got {n_copies}")
+    if dependence_mode not in ("bh", "by"):
+        raise ValueError(f"dependence_mode must be 'bh' or 'by', got {dependence_mode!r}")
+
+    q_frac = Fraction(str(fdr_level_text))
+    if q_frac <= 0 or q_frac > 1:
+        raise ValueError(f"fdr_level_text must lie in (0, 1], got {fdr_level_text!r}")
+
+    items = []
+    for test_id, b_raw in exceedance_counts_by_test.items():
+        b = int(b_raw)
+        if b < 0 or b > n_copies:
+            raise ValueError(f"Exceedance count for {test_id!r} must lie in [0, {n_copies}], got {b}")
+        p_frac = Fraction(b + 1, n_copies + 1)
+        items.append((p_frac, str(test_id), b))
+
+    m = len(items)
+    items.sort(key=lambda t: (t[0], t[1]))
+    harmonic_divisor = Fraction(1) if dependence_mode == "bh" else sum(Fraction(1, j) for j in range(1, m + 1))
+
+    max_passing_rank = 0
+    rows = []
+    for rank, (p_frac, test_id, b) in enumerate(items, start=1):
+        thresh_frac = Fraction(rank, m) * q_frac / harmonic_divisor
+        at_or_below = p_frac <= thresh_frac
+        if at_or_below:
+            max_passing_rank = rank
+        rows.append({
+            "test_id": test_id,
+            "rank": rank,
+            "exceedance_count_b": b,
+            "p_value_exact": f"{p_frac.numerator}/{p_frac.denominator}",
+            "p_value_float": float(p_frac),
+            "threshold_exact": f"{thresh_frac.numerator}/{thresh_frac.denominator}",
+            "threshold_float": float(thresh_frac),
+            "p_le_threshold_exact": at_or_below,
+        })
+
+    for row in rows:
+        row["rejected_step_up"] = row["rank"] <= max_passing_rank
+
+    return {
+        "dependence_mode": dependence_mode,
+        "fdr_level_text": str(fdr_level_text),
+        "n_tests_m": m,
+        "n_placebo_copies": n_copies,
+        "harmonic_divisor_float": float(harmonic_divisor),
+        "max_passing_rank": max_passing_rank,
+        "n_rejected": max_passing_rank,
+        "rejected_test_ids": [r["test_id"] for r in rows if r["rejected_step_up"]],
+        "rows": rows,
     }
 
 

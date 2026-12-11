@@ -172,14 +172,17 @@
               "std_60m_pct": 32.24937079008444
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.3796946325438837e-14,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.4793079866428978e-14,
+              "std_1m_pct": 2.486422227913529e-14,
+              "std_60m_pct": 2.553842279230092e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 12.789857950627022,
@@ -239,14 +242,17 @@
               "std_60m_pct": 24.18022636835982
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 3.190543837757732e-14,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 5.331253840860122e-14,
+              "std_1m_pct": 3.22277154517303e-14,
+              "std_60m_pct": 5.8023986545139e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 3.786904617001098,
@@ -317,14 +323,17 @@
               "std_60m_pct": 35.95210411557035
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.532824046901829e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.6132221079118378e-14,
+              "std_1m_pct": 2.6506211417561425e-14,
+              "std_60m_pct": 2.5337960608181564e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 10.84100059689677,
@@ -395,14 +404,17 @@
               "std_60m_pct": 18.071654822076617
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 1.1460366705808067e-15,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.0105340990459665e-14,
+              "std_1m_pct": 9.930136612989092e-15,
+              "std_60m_pct": 1.0995372800518284e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 3.8449522381823704,
@@ -473,14 +485,17 @@
               "std_60m_pct": 13.824403708064933
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 5.730183352904034e-16,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 7.145555140556412e-15,
+              "std_1m_pct": 7.021666937153402e-15,
+              "std_60m_pct": 7.774902668920599e-15
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 6.02866335885992,
@@ -551,14 +566,17 @@
               "std_60m_pct": 18.585328546866226
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.3036167127856675e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.409927513421212e-14,
+              "std_1m_pct": 2.444973323854826e-14,
+              "std_60m_pct": 2.5042577577071107e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 9.153014524875477,
@@ -629,14 +647,17 @@
               "std_60m_pct": 15.421445489448535
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.3179421711679277e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.4230057096691398e-14,
+              "std_1m_pct": 2.444973323854826e-14,
+              "std_60m_pct": 2.4417493125811404e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 4.704949166924457,
@@ -707,14 +728,17 @@
               "std_60m_pct": 17.33748096446213
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 1.1460366705808067e-15,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.0105340990459665e-14,
+              "std_1m_pct": 9.930136612989092e-15,
+              "std_60m_pct": 1.0995372800518284e-14
             }
           },
           "ppp_2025_per_usd": null,
@@ -752,14 +776,17 @@
               "std_60m_pct": 14.60635329738662
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 1.7190550058712102e-15,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.2376464551728676e-14,
+              "std_1m_pct": 1.2161883888976234e-14,
+              "std_60m_pct": 1.0974369203879339e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 4.542024428768127,
@@ -830,14 +857,17 @@
               "std_60m_pct": 9.320630478799046
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.5041731301373087e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.588683524421701e-14,
+              "std_1m_pct": 2.4323767777952468e-14,
+              "std_60m_pct": 2.6482215736124575e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 4.536792928040225,
@@ -908,14 +938,17 @@
               "std_60m_pct": 11.654514888029807
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.3653228134548851e-14,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.465983008217259e-14,
+              "std_1m_pct": 2.3058131160390534e-14,
+              "std_60m_pct": 2.6125693153776364e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 4.199186497814035,
@@ -986,14 +1019,17 @@
               "std_60m_pct": 13.132824260463813
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 3.885780586188048e-14,
+              "mean_abs_12m_pct": 6.727807811037558e-15,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.1450005410945813e-14,
+              "std_1m_pct": 1.2161930428227846e-14,
+              "std_60m_pct": 1.1681271685005239e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 5.159835835547963,
@@ -1064,14 +1100,17 @@
               "std_60m_pct": 21.682285547931144
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 3.3306690738754696e-14,
+              "mean_abs_12m_pct": 1.0994441603084075e-14,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.4943097708523274e-14,
+              "std_1m_pct": 1.347957016070066e-14,
+              "std_60m_pct": 1.4578503183540352e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 7.494796434202675,
@@ -1142,14 +1181,17 @@
               "std_60m_pct": 17.273601397885148
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 4.2976375146780254e-16,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 4.373387824147417e-15,
+              "std_1m_pct": 4.965068306494546e-15,
+              "std_60m_pct": 4.7581064081983405e-15
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 7.211663431627989,
@@ -1220,14 +1262,17 @@
               "std_60m_pct": 15.293238096292416
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.554312234475219e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.0791269225596593e-14,
+              "std_1m_pct": 2.171330583734304e-14,
+              "std_60m_pct": 2.1466464878339493e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 7.64741838510563,
@@ -1298,14 +1343,17 @@
               "std_60m_pct": 15.374217629683793
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.1890130457275871e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.301556220750913e-14,
+              "std_1m_pct": 2.248030287623391e-14,
+              "std_60m_pct": 2.4274749768725913e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 9.23920382905263,
@@ -1376,14 +1424,17 @@
               "std_60m_pct": 14.012498632710166
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 320,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 8.881784197001252e-14,
+              "mean_abs_12m_pct": 2.9031074559777553e-14,
+              "n_months": 321,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 5.086026134809367e-14,
+              "std_1m_pct": 4.8213515805154577e-14,
+              "std_60m_pct": 5.2144487101608464e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 6.9454531478546775,
@@ -1454,14 +1505,17 @@
               "std_60m_pct": 8.187043363598244
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.4540340257993986e-14,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 2.017104178310124e-14,
+              "std_1m_pct": 2.1028283700908707e-14,
+              "std_60m_pct": 2.0477716447004377e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 13.633860635946712,
@@ -1533,14 +1587,17 @@
               "std_60m_pct": 23.587837458654747
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
+              "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "n_months": 321,
-              "note": "Exact zero RER drift when monthly local CPI is present; for TWD (no BIS CPI), Tier-2 IMF CPI log-linear error is bounded by cross-economy Tier-2 benchmark.",
-              "peak_to_trough_pct": 0.0,
+              "max_abs_1m_pct": 2.220446049250313e-14,
+              "mean_abs_12m_pct": 1.4325458382260084e-16,
+              "n_months": 322,
+              "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
+              "peak_to_trough_pct": 2.220446049250313e-14,
               "status": "ok",
-              "std_12m_pct": 0.0,
-              "std_1m_pct": 0.0,
-              "std_60m_pct": 0.0
+              "std_12m_pct": 1.786388785139103e-15,
+              "std_1m_pct": 1.7554167342883505e-15,
+              "std_60m_pct": 1.3717961504849174e-15
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 9.462135805684488,
@@ -1953,6 +2010,14 @@
     "dynamically_verified_locked_test_companies_fetched": 0,
     "dynamically_verified_non_batch1_companies_fetched": 0,
     "equal_high_low_months_across_fetched_rows": 0,
+    "realized_partial_batch_ipw_audit": {
+      "covered_strata_count": 6,
+      "covered_train_companies": 3906,
+      "is_partial_frame": true,
+      "missing_strata_count": 20,
+      "scope_statement": "Partial-frame estimate covering 6/26 strata (3906/9344 train_company entities; 20 strata unobserved and excluded from numerator/denominator).",
+      "total_train_companies": 9344
+    },
     "total_fetched_monthly_rows_tw_plus_us": 3568,
     "tw_by_stratum": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
@@ -1992,7 +2057,9 @@
     "us_active_ok": 8,
     "us_companies_fetched_on_disk": 9,
     "us_delisted_ok": 1,
+    "us_dividend_months_requiring_split_only_anchor": 156,
     "us_empty": 0,
+    "us_rows_after_2026_11_to_filter_in_align": 8,
     "us_total_monthly_rows": 2140,
     "us_total_splits": 6
   },

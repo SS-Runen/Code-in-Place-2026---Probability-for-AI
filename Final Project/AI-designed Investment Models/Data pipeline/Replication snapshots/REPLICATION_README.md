@@ -8,10 +8,11 @@ This folder holds small, non-private, zero-price, zero-secret aggregate snapshot
 
 Run from the repository root using bytecode-free isolated Python (`-I -B`):
 
-1. **Unit tests on SIMULATED / MADE-UP fixtures (`28` tests, `< 1s`):**
+1. **Unit tests on SIMULATED / MADE-UP fixtures (`33` tests, `< 1s`):**
    ```bash
    python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
    ```
+   *(Verified identically under both sandbox `/usr/bin/python3 -I -B` `3.10.12` and project Python `3.14.10 -I -B`; `0` diffs on Gate 1 split/draws across both versions.)*
 2. **Pipeline safety/contract self-checks (`14/14`) and exact file-catalog bijection (`build-catalog --check`):**
    ```bash
    python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py" --segments verify-pipeline,build-catalog --check

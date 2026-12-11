@@ -1,0 +1,48 @@
+SIMULATED	worlds-of-part-c	worlds 1000	placebo series per world 2000	seed 20261211	other sizes of part C at the defaults of the check program	check program 2026-12-11 13-39 Check of the accepted plan against the audit and survey of Stage 3 (reports of the AI)/mended plan_check_2a/plan_check_2a_mended.py	references placebo_gains_by_company_straight_line_model_centre_median=0.00118; placebo_gains_by_company_straight_line_model_noise_floor_95th_percentile=0.00779; placebo_gains_by_company_straight_line_model_share_above_zero=0.944; placebo_gains_by_company_binned_model_centre_median=0.00541; placebo_gains_by_company_binned_model_noise_floor_95th_percentile=0.01229; placebo_gains_by_time_blocks_straight_line_model_centre_median=-0.00159; first_placebo_series_spread_of_its_gain_from_resampling_companies=0.00017; placebo_gains_by_company_straight_line_model_spread_across_placebo_series=0.00266; common_part_itself_gain_by_company_straight_line_model=0.03898; ratio_of_spread_of_gains_across_placebo_series_to_spread_from_resampling_companies=16; placebo_gains_by_company_straight_line_model_centre_median=0.00264; placebo_gains_by_company_straight_line_model_noise_floor_95th_percentile=0.01638; placebo_gains_by_company_straight_line_model_share_above_zero=0.965; placebo_gains_by_company_binned_model_centre_median=0.00892; placebo_gains_by_company_binned_model_noise_floor_95th_percentile=0.02180; placebo_gains_by_time_blocks_straight_line_model_centre_median=-0.00019; first_placebo_series_spread_of_its_gain_from_resampling_companies=0.00072; placebo_gains_by_company_straight_line_model_spread_across_placebo_series=0.00556
+quantity	number_of_worlds	minimum_over_worlds	percentile_5_over_worlds	percentile_25_over_worlds	median_over_worlds	percentile_75_over_worlds	percentile_95_over_worlds	maximum_over_worlds
+placebo_gains_by_company_straight_line_model_centre_median	1000	+0.00012087	+0.00045400	+0.00091397	+0.00140528	+0.00219523	+0.00388457	+0.00748896
+placebo_gains_by_company_straight_line_model_noise_floor_95th_percentile	1000	+0.00096700	+0.00329907	+0.00596396	+0.00907954	+0.01341974	+0.02287385	+0.04135582
+placebo_gains_by_company_straight_line_model_5th_percentile	1000	-0.00006833	-0.00001764	-0.00000400	+0.00000095	+0.00000741	+0.00002367	+0.00007407
+placebo_gains_by_company_straight_line_model_share_above_zero	1000	+0.81250000	+0.90650000	+0.93750000	+0.95300000	+0.96362500	+0.97600000	+0.98700000
+placebo_gains_by_company_binned_model_centre_median	1000	+0.00112611	+0.00250598	+0.00391385	+0.00553704	+0.00749163	+0.01149528	+0.01988966
+placebo_gains_by_company_binned_model_noise_floor_95th_percentile	1000	+0.00241839	+0.00560399	+0.00921481	+0.01339744	+0.01882946	+0.02975363	+0.05044985
+placebo_gains_by_company_binned_model_5th_percentile	1000	+0.00037370	+0.00081490	+0.00130156	+0.00183474	+0.00241971	+0.00360221	+0.00582069
+placebo_gains_by_company_binned_model_share_above_zero	1000	+0.99750000	+0.99950000	+1.00000000	+1.00000000	+1.00000000	+1.00000000	+1.00000000
+placebo_gains_by_time_blocks_straight_line_model_centre_median	1000	-0.01454201	-0.00741747	-0.00337586	-0.00156275	-0.00057044	+0.00016642	+0.00179929
+placebo_gains_by_time_blocks_straight_line_model_noise_floor_95th_percentile	1000	+0.00027237	+0.00256169	+0.00614585	+0.01195660	+0.02244303	+0.05122135	+0.11693582
+placebo_gains_by_time_blocks_straight_line_model_5th_percentile	1000	-0.24552675	-0.11569555	-0.06501996	-0.04384024	-0.02855138	-0.01470146	-0.00498228
+placebo_gains_by_time_blocks_straight_line_model_share_above_zero	1000	+0.11900000	+0.20992500	+0.32837500	+0.39875000	+0.44950000	+0.51252500	+0.59750000
+first_placebo_series_gain_by_company_straight_line_model	1000	-0.00016424	+0.00000065	+0.00030118	+0.00132542	+0.00392758	+0.01223330	+0.03728009
+first_placebo_series_spread_of_its_gain_from_resampling_companies	1000	+0.00000114	+0.00002147	+0.00010932	+0.00022277	+0.00038356	+0.00064246	+0.00113337
+placebo_gains_by_company_straight_line_model_spread_across_placebo_series	1000	+0.00033442	+0.00111485	+0.00201588	+0.00306583	+0.00448286	+0.00756859	+0.01383175
+informative_series_gain_by_company_straight_line_model	1000	+0.00612750	+0.01162587	+0.01941074	+0.02781463	+0.03710911	+0.05816436	+0.09960817
+informative_series_gain_by_company_binned_model	1000	+0.00593462	+0.01172209	+0.01955084	+0.02787201	+0.03725028	+0.05851069	+0.10030651
+informative_series_share_of_placebo_series_it_beats_straight_line_model	1000	+0.99950000	+1.00000000	+1.00000000	+1.00000000	+1.00000000	+1.00000000	+1.00000000
+informative_series_share_of_placebo_series_it_beats_binned_model	1000	+0.99250000	+1.00000000	+1.00000000	+1.00000000	+1.00000000	+1.00000000	+1.00000000
+time_trend_gain_by_company_straight_line_model	1000	-0.00013928	+0.00003062	+0.00075780	+0.00280948	+0.00879191	+0.02511593	+0.05670921
+time_trend_share_of_placebo_series_it_beats_straight_line_model	1000	+0.00500000	+0.11082500	+0.43187500	+0.72825000	+0.92462500	+0.99400000	+1.00000000
+common_part_itself_gain_by_company_straight_line_model	1000	+0.01289829	+0.01972941	+0.02832893	+0.03746891	+0.04757630	+0.06874848	+0.11167613
+ratio_of_placebo_centre_by_company_straight_line_model_to_gain_of_the_common_part_itself	1000	+0.00937138	+0.02027065	+0.03063385	+0.03853842	+0.04814364	+0.06287744	+0.07858362
+ratio_of_placebo_noise_floor_by_company_straight_line_model_to_gain_of_the_common_part_itself	1000	+0.07497085	+0.14846294	+0.20425570	+0.24486194	+0.29484588	+0.35618301	+0.43557241
+ratio_of_placebo_centre_by_company_binned_model_to_gain_of_the_common_part_itself	1000	+0.08730697	+0.12000936	+0.13781456	+0.14837534	+0.15992335	+0.17502248	+0.18853131
+ratio_of_placebo_noise_floor_by_company_binned_model_to_gain_of_the_common_part_itself	1000	+0.18749681	+0.26706774	+0.31903115	+0.36010875	+0.40319392	+0.45637992	+0.52105246
+ratio_of_spread_of_gains_across_placebo_series_to_spread_from_resampling_companies	1000	+1.96920445	+4.61140525	+7.67980683	+13.04261804	+27.11508107	+133.53975208	+1727.26403082
+reference_quantity	reference_value	share_of_worlds_with_a_value_at_or_below_the_reference_value	number_of_worlds
+placebo_gains_by_company_straight_line_model_centre_median	0.00118	0.3930	1000
+placebo_gains_by_company_straight_line_model_noise_floor_95th_percentile	0.00779	0.3980	1000
+placebo_gains_by_company_straight_line_model_share_above_zero	0.944	0.3320	1000
+placebo_gains_by_company_binned_model_centre_median	0.00541	0.4820	1000
+placebo_gains_by_company_binned_model_noise_floor_95th_percentile	0.01229	0.4400	1000
+placebo_gains_by_time_blocks_straight_line_model_centre_median	-0.00159	0.4950	1000
+first_placebo_series_spread_of_its_gain_from_resampling_companies	0.00017	0.3890	1000
+placebo_gains_by_company_straight_line_model_spread_across_placebo_series	0.00266	0.3970	1000
+common_part_itself_gain_by_company_straight_line_model	0.03898	0.5520	1000
+ratio_of_spread_of_gains_across_placebo_series_to_spread_from_resampling_companies	16	0.5790	1000
+placebo_gains_by_company_straight_line_model_centre_median	0.00264	0.8390	1000
+placebo_gains_by_company_straight_line_model_noise_floor_95th_percentile	0.01638	0.8550	1000
+placebo_gains_by_company_straight_line_model_share_above_zero	0.965	0.7700	1000
+placebo_gains_by_company_binned_model_centre_median	0.00892	0.8680	1000
+placebo_gains_by_company_binned_model_noise_floor_95th_percentile	0.0218	0.8440	1000
+placebo_gains_by_time_blocks_straight_line_model_centre_median	-0.00019	0.8710	1000
+first_placebo_series_spread_of_its_gain_from_resampling_companies	0.00072	0.9680	1000
+placebo_gains_by_company_straight_line_model_spread_across_placebo_series	0.00556	0.8630	1000

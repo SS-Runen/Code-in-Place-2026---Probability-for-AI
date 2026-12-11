@@ -1,0 +1,116 @@
+id	line	quote
+no_01	19	if company-split-only is chosen at Gate 1, `G1-20` explicitly decides between keeping time-block specifically for economy-level set selection or using placebo-set subtraction
+no_01	516	If the student chooses company-split-only under `G1-20`, `G1-20` explicitly chooses either `(a)` *(Recommended)* still using time-block validation specifically for Section 7.5 economy-level set selection, OR `(b)` using placebo-set-subtracted company-split Score
+no_01	517	If company-split-only is chosen under `G1-20`, held-out company-split Score (with reassigned-company placebo-median subtraction) decides; if time-block-only is chosen, time-block Score decides; if BOTH are enabled, `G1-20` explicitly designates the deciding score
+no_01	779	If `(1)`: economy-level sets in Section 7.5 use `(a)` *(Recommended)* time-block Score OR `(b)` placebo-set subtraction with `68.4%` attenuation caveat.
+no_02	356	raising BH-1 detectable gain from `0.737` spreads (`m = 144`) to `0.822, 0.849, 0.880` spreads (`m = 800, 1,440, 2,880`)
+no_02	356	**If capped at `2,200` fixed copies:** rank 1 passes at `m = 144`, but **rank 1 cannot pass at all** at `m = 800, 1,440, 2,880`
+no_03	111	consisting of **four core lock files** plus the **pre-logged gate parameters file** (Section 12 rule 7), with explicit write semantics for each
+no_03	112	NEVER overwrite `entity_master_v1.parquet`; instead they write a new numbered snapshot (`entity_master_v2.parquet`, carrying forward every unchanged row identically and recording the change reason) beside `v1`, append a line to `opening_ledger.tsv`
+no_03	115	`opening_ledger.tsv` (**strictly append-only**): existing lines are never edited or deleted
+no_03	678	Permitted additions write a new numbered version (`*_v2.*`) beside `v1` at the student's explicit order with a row appended to `opening_ledger.tsv`.
+no_04	435	**Under `G1-05` Option 1 (exact stratified draw)**, this guarantees at least `30` companies on both the training side and the test side inside every stratum.
+no_04	435	**Under `G1-05` Option 2 (ID-hash draw)**, test counts are random $\text{Binomial}(n, p)$, so these minimums do NOT guarantee `>= 30` on both sides
+no_05	521	Break exact **full-precision** ties (where $\text{Score}(\text{set}_i) == \text{Score}(\text{set}_{\text{best}})$ identically before rounding, NOT merely tied at 5 decimals) deterministically BEFORE calling the tool
+no_05	523	pass **only the single pre-selected tie-break winner `set_best`** at `difference = 0.000000000000` and `spread = 0.000000000000`
+no_05	523	for any genuine non-identical boundary candidate flagged `at_the_edge` (`|margin| < 1e-12`), `cheapest_equal_row_not_at_the_edge` governs.
+no_05	520	its `best_entry()` function picks the row maximizing `(score, spread_below)` (first in input order on ties)
+no_06	782	set minimum acceptable 90%-interval coverage bar (proposed `0.88` for Opt 2 / `0.87` for Opt 3) and draw count (proposed `40,000` draws, passing iff empirical coverage `>= bar - 3 * SE_MC`)
+no_06	800	empirical `90%` coverage passes iff observed coverage $\ge B - 3\,\text{SE}_{\text{MC}}$ across the full $\tau$ grid (eliminating seed-driven flakiness)
+no_07	355	The `50%` bound around the best score is the student's delegation convention; **pairing is the AI's choice**
+no_07	256	NOT part of student's 2026-12-10 exchange decision: Brazil exchange open data, Stooq, Finnhub
+no_07	255	*(student decision 2026-12-10, log entry 74: London, Taiwan, Japan, China, Hong Kong, South Korea, and other advanced economies' exchanges)*
+no_08	64	unchosen Option A in log entry 70 was strict period-covered alignment flagging any measure whose validity window extended past sell month `t + h`, also ignoring publication dates
+no_08	57	unchosen alternatives in log entry 70 were Option 1 buy-sell horizon pass alone and Option 2 same-month contemporaneous pass alone
+no_08	111	options offered in log entry 85, chosen in log entry 94
+no_08	12	per the student's decision to include all months of 2026 except December to augment the test set (log entries 113 and 116)
+no_09	6	stands **inline in this file**. Nothing in this plan requires opening the third version.
+no_09	7	and never stand in place of a rule or fact.
+no_09	8	no external audit-report identifier is left unexplained.
+no_10	158	Unlike View 2, View 1 never fits on any month after cutoff `c` (the cutoff forms of Views 3 and 4 also preserve this condition when enabled under `G1-15`).
+no_11	7	Marks of the form **`(from Version 3)`** or **`(carried over from Version 3)`** state historical origin only
+no_11	7	(preserved in git commit `6990397`, whose own changes from the second version are recorded in git commit `6990397` and log entries 45 to 58)
+no_11	190	in shares of only **`0.0588`, `0.0401`, and `0.0425`** (`~6%`, `~4%`, `~4%`) with `30`, `170`, and `620` companies
+no_12	8	Every open student decision carries a self-contained identifier (`PRE-1` to `PRE-5` before Stage 0; `G1-01` to `G1-25` at Gate 1) defined 1-to-1 in Section 17
+no_12	742	17. Open student decisions (complete 1-to-1 checklist)
+no_13	193	If `X1 <= k_max` (where `k_max` is chosen by the student at Gate 1 under `G1-22`: `5` or `10`)
+no_13	781	Trigger `k_max` on first `200` copies: `(1)` `5` vs. `(2)` *(Recommended)* `10`.
+no_14	782	`(2)` *(Recommended)* adaptive `HalfNormal(5 * max(median(s_h), tau_hat_DL))`; `(3)` true `HalfCauchy(0.05)` on `[0, 1.0]`; `(4)` prior-free calibrated multiplier.
+no_15	70	Three strictly disjoint categorical status columns record why any canonical value is `NaN` / `NULL`:
+no_15	71	**`missing_reason` (predictor / measure inputs only):** `not_reported`, `source_unavailable`, `not_yet_published_at_fetch_date`, or `period_ends_after_cutoff` (cutoff views only).
+no_15	72	`target_partial_month_excluded` (company listed or delisted mid-month during the target month, or provider returned only a partial trading month, so the observed high/low does not span the full calendar month)
+no_16	160	If the no-cutoff form runs, `G1-15` also chooses whether it fits `train_company` through `(a)` *(Recommended, matching log entry 116)* `2025-12` only (keeping `2026-01`–`2026-11` reserved for test augmentation
+no_16	161	under **`G1-15`** either `(a)` `train_company` only or `(b)` also `locked_test_company` in held-out blocks at Stage 6 final test
+no_16	774	View 4 held-out blocks: `(a)` `train_company` only; `(b)` also `locked_test_company` at Stage 6
+no_17	389	at most **one test request per key per required API endpoint** (enumerated in Stage 0's dry-run plan before sending)
+no_17	750	At most one test request per key per required API endpoint (listed in Stage 0's dry-run plan before sending)
+no_18	351	where `n = 12,880 = 0.80 * 16,100` presupposes a Gate-1 test share `p = 0.20` and counts US stock rows before deduplication
+no_18	351	**Assumed cross-company correlation (`rho = 0.05`, unmeasured assumption from first audit, log entry 64):**
+no_18	351	**Across new months (SIMULATED, log entry 105):** in `2,000` replications of `96` months
+no_19	181	Any economy-level (month-level) series — even pure random noise unrelated to fundamentals — can therefore act as a **tag of the month**
+no_19	181	validation by blocks of time removes it at the cost of fewer independent months
+no_20	393	First run `draw-samples` to draw and save the deterministic, seed-recorded Batch-1 training sample manifest (`batch_1_sample.parquet` with `draw_probability` and weights).
+no_20	443	writes a retained sample manifest (`batch_1_sample.parquet`, `batch_k_sample.parquet`, `test_side_sample.parquet`)
+no_21	783	Confirm or adjust defaults: `n_min = 30`, min back-to-back periods (proposed `>= 3`; `1` never gets range), exploration `20%` (`10%` floor), noise-floor `95th` percentile, BH FDR `10%`, `n_eff >= 30`, `SMD > 0.1`
+no_21	774	View 3 baseline: `(a)` *(Recommended)* training-side average only; `(b)` allow published index with test-side inclusion caveat.
+no_21	780	`(2a)` home deflator -> fixed base-year **market exchange rate**; `(2b)` home deflator -> fixed base-year **PPP rate**
+no_22	120	using exact decimal/rational round-half-up avoids both language-dependent banker's rounding such as Python's `round(2.5) == 2`
+no_22	587	then convert at the fixed base-year **purchasing power parity (`PPP`) rate**
+no_23	33	Find out what and how economic or business metrics affect the price of companies' publicly traded stock for investing with a minimum time between buy and sell operations of `1` month and a maximum time of `5` years
+no_24	98	may guide which list/availability characteristics define sampling strata (for unsplit reserve under two-step split), allocation weights, and training CV folds; any stratum entering a model (`model_stratum_id(c)`) uses only facts valid on or before cutoff `c`
+no_24	109	Training-side value analysis may guide which list/availability characteristics define sampling strata (for any unsplit reserve under a two-step split)
+no_25	51	means applicable to the full frame (which in Version 3 was every stock row of the approved price source's listing files)
+no_25	51	the exact rule for which rows enter the frame (for example, all deduplicated common-stock legal issuers across Gate-1-approved exchange listing files) is locked by the student at Gate 1 (`G1-03`)
+no_26	53	*(expanded from Version 3's `(measure_family, stratum, period)` to track passes, horizons, and cutoffs explicitly)*: one `(measure_family, stratum, pass_or_horizon, cutoff, era)` unit evaluated at a gate.
+no_27	167	one view alone produces **`18` scores** with two scored quadrants (`Q3, Q4`), **`27` scores** with three scored quadrants (`Q2, Q3, Q4`) under `G1-11` Option 2
+no_27	167	or **`28` scores** with three scored quadrants under `G1-11` Option 1
+no_28	378	an independent blind second derivation is required after approval whenever a gate decision rests on a derivation (Section 15).
+no_28	719	performing independent blind second derivations (`blind-checker` in Claude Code, or an isolated blind subagent seeing only the problem statement and never the prior result)
+no_28	332	simplified here to funding when `P(worth collecting)` exceeds the student's chosen funding-probability bar (Section 3.4: fixed budget-share steps or a student-provided Score-to-cost exchange rate)
+no_29	417	`sec_tagged_reporter` (has standardized tagged fundamentals vs. no; for `model_stratum_id(c)`, restricted strictly to filings covering periods `<= c`);
+no_29	420	`domestic_vs_foreign_filer` (for `model_stratum_id(c)`, filer status valid on or before `c`);
+no_29	421	`sec_size_class` (as filed by the issuer / exchange size tier where available; for `model_stratum_id(c)`, size tier valid on or before `c`).
+no_30	792	if executed inside a restricted sandbox that cannot reach the external virtual environment and whose system `/usr/bin/python3` installs `numpy`/`scipy` only in user site-packages, `-B` is used solely as a sandbox fallback
+no_30	792	and full `-I -B` verification runs on the project Python `3.14.10` environment
+no_31	819	(already written on 2026-12-07 per log entry 61; git-ignored, sent to SEC hosts only, never opened/indexed by AI except at runtime by the SEC client) is present.
+no_32	390	deduplicate legal issuers via OpenFIGI/GLEIF (moved from Version 3's Stage 3 to Stages 1–2, gated by Stage 0 terms review)
+no_32	389	Save every candidate price, entity-resolution (OpenFIGI, GLEIF), and macro source's terms document as text with fetch hashes
+no_33	113	`calendar_master_v1.parquet` (**write-once immutable**): one row per calendar month from `1946-01` to `2026-11`
+no_33	392	`lock-splits` writes and freezes `entity_master_v1.parquet`, `calendar_master_v1.parquet`, `split_manifest_v1.json`, `opening_ledger.tsv`, and `gate1_parameters_v1.json`
+no_34	8	defined 1-to-1 in Section 17; no external audit-report identifier is left unexplained.
+no_34	65	**Predicted form and horizons (Gate 1 Choices `G1-10` & `G1-11`):**
+no_35	54	the bounded initial subset of permission- and accuracy-approved measure families and jurisdictions prioritized for Batch 1 value testing
+no_35	54	the exact pilot list and count are locked by the student at Gate 1 (`G1-09`).
+no_35	173	a plain-English **story** describing how economic and business inputs relate to a stock's monthly `[low, high]` price envelope and its uncertainty distribution
+no_35	174	**Guess** *(course vocabulary)*: the student's explicit prior prediction logged before opening the locked test set
+s11.2_row1	5	the student decided that this fourth version **must stand completely alone** and replace the third version in full upon approval
+s11.2_row1	6	Nothing in this plan requires opening the third version.
+s11.2_row2	744	**Already decided before Stage 0 (log entry 142):** This fourth version stands completely alone and replaces Version 3 in full upon approval
+s11.2_row2	746	Group A — Needed before approving Version 4 and starting Stage 0 (`PRE-1` to `PRE-5`)
+s11.2_row3	818	Record the student's approval, Group A decisions (`PRE-1` to `PRE-5`), and this plan's final rules
+s11.2_row4	3	Until the student approves a new text, `Data collection plan, third version, approved 2026-12-07.md` remains the approved plan in force
+s11.2_row4	1	Plan: data collection for the investment-models project (fourth version, proposed)
+s11.2_row5	19	Whenever time-block validation is enabled at Gate 1 (`G1-20`), **time-block validation Score decides for candidate sets containing economy-level families in both Tier 1 and Tier 2**
+s11.2_row5	516	Whenever time-block validation is enabled under `G1-20`, **time-block validation Score decides in BOTH Tier 1 and Tier 2**
+s11.3_legend	7	state historical origin only — referring to `Data collection plan, third version, approved 2026-12-07.md` (preserved in git commit `6990397`
+s11.3_legend	7	and never stand in place of a rule or fact.
+s11.3_b6	774	View 3 baseline: `(a)` *(Recommended)* training-side average only; `(b)` allow published index with test-side inclusion caveat.
+s11.3_b6	160	a published market index is used ONLY if the student explicitly permits it under **`G1-15`** with the caveat from Version 3 that market indexes include test-side companies
+s11.3_full_a	6	Every definition, lock rule, operational safeguard, statistical guard, source reading, epistemic caveat, formula, and open decision required to understand, approve, and execute this plan stands **inline in this file**.
+s11.3_full_a	400	(1) free list counts come before the first price collection; (2) Batch 1 is a designed random draw inside the very complete stratum
+s11.3_full_a	638	**so all analysis of entries must fall inside the paid months, or the data must be fetched again in a later paid month**
+s11.3_full_a	396	run the **second value analysis *(from Version 3)*** via `evaluate-value` to recompute verdicts on the expanded sample
+s11.3_full_a	669	Every canonical long table written by `process` carries the fixed columns: `source`, `series`, `entity_kind`, `entity_code`, `period_start`, `period_end`, `value_as_published`
+s11.3_full_b	242	Every item below carries forward its exact epistemic status recorded on 2026-12-07 (from Version 3 Section 1)
+s11.3_full_b	256	Finnhub [a key is on hand; its price candles are marked premium]
+s11.3_full_b	377	All research summaries in Section 9 come from a document the student saved (an answer generated by another AI model
+s11.3_full_b	255	Every official exchange open-data portal must pass Stage 0 fetched terms review and student confirmation before any listing or price fetch
+s11.3_full_b	250	`SPLITS` endpoint (1 request per symbol — verified from docs page on 2026-12-10, log entry 123)
+s11.3_full_c	644	All seven safeguards carried over in full from Version 3 Section 12.
+s11.3_full_c	650	**the recipe is recorded; the result is not**, and the report explicitly states that reproducibility holds only while the source serves identical content
+s11.3_164	190	in **SIMULATED** data (`plan_check_2b`, saved output lines 5, 8, 11), a family with zero true gain received
+s11.3_164	190	whereas the corrected rule comparing `upper_90_bound < placebo_centre + delta_min` gives
+rev_A11a	152	Any range for an economy-level family or multi-month horizon uses the **widest of the three applicable spreads**
+rev_A11a	180	For any economy-level family or multi-month horizon, the range uses the **widest of three applicable spreads**
+rev_C3	767	Set Batch-1 company count, per-stratum allocation (`730` base example), and calendar days from Stage 0 req/symbol counts
+rev_C3	756	Group B — Deferred to Gate 1 (`G1-01` to `G1-25`, shown with Stage 1–2 census counts before deciding)

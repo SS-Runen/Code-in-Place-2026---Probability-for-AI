@@ -1,0 +1,71 @@
+id	line	quote
+item_a	400	**Where this plan differs from the student's initial outline (given as opinion, carried over from Version 3 Section 4):** (1) free list counts come before the first price collection;
+item_a	400	(2) Batch 1 is a designed random draw inside the very complete stratum plus minimum draws from the rest of the frame, instead of collecting the most complete companies alone; and (3) a formal value test comes before widening collection.
+item_b	34	A plan that finds which measures of economic and business performance are as complete, accurate, and precise as possible for as many jurisdictions and companies and as long a period as possible,
+item_b	34	a flexible pipeline run from one centralized script with parameters passed by a human or an AI; and the timing, tests, metrics, and criteria that decide where collection effort goes before many tokens are spent.
+item_b	35	**Two structural difficulties named by the student (from Version 3 Context):** (1) Data is needed in the first place to judge which data is worth collecting.
+item_b	35	(2) The initial complete-data sweep will come from companies and jurisdictions with very complete records, so any value found there is skewed toward them;
+item_c	589	**Totals and ratios instead of numbers per share *(from Version 3 Section 10)*:** Company fundamental measures use whole-entity **totals and ratios** (net income / assets, book equity / market cap, net share issuance) rather than reported per-share figures (`EPS`, book value per share),
+item_c	24	reported per-share numbers are replaced by totals and ratios (from Version 3)
+item_d	355	The `50%` bound around the best score is the student's delegation convention; **pairing is the AI's choice** *(from Version 3)* because all candidate sets are scored on the same entries;
+item_e	638	every raw price and entry must be deleted when the subscription ends — **so all analysis of entries must fall inside the paid months, or the data must be fetched again in a later paid month**
+item_f	351	where `n = 12,880 = 0.80 * 16,100` presupposes a Gate-1 test share `p = 0.20` and counts US stock rows before deduplication; actual companies are fewer where one issuer has multiple symbols, measured in Stage 1)
+item_f	630	if `4/5` go to training (`p = 0.20`, a Gate 1 student choice) and treating stock rows as companies before deduplication, `n = 12,880` (`rho = 0`) detects `0.022` spreads single-5%
+item_g	181	Any economy-level (month-level) series — even pure random noise unrelated to fundamentals — can therefore act as a **tag of the month**, letting a model memorize the common market move of each shared calendar month on training companies
+item_g	181	Matched placebos measure this bias for a single family; validation by blocks of time removes it at the cost of fewer independent months
+item_g	483	validation by blocks of time removes month-tagging at the price of fewer independent months.
+item_h	396	fetch any funded widening additions, and run the **second value analysis *(from Version 3)*** via `evaluate-value` to recompute verdicts on the expanded sample.
+item_i	719	Reading long terms documents against Section 0.5 criteria (`long-document-reader` in Claude Code), synthesizing primary literature across many files into the research register (`many-files-reader`),
+item_i	721	Claude Code sessions follow `.claude/rules/Delegation of work.md` for Claude model and effort selection,
+item_i	389	have a long-document reader check every clause against Section 0.5 and verify Section 1.1 first readings.
+item_k	390	**Join price-list symbols to SEC companies *(from Version 3)*** (populating `sec_tagged_reporter` and measuring the share of the frame with tagged SEC facts — the size of the skew the student described)
+item_l	254	Storing contents in an electronic retrieval system or making derivative works needs prior written consent (the page names an address for written requests). **Nothing may be obtained by means the website does not intentionally offer.**
+item_m	251	**Free:** `500` symbols/mo, `50` req/hr, `1,000`/day, `1` GB. Fundamentals via API: **not on the free plan**; add-on priced on request on Power
+item_m	251	showing data to an AI tool requires an AI provider that does not train on user inputs. **Exceptions only for accounts from \$250/month**
+item_n	250	**No clause on saving data, on deleting it, or on training models** (terms are silent on these points).
+item_n	250	active & delisted listing CSVs (delisted queryable after `2010-01-01`); **daily prices in full length are for paid keys only**.
+item_o	256	**Additional candidate sources named by AI from memory** *(carried over from Version 3 Section 1.1; NOT part of student's 2026-12-10 exchange decision: Brazil exchange open data, Stooq, Finnhub [a key is on hand; its price candles are marked premium], Nasdaq Data Link,
+item_p	260	*(Carried over from Version 3 Section 1.2, omitting the unverified DBnomics provider count of 94 that Stage 0 measures anew;
+item_p	269	(provider count measured anew in Stage 0; earlier note of a count was not verified in transcript, log entry 57)
+item_q	753	`(c)` Earlier variant git history (`f1b663c`): column names of `70` of `94` tables were read (not their rows; by column names they hold symbol/date metadata, no price values)
+item_r	700	Earlier variant scripts in git history (`f1b663c`: `download_gate.py`, `price_collection.py`, `split_tool.py`, `collection_coverage.py`, `exchange_rates.py`, `resolve_non_material_changes.py`, and others; from Version 3) are consulted only as design references for solved problems;
+item_s	377	All research summaries in Section 9 come from a document the student saved (an answer generated by another AI model,
+item_s	551	*Provenance (from Version 3): All `"Said by research"` statements below come from a document the student saved (an answer generated by another AI model,
+item_t	299	Running list of AI use (log entry 52): maintained solely by the student; AI adds nothing to `Running list of AI use, begun 2026-12-07.md`
+item_t	300	Library installation (log entry 52): authorized for **libraries necessary for the pipeline** (installed **only when a module needs it**, compatible with Python `3.14.X`),
+item_t	302	Reproducibility (log entry 55): calculations, criteria, and analysis methods reproducible perfectly and deterministically whenever possible without violating provider terms (Section 12).
+item_u	301	Price-source route (log entry 55): look for another price source than Tiingo (keeping Tiingo as fallback only); student named Yahoo Finance, PSE EDGE, and Google Finance as candidates,
+item_v	298	`"implement the delegation methods"` means following the delegation rule for who does the work and using `rows_equal_to_best.py` for data selection decisions
+item_w	729	One contradiction already required and received the student's choice *(from Version 3)*: the plan's price side previously rested on Tiingo's free plan whose terms forbid saving its data; the student chose to look for another price source
+item_x	288	remain permanently struck and play zero role in this plan. They remain in the conversation's transcript, which the AI cannot change.
+item_y	190	a family with zero true gain received the `"no gain"` verdict in shares of only **`0.0588`, `0.0401`, and `0.0425`**
+item_y	190	whereas the corrected rule comparing `upper_90_bound < placebo_centre + delta_min` gives `"no gain"` in **`78.4%`, `79.8%`, and `80.2%`** of null cases
+item_z	495	in **SIMULATED** data, the `90%` range of the mean alone held a new stratum's gain in only **`48%`** of cases where `90%` was claimed; from Version 3)
+item_aa	356	with `200` copies the true share of null measures above the estimated 95th-percentile floor lay between `2.8%` and `9.0%` in `95%` of cases (`min p = 0.00498`), tightening to `4.2%`–`6.0%` with `2,200` copies
+item_bb	634	**So the stages that gain most from a larger allowance are Stage 4 (scale-up and test-side sample) and Stage 3 (first batch)** *(from Version 3)*.
+item_cc	283	is measured in Stage 1 by joining the price listing files' symbols to the SEC company list; **its share of the frame is the size of the skew the student described**.
+item_dd	461	**Accuracy:** **share of values that agree between two sources** within pre-stated tolerance *(from Version 3)*, shown alongside the full distribution of relative differences
+item_ee	650	*no-keep*: streamed in memory only, nothing written to disk, only terms-allowed aggregates printed; **the recipe is recorded; the result is not**, and the report explicitly states that reproducibility holds only while the source serves identical content
+item_ff	669	Every canonical long table written by `process` carries the fixed columns: `source`, `series`, `entity_kind`, `entity_code`, `period_start`, `period_end`, `value_as_published`, the **9-field `unit_record`** (Section 0.4), `publication_date` (if stated by the source, else `NULL`), and `status_flag`.
+item_gg	689	A source that only a browser reaches gets a module whose **fetch step is done by hand in the built-in browser, by the AI or by the student**, strictly where the terms record allows saving;
+item_hh	818	Give `Record tools/student_messages.py` a tested update so it also reads student words stored inside `tool_result` records (specifically words typed when a plan is returned and answers typed into a question dialog,
+item_ii	236	the structured register of candidate measure families built in Stage 2 recording what peer-reviewed or institutional research found for each family, with every cited source fetched, read, and dated
+item_jj	390	**1. Census of the frame** *(cost: programs; a few hundred requests, from Version 3)*
+item_jj	315	Cut work where cost jumps (list data costing a few hundred requests -> sampled Batch 1 bound by allowance -> scaled collection)
+item_kk	354	Origin *(from Version 3)*: five probes of `30` in a `750`-unit batch (`150 / 750 = 20%`).
+item_ll	357	**Lower noise-floor percentile -> more families pass** *(from Version 3)*
+item_mm	122	Trade-off *(from Version 3)*: Option (3) uses the student's training-analysis permission fully, at the cost of one more guarded set.
+item_nn	7	whose own changes from the second version are recorded in git commit `6990397` and log entries 45 to 58)
+item_nn	190	Comparing the ends of a real family's 90% range directly against $\pm$ the noise floor is mathematically invalid
+item_nn	288	Tiingo ticker-list counts taken before reading Tiingo's free-plan terms in Version 2 remain permanently struck
+item_oo	246	First readings by Claude Fable 5.2 in plan mode on 2026-12-07 in the built-in browser and from the Alpha Vantage terms file the student attached (layperson readings, no fetch records yet;
+item_pp	254	One sentence can also be read as forbidding storage only when contents pass to a third person; the stricter reading is taken
+item_qq	395	**4. Scale-up & test-side bookkeeping** *(bounded by Gate 2 budget)*
+item_qq	396	**5. Gaps, biases, widening, & Gate 3+** *(analysis & widening budget)*
+item_rr	583	**Fewer conversion steps mean fewer sources of error; an exchange rate adds noise of its own.**
+item_ss	630	**Thin strata are thin only where the frame is thin *(from Version 3)*.**
+item_tt	254	Usable only with exchange's written consent (`PRE-4`; AI can draft the request)
+item_tt	753	`(a)` PSE EDGE: decide whether to ask the exchange for written consent (AI can draft; student sends);
+item_uu	686	No program ever prints a price provider's individual price value or single-security series; stdout reports aggregate counts and multi-company statistics only. **This serves the lock, the providers' terms, and the transcript alike.**
+item_vv	690	**A further library is installed ONLY when a module needs it**, strictly under the student's authorization for libraries necessary for the pipeline (compatible with Python `3.14.X`),
+item_vv	300	authorized for **libraries necessary for the pipeline** (installed **only when a module needs it**, compatible with Python `3.14.X`)

@@ -1,0 +1,29 @@
+=== A. Precision of a noise floor taken as the 95th percentile of N placebo gains (simulated standard normal gains) ===
+placebos 200 | share of no-information measures above the estimated floor: mean 0.0544, 2.5th percentile 0.0279, 97.5th percentile 0.0897 | smallest possible p value 1/(N+1) = 0.00498
+placebos 1000 | share of no-information measures above the estimated floor: mean 0.0510, 2.5th percentile 0.0383, 97.5th percentile 0.0652 | smallest possible p value 1/(N+1) = 0.00100
+placebos 2200 | share of no-information measures above the estimated floor: mean 0.0504, 2.5th percentile 0.0416, 97.5th percentile 0.0599 | smallest possible p value 1/(N+1) = 0.00045
+tests at a gate 144 (16 families x 9 strata), false discoveries 10%: smallest step 0.1/144 = 0.00069; least number of simultaneous findings that can pass with 200 placebos: 8
+
+=== B. Verdict 'no gain': the rule of the second plan version against the corrected rule (simulated per-company gains, normal, spread between companies 1) ===
+companies   30 | true state: no gain at all                         | old rule says 'no gain' in 0.0625 | corrected rule says 'no gain' in 0.7799 | estimate above the noise floor in 0.0546 | smallest gain worth collecting set to 0.4540 spreads between companies
+companies   30 | true state: gain = smallest gain worth collecting  | old rule says 'no gain' in 0.0036 | corrected rule says 'no gain' in 0.0488 | estimate above the noise floor in 0.8085 | smallest gain worth collecting set to 0.4540 spreads between companies
+companies   30 | true state: gain = twice that                      | old rule says 'no gain' in 0.0000 | corrected rule says 'no gain' in 0.0000 | estimate above the noise floor in 0.9991 | smallest gain worth collecting set to 0.4540 spreads between companies
+companies  170 | true state: no gain at all                         | old rule says 'no gain' in 0.0428 | corrected rule says 'no gain' in 0.7964 | estimate above the noise floor in 0.0563 | smallest gain worth collecting set to 0.1907 spreads between companies
+companies  170 | true state: gain = smallest gain worth collecting  | old rule says 'no gain' in 0.0024 | corrected rule says 'no gain' in 0.0512 | estimate above the noise floor in 0.8039 | smallest gain worth collecting set to 0.1907 spreads between companies
+companies  170 | true state: gain = twice that                      | old rule says 'no gain' in 0.0000 | corrected rule says 'no gain' in 0.0000 | estimate above the noise floor in 0.9996 | smallest gain worth collecting set to 0.1907 spreads between companies
+companies  620 | true state: no gain at all                         | old rule says 'no gain' in 0.0390 | corrected rule says 'no gain' in 0.7950 | estimate above the noise floor in 0.0565 | smallest gain worth collecting set to 0.0999 spreads between companies
+companies  620 | true state: gain = smallest gain worth collecting  | old rule says 'no gain' in 0.0021 | corrected rule says 'no gain' in 0.0506 | estimate above the noise floor in 0.8058 | smallest gain worth collecting set to 0.0999 spreads between companies
+companies  620 | true state: gain = twice that                      | old rule says 'no gain' in 0.0000 | corrected rule says 'no gain' in 0.0000 | estimate above the noise floor in 0.9995 | smallest gain worth collecting set to 0.0999 spreads between companies
+
+=== C. Economy-level placebo series: validation by company against validation by blocks of time (simulated) ===
+2,000 placebo series, by company, straight-line model:     centre (median) +0.00264 | noise floor (95th percentile) +0.01638 | 5th percentile +0.00001 | share above zero 0.965
+2,000 placebo series, by company, 12-bin flexible model:   centre (median) +0.00892 | noise floor (95th percentile) +0.02180 | 5th percentile +0.00281 | share above zero 1.000
+2,000 placebo series, by blocks of time, straight-line:    centre (median) -0.00019 | noise floor (95th percentile) +0.04936 | 5th percentile -0.06373 | share above zero 0.489
+one placebo series, by company: its gain +0.01128; spread of that estimate from resampling companies 0.00072; spread of gains across the 2,000 placebo series 0.00556
+a series that truly follows the common part (simulated): gain by company, straight-line +0.04082, 12 bins +0.04137; share of placebo series it beats: 1.0000 (straight-line), 1.0000 (12 bins)
+a straight time trend as the measure (no meaning at all): gain by company +0.01253; share of placebo series it beats 0.8890
+
+=== D. Company-level family against placebo copies made by reassigning whole series between companies (simulated) ===
+effect of the company's own part 0.0 | 300 replications | real family above its noise floor in 0.063 | mean gain of the real family +0.01873 | mean placebo centre +0.01880 | mean noise floor +0.02093
+effect of the company's own part 0.1 | 300 replications | real family above its noise floor in 1.000 | mean gain of the real family +0.02570 | mean placebo centre +0.01924 | mean noise floor +0.02143
+effect of the company's own part 0.3 | 300 replications | real family above its noise floor in 1.000 | mean gain of the real family +0.04255 | mean placebo centre +0.02004 | mean noise floor +0.02250

@@ -1,0 +1,46 @@
+rows 528 | rows that repeat an earlier claim 56 | distinct claims 472
+distinct claims by class: rule 279; closed-form 117; simulation 40; measured 30; threshold-with-reason 6
+distinct claims by way of checking: program test 267; arithmetic 64; probability formula 39; replay of the named program 38; count from files or pages 31; count of cases 24; new simulation 8; cannot be checked 1
+class	way_of_checking	distinct_claims
+closed-form	arithmetic	57
+closed-form	probability formula	38
+closed-form	count of cases	21
+closed-form	program test	1
+measured	count from files or pages	26
+measured	replay of the named program	2
+measured	cannot be checked	1
+measured	arithmetic	1
+rule	program test	265
+rule	replay of the named program	4
+rule	count from files or pages	4
+rule	count of cases	3
+rule	arithmetic	2
+rule	new simulation	1
+simulation	replay of the named program	32
+simulation	new simulation	7
+simulation	program test	1
+threshold-with-reason	arithmetic	4
+threshold-with-reason	count from files or pages	1
+threshold-with-reason	probability formula	1
+section_of_the_document	first_line	distinct_claims	rule	closed-form	simulation	measured	threshold-with-reason
+before the first heading		44	22	14	7	0	1
+Context & Working Research Question	29	2	0	2	0	0	0
+0. Definitions	40	110	64	36	10	0	0
+1. Evidence so far (facts and first readings carried over from Version 3)	240	27	0	6	0	21	0
+2. Rules of the student that shape the plan	292	7	7	0	0	0	0
+3. Deciding under uncertainty and incomplete data	309	49	16	21	8	0	4
+4. Stages and gates (timing and unified 16-segment map)	383	17	15	2	0	0	0
+5. Sampling, strata, and allocation	404	22	16	6	0	0	0
+6. Metrics	454	2	1	1	0	0	0
+7. Tests, skew adjustments, classes, and selection	469	45	33	1	10	0	1
+8. Exploration against the current belief	530	6	6	0	0	0	0
+10. Units, corporate actions, and comparable forms	576	33	27	5	1	0	0
+11. Price sources, permitted non-US exchanges, and allowances	616	18	0	14	0	4	0
+12. Reproduction within the terms of each source	642	12	11	0	0	1	0
+13. The pipeline, centralized CLI, existing reusable tools, and safeguards	659	25	25	0	0	0	0
+14. Helper files	704	4	3	0	0	1	0
+16. Points where instructions and data pull apart	725	1	0	1	0	0	0
+17. Open student decisions (complete 1-to-1 checklist)	742	15	10	3	1	1	0
+18. Verification	788	29	19	5	3	2	0
+19. First steps after approval	814	4	4	0	0	0	0
+exit 0

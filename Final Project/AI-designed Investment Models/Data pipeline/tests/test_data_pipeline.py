@@ -76,6 +76,9 @@ from core.scoring import (
     compute_ipw_company_mean_score,
     compute_log_return_mae_rmse_pct,
     compute_midpoint_and_gap_target,
+    compute_paired_score_difference_se,
+    compute_realized_stratum_ipw_weights,
+    evaluate_bh_fdr_exact,
     invert_midpoint_and_gap_target,
     select_winner_cheapest_within_50pct_bound,
 )
@@ -85,6 +88,7 @@ from stages.stage3_lock_and_fetch import (
     build_locked_entity_master_rows,
     build_stage3_train_sample_draws,
     compute_is_very_complete_v1,
+    count_locked_test_files_on_disk,
 )
 from verify_reproducible_claims import summarize_tier2_cross_currency_distribution
 from core.units import (
@@ -879,6 +883,127 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
         self.assertAlmostEqual(s["std_12m_pct_min"], 0.4, places=4)
         self.assertAlmostEqual(s["std_12m_pct_median"], 0.8, places=4)
         self.assertAlmostEqual(s["std_12m_pct_max"], 2.0, places=4)
+
+    def test_scoring_refuses_non_identical_company_sets_and_enforces_plan_521_tie_order(self):
+        # SIMULATED regression for Audit 5.9 Defect 1: non-identical company sets MUST raise ValueError
+        dp = {c: 0.1 for c in ("a", "b", "c", "d", "e", "f", "g", "h")}
+        bad_candidates = [
+            {"model_id": "A_dear", "cost_rank": 2, "company_means": {"a": -1.0, "b": -1.1, "c": -0.9, "d": -1.0}},
+            {"model_id": "B_cheap", "cost_rank": 1, "company_means": {"c": -1.5, "d": -1.7, "e": -0.1, "f": -0.1, "g": -0.1, "h": -0.1}},
+        ]
+        with self.assertRaises(ValueError):
+            select_winner_cheapest_within_50pct_bound(bad_candidates, dp)
+        with self.assertRaises(ValueError):
+            compute_paired_score_difference_se(bad_candidates[0]["company_means"], bad_candidates[1]["company_means"], dp)
+
+        # SIMULATED regression for Audit 5.9 Defect 2: exact tie breaks by lowest cost -> fewest n_families -> alphabetical A before Z
+        tied_means = {"a": -0.5, "b": -0.6, "c": -0.4}
+        tie_cands = [
+            {"model_id": "Z_model", "cost_rank": 1, "n_families": 2, "company_means": tied_means},
+            {"model_id": "B_model", "cost_rank": 1, "n_families": 3, "company_means": tied_means},
+            {"model_id": "A_model", "cost_rank": 1, "n_families": 2, "company_means": tied_means},
+            {"model_id": "C_dear", "cost_rank": 2, "n_families": 1, "company_means": tied_means},
+        ]
+        sel = select_winner_cheapest_within_50pct_bound(tie_cands, dp)
+        self.assertEqual(sel["diagnostic_strictly_highest_model_id"], "A_model")
+        self.assertEqual(sel["winner_model_id"], "A_model")
+
+        # Fewest n_families beats alphabetical name when cost_rank is equal
+        tie_fam = [
+            {"model_id": "A_many_fam", "cost_rank": 1, "n_families": 5, "company_means": tied_means},
+            {"model_id": "Z_few_fam", "cost_rank": 1, "n_families": 2, "company_means": tied_means},
+        ]
+        sel_fam = select_winner_cheapest_within_50pct_bound(tie_fam, dp)
+        self.assertEqual(sel_fam["diagnostic_strictly_highest_model_id"], "Z_few_fam")
+        self.assertEqual(sel_fam["winner_model_id"], "Z_few_fam")
+
+    def test_realized_partial_batch_ipw_weights_and_frame_vs_train_basis_simulated(self):
+        # SIMULATED partial-batch IPW check (Audit S-6 & 5.11): 3 strata, only 2 observed partially
+        master = []
+        for i in range(100):
+            master.append({"entity_id": f"S1_{i}", "sampling_stratum_id": "S1", "side": "train_company" if i < 80 else "locked_test_company"})
+        for i in range(50):
+            master.append({"entity_id": f"S2_{i}", "sampling_stratum_id": "S2", "side": "train_company" if i < 40 else "locked_test_company"})
+        for i in range(50):
+            master.append({"entity_id": f"S3_{i}", "sampling_stratum_id": "S3", "side": "train_company" if i < 40 else "locked_test_company"})
+
+        observed = ["S1_0", "S1_1", "S1_2", "S1_3", "S2_0", "S2_1"]
+        res_tr = compute_realized_stratum_ipw_weights(observed, master, side="train_company", weight_basis="train")
+        self.assertTrue(res_tr["is_partial_frame"])
+        self.assertEqual(res_tr["covered_strata"], ["S1", "S2"])
+        self.assertEqual(res_tr["missing_strata"], ["S3"])
+        self.assertAlmostEqual(res_tr["ipw_weight_by_company"]["S1_0"], 80.0 / 4.0, places=9)
+        self.assertAlmostEqual(res_tr["ipw_weight_by_company"]["S2_0"], 40.0 / 2.0, places=9)
+
+        res_fr = compute_realized_stratum_ipw_weights(observed, master, side="train_company", weight_basis="frame")
+        self.assertAlmostEqual(res_fr["ipw_weight_by_company"]["S1_0"], 100.0 / 4.0, places=9)
+        self.assertAlmostEqual(res_fr["ipw_weight_by_company"]["S2_0"], 50.0 / 2.0, places=9)
+
+        # Locked test entity passed into training-side weight helper must raise ValueError
+        with self.assertRaises(ValueError):
+            compute_realized_stratum_ipw_weights(["S1_90"], master, side="train_company")
+
+    def test_exact_integer_bh_and_by_fdr_zero_float_tie_failures(self):
+        # Audit 5.3 Finding 2: at N = 10*m - 1 and q = 0.10, EVERY rank k with b = k - 1 has exact tie p = k/(10m) == k*0.10/m.
+        # IEEE-754 float fails on 80/5,340 pairs (e.g., ranks 43, 81, 86 at m=144); exact Fraction must get 0 failures across all 5,340 pairs.
+        total_checked = 0
+        for m in (144, 800, 1440, 2880, 16, 9, 14, 37):
+            n_copies = 10 * m - 1
+            counts = {f"T{r:04d}": r - 1 for r in range(1, m + 1)}
+            res = evaluate_bh_fdr_exact(counts, n_copies, fdr_level_text="0.10", dependence_mode="bh")
+            self.assertEqual(res["n_rejected"], m, msg=f"Exact tie failure at m={m}")
+            self.assertTrue(all(row["p_le_threshold_exact"] for row in res["rows"]))
+            total_checked += m
+        self.assertEqual(total_checked, 5340)
+
+        # Audit 5.3 Finding 3: BY harmonic adjustment divides q by H_m (strictly fewer rejections on boundary ties)
+        res_by = evaluate_bh_fdr_exact({f"T{r:02d}": r - 1 for r in range(1, 10)}, 89, fdr_level_text="0.10", dependence_mode="by")
+        self.assertAlmostEqual(res_by["harmonic_divisor_float"], sum(1.0 / i for i in range(1, 10)), places=12)
+        self.assertEqual(res_by["n_rejected"], 0)
+
+    def test_run_record_dirty_flag_python_flags_and_immutable_history_archive(self):
+        # Audit S-2, S-3, Place 30: verify dirty flag, python flags, and non-overwriting history archive
+        root = find_repo_root(PIPELINE_DIR)
+        with tempfile.TemporaryDirectory() as tmp:
+            rec_path = Path(tmp) / "fetch_batch_1_run_record.json"
+            r1 = build_run_record_dict(segment="fetch-batch-1", argv=["--segments", "fetch-batch-1"], seed_text="20261211", repo_root=root, summary={"requests_sent": 165})
+            r2 = build_run_record_dict(segment="fetch-batch-1", argv=["--segments", "fetch-batch-1"], seed_text="20261211", repo_root=root, summary={"requests_sent": 0})
+            self.assertIn("git_working_tree_dirty", r1)
+            self.assertIn("python_isolated", r1)
+            self.assertIn("python_dont_write_bytecode", r1)
+            write_run_record(rec_path, r1)
+            write_run_record(rec_path, r2)
+            # Latest pointer holds r2, while immutable history/ preserves BOTH r1 (165 reqs) and r2 (0 reqs)!
+            latest = json.loads(rec_path.read_text(encoding="utf-8"))
+            self.assertEqual(latest["summary"]["requests_sent"], 0)
+            hist_files = sorted((Path(tmp) / "history").glob("*.json"))
+            self.assertEqual(len(hist_files), 2)
+            req_counts = sorted(json.loads(p.read_text(encoding="utf-8"))["summary"]["requests_sent"] for p in hist_files)
+            self.assertEqual(req_counts, [0, 165])
+
+    def test_dynamic_locked_test_disk_audit_catches_non_train_files(self):
+        # Audit S-4: dynamic disk count detects 0 when clean and catches a planted locked_test_company file
+        sim_master = [
+            {"entity_id": "TW_1", "jurisdiction_exchange": "TW", "primary_symbol": "2330", "side": "train_company"},
+            {"entity_id": "TW_2", "jurisdiction_exchange": "TW", "primary_symbol": "2317", "side": "locked_test_company"},
+            {"entity_id": "US_1", "jurisdiction_exchange": "US", "primary_symbol": "SIMA", "side": "train_company"},
+            {"entity_id": "US_2", "jurisdiction_exchange": "US", "primary_symbol": "SIMB", "side": "locked_test_company"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            tw_dir = Path(tmp) / "tw"
+            us_dir = Path(tmp) / "us"
+            tw_dir.mkdir()
+            us_dir.mkdir()
+            (tw_dir / "2330_2024.json").write_text("{}", encoding="utf-8")
+            (us_dir / "SIMA_monthly_adj.json").write_text("{}", encoding="utf-8")
+            clean = count_locked_test_files_on_disk(tw_dir, us_dir, sim_master)
+            self.assertEqual(clean["locked_test_companies_touched"], 0)
+            self.assertEqual(clean["tw_companies_on_disk"], 1)
+            self.assertEqual(clean["us_companies_on_disk"], 1)
+            # Plant a locked test company file -> dynamic count MUST catch it!
+            (us_dir / "SIMB_monthly_adj.json").write_text("{}", encoding="utf-8")
+            leaked = count_locked_test_files_on_disk(tw_dir, us_dir, sim_master)
+            self.assertEqual(leaked["locked_test_companies_touched"], 1)
 
 
 if __name__ == "__main__":

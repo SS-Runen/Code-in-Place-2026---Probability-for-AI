@@ -1,0 +1,5 @@
+ M "Final Project/AI-designed Investment Models/Log of analysis and data processing decisions, begun 2026-12-07.md"
+ M "Final Project/AI-designed Investment Models/Record of helper agent calls, begun 2026-12-07.tsv"
+?? "Final Project/AI-POLICY.md"
+?? "Final Project/video/"
+?? "Final Project/writeup/"
