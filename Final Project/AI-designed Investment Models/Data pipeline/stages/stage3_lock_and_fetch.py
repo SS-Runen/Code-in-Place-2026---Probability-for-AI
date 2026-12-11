@@ -18,7 +18,7 @@ from core.fetch_guard import (
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
-from core.indexes import append_dataset_index_row, append_download_index_row
+from core.indexes import append_dataset_index_row, append_download_index_row, redact_url_secrets
 from core.locks import (
     LockViolationError,
     WINDOW_END_MONTH,
@@ -467,26 +467,27 @@ def run_lock_splits(paths, config, argv, confirm_fn=None):
     ):
         append_dataset_index_row(
             paths["dataset_index"],
-            dataset_name=ds_name,
-            relative_path=str(ds_path.relative_to(paths["repo_root"])),
-            row_count=n_rows,
-            sha256_hex=sha256_file(ds_path),
-            fetch_date=today,
-            keeping_class="keep",
-            notes=notes,
+            {
+                "dataset_id": ds_name,
+                "stage": "Gate 1 (lock-splits)",
+                "relative_path": str(ds_path.relative_to(paths["repo_root"])),
+                "row_count": str(n_rows),
+                "sha256": sha256_file(ds_path),
+                "fetch_date": today,
+                "keeping_class": "keep",
+                "notes": notes,
+            },
         )
 
     rec = build_run_record_dict(
         segment="lock-splits",
         argv=argv,
-        config_snapshot={"master_seed": master_seed, "test_share_p": test_share_p, "min_pop": min_pop},
-        inputs={"entity_catalog_unsplit_tsv": manifest["sha256"]["entity_catalog_unsplit_tsv"]},
-        outputs={
-            "entity_master_v1_tsv": manifest["sha256"]["entity_master_v1_tsv"],
-            "calendar_master_v1_tsv": manifest["sha256"]["calendar_master_v1_tsv"],
-            "split_manifest_v1_json": sha256_file(manifest_path),
-        },
-        counts={
+        seed_text=master_seed,
+        repo_root=paths["repo_root"],
+        input_paths=(catalog_path,),
+        output_paths=(entity_master_path, calendar_master_path, manifest_path),
+        parameters_file=g1_param_path if g1_param_path.is_file() else None,
+        summary={
             "n_total_entities": len(entity_rows),
             "n_train_companies": n_train,
             "n_locked_test_companies": n_test,
@@ -495,7 +496,6 @@ def run_lock_splits(paths, config, argv, confirm_fn=None):
             "min_train_in_any_stratum": min_train_stratum,
             "requests_sent": 0,
         },
-        status="ok",
     )
     write_run_record(paths["run_records_dir"] / "lock_splits_run_record.json", rec)
     print(format_safe_aggregate_summary({
@@ -579,36 +579,41 @@ def run_draw_samples(paths, config, argv, confirm_fn=None):
     today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
     append_dataset_index_row(
         paths["dataset_index"],
-        dataset_name="stage3_nested_draw_order_train",
-        relative_path=str(nested_path.relative_to(paths["repo_root"])),
-        row_count=len(nested_rows),
-        sha256_hex=sha256_file(nested_path),
-        fetch_date=today,
-        keeping_class="keep",
-        notes="Deterministic training-side nested-prefix permutation across all 9,344 train companies (0 locked test)",
+        {
+            "dataset_id": "stage3_nested_draw_order_train",
+            "stage": "Stage 3 (draw-samples)",
+            "relative_path": str(nested_path.relative_to(paths["repo_root"])),
+            "row_count": str(len(nested_rows)),
+            "sha256": sha256_file(nested_path),
+            "fetch_date": today,
+            "keeping_class": "keep",
+            "notes": "Deterministic training-side nested-prefix permutation across all 9,344 train companies (0 locked test)",
+        },
     )
     append_dataset_index_row(
         paths["dataset_index"],
-        dataset_name="stage3_batch1_train_sample",
-        relative_path=str(batch1_path.relative_to(paths["repo_root"])),
-        row_count=len(batch1_rows),
-        sha256_hex=sha256_file(batch1_path),
-        fetch_date=today,
-        keeping_class="keep",
-        notes=f"Stage 3 free-only Batch-1 training sample (TW={n_tw} across 4 strata, US={n_us} incl. {n_us_exp} exploration; 0 locked test)",
+        {
+            "dataset_id": "stage3_batch1_train_sample",
+            "stage": "Stage 3 (draw-samples)",
+            "relative_path": str(batch1_path.relative_to(paths["repo_root"])),
+            "row_count": str(len(batch1_rows)),
+            "sha256": sha256_file(batch1_path),
+            "fetch_date": today,
+            "keeping_class": "keep",
+            "notes": f"Stage 3 free-only Batch-1 training sample (TW={n_tw} across 4 strata, US={n_us} incl. {n_us_exp} exploration; 0 locked test)",
+        },
     )
 
+    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     rec = build_run_record_dict(
         segment="draw-samples",
         argv=argv,
-        config_snapshot={"master_seed": master_seed, "tw_per_stratum": tw_per_stratum},
-        inputs={"entity_master_v1_tsv": sha256_file(entity_master_path)},
-        outputs={
-            "stage3_nested_draw_order_train_tsv": sha256_file(nested_path),
-            "stage3_batch1_train_sample_tsv": sha256_file(batch1_path),
-        },
-        counts={"n_nested_train": len(nested_rows), "n_batch1_tw": n_tw, "n_batch1_us": n_us, "n_locked_test_drawn": 0, "requests_sent": 0},
-        status="ok",
+        seed_text=master_seed,
+        repo_root=paths["repo_root"],
+        input_paths=(entity_master_path,),
+        output_paths=(nested_path, batch1_path),
+        parameters_file=g1_param_path if g1_param_path.is_file() else None,
+        summary={"n_nested_train": len(nested_rows), "n_batch1_tw": n_tw, "n_batch1_us": n_us, "n_locked_test_drawn": 0, "requests_sent": 0},
     )
     write_run_record(paths["run_records_dir"] / "draw_samples_run_record.json", rec)
     print(format_safe_aggregate_summary({
@@ -727,52 +732,53 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     av_stopped_quota = False
     offline_hit = ""
 
-    def _paced_fetch(source_id, url, dest_path, min_pause, notes):
+    def _paced_fetch(source_id, url, dest_path, min_pause, notes, secret_values=()):
         nonlocal requests_sent, offline_hit
         if dest_path.is_file() and dest_path.stat().st_size > 0 and not overwrite:
             return "retained", 200, dest_path.stat().st_size, False
-        wait_s = compute_wait_seconds_reusing_fetch_pages(fetch_pages_mod, last_by_host, url, min_pause_seconds=min_pause)
+        host = urllib.parse.urlsplit(url).netloc.lower()
+        wait_s = compute_wait_seconds_reusing_fetch_pages(fetch_pages_mod, time.monotonic(), last_by_host.get(host), min_pause)
         if wait_s > 0.0:
             time.sleep(wait_s)
-        try:
-            res = fetch_url_bounded(
-                url,
-                dest_path=dest_path,
-                max_bytes=max_bytes,
-                min_free_disk_gb=min_free_gb,
-                allow_disk_write=True,
-                timeout_seconds=45,
-            )
-        except Exception as exc:
-            msg = str(exc)
-            if "Temporary failure in name resolution" in msg or isinstance(exc, socket.gaierror):
-                offline_hit = f"{source_id}: {msg}"
-                return "offline", 0, 0, False
-            raise
-        last_by_host[urllib.parse.urlsplit(url).netloc.lower()] = time.monotonic()
+        res = fetch_url_bounded(
+            url,
+            dest_path,
+            fetch_pages_module=fetch_pages_mod,
+            max_bytes=max_bytes,
+            min_free_disk_gb=min_free_gb,
+            timeout_seconds=45,
+            secret_values=secret_values,
+        )
+        err_msg = str(res.get("error") or "")
+        if res.get("http_status") == 0 and ("Temporary failure in name resolution" in err_msg or "gaierror" in err_msg):
+            offline_hit = f"{source_id}: {err_msg}"
+            return "offline", 0, 0, False
+        last_by_host[host] = time.monotonic()
         requests_sent += 1
-        prefix = dest_path.read_bytes()[:4096] if dest_path.is_file() else b""
-        exhausted = bool(detect_exhausted_allowance(res["http_status"], prefix))
-        if exhausted and dest_path.is_file():
-            dest_path.unlink()
+        exhausted = bool(res.get("allowance_exhausted"))
         append_download_index_row(
             paths["download_index"],
-            source_id=source_id,
-            raw_url=url,
-            http_status=res["http_status"],
-            byte_count=res["bytes"],
-            sha256_hex=res["sha256"],
-            relative_path=str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
-            event_kind="stage3_batch1_fetch",
-            notes=f"{notes}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+            {
+                "source_id": source_id,
+                "redacted_url": res.get("redacted_url") or redact_url_secrets(url),
+                "http_status": str(res["http_status"]),
+                "bytes": str(res["bytes"]),
+                "sha256": res["sha256"],
+                "relative_path": str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
+                "event_kind": "stage3_batch1_fetch",
+                "replaces_sha256": "",
+                "notes": f"{notes}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+            },
+            secret_values=secret_values,
         )
         return "fetched", res["http_status"], res["bytes"], exhausted
 
-    # Phase A: TWSE Full-Market Annual Ex-Rights / Splits (TWT49U 2003..2026)
+    # Phase A: TWSE Full-Market Annual Ex-Rights / Splits (TWT49U 2003-05-05..2026-12-31; TWSE earliest date is ROC 92/05/05)
     if do_tw:
         for yr in range(2003, 2027):
             dest = tw_twt_dir / f"twt49u_{yr}.json"
-            url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={yr}0101&endDate={yr}1231&response=json"
+            start_dt = "20030505" if yr == 2003 else f"{yr}0101"
+            url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={start_dt}&endDate={yr}1231&response=json"
             action, status, _, _ = _paced_fetch("twse_taiwan", url, dest, 2.2, f"Stage 3 TWSE full-market TWT49U ex-rights/splits ({yr})")
             if action == "offline":
                 print(f"stopped\toffline_dns_failure\t{offline_hit}")
@@ -853,6 +859,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                     dest_p,
                     1.6,
                     f"Stage 3 AV train {row['entity_id']} ({tag}; keep-private)",
+                    secret_values=(av_key,),
                 )
                 if action == "offline":
                     print(f"stopped\toffline_dns_failure\t{offline_hit}")
@@ -884,14 +891,16 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "locked_test_companies_touched": 0,
         "requests_sent": requests_sent,
     }
+    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     rec = build_run_record_dict(
         segment="fetch-batch-1",
         argv=argv,
-        config_snapshot={"max_tw_companies": max_tw_companies, "max_us_companies": max_us_companies, "tw_start_year": tw_start_year},
-        inputs={"stage3_batch1_train_sample_tsv": sha256_file(batch1_path)},
-        outputs={},
-        counts={k: v for k, v in summary.items() if isinstance(v, int)},
-        status=summary["status"],
+        seed_text=str(config.get("seed", "20261211")),
+        repo_root=paths["repo_root"],
+        input_paths=(batch1_path,),
+        output_paths=(),
+        parameters_file=g1_param_path if g1_param_path.is_file() else None,
+        summary=summary,
     )
     write_run_record(paths["run_records_dir"] / "fetch_batch_1_run_record.json", rec)
     print(format_safe_aggregate_summary(summary))
