@@ -32,6 +32,9 @@ Persistent, crash-safe operational reference compiled directly from live primary
   - `https://www.alphavantage.co/documentation/` (fetched 2026-12-11, HTTP 200, 1,064,397 bytes).
   - `https://www.alphavantage.co/terms_of_service/` (PDF, undated; SHA-256 `88ed3d22...`).
 - **Authentication & Rate Limit:** Free personal API key (`Secrets/Alpha_Vantage_API_Key`, sent via query param and strictly redacted in `Download index.tsv`). Free key cap: **`25 req/day`** tracked across runs in `Download index.tsv`; pipeline `min_pause_seconds=1.5`.
+- **Live-Verified Paid Tiers (`https://www.alphavantage.co/premium/`, fetched 2026-12-11, HTTP 200, SHA-256 logged in `Download index.tsv`):**
+  - `plan15`: **`$49.99/month`** — **`75 API requests/minute`**, **no daily request cap**, plus unlocks full-length daily bars (`TIME_SERIES_DAILY_ADJUSTED`). At polite `60 req/min`, downloads `960` US companies (`1,920` req) in **`32` minutes** and all `10,319` US operating issuers (`20,638` req) in **`5.7` hours** under the exact same verified Alpha Vantage ToS (no delete-on-cancel clause).
+  - Higher monthly tiers: `150 req/min` (`$99.99/mo`), `300 req/min` (`$149.99/mo`), `600 req/min` (`$199.99/mo`), `1,200 req/min` (`$249.99/mo`).
 - **Base URL & Verified Equity Functions (NEVER call Economic Indicators or Commodities APIs — ToS Section 20 binds those to FRED API ToS):**
   - Base URL: `https://www.alphavantage.co/query`
   - Active/delisted listing CSVs: `function=LISTING_STATUS` (optional `&state=delisted&date=YYYY-MM-DD`; delisted queryable after `2010-01-01`).
@@ -46,10 +49,12 @@ Persistent, crash-safe operational reference compiled directly from live primary
   - OpenAPI v1.0 Swagger spec: `https://openapi.twse.com.tw/v1/swagger.json` (fetched 2026-12-11, HTTP 200, `143` endpoints, SHA-256 `6f47523a...`).
   - License: Taiwan Open Government Data License v1.0 (`https://data.gov.tw/license`, dated July 27, 2015, CC BY 4.0–compatible, SHA-256 `2ceffd1b...`) + TWSE Terms (`https://www.twse.com.tw/zh/terms/use.html`, 2023, SHA-256 `f5623e2c...`).
 - **Authentication & Rate Limit:** No API key required. All endpoints are HTTP `GET` returning JSON under base URL `https://openapi.twse.com.tw/v1`. Pipeline enforces polite `min_pause_seconds=2.0`.
-- **Key Verified Endpoints (from live `swagger.json`):**
-  - Company directory & listings: `/opendata/t187ap03_L` (listed company basic info), `/company/newlisting`, `/company/suspendListingCsvAndHtml` (suspended/delisted companies).
-  - Prices & valuation snapshots: `/exchangeReport/FMSRFK_ALL` (monthly trading info), `/exchangeReport/STOCK_DAY_ALL` (daily trading), `/exchangeReport/STOCK_DAY_AVG_ALL`, `/exchangeReport/BWIBBU_ALL` (P/E, dividend yield, P/B), `/exchangeReport/TWT48U_ALL` (ex-rights/ex-dividend announcements).
-  - Company fundamentals: `/opendata/t187ap05_L` (monthly operating revenue), `/opendata/t187ap06_L_*` (income statements by sector), `/opendata/t187ap07_L_*` (balance sheets by sector), `/opendata/t187ap45_L` (dividend distributions).
+- **Key Verified Endpoints (from live `swagger.json` — NOTE: OpenAPI v1.0 trading & fundamental endpoints return latest-period snapshots only):**
+  - Company directory & listings: `/opendata/t187ap03_L` (`1,098` listed companies, `1962`–`2026`), `/company/newlisting`, `/company/suspendListingCsvAndHtml` (`264` delisted/suspended).
+  - Latest-snapshot prices & fundamentals: `/exchangeReport/FMSRFK_ALL` (latest month only, e.g., `11511` = Nov. 2026), `/exchangeReport/BWIBBU_ALL` (latest P/E, P/B, yield), `/opendata/t187ap05_L` (latest monthly revenue, `1,091` rows), `/opendata/t187ap06_L_ci` (income statement, `1,053` rows), `/opendata/t187ap07_L_ci` (balance sheet, `1,053` rows).
+- **Live-Verified Multi-Year Historical Endpoints (`www.twse.com.tw`, verified HTTP 200 on 2026-12-11 using non-frame ETF `0050`):**
+  - Historical monthly trading (1 full year = `12` months per request): `https://www.twse.com.tw/exchangeReport/FMSRFK?response=json&date=YYYY0101&stockNo=<CODE>` — verified HTTP 200 for `2004`, `2010`, and `2024`; returns `['年度', '月份', '最高價' (HighestPrice), '最低價' (LowestPrice), '加權(A/B)平均價' (WeightedAvgPrice), '成交筆數', '成交金額(A)', '成交股數(B)', '週轉率(%)']`. Free, no API key, no daily cap (polite `2.5s` pacing -> all `1,098` active Taiwan companies x 20 years finishes in `~15` hours).
+  - Full-market annual ex-rights / ex-dividend / split adjustment table (1 request per year for the ENTIRE market!): `https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=YYYY0101&endDate=YYYY1231&response=json` — verified HTTP 200 for `2024` (`1,184` corporate-action rows including pre-ex close, post-ex reference price, ex-dividend-only reference price, rights+dividend values, and latest book value/share & EPS; `24` requests cover `2003`–`2026` in `< 1` minute).
 - **Mandatory Attribution:** `Taiwan Stock Exchange Corporation [year] [dataset name] — Open Government Data License: https://data.gov.tw/license`.
 
 ---
