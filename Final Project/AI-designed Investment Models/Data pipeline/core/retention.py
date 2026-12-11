@@ -1,4 +1,4 @@
-"""Retain-by-default, gated --overwrite confirmation (PRE-2), and strict --delete-raw-after-processing guards.
+"""Retain-by-default, single-file and batch-coverage --overwrite confirmation (PRE-2), and strict --delete-raw-after-processing guards.
 
 Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 13.2, 13.3, and 18.
 """
@@ -45,6 +45,71 @@ def decide_output_action(
     if isinstance(answer, str) and answer.strip().lower() == "yes":
         return "overwrite"
     return "retain"
+
+
+def decide_batch_overwrite_action(
+    target_paths,
+    *,
+    overwrite=False,
+    overwrite_mode="confirm",
+    confirm_fn=None,
+    repo_root=None,
+):
+    """Determines per-target actions ('write', 'retain', or 'overwrite') for a batch of files using ONE typed 'yes' confirmation after disclosing exact batch coverage (student PRE-2 decision, log entry 153).
+
+    - Unconditionally raises LockViolationError if ANY path in `target_paths` is a frozen lock or gate-parameter file.
+    - Non-existing targets receive 'write'.
+    - Existing targets receive 'retain' if `overwrite=False`.
+    - When `overwrite=True` and `overwrite_mode == 'confirm'`, discloses the exact count and sorted paths of every existing target in one prompt; one exact 'yes' authorizes overwriting the disclosed batch, and anything else retains all existing targets.
+    """
+    ordered_paths = [Path(p) for p in target_paths]
+    for path in ordered_paths:
+        assert_not_frozen_overwrite(path)
+
+    actions = {}
+    existing = []
+    for path in ordered_paths:
+        if path.exists():
+            existing.append(path)
+        else:
+            actions[path] = "write"
+
+    if not existing:
+        return actions
+    if not overwrite:
+        for path in existing:
+            actions[path] = "retain"
+        return actions
+    if overwrite_mode == "direct":
+        for path in existing:
+            actions[path] = "overwrite"
+        return actions
+    if overwrite_mode != "confirm":
+        raise RetentionPolicyError(f"Invalid overwrite_mode {overwrite_mode!r}; expected 'confirm' or 'direct'")
+    if confirm_fn is None:
+        for path in existing:
+            actions[path] = "retain"
+        return actions
+
+    def display_name(p):
+        if repo_root is not None:
+            try:
+                return p.resolve().relative_to(Path(repo_root).resolve()).as_posix()
+            except ValueError:
+                pass
+        return p.name
+
+    coverage_lines = sorted(display_name(p) for p in existing)
+    prompt = (
+        f"Batch overwrite coverage ({len(coverage_lines)} existing file(s)):\n"
+        + "\n".join(f"  - {item}" for item in coverage_lines)
+        + "\nType 'yes' once to overwrite all listed files (anything else retains all): "
+    )
+    answer = confirm_fn(prompt)
+    decision = "overwrite" if isinstance(answer, str) and answer.strip().lower() == "yes" else "retain"
+    for path in existing:
+        actions[path] = decision
+    return actions
 
 
 def validate_delete_raw_request(target_path, *, raw_dir, registry_row, checks_passed, delete_flag_enabled):

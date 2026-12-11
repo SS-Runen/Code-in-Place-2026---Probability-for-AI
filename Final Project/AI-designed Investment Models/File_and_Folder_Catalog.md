@@ -15,7 +15,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Log of analysis and data processing decisions, begun 2026-12-07.md` | Append-only decision and analysis log (maintained exclusively via `Record tools/add_log_entry.py`). |
 | `Final Project/AI-designed Investment Models/Running list of AI use, begun 2026-12-07.md` | Student-owned running list of AI use (AI does not edit this file; log entry 52). |
 | `Final Project/AI-designed Investment Models/References.md` | APA 7th edition bibliography of verified project references (checked with `Reference tools/check_reference_list.py`). |
-| `Final Project/AI-designed Investment Models/Data Sources.md` | Placeholder for APA 7th edition data-source entries and terms-of-use records (populated in Stage 0–2). |
+| `Final Project/AI-designed Investment Models/Data Sources.md` | APA 7th edition bibliography and Stage 0 verified terms-of-use summary for all 19 verified data sources (15 permissive awaiting student confirmation, 4 excluded by terms; validated with `Reference tools/check_reference_list.py`). |
 | `Final Project/AI-designed Investment Models/Record of helper agent calls, begun 2026-12-07.tsv` | Append-only TSV record of helper-agent runs, models, timestamps, and outcomes. |
 
 ## Data collection plan and numerical checks (`Data collection plan/`)
@@ -125,7 +125,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | :- | :- |
 | `Final Project/AI-designed Investment Models/Data pipeline/__init__.py` | Reusable data collection and verification pipeline for the AI-designed Investment Models final project. |
 | `Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py` | Centralized 16-segment CLI orchestrating Stage 0 through Stage 6 data collection, verification, replay, and catalog checks with retain-by-default and gated overwrite rules. |
-| `Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv` | Machine-readable Stage 0 source registry holding terms status, keeping class, rate limits, allowances, `read_once` tag, and terms URLs for all 30 candidate US, non-US advanced-economy, entity-resolution, and macroeconomic sources. |
+| `Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv` | Machine-readable Stage 0 source registry holding terms status, SHA-256 hashes, keeping class, rate limits, allowances, `read_once` tag, and verified clause records for all 31 candidate US, non-US advanced-economy, entity-resolution, and macroeconomic sources (15 verified permissive awaiting confirmation, 5 excluded by terms, 1 fallback, 10 unverified/blocked). |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/__init__.py` | Core pure-function validation, provenance, lock, unit, stream, retention, and catalog modules for the data pipeline. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/paths.py` | Runtime repository-root discovery (via git, else nearest parent holding .git) and canonical project path resolution without hardcoded home paths. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/registry.py` | Pure validation and bounded TSV loader for Source registry.tsv enforcing terms-verified fetches and keeping-class rules. |
@@ -133,7 +133,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Data pipeline/core/fetch_guard.py` | Bounded chunked and paced HTTP fetch helper reusing Data Downloads/Download tools/fetch_pages.py pacing and redirect primitives, with runtime-only Secrets/ loading and SEC-host-only User-Agent guard. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/locks.py` | Gated data loader, calendar-window validator, unconditional lock/parameter freeze guard, opening ledger, and entity_master invariance checker. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/units.py` | Pure functions for the 9-field unit record, canonical long-table schema, exact Decimal ROUND_HALF_UP counts, ADR conversion, post-cutoff split-invariant market cap, FX/deflator chains, and individual-price stdout redaction. |
-| `Final Project/AI-designed Investment Models/Data pipeline/core/retention.py` | Retain-by-default, gated --overwrite confirmation (PRE-2), and strict --delete-raw-after-processing guards. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/retention.py` | Retain-by-default, single-file and batch-coverage --overwrite confirmation (PRE-2), and strict --delete-raw-after-processing guards. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/streams.py` | Deterministic named independent seeded random stream generator and canonical sorting helpers. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/run_record.py` | Deterministic run-record JSON writer (excluding clock times from compared content) and replay-run comparator. |
 | `Final Project/AI-designed Investment Models/Data pipeline/core/catalog.py` | Pure directory walker and exact-bijection verifier for File_and_Folder_Catalog.md excluding Secrets/ and git-ignored data caches. |

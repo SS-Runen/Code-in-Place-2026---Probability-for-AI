@@ -29,7 +29,7 @@ from core.locks import (
     validate_open_training_request,
 )
 from core.registry import check_data_fetch_allowed, load_source_registry
-from core.retention import decide_output_action
+from core.retention import decide_batch_overwrite_action, decide_output_action
 from core.run_record import (
     build_run_record_dict,
     compare_run_records_for_replay,
@@ -198,26 +198,29 @@ def run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=None):
     terms_dir = paths["raw_dir"] / "terms"
     terms_dir.mkdir(parents=True, exist_ok=True)
 
+    planned_slice = plan[:max_requests]
+    target_map = {item["source_id"]: terms_dir / item["source_id"] / "body" for item in planned_slice}
+    batch_actions = decide_batch_overwrite_action(
+        [target_map[item["source_id"]] for item in planned_slice],
+        overwrite=overwrite,
+        overwrite_mode=overwrite_mode,
+        confirm_fn=confirm_fn,
+        repo_root=paths["repo_root"],
+    )
+
     last_by_host = {}
     fetched_count = 0
     retained_count = 0
     failed_count = 0
     requests_sent = 0
 
-    for item in plan:
-        if requests_sent >= max_requests:
-            break
+    for item in planned_slice:
         sid = item["source_id"]
-        target_file = terms_dir / f"{sid}_terms.body"
-        action = decide_output_action(
-            target_file,
-            overwrite=overwrite,
-            overwrite_mode=overwrite_mode,
-            confirm_fn=confirm_fn,
-        )
+        target_file = target_map[sid]
+        action = batch_actions[target_file]
         if action == "retain":
             retained_count += 1
-            print(f"{sid}\tretained\t{target_file.name}")
+            print(f"{sid}\tretained\t{target_file.parent.name}/{target_file.name}")
             continue
         old_sha = ""
         if action == "overwrite" and target_file.is_file():

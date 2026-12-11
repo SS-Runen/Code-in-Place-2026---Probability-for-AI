@@ -48,7 +48,7 @@ from core.locks import (
 )
 from core.paths import build_project_paths, find_repo_root
 from core.registry import check_data_fetch_allowed, load_source_registry, validate_registry_row
-from core.retention import RetentionPolicyError, decide_output_action, delete_raw_after_processing, validate_delete_raw_request
+from core.retention import RetentionPolicyError, decide_batch_overwrite_action, decide_output_action, delete_raw_after_processing, validate_delete_raw_request
 from core.run_record import build_run_record_dict, compare_run_records_for_replay, write_run_record
 from core.streams import canonical_sort_records, make_named_rng
 from core.units import (
@@ -120,7 +120,7 @@ class TestWindowAndCLI(unittest.TestCase):
         self.assertIn("mode\tdry-run", out)
         self.assertIn("requests_sent\t0", out)
         self.assertIn("skip\ttiingo\tfallback_no_requests", out)
-        self.assertIn("skip\talpha_vantage\tblocked_awaiting_student", out)
+        self.assertIn("skip\tgoogle_finance\texcluded_by_terms", out)
 
     def test_gated_stages_refuse_without_prerequisites(self):
         for seg in ("census-frame", "lock-splits", "fetch-batch-1", "score-locked-test"):
@@ -144,7 +144,7 @@ class TestRegistryAndFetchGuards(unittest.TestCase):
         reg = load_source_registry(paths["source_registry"])
         self.assertGreaterEqual(len(reg), 20)
         self.assertEqual(reg["tiingo"]["status"], "fallback_no_requests")
-        self.assertEqual(reg["alpha_vantage"]["status"], "blocked_awaiting_student")
+        self.assertEqual(reg["alpha_vantage"]["student_confirmed"], "no")
         self.assertEqual(reg["sec_edgar_bulk_index"]["read_once"], "yes")
         # Planted fault: fetching any source lacking verified terms must be refused
         for sid, row in reg.items():
@@ -255,6 +255,37 @@ class TestRetentionOverwriteAndFrozenLocks(unittest.TestCase):
                 self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="confirm", confirm_fn=lambda _: ans), "retain", msg=f"ans={ans!r}")
             self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="confirm", confirm_fn=lambda _: "yes"), "overwrite")
             self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="direct"), "overwrite")
+
+    def test_batch_overwrite_single_yes_discloses_coverage_and_blocks_frozen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a = root / "a.tsv"
+            b = root / "b.tsv"
+            c = root / "c_new.tsv"
+            a.write_text("old_a", encoding="utf-8")
+            b.write_text("old_b", encoding="utf-8")
+            prompts_seen = []
+
+            def ask_yes(prompt):
+                prompts_seen.append(prompt)
+                return "yes"
+
+            res_yes = decide_batch_overwrite_action([a, b, c], overwrite=True, overwrite_mode="confirm", confirm_fn=ask_yes, repo_root=root)
+            self.assertEqual(len(prompts_seen), 1)
+            self.assertIn("2 existing file(s)", prompts_seen[0])
+            self.assertIn("a.tsv", prompts_seen[0])
+            self.assertIn("b.tsv", prompts_seen[0])
+            self.assertNotIn("c_new.tsv", prompts_seen[0])
+            self.assertEqual(res_yes, {a: "overwrite", b: "overwrite", c: "write"})
+
+            # Declining keeps all existing targets while allowing new targets
+            res_no = decide_batch_overwrite_action([a, b, c], overwrite=True, overwrite_mode="confirm", confirm_fn=lambda _: "no", repo_root=root)
+            self.assertEqual(res_no, {a: "retain", b: "retain", c: "write"})
+
+            # Any frozen lock/parameter file inside a batch unconditionally raises LockViolationError
+            frozen = root / "entity_master_v1.parquet"
+            with self.assertRaises(LockViolationError):
+                decide_batch_overwrite_action([a, frozen], overwrite=True, overwrite_mode="direct")
 
     def test_frozen_lock_and_parameter_files_unconditionally_refuse_overwrite(self):
         for fname in (
