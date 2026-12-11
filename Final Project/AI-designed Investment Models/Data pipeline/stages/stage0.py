@@ -2,11 +2,15 @@
 
 Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 4, 12, 13, 14, 18, and 19.
 """
+import csv
 import datetime
+import json
 import time
+import urllib.parse
 from pathlib import Path
 
 from core.catalog import check_catalog_bijection, render_missing_catalog_rows
+from core.endpoints import STAGE0_ENDPOINT_PROBES, summarize_probe_response
 from core.fetch_guard import (
     DEFAULT_MAX_BYTES_PER_RESPONSE,
     DEFAULT_MIN_FREE_DISK_GB,
@@ -14,12 +18,15 @@ from core.fetch_guard import (
     compute_wait_seconds_reusing_fetch_pages,
     fetch_url_bounded,
     load_fetch_pages_module,
+    read_secret_at_runtime,
 )
 from core.indexes import (
     DATASET_INDEX_COLUMNS,
     DOWNLOAD_INDEX_COLUMNS,
+    append_dataset_index_row,
     append_download_index_row,
     assert_url_has_no_unredacted_secret,
+    count_daily_requests_in_index,
     ensure_index_header,
     redact_url_secrets,
 )
@@ -277,36 +284,55 @@ def run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=None):
     return 0
 
 
-def run_test_endpoints(paths, config, argv):
-    """Stage 0 endpoint probe gated strictly on PRE-1, PRE-3 (for Alpha Vantage), and verified terms records."""
+def run_test_endpoints(paths, config, argv, confirm_fn=None):
+    """Stage 0 endpoint probe gated strictly on PRE-1, PRE-3 (for Alpha Vantage), verified terms records, retain-by-default, daily limits, and schema-only output."""
     registry = load_source_registry(paths["source_registry"])
     dry_run = bool(config.get("dry_run", False))
     pre_decisions = config.get("pre_stage0_decisions") or {}
     pre1_mode = pre_decisions.get("PRE-1")
     pre3_av_confirmed = bool(pre_decisions.get("PRE-3_alpha_vantage_non_commercial_confirmed", False))
+    overwrite = bool(config.get("overwrite", False))
+    overwrite_mode = str(config.get("overwrite_mode", "confirm"))
+    max_requests = int(config.get("max_requests", len(STAGE0_ENDPOINT_PROBES)))
+    max_bytes = int(config.get("max_bytes", DEFAULT_MAX_BYTES_PER_RESPONSE))
+    min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+    seed_text = str(config.get("seed", "20261211"))
 
     filter_sources = set(config["sources"]) if config.get("sources") else None
-    planned = []
-    blocked = []
-    for sid in sorted(registry):
+    eligible_probes = []
+    blocked_sources = []
+    seen_blocked = set()
+
+    for probe in STAGE0_ENDPOINT_PROBES:
+        sid = probe["source_id"]
         if filter_sources is not None and sid not in filter_sources:
             continue
-        row = registry[sid]
+        row = registry.get(sid)
+        if row is None:
+            if sid not in seen_blocked:
+                blocked_sources.append((sid, "not in Source registry.tsv"))
+                seen_blocked.add(sid)
+            continue
         reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=False)
         if sid == "alpha_vantage" and not pre3_av_confirmed:
             reasons.append("alpha_vantage: awaiting PRE-3 student non-commercial confirmation")
         if reasons:
-            blocked.append((sid, "; ".join(reasons)))
+            if sid not in seen_blocked:
+                blocked_sources.append((sid, "; ".join(reasons)))
+                seen_blocked.add(sid)
         else:
-            planned.append({"source_id": sid, "max_requests_per_endpoint": 1})
+            eligible_probes.append((probe, row))
 
     if dry_run:
         print("segment\ttest-endpoints\tmode\tdry-run")
         print(f"pre1_mode\t{pre1_mode or 'UNSET (blocked awaiting PRE-1)'}")
         print(f"pre3_alpha_vantage_confirmed\t{'yes' if pre3_av_confirmed else 'no'}")
-        print(f"eligible_sources\t{len(planned)}")
-        print(f"blocked_sources\t{len(blocked)}")
-        for sid, why in blocked:
+        print(f"eligible_probes\t{len(eligible_probes)}")
+        print(f"blocked_sources\t{len(blocked_sources)}")
+        for probe, _row in eligible_probes[:max_requests]:
+            red_url = probe["url_template"].replace("{SECRET}", "REDACTED")
+            print(f"plan_probe\t{probe['probe_id']}\t{probe['source_id']}\t{probe['method']}\t{red_url}")
+        for sid, why in blocked_sources:
             print(f"blocked\t{sid}\t{why}")
         print("requests_sent\t0")
         return 0
@@ -314,11 +340,313 @@ def run_test_endpoints(paths, config, argv):
     if pre1_mode not in ("status_and_schema_only", "non_frame_symbol_only", "both"):
         print("refused\ttest-endpoints requires student Group A decision PRE-1 before sending any probe request")
         return 2
-    if not planned:
-        print("refused\tno sources have verified and student-confirmed terms records yet (run Stage 0 terms review and confirm PRE-1..PRE-5 first)")
+    if not eligible_probes:
+        print("refused\tno sources have verified and student-confirmed terms records yet")
         return 2
-    print("refused\tlive endpoint adapters are enabled only after Stage 0 terms review and student confirmation of PRE-1..PRE-5")
-    return 2
+
+    fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    probes_dir = paths["raw_dir"] / "stage0_probes"
+    probes_dir.mkdir(parents=True, exist_ok=True)
+    today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+
+    planned_slice = eligible_probes[:max_requests]
+    body_targets = [
+        probes_dir / probe["probe_id"] / ("head.json" if probe["method"] == "HEAD" else "body")
+        for probe, _row in planned_slice
+    ]
+    batch_actions = decide_batch_overwrite_action(
+        body_targets,
+        overwrite=overwrite,
+        overwrite_mode=overwrite_mode,
+        confirm_fn=confirm_fn,
+        repo_root=paths["repo_root"],
+    )
+
+    last_by_host = {}
+    requests_sent = 0
+    retained_count = 0
+    ok_count = 0
+    failed_count = 0
+    report_rows = []
+
+    for (probe, row), target_file in zip(planned_slice, body_targets):
+        pid = probe["probe_id"]
+        sid = probe["source_id"]
+        action = batch_actions[target_file]
+
+        if action == "retain" and target_file.is_file():
+            retained_count += 1
+            if probe["method"] == "HEAD":
+                meta = json.loads(target_file.read_text(encoding="utf-8"))
+                summary = summarize_probe_response(
+                    probe["parser"],
+                    b"",
+                    http_status=meta.get("http_status", 200),
+                    content_length_header=meta.get("content_length_header", ""),
+                    last_modified=meta.get("last_modified", ""),
+                )
+                status = int(meta.get("http_status", 200))
+                nbytes = 0
+                err_msg = meta.get("error", "")
+            else:
+                raw_bytes = target_file.read_bytes()
+                summary = summarize_probe_response(probe["parser"], raw_bytes, http_status=200)
+                status = 200
+                nbytes = len(raw_bytes)
+                err_msg = ""
+            if summary["parse_ok"] and not err_msg:
+                ok_count += 1
+            else:
+                failed_count += 1
+            report_rows.append(
+                {
+                    "probe_id": pid,
+                    "source_id": sid,
+                    "method": probe["method"],
+                    "action": "retained",
+                    "http_status": status,
+                    "bytes": nbytes,
+                    "parse_ok": "yes" if summary["parse_ok"] else "no",
+                    "row_count": summary["row_count"],
+                    "total_available": summary["total_available"],
+                    "date_span": summary["date_span"],
+                    "field_names": ",".join(summary["field_names"][:20]),
+                    "schema_notes": err_msg or summary["schema_notes"],
+                }
+            )
+            print(f"{pid}\tretained\tstatus={status}\tparse_ok={'yes' if summary['parse_ok'] else 'no'}\trows={summary['row_count']}\t{summary['schema_notes']}")
+            continue
+
+        # Enforce daily allowance limit before sending any request
+        daily_cap_text = row.get("daily_request_limit", "none")
+        if daily_cap_text != "none":
+            daily_cap = int(daily_cap_text)
+            used_today = count_daily_requests_in_index(paths["download_index"], sid, today_prefix)
+            if used_today >= daily_cap:
+                failed_count += 1
+                msg = f"daily_request_limit reached ({used_today}/{daily_cap})"
+                report_rows.append(
+                    {
+                        "probe_id": pid,
+                        "source_id": sid,
+                        "method": probe["method"],
+                        "action": "stopped_daily_cap",
+                        "http_status": 0,
+                        "bytes": 0,
+                        "parse_ok": "no",
+                        "row_count": 0,
+                        "total_available": 0,
+                        "date_span": "",
+                        "field_names": "",
+                        "schema_notes": msg,
+                    }
+                )
+                print(f"{pid}\tstopped\t{msg}")
+                continue
+
+        # Runtime-only secret resolution (never printed or logged)
+        url = probe["url_template"]
+        sec_ua = None
+        api_key_header = None
+        secret_values = []
+        secret_mode = probe.get("secret_mode", "none")
+        missing_secret_msg = ""
+        try:
+            if secret_mode == "query":
+                sec_val = read_secret_at_runtime(paths["secrets_dir"], row["secret_file_name"])
+                url = url.replace("{SECRET}", urllib.parse.quote(sec_val, safe=""))
+                secret_values.append(sec_val)
+            elif secret_mode == "sec_ua":
+                sec_ua = read_secret_at_runtime(paths["secrets_dir"], "SEC_User_Agent")
+                secret_values.append(sec_ua)
+            elif sid == "openfigi":
+                try:
+                    figi_key = read_secret_at_runtime(paths["secrets_dir"], "OpenFIGI_API_Key")
+                    api_key_header = ("X-OPENFIGI-APIKEY", figi_key)
+                    secret_values.append(figi_key)
+                except FileNotFoundError:
+                    pass
+        except FileNotFoundError:
+            missing_secret_msg = f"missing required secret file for {sid}"
+
+        if missing_secret_msg:
+            failed_count += 1
+            report_rows.append(
+                {
+                    "probe_id": pid,
+                    "source_id": sid,
+                    "method": probe["method"],
+                    "action": "missing_secret",
+                    "http_status": 0,
+                    "bytes": 0,
+                    "parse_ok": "no",
+                    "row_count": 0,
+                    "total_available": 0,
+                    "date_span": "",
+                    "field_names": "",
+                    "schema_notes": missing_secret_msg,
+                }
+            )
+            print(f"{pid}\tskipped\t{missing_secret_msg}")
+            continue
+
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        wait_s = compute_wait_seconds_reusing_fetch_pages(
+            fetch_pages_mod,
+            time.monotonic(),
+            last_by_host.get(host),
+            float(row["min_pause_seconds"]),
+        )
+        if wait_s > 0.0:
+            time.sleep(wait_s)
+
+        old_sha = ""
+        if action == "overwrite" and target_file.is_file():
+            from core.run_record import sha256_file
+            old_sha = sha256_file(target_file)
+
+        res = fetch_url_bounded(
+            url,
+            target_file,
+            fetch_pages_module=fetch_pages_mod,
+            method=probe["method"],
+            json_body=probe.get("json_body"),
+            extra_headers=probe.get("extra_headers"),
+            max_bytes=max_bytes,
+            min_free_disk_gb=min_free_gb,
+            sec_user_agent=sec_ua,
+            api_key_header=api_key_header,
+            secret_values=tuple(secret_values),
+        )
+        last_by_host[host] = time.monotonic()
+        requests_sent += 1
+
+        if res["http_status"] == 0 and "Temporary failure in name resolution" in res.get("error", ""):
+            if target_file.is_file() and target_file.stat().st_size == 0:
+                target_file.unlink()
+            print(f"stopped\toffline_dns_failure\t{pid}\t{res['error']}")
+            return 1
+
+        if probe["method"] == "HEAD":
+            if res["http_status"] > 0:
+                target_file.parent.mkdir(parents=True, exist_ok=True)
+                target_file.write_text(
+                    json.dumps(
+                        {
+                            "http_status": res["http_status"],
+                            "content_type": res.get("content_type", ""),
+                            "content_length_header": res.get("content_length_header", ""),
+                            "last_modified": res.get("last_modified", ""),
+                            "error": res.get("error", ""),
+                        },
+                        indent=2,
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                )
+            summary = summarize_probe_response(
+                probe["parser"],
+                b"",
+                http_status=res["http_status"],
+                content_length_header=res.get("content_length_header", ""),
+                last_modified=res.get("last_modified", ""),
+            )
+        else:
+            raw_bytes = target_file.read_bytes() if target_file.is_file() else b""
+            summary = summarize_probe_response(probe["parser"], raw_bytes, http_status=res["http_status"])
+
+        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+        append_download_index_row(
+            paths["download_index"],
+            {
+                "source_id": sid,
+                "redacted_url": res["redacted_url"],
+                "http_status": str(res["http_status"]),
+                "bytes": str(res["bytes"]),
+                "sha256": res["sha256"],
+                "relative_path": rel_path,
+                "event_kind": "stage0_probe_replacement" if action == "overwrite" else "stage0_probe",
+                "replaces_sha256": old_sha,
+                "notes": res["error"] or f"PRE-1 probe {pid}: {summary['schema_notes']}",
+            },
+            secret_values=tuple(secret_values),
+        )
+
+        is_ok = (200 <= res["http_status"] < 400) and not res["error"] and summary["parse_ok"]
+        if is_ok:
+            ok_count += 1
+        else:
+            failed_count += 1
+        note_text = res["error"] or summary["schema_notes"]
+        report_rows.append(
+            {
+                "probe_id": pid,
+                "source_id": sid,
+                "method": probe["method"],
+                "action": "fetched",
+                "http_status": res["http_status"],
+                "bytes": res["bytes"],
+                "parse_ok": "yes" if summary["parse_ok"] else "no",
+                "row_count": summary["row_count"],
+                "total_available": summary["total_available"],
+                "date_span": summary["date_span"],
+                "field_names": ",".join(summary["field_names"][:20]),
+                "schema_notes": note_text,
+            }
+        )
+        print(f"{pid}\tfetched\tstatus={res['http_status']}\tbytes={res['bytes']}\tparse_ok={'yes' if summary['parse_ok'] else 'no'}\trows={summary['row_count']}\t{note_text}")
+
+    # Persist schema-only aggregate probe report in git-ignored processed/
+    report_tsv = paths["processed_dir"] / "stage0_endpoint_probe_report.tsv"
+    report_json = paths["processed_dir"] / "stage0_endpoint_probe_report.json"
+    report_tsv.parent.mkdir(parents=True, exist_ok=True)
+    cols = (
+        "probe_id",
+        "source_id",
+        "method",
+        "action",
+        "http_status",
+        "bytes",
+        "parse_ok",
+        "row_count",
+        "total_available",
+        "date_span",
+        "field_names",
+        "schema_notes",
+    )
+    with open(report_tsv, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=cols, delimiter="\t")
+        writer.writeheader()
+        for r in report_rows:
+            writer.writerow(r)
+    report_json.write_text(json.dumps(report_rows, indent=2) + "\n", encoding="utf-8")
+
+    from core.run_record import sha256_file
+    append_dataset_index_row(
+        paths["dataset_index"],
+        {
+            "dataset_id": "stage0_endpoint_probe_report",
+            "stage": "Stage 0",
+            "relative_path": report_tsv.relative_to(paths["repo_root"]).as_posix(),
+            "row_count": str(len(report_rows)),
+            "sha256": sha256_file(report_tsv),
+            "fetch_date": today_prefix,
+            "keeping_class": "keep-private",
+            "notes": f"PRE-1 Option 3 schema-only endpoint probes: ok={ok_count}, failed={failed_count}, retained={retained_count}, requests_sent={requests_sent}",
+        },
+    )
+    record = build_run_record_dict(
+        segment="test-endpoints",
+        argv=argv,
+        seed_text=seed_text,
+        repo_root=paths["repo_root"],
+        input_paths=[paths["source_registry"]],
+        output_paths=[report_tsv, report_json],
+        summary={"probes_total": len(report_rows), "ok_count": ok_count, "failed_count": failed_count, "retained_count": retained_count, "requests_sent": requests_sent},
+    )
+    write_run_record(paths["run_records_dir"] / "test-endpoints_run_record.json", record)
+    print(f"stage0_probes_summary\ttotal={len(report_rows)}\tok={ok_count}\tfailed={failed_count}\tretained={retained_count}\trequests_sent={requests_sent}")
+    return 0
 
 
 def _compute_verify_pipeline_checks(paths, seed_text):

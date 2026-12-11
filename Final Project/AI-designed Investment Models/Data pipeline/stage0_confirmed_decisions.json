@@ -1,0 +1,12 @@
+{
+  "pre_stage0_decisions": {
+    "PRE-1": "both",
+    "PRE-2_overwrite_mode": "confirm_batch_yes",
+    "PRE-3_alpha_vantage_non_commercial_confirmed": true,
+    "PRE-4_terms_not_in_pipeline": true,
+    "PRE-5_strict_locks_confirmed": true,
+    "logged_in_entries": [153, 154, 156, 159]
+  },
+  "max_requests": 40,
+  "seed": "20261211"
+}

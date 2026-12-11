@@ -4,6 +4,8 @@ Persistent, crash-safe operational reference compiled directly from live primary
 
 **Zero secrets appear in this file.** Any required API key or SEC User-Agent stays strictly untracked inside `Secrets/` and is loaded solely in memory at HTTP request time.
 
+**Standing Source Prioritization Rule ("Closeness Principle", Student Decision Entry 159):** All else being equal, always prioritize **primary sources** (fewest transmission hops and lowest corruption risk) and **least restrictive, most efficient sources** first (e.g., direct Federal Reserve Board / BEA / BLS / U.S. Treasury / ECB / Eurostat / BIS / World Bank / OECD / IMF official APIs, SEC EDGAR, and TWSE OpenAPI). Use secondary aggregators (such as DBnomics) or lower-priority fallbacks only when no closer primary source covers the target series, when the closer source prohibits access, or when doing so cleanly adheres to provider bulk-download limits.
+
 ---
 
 ## 1. Equity Prices, Corporate Actions, Exchange Listings, and Company Fundamentals
@@ -123,18 +125,34 @@ Persistent, crash-safe operational reference compiled directly from live primary
 - **License:** CC BY 4.0 + mediation/arbitration addendum (`https://www.worldbank.org/ext/en/legal/terms-conditions/datasets`, Last Updated **March 23, 2018**, SHA-256 `59bab5d8...`; check per-indicator metadata for third-party exceptions).
 - **Base URL & Usage:** `https://api.worldbank.org/v2/country/{iso}/indicator/{code}?format=json&per_page=1000` (no API key required; ~16,000 indicators across 45+ databases).
 
-### 3.9 DBnomics Web API v22 (`dbnomics`, `keep` — origin-license gated)
+### 3.9 DBnomics Web API v22 (`dbnomics`, `keep` — origin-license gated, secondary aggregator)
 - **Primary Docs & Verified Version:** `https://api.db.nomics.world/v22/apidocs` (fetched 2026-12-11, HTTP 200; **v22** Swagger UI).
 - **License:** Aggregated datasets under ODbL (`https://db.nomics.world/about`, Copyright 2015–2026 CEPREMAP, SHA-256 `3b7ace12...`), **strictly subject to each original provider's license**.
-- **Base URL & Guardrail:** `https://api.db.nomics.world/v22/` (no API key; endpoints `/v22/providers`, `/v22/datasets/{provider}`, `/v22/series/{provider}/{dataset}`). **Strict guardrail:** NEVER pull FRED or third-party-restricted provider series through DBnomics; query only original providers whose terms are verified permissive in `Source registry.tsv`.
+- **Base URL & Guardrail:** `https://api.db.nomics.world/v22/` (no API key; endpoints `/v22/providers`, `/v22/datasets/{provider}`, `/v22/series/{provider}/{dataset}`). **Strict guardrails:** (1) NEVER pull FRED or third-party-restricted provider series through DBnomics; (2) under the student's **Closeness Principle (Entry 159)**, prefer closer primary provider APIs first unless DBnomics fills a coverage gap or cleanly aggregates IMF statistical datasets (`106` IMF datasets verified live HTTP 200 on 2026-12-11).
+
+### 3.10 OECD SDMX REST API v1.5.0 & v2.0.0 (`oecd_sdmx`, `keep`)
+- **Primary Docs & Verified Versions:**
+  - Live OpenAPI v1 spec (`SDMX RESTful API, v1.5.0`): `https://sdmx.oecd.org/public/swagger/v1/swagger.json` (fetched 2026-12-11, HTTP 200, `156,531` bytes).
+  - Live OpenAPI v2 spec (`SDMX RESTful API, v2.0.0`): `https://sdmx.oecd.org/public/swagger/v2/swagger.json` (fetched 2026-12-11, HTTP 200, `67,536` bytes).
+  - Official Guide URL: `https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html` (HTML page returned HTTP 403 to plain script; OpenAPI specs fetched cleanly from `sdmx.oecd.org`).
+- **License:** `https://www.oecd.org/en/about/terms-conditions.html` (Last updated **1 July 2024**, verified in Tab 7; Section 3 explicitly permits extracting, downloading, copying, adapting, and API access for any purpose including commercial with OECD citation; check per-dataset metadata for third-party exceptions).
+- **Base URL & Efficiency Rules:** `https://sdmx.oecd.org/public/rest` (no API key).
+  - v2 paths: `/rest/v2/structure/{structure}/{agencyId}/{resourceId}/{version}`, `/rest/v2/data/{context}/{agencyId}/{resourceId}/{version}/{key}`, `/rest/v2/availability/...`.
+  - v1 paths: `/rest/data/{flowRef}/{key}/{providerRef}`, `/rest/availableconstraint/...`.
+  - **Efficiency & Rate Guardrails:** Respect `60 data downloads / hour` limit by fetching **consolidated multi-country/multi-indicator blocks** rather than per-series micro-requests; NEVER pass blocked parameters `lastNObservations` or `firstNObservations`; cache locally in git-ignored `raw/`.
+
+### 3.11 IMF SDMX 3.0 API & DataMapper API v1 (`imf_sdmx`, `keep` — non-LLM, paced targeted queries)
+- **Primary Docs & Verified Live Endpoints:**
+  - **IMF SDMX 3.0 API (active, no key required for public reads):** `https://api.imf.org/external/sdmx/3.0` — live structure endpoint `/structure/dataflow/all/all/latest` verified HTTP 200 (`405,202` bytes, **`237` dataflows** including `QNEA`, `MFS`, `GFS`, `EER`, `BOP`, `PI`, `CPI`, with 2026 vintages). Legacy `dataservices.imf.org` is deprecated/decommissioned.
+  - **IMF DataMapper API v1 (active, no key):** `https://www.imf.org/external/datamapper/api/v1/indicators` verified HTTP 200 (`48,417` bytes, **`132` flagship indicators** including **World Economic Outlook (October 2026)**).
+  - **Secondary Permitted Mirror (when larger multi-dataset retrieval is needed):** DBnomics v22 `IMF` provider (`106` IMF datasets verified live HTTP 200), explicitly allowed under *"The Use of IMF Data"* (`"Whether obtained directly from the IMF or another party"`).
+- **License & Compliance Guardrails:** `https://www.imf.org/en/about/copyright-and-terms` (**Effective October 11, 2024**, verified live in student-navigated Tab 8). *"The Use of IMF Data"* permits downloading, extracting, copying, deriving, publishing, and distributing IMF statistical Data with attribution (`Source: International Monetary Fund, Database Name, <link>`) and explicit disclosure of material transformations. **Strict compliance rules:** (1) Polite targeted API queries (`min_pause_seconds=1.5`, well below `10 req / 5s`; NO automated bulk site scraping of `imf.org`); (2) non-LLM statistical/econometric modeling only (NEVER train an LLM on IMF content); (3) check third-party caveats on individual series.
 
 ---
 
-## 4. Explicitly Excluded, Newly Verified, & Anti-Bot-Blocked Sources (Complete 31-Source Summary)
+## 4. Explicitly Excluded, Fallback, & Anti-Bot-Blocked Sources (Complete 31-Source Summary)
 
-- **Newly Verified Permissive / Conditional via Browser Audit (2 Sources — Awaiting Student Confirmation):**
-  - `oecd_sdmx` (`https://www.oecd.org/en/about/terms-conditions.html`, Last updated `1 July 2024`): Section 3 permits extracting, downloading, copying, adapting, and API access for any purpose including commercial with OECD citation (check per-dataset third-party metadata). Awaits student confirmation & OECD SDMX API doc verification.
-  - `imf_sdmx` (`https://www.imf.org/en/about/copyright-and-terms`, Effective `October 11, 2024`, navigated live by student in Tab 8): *"The Use of IMF Data"* explicitly permits downloading, extracting, copying, creating derivative works, publishing, and distributing IMF statistical Data with attribution; **however**, General Terms continue to prohibit *"bulk download of information by automated technology without explicit permission"* and *"training of large language models (LLMs) without explicit permission"* (our statistical models are not LLMs). Awaits student choice: check official `data.imf.org` API permissions, use selective manual/DBnomics retrieval, or exclude IMF.
-- **Excluded by Verified Primary Terms (12 Sources — DO NOT FETCH):** `fred` (forbids caching/archiving & ML/AI training via API), `yahoo_finance` (forbids automated collection/scraping), `hkex_hong_kong` (forbids scraping/TDM & AI/pattern model training), `finnhub` (forbids sharing derived results & mandates deletion), `google_finance`, `lse_london` (LSEG Sec 10 bans all bots/scripts/AI tools/bulk downloads even for personal use), `jpx_japan` (Jul 29, 2026 terms ban adaptation without permission, warn against automatic retrieval, and restrict AI analysis), `krx_south_korea` (blanket ban on reproduction without prior permission), `sse_szse_china` (reproduction strictly prohibited), `pse_edge` (forbids electronic storage & derivative works without written consent), `b3_brazil` (forbids autonomous data access & reproduction/modification), and `nasdaq_data_link` (Data AI Policy v1.1 Jun 1, 2026 & Legal May 11, 2026 ban AI/ML training without express written Service Order/AI license).
-- **Fallback (ZERO REQUESTS):** `tiingo` (`fallback_no_requests`).
-- **Anti-Bot Blocked (1 Source — Never Bypassed):** `stooq` (SHA-256 proof-of-work anti-bot challenge `POST /__verify`).
+- **Confirmed Active Open Sources (`17` Sources — Entries 156 & 159):** `alpha_vantage` (`keep-private`, equities/listings/splits ONLY), `twse_taiwan`, `sec_edgar`, `sec_edgar_bulk_index` (`read_once=yes`), `fed_board_ddp`, `us_treasury`, `bls`, `bea`, `bis_bulk`, `ecb_sdmx`, `eurostat_sdmx`, `world_bank`, `gleif_lei`, `openfigi`, `dbnomics` (secondary aggregator, verified-permissive origins only), `oecd_sdmx`, and `imf_sdmx` (targeted paced SDMX 3.0/DataMapper API or DBnomics IMF passthrough; non-LLM only).
+- **Excluded by Verified Primary Terms (`12` Sources — DO NOT FETCH):** `fred`, `yahoo_finance`, `hkex_hong_kong`, `finnhub`, `google_finance`, `lse_london`, `jpx_japan`, `krx_south_korea`, `sse_szse_china`, `pse_edge`, `b3_brazil`, and `nasdaq_data_link`.
+- **Fallback (`1` Source — ZERO REQUESTS):** `tiingo` (`fallback_no_requests`).
+- **Anti-Bot Blocked (`1` Source — Kept Excluded for This Run per Entry 159; Never Bypassed):** `stooq` (SHA-256 proof-of-work anti-bot challenge `POST /__verify`; if ever manually verified/permitted in future, lowest Closeness priority behind primary sources).

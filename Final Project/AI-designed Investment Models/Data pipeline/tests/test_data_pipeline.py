@@ -20,6 +20,7 @@ if str(PIPELINE_DIR) not in sys.path:
 
 import run_data_pipeline as cli
 from core.catalog import check_catalog_bijection
+from core.endpoints import summarize_probe_response
 from core.fetch_guard import (
     FetchGuardError,
     build_request_headers,
@@ -50,7 +51,21 @@ from core.paths import build_project_paths, find_repo_root
 from core.registry import check_data_fetch_allowed, load_source_registry, validate_registry_row
 from core.retention import RetentionPolicyError, decide_batch_overwrite_action, decide_output_action, delete_raw_after_processing, validate_delete_raw_request
 from core.run_record import build_run_record_dict, compare_run_records_for_replay, write_run_record
+from core.stratification import (
+    classify_listing_era,
+    collapse_seven_dimension_strata,
+    compute_frame_balance_table,
+    min_stratum_population_for_exact_split,
+)
 from core.streams import canonical_sort_records, make_named_rng
+from stages.stage1 import (
+    classify_us_security_subtype,
+    normalize_issuer_name_for_exact_match,
+    normalize_sec_size_class,
+    parse_alpha_vantage_listings_csv,
+    parse_roc_or_iso_date_year,
+)
+from stages.stage2 import compute_month_coverage_stats, parse_period_to_months
 from core.units import (
     IndividualPriceOutputError,
     UnitValidationError,
@@ -601,6 +616,89 @@ class TestUnitsStreamsAndCatalog(unittest.TestCase):
             self.assertEqual(c4, 0)
             self.assertIn("replay_matches\tyes", out4)
             self.assertIn("replay_differences\t0", out4)
+
+
+class TestStage0to2PureHelpers(unittest.TestCase):
+    def test_stratification_7dim_collapsing_and_balance_simulated(self):
+        self.assertEqual(min_stratum_population_for_exact_split(0.20), 150)
+        self.assertEqual(min_stratum_population_for_exact_split(0.25), 120)
+        self.assertEqual(min_stratum_population_for_exact_split(0.30), 100)
+        self.assertEqual(min_stratum_population_for_exact_split(0.50), 60)
+
+        # SIMULATED 18-entity frame testing very_complete carving + skipping unsplit dims to split dim+1
+        sim_entities = []
+        for i in range(6):
+            sim_entities.append({
+                "entity_id": f"SIM_VC_{i:02d}",
+                "exchange_group": "US",
+                "home_economy_group": "US",
+                "sec_tagged_reporter": "yes",
+                "active_or_delisted": "active",
+                "listing_era": "pre_2000",
+                "domestic_vs_foreign_filer": "domestic",
+                "sec_size_class": "large_accelerated",
+                "is_very_complete": True,
+            })
+        for i in range(12):
+            sim_entities.append({
+                "entity_id": f"SIM_REST_{i:02d}",
+                "exchange_group": "US",
+                "home_economy_group": "US",
+                "sec_tagged_reporter": "no",
+                "active_or_delisted": "active" if i < 6 else "delisted",
+                "listing_era": "2010_on",
+                "domestic_vs_foreign_filer": "domestic",
+                "sec_size_class": "unknown",
+                "is_very_complete": False,
+            })
+        strata = collapse_seven_dimension_strata(sim_entities, min_stratum_population=5)
+        self.assertEqual(sum(s["count"] for s in strata), 18)
+        self.assertEqual(strata[0]["stratum_id"], "S00_very_complete")
+        self.assertEqual(strata[0]["count"], 6)
+        self.assertEqual(len(strata), 3)
+        self.assertEqual(sorted(s["count"] for s in strata[1:]), [6, 6])
+        bal = compute_frame_balance_table(sim_entities)
+        self.assertTrue(any(r["attribute"] == "sec_tagged_reporter" and r["imbalanced_smd_gt_0_1"] == "yes" for r in bal))
+
+    def test_endpoint_schema_summarizer_and_userid_redaction(self):
+        red = redact_url_secrets("https://apps.bea.gov/api/data/?UserID=SECRETBEA123456&method=GetDataSetList")
+        self.assertIn("UserID=REDACTED", red)
+        self.assertNotIn("SECRETBEA123456", red)
+        with self.assertRaises(ProvenanceSecurityError):
+            assert_url_has_no_unredacted_secret("https://apps.bea.gov/api/data/?UserID=SECRETBEA123456")
+
+        sim_av = json.dumps({
+            "Monthly Adjusted Time Series": {
+                "2024-01-31": {"1. open": "10.0", "5. adjusted close": "10.0", "7. dividend amount": "0.5"},
+                "2024-02-29": {"1. open": "11.0", "5. adjusted close": "11.0", "7. dividend amount": "0.0"},
+            }
+        }).encode("utf-8")
+        summary = summarize_probe_response("alpha_vantage_monthly_adj", sim_av)
+        self.assertTrue(summary["parse_ok"])
+        self.assertEqual(summary["row_count"], 2)
+        self.assertIn("has_dividend_column=yes", summary["schema_notes"])
+        self.assertNotIn("10.0", json.dumps(summary))
+
+    def test_stage1_and_stage2_pure_parsers(self):
+        csv_text = "symbol,name,exchange,assetType,ipoDate,delistingDate,status\nSIMA,Sim A,NYSE,Stock,1998-05-01,null,Active\nSIME,Sim ETF,ARCA,ETF,2015-01-01,null,Active\n"
+        rows, counts = parse_alpha_vantage_listings_csv(csv_text, "active")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(counts, {"Stock": 1, "ETF": 1})
+        self.assertEqual(classify_listing_era(rows[0]["ipoDate"]), "pre_2000")
+        self.assertEqual(parse_roc_or_iso_date_year("1130102"), "2024-01-02")
+        self.assertEqual(parse_roc_or_iso_date_year("20200615"), "2020-06-15")
+        self.assertEqual(normalize_sec_size_class("Large accelerated filer"), "large_accelerated")
+        self.assertEqual(classify_us_security_subtype("AAC-WS", "Ares Acquisition Corp Warrants"), "warrant_or_when_issued")
+        self.assertEqual(classify_us_security_subtype("AAC-U", "Ares Acquisition Corp - Units"), "spac_unit")
+        self.assertEqual(classify_us_security_subtype("AABA", "Altaba Inc"), "common_stock_or_adr")
+        self.assertEqual(normalize_issuer_name_for_exact_match("Altaba Inc."), "altaba")
+        self.assertEqual(normalize_issuer_name_for_exact_match("Advanced Accelerator Applications S.A."), "advanced accelerator applications")
+
+        self.assertEqual(parse_period_to_months("2020-Q2"), ["2020-04", "2020-05", "2020-06"])
+        self.assertEqual(parse_period_to_months("2026"), [f"2026-{m:02d}" for m in range(1, 12)])
+        st = compute_month_coverage_stats({"2020-01", "2020-02", "2020-05"})
+        self.assertEqual(st["months_covered"], 3)
+        self.assertEqual(st["longest_gap_months"], 2)
 
 
 if __name__ == "__main__":

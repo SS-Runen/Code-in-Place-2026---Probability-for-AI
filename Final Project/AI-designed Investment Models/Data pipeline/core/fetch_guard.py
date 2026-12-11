@@ -43,13 +43,35 @@ def is_sec_host(url):
     return any(host == suffix or host.endswith("." + suffix) for suffix in SEC_ALLOWED_HOST_SUFFIXES)
 
 
+def _normalize_secret_stem(name):
+    """Normalizes a secret filename stem to lowercase alphanumeric tokens for in-memory matching only. Pure function."""
+    stem = str(name)
+    for ext in (".txt", ".key", ".secret"):
+        if stem.lower().endswith(ext):
+            stem = stem[: -len(ext)]
+            break
+    return "".join(ch for ch in stem.lower() if ch.isalnum())
+
+
 def read_secret_at_runtime(secrets_dir, secret_file_name):
-    """Reads one single-line secret strictly inside `secrets_dir` at request time. Never logs or prints the value."""
+    """Reads one single-line secret strictly inside `secrets_dir` at request time (exact name first, then normalized stem/provider match in memory). Never logs or prints filenames or values."""
     if not secret_file_name or "/" in secret_file_name or "\\" in secret_file_name or secret_file_name in (".", ".."):
         raise FetchGuardError(f"Invalid secret_file_name: {secret_file_name!r}")
-    target = Path(secrets_dir) / secret_file_name
-    if not is_path_within(target, secrets_dir):
+    sdir = Path(secrets_dir)
+    target = sdir / secret_file_name
+    if not is_path_within(target, sdir):
         raise FetchGuardError("Refused: secret path escapes Secrets/ directory")
+    if not target.is_file() and sdir.is_dir():
+        want = _normalize_secret_stem(secret_file_name)
+        matches = []
+        for child in sorted(sdir.iterdir(), key=lambda p: p.name):
+            if not child.is_file() or not is_path_within(child, sdir):
+                continue
+            cand = _normalize_secret_stem(child.name)
+            if cand == want or (want.endswith("apikey") and cand == want[:-6]):
+                matches.append(child)
+        if len(matches) == 1:
+            target = matches[0]
     if not target.is_file():
         raise FileNotFoundError(f"Required secret file not found inside Secrets/: {secret_file_name}")
     value = target.read_text(encoding="utf-8").strip()
@@ -58,7 +80,7 @@ def read_secret_at_runtime(secrets_dir, secret_file_name):
     return value
 
 
-def build_request_headers(url, *, sec_user_agent=None, api_key_header=None):
+def build_request_headers(url, *, sec_user_agent=None, api_key_header=None, extra_headers=None):
     """Builds safe HTTP headers, enforcing that `sec_user_agent` is sent to SEC hosts ONLY. Pure function."""
     headers = {"Accept": "*/*", "Accept-Encoding": "identity"}
     if sec_user_agent is not None:
@@ -70,6 +92,9 @@ def build_request_headers(url, *, sec_user_agent=None, api_key_header=None):
     if api_key_header is not None:
         header_name, header_value = api_key_header
         headers[header_name] = header_value
+    if extra_headers:
+        for k, v in extra_headers.items():
+            headers[str(k)] = str(v)
     return headers
 
 
@@ -170,6 +195,9 @@ def fetch_url_bounded(
     output_path,
     *,
     fetch_pages_module,
+    method="GET",
+    json_body=None,
+    extra_headers=None,
     max_bytes=DEFAULT_MAX_BYTES_PER_RESPONSE,
     min_free_disk_gb=DEFAULT_MIN_FREE_DISK_GB,
     timeout_seconds=DEFAULT_TIMEOUT_SECONDS,
@@ -178,13 +206,26 @@ def fetch_url_bounded(
     secret_values=(),
     refuse_on_exceed=True,
 ):
-    """Performs one bounded, redirect-limited HTTP GET using `fetch_pages.RedirectsLimited`, saving to `output_path` and returning redacted provenance metadata."""
+    """Performs one bounded, redirect-limited HTTP GET/POST/HEAD using `fetch_pages.RedirectsLimited`, saving GET/POST body to `output_path` and returning redacted provenance metadata."""
     redacted_url = redact_url_secrets(url)
     assert_url_has_no_unredacted_secret(redacted_url, secret_values=secret_values)
-    check_free_disk_gb(Path(output_path).parent, min_free_disk_gb=min_free_disk_gb)
-    headers = build_request_headers(url, sec_user_agent=sec_user_agent, api_key_header=api_key_header)
+    method_upper = str(method or "GET").upper()
+    if method_upper not in ("GET", "POST", "HEAD"):
+        raise FetchGuardError(f"Unsupported HTTP method: {method_upper!r}")
+    if method_upper != "HEAD":
+        check_free_disk_gb(Path(output_path).parent, min_free_disk_gb=min_free_disk_gb)
+    req_headers = build_request_headers(
+        url,
+        sec_user_agent=sec_user_agent,
+        api_key_header=api_key_header,
+        extra_headers=extra_headers,
+    )
+    body_bytes = None
+    if json_body is not None:
+        body_bytes = json.dumps(json_body).encode("utf-8")
+        req_headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(fetch_pages_module.RedirectsLimited)
-    request = urllib.request.Request(url, headers=headers)
+    request = urllib.request.Request(url, data=body_bytes, headers=req_headers, method=method_upper)
     try:
         try:
             response = opener.open(request, timeout=timeout_seconds)
@@ -193,6 +234,24 @@ def fetch_url_bounded(
         with response:
             status = int(response.status if hasattr(response, "status") else response.code)
             final_url_redacted = redact_url_secrets(response.geturl())
+            content_type = str(response.headers.get("Content-Type") or "")
+            content_length_hdr = str(response.headers.get("Content-Length") or "")
+            last_modified = str(response.headers.get("Last-Modified") or "")
+            if method_upper == "HEAD":
+                return {
+                    "redacted_url": redacted_url,
+                    "final_redacted_url": final_url_redacted,
+                    "http_status": status,
+                    "content_type": content_type,
+                    "content_length_header": content_length_hdr,
+                    "last_modified": last_modified,
+                    "bytes": 0,
+                    "sha256": "",
+                    "truncated": False,
+                    "allowance_exhausted": "HTTP 429 Too Many Requests" if status == 429 else "",
+                    "host_refusal": f"HTTP {status} host refusal" if status in (401, 403) else "",
+                    "error": f"HTTP {status}" if status >= 400 else "",
+                }
             streamed = stream_response_to_file_bounded(
                 response,
                 output_path,
@@ -208,6 +267,9 @@ def fetch_url_bounded(
                 "redacted_url": redacted_url,
                 "final_redacted_url": final_url_redacted,
                 "http_status": status,
+                "content_type": content_type,
+                "content_length_header": content_length_hdr,
+                "last_modified": last_modified,
                 "bytes": streamed["bytes_written"],
                 "sha256": streamed["sha256"],
                 "truncated": streamed["truncated"],
@@ -220,6 +282,9 @@ def fetch_url_bounded(
             "redacted_url": redacted_url,
             "final_redacted_url": "",
             "http_status": 0,
+            "content_type": "",
+            "content_length_header": "",
+            "last_modified": "",
             "bytes": 0,
             "sha256": "",
             "truncated": False,

@@ -26,6 +26,8 @@ from stages.stage0 import (
     run_test_endpoints,
     run_verify_pipeline,
 )
+from stages.stage1 import run_census_frame
+from stages.stage2 import run_census_measures
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -150,7 +152,11 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
     if segment_name == "fetch-terms-and-check-registry":
         return run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "test-endpoints":
-        return run_test_endpoints(paths, config, argv)
+        return run_test_endpoints(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "census-frame":
+        return run_census_frame(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "census-measures":
+        return run_census_measures(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)
     if segment_name == "replay-run":

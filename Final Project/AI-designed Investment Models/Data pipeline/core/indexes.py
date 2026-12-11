@@ -48,10 +48,12 @@ SENSITIVE_QUERY_KEYS = frozenset({
     "api_secret",
     "password",
     "client_secret",
+    "userid",
+    "registrationkey",
 })
 
 UNREDACTED_KEY_PATTERN = re.compile(
-    r"(?i)([?&](?:apikey|api_key|key|token|access_token|auth_token|secret|api_secret|password|client_secret)=)(?!REDACTED(?:&|$))([^&]+)"
+    r"(?i)([?&](?:apikey|api_key|key|token|access_token|auth_token|secret|api_secret|password|client_secret|userid|registrationkey)=)(?!REDACTED(?:&|$))([^&]+)"
 )
 
 
