@@ -1,0 +1,188 @@
+"""Centralized 16-segment CLI orchestrating Stage 0 through Stage 6 data collection, verification, replay, and catalog checks with retain-by-default and gated overwrite rules.
+
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 4 and 13.2.
+
+Usage (from any folder, using isolated bytecode-free Python):
+    python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py" --segments verify-pipeline
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PIPELINE_DIR = Path(__file__).resolve().parent
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+from core.fetch_guard import DEFAULT_MAX_BYTES_PER_RESPONSE, DEFAULT_MIN_FREE_DISK_GB
+from core.locks import WINDOW_END_MONTH, WINDOW_START_MONTH, validate_month_range
+from core.paths import build_project_paths, find_repo_root
+from stages.gated_stages import GATED_STAGE_SPECS, run_gated_stage
+from stages.stage0 import (
+    run_build_catalog,
+    run_fetch_terms_and_check_registry,
+    run_init_workspace,
+    run_replay_run,
+    run_test_endpoints,
+    run_verify_pipeline,
+)
+
+ALL_SEGMENTS = (
+    "init-workspace",
+    "fetch-terms-and-check-registry",
+    "test-endpoints",
+    "census-frame",
+    "census-measures",
+    "lock-splits",
+    "draw-samples",
+    "fetch-batch-1",
+    "align-entries",
+    "evaluate-value",
+    "scale-up-fetch",
+    "analyze-gaps",
+    "score-locked-test",
+    "verify-pipeline",
+    "replay-run",
+    "build-catalog",
+)
+
+MAX_CONFIG_BYTES = 1_000_000
+
+
+def parse_csv_arg(value):
+    """Splits a comma-separated CLI option into a clean list of non-empty tokens. Pure function."""
+    if not value:
+        return None
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    items = [part.strip() for part in str(value).split(",") if part.strip()]
+    return items or None
+
+
+def build_arg_parser():
+    """Constructs the argument parser covering every Section 13.2 CLI argument."""
+    parser = argparse.ArgumentParser(
+        description="Centralized 16-segment data collection and verification pipeline (Version 4, retain-by-default)."
+    )
+    parser.add_argument("--config", default="", help="Optional JSON config file holding CLI arguments and gate choices.")
+    parser.add_argument("--segments", default="", help=f"Comma-separated segment(s) from: {', '.join(ALL_SEGMENTS)}")
+    parser.add_argument("--sources", default="", help="Optional comma-separated source_id filter.")
+    parser.add_argument("--measures", default="", help="Optional comma-separated measure family filter.")
+    parser.add_argument("--jurisdictions", default="", help="Optional comma-separated jurisdiction filter.")
+    parser.add_argument("--entities", default="", help="Optional comma-separated entity filter.")
+    parser.add_argument("--start-month", default=WINDOW_START_MONTH, help="Window start YYYY-MM (>= 1946-01).")
+    parser.add_argument("--end-month", default=WINDOW_END_MONTH, help="Window end YYYY-MM (<= 2026-11).")
+    parser.add_argument("--frequency", default="monthly", help="Target frequency (default: monthly).")
+    parser.add_argument("--max-requests", type=int, default=25, help="Maximum requests per run.")
+    parser.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES_PER_RESPONSE, help="Maximum bytes per response.")
+    parser.add_argument("--min-free-disk-gb", type=float, default=DEFAULT_MIN_FREE_DISK_GB, help="Minimum free disk space in GiB.")
+    parser.add_argument("--seed", default="20261211", help="Master deterministic seed text.")
+    parser.add_argument("--stage", default="", help="Stage disambiguator (e.g., stage3 vs stage5 for evaluate-value).")
+    parser.add_argument("--run-record", default="", help="Path to a run-record JSON file for replay-run.")
+    parser.add_argument("--check", action="store_true", help="Check mode for build-catalog (fails on any bijection mismatch).")
+    parser.add_argument("--dry-run", action="store_true", help="Print request/action plan and fetch or write nothing.")
+    parser.add_argument("--overwrite", action="store_true", help="Allow overwriting existing non-frozen outputs (off by default).")
+    parser.add_argument("--overwrite-mode", choices=("confirm", "direct"), default="confirm", help="PRE-2 overwrite mode (default: interactive 'yes' confirmation).")
+    parser.add_argument("--delete-raw-after-processing", action="store_true", help="Delete read-once raw files only after processed checks pass (off by default).")
+    return parser
+
+
+def load_effective_config(args):
+    """Merges optional JSON --config with explicit CLI flags and validates the fixed 1946-01..2026-11 window."""
+    cfg = {}
+    if args.config:
+        cfg_path = Path(args.config)
+        if not cfg_path.is_file():
+            raise FileNotFoundError(f"Config file not found: {cfg_path}")
+        if cfg_path.stat().st_size > MAX_CONFIG_BYTES:
+            raise ValueError(f"Config file exceeds {MAX_CONFIG_BYTES} bytes")
+        loaded = json.loads(cfg_path.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise ValueError("JSON config must be an object")
+        cfg.update(loaded)
+
+    def pick(key, cli_val, default_val):
+        if cli_val != default_val or key not in cfg:
+            return cli_val
+        return cfg[key]
+
+    effective = {
+        "segments": parse_csv_arg(pick("segments", args.segments, "")),
+        "sources": parse_csv_arg(pick("sources", args.sources, "")),
+        "measures": parse_csv_arg(pick("measures", args.measures, "")),
+        "jurisdictions": parse_csv_arg(pick("jurisdictions", args.jurisdictions, "")),
+        "entities": parse_csv_arg(pick("entities", args.entities, "")),
+        "start_month": pick("start_month", args.start_month, WINDOW_START_MONTH),
+        "end_month": pick("end_month", args.end_month, WINDOW_END_MONTH),
+        "frequency": pick("frequency", args.frequency, "monthly"),
+        "max_requests": int(pick("max_requests", args.max_requests, 25)),
+        "max_bytes": int(pick("max_bytes", args.max_bytes, DEFAULT_MAX_BYTES_PER_RESPONSE)),
+        "min_free_disk_gb": float(pick("min_free_disk_gb", args.min_free_disk_gb, DEFAULT_MIN_FREE_DISK_GB)),
+        "seed": str(pick("seed", args.seed, "20261211")),
+        "stage": str(pick("stage", args.stage, "")),
+        "run_record": str(pick("run_record", args.run_record, "")),
+        "check": bool(args.check or cfg.get("check", False)),
+        "dry_run": bool(args.dry_run or cfg.get("dry_run", False)),
+        "overwrite": bool(args.overwrite or cfg.get("overwrite", False)),
+        "overwrite_mode": str(pick("overwrite_mode", args.overwrite_mode, "confirm")),
+        "delete_raw_after_processing": bool(args.delete_raw_after_processing or cfg.get("delete_raw_after_processing", False)),
+        "pre_stage0_decisions": cfg.get("pre_stage0_decisions", {}),
+    }
+    validate_month_range(effective["start_month"], effective["end_month"])
+    if effective["max_requests"] < 0:
+        raise ValueError("max_requests must be >= 0")
+    if effective["max_bytes"] <= 0:
+        raise ValueError("max_bytes must be > 0")
+    if effective["min_free_disk_gb"] < 0.0:
+        raise ValueError("min_free_disk_gb must be >= 0")
+    if not effective["segments"]:
+        raise ValueError(f"--segments is required; choose one or more from: {', '.join(ALL_SEGMENTS)}")
+    unknown = [s for s in effective["segments"] if s not in ALL_SEGMENTS]
+    if unknown:
+        raise ValueError(f"Unknown segment(s): {', '.join(unknown)}")
+    return effective
+
+
+def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
+    """Dispatches one validated segment name to its handler."""
+    if segment_name == "init-workspace":
+        return run_init_workspace(paths, config, argv)
+    if segment_name == "fetch-terms-and-check-registry":
+        return run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "test-endpoints":
+        return run_test_endpoints(paths, config, argv)
+    if segment_name == "verify-pipeline":
+        return run_verify_pipeline(paths, config, argv)
+    if segment_name == "replay-run":
+        return run_replay_run(paths, config, argv)
+    if segment_name == "build-catalog":
+        return run_build_catalog(paths, config, argv)
+    if segment_name in GATED_STAGE_SPECS:
+        return run_gated_stage(segment_name, paths, config, argv)
+    raise ValueError(f"Unhandled segment: {segment_name}")
+
+
+def main(argv=None, repo_root=None, confirm_fn=None):
+    """CLI entry point returning integer exit code."""
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    parser = build_arg_parser()
+    args = parser.parse_args(raw_argv)
+    try:
+        config = load_effective_config(args)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"refused\t{exc}", file=sys.stderr)
+        return 2
+
+    root = Path(repo_root).resolve() if repo_root is not None else find_repo_root(PIPELINE_DIR)
+    paths = build_project_paths(root)
+    prompt_fn = confirm_fn if confirm_fn is not None else (input if sys.stdin.isatty() else None)
+
+    for segment_name in config["segments"]:
+        code = dispatch_segment(segment_name, paths, config, raw_argv, confirm_fn=prompt_fn)
+        if code != 0:
+            return code
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

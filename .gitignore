@@ -225,3 +225,7 @@ Secrets/
 # Final project (AI-designed Investment Models): copies of web pages that the fetch tools saved. They are kept on this computer only so that a page need not be fetched or viewed again, not to reproduce the sources, and they are not committed (the student's decision of 2026-12-07). The lists of addresses and the fetch record beside these two folders stay in git.
 Final Project/AI-designed Investment Models/Data Downloads/Reference pages/Pages as fetched/
 Final Project/AI-designed Investment Models/Data Downloads/Reference pages/Pages as text/
+
+# Final project (AI-designed Investment Models): raw and processed pipeline data (keep-private local data per approved Version 4 Section 12 and Section 13.1). Download index.tsv and Dataset index.tsv beside these folders stay tracked in git.
+Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/
+Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/

@@ -5,6 +5,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 *Excluded by design:*
 - `Final Project/AI-designed Investment Models/Secrets/` — git-ignored credentials directory (never opened, listed, or indexed).
 - Cached raw HTTP bodies and extracted plain-text dumps under `Final Project/AI-designed Investment Models/Data Downloads/Reference pages/Pages as fetched/` and `Pages as text/` (indexed via `fetch record.tsv` and the round address `.tsv` files listed below).
+- Git-ignored local raw and processed pipeline data under `Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/` and `processed/` (indexed via tracked `Download index.tsv` and `Dataset index.tsv` listed below).
 
 ## Top-level project files and records
 
@@ -41,7 +42,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | :- | :- |
 | `Final Project/AI-designed Investment Models/Record tools/add_log_entry.py` | Adds one entry to the log of analysis and data processing decisions of the final project. |
 | `Final Project/AI-designed Investment Models/Record tools/test_add_log_entry.py` | Tests of `add_log_entry.py`, the program that adds entries to the log of analysis and data processing decisions. |
-| `Final Project/AI-designed Investment Models/Record tools/student_messages.py` | Reads what the student typed in one Claude Code session transcript (`.jsonl`): lists the messages with the time each was sent, and checks that passages quoted in a text stand word for word in those messages. |
+| `Final Project/AI-designed Investment Models/Record tools/student_messages.py` | Reads what the student typed in one Claude Code session transcript (`.jsonl`): lists the messages (including returned-plan feedback and question-dialog answers stored in `tool_result` records) with the time each was sent, and checks that passages quoted in a text stand word for word in those messages. |
 | `Final Project/AI-designed Investment Models/Record tools/test_student_messages.py` | Tests of `student_messages.py`. Every transcript used here is a small made-up one that the test writes itself into a temporary folder; none is a real conversation. |
 
 ## Reusable download, search, reference, and delegation tools (`Data Downloads/`)
@@ -111,3 +112,34 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Data Downloads/Reference pages/addresses round 5 (link check of References.md).tsv` | Input address list for round 5 (`References.md` link verification). |
 | `Final Project/AI-designed Investment Models/Data Downloads/Reference pages/addresses round 6.tsv` | Input address list for reference fetch round 6. |
 | `Final Project/AI-designed Investment Models/Data Downloads/Reference pages/addresses round 7 (LiveBench).tsv` | Input address list for round 7 (LiveBench 2.0 data/paper fetches). |
+
+### Pipeline provenance indexes (`Data Downloads/Pipeline data/`)
+
+| Path (repository-relative) | Role / Description |
+| :- | :- |
+| `Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/Download index.tsv` | Append-only tracked provenance index of all pipeline fetches, replacement rows, and read-once raw deletions (URL query keys redacted). |
+| `Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/Dataset index.tsv` | Append-only tracked index of processed pipeline tables, row counts, SHA-256 hashes, fetch dates, and keeping classes. |
+
+## Reusable data pipeline (`Data pipeline/`)
+
+| Path (repository-relative) | Role / Description |
+| :- | :- |
+| `Final Project/AI-designed Investment Models/Data pipeline/__init__.py` | Reusable data collection and verification pipeline for the AI-designed Investment Models final project. |
+| `Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py` | Centralized 16-segment CLI orchestrating Stage 0 through Stage 6 data collection, verification, replay, and catalog checks with retain-by-default and gated overwrite rules. |
+| `Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv` | Machine-readable Stage 0 source registry holding terms status, keeping class, rate limits, allowances, `read_once` tag, and terms URLs for all 30 candidate US, non-US advanced-economy, entity-resolution, and macroeconomic sources. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/__init__.py` | Core pure-function validation, provenance, lock, unit, stream, retention, and catalog modules for the data pipeline. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/paths.py` | Runtime repository-root discovery (via git, else nearest parent holding .git) and canonical project path resolution without hardcoded home paths. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/registry.py` | Pure validation and bounded TSV loader for Source registry.tsv enforcing terms-verified fetches and keeping-class rules. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/indexes.py` | Bounded readers and append-only writers for Download index.tsv (with mandatory URL key redaction) and Dataset index.tsv. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/fetch_guard.py` | Bounded chunked and paced HTTP fetch helper reusing Data Downloads/Download tools/fetch_pages.py pacing and redirect primitives, with runtime-only Secrets/ loading and SEC-host-only User-Agent guard. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/locks.py` | Gated data loader, calendar-window validator, unconditional lock/parameter freeze guard, opening ledger, and entity_master invariance checker. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/units.py` | Pure functions for the 9-field unit record, canonical long-table schema, exact Decimal ROUND_HALF_UP counts, ADR conversion, post-cutoff split-invariant market cap, FX/deflator chains, and individual-price stdout redaction. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/retention.py` | Retain-by-default, gated --overwrite confirmation (PRE-2), and strict --delete-raw-after-processing guards. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/streams.py` | Deterministic named independent seeded random stream generator and canonical sorting helpers. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/run_record.py` | Deterministic run-record JSON writer (excluding clock times from compared content) and replay-run comparator. |
+| `Final Project/AI-designed Investment Models/Data pipeline/core/catalog.py` | Pure directory walker and exact-bijection verifier for File_and_Folder_Catalog.md excluding Secrets/ and git-ignored data caches. |
+| `Final Project/AI-designed Investment Models/Data pipeline/stages/__init__.py` | Stage modules dispatched by run_data_pipeline.py for Stages 0 through 6 and pipeline utilities. |
+| `Final Project/AI-designed Investment Models/Data pipeline/stages/stage0.py` | Stage 0 execution and verification segments: init-workspace, fetch-terms-and-check-registry, test-endpoints, verify-pipeline, replay-run, and build-catalog. |
+| `Final Project/AI-designed Investment Models/Data pipeline/stages/gated_stages.py` | Gate-enforced stage stubs for Stages 1 through 6 refusing execution until prerequisite gates, verified terms, and locked manifests exist. |
+| `Final Project/AI-designed Investment Models/Data pipeline/tests/__init__.py` | Unit test package using SIMULATED and MADE-UP fixtures for Data pipeline/. |
+| `Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py` | Comprehensive stdlib unit tests on SIMULATED and MADE-UP fixtures verifying Stage 0 Data pipeline/ modules and every planted fault in Version 4 Section 18. |

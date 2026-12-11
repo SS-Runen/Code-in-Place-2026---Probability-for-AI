@@ -87,6 +87,118 @@ class RecordsAreTold(unittest.TestCase):
         for other in (None, "text", 5, {}, {"type": "user"}, {"type": "user", "message": {"role": "assistant", "content": "x"}}, {"type": "user", "message": {"role": "user", "content": ""}}, {"type": "attachment"}, {"type": "attachment", "attachment": {"type": "queued_command", "origin": {"kind": "human"}}}):
             self.assertIsNone(tool.student_text_of_record(other), msg=repr(other))
 
+    def test_returned_plan_feedback_in_tool_result_is_extracted_without_boilerplate(self):
+        rec = {
+            "type": "user",
+            "timestamp": "2026-01-02T08:00:00.000Z",
+            "message": {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "plan-1",
+                        "is_error": True,
+                        "content": "The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). To tell you how to proceed, the user said:\nClarify the locked test set boundary.",
+                    }
+                ],
+            },
+        }
+        found = tool.student_text_of_record(rec)
+        self.assertEqual(
+            found,
+            {
+                "kind": tool.KIND_RETURNED_PLAN_OR_FEEDBACK,
+                "text": "Clarify the locked test set boundary.",
+                "sent_at": "2026-01-02T08:00:00.000Z",
+                "source_id": "",
+            },
+        )
+        # Ordinary non-error Read output containing the marker text mid-file must still be ignored
+        file_read_rec = {
+            "type": "user",
+            "timestamp": "2026-01-02T08:01:00.000Z",
+            "message": {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "read-1",
+                        "content": "1: # source code\n2: MARKER = 'To tell you how to proceed, the user said:\\n'\n",
+                    }
+                ],
+            },
+        }
+        self.assertIsNone(tool.student_text_of_record(file_read_rec))
+        # Rejection without student feedback text must return None
+        bare_reject = {
+            "type": "user",
+            "timestamp": "2026-01-02T08:02:00.000Z",
+            "message": {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "rej-1",
+                        "is_error": True,
+                        "content": "The user doesn't want to proceed with this tool use. STOP what you are doing.",
+                    }
+                ],
+            },
+        }
+        self.assertIsNone(tool.student_text_of_record(bare_reject))
+
+    def test_question_dialog_answers_structured_and_text_fallback(self):
+        structured_rec = {
+            "type": "user",
+            "timestamp": "2026-01-02T09:00:00.000Z",
+            "toolUseResult": {
+                "questions": [{"question": "AI question prompt one?"}, {"question": "AI question prompt two?"}],
+                "answers": {
+                    "AI question prompt one?": 'Pick the "look for another source" route.',
+                    "AI question prompt two?": "Keep calculations reproducible.",
+                },
+                "annotations": {
+                    "AI question prompt one?": {"notes": "Open in built-in browser if needed."}
+                },
+            },
+            "message": {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "ask-1",
+                        "content": 'User has answered your questions: "AI question prompt one?"="Pick the "look for another source" route.", "AI question prompt two?"="Keep calculations reproducible.". You can now continue with the user\'s answers in mind.',
+                    }
+                ],
+            },
+        }
+        found = tool.student_text_of_record(structured_rec)
+        self.assertEqual(found["kind"], tool.KIND_QUESTION_DIALOG)
+        self.assertIn('Pick the "look for another source" route.', found["text"])
+        self.assertIn("Keep calculations reproducible.", found["text"])
+        self.assertIn("Open in built-in browser if needed.", found["text"])
+        self.assertNotIn("AI question prompt one?", found["text"])
+
+        # Fallback parsing when toolUseResult is absent (still preserves internal quotes and excludes AI prompt)
+        fallback_rec = {
+            "type": "user",
+            "timestamp": "2026-01-02T09:05:00.000Z",
+            "message": {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": "ask-2",
+                        "content": 'User has answered your questions: "Which option?"="Use "Option B" here.", "Next choice?"="Keep it simple.". You can now continue with the user\'s answers in mind.',
+                    }
+                ],
+            },
+        }
+        found_fb = tool.student_text_of_record(fallback_rec)
+        self.assertEqual(found_fb["kind"], tool.KIND_QUESTION_DIALOG)
+        self.assertEqual(found_fb["text"], 'Use "Option B" here.\nKeep it simple.')
+        self.assertNotIn("Which option?", found_fb["text"])
+
 
 class SmallFunctions(unittest.TestCase):
     def test_local_time_text(self):
@@ -215,6 +327,49 @@ class CheckQuotesCommand(unittest.TestCase):
             tool.MOST_BYTES_OF_A_FILE_READ = kept
         self.assertEqual(code, 2)
         self.assertIn("stopped\tthis file is larger than the check reads\tentry.txt", output)
+
+    def test_quotes_from_returned_plan_and_question_dialog_are_found_while_ai_prompts_are_not(self):
+        extra = list(MADE_UP_RECORDS) + [
+            {
+                "type": "user",
+                "timestamp": "2026-01-02T08:00:00.000Z",
+                "message": {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": "plan-9",
+                            "is_error": True,
+                            "content": "The user doesn't want to proceed with this tool use. To tell you how to proceed, the user said:\nPlease clarify the placebo range.",
+                        }
+                    ],
+                },
+            },
+            {
+                "type": "user",
+                "timestamp": "2026-01-02T09:00:00.000Z",
+                "toolUseResult": {
+                    "answers": {"Should we keep Tiingo?": 'Use the "look for another price source" option.'}
+                },
+                "message": {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": "ask-9",
+                            "content": 'User has answered your questions: "Should we keep Tiingo?"="Use the "look for another price source" option.". You can now continue with the user\'s answers in mind.',
+                        }
+                    ],
+                },
+            },
+        ]
+        code, _ = self.check('Returned plan: “Please clarify the placebo range.” Dialog: “Use the "look for another price source" option.”', records=extra)
+        self.assertEqual(code, 0)
+        # AI question prompt and boilerplate must NOT pass check-quotes
+        code_ai_q, _ = self.check("Prompt: “Should we keep Tiingo?”", records=extra)
+        self.assertEqual(code_ai_q, 1)
+        code_boiler, _ = self.check("Boilerplate: “The user doesn't want to proceed with this tool use.”", records=extra)
+        self.assertEqual(code_boiler, 1)
 
 
 if __name__ == "__main__":

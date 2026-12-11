@@ -1,0 +1,512 @@
+"""Stage 0 execution and verification segments: init-workspace, fetch-terms-and-check-registry, test-endpoints, verify-pipeline, replay-run, and build-catalog.
+
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 4, 12, 13, 14, 18, and 19.
+"""
+import datetime
+import time
+from pathlib import Path
+
+from core.catalog import check_catalog_bijection, render_missing_catalog_rows
+from core.fetch_guard import (
+    DEFAULT_MAX_BYTES_PER_RESPONSE,
+    DEFAULT_MIN_FREE_DISK_GB,
+    check_free_disk_gb,
+    compute_wait_seconds_reusing_fetch_pages,
+    fetch_url_bounded,
+    load_fetch_pages_module,
+)
+from core.indexes import (
+    DATASET_INDEX_COLUMNS,
+    DOWNLOAD_INDEX_COLUMNS,
+    append_download_index_row,
+    assert_url_has_no_unredacted_secret,
+    ensure_index_header,
+    redact_url_secrets,
+)
+from core.locks import (
+    LockViolationError,
+    assert_not_frozen_overwrite,
+    validate_open_training_request,
+)
+from core.registry import check_data_fetch_allowed, load_source_registry
+from core.retention import decide_output_action
+from core.run_record import (
+    build_run_record_dict,
+    compare_run_records_for_replay,
+    load_run_record,
+    write_run_record,
+)
+from core.streams import make_named_rng
+from core.units import (
+    compute_adr_market_cap,
+    compute_log_envelope_target,
+    compute_split_invariant_market_cap,
+    convert_amount_to_common_unit,
+    exact_decimal_round_half_up_count,
+)
+
+
+def _check_gitignore_rules(repo_root):
+    """Checks that root .gitignore contains rules ignoring Secrets/, Pipeline data/raw/, and Pipeline data/processed/. Pure given file content."""
+    gitignore_path = Path(repo_root) / ".gitignore"
+    if not gitignore_path.is_file():
+        return False, ["root .gitignore not found"]
+    lines = {line.strip() for line in gitignore_path.read_text(encoding="utf-8").splitlines()}
+    required = (
+        "Secrets/",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/",
+    )
+    missing = [rule for rule in required if rule not in lines]
+    return len(missing) == 0, missing
+
+
+def run_init_workspace(paths, config, argv):
+    """Creates git-ignored raw/processed folders, initializes tracked Download/Dataset indexes (retain-by-default), validates Source registry.tsv and .gitignore, and records a deterministic run record."""
+    dry_run = bool(config.get("dry_run", False))
+    min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+    seed_text = str(config.get("seed", "20261211"))
+
+    registry = load_source_registry(paths["source_registry"])
+    gitignore_ok, missing_ignore = _check_gitignore_rules(paths["repo_root"])
+    free_gb = check_free_disk_gb(paths["project_dir"], min_free_disk_gb=min_free_gb)
+
+    created = []
+    retained = []
+    dirs_to_ensure = (paths["pipeline_data_dir"], paths["raw_dir"], paths["processed_dir"], paths["run_records_dir"])
+    indexes_to_ensure = (
+        (paths["download_index"], DOWNLOAD_INDEX_COLUMNS),
+        (paths["dataset_index"], DATASET_INDEX_COLUMNS),
+    )
+
+    if dry_run:
+        print("segment\tinit-workspace\tmode\tdry-run")
+        for d in dirs_to_ensure:
+            print(f"would_ensure_dir\t{d.relative_to(paths['repo_root']).as_posix()}\texists={d.is_dir()}")
+        for idx_path, _cols in indexes_to_ensure:
+            print(f"would_ensure_index\t{idx_path.relative_to(paths['repo_root']).as_posix()}\texists={idx_path.is_file()}")
+        print(f"registry_sources_valid\t{len(registry)}")
+        print(f"gitignore_pipeline_rules_ok\t{'yes' if gitignore_ok else 'no'}")
+        print(f"free_disk_gb\t{free_gb:.2f}")
+        return 0
+
+    if not gitignore_ok:
+        print(f"refused\tmissing .gitignore rules: {', '.join(missing_ignore)}")
+        return 2
+
+    for d in dirs_to_ensure:
+        if d.is_dir():
+            retained.append(d.relative_to(paths["repo_root"]).as_posix())
+        else:
+            d.mkdir(parents=True, exist_ok=True)
+            created.append(d.relative_to(paths["repo_root"]).as_posix())
+
+    for idx_path, cols in indexes_to_ensure:
+        if ensure_index_header(idx_path, cols):
+            created.append(idx_path.relative_to(paths["repo_root"]).as_posix())
+        else:
+            retained.append(idx_path.relative_to(paths["repo_root"]).as_posix())
+
+    summary = {
+        "registry_sources_valid": len(registry),
+        "gitignore_pipeline_rules_ok": gitignore_ok,
+        "download_index_exists": paths["download_index"].is_file(),
+        "dataset_index_exists": paths["dataset_index"].is_file(),
+    }
+    record = build_run_record_dict(
+        segment="init-workspace",
+        argv=argv,
+        seed_text=seed_text,
+        repo_root=paths["repo_root"],
+        input_paths=[paths["source_registry"]],
+        output_paths=[paths["download_index"], paths["dataset_index"]],
+        summary=summary,
+    )
+    record_path = paths["run_records_dir"] / "init-workspace_run_record.json"
+    write_run_record(record_path, record)
+
+    print("segment\tinit-workspace\tstatus\tok")
+    print(f"created_count\t{len(created)}")
+    print(f"retained_count\t{len(retained)}")
+    print(f"registry_sources_valid\t{len(registry)}")
+    print(f"gitignore_pipeline_rules_ok\tyes")
+    print(f"free_disk_gb\t{free_gb:.2f}")
+    print(f"run_record\t{record_path.relative_to(paths['repo_root']).as_posix()}")
+    return 0
+
+
+def build_stage0_terms_fetch_plan(registry, *, filter_sources=None, filter_jurisdictions=None):
+    """Pure planner returning sorted list of Stage 0 terms-of-use fetch targets from Source registry.tsv."""
+    src_set = set(filter_sources) if filter_sources else None
+    jur_set = set(filter_jurisdictions) if filter_jurisdictions else None
+    plan = []
+    skipped = []
+    for sid in sorted(registry):
+        row = registry[sid]
+        if src_set is not None and sid not in src_set:
+            continue
+        if jur_set is not None and row["jurisdiction_scope"] not in jur_set:
+            continue
+        status = row["status"]
+        if status in ("fallback_no_requests", "excluded_by_terms", "blocked_awaiting_student"):
+            skipped.append({"source_id": sid, "status": status, "reason": row["notes"]})
+            continue
+        if row["terms_verified"] == "yes":
+            skipped.append({"source_id": sid, "status": "already_verified", "reason": "terms already verified"})
+            continue
+        plan.append(
+            {
+                "source_id": sid,
+                "source_name": row["source_name"],
+                "jurisdiction_scope": row["jurisdiction_scope"],
+                "terms_url": row["terms_url"],
+                "min_pause_seconds": float(row["min_pause_seconds"]),
+                "sec_user_agent_required": row["sec_user_agent_required"] == "yes",
+                "keeping_class": row["keeping_class"],
+            }
+        )
+    return plan, skipped
+
+
+def run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=None):
+    """Plans or executes Stage 0 terms-of-use fetches (respecting --dry-run, retain-by-default, --overwrite, pacing, byte caps, and blocked/fallback exclusions)."""
+    registry = load_source_registry(paths["source_registry"])
+    plan, skipped = build_stage0_terms_fetch_plan(
+        registry,
+        filter_sources=config.get("sources"),
+        filter_jurisdictions=config.get("jurisdictions"),
+    )
+    dry_run = bool(config.get("dry_run", False))
+    max_requests = int(config.get("max_requests", len(plan)))
+    max_bytes = int(config.get("max_bytes", DEFAULT_MAX_BYTES_PER_RESPONSE))
+    min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+    overwrite = bool(config.get("overwrite", False))
+    overwrite_mode = str(config.get("overwrite_mode", "confirm"))
+
+    if dry_run:
+        print("segment\tfetch-terms-and-check-registry\tmode\tdry-run")
+        print(f"planned_terms_fetches\t{len(plan)}")
+        print(f"skipped_sources\t{len(skipped)}")
+        for item in plan[:max_requests]:
+            print(f"plan\t{item['source_id']}\t{item['jurisdiction_scope']}\t{item['terms_url']}\tpause={item['min_pause_seconds']}s")
+        for item in skipped:
+            print(f"skip\t{item['source_id']}\t{item['status']}")
+        print("requests_sent\t0")
+        return 0
+
+    fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    terms_dir = paths["raw_dir"] / "terms"
+    terms_dir.mkdir(parents=True, exist_ok=True)
+
+    last_by_host = {}
+    fetched_count = 0
+    retained_count = 0
+    failed_count = 0
+    requests_sent = 0
+
+    for item in plan:
+        if requests_sent >= max_requests:
+            break
+        sid = item["source_id"]
+        target_file = terms_dir / f"{sid}_terms.body"
+        action = decide_output_action(
+            target_file,
+            overwrite=overwrite,
+            overwrite_mode=overwrite_mode,
+            confirm_fn=confirm_fn,
+        )
+        if action == "retain":
+            retained_count += 1
+            print(f"{sid}\tretained\t{target_file.name}")
+            continue
+        old_sha = ""
+        if action == "overwrite" and target_file.is_file():
+            from core.run_record import sha256_file
+            old_sha = sha256_file(target_file)
+        url = item["terms_url"]
+        import urllib.parse
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        wait_s = compute_wait_seconds_reusing_fetch_pages(
+            fetch_pages_mod,
+            time.monotonic(),
+            last_by_host.get(host),
+            item["min_pause_seconds"],
+        )
+        if wait_s > 0.0:
+            time.sleep(wait_s)
+        sec_ua = None
+        if item["sec_user_agent_required"]:
+            from core.fetch_guard import read_secret_at_runtime
+            sec_ua = read_secret_at_runtime(paths["secrets_dir"], "SEC_User_Agent")
+        result = fetch_url_bounded(
+            url,
+            target_file,
+            fetch_pages_module=fetch_pages_mod,
+            max_bytes=max_bytes,
+            min_free_disk_gb=min_free_gb,
+            sec_user_agent=sec_ua,
+        )
+        last_by_host[host] = time.monotonic()
+        requests_sent += 1
+        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+        append_download_index_row(
+            paths["download_index"],
+            {
+                "source_id": sid,
+                "redacted_url": result["redacted_url"],
+                "http_status": str(result["http_status"]),
+                "bytes": str(result["bytes"]),
+                "sha256": result["sha256"],
+                "relative_path": rel_path,
+                "event_kind": "terms_replacement" if action == "overwrite" else "terms_fetch",
+                "replaces_sha256": old_sha,
+                "notes": result["error"] or "Stage 0 terms page fetch",
+            },
+        )
+        if result["error"]:
+            failed_count += 1
+            print(f"{sid}\tfailed\t{result['error']}")
+        else:
+            fetched_count += 1
+            print(f"{sid}\tfetched\tstatus={result['http_status']}\tbytes={result['bytes']}")
+
+    print(f"requests_sent\t{requests_sent}\tfetched\t{fetched_count}\tretained\t{retained_count}\tfailed\t{failed_count}")
+    return 0
+
+
+def run_test_endpoints(paths, config, argv):
+    """Stage 0 endpoint probe gated strictly on PRE-1, PRE-3 (for Alpha Vantage), and verified terms records."""
+    registry = load_source_registry(paths["source_registry"])
+    dry_run = bool(config.get("dry_run", False))
+    pre_decisions = config.get("pre_stage0_decisions") or {}
+    pre1_mode = pre_decisions.get("PRE-1")
+    pre3_av_confirmed = bool(pre_decisions.get("PRE-3_alpha_vantage_non_commercial_confirmed", False))
+
+    filter_sources = set(config["sources"]) if config.get("sources") else None
+    planned = []
+    blocked = []
+    for sid in sorted(registry):
+        if filter_sources is not None and sid not in filter_sources:
+            continue
+        row = registry[sid]
+        reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=False)
+        if sid == "alpha_vantage" and not pre3_av_confirmed:
+            reasons.append("alpha_vantage: awaiting PRE-3 student non-commercial confirmation")
+        if reasons:
+            blocked.append((sid, "; ".join(reasons)))
+        else:
+            planned.append({"source_id": sid, "max_requests_per_endpoint": 1})
+
+    if dry_run:
+        print("segment\ttest-endpoints\tmode\tdry-run")
+        print(f"pre1_mode\t{pre1_mode or 'UNSET (blocked awaiting PRE-1)'}")
+        print(f"pre3_alpha_vantage_confirmed\t{'yes' if pre3_av_confirmed else 'no'}")
+        print(f"eligible_sources\t{len(planned)}")
+        print(f"blocked_sources\t{len(blocked)}")
+        for sid, why in blocked:
+            print(f"blocked\t{sid}\t{why}")
+        print("requests_sent\t0")
+        return 0
+
+    if pre1_mode not in ("status_and_schema_only", "non_frame_symbol_only", "both"):
+        print("refused\ttest-endpoints requires student Group A decision PRE-1 before sending any probe request")
+        return 2
+    if not planned:
+        print("refused\tno sources have verified and student-confirmed terms records yet (run Stage 0 terms review and confirm PRE-1..PRE-5 first)")
+        return 2
+    print("refused\tlive endpoint adapters are enabled only after Stage 0 terms review and student confirmation of PRE-1..PRE-5")
+    return 2
+
+
+def _compute_verify_pipeline_checks(paths, seed_text):
+    """Computes the deterministic verification check dictionary shared by verify-pipeline and replay-run."""
+    checks = {}
+    registry = load_source_registry(paths["source_registry"])
+    checks["registry_valid_count"] = len(registry)
+    checks["tiingo_fallback_blocked"] = registry["tiingo"]["status"] == "fallback_no_requests"
+    checks["alpha_vantage_requires_student_confirmation"] = registry["alpha_vantage"]["student_confirmed"] == "no"
+    checks["no_keep_forbids_disk_save"] = all(
+        row["allowed_save_raw"] not in ("yes", "yes_private")
+        for row in registry.values()
+        if row["keeping_class"] == "no-keep"
+    )
+
+    gitignore_ok, _ = _check_gitignore_rules(paths["repo_root"])
+    checks["gitignore_rules_ok"] = gitignore_ok
+
+    fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    checks["reuses_fetch_pages_pacing"] = (
+        abs(compute_wait_seconds_reusing_fetch_pages(fetch_pages_mod, 10.0, 9.2, 1.5) - 0.7) < 1e-12
+    )
+
+    # Exact Decimal ROUND_HALF_UP check (Section 18 item 3)
+    checks["decimal_round_half_up_ok"] = (
+        exact_decimal_round_half_up_count(0.35, 90) == 32
+        and exact_decimal_round_half_up_count(0.29, 50) == 15
+        and exact_decimal_round_half_up_count(0.50, 5) == 3
+    )
+
+    # FX/deflator Option 1 and 2a exact invariance under 10x local inflation + 10x depreciation (Section 18 item 5)
+    opt1 = convert_amount_to_common_unit(1000.0, scale="units", chain="1", period_fx_to_common=0.1, common_deflator_period=100.0, common_deflator_base=100.0)
+    opt2a = convert_amount_to_common_unit(1000.0, scale="units", chain="2a", home_deflator_period=1000.0, home_deflator_base=100.0, base_year_fx_or_ppp_to_common=1.0)
+    checks["fx_deflator_no_double_deflation_ok"] = abs(opt1 - 100.0) < 1e-12 and abs(opt2a - 100.0) < 1e-12
+
+    # ADR & post-cutoff split invariance check (Section 18 item 5)
+    adr = compute_adr_market_cap(50.0, 10.0, 1_000_000_000.0)
+    adr_missing = compute_adr_market_cap(50.0, None, 1_000_000_000.0)
+    checks["adr_conversion_ok"] = (
+        abs(adr["ordinary_share_price"] - 5.0) < 1e-12
+        and abs(adr["market_cap"] - 5_000_000_000.0) < 1e-6
+        and adr_missing["incalculable_reason"] == "missing_adr_ratio"
+    )
+    mcap_pre = compute_split_invariant_market_cap([{"raw_unadjusted_close": 100.0, "shares_outstanding": 1_000_000.0}])
+    h_pre, l_pre = compute_log_envelope_target(110.0, 90.0, 100.0)
+    h_post, l_post = compute_log_envelope_target(55.0, 45.0, 50.0)
+    checks["post_cutoff_split_invariance_ok"] = (
+        abs(mcap_pre - 100_000_000.0) < 1e-6
+        and abs(h_pre - h_post) < 1e-15
+        and abs(l_pre - l_post) < 1e-15
+    )
+
+    # URL key redaction & secret guard (Section 18 item 8)
+    redacted = redact_url_secrets("https://example.test/query?function=TIME_SERIES_MONTHLY&apikey=SECRET12345")
+    assert_url_has_no_unredacted_secret(redacted, secret_values=("SECRET12345",))
+    checks["url_key_redaction_ok"] = "SECRET12345" not in redacted and "apikey=REDACTED" in redacted
+
+    # Frozen lock/parameter overwrite refusal & gated loader refusal (Section 18 items 6 & 8)
+    frozen_refused = False
+    try:
+        assert_not_frozen_overwrite("entity_master_v1.parquet")
+    except LockViolationError:
+        frozen_refused = True
+    checks["frozen_overwrite_refused"] = frozen_refused
+
+    loader_refused = False
+    try:
+        validate_open_training_request(
+            [{"entity_id": "E1", "side": "locked_test_company", "month": "2018-06"}],
+            feature_columns=["x1"],
+            cutoff_month="2018-12",
+        )
+    except LockViolationError:
+        loader_refused = True
+    checks["gated_loader_refuses_locked_test"] = loader_refused
+
+    # Named stream independence check (Section 18 item 3)
+    s1_a = [make_named_rng(seed_text, "sampling_draw").random() for _ in range(5)]
+    _ = make_named_rng(seed_text, "extra_new_stream").random()
+    s1_b = [make_named_rng(seed_text, "sampling_draw").random() for _ in range(5)]
+    checks["named_streams_independent_ok"] = s1_a == s1_b
+    return checks
+
+
+def run_verify_pipeline(paths, config, argv):
+    """Runs deterministic internal self-verification checks covering Section 18 invariants without network or Secrets/ access."""
+    dry_run = bool(config.get("dry_run", False))
+    seed_text = str(config.get("seed", "20261211"))
+    min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+
+    checks = _compute_verify_pipeline_checks(paths, seed_text)
+    check_free_disk_gb(paths["project_dir"], min_free_disk_gb=min_free_gb)
+
+    all_passed = all(v is True if isinstance(v, bool) else v > 0 for v in checks.values())
+    if not dry_run:
+        record = build_run_record_dict(
+            segment="verify-pipeline",
+            argv=argv,
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            input_paths=[paths["source_registry"], paths["fetch_pages_script"]],
+            output_paths=[],
+            summary=checks,
+        )
+        record_path = paths["run_records_dir"] / "verify-pipeline_run_record.json"
+        write_run_record(record_path, record)
+
+    for k in sorted(checks):
+        print(f"check\t{k}\t{checks[k]}")
+    print(f"verify_pipeline_all_passed\t{'yes' if all_passed else 'no'}")
+    return 0 if all_passed else 1
+
+
+def run_build_catalog(paths, config, argv):
+    """Runs exact-bijection + `.py` first-line docstring verification on File_and_Folder_Catalog.md (`--check`), or prints formatted rows for any uncataloged files."""
+    report = check_catalog_bijection(paths["repo_root"], paths["catalog_file"])
+    print(f"disk_files\t{report['disk_count']}")
+    print(f"catalog_files\t{report['catalog_count']}")
+    print(f"missing_from_catalog\t{len(report['missing_from_catalog'])}")
+    print(f"missing_from_disk\t{len(report['missing_from_disk'])}")
+    print(f"duplicates\t{len(report['duplicates'])}")
+    print(f"docstring_mismatches\t{len(report['docstring_mismatches'])}")
+    for p in report["missing_from_catalog"]:
+        print(f"uncataloged\t{p}")
+    for p in report["missing_from_disk"]:
+        print(f"stale_in_catalog\t{p}")
+    for p in report["duplicates"]:
+        print(f"duplicate_in_catalog\t{p}")
+    for item in report["docstring_mismatches"]:
+        print(f"docstring_mismatch\t{item['path']}\texpected={item['expected_prefix']}")
+    if not config.get("check", False) and report["missing_from_catalog"]:
+        print("suggested_rows_begin")
+        for row in render_missing_catalog_rows(paths["repo_root"], report["missing_from_catalog"]):
+            print(row)
+        print("suggested_rows_end")
+    print(f"catalog_check_ok\t{'yes' if report['ok'] else 'no'}")
+    if config.get("check", False):
+        return 0 if report["ok"] else 1
+    return 0
+
+
+def run_replay_run(paths, config, argv):
+    """Replays a recorded deterministic segment from `--run-record` and diffs outputs/summary ignoring clock times; emits warning on diff without blocking."""
+    rec_arg = config.get("run_record")
+    if not rec_arg:
+        print("refused\treplay-run requires --run-record <path>")
+        return 2
+    expected = load_run_record(rec_arg)
+    seg = expected.get("segment")
+    seed_text = expected.get("seed_text", "20261211")
+    replay_config = dict(config, dry_run=True, seed=seed_text)
+    if seg == "verify-pipeline":
+        replayed_summary = _compute_verify_pipeline_checks(paths, seed_text)
+        replayed = build_run_record_dict(
+            segment="verify-pipeline",
+            argv=expected.get("command_argv", []),
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            input_paths=[paths["source_registry"], paths["fetch_pages_script"]],
+            output_paths=[],
+            summary=replayed_summary,
+        )
+    elif seg == "init-workspace":
+        registry = load_source_registry(paths["source_registry"])
+        gitignore_ok, _ = _check_gitignore_rules(paths["repo_root"])
+        replayed_summary = {
+            "registry_sources_valid": len(registry),
+            "gitignore_pipeline_rules_ok": gitignore_ok,
+            "download_index_exists": paths["download_index"].is_file(),
+            "dataset_index_exists": paths["dataset_index"].is_file(),
+        }
+        replayed = build_run_record_dict(
+            segment="init-workspace",
+            argv=expected.get("command_argv", []),
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            input_paths=[paths["source_registry"]],
+            output_paths=[paths["download_index"], paths["dataset_index"]],
+            summary=replayed_summary,
+        )
+    else:
+        print(f"warning\treplay-run does not yet have an automated replay runner for segment {seg!r}; not blocking")
+        return 0
+
+    comparison = compare_run_records_for_replay(expected, replayed)
+    print(f"replay_segment\t{seg}")
+    print(f"replay_matches\t{'yes' if comparison['matches'] else 'no'}")
+    print(f"replay_differences\t{len(comparison['differences'])}")
+    for warning in comparison["env_warnings"]:
+        print(f"env_warning\t{warning}")
+    for diff in comparison["differences"]:
+        print(f"warning_diff\t{diff['field']}\texpected={diff['expected']}\treplayed={diff['replayed']}")
+    # Per Version 4 Section 12 item 5: a replay difference emits a warning and report and never blocks a run
+    return 0

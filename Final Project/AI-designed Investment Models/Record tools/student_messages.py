@@ -1,12 +1,14 @@
-"""Reads what the student typed in one Claude Code session transcript (.jsonl): lists the messages with the time each was sent, and checks that passages quoted in a text stand word for word in those messages.
+"""Reads what the student typed in one Claude Code session transcript (.jsonl): lists the messages (including returned-plan feedback and question-dialog answers stored in tool_result records) with the time each was sent, and checks that passages quoted in a text stand word for word in those messages.
 
-Written by the AI (Claude Fable 5.2) on 2026-12-07. Finding a message's send time and comparing a quotation with its source are rote steps, so a program does them by fixed steps. The program writes no file.
+Written by the AI (Claude Fable 5.2) on 2026-12-07; extended on 2026-12-11 (Gemini 4 Neon in Antigravity, per Version 4 Section 19 Step 1) to read student words inside returned-plan / rejected-tool feedback and question-dialog tool_result records while continuing to ignore ordinary tool outputs. Finding a message's send time and comparing a quotation with its source are rote steps, so a program does them by fixed steps. The program writes no file.
 
 What counts as typed by the student, by the kind of transcript record:
 - "message": a record of type "user" that holds text and no tool result, and that is not marked isMeta, isSidechain or isCompactSummary;
 - "message sent during a turn": a record of type "attachment" whose attachment has the type "queued_command" and the origin kind "human" (this is how the transcript keeps a message that arrives while the AI is still working); its time is the attachment's own time stamp;
+- "feedback on returned plan or tool": a non-meta, non-sidechain, non-compact-summary record of type "user" holding a tool_result with student feedback typed when returning a plan or rejecting a tool call (extracting only the student's feedback text, never the application's boilerplate);
+- "answer in question dialog": a non-meta, non-sidechain, non-compact-summary record of type "user" holding a tool_result from a question dialog (extracting only the student's answer text from structured toolUseResult.answers / annotations.notes or the dialog's formatted answer string, never the AI's question prompt);
 - "local command": a record of type "user" whose text holds "<command-name>" (a command such as /autocompact that the student ran in the application; it is not a message to the AI).
-Not counted: tool results, and the summary that the application writes when a long conversation is shortened (isCompactSummary). That summary is text of the AI, also where it repeats the student's words, so a quotation must not be checked against it.
+Not counted: ordinary tool results (outputs or errors of tools without student feedback or dialog answers), and the summary that the application writes when a long conversation is shortened (isCompactSummary). That summary is text of the AI, also where it repeats the student's words, so a quotation must not be checked against it.
 
 Usage:
 
@@ -38,6 +40,119 @@ PASSAGE_PATTERN = re.compile("“([^“”]*)”")
 KIND_MESSAGE = "message"
 KIND_DURING_A_TURN = "message sent during a turn"
 KIND_LOCAL_COMMAND = "local command"
+KIND_RETURNED_PLAN_OR_FEEDBACK = "feedback on returned plan or tool"
+KIND_QUESTION_DIALOG = "answer in question dialog"
+
+DIALOG_ANSWER_PREFIX = "User has answered your questions: "
+DIALOG_ANSWER_SUFFIX = ". You can now continue with the user's answers in mind."
+REJECTION_PREAMBLES = (
+    "The user doesn't want to proceed with this tool use.",
+    "The user rejected",
+    "User rejected",
+)
+REJECTION_FEEDBACK_MARKERS = (
+    "To tell you how to proceed, the user said:\n",
+    "with the following feedback:\n",
+    "and gave the following feedback:\n",
+    "The user said:\n",
+)
+
+
+def _text_of_tool_result_content(content):
+    """Returns plain text extracted from a tool_result item's content field (string or list of text blocks). Pure function."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for piece in content:
+            if isinstance(piece, dict) and piece.get("type") == "text" and isinstance(piece.get("text"), str):
+                parts.append(piece["text"])
+        return "\n".join(parts)
+    return ""
+
+
+def _extract_dialog_answers_from_text(raw_text):
+    """Extracts only the student's answer values from a Claude Code question-dialog tool_result text starting with DIALOG_ANSWER_PREFIX, never the AI's question strings. Handles internal unescaped double quotes inside answers. Pure function."""
+    if not raw_text.startswith(DIALOG_ANSWER_PREFIX):
+        return []
+    body = raw_text[len(DIALOG_ANSWER_PREFIX):]
+    if body.endswith(DIALOG_ANSWER_SUFFIX):
+        body = body[: -len(DIALOG_ANSWER_SUFFIX)]
+    body = body.strip()
+    if not body:
+        return []
+    sep_positions = [match.start() for match in re.finditer(r'"="', body)]
+    if not sep_positions:
+        return []
+    answers = []
+    for idx, sep_pos in enumerate(sep_positions):
+        ans_start = sep_pos + 3
+        if idx + 1 < len(sep_positions):
+            next_sep = sep_positions[idx + 1]
+            # The boundary between this answer and the next question is the last '", "' before the next '"="'
+            boundary = body.rfind('", "', ans_start, next_sep)
+            if boundary == -1:
+                ans_text = body[ans_start:next_sep]
+            else:
+                ans_text = body[ans_start:boundary]
+        else:
+            ans_text = body[ans_start:]
+            if ans_text.endswith('"'):
+                ans_text = ans_text[:-1]
+        ans_text = ans_text.strip()
+        if ans_text:
+            answers.append(ans_text)
+    return answers
+
+
+def _extract_tool_result_student_text(record, tool_result_items):
+    """Returns (kind, text) if a user record with tool_result items contains student feedback on a returned plan/rejected tool or student answers in a question dialog; returns None for ordinary tool outputs. Pure function."""
+    tool_use_result = record.get("toolUseResult")
+    if isinstance(tool_use_result, dict):
+        answers_map = tool_use_result.get("answers")
+        annotations_map = tool_use_result.get("annotations")
+        if isinstance(answers_map, dict) and answers_map:
+            dialog_parts = []
+            for value in answers_map.values():
+                if isinstance(value, str) and value.strip():
+                    dialog_parts.append(value.strip())
+            if isinstance(annotations_map, dict):
+                for note_obj in annotations_map.values():
+                    if isinstance(note_obj, dict):
+                        note_text = note_obj.get("notes")
+                        if isinstance(note_text, str) and note_text.strip() and note_text.strip() not in dialog_parts:
+                            dialog_parts.append(note_text.strip())
+            if dialog_parts:
+                return KIND_QUESTION_DIALOG, "\n".join(dialog_parts)
+        for feedback_key in ("userFeedback", "feedback"):
+            fb = tool_use_result.get(feedback_key)
+            if isinstance(fb, str) and fb.strip():
+                return KIND_RETURNED_PLAN_OR_FEEDBACK, fb.strip()
+
+    dialog_parts = []
+    feedback_parts = []
+    for item in tool_result_items:
+        raw_text = _text_of_tool_result_content(item.get("content"))
+        if not raw_text:
+            continue
+        if raw_text.startswith(DIALOG_ANSWER_PREFIX):
+            dialog_parts.extend(_extract_dialog_answers_from_text(raw_text))
+            continue
+        is_rejection = item.get("is_error") is True or raw_text.startswith(REJECTION_PREAMBLES)
+        if is_rejection:
+            for marker in REJECTION_FEEDBACK_MARKERS:
+                pos = raw_text.find(marker)
+                if pos != -1:
+                    extracted = raw_text[pos + len(marker):].strip()
+                    if extracted:
+                        feedback_parts.append(extracted)
+                    break
+
+    if dialog_parts:
+        return KIND_QUESTION_DIALOG, "\n".join(dialog_parts)
+    if feedback_parts:
+        return KIND_RETURNED_PLAN_OR_FEEDBACK, "\n".join(feedback_parts)
+    return None
 
 
 def student_text_of_record(record):
@@ -65,21 +180,26 @@ def student_text_of_record(record):
     if not isinstance(message, dict) or message.get("role") != "user":
         return None
     content = message.get("content")
+    sent_at = record.get("timestamp") if isinstance(record.get("timestamp"), str) else ""
     text = None
     if isinstance(content, str):
         text = content
     elif isinstance(content, list):
+        tool_result_items = [item for item in content if isinstance(item, dict) and item.get("type") == "tool_result"]
+        if tool_result_items:
+            extracted = _extract_tool_result_student_text(record, tool_result_items)
+            if extracted is None:
+                return None
+            extracted_kind, extracted_text = extracted
+            return {"kind": extracted_kind, "text": extracted_text, "sent_at": sent_at, "source_id": ""}
         parts = []
         for item in content:
-            if isinstance(item, dict) and item.get("type") == "tool_result":
-                return None
             if isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
                 parts.append(item["text"])
         if parts:
             text = "\n".join(parts)
     if not text:
         return None
-    sent_at = record.get("timestamp") if isinstance(record.get("timestamp"), str) else ""
     kind = KIND_LOCAL_COMMAND if "<command-name>" in text else KIND_MESSAGE
     return {"kind": kind, "text": text, "sent_at": sent_at, "source_id": ""}
 

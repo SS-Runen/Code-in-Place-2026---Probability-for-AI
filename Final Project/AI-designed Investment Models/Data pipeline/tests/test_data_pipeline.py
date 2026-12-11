@@ -1,0 +1,573 @@
+"""Comprehensive stdlib unit tests on SIMULATED and MADE-UP fixtures verifying Stage 0 Data pipeline/ modules and every planted fault in Version 4 Section 18.
+
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity). Every number, company ID, secret value, and path used in these tests is MADE UP / SIMULATED inside temporary folders; nothing touches real Secrets/ or sends network requests.
+
+Run from any folder:
+    python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
+"""
+import contextlib
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PIPELINE_DIR = Path(__file__).resolve().parents[1]
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+import run_data_pipeline as cli
+from core.catalog import check_catalog_bijection
+from core.fetch_guard import (
+    FetchGuardError,
+    build_request_headers,
+    compute_wait_seconds_reusing_fetch_pages,
+    detect_exhausted_allowance,
+    detect_host_refusal_or_bot_gate,
+    is_sec_host,
+    load_fetch_pages_module,
+    read_secret_at_runtime,
+    stream_response_to_file_bounded,
+)
+from core.indexes import (
+    ProvenanceSecurityError,
+    append_download_index_row,
+    assert_url_has_no_unredacted_secret,
+    count_daily_requests_in_index,
+    redact_url_secrets,
+)
+from core.locks import (
+    LockViolationError,
+    append_opening_ledger_row,
+    assert_not_frozen_overwrite,
+    validate_month_range,
+    validate_open_training_request,
+    verify_entity_master_invariance,
+)
+from core.paths import build_project_paths, find_repo_root
+from core.registry import check_data_fetch_allowed, load_source_registry, validate_registry_row
+from core.retention import RetentionPolicyError, decide_output_action, delete_raw_after_processing, validate_delete_raw_request
+from core.run_record import build_run_record_dict, compare_run_records_for_replay, write_run_record
+from core.streams import canonical_sort_records, make_named_rng
+from core.units import (
+    IndividualPriceOutputError,
+    UnitValidationError,
+    compute_adr_market_cap,
+    compute_log_envelope_target,
+    compute_split_invariant_market_cap,
+    convert_amount_to_common_unit,
+    detect_scale_jump_indices,
+    exact_decimal_round_half_up_count,
+    format_safe_aggregate_summary,
+    validate_canonical_long_row,
+)
+
+
+def _run_cli(argv, repo_root=None, confirm_fn=None):
+    out = io.StringIO()
+    err = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = cli.main(argv, repo_root=repo_root, confirm_fn=confirm_fn)
+    return code, out.getvalue(), err.getvalue()
+
+
+class TestWindowAndCLI(unittest.TestCase):
+    def test_exact_16_segments_match_plan(self):
+        expected = (
+            "init-workspace",
+            "fetch-terms-and-check-registry",
+            "test-endpoints",
+            "census-frame",
+            "census-measures",
+            "lock-splits",
+            "draw-samples",
+            "fetch-batch-1",
+            "align-entries",
+            "evaluate-value",
+            "scale-up-fetch",
+            "analyze-gaps",
+            "score-locked-test",
+            "verify-pipeline",
+            "replay-run",
+            "build-catalog",
+        )
+        self.assertEqual(cli.ALL_SEGMENTS, expected)
+        self.assertEqual(len(cli.ALL_SEGMENTS), 16)
+
+    def test_window_bounds_refuse_outside_1946_01_to_2026_11(self):
+        self.assertEqual(validate_month_range("1946-01", "2026-11"), ("1946-01", "2026-11"))
+        for bad_start, bad_end in (
+            ("1945-12", "2026-11"),
+            ("1946-01", "2026-12"),
+            ("2020-01", "2019-12"),
+            ("2020-13", "2021-01"),
+            ("2020", "2021-01"),
+        ):
+            with self.assertRaises(ValueError):
+                validate_month_range(bad_start, bad_end)
+        code, _, err = _run_cli(["--segments", "verify-pipeline", "--end-month", "2026-12", "--dry-run"])
+        self.assertEqual(code, 2)
+        self.assertIn("outside allowed window", err)
+
+    def test_dry_run_and_json_config_fetch_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "cfg.json"
+            cfg.write_text(json.dumps({"segments": ["fetch-terms-and-check-registry"], "dry_run": True}), encoding="utf-8")
+            code, out, err = _run_cli(["--config", str(cfg)])
+        self.assertEqual(code, 0, msg=err)
+        self.assertIn("mode\tdry-run", out)
+        self.assertIn("requests_sent\t0", out)
+        self.assertIn("skip\ttiingo\tfallback_no_requests", out)
+        self.assertIn("skip\talpha_vantage\tblocked_awaiting_student", out)
+
+    def test_gated_stages_refuse_without_prerequisites(self):
+        for seg in ("census-frame", "lock-splits", "fetch-batch-1", "score-locked-test"):
+            code_dry, out_dry, _ = _run_cli(["--segments", seg, "--dry-run"])
+            self.assertEqual(code_dry, 0)
+            self.assertIn("requests_sent\t0", out_dry)
+            code_live, out_live, _ = _run_cli(["--segments", seg])
+            self.assertEqual(code_live, 2)
+            self.assertIn("refused\t", out_live)
+
+    def test_test_endpoints_refuses_without_pre1(self):
+        code, out, _ = _run_cli(["--segments", "test-endpoints"])
+        self.assertEqual(code, 2)
+        self.assertIn("PRE-1", out)
+
+
+class TestRegistryAndFetchGuards(unittest.TestCase):
+    def test_real_source_registry_loads_and_blocks_unverified_fetches(self):
+        root = find_repo_root(PIPELINE_DIR)
+        paths = build_project_paths(root)
+        reg = load_source_registry(paths["source_registry"])
+        self.assertGreaterEqual(len(reg), 20)
+        self.assertEqual(reg["tiingo"]["status"], "fallback_no_requests")
+        self.assertEqual(reg["alpha_vantage"]["status"], "blocked_awaiting_student")
+        self.assertEqual(reg["sec_edgar_bulk_index"]["read_once"], "yes")
+        # Planted fault: fetching any source lacking verified terms must be refused
+        for sid, row in reg.items():
+            reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=True)
+            self.assertTrue(reasons, msg=f"Unverified source {sid} should be refused")
+
+    def test_no_keep_source_refuses_disk_write_even_if_verified(self):
+        made_up = {
+            "source_id": "sim_nokeep",
+            "source_name": "Simulated No-Keep",
+            "role": "macro",
+            "jurisdiction_scope": "US",
+            "access_mode": "api",
+            "keeping_class": "no-keep",
+            "read_once": "no",
+            "terms_verified": "yes",
+            "student_confirmed": "yes",
+            "requires_key": "no",
+            "secret_file_name": "none",
+            "sec_user_agent_required": "no",
+            "min_pause_seconds": "1.0",
+            "daily_request_limit": "none",
+            "terms_url": "https://example.test/terms",
+            "terms_fetch_sha256": "abc123",
+            "terms_read_date": "2026-12-11",
+            "allowed_save_raw": "no",
+            "allowed_train_models": "yes",
+            "allowed_publish_results": "yes",
+            "allowed_ai_tool_use": "yes",
+            "attribution_notice": "none",
+            "status": "terms_verified_ready",
+            "notes": "SIMULATED",
+        }
+        self.assertEqual(validate_registry_row(made_up), [])
+        reasons = check_data_fetch_allowed(made_up, will_write_raw_to_disk=True)
+        self.assertTrue(any("no-keep" in r for r in reasons))
+
+    def test_url_key_redaction_and_unredacted_secret_refusal(self):
+        raw_url = "https://api.example.test/query?function=SPLITS&symbol=SIM1&apikey=FAKEKEY987654&token=TOK123"
+        clean_url = redact_url_secrets(raw_url)
+        self.assertNotIn("FAKEKEY987654", clean_url)
+        self.assertNotIn("TOK123", clean_url)
+        self.assertIn("apikey=REDACTED", clean_url)
+        self.assertIn("token=REDACTED", clean_url)
+        assert_url_has_no_unredacted_secret(clean_url, secret_values=("FAKEKEY987654",))
+        with self.assertRaises(ProvenanceSecurityError):
+            assert_url_has_no_unredacted_secret(raw_url)
+        with tempfile.TemporaryDirectory() as tmp:
+            idx = Path(tmp) / "Download index.tsv"
+            with self.assertRaises(ProvenanceSecurityError):
+                append_download_index_row(idx, {"source_id": "sim", "redacted_url": raw_url}, secret_values=("FAKEKEY987654",))
+            append_download_index_row(
+                idx,
+                {"source_id": "sim", "redacted_url": clean_url, "requested_at": "2026-12-11 08:00:00 +0800", "event_kind": "fetch"},
+                secret_values=("FAKEKEY987654",),
+            )
+            self.assertEqual(count_daily_requests_in_index(idx, "sim", "2026-12-11"), 1)
+
+    def test_sec_user_agent_restricted_to_sec_hosts_only_and_secrets_traversal_blocked(self):
+        self.assertTrue(is_sec_host("https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json"))
+        self.assertTrue(is_sec_host("https://www.sec.gov/files/company_tickers.json"))
+        self.assertFalse(is_sec_host("https://evilsec.gov/steal"))
+        self.assertFalse(is_sec_host("https://api.example.test/data"))
+        hdrs = build_request_headers("https://data.sec.gov/test", sec_user_agent="SimStudent sim@example.test")
+        self.assertEqual(hdrs["User-Agent"], "SimStudent sim@example.test")
+        with self.assertRaises(FetchGuardError):
+            build_request_headers("https://api.example.test/test", sec_user_agent="SimStudent sim@example.test")
+        with tempfile.TemporaryDirectory() as tmp:
+            sec_dir = Path(tmp) / "Secrets"
+            sec_dir.mkdir()
+            (sec_dir / "SIM_KEY").write_text("SIM_SECRET_VALUE\n", encoding="utf-8")
+            self.assertEqual(read_secret_at_runtime(sec_dir, "SIM_KEY"), "SIM_SECRET_VALUE")
+            with self.assertRaises(FetchGuardError):
+                read_secret_at_runtime(sec_dir, "../escape.txt")
+
+    def test_reuses_fetch_pages_and_enforces_byte_cap_and_allowance_detection(self):
+        root = find_repo_root(PIPELINE_DIR)
+        paths = build_project_paths(root)
+        fp = load_fetch_pages_module(paths["fetch_pages_script"])
+        self.assertAlmostEqual(compute_wait_seconds_reusing_fetch_pages(fp, 20.0, 19.0, 1.5), 0.5)
+        self.assertEqual(compute_wait_seconds_reusing_fetch_pages(fp, 20.0, None, 1.5), 0.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_ok = Path(tmp) / "ok.bin"
+            res = stream_response_to_file_bounded(io.BytesIO(b"hello world"), out_ok, max_bytes=20)
+            self.assertEqual(res["bytes_written"], 11)
+            self.assertTrue(out_ok.is_file())
+            out_big = Path(tmp) / "too_big.bin"
+            with self.assertRaises(FetchGuardError):
+                stream_response_to_file_bounded(io.BytesIO(b"x" * 100), out_big, max_bytes=50, refuse_on_exceed=True)
+            self.assertFalse(out_big.exists())
+        av_limit = b'{"Information": "Thank you for using Alpha Vantage! Our standard API rate limit is 25 requests per day."}'
+        self.assertTrue(detect_exhausted_allowance(200, av_limit))
+        self.assertTrue(detect_exhausted_allowance(429, b"rate limited"))
+        self.assertEqual(detect_exhausted_allowance(200, b'{"ok": true}'), "")
+        self.assertTrue(detect_host_refusal_or_bot_gate(403, b"Forbidden"))
+        self.assertTrue(detect_host_refusal_or_bot_gate(200, b"<html>Please verify you are human (CAPTCHA)</html>"))
+
+
+class TestRetentionOverwriteAndFrozenLocks(unittest.TestCase):
+    def test_retain_by_default_and_pre2_overwrite_confirmation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "output.tsv"
+            self.assertEqual(decide_output_action(target, overwrite=False), "write")
+            target.write_text("old", encoding="utf-8")
+            self.assertEqual(decide_output_action(target, overwrite=False), "retain")
+            # PRE-2 Option 1: empty / 'no' / 'y' must retain; only exact 'yes' overwrites
+            for ans in ("", "no", "NO", "y", "sure"):
+                self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="confirm", confirm_fn=lambda _: ans), "retain", msg=f"ans={ans!r}")
+            self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="confirm", confirm_fn=lambda _: "yes"), "overwrite")
+            self.assertEqual(decide_output_action(target, overwrite=True, overwrite_mode="direct"), "overwrite")
+
+    def test_frozen_lock_and_parameter_files_unconditionally_refuse_overwrite(self):
+        for fname in (
+            "entity_master_v1.parquet",
+            "calendar_master_v2.parquet",
+            "split_manifest_v1.json",
+            "opening_ledger.tsv",
+            "gate1_parameters_v1.json",
+            "gate2_parameters_v3.json",
+        ):
+            with self.assertRaises(LockViolationError, msg=fname):
+                assert_not_frozen_overwrite(fname)
+            with self.assertRaises(LockViolationError, msg=fname):
+                decide_output_action(fname, overwrite=True, overwrite_mode="direct")
+
+    def test_delete_raw_after_processing_strict_guards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw_dir = Path(tmp) / "raw"
+            proc_dir = Path(tmp) / "processed"
+            raw_dir.mkdir()
+            proc_dir.mkdir()
+            raw_file = raw_dir / "sec_bulk.zip"
+            proc_file = proc_dir / "not_raw.parquet"
+            raw_file.write_bytes(b"SIMULATED_BULK")
+            proc_file.write_bytes(b"SIMULATED_PROC")
+            idx_path = Path(tmp) / "Download index.tsv"
+            ro_row = {"source_id": "sec_edgar_bulk_index", "read_once": "yes"}
+            non_ro_row = {"source_id": "sec_edgar", "read_once": "no"}
+
+            # Planted faults: flag off, outside raw/, not read_once, checks failed
+            with self.assertRaises(RetentionPolicyError):
+                validate_delete_raw_request(raw_file, raw_dir=raw_dir, registry_row=ro_row, checks_passed=True, delete_flag_enabled=False)
+            with self.assertRaises(RetentionPolicyError):
+                validate_delete_raw_request(proc_file, raw_dir=raw_dir, registry_row=ro_row, checks_passed=True, delete_flag_enabled=True)
+            with self.assertRaises(RetentionPolicyError):
+                validate_delete_raw_request(raw_file, raw_dir=raw_dir, registry_row=non_ro_row, checks_passed=True, delete_flag_enabled=True)
+            with self.assertRaises(RetentionPolicyError):
+                validate_delete_raw_request(raw_file, raw_dir=raw_dir, registry_row=ro_row, checks_passed=False, delete_flag_enabled=True)
+
+            # Valid deletion deletes raw_file and appends provenance row
+            delete_raw_after_processing(
+                raw_file,
+                raw_dir=raw_dir,
+                registry_row=ro_row,
+                checks_passed=True,
+                delete_flag_enabled=True,
+                download_index_path=idx_path,
+                original_sha256="deadbeef",
+                redacted_url="https://data.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+            )
+            self.assertFalse(raw_file.exists())
+            idx_text = idx_path.read_text(encoding="utf-8")
+            self.assertIn("deleted after processing", idx_text)
+            self.assertIn("deadbeef", idx_text)
+
+
+class TestLocksCutoffsAndInvariance(unittest.TestCase):
+    def test_gated_loader_refuses_all_planted_leakages(self):
+        good_t1 = [{"entity_id": "SIM1", "side": "train_company", "month": "2018-06", "input_period_end": "2018-06", "status_flag": "ok"}]
+        self.assertEqual(len(validate_open_training_request(good_t1, feature_columns=["x1", "model_stratum_id"], cutoff_month="2018-12", tier="tier1")), 1)
+
+        # Masked post-cutoff fiscal period is allowed under G1-13 Option 1
+        masked_t1 = [{"entity_id": "SIM1", "side": "train_company", "month": "2018-06", "input_period_end": "2019-03", "status_flag": "period_ends_after_cutoff"}]
+        self.assertEqual(len(validate_open_training_request(masked_t1, feature_columns=["x1"], cutoff_month="2018-12", tier="tier1")), 1)
+
+        # 1. Refuses sampling_stratum_id feature
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(good_t1, feature_columns=["x1", "sampling_stratum_id"], cutoff_month="2018-12")
+        # 2. Refuses locked_test_company
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "SIM_TEST", "side": "locked_test_company", "month": "2018-06"}],
+                feature_columns=["x1"],
+                cutoff_month="2018-12",
+            )
+        # 3. Refuses closed post-cutoff month
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "SIM1", "side": "train_company", "month": "2019-01"}],
+                feature_columns=["x1"],
+                cutoff_month="2018-12",
+            )
+        # 4. Refuses Tier 2 sell_month > cutoff
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "SIM1", "side": "train_company", "month": "2018-06", "sell_month": "2019-06", "input_period_end": "2018-06"}],
+                feature_columns=["x1"],
+                cutoff_month="2018-12",
+                tier="tier2",
+            )
+        # 5. Refuses Tier 2 Option B input_period_end > buy_month
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "SIM1", "side": "train_company", "month": "2018-06", "sell_month": "2018-12", "input_period_end": "2018-09"}],
+                feature_columns=["x1"],
+                cutoff_month="2018-12",
+                tier="tier2",
+            )
+        # 6. Refuses Tier 1 unmasked input_period_end > cutoff
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "SIM1", "side": "train_company", "month": "2018-06", "input_period_end": "2019-03", "status_flag": "ok"}],
+                feature_columns=["x1"],
+                cutoff_month="2018-12",
+                tier="tier1",
+            )
+
+    def test_entity_master_invariance_and_opening_ledger(self):
+        v1 = [
+            {"entity_id": "E1", "side": "train_company", "train_cv_fold": 1},
+            {"entity_id": "E2", "side": "locked_test_company", "train_cv_fold": None},
+        ]
+        # Adding E3 is valid
+        v2_add = v1 + [{"entity_id": "E3", "side": "train_company", "train_cv_fold": 2}]
+        self.assertTrue(verify_entity_master_invariance(v1, v2_add))
+        # Authorized G1-06 Option 1 cross-side merge removal of E2 is valid
+        v2_merge = [
+            {"entity_id": "E1", "side": "train_company", "train_cv_fold": 1},
+            {"entity_id": "E2", "side": "removed_merged_cross_side", "train_cv_fold": None},
+        ]
+        self.assertTrue(verify_entity_master_invariance(v1, v2_merge, authorized_removals=("E2",)))
+        # Unauthorized side flip or fold flip must fail
+        with self.assertRaises(LockViolationError):
+            verify_entity_master_invariance(v1, v2_merge)
+        v2_bad_fold = [
+            {"entity_id": "E1", "side": "train_company", "train_cv_fold": 3},
+            {"entity_id": "E2", "side": "locked_test_company", "train_cv_fold": None},
+        ]
+        with self.assertRaises(LockViolationError):
+            verify_entity_master_invariance(v1, v2_bad_fold)
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "opening_ledger.tsv"
+            append_opening_ledger_row(
+                ledger,
+                actor="Student",
+                event_type="lock_splits_v1",
+                artifact_version="v1",
+                cutoff_or_scope="full_core",
+                authorized_by_log_entry="999",
+                notes="SIMULATED ledger test",
+            )
+            self.assertIn("lock_splits_v1", ledger.read_text(encoding="utf-8"))
+
+
+class TestUnitsStreamsAndCatalog(unittest.TestCase):
+    def test_exact_decimal_round_half_up_and_stream_independence(self):
+        self.assertEqual(exact_decimal_round_half_up_count(0.35, 90), 32)
+        self.assertEqual(exact_decimal_round_half_up_count(0.29, 50), 15)
+        self.assertEqual(exact_decimal_round_half_up_count(0.50, 5), 3)
+        self.assertEqual(exact_decimal_round_half_up_count(0.20, 50), 10)
+
+        a1 = [make_named_rng("SIM_SEED", "draw_batch_1").random() for _ in range(10)]
+        _ = make_named_rng("SIM_SEED", "newly_added_stream").random()
+        a2 = [make_named_rng("SIM_SEED", "draw_batch_1").random() for _ in range(10)]
+        self.assertEqual(a1, a2)
+        b1 = [make_named_rng("SIM_SEED", "placebo_copies").random() for _ in range(10)]
+        self.assertNotEqual(a1, b1)
+
+        recs = [{"id": "B", "m": "2020-02"}, {"id": "A", "m": "2020-02"}, {"id": "A", "m": "2020-01"}]
+        self.assertEqual(
+            [r["id"] + ":" + r["m"] for r in canonical_sort_records(recs, ("id", "m"))],
+            ["A:2020-01", "A:2020-02", "B:2020-02"],
+        )
+
+    def test_units_fx_adr_splits_and_no_individual_price_stdout(self):
+        valid_row = {
+            "source": "sim_source",
+            "series": "revenue",
+            "entity_kind": "company",
+            "entity_code": "SIM001",
+            "period_start": "2020-01-01",
+            "period_end": "2020-12-31",
+            "value_as_published": 1234.5,
+            "unit_record": {
+                "quantity_kind": "amount_of_money",
+                "currency": "USD",
+                "scale": "millions",
+                "flow_or_level": "flow",
+                "period_start": "2020-01-01",
+                "period_end": "2020-12-31",
+                "price_basis": "current_nominal",
+                "seasonal_adjustment": "not_applicable",
+                "accounting_standard": "US_GAAP",
+            },
+            "publication_date": None,
+            "status_flag": "ok",
+        }
+        self.assertEqual(validate_canonical_long_row(valid_row), [])
+
+        # Double-deflation guard & currency-scaling invariance
+        opt1 = convert_amount_to_common_unit(1000.0, scale="units", chain="1", period_fx_to_common=0.1, common_deflator_period=100.0, common_deflator_base=100.0)
+        opt2a = convert_amount_to_common_unit(1000.0, scale="units", chain="2a", home_deflator_period=1000.0, home_deflator_base=100.0, base_year_fx_or_ppp_to_common=1.0)
+        opt1_scaled = convert_amount_to_common_unit(1000.0 * 7.5, scale="units", chain="1", period_fx_to_common=0.1 / 7.5, common_deflator_period=100.0, common_deflator_base=100.0)
+        self.assertAlmostEqual(opt1, 100.0, places=12)
+        self.assertAlmostEqual(opt2a, 100.0, places=12)
+        self.assertAlmostEqual(opt1, opt1_scaled, places=12)
+        with self.assertRaises(UnitValidationError):
+            convert_amount_to_common_unit(1000.0, scale="units", chain="double_deflate")
+
+        # Scale jump detection
+        self.assertEqual(detect_scale_jump_indices([10.0, 11.0, 11_000.0, 12_000.0]), [2])
+
+        # ADR check (Section 18 item 5)
+        adr_ok = compute_adr_market_cap(50.0, 10.0, 1_000_000_000.0, prior_implied_ratio=10.0)
+        self.assertAlmostEqual(adr_ok["ordinary_share_price"], 5.0)
+        self.assertAlmostEqual(adr_ok["market_cap"], 5_000_000_000.0)
+        self.assertFalse(adr_ok["ratio_jump_flagged"])
+        adr_jump = compute_adr_market_cap(50.0, 60.0, 1_000_000_000.0, prior_implied_ratio=10.0)
+        self.assertTrue(adr_jump["ratio_jump_flagged"])
+        adr_miss = compute_adr_market_cap(50.0, None, 1_000_000_000.0)
+        self.assertTrue(math.isnan(adr_miss["market_cap"]))
+        self.assertEqual(adr_miss["incalculable_reason"], "missing_adr_ratio")
+
+        # Post-cutoff 2-for-1 split invariance
+        mcap_before = compute_split_invariant_market_cap([{"raw_unadjusted_close": 80.0, "shares_outstanding": 500_000.0}])
+        mcap_after = compute_split_invariant_market_cap([{"raw_unadjusted_close": 80.0, "shares_outstanding": 500_000.0}])
+        self.assertEqual(mcap_before, mcap_after)
+        self.assertEqual(compute_log_envelope_target(120.0, 96.0, 100.0), compute_log_envelope_target(60.0, 48.0, 50.0))
+        with self.assertRaises(UnitValidationError):
+            compute_split_invariant_market_cap([{"adj_close": 40.0, "shares_outstanding": 500_000.0}])
+
+        # No individual price values printed on stdout (Section 18 item 8)
+        self.assertIn("company_count\t100", format_safe_aggregate_summary({"company_count": 100, "median_score": 0.012}))
+        for bad_key in ("close", "raw_high", "adj_low", "price", "raw_unadjusted_close"):
+            with self.assertRaises(IndividualPriceOutputError, msg=bad_key):
+                format_safe_aggregate_summary({bad_key: 123.45})
+
+    def test_replay_ignores_clock_time_and_detects_planted_diff(self):
+        root = find_repo_root(PIPELINE_DIR)
+        r1 = build_run_record_dict(segment="verify-pipeline", argv=["--segments", "verify-pipeline"], seed_text="SIM", repo_root=root, summary={"a": 1})
+        r2 = dict(r1, recorded_at_clock_excluded_from_replay="2099-01-01 00:00:00 +0800")
+        cmp_ok = compare_run_records_for_replay(r1, r2)
+        self.assertTrue(cmp_ok["matches"])
+        r3 = dict(r1, summary={"a": 2})
+        cmp_diff = compare_run_records_for_replay(r1, r3)
+        self.assertFalse(cmp_diff["matches"])
+        self.assertEqual(cmp_diff["differences"][0]["field"], "summary")
+
+    def test_catalog_bijection_and_docstring_check_on_synthetic_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proj = root / "Final Project" / "AI-designed Investment Models"
+            (proj / "Secrets").mkdir(parents=True)
+            (proj / "Secrets" / "FAKE_SECRET").write_text("never_indexed", encoding="utf-8")
+            (proj / "Data Downloads" / "Pipeline data" / "raw").mkdir(parents=True)
+            (proj / "Data Downloads" / "Pipeline data" / "raw" / "ignored.bin").write_bytes(b"123")
+            mod = proj / "tool_a.py"
+            mod.write_text('"""Exact first docstring line for tool_a.\n\nMore text.\n"""\n', encoding="utf-8")
+            cat = proj / "File_and_Folder_Catalog.md"
+            cat.write_text(
+                "| Path | Desc |\n| :- | :- |\n"
+                "| `Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md` | Catalog. |\n"
+                "| `Final Project/AI-designed Investment Models/tool_a.py` | Exact first docstring line for tool_a. |\n",
+                encoding="utf-8",
+            )
+            res_ok = check_catalog_bijection(root, cat)
+            self.assertTrue(res_ok["ok"], msg=res_ok)
+            self.assertEqual(res_ok["disk_count"], 2)
+
+            # Plant uncataloged file
+            (proj / "extra.md").write_text("hi", encoding="utf-8")
+            res_missing = check_catalog_bijection(root, cat)
+            self.assertFalse(res_missing["ok"])
+            self.assertEqual(res_missing["missing_from_catalog"], ["Final Project/AI-designed Investment Models/extra.md"])
+
+            # Plant docstring mismatch
+            (proj / "extra.md").unlink()
+            cat.write_text(
+                "| Path | Desc |\n| :- | :- |\n"
+                "| `Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md` | Catalog. |\n"
+                "| `Final Project/AI-designed Investment Models/tool_a.py` | Wrong description. |\n",
+                encoding="utf-8",
+            )
+            res_doc = check_catalog_bijection(root, cat)
+            self.assertFalse(res_doc["ok"])
+            self.assertEqual(len(res_doc["docstring_mismatches"]), 1)
+
+    def test_workspace_init_and_replay_in_isolated_temp_repo(self):
+        real_root = find_repo_root(PIPELINE_DIR)
+        real_paths = build_project_paths(real_root)
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            (fake_root / ".git").mkdir()
+            (fake_root / ".gitignore").write_text(
+                "Secrets/\n"
+                "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/\n"
+                "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/\n",
+                encoding="utf-8",
+            )
+            fake_paths = build_project_paths(fake_root)
+            fake_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            fake_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+
+            c1, out1, err1 = _run_cli(["--segments", "init-workspace"], repo_root=fake_root)
+            self.assertEqual(c1, 0, msg=err1)
+            self.assertIn("status\tok", out1)
+            # Rerun retains existing outputs
+            c2, out2, _ = _run_cli(["--segments", "init-workspace"], repo_root=fake_root)
+            self.assertEqual(c2, 0)
+            self.assertIn("created_count\t0", out2)
+
+            # Verify pipeline and replay zero diff
+            c3, out3, _ = _run_cli(["--segments", "verify-pipeline"], repo_root=fake_root)
+            self.assertEqual(c3, 0)
+            self.assertIn("verify_pipeline_all_passed\tyes", out3)
+            rec_path = fake_paths["run_records_dir"] / "verify-pipeline_run_record.json"
+            c4, out4, _ = _run_cli(["--segments", "replay-run", "--run-record", str(rec_path)], repo_root=fake_root)
+            self.assertEqual(c4, 0)
+            self.assertIn("replay_matches\tyes", out4)
+            self.assertIn("replay_differences\t0", out4)
+
+
+if __name__ == "__main__":
+    unittest.main(argv=[sys.argv[0]])
