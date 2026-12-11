@@ -86,6 +86,7 @@ from stages.stage3_lock_and_fetch import (
     build_stage3_train_sample_draws,
     compute_is_very_complete_v1,
 )
+from verify_reproducible_claims import summarize_tier2_cross_currency_distribution
 from core.units import (
     IndividualPriceOutputError,
     UnitValidationError,
@@ -863,6 +864,21 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
         self.assertTrue(all(r["side"] == "train_company" for r in nested))
         self.assertTrue(all(r["side"] == "train_company" for r in batch1))
         self.assertEqual(len(batch1), 20)
+
+    def test_verify_reproducible_claims_pure_summary_simulated(self):
+        # SIMULATED 4-currency Tier-2 error summary check
+        sim_audit = {
+            "USD": {"methods": {}},
+            "AAA": {"methods": {"tier2_imf_cpi_loglin_error_vs_bis": {"status": "ok", "std_12m_pct": 0.4, "peak_to_trough_pct": 2.0}}},
+            "BBB": {"methods": {"tier2_imf_cpi_loglin_error_vs_bis": {"status": "ok", "std_12m_pct": 0.6, "peak_to_trough_pct": 3.0}}},
+            "CCC": {"methods": {"tier2_imf_cpi_loglin_error_vs_bis": {"status": "ok", "std_12m_pct": 1.0, "peak_to_trough_pct": 5.0}}},
+            "DDD": {"methods": {"tier2_imf_cpi_loglin_error_vs_bis": {"status": "ok", "std_12m_pct": 2.0, "peak_to_trough_pct": 10.0}}},
+        }
+        s = summarize_tier2_cross_currency_distribution(sim_audit)
+        self.assertEqual(s["n_currencies"], 4)
+        self.assertAlmostEqual(s["std_12m_pct_min"], 0.4, places=4)
+        self.assertAlmostEqual(s["std_12m_pct_median"], 0.8, places=4)
+        self.assertAlmostEqual(s["std_12m_pct_max"], 2.0, places=4)
 
 
 if __name__ == "__main__":

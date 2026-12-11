@@ -1,0 +1,648 @@
+{
+  "actual_global_test_share": 0.200068,
+  "authorized_by_log_entries": [
+    153,
+    154,
+    156,
+    159,
+    160,
+    161,
+    163
+  ],
+  "frozen": true,
+  "frozen_date": "2026-12-11",
+  "master_seed": "20261211",
+  "min_locked_test_in_any_stratum": 33,
+  "min_stratum_population": 150,
+  "min_train_in_any_stratum": 130,
+  "n_calendar_months": 971,
+  "n_locked_test_companies": 2337,
+  "n_strata": 26,
+  "n_total_entities": 11681,
+  "n_train_companies": 9344,
+  "n_very_complete_v1": 3299,
+  "schema_version": "1.0",
+  "sha256": {
+    "calendar_master_v1_tsv": "7588113bfa36a395e7578896461d066d72183284d5f0bd9678fc332c0f180c8b",
+    "entity_catalog_unsplit_tsv": "6a62f9ac2754d14c517408fadff88926a6c79b742a39f534c0f8f368ee2539b3",
+    "entity_master_v1_tsv": "a39dad4e990f8aea3da5ff938a298e2132d74d6f79a949cda1290d6a4af6cd5c",
+    "gate1_parameters_v1_json": "ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b"
+  },
+  "strata": [
+    {
+      "actual_test_share": 0.200061,
+      "jurisdiction_counts": {
+        "US": 3299
+      },
+      "n_locked_test": 660,
+      "n_total": 3299,
+      "n_train": 2639,
+      "rules": {
+        "very_complete": "yes"
+      },
+      "stratum_id": "S00_very_complete",
+      "train_cv_fold_counts": {
+        "1": 528,
+        "2": 528,
+        "3": 528,
+        "4": 528,
+        "5": 527
+      }
+    },
+    {
+      "actual_test_share": 0.199446,
+      "jurisdiction_counts": {
+        "TW": 361
+      },
+      "n_locked_test": 72,
+      "n_total": 361,
+      "n_train": 289,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "TW",
+        "listing_era": "2000_2009"
+      },
+      "stratum_id": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+      "train_cv_fold_counts": {
+        "1": 58,
+        "2": 58,
+        "3": 58,
+        "4": 58,
+        "5": 57
+      }
+    },
+    {
+      "actual_test_share": 0.200946,
+      "jurisdiction_counts": {
+        "TW": 423
+      },
+      "n_locked_test": 85,
+      "n_total": 423,
+      "n_train": 338,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "TW",
+        "listing_era": "2010_on"
+      },
+      "stratum_id": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+      "train_cv_fold_counts": {
+        "1": 68,
+        "2": 68,
+        "3": 68,
+        "4": 67,
+        "5": 67
+      }
+    },
+    {
+      "actual_test_share": 0.200637,
+      "jurisdiction_counts": {
+        "TW": 314
+      },
+      "n_locked_test": 63,
+      "n_total": 314,
+      "n_train": 251,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "TW",
+        "listing_era": "pre_2000"
+      },
+      "stratum_id": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+      "train_cv_fold_counts": {
+        "1": 51,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      }
+    },
+    {
+      "actual_test_share": 0.200758,
+      "jurisdiction_counts": {
+        "TW": 264
+      },
+      "n_locked_test": 53,
+      "n_total": 264,
+      "n_train": 211,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "TW"
+      },
+      "stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+      "train_cv_fold_counts": {
+        "1": 43,
+        "2": 42,
+        "3": 42,
+        "4": 42,
+        "5": 42
+      }
+    },
+    {
+      "actual_test_share": 0.201794,
+      "jurisdiction_counts": {
+        "US": 223
+      },
+      "n_locked_test": 45,
+      "n_total": 223,
+      "n_train": 178,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US_or_FPI+non_US_FPI",
+        "sec_size_class": "accelerated+unknown"
+      },
+      "stratum_id": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown",
+      "train_cv_fold_counts": {
+        "1": 36,
+        "2": 36,
+        "3": 36,
+        "4": 35,
+        "5": 35
+      }
+    },
+    {
+      "actual_test_share": 0.202454,
+      "jurisdiction_counts": {
+        "US": 163
+      },
+      "n_locked_test": 33,
+      "n_total": 163,
+      "n_train": 130,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US_or_FPI+non_US_FPI",
+        "sec_size_class": "large_accelerated"
+      },
+      "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated",
+      "train_cv_fold_counts": {
+        "1": 26,
+        "2": 26,
+        "3": 26,
+        "4": 26,
+        "5": 26
+      }
+    },
+    {
+      "actual_test_share": 0.199557,
+      "jurisdiction_counts": {
+        "US": 451
+      },
+      "n_locked_test": 90,
+      "n_total": 451,
+      "n_train": 361,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US_or_FPI+non_US_FPI",
+        "sec_size_class": "non_accelerated"
+      },
+      "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated",
+      "train_cv_fold_counts": {
+        "1": 73,
+        "2": 72,
+        "3": 72,
+        "4": 72,
+        "5": 72
+      }
+    },
+    {
+      "actual_test_share": 0.201754,
+      "jurisdiction_counts": {
+        "US": 228
+      },
+      "n_locked_test": 46,
+      "n_total": 228,
+      "n_train": 182,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US_or_FPI+non_US_FPI"
+      },
+      "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted",
+      "train_cv_fold_counts": {
+        "1": 37,
+        "2": 37,
+        "3": 36,
+        "4": 36,
+        "5": 36
+      }
+    },
+    {
+      "actual_test_share": 0.199063,
+      "jurisdiction_counts": {
+        "US": 427
+      },
+      "n_locked_test": 85,
+      "n_total": 427,
+      "n_train": 342,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US_unmatched_sec"
+      },
+      "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active",
+      "train_cv_fold_counts": {
+        "1": 69,
+        "2": 69,
+        "3": 68,
+        "4": 68,
+        "5": 68
+      }
+    },
+    {
+      "actual_test_share": 0.201278,
+      "jurisdiction_counts": {
+        "US": 313
+      },
+      "n_locked_test": 63,
+      "n_total": 313,
+      "n_train": 250,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US_unmatched_sec",
+        "listing_era": "2000_2009+pre_2000"
+      },
+      "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009+pre_2000",
+      "train_cv_fold_counts": {
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      }
+    },
+    {
+      "actual_test_share": 0.200172,
+      "jurisdiction_counts": {
+        "US": 1164
+      },
+      "n_locked_test": 233,
+      "n_total": 1164,
+      "n_train": 931,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US_unmatched_sec",
+        "listing_era": "2010_on"
+      },
+      "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on",
+      "train_cv_fold_counts": {
+        "1": 187,
+        "2": 186,
+        "3": 186,
+        "4": 186,
+        "5": 186
+      }
+    },
+    {
+      "actual_test_share": 0.2,
+      "jurisdiction_counts": {
+        "US": 285
+      },
+      "n_locked_test": 57,
+      "n_total": 285,
+      "n_train": 228,
+      "rules": {
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "sec_tagged_reporter": "no"
+      },
+      "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no",
+      "train_cv_fold_counts": {
+        "1": 46,
+        "2": 46,
+        "3": 46,
+        "4": 45,
+        "5": 45
+      }
+    },
+    {
+      "actual_test_share": 0.20098,
+      "jurisdiction_counts": {
+        "US": 204
+      },
+      "n_locked_test": 41,
+      "n_total": 204,
+      "n_train": 163,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2000_2009",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009",
+      "train_cv_fold_counts": {
+        "1": 33,
+        "2": 33,
+        "3": 33,
+        "4": 32,
+        "5": 32
+      }
+    },
+    {
+      "actual_test_share": 0.198795,
+      "jurisdiction_counts": {
+        "US": 166
+      },
+      "n_locked_test": 33,
+      "n_total": 166,
+      "n_train": 133,
+      "rules": {
+        "active_or_delisted": "active",
+        "domestic_vs_foreign_filer": "domestic",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "accelerated+smaller_reporting",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting",
+      "train_cv_fold_counts": {
+        "1": 27,
+        "2": 27,
+        "3": 27,
+        "4": 26,
+        "5": 26
+      }
+    },
+    {
+      "actual_test_share": 0.198939,
+      "jurisdiction_counts": {
+        "US": 377
+      },
+      "n_locked_test": 75,
+      "n_total": 377,
+      "n_train": 302,
+      "rules": {
+        "active_or_delisted": "active",
+        "domestic_vs_foreign_filer": "domestic",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "large_accelerated",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated",
+      "train_cv_fold_counts": {
+        "1": 61,
+        "2": 61,
+        "3": 60,
+        "4": 60,
+        "5": 60
+      }
+    },
+    {
+      "actual_test_share": 0.199405,
+      "jurisdiction_counts": {
+        "US": 672
+      },
+      "n_locked_test": 134,
+      "n_total": 672,
+      "n_train": 538,
+      "rules": {
+        "active_or_delisted": "active",
+        "domestic_vs_foreign_filer": "domestic",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "non_accelerated",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+      "train_cv_fold_counts": {
+        "1": 108,
+        "2": 108,
+        "3": 108,
+        "4": 107,
+        "5": 107
+      }
+    },
+    {
+      "actual_test_share": 0.201031,
+      "jurisdiction_counts": {
+        "US": 388
+      },
+      "n_locked_test": 78,
+      "n_total": 388,
+      "n_train": 310,
+      "rules": {
+        "active_or_delisted": "active",
+        "domestic_vs_foreign_filer": "domestic",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "unknown",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown",
+      "train_cv_fold_counts": {
+        "1": 62,
+        "2": 62,
+        "3": 62,
+        "4": 62,
+        "5": 62
+      }
+    },
+    {
+      "actual_test_share": 0.198653,
+      "jurisdiction_counts": {
+        "US": 297
+      },
+      "n_locked_test": 59,
+      "n_total": 297,
+      "n_train": 238,
+      "rules": {
+        "active_or_delisted": "active",
+        "domestic_vs_foreign_filer": "unknown",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown",
+      "train_cv_fold_counts": {
+        "1": 48,
+        "2": 48,
+        "3": 48,
+        "4": 47,
+        "5": 47
+      }
+    },
+    {
+      "actual_test_share": 0.199234,
+      "jurisdiction_counts": {
+        "US": 261
+      },
+      "n_locked_test": 52,
+      "n_total": 261,
+      "n_train": 209,
+      "rules": {
+        "active_or_delisted": "active",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "pre_2000",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000",
+      "train_cv_fold_counts": {
+        "1": 42,
+        "2": 42,
+        "3": 42,
+        "4": 42,
+        "5": 41
+      }
+    },
+    {
+      "actual_test_share": 0.198777,
+      "jurisdiction_counts": {
+        "US": 327
+      },
+      "n_locked_test": 65,
+      "n_total": 327,
+      "n_train": 262,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2000_2009",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009",
+      "train_cv_fold_counts": {
+        "1": 53,
+        "2": 53,
+        "3": 52,
+        "4": 52,
+        "5": 52
+      }
+    },
+    {
+      "actual_test_share": 0.2,
+      "jurisdiction_counts": {
+        "US": 215
+      },
+      "n_locked_test": 43,
+      "n_total": 215,
+      "n_train": 172,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "accelerated",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated",
+      "train_cv_fold_counts": {
+        "1": 35,
+        "2": 35,
+        "3": 34,
+        "4": 34,
+        "5": 34
+      }
+    },
+    {
+      "actual_test_share": 0.198276,
+      "jurisdiction_counts": {
+        "US": 232
+      },
+      "n_locked_test": 46,
+      "n_total": 232,
+      "n_train": 186,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "large_accelerated",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated",
+      "train_cv_fold_counts": {
+        "1": 38,
+        "2": 37,
+        "3": 37,
+        "4": 37,
+        "5": 37
+      }
+    },
+    {
+      "actual_test_share": 0.2,
+      "jurisdiction_counts": {
+        "US": 250
+      },
+      "n_locked_test": 50,
+      "n_total": 250,
+      "n_train": 200,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "non_accelerated+smaller_reporting",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated+smaller_reporting",
+      "train_cv_fold_counts": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    },
+    {
+      "actual_test_share": 0.20098,
+      "jurisdiction_counts": {
+        "US": 204
+      },
+      "n_locked_test": 41,
+      "n_total": 204,
+      "n_train": 163,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "2010_on",
+        "sec_size_class": "unknown",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=unknown",
+      "train_cv_fold_counts": {
+        "1": 33,
+        "2": 33,
+        "3": 33,
+        "4": 32,
+        "5": 32
+      }
+    },
+    {
+      "actual_test_share": 0.202312,
+      "jurisdiction_counts": {
+        "US": 173
+      },
+      "n_locked_test": 35,
+      "n_total": 173,
+      "n_train": 138,
+      "rules": {
+        "active_or_delisted": "delisted",
+        "exchange_group": "US",
+        "home_economy_group": "US",
+        "listing_era": "pre_2000",
+        "sec_tagged_reporter": "yes"
+      },
+      "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000",
+      "train_cv_fold_counts": {
+        "1": 28,
+        "2": 28,
+        "3": 28,
+        "4": 27,
+        "5": 27
+      }
+    }
+  ],
+  "test_share_p": 0.2,
+  "train_cv_folds_K": 5
+}

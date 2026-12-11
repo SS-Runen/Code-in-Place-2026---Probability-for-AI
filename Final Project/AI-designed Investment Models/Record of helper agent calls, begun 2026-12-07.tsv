@@ -26,3 +26,21 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-10 21:33:42 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a6799275b1221a649	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Status of the 60 revisions	description, effort, model, prompt, subagent_type
 2026-12-10 21:41:17 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6799275b1221a649	long-document-reader						high			
 2026-12-10 23:11:46 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a2aecc3916a994b9f	many-files-reader						max			
+2026-12-11 13:41:22 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a80f1c11a0a6f2fd6	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Plan vs audit: places	description, effort, model, prompt, subagent_type
+2026-12-11 13:41:22 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	aca2b0b7b411ac86d	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Plan vs audit: absent items	description, effort, model, prompt, subagent_type
+2026-12-11 13:45:07 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	aca2b0b7b411ac86d	long-document-reader						high			
+2026-12-11 13:46:51 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a80f1c11a0a6f2fd6	long-document-reader						high			
+2026-12-11 13:59:26 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a07fad78b3ef08456	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Claims needing computation: lines 1-168	description, effort, model, prompt, subagent_type
+2026-12-11 13:59:26 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	aef3fd3249e268958	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Claims needing computation: lines 169-382	description, effort, model, prompt, subagent_type
+2026-12-11 13:59:26 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	afb594b5a6a5b8495	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Claims needing computation: lines 383-615	description, effort, model, prompt, subagent_type
+2026-12-11 13:59:26 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a86294cb53993c9ba	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Claims needing computation: lines 616-822	description, effort, model, prompt, subagent_type
+2026-12-11 14:07:37 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a86294cb53993c9ba	long-document-reader						high			
+2026-12-11 14:08:45 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a07fad78b3ef08456	long-document-reader						high			
+2026-12-11 14:09:06 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	abaa6069b796731fd	blind-checker	fable	max	claude-fable-5-2	yes	max		async_launched	Blind derivations set 1	description, effort, model, prompt, subagent_type
+2026-12-11 14:09:06 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a52a0e67fe5d6ebbf	blind-checker	fable	max	claude-fable-5-2	yes	max		async_launched	Blind derivations set 2	description, effort, model, prompt, subagent_type
+2026-12-11 14:09:13 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	afb594b5a6a5b8495	long-document-reader						high			
+2026-12-11 14:09:57 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	aef3fd3249e268958	long-document-reader						high			
+2026-12-11 14:28:37 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	abaa6069b796731fd	blind-checker						max			
+2026-12-11 14:33:50 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a52a0e67fe5d6ebbf	blind-checker						max			
+2026-12-11 15:23:49 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a35f61cc5397611ff	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Mended copy of check 2a	description, effort, model, prompt, subagent_type
+2026-12-11 15:35:56 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a35f61cc5397611ff	program-writer						high			

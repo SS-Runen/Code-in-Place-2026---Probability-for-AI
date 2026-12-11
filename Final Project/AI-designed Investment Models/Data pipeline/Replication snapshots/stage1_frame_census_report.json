@@ -1,0 +1,2056 @@
+{
+  "frame_totals": {
+    "total_deduplicated_entities": 11681,
+    "us_deduplicated_entities": 10319,
+    "us_matched_to_sec_cik": 8415,
+    "us_multi_symbol_issuers_deduplicated": 742,
+    "us_unmatched_av_stocks": 1904,
+    "tw_deduplicated_entities": 1362,
+    "tw_active_entities": 1098,
+    "tw_delisted_entities": 264,
+    "av_active_asset_types": {
+      "Stock": 8449,
+      "ETF": 6115
+    },
+    "av_delisted_asset_types": {
+      "Stock": 7657,
+      "ETF": 2057
+    },
+    "us_stock_rows_before_dedup": 11713,
+    "us_raw_av_stock_rows_including_non_common": 16106,
+    "us_excluded_non_common_derivatives": 4393,
+    "us_excluded_non_common_subtypes": {
+      "preferred_or_dep_pref": 965,
+      "spac_unit": 1306,
+      "warrant_or_when_issued": 1836,
+      "rights": 160,
+      "debt_note_or_leveraged_etp": 126
+    },
+    "us_pre2010_delisted_stock_rows": 49,
+    "us_match_methods": {
+      "sec_current_ticker": 6365,
+      "unmatched_av_stock": 1904,
+      "sec_exact_normalized_name": 2895,
+      "sec_submissions_unique_ticker": 30,
+      "sec_exact_former_name": 404,
+      "sec_exact_normalized_name_xbrl_unique": 107,
+      "sec_exact_former_name_xbrl_unique": 8
+    }
+  },
+  "data_availability_skew": {
+    "sec_tagged_entities_in_frame": 8073,
+    "sec_tagged_share_of_full_frame": 0.6911,
+    "sec_tagged_share_of_us_frame": 0.7823,
+    "very_complete_candidate_count": 784,
+    "very_complete_share_of_full_frame": 0.0671,
+    "anchor_ge90_histogram_among_xbrl_frame": {
+      "0": 1679,
+      "1": 1000,
+      "2": 1308,
+      "3": 622,
+      "4": 142,
+      "5": 276,
+      "6": 518,
+      "7": 742,
+      "8": 567,
+      "9": 429,
+      "10": 370,
+      "11": 275,
+      "12": 145
+    },
+    "anchor_ge80_histogram_among_xbrl_frame": {
+      "0": 500,
+      "1": 329,
+      "2": 550,
+      "3": 636,
+      "4": 91,
+      "5": 207,
+      "6": 465,
+      "7": 911,
+      "8": 1073,
+      "9": 1104,
+      "10": 1126,
+      "11": 723,
+      "12": 358
+    },
+    "sec_xbrl_currencies_top20": {
+      "USD": 15507,
+      "CNY": 283,
+      "CAD": 261,
+      "EUR": 147,
+      "BRL": 52,
+      "JPY": 48,
+      "HKD": 45,
+      "GBP": 44,
+      "SGD": 31,
+      "AUD": 29,
+      "ILS": 25,
+      "MXN": 20,
+      "CHF": 15,
+      "ARS": 14,
+      "TWD": 14,
+      "INR": 13,
+      "KRW": 10,
+      "CLP": 9,
+      "MYR": 8,
+      "ZAR": 8
+    }
+  },
+  "balance_table_very_complete_vs_full_frame": [
+    {
+      "attribute": "exchange_is_US",
+      "very_complete_share": 1.0,
+      "full_frame_share": 0.8834,
+      "smd": 0.5138,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "exchange_is_TW",
+      "very_complete_share": 0.0,
+      "full_frame_share": 0.1166,
+      "smd": -0.5138,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "is_active",
+      "very_complete_share": 0.8112,
+      "full_frame_share": 0.6238,
+      "smd": 0.4256,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "is_delisted",
+      "very_complete_share": 0.1888,
+      "full_frame_share": 0.3762,
+      "smd": -0.4256,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "sec_tagged_reporter",
+      "very_complete_share": 1.0,
+      "full_frame_share": 0.6911,
+      "smd": 0.9454,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "listing_pre_2000",
+      "very_complete_share": 0.7385,
+      "full_frame_share": 0.2197,
+      "smd": 1.2153,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "listing_2000_2009",
+      "very_complete_share": 0.1939,
+      "full_frame_share": 0.1739,
+      "smd": 0.0517,
+      "imbalanced_smd_gt_0_1": "no"
+    },
+    {
+      "attribute": "listing_2010_on",
+      "very_complete_share": 0.0676,
+      "full_frame_share": 0.5839,
+      "smd": -1.3198,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "domestic_filer",
+      "very_complete_share": 0.8839,
+      "full_frame_share": 0.664,
+      "smd": 0.545,
+      "imbalanced_smd_gt_0_1": "yes"
+    },
+    {
+      "attribute": "foreign_filer",
+      "very_complete_share": 0.102,
+      "full_frame_share": 0.1271,
+      "smd": -0.0788,
+      "imbalanced_smd_gt_0_1": "no"
+    }
+  ],
+  "survivorship_gauge_key_years": [
+    {
+      "year": 1995,
+      "sec_annual_filers": 5147,
+      "av_us_stock_listings_covering_year": 1657,
+      "listing_to_sec_filer_ratio": 0.3219
+    },
+    {
+      "year": 2000,
+      "sec_annual_filers": 9749,
+      "av_us_stock_listings_covering_year": 2455,
+      "listing_to_sec_filer_ratio": 0.2518
+    },
+    {
+      "year": 2005,
+      "sec_annual_filers": 9994,
+      "av_us_stock_listings_covering_year": 3246,
+      "listing_to_sec_filer_ratio": 0.3248
+    },
+    {
+      "year": 2008,
+      "sec_annual_filers": 10159,
+      "av_us_stock_listings_covering_year": 3944,
+      "listing_to_sec_filer_ratio": 0.3882
+    },
+    {
+      "year": 2009,
+      "sec_annual_filers": 10025,
+      "av_us_stock_listings_covering_year": 4050,
+      "listing_to_sec_filer_ratio": 0.404
+    },
+    {
+      "year": 2010,
+      "sec_annual_filers": 9655,
+      "av_us_stock_listings_covering_year": 4235,
+      "listing_to_sec_filer_ratio": 0.4386
+    },
+    {
+      "year": 2015,
+      "sec_annual_filers": 8352,
+      "av_us_stock_listings_covering_year": 5331,
+      "listing_to_sec_filer_ratio": 0.6383
+    },
+    {
+      "year": 2018,
+      "sec_annual_filers": 7744,
+      "av_us_stock_listings_covering_year": 5561,
+      "listing_to_sec_filer_ratio": 0.7181
+    },
+    {
+      "year": 2020,
+      "sec_annual_filers": 7895,
+      "av_us_stock_listings_covering_year": 5678,
+      "listing_to_sec_filer_ratio": 0.7192
+    },
+    {
+      "year": 2022,
+      "sec_annual_filers": 8455,
+      "av_us_stock_listings_covering_year": 6465,
+      "listing_to_sec_filer_ratio": 0.7646
+    },
+    {
+      "year": 2024,
+      "sec_annual_filers": 7803,
+      "av_us_stock_listings_covering_year": 6294,
+      "listing_to_sec_filer_ratio": 0.8066
+    },
+    {
+      "year": 2025,
+      "sec_annual_filers": 7775,
+      "av_us_stock_listings_covering_year": 6573,
+      "listing_to_sec_filer_ratio": 0.8454
+    },
+    {
+      "year": 2026,
+      "sec_annual_filers": 1193,
+      "av_us_stock_listings_covering_year": 7127,
+      "listing_to_sec_filer_ratio": 5.974
+    }
+  ],
+  "collapsed_strata_scenarios": {
+    "p_0.20_exact_min150": {
+      "min_stratum_population": 150,
+      "stratum_count": 32,
+      "strata": [
+        {
+          "stratum_id": "S00_very_complete",
+          "count": 784,
+          "rules": {
+            "very_complete": "yes"
+          }
+        },
+        {
+          "stratum_id": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+          "count": 361,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+          "count": 423,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+          "count": 314,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+          "count": 264,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "delisted"
+          }
+        },
+        {
+          "stratum_id": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI",
+          "count": 178,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_or_FPI"
+          }
+        },
+        {
+          "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active",
+          "count": 427,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "active"
+          }
+        },
+        {
+          "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009+pre_2000",
+          "count": 313,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on",
+          "count": 1164,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no",
+          "count": 285,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no"
+          }
+        },
+        {
+          "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=accelerated+non_accelerated+unknown",
+          "count": 271,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+non_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 210,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting",
+          "count": 288,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "accelerated+smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated",
+          "count": 671,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+          "count": 846,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown",
+          "count": 416,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown",
+          "count": 297,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=accelerated+unknown",
+          "count": 193,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 496,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=non_accelerated",
+          "count": 186,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=accelerated+non_accelerated+smaller_reporting+unknown",
+          "count": 272,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 222,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 257,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 309,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 220,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=smaller_reporting+unknown",
+          "count": 275,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S27_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=accelerated+non_accelerated+smaller_reporting+unknown",
+          "count": 268,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated+non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S28_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 167,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S29_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2000_2009+pre_2000",
+          "count": 269,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S30_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=accelerated+large_accelerated+unknown",
+          "count": 345,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated+large_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S31_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 443,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S32_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted",
+          "count": 247,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted"
+          }
+        }
+      ]
+    },
+    "p_0.25_exact_min120": {
+      "min_stratum_population": 120,
+      "stratum_count": 38,
+      "strata": [
+        {
+          "stratum_id": "S00_very_complete",
+          "count": 784,
+          "rules": {
+            "very_complete": "yes"
+          }
+        },
+        {
+          "stratum_id": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+          "count": 361,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+          "count": 423,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+          "count": 314,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+          "count": 264,
+          "rules": {
+            "exchange_group": "TW",
+            "active_or_delisted": "delisted"
+          }
+        },
+        {
+          "stratum_id": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI",
+          "count": 178,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_or_FPI"
+          }
+        },
+        {
+          "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active",
+          "count": 427,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "active"
+          }
+        },
+        {
+          "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009",
+          "count": 180,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on",
+          "count": 1164,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=pre_2000",
+          "count": 133,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|listing_era=2000_2009+pre_2000",
+          "count": 161,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "listing_era": "2000_2009+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|listing_era=2010_on",
+          "count": 124,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=accelerated+non_accelerated+unknown",
+          "count": 271,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+non_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 210,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting",
+          "count": 288,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "accelerated+smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated",
+          "count": 671,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+          "count": 846,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown",
+          "count": 416,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=accelerated+large_accelerated+unknown",
+          "count": 132,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "accelerated+large_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=non_accelerated",
+          "count": 165,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=accelerated+unknown",
+          "count": 193,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 496,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=non_accelerated",
+          "count": 186,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=accelerated+non_accelerated+smaller_reporting+unknown",
+          "count": 272,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 222,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 257,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S27_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 309,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S28_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 220,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S29_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=smaller_reporting+unknown",
+          "count": 275,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S30_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=accelerated",
+          "count": 140,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S31_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 167,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S32_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=non_accelerated+smaller_reporting+unknown",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S33_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2000_2009",
+          "count": 141,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S34_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=accelerated+unknown",
+          "count": 215,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S35_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 130,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S36_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 443,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S37_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=pre_2000",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S38_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted",
+          "count": 247,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted"
+          }
+        }
+      ]
+    },
+    "p_0.30_exact_min100": {
+      "min_stratum_population": 100,
+      "stratum_count": 43,
+      "strata": [
+        {
+          "stratum_id": "S00_very_complete",
+          "count": 784,
+          "rules": {
+            "very_complete": "yes"
+          }
+        },
+        {
+          "stratum_id": "S02_rest|exchange_group=TW|home_economy_group=TW_foreign_KY",
+          "count": 101,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW_foreign_KY"
+          }
+        },
+        {
+          "stratum_id": "S03_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=2000_2009",
+          "count": 355,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S04_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=2010_on",
+          "count": 328,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S05_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=pre_2000",
+          "count": 314,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S06_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=delisted",
+          "count": 264,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "delisted"
+          }
+        },
+        {
+          "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI",
+          "count": 178,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_or_FPI"
+          }
+        },
+        {
+          "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active",
+          "count": 427,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "active"
+          }
+        },
+        {
+          "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009",
+          "count": 180,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on",
+          "count": 1164,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=pre_2000",
+          "count": 133,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|listing_era=2000_2009+pre_2000",
+          "count": 161,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "listing_era": "2000_2009+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|listing_era=2010_on",
+          "count": 124,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=accelerated+unknown",
+          "count": 118,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 210,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=non_accelerated",
+          "count": 153,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting",
+          "count": 288,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "accelerated+smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated",
+          "count": 671,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+          "count": 846,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown",
+          "count": 416,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=accelerated+large_accelerated+unknown",
+          "count": 132,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "accelerated+large_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=non_accelerated",
+          "count": 165,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=accelerated+unknown",
+          "count": 193,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 496,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=non_accelerated",
+          "count": 186,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=accelerated",
+          "count": 114,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S27_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 222,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S28_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=non_accelerated+smaller_reporting+unknown",
+          "count": 158,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S29_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 257,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S30_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 309,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S31_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 220,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S32_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=smaller_reporting+unknown",
+          "count": 275,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S33_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=accelerated",
+          "count": 140,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S34_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 167,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S35_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=non_accelerated+smaller_reporting+unknown",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S36_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2000_2009",
+          "count": 141,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S37_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 115,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S38_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 130,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S39_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 443,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S40_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=unknown",
+          "count": 100,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S41_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=pre_2000",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S42_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted|sec_size_class=accelerated+large_accelerated+smaller_reporting",
+          "count": 102,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted",
+            "sec_size_class": "accelerated+large_accelerated+smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S43_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted|sec_size_class=non_accelerated+unknown",
+          "count": 145,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted",
+            "sec_size_class": "non_accelerated+unknown"
+          }
+        }
+      ]
+    },
+    "option2_min60": {
+      "min_stratum_population": 60,
+      "stratum_count": 48,
+      "strata": [
+        {
+          "stratum_id": "S00_very_complete",
+          "count": 784,
+          "rules": {
+            "very_complete": "yes"
+          }
+        },
+        {
+          "stratum_id": "S02_rest|exchange_group=TW|home_economy_group=TW_foreign_KY",
+          "count": 101,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW_foreign_KY"
+          }
+        },
+        {
+          "stratum_id": "S03_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=2000_2009",
+          "count": 355,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S04_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=2010_on",
+          "count": 328,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S05_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=active|listing_era=pre_2000",
+          "count": 314,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S06_rest|exchange_group=TW|home_economy_group=TW|active_or_delisted=delisted",
+          "count": 264,
+          "rules": {
+            "exchange_group": "TW",
+            "home_economy_group": "TW",
+            "active_or_delisted": "delisted"
+          }
+        },
+        {
+          "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI|sec_size_class=accelerated+large_accelerated+smaller_reporting+unknown",
+          "count": 98,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_or_FPI",
+            "sec_size_class": "accelerated+large_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI|sec_size_class=non_accelerated",
+          "count": 80,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_or_FPI",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active",
+          "count": 427,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "active"
+          }
+        },
+        {
+          "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009",
+          "count": 180,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on",
+          "count": 1164,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on"
+          }
+        },
+        {
+          "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=pre_2000",
+          "count": 133,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US_unmatched_sec",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|active_or_delisted=active",
+          "count": 66,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "active_or_delisted": "active"
+          }
+        },
+        {
+          "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|active_or_delisted=delisted|listing_era=2000_2009",
+          "count": 104,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009"
+          }
+        },
+        {
+          "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no|active_or_delisted=delisted|listing_era=2010_on+pre_2000",
+          "count": 115,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "no",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=accelerated+unknown",
+          "count": 118,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 210,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009|sec_size_class=non_accelerated",
+          "count": 153,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting",
+          "count": 288,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "accelerated+smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated",
+          "count": 671,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+          "count": 846,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown",
+          "count": 416,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "domestic",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=accelerated+large_accelerated+unknown",
+          "count": 132,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "accelerated+large_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown|sec_size_class=non_accelerated",
+          "count": 165,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "domestic_vs_foreign_filer": "unknown",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=accelerated+unknown",
+          "count": 193,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 496,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S27_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000|sec_size_class=non_accelerated",
+          "count": 186,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S28_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=accelerated",
+          "count": 114,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S29_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 222,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S30_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=non_accelerated",
+          "count": 82,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S31_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009|sec_size_class=smaller_reporting+unknown",
+          "count": 76,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009",
+            "sec_size_class": "smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S32_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 257,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S33_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 309,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S34_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 220,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S35_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=smaller_reporting",
+          "count": 64,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "smaller_reporting"
+          }
+        },
+        {
+          "stratum_id": "S36_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=unknown",
+          "count": 211,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S37_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=accelerated",
+          "count": 140,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S38_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=large_accelerated",
+          "count": 167,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S39_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000|sec_size_class=non_accelerated+smaller_reporting+unknown",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "US",
+            "sec_tagged_reporter": "yes",
+            "active_or_delisted": "delisted",
+            "listing_era": "pre_2000",
+            "sec_size_class": "non_accelerated+smaller_reporting+unknown"
+          }
+        },
+        {
+          "stratum_id": "S40_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2000_2009|sec_size_class=accelerated+non_accelerated+unknown",
+          "count": 73,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "accelerated+non_accelerated+unknown"
+          }
+        },
+        {
+          "stratum_id": "S41_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2000_2009|sec_size_class=large_accelerated",
+          "count": 68,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2000_2009",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S42_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=accelerated",
+          "count": 115,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "accelerated"
+          }
+        },
+        {
+          "stratum_id": "S43_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=large_accelerated",
+          "count": 130,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "large_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S44_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=non_accelerated",
+          "count": 443,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "non_accelerated"
+          }
+        },
+        {
+          "stratum_id": "S45_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=2010_on|sec_size_class=unknown",
+          "count": 100,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "2010_on",
+            "sec_size_class": "unknown"
+          }
+        },
+        {
+          "stratum_id": "S46_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=active|listing_era=pre_2000",
+          "count": 128,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "active",
+            "listing_era": "pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S47_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted|listing_era=2000_2009+pre_2000",
+          "count": 90,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted",
+            "listing_era": "2000_2009+pre_2000"
+          }
+        },
+        {
+          "stratum_id": "S48_rest|exchange_group=US|home_economy_group=non_US_FPI|active_or_delisted=delisted|listing_era=2010_on",
+          "count": 157,
+          "rules": {
+            "exchange_group": "US",
+            "home_economy_group": "non_US_FPI",
+            "active_or_delisted": "delisted",
+            "listing_era": "2010_on"
+          }
+        }
+      ]
+    }
+  },
+  "fetch_summary": {
+    "requests_sent": 0,
+    "fetched": 0,
+    "retained": 7
+  }
+}
