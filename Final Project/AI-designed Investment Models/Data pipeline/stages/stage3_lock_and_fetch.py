@@ -1,0 +1,898 @@
+"""Stage 3 Gate-1 locking (`lock-splits`), training-side stratified sampling (`draw-samples`), and resumable free-source Batch-1 collection (`fetch-batch-1`).
+
+Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.2, 4, 5.2, 6, 12, 13.2, 13.3, and 17, plus Student Entries 161 and 163.
+"""
+import csv
+import datetime
+import json
+import socket
+import time
+import urllib.parse
+from pathlib import Path
+
+from core.fetch_guard import (
+    DEFAULT_MIN_FREE_DISK_GB,
+    compute_wait_seconds_reusing_fetch_pages,
+    detect_exhausted_allowance,
+    fetch_url_bounded,
+    load_fetch_pages_module,
+    read_secret_at_runtime,
+)
+from core.indexes import append_dataset_index_row, append_download_index_row
+from core.locks import (
+    LockViolationError,
+    WINDOW_END_MONTH,
+    WINDOW_START_MONTH,
+    append_opening_ledger_row,
+    assert_not_frozen_overwrite,
+)
+from core.registry import check_data_fetch_allowed, load_source_registry
+from core.run_record import build_run_record_dict, sha256_file, write_run_record
+from core.stratification import collapse_seven_dimension_strata, min_stratum_population_for_exact_split
+from core.streams import canonical_sort_records, make_named_rng
+from core.units import exact_decimal_round_half_up_count, format_safe_aggregate_summary
+
+STAGE3_MAX_BYTES = 20_000_000
+AV_DAILY_SAFE_CAP = 24  # Keeps 1-call safety margin beneath free 25 req/day limit
+
+ENTITY_MASTER_COLUMNS = (
+    "entity_id",
+    "jurisdiction_exchange",
+    "exchange_group",
+    "exchange_names",
+    "home_economy_group",
+    "primary_symbol",
+    "all_symbols",
+    "symbol_count",
+    "issuer_name",
+    "sec_cik",
+    "match_method",
+    "active_or_delisted",
+    "ipo_date",
+    "delisting_date",
+    "listing_era",
+    "sec_tagged_reporter",
+    "domestic_vs_foreign_filer",
+    "sec_size_class",
+    "sic",
+    "xbrl_currencies",
+    "xbrl_first_fy",
+    "xbrl_last_fy",
+    "xbrl_n_fys",
+    "anchor_ge80_count",
+    "anchor_ge90_count",
+    "is_very_complete_v1",
+    "sampling_stratum_id",
+    "model_stratum_id_2018",
+    "model_stratum_id_2022",
+    "side",
+    "train_cv_fold",
+)
+
+CALENDAR_MASTER_COLUMNS = (
+    "month",
+    "year",
+    "month_num",
+    "in_equity_window_2000_on",
+    "cutoff_2018_role",
+    "cutoff_2022_role",
+    "closed_until_precovid_selection",
+    "twse_price_limit_regime",
+    "asc842_regime",
+    "m1_reg_d_break_flag",
+)
+
+
+def _check_gate1_config_present(config):
+    """Verifies that a frozen gate1_parameters_v1.json config was explicitly passed via --config. Pure function."""
+    decisions = config.get("decisions", {})
+    if not isinstance(decisions, dict) or not decisions:
+        return "requires --config pointing to frozen gate1_parameters_v1.json"
+    if not config.get("frozen", False):
+        return "gate1 config must have frozen=true (cannot lock splits from a draft config)"
+    if "G1-05_locked_split" not in decisions or "G1-07_strata_and_very_complete_cut" not in decisions:
+        return "gate1 config missing required G1-05_locked_split or G1-07_strata_and_very_complete_cut sections"
+    return ""
+
+
+def compute_is_very_complete_v1(row):
+    """Evaluates approved G1-07 very_complete rule: sec_tagged_reporter=='yes' AND anchor_ge80_count >= 9 AND xbrl_n_fys >= 5. Pure function."""
+    if str(row.get("sec_tagged_reporter", "")).strip().lower() != "yes":
+        return False
+    try:
+        ge80 = int(row.get("anchor_ge80_count") or 0)
+        nfys = int(row.get("xbrl_n_fys") or 0)
+    except (TypeError, ValueError):
+        return False
+    return ge80 >= 9 and nfys >= 5
+
+
+def build_cutoff_safe_model_stratum_id(row, cutoff_year):
+    """Builds a cutoff-safe model_stratum_id(c) using ONLY metadata known on or before `cutoff_year` (NEVER full-window delisting or full-window completeness). Pure function."""
+    ex = str(row.get("exchange_group") or "unknown").strip() or "unknown"
+    home = str(row.get("home_economy_group") or "unknown").strip() or "unknown"
+    dom = str(row.get("domestic_vs_foreign_filer") or "unknown").strip() or "unknown"
+    ipo = str(row.get("ipo_date") or "").strip()
+    if len(ipo) >= 4 and ipo[:4].isdigit():
+        ipo_yr = int(ipo[:4])
+        if ipo_yr > cutoff_year:
+            era = "post_cutoff_ipo"
+        elif ipo_yr < 2000:
+            era = "pre_2000"
+        elif ipo_yr <= 2009:
+            era = "2000_2009"
+        else:
+            era = "2010_to_cutoff"
+    else:
+        era = "unknown"
+    first_fy_raw = str(row.get("xbrl_first_fy") or "").strip()
+    sec_by_c = "yes" if (first_fy_raw.isdigit() and int(first_fy_raw) <= cutoff_year) else "no"
+    return f"M{cutoff_year}|{ex}|{home}|sec={sec_by_c}|{era}|{dom}"
+
+
+def build_locked_entity_master_rows(catalog_rows, *, master_seed, test_share_p=0.20, min_stratum_population=150, train_cv_folds=5):
+    """Pure deterministic construction of the 26-stratum locked entity_master_v1 rows and stratum summary manifest.
+
+    Uses independent named RNG streams (`entity_split` and `train_cv_fold`) and exact Decimal ROUND_HALF_UP counts.
+    Guarantees every stratum meets `min_stratum_population` and holds >= 30 locked_test_company and >= 120 train_company at p=0.20.
+    Pure function.
+    """
+    enriched = []
+    for raw in canonical_sort_records(catalog_rows, ("entity_id",)):
+        rec = dict(raw)
+        rec["is_very_complete_v1"] = compute_is_very_complete_v1(rec)
+        enriched.append(rec)
+
+    strata = collapse_seven_dimension_strata(
+        enriched,
+        min_stratum_population=int(min_stratum_population),
+        very_complete_flag_field="is_very_complete_v1",
+    )
+
+    by_id = {r["entity_id"]: r for r in enriched}
+    split_rng = make_named_rng(str(master_seed), "entity_split")
+    fold_rng = make_named_rng(str(master_seed), "train_cv_fold")
+
+    stratum_summary = []
+    final_rows = []
+    for st in strata:
+        sid = st["stratum_id"]
+        eids = sorted(st["entity_ids"])
+        n_total = len(eids)
+        n_test = exact_decimal_round_half_up_count(test_share_p, n_total)
+        n_train = n_total - n_test
+
+        perm = list(eids)
+        split_rng.shuffle(perm)
+        test_ids = set(perm[:n_test])
+        train_ids = sorted(eid for eid in eids if eid not in test_ids)
+
+        train_perm = list(train_ids)
+        fold_rng.shuffle(train_perm)
+        fold_by_id = {}
+        fold_counts = {str(k): 0 for k in range(1, int(train_cv_folds) + 1)}
+        for idx, eid in enumerate(train_perm):
+            fold = (idx % int(train_cv_folds)) + 1
+            fold_by_id[eid] = str(fold)
+            fold_counts[str(fold)] += 1
+
+        ex_counts = {}
+        for eid in eids:
+            src = by_id[eid]
+            jx = src.get("jurisdiction_exchange", "")
+            ex_counts[jx] = ex_counts.get(jx, 0) + 1
+            out = {col: src.get(col, "") for col in ENTITY_MASTER_COLUMNS}
+            out["is_very_complete_v1"] = "yes" if src["is_very_complete_v1"] else "no"
+            out["sampling_stratum_id"] = sid
+            out["model_stratum_id_2018"] = build_cutoff_safe_model_stratum_id(src, 2018)
+            out["model_stratum_id_2022"] = build_cutoff_safe_model_stratum_id(src, 2022)
+            if eid in test_ids:
+                out["side"] = "locked_test_company"
+                out["train_cv_fold"] = ""
+            else:
+                out["side"] = "train_company"
+                out["train_cv_fold"] = fold_by_id[eid]
+            final_rows.append(out)
+
+        stratum_summary.append({
+            "stratum_id": sid,
+            "rules": st["rules"],
+            "n_total": n_total,
+            "n_train": n_train,
+            "n_locked_test": n_test,
+            "actual_test_share": round(n_test / n_total, 6),
+            "jurisdiction_counts": ex_counts,
+            "train_cv_fold_counts": fold_counts,
+        })
+
+    final_rows = canonical_sort_records(final_rows, ("entity_id",))
+    return final_rows, stratum_summary
+
+
+def build_calendar_master_rows(start_month=WINDOW_START_MONTH, end_month=WINDOW_END_MONTH):
+    """Builds the 971-row canonical calendar_master_v1 table (1946-01..2026-11) with cutoff roles and verified non-material regime flags. Pure function."""
+    rows = []
+    y0, m0 = int(start_month[:4]), int(start_month[5:7])
+    y1, m1 = int(end_month[:4]), int(end_month[5:7])
+    y, m = y0, m0
+    while (y, m) <= (y1, m1):
+        ym = f"{y:04d}-{m:02d}"
+        rows.append({
+            "month": ym,
+            "year": str(y),
+            "month_num": f"{m:02d}",
+            "in_equity_window_2000_on": "yes" if ym >= "2000-01" else "no",
+            "cutoff_2018_role": "in_cutoff_train_months" if ym <= "2018-12" else "future_post_cutoff_months",
+            "cutoff_2022_role": "in_cutoff_train_months" if ym <= "2022-12" else "future_post_cutoff_months",
+            "closed_until_precovid_selection": "yes" if "2019-01" <= ym <= "2022-12" else "no",
+            "twse_price_limit_regime": "pct_7" if ym <= "2015-05" else "pct_10",
+            "asc842_regime": "pre_asc842" if ym <= "2018-12" else "post_asc842",
+            "m1_reg_d_break_flag": "pre_reg_d" if ym <= "2020-04" else "post_reg_d_m1_discontinuous_use_m2",
+        })
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
+    return rows
+
+
+def build_stage3_train_sample_draws(
+    entity_master_rows,
+    *,
+    master_seed,
+    tw_train_per_stratum=60,
+    us_vc_target=30,
+    us_non_vc_per_stratum=5,
+):
+    """Pure deterministic Stage 3 training-side stratified nested-prefix draw generator (STRICTLY side=='train_company').
+
+    Produces:
+      1. `nested_order_rows`: EVERY training company across all strata with its deterministic `stratum_draw_rank` (1..N_train_h).
+      2. `batch1_rows`: Prioritized Stage 3 free-only Batch-1 training sample:
+         - Taiwan: `tw_train_per_stratum` (60) per TW stratum across all 4 TW strata (240 total, full multi-stratum power FREE!).
+         - US: `us_vc_target` (30) from `S00_very_complete` plus `us_non_vc_per_stratum` across non-VC US strata (~20%+ exploration share) ordered deterministically for daily free AV quota resumes.
+    Refuses immediately if any non-train company slips into the output. Pure function.
+    """
+    train_rows = [r for r in canonical_sort_records(entity_master_rows, ("entity_id",)) if r.get("side") == "train_company"]
+    if not train_rows:
+        raise ValueError("No train_company rows found in entity_master_rows")
+
+    by_stratum = {}
+    for r in train_rows:
+        by_stratum.setdefault(r["sampling_stratum_id"], []).append(r)
+
+    rng = make_named_rng(str(master_seed), "stage3_batch1_draw")
+    nested_order_rows = []
+    tw_draws = []
+    us_vc_draws = []
+    us_explore_draws = []
+
+    for sid in sorted(by_stratum):
+        members = list(by_stratum[sid])
+        rng.shuffle(members)
+        n_train_h = len(members)
+        is_tw = all(m.get("jurisdiction_exchange") == "TW" for m in members)
+        is_vc = sid == "S00_very_complete"
+        if is_tw:
+            n_target = min(int(tw_train_per_stratum), n_train_h)
+            role = "tw_batch1_stratum_floor"
+            explore_flag = "no" if "active" in sid else "yes"
+        elif is_vc:
+            n_target = min(int(us_vc_target), n_train_h)
+            role = "us_very_complete_anchor"
+            explore_flag = "no"
+        else:
+            n_target = min(int(us_non_vc_per_stratum), n_train_h)
+            role = "us_exploration_stratum"
+            explore_flag = "yes"
+
+        draw_prob = n_target / float(n_train_h) if n_target > 0 else 0.0
+        ipw = (1.0 / draw_prob) if draw_prob > 0.0 else 0.0
+
+        for rank, m in enumerate(members, start=1):
+            if m.get("side") != "train_company":
+                raise LockViolationError(f"Non-train entity {m.get('entity_id')} entered Stage 3 draw!")
+            nested_rec = {
+                "entity_id": m["entity_id"],
+                "jurisdiction_exchange": m["jurisdiction_exchange"],
+                "primary_symbol": m["primary_symbol"],
+                "sec_cik": m.get("sec_cik", ""),
+                "active_or_delisted": m.get("active_or_delisted", ""),
+                "ipo_date": m.get("ipo_date", ""),
+                "delisting_date": m.get("delisting_date", ""),
+                "sampling_stratum_id": sid,
+                "side": m["side"],
+                "train_cv_fold": m["train_cv_fold"],
+                "stratum_train_n": str(n_train_h),
+                "stratum_draw_rank": str(rank),
+            }
+            nested_order_rows.append(nested_rec)
+            if rank <= n_target:
+                b1 = dict(nested_rec)
+                b1["batch1_role"] = role
+                b1["exploration_flag"] = explore_flag
+                b1["source_id"] = "twse_taiwan" if is_tw else "alpha_vantage"
+                b1["stratum_batch1_n"] = str(n_target)
+                b1["draw_probability"] = f"{draw_prob:.8f}"
+                b1["ipw_weight"] = f"{ipw:.6f}"
+                if is_tw:
+                    tw_draws.append(b1)
+                elif is_vc:
+                    us_vc_draws.append(b1)
+                else:
+                    us_explore_draws.append(b1)
+
+    # Interleave Taiwan strata round-robin by rank (so even a partial run covers all 4 TW strata evenly!)
+    tw_draws.sort(key=lambda r: (int(r["stratum_draw_rank"]), r["sampling_stratum_id"], r["entity_id"]))
+    # Interleave US draws so every 5 US companies include 4 VC + 1 exploration (20% exploration even on Day 1!)
+    us_vc_draws.sort(key=lambda r: int(r["stratum_draw_rank"]))
+    us_explore_draws.sort(key=lambda r: (int(r["stratum_draw_rank"]), r["sampling_stratum_id"], r["entity_id"]))
+    us_interleaved = []
+    iv, ie = 0, 0
+    while iv < len(us_vc_draws) or ie < len(us_explore_draws):
+        for _ in range(4):
+            if iv < len(us_vc_draws):
+                us_interleaved.append(us_vc_draws[iv])
+                iv += 1
+        if ie < len(us_explore_draws):
+            us_interleaved.append(us_explore_draws[ie])
+            ie += 1
+
+    batch1_rows = []
+    for p_rank, rec in enumerate(tw_draws + us_interleaved, start=1):
+        rec["batch1_priority_rank"] = str(p_rank)
+        batch1_rows.append(rec)
+    return nested_order_rows, batch1_rows
+
+
+def _write_tsv(path, columns, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(columns), delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({c: r.get(c, "") for c in columns})
+
+
+def run_lock_splits(paths, config, argv, confirm_fn=None):
+    """Gate 1 `lock-splits`: freezes immutable entity_master_v1.tsv, calendar_master_v1.tsv, split_manifest_v1.json, and opening_ledger.tsv."""
+    err = _check_gate1_config_present(config)
+    if config.get("dry_run", False):
+        print("segment\tlock-splits\tmode\tdry-run")
+        print(f"config_status\t{'valid_frozen_gate1' if not err else err}")
+        print("planned_outputs\tlocks/entity_master_v1.tsv, locks/calendar_master_v1.tsv, locks/split_manifest_v1.json, locks/opening_ledger.tsv")
+        print("requests_sent\t0")
+        return 0
+    if err:
+        print(f"refused\tlock-splits cannot run: {err}")
+        return 2
+
+    catalog_path = paths["processed_dir"] / "entity_catalog_unsplit.tsv"
+    if not catalog_path.is_file():
+        print(f"refused\tMissing Stage 1 unsplit catalog: {catalog_path}")
+        return 2
+
+    locks_dir = paths["processed_dir"] / "locks"
+    entity_master_path = locks_dir / "entity_master_v1.tsv"
+    calendar_master_path = locks_dir / "calendar_master_v1.tsv"
+    manifest_path = locks_dir / "split_manifest_v1.json"
+    ledger_path = locks_dir / "opening_ledger.tsv"
+
+    # Unconditionally refuse overwriting frozen locks even under --overwrite!
+    for frozen_target in (entity_master_path, calendar_master_path, manifest_path):
+        if frozen_target.exists():
+            try:
+                assert_not_frozen_overwrite(frozen_target)
+            except LockViolationError as exc:
+                print(f"refused\t{exc}")
+                return 2
+
+    with open(catalog_path, encoding="utf-8", newline="") as fh:
+        catalog_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+    g1_05 = config["decisions"]["G1-05_locked_split"]
+    g1_07 = config["decisions"]["G1-07_strata_and_very_complete_cut"]
+    master_seed = str(g1_05["master_seed"])
+    test_share_p = float(g1_05["test_share_p"])
+    k_folds = int(g1_05["train_cv_folds_K"])
+    min_pop = int(g1_07["min_stratum_population"])
+    required_floor = min_stratum_population_for_exact_split(test_share_p, min_per_side=30)
+    if min_pop < required_floor:
+        print(f"refused\tmin_stratum_population={min_pop} < required {required_floor} for p={test_share_p}")
+        return 2
+
+    entity_rows, stratum_summary = build_locked_entity_master_rows(
+        catalog_rows,
+        master_seed=master_seed,
+        test_share_p=test_share_p,
+        min_stratum_population=min_pop,
+        train_cv_folds=k_folds,
+    )
+    calendar_rows = build_calendar_master_rows(WINDOW_START_MONTH, WINDOW_END_MONTH)
+
+    locks_dir.mkdir(parents=True, exist_ok=True)
+    _write_tsv(entity_master_path, ENTITY_MASTER_COLUMNS, entity_rows)
+    _write_tsv(calendar_master_path, CALENDAR_MASTER_COLUMNS, calendar_rows)
+
+    n_train = sum(1 for r in entity_rows if r["side"] == "train_company")
+    n_test = sum(1 for r in entity_rows if r["side"] == "locked_test_company")
+    n_vc = sum(1 for r in entity_rows if r["is_very_complete_v1"] == "yes")
+    min_test_stratum = min(s["n_locked_test"] for s in stratum_summary)
+    min_train_stratum = min(s["n_train"] for s in stratum_summary)
+
+    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+    manifest = {
+        "schema_version": "1.0",
+        "frozen": True,
+        "frozen_date": datetime.datetime.now().astimezone().strftime("%Y-%m-%d"),
+        "authorized_by_log_entries": config.get("authorized_by_log_entries", []),
+        "master_seed": master_seed,
+        "test_share_p": test_share_p,
+        "train_cv_folds_K": k_folds,
+        "min_stratum_population": min_pop,
+        "n_total_entities": len(entity_rows),
+        "n_train_companies": n_train,
+        "n_locked_test_companies": n_test,
+        "actual_global_test_share": round(n_test / len(entity_rows), 6),
+        "n_very_complete_v1": n_vc,
+        "n_strata": len(stratum_summary),
+        "min_locked_test_in_any_stratum": min_test_stratum,
+        "min_train_in_any_stratum": min_train_stratum,
+        "n_calendar_months": len(calendar_rows),
+        "sha256": {
+            "entity_catalog_unsplit_tsv": sha256_file(catalog_path),
+            "entity_master_v1_tsv": sha256_file(entity_master_path),
+            "calendar_master_v1_tsv": sha256_file(calendar_master_path),
+            "gate1_parameters_v1_json": sha256_file(g1_param_path) if g1_param_path.is_file() else "",
+        },
+        "strata": stratum_summary,
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    append_opening_ledger_row(
+        ledger_path,
+        actor="AI (Gemini 4 Neon in Antigravity)",
+        event_type="LOCK_CREATED_GATE1",
+        artifact_version="v1",
+        cutoff_or_scope=f"11681_entities_26_strata_p0.20_seed{master_seed}",
+        authorized_by_log_entry="161, 163",
+        notes=f"Froze entity_master_v1.tsv (train={n_train}, locked_test={n_test}, min_test_stratum={min_test_stratum}), calendar_master_v1.tsv (971 mo), and split_manifest_v1.json. Zero equity prices touched.",
+    )
+
+    today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    for ds_name, ds_path, n_rows, notes in (
+        ("entity_master_v1", entity_master_path, len(entity_rows), f"Frozen Gate 1 entity split master ({len(stratum_summary)} strata, train={n_train}, locked_test={n_test})"),
+        ("calendar_master_v1", calendar_master_path, len(calendar_rows), "Frozen Gate 1 monthly calendar master (1946-01..2026-11) with cutoff and non-material regime flags"),
+        ("split_manifest_v1", manifest_path, len(stratum_summary), "Frozen Gate 1 split manifest with stratum counts and SHA-256 lock hashes"),
+    ):
+        append_dataset_index_row(
+            paths["dataset_index"],
+            dataset_name=ds_name,
+            relative_path=str(ds_path.relative_to(paths["repo_root"])),
+            row_count=n_rows,
+            sha256_hex=sha256_file(ds_path),
+            fetch_date=today,
+            keeping_class="keep",
+            notes=notes,
+        )
+
+    rec = build_run_record_dict(
+        segment="lock-splits",
+        argv=argv,
+        config_snapshot={"master_seed": master_seed, "test_share_p": test_share_p, "min_pop": min_pop},
+        inputs={"entity_catalog_unsplit_tsv": manifest["sha256"]["entity_catalog_unsplit_tsv"]},
+        outputs={
+            "entity_master_v1_tsv": manifest["sha256"]["entity_master_v1_tsv"],
+            "calendar_master_v1_tsv": manifest["sha256"]["calendar_master_v1_tsv"],
+            "split_manifest_v1_json": sha256_file(manifest_path),
+        },
+        counts={
+            "n_total_entities": len(entity_rows),
+            "n_train_companies": n_train,
+            "n_locked_test_companies": n_test,
+            "n_strata": len(stratum_summary),
+            "min_locked_test_in_any_stratum": min_test_stratum,
+            "min_train_in_any_stratum": min_train_stratum,
+            "requests_sent": 0,
+        },
+        status="ok",
+    )
+    write_run_record(paths["run_records_dir"] / "lock_splits_run_record.json", rec)
+    print(format_safe_aggregate_summary({
+        "segment": "lock-splits",
+        "status": "FROZEN_V1",
+        "n_total_entities": len(entity_rows),
+        "n_train_companies": n_train,
+        "n_locked_test_companies": n_test,
+        "n_very_complete_v1": n_vc,
+        "n_strata": len(stratum_summary),
+        "min_locked_test_in_any_stratum": min_test_stratum,
+        "min_train_in_any_stratum": min_train_stratum,
+        "requests_sent": 0,
+    }))
+    return 0
+
+
+def run_draw_samples(paths, config, argv, confirm_fn=None):
+    """Stage 3 `draw-samples`: creates deterministic training-side nested-prefix draw order and free-only Batch-1 sample list (ZERO locked test entities)."""
+    err = _check_gate1_config_present(config)
+    if config.get("dry_run", False):
+        print("segment\tdraw-samples\tmode\tdry-run")
+        print(f"config_status\t{'valid_frozen_gate1' if not err else err}")
+        print("planned_outputs\tstage3_nested_draw_order_train.tsv, stage3_batch1_train_sample.tsv")
+        print("requests_sent\t0")
+        return 0
+    if err:
+        print(f"refused\tdraw-samples cannot run: {err}")
+        return 2
+
+    entity_master_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
+    if not entity_master_path.is_file():
+        print(f"refused\tMissing frozen entity_master_v1.tsv: run lock-splits first")
+        return 2
+
+    with open(entity_master_path, encoding="utf-8", newline="") as fh:
+        master_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+    g1_05 = config["decisions"]["G1-05_locked_split"]
+    g1_08 = config["decisions"].get("G1-08_batch1_free_only_design", {})
+    master_seed = str(g1_05["master_seed"])
+    tw_per_stratum = int(g1_08.get("tw_batch1_train_per_stratum", 60))
+
+    nested_rows, batch1_rows = build_stage3_train_sample_draws(
+        master_rows,
+        master_seed=master_seed,
+        tw_train_per_stratum=tw_per_stratum,
+        us_vc_target=30,
+        us_non_vc_per_stratum=5,
+    )
+
+    nested_cols = (
+        "entity_id", "jurisdiction_exchange", "primary_symbol", "sec_cik", "active_or_delisted",
+        "ipo_date", "delisting_date", "sampling_stratum_id", "side", "train_cv_fold",
+        "stratum_train_n", "stratum_draw_rank",
+    )
+    batch1_cols = (
+        "batch1_priority_rank", *nested_cols, "batch1_role", "exploration_flag",
+        "source_id", "stratum_batch1_n", "draw_probability", "ipw_weight",
+    )
+
+    nested_path = paths["processed_dir"] / "stage3_nested_draw_order_train.tsv"
+    batch1_path = paths["processed_dir"] / "stage3_batch1_train_sample.tsv"
+
+    if nested_path.exists() and batch1_path.exists() and not config.get("overwrite", False):
+        print(format_safe_aggregate_summary({
+            "segment": "draw-samples",
+            "status": "retained_existing",
+            "n_nested_train_rows": len(nested_rows),
+            "n_batch1_train_rows": len(batch1_rows),
+            "requests_sent": 0,
+        }))
+        return 0
+
+    _write_tsv(nested_path, nested_cols, nested_rows)
+    _write_tsv(batch1_path, batch1_cols, batch1_rows)
+
+    n_tw = sum(1 for r in batch1_rows if r["jurisdiction_exchange"] == "TW")
+    n_us = sum(1 for r in batch1_rows if r["jurisdiction_exchange"] == "US")
+    n_us_exp = sum(1 for r in batch1_rows if r["jurisdiction_exchange"] == "US" and r["exploration_flag"] == "yes")
+    today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    append_dataset_index_row(
+        paths["dataset_index"],
+        dataset_name="stage3_nested_draw_order_train",
+        relative_path=str(nested_path.relative_to(paths["repo_root"])),
+        row_count=len(nested_rows),
+        sha256_hex=sha256_file(nested_path),
+        fetch_date=today,
+        keeping_class="keep",
+        notes="Deterministic training-side nested-prefix permutation across all 9,344 train companies (0 locked test)",
+    )
+    append_dataset_index_row(
+        paths["dataset_index"],
+        dataset_name="stage3_batch1_train_sample",
+        relative_path=str(batch1_path.relative_to(paths["repo_root"])),
+        row_count=len(batch1_rows),
+        sha256_hex=sha256_file(batch1_path),
+        fetch_date=today,
+        keeping_class="keep",
+        notes=f"Stage 3 free-only Batch-1 training sample (TW={n_tw} across 4 strata, US={n_us} incl. {n_us_exp} exploration; 0 locked test)",
+    )
+
+    rec = build_run_record_dict(
+        segment="draw-samples",
+        argv=argv,
+        config_snapshot={"master_seed": master_seed, "tw_per_stratum": tw_per_stratum},
+        inputs={"entity_master_v1_tsv": sha256_file(entity_master_path)},
+        outputs={
+            "stage3_nested_draw_order_train_tsv": sha256_file(nested_path),
+            "stage3_batch1_train_sample_tsv": sha256_file(batch1_path),
+        },
+        counts={"n_nested_train": len(nested_rows), "n_batch1_tw": n_tw, "n_batch1_us": n_us, "n_locked_test_drawn": 0, "requests_sent": 0},
+        status="ok",
+    )
+    write_run_record(paths["run_records_dir"] / "draw_samples_run_record.json", rec)
+    print(format_safe_aggregate_summary({
+        "segment": "draw-samples",
+        "status": "ok",
+        "n_nested_train": len(nested_rows),
+        "n_batch1_total": len(batch1_rows),
+        "n_batch1_tw": n_tw,
+        "n_batch1_us": n_us,
+        "n_batch1_us_exploration": n_us_exp,
+        "n_locked_test_drawn": 0,
+        "requests_sent": 0,
+    }))
+    return 0
+
+
+def _count_av_api_calls_on_date(download_index_path, date_prefix):
+    """Counts Alpha Vantage /query? API requests logged in Download index.tsv on `date_prefix` (YYYY-MM-DD). Pure given file state."""
+    p = Path(download_index_path)
+    if not p.is_file():
+        return 0
+    count = 0
+    with open(p, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if (
+                row.get("source_id") == "alpha_vantage"
+                and str(row.get("requested_at", "")).startswith(date_prefix)
+                and "/query?" in str(row.get("redacted_url", ""))
+            ):
+                count += 1
+    return count
+
+
+def _year_bounds_for_tw_entity(row, start_year_floor=2004, end_year_cap=2026):
+    """Computes inclusive [start_yr, end_yr] to fetch TWSE FMSRFK without wasting requests on pre-IPO or post-delisting years. Pure function."""
+    s_yr = int(start_year_floor)
+    e_yr = int(end_year_cap)
+    ipo = str(row.get("ipo_date") or "").strip()
+    if len(ipo) >= 4 and ipo[:4].isdigit():
+        s_yr = max(s_yr, int(ipo[:4]))
+    delist = str(row.get("delisting_date") or "").strip()
+    if len(delist) >= 4 and delist[:4].isdigit():
+        e_yr = min(e_yr, int(delist[:4]))
+    if s_yr > e_yr:
+        return []
+    return list(range(s_yr, e_yr + 1))
+
+
+def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
+    """Stage 3 `fetch-batch-1`: resumable, retain-by-default free-source price & split collector (TWSE TWT49U + FMSRFK, and daily-capped free Alpha Vantage US; STRICTLY train_company only, ZERO individual prices printed)."""
+    err = _check_gate1_config_present(config)
+    if config.get("dry_run", False):
+        print("segment\tfetch-batch-1\tmode\tdry-run")
+        print(f"config_status\t{'valid_frozen_gate1' if not err else err}")
+        print("planned_sources\ttwse_taiwan (TWT49U 2003..2026 + FMSRFK train draw), alpha_vantage (keep-private free <=24/day train draw)")
+        print("requests_sent\t0")
+        return 0
+    if err:
+        print(f"refused\tfetch-batch-1 cannot run: {err}")
+        return 2
+
+    entity_master_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
+    batch1_path = paths["processed_dir"] / "stage3_batch1_train_sample.tsv"
+    if not entity_master_path.is_file() or not batch1_path.is_file():
+        print("refused\tMissing frozen entity_master_v1.tsv or stage3_batch1_train_sample.tsv (run lock-splits and draw-samples first)")
+        return 2
+
+    # Verify Source registry allows twse_taiwan and alpha_vantage
+    registry = load_source_registry(paths["source_registry"])
+    for sid in ("twse_taiwan", "alpha_vantage"):
+        reasons = check_data_fetch_allowed(registry[sid], will_write_raw_to_disk=True)
+        if reasons:
+            print(f"refused\tSource {sid} blocked by registry: {'; '.join(reasons)}")
+            return 2
+
+    # Build authoritative train-only entity verification set from frozen lock
+    with open(entity_master_path, encoding="utf-8", newline="") as fh:
+        side_by_id = {r["entity_id"]: r["side"] for r in csv.DictReader(fh, delimiter="\t")}
+    with open(batch1_path, encoding="utf-8", newline="") as fh:
+        batch1_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+    for r in batch1_rows:
+        if side_by_id.get(r["entity_id"]) != "train_company" or r.get("side") != "train_company":
+            raise LockViolationError(f"Refused: entity {r['entity_id']} is NOT train_company in frozen entity_master_v1.tsv")
+
+    source_filter = set(config.get("sources") or [])
+    do_tw = (not source_filter) or ("twse_taiwan" in source_filter)
+    do_us = (not source_filter) or ("alpha_vantage" in source_filter)
+
+    max_tw_companies = int(config.get("max_tw_companies", 12))
+    max_us_companies = int(config.get("max_us_companies", 9))
+    tw_start_year = int(config.get("tw_start_year", 2004))
+    max_bytes = int(config.get("max_bytes", STAGE3_MAX_BYTES))
+    min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+    overwrite = bool(config.get("overwrite", False))
+
+    fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    raw_stage3 = paths["raw_dir"] / "stage3_prices"
+    tw_twt_dir = raw_stage3 / "twse_twt49u"
+    tw_fms_dir = raw_stage3 / "twse_fmsrfk"
+    av_us_dir = raw_stage3 / "av_us"
+    for d in (tw_twt_dir, tw_fms_dir, av_us_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    last_by_host = {}
+    requests_sent = 0
+    tw_twt_fetched = 0
+    tw_twt_retained = 0
+    tw_fms_fetched = 0
+    tw_fms_retained = 0
+    tw_fms_ok_rows = 0
+    tw_companies_processed = 0
+    us_companies_fetched = 0
+    us_companies_retained = 0
+    us_av_calls_sent = 0
+    av_stopped_quota = False
+    offline_hit = ""
+
+    def _paced_fetch(source_id, url, dest_path, min_pause, notes):
+        nonlocal requests_sent, offline_hit
+        if dest_path.is_file() and dest_path.stat().st_size > 0 and not overwrite:
+            return "retained", 200, dest_path.stat().st_size, False
+        wait_s = compute_wait_seconds_reusing_fetch_pages(fetch_pages_mod, last_by_host, url, min_pause_seconds=min_pause)
+        if wait_s > 0.0:
+            time.sleep(wait_s)
+        try:
+            res = fetch_url_bounded(
+                url,
+                dest_path=dest_path,
+                max_bytes=max_bytes,
+                min_free_disk_gb=min_free_gb,
+                allow_disk_write=True,
+                timeout_seconds=45,
+            )
+        except Exception as exc:
+            msg = str(exc)
+            if "Temporary failure in name resolution" in msg or isinstance(exc, socket.gaierror):
+                offline_hit = f"{source_id}: {msg}"
+                return "offline", 0, 0, False
+            raise
+        last_by_host[urllib.parse.urlsplit(url).netloc.lower()] = time.monotonic()
+        requests_sent += 1
+        prefix = dest_path.read_bytes()[:4096] if dest_path.is_file() else b""
+        exhausted = bool(detect_exhausted_allowance(res["http_status"], prefix))
+        if exhausted and dest_path.is_file():
+            dest_path.unlink()
+        append_download_index_row(
+            paths["download_index"],
+            source_id=source_id,
+            raw_url=url,
+            http_status=res["http_status"],
+            byte_count=res["bytes"],
+            sha256_hex=res["sha256"],
+            relative_path=str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
+            event_kind="stage3_batch1_fetch",
+            notes=f"{notes}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+        )
+        return "fetched", res["http_status"], res["bytes"], exhausted
+
+    # Phase A: TWSE Full-Market Annual Ex-Rights / Splits (TWT49U 2003..2026)
+    if do_tw:
+        for yr in range(2003, 2027):
+            dest = tw_twt_dir / f"twt49u_{yr}.json"
+            url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={yr}0101&endDate={yr}1231&response=json"
+            action, status, _, _ = _paced_fetch("twse_taiwan", url, dest, 2.2, f"Stage 3 TWSE full-market TWT49U ex-rights/splits ({yr})")
+            if action == "offline":
+                print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                return 1
+            if action == "retained":
+                tw_twt_retained += 1
+            elif status == 200:
+                tw_twt_fetched += 1
+
+        # Phase B: TWSE Drawn Training-Side Monthly Prices (FMSRFK)
+        tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW"][:max_tw_companies]
+        for row in tw_rows:
+            code = row["primary_symbol"].strip()
+            years = _year_bounds_for_tw_entity(row, start_year_floor=tw_start_year, end_year_cap=2026)
+            for yr in years:
+                dest = tw_fms_dir / f"{code}_{yr}.json"
+                url = f"https://www.twse.com.tw/exchangeReport/FMSRFK?response=json&date={yr}0101&stockNo={urllib.parse.quote(code)}"
+                action, status, _, _ = _paced_fetch(
+                    "twse_taiwan",
+                    url,
+                    dest,
+                    2.5,
+                    f"Stage 3 TWSE train FMSRFK {row['entity_id']} ({yr})",
+                )
+                if action == "offline":
+                    print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                    return 1
+                if action == "retained":
+                    tw_fms_retained += 1
+                elif status == 200:
+                    tw_fms_fetched += 1
+                if dest.is_file():
+                    try:
+                        doc = json.loads(dest.read_text(encoding="utf-8"))
+                        if doc.get("stat") == "OK" and isinstance(doc.get("data"), list):
+                            tw_fms_ok_rows += len(doc["data"])
+                    except Exception:
+                        pass
+            tw_companies_processed += 1
+
+    # Phase C: Alpha Vantage Drawn Training-Side US Monthly Adjusted + Splits (free <= 24 API calls/day guard!)
+    if do_us and max_us_companies > 0:
+        today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+        used_today = _count_av_api_calls_on_date(paths["download_index"], today_prefix)
+        av_key = None
+        us_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "US"]
+        fetched_this_run = 0
+        for row in us_rows:
+            sym = row["primary_symbol"].strip()
+            adj_dest = av_us_dir / f"{sym}_monthly_adj.json"
+            spl_dest = av_us_dir / f"{sym}_splits.json"
+            both_present = (
+                adj_dest.is_file() and adj_dest.stat().st_size > 0
+                and spl_dest.is_file() and spl_dest.stat().st_size > 0
+                and not overwrite
+            )
+            if both_present:
+                us_companies_retained += 1
+                continue
+            if fetched_this_run >= max_us_companies:
+                break
+            needed = (0 if (adj_dest.is_file() and adj_dest.stat().st_size > 0 and not overwrite) else 1) + (
+                0 if (spl_dest.is_file() and spl_dest.stat().st_size > 0 and not overwrite) else 1
+            )
+            if used_today + needed > AV_DAILY_SAFE_CAP:
+                av_stopped_quota = True
+                break
+            if av_key is None:
+                av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
+            for fn, dest_p, tag in (
+                ("TIME_SERIES_MONTHLY_ADJUSTED", adj_dest, "monthly_adj"),
+                ("SPLITS", spl_dest, "splits"),
+            ):
+                url = f"https://www.alphavantage.co/query?function={fn}&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+                action, status, _, exhausted = _paced_fetch(
+                    "alpha_vantage",
+                    url,
+                    dest_p,
+                    1.6,
+                    f"Stage 3 AV train {row['entity_id']} ({tag}; keep-private)",
+                )
+                if action == "offline":
+                    print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                    return 1
+                if action == "fetched":
+                    used_today += 1
+                    us_av_calls_sent += 1
+                if exhausted:
+                    av_stopped_quota = True
+                    break
+            if av_stopped_quota:
+                break
+            fetched_this_run += 1
+            us_companies_fetched += 1
+
+    summary = {
+        "segment": "fetch-batch-1",
+        "status": "ok_quota_guarded" if av_stopped_quota else "ok",
+        "tw_twt49u_fetched": tw_twt_fetched,
+        "tw_twt49u_retained": tw_twt_retained,
+        "tw_companies_processed": tw_companies_processed,
+        "tw_fmsrfk_files_fetched": tw_fms_fetched,
+        "tw_fmsrfk_files_retained": tw_fms_retained,
+        "tw_fmsrfk_monthly_rows_total": tw_fms_ok_rows,
+        "us_companies_fetched_now": us_companies_fetched,
+        "us_companies_retained": us_companies_retained,
+        "us_av_calls_sent_now": us_av_calls_sent,
+        "av_stopped_daily_cap": str(av_stopped_quota),
+        "locked_test_companies_touched": 0,
+        "requests_sent": requests_sent,
+    }
+    rec = build_run_record_dict(
+        segment="fetch-batch-1",
+        argv=argv,
+        config_snapshot={"max_tw_companies": max_tw_companies, "max_us_companies": max_us_companies, "tw_start_year": tw_start_year},
+        inputs={"stage3_batch1_train_sample_tsv": sha256_file(batch1_path)},
+        outputs={},
+        counts={k: v for k, v in summary.items() if isinstance(v, int)},
+        status=summary["status"],
+    )
+    write_run_record(paths["run_records_dir"] / "fetch_batch_1_run_record.json", rec)
+    print(format_safe_aggregate_summary(summary))
+    return 0

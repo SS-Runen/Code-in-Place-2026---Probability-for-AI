@@ -28,6 +28,7 @@ from stages.stage0 import (
 )
 from stages.stage1 import run_census_frame
 from stages.stage2 import run_census_measures
+from stages.stage3_lock_and_fetch import run_draw_samples, run_fetch_batch_1, run_lock_splits
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -86,6 +87,9 @@ def build_arg_parser():
     parser.add_argument("--overwrite", action="store_true", help="Allow overwriting existing non-frozen outputs (off by default).")
     parser.add_argument("--overwrite-mode", choices=("confirm", "direct"), default="confirm", help="PRE-2 overwrite mode (default: interactive 'yes' confirmation).")
     parser.add_argument("--delete-raw-after-processing", action="store_true", help="Delete read-once raw files only after processed checks pass (off by default).")
+    parser.add_argument("--max-tw-companies", type=int, default=12, help="Bounded Stage 3 TWSE training companies to fetch per invocation (retain-by-default).")
+    parser.add_argument("--max-us-companies", type=int, default=9, help="Bounded Stage 3 free Alpha Vantage US training companies per invocation (guarded <=24 calls/day).")
+    parser.add_argument("--tw-start-year", type=int, default=2004, help="Earliest TWSE FMSRFK year floor for Stage 3 fetches (default: 2004).")
     return parser
 
 
@@ -128,7 +132,13 @@ def load_effective_config(args):
         "overwrite": bool(args.overwrite or cfg.get("overwrite", False)),
         "overwrite_mode": str(pick("overwrite_mode", args.overwrite_mode, "confirm")),
         "delete_raw_after_processing": bool(args.delete_raw_after_processing or cfg.get("delete_raw_after_processing", False)),
+        "max_tw_companies": int(pick("max_tw_companies", args.max_tw_companies, 12)),
+        "max_us_companies": int(pick("max_us_companies", args.max_us_companies, 9)),
+        "tw_start_year": int(pick("tw_start_year", args.tw_start_year, 2004)),
         "pre_stage0_decisions": cfg.get("pre_stage0_decisions", {}),
+        "frozen": bool(cfg.get("frozen", False)),
+        "decisions": cfg.get("decisions", {}),
+        "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
     if effective["max_requests"] < 0:
@@ -157,6 +167,12 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
         return run_census_frame(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "census-measures":
         return run_census_measures(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "lock-splits":
+        return run_lock_splits(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "draw-samples":
+        return run_draw_samples(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "fetch-batch-1":
+        return run_fetch_batch_1(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)
     if segment_name == "replay-run":
