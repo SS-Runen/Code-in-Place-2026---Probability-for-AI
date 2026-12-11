@@ -1,4 +1,0 @@
-=== A. Precision of a noise floor taken as the 95th percentile of N placebo gains (simulated standard normal gains) ===
-placebos 200 | share of no-information measures above the estimated floor: mean 0.0544, 2.5th percentile 0.0279, 97.5th percentile 0.0897 | smallest possible p value 1/(N+1) = 0.00498
-placebos 1000 | share of no-information measures above the estimated floor: mean 0.0510, 2.5th percentile 0.0383, 97.5th percentile 0.0652 | smallest possible p value 1/(N+1) = 0.00100
-placebos 2200 | share of no-information measures above the estimated floor: mean 0.0504, 2.5th percentile 0.0416, 97.5th percentile 0.0599 | smallest possible p value 1/(N+1) = 0.00045

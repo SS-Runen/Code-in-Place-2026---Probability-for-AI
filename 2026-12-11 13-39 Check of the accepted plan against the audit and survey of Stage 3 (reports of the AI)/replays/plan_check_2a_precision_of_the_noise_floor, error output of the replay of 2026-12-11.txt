@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_2a_precision_of_the_noise_floor.py", line 18, in <module>
-    print("tests at a gate 144 (16 families x 9 strata), false discoveries 10%: smallest step 0.1/144 = %.5f; least number of simultaneous findings that can pass with 200 placebos: %d" % (0.1 / 144, math.ceil((1 / 201) * 144 / 0.1)))
-          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ValueError: unsupported format character ':' (0x3a) at index 67

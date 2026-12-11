@@ -1,3 +1,0 @@
-SIMULATED	new-months	replications 60	months 96	companies per side 60	persistence 0.9	shared effect 0.8	noise sd 1.5	seed 20261211
-effect_of_the_own_part	spread_ratio_months_drawn_anew	effective_companies_months_drawn_anew	spread_ratio_one_fixed_month_path	effective_companies_fixed_months	mean_estimated_gain_months_drawn_anew
-0.00	8.05	0.9	0.89	75.0	+0.01994
