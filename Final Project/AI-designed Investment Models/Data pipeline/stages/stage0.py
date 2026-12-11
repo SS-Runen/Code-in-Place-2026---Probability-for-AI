@@ -327,7 +327,10 @@ def _compute_verify_pipeline_checks(paths, seed_text):
     registry = load_source_registry(paths["source_registry"])
     checks["registry_valid_count"] = len(registry)
     checks["tiingo_fallback_blocked"] = registry["tiingo"]["status"] == "fallback_no_requests"
-    checks["alpha_vantage_requires_student_confirmation"] = registry["alpha_vantage"]["student_confirmed"] == "no"
+    checks["alpha_vantage_terms_verified_and_keep_private"] = (
+        registry["alpha_vantage"]["terms_verified"] == "yes"
+        and registry["alpha_vantage"]["keeping_class"] == "keep-private"
+    )
     checks["no_keep_forbids_disk_save"] = all(
         row["allowed_save_raw"] not in ("yes", "yes_private")
         for row in registry.values()

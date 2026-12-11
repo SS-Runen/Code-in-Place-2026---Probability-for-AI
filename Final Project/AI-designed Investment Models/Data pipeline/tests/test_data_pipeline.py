@@ -144,12 +144,15 @@ class TestRegistryAndFetchGuards(unittest.TestCase):
         reg = load_source_registry(paths["source_registry"])
         self.assertGreaterEqual(len(reg), 20)
         self.assertEqual(reg["tiingo"]["status"], "fallback_no_requests")
-        self.assertEqual(reg["alpha_vantage"]["student_confirmed"], "no")
+        self.assertEqual(reg["alpha_vantage"]["keeping_class"], "keep-private")
         self.assertEqual(reg["sec_edgar_bulk_index"]["read_once"], "yes")
-        # Planted fault: fetching any source lacking verified terms must be refused
+        # Planted fault: any excluded, fallback, unverified, or unconfirmed source MUST be refused
         for sid, row in reg.items():
             reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=True)
-            self.assertTrue(reasons, msg=f"Unverified source {sid} should be refused")
+            if row["status"] in ("excluded_by_terms", "fallback_no_requests", "blocked_awaiting_student", "pending_stage0_terms") or row["terms_verified"] != "yes" or row["student_confirmed"] != "yes":
+                self.assertTrue(reasons, msg=f"Blocked/unverified source {sid} should be refused")
+            elif row["allowed_save_raw"] in ("yes", "yes_private"):
+                self.assertEqual(reasons, [], msg=f"Verified confirmed source {sid} should be allowed, got {reasons}")
 
     def test_no_keep_source_refuses_disk_write_even_if_verified(self):
         made_up = {
