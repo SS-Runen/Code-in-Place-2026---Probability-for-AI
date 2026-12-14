@@ -8,7 +8,7 @@ This folder holds small, non-private, zero-price, zero-secret aggregate snapshot
 
 Run from the repository root on Linux using the project's canonical isolated bytecode-free Python **`3.14.X`** (`~/Downloads/python_venv/.venv-3.14/bin/python -I -B`, standardized by student decision on 2026-12-14):
 
-1. **Unit & `SIMULATED` calibration tests on SIMULATED / MADE-UP fixtures (`45` tests, `~2.4s`):**
+1. **Unit & `SIMULATED` calibration tests on SIMULATED / MADE-UP fixtures (`49` tests, `~2.4s`):**
    ```bash
    ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
    ```
@@ -43,7 +43,7 @@ Run from the repository root on Linux using the project's canonical isolated byt
 | `stage1_survivorship_gauge.tsv` | Annual `1993`–`2026` SEC filer count vs. Alpha Vantage US stock coverage gauge. |
 | `stage1_frame_census_report.json` | Aggregate Stage 1 frame totals, availability skew, balance SMDs, and collapsed strata scenarios (zero individual company tickers or prices). |
 | `stage2_measure_census.tsv` | Complete `37`-dataset Stage 2 macro & TWSE fundamental census with spans, 9-field unit validation flags, and closeness ranks. |
-| `run_records_digest.json` | Consolidated snapshot of completed Stage 0–4 run records (`test-endpoints` through Gate 2 `evaluate-value` and `stage4_draw_samples`) from git-ignored `processed/run_records/` plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
+| `run_records_digest.json` | Consolidated snapshot of completed Stage 0–4 run records (`test-endpoints` through Gate 2 `evaluate-value`, `stage4_draw_samples`, Stage 4 Option A `scale-up-fetch`, and refreshed Stage 4 `align-entries`) from git-ignored `processed/run_records/` plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
 
 ---
 

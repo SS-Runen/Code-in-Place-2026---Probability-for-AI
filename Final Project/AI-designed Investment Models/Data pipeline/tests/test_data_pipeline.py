@@ -12,6 +12,7 @@ import math
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 PIPELINE_DIR = Path(__file__).resolve().parents[1]
@@ -82,8 +83,19 @@ from core.scoring import (
     invert_midpoint_and_gap_target,
     select_winner_cheapest_within_50pct_bound,
 )
+from core.stage4_parsers import (
+    WELCH_GOYAL_FORBIDDEN_COLS,
+    load_cbc_taiwan_table,
+    load_ecb_ciss_monthly,
+    load_fed_ddp_xml_series,
+    load_ken_french_monthly_zip,
+    load_oecd_cli_multi,
+    load_treasury_avg_ir_notes,
+    load_welch_goyal_monthly,
+)
 from stages.stage3_align import (
     _load_dbnomics_period_map,
+    _select_macro_row_option_b,
     add_months,
     classify_historical_sec_filer_status,
     compute_split_only_adjusted_tw_entries,
@@ -92,7 +104,14 @@ from stages.stage3_align import (
     map_sec_business_country_to_iso2,
     parse_roc_date_to_iso,
     parse_sec_companyfacts_for_entity,
+    parse_twse_twt49u_bvps_eps,
     parse_twse_twt49u_events,
+)
+from stages.stage4_scale_up import (
+    build_stage4_test_side_sample_draws,
+    parse_twse_bwibbu_payload,
+    parse_twse_mi_index_payload,
+    plan_stage4_tw_train_expansion,
 )
 from stages.stage3_evaluate import (
     CANDIDATE_SPEC_BY_ID,
@@ -1498,6 +1517,475 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
         )
         self.assertEqual(cov["status"], "SIMULATED_COVERAGE_CHECK")
         self.assertTrue(cov["passes_bar"], msg=cov)
+
+    def test_stage4_test_sample_draws_determinism_and_freeze_guards_simulated(self):
+        # SIMULATED entity_master covering 2 TW strata + 1 US stratum across train_company & locked_test_company
+        sim_em = []
+        for idx in range(60):
+            sid = "S02_tw_a" if idx < 20 else ("S05_tw_delisted" if idx < 40 else "S00_very_complete")
+            jx = "TW" if idx < 40 else "US"
+            side = "locked_test_company" if (idx % 5 == 0) else "train_company"
+            sim_em.append({
+                "entity_id": f"SIM_ENT_{idx:03d}",
+                "jurisdiction_exchange": jx,
+                "primary_symbol": f"SYM{idx:03d}",
+                "sampling_stratum_id": sid,
+                "side": side,
+                "ipo_date": "2010-01-01",
+                "delisting_date": "2019-06-01" if sid == "S05_tw_delisted" else "",
+                "active_or_delisted": "delisted" if sid == "S05_tw_delisted" else "active",
+            })
+
+        nest1, samp1 = build_stage4_test_side_sample_draws(
+            sim_em, master_seed="20261211", tw_test_per_stratum=3, us_vc_target=2, us_non_vc_per_stratum=1
+        )
+        nest2, samp2 = build_stage4_test_side_sample_draws(
+            sim_em, master_seed="20261211", tw_test_per_stratum=3, us_vc_target=2, us_non_vc_per_stratum=1
+        )
+        self.assertEqual(nest1, nest2)
+        self.assertEqual(samp1, samp2)
+        self.assertEqual(len(nest1), 12)  # 60 / 5 locked_test_company rows
+        self.assertTrue(all(r["side"] == "locked_test_company" for r in nest1))
+        self.assertTrue(all(r["side"] == "locked_test_company" for r in samp1))
+        self.assertEqual(len(samp1), 8)  # 3 + 3 TW + 2 US
+
+        # Stage 4 frozen manifest overwrite guards MUST raise LockViolationError
+        for frozen_name in ("gate2_parameters_v1.json", "stage4_nested_draw_order_test_v1.tsv", "stage4_test_side_sample_v1.tsv"):
+            with self.assertRaises(LockViolationError):
+                assert_not_frozen_overwrite(Path("/tmp") / frozen_name)
+
+        # Training expansion planner prioritizes pre-2019 S05 delisted buffer first, then round-robin wave 2
+        train_nest = [
+            {
+                "entity_id": f"TW_T{i:02d}",
+                "jurisdiction_exchange": "TW",
+                "primary_symbol": f"90{i:02d}",
+                "sampling_stratum_id": "S05_tw_delisted",
+                "side": "train_company",
+                "stratum_draw_rank": str(i + 1),
+                "ipo_date": "2010-01-01" if i < 6 else "2020-01-01",
+                "delisting_date": "2015-05-01" if i < 6 else "2022-05-01",
+            }
+            for i in range(10)
+        ]
+        plan = plan_stage4_tw_train_expansion(
+            train_nest, fetched_tw_syms=["9000"], target_pre19_per_stratum=2, delisted_pre19_buffer=2, target_total_per_stratum=8
+        )
+        waves = [r["expansion_wave"] for r in plan]
+        self.assertEqual(waves[:3], ["wave1_pre19_n_min_fill"] * 3)  # goal = 2+2 = 4, already have 1 -> 3 needed in wave 1
+        self.assertEqual(waves[3:], ["wave2_round_robin_scaleup"] * 4)  # total goal 8 - 1 existing - 3 wave1 = 4
+
+    def test_stage4_twse_mi_index_bwibbu_and_anchor_option1_repair_simulated(self):
+        # SIMULATED TWSE MI_INDEX payload (`tables` schema) + BWIBBU_d payload (7-col schema) + TWT49U BVPS/EPS
+        sim_mi = {
+            "stat": "OK",
+            "date": "20150130",
+            "tables": [
+                {"fields": ["指數", "收盤指數"], "data": [["發行量加權股價指數", "9,361.91"]]},
+                {
+                    "fields": ["證券代號", "證券名稱", "成交股數", "開盤價", "最高價", "最低價", "收盤價"],
+                    "data": [["9991", "SIM CORP", "1,000,000", "50.00", "52.00", "49.50", "51.20"]],
+                },
+            ],
+        }
+        stocks, mmeta = parse_twse_mi_index_payload(sim_mi)
+        self.assertIn("9991", stocks)
+        self.assertAlmostEqual(stocks["9991"]["close"], 51.20, places=6)
+        self.assertAlmostEqual(mmeta["taiex_close"], 9361.91, places=4)
+
+        sim_bw = {
+            "stat": "OK",
+            "fields": ["證券代號", "證券名稱", "殖利率(%)", "股利年度", "本益比", "股價淨值比", "財報年/季"],
+            "data": [["9991", "SIM CORP", "4.50", "103", "12.50", "2.00", "103/3"]],
+        }
+        bw = parse_twse_bwibbu_payload(sim_bw)
+        self.assertAlmostEqual(bw["9991"]["book_to_market"], 0.50, places=6)
+        self.assertAlmostEqual(bw["9991"]["earnings_yield"], 0.08, places=6)
+        self.assertAlmostEqual(bw["9991"]["div_yield_pct"], 4.50, places=6)
+
+        sim_twt = [{
+            "stat": "OK",
+            "fields": ["資料日期", "股票代號", "權/息", "最近一次申報每股 (單位)淨值", "最近一次申報每股 (單位)盈餘"],
+            "data": [["104年06月15日", "9991", "息", "25.50", "3.20"]],
+        }]
+        bv_map = parse_twse_twt49u_bvps_eps(sim_twt)
+        self.assertEqual(bv_map["9991"], [("2015-06", 25.50, 3.20)])
+
+        # SIMULATED FMSRFK with 3 months: month 1 has MI_INDEX close, month 2 has corrupted negative VWAP (repaired via TradeValue/TradeVolume) and no MI_INDEX close, month 3 has MI_INDEX close -> checks Anchor Option 1 + fallback + repair + implied shares
+        sim_fms = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["104", "1", "55.00", "48.00", "50.00", "500,000,000", "10,000,000", "2.00"],
+                ["104", "2", "58.00", "51.00", "-12.50", "540,000,000", "10,000,000", "2.50"],
+                ["104", "3", "60.00", "53.00", "56.00", "560,000,000", "10,000,000", "2.00"],
+            ],
+        }]
+        rows, diag = compute_split_only_adjusted_tw_entries(
+            sim_fms,
+            [],
+            mi_close_by_month={"2015-01": 51.20, "2015-03": 57.50},
+        )
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(diag["neg_vwap_repaired"], 1)
+        self.assertEqual(diag["mi_close_count"], 2)
+        self.assertEqual(diag["vwap_fallback_count"], 1)
+        # Month 1: raw_close = MI_INDEX 51.20, implied shares = 10M / 0.02 = 500M
+        self.assertAlmostEqual(rows[0]["raw_close"], 51.20, places=6)
+        self.assertAlmostEqual(rows[0]["implied_shares_fmsrfk"], 500_000_000.0, places=2)
+        # Month 2: anchor is prior month's MI_INDEX close (51.20) -> prior_month_split_only_close; own close falls back to repaired VWAP 540M/10M = 54.00
+        self.assertEqual(rows[1]["anchor_basis"], "prior_month_split_only_close")
+        self.assertAlmostEqual(rows[1]["adj_anchor_prior_close"], 51.20, places=6)
+        self.assertAlmostEqual(rows[1]["raw_vwap"], 54.00, places=6)
+        self.assertAlmostEqual(rows[1]["raw_close"], 54.00, places=6)
+        # Month 3: prior month (2015-02) fell back to VWAP -> anchor_basis explicitly flags VWAP fallback!
+        self.assertEqual(rows[2]["anchor_basis"], "prior_month_twse_split_only_vwap")
+        self.assertAlmostEqual(rows[2]["adj_anchor_prior_close"], 54.00, places=6)
+
+    def test_stage4_parsers_welch_goyal_cbc_fed_xml_kf_oecd_and_option_b_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            # 1. SIMULATED Welch-Goyal minimal .xlsx with forbidden FRED/Bloomberg columns (lty, ltr, corpr)
+            wg_p = td / "sim_wg.xlsx"
+            sheet_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+                '<row r="1">'
+                '<c r="A1" t="inlineStr"><is><t>yyyymm</t></is></c>'
+                '<c r="B1" t="inlineStr"><is><t>AAA</t></is></c>'
+                '<c r="C1" t="inlineStr"><is><t>BAA</t></is></c>'
+                '<c r="D1" t="inlineStr"><is><t>svar</t></is></c>'
+                '<c r="E1" t="inlineStr"><is><t>ntis</t></is></c>'
+                '<c r="F1" t="inlineStr"><is><t>lty</t></is></c>'
+                '<c r="G1" t="inlineStr"><is><t>ltr</t></is></c>'
+                '<c r="H1" t="inlineStr"><is><t>corpr</t></is></c>'
+                '</row>'
+                '<row r="2">'
+                '<c r="A2"><v>201501</v></c>'
+                '<c r="B2"><v>0.035</v></c>'
+                '<c r="C2"><v>0.045</v></c>'
+                '<c r="D2"><v>0.0021</v></c>'
+                '<c r="E2"><v>0.012</v></c>'
+                '<c r="F2"><v>0.025</v></c>'
+                '<c r="G2"><v>0.010</v></c>'
+                '<c r="H2"><v>0.015</v></c>'
+                '</row>'
+                '</sheetData></worksheet>'
+            )
+            with zipfile.ZipFile(wg_p, "w") as zf:
+                zf.writestr("xl/worksheets/sheet1.xml", sheet_xml)
+            wg = load_welch_goyal_monthly(wg_p)
+            for forb in WELCH_GOYAL_FORBIDDEN_COLS:
+                self.assertNotIn(forb, wg)
+            self.assertAlmostEqual(wg["wg_baa_aaa_spread"]["2015-01"], 1.0, places=6)
+            self.assertAlmostEqual(wg["wg_svar"]["2015-01"], 0.0021, places=6)
+            self.assertAlmostEqual(wg["wg_ntis"]["2015-01"], 0.012, places=6)
+
+            # 2. SIMULATED Taiwan CBC SDMX-JSON
+            cbc_p = td / "sim_cbc.json"
+            cbc_p.write_text(json.dumps({
+                "data": {
+                    "structure": {"dim0": [{"data": "M2"}], "dim1": [{"data": "YoY"}]},
+                    "dataSets": [["2015M01", "6.15"], ["201502", "6.40"]],
+                }
+            }), encoding="utf-8")
+            cols, cbc_mp = load_cbc_taiwan_table(cbc_p)
+            self.assertEqual(cols, ["M2 | YoY"])
+            self.assertAlmostEqual(cbc_mp["M2 | YoY"]["2015-01"], 6.15, places=6)
+            self.assertAlmostEqual(cbc_mp["M2 | YoY"]["2015-02"], 6.40, places=6)
+
+            # 3. SIMULATED Fed DDP XML zip (monthly YYYY-MM-DD & quarterly YYYY-Q#)
+            fed_p = td / "sim_fed.zip"
+            fed_xml = (
+                '<root>'
+                '<Series SERIES_NAME="RIFLGFCY02_N.M">'
+                '<Obs TIME_PERIOD="2015-01-31" OBS_VALUE="0.55"/>'
+                '<Obs TIME_PERIOD="2015-02-28" OBS_VALUE="ND"/>'
+                '</Series>'
+                '<Series SERIES_NAME="SUBLPDCILS_N.Q">'
+                '<Obs TIME_PERIOD="2015-Q1" OBS_VALUE="12.5"/>'
+                '</Series>'
+                '</root>'
+            )
+            with zipfile.ZipFile(fed_p, "w") as zf:
+                zf.writestr("H15_data.xml", fed_xml)
+            fd = load_fed_ddp_xml_series(fed_p, ("RIFLGFCY02_N.M", "SUBLPDCILS_N.Q"))
+            self.assertAlmostEqual(fd["RIFLGFCY02_N.M"]["2015-01"], 0.55, places=6)
+            self.assertNotIn("2015-02", fd["RIFLGFCY02_N.M"])
+            self.assertAlmostEqual(fd["SUBLPDCILS_N.Q"]["2015-03"], 12.5, places=6)
+
+            # 4. SIMULATED Kenneth French CSV zip with -99.99 missing & Annual Factors block after blank line
+            kf_p = td / "sim_kf.zip"
+            kf_csv = (
+                "SIMULATED Fama-French Factors\n"
+                "\n"
+                ",Mkt-RF,SMB,HML,RMW,CMA,RF\n"
+                "201501,1.25,-0.50,-99.99,0.30,0.10,0.01\n"
+                "201502,2.10,0.40,0.20,0.15,-0.05,0.01\n"
+                "\n"
+                "Annual Factors: January-December\n"
+                "2015,10.0,1.0,2.0,3.0,4.0,0.1\n"
+            )
+            with zipfile.ZipFile(kf_p, "w") as zf:
+                zf.writestr("factors.csv", kf_csv)
+            kf = load_ken_french_monthly_zip(kf_p)
+            self.assertEqual(sorted(kf.keys()), ["2015-01", "2015-02"])
+            self.assertNotIn("HML", kf["2015-01"])  # -99.99 stripped as missing
+            self.assertAlmostEqual(kf["2015-02"]["Mkt-RF"], 2.10, places=6)
+
+            # 5. SIMULATED OECD CLI, ECB CISS & Treasury Avg IR
+            oecd_p = td / "sim_oecd.csv"
+            oecd_p.write_text("REF_AREA,TIME_PERIOD,OBS_VALUE\nUSA,2015-01,100.4\nEA19,2015-01,99.8\n", encoding="utf-8")
+            oecd = load_oecd_cli_multi(oecd_p)
+            self.assertAlmostEqual(oecd["US"]["2015-01"], 100.4, places=6)
+            self.assertAlmostEqual(oecd["XM"]["2015-01"], 99.8, places=6)
+
+            ciss_p = td / "sim_ciss.csv"
+            ciss_p.write_text("TIME_PERIOD,OBS_VALUE\n2015-01-02,0.10\n2015-01-05,0.20\n", encoding="utf-8")
+            self.assertAlmostEqual(load_ecb_ciss_monthly(ciss_p)["2015-01"], 0.15, places=9)
+
+            tr_p = td / "sim_tr.json"
+            tr_p.write_text(json.dumps({
+                "data": [
+                    {"security_desc": "Treasury Notes", "record_date": "2015-01-31", "avg_interest_rate_amt": "2.05"},
+                    {"security_desc": "Treasury Bills", "record_date": "2015-01-31", "avg_interest_rate_amt": "0.10"},
+                ]
+            }), encoding="utf-8")
+            self.assertAlmostEqual(load_treasury_avg_ir_notes(tr_p)["2015-01"], 2.05, places=6)
+
+        # 6. Option B strict completed-quarter & completed-year enforcement on Stage 4 Fed quarterly + IMF annual columns
+        base_cols = {
+            "bis_credit_priv_gdp_adj_a": "150", "bis_credit_gap_adj_a": "1.0", "bis_dsr_priv": "14.0", "bis_credit_period_end": "2015-03",
+            "bis_spp_yoy_pct": "3.0", "bis_spp_period_end": "2015-03",
+            "us_corp_profits_bn": "2000", "us_corp_profits_12m_pct": "5.0", "us_corp_profits_period_end": "2015-03",
+            "us_sloos_ci_tightening": "10.0", "us_chgdel_all_loans_pct": "2.1", "us_fed_dsr_pct": "9.8", "us_fed_q_period_end": "2015-03",
+            "imf_cpi_annual_pct": "1.5", "imf_gov_debt_gdp": "104.0", "imf_real_gdp_growth": "2.7", "imf_current_account_gdp": "-2.2",
+            "imf_unemp_rate": "5.3", "imf_gdp_per_capita_usd": "56000", "imf_gdp_per_capita_yoy_pct": "3.1",
+            "imf_gdp_per_capita_ppp": "56000", "imf_gov_revenue_gdp": "31.0", "imf_gov_balance_gdp": "-3.5",
+            "imf_priv_debt_gdp": "195.0", "imf_hh_debt_gdp": "79.0", "imf_nfc_debt_gdp": "116.0",
+            "imf_annual_period_end": "2015-12",
+        }
+        prior_yr_row = dict(base_cols, bis_credit_period_end="2014-12", bis_spp_period_end="2014-12", us_corp_profits_period_end="2014-12", us_fed_q_period_end="2014-12", us_sloos_ci_tightening="-5.0", imf_unemp_rate="6.2", imf_priv_debt_gdp="190.0", imf_annual_period_end="2014-12")
+        lookup = {
+            ("US", "2014-12"): prior_yr_row,
+            ("US", "2015-02"): base_cols,
+        }
+        opt_b, _ = _select_macro_row_option_b(lookup, "US", "2015-02")
+        # In 2015-02, 2015-Q1 (2015-03) and 2015 annual (2015-12) have NOT ended yet -> MUST attach 2014-12 values!
+        self.assertEqual(opt_b["us_fed_q_period_end"], "2014-12")
+        self.assertEqual(opt_b["us_sloos_ci_tightening"], "-5.0")
+        self.assertEqual(opt_b["imf_annual_period_end"], "2014-12")
+        self.assertEqual(opt_b["imf_unemp_rate"], "6.2")
+        self.assertEqual(opt_b["imf_priv_debt_gdp"], "190.0")
+
+    def test_stage4_sec_extra_concepts_and_ratios_simulated(self):
+        # SIMULATED 2-year SEC companyfacts verifying all 13 Stage 4 untapped XBRL tags + ratios + 12m growth
+        def _mk_obs(v20, v21):
+            return [
+                {"form": "10-K", "end": "2020-12-31", "start": "2020-01-01", "fy": 2020, "fp": "FY", "filed": "2021-02-15", "val": v20},
+                {"form": "10-K", "end": "2021-12-31", "start": "2021-01-01", "fy": 2021, "fp": "FY", "filed": "2022-02-15", "val": v21},
+            ]
+        sim_cf = {
+            "facts": {
+                "dei": {
+                    "EntityCommonStockSharesOutstanding": {"units": {"shares": _mk_obs(100.0, 110.0)}},
+                    "EntityPublicFloat": {"units": {"USD": _mk_obs(900.0, 1200.0)}},
+                },
+                "us-gaap": {
+                    "Assets": {"units": {"USD": _mk_obs(1000.0, 1200.0)}},
+                    "StockholdersEquity": {"units": {"USD": _mk_obs(400.0, 500.0)}},
+                    "Revenues": {"units": {"USD": _mk_obs(500.0, 600.0)}},
+                    "CostOfRevenue": {"units": {"USD": _mk_obs(200.0, 240.0)}},
+                    "OperatingIncomeLoss": {"units": {"USD": _mk_obs(100.0, 120.0)}},
+                    "NetIncomeLoss": {"units": {"USD": _mk_obs(80.0, 100.0)}},
+                    "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": _mk_obs(110.0, 140.0)}},
+                    "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": _mk_obs(30.0, 20.0)}},
+                    "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": _mk_obs(150.0, 240.0)}},
+                    "LongTermDebtNoncurrent": {"units": {"USD": _mk_obs(200.0, 260.0)}},
+                    "ShortTermBorrowings": {"units": {"USD": _mk_obs(50.0, 40.0)}},
+                    "InterestExpense": {"units": {"USD": _mk_obs(10.0, 12.0)}},
+                    "DepreciationDepletionAndAmortization": {"units": {"USD": _mk_obs(25.0, 30.0)}},
+                    "ResearchAndDevelopmentExpense": {"units": {"USD": _mk_obs(40.0, 60.0)}},
+                    "PaymentsForRepurchaseOfCommonStock": {"units": {"USD": _mk_obs(15.0, 25.0)}},
+                    "StockRepurchasedDuringPeriodShares": {"units": {"shares": _mk_obs(2.0, 3.0)}},
+                    "AssetsCurrent": {"units": {"USD": _mk_obs(300.0, 400.0)}},
+                    "LiabilitiesCurrent": {"units": {"USD": _mk_obs(150.0, 200.0)}},
+                    "EarningsPerShareDiluted": {"units": {"USD/shares": _mk_obs(0.80, 0.91)}},
+                    "ShareBasedCompensationArrangementByShareBasedPaymentAwardFairValueAssumptionsExpectedVolatilityRate": {
+                        "units": {"pure": _mk_obs(0.32, 0.35)}
+                    },
+                },
+            }
+        }
+        frows, _ = parse_sec_companyfacts_for_entity("SIM_US_1", "0000000001", sim_cf)
+        self.assertEqual(len(frows), 2)
+        r21 = frows[1]
+        # Gross profit = 600 - 240 = 360 -> gross_profitability = 360 / 1200 = 0.30
+        self.assertAlmostEqual(float(r21["gross_profitability"]), 0.30, places=6)
+        # EBITDA = 120 + 30 = 150 -> ebitda_margin = 150 / 600 = 0.25
+        self.assertAlmostEqual(float(r21["ebitda_margin"]), 0.25, places=6)
+        # Interest coverage = 120 / 12 = 10.0; current_ratio = 400 / 200 = 2.0
+        self.assertAlmostEqual(float(r21["interest_coverage"]), 10.0, places=6)
+        self.assertAlmostEqual(float(r21["current_ratio"]), 2.0, places=6)
+        # FCF = 140 - 20 = 120 -> fcf_to_assets = 120 / 1200 = 0.10; accruals = (100 - 140)/1200 = -1/30
+        self.assertAlmostEqual(float(r21["fcf_to_assets"]), 0.10, places=6)
+        self.assertAlmostEqual(float(r21["accruals_to_assets"]), -40.0 / 1200.0, places=6)
+        # Net debt = (260 + 40 - 240) = 60 -> net_debt_to_assets = 60 / 1200 = 0.05
+        self.assertAlmostEqual(float(r21["net_debt_to_assets"]), 0.05, places=6)
+        self.assertAlmostEqual(float(r21["roe"]), 100.0 / 500.0, places=6)
+        self.assertAlmostEqual(float(r21["rd_to_assets"]), 60.0 / 1200.0, places=6)
+        self.assertAlmostEqual(float(r21["expected_vol"]), 0.35, places=6)
+        self.assertAlmostEqual(float(r21["eps_diluted"]), 0.91, places=6)
+        # 12m growth: assets 1200/1000 - 1 = 0.20, revenue 600/500 - 1 = 0.20, shares log(110/100)
+        self.assertAlmostEqual(float(r21["asset_growth_12m"]), 0.20, places=6)
+        self.assertAlmostEqual(float(r21["revenue_growth_12m"]), 0.20, places=6)
+        self.assertAlmostEqual(float(r21["share_issuance_12m"]), math.log(110.0 / 100.0), places=6)
+
+
+class TestCalibrationDiagnostics(unittest.TestCase):
+    """SIMULATED and MADE-UP verification tests for core/calibration_diagnostics.py."""
+
+    @staticmethod
+    def _has_scientific_stack():
+        import importlib.util
+        return all(importlib.util.find_spec(p) is not None for p in ("numpy", "scipy", "sklearn"))
+
+    def test_load_refuses_locked_test_and_private_identifier_guard(self):
+        from core.calibration_diagnostics import assert_no_private_identifiers, load_open_q1_tier2_h1_and_tw_entries
+
+        assert_no_private_identifiers({"ok": [1, 2, {"summary": "no secrets or entity keys"}]})
+        with self.assertRaises(LockViolationError):
+            assert_no_private_identifiers({"nested": {"raw_close": 12.34}})
+        with self.assertRaises(LockViolationError):
+            assert_no_private_identifiers({"nested": ["ok", "leaked E_TW_0001 string"]})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "processed" / "aligned_base").mkdir(parents=True)
+            (d / "processed" / "locks").mkdir(parents=True)
+            (d / "processed" / "aligned_base" / "aligned_tier2_train.tsv").write_text(
+                "entity_id\tside\thorizon_months\tcutoff_2018_pair_role\ttarget_status\tbuy_month\tsell_month\n"
+                "SIM_1\tlocked_test_company\t1\tin_cutoff_train_pair\tobserved_full_month\t2015-01\t2015-02\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(LockViolationError):
+                load_open_q1_tier2_h1_and_tw_entries(d)
+
+    def test_calibration_metrics_classifications_simulated(self):
+        if not self._has_scientific_stack():
+            self.skipTest("numpy/scipy/sklearn unavailable in sandbox interpreter")
+        import numpy as np
+        from core.calibration_diagnostics import compute_calibration_metrics
+
+        n = 4_000
+        # 1. Exact uniform grid -> calibrated
+        u_cal = (np.arange(n, dtype=np.float64) + 0.5) / n
+        r_cal = compute_calibration_metrics(u_cal)
+        self.assertEqual(r_cal["calibration_verdict"], "calibrated")
+
+        # 2. Overconfident (concentrated in tails near 0 and 1, away from 0.5)
+        u_over = np.concatenate([np.full(400, 0.01), np.linspace(0.06, 0.94, 3_200), np.full(400, 0.99)])
+        r_over = compute_calibration_metrics(u_over)
+        self.assertIn(r_over["calibration_verdict"], ("overconfident", "overconfident_in_tails_underconfident_in_center"))
+
+        # 3. Overconfident in tails + underconfident in center (heavy-tail mismatch)
+        u_mix = np.concatenate([np.full(260, 0.01), np.full(260, 0.99), np.full(2_480, 0.45), np.linspace(0.06, 0.94, 1_000)])
+        r_mix = compute_calibration_metrics(u_mix)
+        self.assertEqual(r_mix["calibration_verdict"], "overconfident_in_tails_underconfident_in_center")
+
+        # 4. Underconfident (compressed inside [0.15, 0.85])
+        u_under = np.linspace(0.15, 0.85, n)
+        r_under = compute_calibration_metrics(u_under)
+        self.assertEqual(r_under["calibration_verdict"], "underconfident")
+
+    def test_heavy_tailed_m_and_scale_coupled_mw_simulated(self):
+        if not self._has_scientific_stack():
+            self.skipTest("numpy/scipy/sklearn unavailable in sandbox interpreter")
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.calibration_diagnostics import (
+            _fit_joint_mw_model_fold,
+            _score_joint_mw_model_fold,
+            benchmark_joint_mw_dependence,
+            benchmark_m_distributions,
+            benchmark_w_distributions_and_skew,
+            run_simulated_null_calibration_check,
+        )
+
+        # Build SIMULATED 25-company x 48-month panel with scale-coupled heavy-tailed m | w and LogNormal w + 2 zeros
+        rng = np.random.default_rng(20261214)
+        n_cos = 25
+        n_mos = 48
+        em_rows = []
+        t2_rows = []
+        for c_i in range(n_cos):
+            eid = f"SIM_TW_{c_i:03d}"
+            em_rows.append({"entity_id": eid, "side": "train_company", "sampling_stratum_id": "SIM_S0", "jurisdiction_exchange": "TW", "delisting_date": ""})
+        for c_i in range(n_cos):
+            eid = f"SIM_TW_{c_i:03d}"
+            fold = (c_i % 5) + 1
+            for t in range(n_mos):
+                yr = 2012 + (t // 12)
+                mo = (t % 12) + 1
+                ym = f"{yr:04d}-{mo:02d}"
+                z_val = float(rng.normal(-2.0, 0.55))
+                w_val = 0.0 if (c_i < 2 and t == 0) else math.exp(z_val)
+                sig_m = math.exp(-2.6 + 0.75 * ((z_val + 2.0) / 0.55))
+                m_val = float(sig_m * sp_stats.t.rvs(df=4.0, random_state=rng))
+                t2_rows.append({
+                    "entity_id": eid,
+                    "side": "train_company",
+                    "train_cv_fold": str(fold),
+                    "sampling_stratum_id": "SIM_S0",
+                    "jurisdiction_exchange": "TW",
+                    "home_economy_iso2": "TW",
+                    "buy_month": ym,
+                    "sell_month": ym,
+                    "month": ym,
+                    "m_direction": str(m_val),
+                    "w_gap": str(w_val),
+                    "lag1_w_gap": str(abs(float(rng.normal(0.15, 0.05)))),
+                    "trailing_12m_div_yield": str(abs(float(rng.normal(0.03, 0.01)))),
+                    "imf_cpi_annual_pct": "1.2",
+                    "imf_gov_debt_gdp": "35.0",
+                    "bis_real_eer_broad": "100.0",
+                    "imf_current_account_gdp": "12.0",
+                })
+
+        # 1. Suite 2A: Student-t beats Normal on heavy-tailed scale-mixed df=4 simulated data (higher Score & smaller overall PIT/calibration error)
+        res_m = benchmark_m_distributions(t2_rows, em_rows)
+        tb_m = res_m["unconditional_all_q1"]["splits"]["purged_time_block"]
+        self.assertGreater(tb_m["m_student_t"]["ipw_m_score"], tb_m["m_normal"]["ipw_m_score"])
+        self.assertLess(tb_m["m_student_t"]["calibration"]["mean_abs_cal_error_50_95"], tb_m["m_normal"]["calibration"]["mean_abs_cal_error_50_95"])
+        self.assertLess(tb_m["m_student_t"]["calibration"]["pit_ks_stat"], tb_m["m_normal"]["calibration"]["pit_ks_stat"])
+
+        # 2. Suite 2B: scale-coupled Student-t beats indep_normal on Score & high-w tail calibration + exact proper conditional density integral == 1.0 check
+        res_j = benchmark_joint_mw_dependence(t2_rows[:n_cos * n_mos], em_rows)
+        tb_j = res_j["joint_density_benchmarks"]["unconditional_all_q1"]["splits"]["purged_time_block"]
+        self.assertGreater(tb_j["scale_coupled_student_t_hurdle_ln"]["ipw_joint_score"], tb_j["indep_normal_hurdle_ln"]["ipw_joint_score"])
+        self.assertGreater(
+            tb_j["scale_coupled_student_t_hurdle_ln"]["regime_m_calibration"]["high_w"]["coverages"]["95pct"]["empirical"],
+            tb_j["indep_normal_hurdle_ln"]["regime_m_calibration"]["high_w"]["coverages"]["95pct"]["empirical"],
+        )
+        m_all = np.array([float(r["m_direction"]) for r in t2_rows], dtype=np.float64)
+        w_all = np.array([float(r["w_gap"]) for r in t2_rows], dtype=np.float64)
+        mod_sc = _fit_joint_mw_model_fold(np.zeros((len(m_all), 0)), m_all, w_all, "scale_coupled_student_t_hurdle_ln")
+        m_grid = np.linspace(-2.5, 2.5, 5_001)
+        sc_grid = _score_joint_mw_model_fold(mod_sc, np.zeros((len(m_grid), 0)), m_grid, np.full_like(m_grid, 0.18))
+        pdf_m_given_w = np.power(10.0, sc_grid["m_given_w_log10"])
+        self.assertAlmostEqual(float(np.trapezoid(pdf_m_given_w, m_grid)), 1.0, places=3)
+
+        # 3. Suite 2C: Hurdle-LogNormal +5% zero shift strictly smaller in magnitude than Shifted-LogNormal (c=0.001)
+        res_w = benchmark_w_distributions_and_skew(t2_rows, em_rows)
+        tb_w = res_w["splits"]["purged_time_block"]
+        self.assertLess(abs(tb_w["hurdle_lognormal"]["like_for_like_shift_on_pos_w"]), abs(tb_w["shifted_lognormal_c0001"]["like_for_like_shift_on_pos_w"]))
+        # Verify analytical delta_log10(1 - p0) matches actual +5% zero shift within 0.001 Score units
+        self.assertAlmostEqual(tb_w["hurdle_lognormal"]["like_for_like_shift_on_pos_w"], res_w["analytical_5pct_zero_delta_log10_1mp0"], places=2)
+
+        # 4. Suite 2D: SIMULATED null calibration small fast run
+        null_res = run_simulated_null_calibration_check(master_seed="20261211", n_worlds=5, n_placebo=20, n_companies=12, n_months=25)
+        self.assertEqual(null_res["data_origin"], "SIMULATED")
+        self.assertEqual(null_res["n_worlds"], 5)
 
 
 if __name__ == "__main__":

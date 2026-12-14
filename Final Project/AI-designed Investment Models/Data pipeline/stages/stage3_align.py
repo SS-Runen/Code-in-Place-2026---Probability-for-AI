@@ -1,6 +1,6 @@
-"""Stage 3 (`align-entries`) execution: split-only monthly price alignment, intra-month split and partial-month detection, historical cutoff-safe SEC filer status, ASC 842/606 fundamentals, G1-21 macro alignment, and Tier 1 / Tier 2 canonical `aligned_base/` tables (strictly train_company only, zero canonical imputation, zero individual prices printed).
+"""Stage 3/4 (`align-entries`) execution: split-only monthly price alignment (including TWSE `MI_INDEX` month-end closing prices under working Anchor Option 1 with transparent VWAP fallback and negative-VWAP repair, `FMSRFK` empirical implied shares, and `BWIBBU_d`/`TWT49U` valuation ratios), intra-month split and partial-month detection, historical cutoff-safe SEC filer status, ASC 842/606 + Stage 4 SEC XBRL fundamentals, G1-21 + Stage 4 primary Fed Board/CBC/OECD/IMF/Treasury/ECB/BLS/academic macro alignment, and Tier 1 / Tier 2 canonical `aligned_base/` tables (strictly train_company only, zero canonical imputation, zero individual prices printed).
 
-Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.1, 0.2, 4, 10, 13.1, 13.2, 18, and 20, including all verified Stage 3 audit contracts (S-9 historical SEC filer status from recent+archived submissions.zip files, S-10 TWSE Oct 2008 3.5% down-limit and per-company ASC 842 fiscal-year adoption flags, S-12 split-only anchors never using Alpha Vantage adjusted close plus intra-month split H/L contamination guard and <=2026-11 window filter, M2-only money supply, BIS TC_ADJUST='A' credit, and G1-21 3-tier deflation metadata).
+Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.1, 0.2, 4, 10, 13.1, 13.2, 18, and 20 (including Section 20.3 Option A), with all verified Stage 3/4 audit contracts (S-9 historical SEC filer status from recent+archived submissions.zip files, S-10 TWSE Oct 2008 3.5% down-limit and per-company ASC 842 fiscal-year adoption flags, S-12 split-only anchors never using Alpha Vantage adjusted close plus intra-month split H/L contamination guard and <=2026-11 window filter, M2-only money supply, BIS TC_ADJUST='A' credit, Welch-Goyal `lty`/`ltr`/`corpr` exclusion, and G1-21 3-tier deflation metadata).
 """
 import csv
 import datetime
@@ -32,6 +32,19 @@ from core.locks import (
 from core.retention import decide_batch_overwrite_action
 from core.run_record import build_run_record_dict, sha256_file, write_run_record
 from core.scoring import compute_midpoint_and_gap_target
+from core.stage4_parsers import (
+    load_cbc_taiwan_table,
+    load_ecb_ciss_monthly,
+    load_epu_monthly,
+    load_fed_ddp_xml_series,
+    load_fed_tips_monthly,
+    load_gpr_monthly,
+    load_ken_french_monthly_zip,
+    load_oecd_cli_multi,
+    load_shiller_cape_monthly,
+    load_treasury_avg_ir_notes,
+    load_welch_goyal_monthly,
+)
 from core.streams import canonical_sort_records
 from core.units import format_safe_aggregate_summary
 from stages.stage1 import DOMESTIC_ANNUAL_FORMS, FOREIGN_ANNUAL_FORMS, SEC_ANCHOR_CONCEPTS
@@ -40,6 +53,7 @@ from stages.stage3_lock_and_fetch import (
     count_locked_test_files_on_disk,
     find_reused_primary_symbols,
 )
+from stages.stage4_scale_up import parse_twse_bwibbu_payload, parse_twse_mi_index_payload
 
 TIER2_HORIZONS_LOCKED = (1, 12, 36, 60)
 CUTOFF_2018 = "2018-12"
@@ -65,6 +79,53 @@ DIVIDENDS_PAID_TAGS = (
     ("us-gaap", "PaymentsOfDividendsCommonStock"),
     ("ifrs-full", "DividendsPaidClassifiedAsFinancingActivities"),
 )
+# Stage 4 Option A untapped SEC XBRL concepts already present in raw/sec_bulk/companyfacts.zip (Entry 202)
+SEC_EXTRA_CONCEPTS = {
+    "public_float": (("dei", "EntityPublicFloat"),),
+    "gross_profit": (("us-gaap", "GrossProfit"), ("ifrs-full", "GrossProfit")),
+    "cost_of_revenue": (
+        ("us-gaap", "CostOfRevenue"),
+        ("us-gaap", "CostOfGoodsAndServicesSold"),
+        ("us-gaap", "CostOfGoodsSold"),
+        ("ifrs-full", "CostOfSales"),
+    ),
+    "interest_expense": (
+        ("us-gaap", "InterestExpense"),
+        ("us-gaap", "InterestExpenseDebt"),
+        ("us-gaap", "InterestExpenseNonoperating"),
+        ("ifrs-full", "FinanceCosts"),
+    ),
+    "da": (
+        ("us-gaap", "DepreciationDepletionAndAmortization"),
+        ("us-gaap", "DepreciationAndAmortization"),
+        ("us-gaap", "Depreciation"),
+    ),
+    "rd_expense": (
+        ("us-gaap", "ResearchAndDevelopmentExpense"),
+        ("ifrs-full", "ResearchAndDevelopmentExpense"),
+    ),
+    "buybacks_cash": (
+        ("us-gaap", "PaymentsForRepurchaseOfCommonStock"),
+        ("us-gaap", "StockRepurchasedDuringPeriodValue"),
+        ("ifrs-full", "PaymentsToAcquireOrRedeemEntitysShares"),
+    ),
+    "repurchased_shares": (
+        ("us-gaap", "StockRepurchasedDuringPeriodShares"),
+        ("us-gaap", "TreasuryStockSharesAcquired"),
+    ),
+    "assets_current": (("us-gaap", "AssetsCurrent"), ("ifrs-full", "CurrentAssets")),
+    "liab_current": (("us-gaap", "LiabilitiesCurrent"), ("ifrs-full", "CurrentLiabilities")),
+    "short_term_debt": (
+        ("us-gaap", "ShortTermBorrowings"),
+        ("us-gaap", "DebtCurrent"),
+        ("us-gaap", "LongTermDebtCurrent"),
+    ),
+    "eps_diluted": (("us-gaap", "EarningsPerShareDiluted"), ("ifrs-full", "DilutedEarningsLossPerShare")),
+    "expected_vol": (
+        ("us-gaap", "ShareBasedCompensationArrangementByShareBasedPaymentAwardFairValueAssumptionsExpectedVolatilityRate"),
+        ("us-gaap", "ShareBasedCompensationArrangementByShareBasedPaymentAwardFairValueAssumptionsExpectedVolatilityRateMinimum"),
+    ),
+}
 
 ROC_DATE_RE = re.compile(r"^(\d{2,3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日$")
 
@@ -90,7 +151,11 @@ ENTRIES_MONTHLY_COLUMNS = (
     "raw_high",
     "raw_low",
     "raw_close",
+    "raw_vwap",
     "volume",
+    "trade_value_local",
+    "monthly_turnover_pct",
+    "implied_shares_fmsrfk",
     "dividend_amount",
     "split_factor_in_month",
     "cum_split_factor_to_latest",
@@ -157,6 +222,65 @@ MACRO_PANEL_COLUMNS = (
     "deflator_to_2025_local_factor",
     "fixed_2025_fx_per_usd",
     "fixed_2025_ppp_per_usd",
+    # --- Stage 4 Option A Primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, BLS, and Academic Columns ---
+    "us_2y_cmt_yield",
+    "us_yield_curve_10y_2y",
+    "us_cp_3m_nonfin_spread",
+    "us_cp_3m_fin_spread",
+    "us_prime_tbill_spread",
+    "us_caputl_pct",
+    "us_sloos_ci_tightening",
+    "us_chgdel_all_loans_pct",
+    "us_fed_dsr_pct",
+    "us_fed_q_period_end",
+    "us_g19_cons_cred_yoy",
+    "us_h8_bank_credit_12m_pct",
+    "us_h8_ci_loans_12m_pct",
+    "us_tips_10y_real_yield",
+    "us_breakeven_10y_infl",
+    "us_payrolls_12m_pct",
+    "us_core_cpi_12m_pct",
+    "treasury_avg_ir_notes",
+    "tw_m2_12m_pct",
+    "tw_interbank_call_rate",
+    "tw_10y_gov_yield",
+    "tw_yield_curve_10y_short",
+    "tw_cp_interbank_spread",
+    "tw_corp5y_gov5y_spread",
+    "home_short_rate",
+    "home_10y_yield",
+    "home_yield_curve",
+    "home_credit_spread",
+    "home_m2_12m_pct",
+    "oecd_cli_index",
+    "ecb_ciss_monthly",
+    "imf_unemp_rate",
+    "imf_gdp_per_capita_usd",
+    "imf_gdp_per_capita_yoy_pct",
+    "imf_gdp_per_capita_ppp",
+    "imf_gov_revenue_gdp",
+    "imf_gov_balance_gdp",
+    "imf_priv_debt_gdp",
+    "imf_hh_debt_gdp",
+    "imf_nfc_debt_gdp",
+    "imf_pcps_all_12m_pct",
+    "imf_pcps_energy_12m_pct",
+    "imf_pcps_metals_12m_pct",
+    "epu_us_index",
+    "epu_global_index",
+    "gpr_global_index",
+    "gpr_home_country_index",
+    "wg_baa_aaa_spread",
+    "wg_svar",
+    "wg_ntis",
+    "shiller_cape",
+    "shiller_excess_cape_yield",
+    "kf_home_mkt_rf",
+    "kf_home_smb",
+    "kf_home_hml",
+    "kf_home_rmw",
+    "kf_home_cma",
+    "kf_us_mom",
 )
 
 SEC_FUNDAMENTALS_COLUMNS = (
@@ -194,7 +318,122 @@ SEC_FUNDAMENTALS_COLUMNS = (
     "debt_to_assets",
     "debt_ex_op_lease_to_assets_ex_rou",
     "capex_to_assets",
+    "public_float",
+    "gross_profit",
+    "interest_expense",
+    "da",
+    "rd_expense",
+    "buybacks_cash",
+    "repurchased_shares",
+    "assets_current",
+    "liab_current",
+    "short_term_debt",
+    "eps_diluted",
+    "expected_vol",
+    "gross_profitability",
+    "ebitda_margin",
+    "interest_coverage",
+    "current_ratio",
+    "cash_to_assets",
+    "net_debt_to_assets",
+    "fcf_to_assets",
+    "accruals_to_assets",
+    "roe",
+    "asset_turnover",
+    "rd_to_assets",
+    "asset_growth_12m",
+    "revenue_growth_12m",
+    "share_issuance_12m",
     "incalculable_reason",
+)
+
+STAGE4_ALIGNED_MACRO_COLS = (
+    "us_2y_cmt_yield",
+    "us_yield_curve_10y_2y",
+    "us_cp_3m_nonfin_spread",
+    "us_cp_3m_fin_spread",
+    "us_prime_tbill_spread",
+    "us_caputl_pct",
+    "us_sloos_ci_tightening",
+    "us_chgdel_all_loans_pct",
+    "us_fed_dsr_pct",
+    "us_g19_cons_cred_yoy",
+    "us_h8_bank_credit_12m_pct",
+    "us_h8_ci_loans_12m_pct",
+    "us_tips_10y_real_yield",
+    "us_breakeven_10y_infl",
+    "us_payrolls_12m_pct",
+    "us_core_cpi_12m_pct",
+    "treasury_avg_ir_notes",
+    "tw_m2_12m_pct",
+    "tw_interbank_call_rate",
+    "tw_10y_gov_yield",
+    "tw_yield_curve_10y_short",
+    "tw_cp_interbank_spread",
+    "tw_corp5y_gov5y_spread",
+    "home_short_rate",
+    "home_10y_yield",
+    "home_yield_curve",
+    "home_credit_spread",
+    "home_m2_12m_pct",
+    "oecd_cli_index",
+    "ecb_ciss_monthly",
+    "imf_unemp_rate",
+    "imf_gdp_per_capita_usd",
+    "imf_gdp_per_capita_yoy_pct",
+    "imf_gdp_per_capita_ppp",
+    "imf_gov_revenue_gdp",
+    "imf_gov_balance_gdp",
+    "imf_priv_debt_gdp",
+    "imf_hh_debt_gdp",
+    "imf_nfc_debt_gdp",
+    "imf_pcps_all_12m_pct",
+    "imf_pcps_energy_12m_pct",
+    "imf_pcps_metals_12m_pct",
+    "epu_us_index",
+    "epu_global_index",
+    "gpr_global_index",
+    "gpr_home_country_index",
+    "wg_baa_aaa_spread",
+    "wg_svar",
+    "wg_ntis",
+    "shiller_cape",
+    "shiller_excess_cape_yield",
+    "kf_home_mkt_rf",
+    "kf_home_smb",
+    "kf_home_hml",
+    "kf_home_rmw",
+    "kf_home_cma",
+    "kf_us_mom",
+)
+
+STAGE4_ALIGNED_FIRM_COLS = (
+    "anchor_basis_used",
+    "twse_div_yield_pct",
+    "monthly_turnover_pct",
+    "real_2025_usd_dollar_volume",
+    "earnings_yield",
+    "fcf_yield",
+    "buyback_yield",
+    "total_shareholder_yield",
+    "gross_profitability",
+    "ebitda_margin",
+    "interest_coverage",
+    "current_ratio",
+    "cash_to_assets",
+    "net_debt_to_assets",
+    "fcf_to_assets",
+    "accruals_to_assets",
+    "roe",
+    "asset_turnover",
+    "rd_to_assets",
+    "asset_growth_12m",
+    "revenue_growth_12m",
+    "share_issuance_12m",
+    "real_2025_usd_public_float",
+    "expected_volatility",
+    "sic_code",
+    "trailing_12m_8k_count",
 )
 
 ALIGNED_TIER1_COLUMNS = (
@@ -267,7 +506,7 @@ ALIGNED_TIER1_COLUMNS = (
     "debt_ex_op_lease_to_assets_ex_rou",
     "capex_to_assets",
     "fund_incalculable_reason",
-)
+) + STAGE4_ALIGNED_MACRO_COLS + STAGE4_ALIGNED_FIRM_COLS
 
 ALIGNED_TIER2_COLUMNS = (
     "entity_id",
@@ -330,7 +569,7 @@ ALIGNED_TIER2_COLUMNS = (
     "debt_ex_op_lease_to_assets_ex_rou",
     "capex_to_assets",
     "fund_incalculable_reason",
-)
+) + STAGE4_ALIGNED_MACRO_COLS + STAGE4_ALIGNED_FIRM_COLS
 
 
 def add_months(ym, delta):
@@ -501,7 +740,12 @@ def compute_split_only_adjusted_us_entries(monthly_adj_payload, splits_payload, 
             "raw_high": raw_high,
             "raw_low": raw_low,
             "raw_close": raw_close,
+            "raw_vwap": None,
             "volume": volume,
+            "trade_value_local": (raw_close * volume) if (volume is not None and volume >= 0.0) else None,
+            "monthly_turnover_pct": None,
+            "implied_shares_fmsrfk": None,
+            "close_is_mi_index": False,
             "dividend_amount": div_amt,
             "split_factor_in_month": sf_in_month,
             "cum_split_factor_to_latest": cum_sf,
@@ -585,14 +829,62 @@ def parse_twse_twt49u_events(twt49u_payloads):
     return events_by_code
 
 
-def compute_split_only_adjusted_tw_entries(fmsrfk_payloads, twt_events_for_code, *, ipo_date="", delisting_date="", end_month_cap=WINDOW_END_MONTH):
-    """Builds split/rights-adjusted monthly entries from TWSE FMSRFK annual JSON payloads + parsed TWT49U events.
+def parse_twse_twt49u_bvps_eps(twt49u_payloads):
+    """Extracts reported Book Value per Share (`最近一次申報每股 (單位)淨值`) and EPS (`最近一次申報每股 (單位)盈餘`) from TWSE TWT49U payloads into `{code: [(eff_ym, bvps, eps), ...]}` sorted by month. Pure function."""
+    out = {}
+    seen = set()
+    for payload in twt49u_payloads:
+        if not isinstance(payload, dict) or payload.get("stat") != "OK":
+            continue
+        fields = [str(f).strip() for f in (payload.get("fields") or [])]
+        date_i = fields.index("資料日期") if "資料日期" in fields else None
+        code_i = fields.index("股票代號") if "股票代號" in fields else None
+        bv_i = next((i for i, f in enumerate(fields) if "淨值" in f), None)
+        eps_i = next((i for i, f in enumerate(fields) if "盈餘" in f), None)
+        if date_i is None or code_i is None or (bv_i is None and eps_i is None):
+            continue
+        for row in payload.get("data") or []:
+            if not isinstance(row, list) or len(row) <= max(date_i, code_i):
+                continue
+            code = str(row[code_i]).strip().upper()
+            eff_iso = parse_roc_date_to_iso(row[date_i])
+            if not code or not eff_iso:
+                continue
+            bv = _parse_float_clean(row[bv_i]) if (bv_i is not None and bv_i < len(row)) else None
+            ep = _parse_float_clean(row[eps_i]) if (eps_i is not None and eps_i < len(row)) else None
+            if bv is None and ep is None:
+                continue
+            k = (code, eff_iso[:7])
+            if k in seen:
+                continue
+            seen.add(k)
+            out.setdefault(code, []).append((eff_iso[:7], bv, ep))
+    for code in out:
+        out[code].sort(key=lambda x: x[0])
+    return out
 
-    Uses TWSE FMSRFK monthly High (`最高價`), Low (`最低價`), and Volume-Weighted Average Price (`加權(A/B)平均價`, stored as
-    `raw_close` / `adj_close` anchor since FMSRFK publishes VWAP rather than month-end close). Pure function.
+
+def compute_split_only_adjusted_tw_entries(
+    fmsrfk_payloads,
+    twt_events_for_code,
+    *,
+    ipo_date="",
+    delisting_date="",
+    end_month_cap=WINDOW_END_MONTH,
+    mi_close_by_month=None,
+):
+    """Builds split/rights-adjusted monthly entries from TWSE FMSRFK annual JSON payloads + parsed TWT49U events + optional `MI_INDEX` month-end closing prices (Anchor Option 1 working choice, Entries 200 & 203).
+
+    - Repairs any negative/corrupted FMSRFK VWAP field via `TradeValueA / TradeVolumeB` (counting repaired & skipped rows transparently).
+    - Computes empirical monthly implied shares outstanding `TradeVolumeB / (TurnoverRatio / 100)` (0.103% median error vs official TWSE t187ap03_L).
+    - Uses `MI_INDEX` month-end closing price (`收盤價`) as `raw_close`/`adj_close` whenever available (setting `anchor_basis = 'prior_month_split_only_close'` uniformly with U.S. equities), falling back transparently to repaired FMSRFK VWAP (`prior_month_twse_split_only_vwap`) on any month without a month-end closing print (e.g., 2004-01 or Lunar New Year gaps). Pure function.
     """
+    mi_map = mi_close_by_month or {}
     by_month = {}
     dropped_out_of_window = 0
+    neg_vwap_repaired = 0
+    skipped_invalid_rows = 0
+
     for payload in fmsrfk_payloads:
         if not isinstance(payload, dict) or payload.get("stat") != "OK":
             continue
@@ -601,7 +893,9 @@ def compute_split_only_adjusted_tw_entries(fmsrfk_payloads, twt_events_for_code,
         if "年度" not in idx or "月份" not in idx or "最高價" not in idx or "最低價" not in idx:
             continue
         vwap_col = next((i for name, i in idx.items() if "平均價" in name), None)
+        val_col = next((i for name, i in idx.items() if "成交金額" in name), None)
         vol_col = next((i for name, i in idx.items() if "成交股數" in name), None)
+        turn_col = next((i for name, i in idx.items() if "週轉率" in name), None)
         for r in payload.get("data") or []:
             if not isinstance(r, list) or len(r) < 5:
                 continue
@@ -620,18 +914,37 @@ def compute_split_only_adjusted_tw_entries(fmsrfk_payloads, twt_events_for_code,
             hi = _parse_float_clean(r[idx["最高價"]])
             lo = _parse_float_clean(r[idx["最低價"]])
             vwap = _parse_float_clean(r[vwap_col]) if vwap_col is not None and vwap_col < len(r) else None
+            tval = _parse_float_clean(r[val_col]) if val_col is not None and val_col < len(r) else None
             vol = _parse_float_clean(r[vol_col]) if vol_col is not None and vol_col < len(r) else None
+            turn = _parse_float_clean(r[turn_col]) if turn_col is not None and turn_col < len(r) else None
+            if (vwap is None or vwap <= 0.0) and tval is not None and vol is not None and tval > 0.0 and vol > 0.0:
+                vwap = tval / vol
+                neg_vwap_repaired += 1
             if hi is None or lo is None or vwap is None or hi <= 0 or lo <= 0 or vwap <= 0:
+                skipped_invalid_rows += 1
                 continue
-            by_month[ym] = (hi, lo, vwap, vol)
+            implied_sh = (vol / (turn / 100.0)) if (vol is not None and vol > 0.0 and turn is not None and turn > 0.0) else None
+            by_month[ym] = (hi, lo, vwap, vol, tval, turn, implied_sh)
 
     split_events = [(eff, sf, div, kind, comb) for eff, sf, div, kind, comb in (twt_events_for_code or []) if sf > 0.0]
 
     rows = []
     prev_adj_close = None
+    prev_close_was_mi = False
     prev_month = None
+    mi_close_count = 0
+    vwap_fallback_count = 0
+
     for ym in sorted(by_month):
-        raw_high, raw_low, raw_vwap, volume = by_month[ym]
+        raw_high, raw_low, raw_vwap, volume, tval, turn, implied_sh = by_month[ym]
+        mi_cl = mi_map.get(ym)
+        has_mi = mi_cl is not None and mi_cl > 0.0
+        raw_close = mi_cl if has_mi else raw_vwap
+        if has_mi:
+            mi_close_count += 1
+        else:
+            vwap_fallback_count += 1
+
         cum_sf = 1.0
         sf_in_month = 1.0
         div_amt = 0.0
@@ -649,13 +962,12 @@ def compute_split_only_adjusted_tw_entries(fmsrfk_payloads, twt_events_for_code,
                     eff_dates.append(eff)
                     if comb == "yes":
                         combined_flag = True
-                    # Flag material intra-month rights/split (>5% adjustment after first trading day)
                     if is_intra_month_split_date(eff, market="TW") and abs(sf - 1.0) > 0.05:
                         intra_split = True
 
         adj_high = raw_high / cum_sf
         adj_low = raw_low / cum_sf
-        adj_vwap = raw_vwap / cum_sf
+        adj_close = raw_close / cum_sf
 
         is_partial = False
         if len(ipo_date) >= 10 and ipo_date[:7] == ym and int(ipo_date[8:10]) > 3:
@@ -672,34 +984,54 @@ def compute_split_only_adjusted_tw_entries(fmsrfk_payloads, twt_events_for_code,
         else:
             hl_status = "ok_full_month"
 
-        anchor_prior = prev_adj_close if (prev_month is not None and add_months(prev_month, 1) == ym) else None
+        has_prior = prev_month is not None and add_months(prev_month, 1) == ym
+        anchor_prior = prev_adj_close if has_prior else None
+        if has_prior and prev_close_was_mi:
+            anchor_basis = "prior_month_split_only_close"
+        elif has_prior:
+            anchor_basis = "prior_month_twse_split_only_vwap"
+        else:
+            anchor_basis = "prior_month_split_only_close" if has_mi else "prior_month_twse_split_only_vwap"
 
         rows.append({
             "month": ym,
             "raw_open": None,
             "raw_high": raw_high,
             "raw_low": raw_low,
-            "raw_close": raw_vwap,
+            "raw_close": raw_close,
+            "raw_vwap": raw_vwap,
             "volume": volume,
+            "trade_value_local": tval,
+            "monthly_turnover_pct": turn,
+            "implied_shares_fmsrfk": implied_sh,
+            "close_is_mi_index": has_mi,
             "dividend_amount": div_amt,
             "split_factor_in_month": sf_in_month,
             "cum_split_factor_to_latest": cum_sf,
             "adj_open": None,
             "adj_high": adj_high,
             "adj_low": adj_low,
-            "adj_close": adj_vwap,
+            "adj_close": adj_close,
             "adj_anchor_prior_close": anchor_prior,
-            "anchor_basis": "prior_month_twse_split_only_vwap",
+            "anchor_basis": anchor_basis,
             "has_split_in_month": "yes" if eff_dates else "no",
             "split_effective_date": ";".join(eff_dates),
             "intra_month_split_hl_contaminated": "yes" if intra_split else "no",
             "twse_combined_rights_cash_event": "yes" if combined_flag else "no",
             "entry_hl_status": hl_status,
         })
-        prev_adj_close = adj_vwap
+        prev_adj_close = adj_close
+        prev_close_was_mi = has_mi
         prev_month = ym
 
-    return rows, {"dropped_out_of_window": dropped_out_of_window, "split_events_count": len(split_events)}
+    return rows, {
+        "dropped_out_of_window": dropped_out_of_window,
+        "split_events_count": len(split_events),
+        "neg_vwap_repaired": neg_vwap_repaired,
+        "skipped_invalid_rows": skipped_invalid_rows,
+        "mi_close_count": mi_close_count,
+        "vwap_fallback_count": vwap_fallback_count,
+    }
 
 
 def classify_historical_sec_filer_status(forms_and_dates, cutoff_date_iso):
@@ -755,6 +1087,10 @@ def extract_historical_sec_filer_statuses_from_zip(submissions_zip_path, target_
                     for frm, fd in zip(edoc.get("form", []), edoc.get("filingDate", [])):
                         pairs.append((frm, fd))
             bus = doc.get("addresses", {}).get("business", {}) or {}
+            form_8k_months = sorted(
+                fd[:7] for frm, fd in pairs
+                if str(frm or "").strip().upper().startswith("8-K") and len(str(fd or "")) >= 7
+            )
             results[cik10] = {
                 "filer_status_2018_hist": classify_historical_sec_filer_status(pairs, "2018-12-31"),
                 "filer_status_2022_hist": classify_historical_sec_filer_status(pairs, "2022-12-31"),
@@ -762,6 +1098,8 @@ def extract_historical_sec_filer_statuses_from_zip(submissions_zip_path, target_
                 "business_country_code": str(bus.get("stateOrCountry") or "").strip(),
                 "business_country_desc": str(bus.get("stateOrCountryDescription") or "").strip(),
                 "state_of_inc": str(doc.get("stateOfIncorporation") or "").strip(),
+                "sic": str(doc.get("sic") or "").strip(),
+                "form_8k_months": form_8k_months,
             }
     return results
 
@@ -790,21 +1128,23 @@ def build_cutoff_safe_hist_model_stratum(entity_row, cutoff_year, hist_filer_sta
 
 
 def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_mmdd=""):
-    """Extracts streamlined canonical SEC XBRL fundamental intervals (annual/quarterly), ASC 606 revenue tag provenance, and ASC 842 per-company adoption FY + lease-stripped ratios. Pure function."""
+    """Extracts streamlined + Stage 4 canonical SEC XBRL fundamental intervals (annual/quarterly), ASC 606 revenue tag provenance, ASC 842 per-company adoption FY + lease-stripped ratios, and derived profitability/liquidity/leverage/cash-flow/growth ratios. Pure function."""
     facts = cf_doc.get("facts", {})
     if not isinstance(facts, dict):
         return [], ""
 
-    # Gather candidate observations by (period_end, form, fp)
+    # Gather candidate observations by (period_end, form_bucket)
     concept_map = dict(SEC_ANCHOR_CONCEPTS)
     concept_map["rou_assets"] = ASC842_ROU_TAGS
     concept_map["op_lease_curr"] = ASC842_LEASE_LIAB_CURRENT_TAGS
     concept_map["op_lease_noncurr"] = ASC842_LEASE_LIAB_NONCURRENT_TAGS
     concept_map["op_lease_total"] = ASC842_LEASE_LIAB_TOTAL_TAGS
     concept_map["dividends_paid"] = DIVIDENDS_PAID_TAGS
+    concept_map.update(SEC_EXTRA_CONCEPTS)
 
     allowed_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "10-Q", "20-F", "40-F"}
-    # Prefer annual/quarterly observations keyed by (period_end, form_bucket)
+    annual_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"}
+    share_concepts = {"shares_outstanding", "repurchased_shares"}
     records_by_key = {}
     asc842_first_fy = None
 
@@ -815,12 +1155,18 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 continue
             units_dict = tag_obj.get("units", {})
             for unit_name, obs_list in units_dict.items():
-                # Shares use 'shares'; monetary concepts use 3-letter currency codes (USD, EUR, CNY, etc.)
-                is_shares = cname == "shares_outstanding"
+                is_shares = cname in share_concepts
+                is_pure = cname == "expected_vol"
+                is_per_share = cname == "eps_diluted"
                 if is_shares and unit_name != "shares":
                     continue
-                if not is_shares and (len(unit_name) != 3 or not unit_name.isalpha()):
+                if is_pure and unit_name != "pure":
                     continue
+                if is_per_share and "/shares" not in unit_name.lower():
+                    continue
+                if not (is_shares or is_pure or is_per_share) and (len(unit_name) != 3 or not unit_name.isalpha()):
+                    continue
+                is_monetary = not (is_shares or is_pure or is_per_share)
                 for obs in obs_list:
                     form = str(obs.get("form") or "").strip().upper().replace("/A", "")
                     if form not in allowed_forms:
@@ -835,31 +1181,30 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                     filed_dt = str(obs.get("filed") or "").strip()
                     fy = obs.get("fy")
                     fp = str(obs.get("fp") or "").strip().upper()
-                    # Detect per-company ASC 842 adoption FY directly from first ROU / lease liability tag
                     if cname in ("rou_assets", "op_lease_total", "op_lease_noncurr") and end_dt >= "2019-01-01":
                         fy_int = int(fy) if str(fy or "").isdigit() else int(end_dt[:4])
                         if asc842_first_fy is None or fy_int < asc842_first_fy:
                             asc842_first_fy = fy_int
-                    key = (end_dt, "annual" if form in ("10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F") else "quarterly")
+                    key = (end_dt, "annual" if form in annual_forms else "quarterly")
                     bucket = records_by_key.setdefault(key, {
                         "period_start": start_dt,
                         "period_end": end_dt,
                         "form": form,
+                        "form_bucket": key[1],
                         "fy": str(fy or ""),
                         "fp": fp or ("FY" if key[1] == "annual" else ""),
                         "filed_date": filed_dt,
-                        "currency": "" if is_shares else unit_name,
+                        "currency": unit_name if is_monetary else "",
                         "values": {},
                         "priorities": {},
                         "tags": {},
                     })
-                    if not is_shares and not bucket["currency"]:
+                    if is_monetary and not bucket["currency"]:
                         bucket["currency"] = unit_name
                     if start_dt and (not bucket["period_start"] or start_dt < bucket["period_start"]):
                         bucket["period_start"] = start_dt
                     if filed_dt and filed_dt > bucket["filed_date"]:
                         bucket["filed_date"] = filed_dt
-                    # Keep highest-priority tag (lowest priority_idx); break ties by latest filing date
                     prev_pri = bucket["priorities"].get(cname)
                     if prev_pri is None or priority_idx < prev_pri:
                         bucket["values"][cname] = val
@@ -871,13 +1216,36 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         if len(fiscal_year_end_mmdd) == 4 and fiscal_year_end_mmdd.isdigit():
             fye_m = int(fiscal_year_end_mmdd[:2])
             fye_d = int(fiscal_year_end_mmdd[2:])
-            # Calendar year-end (12/16..12/31) starts FY2019 after 2018-12-15 -> adopts in FY2019; earlier FYE (e.g. June 30) starts FY2020 on 2019-07-01 -> adopts in FY2020
             asc842_first_fy = 2019 if (fye_m == 12 and fye_d >= 15) else 2020
         else:
             asc842_first_fy = 2019
 
+    sorted_items = sorted(records_by_key.items())
+
+    def _find_prior_12m_bucket(cur_end_ym, cur_bucket, cur_fp, *, require_same_flow):
+        target_ym = add_months(cur_end_ym, -12)
+        lo_ym = add_months(target_ym, -1)
+        hi_ym = add_months(target_ym, 1)
+        cands = []
+        for (p_end, p_fb), pb in sorted_items:
+            p_ym = p_end[:7]
+            if not (lo_ym <= p_ym <= hi_ym):
+                continue
+            if require_same_flow:
+                if p_fb != cur_bucket:
+                    continue
+                if cur_fp and pb["fp"] and pb["fp"] != cur_fp:
+                    continue
+            dist = abs((int(p_ym[:4]) * 12 + int(p_ym[5:7])) - (int(target_ym[:4]) * 12 + int(target_ym[5:7])))
+            same_fb = 0 if p_fb == cur_bucket else 1
+            cands.append((same_fb, dist, pb))
+        if not cands:
+            return None
+        cands.sort(key=lambda x: (x[0], x[1]))
+        return cands[0][2]
+
     out_rows = []
-    for (end_dt, _), b in sorted(records_by_key.items()):
+    for (end_dt, fb), b in sorted_items:
         v = b["values"]
         assets = v.get("assets")
         rou = v.get("rou_assets")
@@ -890,7 +1258,25 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         rev = v.get("revenue")
         op_inc = v.get("operating_income")
         net_inc = v.get("net_income")
+        ocf = v.get("operating_cash_flow")
         capex = v.get("capex")
+        cash = v.get("cash")
+        eq = v.get("equity")
+        sh = v.get("shares_outstanding")
+
+        gp = v.get("gross_profit")
+        if gp is None and rev is not None and v.get("cost_of_revenue") is not None:
+            gp = rev - v["cost_of_revenue"]
+        int_exp = v.get("interest_expense")
+        da = v.get("da")
+        ebitda = (op_inc + da) if (op_inc is not None and da is not None) else None
+        rd = v.get("rd_expense")
+        ac = v.get("assets_current")
+        lc = v.get("liab_current")
+        st_debt = v.get("short_term_debt")
+        tot_debt = ((lt_debt or 0.0) + (st_debt or 0.0)) if (lt_debt is not None or st_debt is not None) else None
+        net_debt = (tot_debt - cash) if (tot_debt is not None and cash is not None) else None
+        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
 
         incalc = []
         if rev is not None and op_inc is not None:
@@ -902,12 +1288,24 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         else:
             op_margin = None
 
+        ebitda_margin = (ebitda / rev) if (ebitda is not None and rev is not None and rev > 0.0) else None
+        int_cov = (op_inc / abs(int_exp)) if (op_inc is not None and int_exp is not None and abs(int_exp) > 0.0) else None
+        curr_ratio = (ac / lc) if (ac is not None and lc is not None and lc > 0.0) else None
+        roe = (net_inc / eq) if (net_inc is not None and eq is not None and eq > 0.0) else None
+
         if assets is not None and assets > 0.0:
             roa = (net_inc / assets) if net_inc is not None else None
             d2a = (lt_debt / assets) if lt_debt is not None else None
             c2a = (capex / assets) if capex is not None else None
+            gp_a = (gp / assets) if gp is not None else None
+            cash_a = (cash / assets) if cash is not None else None
+            nd_a = (net_debt / assets) if net_debt is not None else None
+            fcf_a = (fcf / assets) if fcf is not None else None
+            accr_a = ((net_inc - ocf) / assets) if (net_inc is not None and ocf is not None) else None
+            aturn = (rev / assets) if rev is not None else None
+            rd_a = (rd / assets) if rd is not None else None
         else:
-            roa = d2a = c2a = None
+            roa = d2a = c2a = gp_a = cash_a = nd_a = fcf_a = accr_a = aturn = rd_a = None
             if assets is not None:
                 incalc.append("zero_or_neg_assets")
 
@@ -915,6 +1313,15 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             d2a_ex_lease = debt_ex_lease / assets_ex_rou
         else:
             d2a_ex_lease = None
+
+        prev_bs = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=False)
+        prev_fl = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=True)
+        prev_assets = prev_bs["values"].get("assets") if prev_bs else None
+        asset_g12 = ((assets / prev_assets) - 1.0) if (assets is not None and prev_assets is not None and prev_assets > 0.0) else None
+        prev_rev = prev_fl["values"].get("revenue") if prev_fl else None
+        rev_g12 = ((rev / prev_rev) - 1.0) if (rev is not None and prev_rev is not None and prev_rev > 0.0) else None
+        prev_sh = prev_bs["values"].get("shares_outstanding") if prev_bs else None
+        sh_iss12 = math.log(sh / prev_sh) if (sh is not None and prev_sh is not None and sh > 0.0 and prev_sh > 0.0) else None
 
         pstart = b["period_start"] or (f"{end_dt[:4]}-01-01" if b["fp"] == "FY" else end_dt)
         out_rows.append({
@@ -935,23 +1342,49 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             "rou_assets": _fmt_float(rou, 2),
             "assets_ex_rou": _fmt_float(assets_ex_rou, 2),
             "liabilities": _fmt_float(v.get("liabilities"), 2),
-            "equity": _fmt_float(v.get("equity"), 2),
+            "equity": _fmt_float(eq, 2),
             "revenue": _fmt_float(rev, 2),
             "operating_income": _fmt_float(op_inc, 2),
             "net_income": _fmt_float(net_inc, 2),
-            "operating_cash_flow": _fmt_float(v.get("operating_cash_flow"), 2),
+            "operating_cash_flow": _fmt_float(ocf, 2),
             "capex": _fmt_float(capex, 2),
-            "cash": _fmt_float(v.get("cash"), 2),
+            "cash": _fmt_float(cash, 2),
             "long_term_debt": _fmt_float(lt_debt, 2),
             "operating_lease_liability": _fmt_float(op_lease, 2),
             "debt_ex_op_lease": _fmt_float(debt_ex_lease, 2),
-            "shares_outstanding": _fmt_float(v.get("shares_outstanding"), 2),
+            "shares_outstanding": _fmt_float(sh, 2),
             "dividends_paid": _fmt_float(v.get("dividends_paid"), 2),
             "operating_margin": _fmt_float(op_margin, 6),
             "roa": _fmt_float(roa, 6),
             "debt_to_assets": _fmt_float(d2a, 6),
             "debt_ex_op_lease_to_assets_ex_rou": _fmt_float(d2a_ex_lease, 6),
             "capex_to_assets": _fmt_float(c2a, 6),
+            "public_float": _fmt_float(v.get("public_float"), 2),
+            "gross_profit": _fmt_float(gp, 2),
+            "interest_expense": _fmt_float(int_exp, 2),
+            "da": _fmt_float(da, 2),
+            "rd_expense": _fmt_float(rd, 2),
+            "buybacks_cash": _fmt_float(v.get("buybacks_cash"), 2),
+            "repurchased_shares": _fmt_float(v.get("repurchased_shares"), 2),
+            "assets_current": _fmt_float(ac, 2),
+            "liab_current": _fmt_float(lc, 2),
+            "short_term_debt": _fmt_float(st_debt, 2),
+            "eps_diluted": _fmt_float(v.get("eps_diluted"), 6),
+            "expected_vol": _fmt_float(v.get("expected_vol"), 6),
+            "gross_profitability": _fmt_float(gp_a, 6),
+            "ebitda_margin": _fmt_float(ebitda_margin, 6),
+            "interest_coverage": _fmt_float(int_cov, 6),
+            "current_ratio": _fmt_float(curr_ratio, 6),
+            "cash_to_assets": _fmt_float(cash_a, 6),
+            "net_debt_to_assets": _fmt_float(nd_a, 6),
+            "fcf_to_assets": _fmt_float(fcf_a, 6),
+            "accruals_to_assets": _fmt_float(accr_a, 6),
+            "roe": _fmt_float(roe, 6),
+            "asset_turnover": _fmt_float(aturn, 6),
+            "rd_to_assets": _fmt_float(rd_a, 6),
+            "asset_growth_12m": _fmt_float(asset_g12, 6),
+            "revenue_growth_12m": _fmt_float(rev_g12, 6),
+            "share_issuance_12m": _fmt_float(sh_iss12, 6),
             "incalculable_reason": ";".join(sorted(set(incalc))),
         })
 
@@ -1091,10 +1524,39 @@ def _load_dbnomics_period_map(json_path, *, allow_nonpositive=False):
     return out
 
 
-def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_year=2025):
-    """Builds canonical home-economy macro panel across key economies (`US`, `TW`, `GB`, `JP`, `CN`, `HK`, `KR`, `CA`, `XM`, `AU`, `CH`) with exact validity periods, M2-only money supply, BIS TC_ADJUST='A' credit, and G1-21 3-tier deflator factors. Pure given files."""
+def _quarter_end_map_to_tuples(q_end_map):
+    """Converts `{YYYY-MM_quarter_end: float}` into `{q_end_ym: (q_start_ym, q_end_ym, float)}` for unified Option B quarterly selection. Pure function."""
+    out = {}
+    for e_ym, val in (q_end_map or {}).items():
+        if len(e_ym) == 7 and e_ym[4] == "-" and e_ym[:4].isdigit() and e_ym[5:7].isdigit():
+            yr, em = int(e_ym[:4]), int(e_ym[5:7])
+            if em in (3, 6, 9, 12):
+                s_ym = f"{yr:04d}-{em - 2:02d}"
+                out[e_ym] = (s_ym, e_ym, val)
+    return out
+
+
+def _yoy_pct(series_map, ym):
+    now = series_map.get(ym)
+    p12 = series_map.get(add_months(ym, -12))
+    if now is not None and p12 is not None and p12 > 0.0:
+        return (now / p12 - 1.0) * 100.0
+    return None
+
+
+def build_stage2_macro_monthly_panel(
+    stage2_raw_dir,
+    calendar_months,
+    *,
+    base_year=2025,
+    stage4_macro_dir=None,
+    stage4_academic_dir=None,
+):
+    """Builds canonical home-economy macro panel across key economies (`US`, `TW`, `GB`, `JP`, `CN`, `HK`, `KR`, `CA`, `XM`, `AU`, `CH`) with exact validity periods, M2-only money supply, BIS TC_ADJUST='A' credit, G1-21 3-tier deflator factors, and optional Stage 4 primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, BLS, and academic datasets. Pure given files."""
     s2 = Path(stage2_raw_dir)
-    # Build economy list from CURRENCY_AREA_MAP (deduplicated by ISO2)
+    s4m = Path(stage4_macro_dir) if stage4_macro_dir else None
+    s4a = Path(stage4_academic_dir) if stage4_academic_dir else None
+
     iso2_to_meta = {}
     for cur, (iso2, iso3) in sorted(CURRENCY_AREA_MAP.items()):
         if iso2 not in iso2_to_meta:
@@ -1137,6 +1599,15 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
     imf_debt = load_imf_datamapper_annual(s2 / "imf_weo_GGXWDG_NGDP.json", "GGXWDG_NGDP", iso3_list)
     imf_gdp = load_imf_datamapper_annual(s2 / "imf_weo_NGDP_RPCH.json", "NGDP_RPCH", iso3_list)
     imf_ca = load_imf_datamapper_annual(s2 / "imf_weo_BCA_NGDPD.json", "BCA_NGDPD", iso3_list)
+    # Stage 4 Option A IMF WEO + Global Debt Database annual series (stored in raw/stage2_measures/)
+    imf_lur = load_imf_datamapper_annual(s2 / "imf_weo_LUR.json", "LUR", iso3_list)
+    imf_gdppc = load_imf_datamapper_annual(s2 / "imf_weo_NGDPDPC.json", "NGDPDPC", iso3_list)
+    imf_pppppc = load_imf_datamapper_annual(s2 / "imf_weo_PPPPC.json", "PPPPC", iso3_list)
+    imf_govrev = load_imf_datamapper_annual(s2 / "imf_weo_GGR_G01_GDP_PT.json", "GGR_G01_GDP_PT", iso3_list)
+    imf_govbal = load_imf_datamapper_annual(s2 / "imf_weo_GGXCNL_NGDP.json", "GGXCNL_NGDP", iso3_list)
+    imf_privdebt = load_imf_datamapper_annual(s2 / "imf_Privatedebt_all.json", "Privatedebt_all", iso3_list)
+    imf_hhdebt = load_imf_datamapper_annual(s2 / "imf_HH_ALL.json", "HH_ALL", iso3_list)
+    imf_nfcdebt = load_imf_datamapper_annual(s2 / "imf_NFC_ALL.json", "NFC_ALL", iso3_list)
 
     us_fedfunds = _load_fed_daily_to_monthly_avg(s2 / "fed_h15_fedfunds.csv", "RIFSPFF_N.D")
     us_10y = _load_dbnomics_period_map(s2 / "dbnomics_fed_h15_10y.json", allow_nonpositive=True)
@@ -1156,9 +1627,112 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
             e_ym = f"{yr:04d}-{qn * 3:02d}"
             us_corp_q[e_ym] = (s_ym, e_ym, val)
 
+    # --- Stage 4 Option A Primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, BLS ---
+    us_2y = {}
+    us_cp_nf90 = {}
+    us_cp_f90 = {}
+    us_prime = {}
+    us_caputl = {}
+    us_sloos_q = {}
+    us_chgdel_q = {}
+    us_fed_dsr_q = {}
+    us_g19_lvl = {}
+    us_h8_bkcred = {}
+    us_h8_ci = {}
+    us_tips10 = {}
+    us_bkeven10 = {}
+    us_payrolls = {}
+    us_core_cpi = {}
+    treasury_avg_ir = {}
+    tw_m2_12m_map = {}
+    tw_interbank = {}
+    tw_cp_31_90 = {}
+    tw_10y_gov = {}
+    tw_gov_5y = {}
+    tw_corp_5y = {}
+    oecd_cli_by_iso2 = {}
+    ecb_ciss = {}
+    pcps_all = {}
+    pcps_energy = {}
+    pcps_metals = {}
+
+    if s4m and s4m.is_dir():
+        h15_d = load_fed_ddp_xml_series(
+            s4m / "fed_ddp_H15.zip",
+            ("RIFSPFF_N.M", "RIFLGFCY10_N.M", "RIFLGFCY02_N.M", "RIFSGFSM03_N.M", "RIFSPPNAAD90_N.M", "RIFSPPFAAD90_N.M", "RIFSPBLP_N.M"),
+        )
+        # Prefer direct Fed Board H.15 monthly XML (Closeness Rank 1) over DBnomics/daily fallbacks
+        us_fedfunds = {**us_fedfunds, **h15_d.get("RIFSPFF_N.M", {})}
+        us_10y = {**us_10y, **h15_d.get("RIFLGFCY10_N.M", {})}
+        us_3m = {**us_3m, **h15_d.get("RIFSGFSM03_N.M", {})}
+        us_2y = h15_d.get("RIFLGFCY02_N.M", {})
+        us_cp_nf90 = h15_d.get("RIFSPPNAAD90_N.M", {})
+        us_cp_f90 = h15_d.get("RIFSPPFAAD90_N.M", {})
+        us_prime = h15_d.get("RIFSPBLP_N.M", {})
+
+        g17_d = load_fed_ddp_xml_series(s4m / "fed_ddp_G17.zip", ("IP.B50001.S", "CAPUTL.B50001.S"))
+        us_ip = {**us_ip, **g17_d.get("IP.B50001.S", {})}
+        us_caputl = g17_d.get("CAPUTL.B50001.S", {})
+
+        sloos_d = load_fed_ddp_xml_series(s4m / "fed_ddp_SLOOS.zip", ("SUBLPDCILS_N.Q",))
+        us_sloos_q = _quarter_end_map_to_tuples(sloos_d.get("SUBLPDCILS_N.Q", {}))
+        chgdel_d = load_fed_ddp_xml_series(s4m / "fed_ddp_CHGDEL.zip", ("STFBQD%STFBAIL_XEOP_MA.Q",))
+        us_chgdel_q = _quarter_end_map_to_tuples(chgdel_d.get("STFBQD%STFBAIL_XEOP_MA.Q", {}))
+        dsr_d = load_fed_ddp_xml_series(s4m / "fed_ddp_DSR.zip", ("DSR_RATIO",))
+        us_fed_dsr_q = _quarter_end_map_to_tuples(dsr_d.get("DSR_RATIO", {}))
+
+        g19_d = load_fed_ddp_xml_series(s4m / "fed_ddp_G19.zip", ("DTCTL.M",))
+        us_g19_lvl = g19_d.get("DTCTL.M", {})
+        h8_d = load_fed_ddp_xml_series(s4m / "fed_ddp_H8.zip", ("B1001NCBAM", "B1023NCBAM"))
+        us_h8_bkcred = h8_d.get("B1001NCBAM", {})
+        us_h8_ci = h8_d.get("B1023NCBAM", {})
+
+        us_tips10, us_bkeven10 = load_fed_tips_monthly(s4m / "fed_feds200805_tips_breakeven.csv")
+        treasury_avg_ir = load_treasury_avg_ir_notes(s4m / "treasury_avg_interest_rates.json")
+        ecb_ciss = load_ecb_ciss_monthly(s4m / "ecb_ciss_daily.csv")
+        oecd_cli_by_iso2 = load_oecd_cli_multi(s4m / "oecd_stes_cli_multi.csv")
+        us_payrolls = _load_dbnomics_period_map(s4m / "dbnomics_bls_payrolls.json")
+        us_core_cpi = _load_dbnomics_period_map(s4m / "dbnomics_bls_core_cpi.json")
+        pcps_all = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_all.json")
+        pcps_energy = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_energy.json")
+        pcps_metals = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_metals.json")
+
+        _, cbc_m2 = load_cbc_taiwan_table(s4m / "cbc_EF15M01en.json")
+        tw_m2_12m_map = cbc_m2.get("Monetary aggregates-M2 | Annual growth rate", {})
+        _, cbc_mm = load_cbc_taiwan_table(s4m / "cbc_EG41M01en.json")
+        tw_interbank = cbc_mm.get("Interbank call loans", {})
+        tw_cp_31_90 = cbc_mm.get("Commercial paper-Secondary market-31-90 days", {})
+        _, cbc_bd = load_cbc_taiwan_table(s4m / "cbc_EG43M01en.json")
+        tw_10y_gov = cbc_bd.get("Bond market-10-year gov't bond rates in secondary market", {})
+        tw_gov_5y = cbc_bd.get("Government bonds-5-year", {})
+        tw_corp_5y = cbc_bd.get("Corporate bonds-5-year", {})
+
+    # --- Stage 4 Option A Verified Public Academic Open Datasets ---
+    epu_us = {}
+    epu_global = {}
+    gpr_dict = {}
+    wg_dict = {"wg_baa_aaa_spread": {}, "wg_svar": {}, "wg_ntis": {}}
+    shiller_cape = {}
+    shiller_ecy = {}
+    kf_us_5f = {}
+    kf_us_mom = {}
+    kf_apxjp_5f = {}
+
+    if s4a and s4a.is_dir():
+        epu_us = load_epu_monthly(s4a / "epu_us_monthly.xlsx", col_index=2)
+        epu_global = load_epu_monthly(s4a / "epu_global_monthly.xlsx", col_index=2)
+        gpr_dict = load_gpr_monthly(s4a / "gpr_caldara_iacoviello.xls")
+        wg_dict = load_welch_goyal_monthly(s4a / "welch_goyal_data.xlsx")
+        shiller_cape, shiller_ecy = load_shiller_cape_monthly(s4a / "shiller_ie_data.xls")
+        kf_us_5f = load_ken_french_monthly_zip(s4a / "ken_french_us_5f_csv.zip")
+        kf_us_mom = load_ken_french_monthly_zip(s4a / "ken_french_us_mom_csv.zip")
+        kf_apxjp_5f = load_ken_french_monthly_zip(s4a / "ken_french_apxjp_5f_csv.zip")
+
+    gpr_iso2_key = {"TW": "GPRC_TWN", "US": "GPRC_USA", "CN": "GPRC_CHN", "GB": "GPRC_GBR", "JP": "GPRC_JPN", "KR": "GPRC_KOR"}
+    apxjp_iso2 = frozenset({"TW", "HK", "KR", "AU", "SG", "CN"})
+
     us_cpi_base_2025 = annual_average_from_monthly(bis_cpi.get("US", {}), base_year)
 
-    # Precompute IMF log-linear monthly CPI indices & fixed 2025 FX/PPP scalars per economy
     imf_cpi_monthly = {}
     imf_cpi_base_2025 = {}
     bis_cpi_base_2025 = {}
@@ -1174,7 +1748,6 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
         fixed_2025_ppp[iso2] = 1.0 if cur == "USD" else imf_ppp.get(iso3, {}).get(base_year)
 
     def _covering_quarterly(q_map, ym):
-        """Finds the quarterly observation covering month `ym` (period_start <= ym <= period_end)."""
         yr = int(ym[:4])
         mo = int(ym[5:7])
         q_end_m = ((mo - 1) // 3 + 1) * 3
@@ -1193,38 +1766,90 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
         dsr_ser = bis_dsr.get(iso2, {})
         eer_ser = bis_eer.get(iso2, {})
         spp_ser = bis_spp.get(iso2, {})
+        oecd_ser = oecd_cli_by_iso2.get(iso2, {})
         imf_cpi_ser = imf_cpi_pct.get(iso3, {})
         imf_debt_ser = imf_debt.get(iso3, {})
         imf_gdp_ser = imf_gdp.get(iso3, {})
         imf_ca_ser = imf_ca.get(iso3, {})
+        imf_lur_ser = imf_lur.get(iso3, {})
+        imf_gdppc_ser = imf_gdppc.get(iso3, {})
+        imf_pppppc_ser = imf_pppppc.get(iso3, {})
+        imf_govrev_ser = imf_govrev.get(iso3, {})
+        imf_govbal_ser = imf_govbal.get(iso3, {})
+        imf_privdebt_ser = imf_privdebt.get(iso3, {})
+        imf_hhdebt_ser = imf_hhdebt.get(iso3, {})
+        imf_nfcdebt_ser = imf_nfcdebt.get(iso3, {})
+        gpr_cty_ser = gpr_dict.get(gpr_iso2_key.get(iso2, ""), {})
 
         for ym in calendar_months:
             yr = int(ym[:4])
             prev12 = add_months(ym, -12)
 
             cpi_now = cpi_ser.get(ym)
-            cpi_p12 = cpi_ser.get(prev12)
-            cpi_12m = ((cpi_now / cpi_p12 - 1.0) * 100.0) if (cpi_now and cpi_p12 and cpi_p12 > 0) else None
+            cpi_12m = _yoy_pct(cpi_ser, ym)
 
             pce_now = us_pce.get(ym) if iso2 == "US" else None
-            pce_p12 = us_pce.get(prev12) if iso2 == "US" else None
-            pce_12m = ((pce_now / pce_p12 - 1.0) * 100.0) if (pce_now and pce_p12 and pce_p12 > 0) else None
-
+            pce_12m = _yoy_pct(us_pce, ym) if iso2 == "US" else None
             ip_now = us_ip.get(ym) if iso2 == "US" else None
-            ip_p12 = us_ip.get(prev12) if iso2 == "US" else None
-            ip_12m = ((ip_now / ip_p12 - 1.0) * 100.0) if (ip_now and ip_p12 and ip_p12 > 0) else None
-
+            ip_12m = _yoy_pct(us_ip, ym) if iso2 == "US" else None
             m2_now = us_m2.get(ym) if iso2 == "US" else None
-            m2_p12 = us_m2.get(prev12) if iso2 == "US" else None
-            m2_12m = ((m2_now / m2_p12 - 1.0) * 100.0) if (m2_now and m2_p12 and m2_p12 > 0) else None
-
+            m2_12m = _yoy_pct(us_m2, ym) if iso2 == "US" else None
             rdpi_now = us_rdpi.get(ym) if iso2 == "US" else None
-            rdpi_p12 = us_rdpi.get(prev12) if iso2 == "US" else None
-            rdpi_12m = ((rdpi_now / rdpi_p12 - 1.0) * 100.0) if (rdpi_now and rdpi_p12 and rdpi_p12 > 0) else None
+            rdpi_12m = _yoy_pct(us_rdpi, ym) if iso2 == "US" else None
 
             y10 = us_10y.get(ym) if iso2 == "US" else None
             y3m = us_3m.get(ym) if iso2 == "US" else None
+            y2 = us_2y.get(ym) if iso2 == "US" else None
             yc = (y10 - y3m) if (y10 is not None and y3m is not None) else None
+            yc_10_2 = (y10 - y2) if (y10 is not None and y2 is not None) else None
+
+            cp_nf = us_cp_nf90.get(ym) if iso2 == "US" else None
+            cp_f = us_cp_f90.get(ym) if iso2 == "US" else None
+            pr_r = us_prime.get(ym) if iso2 == "US" else None
+            cp_nf_sp = (cp_nf - y3m) if (cp_nf is not None and y3m is not None) else None
+            cp_f_sp = (cp_f - y3m) if (cp_f is not None and y3m is not None) else None
+            pr_sp = (pr_r - y3m) if (pr_r is not None and y3m is not None) else None
+
+            sloos_q = _covering_quarterly(us_sloos_q, ym) if iso2 == "US" else None
+            chgdel_q = _covering_quarterly(us_chgdel_q, ym) if iso2 == "US" else None
+            fdsr_q = _covering_quarterly(us_fed_dsr_q, ym) if iso2 == "US" else None
+            fed_q_end = (sloos_q[1] if sloos_q else (chgdel_q[1] if chgdel_q else (fdsr_q[1] if fdsr_q else "")))
+
+            g19_yoy = _yoy_pct(us_g19_lvl, ym) if iso2 == "US" else None
+            h8_bk_12m = _yoy_pct(us_h8_bkcred, ym) if iso2 == "US" else None
+            h8_ci_12m = _yoy_pct(us_h8_ci, ym) if iso2 == "US" else None
+            payrolls_12m = _yoy_pct(us_payrolls, ym) if iso2 == "US" else None
+            core_cpi_12m = _yoy_pct(us_core_cpi, ym) if iso2 == "US" else None
+
+            # Taiwan CBC rates & spreads (TW only)
+            tw_m2_v = tw_m2_12m_map.get(ym) if iso2 == "TW" else None
+            tw_ib_v = tw_interbank.get(ym) if iso2 == "TW" else None
+            tw_cp_v = tw_cp_31_90.get(ym) if iso2 == "TW" else None
+            tw_10y_v = tw_10y_gov.get(ym) if iso2 == "TW" else None
+            tw_5g_v = tw_gov_5y.get(ym) if iso2 == "TW" else None
+            tw_5c_v = tw_corp_5y.get(ym) if iso2 == "TW" else None
+            tw_yc_v = (tw_10y_v - tw_ib_v) if (tw_10y_v is not None and tw_ib_v is not None) else None
+            tw_cp_sp = (tw_cp_v - tw_ib_v) if (tw_cp_v is not None and tw_ib_v is not None) else None
+            tw_corp5_sp = (tw_5c_v - tw_5g_v) if (tw_5c_v is not None and tw_5g_v is not None) else None
+
+            # Unified cross-market home-economy measures (comparable across US, TW, XM, etc.)
+            ea_10y_v = ea_10y.get(ym) if iso2 == "XM" else None
+            if iso2 == "US":
+                home_short = y3m if y3m is not None else cb_ser.get(ym)
+                home_10y = y10
+                home_cred = cp_nf_sp
+                home_m2 = m2_12m
+            elif iso2 == "TW":
+                home_short = tw_ib_v if tw_ib_v is not None else cb_ser.get(ym)
+                home_10y = tw_10y_v
+                home_cred = tw_cp_sp
+                home_m2 = tw_m2_v
+            else:
+                home_short = cb_ser.get(ym)
+                home_10y = ea_10y_v
+                home_cred = None
+                home_m2 = None
+            home_yc = (home_10y - home_short) if (home_10y is not None and home_short is not None) else None
 
             tc_q = _covering_quarterly(tc_ser, ym)
             cg_q = _covering_quarterly(cg_ser, ym)
@@ -1239,11 +1864,33 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
             )
 
             credit_end = (tc_q[1] if tc_q else (cg_q[1] if cg_q else (dsr_q[1] if dsr_q else "")))
-            imf_end = f"{yr:04d}-12" if (yr in imf_cpi_ser or yr in imf_debt_ser or yr in imf_gdp_ser) else ""
+            has_any_imf = any(
+                yr in s for s in (
+                    imf_cpi_ser, imf_debt_ser, imf_gdp_ser, imf_ca_ser, imf_lur_ser,
+                    imf_gdppc_ser, imf_pppppc_ser, imf_govrev_ser, imf_govbal_ser,
+                    imf_privdebt_ser, imf_hhdebt_ser, imf_nfcdebt_ser,
+                )
+            )
+            imf_end = f"{yr:04d}-12" if has_any_imf else ""
             if imf_end > WINDOW_END_MONTH:
                 imf_end = WINDOW_END_MONTH
 
-            # G1-21 3-tier deflation metadata for this (economy, month)
+            gdppc_now = imf_gdppc_ser.get(yr)
+            gdppc_prev = imf_gdppc_ser.get(yr - 1)
+            gdppc_yoy = ((gdppc_now / gdppc_prev - 1.0) * 100.0) if (gdppc_now is not None and gdppc_prev is not None and gdppc_prev > 0.0) else None
+
+            gpr_glob = gpr_dict.get("GPRH", {}).get(ym)
+            if gpr_glob is None:
+                gpr_glob = gpr_dict.get("GPR", {}).get(ym)
+
+            if iso2 == "US":
+                kf_row = kf_us_5f.get(ym, {})
+            elif iso2 in apxjp_iso2:
+                kf_row = kf_apxjp_5f.get(ym, {})
+            else:
+                kf_row = {}
+            kf_mom_v = kf_us_mom.get(ym, {}).get("Mom")
+
             defl_info = compute_tiered_real_2025_usd(
                 1.0,
                 currency=cur,
@@ -1259,7 +1906,6 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
                 us_deflator_monthly=bis_cpi.get("US", {}).get(ym),
                 us_deflator_base_2025=us_cpi_base_2025,
             )
-            # Local-currency 2025 deflator factor (base_2025 / cpi_t)
             if cur == "USD" and bis_cpi.get("US", {}).get(ym) and us_cpi_base_2025:
                 defl_factor = us_cpi_base_2025 / bis_cpi["US"][ym]
             elif cpi_now and bis_cpi_base_2025.get(iso2):
@@ -1280,7 +1926,7 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
                 "us_10y_cmt_yield": _fmt_float(y10, 4),
                 "us_3m_tbill_yield": _fmt_float(y3m, 4),
                 "us_yield_curve_10y_3m": _fmt_float(yc, 4),
-                "ea_10y_yield": _fmt_float(ea_10y.get(ym) if iso2 == "XM" else None, 4),
+                "ea_10y_yield": _fmt_float(ea_10y_v, 4),
                 "cpi_index_bis": _fmt_float(cpi_now, 4),
                 "cpi_12m_pct_bis": _fmt_float(cpi_12m, 4),
                 "us_pce_price_index": _fmt_float(pce_now, 4),
@@ -1314,6 +1960,65 @@ def build_stage2_macro_monthly_panel(stage2_raw_dir, calendar_months, *, base_ye
                 "deflator_to_2025_local_factor": _fmt_float(defl_factor, 8),
                 "fixed_2025_fx_per_usd": _fmt_float(fixed_2025_fx.get(iso2), 6),
                 "fixed_2025_ppp_per_usd": _fmt_float(fixed_2025_ppp.get(iso2), 6),
+                # --- Stage 4 Option A Columns ---
+                "us_2y_cmt_yield": _fmt_float(y2, 4),
+                "us_yield_curve_10y_2y": _fmt_float(yc_10_2, 4),
+                "us_cp_3m_nonfin_spread": _fmt_float(cp_nf_sp, 4),
+                "us_cp_3m_fin_spread": _fmt_float(cp_f_sp, 4),
+                "us_prime_tbill_spread": _fmt_float(pr_sp, 4),
+                "us_caputl_pct": _fmt_float(us_caputl.get(ym) if iso2 == "US" else None, 4),
+                "us_sloos_ci_tightening": _fmt_float(sloos_q[2] if sloos_q else None, 4),
+                "us_chgdel_all_loans_pct": _fmt_float(chgdel_q[2] if chgdel_q else None, 4),
+                "us_fed_dsr_pct": _fmt_float(fdsr_q[2] if fdsr_q else None, 4),
+                "us_fed_q_period_end": fed_q_end,
+                "us_g19_cons_cred_yoy": _fmt_float(g19_yoy, 4),
+                "us_h8_bank_credit_12m_pct": _fmt_float(h8_bk_12m, 4),
+                "us_h8_ci_loans_12m_pct": _fmt_float(h8_ci_12m, 4),
+                "us_tips_10y_real_yield": _fmt_float(us_tips10.get(ym) if iso2 == "US" else None, 4),
+                "us_breakeven_10y_infl": _fmt_float(us_bkeven10.get(ym) if iso2 == "US" else None, 4),
+                "us_payrolls_12m_pct": _fmt_float(payrolls_12m, 4),
+                "us_core_cpi_12m_pct": _fmt_float(core_cpi_12m, 4),
+                "treasury_avg_ir_notes": _fmt_float(treasury_avg_ir.get(ym) if iso2 == "US" else None, 4),
+                "tw_m2_12m_pct": _fmt_float(tw_m2_v, 4),
+                "tw_interbank_call_rate": _fmt_float(tw_ib_v, 4),
+                "tw_10y_gov_yield": _fmt_float(tw_10y_v, 4),
+                "tw_yield_curve_10y_short": _fmt_float(tw_yc_v, 4),
+                "tw_cp_interbank_spread": _fmt_float(tw_cp_sp, 4),
+                "tw_corp5y_gov5y_spread": _fmt_float(tw_corp5_sp, 4),
+                "home_short_rate": _fmt_float(home_short, 4),
+                "home_10y_yield": _fmt_float(home_10y, 4),
+                "home_yield_curve": _fmt_float(home_yc, 4),
+                "home_credit_spread": _fmt_float(home_cred, 4),
+                "home_m2_12m_pct": _fmt_float(home_m2, 4),
+                "oecd_cli_index": _fmt_float(oecd_ser.get(ym), 4),
+                "ecb_ciss_monthly": _fmt_float(ecb_ciss.get(ym), 6),
+                "imf_unemp_rate": _fmt_float(imf_lur_ser.get(yr), 4),
+                "imf_gdp_per_capita_usd": _fmt_float(gdppc_now, 2),
+                "imf_gdp_per_capita_yoy_pct": _fmt_float(gdppc_yoy, 4),
+                "imf_gdp_per_capita_ppp": _fmt_float(imf_pppppc_ser.get(yr), 2),
+                "imf_gov_revenue_gdp": _fmt_float(imf_govrev_ser.get(yr), 4),
+                "imf_gov_balance_gdp": _fmt_float(imf_govbal_ser.get(yr), 4),
+                "imf_priv_debt_gdp": _fmt_float(imf_privdebt_ser.get(yr), 4),
+                "imf_hh_debt_gdp": _fmt_float(imf_hhdebt_ser.get(yr), 4),
+                "imf_nfc_debt_gdp": _fmt_float(imf_nfcdebt_ser.get(yr), 4),
+                "imf_pcps_all_12m_pct": _fmt_float(_yoy_pct(pcps_all, ym), 4),
+                "imf_pcps_energy_12m_pct": _fmt_float(_yoy_pct(pcps_energy, ym), 4),
+                "imf_pcps_metals_12m_pct": _fmt_float(_yoy_pct(pcps_metals, ym), 4),
+                "epu_us_index": _fmt_float(epu_us.get(ym), 4),
+                "epu_global_index": _fmt_float(epu_global.get(ym), 4),
+                "gpr_global_index": _fmt_float(gpr_glob, 4),
+                "gpr_home_country_index": _fmt_float(gpr_cty_ser.get(ym), 4),
+                "wg_baa_aaa_spread": _fmt_float(wg_dict["wg_baa_aaa_spread"].get(ym), 4),
+                "wg_svar": _fmt_float(wg_dict["wg_svar"].get(ym), 6),
+                "wg_ntis": _fmt_float(wg_dict["wg_ntis"].get(ym), 6),
+                "shiller_cape": _fmt_float(shiller_cape.get(ym), 4),
+                "shiller_excess_cape_yield": _fmt_float(shiller_ecy.get(ym), 6),
+                "kf_home_mkt_rf": _fmt_float(kf_row.get("Mkt-RF"), 4),
+                "kf_home_smb": _fmt_float(kf_row.get("SMB"), 4),
+                "kf_home_hml": _fmt_float(kf_row.get("HML"), 4),
+                "kf_home_rmw": _fmt_float(kf_row.get("RMW"), 4),
+                "kf_home_cma": _fmt_float(kf_row.get("CMA"), 4),
+                "kf_us_mom": _fmt_float(kf_mom_v, 4),
             }
             panel_rows.append(rec)
             macro_lookup[(iso2, ym)] = rec
@@ -1336,7 +2041,7 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
     if not m_row:
         return None, ""
     out = dict(m_row)
-    # Quarterly credit / gap: strictly last quarter with period_end <= buy_month
+    # Quarterly series: strictly last completed quarter with period_end <= buy_month
     yr, mo = int(buy_month[:4]), int(buy_month[5:7])
     last_q_end_m = (mo // 3) * 3
     if last_q_end_m == 0:
@@ -1371,21 +2076,42 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
         out["us_corp_profits_12m_pct"] = ""
         out["us_corp_profits_period_end"] = ""
 
+    if q_row and q_row.get("us_fed_q_period_end") and q_row["us_fed_q_period_end"] <= buy_month:
+        out["us_sloos_ci_tightening"] = q_row["us_sloos_ci_tightening"]
+        out["us_chgdel_all_loans_pct"] = q_row["us_chgdel_all_loans_pct"]
+        out["us_fed_dsr_pct"] = q_row["us_fed_dsr_pct"]
+        out["us_fed_q_period_end"] = q_row["us_fed_q_period_end"]
+    else:
+        out["us_sloos_ci_tightening"] = ""
+        out["us_chgdel_all_loans_pct"] = ""
+        out["us_fed_dsr_pct"] = ""
+        out["us_fed_q_period_end"] = ""
+
     # Annual IMF series: strictly last completed year ending <= buy_month (Dec of yr if mo==12 else Dec of yr-1)
     ann_end_ym = f"{yr:04d}-12" if mo == 12 else f"{yr - 1:04d}-12"
     a_row = macro_lookup.get((iso2, ann_end_ym))
+    imf_ann_cols = (
+        "imf_cpi_annual_pct",
+        "imf_gov_debt_gdp",
+        "imf_real_gdp_growth",
+        "imf_current_account_gdp",
+        "imf_unemp_rate",
+        "imf_gdp_per_capita_usd",
+        "imf_gdp_per_capita_yoy_pct",
+        "imf_gdp_per_capita_ppp",
+        "imf_gov_revenue_gdp",
+        "imf_gov_balance_gdp",
+        "imf_priv_debt_gdp",
+        "imf_hh_debt_gdp",
+        "imf_nfc_debt_gdp",
+        "imf_annual_period_end",
+    )
     if a_row and a_row.get("imf_annual_period_end") and a_row["imf_annual_period_end"] <= buy_month:
-        out["imf_cpi_annual_pct"] = a_row["imf_cpi_annual_pct"]
-        out["imf_gov_debt_gdp"] = a_row["imf_gov_debt_gdp"]
-        out["imf_real_gdp_growth"] = a_row["imf_real_gdp_growth"]
-        out["imf_current_account_gdp"] = a_row["imf_current_account_gdp"]
-        out["imf_annual_period_end"] = a_row["imf_annual_period_end"]
+        for col in imf_ann_cols:
+            out[col] = a_row.get(col, "")
     else:
-        out["imf_cpi_annual_pct"] = ""
-        out["imf_gov_debt_gdp"] = ""
-        out["imf_real_gdp_growth"] = ""
-        out["imf_current_account_gdp"] = ""
-        out["imf_annual_period_end"] = ""
+        for col in imf_ann_cols:
+            out[col] = ""
 
     return out, buy_month
 
@@ -1415,6 +2141,261 @@ def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
         return None
     eligible.sort(key=lambda f: (f["period_end"], f["form"] in ("10-K", "20-F", "40-F")))
     return eligible[-1]
+
+
+def _select_latest_annual_fundamental(fund_rows_sorted, target_month, *, mode):
+    """Selects latest full-year (`10-K`/`20-F`/`40-F`) SEC fundamental record for 12-month flow yields (never mixing quarterly 3m flows with annual 12m flows). Pure function."""
+    ann_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"}
+    ann_only = [f for f in (fund_rows_sorted or []) if f.get("form") in ann_forms]
+    return _select_latest_fundamental(ann_only, target_month, mode=mode)
+
+
+def _deflate_local_amount_2025_usd(amount, *, currency, home_iso2, month, defl_ctx):
+    """Deflates a positive or non-negative local monetary amount to constant 2025 USD (`tradable_financial_level`) using the G1-21 3-tier helper. Pure function."""
+    if amount is None:
+        return None, "", "", ""
+    dm = compute_tiered_real_2025_usd(
+        amount,
+        currency=currency,
+        month=month,
+        target_quantity_class="tradable_financial_level",
+        local_cpi_monthly=defl_ctx["bis_cpi_by_iso2"].get(home_iso2, {}).get(month),
+        local_cpi_base_2025=defl_ctx["bis_cpi_base_2025"].get(home_iso2),
+        imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get(home_iso2, {}).get(month),
+        imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get(home_iso2),
+        fixed_2025_fx_per_usd=defl_ctx["fixed_2025_fx"].get(home_iso2),
+        fixed_2025_ppp_per_usd=defl_ctx["fixed_2025_ppp"].get(home_iso2),
+        period_fx_per_usd=defl_ctx["bis_fx_by_iso2"].get(home_iso2, {}).get(month),
+        us_deflator_monthly=defl_ctx["bis_cpi_by_iso2"].get("US", {}).get(month),
+        us_deflator_base_2025=defl_ctx["us_cpi_base_2025"],
+    )
+    if dm["status_flag"] == "ok":
+        return dm["value_2025_usd"], dm["deflation_tier"], dm["deflation_method_flag"], ""
+    return None, dm["deflation_tier"], dm["deflation_method_flag"], dm["deflation_method_flag"]
+
+
+def _count_trailing_12m_8k(form_8k_months, target_month):
+    """Counts Form 8-K filings with filing month in `[target_month - 11m, target_month]` (strictly <= target_month). Pure function."""
+    if not form_8k_months:
+        return None
+    start_ym = add_months(target_month, -11)
+    return sum(1 for m in form_8k_months if start_ym <= m <= target_month)
+
+
+def _select_twt49u_bvps_eps(bvps_eps_list, target_month):
+    """Selects latest TWT49U `(eff_ym, bvps, eps)` strictly `eff_ym <= target_month` within 18 months staleness window. Pure function."""
+    if not bvps_eps_list:
+        return None, None
+    cutoff_old = add_months(target_month, -18)
+    best_bv = None
+    best_eps = None
+    for eff_ym, bv, ep in bvps_eps_list:
+        if eff_ym > target_month:
+            break
+        if eff_ym >= cutoff_old:
+            if bv is not None:
+                best_bv = bv
+            if ep is not None:
+                best_eps = ep
+    return best_bv, best_eps
+
+
+def _compute_firm_metrics_at_month(
+    *,
+    jx,
+    currency,
+    home_iso2,
+    month,
+    er,
+    f_row,
+    f_ann,
+    defl_ctx,
+    bwibbu_rec=None,
+    twt_bvps_eps_list=None,
+    ttm_div_yield=None,
+    share_issuance_12m_adj=None,
+    sic_code="",
+    form_8k_months=None,
+):
+    """Computes unified cross-market firm valuation, size, liquidity, and quality metrics at `month` cleanly for both Tier 1 and Tier 2 Option B. Pure function."""
+    raw_mcap = None
+    real_mcap_2025 = None
+    mcap_tier = ""
+    mcap_flag = ""
+    mcap_incalc = ""
+    b2m = None
+    earnings_yield = None
+    fcf_yield = None
+    buyback_yield = None
+    tot_sh_yield = None
+    twse_dy_pct = None
+    monthly_turn = er.get("monthly_turnover_pct")
+    real_dvol_2025 = None
+    real_pub_float_2025 = None
+    exp_vol = None
+
+    if er.get("trade_value_local") is not None and er["trade_value_local"] >= 0.0:
+        real_dvol_2025, _, _, _ = _deflate_local_amount_2025_usd(
+            er["trade_value_local"], currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
+        )
+
+    if jx == "US":
+        sh = _parse_float_clean(f_row["shares_outstanding"]) if f_row else None
+        if f_row and sh is not None:
+            if sh > 0.0:
+                raw_mcap = er["raw_close"] * sh
+                real_mcap_2025, mcap_tier, mcap_flag, mcap_incalc = _deflate_local_amount_2025_usd(
+                    raw_mcap, currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
+                )
+                if monthly_turn is None and er.get("volume") is not None and er["volume"] >= 0.0:
+                    monthly_turn = 100.0 * er["volume"] / sh
+                if f_row["equity"] and f_row["currency"] == currency:
+                    eq_v = float(f_row["equity"])
+                    if eq_v > 0.0 and raw_mcap > 0.0:
+                        b2m = eq_v / raw_mcap
+                    elif eq_v <= 0.0:
+                        mcap_incalc = (mcap_incalc + ";" if mcap_incalc else "") + "negative_book_equity"
+            else:
+                mcap_incalc = "zero_shares_outstanding"
+        elif f_row:
+            mcap_incalc = "missing_share_class_count"
+
+        # Annual 12-month flow yields (strictly from latest annual filing so flows are always 12-month!)
+        if f_ann:
+            eps_v = _parse_float_clean(f_ann.get("eps_diluted"))
+            if eps_v is not None and er["raw_close"] > 0.0 and f_ann.get("currency") == currency:
+                earnings_yield = eps_v / er["raw_close"]
+            elif raw_mcap and raw_mcap > 0.0 and f_ann.get("net_income") and f_ann.get("currency") == currency:
+                earnings_yield = float(f_ann["net_income"]) / raw_mcap
+
+            if raw_mcap and raw_mcap > 0.0 and f_ann.get("currency") == currency:
+                ocf_v = _parse_float_clean(f_ann.get("operating_cash_flow"))
+                cap_v = _parse_float_clean(f_ann.get("capex"))
+                if ocf_v is not None and cap_v is not None:
+                    fcf_yield = (ocf_v - abs(cap_v)) / raw_mcap
+                bb_v = _parse_float_clean(f_ann.get("buybacks_cash"))
+                if bb_v is not None:
+                    buyback_yield = abs(bb_v) / raw_mcap
+                    if ttm_div_yield is not None:
+                        tot_sh_yield = ttm_div_yield + buyback_yield
+            pf_v = _parse_float_clean(f_ann.get("public_float"))
+            if pf_v is not None and pf_v > 0.0:
+                real_pub_float_2025, _, _, _ = _deflate_local_amount_2025_usd(
+                    pf_v, currency=f_ann.get("currency") or currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
+                )
+        ev_raw = (f_row.get("expected_vol") if f_row else "") or (f_ann.get("expected_vol") if f_ann else "")
+        exp_vol = _parse_float_clean(ev_raw)
+    else:
+        # Taiwan: FMSRFK empirical implied shares -> monthly market cap + BWIBBU_d primary (TWT49U fallback) valuation ratios
+        sh_imp = er.get("implied_shares_fmsrfk")
+        if sh_imp is not None and sh_imp > 0.0:
+            raw_mcap = er["raw_close"] * sh_imp
+            real_mcap_2025, mcap_tier, mcap_flag, mcap_incalc = _deflate_local_amount_2025_usd(
+                raw_mcap, currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
+            )
+        else:
+            mcap_incalc = "missing_fmsrfk_turnover_shares"
+        if bwibbu_rec:
+            b2m = bwibbu_rec.get("book_to_market")
+            earnings_yield = bwibbu_rec.get("earnings_yield")
+            twse_dy_pct = bwibbu_rec.get("div_yield_pct")
+        if b2m is None or earnings_yield is None:
+            bv_fb, eps_fb = _select_twt49u_bvps_eps(twt_bvps_eps_list, month)
+            if b2m is None and bv_fb is not None and bv_fb > 0.0 and er["raw_close"] > 0.0:
+                b2m = bv_fb / er["raw_close"]
+            if earnings_yield is None and eps_fb is not None and er["raw_close"] > 0.0:
+                earnings_yield = eps_fb / er["raw_close"]
+
+    sh_iss_final = share_issuance_12m_adj
+    if sh_iss_final is None and f_row:
+        sh_iss_final = _parse_float_clean(f_row.get("share_issuance_12m"))
+    cnt_8k = _count_trailing_12m_8k(form_8k_months, month) if jx == "US" else None
+
+    return {
+        "raw_unadj_mcap_local": _fmt_float(raw_mcap, 2),
+        "real_2025_usd_mcap_fx": _fmt_float(real_mcap_2025, 2),
+        "mcap_deflation_tier": mcap_tier,
+        "mcap_deflation_method_flag": mcap_flag,
+        "mcap_incalculable_reason": mcap_incalc,
+        "book_to_market": _fmt_float(b2m, 6),
+        "anchor_basis_used": er.get("anchor_basis", ""),
+        "twse_div_yield_pct": _fmt_float(twse_dy_pct, 4),
+        "monthly_turnover_pct": _fmt_float(monthly_turn, 4),
+        "real_2025_usd_dollar_volume": _fmt_float(real_dvol_2025, 2),
+        "earnings_yield": _fmt_float(earnings_yield, 6),
+        "fcf_yield": _fmt_float(fcf_yield, 6),
+        "buyback_yield": _fmt_float(buyback_yield, 6),
+        "total_shareholder_yield": _fmt_float(tot_sh_yield, 6),
+        "gross_profitability": f_row["gross_profitability"] if f_row else "",
+        "ebitda_margin": f_row["ebitda_margin"] if f_row else "",
+        "interest_coverage": f_row["interest_coverage"] if f_row else "",
+        "current_ratio": f_row["current_ratio"] if f_row else "",
+        "cash_to_assets": f_row["cash_to_assets"] if f_row else "",
+        "net_debt_to_assets": f_row["net_debt_to_assets"] if f_row else "",
+        "fcf_to_assets": f_row["fcf_to_assets"] if f_row else "",
+        "accruals_to_assets": f_row["accruals_to_assets"] if f_row else "",
+        "roe": f_row["roe"] if f_row else "",
+        "asset_turnover": f_row["asset_turnover"] if f_row else "",
+        "rd_to_assets": f_row["rd_to_assets"] if f_row else "",
+        "asset_growth_12m": f_row["asset_growth_12m"] if f_row else "",
+        "revenue_growth_12m": f_row["revenue_growth_12m"] if f_row else "",
+        "share_issuance_12m": _fmt_float(sh_iss_final, 6),
+        "real_2025_usd_public_float": _fmt_float(real_pub_float_2025, 2),
+        "expected_volatility": _fmt_float(exp_vol, 6),
+        "sic_code": sic_code if jx == "US" else "",
+        "trailing_12m_8k_count": str(cnt_8k) if cnt_8k is not None else "",
+    }
+
+
+def _load_stage4_tw_train_panels(mi_dir, bwibbu_dir, allowed_tw_train_syms):
+    """Loads TWSE `MI_INDEX` month-end closing prices and `BWIBBU_d` valuation ratios strictly filtered to `allowed_tw_train_syms` (ZERO locked-test symbols stored in memory). Bounded memory."""
+    allowed = {s.strip().upper() for s in allowed_tw_train_syms}
+    mi_close_by_sym = {}
+    bwibbu_by_sym = {}
+    mi_months_loaded = 0
+    bwibbu_months_loaded = 0
+
+    if mi_dir.is_dir():
+        for p in sorted(mi_dir.glob("mi_index_*.json")):
+            ym_digits = p.stem.replace("mi_index_", "")
+            if len(ym_digits) != 6 or not ym_digits.isdigit():
+                continue
+            ym = f"{ym_digits[:4]}-{ym_digits[4:6]}"
+            if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
+                continue
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            stocks, _ = parse_twse_mi_index_payload(doc)
+            if stocks:
+                mi_months_loaded += 1
+                for code in allowed:
+                    rec = stocks.get(code)
+                    if rec and rec.get("close") is not None and rec["close"] > 0.0:
+                        mi_close_by_sym.setdefault(code, {})[ym] = rec["close"]
+
+    if bwibbu_dir.is_dir():
+        for p in sorted(bwibbu_dir.glob("bwibbu_*.json")):
+            ym_digits = p.stem.replace("bwibbu_", "")
+            if len(ym_digits) != 6 or not ym_digits.isdigit():
+                continue
+            ym = f"{ym_digits[:4]}-{ym_digits[4:6]}"
+            if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
+                continue
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            vals = parse_twse_bwibbu_payload(doc)
+            if vals:
+                bwibbu_months_loaded += 1
+                for code in allowed:
+                    rec = vals.get(code)
+                    if rec:
+                        bwibbu_by_sym.setdefault(code, {})[ym] = rec
+
+    return mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded
 
 
 def _classify_cutoff_pair_role(buy_month, sell_month, horizon_months, cutoff_month):
@@ -1603,14 +2584,16 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         print("refused\tNo fetched training-side price files found under raw/stage3_prices/")
         return 2
 
-    # 1. Load Stage 2 macro panel & G1-21 deflators
+    # 1. Load Stage 2 + Stage 4 Option A macro & academic panel + G1-21 deflators
     macro_rows, macro_lookup, defl_ctx = build_stage2_macro_monthly_panel(
         paths["raw_dir"] / "stage2_measures",
         calendar_months,
         base_year=2025,
+        stage4_macro_dir=paths["raw_dir"] / "stage4_macro",
+        stage4_academic_dir=paths["raw_dir"] / "stage4_academic",
     )
 
-    # 2. Load TWSE TWT49U ex-rights/splits (all OK files, preferring 2003_20030505 over legacy 2003 error file)
+    # 2. Load TWSE TWT49U ex-rights/splits + BVPS/EPS and Stage 4 MI_INDEX / BWIBBU_d strictly for train_company symbols ONLY
     twt_payloads = []
     if tw_twt_dir.is_dir():
         for p in sorted(tw_twt_dir.glob("twt49u_*.json")):
@@ -1621,6 +2604,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
             except Exception:
                 continue
     twt_events_by_code = parse_twse_twt49u_events(twt_payloads)
+    twt_bvps_eps_by_code = parse_twse_twt49u_bvps_eps(twt_payloads)
+    mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded = _load_stage4_tw_train_panels(
+        paths["raw_dir"] / "stage4_tw_mi_index",
+        paths["raw_dir"] / "stage4_tw_valuations",
+        fetched_tw_syms,
+    )
 
     # 3. Stream historical SEC filer statuses (S-9) & SEC companyfacts ONLY for fetched US train entities
     target_ciks = {
@@ -1663,6 +2652,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "dropped_out_of_window_rows": 0,
         "us_split_events": 0,
         "tw_ex_events": 0,
+        "tw_mi_index_months_loaded": mi_months_loaded,
+        "tw_bwibbu_months_loaded": bwibbu_months_loaded,
+        "tw_anchor_close_rows": 0,
+        "tw_anchor_vwap_fallback_rows": 0,
+        "tw_fmsrfk_neg_vwap_repaired": 0,
+        "tw_fmsrfk_rows_skipped": 0,
         "intra_month_split_hl_flagged": 0,
         "twse_oct2008_flagged_rows": 0,
         "s9_filer_status_diff_2018": 0,
@@ -1681,9 +2676,11 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         eid = ent["entity_id"]
         jx = ent["jurisdiction_exchange"]
         sym = ent["primary_symbol"].strip()
+        sym_up = sym.upper()
         cik_raw = str(ent.get("sec_cik") or "").strip()
         cik10 = cik_raw.zfill(10) if cik_raw.isdigit() else ""
-        home_iso2 = _map_home_economy_iso2(ent, hist_filer_by_cik.get(cik10))
+        sec_meta = hist_filer_by_cik.get(cik10, {})
+        home_iso2 = _map_home_economy_iso2(ent, sec_meta)
         ipo = str(ent.get("ipo_date") or "").strip()
         delist = str(ent.get("delisting_date") or "").strip()
         delist_ym = delist[:7] if len(delist) >= 7 else ""
@@ -1708,18 +2705,27 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 for p in sorted(tw_fms_dir.glob(f"{sym}_*.json"))
             ]
             raw_entries, meta = compute_split_only_adjusted_tw_entries(
-                fms_payloads, twt_events_by_code.get(sym, []), ipo_date=ipo, delisting_date=delist, end_month_cap=WINDOW_END_MONTH
+                fms_payloads,
+                twt_events_by_code.get(sym, []),
+                ipo_date=ipo,
+                delisting_date=delist,
+                end_month_cap=WINDOW_END_MONTH,
+                mi_close_by_month=mi_close_by_sym.get(sym_up, {}),
             )
             stats["dropped_out_of_window_rows"] += meta["dropped_out_of_window"]
             stats["tw_ex_events"] += meta["split_events_count"]
+            stats["tw_anchor_close_rows"] += meta["mi_close_count"]
+            stats["tw_anchor_vwap_fallback_rows"] += meta["vwap_fallback_count"]
+            stats["tw_fmsrfk_neg_vwap_repaired"] += meta["neg_vwap_repaired"]
+            stats["tw_fmsrfk_rows_skipped"] += meta["skipped_invalid_rows"]
             source_id = "twse_taiwan"
             currency = "TWD"
 
         # Historical S-9 cutoff-safe filer status
         snap_filer = str(ent.get("domestic_vs_foreign_filer") or "unknown").strip() or "unknown"
         if cik10 and cik10 in hist_filer_by_cik:
-            fs18 = hist_filer_by_cik[cik10]["filer_status_2018_hist"]
-            fs22 = hist_filer_by_cik[cik10]["filer_status_2022_hist"]
+            fs18 = sec_meta["filer_status_2018_hist"]
+            fs22 = sec_meta["filer_status_2022_hist"]
         else:
             fs18 = "unknown"
             fs22 = "unknown"
@@ -1734,17 +2740,23 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         ms22 = build_cutoff_safe_hist_model_stratum(ent, 2022, fs22)
         adopted_fy = asc842_fy_by_entity.get(eid, "")
         ent_funds = fund_by_entity.get(eid, [])
+        ent_bwibbu = bwibbu_by_sym.get(sym_up, {})
+        ent_twt_bvps = twt_bvps_eps_by_code.get(sym_up, [])
+        sic_code = sec_meta.get("sic", "")
+        form_8k_months = sec_meta.get("form_8k_months", [])
 
-        # Index entity's monthly rows for Tier 2 horizon lookup & split-invariant trailing-12m dividend yield
+        # Index entity's monthly rows for Tier 2 horizon lookup, split-invariant dividend yield & 12m share issuance
         ent_by_month = {}
         adj_div_by_month = {}
+        adj_shares_by_month = {}
         prev_w = None
         prev_m = None
         prev_ym = None
         for er in raw_entries:
             ym = er["month"]
             adj_div_by_month[ym] = (er["dividend_amount"] / er["cum_split_factor_to_latest"]) if er["cum_split_factor_to_latest"] > 0 else 0.0
-            # Trailing 12-month split-adjusted dividend yield ending at ym (requires >= 12 months history back to ym-11)
+            if jx == "TW" and er.get("implied_shares_fmsrfk") and er["implied_shares_fmsrfk"] > 0.0:
+                adj_shares_by_month[ym] = er["implied_shares_fmsrfk"] * er["cum_split_factor_to_latest"]
             ym_start_12 = add_months(ym, -11)
             if ym_start_12 in adj_div_by_month and er["adj_close"] and er["adj_close"] > 0.0:
                 div_sum_12 = math.fsum(
@@ -1783,7 +2795,11 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 "raw_high": _fmt_float(er["raw_high"], 6),
                 "raw_low": _fmt_float(er["raw_low"], 6),
                 "raw_close": _fmt_float(er["raw_close"], 6),
+                "raw_vwap": _fmt_float(er.get("raw_vwap"), 6),
                 "volume": _fmt_float(er["volume"], 2),
+                "trade_value_local": _fmt_float(er.get("trade_value_local"), 2),
+                "monthly_turnover_pct": _fmt_float(er.get("monthly_turnover_pct"), 4),
+                "implied_shares_fmsrfk": _fmt_float(er.get("implied_shares_fmsrfk"), 2),
                 "dividend_amount": _fmt_float(er["dividend_amount"], 6),
                 "split_factor_in_month": _fmt_float(er["split_factor_in_month"], 8),
                 "cum_split_factor_to_latest": _fmt_float(er["cum_split_factor_to_latest"], 8),
@@ -1849,6 +2865,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                         m_row["bis_credit_period_end"],
                         m_row["bis_spp_period_end"],
                         m_row["us_corp_profits_period_end"],
+                        m_row["us_fed_q_period_end"],
                         m_row["imf_annual_period_end"],
                     )
                     if x
@@ -1864,6 +2881,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
 
             # Tier 1 fundamental alignment (covering month `ym`)
             f_row = _select_latest_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_ann = _select_latest_annual_fundamental(ent_funds, ym, mode="tier1_covering")
             if f_row:
                 f_end = f_row["period_end_month"]
                 f_miss = ""
@@ -1871,52 +2889,43 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_mask_22 = "period_ends_after_cutoff" if (ym <= CUTOFF_2022 and f_end > CUTOFF_2022) else "no"
             else:
                 f_end = ""
-                f_miss = "not_reported" if jx == "US" else "twse_historical_fundamentals_unavailable"
+                f_miss = "not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (ym in ent_bwibbu or er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable")
                 f_mask_18 = f_mask_22 = "no"
 
-            # Split-invariant raw market cap (raw_unadjusted_close * shares_outstanding) + G1-21 2025 USD conversion
-            raw_mcap = None
-            real_mcap_2025 = None
-            mcap_tier = ""
-            mcap_flag = ""
-            mcap_incalc = ""
-            b2m = None
-            if f_row and f_row["shares_outstanding"]:
-                sh = float(f_row["shares_outstanding"])
-                if sh > 0.0:
-                    raw_mcap = er["raw_close"] * sh
-                    # Deflate monetary amount to constant 2025 USD (tradable_financial_level -> fixed 2025 market FX)
-                    defl_m = compute_tiered_real_2025_usd(
-                        raw_mcap,
-                        currency=currency,
-                        month=ym,
-                        target_quantity_class="tradable_financial_level",
-                        local_cpi_monthly=defl_ctx["bis_cpi_by_iso2"].get(home_iso2, {}).get(ym),
-                        local_cpi_base_2025=defl_ctx["bis_cpi_base_2025"].get(home_iso2),
-                        imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get(home_iso2, {}).get(ym),
-                        imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get(home_iso2),
-                        fixed_2025_fx_per_usd=defl_ctx["fixed_2025_fx"].get(home_iso2),
-                        fixed_2025_ppp_per_usd=defl_ctx["fixed_2025_ppp"].get(home_iso2),
-                        period_fx_per_usd=defl_ctx["bis_fx_by_iso2"].get(home_iso2, {}).get(ym),
-                        us_deflator_monthly=defl_ctx["bis_cpi_by_iso2"].get("US", {}).get(ym),
-                        us_deflator_base_2025=defl_ctx["us_cpi_base_2025"],
-                    )
-                    if defl_m["status_flag"] == "ok":
-                        real_mcap_2025 = defl_m["value_2025_usd"]
-                    else:
-                        mcap_incalc = defl_m["deflation_method_flag"]
-                    mcap_tier = defl_m["deflation_tier"]
-                    mcap_flag = defl_m["deflation_method_flag"]
-                    if f_row["equity"] and f_row["currency"] == currency:
-                        eq_v = float(f_row["equity"])
-                        if eq_v > 0.0 and raw_mcap > 0.0:
-                            b2m = eq_v / raw_mcap
-                        elif eq_v <= 0.0:
-                            mcap_incalc = (mcap_incalc + ";" if mcap_incalc else "") + "negative_book_equity"
-                else:
-                    mcap_incalc = "zero_shares_outstanding"
-            elif f_row:
-                mcap_incalc = "missing_share_class_count"
+            # Split-invariant 12m net share issuance (both TW via FMSRFK implied shares & US via SEC shares * cum_sf)
+            sh_iss_adj = None
+            ym_m12 = add_months(ym, -12)
+            if jx == "TW":
+                s_now = adj_shares_by_month.get(ym)
+                s_p12 = adj_shares_by_month.get(ym_m12)
+                if s_now and s_p12 and s_now > 0.0 and s_p12 > 0.0:
+                    sh_iss_adj = math.log(s_now / s_p12)
+            elif f_row and f_row["shares_outstanding"]:
+                sh_now = _parse_float_clean(f_row["shares_outstanding"])
+                f_p12 = _select_latest_fundamental(ent_funds, ym_m12, mode="tier1_covering")
+                sh_p12 = _parse_float_clean(f_p12["shares_outstanding"]) if f_p12 else None
+                if sh_now and sh_p12 and sh_now > 0.0 and sh_p12 > 0.0 and ym_m12 in ent_by_month:
+                    cf_now = ent_by_month.get(f_row["period_end_month"], {}).get("er", er)["cum_split_factor_to_latest"]
+                    cf_p12 = ent_by_month.get(f_p12["period_end_month"], ent_by_month[ym_m12])["er"]["cum_split_factor_to_latest"]
+                    if cf_now > 0.0 and cf_p12 > 0.0:
+                        sh_iss_adj = math.log((sh_now * cf_now) / (sh_p12 * cf_p12))
+
+            firm_t1 = _compute_firm_metrics_at_month(
+                jx=jx,
+                currency=currency,
+                home_iso2=home_iso2,
+                month=ym,
+                er=er,
+                f_row=f_row,
+                f_ann=f_ann,
+                defl_ctx=defl_ctx,
+                bwibbu_rec=ent_bwibbu.get(ym),
+                twt_bvps_eps_list=ent_twt_bvps,
+                ttm_div_yield=ttm_div_yield,
+                share_issuance_12m_adj=sh_iss_adj,
+                sic_code=sic_code,
+                form_8k_months=form_8k_months,
+            )
 
             t1_rec = {
                 "entity_id": eid,
@@ -1976,12 +2985,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 "fund_missing_reason": f_miss,
                 "fund_tier1_masked_2018": f_mask_18,
                 "fund_tier1_masked_2022": f_mask_22,
-                "raw_unadj_mcap_local": _fmt_float(raw_mcap, 2),
-                "real_2025_usd_mcap_fx": _fmt_float(real_mcap_2025, 2),
-                "mcap_deflation_tier": mcap_tier,
-                "mcap_deflation_method_flag": mcap_flag,
-                "mcap_incalculable_reason": mcap_incalc,
-                "book_to_market": _fmt_float(b2m, 6),
+                "raw_unadj_mcap_local": firm_t1["raw_unadj_mcap_local"],
+                "real_2025_usd_mcap_fx": firm_t1["real_2025_usd_mcap_fx"],
+                "mcap_deflation_tier": firm_t1["mcap_deflation_tier"],
+                "mcap_deflation_method_flag": firm_t1["mcap_deflation_method_flag"],
+                "mcap_incalculable_reason": firm_t1["mcap_incalculable_reason"],
+                "book_to_market": firm_t1["book_to_market"],
                 "operating_margin": f_row["operating_margin"] if f_row else "",
                 "roa": f_row["roa"] if f_row else "",
                 "debt_to_assets": f_row["debt_to_assets"] if f_row else "",
@@ -1989,6 +2998,10 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 "capex_to_assets": f_row["capex_to_assets"] if f_row else "",
                 "fund_incalculable_reason": f_row["incalculable_reason"] if f_row else "",
             }
+            for col in STAGE4_ALIGNED_MACRO_COLS:
+                t1_rec[col] = m_row.get(col, "") if m_row else ""
+            for col in STAGE4_ALIGNED_FIRM_COLS:
+                t1_rec[col] = firm_t1.get(col, "")
             tier1_out.append(t1_rec)
             stats["tier1_rows_total"] += 1
             if t1_status == "observed_full_month":
@@ -2000,49 +3013,45 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
             buy_ctx = ent_by_month[buy_ym]
             buy_er = buy_ctx["er"]
             buy_anchor = buy_er["adj_close"]
-            # Strictly Option B macro & fundamental inputs (period_end <= buy_ym)
             m_opt_b, m_b_end = _select_macro_row_option_b(macro_lookup, home_iso2, buy_ym)
             m_b_miss = "" if m_opt_b else "source_unavailable"
             f_opt_b = _select_latest_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
-            f_b_miss = "" if f_opt_b else ("not_reported" if jx == "US" else "twse_historical_fundamentals_unavailable")
+            f_ann_b = _select_latest_annual_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
+            f_b_miss = "" if f_opt_b else ("not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (buy_ym in ent_bwibbu or buy_er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable"))
 
-            # Buy-month raw market cap & book-to-market strictly from <= buy_ym
-            b_real_mcap = None
-            b_mcap_incalc = ""
-            b_b2m = None
-            if f_opt_b and f_opt_b["shares_outstanding"]:
-                sh = float(f_opt_b["shares_outstanding"])
-                if sh > 0.0:
-                    raw_mc = buy_er["raw_close"] * sh
-                    dm = compute_tiered_real_2025_usd(
-                        raw_mc,
-                        currency=currency,
-                        month=buy_ym,
-                        target_quantity_class="tradable_financial_level",
-                        local_cpi_monthly=defl_ctx["bis_cpi_by_iso2"].get(home_iso2, {}).get(buy_ym),
-                        local_cpi_base_2025=defl_ctx["bis_cpi_base_2025"].get(home_iso2),
-                        imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get(home_iso2, {}).get(buy_ym),
-                        imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get(home_iso2),
-                        fixed_2025_fx_per_usd=defl_ctx["fixed_2025_fx"].get(home_iso2),
-                        fixed_2025_ppp_per_usd=defl_ctx["fixed_2025_ppp"].get(home_iso2),
-                        period_fx_per_usd=defl_ctx["bis_fx_by_iso2"].get(home_iso2, {}).get(buy_ym),
-                        us_deflator_monthly=defl_ctx["bis_cpi_by_iso2"].get("US", {}).get(buy_ym),
-                        us_deflator_base_2025=defl_ctx["us_cpi_base_2025"],
-                    )
-                    if dm["status_flag"] == "ok":
-                        b_real_mcap = dm["value_2025_usd"]
-                    else:
-                        b_mcap_incalc = dm["deflation_method_flag"]
-                    if f_opt_b["equity"] and f_opt_b["currency"] == currency:
-                        eq_v = float(f_opt_b["equity"])
-                        if eq_v > 0.0 and raw_mc > 0.0:
-                            b_b2m = eq_v / raw_mc
-                        elif eq_v <= 0.0:
-                            b_mcap_incalc = (b_mcap_incalc + ";" if b_mcap_incalc else "") + "negative_book_equity"
-                else:
-                    b_mcap_incalc = "zero_shares_outstanding"
-            elif f_opt_b:
-                b_mcap_incalc = "missing_share_class_count"
+            b_sh_iss_adj = None
+            buy_m12 = add_months(buy_ym, -12)
+            if jx == "TW":
+                s_now = adj_shares_by_month.get(buy_ym)
+                s_p12 = adj_shares_by_month.get(buy_m12)
+                if s_now and s_p12 and s_now > 0.0 and s_p12 > 0.0:
+                    b_sh_iss_adj = math.log(s_now / s_p12)
+            elif f_opt_b and f_opt_b["shares_outstanding"]:
+                sh_now = _parse_float_clean(f_opt_b["shares_outstanding"])
+                f_p12 = _select_latest_fundamental(ent_funds, buy_m12, mode="tier2_option_b")
+                sh_p12 = _parse_float_clean(f_p12["shares_outstanding"]) if f_p12 else None
+                if sh_now and sh_p12 and sh_now > 0.0 and sh_p12 > 0.0 and buy_m12 in ent_by_month:
+                    cf_now = ent_by_month.get(f_opt_b["period_end_month"], buy_ctx)["er"]["cum_split_factor_to_latest"]
+                    cf_p12 = ent_by_month.get(f_p12["period_end_month"], ent_by_month[buy_m12])["er"]["cum_split_factor_to_latest"]
+                    if cf_now > 0.0 and cf_p12 > 0.0:
+                        b_sh_iss_adj = math.log((sh_now * cf_now) / (sh_p12 * cf_p12))
+
+            firm_t2 = _compute_firm_metrics_at_month(
+                jx=jx,
+                currency=currency,
+                home_iso2=home_iso2,
+                month=buy_ym,
+                er=buy_er,
+                f_row=f_opt_b,
+                f_ann=f_ann_b,
+                defl_ctx=defl_ctx,
+                bwibbu_rec=ent_bwibbu.get(buy_ym),
+                twt_bvps_eps_list=ent_twt_bvps,
+                ttm_div_yield=buy_ctx["ttm_div_yield"],
+                share_issuance_12m_adj=b_sh_iss_adj,
+                sic_code=sic_code,
+                form_8k_months=form_8k_months,
+            )
 
             for h in TIER2_HORIZONS_LOCKED:
                 sell_ym = add_months(buy_ym, h)
@@ -2070,7 +3079,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     else:
                         t2_status = "target_invalid_price_envelope"
 
-                tier2_out.append({
+                t2_rec = {
                     "entity_id": eid,
                     "jurisdiction_exchange": jx,
                     "home_economy_iso2": home_iso2,
@@ -2122,16 +3131,21 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     "deflation_method_flag": m_opt_b["deflation_method_flag"] if m_opt_b else "missing",
                     "fund_input_period_end": f_opt_b["period_end_month"] if f_opt_b else "",
                     "fund_missing_reason": f_b_miss,
-                    "real_2025_usd_mcap_fx": _fmt_float(b_real_mcap, 2),
-                    "mcap_incalculable_reason": b_mcap_incalc,
-                    "book_to_market": _fmt_float(b_b2m, 6),
+                    "real_2025_usd_mcap_fx": firm_t2["real_2025_usd_mcap_fx"],
+                    "mcap_incalculable_reason": firm_t2["mcap_incalculable_reason"],
+                    "book_to_market": firm_t2["book_to_market"],
                     "operating_margin": f_opt_b["operating_margin"] if f_opt_b else "",
                     "roa": f_opt_b["roa"] if f_opt_b else "",
                     "debt_to_assets": f_opt_b["debt_to_assets"] if f_opt_b else "",
                     "debt_ex_op_lease_to_assets_ex_rou": f_opt_b["debt_ex_op_lease_to_assets_ex_rou"] if f_opt_b else "",
                     "capex_to_assets": f_opt_b["capex_to_assets"] if f_opt_b else "",
                     "fund_incalculable_reason": f_opt_b["incalculable_reason"] if f_opt_b else "",
-                })
+                }
+                for col in STAGE4_ALIGNED_MACRO_COLS:
+                    t2_rec[col] = m_opt_b.get(col, "") if m_opt_b else ""
+                for col in STAGE4_ALIGNED_FIRM_COLS:
+                    t2_rec[col] = firm_t2.get(col, "")
+                tier2_out.append(t2_rec)
                 stats["tier2_rows_total"] += 1
                 if t2_status == "observed_full_month":
                     stats["tier2_observed_full_month"] += 1
@@ -2190,6 +3204,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "locked_test_companies_aligned": stats["locked_test_companies_aligned"],
         "entries_monthly_total": stats["entries_monthly_total"],
         "dropped_out_of_window_rows": stats["dropped_out_of_window_rows"],
+        "tw_mi_index_months_loaded": stats["tw_mi_index_months_loaded"],
+        "tw_bwibbu_months_loaded": stats["tw_bwibbu_months_loaded"],
+        "tw_anchor_close_rows": stats["tw_anchor_close_rows"],
+        "tw_anchor_vwap_fallback_rows": stats["tw_anchor_vwap_fallback_rows"],
+        "tw_fmsrfk_neg_vwap_repaired": stats["tw_fmsrfk_neg_vwap_repaired"],
+        "tw_fmsrfk_rows_skipped": stats["tw_fmsrfk_rows_skipped"],
         "intra_month_split_hl_flagged": stats["intra_month_split_hl_flagged"],
         "s9_filer_status_diff_2018": stats["s9_filer_status_diff_2018"],
         "s9_filer_status_diff_2022": stats["s9_filer_status_diff_2022"],
