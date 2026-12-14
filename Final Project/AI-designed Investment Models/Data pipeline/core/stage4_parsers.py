@@ -268,7 +268,7 @@ def parse_xlsx_sheet_rows(xlsx_path, *, sheet_index_1based=1):
 
 
 def load_fed_ddp_xml_series(zip_path, wanted_series_names):
-    """Streams a Federal Reserve Board DDP XML zip (`*_data.xml`) with bounded RAM and extracts `{series_name: {period_key: float}}` strictly for `wanted_series_names` (monthly normalized to `YYYY-MM`, quarterly normalized to `YYYY-MM` quarter-end)."""
+    """Streams a Federal Reserve Board DDP XML zip (`*_data.xml`) with bounded RAM and extracts `{series_name: {period_key: float}}` strictly for `wanted_series_names` (monthly normalized to `YYYY-MM`, quarterly normalized to `YYYY-MM` quarter-end, and intra-month weekly observations deterministically retaining the latest `TIME_PERIOD` per `YYYY-MM`), rejecting any non-valid `<Obs>` whose `OBS_STATUS` attribute is present and `!= 'A'` (e.g. `-9999` with `ND`/`NA`/`NC`)."""
     p = Path(zip_path)
     wanted = set(wanted_series_names)
     out = {}
@@ -284,8 +284,12 @@ def load_fed_ddp_xml_series(zip_path, wanted_series_names):
                     sn = el.attrib.get("SERIES_NAME", "")
                     if sn in wanted:
                         ser = {}
+                        last_tp = {}
                         for ch in el:
                             if ch.tag.endswith("Obs"):
+                                obs_status = str(ch.attrib.get("OBS_STATUS") or "").strip().upper()
+                                if obs_status and obs_status != "A":
+                                    continue
                                 tp = str(ch.attrib.get("TIME_PERIOD") or "").strip()
                                 v = _parse_finite_float(ch.attrib.get("OBS_VALUE"))
                                 if v is None or len(tp) < 7:
@@ -296,7 +300,9 @@ def load_fed_ddp_xml_series(zip_path, wanted_series_names):
                                 else:
                                     ym = tp[:7]
                                 if WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH:
-                                    ser[ym] = v
+                                    if ym not in last_tp or tp >= last_tp[ym]:
+                                        last_tp[ym] = tp
+                                        ser[ym] = v
                         if len(ser) > len(out.get(sn, {})):
                             out[sn] = ser
                     el.clear()
@@ -594,3 +600,74 @@ def load_shiller_cape_monthly(xls_path):
         if ev is not None:
             ecy_map[ym] = ev
     return cape_map, ecy_map
+
+
+def load_treasury_mts_deficit_ratio_12m(json_path):
+    """Computes trailing 12-month U.S. Treasury Monthly Treasury Statement (MTS Table 1) deficit/surplus as % of gross outlays (`math.fsum(dfct) / math.fsum(outly) * 100.0`) from Fiscal Data JSON. Matches `classification_desc` month name to `record_calendar_month` and keeps the highest `sequence_number_cd` (current FY `2.x` over prior FY `1.x`). Pure given file."""
+    p = Path(json_path)
+    if not p.is_file():
+        return {}
+    month_name_to_num = {
+        "january": 1,
+        "february": 2,
+        "march": 3,
+        "april": 4,
+        "may": 5,
+        "june": 6,
+        "july": 7,
+        "august": 8,
+        "september": 9,
+        "october": 10,
+        "november": 11,
+        "december": 12,
+    }
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    best_by_ym = {}
+    for row in doc.get("data", []):
+        cls_name = str(row.get("classification_desc") or "").strip().lower()
+        cls_m = month_name_to_num.get(cls_name)
+        if cls_m is None:
+            continue
+        try:
+            rec_m = int(str(row.get("record_calendar_month") or "").strip())
+        except ValueError:
+            continue
+        if rec_m != cls_m:
+            continue
+        rd = str(row.get("record_date") or "").strip()
+        if len(rd) < 7 or rd[4] != "-" or not (rd[:4].isdigit() and rd[5:7].isdigit()):
+            continue
+        ym = rd[:7]
+        outly = _parse_finite_float(row.get("current_month_gross_outly_amt"))
+        dfct = _parse_finite_float(row.get("current_month_dfct_sur_amt"))
+        if outly is None or dfct is None:
+            continue
+        seq_raw = str(row.get("sequence_number_cd") or "").strip()
+        seq_parts = tuple(int(part) for part in seq_raw.split(".") if part.isdigit())
+        prev = best_by_ym.get(ym)
+        if prev is None or seq_parts >= prev[0]:
+            best_by_ym[ym] = (seq_parts, outly, dfct)
+
+    out = {}
+    for ym in sorted(best_by_ym):
+        if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
+            continue
+        yr, mo = int(ym[:4]), int(ym[5:7])
+        win_outly = []
+        win_dfct = []
+        complete = True
+        for k in range(12):
+            ny, nm0 = divmod(yr * 12 + (mo - 1) - k, 12)
+            ym_k = f"{ny:04d}-{nm0 + 1:02d}"
+            item = best_by_ym.get(ym_k)
+            if item is None:
+                complete = False
+                break
+            win_outly.append(item[1])
+            win_dfct.append(item[2])
+        if not complete:
+            continue
+        sum_outly = math.fsum(win_outly)
+        if sum_outly > 0.0:
+            out[ym] = (math.fsum(win_dfct) / sum_outly) * 100.0
+    return out

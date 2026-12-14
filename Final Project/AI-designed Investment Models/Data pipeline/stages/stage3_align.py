@@ -43,6 +43,7 @@ from core.stage4_parsers import (
     load_oecd_cli_multi,
     load_shiller_cape_monthly,
     load_treasury_avg_ir_notes,
+    load_treasury_mts_deficit_ratio_12m,
     load_welch_goyal_monthly,
 )
 from core.streams import canonical_sort_records
@@ -281,6 +282,11 @@ MACRO_PANEL_COLUMNS = (
     "kf_home_rmw",
     "kf_home_cma",
     "kf_us_mom",
+    "us_fed_assets_12m_pct",
+    "tw_reserve_money_12m_pct",
+    "home_cb_balance_sheet_12m_pct",
+    "tw_fx_deposits_12m_pct",
+    "us_treasury_deficit_outlay_pct",
 )
 
 SEC_FUNDAMENTALS_COLUMNS = (
@@ -405,6 +411,11 @@ STAGE4_ALIGNED_MACRO_COLS = (
     "kf_home_rmw",
     "kf_home_cma",
     "kf_us_mom",
+    "us_fed_assets_12m_pct",
+    "tw_reserve_money_12m_pct",
+    "home_cb_balance_sheet_12m_pct",
+    "tw_fx_deposits_12m_pct",
+    "us_treasury_deficit_outlay_pct",
 )
 
 STAGE4_ALIGNED_FIRM_COLS = (
@@ -680,6 +691,25 @@ def _fmt_float(val, digits=8):
     return f"{float(val):.{digits}f}"
 
 
+def _median_positive(vals):
+    """Returns the median of a non-empty list of positive floats. Pure function."""
+    ys = sorted(vals)
+    n = len(ys)
+    return ys[n // 2] if (n % 2 == 1) else 0.5 * (ys[n // 2 - 1] + ys[n // 2])
+
+
+def _extract_us_split_events_from_doc(splits_payload):
+    """Extracts and canonically sorts `(effective_date, split_factor)` pairs from an Alpha Vantage `SPLITS` payload. Pure function."""
+    split_events = []
+    for ev in (splits_payload or {}).get("data", []):
+        eff = str(ev.get("effective_date", "")).strip()
+        sf = _parse_float_clean(ev.get("split_factor"))
+        if len(eff) >= 10 and sf is not None and sf > 0.0 and abs(sf - 1.0) > 1e-9:
+            split_events.append((eff, sf))
+    split_events.sort(key=lambda x: x[0])
+    return split_events
+
+
 def compute_split_only_adjusted_us_entries(monthly_adj_payload, splits_payload, *, ipo_date="", delisting_date="", end_month_cap=WINDOW_END_MONTH):
     """Builds split-only adjusted monthly price rows from Alpha Vantage TIME_SERIES_MONTHLY_ADJUSTED + SPLITS JSON payloads.
 
@@ -696,13 +726,7 @@ def compute_split_only_adjusted_us_entries(monthly_adj_payload, splits_payload, 
     if not isinstance(ts, dict):
         ts = {}
 
-    split_events = []
-    for ev in (splits_payload or {}).get("data", []):
-        eff = str(ev.get("effective_date", "")).strip()
-        sf = _parse_float_clean(ev.get("split_factor"))
-        if len(eff) >= 10 and sf is not None and sf > 0.0 and abs(sf - 1.0) > 1e-9:
-            split_events.append((eff, sf))
-    split_events.sort(key=lambda x: x[0])
+    split_events = _extract_us_split_events_from_doc(splits_payload)
 
     # Keep the latest trading date per YYYY-MM inside [WINDOW_START_MONTH, end_month_cap]
     by_month = {}
@@ -922,6 +946,7 @@ def compute_split_only_adjusted_tw_entries(
     by_month = {}
     dropped_out_of_window = 0
     neg_vwap_repaired = 0
+    neg_turnover_nulled = 0
     skipped_invalid_rows = 0
 
     for payload in fmsrfk_payloads:
@@ -956,6 +981,9 @@ def compute_split_only_adjusted_tw_entries(
             tval = _parse_float_clean(r[val_col]) if val_col is not None and val_col < len(r) else None
             vol = _parse_float_clean(r[vol_col]) if vol_col is not None and vol_col < len(r) else None
             turn = _parse_float_clean(r[turn_col]) if turn_col is not None and turn_col < len(r) else None
+            if turn is not None and turn < 0.0:
+                turn = None
+                neg_turnover_nulled += 1
             if (vwap is None or vwap <= 0.0) and tval is not None and vol is not None and tval > 0.0 and vol > 0.0:
                 vwap = tval / vol
                 neg_vwap_repaired += 1
@@ -1067,6 +1095,7 @@ def compute_split_only_adjusted_tw_entries(
         "dropped_out_of_window": dropped_out_of_window,
         "split_events_count": len(split_events),
         "neg_vwap_repaired": neg_vwap_repaired,
+        "neg_turnover_nulled": neg_turnover_nulled,
         "skipped_invalid_rows": skipped_invalid_rows,
         "mi_close_count": mi_close_count,
         "vwap_fallback_count": vwap_fallback_count,
@@ -1166,8 +1195,101 @@ def build_cutoff_safe_hist_model_stratum(entity_row, cutoff_year, hist_filer_sta
     return f"M{cutoff_year}|{ex}|{home}|sec={sec_by_c}|{era}|{dom}"
 
 
-def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_mmdd=""):
-    """Extracts streamlined + Stage 4 canonical SEC XBRL fundamental intervals (annual/quarterly), ASC 606 revenue tag provenance, ASC 842 per-company adoption FY + lease-stripped ratios, and derived profitability/liquidity/leverage/cash-flow/growth ratios. Pure function."""
+def resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=None, *, scale_ratio_threshold=50.0):
+    """Strictly causal zero-lookahead validation & tag-clash disambiguation for SEC XBRL `shares_outstanding` observations (`DEF-21`).
+
+    Iterates `sorted_items` in ascending chronological `(period_end, form_bucket)` order, compares each candidate share count only against (a) same-period `net_income / eps_diluted` (when `|eps| >= 0.05`) and (b) split-adjusted `shares_outstanding` from strictly earlier `period_end < cur_end` rows (`p_val * prod(sf)` across split events). Flags unexplained `>= 50x` scale errors without imputation or peeking at future periods.
+    """
+    splits = [(eff, sf) for eff, sf in (us_split_events or ()) if len(eff) >= 10 and sf is not None and sf > 0.0]
+    prior_valid = []  # list of (period_end, shares_val, ni_eps_corroborated)
+    pending_same_date = []
+    cur_end_dt = None
+
+    for (end_dt, _fb), b in sorted_items:
+        if end_dt != cur_end_dt:
+            if pending_same_date:
+                prior_valid.extend(pending_same_date)
+                pending_same_date = []
+            cur_end_dt = end_dt
+
+        vals = b["values"]
+        cands = list(b.get("shares_candidates") or [])
+        if not cands:
+            raw_sh = vals.get("shares_outstanding")
+            if raw_sh is not None:
+                cands = [(b["priorities"].get("shares_outstanding", 0), str(b.get("filed_date") or ""), raw_sh, b["tags"].get("shares_outstanding", ""))]
+            else:
+                b["shares_scale_anomaly"] = False
+                continue
+
+        pos_cands = [c for c in cands if c[2] is not None and c[2] > 0.0]
+        if not pos_cands:
+            # Preserve raw zero share counts (handled downstream as 'zero_shares_outstanding', not a >=50x unit-scale error)
+            b["shares_scale_anomaly"] = False
+            continue
+
+        ni_v = vals.get("net_income")
+        eps_v = vals.get("eps_diluted")
+        ni_eps_implied = abs(ni_v / eps_v) if (ni_v is not None and eps_v is not None and abs(ni_v) > 0.0 and abs(eps_v) >= 0.05) else None
+
+        def _split_adj_prior_ref(target_dt):
+            refs = []
+            for p_dt, p_sh, _ in prior_valid:
+                mult = 1.0
+                for eff, sf in splits:
+                    if p_dt < eff <= target_dt:
+                        mult *= sf
+                refs.append(p_sh * mult)
+            return _median_positive(refs) if refs else None
+
+        # Prefer highest tag priority first, earliest filed_date on tie so restatements only rescue failed earliest filings
+        pos_cands.sort(key=lambda c: (c[0], c[1] if len(c[1]) >= 10 else "9999-99-99", c[3]))
+
+        chosen = None
+        for pri, f_dt, c_val, c_tag in pos_cands:
+            if c_val is None or c_val <= 0.0:
+                continue
+            ni_ok = True
+            if ni_eps_implied is not None and ni_eps_implied > 0.0:
+                ni_ok = max(c_val / ni_eps_implied, ni_eps_implied / c_val) < scale_ratio_threshold
+            if not ni_ok:
+                continue
+
+            if not prior_valid:
+                chosen = (pri, f_dt, c_val, c_tag, ni_eps_implied is not None)
+                break
+
+            ref_end = _split_adj_prior_ref(end_dt)
+            cand_cap_dt = f_dt if (len(f_dt) >= 10 and f_dt > end_dt) else end_dt
+            ref_filed = _split_adj_prior_ref(cand_cap_dt) if cand_cap_dt != end_dt else ref_end
+
+            r_end = max(c_val / ref_end, ref_end / c_val) if (ref_end and ref_end > 0.0) else scale_ratio_threshold
+            r_fld = max(c_val / ref_filed, ref_filed / c_val) if (ref_filed and ref_filed > 0.0) else scale_ratio_threshold
+            if min(r_end, r_fld) < scale_ratio_threshold:
+                chosen = (pri, f_dt, c_val, c_tag, ni_eps_implied is not None)
+                break
+
+            # If sole prior anchor lacked NI/EPS corroboration and current candidate matches NI/EPS tightly (<10x), reset in-memory reference for subsequent periods only
+            if len(prior_valid) == 1 and not prior_valid[0][2] and ni_eps_implied is not None and ni_eps_implied > 0.0:
+                if max(c_val / ni_eps_implied, ni_eps_implied / c_val) < 10.0:
+                    prior_valid.clear()
+                    chosen = (pri, f_dt, c_val, c_tag, True)
+                    break
+
+        if chosen is not None:
+            pri, _fdt, c_val, c_tag, corrob = chosen
+            vals["shares_outstanding"] = c_val
+            b["priorities"]["shares_outstanding"] = pri
+            b["tags"]["shares_outstanding"] = c_tag
+            b["shares_scale_anomaly"] = False
+            pending_same_date.append((end_dt, c_val, corrob))
+        else:
+            vals["shares_outstanding"] = None
+            b["shares_scale_anomaly"] = True
+
+
+def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_mmdd="", us_split_events=None):
+    """Extracts streamlined + Stage 4 canonical SEC XBRL fundamental intervals (annual/quarterly), ASC 606 revenue tag provenance, ASC 842 per-company adoption FY + lease-stripped ratios, and derived profitability/liquidity/leverage/cash-flow/growth ratios with causal `shares_outstanding` scale-anomaly checks. Pure function."""
     facts = cf_doc.get("facts", {})
     if not isinstance(facts, dict):
         return [], ""
@@ -1244,6 +1366,8 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                         bucket["period_start"] = start_dt
                     if filed_dt and filed_dt > bucket["filed_date"]:
                         bucket["filed_date"] = filed_dt
+                    if cname == "shares_outstanding" and val > 0.0:
+                        bucket.setdefault("shares_candidates", []).append((priority_idx, filed_dt, val, f"{tax}:{tag}"))
                     prev_pri = bucket["priorities"].get(cname)
                     if prev_pri is None or priority_idx < prev_pri:
                         bucket["values"][cname] = val
@@ -1260,6 +1384,7 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             asc842_first_fy = 2019
 
     sorted_items = sorted(records_by_key.items())
+    resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=us_split_events)
 
     def _find_prior_12m_bucket(cur_end_ym, cur_bucket, cur_fp, *, require_same_flow):
         target_ym = add_months(cur_end_ym, -12)
@@ -1318,6 +1443,8 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
 
         incalc = []
+        if b.get("shares_scale_anomaly"):
+            incalc.append("sec_xbrl_shares_scale_anomaly")
         if rev is not None and op_inc is not None:
             if rev > 0.0:
                 op_margin = op_inc / rev
@@ -1678,12 +1805,16 @@ def build_stage2_macro_monthly_panel(
     us_g19_lvl = {}
     us_h8_bkcred = {}
     us_h8_ci = {}
+    us_fed_assets_lvl = {}
     us_tips10 = {}
     us_bkeven10 = {}
     us_payrolls = {}
     us_core_cpi = {}
     treasury_avg_ir = {}
+    treasury_mts_deficit_12m = {}
     tw_m2_12m_map = {}
+    tw_reserve_money_12m_map = {}
+    tw_fx_deposits_12m_map = {}
     tw_interbank = {}
     tw_cp_31_90 = {}
     tw_10y_gov = {}
@@ -1725,9 +1856,12 @@ def build_stage2_macro_monthly_panel(
         h8_d = load_fed_ddp_xml_series(s4m / "fed_ddp_H8.zip", ("B1001NCBAM", "B1023NCBAM"))
         us_h8_bkcred = h8_d.get("B1001NCBAM", {})
         us_h8_ci = h8_d.get("B1023NCBAM", {})
+        h41_d = load_fed_ddp_xml_series(s4m / "fed_ddp_H41.zip", ("RESPPA_N.WW",))
+        us_fed_assets_lvl = h41_d.get("RESPPA_N.WW", {})
 
         us_tips10, us_bkeven10 = load_fed_tips_monthly(s4m / "fed_feds200805_tips_breakeven.csv")
         treasury_avg_ir = load_treasury_avg_ir_notes(s4m / "treasury_avg_interest_rates.json")
+        treasury_mts_deficit_12m = load_treasury_mts_deficit_ratio_12m(s4m / "treasury_mts_table_1.json")
         ecb_ciss = load_ecb_ciss_monthly(s4m / "ecb_ciss_daily.csv")
         oecd_cli_by_iso2 = load_oecd_cli_multi(s4m / "oecd_stes_cli_multi.csv")
         us_payrolls = _load_dbnomics_period_map(s4m / "dbnomics_bls_payrolls.json")
@@ -1738,6 +1872,13 @@ def build_stage2_macro_monthly_panel(
 
         _, cbc_m2 = load_cbc_taiwan_table(s4m / "cbc_EF15M01en.json")
         tw_m2_12m_map = cbc_m2.get("Monetary aggregates-M2 | Annual growth rate", {})
+        _, cbc_res = load_cbc_taiwan_table(s4m / "cbc_EF01M01en.json")
+        tw_reserve_money_12m_map = cbc_res.get("Reserve money | End of period | Annual growth rate", {})
+        _, cbc_fxdep = load_cbc_taiwan_table(s4m / "cbc_EF03M01en.json")
+        tw_fx_deposits_12m_map = cbc_fxdep.get(
+            "Deposits of monetary institutions-Deposits held by enterprises & individuals-Foreign currency deposits | Annual growth rate",
+            {},
+        )
         _, cbc_mm = load_cbc_taiwan_table(s4m / "cbc_EG41M01en.json")
         tw_interbank = cbc_mm.get("Interbank call loans", {})
         tw_cp_31_90 = cbc_mm.get("Commercial paper-Secondary market-31-90 days", {})
@@ -1857,11 +1998,15 @@ def build_stage2_macro_monthly_panel(
             g19_yoy = _yoy_pct(us_g19_lvl, ym) if iso2 == "US" else None
             h8_bk_12m = _yoy_pct(us_h8_bkcred, ym) if iso2 == "US" else None
             h8_ci_12m = _yoy_pct(us_h8_ci, ym) if iso2 == "US" else None
+            fed_assets_12m = _yoy_pct(us_fed_assets_lvl, ym) if iso2 == "US" else None
+            treas_dfct_v = treasury_mts_deficit_12m.get(ym) if iso2 == "US" else None
             payrolls_12m = _yoy_pct(us_payrolls, ym) if iso2 == "US" else None
             core_cpi_12m = _yoy_pct(us_core_cpi, ym) if iso2 == "US" else None
 
             # Taiwan CBC rates & spreads (TW only)
             tw_m2_v = tw_m2_12m_map.get(ym) if iso2 == "TW" else None
+            tw_res_m_v = tw_reserve_money_12m_map.get(ym) if iso2 == "TW" else None
+            tw_fx_dep_v = tw_fx_deposits_12m_map.get(ym) if iso2 == "TW" else None
             tw_ib_v = tw_interbank.get(ym) if iso2 == "TW" else None
             tw_cp_v = tw_cp_31_90.get(ym) if iso2 == "TW" else None
             tw_10y_v = tw_10y_gov.get(ym) if iso2 == "TW" else None
@@ -1878,16 +2023,19 @@ def build_stage2_macro_monthly_panel(
                 home_10y = y10
                 home_cred = cp_nf_sp
                 home_m2 = m2_12m
+                home_cb_bs_12m = fed_assets_12m
             elif iso2 == "TW":
                 home_short = tw_ib_v if tw_ib_v is not None else cb_ser.get(ym)
                 home_10y = tw_10y_v
                 home_cred = tw_cp_sp
                 home_m2 = tw_m2_v
+                home_cb_bs_12m = tw_res_m_v
             else:
                 home_short = cb_ser.get(ym)
                 home_10y = ea_10y_v
                 home_cred = None
                 home_m2 = None
+                home_cb_bs_12m = None
             home_yc = (home_10y - home_short) if (home_10y is not None and home_short is not None) else None
 
             tc_q = _covering_quarterly(tc_ser, ym)
@@ -2058,6 +2206,11 @@ def build_stage2_macro_monthly_panel(
                 "kf_home_rmw": _fmt_float(kf_row.get("RMW"), 4),
                 "kf_home_cma": _fmt_float(kf_row.get("CMA"), 4),
                 "kf_us_mom": _fmt_float(kf_mom_v, 4),
+                "us_fed_assets_12m_pct": _fmt_float(fed_assets_12m, 4),
+                "tw_reserve_money_12m_pct": _fmt_float(tw_res_m_v, 4),
+                "home_cb_balance_sheet_12m_pct": _fmt_float(home_cb_bs_12m, 4),
+                "tw_fx_deposits_12m_pct": _fmt_float(tw_fx_dep_v, 4),
+                "us_treasury_deficit_outlay_pct": _fmt_float(treas_dfct_v, 4),
             }
             panel_rows.append(rec)
             macro_lookup[(iso2, ym)] = rec
@@ -2297,7 +2450,10 @@ def _compute_firm_metrics_at_month(
             else:
                 mcap_incalc = "zero_shares_outstanding"
         elif f_row:
-            mcap_incalc = "missing_share_class_count"
+            if "sec_xbrl_shares_scale_anomaly" in str(f_row.get("incalculable_reason") or ""):
+                mcap_incalc = "sec_xbrl_shares_scale_anomaly"
+            else:
+                mcap_incalc = "missing_share_class_count"
 
         # Annual 12-month flow yields (strictly from latest annual filing so flows are always 12-month!)
         if f_ann:
@@ -2663,6 +2819,16 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     sec_cf_zip = paths["raw_dir"] / "sec_bulk" / "companyfacts.zip"
     hist_filer_by_cik = extract_historical_sec_filer_statuses_from_zip(sec_sub_zip, list(target_ciks))
 
+    us_splits_by_eid = {}
+    for ent in fetched_entities:
+        if ent.get("jurisdiction_exchange") == "US":
+            sym = ent["primary_symbol"].strip()
+            spl_p = av_us_dir / f"{sym}_splits.json"
+            if spl_p.is_file():
+                us_splits_by_eid[ent["entity_id"]] = _extract_us_split_events_from_doc(
+                    json.loads(spl_p.read_text(encoding="utf-8"))
+                )
+
     sec_fund_rows_all = []
     fund_by_entity = {}
     asc842_fy_by_entity = {}
@@ -2675,7 +2841,13 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     continue
                 cf_doc = json.loads(zf.read(fname).decode("utf-8"))
                 fye = hist_filer_by_cik.get(cik10, {}).get("fiscal_year_end_mmdd", "")
-                frows, adopted_fy = parse_sec_companyfacts_for_entity(eid, cik10, cf_doc, fiscal_year_end_mmdd=fye)
+                frows, adopted_fy = parse_sec_companyfacts_for_entity(
+                    eid,
+                    cik10,
+                    cf_doc,
+                    fiscal_year_end_mmdd=fye,
+                    us_split_events=us_splits_by_eid.get(eid, ()),
+                )
                 sec_fund_rows_all.extend(frows)
                 fund_by_entity[eid] = sorted(frows, key=lambda r: (r["period_end"], r["form"]))
                 asc842_fy_by_entity[eid] = adopted_fy
@@ -2700,6 +2872,10 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "tw_anchor_close_rows": 0,
         "tw_anchor_vwap_fallback_rows": 0,
         "tw_fmsrfk_neg_vwap_repaired": 0,
+        "tw_fmsrfk_neg_turnover_nulled": 0,
+        "us_sec_shares_scale_anomalies_flagged": sum(
+            1 for r in sec_fund_rows_all if "sec_xbrl_shares_scale_anomaly" in str(r.get("incalculable_reason") or "")
+        ),
         "tw_fmsrfk_rows_skipped": 0,
         "intra_month_split_hl_flagged": 0,
         "twse_oct2008_flagged_rows": 0,
@@ -2760,6 +2936,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
             stats["tw_anchor_close_rows"] += meta["mi_close_count"]
             stats["tw_anchor_vwap_fallback_rows"] += meta["vwap_fallback_count"]
             stats["tw_fmsrfk_neg_vwap_repaired"] += meta["neg_vwap_repaired"]
+            stats["tw_fmsrfk_neg_turnover_nulled"] += meta["neg_turnover_nulled"]
             stats["tw_fmsrfk_rows_skipped"] += meta["skipped_invalid_rows"]
             source_id = "twse_taiwan"
             currency = "TWD"
@@ -3272,6 +3449,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     cfg_override = str(config.get("_config_file") or "").strip()
     if cfg_override and Path(cfg_override).is_file():
         g1_param_path = Path(cfg_override)
+    elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
     elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
         g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
     else:
@@ -3304,6 +3483,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "tw_anchor_close_rows": stats["tw_anchor_close_rows"],
         "tw_anchor_vwap_fallback_rows": stats["tw_anchor_vwap_fallback_rows"],
         "tw_fmsrfk_neg_vwap_repaired": stats["tw_fmsrfk_neg_vwap_repaired"],
+        "tw_fmsrfk_neg_turnover_nulled": stats["tw_fmsrfk_neg_turnover_nulled"],
+        "us_sec_shares_scale_anomalies_flagged": stats["us_sec_shares_scale_anomalies_flagged"],
         "tw_fmsrfk_rows_skipped": stats["tw_fmsrfk_rows_skipped"],
         "intra_month_split_hl_flagged": stats["intra_month_split_hl_flagged"],
         "s9_filer_status_diff_2018": stats["s9_filer_status_diff_2018"],

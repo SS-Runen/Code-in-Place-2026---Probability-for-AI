@@ -6,12 +6,15 @@ Run from any folder:
     python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
 """
 import contextlib
+import csv
 import io
 import json
 import math
+import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -94,6 +97,7 @@ from core.stage4_parsers import (
     load_welch_goyal_monthly,
 )
 from stages.stage3_align import (
+    _compute_firm_metrics_at_month,
     _load_dbnomics_period_map,
     _select_macro_row_option_b,
     add_months,
@@ -109,9 +113,12 @@ from stages.stage3_align import (
 )
 from stages.stage4_scale_up import (
     build_stage4_test_side_sample_draws,
+    month_end_weekday_candidates,
     parse_twse_bwibbu_payload,
     parse_twse_mi_index_payload,
     plan_stage4_tw_train_expansion,
+    plan_stage4_us_train_expansion,
+    run_scale_up_fetch,
 )
 from stages.stage3_evaluate import (
     CANDIDATE_SPEC_BY_ID,
@@ -145,6 +152,8 @@ from stages.stage3_lock_and_fetch import (
     compute_is_very_complete_v1,
     count_locked_test_files_on_disk,
     find_reused_primary_symbols,
+    run_fetch_batch_1,
+    select_train_entities_for_fetch,
 )
 from verify_reproducible_claims import summarize_tier2_cross_currency_distribution
 from core.units import (
@@ -203,15 +212,22 @@ class TestWindowAndCLI(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 validate_month_range(bad_start, bad_end)
-        code, _, err = _run_cli(["--segments", "verify-pipeline", "--end-month", "2026-12", "--dry-run"])
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            code, _, err = _run_cli(["--segments", "verify-pipeline", "--end-month", "2026-12", "--dry-run"], repo_root=fake_root)
         self.assertEqual(code, 2)
         self.assertIn("outside allowed window", err)
 
     def test_dry_run_and_json_config_fetch_nothing(self):
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
         with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            fake_paths = build_project_paths(fake_root)
+            fake_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             cfg = Path(tmp) / "cfg.json"
             cfg.write_text(json.dumps({"segments": ["fetch-terms-and-check-registry"], "dry_run": True}), encoding="utf-8")
-            code, out, err = _run_cli(["--config", str(cfg)])
+            code, out, err = _run_cli(["--config", str(cfg)], repo_root=fake_root)
         self.assertEqual(code, 0, msg=err)
         self.assertIn("mode\tdry-run", out)
         self.assertIn("requests_sent\t0", out)
@@ -219,16 +235,28 @@ class TestWindowAndCLI(unittest.TestCase):
         self.assertIn("skip\tgoogle_finance\texcluded_by_terms", out)
 
     def test_gated_stages_refuse_without_prerequisites(self):
-        for seg in ("census-frame", "lock-splits", "fetch-batch-1", "score-locked-test"):
-            code_dry, out_dry, _ = _run_cli(["--segments", seg, "--dry-run"])
-            self.assertEqual(code_dry, 0)
-            self.assertIn("requests_sent\t0", out_dry)
-            code_live, out_live, _ = _run_cli(["--segments", seg])
-            self.assertEqual(code_live, 2)
-            self.assertIn("refused\t", out_live)
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            fake_paths = build_project_paths(fake_root)
+            fake_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            for seg in ("census-frame", "lock-splits", "fetch-batch-1", "score-locked-test"):
+                code_dry, out_dry, _ = _run_cli(["--segments", seg, "--dry-run"], repo_root=fake_root)
+                self.assertEqual(code_dry, 0)
+                self.assertIn("requests_sent\t0", out_dry)
+                code_live, out_live, _ = _run_cli(["--segments", seg], repo_root=fake_root)
+                self.assertEqual(code_live, 2)
+                self.assertIn("refused\t", out_live)
 
     def test_test_endpoints_refuses_without_pre1(self):
-        code, out, _ = _run_cli(["--segments", "test-endpoints"])
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            fake_paths = build_project_paths(fake_root)
+            fake_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            code, out, _ = _run_cli(["--segments", "test-endpoints"], repo_root=fake_root)
         self.assertEqual(code, 2)
         self.assertIn("PRE-1", out)
 
@@ -1288,13 +1316,15 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
 
     def test_evaluate_value_cli_dry_run_and_d02_preregistration_guard(self):
         real_root = find_repo_root(PIPELINE_DIR)
-        c_dry, out_dry, err_dry = _run_cli(["--segments", "evaluate-value", "--dry-run"], repo_root=real_root)
-        self.assertEqual(c_dry, 0, msg=err_dry)
-        self.assertIn("segment\tevaluate-value\tmode\tdry-run", out_dry)
-        self.assertIn("d02_preregistration_present\tno_must_lock_D02_m_primary_before_real_run", out_dry)
-        # Running without locked D-02 pre-registration MUST refuse with exit code 2!
         g1_cfg = real_root / "Final Project" / "AI-designed Investment Models" / "Data pipeline" / "gate1_parameters_v1.json"
-        c_ref, out_ref, _ = _run_cli(["--config", str(g1_cfg), "--segments", "evaluate-value"], repo_root=real_root)
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            c_dry, out_dry, err_dry = _run_cli(["--segments", "evaluate-value", "--dry-run"], repo_root=fake_root)
+            self.assertEqual(c_dry, 0, msg=err_dry)
+            self.assertIn("segment\tevaluate-value\tmode\tdry-run", out_dry)
+            self.assertIn("d02_preregistration_present\tno_must_lock_D02_m_primary_before_real_run", out_dry)
+            # Running without locked D-02 pre-registration MUST refuse with exit code 2 (without touching real_root/processed/run_records)
+            c_ref, out_ref, _ = _run_cli(["--config", str(g1_cfg), "--segments", "evaluate-value"], repo_root=fake_root)
         self.assertEqual(c_ref, 2)
         self.assertIn("D-02", out_ref)
 
@@ -2230,7 +2260,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage3_align import ALIGNED_TIER1_COLUMNS, TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
         from stages.stage3_evaluate import _load_open_q1_rows_from_aligned_tsv
 
-        self.assertEqual(len(TIER1_MASK_MACRO_COLS), 78)
+        self.assertEqual(len(TIER1_MASK_MACRO_COLS), 83)
         self.assertEqual(len(TIER1_MASK_FIRM_COLS), 33)
         self.assertIn("raw_unadj_mcap_local", TIER1_MASK_FIRM_COLS)
         self.assertNotIn("anchor_basis_used", TIER1_MASK_FIRM_COLS)
@@ -2750,6 +2780,1041 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         pair_cols = {tuple(sorted((p["col_a"], p["col_b"]))) for p in sc["collinear_pairs_abs_r_ge_090"]}
         self.assertIn(("bis_real_eer_broad", "cbpol_rate"), pair_cols)
         self.assertTrue(any(m["missingness_flag_id"] == "miss_sec_fund" for m in sc["missingness_mechanism_option2a"]))
+
+
+class TestStage4bDefectMitigationsDEF19to24(unittest.TestCase):
+    def test_def19_fed_ddp_xml_skips_non_a_obs_status_and_preserves_negative_valid_simulated(self):
+        # SIMULATED Fed DDP XML zip containing -9999 ND/NA/NC sentinels alongside valid negative & positive OBS_STATUS="A" rows
+        xml_body = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<MessageGroup xmlns:frb="http://www.federalreserve.gov/structure/compact/common">\n'
+            '  <Series SERIES_NAME="SIM_CP">\n'
+            '    <Obs OBS_STATUS="ND" OBS_VALUE="-9999" TIME_PERIOD="2015-01" />\n'
+            '    <Obs OBS_STATUS="NA" OBS_VALUE="-9999" TIME_PERIOD="2015-02" />\n'
+            '    <Obs OBS_STATUS="NC" OBS_VALUE="-9999" TIME_PERIOD="2015-03" />\n'
+            '    <Obs OBS_STATUS="A" OBS_VALUE="-1.25" TIME_PERIOD="2015-04" />\n'
+            '    <Obs OBS_STATUS="A" OBS_VALUE="3.50" TIME_PERIOD="2015-05" />\n'
+            '  </Series>\n'
+            '</MessageGroup>\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            zpath = Path(tmp) / "sim_cp.zip"
+            with zipfile.ZipFile(zpath, "w") as zf:
+                zf.writestr("CP_data.xml", xml_body.encode("utf-8"))
+            parsed = load_fed_ddp_xml_series(zpath, ("SIM_CP",))
+        self.assertEqual(parsed["SIM_CP"], {"2015-04": -1.25, "2015-05": 3.50})
+
+    def test_def20_twse_fmsrfk_negative_turnover_sentinel_nulled_simulated(self):
+        # SIMULATED TWSE FMSRFK payload carrying exact -8000.0 vendor sentinel in turnover alongside valid month row
+        payloads = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "平均價", "成交金額", "成交股數", "週轉率(%)"],
+            "data": [
+                ["99", "1", "25.00", "20.00", "22.50", "2250000", "100000", "-8000.00"],
+                ["99", "2", "26.00", "21.00", "23.50", "4700000", "200000", "2.00"],
+            ],
+        }]
+        rows, meta = compute_split_only_adjusted_tw_entries(payloads, [], ipo_date="2000-01-01", delisting_date="")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(meta["neg_turnover_nulled"], 1)
+        self.assertIsNone(rows[0]["monthly_turnover_pct"])
+        self.assertIsNone(rows[0]["implied_shares_fmsrfk"])
+        self.assertAlmostEqual(rows[1]["monthly_turnover_pct"], 2.0)
+        self.assertAlmostEqual(rows[1]["implied_shares_fmsrfk"], 10_000_000.0)
+
+    def test_def21_sec_xbrl_causal_shares_scale_anomaly_and_real_split_simulated(self):
+        # SIMULATED SEC XBRL timeline testing: (1) row-0 1000x NI/EPS contradiction nulled, (2) valid row-1 accepted,
+        # (3) same-period restatement rescuing initial 1000x typo, (4) isolated 1000x typo without NI/EPS nulled & propagated
+        # to _compute_firm_metrics_at_month, and (5) genuine 60-for-1 split in splits.json NOT falsely flagged.
+        sim_cf = {
+            "facts": {
+                "us-gaap": {
+                    "NetIncomeLoss": {"units": {"USD": [
+                        {"form": "10-Q", "start": "2010-01-01", "end": "2010-03-31", "filed": "2010-05-01", "fy": 2010, "fp": "Q1", "val": 10_000_000.0},
+                        {"form": "10-Q", "start": "2010-04-01", "end": "2010-06-30", "filed": "2010-08-01", "fy": 2010, "fp": "Q2", "val": 10_000_000.0},
+                        {"form": "10-Q", "start": "2010-07-01", "end": "2010-09-30", "filed": "2010-11-01", "fy": 2010, "fp": "Q3", "val": 10_000_000.0},
+                        {"form": "10-Q", "start": "2011-01-01", "end": "2011-03-31", "filed": "2011-05-01", "fy": 2011, "fp": "Q1", "val": 60_000_000.0},
+                    ]}},
+                    "EarningsPerShareDiluted": {"units": {"USD/shares": [
+                        {"form": "10-Q", "start": "2010-01-01", "end": "2010-03-31", "filed": "2010-05-01", "fy": 2010, "fp": "Q1", "val": 0.10},
+                        {"form": "10-Q", "start": "2010-04-01", "end": "2010-06-30", "filed": "2010-08-01", "fy": 2010, "fp": "Q2", "val": 0.10},
+                        {"form": "10-Q", "start": "2011-01-01", "end": "2011-03-31", "filed": "2011-05-01", "fy": 2011, "fp": "Q1", "val": 0.01},
+                    ]}},
+                    "StockholdersEquity": {"units": {"USD": [
+                        {"form": "10-K", "start": "2010-01-01", "end": "2010-12-31", "filed": "2011-02-01", "fy": 2010, "fp": "FY", "val": 500_000_000.0},
+                    ]}},
+                    "WeightedAverageNumberOfSharesOutstandingBasic": {"units": {"shares": [
+                        {"form": "10-Q", "start": "2010-01-01", "end": "2010-03-31", "filed": "2010-05-01", "fy": 2010, "fp": "Q1", "val": 100_000.0},
+                        {"form": "10-Q", "start": "2010-04-01", "end": "2010-06-30", "filed": "2010-08-01", "fy": 2010, "fp": "Q2", "val": 100_000_000.0},
+                        {"form": "10-Q", "start": "2010-07-01", "end": "2010-09-30", "filed": "2010-11-01", "fy": 2010, "fp": "Q3", "val": 100_500_000_000.0},
+                        {"form": "10-Q", "start": "2010-07-01", "end": "2010-09-30", "filed": "2011-11-01", "fy": 2010, "fp": "Q3", "val": 100_500_000.0},
+                        {"form": "10-K", "start": "2010-01-01", "end": "2010-12-31", "filed": "2011-02-01", "fy": 2010, "fp": "FY", "val": 100_500.0},
+                        {"form": "10-Q", "start": "2011-01-01", "end": "2011-03-31", "filed": "2011-05-01", "fy": 2011, "fp": "Q1", "val": 6_030_000_000.0},
+                        {"form": "10-Q", "start": "2011-04-01", "end": "2011-06-30", "filed": "2011-08-01", "fy": 2011, "fp": "Q2", "val": 0.0},
+                    ]}},
+                }
+            }
+        }
+        frows, _ = parse_sec_companyfacts_for_entity(
+            "SIM_US_SCALE",
+            "0000000001",
+            sim_cf,
+            fiscal_year_end_mmdd="1231",
+            us_split_events=[("2011-02-15", 60.0)],
+        )
+        by_end = {r["period_end"]: r for r in frows}
+        self.assertEqual(by_end["2010-03-31"]["shares_outstanding"], "")
+        self.assertIn("sec_xbrl_shares_scale_anomaly", by_end["2010-03-31"]["incalculable_reason"])
+        self.assertEqual(by_end["2010-06-30"]["shares_outstanding"], "100000000.00")
+        self.assertEqual(by_end["2010-09-30"]["shares_outstanding"], "100500000.00")
+        self.assertEqual(by_end["2010-12-31"]["shares_outstanding"], "")
+        self.assertIn("sec_xbrl_shares_scale_anomaly", by_end["2010-12-31"]["incalculable_reason"])
+        self.assertEqual(by_end["2011-03-31"]["shares_outstanding"], "6030000000.00")
+        self.assertNotIn("sec_xbrl_shares_scale_anomaly", by_end["2011-03-31"]["incalculable_reason"])
+        self.assertEqual(by_end["2011-06-30"]["shares_outstanding"], "0.00")
+        self.assertNotIn("sec_xbrl_shares_scale_anomaly", by_end["2011-06-30"]["incalculable_reason"])
+
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {"2010-12": 70.0, "2011-06": 71.0}},
+            "bis_cpi_base_2025": {"US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "bis_fx_by_iso2": {"US": {"2010-12": 1.0, "2011-06": 1.0}},
+            "us_cpi_base_2025": 100.0,
+        }
+        fm = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="US",
+            month="2010-12",
+            er={"raw_close": 20.0, "volume": 1_000_000.0, "trade_value_local": 20_000_000.0, "anchor_basis": "prior_month_split_only_close"},
+            f_row=by_end["2010-12-31"],
+            f_ann=by_end["2010-12-31"],
+            defl_ctx=defl_ctx,
+        )
+        self.assertEqual(fm["mcap_incalculable_reason"], "sec_xbrl_shares_scale_anomaly")
+        self.assertEqual(fm["raw_unadj_mcap_local"], "")
+        self.assertEqual(fm["book_to_market"], "")
+        self.assertEqual(fm["monthly_turnover_pct"], "")
+
+        fm_zero = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="US",
+            month="2011-06",
+            er={"raw_close": 20.0, "volume": 1_000_000.0, "trade_value_local": 20_000_000.0, "anchor_basis": "prior_month_split_only_close"},
+            f_row=by_end["2011-06-30"],
+            f_ann=by_end["2010-12-31"],
+            defl_ctx=defl_ctx,
+        )
+        self.assertEqual(fm_zero["mcap_incalculable_reason"], "zero_shares_outstanding")
+
+    def test_def22_twse_lunar_new_year_month_end_candidates_10(self):
+        cands_09_7 = month_end_weekday_candidates("2009-01", max_candidates=7)
+        cands_09_10 = month_end_weekday_candidates("2009-01", max_candidates=10)
+        self.assertNotIn("20090121", cands_09_7)
+        self.assertIn("20090121", cands_09_10)
+        cands_25_7 = month_end_weekday_candidates("2025-01", max_candidates=7)
+        cands_25_10 = month_end_weekday_candidates("2025-01", max_candidates=10)
+        self.assertNotIn("20250122", cands_25_7)
+        self.assertIn("20250122", cands_25_10)
+
+    def test_def23_cli_refusal_tests_do_not_pollute_live_run_records(self):
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        err_files = list(real_paths["run_records_dir"].glob("*_error_run_record.json"))
+        self.assertEqual(err_files, [], msg=f"Unexpected live error run records: {[p.name for p in err_files]}")
+
+    def test_def24_wave1_only_and_plan_stage4_us_train_expansion_simulated(self):
+        # SIMULATED TW + US nested draw order verifying wave1_only and contiguous US exploration + >=20% floor
+        sim_tw = [
+            {
+                "entity_id": f"SIM_TW_{i}",
+                "jurisdiction_exchange": "TW",
+                "primary_symbol": f"9{i:03d}",
+                "sampling_stratum_id": "S03_rest|exchange_group=TW|active_or_delisted=active|tw_listing_era=pre_2019",
+                "side": "train_company",
+                "ipo_date": "2010-01-01",
+                "delisting_date": "",
+                "stratum_draw_rank": str(i),
+            }
+            for i in range(1, 45)
+        ]
+        q_w1 = plan_stage4_tw_train_expansion(sim_tw, set(), target_pre19_per_stratum=30, delisted_pre19_buffer=0, target_total_per_stratum=44, wave1_only=True)
+        self.assertEqual(len(q_w1), 30)
+        self.assertTrue(all(r["expansion_wave"] == "wave1_pre19_n_min_fill" for r in q_w1))
+        q_full = plan_stage4_tw_train_expansion(sim_tw, set(), target_pre19_per_stratum=30, delisted_pre19_buffer=0, target_total_per_stratum=44, wave1_only=False)
+        self.assertEqual(len(q_full), 44)
+        self.assertEqual(sum(1 for r in q_full if r["expansion_wave"] == "wave2_round_robin_scaleup"), 14)
+
+        sim_em = [
+            {"entity_id": f"SIM_S00_{i}", "jurisdiction_exchange": "US", "primary_symbol": f"S00_{i}", "side": "train_company", "sampling_stratum_id": "S00_very_complete"}
+            for i in range(1, 15)
+        ] + [
+            {"entity_id": f"SIM_S17_{i}", "jurisdiction_exchange": "US", "primary_symbol": f"S17_{i}", "side": "train_company", "sampling_stratum_id": "S17_sim"}
+            for i in range(1, 6)
+        ] + [
+            {"entity_id": "SIM_REUSE_A", "jurisdiction_exchange": "US", "primary_symbol": "DUPSYM", "side": "train_company", "sampling_stratum_id": "S00_very_complete"},
+            {"entity_id": "SIM_REUSE_B", "jurisdiction_exchange": "US", "primary_symbol": "DUPSYM", "side": "locked_test_company", "sampling_stratum_id": "S00_very_complete"},
+            {"entity_id": "SIM_TEST_1", "jurisdiction_exchange": "US", "primary_symbol": "TSTX", "side": "locked_test_company", "sampling_stratum_id": "S17_sim"},
+        ]
+        sim_nested = [
+            dict(r, stratum_draw_rank=str(idx + 1))
+            for idx, r in enumerate(sim_em)
+            if r["side"] == "train_company"
+        ]
+        us_plan = plan_stage4_us_train_expansion(
+            sim_nested,
+            sim_em,
+            {"S00_1", "S00_2"},
+            s00_target_add=9,
+            exploration_stratum_id="S17_sim",
+            exploration_target_add=3,
+            max_us_companies=12,
+        )
+        self.assertEqual(len(us_plan), 12)
+        self.assertNotIn("DUPSYM", [r["primary_symbol"] for r in us_plan])
+        self.assertTrue(all(r["side"] == "train_company" for r in us_plan))
+        self.assertEqual([r["primary_symbol"] for r in us_plan[:3]], ["S17_1", "S17_2", "S17_3"])
+        self.assertEqual([r["primary_symbol"] for r in us_plan[3:]], [f"S00_{i}" for i in range(3, 12)])
+        with self.assertRaises(ValueError):
+            plan_stage4_us_train_expansion(sim_nested, sim_em, set(), exploration_stratum_id="S99_nonexistent")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            c_dry, out_dry, err_dry = _run_cli(
+                ["--segments", "scale-up-fetch", "--wave1-only", "--skip-limited-apis", "--dry-run"],
+                repo_root=Path(tmp),
+            )
+        self.assertEqual(c_dry, 0, msg=err_dry)
+        self.assertIn("mode=wave1_only", out_dry)
+        self.assertIn("skip_limited_apis\tTrue", out_dry)
+
+    def _build_fake_fetch_repo(self, fake_root, *, include_batch1=True):
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        fp = build_project_paths(fake_root)
+        fp["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(real_paths["source_registry"], fp["source_registry"])
+        fp["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(real_paths["fetch_pages_script"], fp["fetch_pages_script"])
+        fp["secrets_dir"].mkdir(parents=True, exist_ok=True)
+        (fp["secrets_dir"] / "Alpha_Vantage_API_Key.txt").write_text("SIM_FAKE_KEY_TEST\n", encoding="utf-8")
+        (fp["processed_dir"] / "locks").mkdir(parents=True, exist_ok=True)
+        fp["run_records_dir"].mkdir(parents=True, exist_ok=True)
+
+        g1_doc = {
+            "schema_version": "3.0",
+            "frozen": True,
+            "decisions": {
+                "G1-05_locked_split": {"master_seed": "20261211"},
+                "G1-07_strata_and_very_complete_cut": {},
+            },
+        }
+        g2_doc = {
+            "schema_version": "1.0",
+            "frozen": True,
+            "decisions": {
+                "G2-01_stage4_scope_and_constraints": {"max_wall_clock_seconds": 600},
+                "G2-02_frozen_test_side_draw": {"master_seed": "20261211"},
+            },
+        }
+        (fp["pipeline_dir"] / "gate1_parameters_v3.json").write_text(json.dumps(g1_doc), encoding="utf-8")
+        (fp["pipeline_dir"] / "gate2_parameters_v1.json").write_text(json.dumps(g2_doc), encoding="utf-8")
+
+        em_rows = [
+            {
+                "entity_id": f"SIM_B1_{i}",
+                "jurisdiction_exchange": "US",
+                "primary_symbol": f"B1SYM{i}",
+                "all_symbols": f"B1SYM{i}",
+                "sampling_stratum_id": "S08_sim_b1",
+                "side": "train_company",
+                "ipo_date": "2010-01-01",
+                "delisting_date": "",
+                "active_or_delisted": "active",
+                "sec_cik": f"00001000{i:02d}",
+            }
+            for i in range(1, 3)
+        ] + [
+            {
+                "entity_id": f"SIM_NEST_S00_{i}",
+                "jurisdiction_exchange": "US",
+                "primary_symbol": f"S00SYM{i:02d}",
+                "all_symbols": f"S00SYM{i:02d}",
+                "sampling_stratum_id": "S00_very_complete",
+                "side": "train_company",
+                "ipo_date": "2010-01-01",
+                "delisting_date": "",
+                "active_or_delisted": "active",
+                "sec_cik": f"00002000{i:02d}",
+            }
+            for i in range(1, 13)
+        ] + [
+            {
+                "entity_id": f"SIM_S17_{i}",
+                "jurisdiction_exchange": "US",
+                "primary_symbol": f"S17SYM{i}",
+                "all_symbols": f"S17SYM{i}",
+                "sampling_stratum_id": "S17_sim",
+                "side": "train_company",
+                "ipo_date": "2012-01-01",
+                "delisting_date": "",
+                "active_or_delisted": "active",
+                "sec_cik": f"00003000{i:02d}",
+            }
+            for i in range(1, 6)
+        ] + [
+            {
+                "entity_id": "SIM_LOCKED_US",
+                "jurisdiction_exchange": "US",
+                "primary_symbol": "TSTLK",
+                "all_symbols": "TSTLK",
+                "sampling_stratum_id": "S00_very_complete",
+                "side": "locked_test_company",
+                "ipo_date": "2010-01-01",
+                "delisting_date": "",
+                "active_or_delisted": "active",
+                "sec_cik": "0000999999",
+            }
+        ]
+
+        em_cols = (
+            "entity_id", "jurisdiction_exchange", "primary_symbol", "all_symbols",
+            "sampling_stratum_id", "side", "ipo_date", "delisting_date", "active_or_delisted", "sec_cik",
+        )
+        with open(fp["processed_dir"] / "locks" / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=em_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(em_rows)
+
+        nested_cols = (
+            "entity_id", "jurisdiction_exchange", "primary_symbol", "sec_cik", "active_or_delisted",
+            "ipo_date", "delisting_date", "sampling_stratum_id", "side", "train_cv_fold",
+            "stratum_train_n", "stratum_draw_rank",
+        )
+        nested_rows = []
+        rank_by_stratum = {}
+        for r in em_rows:
+            if r["side"] != "train_company":
+                continue
+            sid = r["sampling_stratum_id"]
+            rk = rank_by_stratum.get(sid, 0) + 1
+            rank_by_stratum[sid] = rk
+            nested_rows.append({
+                "entity_id": r["entity_id"],
+                "jurisdiction_exchange": r["jurisdiction_exchange"],
+                "primary_symbol": r["primary_symbol"],
+                "sec_cik": r["sec_cik"],
+                "active_or_delisted": r["active_or_delisted"],
+                "ipo_date": r["ipo_date"],
+                "delisting_date": r["delisting_date"],
+                "sampling_stratum_id": sid,
+                "side": r["side"],
+                "train_cv_fold": "0",
+                "stratum_train_n": "15",
+                "stratum_draw_rank": str(rk),
+            })
+        with open(fp["processed_dir"] / "stage3_nested_draw_order_train.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=nested_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(nested_rows)
+
+        if include_batch1:
+            batch1_cols = (
+                "batch1_priority_rank", *nested_cols, "batch1_role", "exploration_flag",
+                "source_id", "stratum_batch1_n", "draw_probability", "ipw_weight",
+            )
+            batch1_rows = []
+            b_rank = 0
+            for r in nested_rows:
+                # Deliberately include B1_1, B1_2 and early S00 1..3 ONLY (leaving S00 4..12 and all S17 strictly in nested_train)
+                if r["sampling_stratum_id"] == "S08_sim_b1" or (
+                    r["sampling_stratum_id"] == "S00_very_complete" and int(r["stratum_draw_rank"]) <= 3
+                ):
+                    b_rank += 1
+                    batch1_rows.append(dict(
+                        r,
+                        batch1_priority_rank=str(b_rank),
+                        batch1_role="exploration" if r["sampling_stratum_id"] != "S00_very_complete" else "very_complete",
+                        exploration_flag="yes" if r["sampling_stratum_id"] != "S00_very_complete" else "no",
+                        source_id="alpha_vantage",
+                        stratum_batch1_n="3",
+                        draw_probability="0.2",
+                        ipw_weight="5.0",
+                    ))
+            with open(fp["processed_dir"] / "stage3_batch1_train_sample.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=batch1_cols, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(batch1_rows)
+
+        return fp, g1_doc, g2_doc
+
+    def test_def24_fetch_batch1_honors_ordered_entities_beyond_batch1_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fp, g1_doc, _ = self._build_fake_fetch_repo(Path(tmp), include_batch1=True)
+            with open(fp["processed_dir"] / "locks" / "entity_master_v1.tsv", encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            side_by_id = {r["entity_id"]: r["side"] for r in em_rows}
+            with open(fp["processed_dir"] / "stage3_nested_draw_order_train.tsv", encoding="utf-8", newline="") as fh:
+                nested_rows = list(csv.DictReader(fh, delimiter="\t"))
+            with open(fp["processed_dir"] / "stage3_batch1_train_sample.tsv", encoding="utf-8", newline="") as fh:
+                batch1_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+            picked = select_train_entities_for_fetch(
+                ["SIM_S17_3", "SIM_NEST_S00_11", "SIM_S17_3", "SIM_NEST_S00_12"],
+                jurisdiction_exchange="US",
+                side_by_id=side_by_id,
+                nested_train_rows=nested_rows,
+                batch1_rows=batch1_rows,
+            )
+            self.assertEqual([r["entity_id"] for r in picked], ["SIM_S17_3", "SIM_NEST_S00_11", "SIM_NEST_S00_12"])
+
+            called = []
+
+            def _fake_fetch(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                Path(output_path).write_text('{"sim": true}\n', encoding="utf-8")
+                called.append((Path(output_path).name, redact_url_secrets(url)))
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200,
+                    "bytes": 15,
+                    "sha256": "0" * 64,
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "",
+                }
+
+            cfg = {
+                "frozen": True,
+                "decisions": g1_doc["decisions"],
+                "sources": ["alpha_vantage"],
+                "entities": ["SIM_S17_3", "SIM_NEST_S00_11", "SIM_NEST_S00_12"],
+                "max_tw_companies": 0,
+                "max_us_companies": 3,
+                "overwrite": False,
+            }
+            with unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_fetch), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.time.sleep"
+            ):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = run_fetch_batch_1(fp, cfg, ["--segments", "fetch-batch-1"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                [name for name, _ in called],
+                [
+                    "S17SYM3_monthly_adj.json",
+                    "S17SYM3_splits.json",
+                    "S00SYM11_monthly_adj.json",
+                    "S00SYM11_splits.json",
+                    "S00SYM12_monthly_adj.json",
+                    "S00SYM12_splits.json",
+                ],
+            )
+            self.assertFalse(any("B1SYM" in name for name, _ in called))
+
+            # Works cleanly with only nested_train (even when stage3_batch1_train_sample.tsv is absent)
+            (fp["processed_dir"] / "stage3_batch1_train_sample.tsv").unlink()
+            called_nested_only = []
+
+            def _fake_fetch_nested(url, output_path, **kwargs):
+                called_nested_only.append(Path(output_path).name)
+                return _fake_fetch(url, output_path, **kwargs)
+
+            cfg_nested = dict(cfg, entities=["SIM_S17_4"], max_us_companies=1)
+            with unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_fetch_nested), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.time.sleep"
+            ):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_nested = run_fetch_batch_1(fp, cfg_nested, ["--segments", "fetch-batch-1"])
+            self.assertEqual(rc_nested, 0)
+            self.assertEqual(called_nested_only, ["S17SYM4_monthly_adj.json", "S17SYM4_splits.json"])
+
+    def test_def24_fetch_batch1_refuses_locked_test_entity_in_config_entities_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fp, g1_doc, _ = self._build_fake_fetch_repo(Path(tmp), include_batch1=True)
+            mock_fetch = unittest.mock.MagicMock()
+            for src_filter in (["alpha_vantage"], []):
+                cfg = {
+                    "frozen": True,
+                    "decisions": g1_doc["decisions"],
+                    "sources": src_filter,
+                    "entities": ["SIM_LOCKED_US"],
+                    "max_tw_companies": 0,
+                    "max_us_companies": 1,
+                }
+                with unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", mock_fetch):
+                    with self.assertRaises(LockViolationError):
+                        run_fetch_batch_1(fp, cfg, ["--segments", "fetch-batch-1"])
+            self.assertEqual(mock_fetch.call_count, 0)
+
+    def test_def24_scale_up_dry_run_validates_us_stratum_and_prints_aggregate_counts_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            fp, _, _ = self._build_fake_fetch_repo(fake_root, include_batch1=True)
+            g2_cfg = fp["pipeline_dir"] / "gate2_parameters_v1.json"
+
+            c_ok, out_ok, err_ok = _run_cli(
+                [
+                    "--config", str(g2_cfg),
+                    "--segments", "scale-up-fetch",
+                    "--wave1-only",
+                    "--us-exploration-stratum", "S17_sim",
+                    "--dry-run",
+                ],
+                repo_root=fake_root,
+            )
+            self.assertEqual(c_ok, 0, msg=err_ok)
+            self.assertIn("av_daily_used_today\t0", out_ok)
+            self.assertIn("av_daily_remaining_today\t24", out_ok)
+            self.assertIn("planned_us_exploration_stratum\tS17_sim", out_ok)
+            self.assertIn("planned_us_next_full_day_total\t12", out_ok)
+            self.assertIn("planned_us_next_full_day_s00\t9", out_ok)
+            self.assertIn("planned_us_next_full_day_exploration\t3", out_ok)
+            self.assertIn("planned_us_next_full_day_exploration_share\t0.2500", out_ok)
+            self.assertIn("requests_sent\t0", out_ok)
+            for forbidden in ("SIM_NEST_S00", "SIM_S17", "S00SYM", "S17SYM", "TSTLK"):
+                self.assertNotIn(forbidden, out_ok)
+
+            for bad_stratum in ("S00_very_complete", "S99_invalid"):
+                c_bad, out_bad, _ = _run_cli(
+                    [
+                        "--config", str(g2_cfg),
+                        "--segments", "scale-up-fetch",
+                        "--wave1-only",
+                        "--us-exploration-stratum", bad_stratum,
+                        "--dry-run",
+                    ],
+                    repo_root=fake_root,
+                )
+                self.assertEqual(c_bad, 2)
+                self.assertIn("refused\t", out_bad)
+            self.assertEqual(list(fp["run_records_dir"].glob("*_error_run_record.json")), [])
+
+    def test_def24_scale_up_phase5_end_to_end_mocked_and_propagates_av_rc_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fp, _, g2_doc = self._build_fake_fetch_repo(Path(tmp), include_batch1=True)
+            av_calls = []
+
+            def _fake_av(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                Path(output_path).write_text('{"Meta Data": {"sim": true}}\n', encoding="utf-8")
+                av_calls.append(Path(output_path).name)
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200,
+                    "bytes": 28,
+                    "sha256": "1" * 64,
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "",
+                }
+
+            macro_should_not_run = unittest.mock.MagicMock()
+            cfg = {
+                "frozen": True,
+                "decisions": g2_doc["decisions"],
+                "wave1_only": True,
+                "us_exploration_stratum": "S17_sim",
+                "max_runtime_seconds": 300,
+            }
+            out_buf = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.STAGE4_OPEN_MACRO_SPECS", ()), unittest.mock.patch(
+                "stages.stage4_scale_up.MI_INDEX_START_MONTH", "2026-12"
+            ), unittest.mock.patch("stages.stage4_scale_up.BWIBBU_START_MONTH", "2026-12"), unittest.mock.patch(
+                "stages.stage4_scale_up.fetch_url_bounded", macro_should_not_run
+            ), unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_av), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.time.sleep"
+            ), contextlib.redirect_stdout(out_buf):
+                rc = run_scale_up_fetch(fp, cfg, ["--segments", "scale-up-fetch", "--wave1-only", "--us-exploration-stratum", "S17_sim"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(macro_should_not_run.call_count, 0)
+            self.assertEqual(len(av_calls), 24)
+            self.assertEqual(
+                av_calls[:6],
+                [
+                    "S17SYM1_monthly_adj.json",
+                    "S17SYM1_splits.json",
+                    "S17SYM2_monthly_adj.json",
+                    "S17SYM2_splits.json",
+                    "S17SYM3_monthly_adj.json",
+                    "S17SYM3_splits.json",
+                ],
+            )
+            self.assertTrue(all(f"S00SYM{i:02d}_splits.json" in av_calls[6:] for i in range(1, 10)))
+            self.assertFalse(any("B1SYM" in nm for nm in av_calls))
+            summary = json.loads((fp["processed_dir"] / "stage4_scale_up_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["av_fetch_rc"], 0)
+            self.assertEqual(summary["av_companies_newly_fetched"], 12)
+            self.assertEqual(summary["av_requests_sent_now"], 24)
+
+        with tempfile.TemporaryDirectory() as tmp_err:
+            fp_err, _, g2_doc_err = self._build_fake_fetch_repo(Path(tmp_err), include_batch1=True)
+
+            def _offline_av(url, output_path, **kwargs):
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": "",
+                    "http_status": 0,
+                    "bytes": 0,
+                    "sha256": "",
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "gaierror: [Errno -3] Temporary failure in name resolution",
+                }
+
+            cfg_err = {
+                "frozen": True,
+                "decisions": g2_doc_err["decisions"],
+                "wave1_only": True,
+                "us_exploration_stratum": "S17_sim",
+                "max_runtime_seconds": 300,
+            }
+            out_err_buf = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.STAGE4_OPEN_MACRO_SPECS", ()), unittest.mock.patch(
+                "stages.stage4_scale_up.MI_INDEX_START_MONTH", "2026-12"
+            ), unittest.mock.patch("stages.stage4_scale_up.BWIBBU_START_MONTH", "2026-12"), unittest.mock.patch(
+                "stages.stage4_scale_up.fetch_url_bounded", unittest.mock.MagicMock()
+            ), unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_offline_av), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.time.sleep"
+            ), contextlib.redirect_stdout(out_err_buf):
+                rc_err = run_scale_up_fetch(fp_err, cfg_err, ["--segments", "scale-up-fetch"])
+            self.assertEqual(rc_err, 1)
+            summary_err = json.loads((fp_err["processed_dir"] / "stage4_scale_up_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary_err["av_fetch_rc"], 1)
+            self.assertEqual(summary_err["av_companies_newly_fetched"], 0)
+            self.assertIn("av_fetch_rc\t1", out_err_buf.getvalue())
+
+
+class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
+    def test_fed_h41_weekly_latest_and_treasury_mts_deficit_12m_simulated(self):
+        import zipfile
+        from core.stage4_parsers import load_fed_ddp_xml_series, load_treasury_mts_deficit_ratio_12m
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tp = Path(tmp)
+            h41_zip = tp / "fed_ddp_H41.zip"
+            xml_body = """<?xml version="1.0" encoding="UTF-8"?>
+<DataSet xmlns="http://www.federalreserve.gov/structure/compact/common">
+  <Series SERIES_NAME="RESPPA_N.WW">
+    <Obs TIME_PERIOD="2018-01-31" OBS_VALUE="4400000" OBS_STATUS="A"/>
+    <Obs TIME_PERIOD="2018-01-10" OBS_VALUE="4300000" OBS_STATUS="A"/>
+    <Obs TIME_PERIOD="2018-01-24" OBS_VALUE="-9999" OBS_STATUS="ND"/>
+    <Obs TIME_PERIOD="2018-02-07" OBS_VALUE="4390000" OBS_STATUS="A"/>
+    <Obs TIME_PERIOD="2018-02-28" OBS_VALUE="4420000" OBS_STATUS="A"/>
+  </Series>
+</DataSet>
+"""
+            with zipfile.ZipFile(h41_zip, "w") as zf:
+                zf.writestr("H41_data.xml", xml_body)
+            loaded_h41 = load_fed_ddp_xml_series(h41_zip, ("RESPPA_N.WW",))
+            self.assertEqual(loaded_h41["RESPPA_N.WW"]["2018-01"], 4400000.0)
+            self.assertEqual(loaded_h41["RESPPA_N.WW"]["2018-02"], 4420000.0)
+
+            mts_json = tp / "treasury_mts_table_1.json"
+            month_names = [
+                ("2017-01", "January", "01"),
+                ("2017-02", "February", "02"),
+                ("2017-03", "March", "03"),
+                ("2017-04", "April", "04"),
+                ("2017-05", "May", "05"),
+                ("2017-06", "June", "06"),
+                ("2017-07", "July", "07"),
+                ("2017-08", "August", "08"),
+                ("2017-09", "September", "09"),
+                ("2017-10", "October", "10"),
+                ("2017-11", "November", "11"),
+                ("2017-12", "December", "12"),
+                ("2018-01", "January", "01"),
+            ]
+            rows = [
+                {
+                    "record_date": "2018-01-31",
+                    "classification_desc": "Total Outlays",
+                    "record_calendar_month": "01",
+                    "sequence_number_cd": "2.99",
+                    "current_month_gross_outly_amt": "999999",
+                    "current_month_dfct_sur_amt": "-999999",
+                },
+                {
+                    "record_date": "2018-01-31",
+                    "classification_desc": "January",
+                    "record_calendar_month": "01",
+                    "sequence_number_cd": "1.1",
+                    "current_month_gross_outly_amt": "900",
+                    "current_month_dfct_sur_amt": "-900",
+                },
+            ]
+            for idx, (ym, mname, rcm) in enumerate(month_names):
+                rows.append({
+                    "record_date": f"{ym}-28",
+                    "classification_desc": mname,
+                    "record_calendar_month": rcm,
+                    "sequence_number_cd": f"2.{idx + 1}",
+                    "current_month_gross_outly_amt": "100.0" if ym != "2018-01" else "200.0",
+                    "current_month_dfct_sur_amt": "-10.0" if ym != "2018-01" else "-50.0",
+                })
+            mts_json.write_text(json.dumps({"data": rows}), encoding="utf-8")
+            mts_out = load_treasury_mts_deficit_ratio_12m(mts_json)
+            self.assertNotIn("2017-11", mts_out)
+            self.assertAlmostEqual(mts_out["2017-12"], (-120.0 / 1200.0) * 100.0, places=9)
+            self.assertAlmostEqual(mts_out["2018-01"], (-160.0 / 1300.0) * 100.0, places=9)
+
+    def test_macro_panel_emits_five_orthogonal_columns_simulated(self):
+        import zipfile
+        from stages.stage3_align import STAGE4_ALIGNED_MACRO_COLS, TIER1_MASK_MACRO_COLS, build_stage2_macro_monthly_panel
+
+        for col in (
+            "us_fed_assets_12m_pct",
+            "tw_reserve_money_12m_pct",
+            "home_cb_balance_sheet_12m_pct",
+            "tw_fx_deposits_12m_pct",
+            "us_treasury_deficit_outlay_pct",
+        ):
+            self.assertIn(col, STAGE4_ALIGNED_MACRO_COLS)
+            self.assertIn(col, TIER1_MASK_MACRO_COLS)
+        self.assertEqual(len(TIER1_MASK_MACRO_COLS), 83)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tp = Path(tmp)
+            s2 = tp / "s2"
+            s4m = tp / "s4m"
+            s2.mkdir(parents=True)
+            s4m.mkdir(parents=True)
+            for zname in (
+                "bis_WS_LONG_CPI_csv_col.zip",
+                "bis_WS_XRU_csv_col.zip",
+                "bis_WS_CBPOL_csv_col.zip",
+                "bis_WS_TC_csv_col.zip",
+                "bis_WS_CREDIT_GAP_csv_col.zip",
+                "bis_WS_DSR_csv_col.zip",
+                "bis_WS_EER_csv_col.zip",
+                "bis_WS_SPP_csv_col.zip",
+            ):
+                with zipfile.ZipFile(s2 / zname, "w") as zf:
+                    zf.writestr("data.csv", "REF_AREA,FREQ,UNIT_MEASURE,COLLECTION,2018-01,2018-Q1\n")
+            for jname in (
+                "imf_weo_PCPIPCH.json",
+                "imf_weo_PPPEX.json",
+                "imf_weo_GGXWDG_NGDP.json",
+                "imf_weo_NGDP_RPCH.json",
+                "imf_weo_BCA_NGDPD.json",
+                "imf_weo_LUR.json",
+                "imf_weo_NGDPDPC.json",
+                "imf_weo_PPPPC.json",
+                "imf_weo_GGR_G01_GDP_PT.json",
+                "imf_weo_GGXCNL_NGDP.json",
+                "imf_Privatedebt_all.json",
+                "imf_HH_ALL.json",
+                "imf_NFC_ALL.json",
+            ):
+                (s2 / jname).write_text("{}", encoding="utf-8")
+
+            # Fed H4.1 2017-01 (4000) -> 2018-01 (4400 => +10.0%)
+            with zipfile.ZipFile(s4m / "fed_ddp_H41.zip", "w") as zf:
+                zf.writestr(
+                    "H41_data.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<DataSet><Series SERIES_NAME="RESPPA_N.WW">'
+                    '<Obs TIME_PERIOD="2017-01-25" OBS_VALUE="4000" OBS_STATUS="A"/>'
+                    '<Obs TIME_PERIOD="2018-01-31" OBS_VALUE="4400" OBS_STATUS="A"/>'
+                    "</Series></DataSet>",
+                )
+
+            # CBC EF01 & EF03
+            cbc_res = {
+                "data": {
+                    "structure": {"1": [{"data": "Reserve money"}], "2": [{"data": "End of period"}], "3": [{"data": "Annual growth rate"}]},
+                    "dataSets": [["2018M01", "7.50"]],
+                }
+            }
+            (s4m / "cbc_EF01M01en.json").write_text(json.dumps(cbc_res), encoding="utf-8")
+            cbc_fx = {
+                "data": {
+                    "structure": {"1": [{"data": "Deposits of monetary institutions-Deposits held by enterprises & individuals-Foreign currency deposits"}], "2": [{"data": "Annual growth rate"}]},
+                    "dataSets": [["2018M01", "11.25"]],
+                }
+            }
+            (s4m / "cbc_EF03M01en.json").write_text(json.dumps(cbc_fx), encoding="utf-8")
+
+            # Treasury MTS 12 months ending 2018-01
+            m_seq = [
+                ("2017-02", "February", "02"), ("2017-03", "March", "03"), ("2017-04", "April", "04"),
+                ("2017-05", "May", "05"), ("2017-06", "June", "06"), ("2017-07", "July", "07"),
+                ("2017-08", "August", "08"), ("2017-09", "September", "09"), ("2017-10", "October", "10"),
+                ("2017-11", "November", "11"), ("2017-12", "December", "12"), ("2018-01", "January", "01"),
+            ]
+            mts_rows = [
+                {
+                    "record_date": f"{ym}-28",
+                    "classification_desc": nm,
+                    "record_calendar_month": rcm,
+                    "sequence_number_cd": "2.1",
+                    "current_month_gross_outly_amt": "100",
+                    "current_month_dfct_sur_amt": "-15",
+                }
+                for ym, nm, rcm in m_seq
+            ]
+            (s4m / "treasury_mts_table_1.json").write_text(json.dumps({"data": mts_rows}), encoding="utf-8")
+
+            _, macro_lookup, _ = build_stage2_macro_monthly_panel(s2, ["2018-01"], stage4_macro_dir=s4m)
+            us_rec = macro_lookup[("US", "2018-01")]
+            tw_rec = macro_lookup[("TW", "2018-01")]
+            gb_rec = macro_lookup[("GB", "2018-01")]
+            self.assertAlmostEqual(float(us_rec["us_fed_assets_12m_pct"]), 10.0, places=4)
+            self.assertAlmostEqual(float(us_rec["home_cb_balance_sheet_12m_pct"]), 10.0, places=4)
+            self.assertAlmostEqual(float(us_rec["us_treasury_deficit_outlay_pct"]), -15.0, places=4)
+            self.assertEqual(us_rec["tw_reserve_money_12m_pct"], "")
+            self.assertEqual(us_rec["tw_fx_deposits_12m_pct"], "")
+
+            self.assertAlmostEqual(float(tw_rec["tw_reserve_money_12m_pct"]), 7.5, places=4)
+            self.assertAlmostEqual(float(tw_rec["home_cb_balance_sheet_12m_pct"]), 7.5, places=4)
+            self.assertAlmostEqual(float(tw_rec["tw_fx_deposits_12m_pct"]), 11.25, places=4)
+            self.assertEqual(tw_rec["us_fed_assets_12m_pct"], "")
+            self.assertEqual(tw_rec["us_treasury_deficit_outlay_pct"], "")
+
+            self.assertEqual(gb_rec["home_cb_balance_sheet_12m_pct"], "")
+
+    def test_locked_test_bookkeeping_planning_and_isolation_guards_simulated(self):
+        from core.locks import LockViolationError
+        from stages.stage4_scale_up import (
+            count_sealed_locked_test_files_on_disk,
+            plan_stage4_tw_locked_test_bookkeeping,
+            plan_stage4_us_locked_test_bookkeeping,
+        )
+
+        em = [
+            {"entity_id": "TW_B", "jurisdiction_exchange": "TW", "primary_symbol": "2330", "all_symbols": "2330", "side": "locked_test_company"},
+            {"entity_id": "TW_AEXT", "jurisdiction_exchange": "TW", "primary_symbol": "2317", "all_symbols": "2317", "side": "locked_test_company"},
+            {"entity_id": "TW_PRE04", "jurisdiction_exchange": "TW", "primary_symbol": "1101", "all_symbols": "1101", "side": "locked_test_company"},
+            {"entity_id": "TW_TRAIN", "jurisdiction_exchange": "TW", "primary_symbol": "2454", "all_symbols": "2454", "side": "train_company"},
+            {"entity_id": "US_T1", "jurisdiction_exchange": "US", "primary_symbol": "SIMT1", "all_symbols": "SIMT1", "side": "locked_test_company"},
+            {"entity_id": "US_T2", "jurisdiction_exchange": "US", "primary_symbol": "SIMT2", "all_symbols": "SIMT2", "side": "locked_test_company"},
+            {"entity_id": "US_REUSE_1", "jurisdiction_exchange": "US", "primary_symbol": "DUP", "all_symbols": "DUP", "side": "locked_test_company"},
+            {"entity_id": "US_REUSE_2", "jurisdiction_exchange": "US", "primary_symbol": "DUP", "all_symbols": "DUP", "side": "train_company"},
+        ]
+        nested = [
+            {"entity_id": "TW_AEXT", "jurisdiction_exchange": "TW", "primary_symbol": "2317", "sampling_stratum_id": "S02", "side": "locked_test_company", "stratum_draw_rank": "1", "ipo_date": "2010-01-01", "delisting_date": ""},
+            {"entity_id": "TW_PRE04", "jurisdiction_exchange": "TW", "primary_symbol": "1101", "sampling_stratum_id": "S05", "side": "locked_test_company", "stratum_draw_rank": "1", "ipo_date": "1995-01-01", "delisting_date": "2002-06-01"},
+            {"entity_id": "TW_B", "jurisdiction_exchange": "TW", "primary_symbol": "2330", "sampling_stratum_id": "S03", "side": "locked_test_company", "stratum_draw_rank": "2", "ipo_date": "2000-01-01", "delisting_date": ""},
+        ]
+        sample = [
+            {"test_sample_priority_rank": "1", "entity_id": "TW_B", "jurisdiction_exchange": "TW", "primary_symbol": "2330", "sampling_stratum_id": "S03", "side": "locked_test_company"},
+            {"test_sample_priority_rank": "2", "entity_id": "US_REUSE_1", "jurisdiction_exchange": "US", "primary_symbol": "DUP", "sampling_stratum_id": "S00", "side": "locked_test_company"},
+            {"test_sample_priority_rank": "3", "entity_id": "US_T1", "jurisdiction_exchange": "US", "primary_symbol": "SIMT1", "sampling_stratum_id": "S00", "side": "locked_test_company"},
+            {"test_sample_priority_rank": "4", "entity_id": "US_T2", "jurisdiction_exchange": "US", "primary_symbol": "SIMT2", "sampling_stratum_id": "S17", "side": "locked_test_company"},
+        ]
+
+        plan_a = plan_stage4_tw_locked_test_bookkeeping(nested, sample, em, tw_test_mode="tw_test_a")
+        self.assertEqual([x["entity_id"] for x in plan_a], ["TW_B", "TW_AEXT"])
+        self.assertEqual([x["tw_test_subset"] for x in plan_a], ["tw_test_b_sample", "tw_test_a_extension"])
+
+        plan_b = plan_stage4_tw_locked_test_bookkeeping(nested, sample, em, tw_test_mode="tw_test_b")
+        self.assertEqual([x["entity_id"] for x in plan_b], ["TW_B"])
+
+        with self.assertRaises(LockViolationError):
+            plan_stage4_tw_locked_test_bookkeeping(
+                nested + [{"entity_id": "TW_TRAIN", "jurisdiction_exchange": "TW", "primary_symbol": "2454", "side": "train_company"}],
+                sample,
+                em,
+            )
+
+        us_plan = plan_stage4_us_locked_test_bookkeeping(sample, em, {"SIMT1"}, max_us_companies=10)
+        self.assertEqual([x["entity_id"] for x in us_plan], ["US_T2"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tp = Path(tmp)
+            s_tw = tp / "tw"
+            s_av = tp / "av"
+            s_tw.mkdir()
+            s_av.mkdir()
+            (s_tw / "2330_2020.json").write_text("{}", encoding="utf-8")
+            (s_tw / "2454_2020.json").write_text("{}", encoding="utf-8")
+            (s_av / "DUP_monthly_adj.json").write_text("{}", encoding="utf-8")
+            audit = count_sealed_locked_test_files_on_disk(s_tw, s_av, em)
+            self.assertEqual(audit["train_companies_touched"], 2)
+            self.assertEqual(audit["sealed_tw_companies_on_disk"], 2)
+            self.assertEqual(audit["sealed_us_companies_on_disk"], 1)
+
+    def test_locked_test_bookkeeping_dry_run_and_mocked_sealed_fetch_simulated(self):
+        import csv
+        from core.indexes import redact_url_secrets
+        from core.paths import build_project_paths
+        from stages.stage4_scale_up import run_scale_up_fetch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fp = build_project_paths(root)
+            for d in (
+                fp["source_registry"].parent,
+                fp["processed_dir"] / "locks",
+                fp["raw_dir"] / "stage3_prices" / "twse_fmsrfk",
+                fp["raw_dir"] / "stage3_prices" / "av_us",
+                fp["run_records_dir"] / "history",
+                fp["secrets_dir"],
+            ):
+                d.mkdir(parents=True, exist_ok=True)
+            (fp["secrets_dir"] / "alpha_vantage_api_key.txt").write_text("SIM_SECRET_KEY\n", encoding="utf-8")
+            (fp["fetch_pages_script"]).parent.mkdir(parents=True, exist_ok=True)
+            (fp["fetch_pages_script"]).write_text(
+                "def seconds_still_to_wait(now_monotonic, last_request_monotonic, min_pause_seconds):\n    return 0.0\n",
+                encoding="utf-8",
+            )
+
+            from core.registry import REGISTRY_COLUMNS
+
+            with open(fp["source_registry"], "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(REGISTRY_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for sid in ("twse_taiwan", "alpha_vantage"):
+                    w.writerow({
+                        "source_id": sid,
+                        "source_name": sid,
+                        "role": "primary",
+                        "jurisdiction_scope": "TW" if sid == "twse_taiwan" else "US",
+                        "access_mode": "http_json",
+                        "keeping_class": "keep-private" if sid == "alpha_vantage" else "keep",
+                        "read_once": "no",
+                        "terms_verified": "yes",
+                        "student_confirmed": "yes",
+                        "requires_key": "yes" if sid == "alpha_vantage" else "no",
+                        "secret_file_name": "alpha_vantage_api_key.txt" if sid == "alpha_vantage" else "",
+                        "sec_user_agent_required": "no",
+                        "min_pause_seconds": "0.01",
+                        "daily_request_limit": "25" if sid == "alpha_vantage" else "none",
+                        "terms_url": "https://example.invalid",
+                        "terms_fetch_sha256": "0" * 64,
+                        "terms_read_date": "2026-12-11",
+                        "allowed_save_raw": "yes_private" if sid == "alpha_vantage" else "yes",
+                        "allowed_train_models": "yes",
+                        "allowed_publish_results": "no" if sid == "alpha_vantage" else "yes",
+                        "allowed_ai_tool_use": "yes",
+                        "attribution_notice": "sim",
+                        "status": "terms_verified_ready",
+                        "notes": "sim",
+                    })
+
+            em_rows = [
+                {"entity_id": "SIM_TWB", "jurisdiction_exchange": "TW", "primary_symbol": "9901", "all_symbols": "9901", "side": "locked_test_company"},
+                {"entity_id": "SIM_TWA", "jurisdiction_exchange": "TW", "primary_symbol": "9902", "all_symbols": "9902", "side": "locked_test_company"},
+                {"entity_id": "SIM_UST", "jurisdiction_exchange": "US", "primary_symbol": "SIMUS", "all_symbols": "SIMUS", "side": "locked_test_company"},
+                {"entity_id": "SIM_TR", "jurisdiction_exchange": "US", "primary_symbol": "SIMTR", "all_symbols": "SIMTR", "side": "train_company"},
+            ]
+            with open(fp["processed_dir"] / "locks" / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "all_symbols", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+
+            nested_rows = [
+                {"entity_id": "SIM_TWB", "jurisdiction_exchange": "TW", "primary_symbol": "9901", "sampling_stratum_id": "S03", "side": "locked_test_company", "stratum_draw_rank": "1", "ipo_date": "2024-01-01", "delisting_date": "2025-12-31"},
+                {"entity_id": "SIM_TWA", "jurisdiction_exchange": "TW", "primary_symbol": "9902", "sampling_stratum_id": "S02", "side": "locked_test_company", "stratum_draw_rank": "2", "ipo_date": "2025-01-01", "delisting_date": "2025-12-31"},
+            ]
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank", "ipo_date", "delisting_date"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(nested_rows)
+
+            sample_rows = [
+                {"test_sample_priority_rank": "1", "entity_id": "SIM_TWB", "jurisdiction_exchange": "TW", "primary_symbol": "9901", "sampling_stratum_id": "S03", "side": "locked_test_company"},
+                {"test_sample_priority_rank": "2", "entity_id": "SIM_UST", "jurisdiction_exchange": "US", "primary_symbol": "SIMUS", "sampling_stratum_id": "S00", "side": "locked_test_company"},
+            ]
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(sample_rows)
+
+            g2_doc = {"frozen": True, "decisions": {"G2-01_stage4_scope_and_constraints": {"max_wall_clock_seconds": 600}, "G2-02_frozen_test_side_draw": {"master_seed": "20261211"}}}
+            g2_path = fp["pipeline_dir"] / "gate2_parameters_v1.json"
+            g2_path.write_text(json.dumps(g2_doc), encoding="utf-8")
+
+            c_dry, out_dry, err_dry = _run_cli(
+                [
+                    "--config", str(g2_path),
+                    "--segments", "scale-up-fetch",
+                    "--locked-test-bookkeeping",
+                    "--tw-test-mode", "tw_test_a",
+                    "--skip-limited-apis",
+                    "--dry-run",
+                ],
+                repo_root=root,
+            )
+            self.assertEqual(c_dry, 0, msg=err_dry)
+            self.assertIn("planned_tw_locked_test_companies\t2", out_dry)
+            self.assertIn("planned_tw_b_sample_companies\t1", out_dry)
+            self.assertIn("planned_tw_a_extension_companies\t1", out_dry)
+            self.assertIn("planned_tw_fmsrfk_requests_remaining\t3", out_dry)
+            self.assertIn("requests_sent\t0", out_dry)
+            for forbidden in ("SIM_TWB", "SIM_TWA", "9901", "9902", "SIMUS"):
+                self.assertNotIn(forbidden, out_dry)
+
+            def _fake_sealed_fetch(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                payload = '{"stat": "OK", "data": []}\n' if "twse.com.tw" in url else '{"Meta Data": {"sim": true}}\n'
+                Path(output_path).write_text(payload + " " * 60, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200,
+                    "bytes": len(payload) + 60,
+                    "sha256": "2" * 64,
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "",
+                }
+
+            out_tw_buf = io.StringIO()
+            cfg_tw = {
+                "frozen": True,
+                "decisions": g2_doc["decisions"],
+                "locked_test_bookkeeping": True,
+                "tw_test_mode": "tw_test_a",
+                "skip_limited_apis": True,
+                "max_runtime_seconds": 600,
+            }
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_sealed_fetch), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(out_tw_buf):
+                rc_tw = run_scale_up_fetch(fp, cfg_tw, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--skip-limited-apis"])
+            self.assertEqual(rc_tw, 0)
+            self.assertEqual(list((fp["raw_dir"] / "stage3_prices" / "twse_fmsrfk").glob("*")), [])
+            self.assertEqual(len(list((fp["raw_dir"] / "stage4_locked_test_prices" / "twse_fmsrfk").glob("*.json"))), 3)
+
+            # Day 2 US sealed fetch preserves existing TW manifest rows
+            cfg_us = {
+                "frozen": True,
+                "decisions": g2_doc["decisions"],
+                "locked_test_bookkeeping": True,
+                "tw_test_mode": "tw_test_a",
+                "sources": ["alpha_vantage"],
+                "us_locked_test_limit": 12,
+                "max_runtime_seconds": 600,
+            }
+            out_us_buf = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_sealed_fetch), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(out_us_buf):
+                rc_us = run_scale_up_fetch(fp, cfg_us, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage"])
+            self.assertEqual(rc_us, 0)
+            self.assertEqual(list((fp["raw_dir"] / "stage3_prices" / "av_us").glob("*")), [])
+            self.assertTrue((fp["raw_dir"] / "stage4_locked_test_prices" / "av_us" / "SIMUS_monthly_adj.json").is_file())
+            self.assertTrue((fp["raw_dir"] / "stage4_locked_test_prices" / "av_us" / "SIMUS_splits.json").is_file())
+            manifest_p = fp["processed_dir"] / "stage4_locked_test_bookkeeping_manifest.tsv"
+            with open(manifest_p, encoding="utf-8", newline="") as fh:
+                m_rows = list(csv.DictReader(fh, delimiter="\t"))
+            self.assertEqual(len(m_rows), 3)
+            self.assertEqual({r["entity_id"]: r["bookkeeping_status"] for r in m_rows}, {"SIM_TWB": "complete", "SIM_TWA": "complete", "SIM_UST": "complete"})
+
+            from core.locks import LockViolationError
+
+            (fp["raw_dir"] / "stage4_locked_test_prices" / "av_us" / "SIMTR_monthly_adj.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(LockViolationError):
+                run_scale_up_fetch(fp, cfg_tw, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--skip-limited-apis"])
 
 
 if __name__ == "__main__":

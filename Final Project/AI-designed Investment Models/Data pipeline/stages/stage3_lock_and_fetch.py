@@ -757,6 +757,43 @@ def count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows):
     }
 
 
+def select_train_entities_for_fetch(
+    requested_entity_ids,
+    *,
+    jurisdiction_exchange,
+    side_by_id,
+    nested_train_rows,
+    batch1_rows,
+):
+    """Selects explicitly requested `train_company` rows in exact caller order (`DEF-24`), failing closed on non-train or unknown entities. Pure function."""
+    nested_by_id = {}
+    for row in nested_train_rows or ():
+        nested_by_id.setdefault(row["entity_id"], row)
+    batch1_by_id = {}
+    for row in batch1_rows or ():
+        batch1_by_id.setdefault(row["entity_id"], row)
+
+    selected = []
+    seen_ids = set()
+    for raw_eid in requested_entity_ids:
+        eid = str(raw_eid or "").strip()
+        if not eid or eid in seen_ids:
+            continue
+        seen_ids.add(eid)
+        if side_by_id.get(eid) != "train_company":
+            raise LockViolationError(f"Refused: entity {eid} is NOT train_company in frozen entity_master_v1.tsv")
+        row = nested_by_id.get(eid)
+        if row is None:
+            row = batch1_by_id.get(eid)
+        if row is None:
+            raise ValueError(f"Requested train entity {eid!r} not found in stage3_nested_draw_order_train.tsv or stage3_batch1_train_sample.tsv")
+        if row.get("side") != "train_company":
+            raise LockViolationError(f"Refused: entity {eid} has non-train side={row.get('side')!r}")
+        if row.get("jurisdiction_exchange") == jurisdiction_exchange:
+            selected.append(row)
+    return selected
+
+
 def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     """Stage 3 `fetch-batch-1`: resumable, retain-by-default free-source price & split collector (TWSE TWT49U + FMSRFK, and daily-capped free Alpha Vantage US; STRICTLY train_company only, ZERO individual prices printed)."""
     err = _check_gate1_config_present(config)
@@ -770,10 +807,15 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         print(f"refused\tfetch-batch-1 cannot run: {err}")
         return 2
 
+    raw_entities = config.get("entities")
+    requested_entities = [raw_entities] if isinstance(raw_entities, str) else list(raw_entities or ())
+
     entity_master_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
     batch1_path = paths["processed_dir"] / "stage3_batch1_train_sample.tsv"
-    if not entity_master_path.is_file() or not batch1_path.is_file():
-        print("refused\tMissing frozen entity_master_v1.tsv or stage3_batch1_train_sample.tsv (run lock-splits and draw-samples first)")
+    nested_train_path = paths["processed_dir"] / "stage3_nested_draw_order_train.tsv"
+    has_source_manifest = batch1_path.is_file() or (bool(requested_entities) and nested_train_path.is_file())
+    if not entity_master_path.is_file() or not has_source_manifest:
+        print("refused\tMissing frozen entity_master_v1.tsv or training draw manifest (run lock-splits and draw-samples first)")
         return 2
 
     # Verify Source registry allows twse_taiwan and alpha_vantage
@@ -788,12 +830,39 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     with open(entity_master_path, encoding="utf-8", newline="") as fh:
         entity_master_rows = list(csv.DictReader(fh, delimiter="\t"))
     side_by_id = {r["entity_id"]: r["side"] for r in entity_master_rows}
-    with open(batch1_path, encoding="utf-8", newline="") as fh:
-        batch1_rows = list(csv.DictReader(fh, delimiter="\t"))
+    if batch1_path.is_file():
+        with open(batch1_path, encoding="utf-8", newline="") as fh:
+            batch1_rows = list(csv.DictReader(fh, delimiter="\t"))
+    else:
+        batch1_rows = []
+    if nested_train_path.is_file():
+        with open(nested_train_path, encoding="utf-8", newline="") as fh:
+            nested_train_rows = list(csv.DictReader(fh, delimiter="\t"))
+    else:
+        nested_train_rows = []
 
     for r in batch1_rows:
         if side_by_id.get(r["entity_id"]) != "train_company" or r.get("side") != "train_company":
             raise LockViolationError(f"Refused: entity {r['entity_id']} is NOT train_company in frozen entity_master_v1.tsv")
+
+    if requested_entities:
+        tw_rows_selected = select_train_entities_for_fetch(
+            requested_entities,
+            jurisdiction_exchange="TW",
+            side_by_id=side_by_id,
+            nested_train_rows=nested_train_rows,
+            batch1_rows=batch1_rows,
+        )
+        us_rows_selected = select_train_entities_for_fetch(
+            requested_entities,
+            jurisdiction_exchange="US",
+            side_by_id=side_by_id,
+            nested_train_rows=nested_train_rows,
+            batch1_rows=batch1_rows,
+        )
+    else:
+        tw_rows_selected = None
+        us_rows_selected = None
 
     source_filter = set(config.get("sources") or [])
     do_tw = (not source_filter) or ("twse_taiwan" in source_filter)
@@ -907,9 +976,8 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 tw_twt_fetched += 1
 
         # Phase B: TWSE Drawn Training-Side Monthly Prices (FMSRFK)
-        entity_filter = set(config.get("entities") or [])
-        if entity_filter:
-            tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW" and r["entity_id"] in entity_filter]
+        if tw_rows_selected is not None:
+            tw_rows = tw_rows_selected
         else:
             tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW"][:max_tw_companies]
         for row in tw_rows:
@@ -946,7 +1014,10 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
         used_today = _count_av_api_calls_on_date(paths["download_index"], today_prefix)
         av_key = None
-        us_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "US"]
+        if us_rows_selected is not None:
+            us_rows = us_rows_selected
+        else:
+            us_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "US"]
         fetched_this_run = 0
         for row in us_rows:
             sym = row["primary_symbol"].strip()
@@ -1039,7 +1110,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         argv=argv,
         seed_text=master_seed,
         repo_root=paths["repo_root"],
-        input_paths=(batch1_path,),
+        input_paths=tuple(p for p in (batch1_path, nested_train_path) if p.is_file()),
         output_paths=(),
         parameters_file=g1_param_path if g1_param_path.is_file() else None,
         summary=summary,

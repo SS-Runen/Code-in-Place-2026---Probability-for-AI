@@ -767,7 +767,7 @@ def _compute_verify_pipeline_checks(paths, seed_text):
     # DEF-09: Canonical Tier 1 post-cutoff mask exports include all Stage 4 macro + firm columns (except anchor_basis_used)
     from stages.stage3_align import STAGE4_ALIGNED_MACRO_COLS, TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
     checks["def09_tier1_mask_includes_stage4_cols"] = (
-        len(TIER1_MASK_MACRO_COLS) == 78
+        len(TIER1_MASK_MACRO_COLS) == 83
         and len(TIER1_MASK_FIRM_COLS) == 33
         and all(c in TIER1_MASK_MACRO_COLS for c in STAGE4_ALIGNED_MACRO_COLS)
         and "raw_unadj_mcap_local" in TIER1_MASK_FIRM_COLS

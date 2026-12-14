@@ -2011,9 +2011,9 @@
     "download_index_stage3_http_200": 1988,
     "download_index_stage3_requests": 1988,
     "dynamically_verified_locked_test_companies_fetched": 0,
-    "dynamically_verified_non_batch1_companies_fetched": 0,
+    "dynamically_verified_non_batch1_companies_fetched": 12,
     "dynamically_verified_unknown_symbols_on_disk": 0,
-    "equal_high_low_months_across_fetched_rows": 21,
+    "equal_high_low_months_across_fetched_rows": 22,
     "realized_partial_batch_ipw_audit": {
       "covered_strata_count": 9,
       "covered_train_companies": 4579,
@@ -2026,74 +2026,76 @@
     "reused_primary_symbols_in_entity_master": 13,
     "stage3_align_entries_summary": {
       "dropped_out_of_window_rows": 16,
-      "entries_monthly_total": 27106,
-      "input_manifest_file_count": 2756,
-      "intra_month_split_hl_flagged": 282,
+      "entries_monthly_total": 31626,
+      "input_manifest_file_count": 3168,
+      "intra_month_split_hl_flagged": 339,
       "locked_test_companies_aligned": 0,
       "s9_filer_status_diff_2018": 0,
       "s9_filer_status_diff_2022": 0,
       "tier1_by_target_status": {
-        "observed_full_month": 26662,
-        "target_intra_month_split_unadjusted_hl": 282,
-        "target_missing_prior_month_anchor": 116,
-        "target_partial_month_excluded": 46
+        "observed_full_month": 31075,
+        "target_intra_month_split_unadjusted_hl": 339,
+        "target_missing_prior_month_anchor": 128,
+        "target_partial_month_excluded": 84
       },
-      "tier1_observed_full_month": 26662,
-      "tier1_rows_total": 27106,
+      "tier1_observed_full_month": 31075,
+      "tier1_rows_total": 31626,
       "tier2_by_target_status": {
-        "observed_full_month": 92790,
-        "target_delisted_during_hold": 2659,
-        "target_intra_month_split_unadjusted_hl": 864,
+        "observed_full_month": 106102,
+        "target_delisted_during_hold": 3311,
+        "target_intra_month_split_unadjusted_hl": 1020,
         "target_partial_month_excluded": 25,
         "target_price_source_unavailable": 300,
-        "target_sell_month_beyond_window": 11786
+        "target_sell_month_beyond_window": 15746
       },
-      "tier2_observed_full_month": 92790,
-      "tier2_rows_total": 108424,
-      "train_companies_aligned": 148,
-      "tw_anchor_close_rows": 22805,
-      "tw_anchor_vwap_fallback_rows": 471,
-      "tw_bwibbu_months_loaded": 253,
-      "tw_companies_aligned": 127,
-      "tw_ex_events": 1537,
+      "tier2_observed_full_month": 106102,
+      "tier2_rows_total": 126504,
+      "train_companies_aligned": 198,
+      "tw_anchor_close_rows": 27467,
+      "tw_anchor_vwap_fallback_rows": 329,
+      "tw_bwibbu_months_loaded": 255,
+      "tw_companies_aligned": 177,
+      "tw_ex_events": 1890,
+      "tw_fmsrfk_neg_turnover_nulled": 378,
       "tw_fmsrfk_neg_vwap_repaired": 378,
       "tw_fmsrfk_rows_skipped": 5,
-      "tw_mi_index_months_loaded": 272,
-      "twse_oct2008_flagged_rows": 71,
+      "tw_mi_index_months_loaded": 274,
+      "twse_oct2008_flagged_rows": 76,
       "twt49u_json_parse_errors": 0,
       "us_companies_aligned": 21,
+      "us_sec_shares_scale_anomalies_flagged": 5,
       "us_split_events": 13
     },
-    "total_fetched_monthly_rows_tw_plus_us": 27127,
+    "total_fetched_monthly_rows_tw_plus_us": 31647,
     "tw_by_stratum": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
         "active_or_delisted": "active",
-        "n_companies": 33,
-        "n_with_data": 33,
-        "total_months": 8740
+        "n_companies": 34,
+        "n_with_data": 34,
+        "total_months": 9015
       },
       "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on": {
         "active_or_delisted": "active",
-        "n_companies": 31,
-        "n_with_data": 31,
-        "total_months": 3353
+        "n_companies": 72,
+        "n_with_data": 72,
+        "total_months": 6640
       },
       "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000": {
         "active_or_delisted": "active",
-        "n_companies": 33,
-        "n_with_data": 33,
-        "total_months": 9073
+        "n_companies": 34,
+        "n_with_data": 34,
+        "total_months": 9348
       },
       "S05_rest|exchange_group=TW|active_or_delisted=delisted": {
         "active_or_delisted": "delisted",
-        "n_companies": 30,
-        "n_with_data": 30,
-        "total_months": 2115
+        "n_companies": 37,
+        "n_with_data": 37,
+        "total_months": 2798
       }
     },
-    "tw_companies_fetched_on_disk": 127,
-    "tw_fmsrfk_files_on_disk": 2076,
-    "tw_total_monthly_rows": 23281,
+    "tw_companies_fetched_on_disk": 177,
+    "tw_fmsrfk_files_on_disk": 2484,
+    "tw_total_monthly_rows": 27801,
     "twt49u_non_ok_years": {},
     "twt49u_total_events": 19112,
     "twt49u_years_ok": 24,

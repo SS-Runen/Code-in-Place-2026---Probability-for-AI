@@ -8,6 +8,7 @@ import datetime
 import json
 import math
 import time
+import urllib.parse
 from pathlib import Path
 
 from core.fetch_guard import (
@@ -15,8 +16,9 @@ from core.fetch_guard import (
     compute_wait_seconds_reusing_fetch_pages,
     fetch_url_bounded,
     load_fetch_pages_module,
+    read_secret_at_runtime,
 )
-from core.indexes import append_dataset_index_row, append_download_index_row, count_daily_requests_in_index
+from core.indexes import append_dataset_index_row, append_download_index_row, count_daily_requests_in_index, redact_url_secrets
 from core.locks import (
     WINDOW_END_MONTH,
     LockViolationError,
@@ -29,7 +31,9 @@ from core.streams import canonical_sort_records, make_named_rng
 from core.units import format_safe_aggregate_summary
 from stages.stage3_lock_and_fetch import (
     AV_DAILY_SAFE_CAP,
+    _extract_row_symbols,
     count_locked_test_files_on_disk,
+    find_reused_primary_symbols,
     run_fetch_batch_1,
 )
 
@@ -666,11 +670,12 @@ def plan_stage4_tw_train_expansion(
     target_pre19_per_stratum=30,
     delisted_pre19_buffer=4,
     target_total_per_stratum=80,
+    wave1_only=False,
 ):
     """Builds the deterministic Stage 4 Taiwan training expansion queue strictly along the frozen nested draw order (`side == 'train_company'`).
 
     Priority 1 (`wave1_pre19_n_min_fill`): Finds the smallest contiguous prefix `members[:prefix_end]` covering at least `target_pre19_per_stratum + delisted_pre19_buffer` pre-2019 entities (and always reaching past the highest already-fetched post-2003 rank), then enqueues EVERY unfetched post-2003 feasible entity inside `members[:prefix_end]` in ascending `stratum_draw_rank` so interleaved post-2018 IPOs never create rank gaps inside a sampled prefix.
-    Priority 2 (`wave2_round_robin_scaleup`): Remaining unfetched post-2003 TW training companies beyond `prefix_end` up to `target_total_per_stratum` per stratum, interleaved round-robin by `stratum_draw_rank` so every TW stratum grows contiguously inside the time budget.
+    Priority 2 (`wave2_round_robin_scaleup`): Remaining unfetched post-2003 TW training companies beyond `prefix_end` up to `target_total_per_stratum` per stratum, interleaved round-robin by `stratum_draw_rank` so every TW stratum grows contiguously inside the time budget (skipped when `wave1_only=True`).
     Pure function.
     """
     tw_rows = [
@@ -736,8 +741,64 @@ def plan_stage4_tw_train_expansion(
                 added_more += 1
 
     priority1.sort(key=lambda r: (int(r["stratum_draw_rank"]), r["sampling_stratum_id"], r["entity_id"]))
+    if wave1_only:
+        return priority1
     priority2.sort(key=lambda r: (int(r["stratum_draw_rank"]), r["sampling_stratum_id"], r["entity_id"]))
     return priority1 + priority2
+
+
+def plan_stage4_us_train_expansion(
+    nested_train_rows,
+    entity_master_rows,
+    fetched_us_syms,
+    *,
+    s00_target_add=9,
+    exploration_stratum_id=None,
+    exploration_target_add=3,
+    max_us_companies=12,
+    min_exploration_share=0.20,
+):
+    """Builds a deterministic Stage 4 US training expansion plan along frozen `stratum_draw_rank` (`side == 'train_company'`), enforcing the fail-closed reused-symbol guard and `>= min_exploration_share` non-VC exploration floor (`DEF-24`). Pure function."""
+    reused_syms = find_reused_primary_symbols(entity_master_rows)
+    fetched_set = {str(s or "").strip().upper() for s in fetched_us_syms}
+    valid_us_strata = set()
+    by_stratum = {}
+    for r in nested_train_rows:
+        if r.get("jurisdiction_exchange") != "US" or r.get("side") != "train_company":
+            continue
+        valid_us_strata.add(r["sampling_stratum_id"])
+        sym_up = str(r.get("primary_symbol") or "").strip().upper()
+        if not sym_up or ("US", sym_up) in reused_syms or sym_up in fetched_set:
+            continue
+        by_stratum.setdefault(r["sampling_stratum_id"], []).append(r)
+
+    for sid in by_stratum:
+        by_stratum[sid].sort(key=lambda r: (int(r["stratum_draw_rank"]), r["entity_id"]))
+
+    max_total = max(0, int(max_us_companies))
+    exp_cap = min(max(0, int(exploration_target_add)), max_total)
+    exp_sid = str(exploration_stratum_id or "").strip()
+    exp_rows = []
+    if exp_sid:
+        if exp_sid == "S00_very_complete":
+            raise ValueError("exploration_stratum_id must select a non-VC exploration stratum, not S00_very_complete")
+        if exp_sid not in valid_us_strata:
+            raise ValueError(f"Unknown US train exploration_stratum_id: {exp_sid!r}")
+        for r in by_stratum.get(exp_sid, [])[:exp_cap]:
+            exp_rows.append(dict(r, expansion_role="us_exploration"))
+    elif exp_cap > 0:
+        raise ValueError("exploration_stratum_id is required when exploration_target_add > 0")
+
+    rem_slots = max(0, max_total - len(exp_rows))
+    s00_cap = min(max(0, int(s00_target_add)), rem_slots)
+    if exp_rows and float(min_exploration_share) > 0.0:
+        max_total_by_floor = int(math.floor((len(exp_rows) / float(min_exploration_share)) + 1e-12))
+        s00_cap = min(s00_cap, max(0, max_total_by_floor - len(exp_rows)))
+    s00_rows = [
+        dict(r, expansion_role="us_s00_vc")
+        for r in by_stratum.get("S00_very_complete", [])[:s00_cap]
+    ]
+    return exp_rows + s00_rows
 
 
 def _check_gate2_config_present(config):
@@ -880,22 +941,684 @@ def run_draw_samples_stage4(paths, config, argv, confirm_fn=None):
     return 0
 
 
+def _scan_fetched_us_symbols(av_us_dir):
+    """Returns set of uppercase US ticker symbols with non-empty monthly_adj and splits JSONs on disk. Pure given directory state."""
+    p_dir = Path(av_us_dir)
+    if not p_dir.is_dir():
+        return set()
+    return {
+        p.stem.replace("_monthly_adj", "").strip().upper()
+        for p in p_dir.glob("*_monthly_adj.json")
+        if p.stat().st_size > 0
+        and (p_dir / (p.stem.replace("_monthly_adj", "") + "_splits.json")).is_file()
+        and (p_dir / (p.stem.replace("_monthly_adj", "") + "_splits.json")).stat().st_size > 0
+    }
+
+
+def plan_stage4_tw_locked_test_bookkeeping(
+    nested_test_rows,
+    test_sample_rows,
+    entity_master_rows,
+    *,
+    tw_test_mode="tw_test_a",
+    start_year_floor=2004,
+    end_year_cap=2026,
+):
+    """Plans deterministic TWSE FMSRFK sealed locked-test bookkeeping (`Option 3a` feasible `delisting_year >= start_year_floor`), ordering `TW-Test-B` (`stage4_test_side_sample_v1`) entities before `TW-Test-A` extension entities. Fails closed on any non-`locked_test_company` leak. Pure function."""
+    mode = str(tw_test_mode or "tw_test_a").strip().lower()
+    if mode not in ("tw_test_a", "tw_test_b"):
+        raise ValueError(f"Unsupported tw_test_mode: {tw_test_mode!r}")
+
+    side_by_id = {str(r.get("entity_id", "")).strip(): str(r.get("side", "")).strip() for r in entity_master_rows}
+    sample_rank_by_id = {}
+    for r in test_sample_rows:
+        if r.get("jurisdiction_exchange") != "TW":
+            continue
+        eid = str(r.get("entity_id") or "").strip()
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+            raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 test_sample_rows!")
+        try:
+            prio = int(r.get("test_sample_priority_rank") or 999999)
+        except ValueError:
+            prio = 999999
+        sample_rank_by_id[eid] = prio
+
+    b_rows = []
+    ext_rows = []
+    for r in nested_test_rows:
+        if r.get("jurisdiction_exchange") != "TW":
+            continue
+        eid = str(r.get("entity_id") or "").strip()
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+            raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 nested_test_rows!")
+        sym = str(r.get("primary_symbol") or "").strip().upper()
+        if not sym:
+            continue
+        ipo_raw = str(r.get("ipo_date") or "").strip()
+        del_raw = str(r.get("delisting_date") or "").strip()
+        ipo_y = int(ipo_raw[:4]) if len(ipo_raw) >= 4 and ipo_raw[:4].isdigit() else int(start_year_floor)
+        del_y = int(del_raw[:4]) if len(del_raw) >= 4 and del_raw[:4].isdigit() else int(end_year_cap)
+        if del_y < int(start_year_floor):
+            continue  # Option 3a: exclude pre-2004 delisted entities without FMSRFK records
+        s_yr = max(int(start_year_floor), ipo_y)
+        e_yr = min(int(end_year_cap), del_y)
+        if e_yr < s_yr:
+            continue
+        item = {
+            "entity_id": eid,
+            "primary_symbol": sym,
+            "jurisdiction_exchange": "TW",
+            "sampling_stratum_id": str(r.get("sampling_stratum_id") or "").strip(),
+            "side": "locked_test_company",
+            "stratum_draw_rank": int(r.get("stratum_draw_rank") or 999999),
+            "start_year": s_yr,
+            "end_year": e_yr,
+            "planned_years_count": (e_yr - s_yr + 1),
+        }
+        if eid in sample_rank_by_id:
+            item["tw_test_subset"] = "tw_test_b_sample"
+            item["_sort_key"] = (0, sample_rank_by_id[eid], item["stratum_draw_rank"], item["sampling_stratum_id"], eid)
+            b_rows.append(item)
+        elif mode == "tw_test_a":
+            item["tw_test_subset"] = "tw_test_a_extension"
+            item["_sort_key"] = (1, item["stratum_draw_rank"], item["sampling_stratum_id"], eid)
+            ext_rows.append(item)
+
+    b_rows.sort(key=lambda x: x["_sort_key"])
+    ext_rows.sort(key=lambda x: x["_sort_key"])
+    combined = b_rows + ext_rows
+    for item in combined:
+        item.pop("_sort_key", None)
+    return combined
+
+
+def plan_stage4_us_locked_test_bookkeeping(
+    test_sample_rows,
+    entity_master_rows,
+    fetched_sealed_us_syms,
+    *,
+    max_us_companies=12,
+):
+    """Plans deterministic Alpha Vantage sealed locked-test bookkeeping strictly along `stage4_test_side_sample_v1` `test_sample_priority_rank` (`side == 'locked_test_company'`), enforcing the reused-symbol guard and already-fetched filter. Pure function."""
+    reused_syms = find_reused_primary_symbols(entity_master_rows)
+    side_by_id = {str(r.get("entity_id", "")).strip(): str(r.get("side", "")).strip() for r in entity_master_rows}
+    fetched_set = {str(s or "").strip().upper() for s in fetched_sealed_us_syms}
+    candidates = []
+    for r in test_sample_rows:
+        if r.get("jurisdiction_exchange") != "US":
+            continue
+        eid = str(r.get("entity_id") or "").strip()
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+            raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 US test_sample_rows!")
+        sym = str(r.get("primary_symbol") or "").strip().upper()
+        if not sym or ("US", sym) in reused_syms or sym in fetched_set:
+            continue
+        try:
+            prio = int(r.get("test_sample_priority_rank") or 999999)
+        except ValueError:
+            prio = 999999
+        candidates.append((
+            prio,
+            eid,
+            {
+                "entity_id": eid,
+                "primary_symbol": sym,
+                "jurisdiction_exchange": "US",
+                "sampling_stratum_id": str(r.get("sampling_stratum_id") or "").strip(),
+                "side": "locked_test_company",
+                "test_sample_priority_rank": prio,
+                "tw_test_subset": "us_test_sample",
+            },
+        ))
+    candidates.sort(key=lambda t: (t[0], t[1]))
+    cap = max(0, int(max_us_companies))
+    return [t[2] for t in candidates[:cap]]
+
+
+def count_sealed_locked_test_files_on_disk(sealed_tw_dir, sealed_av_dir, entity_master_rows):
+    """Symmetric fail-closed lock audit for sealed `raw/stage4_locked_test_prices/`: checks BOTH `primary_symbol` and `all_symbols`; detects any `train_company` (or cross-side shared symbol) or unknown symbol under sealed test directories. Pure given directory state."""
+    tw_sides_by_sym = {}
+    us_sides_by_sym = {}
+    for r in entity_master_rows:
+        jx = str(r.get("jurisdiction_exchange", "")).strip().upper()
+        side = str(r.get("side", "")).strip()
+        target_map = tw_sides_by_sym if jx == "TW" else (us_sides_by_sym if jx == "US" else None)
+        if target_map is None:
+            continue
+        for sym in _extract_row_symbols(r):
+            target_map.setdefault(sym, set()).add(side)
+
+    tw_syms = sorted({p.stem.split("_")[0].strip().upper() for p in Path(sealed_tw_dir).glob("*.json")}) if Path(sealed_tw_dir).is_dir() else []
+    us_syms = sorted(
+        {
+            p.name.replace("_monthly_adj.json", "").replace("_splits.json", "").strip().upper()
+            for p in Path(sealed_av_dir).glob("*.json")
+            if p.name.endswith("_monthly_adj.json") or p.name.endswith("_splits.json")
+        }
+    ) if Path(sealed_av_dir).is_dir() else []
+
+    train_touched = 0
+    unknown = 0
+    train_list = []
+    unknown_list = []
+    for sym in tw_syms:
+        sides = tw_sides_by_sym.get(sym)
+        if not sides:
+            unknown += 1
+            unknown_list.append(f"TW:{sym}")
+        elif any(s != "locked_test_company" for s in sides):
+            train_touched += 1
+            train_list.append(f"TW:{sym}")
+    for sym in us_syms:
+        sides = us_sides_by_sym.get(sym)
+        if not sides:
+            unknown += 1
+            unknown_list.append(f"US:{sym}")
+        elif any(s != "locked_test_company" for s in sides):
+            train_touched += 1
+            train_list.append(f"US:{sym}")
+    return {
+        "sealed_tw_companies_on_disk": len(tw_syms),
+        "sealed_us_companies_on_disk": len(us_syms),
+        "train_companies_touched": train_touched,
+        "unknown_symbols_on_disk": unknown,
+        "train_symbols_detected": train_list,
+        "unknown_symbols_detected": unknown_list,
+    }
+
+
+def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
+    """Sealed Stage 4 `locked_test_company` price bookkeeping into `raw/stage4_locked_test_prices/`. Strictly zero alignment, zero test price reads, zero Stage 5 steps."""
+    err = _check_gate2_config_present(config)
+    tw_test_mode = str(config.get("tw_test_mode") or "tw_test_a").strip().lower()
+    if tw_test_mode not in ("tw_test_a", "tw_test_b"):
+        print(f"refused\tUnsupported tw_test_mode: {tw_test_mode!r}")
+        return 2
+
+    raw_max_rt = int(config.get("max_runtime_seconds") or 10_800)
+    if config.get("max_runtime_seconds") == 2880 and not any("--max-runtime-seconds" in str(a) for a in argv):
+        raw_max_rt = 10_800
+    max_runtime_sec = max(60, min(raw_max_rt, 14_400))  # Up to 4 hours explicit overnight free TWSE collection
+
+    locks_dir = paths["processed_dir"] / "locks"
+    em_path = locks_dir / "entity_master_v1.tsv"
+    nested_test_path = locks_dir / "stage4_nested_draw_order_test_v1.tsv"
+    test_sample_path = locks_dir / "stage4_test_side_sample_v1.tsv"
+    if not em_path.is_file() or not nested_test_path.is_file() or not test_sample_path.is_file():
+        print("refused\tMissing frozen entity_master_v1.tsv or Stage 4 test lock manifests")
+        return 2
+
+    with open(em_path, encoding="utf-8", newline="") as fh:
+        entity_master_rows = list(csv.DictReader(fh, delimiter="\t"))
+    with open(nested_test_path, encoding="utf-8", newline="") as fh:
+        nested_test_rows = list(csv.DictReader(fh, delimiter="\t"))
+    with open(test_sample_path, encoding="utf-8", newline="") as fh:
+        test_sample_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+    raw_stage3 = paths["raw_dir"] / "stage3_prices"
+    train_tw_dir = raw_stage3 / "twse_fmsrfk"
+    train_av_dir = raw_stage3 / "av_us"
+    sealed_root = paths["raw_dir"] / "stage4_locked_test_prices"
+    sealed_tw_dir = sealed_root / "twse_fmsrfk"
+    sealed_av_dir = sealed_root / "av_us"
+
+    tw_start_floor = int(config.get("tw_start_year", 2004))
+    tw_plan = plan_stage4_tw_locked_test_bookkeeping(
+        nested_test_rows,
+        test_sample_rows,
+        entity_master_rows,
+        tw_test_mode=tw_test_mode,
+        start_year_floor=tw_start_floor,
+        end_year_cap=2026,
+    )
+    fetched_sealed_us = _scan_fetched_us_symbols(sealed_av_dir)
+    us_limit = max(0, int(config.get("us_locked_test_limit", 12)))
+    skip_limited = bool(config.get("skip_limited_apis", False)) or (
+        bool(config.get("sources")) and "alpha_vantage" not in set(config.get("sources") or [])
+    )
+    source_filter = set(config.get("sources") or [])
+    do_tw = (not source_filter) or ("twse_taiwan" in source_filter)
+    do_us = (not skip_limited) and ((not source_filter) or ("alpha_vantage" in source_filter)) and us_limit > 0
+    us_plan = (
+        plan_stage4_us_locked_test_bookkeeping(
+            test_sample_rows,
+            entity_master_rows,
+            fetched_sealed_us,
+            max_us_companies=us_limit,
+        )
+        if do_us
+        else []
+    )
+
+    tw_reqs_rem = 0
+    tw_b_cnt = 0
+    tw_ext_cnt = 0
+    for ent in tw_plan:
+        if ent["tw_test_subset"] == "tw_test_b_sample":
+            tw_b_cnt += 1
+        else:
+            tw_ext_cnt += 1
+        sym = ent["primary_symbol"]
+        for yr in range(ent["start_year"], ent["end_year"] + 1):
+            p = sealed_tw_dir / f"{sym}_{yr}.json"
+            if not (p.is_file() and p.stat().st_size > 50):
+                tw_reqs_rem += 1
+
+    today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+    av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+
+    if config.get("dry_run", False):
+        print("segment\tscale-up-fetch\tmode\tlocked-test-bookkeeping-dry-run")
+        print(f"config_status\t{'valid_frozen_gate2' if not err else err}")
+        print(f"tw_test_mode\t{tw_test_mode}")
+        print(f"max_runtime_seconds\t{max_runtime_sec}")
+        print(f"skip_limited_apis\t{skip_limited}")
+        print(f"planned_tw_locked_test_companies\t{len(tw_plan) if do_tw else 0}")
+        print(f"planned_tw_b_sample_companies\t{tw_b_cnt if do_tw else 0}")
+        print(f"planned_tw_a_extension_companies\t{tw_ext_cnt if do_tw else 0}")
+        print(f"planned_tw_fmsrfk_requests_remaining\t{tw_reqs_rem if do_tw else 0}")
+        print(f"tw_estimated_hours_at_2s_pause\t{round(((tw_reqs_rem * 2.3) / 3600.0) if do_tw else 0.0, 2)}")
+        print(f"av_daily_used_today\t{av_used_now}")
+        print(f"av_daily_remaining_today\t{av_rem}")
+        print(f"planned_us_locked_test_companies\t{len(us_plan)}")
+        print(f"planned_us_av_requests\t{len(us_plan) * 2}")
+        print("storage_root_sealed\tFinal Project/AI-designed Investment Models/Data pipeline/raw/stage4_locked_test_prices")
+        print("requests_sent\t0")
+        return 0
+
+    if err:
+        print(f"refused\tlocked-test-bookkeeping cannot run: {err}")
+        return 2
+
+    sealed_tw_dir.mkdir(parents=True, exist_ok=True)
+    sealed_av_dir.mkdir(parents=True, exist_ok=True)
+
+    pre_train_audit = count_locked_test_files_on_disk(train_tw_dir, train_av_dir, entity_master_rows)
+    if pre_train_audit["locked_test_companies_touched"] > 0 or pre_train_audit["unknown_symbols_on_disk"] > 0:
+        raise LockViolationError(f"Pre-fetch train-side lock audit failed: {pre_train_audit}")
+    pre_sealed_audit = count_sealed_locked_test_files_on_disk(sealed_tw_dir, sealed_av_dir, entity_master_rows)
+    if pre_sealed_audit["train_companies_touched"] > 0 or pre_sealed_audit["unknown_symbols_on_disk"] > 0:
+        raise LockViolationError(f"Pre-fetch sealed-test lock audit failed: {pre_sealed_audit}")
+
+    registry = load_source_registry(paths["source_registry"])
+    for req_sid in (("twse_taiwan",) if do_tw else ()) + (("alpha_vantage",) if do_us else ()):
+        if req_sid not in registry:
+            print(f"refused\tSource {req_sid} missing from Source registry.tsv")
+            return 2
+        ref = check_data_fetch_allowed(registry[req_sid], will_write_raw_to_disk=True)
+        if ref:
+            print(f"refused\tSource {req_sid} not permitted: {'; '.join(ref)}")
+            return 2
+
+    fp_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    last_host_ts = {}
+    t0 = time.monotonic()
+    deadline = t0 + max_runtime_sec
+    min_disk_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
+    max_bytes = int(config.get("max_bytes", STAGE4_MAX_BYTES))
+    tw_pause = max(2.0, float(registry["twse_taiwan"].get("min_pause_seconds") or 2.0)) if "twse_taiwan" in registry else 2.0
+    av_pause = max(1.5, float(registry["alpha_vantage"].get("min_pause_seconds") or 1.5)) if "alpha_vantage" in registry else 1.5
+
+    stats = {
+        "tw_test_mode": tw_test_mode,
+        "requests_sent": 0,
+        "tw_fmsrfk_http_requests": 0,
+        "tw_fmsrfk_files_fetched": 0,
+        "tw_fmsrfk_files_retained": 0,
+        "tw_fmsrfk_errors": 0,
+        "tw_companies_with_files": 0,
+        "tw_b_sample_with_files": 0,
+        "tw_a_extension_with_files": 0,
+        "tw_companies_fully_complete": 0,
+        "tw_b_sample_fully_complete": 0,
+        "tw_a_extension_fully_complete": 0,
+        "av_requests_sent_now": 0,
+        "av_companies_newly_fetched": 0,
+        "av_stopped_quota": False,
+        "stopped_by_wall_clock_budget": False,
+        "offline_dns_failure": False,
+        "hf_data_library_requests_sent": 0,
+    }
+    manifest_rows = []
+
+    def _sealed_fetch(source_id, url, dest_path, note, min_pause, secret_values=()):
+        if source_id in last_host_ts:
+            wait = compute_wait_seconds_reusing_fetch_pages(fp_mod, time.monotonic(), last_host_ts[source_id], min_pause)
+            if wait > 0.0:
+                time.sleep(wait)
+        res = fetch_url_bounded(
+            url,
+            dest_path,
+            fetch_pages_module=fp_mod,
+            max_bytes=max_bytes,
+            min_free_disk_gb=min_disk_gb,
+            timeout_seconds=45,
+            secret_values=secret_values,
+        )
+        err_msg = str(res.get("error") or "")
+        if res.get("http_status") == 0 and ("Temporary failure in name resolution" in err_msg or "gaierror" in err_msg):
+            stats["offline_dns_failure"] = True
+            return res
+        last_host_ts[source_id] = time.monotonic()
+        stats["requests_sent"] += 1
+        exhausted = bool(res.get("allowance_exhausted"))
+        safe_redacted_url = res.get("redacted_url") or redact_url_secrets(url)
+        for sec in secret_values:
+            if sec:
+                safe_redacted_url = safe_redacted_url.replace(sec, "REDACTED")
+        append_download_index_row(
+            paths["download_index"],
+            {
+                "source_id": source_id,
+                "redacted_url": safe_redacted_url,
+                "http_status": str(res["http_status"]),
+                "bytes": str(res["bytes"]),
+                "sha256": res["sha256"],
+                "relative_path": str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
+                "event_kind": "stage4_locked_test_bookkeeping",
+                "replaces_sha256": "",
+                "notes": f"{note}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+            },
+            secret_values=secret_values,
+        )
+        return res
+
+    for ent in tw_plan:
+        sym = ent["primary_symbol"]
+        s_yr = ent["start_year"]
+        e_yr = ent["end_year"]
+        comp_files = 0
+        if do_tw and not stats["stopped_by_wall_clock_budget"] and not stats["offline_dns_failure"]:
+            for yr in range(s_yr, e_yr + 1):
+                if time.monotonic() >= deadline - 5.0:
+                    stats["stopped_by_wall_clock_budget"] = True
+                    break
+                dest = sealed_tw_dir / f"{sym}_{yr}.json"
+                if dest.is_file() and dest.stat().st_size > 50:
+                    stats["tw_fmsrfk_files_retained"] += 1
+                    comp_files += 1
+                    continue
+                url = f"https://www.twse.com.tw/exchangeReport/FMSRFK?response=json&date={yr}0101&stockNo={urllib.parse.quote(sym)}"
+                try:
+                    res = _sealed_fetch(
+                        "twse_taiwan",
+                        url,
+                        dest,
+                        f"Stage 4 sealed TWSE locked-test FMSRFK {ent['entity_id']} ({yr}; {ent['tw_test_subset']}; sealed-no-peek)",
+                        tw_pause,
+                    )
+                    if stats["offline_dns_failure"]:
+                        break
+                    stats["tw_fmsrfk_http_requests"] += 1
+                    if res["http_status"] == 200 and dest.is_file():
+                        doc = json.loads(dest.read_text(encoding="utf-8", errors="replace"))
+                        if doc.get("stat") == "OK":
+                            stats["tw_fmsrfk_files_fetched"] += 1
+                            comp_files += 1
+                        else:
+                            dest.unlink(missing_ok=True)
+                    else:
+                        stats["tw_fmsrfk_errors"] += 1
+                        dest.unlink(missing_ok=True)
+                except (OSError, ValueError, RuntimeError):
+                    stats["tw_fmsrfk_errors"] += 1
+                    dest.unlink(missing_ok=True)
+        else:
+            comp_files = sum(
+                1
+                for yr in range(s_yr, e_yr + 1)
+                if (sealed_tw_dir / f"{sym}_{yr}.json").is_file() and (sealed_tw_dir / f"{sym}_{yr}.json").stat().st_size > 50
+            )
+
+        planned_n = ent["planned_years_count"]
+        b_stat = "complete" if comp_files >= planned_n else ("partial" if comp_files > 0 else "pending")
+        if comp_files > 0:
+            stats["tw_companies_with_files"] += 1
+            if ent["tw_test_subset"] == "tw_test_b_sample":
+                stats["tw_b_sample_with_files"] += 1
+            else:
+                stats["tw_a_extension_with_files"] += 1
+        if b_stat == "complete":
+            stats["tw_companies_fully_complete"] += 1
+            if ent["tw_test_subset"] == "tw_test_b_sample":
+                stats["tw_b_sample_fully_complete"] += 1
+            else:
+                stats["tw_a_extension_fully_complete"] += 1
+        manifest_rows.append({
+            "entity_id": ent["entity_id"],
+            "jurisdiction_exchange": "TW",
+            "primary_symbol": sym,
+            "sampling_stratum_id": ent["sampling_stratum_id"],
+            "side": "locked_test_company",
+            "tw_test_subset": ent["tw_test_subset"],
+            "planned_years": str(planned_n),
+            "files_on_disk": str(comp_files),
+            "bookkeeping_status": b_stat,
+            "storage_subdir": "raw/stage4_locked_test_prices/twse_fmsrfk",
+        })
+
+    if do_us and us_plan and not stats["offline_dns_failure"]:
+        used_today = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+        av_key = None
+        for ent in us_plan:
+            if time.monotonic() >= deadline - 15.0:
+                stats["stopped_by_wall_clock_budget"] = True
+                break
+            sym = ent["primary_symbol"]
+            adj_dest = sealed_av_dir / f"{sym}_monthly_adj.json"
+            spl_dest = sealed_av_dir / f"{sym}_splits.json"
+            need_adj = not (adj_dest.is_file() and adj_dest.stat().st_size > 0)
+            need_spl = not (spl_dest.is_file() and spl_dest.stat().st_size > 0)
+            needed = (1 if need_adj else 0) + (1 if need_spl else 0)
+            if used_today + needed > AV_DAILY_SAFE_CAP:
+                stats["av_stopped_quota"] = True
+                break
+            if av_key is None:
+                av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
+            ok_pair = True
+            for fn, dest_p, tag, do_req in (
+                ("TIME_SERIES_MONTHLY_ADJUSTED", adj_dest, "monthly_adj", need_adj),
+                ("SPLITS", spl_dest, "splits", need_spl),
+            ):
+                if not do_req:
+                    continue
+                url = f"https://www.alphavantage.co/query?function={fn}&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+                res = _sealed_fetch(
+                    "alpha_vantage",
+                    url,
+                    dest_p,
+                    f"Stage 4 sealed AV locked-test {ent['entity_id']} ({tag}; sealed-no-peek)",
+                    av_pause,
+                    secret_values=(av_key,),
+                )
+                if stats["offline_dns_failure"]:
+                    ok_pair = False
+                    break
+                used_today += 1
+                stats["av_requests_sent_now"] += 1
+                if res.get("allowance_exhausted") or res["http_status"] != 200 or not dest_p.is_file():
+                    stats["av_stopped_quota"] = bool(res.get("allowance_exhausted"))
+                    ok_pair = False
+                    break
+            if ok_pair:
+                stats["av_companies_newly_fetched"] += 1
+            if stats["av_stopped_quota"] or stats["offline_dns_failure"]:
+                break
+
+    manifest_rows_us = []
+    seen_us_sample = sorted(
+        [r for r in test_sample_rows if r.get("jurisdiction_exchange") == "US"],
+        key=lambda r: (int(r.get("test_sample_priority_rank") or 999999), str(r.get("entity_id") or "")),
+    )
+    for r in seen_us_sample:
+        sym = str(r.get("primary_symbol") or "").strip().upper()
+        n_f = int((sealed_av_dir / f"{sym}_monthly_adj.json").is_file() and (sealed_av_dir / f"{sym}_monthly_adj.json").stat().st_size > 0) + int(
+            (sealed_av_dir / f"{sym}_splits.json").is_file() and (sealed_av_dir / f"{sym}_splits.json").stat().st_size > 0
+        )
+        manifest_rows_us.append({
+            "entity_id": str(r.get("entity_id") or "").strip(),
+            "jurisdiction_exchange": "US",
+            "primary_symbol": sym,
+            "sampling_stratum_id": str(r.get("sampling_stratum_id") or "").strip(),
+            "side": "locked_test_company",
+            "tw_test_subset": "us_test_sample",
+            "planned_years": "2",
+            "files_on_disk": str(n_f),
+            "bookkeeping_status": "complete" if n_f == 2 else ("partial" if n_f == 1 else "pending"),
+            "storage_subdir": "raw/stage4_locked_test_prices/av_us",
+        })
+
+    all_manifest_rows = manifest_rows + manifest_rows_us
+    manifest_cols = (
+        "entity_id",
+        "jurisdiction_exchange",
+        "primary_symbol",
+        "sampling_stratum_id",
+        "side",
+        "tw_test_subset",
+        "planned_years",
+        "files_on_disk",
+        "bookkeeping_status",
+        "storage_subdir",
+    )
+    manifest_path = paths["processed_dir"] / "stage4_locked_test_bookkeeping_manifest.tsv"
+    _write_tsv(manifest_path, manifest_cols, all_manifest_rows)
+    append_dataset_index_row(
+        paths["dataset_index"],
+        {
+            "dataset_id": "stage4_locked_test_bookkeeping_manifest",
+            "stage": "Stage 4 (locked-test-bookkeeping)",
+            "relative_path": str(manifest_path.relative_to(paths["repo_root"])),
+            "row_count": str(len(all_manifest_rows)),
+            "sha256": sha256_file(manifest_path),
+            "fetch_date": today_str,
+            "keeping_class": "keep",
+            "notes": "Metadata-only Stage 4 sealed locked_test_company bookkeeping manifest (zero prices, zero alignment, zero test evaluation)",
+        },
+    )
+
+    post_train_audit = count_locked_test_files_on_disk(train_tw_dir, train_av_dir, entity_master_rows)
+    if post_train_audit["locked_test_companies_touched"] > 0 or post_train_audit["unknown_symbols_on_disk"] > 0:
+        raise LockViolationError(f"Post-fetch train-side lock audit failed: {post_train_audit}")
+    post_sealed_audit = count_sealed_locked_test_files_on_disk(sealed_tw_dir, sealed_av_dir, entity_master_rows)
+    if post_sealed_audit["train_companies_touched"] > 0 or post_sealed_audit["unknown_symbols_on_disk"] > 0:
+        raise LockViolationError(f"Post-fetch sealed-test lock audit failed: {post_sealed_audit}")
+
+    stats["elapsed_wall_clock_seconds"] = round(time.monotonic() - t0, 2)
+    stats["train_dir_locked_test_touched"] = post_train_audit["locked_test_companies_touched"]
+    stats["sealed_dir_train_touched"] = post_sealed_audit["train_companies_touched"]
+    stats["sealed_tw_companies_on_disk"] = post_sealed_audit["sealed_tw_companies_on_disk"]
+    stats["sealed_us_companies_on_disk"] = post_sealed_audit["sealed_us_companies_on_disk"]
+
+    master_seed = str(config.get("decisions", {}).get("G2-02_frozen_test_side_draw", {}).get("master_seed") or config.get("seed", "20261211"))
+    g2_param_path = paths["pipeline_dir"] / "gate2_parameters_v1.json"
+    rec = build_run_record_dict(
+        segment="scale-up-fetch",
+        argv=argv,
+        seed_text=master_seed,
+        repo_root=paths["repo_root"],
+        input_paths=(em_path, nested_test_path, test_sample_path),
+        output_paths=(manifest_path,),
+        parameters_file=g2_param_path if g2_param_path.is_file() else None,
+        summary=stats,
+    )
+    write_run_record(paths["run_records_dir"] / "scale-up-fetch_locked_test_run_record.json", rec)
+    print(format_safe_aggregate_summary({
+        "segment": "scale-up-fetch",
+        "mode": "locked_test_bookkeeping",
+        "status": "offline_stopped" if stats["offline_dns_failure"] else ("quota_guarded" if stats["av_stopped_quota"] else "ok"),
+        "tw_test_mode": tw_test_mode,
+        "elapsed_wall_clock_seconds": stats["elapsed_wall_clock_seconds"],
+        "requests_sent": stats["requests_sent"],
+        "tw_fmsrfk_files_fetched": stats["tw_fmsrfk_files_fetched"],
+        "tw_fmsrfk_files_retained": stats["tw_fmsrfk_files_retained"],
+        "tw_companies_with_files": stats["tw_companies_with_files"],
+        "tw_b_sample_with_files": stats["tw_b_sample_with_files"],
+        "tw_a_extension_with_files": stats["tw_a_extension_with_files"],
+        "tw_companies_fully_complete": stats["tw_companies_fully_complete"],
+        "tw_b_sample_fully_complete": stats["tw_b_sample_fully_complete"],
+        "tw_a_extension_fully_complete": stats["tw_a_extension_fully_complete"],
+        "sealed_tw_companies_on_disk": stats["sealed_tw_companies_on_disk"],
+        "sealed_us_companies_on_disk": stats["sealed_us_companies_on_disk"],
+        "av_requests_sent_now": stats["av_requests_sent_now"],
+        "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
+        "train_dir_locked_test_touched": stats["train_dir_locked_test_touched"],
+        "sealed_dir_train_touched": stats["sealed_dir_train_touched"],
+        "stopped_by_wall_clock_budget": stats["stopped_by_wall_clock_budget"],
+    }))
+    return 1 if stats["offline_dns_failure"] else 0
+
+
 def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     """Stage 4 Option A `scale-up-fetch`: time-bounded (< 1 hour), retain-by-default free open data collection across verified primary government/central-bank/multilateral sources, verified academic datasets, full-market TWSE `MI_INDEX` closes + `BWIBBU_d` valuations (reusing exact discovered trading dates), wider TWSE `FMSRFK` training-side price histories, and quota-guarded free AV S00 pulls."""
+    if config.get("locked_test_bookkeeping", False):
+        return _run_scale_up_locked_test_bookkeeping(paths, config, argv)
     err = _check_gate2_config_present(config)
     g2_scope = config.get("decisions", {}).get("G2-01_stage4_scope_and_constraints", {})
     max_runtime_sec = int(config.get("max_runtime_seconds") or g2_scope.get("max_wall_clock_seconds", DEFAULT_MAX_RUNTIME_SECONDS))
     if max_runtime_sec > 3_540:
         max_runtime_sec = 3_540  # Never exceed 59 minutes (strictly under student's 60-minute cap!)
 
+    skip_limited = bool(config.get("skip_limited_apis", False)) or (
+        bool(config.get("sources")) and "alpha_vantage" not in set(config.get("sources") or [])
+    )
+    exp_sid = str(
+        config.get("us_exploration_stratum")
+        or config.get("decisions", {}).get("G2-06_us_train_expansion", {}).get("exploration_stratum_id", "")
+    ).strip()
+
     if config.get("dry_run", False):
+        today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+        av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+        av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+        preview_plan = None
+        if (not skip_limited) and exp_sid:
+            if exp_sid == "S00_very_complete":
+                print("refused\texploration_stratum_id must select a non-VC exploration stratum, not S00_very_complete")
+                return 2
+            em_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            nested_train_path = paths["processed_dir"] / "stage3_nested_draw_order_train.tsv"
+            if em_path.is_file() and nested_train_path.is_file():
+                with open(em_path, encoding="utf-8", newline="") as fh:
+                    entity_master_rows = list(csv.DictReader(fh, delimiter="\t"))
+                with open(nested_train_path, encoding="utf-8", newline="") as fh:
+                    nested_train_rows = list(csv.DictReader(fh, delimiter="\t"))
+                fetched_us_syms = _scan_fetched_us_symbols(paths["raw_dir"] / "stage3_prices" / "av_us")
+                try:
+                    preview_plan = plan_stage4_us_train_expansion(
+                        nested_train_rows,
+                        entity_master_rows,
+                        fetched_us_syms,
+                        s00_target_add=9,
+                        exploration_stratum_id=exp_sid,
+                        exploration_target_add=3,
+                        max_us_companies=AV_DAILY_SAFE_CAP // 2,
+                    )
+                except ValueError as exc:
+                    print(f"refused\t{exc}")
+                    return 2
+
         print("segment\tscale-up-fetch\tmode\tdry-run")
         print(f"config_status\t{'valid_frozen_gate2' if not err else err}")
         print(f"max_runtime_seconds\t{max_runtime_sec}")
         print(f"planned_open_macro_and_academic_datasets\t{len(STAGE4_OPEN_MACRO_SPECS)}")
         print(f"planned_twse_mi_index_months\t{len(enumerate_months_inclusive(MI_INDEX_START_MONTH, WINDOW_END_MONTH))}")
         print(f"planned_twse_bwibbu_months\t{len(enumerate_months_inclusive(BWIBBU_START_MONTH, WINDOW_END_MONTH))}")
-        print("planned_twse_fmsrfk_expansion\tS03+S05 pre-2019 >=30 fill (S05 buffer +4), then round-robin all 4 TW train strata")
+        w1_mode = "wave1_only" if config.get("wave1_only") else "wave1_plus_wave2_round_robin"
+        print(f"planned_twse_fmsrfk_expansion\tS03+S05 pre-2019 >=30 fill (S05 buffer +4), mode={w1_mode}")
+        print(f"skip_limited_apis\t{skip_limited}")
+        if preview_plan is not None:
+            n_s00_preview = sum(1 for r in preview_plan if r.get("expansion_role") == "us_s00_vc")
+            n_exp_preview = sum(1 for r in preview_plan if r.get("expansion_role") == "us_exploration")
+            exp_share_preview = (n_exp_preview / len(preview_plan)) if preview_plan else 0.0
+            print(f"av_daily_used_today\t{av_used_now}")
+            print(f"av_daily_remaining_today\t{av_rem}")
+            print(f"planned_us_exploration_stratum\t{exp_sid}")
+            print(f"planned_us_next_full_day_total\t{len(preview_plan)}")
+            print(f"planned_us_next_full_day_s00\t{n_s00_preview}")
+            print(f"planned_us_next_full_day_exploration\t{n_exp_preview}")
+            print(f"planned_us_next_full_day_exploration_share\t{exp_share_preview:.4f}")
         print("requests_sent\t0")
         return 0
 
@@ -1018,8 +1741,12 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_files_retained": 0,
         "tw_fmsrfk_http_requests": 0,
         "tw_fmsrfk_errors": 0,
+        "wave1_only": bool(config.get("wave1_only", False)),
+        "skip_limited_apis": skip_limited,
         "av_daily_used_before": count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str),
         "av_requests_sent_now": 0,
+        "av_fetch_rc": 0,
+        "av_companies_newly_fetched": 0,
         "av_note": "",
         "hf_data_library_requests_sent": 0,
         "stopped_by_wall_clock_budget": False,
@@ -1073,7 +1800,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 pass
             continue
         found_ok = False
-        for cand_dt in month_end_weekday_candidates(ym, max_candidates=7):
+        for cand_dt in month_end_weekday_candidates(ym, max_candidates=10):
             if time.monotonic() >= deadline - 15.0:
                 stats["stopped_by_wall_clock_budget"] = True
                 break
@@ -1112,7 +1839,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         cands = []
         if ym in discovered_month_end_dates:
             cands.append(discovered_month_end_dates[ym])
-        for c in month_end_weekday_candidates(ym, max_candidates=6):
+        for c in month_end_weekday_candidates(ym, max_candidates=10):
             if c not in cands:
                 cands.append(c)
         found_ok = False
@@ -1149,6 +1876,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         target_pre19_per_stratum=30,
         delisted_pre19_buffer=4,
         target_total_per_stratum=int(g2_tw.get("target_total_per_stratum", 80)),
+        wave1_only=bool(config.get("wave1_only", False)),
     )
     tw_start_floor = int(config.get("tw_start_year", 2004))
 
@@ -1206,27 +1934,53 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             else:
                 stats["tw_fmsrfk_wave2_companies_completed"] += 1
 
-    # --- PHASE 5: Free Alpha Vantage S00_very_complete quota check (strictly <= 24/day) ---
+    # --- PHASE 5: Free Alpha Vantage controlled US expansion (skipped under --skip-limited-apis; guarded <= 24/day) ---
+    av_rc = 0
     av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
-    if av_rem < 2:
+    if skip_limited:
+        stats["av_note"] = "Skipped limited API calls (--skip-limited-apis / source filter): 0 Alpha Vantage requests sent."
+    elif av_rem < 2:
         stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} on {today_str}); 0 AV requests sent to stay compliant with 25/day limit."
     elif time.monotonic() < deadline - 30.0:
         max_us_today = av_rem // 2
-        g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
-        if g1_path.is_file():
-            g1_doc = json.loads(g1_path.read_text(encoding="utf-8"))
-            av_cfg = dict(config)
-            av_cfg["decisions"] = g1_doc["decisions"]
-            av_cfg["frozen"] = True
-            av_cfg["sources"] = ["alpha_vantage"]
-            av_cfg["max_tw_companies"] = 0
-            av_cfg["max_us_companies"] = max_us_today
-            run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
-            av_after = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
-            stats["av_requests_sent_now"] = max(0, av_after - av_used_now)
-            stats["requests_sent"] += stats["av_requests_sent_now"]
-            stats["av_note"] = f"Pulled up to {max_us_today} free US companies using remaining {av_rem} daily calls."
+        if not exp_sid:
+            stats["av_note"] = "Refused blind US Batch-1 fallback (DEF-24): specify --us-exploration-stratum to authorize Step 6b Alpha Vantage calls."
+        else:
+            fetched_us_syms = _scan_fetched_us_symbols(av_us_dir)
+            us_plan = plan_stage4_us_train_expansion(
+                nested_train_rows,
+                entity_master_rows,
+                fetched_us_syms,
+                s00_target_add=max(0, min(9, max_us_today - 3)),
+                exploration_stratum_id=exp_sid,
+                exploration_target_add=min(3, max_us_today),
+                max_us_companies=max_us_today,
+            )
+            g1_path = paths["pipeline_dir"] / (
+                "gate1_parameters_v3.json"
+                if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file()
+                else "gate1_parameters_v1.json"
+            )
+            if g1_path.is_file() and us_plan:
+                g1_doc = json.loads(g1_path.read_text(encoding="utf-8"))
+                av_cfg = dict(config)
+                av_cfg["decisions"] = g1_doc["decisions"]
+                av_cfg["frozen"] = True
+                av_cfg["sources"] = ["alpha_vantage"]
+                av_cfg["entities"] = [r["entity_id"] for r in us_plan]
+                av_cfg["max_tw_companies"] = 0
+                av_cfg["max_us_companies"] = len(us_plan)
+                av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
+                av_after = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+                newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
+                stats["av_fetch_rc"] = av_rc
+                stats["av_companies_newly_fetched"] = newly_fetched
+                stats["av_requests_sent_now"] = max(0, av_after - av_used_now)
+                stats["requests_sent"] += stats["av_requests_sent_now"]
+                stats["av_note"] = (
+                    f"Pulled {newly_fetched}/{len(us_plan)} planned US companies (+S00 + {exp_sid}) using remaining {av_rem} daily calls (av_rc={av_rc})."
+                )
 
     # Post-fetch fail-closed lock audit
     post_audit = count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows)
@@ -1259,7 +2013,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     write_run_record(paths["run_records_dir"] / "scale-up-fetch_run_record.json", rec)
     print(format_safe_aggregate_summary({
         "segment": "scale-up-fetch",
-        "status": "ok",
+        "status": "ok" if av_rc == 0 else f"error_av_rc_{av_rc}",
         "elapsed_wall_clock_seconds": stats["elapsed_wall_clock_seconds"],
         "requests_sent": stats["requests_sent"],
         "macro_and_academic_fetched": stats["macro_and_academic_fetched"],
@@ -1270,8 +2024,10 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "dynamically_counted_tw_companies_on_disk": stats["dynamically_counted_tw_companies_on_disk"],
         "dynamically_counted_us_companies_on_disk": stats["dynamically_counted_us_companies_on_disk"],
         "av_requests_sent_now": stats["av_requests_sent_now"],
+        "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
+        "av_fetch_rc": av_rc,
         "hf_data_library_requests_sent": 0,
         "locked_test_companies_touched": stats["locked_test_companies_touched"],
         "stopped_by_wall_clock_budget": stats["stopped_by_wall_clock_budget"],
     }))
-    return 0
+    return av_rc if av_rc != 0 else 0

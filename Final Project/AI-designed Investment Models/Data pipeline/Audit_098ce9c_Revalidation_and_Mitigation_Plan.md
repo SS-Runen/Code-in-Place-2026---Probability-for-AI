@@ -36,7 +36,7 @@
 | 3 | Missing `"not established for the frame"` label (`n_eff_min = 30`) *(File 4 §9 pt 2)* | **CORROBORATED** | **FIXED** (`evaluate_family_battery`, TSV col, Gate 2 errata; tested `test_def10`) | `DEF-10`, `DEF-17` (**DONE**) |
 | 4 | Section 7.5 ladder vs. primary-test discrepancy *(File 4 §9 pt 9)* | **CORROBORATED + ROOT-CAUSED** | **FIXED** (`min_common_companies=15`, common IPW, `max(se_co, se_tb)`; tested `test_def11`) | `DEF-11`, `DEF-17` (**DONE**) |
 | 5 | `d02_preregistration_v1.json` `.update()` overrides frozen Gate 1 blocks *(File 4 §9 pt 11)* | **CORROBORATED** | **FIXED** (`merge_frozen_gate1_with_addon_config`; tested `test_def06`, `verify-pipeline`) | `DEF-06` (**DONE**) |
-| 6 | **New Bug:** Tier 1 mask misses `84` Stage 4 columns *(L2015–2025)* | **NEWLY DISCOVERED DEFECT** | **FIXED** (`TIER1_MASK_MACRO_COLS=78`, `TIER1_MASK_FIRM_COLS=33`; tested `test_def09`) | `DEF-09` (**DONE**) |
+| 6 | **New Bug:** Tier 1 mask misses `84` Stage 4 columns *(L2015–2025)* | **NEWLY DISCOVERED DEFECT** | **FIXED** (`TIER1_MASK_MACRO_COLS=83` incl. `+5` Final-Cycle orthogonal cols, `TIER1_MASK_FIRM_COLS=33`; tested `test_def09`) | `DEF-09` (**DONE**) |
 | 7 | **New Bug:** Gate 2 report `S04 = 268` vs `251` & `S05` misattribution *(L22–23)* | **NEWLY DISCOVERED DEFECT** | **FIXED** (`Gate2_Stage3_Value_Evaluation_Report.md` §7 Errata Addendum) | `DEF-17` (**DONE**) |
 | 8 | D-05 `0.00000` vs `-0.0212` like-for-like hurdle score *(File 3 Obs 6)* | **CORROBORATED** (`-0.02119` vs `-0.05786`/`-0.07411`) | **RESOLVED** (`core/calibration_diagnostics.py` `Suite 2C`) | `DEF-03`, `DEF-14` (**DONE**) |
 | 9 | Unsaved D-05 6-density & `7/100` null-calibration scripts *(File 3 Obs 5)* | **CORROBORATED** | **RESOLVED** (`core/calibration_diagnostics.py` `Suites 2C & 2D`) | `DEF-14` (**DONE**) |
@@ -146,8 +146,8 @@ Phase 6 (DONE: Isolated Mistake-Mitigation Benchmark — strictly AFTER core def
 Phase 7 (DONE: Option 3a Gate 1 v3 Lock, S03 Prefix Contiguity Fix & Suites A–E Diagnostics)
    │  [gate1_parameters_v3.json + check #23 + S03 Wave-1 fix + 66/66 tests; zero Stage 5 steps]
    ▼
-Phase 8 (PLANNED — AWAITING STUDENT GO-AHEAD: Stage 4b Option E1 + DEF-19..DEF-24 Mitigations)
-      [Tracked cleanly in Data pipeline/Stage4_OptionE1_Mitigation_and_Status_Tracker.md]
+Phase 8 (DEF-19..24 + Step 6a TWSE + Step 7 Interim Clean Align DONE; Step 6b Queued for 2026-12-15 AV Reset)
+      [All 4 TW strata >= 30 (177 TW cos), 0 sentinels/50x share jumps, 72/72 tests; see Stage4_OptionE1_Mitigation_and_Status_Tracker.md]
 ```
 
 ### Detailed Dependency Rationale & Execution Notes (Entries `212–217`)
@@ -163,7 +163,7 @@ Phase 8 (PLANNED — AWAITING STUDENT GO-AHEAD: Stage 4b Option E1 + DEF-19..DEF
   - `Data pipeline/stages/stage3_align.py`: export canonical `TIER1_MASK_MACRO_COLS` and `TIER1_MASK_FIRM_COLS` (`DEF-09`), fix `_select_latest_fundamental` L2121 docstring (`15m` -> `18m`), count `twt49u` JSON errors (`L2604`) in summary stats, and record a bounded raw-input SHA-256 manifest digest in `align-entries_run_record.json` (`DEF-08`).
 - **Phase 2 (Statistical evaluation engine in `Data pipeline/stages/stage3_evaluate.py`):**
   - Replace L2084–2086 `.update()` with `merge_frozen_gate1_with_addon_config()` (`DEF-06`).
-  - Import `TIER1_MASK_MACRO_COLS` & `TIER1_MASK_FIRM_COLS` into `_load_open_q1_rows_from_aligned_tsv` so all `112` features mask identically under `G1-13` (`DEF-09`).
+  - Import `TIER1_MASK_MACRO_COLS` & `TIER1_MASK_FIRM_COLS` into `_load_open_q1_rows_from_aligned_tsv` so all canonical macro + firm features (`78+33=111` initially, now `83+33=116` after Final-Cycle orthogonal macro parsing) mask identically under `G1-13` (`DEF-09`).
   - Read `n_eff_min = 30` from Gate 1 and attach mandatory `"not established for the frame"` whenever `n_eff_kish < n_eff_min` (`DEF-10`).
   - Fix `run_section75_candidate_ladder` to recompute realized IPW weights on `sub_rows`, enforce `max(paired_se_company, paired_se_time_block)` on economy-containing sets, and enforce a minimum common-company floor (`DEF-11`).
   - Replace float `<=` with exact `Fraction` on `alternate_form` (`L1876`) & `stratum_verdicts` (`L1905`) and emit `"Exploratory signal (unadjusted)"` instead of `"Gain shown"` (`DEF-12`).

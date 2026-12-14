@@ -41,6 +41,7 @@ from core.scoring import (
 )
 from core.streams import derive_stream_seed_int
 from stages.stage3_align import TIER2_HORIZONS_LOCKED
+from stages.stage4_scale_up import plan_stage4_us_train_expansion
 from stages.stage3_evaluate import (
     CANDIDATE_FAMILY_SPECS,
     CANDIDATE_SPEC_BY_ID,
@@ -77,6 +78,9 @@ STAGE4_FEATURE_GROUP_SPECS = (
     ("uncertainty_epu_gpr_stage4", ("epu_global_index", "gpr_home_country_index"), "economy"),
     ("oecd_ecb_stress_stage4", ("ecb_ciss_monthly", "oecd_cli_index"), "economy"),
     ("academic_factors_cape_stage4", ("kf_home_mkt_rf", "shiller_cape"), "economy"),
+    ("cb_liquidity_fx_fiscal_stage4", ("home_cb_balance_sheet_12m_pct",), "economy"),
+    ("tw_fx_deposits_stage4", ("tw_fx_deposits_12m_pct",), "economy"),
+    ("us_treasury_mts_stage4", ("us_treasury_deficit_outlay_pct",), "economy"),
     ("tw_us_valuation_stage4", ("book_to_market", "earnings_yield"), "company"),
     ("sec_profitability_growth_stage4", ("gross_profitability", "roe", "revenue_growth_12m"), "company"),
 )
@@ -498,20 +502,22 @@ def run_stratum_targeting_and_balance_audit(ctx):
     # 1. TW S03 contiguous fill to pre-2019 >=30 (prefix through rank 70 -> +13 Q1 companies from +40 total companies ~316 TWSE requests)
     s03_row = next(r for r in stratum_table if r["stratum_id"].startswith("S03_rest"))
     s03_counts = dict(obs_h1_counts)
-    s03_counts[s03_row["stratum_id"]] = 30
+    s03_target_n = max(30, s03_row["n_open_q1_h1"])
+    s03_counts[s03_row["stratum_id"]] = s03_target_n
     k_s03 = _compute_kish_from_stratum_counts(s03_counts, pool_train_3a)
-    s03_reqs = s03_row["est_reqs_to_fill_30_pre2019_contiguously"] or 316
-    counterfactual_actions.append({
-        "action_id": "tw_s03_contiguous_to_30_q1",
-        "source_type": "twse_uncapped_free",
-        "stratum_id": s03_row["stratum_id"],
-        "added_q1_companies": 30 - s03_row["n_open_q1_h1"],
-        "est_http_requests": int(s03_reqs),
-        "new_n_eff_kish_train_3a": k_s03["n_eff_kish"],
-        "delta_n_eff_kish": k_s03["n_eff_kish"] - base_3a_tr["n_eff_kish"],
-        "delta_covered_pool_share": k_s03["covered_pool_share"] - base_3a_tr["covered_pool_share"],
-        "delta_n_eff_per_request": (k_s03["n_eff_kish"] - base_3a_tr["n_eff_kish"]) / max(1, int(s03_reqs)),
-    })
+    s03_reqs = s03_row["est_reqs_to_fill_30_pre2019_contiguously"] or 0
+    if s03_row["n_open_q1_h1"] < 30:
+        counterfactual_actions.append({
+            "action_id": "tw_s03_contiguous_to_30_q1",
+            "source_type": "twse_uncapped_free",
+            "stratum_id": s03_row["stratum_id"],
+            "added_q1_companies": 30 - s03_row["n_open_q1_h1"],
+            "est_http_requests": int(s03_reqs),
+            "new_n_eff_kish_train_3a": k_s03["n_eff_kish"],
+            "delta_n_eff_kish": k_s03["n_eff_kish"] - base_3a_tr["n_eff_kish"],
+            "delta_covered_pool_share": k_s03["covered_pool_share"] - base_3a_tr["covered_pool_share"],
+            "delta_n_eff_per_request": (k_s03["n_eff_kish"] - base_3a_tr["n_eff_kish"]) / max(1, int(s03_reqs)),
+        })
 
     # 2. Every US stratum (0 or under n_min=30) at +5 exploration & to n_min=30 (2 AV calls/company)
     for row in stratum_table:
@@ -549,15 +555,62 @@ def run_stratum_targeting_and_balance_audit(ctx):
         reverse=True,
     )
 
-    # 3. Realistic paired US 2-day & 3-day schedules respecting 24 AV req/day + >=20% non-VC exploration
-    sched_1day_us = dict(obs_h1_counts)
-    sched_1day_us["S00_very_complete"] = min(30, obs_h1_counts["S00_very_complete"] + 9)  # +9 S00 (18 reqs)
-    sched_1day_us["S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on"] = 3  # +3 S12 (6 reqs, 25% of day)
-    k_1day_us = _compute_kish_from_stratum_counts(sched_1day_us, pool_train_3a)
+    # 3. Exact contiguous-rank Option E1 1-day (24 AV reqs) & multi-day schedules (DEF-24)
+    def _simulate_exact_us_schedule(exp_sid, *, s00_add=9, exp_add=3, base_counts=obs_h1_counts):
+        selected = plan_stage4_us_train_expansion(
+            ctx["nested_train_rows"],
+            em_rows,
+            ctx["fetched_us_syms"],
+            s00_target_add=s00_add,
+            exploration_stratum_id=exp_sid,
+            exploration_target_add=exp_add,
+            max_us_companies=s00_add + exp_add,
+        )
+        mod = dict(base_counts)
+        s00_q1_yield = 0
+        exp_q1_yield = 0
+        for sel in selected:
+            ipo = str(sel.get("ipo_date") or "")
+            dl = str(sel.get("delisting_date") or "")
+            is_q1 = (not ipo or ipo <= "2018-10-31") and (not dl or dl >= "2004-01-01")
+            if is_q1:
+                sid_sel = sel["sampling_stratum_id"]
+                mod[sid_sel] = mod.get(sid_sel, 0) + 1
+                if sid_sel == "S00_very_complete":
+                    s00_q1_yield += 1
+                else:
+                    exp_q1_yield += 1
+        k_res = _compute_kish_from_stratum_counts(mod, pool_train_3a)
+        return {
+            "exploration_stratum_id": exp_sid,
+            "planned_companies_total": len(selected),
+            "est_av_requests": 2 * len(selected),
+            "s00_q1_yield": s00_q1_yield,
+            "exploration_q1_yield": exp_q1_yield,
+            "result": k_res,
+        }
+
+    option_e1_candidates = {
+        "E1_A_S17_recommended": _simulate_exact_us_schedule(
+            "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated"
+        ),
+        "E1_B_S20": _simulate_exact_us_schedule(
+            "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
+        ),
+        "E1_C_S21": _simulate_exact_us_schedule(
+            "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009"
+        ),
+        "E1_D_S09": _simulate_exact_us_schedule(
+            "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
+        ),
+        "warning_literal_S12": _simulate_exact_us_schedule(
+            "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on"
+        ),
+    }
 
     sched_3a_cos = dict(obs_h1_counts)
-    sched_3a_cos["S00_very_complete"] = 30
-    sched_3a_cos[s03_row["stratum_id"]] = 30
+    sched_3a_cos["S00_very_complete"] = max(30, obs_h1_counts.get("S00_very_complete", 0))
+    sched_3a_cos[s03_row["stratum_id"]] = max(30, obs_h1_counts.get(s03_row["stratum_id"], 0))
     for ex_sid in (
         "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted",
         "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated",
@@ -565,7 +618,7 @@ def run_stratum_targeting_and_balance_audit(ctx):
         "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009",
         "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009",
     ):
-        sched_3a_cos[ex_sid] = 5
+        sched_3a_cos[ex_sid] = max(5, obs_h1_counts.get(ex_sid, 0))
     k_combo = _compute_kish_from_stratum_counts(sched_3a_cos, pool_train_3a)
 
     # Cross-jurisdiction balance & Section 7.5 overlap audit across Stage 3 + Stage 4 groups
@@ -621,7 +674,13 @@ def run_stratum_targeting_and_balance_audit(ctx):
     g_s3_rows = [r for r in q1_h1 if all(_parse_float_opt(r.get(c)) is not None for c in global_cols_s3)]
     u_s3_rows = [r for r in q1_h1 if all(_parse_float_opt(r.get(c)) is not None for c in us_cols_s3)]
 
-    global_cols_s4_macro = [c for fid, cols, lvl in STAGE4_FEATURE_GROUP_SPECS if lvl == "economy" and all(c != "oecd_cli_index" for c in cols) for c in cols]
+    global_cols_s4_macro = [
+        c
+        for fid, cols, lvl in STAGE4_FEATURE_GROUP_SPECS
+        if lvl == "economy"
+        and all(c not in ("oecd_cli_index", "tw_fx_deposits_12m_pct", "us_treasury_deficit_outlay_pct") for c in cols)
+        for c in cols
+    ]
     g_s4_rows = [r for r in q1_h1 if all(_parse_float_opt(r.get(c)) is not None for c in global_cols_s4_macro)]
 
     return {
@@ -644,11 +703,12 @@ def run_stratum_targeting_and_balance_audit(ctx):
         "marginal_gain_top10_by_covered_share_per_req": ranked_by_cov_per_req[:10],
         "recommended_combined_schedule_preview": {
             "next_1day_us_24reqs": {
-                "description": "+9 US S00 (18 reqs) + +3 US S12 delisted exploration (6 reqs, 25% of day) = 24 AV reqs",
-                "result": k_1day_us,
+                "description": "+9 US S00 (18 reqs) + +3 E1-A US S17_rest active exploration (6 reqs, 25% of day; exact contiguous Q1 yield)",
+                "result": option_e1_candidates["E1_A_S17_recommended"]["result"],
             },
+            "option_e1_us_candidates_exact_contiguous": option_e1_candidates,
             "multi_day_combined_target": {
-                "description": "TW S03 contiguous fill to 30 Q1 (~316 free TWSE reqs) + US S00 16->30 (~28-32 AV reqs) + US exploration S07/S09/S12/S14/S21 to 5 each (~48 AV reqs)",
+                "description": f"TW S03 contiguous fill to >=30 Q1 (~{int(s03_reqs)} free TWSE reqs remaining) + US S00 ->30 + US exploration S07/S09/S12/S14/S21 to >=5 each",
                 "result": k_combo,
             },
         },
