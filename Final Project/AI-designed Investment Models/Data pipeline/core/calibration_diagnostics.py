@@ -1312,6 +1312,175 @@ def run_simulated_null_calibration_check(*, master_seed="20261211", n_worlds=100
     }
 
 
+def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp_cols, master_seed, scope_tag):
+    """Runs bounded small-linear & small-MLP intra-training benchmarks comparing Normal(m) vs Option 2A Student-t(m) across dual CV splits and S05=211 vs 161. Pure given inputs."""
+    np, sp_stats, _, MLPRegressor = _require_scientific_stack()
+    k_idx, X_mlp, _ = extract_family_dataset(scope_rows, mlp_cols, level="company", form_mode="primary", tier="tier2")
+    sub = [scope_rows[i] for i in k_idx]
+    if len(sub) < 40:
+        return {"status": "insufficient_rows", "n_rows": len(sub)}
+    m_vec = np.array([float(r["m_direction"]) for r in sub], dtype=np.float64)
+    w_vec = np.array([float(r["w_gap"]) for r in sub], dtype=np.float64)
+    eids = [r["entity_id"] for r in sub]
+    sids = np.array([r["sampling_stratum_id"] for r in sub])
+    is_s05 = np.array([sid.startswith("S05_rest") for sid in sids], dtype=bool)
+    uniq_cos = sorted(set(eids))
+    dp_211 = compute_realized_stratum_ipw_weights(uniq_cos, entity_master_rows, side="train_company")["draw_prob_by_company"]
+    dp_161 = compute_realized_stratum_ipw_weights(uniq_cos, em_161, side="train_company")["draw_prob_by_company"]
+    seed_mlp = derive_stream_seed_int(str(master_seed), f"s05_expanded_mlp_v2|{scope_tag}") % (2 ** 31 - 1)
+
+    model_specs = (
+        ("intercept_baseline_normal", "linear", 0, 1e-4, False, "normal", "in"),
+        ("intercept_baseline_student_t", "linear", 0, 1e-4, False, "student_t", "in"),
+        ("ridge_linear_10_normal", "linear", None, 10.0, True, "normal", "in"),
+        ("ridge_linear_10_student_t", "linear", None, 10.0, True, "student_t", "in"),
+        ("small_mlp_16_normal_train_sigma", "mlp", 16, 0.1, True, "normal", "in"),
+        ("small_mlp_16_normal_val_sigma", "mlp", 16, 0.1, True, "normal", "val"),
+        ("small_mlp_16_student_t_val_scale", "mlp", 16, 0.1, True, "student_t", "val"),
+        ("small_mlp_8_reg1_student_t_val_scale", "mlp", 8, 1.0, True, "student_t", "val"),
+    )
+    model_ids = tuple(s[0] for s in model_specs)
+    splits_out = {}
+
+    for split_name, folds in (
+        ("company_split", build_company_split_folds(sub)),
+        ("purged_time_block", build_purged_time_block_folds(sub, tier="tier2", horizon_months=1)),
+    ):
+        fold_preds = {mid: [] for mid in model_ids}
+        pits_all = {mid: [] for mid in model_ids}
+        pits_s05 = {mid: [] for mid in model_ids}
+        pits_act = {mid: [] for mid in model_ids}
+        scores_s05 = {mid: [] for mid in model_ids}
+        scores_act = {mid: [] for mid in model_ids}
+
+        for fld_i, fld in enumerate(folds):
+            tr, te = fld["train_mask"], fld["test_mask"]
+            te_idxs = np.flatnonzero(te)
+            tr_idxs = np.flatnonzero(tr)
+            X_tr_raw, m_tr, w_tr = X_mlp[tr], m_vec[tr], w_vec[tr]
+            X_te_raw, m_te, w_te = X_mlp[te], m_vec[te], w_vec[te]
+            te_s05 = is_s05[te]
+            pos_te = w_te > 0.0
+
+            tr_cos = sorted({eids[int(i)] for i in tr_idxs})
+            inner_val_cos = {c for idx_c, c in enumerate(tr_cos) if (idx_c % 5) == 0}
+            inner_val_mask = np.array([eids[int(i)] in inner_val_cos for i in tr_idxs], dtype=bool)
+            if int(np.sum(inner_val_mask)) < 20 or int(np.sum(~inner_val_mask)) < 40:
+                inner_val_mask = (np.arange(len(tr_idxs)) % 5) == 0
+            inner_tr_mask = ~inner_val_mask
+
+            mu_x = X_tr_raw.mean(axis=0)
+            sd_x = np.where(X_tr_raw.std(axis=0) < 1e-12, 1.0, X_tr_raw.std(axis=0))
+            Z_tr = (X_tr_raw - mu_x[None, :]) / sd_x[None, :]
+            Z_te = (X_te_raw - mu_x[None, :]) / sd_x[None, :]
+
+            for mid, kind, width, reg_val, use_x, m_dist, cal_mode in model_specs:
+                if kind == "linear":
+                    X_in_tr = X_tr_raw if use_x else np.zeros((len(m_tr), 0), dtype=np.float64)
+                    X_in_te = X_te_raw if use_x else np.zeros((len(m_te), 0), dtype=np.float64)
+                    mod = fit_hurdle_lognormal_joint(X_in_tr, m_tr, w_tr, ridge_lambda=reg_val)
+                    pm_tr = _predict_ols_vector(X_in_tr, mod["mu_x"], mod["sd_x"], mod["beta_m"])
+                    pm_te = _predict_ols_vector(X_in_te, mod["mu_x"], mod["sd_x"], mod["beta_m"])
+                    pz_te = _predict_ols_vector(X_in_te, mod["mu_x"], mod["sd_x"], mod["beta_z"])
+                    res_cal = m_tr - pm_tr
+                    sd_m = math.sqrt(float(mod["var_m"]))
+                    sd_z = math.sqrt(float(mod["var_z"]))
+                    p0 = float(mod["p0_hat"])
+                else:
+                    hidden = (min(int(width), MAX_MLP_HIDDEN),)
+                    if cal_mode == "in":
+                        Z_fit, m_fit, w_fit = Z_tr, m_tr, w_tr
+                        Z_res, m_res, w_res = Z_tr, m_tr, w_tr
+                    else:
+                        Z_fit, m_fit, w_fit = Z_tr[inner_tr_mask], m_tr[inner_tr_mask], w_tr[inner_tr_mask]
+                        Z_res, m_res, w_res = Z_tr[inner_val_mask], m_tr[inner_val_mask], w_tr[inner_val_mask]
+                    pos_fit = w_fit > 0.0
+                    pos_res = w_res > 0.0
+                    p0 = (len(w_fit) - int(np.sum(pos_fit)) + 0.5) / (len(w_fit) + 1.0)
+                    mlp_m = MLPRegressor(
+                        hidden_layer_sizes=hidden, activation="relu", alpha=float(reg_val),
+                        max_iter=MAX_MLP_ITER, early_stopping=True, validation_fraction=0.15,
+                        random_state=int(seed_mlp + width * 10 + fld_i),
+                    )
+                    mlp_z = MLPRegressor(
+                        hidden_layer_sizes=hidden, activation="relu", alpha=float(reg_val),
+                        max_iter=MAX_MLP_ITER, early_stopping=True, validation_fraction=0.15,
+                        random_state=int(seed_mlp + 500 + width * 10 + fld_i),
+                    )
+                    mlp_m.fit(Z_fit, m_fit)
+                    mlp_z.fit(Z_fit[pos_fit], np.log(w_fit[pos_fit]))
+                    res_cal = m_res - mlp_m.predict(Z_res)
+                    sd_m = max(math.sqrt(max(float(np.mean(res_cal ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+                    if int(np.sum(pos_res)) >= 2:
+                        z_cal = np.log(w_res[pos_res]) - mlp_z.predict(Z_res[pos_res])
+                    else:
+                        z_cal = np.log(w_fit[pos_fit]) - mlp_z.predict(Z_fit[pos_fit])
+                    sd_z = max(math.sqrt(max(float(np.mean(z_cal ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+                    pm_te = mlp_m.predict(Z_te)
+                    pz_te = mlp_z.predict(Z_te)
+
+                if m_dist == "normal":
+                    ll_m = sp_stats.norm.logpdf(m_te, loc=pm_te, scale=sd_m) / LN10
+                    pit_m = sp_stats.norm.cdf(m_te, loc=pm_te, scale=sd_m)
+                else:
+                    df_t, loc_t, sc_t = _fit_student_t_residuals_clamped(res_cal)
+                    ll_m = sp_stats.t.logpdf(m_te - pm_te, df=df_t, loc=loc_t, scale=sc_t) / LN10
+                    pit_m = sp_stats.t.cdf(m_te - pm_te, df=df_t, loc=loc_t, scale=sc_t)
+
+                ll_w = np.full(len(m_te), math.log10(p0), dtype=np.float64)
+                if np.any(pos_te):
+                    z_obs = np.log(w_te[pos_te])
+                    ll_w[pos_te] = math.log10(1.0 - p0) + (-z_obs + sp_stats.norm.logpdf(z_obs, loc=pz_te[pos_te], scale=sd_z)) / LN10
+                ll_j = ll_m + ll_w
+                fold_preds[mid].append({"te_idxs": te_idxs, "joint_log10": ll_j, "m_log10": ll_m, "w_log10": ll_w, "pred_m": pm_te, "act_m": m_te})
+                pits_all[mid].append(pit_m)
+                if np.any(te_s05):
+                    pits_s05[mid].append(pit_m[te_s05])
+                    scores_s05[mid].extend(ll_j[te_s05].tolist())
+                pits_act[mid].append(pit_m[~te_s05])
+                scores_act[mid].extend(ll_j[~te_s05].tolist())
+
+        ref_211, ref_co_211 = _aggregate_cv_model_scores(fold_preds["intercept_baseline_normal"], eids, dp_211)
+        ref_161, ref_co_161 = _aggregate_cv_model_scores(fold_preds["intercept_baseline_normal"], eids, dp_161)
+        models_out = {}
+        rank_211, rank_161 = [], []
+        for mid in model_ids:
+            a211, _ = _aggregate_cv_model_scores(fold_preds[mid], eids, dp_211, ref_fold_ipw=ref_211["fold_ipw_scores"], ref_company_means=ref_co_211)
+            a161, _ = _aggregate_cv_model_scores(fold_preds[mid], eids, dp_161, ref_fold_ipw=ref_161["fold_ipw_scores"], ref_company_means=ref_co_161)
+            rank_211.append((a211["ipw_joint_score"], mid))
+            rank_161.append((a161["ipw_joint_score"], mid))
+            cal_all = compute_calibration_metrics(np.concatenate(pits_all[mid]))
+            cal_act = compute_calibration_metrics(np.concatenate(pits_act[mid]))
+            cal_s05 = compute_calibration_metrics(np.concatenate(pits_s05[mid])) if pits_s05[mid] else {"status": "no_s05_rows"}
+            models_out[mid] = {
+                "ipw_joint_s05_211": a211["ipw_joint_score"],
+                "gain_vs_normal_base_211": a211["paired_diff_vs_ref"],
+                "ipw_joint_s05_161": a161["ipw_joint_score"],
+                "gain_vs_normal_base_161": a161["paired_diff_vs_ref"],
+                "m_rmse_pct_pts": a211.get("m_rmse_pct_pts"),
+                "s05_delisted_mean_joint_score": (math.fsum(scores_s05[mid]) / len(scores_s05[mid])) if scores_s05[mid] else None,
+                "active_mean_joint_score": math.fsum(scores_act[mid]) / len(scores_act[mid]),
+                "calibration_all": cal_all,
+                "calibration_s05_delisted": cal_s05,
+                "calibration_active": cal_act,
+            }
+        order_211 = [m for _, m in sorted(rank_211, reverse=True)]
+        order_161 = [m for _, m in sorted(rank_161, reverse=True)]
+        splits_out[split_name] = {
+            "models": models_out,
+            "ranking_s05_211": order_211,
+            "ranking_s05_161": order_161,
+            "ranking_changed_by_161_vs_211": order_211 != order_161,
+        }
+    return {
+        "n_rows": len(sub),
+        "n_companies": len(uniq_cos),
+        "n_s05_rows": int(np.sum(is_s05)),
+        "features": list(mlp_cols),
+        "splits": splits_out,
+    }
+
+
 def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, master_seed="20261211"):
     """Suite 3: Audits pre-coverage delistings across all 26 strata, quantifies IPW weight sensitivity under S05=211 vs S05=161, and benchmarks small linear models vs a bounded intra-training MLP on Taiwan open Q1 rows (testing S05 vs S02-S04 calibration and ranking stability). Pure function."""
     np, sp_stats, _, MLPRegressor = _require_scientific_stack()
@@ -1568,6 +1737,15 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
             "ranking_changed_by_161_vs_211": order_211 != order_161,
         }
 
+    expanded_option2a_benchmarks = {
+        "tw_only": _run_intra_training_mlp_scope(
+            tw_rows, entity_master_rows, em_161, mlp_cols=mlp_cols, master_seed=master_seed, scope_tag="tw_only"
+        ),
+        "cross_market_tw_us": _run_intra_training_mlp_scope(
+            t2_rows, entity_master_rows, em_161, mlp_cols=mlp_cols, master_seed=master_seed, scope_tag="tw_us"
+        ),
+    }
+
     return {
         "pre_source_delistings_across_all_26_strata": {
             "total_strata_audited": len(all_delist_audit),
@@ -1575,6 +1753,11 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
             "affected_strata": affected_strata,
             "us_delisted_strata_before_1999_11": 0,
         },
+        "s05_161_vs_211_scientific_clarification": (
+            "Option 3a (S05=161) is NOT required to prevent look-ahead leakage: all 50 excluded entities delisted strictly before "
+            "2004-01-01 with 0 post-cutoff rows. Option 3a corrects Horvitz-Thompson target-population coverage bias "
+            "(211/161 = 1.311x post-2004 S05 weight inflation)."
+        ),
         "tw_q1_h1_stratum_summary": tw_stratum_stats,
         "ipw_family_gain_sensitivity_211_vs_161": ipw_family_sensitivity,
         "intra_training_mlp_benchmark": {
@@ -1584,6 +1767,12 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
             "n_s05_rows": int(np.sum(is_s05)),
             "splits": mlp_splits_out,
         },
+        "expanded_point3_option2a_benchmarks": expanded_option2a_benchmarks,
+        "dependent_tasks_deferred_until_post_point3": [
+            "Stage 5+ predictive neural-network / nonlinear architecture selection and hyperparameter bounds",
+            "Stage 5+ scale-coupled (m | w) and Hurdle-LogStudent-t(w) joint predictive model comparisons",
+            "Formal lock of S05=161 vs S05=211 in gate1_parameters pending student confirmation after non-lookahead clarification",
+        ],
     }
 
 
@@ -1663,6 +1852,10 @@ def _print_compact_summary(report):
     print(f"[Suite 2D SIMULATED null] n_worlds={s2d['n_worlds']}, fpr05={s2d['empirical_fpr_at_05']:.3f} {s2d['wilson_95ci_fpr_05']}, fpr10={s2d['empirical_fpr_at_10']:.3f} {s2d['wilson_95ci_fpr_10']}")
     mlp_tb = report["suite3_s05_weight_and_small_mlp"]["intra_training_mlp_benchmark"]["splits"]["purged_time_block"]
     print(f"[Suite 3 S05 & MLP time-block] ranking_changed_161_vs_211={mlp_tb['ranking_changed_by_161_vs_211']}, rank_211={mlp_tb['ranking_s05_211']}")
+    exp_p3 = report["suite3_s05_weight_and_small_mlp"]["expanded_point3_option2a_benchmarks"]
+    for sc_name in ("tw_only", "cross_market_tw_us"):
+        tb_exp = exp_p3[sc_name]["splits"]["purged_time_block"]
+        print(f"[Suite 3 Option2A {sc_name} time-block] n={exp_p3[sc_name]['n_rows']} cos={exp_p3[sc_name]['n_companies']} rank_211={tb_exp['ranking_s05_211']}")
 
 
 def main(argv=None):

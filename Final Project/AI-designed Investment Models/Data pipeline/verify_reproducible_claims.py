@@ -484,7 +484,7 @@ def run_all_reproducible_audits(paths):
     g1_21_raw["tier2_imf_vs_bis_16_currency_summary"] = summarize_tier2_cross_currency_distribution(g1_21_raw["currency_audit"])
     g1_21_raw["methodological_clarifications"] = {
         "tier1_rer_distortion_note": "Method 2a/2b 0.0% figure measures ZERO added Real Exchange Rate (RER) distortion relative to local BIS CPI; local CPI itself still carries basket/splicing/substitution differences (e.g., 9.12% US CPI-U vs BEA PCE cumulative gap over 2000-2025).",
-        "tier2_twd_error_note": "Full 16-currency Tier-2 IMF-CPI vs BIS-CPI 12-month error distribution is 0.38% (CHF) to 2.15% (INR), median 0.74%, IQR 0.54%-0.89%. Earlier narrative text cited 0.59%-0.83% (CAD and CNY rows); exact full distribution is recorded here.",
+        "tier2_twd_error_note": "Full 16-currency Tier-2 IMF-CPI vs BIS-CPI 12-month error distribution is 0.38% (CHF) to 2.15% (INR), median 0.74%, IQR 0.54%-0.88%. Earlier narrative text cited 0.59%-0.83% (CAD and CNY rows); exact full distribution is recorded here.",
     }
     return {
         "schema_version": "reproducible_claims_audit_v1",

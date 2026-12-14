@@ -436,6 +436,45 @@ STAGE4_ALIGNED_FIRM_COLS = (
     "trailing_12m_8k_count",
 )
 
+# Canonical single-source Tier 1 post-cutoff mask columns (G1-13 Option 1, DEF-09) imported by downstream stages
+BASE_TIER1_MASK_MACRO_COLS = (
+    "cbpol_rate",
+    "us_fedfunds_rate",
+    "us_10y_cmt_yield",
+    "us_yield_curve_10y_3m",
+    "ea_10y_yield",
+    "cpi_12m_pct_bis",
+    "us_pce_12m_pct",
+    "imf_cpi_annual_pct",
+    "bis_credit_priv_gdp_adj_a",
+    "bis_credit_gap_adj_a",
+    "bis_dsr_priv",
+    "imf_gov_debt_gdp",
+    "imf_real_gdp_growth",
+    "imf_current_account_gdp",
+    "us_rdpi_12m_pct",
+    "us_corp_profits_12m_pct",
+    "us_unemp_rate",
+    "us_ip_12m_pct",
+    "us_m2_12m_pct",
+    "bis_real_eer_broad",
+    "bis_spp_yoy_pct",
+)
+BASE_TIER1_MASK_FIRM_COLS = (
+    "raw_unadj_mcap_local",
+    "real_2025_usd_mcap_fx",
+    "book_to_market",
+    "operating_margin",
+    "roa",
+    "debt_to_assets",
+    "debt_ex_op_lease_to_assets_ex_rou",
+    "capex_to_assets",
+)
+TIER1_MASK_MACRO_COLS = BASE_TIER1_MASK_MACRO_COLS + STAGE4_ALIGNED_MACRO_COLS
+TIER1_MASK_FIRM_COLS = BASE_TIER1_MASK_FIRM_COLS + tuple(
+    c for c in STAGE4_ALIGNED_FIRM_COLS if c != "anchor_basis_used"
+)
+
 ALIGNED_TIER1_COLUMNS = (
     "entity_id",
     "jurisdiction_exchange",
@@ -2118,7 +2157,7 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
 
 def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
     """Selects fundamental record for `target_month`:
-      - mode='tier1_covering': latest interval covering `target_month` (period_start[:7] <= target_month <= period_end[:7]), falling back to latest ended <= target_month within 15 months.
+      - mode='tier1_covering': latest interval covering `target_month` (period_start[:7] <= target_month <= period_end[:7]), falling back to latest ended <= target_month within 18 months.
       - mode='tier2_option_b': strictly latest interval with `period_end[:7] <= target_month` (within 18 months staleness window so stale decades-old filings never attach silently).
     Pure function.
     """
@@ -2525,7 +2564,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     tier1_path = aligned_dir / "aligned_tier1_train.tsv"
     tier2_path = aligned_dir / "aligned_tier2_train.tsv"
     summary_path = aligned_dir / "align_entries_summary.json"
-    out_targets = [entries_path, macro_path, fund_path, tier1_path, tier2_path, summary_path]
+    input_manifest_path = aligned_dir / "align_entries_input_manifest.tsv"
+    out_targets = [entries_path, macro_path, fund_path, tier1_path, tier2_path, summary_path, input_manifest_path]
     overwrite = bool(config.get("overwrite", False))
     overwrite_mode = str(config.get("overwrite_mode", "confirm"))
     actions = decide_batch_overwrite_action(
@@ -2595,6 +2635,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
 
     # 2. Load TWSE TWT49U ex-rights/splits + BVPS/EPS and Stage 4 MI_INDEX / BWIBBU_d strictly for train_company symbols ONLY
     twt_payloads = []
+    twt49u_json_parse_errors = 0
     if tw_twt_dir.is_dir():
         for p in sorted(tw_twt_dir.glob("twt49u_*.json")):
             try:
@@ -2602,6 +2643,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 if doc.get("stat") == "OK":
                     twt_payloads.append(doc)
             except Exception:
+                twt49u_json_parse_errors += 1
                 continue
     twt_events_by_code = parse_twse_twt49u_events(twt_payloads)
     twt_bvps_eps_by_code = parse_twse_twt49u_bvps_eps(twt_payloads)
@@ -2652,6 +2694,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "dropped_out_of_window_rows": 0,
         "us_split_events": 0,
         "tw_ex_events": 0,
+        "twt49u_json_parse_errors": twt49u_json_parse_errors,
         "tw_mi_index_months_loaded": mi_months_loaded,
         "tw_bwibbu_months_loaded": bwibbu_months_loaded,
         "tw_anchor_close_rows": 0,
@@ -3151,6 +3194,45 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     stats["tier2_observed_full_month"] += 1
                 stats["tier2_by_target_status"][t2_status] = stats["tier2_by_target_status"].get(t2_status, 0) + 1
 
+    # Collect and write complete streaming SHA-256 input manifest (DEF-08)
+    raw_input_paths = []
+    for raw_sub in (paths["raw_dir"] / "stage2_measures", paths["raw_dir"] / "stage4_macro", paths["raw_dir"] / "stage4_academic"):
+        if raw_sub.is_dir():
+            raw_input_paths.extend(p for p in raw_sub.rglob("*") if p.is_file())
+    if tw_twt_dir.is_dir():
+        raw_input_paths.extend(p for p in tw_twt_dir.glob("twt49u_*.json") if p.is_file())
+    mi_dir = paths["raw_dir"] / "stage4_tw_mi_index"
+    if mi_dir.is_dir():
+        raw_input_paths.extend(p for p in mi_dir.glob("mi_index_*.json") if p.is_file())
+    bw_dir = paths["raw_dir"] / "stage4_tw_valuations"
+    if bw_dir.is_dir():
+        raw_input_paths.extend(p for p in bw_dir.glob("bwibbu_*.json") if p.is_file())
+    if target_ciks:
+        for zp in (sec_sub_zip, sec_cf_zip):
+            if zp.is_file():
+                raw_input_paths.append(zp)
+    for ent in fetched_entities:
+        jx_e = ent["jurisdiction_exchange"]
+        sym_e = ent["primary_symbol"].strip()
+        if jx_e == "US":
+            for cand_p in (av_us_dir / f"{sym_e}_monthly_adj.json", av_us_dir / f"{sym_e}_splits.json"):
+                if cand_p.is_file():
+                    raw_input_paths.append(cand_p)
+        else:
+            raw_input_paths.extend(p for p in tw_fms_dir.glob(f"{sym_e}_*.json") if p.is_file())
+
+    unique_inputs = sorted({p.resolve() for p in raw_input_paths}, key=lambda p: str(p.relative_to(paths["repo_root"]).as_posix()))
+    manifest_rows = []
+    for p in unique_inputs:
+        rel_s = p.relative_to(paths["repo_root"]).as_posix()
+        manifest_rows.append({
+            "relative_path": rel_s,
+            "bytes": str(p.stat().st_size),
+            "sha256": sha256_file(p),
+        })
+    _write_tsv(input_manifest_path, ("relative_path", "bytes", "sha256"), manifest_rows)
+    stats["input_manifest_file_count"] = len(manifest_rows)
+
     # Write canonical outputs (git-ignored under processed/)
     _write_tsv(entries_path, ENTRIES_MONTHLY_COLUMNS, entries_out)
     _write_tsv(macro_path, MACRO_PANEL_COLUMNS, macro_rows)
@@ -3166,13 +3248,18 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         ("sec_fundamentals_train", fund_path, len(sec_fund_rows_all), "keep", "Streamed SEC XBRL fundamentals with ASC 606 tag tracking and ASC 842 adoption/lease-stripped ratios"),
         ("aligned_tier1_train", tier1_path, len(tier1_out), "keep-private", "Canonical Tier 1 same-month aligned training table (zero imputation, cutoff mask flags)"),
         ("aligned_tier2_train", tier2_path, len(tier2_out), "keep-private", "Canonical Tier 2 buy-sell (h in 1,12,36,60) Option B aligned training table (zero imputation)"),
+        ("align_entries_input_manifest", input_manifest_path, len(manifest_rows), "keep", "Complete sorted SHA-256 manifest of every raw price, macro, academic, TWSE, and SEC input file read by align-entries"),
     ):
+        try:
+            rel_out = str(pth.relative_to(paths["repo_root"]))
+        except ValueError:
+            rel_out = pth.relative_to(paths["processed_dir"]).as_posix()
         append_dataset_index_row(
             paths["dataset_index"],
             {
                 "dataset_id": did,
                 "stage": "Stage 3 (align-entries)",
-                "relative_path": str(pth.relative_to(paths["repo_root"])),
+                "relative_path": rel_out,
                 "row_count": str(nrows),
                 "sha256": sha256_file(pth),
                 "fetch_date": today,
@@ -3182,14 +3269,20 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         )
 
     master_seed = str(config.get("decisions", {}).get("G1-05_locked_split", {}).get("master_seed") or config.get("seed", "20261211"))
-    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+    cfg_override = str(config.get("_config_file") or "").strip()
+    if cfg_override and Path(cfg_override).is_file():
+        g1_param_path = Path(cfg_override)
+    elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
+    else:
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     rec = build_run_record_dict(
         segment="align-entries",
         argv=argv,
         seed_text=master_seed,
         repo_root=paths["repo_root"],
-        input_paths=(entity_master_path, calendar_master_path),
-        output_paths=(entries_path, macro_path, fund_path, tier1_path, tier2_path, summary_path),
+        input_paths=(entity_master_path, calendar_master_path, input_manifest_path),
+        output_paths=(entries_path, macro_path, fund_path, tier1_path, tier2_path, summary_path, input_manifest_path),
         parameters_file=g1_param_path if g1_param_path.is_file() else None,
         summary=stats,
     )
@@ -3204,6 +3297,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "locked_test_companies_aligned": stats["locked_test_companies_aligned"],
         "entries_monthly_total": stats["entries_monthly_total"],
         "dropped_out_of_window_rows": stats["dropped_out_of_window_rows"],
+        "twt49u_json_parse_errors": stats["twt49u_json_parse_errors"],
+        "input_manifest_file_count": stats["input_manifest_file_count"],
         "tw_mi_index_months_loaded": stats["tw_mi_index_months_loaded"],
         "tw_bwibbu_months_loaded": stats["tw_bwibbu_months_loaded"],
         "tw_anchor_close_rows": stats["tw_anchor_close_rows"],

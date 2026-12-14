@@ -3,44 +3,48 @@
   "run_records_on_disk": {
     "align-entries_run_record.json": {
       "command_argv": [
-        "--config",
-        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v1.json",
         "--segments",
         "align-entries",
+        "--config",
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json",
         "--overwrite",
         "--overwrite-mode",
         "direct"
       ],
-      "git_commit": "75edec07db4fc690a8bb36c09581542aaa460379",
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage4_parsers.py"
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
       ],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "f75c981e70e4519ed70551c44efaec7cf81cf9a29ef9e16348d39eb293a34bc8",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/calendar_master_v1.tsv": "7588113bfa36a395e7578896461d066d72183284d5f0bd9678fc332c0f180c8b",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/entity_master_v1.tsv": "a39dad4e990f8aea3da5ff938a298e2132d74d6f79a949cda1290d6a4af6cd5c"
       },
       "outputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "e3e820823fd683b8315dbbea75c1d7096b2feafaa38a7a31e1a25d14fabe88b3",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "f75c981e70e4519ed70551c44efaec7cf81cf9a29ef9e16348d39eb293a34bc8",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "9866bc9c12f32a38a1390f13d1f75fe36a45f40cb1795e8d989021260952790f",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier1_train.tsv": "50620e15f8776097ad85b954960ac145fdd379711e49999534aaf2b6ccc5494b",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier2_train.tsv": "7c8bcb1bdb745bf913c86c929325f333647b9fa784c3ff3cf9297053a21a85f7",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/macro_monthly_panel.tsv": "f175503cec281cd93554fce81a83ec34747e7af16a7140dc3bbd8379aa95f262",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/sec_fundamentals_train.tsv": "853ed94ebc2d1186c0a2f980f4690823e8f825fd487be1012067e7208d3f7b17",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/entries_monthly.tsv": "f7b4bd68cc33cb7f93b395403f985ab34b2affd0b225cb04af03a187fa34956a"
       },
-      "parameters_sha256": "ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b",
-      "pipeline_code_sha256": "fc7749328dbf636feda96232e0f4684ec79f651113d218365c0f55af11fd15ff",
+      "parameters_sha256": "ba952d6424f676b258e8e74f5bea02f200f673a06c0f4dc4a5bf6f03ea1b78d4",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-14 15:34:45 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:43:37 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "align-entries",
       "summary": {
         "dropped_out_of_window_rows": 16,
         "entries_monthly_total": 27106,
+        "input_manifest_file_count": 2756,
         "intra_month_split_hl_flagged": 282,
         "locked_test_companies_aligned": 0,
         "s9_filer_status_diff_2018": 0,
@@ -73,6 +77,7 @@
         "tw_fmsrfk_rows_skipped": 5,
         "tw_mi_index_months_loaded": 272,
         "twse_oct2008_flagged_rows": 71,
+        "twt49u_json_parse_errors": 0,
         "us_companies_aligned": 21,
         "us_split_events": 13
       }
@@ -80,36 +85,66 @@
     "build-catalog_run_record.json": {
       "command_argv": [
         "--segments",
-        "verify-pipeline,build-catalog",
+        "build-catalog",
         "--check"
       ],
-      "git_commit": "75edec07db4fc690a8bb36c09581542aaa460379",
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage4_parsers.py"
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
       ],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "1b8c5e68375355db2636761b1e6dfea73071f227adbca348fdfb7d427ddd8c78"
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "4a2544ab1f5d179c1d01b662a2a06bdaeb1ca8efbb0eb0a768db62c1aba224fa"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
-      "pipeline_code_sha256": "2a160e533dc8242c5a6e24b73ff732826ad59c2d364247a0536aceaa9de0c394",
+      "pipeline_code_sha256": "1d1fcc7f9da5109eaa76ff548264c9d95d7a25fff70194c22fc560ac12c40e94",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
-      "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-14 15:38:34 +0800",
+      "python_version": "3.10.12",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:46:55 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "build-catalog",
       "summary": {
         "catalog_check_ok": true,
-        "catalog_files": 115,
-        "disk_files": 115,
+        "catalog_files": 120,
+        "disk_files": 120,
         "docstring_mismatches": 0,
         "duplicates": 0,
         "missing_from_catalog": 0,
         "missing_from_disk": 0
+      }
+    },
+    "census-frame_error_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "census-frame"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:17 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "census-frame",
+      "summary": {
+        "error_reason": "Segment 'census-frame' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
       }
     },
     "census-frame_run_record.json": {
@@ -249,6 +284,66 @@
         "requests_sent": 0
       }
     },
+    "evaluate-value_error_run_record.json": {
+      "command_argv": [
+        "--config",
+        "/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v1.json",
+        "--segments",
+        "evaluate-value"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:15 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "evaluate-value",
+      "summary": {
+        "error_reason": "Segment 'evaluate-value' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
+      }
+    },
+    "fetch-batch-1_error_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "fetch-batch-1"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:18 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "fetch-batch-1",
+      "summary": {
+        "error_reason": "Segment 'fetch-batch-1' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
+      }
+    },
     "fetch_batch_1_run_record.json": {
       "command_argv": [
         "--config",
@@ -329,6 +424,69 @@
         "registry_sources_valid": 30
       }
     },
+    "lock-splits_error_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "lock-splits"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:17 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "lock-splits",
+      "summary": {
+        "error_reason": "Segment 'lock-splits' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
+      }
+    },
+    "replay-run_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "replay-run",
+        "--run-record",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json": "cab3f36192a94d4a3d2d1ea982b7888fbbba574d5f04a6e06d3e250738c3bf8d"
+      },
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:45:32 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "replay-run",
+      "summary": {
+        "env_warnings_count": 0,
+        "replay_differences": 0,
+        "replay_matches": true,
+        "replayed_segment": "align-entries"
+      }
+    },
     "scale-up-fetch_run_record.json": {
       "command_argv": [
         "--config",
@@ -392,6 +550,35 @@
         "tw_fmsrfk_wave1_companies_completed": 7,
         "tw_fmsrfk_wave2_companies_completed": 0,
         "unknown_symbols_on_disk": 0
+      }
+    },
+    "score-locked-test_error_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "score-locked-test"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:18 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "score-locked-test",
+      "summary": {
+        "error_reason": "Segment 'score-locked-test' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
       }
     },
     "stage3_evaluate-value_run_record.json": {
@@ -488,6 +675,35 @@
         "status": "ok"
       }
     },
+    "test-endpoints_error_run_record.json": {
+      "command_argv": [
+        "--segments",
+        "test-endpoints"
+      ],
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
+      "git_untracked_pipeline_code": [
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
+      ],
+      "git_working_tree_dirty": true,
+      "inputs_sha256": {},
+      "outputs_sha256": {},
+      "parameters_sha256": "",
+      "pipeline_code_sha256": "e2df90119f3b41cd835e359d190b52fb095f0922f90472ed03451bdafb53e50d",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python_dont_write_bytecode": true,
+      "python_isolated": true,
+      "python_version": "3.14.10",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:42:18 +0800",
+      "schema_version": "run_record_v2",
+      "seed_text": "20261211",
+      "segment": "test-endpoints",
+      "summary": {
+        "error_reason": "Segment 'test-endpoints' returned non-zero exit code 2",
+        "exit_code": 2,
+        "status": "error"
+      }
+    },
     "test-endpoints_run_record.json": {
       "command_argv": [
         "--config",
@@ -521,12 +737,12 @@
     "verify-pipeline_run_record.json": {
       "command_argv": [
         "--segments",
-        "verify-pipeline,build-catalog",
-        "--check"
+        "verify-pipeline"
       ],
-      "git_commit": "75edec07db4fc690a8bb36c09581542aaa460379",
+      "git_commit": "c21f2dcf8a0567ddc6f4a30a1ad511535ce53512",
+      "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage4_parsers.py"
+        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v2.json"
       ],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
@@ -535,12 +751,12 @@
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
-      "pipeline_code_sha256": "2a160e533dc8242c5a6e24b73ff732826ad59c2d364247a0536aceaa9de0c394",
+      "pipeline_code_sha256": "8f3034bf636003787d058b86c93b389930b254733ad1d31d45604c541f1db148",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-14 15:38:34 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-14 17:39:14 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "verify-pipeline",
@@ -548,6 +764,14 @@
         "adr_conversion_ok": true,
         "alpha_vantage_terms_verified_and_keep_private": true,
         "decimal_round_half_up_ok": true,
+        "def02_student_t_em_and_batched_parity_ok": true,
+        "def04_s05_feasible_pool_override_ok": true,
+        "def06_frozen_override_refused": true,
+        "def07_dirty_and_error_record_support_ok": true,
+        "def09_tier1_mask_includes_stage4_cols": true,
+        "def11_paired_time_block_se_and_floor_ok": true,
+        "def12_exact_rational_secondary_p_ok": true,
+        "def13_g1_23_strict_bar_and_v2_lock_ok": true,
         "frozen_overwrite_refused": true,
         "fx_deflator_no_double_deflation_ok": true,
         "gated_loader_refuses_locked_test": true,

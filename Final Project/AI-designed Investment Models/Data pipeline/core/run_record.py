@@ -46,7 +46,7 @@ def current_git_commit(repo_root):
     return "unknown"
 
 
-def current_git_working_tree_dirty(repo_root):
+def _current_git_tracked_dirty(repo_root):
     """Returns True if tracked files under `repo_root` have uncommitted changes (or None if git is unavailable)."""
     try:
         proc = subprocess.run(
@@ -65,10 +65,18 @@ def current_git_working_tree_dirty(repo_root):
 
 
 def current_git_pipeline_untracked(repo_root):
-    """Returns sorted list of untracked files under `Data pipeline/` via git (respecting .gitignore; never accesses Secrets/), or None if git is unavailable."""
+    """Returns sorted list of untracked files under `Data pipeline/` (or `.py` files across `repo_root` in standalone/test repos) via git, ignoring Secrets/. Pure git query."""
+    root_path = Path(repo_root)
+    rel_pipeline = Path("Final Project") / "AI-designed Investment Models" / "Data pipeline"
+    scoped_pipeline = (root_path / rel_pipeline).is_dir()
+    cmd = (
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", rel_pipeline.as_posix()]
+        if scoped_pipeline
+        else ["git", "status", "--porcelain", "--untracked-files=all"]
+    )
     try:
         proc = subprocess.run(
-            ["git", "status", "--porcelain", "--", "Final Project/AI-designed Investment Models/Data pipeline"],
+            cmd,
             cwd=str(repo_root),
             capture_output=True,
             text=True,
@@ -79,11 +87,23 @@ def current_git_pipeline_untracked(repo_root):
             untracked = []
             for line in proc.stdout.splitlines():
                 if line.startswith("?? "):
-                    untracked.append(line[3:].strip().strip('"'))
+                    rel_item = line[3:].strip().strip('"')
+                    if scoped_pipeline or rel_item.endswith(".py"):
+                        untracked.append(rel_item)
             return sorted(untracked)
     except (OSError, subprocess.SubprocessError):
         pass
     return None
+
+
+def current_git_working_tree_dirty(repo_root):
+    """Returns True if tracked files have uncommitted changes OR untracked pipeline `.py` files exist (or None if git is unavailable)."""
+    tracked_dirty = _current_git_tracked_dirty(repo_root)
+    if tracked_dirty is None:
+        return None
+    untracked_pipeline = current_git_pipeline_untracked(repo_root)
+    has_untracked_py = bool(untracked_pipeline and any(p.endswith(".py") for p in untracked_pipeline))
+    return bool(tracked_dirty or has_untracked_py)
 
 
 def hash_pipeline_code_files(repo_root):
@@ -128,6 +148,7 @@ def build_run_record_dict(
         return result
 
     untracked_pipeline = current_git_pipeline_untracked(root)
+    tracked_dirty = _current_git_tracked_dirty(root)
     record = {
         "schema_version": "run_record_v2",
         "segment": segment,
@@ -135,6 +156,7 @@ def build_run_record_dict(
         "command_argv": list(argv),
         "seed_text": str(seed_text),
         "git_commit": current_git_commit(root),
+        "git_tracked_working_tree_dirty": tracked_dirty,
         "git_working_tree_dirty": current_git_working_tree_dirty(root),
         "git_untracked_pipeline_code": untracked_pipeline,
         "pipeline_code_sha256": hash_pipeline_code_files(root),
@@ -171,6 +193,37 @@ def write_run_record(record_path, record_dict, *, archive_history=True):
                 break
             seq += 1
     return path
+
+
+def write_error_run_record(
+    run_records_dir,
+    *,
+    segment,
+    argv,
+    seed_text,
+    repo_root,
+    exit_code,
+    error_reason,
+    parameters_file=None,
+    input_paths=(),
+):
+    """Writes a deterministic `<segment>_error_run_record.json` (plus `history/` copy) on any failed or refused segment execution without leaking secrets."""
+    rec = build_run_record_dict(
+        segment=segment,
+        argv=argv,
+        seed_text=seed_text,
+        repo_root=repo_root,
+        input_paths=input_paths,
+        output_paths=(),
+        parameters_file=parameters_file,
+        summary={
+            "status": "error",
+            "exit_code": int(exit_code),
+            "error_reason": str(error_reason)[:500],
+        },
+    )
+    out_path = Path(run_records_dir) / f"{segment}_error_run_record.json"
+    return write_run_record(out_path, rec, archive_history=True)
 
 
 def load_run_record(record_path):

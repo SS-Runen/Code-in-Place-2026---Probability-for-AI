@@ -1,6 +1,6 @@
-"""Stage 3 / Stage 5 (`evaluate-value`) execution: gated open-training value testing using Gaussian(m) + Hurdle-LogNormal(w) joint log10 likelihood Score, dual Company-Split & Time-Block CV, two-step placebo floors (BH primary + BY diagnostic), built-in controls, realized partial-batch IPW pooling, adaptive Grid-Bayes unsampled ranges, and Section 7.5 cheapest-within-50%-bound set selection (zero locked test access, zero individual prices printed).
+"""Stage 3 / Stage 5 (`evaluate-value`) execution: gated open-training value testing using Option 2A Student-t(m) (or v1 Gaussian(m)) + Hurdle-LogNormal(w) joint log10 likelihood Score, dual Company-Split & Time-Block CV, two-step placebo floors (BH primary + BY diagnostic), built-in controls, realized partial-batch IPW pooling, adaptive Grid-Bayes unsampled ranges, and Section 7.5 cheapest-within-50%-bound set selection (zero locked test access, zero individual prices printed).
 
-Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.2, 0.3, 3.4, 4, 7.2, 7.3, 7.4, 7.5, 13.2, 18, and 20, including all student-locked decisions (G1-10..G1-24, D-01 master_seed=20261211, D-03 BH at 10% primary + BY at 10% diagnostic, D-04 50% winner tie band z=0.6745, D-05 Option A Hurdle-LogNormal on w>=0 with natural log ln, realized partial-batch IPW weights, and mandatory D-02 m_primary pre-registration guard).
+Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.2, 0.3, 3.4, 4, 7.2, 7.3, 7.4, 7.5, 13.2, 18, and 20, including all student-locked decisions (G1-10..G1-24, gate1_parameters_v2.json Option 2A Student-t(m) + independent Hurdle-LogNormal(w), D-01 master_seed=20261211, D-03 BH at 10% primary + BY at 10% diagnostic, D-04 50% winner tie band z=0.6745, D-05 Option A Hurdle-LogNormal on w>=0 with natural log ln, realized partial-batch IPW weights, and mandatory D-02 m_primary pre-registration guard).
 """
 import csv
 import datetime
@@ -10,7 +10,11 @@ import math
 from pathlib import Path
 
 from core.indexes import append_dataset_index_row
-from core.locks import LockViolationError, validate_open_training_request
+from core.locks import (
+    LockViolationError,
+    merge_frozen_gate1_with_addon_config,
+    validate_open_training_request,
+)
 from core.retention import decide_batch_overwrite_action
 from core.run_record import build_run_record_dict, sha256_file, write_run_record
 from core.scoring import (
@@ -20,16 +24,22 @@ from core.scoring import (
     compute_paired_score_difference_se,
     compute_realized_stratum_ipw_weights,
     evaluate_bh_fdr_exact,
+    exact_placebo_p_le,
     select_winner_cheapest_within_50pct_bound,
 )
 from core.streams import derive_stream_seed_int
 from core.units import format_safe_aggregate_summary
+from stages.stage3_align import TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
 from stages.stage3_lock_and_fetch import _check_gate1_config_present
 
 LN10 = math.log(10.0)
 Z_90PCT_TWO_SIDED = 1.6448536269514722  # Phi^{-1}(0.95) for 90% range [5th, 95th]
 DEFAULT_RIDGE_LAMBDA = 1e-4
 DEFAULT_VAR_FLOOR = 1e-8
+MIN_STUDENT_T_DF = 2.05
+MAX_STUDENT_T_DF = 200.0
+DEFAULT_STUDENT_T_EM_ITERS = 50
+DEFAULT_STUDENT_T_EM_TOL = 1e-13
 DEFAULT_N1_PLACEBO = 200
 DEFAULT_K_MAX = 10
 DEFAULT_MIN_N_TOTAL_PLACEBO = 2_200
@@ -220,15 +230,102 @@ def count_back_to_back_periods(months_iterable, horizon_months):
     return count
 
 
-def fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, *, ridge_lambda=DEFAULT_RIDGE_LAMBDA, var_floor=DEFAULT_VAR_FLOOR):
-    """Fits the student-locked D-05 Option A joint model: Gaussian(m | X) + Hurdle-LogNormal(w | X) on natural log (ln) targets.
+def _estimate_fold_student_t_df(m_tr, *, df_min=MIN_STUDENT_T_DF, df_max=MAX_STUDENT_T_DF):
+    """Estimates marginal baseline Student-t degrees of freedom strictly on training-fold targets clamped to [2.05, 200.0]. Pure function."""
+    np, sp_stats = _require_numpy_scipy()
+    arr = np.asarray(m_tr, dtype=np.float64)
+    df_raw, _, _ = sp_stats.t.fit(arr)
+    if not math.isfinite(float(df_raw)):
+        return float(df_min)
+    return min(float(df_max), max(float(df_min), float(df_raw)))
 
-    - m | X ~ Normal(beta_m0 + z(X)^T beta_m, sigma_m^2)
+
+def _fit_student_t_em_fixed_df(
+    A_tr,
+    m_tr,
+    df,
+    *,
+    reg=None,
+    var_floor=DEFAULT_VAR_FLOOR,
+    max_iter=DEFAULT_STUDENT_T_EM_ITERS,
+    tol=DEFAULT_STUDENT_T_EM_TOL,
+):
+    """Vectorized PX-EM solver for weighted Student-t linear regression at fixed `df`, supporting both 2D `(n, k)` single matrices and 3D `(B, n, k)` placebo batches identically. Pure function."""
+    np, _ = _require_numpy_scipy()
+    batched = (A_tr.ndim == 3)
+    nu = float(df)
+    if reg is None:
+        k = A_tr.shape[-1]
+        reg = np.zeros((k, k), dtype=np.float64)
+
+    if not batched:
+        gram_init = (A_tr.T @ A_tr) + reg
+        beta = np.linalg.solve(gram_init, A_tr.T @ m_tr)
+        res = m_tr - (A_tr @ beta)
+        scale_sq = max(float(np.mean(res * res)) * max(0.25, (nu - 2.0) / nu), float(var_floor))
+        for _ in range(int(max_iter)):
+            tau = (nu + 1.0) / (nu + (res * res) / scale_sq)
+            gram_w = (A_tr.T * tau[None, :]) @ A_tr + reg
+            beta_new = np.linalg.solve(gram_w, A_tr.T @ (tau * m_tr))
+            res_new = m_tr - (A_tr @ beta_new)
+            scale_sq_new = max(float(np.mean(tau * (res_new * res_new)) / max(1e-12, float(np.mean(tau)))), float(var_floor))
+            d_b = float(np.max(np.abs(beta_new - beta)))
+            d_s = abs(scale_sq_new - scale_sq)
+            beta, res, scale_sq = beta_new, res_new, scale_sq_new
+            if d_b <= tol and d_s <= tol:
+                break
+        return beta, scale_sq
+
+    G_init = np.einsum("bni,bnj->bij", A_tr, A_tr) + reg[None, :, :]
+    rhs_init = np.einsum("bni,n->bi", A_tr, m_tr)
+    beta = np.linalg.solve(G_init, rhs_init[..., None])[..., 0]
+    res = m_tr[None, :] - np.einsum("bni,bi->bn", A_tr, beta)
+    scale_sq = np.maximum(np.mean(res * res, axis=1) * max(0.25, (nu - 2.0) / nu), float(var_floor))
+    for _ in range(int(max_iter)):
+        tau = (nu + 1.0) / (nu + (res * res) / scale_sq[:, None])
+        G_w = np.einsum("bni,bn,bnj->bij", A_tr, tau, A_tr) + reg[None, :, :]
+        rhs_w = np.einsum("bni,bn->bi", A_tr, tau * m_tr[None, :])
+        beta_new = np.linalg.solve(G_w, rhs_w[..., None])[..., 0]
+        res_new = m_tr[None, :] - np.einsum("bni,bi->bn", A_tr, beta_new)
+        scale_sq_new = np.maximum(np.mean(tau * (res_new * res_new), axis=1) / np.maximum(1e-12, np.mean(tau, axis=1)), float(var_floor))
+        d_b = float(np.max(np.abs(beta_new - beta)))
+        d_s = float(np.max(np.abs(scale_sq_new - scale_sq)))
+        beta, res, scale_sq = beta_new, res_new, scale_sq_new
+        if d_b <= tol and d_s <= tol:
+            break
+    return beta, scale_sq
+
+
+def _student_t_log10_pdf(residuals, df, scale_sq):
+    """Exact log10 PDF of Student-t(df, loc=0, scale=sqrt(scale_sq)) on arrays or batched arrays. Pure function."""
+    np, _ = _require_numpy_scipy()
+    nu = float(df)
+    c_const = math.lgamma(0.5 * (nu + 1.0)) - math.lgamma(0.5 * nu) - 0.5 * math.log(nu * math.pi)
+    log_nat = c_const - 0.5 * np.log(scale_sq) - 0.5 * (nu + 1.0) * np.log1p((residuals * residuals) / (nu * scale_sq))
+    return log_nat / LN10
+
+
+def fit_hurdle_lognormal_joint(
+    X_tr,
+    m_tr,
+    w_tr,
+    *,
+    ridge_lambda=DEFAULT_RIDGE_LAMBDA,
+    var_floor=DEFAULT_VAR_FLOOR,
+    m_distribution="normal",
+    fixed_m_df=None,
+):
+    """Fits the student-locked D-05 Option A joint screening model: Normal(m | X) or Option 2A Student-t(m | X) + independent Hurdle-LogNormal(w | X) on natural log (ln) targets.
+
+    - `m_distribution='normal'` (v1): m | X ~ Normal(beta_m0 + z(X)^T beta_m, sigma_m^2)
+    - `m_distribution='student_t'` (Option 2A, v2): m | X ~ Student-t(df=fixed_m_df or training MLE clamped to [2.05, 200.0], loc=beta_m0 + z(X)^T beta_m, scale^2) solved via EM
     - P(w = 0) = p0_hat = (n_zero + 0.5) / (n + 1.0)  [Jeffreys-smoothed Beta(0.5, 0.5) MLE guaranteeing finite log10 likelihood]
     - ln(w) | (w > 0, X) ~ Normal(beta_z0 + z(X)^T beta_z, sigma_z^2)  [active-stock volatility completely insulated from w=0 skew]
     Intercepts are unpenalized; standardized covariates receive small ridge penalty `ridge_lambda` for numerical stability.
     Pure function.
     """
+    if m_distribution not in ("normal", "student_t"):
+        raise ValueError(f"Unsupported m_distribution={m_distribution!r}; expected 'normal' or 'student_t'")
     np, _ = _require_numpy_scipy()
     m_arr = np.asarray(m_tr, dtype=np.float64)
     w_arr = np.asarray(w_tr, dtype=np.float64)
@@ -258,11 +355,16 @@ def fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, *, ridge_lambda=DEFAULT_RIDGE_L
     if p > 0 and ridge_lambda > 0.0:
         reg[1:, 1:] = float(ridge_lambda) * np.eye(p, dtype=np.float64)
 
-    # Fit m | X
-    gram_m = (A_tr.T @ A_tr) + reg
-    beta_m = np.linalg.solve(gram_m, A_tr.T @ m_arr)
-    res_m = m_arr - (A_tr @ beta_m)
-    var_m = max(float(np.mean(res_m * res_m)), float(var_floor))
+    # Fit m | X under Normal (v1) or Option 2A Student-t (v2)
+    m_df = None
+    if m_distribution == "student_t":
+        m_df = float(fixed_m_df) if fixed_m_df is not None else _estimate_fold_student_t_df(m_arr)
+        beta_m, var_m = _fit_student_t_em_fixed_df(A_tr, m_arr, m_df, reg=reg, var_floor=var_floor)
+    else:
+        gram_m = (A_tr.T @ A_tr) + reg
+        beta_m = np.linalg.solve(gram_m, A_tr.T @ m_arr)
+        res_m = m_arr - (A_tr @ beta_m)
+        var_m = max(float(np.mean(res_m * res_m)), float(var_floor))
 
     # Fit hurdle probability P(w == 0) with Jeffreys smoothing (n0 + 0.5) / (n + 1)
     pos_mask = w_arr > 0.0
@@ -281,6 +383,8 @@ def fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, *, ridge_lambda=DEFAULT_RIDGE_L
     var_z = max(float(np.mean(res_z * res_z)), float(var_floor))
 
     return {
+        "m_distribution": m_distribution,
+        "m_df": m_df,
         "n_train": n,
         "n_train_zero_w": n_zero,
         "n_train_pos_w": n_pos,
@@ -296,7 +400,7 @@ def fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, *, ridge_lambda=DEFAULT_RIDGE_L
 
 
 def score_hurdle_lognormal_joint(model, X_te, m_te, w_te):
-    """Evaluates per-entry joint, marginal m, and marginal w log10 likelihood Scores and point predictions under a fitted Hurdle-LogNormal model.
+    """Evaluates per-entry joint, marginal m, and marginal w log10 likelihood Scores and point predictions under a fitted Normal/Student-t(m) + Hurdle-LogNormal(w) model.
 
     Strictly supported on w >= 0: zero density leaks to w < 0, and w == 0 receives exact finite log10(p0_hat). Pure function.
     """
@@ -316,8 +420,11 @@ def score_hurdle_lognormal_joint(model, X_te, m_te, w_te):
 
     pred_m = A_te @ model["beta_m"]
     var_m = float(model["var_m"])
-    ll_m_nat = -0.5 * math.log(2.0 * math.pi * var_m) - 0.5 * ((m_arr - pred_m) ** 2) / var_m
-    m_log10 = ll_m_nat / LN10
+    if model.get("m_distribution", "normal") == "student_t":
+        m_log10 = _student_t_log10_pdf(m_arr - pred_m, float(model["m_df"]), var_m)
+    else:
+        ll_m_nat = -0.5 * math.log(2.0 * math.pi * var_m) - 0.5 * ((m_arr - pred_m) ** 2) / var_m
+        m_log10 = ll_m_nat / LN10
 
     p0 = float(model["p0_hat"])
     pred_z = A_te @ model["beta_z"]
@@ -404,10 +511,11 @@ def evaluate_cv_model_pair(
     draw_prob_by_company,
     *,
     ridge_lambda=DEFAULT_RIDGE_LAMBDA,
+    m_distribution="normal",
 ):
     """Evaluates out-of-fold Baseline (intercept-only) vs. Candidate (`X_cand`) on identical entries and companies across `folds`.
 
-    Returns IPW per-company mean Scores, marginal m/w Scores, paired gain, company-clustered IPW paired SE, across-fold/block SE, Kish n_eff, and plain MAE/RMSE in log-return percentage points (G1-19). Pure function.
+    Returns IPW per-company mean Scores, marginal m/w Scores, paired gain, company-clustered IPW paired SE, across-fold/block SE, fold IPW scores, fold Student-t dfs (if enabled), Kish n_eff, and plain MAE/RMSE in log-return percentage points (G1-19). Pure function.
     """
     np, _ = _require_numpy_scipy()
     n = len(entity_ids)
@@ -427,6 +535,9 @@ def evaluate_cv_model_pair(
     pred_w_all = []
     act_w_all = []
     fold_gains = []
+    base_fold_ipw_scores = []
+    cand_fold_ipw_scores = []
+    fold_m_dfs = []
 
     for fold in folds:
         tr = fold["train_mask"]
@@ -435,8 +546,14 @@ def evaluate_cv_model_pair(
             continue
         if int(np.sum(w_arr[tr] > 0.0)) < 2:
             continue
-        mod_base = fit_hurdle_lognormal_joint(X_empty[tr], m_arr[tr], w_arr[tr], ridge_lambda=ridge_lambda)
-        mod_cand = fit_hurdle_lognormal_joint(X_c[tr], m_arr[tr], w_arr[tr], ridge_lambda=ridge_lambda)
+        fold_df = _estimate_fold_student_t_df(m_arr[tr]) if m_distribution == "student_t" else None
+        fold_m_dfs.append(fold_df)
+        mod_base = fit_hurdle_lognormal_joint(
+            X_empty[tr], m_arr[tr], w_arr[tr], ridge_lambda=ridge_lambda, m_distribution=m_distribution, fixed_m_df=fold_df
+        )
+        mod_cand = fit_hurdle_lognormal_joint(
+            X_c[tr], m_arr[tr], w_arr[tr], ridge_lambda=ridge_lambda, m_distribution=m_distribution, fixed_m_df=fold_df
+        )
         sc_base = score_hurdle_lognormal_joint(mod_base, X_empty[te], m_arr[te], w_arr[te])
         sc_cand = score_hurdle_lognormal_joint(mod_cand, X_c[te], m_arr[te], w_arr[te])
 
@@ -463,6 +580,8 @@ def evaluate_cv_model_pair(
         if fold_base_co and fold_cand_co:
             fb_ipw = compute_ipw_company_mean_score(fold_base_co, draw_prob_by_company)["ipw_company_mean_score"]
             fc_ipw = compute_ipw_company_mean_score(fold_cand_co, draw_prob_by_company)["ipw_company_mean_score"]
+            base_fold_ipw_scores.append(fb_ipw)
+            cand_fold_ipw_scores.append(fc_ipw)
             fold_gains.append(fc_ipw - fb_ipw)
 
     if not cand_joint_by_co:
@@ -494,6 +613,8 @@ def evaluate_cv_model_pair(
     mae_rmse_w = compute_log_return_mae_rmse_pct(pred_w_all, act_w_all)
 
     return {
+        "m_distribution": m_distribution,
+        "fold_m_dfs": fold_m_dfs,
         "base_ipw_score": base_res["ipw_company_mean_score"],
         "cand_ipw_score": cand_res["ipw_company_mean_score"],
         "gain_ipw": cand_res["ipw_company_mean_score"] - base_res["ipw_company_mean_score"],
@@ -502,6 +623,8 @@ def evaluate_cv_model_pair(
         "gain_w_ipw": cand_w_res["ipw_company_mean_score"] - base_w_res["ipw_company_mean_score"],
         "se_company_ipw": se_company,
         "se_fold_block": se_fold_block,
+        "base_fold_ipw_scores": base_fold_ipw_scores,
+        "cand_fold_ipw_scores": cand_fold_ipw_scores,
         "n_companies": cand_res["n_companies"],
         "n_entries_scored": len(act_m_all),
         "n_eff_kish": cand_res["n_eff_kish"],
@@ -527,11 +650,15 @@ def evaluate_cv_gain_batched_placebos(
     *,
     ridge_lambda=DEFAULT_RIDGE_LAMBDA,
     var_floor=DEFAULT_VAR_FLOOR,
+    m_distribution="normal",
+    fixed_m_dfs_by_fold=None,
 ):
-    """Vectorized bounded-memory Hurdle-LogNormal CV evaluator scoring `B` placebo copies simultaneously against `base_ipw_score`.
+    """Vectorized bounded-memory Normal/Student-t(m) + Hurdle-LogNormal(w) CV evaluator scoring `B` placebo copies simultaneously against `base_ipw_score`.
 
     Mathematically identical to calling `evaluate_cv_model_pair` on each copy (verified to < 1e-11 in unit tests), while running ~50x-100x faster via batched BLAS matrix operations. Pure function.
     """
+    if m_distribution not in ("normal", "student_t"):
+        raise ValueError(f"Unsupported m_distribution={m_distribution!r}")
     np, _ = _require_numpy_scipy()
     B, N, p = X_batch.shape
     comp_sum = np.zeros((B, n_companies), dtype=np.float64)
@@ -542,6 +669,7 @@ def evaluate_cv_gain_batched_placebos(
         reg[1:, 1:] = float(ridge_lambda) * np.eye(p, dtype=np.float64)
 
     ones_tr_cache = {}
+    active_fold_i = 0
     for fold in folds:
         tr = fold["train_mask"]
         te = fold["test_mask"]
@@ -577,14 +705,25 @@ def evaluate_cv_gain_batched_placebos(
         A_tr = np.concatenate([ones_tr_cache[n_tr], Z_tr], axis=2)
         A_te = np.concatenate([np.ones((B, n_te, 1), dtype=np.float64), Z_te], axis=2)
 
-        # Batched ridge OLS for m
-        G_m = np.einsum("bni,bnj->bij", A_tr, A_tr) + reg[None, :, :]
-        rhs_m = np.einsum("bni,n->bi", A_tr, m_tr)
-        beta_m = np.linalg.solve(G_m, rhs_m[..., None])[..., 0]
-        pred_m_tr = np.einsum("bni,bi->bn", A_tr, beta_m)
-        var_m = np.maximum(np.mean((m_tr[None, :] - pred_m_tr) ** 2, axis=1), float(var_floor))
-        pred_m_te = np.einsum("bni,bi->bn", A_te, beta_m)
-        ll_m_te = (-0.5 * np.log(2.0 * math.pi * var_m[:, None]) - 0.5 * ((m_te[None, :] - pred_m_te) ** 2) / var_m[:, None]) / LN10
+        # Batched regression for m | X (Normal OLS or Option 2A fixed-df Student-t EM)
+        if m_distribution == "student_t":
+            df_fold = (
+                float(fixed_m_dfs_by_fold[active_fold_i])
+                if fixed_m_dfs_by_fold is not None and active_fold_i < len(fixed_m_dfs_by_fold) and fixed_m_dfs_by_fold[active_fold_i] is not None
+                else _estimate_fold_student_t_df(m_tr)
+            )
+            beta_m, var_m = _fit_student_t_em_fixed_df(A_tr, m_tr, df_fold, reg=reg, var_floor=var_floor)
+            pred_m_te = np.einsum("bni,bi->bn", A_te, beta_m)
+            ll_m_te = _student_t_log10_pdf(m_te[None, :] - pred_m_te, df_fold, var_m[:, None])
+        else:
+            G_m = np.einsum("bni,bnj->bij", A_tr, A_tr) + reg[None, :, :]
+            rhs_m = np.einsum("bni,n->bi", A_tr, m_tr)
+            beta_m = np.linalg.solve(G_m, rhs_m[..., None])[..., 0]
+            pred_m_tr = np.einsum("bni,bi->bn", A_tr, beta_m)
+            var_m = np.maximum(np.mean((m_tr[None, :] - pred_m_tr) ** 2, axis=1), float(var_floor))
+            pred_m_te = np.einsum("bni,bi->bn", A_te, beta_m)
+            ll_m_te = (-0.5 * np.log(2.0 * math.pi * var_m[:, None]) - 0.5 * ((m_te[None, :] - pred_m_te) ** 2) / var_m[:, None]) / LN10
+        active_fold_i += 1
 
         # Batched ridge OLS for ln(w) on active w > 0 rows
         A_tr_pos = A_tr[:, pos_tr, :]
@@ -958,6 +1097,8 @@ def run_two_step_placebo_test(
     k_max=DEFAULT_K_MAX,
     n_total=DEFAULT_MIN_N_TOTAL_PLACEBO,
     ridge_lambda=DEFAULT_RIDGE_LAMBDA,
+    m_distribution="normal",
+    fixed_m_dfs_by_fold=None,
 ):
     """Runs the exact Plan Section 0.3 & G1-22 two-step placebo schedule with bounded memory chunks and independent named RNG stream.
 
@@ -1007,6 +1148,8 @@ def run_two_step_placebo_test(
                 folds,
                 base_ipw_score,
                 ridge_lambda=ridge_lambda,
+                m_distribution=m_distribution,
+                fixed_m_dfs_by_fold=fixed_m_dfs_by_fold,
             )
             gains_parts.append(g_chunk)
             done += b
@@ -1077,12 +1220,13 @@ def assign_four_state_verdict(estimated_gain, placebo_centre, noise_floor_95, se
 
 def classify_family_across_strata(vc_verdict, frame_verdict, stratum_results):
     """Classifies a measure family into Version 4 Section 7.4 classes (`General`, `Local`, `Mixed`, `Set aside`, `Unknown`). Pure function."""
+    sec_shown = ("Gain shown", "Exploratory signal (unadjusted)")
     shown_signs = []
     any_shown = False
     all_set_aside = True
     for sr in stratum_results:
         v = sr["verdict"]
-        if v == "Gain shown":
+        if v in sec_shown:
             any_shown = True
             shown_signs.append(1 if sr["excess_gain"] >= 0.0 else -1)
             all_set_aside = False
@@ -1096,9 +1240,9 @@ def classify_family_across_strata(vc_verdict, frame_verdict, stratum_results):
 
     if len(set(shown_signs)) >= 2:
         return "Mixed"
-    if vc_verdict == "Gain shown" and frame_verdict == "Gain shown":
+    if vc_verdict in sec_shown and frame_verdict == "Gain shown":
         return "General"
-    if vc_verdict == "Gain shown" and frame_verdict != "Gain shown":
+    if vc_verdict in sec_shown and frame_verdict != "Gain shown":
         return "Local"
     if any_shown:
         return "Local"
@@ -1251,9 +1395,9 @@ def verify_g1_23_coverage_on_ses(
     stream_name="g1_23_real_se_coverage",
     chunk_size=1_000,
 ):
-    """SIMULATED G1-23 Option 2 adaptive HalfNormal 90%-interval coverage verifier evaluated on actual Gate-2 stratum SEs (Plan Section 18 item 4).
+    """SIMULATED G1-23 Option 2 adaptive HalfNormal 90%-interval coverage verifier evaluated on actual Gate-2 stratum SEs (Plan Section 18 item 4 & G1-23 strict bar).
 
-    Passes iff observed coverage >= `bar - 3 * SE_MC` across every tau in `tau_grid` where `SE_MC = sqrt(bar * (1 - bar) / draws)`. Bounded memory (`chunk_size * grid_points * H`). Pure function.
+    Passes iff observed coverage >= `bar` strictly (no Monte Carlo downward slack) across every tau in `tau_grid`; `SE_MC = sqrt(bar * (1 - bar) / draws)` and `bar - 3 * SE_MC` are retained as diagnostics only. Bounded memory (`chunk_size * grid_points * H`). Pure function.
     """
     np, sp_stats = _require_numpy_scipy()
     s_arr = np.asarray(s_vec, dtype=np.float64)
@@ -1277,7 +1421,8 @@ def verify_g1_23_coverage_on_ses(
     log_prior_u = sp_stats.halfnorm.logpdf(u_grid, scale=1.0) + np.log(trap_w)
 
     se_mc = math.sqrt(float(bar) * (1.0 - float(bar)) / int(draws))
-    pass_floor = float(bar) - 3.0 * se_mc
+    pass_floor = float(bar)
+    pass_floor_mc_diag = float(bar) - 3.0 * se_mc
     seed_int = derive_stream_seed_int(str(master_seed), str(stream_name))
     rng = np.random.default_rng(seed_int)
 
@@ -1324,8 +1469,9 @@ def verify_g1_23_coverage_on_ses(
         "target_bar": float(bar),
         "se_mc": se_mc,
         "pass_floor": pass_floor,
+        "pass_floor_diagnostic_with_mc_slack": pass_floor_mc_diag,
         "min_observed_coverage": min_cov,
-        "passes_bar": min_cov >= pass_floor,
+        "passes_bar": min_cov >= float(bar),
         "coverage_by_tau": cov_by_tau,
     }
 
@@ -1432,6 +1578,11 @@ def run_section75_candidate_ladder(
     max_sets=MAX_SECTION75_CANDIDATE_SETS,
     repo_root=None,
     comparison_name="gate2_section75",
+    entity_master_rows=None,
+    min_common_companies=15,
+    use_time_block_se_floor=None,
+    m_distribution="normal",
+    feasible_pool_overrides=None,
 ):
     """Executes the Version 4 Section 7.5 deterministic greedy forward + drop-one candidate-set ladder (<= 200 sets) on strictly identical observed entries & companies.
 
@@ -1465,6 +1616,25 @@ def run_section75_candidate_ladder(
     m_arr = np.array([float(r["m_direction"]) for r in sub_rows], dtype=np.float64)
     w_arr = np.array([float(r["w_gap"]) for r in sub_rows], dtype=np.float64)
     ent_ids = [r["entity_id"] for r in sub_rows]
+    n_common_co = len(set(ent_ids))
+    if n_common_co < int(min_common_companies):
+        return {
+            "status": "insufficient_common_companies_below_floor",
+            "n_common_rows": len(sub_rows),
+            "n_common_companies": n_common_co,
+            "min_common_companies": int(min_common_companies),
+            "n_sets_evaluated": 0,
+        }
+    if entity_master_rows is not None:
+        eff_dp = compute_realized_stratum_ipw_weights(
+            sorted(set(ent_ids)),
+            entity_master_rows,
+            side="train_company",
+            weight_basis="train",
+            feasible_pool_overrides=feasible_pool_overrides,
+        )["draw_prob_by_company"]
+    else:
+        eff_dp = draw_prob_by_company
     # Rebuild folds cleanly on sub_rows matching the exact validation kind
     if folds and folds[0]["fold_id"].startswith("time_block"):
         sub_folds = build_purged_time_block_folds(
@@ -1475,7 +1645,7 @@ def run_section75_candidate_ladder(
     else:
         sub_folds = build_company_split_folds(sub_rows)
 
-    if not sub_folds or len(set(ent_ids)) < 2:
+    if not sub_folds or n_common_co < 2:
         return {"status": "insufficient_companies_or_folds", "n_common_rows": len(keep_idx), "n_sets_evaluated": 0}
 
     evaluated = {}
@@ -1495,7 +1665,9 @@ def run_section75_candidate_ladder(
             X_sub = np.hstack(parts)
             cost_rank = math.fsum(float(family_spec_map[f]["cost_rank"]) for f in key)
             model_id = "+".join(key)
-        ev = evaluate_cv_model_pair(X_sub, m_arr, w_arr, ent_ids, sub_folds, draw_prob_by_company, ridge_lambda=ridge_lambda)
+        ev = evaluate_cv_model_pair(
+            X_sub, m_arr, w_arr, ent_ids, sub_folds, eff_dp, ridge_lambda=ridge_lambda, m_distribution=m_distribution
+        )
         rec = {
             "model_id": model_id,
             "families": list(key),
@@ -1503,6 +1675,7 @@ def run_section75_candidate_ladder(
             "n_families": len(key),
             "ipw_score": ev["cand_ipw_score"],
             "company_means": ev["cand_company_means"],
+            "fold_ipw_scores": ev["cand_fold_ipw_scores"],
             "n_companies": ev["n_companies"],
             "n_entries_scored": ev["n_entries_scored"],
             "m_mae_pct_pts": ev["cand_m_mae_pct_pts"],
@@ -1546,7 +1719,14 @@ def run_section75_candidate_ladder(
             _eval_subset(pruned)
 
     candidate_records = [evaluated[k] for k in sorted(evaluated)]
-    sel = select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_company, z_bound=Z_50PCT_TWO_SIDED)
+    eff_se_floor = (
+        any(family_spec_map[f]["level"] == "economy" for f in elig)
+        if use_time_block_se_floor is None
+        else bool(use_time_block_se_floor)
+    )
+    sel = select_winner_cheapest_within_50pct_bound(
+        candidate_records, eff_dp, z_bound=Z_50PCT_TWO_SIDED, use_time_block_se_floor=eff_se_floor
+    )
     rtb_check = cross_verify_with_rows_equal_to_best(sel, comparison_name=comparison_name, repo_root=repo_root)
 
     return {
@@ -1577,6 +1757,10 @@ def evaluate_family_battery(
     fdr_level_text="0.10",
     run_section75=True,
     repo_root=None,
+    m_distribution="normal",
+    n_eff_min=30,
+    min_common_companies=15,
+    feasible_pool_overrides=None,
 ):
     """Runs the complete Stage 3 / Stage 5 value-evaluation battery on pre-validated open training rows.
 
@@ -1611,8 +1795,12 @@ def evaluate_family_battery(
 
     m_key = "month" if tier == "tier1" else "buy_month"
     obs_entity_ids = sorted({r["entity_id"] for r in rows})
-    ipw_train = compute_realized_stratum_ipw_weights(obs_entity_ids, entity_master_rows, side="train_company", weight_basis="train")
-    ipw_frame = compute_realized_stratum_ipw_weights(obs_entity_ids, entity_master_rows, side="train_company", weight_basis="frame")
+    ipw_train = compute_realized_stratum_ipw_weights(
+        obs_entity_ids, entity_master_rows, side="train_company", weight_basis="train", feasible_pool_overrides=feasible_pool_overrides
+    )
+    ipw_frame = compute_realized_stratum_ipw_weights(
+        obs_entity_ids, entity_master_rows, side="train_company", weight_basis="frame", feasible_pool_overrides=feasible_pool_overrides
+    )
     draw_prob_map = ipw_train["draw_prob_by_company"]
 
     b2b_periods = count_back_to_back_periods([r[m_key] for r in rows], 1 if tier == "tier1" else horizon_months)
@@ -1649,14 +1837,20 @@ def evaluate_family_battery(
             return {"status": "insufficient_companies", "n_rows": len(sub), "n_companies": len(set(e_ids))}
 
         # Compute realized IPW weights strictly over observed companies of this family
-        sub_ipw = compute_realized_stratum_ipw_weights(sorted(set(e_ids)), entity_master_rows, side="train_company", weight_basis="train")
+        sub_ipw = compute_realized_stratum_ipw_weights(
+            sorted(set(e_ids)),
+            entity_master_rows,
+            side="train_company",
+            weight_basis="train",
+            feasible_pool_overrides=feasible_pool_overrides,
+        )
         sub_dp = sub_ipw["draw_prob_by_company"]
 
         co_folds = build_company_split_folds(sub)
         tb_folds = build_purged_time_block_folds(sub, tier=tier, horizon_months=(1 if tier == "tier1" else horizon_months))
 
-        co_res = evaluate_cv_model_pair(X_mat, m_v, w_v, e_ids, co_folds, sub_dp) if co_folds else None
-        tb_res = evaluate_cv_model_pair(X_mat, m_v, w_v, e_ids, tb_folds, sub_dp) if tb_folds else None
+        co_res = evaluate_cv_model_pair(X_mat, m_v, w_v, e_ids, co_folds, sub_dp, m_distribution=m_distribution) if co_folds else None
+        tb_res = evaluate_cv_model_pair(X_mat, m_v, w_v, e_ids, tb_folds, sub_dp, m_distribution=m_distribution) if tb_folds else None
 
         # Decide primary validation mode per G1-20 Option 3(a):
         # Economy-level -> Time-Block decides in BOTH Tier 1 and Tier 2;
@@ -1689,6 +1883,8 @@ def evaluate_family_battery(
             n1=n1_placebo,
             k_max=k_max,
             n_total=n_total_placebo,
+            m_distribution=m_distribution,
+            fixed_m_dfs_by_fold=dec_res.get("fold_m_dfs"),
         )
 
         # Widest-of-three-spreads SE rule (Plan Section 0.3 line 152 & 180)
@@ -1710,10 +1906,15 @@ def evaluate_family_battery(
                     d_folds = build_company_split_folds(d_sub)
                     if d_folds:
                         d_dp = compute_realized_stratum_ipw_weights(
-                            sorted({e_ids[i] for i in d_idxs}), entity_master_rows, side="train_company"
+                            sorted({e_ids[i] for i in d_idxs}),
+                            entity_master_rows,
+                            side="train_company",
+                            feasible_pool_overrides=feasible_pool_overrides,
                         )["draw_prob_by_company"]
                         try:
-                            d_ev = evaluate_cv_model_pair(X_mat[d_idxs], m_v[d_idxs], w_v[d_idxs], [e_ids[i] for i in d_idxs], d_folds, d_dp)
+                            d_ev = evaluate_cv_model_pair(
+                                X_mat[d_idxs], m_v[d_idxs], w_v[d_idxs], [e_ids[i] for i in d_idxs], d_folds, d_dp, m_distribution=m_distribution
+                            )
                             decade_gains[dec_lbl] = {"gain_ipw": d_ev["gain_ipw"], "n_rows": len(d_idxs), "n_companies": d_ev["n_companies"]}
                         except ValueError:
                             pass
@@ -1729,7 +1930,7 @@ def evaluate_family_battery(
                 all_folds = build_company_split_folds(src_rows)
                 if all_folds:
                     try:
-                        m_ev = evaluate_cv_model_pair(miss_ind, all_m, all_w, all_e, all_folds, draw_prob_map)
+                        m_ev = evaluate_cv_model_pair(miss_ind, all_m, all_w, all_e, all_folds, draw_prob_map, m_distribution=m_distribution)
                         miss_diag_gain = m_ev["gain_ipw"]
                     except ValueError:
                         pass
@@ -1787,7 +1988,7 @@ def evaluate_family_battery(
     # Compute dynamic G1-24 delta_min = 10% of positive control excess gain (fallback 0.0043 if non-positive on long horizon)
     if pos_res.get("status") == "ok" and pos_res["excess_gain"] > 0.0:
         delta_min = float(delta_min_pct_of_pos_control) * float(pos_res["excess_gain"])
-        delta_min_source = f"{int(round(delta_min_pct_of_pos_control * 100))}pct_of_positive_control"
+        delta_min_source = f"{int(round(delta_min_pct_of_pos_control * 100))}pct_of_positive_control_excess_gain"
     else:
         delta_min = float(delta_min_fallback)
         delta_min_source = "fallback_reference_0.0043"
@@ -1867,16 +2068,23 @@ def evaluate_family_battery(
         form_dependent = False
         alt_verdict_label = "not_evaluated"
         if alt_r.get("status") == "ok":
+            alt_passes_p = exact_placebo_p_le(
+                alt_r["placebo"]["exceedances_b"],
+                alt_r["placebo"]["n_copies_used"],
+                1,
+                10 * max(1, len(exceedances_primary)),
+            )
             v_alt = assign_four_state_verdict(
                 alt_r["gain_deciding_ipw"],
                 alt_r["placebo"]["placebo_centre"],
                 alt_r["placebo"]["noise_floor_95"],
                 alt_r["se_effective"],
                 delta_min,
-                passes_fdr=(alt_r["placebo"]["exact_p_float"] <= 0.10 / max(1, len(exceedances_primary))),
+                passes_fdr=alt_passes_p,
             )
-            alt_verdict_label = v_alt["verdict"]
-            form_dependent = (v_alt["verdict"] != v_bh["verdict"])
+            alt_raw_verdict = v_alt["verdict"]
+            form_dependent = (alt_raw_verdict != v_bh["verdict"])
+            alt_verdict_label = "Exploratory signal (unadjusted)" if alt_raw_verdict == "Gain shown" else alt_raw_verdict
 
         # Per-stratum verdicts & hierarchical pooling (for strata with >= 5 companies; >= 30 flagged as meets_n_min)
         spec = CANDIDATE_SPEC_BY_ID[fid]
@@ -1896,28 +2104,37 @@ def evaluate_family_battery(
             s_eval = _evaluate_one_spec(spec, form_mode="primary", subset_rows=s_rows, stream_suffix=f"stratum_{sid[:8]}")
             if s_eval.get("status") != "ok":
                 continue
+            s_clears_floor = s_eval["gain_deciding_ipw"] > s_eval["placebo"]["noise_floor_95"]
+            s_clears_p = exact_placebo_p_le(
+                s_eval["placebo"]["exceedances_b"],
+                s_eval["placebo"]["n_copies_used"],
+                1,
+                20,
+            )
             sv = assign_four_state_verdict(
                 s_eval["gain_deciding_ipw"],
                 s_eval["placebo"]["placebo_centre"],
                 s_eval["placebo"]["noise_floor_95"],
                 s_eval["se_effective"],
                 delta_min,
-                passes_fdr=(s_eval["gain_deciding_ipw"] > s_eval["placebo"]["noise_floor_95"] and s_eval["placebo"]["exact_p_float"] <= 0.05),
+                passes_fdr=(s_clears_floor and s_clears_p),
             )
+            s_label = "Exploratory signal (unadjusted)" if sv["verdict"] == "Gain shown" else sv["verdict"]
             s_rec = {
                 "stratum_id": sid,
                 "n_companies": s_eval["n_companies"],
                 "meets_n_min_30": s_eval["n_companies"] >= 30,
                 "excess_gain": sv["excess_gain"],
                 "se_effective": s_eval["se_effective"],
-                "verdict": sv["verdict"],
+                "verdict": s_label,
+                "exploratory_unadjusted_signal": (sv["verdict"] == "Gain shown"),
             }
             stratum_verdicts.append(s_rec)
             pool_inputs_all.append({"stratum_id": sid, "theta_hat": sv["excess_gain"], "se": s_eval["se_effective"]})
             if s_eval["n_companies"] >= 30:
                 pool_inputs_ge30.append({"stratum_id": sid, "theta_hat": sv["excess_gain"], "se": s_eval["se_effective"]})
             if sid == "S00_very_complete":
-                vc_verdict = sv["verdict"]
+                vc_verdict = s_label
 
         pooling_ge30 = compute_adaptive_grid_bayes_pooling(pool_inputs_ge30, delta_min=delta_min) if len(pool_inputs_ge30) >= 2 else {"status": "fewer_than_2_strata_ge30", "n_strata": len(pool_inputs_ge30)}
         pooling_all_obs = compute_adaptive_grid_bayes_pooling(pool_inputs_all, delta_min=delta_min) if len(pool_inputs_all) >= 2 else {"status": "fewer_than_2_strata_obs", "n_strata": len(pool_inputs_all)}
@@ -1925,6 +2142,10 @@ def evaluate_family_battery(
 
         verdict_table[fid] = {
             "status": "ok",
+            "n_eff_kish": res_p["n_eff_kish"],
+            "n_eff_min": int(n_eff_min),
+            "meets_n_eff_min": res_p["n_eff_kish"] >= float(n_eff_min),
+            "frame_establishment_status": "established_for_frame" if res_p["n_eff_kish"] >= float(n_eff_min) else "not established for the frame",
             "formal_verdict_allowed": formal_verdict_allowed,
             "descriptive_tag": "" if formal_verdict_allowed else f"descriptive_only_below_{min_back_to_back_periods}_back_to_back_periods",
             "verdict_bh_primary": v_bh["verdict"] if formal_verdict_allowed else f"DESCRIPTIVE_ONLY ({v_bh['verdict']})",
@@ -1953,8 +2174,18 @@ def evaluate_family_battery(
             has_econ = any(CANDIDATE_SPEC_BY_ID[f]["level"] == "economy" for f in global_fams)
             use_folds = tb_all if (has_econ or tier == "tier2") else co_all
             section75_results["global_tw_us_scope"] = run_section75_candidate_ladder(
-                rows, global_fams, CANDIDATE_SPEC_BY_ID, use_folds, draw_prob_map,
-                tier=tier, repo_root=repo_root, comparison_name=f"{tier}_h{horizon_months}_global",
+                rows,
+                global_fams,
+                CANDIDATE_SPEC_BY_ID,
+                use_folds,
+                draw_prob_map,
+                tier=tier,
+                repo_root=repo_root,
+                comparison_name=f"{tier}_h{horizon_months}_global",
+                entity_master_rows=entity_master_rows,
+                min_common_companies=min_common_companies,
+                m_distribution=m_distribution,
+                feasible_pool_overrides=feasible_pool_overrides,
             )
         # US / SEC-covered scope (all testable families with >= 10 companies)
         us_fams = [f for f in fam_ids if primary_results.get(f, {}).get("n_companies", 0) >= 10]
@@ -1962,16 +2193,32 @@ def evaluate_family_battery(
             has_econ = any(CANDIDATE_SPEC_BY_ID[f]["level"] == "economy" for f in us_fams)
             use_folds = tb_all if (has_econ or tier == "tier2") else co_all
             section75_results["us_sec_covered_scope"] = run_section75_candidate_ladder(
-                rows, us_fams, CANDIDATE_SPEC_BY_ID, use_folds, draw_prob_map,
-                tier=tier, repo_root=repo_root, comparison_name=f"{tier}_h{horizon_months}_us_sec",
+                rows,
+                us_fams,
+                CANDIDATE_SPEC_BY_ID,
+                use_folds,
+                draw_prob_map,
+                tier=tier,
+                repo_root=repo_root,
+                comparison_name=f"{tier}_h{horizon_months}_us_sec",
+                entity_master_rows=entity_master_rows,
+                min_common_companies=min_common_companies,
+                m_distribution=m_distribution,
+                feasible_pool_overrides=feasible_pool_overrides,
             )
 
+    model_story_label = (
+        "Option 2A Student-t(m) + independent Hurdle-LogNormal(w) [G1-10 + D-05 Option A, natural log ln]"
+        if m_distribution == "student_t"
+        else "Gaussian(m) + Hurdle-LogNormal(w) [D-05 Option A, natural log ln]"
+    )
     return {
         "status": "ok",
         "tier": tier,
         "horizon_months": int(horizon_months),
         "cutoff_month": cutoff_month,
-        "model_story": "Gaussian(m) + Hurdle-LogNormal(w) [D-05 Option A, natural log ln]",
+        "m_distribution": m_distribution,
+        "model_story": model_story_label,
         "primary_fdr_rule": "BH_10pct_exact_Fraction [D-03 primary]; BY_10pct_exact_Fraction [D-03 diagnostic]",
         "winner_selection_rule": "cheapest_within_50pct_bound_ladder (z=0.67448975) [D-04 / G1-19]",
         "m_primary": m_primary,
@@ -2012,18 +2259,6 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
     macro_mask_col = "macro_tier1_masked_2018" if cutoff_month == "2018-12" else "macro_tier1_masked_2022"
     fund_mask_col = "fund_tier1_masked_2018" if cutoff_month == "2018-12" else "fund_tier1_masked_2022"
 
-    macro_cols = {
-        "cbpol_rate", "us_fedfunds_rate", "us_10y_cmt_yield", "us_yield_curve_10y_3m", "ea_10y_yield",
-        "cpi_12m_pct_bis", "us_pce_12m_pct", "imf_cpi_annual_pct", "bis_credit_priv_gdp_adj_a",
-        "bis_credit_gap_adj_a", "bis_dsr_priv", "imf_gov_debt_gdp", "imf_real_gdp_growth",
-        "imf_current_account_gdp", "us_rdpi_12m_pct", "us_corp_profits_12m_pct", "us_unemp_rate",
-        "us_ip_12m_pct", "us_m2_12m_pct", "bis_real_eer_broad", "bis_spp_yoy_pct",
-    }
-    fund_cols = {
-        "real_2025_usd_mcap_fx", "book_to_market", "operating_margin", "roa",
-        "debt_to_assets", "debt_ex_op_lease_to_assets_ex_rou", "capex_to_assets",
-    }
-
     rows = []
     status_counts = {}
     with open(tsv_path, encoding="utf-8", newline="") as fh:
@@ -2047,11 +2282,13 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
                 row["input_period_end"] = max([x for x in (m_end, f_end) if x], default="")
             else:
                 if row.get(macro_mask_col) == "period_ends_after_cutoff":
-                    for c in macro_cols:
-                        row[c] = ""
+                    for c in TIER1_MASK_MACRO_COLS:
+                        if c in row:
+                            row[c] = ""
                 if row.get(fund_mask_col) == "period_ends_after_cutoff":
-                    for c in fund_cols:
-                        row[c] = ""
+                    for c in TIER1_MASK_FIRM_COLS:
+                        if c in row:
+                            row[c] = ""
                 # For Tier 1 loader validation: any remaining unmasked input must end <= cutoff
                 if row.get(macro_mask_col) == "period_ends_after_cutoff" or row.get(fund_mask_col) == "period_ends_after_cutoff":
                     row["status_flag"] = "period_ends_after_cutoff"
@@ -2073,18 +2310,38 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
 def run_evaluate_value(paths, config, argv, confirm_fn=None):
     """Stage 3 / Stage 5 `evaluate-value` CLI handler: enforces frozen Gate 1 config, D-02 `m_primary` pre-registration lock, retain-by-default, gated open-training access, and zero individual price printing."""
     eff_config = dict(config)
+    g2_ref_sha = str(config.get("gate1_parameters_v2_sha256") or "").strip()
     g1_ref_sha = str(config.get("gate1_parameters_v1_sha256") or "").strip()
-    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
-    if g1_ref_sha and g1_param_path.is_file():
-        actual_sha = sha256_file(g1_param_path)
-        if actual_sha != g1_ref_sha:
-            print(f"refused\tgate1_parameters_v1.json SHA-256 mismatch: expected {g1_ref_sha}, got {actual_sha}")
+    cfg_file_raw = str(config.get("_config_file") or "").strip()
+    if g2_ref_sha:
+        base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
+        expected_g1_sha = g2_ref_sha
+    elif g1_ref_sha:
+        base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+        expected_g1_sha = g1_ref_sha
+    else:
+        if cfg_file_raw and Path(cfg_file_raw).is_file():
+            base_g1_path = Path(cfg_file_raw)
+        elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
+        else:
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+        expected_g1_sha = ""
+
+    if expected_g1_sha:
+        if not base_g1_path.is_file():
+            print(f"refused\tMissing referenced frozen lock file: {base_g1_path.name}")
             return 2
-        g1_doc = json.loads(g1_param_path.read_text(encoding="utf-8"))
-        merged_decisions = dict(g1_doc.get("decisions", {}))
-        merged_decisions.update(config.get("decisions", {}))
-        eff_config["decisions"] = merged_decisions
-        eff_config["frozen"] = bool(g1_doc.get("frozen", False) and config.get("frozen", False))
+        actual_sha = sha256_file(base_g1_path)
+        if actual_sha != expected_g1_sha:
+            print(f"refused\t{base_g1_path.name} SHA-256 mismatch: expected {expected_g1_sha}, got {actual_sha}")
+            return 2
+        g1_doc = json.loads(base_g1_path.read_text(encoding="utf-8"))
+        try:
+            eff_config = merge_frozen_gate1_with_addon_config(g1_doc, config)
+        except LockViolationError as exc:
+            print(f"refused\t{exc}")
+            return 2
     err = _check_gate1_config_present(eff_config)
     config = eff_config
     stage_tag = str(config.get("stage") or "stage3").strip().lower()
@@ -2165,9 +2422,20 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
             print(f"refused\tCutoff {cutoff_month} requires explicit OPEN_2019_2022 authorization in opening_ledger.tsv (G1-17).")
             return 2
 
-    master_seed = str(config.get("decisions", {}).get("G1-05_locked_split", {}).get("master_seed") or config.get("seed", "20261211"))
-    g1_22 = config.get("decisions", {}).get("G1-22_placebo_protocol", {})
-    g1_24 = config.get("decisions", {}).get("G1-24_thresholds_and_tolerances", {})
+    decisions_map = config.get("decisions", {})
+    master_seed = str(decisions_map.get("G1-05_locked_split", {}).get("master_seed") or config.get("seed", "20261211"))
+    g1_03 = decisions_map.get("G1-03_frame_definition", {})
+    g1_10 = decisions_map.get("G1-10_baseline_model_and_modularity", {})
+    g1_22 = decisions_map.get("G1-22_placebo_protocol", {})
+    g1_23 = decisions_map.get("G1-23_unsampled_stratum_prior", {})
+    g1_24 = decisions_map.get("G1-24_thresholds_and_tolerances", {})
+    m_dist = str(g1_10.get("m_distribution", "normal")).strip() or "normal"
+    s05_override_raw = g1_03.get("s05_feasible_pool_override")
+    feasible_pool_overrides = s05_override_raw if isinstance(s05_override_raw, dict) else None
+    g1_23_bar = float(g1_23.get("coverage_bar", 0.88))
+    g1_23_draws = int(g1_23.get("draws", 40_000))
+    n_eff_min = int(g1_24.get("n_eff_min", 30))
+    min_common_cos = int(g1_24.get("section75_min_common_companies", 15))
     k_max = int(g1_22.get("k_max", DEFAULT_K_MAX))
     min_b2b = int(g1_24.get("min_back_to_back_periods", 3))
     fdr_text = f"{float(g1_24.get('bh_fdr', 0.10)):.2f}"
@@ -2210,6 +2478,10 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
             fdr_level_text=fdr_text,
             run_section75=True,
             repo_root=paths["repo_root"],
+            m_distribution=m_dist,
+            n_eff_min=n_eff_min,
+            min_common_companies=min_common_cos,
+            feasible_pool_overrides=feasible_pool_overrides,
         )
         res["load_meta"] = load_meta
         cell_reports[cell_key] = res
@@ -2302,6 +2574,8 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
                 "family_class_section74": vt.get("family_class_section74", ""),
                 "form_dependent": str(vt.get("form_dependent", "")),
                 "formal_verdict_allowed": str(vt.get("formal_verdict_allowed", "")),
+                "n_eff_kish": f"{det['n_eff_kish']:.3f}" if "n_eff_kish" in det else "",
+                "frame_establishment_status": vt.get("frame_establishment_status", ""),
             })
 
     # Optional real-SE G1-23 coverage verification on measured primary-cell stratum SEs
@@ -2317,7 +2591,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
             if len(stratum_se_lists) >= 3:
                 s_vec = [sorted(v)[len(v) // 2] for _, v in sorted(stratum_se_lists.items())]
                 real_se_checks[ckey] = verify_g1_23_coverage_on_ses(
-                    s_vec, draws=40_000, bar=0.88, master_seed=master_seed, stream_name=f"g1_23_real_se|{ckey}"
+                    s_vec, draws=g1_23_draws, bar=g1_23_bar, master_seed=master_seed, stream_name=f"g1_23_real_se|{ckey}"
                 )
 
     full_report = {
@@ -2326,6 +2600,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         "stage": stage_tag,
         "cutoff_month": cutoff_month,
         "master_seed": master_seed,
+        "m_distribution": m_dist,
         "m_primary_total": m_primary_total,
         "n_total_placebo_target": n_total_target,
         "unified_bh_primary": unified_bh,
@@ -2343,6 +2618,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         "placebo_centre", "noise_floor_95", "excess_gain", "se_effective",
         "exact_p_float", "n_copies_used", "verdict_bh_primary", "verdict_by_diagnostic",
         "bh_by_disagree", "family_class_section74", "form_dependent", "formal_verdict_allowed",
+        "n_eff_kish", "frame_establishment_status",
     ]
     with open(verdict_tsv_path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=verdict_cols, delimiter="\t", lineterminator="\n")
@@ -2351,26 +2627,30 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
             w.writerow(vr)
 
     today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    try:
+        rel_verdict_path = str(verdict_tsv_path.relative_to(paths["repo_root"]))
+    except ValueError:
+        rel_verdict_path = verdict_tsv_path.relative_to(paths["processed_dir"]).as_posix()
     append_dataset_index_row(
         paths["dataset_index"],
         {
             "dataset_id": f"{stage_tag}_evaluate_value_verdicts",
             "stage": f"{stage_tag} (evaluate-value)",
-            "relative_path": str(verdict_tsv_path.relative_to(paths["repo_root"])),
+            "relative_path": rel_verdict_path,
             "row_count": str(len(verdict_rows_tsv)),
             "sha256": sha256_file(verdict_tsv_path),
             "fetch_date": today,
             "keeping_class": "keep",
-            "notes": f"Open training-side ({cutoff_month}) evaluate-value verdicts (BH 10% primary + BY 10% diagnostic, Hurdle-LogNormal, zero locked test)",
+            "notes": f"Open training-side ({cutoff_month}) evaluate-value verdicts (BH 10% primary + BY 10% diagnostic, {m_dist}(m)+Hurdle-LogNormal(w), zero locked test)",
         },
     )
 
-    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     summary_safe = {
         "segment": "evaluate-value",
         "stage": stage_tag,
         "status": "HALTED_POSITIVE_CONTROL_FAILED" if halted_cells else "ok",
         "cutoff_month": cutoff_month,
+        "m_distribution": m_dist,
         "m_primary_total": m_primary_total,
         "n_total_placebo_target": n_total_target,
         "cells_evaluated": len(cell_reports),
@@ -2385,7 +2665,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         repo_root=paths["repo_root"],
         input_paths=(entity_master_path, tier1_path, tier2_path),
         output_paths=(report_path, verdict_tsv_path),
-        parameters_file=g1_param_path if g1_param_path.is_file() else None,
+        parameters_file=base_g1_path if base_g1_path.is_file() else None,
         summary=summary_safe,
     )
     write_run_record(paths["run_records_dir"] / f"{stage_tag}_evaluate-value_run_record.json", rec)

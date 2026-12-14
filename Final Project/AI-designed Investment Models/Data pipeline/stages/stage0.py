@@ -748,6 +748,122 @@ def _compute_verify_pipeline_checks(paths, seed_text):
     _ = make_named_rng(seed_text, "extra_new_stream").random()
     s1_b = [make_named_rng(seed_text, "sampling_draw").random() for _ in range(5)]
     checks["named_streams_independent_ok"] = s1_a == s1_b
+
+    # DEF-06: Frozen Gate 1 lock add-on merge refuses altered or omitted nested keys
+    from core.locks import merge_frozen_gate1_with_addon_config
+    g_base = {"frozen": True, "decisions": {"G1-05": {"seed": "20261211", "k": 5}}}
+    refused_alt = False
+    try:
+        merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "decisions": {"G1-05": {"seed": "999", "k": 5}}})
+    except LockViolationError:
+        refused_alt = True
+    refused_omit = False
+    try:
+        merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}}})
+    except LockViolationError:
+        refused_omit = True
+    checks["def06_frozen_override_refused"] = refused_alt and refused_omit
+
+    # DEF-09: Canonical Tier 1 post-cutoff mask exports include all Stage 4 macro + firm columns (except anchor_basis_used)
+    from stages.stage3_align import STAGE4_ALIGNED_MACRO_COLS, TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
+    checks["def09_tier1_mask_includes_stage4_cols"] = (
+        len(TIER1_MASK_MACRO_COLS) == 78
+        and len(TIER1_MASK_FIRM_COLS) == 33
+        and all(c in TIER1_MASK_MACRO_COLS for c in STAGE4_ALIGNED_MACRO_COLS)
+        and "raw_unadj_mcap_local" in TIER1_MASK_FIRM_COLS
+        and "anchor_basis_used" not in TIER1_MASK_FIRM_COLS
+    )
+
+    # DEF-04: Parameterized realized IPW feasible-pool override check (default S05=211 untouched)
+    from core.scoring import (
+        compute_realized_stratum_ipw_weights,
+        exact_placebo_p_le,
+        select_winner_cheapest_within_50pct_bound,
+    )
+    sim_em = (
+        [{"entity_id": f"E{i:03d}", "sampling_stratum_id": "S05_rest", "side": "train_company"} for i in range(211)]
+        + [{"entity_id": f"B{i:03d}", "sampling_stratum_id": "S01_a", "side": "train_company"} for i in range(100)]
+    )
+    def_ipw = compute_realized_stratum_ipw_weights(["E000", "B000"], sim_em, side="train_company")
+    ov_ipw = compute_realized_stratum_ipw_weights(
+        ["E000", "B000"],
+        sim_em,
+        side="train_company",
+        feasible_pool_overrides={"S05_rest": {"n_side_pool": 161, "n_frame_total": 201}},
+    )
+    checks["def04_s05_feasible_pool_override_ok"] = (
+        abs(def_ipw["ipw_weight_by_company"]["E000"] - 211.0) < 1e-12
+        and abs(ov_ipw["ipw_weight_by_company"]["E000"] - 161.0) < 1e-12
+        and abs(ov_ipw["ipw_weight_by_company"]["B000"] - 100.0) < 1e-12
+    )
+
+    # DEF-11: Paired time-block SE floor active for Section 7.5 economy-containing sets
+    tb_cands = [
+        {"model_id": "A_best", "cost_rank": 3, "n_families": 2, "company_means": {"E000": -0.50, "B000": -0.50}, "fold_ipw_scores": [-0.30, -0.70, -0.50]},
+        {"model_id": "B_cheap", "cost_rank": 1, "n_families": 1, "company_means": {"E000": -0.60, "B000": -0.60}, "fold_ipw_scores": [-0.60, -0.30, -0.90]},
+    ]
+    tb_dp = {"E000": 0.5, "B000": 0.5}
+    sel_co = select_winner_cheapest_within_50pct_bound(tb_cands, tb_dp, use_time_block_se_floor=False)
+    sel_tb = select_winner_cheapest_within_50pct_bound(tb_cands, tb_dp, use_time_block_se_floor=True)
+    b_row_co = [r for r in sel_co["ladder_table"] if r["model_id"] == "B_cheap"][0]
+    b_row_tb = [r for r in sel_tb["ladder_table"] if r["model_id"] == "B_cheap"][0]
+    checks["def11_paired_time_block_se_and_floor_ok"] = (
+        b_row_co["paired_se"] < 1e-9
+        and sel_co["winner_model_id"] == "A_best"
+        and b_row_tb["paired_se"] > 0.20
+        and sel_tb["winner_model_id"] == "B_cheap"
+    )
+
+    # DEF-12: Exact rational Fraction boundary check for secondary tests
+    checks["def12_exact_rational_secondary_p_ok"] = (
+        exact_placebo_p_le(4, 99, 1, 20) is True
+        and exact_placebo_p_le(5, 99, 1, 20) is False
+    )
+
+    # DEF-07: Error run-record writer and generalizable dirty-tree check present
+    from core.run_record import current_git_pipeline_untracked, current_git_working_tree_dirty, write_error_run_record
+    checks["def07_dirty_and_error_record_support_ok"] = (
+        callable(write_error_run_record)
+        and callable(current_git_working_tree_dirty)
+        and callable(current_git_pipeline_untracked)
+    )
+
+    # DEF-02: Option 2A Student-t PX-EM single vs batched parity (< 1e-11 when numpy/scipy available)
+    from stages.stage3_evaluate import _fit_student_t_em_fixed_df, fit_hurdle_lognormal_joint
+    t_parity_ok = False
+    try:
+        import numpy as np
+        import scipy.stats  # noqa: F401
+        rng = np.random.default_rng(20261211)
+        A = np.column_stack([np.ones(40), rng.normal(0.0, 1.0, (40, 2))])
+        m_sim = A @ np.array([0.01, 0.02, -0.01]) + rng.standard_t(3.0, 40) * 0.05
+        b1, s1 = _fit_student_t_em_fixed_df(A, m_sim, 3.5)
+        bB, sB = _fit_student_t_em_fixed_df(A[None, ...], m_sim, 3.5)
+        mod_t = fit_hurdle_lognormal_joint(A[:, 1:], m_sim, np.full(40, 0.05), m_distribution="student_t")
+        t_parity_ok = (
+            float(np.max(np.abs(b1 - bB[0]))) < 1e-11
+            and abs(float(s1) - float(sB[0])) < 1e-11
+            and mod_t["m_distribution"] == "student_t"
+        )
+    except ImportError:
+        t_parity_ok = callable(_fit_student_t_em_fixed_df) and callable(fit_hurdle_lognormal_joint)
+    checks["def02_student_t_em_and_batched_parity_ok"] = bool(t_parity_ok)
+
+    # DEF-13 & v2 Lock: Gate 1 v2 parameter lock enforces strict 0.88 bar, Option 2A Student-t(m), and n_eff_min=30
+    import json
+    from stages.stage3_evaluate import verify_g1_23_coverage_on_ses
+    v2_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
+    if not v2_path.is_file():
+        v2_path = Path(__file__).resolve().parent.parent / "gate1_parameters_v2.json"
+    v2_doc = json.loads(v2_path.read_text(encoding="utf-8")) if v2_path.is_file() else {}
+    v2_dec = v2_doc.get("decisions", {})
+    checks["def13_g1_23_strict_bar_and_v2_lock_ok"] = (
+        bool(v2_doc.get("frozen", False))
+        and v2_dec.get("G1-10_baseline_model_and_modularity", {}).get("m_distribution") == "student_t"
+        and bool(v2_dec.get("G1-23_unsampled_stratum_prior", {}).get("strict_bar_no_mc_slack", False))
+        and int(v2_dec.get("G1-24_thresholds_and_tolerances", {}).get("n_eff_min", 0)) == 30
+        and callable(verify_g1_23_coverage_on_ses)
+    )
     return checks
 
 
@@ -866,6 +982,103 @@ def run_replay_run(paths, config, argv):
             output_paths=[paths["download_index"], paths["dataset_index"]],
             summary=replayed_summary,
         )
+    elif seg in ("align-entries", "evaluate-value"):
+        import contextlib
+        import io
+        import json
+        import shutil
+        import tempfile
+        from stages.stage3_align import run_align_entries
+        from stages.stage3_evaluate import run_evaluate_value
+
+        cmd_argv = list(expected.get("command_argv", []))
+        cfg_arg = ""
+        stage_arg = str(expected.get("summary", {}).get("stage") or config.get("stage") or "stage3")
+        for idx_a, tok in enumerate(cmd_argv):
+            if tok == "--config" and idx_a + 1 < len(cmd_argv):
+                cfg_arg = str(cmd_argv[idx_a + 1])
+            elif tok.startswith("--config="):
+                cfg_arg = tok.split("=", 1)[1]
+            elif tok == "--stage" and idx_a + 1 < len(cmd_argv):
+                stage_arg = str(cmd_argv[idx_a + 1])
+            elif tok.startswith("--stage="):
+                stage_arg = tok.split("=", 1)[1]
+
+        if cfg_arg:
+            cfg_p = Path(cfg_arg) if Path(cfg_arg).is_absolute() else (paths["repo_root"] / cfg_arg)
+        elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
+            cfg_p = paths["pipeline_dir"] / "gate1_parameters_v2.json"
+        else:
+            cfg_p = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+
+        loaded_cfg = json.loads(cfg_p.read_text(encoding="utf-8")) if cfg_p.is_file() else {}
+        replay_cfg = dict(
+            loaded_cfg,
+            seed=seed_text,
+            stage=stage_arg,
+            overwrite=True,
+            overwrite_mode="direct",
+            dry_run=False,
+            _config_file=str(cfg_p.resolve()) if cfg_p.is_file() else "",
+        )
+
+        with tempfile.TemporaryDirectory(prefix="pai_replay_") as td:
+            tmp_root = Path(td)
+            tmp_processed = tmp_root / "processed"
+            tmp_locks = tmp_processed / "locks"
+            tmp_locks.mkdir(parents=True, exist_ok=True)
+            for lock_name in ("entity_master_v1.tsv", "calendar_master_v1.tsv", "opening_ledger.tsv"):
+                src_l = paths["processed_dir"] / "locks" / lock_name
+                if src_l.is_file():
+                    shutil.copy2(src_l, tmp_locks / lock_name)
+            if seg == "evaluate-value":
+                tmp_aligned = tmp_processed / "aligned_base"
+                tmp_aligned.mkdir(parents=True, exist_ok=True)
+                for al_name in ("aligned_tier1_train.tsv", "aligned_tier2_train.tsv"):
+                    src_a = paths["processed_dir"] / "aligned_base" / al_name
+                    if src_a.is_file():
+                        shutil.copy2(src_a, tmp_aligned / al_name)
+
+            replay_paths = dict(
+                paths,
+                processed_dir=tmp_processed,
+                run_records_dir=tmp_processed / "run_records",
+                dataset_index=tmp_root / "Dataset index.tsv",
+            )
+            replay_paths["dataset_index"].write_text(
+                "dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n",
+                encoding="utf-8",
+            )
+            sink_out = io.StringIO()
+            with contextlib.redirect_stdout(sink_out):
+                if seg == "align-entries":
+                    rc = run_align_entries(replay_paths, replay_cfg, cmd_argv)
+                    rec_file = replay_paths["run_records_dir"] / "align-entries_run_record.json"
+                else:
+                    rc = run_evaluate_value(replay_paths, replay_cfg, cmd_argv)
+                    rec_file = replay_paths["run_records_dir"] / f"{stage_arg}_evaluate-value_run_record.json"
+
+            if rc != 0 or not rec_file.is_file():
+                replayed = {
+                    "segment": seg,
+                    "seed_text": seed_text,
+                    "parameters_sha256": expected.get("parameters_sha256", ""),
+                    "summary": {"status": "replay_failed", "exit_code": rc},
+                }
+            else:
+                replayed = load_run_record(rec_file)
+                try:
+                    canon_proc_rel = paths["processed_dir"].resolve().relative_to(paths["repo_root"].resolve()).as_posix()
+                except ValueError:
+                    canon_proc_rel = "processed"
+                name_to_canon = {
+                    p.name: f"{canon_proc_rel}/{p.relative_to(tmp_processed).as_posix()}"
+                    for p in tmp_processed.rglob("*")
+                    if p.is_file()
+                }
+                for hkey in ("inputs_sha256", "outputs_sha256"):
+                    if isinstance(replayed.get(hkey), dict):
+                        replayed[hkey] = {name_to_canon.get(k, k): v for k, v in replayed[hkey].items()}
     else:
         print(f"warning\treplay-run does not yet have an automated replay runner for segment {seg!r}; not blocking")
         return 0

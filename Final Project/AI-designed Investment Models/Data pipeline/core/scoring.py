@@ -48,12 +48,20 @@ def invert_midpoint_and_gap_target(m_direction, w_gap):
     return m + 0.5 * w_clamped, m - 0.5 * w_clamped
 
 
-def compute_realized_stratum_ipw_weights(observed_entity_ids, entity_master_rows, *, side="train_company", weight_basis="train"):
+def compute_realized_stratum_ipw_weights(
+    observed_entity_ids,
+    entity_master_rows,
+    *,
+    side="train_company",
+    weight_basis="train",
+    feasible_pool_overrides=None,
+):
     """Computes realized stratum inclusion probabilities and IPW weights strictly from the companies ACTUALLY observed/scored (fixes partial-batch weight bias S-6 and clarifies N_h/n_h vs R_h/n_h per Section 5.11).
 
     `weight_basis`:
       - 'train' (default): w_i = R_h / n_obs_h (inverse realized draw probability within the stratum's `side` pool).
       - 'frame':           w_i = N_h / n_obs_h (weights directly to whole-frame stratum size N_h; differs from 'train' by <= 0.52% across the 26 strata due to half-up test rounding).
+    `feasible_pool_overrides`: optional `{stratum_id: {"n_side_pool": int, "n_frame_total": int}}` overriding raw master counts when a feasible pre-source-date pool adjustment is explicitly requested.
     Returns realized `draw_prob_by_company`, `ipw_weight_by_company`, covered/missing strata lists, covered frame share, and an explicit scope notice whenever any stratum has zero observed companies. Pure function.
     """
     if weight_basis not in ("train", "frame"):
@@ -90,11 +98,23 @@ def compute_realized_stratum_ipw_weights(observed_entity_ids, entity_master_rows
     draw_prob_by_company = {}
     ipw_weight_by_company = {}
     stratum_details = {}
+    overrides = feasible_pool_overrides if isinstance(feasible_pool_overrides, dict) else {}
+    effective_side_counts = dict(stratum_side_counts)
+    effective_frame_counts = dict(stratum_frame_counts)
+    for sid, ov in overrides.items():
+        if sid in effective_side_counts and isinstance(ov, dict):
+            if "n_side_pool" in ov:
+                effective_side_counts[sid] = int(ov["n_side_pool"])
+            if "n_frame_total" in ov:
+                effective_frame_counts[sid] = int(ov["n_frame_total"])
+
     for sid in covered_strata:
         eids = obs_by_stratum[sid]
         n_obs = len(eids)
-        r_h = stratum_side_counts[sid]
-        n_h = stratum_frame_counts[sid]
+        r_h = effective_side_counts[sid]
+        n_h = effective_frame_counts[sid]
+        if r_h < n_obs or n_h < n_obs:
+            raise ValueError(f"Stratum {sid!r} pool override (r_h={r_h}, n_h={n_h}) cannot be below n_observed={n_obs}")
         denom = float(r_h if weight_basis == "train" else n_h)
         p_realized = n_obs / denom
         w_realized = denom / n_obs
@@ -105,14 +125,15 @@ def compute_realized_stratum_ipw_weights(observed_entity_ids, entity_master_rows
             "n_observed": n_obs,
             "n_side_pool": r_h,
             "n_frame_total": n_h,
+            "pool_overridden": sid in overrides,
             "realized_draw_prob": p_realized,
             "realized_ipw_weight": w_realized,
         }
 
-    total_side = sum(stratum_side_counts.values())
-    covered_side = sum(stratum_side_counts[s] for s in covered_strata)
-    total_frame = sum(stratum_frame_counts.values())
-    covered_frame = sum(stratum_frame_counts[s] for s in covered_strata)
+    total_side = sum(effective_side_counts.values())
+    covered_side = sum(effective_side_counts[s] for s in covered_strata)
+    total_frame = sum(effective_frame_counts.values())
+    covered_frame = sum(effective_frame_counts[s] for s in covered_strata)
     is_partial = len(missing_strata) > 0
     scope_statement = (
         f"Partial-frame estimate covering {len(covered_strata)}/{len(all_strata)} strata "
@@ -207,7 +228,39 @@ def compute_paired_score_difference_se(company_means_candidate, company_means_be
     return {"paired_diff": d_hat, "paired_se": math.sqrt(max(0.0, var_hat)), "n_common_companies": n}
 
 
-def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_company, z_bound=Z_50PCT_TWO_SIDED):
+def compute_paired_time_block_se(fold_scores_candidate, fold_scores_best):
+    """Computes across-fold paired standard error across >= 2 time blocks: sqrt((1 / (K * (K - 1))) * sum((d_k - d_bar)^2)). Pure function."""
+    cand_f = [float(x) for x in fold_scores_candidate]
+    best_f = [float(x) for x in fold_scores_best]
+    if len(cand_f) != len(best_f):
+        raise ValueError(f"fold_scores length mismatch: {len(cand_f)} vs {len(best_f)}")
+    k = len(cand_f)
+    if k < 2:
+        raise ValueError(f"Need at least 2 time-block folds for paired time-block SE, got {k}")
+    diffs = [a - b for a, b in zip(cand_f, best_f)]
+    d_bar = math.fsum(diffs) / k
+    var_block = math.fsum((d - d_bar) ** 2 for d in diffs) / (k - 1)
+    return {
+        "paired_diff": d_bar,
+        "paired_se_time_block": math.sqrt(max(0.0, var_block) / k),
+        "n_blocks": k,
+    }
+
+
+def exact_placebo_p_le(exceedances_b, n_copies, numerator, denominator):
+    """Evaluates (b + 1) / (N + 1) <= numerator / denominator strictly in exact rational Fractions. Pure function."""
+    if int(n_copies) < 1 or int(denominator) < 1:
+        raise ValueError(f"n_copies and denominator must be >= 1, got {n_copies}, {denominator}")
+    return Fraction(int(exceedances_b) + 1, int(n_copies) + 1) <= Fraction(int(numerator), int(denominator))
+
+
+def select_winner_cheapest_within_50pct_bound(
+    candidate_records,
+    draw_prob_by_company,
+    z_bound=Z_50PCT_TWO_SIDED,
+    *,
+    use_time_block_se_floor=False,
+):
     """Selects the winning model using the G1-19 cheapest-within-50%-bound ladder rule AND returns the strictly-highest-Score diagnostic separately.
 
     Each item in `candidate_records` is a dict with:
@@ -215,6 +268,7 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
       - `cost_rank` (float/int; lower is cheaper/simpler, e.g., collection cost / parameter count)
       - `company_means` (dict[entity_id -> mean log10 likelihood Score])
       - `n_families` (optional int, default 0; used as Plan line 521 exact-tie breaker after `cost_rank` and before alphabetical `model_id`)
+      - `fold_ipw_scores` (optional list[float]; required when `use_time_block_se_floor=True` on economy-containing candidate sets so `paired_se = max(paired_se_company, paired_se_time_block)`)
 
     Enforces G1-19 identical-company-set invariant across ALL candidates (raises ValueError if any candidate's company set differs).
     Exact-tie precedence (Version 4 Section 7.5 line 521):
@@ -252,6 +306,7 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
             "n_families": int(rec.get("n_families", 0)),
             "ipw_score": ipw_score,
             "company_means": cmeans,
+            "fold_ipw_scores": list(rec.get("fold_ipw_scores", [])),
         })
 
     # Step 1: Strictly highest mean log10 likelihood Score (diagnostic only; Plan line 521 tie order: lowest cost -> fewest families -> alphabetical A..Z)
@@ -262,12 +317,18 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
     tied = []
     for rec in scored:
         if rec["model_id"] == best["model_id"]:
-            d_hat, se_hat, inside = 0.0, 0.0, True
+            d_hat, se_co, se_tb, se_hat, inside = 0.0, 0.0, (0.0 if use_time_block_se_floor else None), 0.0, True
         else:
             pair = compute_paired_score_difference_se(
                 rec["company_means"], best["company_means"], draw_prob_by_company, require_identical_sets=True
             )
-            d_hat, se_hat = pair["paired_diff"], pair["paired_se"]
+            d_hat, se_co = pair["paired_diff"], pair["paired_se"]
+            se_tb = None
+            if use_time_block_se_floor and len(rec["fold_ipw_scores"]) >= 2 and len(best["fold_ipw_scores"]) == len(rec["fold_ipw_scores"]):
+                se_tb = compute_paired_time_block_se(rec["fold_ipw_scores"], best["fold_ipw_scores"])["paired_se_time_block"]
+                se_hat = max(se_co, se_tb)
+            else:
+                se_hat = se_co
             inside = abs(d_hat) <= float(z_bound) * se_hat
         row = {
             "model_id": rec["model_id"],
@@ -275,6 +336,8 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
             "n_families": rec["n_families"],
             "ipw_score": rec["ipw_score"],
             "paired_diff_vs_best": d_hat,
+            "paired_se_company": se_co,
+            "paired_se_time_block": se_tb,
             "paired_se": se_hat,
             "bound_50pct": float(z_bound) * se_hat,
             "inside_50pct_tie_band": inside,
@@ -287,6 +350,7 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
     winner = min(tied, key=lambda r: (r["cost_rank"], r["n_families"], -r["ipw_score"], r["model_id"]))
     return {
         "winner_selection_rule": "cheapest_within_50pct_bound_ladder",
+        "use_time_block_se_floor": bool(use_time_block_se_floor),
         "winner_model_id": winner["model_id"],
         "winner_ipw_score": winner["ipw_score"],
         "winner_cost_rank": winner["cost_rank"],

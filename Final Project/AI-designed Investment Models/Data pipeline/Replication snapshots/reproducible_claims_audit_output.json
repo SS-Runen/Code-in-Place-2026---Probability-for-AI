@@ -5,10 +5,10 @@
     "registry_status_counts": {
       "blocked_awaiting_student": 1,
       "excluded_by_terms": 12,
-      "fallback_no_requests": 1,
-      "terms_verified_ready": 17
+      "fallback_no_requests": 2,
+      "terms_verified_ready": 23
     },
-    "registry_total_sources": 31,
+    "registry_total_sources": 38,
     "stage0_probes_non_ok": [
       "bea_dataset_list"
     ],
@@ -1647,7 +1647,7 @@
       },
       "methodological_clarifications": {
         "tier1_rer_distortion_note": "Method 2a/2b 0.0% figure measures ZERO added Real Exchange Rate (RER) distortion relative to local BIS CPI; local CPI itself still carries basket/splicing/substitution differences (e.g., 9.12% US CPI-U vs BEA PCE cumulative gap over 2000-2025).",
-        "tier2_twd_error_note": "Full 16-currency Tier-2 IMF-CPI vs BIS-CPI 12-month error distribution is 0.38% (CHF) to 2.15% (INR), median 0.74%, IQR 0.54%-0.89%. Earlier narrative text cited 0.59%-0.83% (CAD and CNY rows); exact full distribution is recorded here."
+        "tier2_twd_error_note": "Full 16-currency Tier-2 IMF-CPI vs BIS-CPI 12-month error distribution is 0.38% (CHF) to 2.15% (INR), median 0.74%, IQR 0.54%-0.88%. Earlier narrative text cited 0.59%-0.83% (CAD and CNY rows); exact full distribution is recorded here."
       },
       "tier2_imf_vs_bis_16_currency_summary": {
         "currencies": [
@@ -2026,55 +2026,63 @@
     "reused_primary_symbols_in_entity_master": 13,
     "stage3_align_entries_summary": {
       "dropped_out_of_window_rows": 16,
-      "entries_monthly_total": 25078,
-      "intra_month_split_hl_flagged": 266,
+      "entries_monthly_total": 27106,
+      "input_manifest_file_count": 2756,
+      "intra_month_split_hl_flagged": 282,
       "locked_test_companies_aligned": 0,
       "s9_filer_status_diff_2018": 0,
       "s9_filer_status_diff_2022": 0,
       "tier1_by_target_status": {
-        "observed_full_month": 24661,
-        "target_intra_month_split_unadjusted_hl": 266,
-        "target_missing_prior_month_anchor": 107,
-        "target_partial_month_excluded": 44
+        "observed_full_month": 26662,
+        "target_intra_month_split_unadjusted_hl": 282,
+        "target_missing_prior_month_anchor": 116,
+        "target_partial_month_excluded": 46
       },
-      "tier1_observed_full_month": 24661,
-      "tier1_rows_total": 25078,
+      "tier1_observed_full_month": 26662,
+      "tier1_rows_total": 27106,
       "tier2_by_target_status": {
-        "observed_full_month": 85737,
-        "target_delisted_during_hold": 2416,
-        "target_intra_month_split_unadjusted_hl": 814,
-        "target_partial_month_excluded": 22,
+        "observed_full_month": 92790,
+        "target_delisted_during_hold": 2659,
+        "target_intra_month_split_unadjusted_hl": 864,
+        "target_partial_month_excluded": 25,
         "target_price_source_unavailable": 300,
-        "target_sell_month_beyond_window": 11023
+        "target_sell_month_beyond_window": 11786
       },
-      "tier2_observed_full_month": 85737,
-      "tier2_rows_total": 100312,
-      "train_companies_aligned": 141,
-      "tw_companies_aligned": 120,
-      "tw_ex_events": 1413,
-      "twse_oct2008_flagged_rows": 65,
+      "tier2_observed_full_month": 92790,
+      "tier2_rows_total": 108424,
+      "train_companies_aligned": 148,
+      "tw_anchor_close_rows": 22805,
+      "tw_anchor_vwap_fallback_rows": 471,
+      "tw_bwibbu_months_loaded": 253,
+      "tw_companies_aligned": 127,
+      "tw_ex_events": 1537,
+      "tw_fmsrfk_neg_vwap_repaired": 378,
+      "tw_fmsrfk_rows_skipped": 5,
+      "tw_mi_index_months_loaded": 272,
+      "twse_oct2008_flagged_rows": 71,
+      "twt49u_json_parse_errors": 0,
       "us_companies_aligned": 21,
       "us_split_events": 13
     },
-    "total_fetched_monthly_rows_tw_plus_us": 25283,
+    "total_fetched_monthly_rows_tw_plus_us": 27127,
     "tw_by_stratum": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
         "active_or_delisted": "active",
-        "n_companies": 30,
-        "n_with_data": 30,
-        "total_months": 7915
+        "n_companies": 33,
+        "n_with_data": 33,
+        "total_months": 8740
       },
       "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on": {
         "active_or_delisted": "active",
-        "n_companies": 30,
-        "n_with_data": 30,
-        "total_months": 3159
+        "n_companies": 31,
+        "n_with_data": 31,
+        "total_months": 3353
       },
       "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000": {
         "active_or_delisted": "active",
-        "n_companies": 30,
-        "n_with_data": 30,
-        "total_months": 8248
+        "n_companies": 33,
+        "n_with_data": 33,
+        "total_months": 9073
       },
       "S05_rest|exchange_group=TW|active_or_delisted=delisted": {
         "active_or_delisted": "delisted",
@@ -2083,9 +2091,9 @@
         "total_months": 2115
       }
     },
-    "tw_companies_fetched_on_disk": 120,
-    "tw_fmsrfk_files_on_disk": 1921,
-    "tw_total_monthly_rows": 21437,
+    "tw_companies_fetched_on_disk": 127,
+    "tw_fmsrfk_files_on_disk": 2076,
+    "tw_total_monthly_rows": 23281,
     "twt49u_non_ok_years": {},
     "twt49u_total_events": 19112,
     "twt49u_years_ok": 24,

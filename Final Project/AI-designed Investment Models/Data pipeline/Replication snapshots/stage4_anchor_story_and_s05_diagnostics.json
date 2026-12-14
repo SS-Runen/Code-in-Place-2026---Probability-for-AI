@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T08:47:46Z",
+  "generated_at_utc": "2026-12-14T09:22:51Z",
   "master_seed": "20261211",
   "open_q1_h1_counts": {
     "n_companies": 132,
@@ -6155,6 +6155,4271 @@
     ]
   },
   "suite3_s05_weight_and_small_mlp": {
+    "dependent_tasks_deferred_until_post_point3": [
+      "Stage 5+ predictive neural-network / nonlinear architecture selection and hyperparameter bounds",
+      "Stage 5+ scale-coupled (m | w) and Hurdle-LogStudent-t(w) joint predictive model comparisons",
+      "Formal lock of S05=161 vs S05=211 in gate1_parameters pending student confirmation after non-lookahead clarification"
+    ],
+    "expanded_point3_option2a_benchmarks": {
+      "cross_market_tw_us": {
+        "features": [
+          "lag1_w_gap",
+          "lag1_m_direction",
+          "trailing_12m_div_yield",
+          "imf_cpi_annual_pct",
+          "imf_gov_debt_gdp",
+          "bis_real_eer_broad"
+        ],
+        "n_companies": 124,
+        "n_rows": 14733,
+        "n_s05_rows": 1525,
+        "splits": {
+          "company_split": {
+            "models": {
+              "intercept_baseline_normal": {
+                "active_mean_joint_score": 0.9143234979036124,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1549818291944276,
+                      "empirical": 0.6549818291944276,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0731829194427619,
+                      "empirical": 0.8731829194427619,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02557540884312537,
+                      "empirical": 0.9255754088431254,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0032101756511205837,
+                      "empirical": 0.9532101756511205,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.010972138098122364,
+                      "empirical": 0.9790278619018776,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1549818291944276,
+                  "mean_abs_cal_error_50_95": 0.06423758328285886,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 1.9729990068533035e-74,
+                  "pit_ks_stat": 0.08024745031818836,
+                  "pit_mean": 0.4987862850548492,
+                  "pit_sd": 0.2475621016845365,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04678982434887946,
+                  "tail_exceedance_99": 0.020972138098122373
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14528609244553048,
+                      "empirical": 0.6452860924455305,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06798343853933342,
+                      "empirical": 0.8679834385393335,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.022079685060747978,
+                      "empirical": 0.922079685060748,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0008586167107853537,
+                      "empirical": 0.9508586167107853,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.01267019615828413,
+                      "empirical": 0.9773298038417159,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14528609244553048,
+                  "mean_abs_cal_error_50_95": 0.05905195818909931,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 1.421053160197355e-69,
+                  "pit_ks_stat": 0.07345372094954358,
+                  "pit_mean": 0.49723695294943837,
+                  "pit_sd": 0.2506864555906698,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04914138328921469,
+                  "tail_exceedance_99": 0.02267019615828414
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.06131147540983606,
+                      "empirical": 0.5613114754098361,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.022950819672131084,
+                      "empirical": 0.8229508196721311,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008196721311475419,
+                      "empirical": 0.8918032786885246,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.019508196721311433,
+                      "empirical": 0.9304918032786885,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.027377049180327906,
+                      "empirical": 0.9626229508196721,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.06131147540983606,
+                  "mean_abs_cal_error_50_95": 0.0279918032786885,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00029452036724297186,
+                  "pit_ks_stat": 0.053663055363085466,
+                  "pit_mean": 0.4838182129833624,
+                  "pit_sd": 0.27590839300247744,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.06950819672131148,
+                  "tail_exceedance_99": 0.037377049180327915
+                },
+                "gain_vs_normal_base_161": 0.0,
+                "gain_vs_normal_base_211": 0.0,
+                "ipw_joint_s05_161": 0.831865372998574,
+                "ipw_joint_s05_211": 0.8205484786392566,
+                "m_rmse_pct_pts": 8.31790950820272,
+                "s05_delisted_mean_joint_score": 0.7056866475279558
+              },
+              "intercept_baseline_student_t": {
+                "active_mean_joint_score": 0.9747289977792268,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.011735311932162373,
+                      "empirical": 0.5117353119321624,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.004966686856450631,
+                      "empirical": 0.8049666868564507,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.0009691096305268765,
+                      "empirical": 0.9009691096305269,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0002574197456087779,
+                      "empirical": 0.9502574197456087,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.002353119321623298,
+                      "empirical": 0.9923531193216233,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.011735311932162373,
+                  "mean_abs_cal_error_50_95": 0.004482132041187165,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 0.018304686328037893,
+                  "pit_ks_stat": 0.01331711632572058,
+                  "pit_mean": 0.5027685619765574,
+                  "pit_sd": 0.28548869663987325,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.049742580254391267,
+                  "tail_exceedance_99": 0.007646880678376711
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.002545306454897145,
+                      "empirical": 0.5025453064548971,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0017918957442476513,
+                      "empirical": 0.7982081042557524,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.003441254327021026,
+                      "empirical": 0.896558745672979,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.002127876196293954,
+                      "empirical": 0.947872123803706,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0015156451503427482,
+                      "empirical": 0.9915156451503427,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.003441254327021026,
+                  "mean_abs_cal_error_50_95": 0.002476583180614944,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.3738198200778684,
+                  "pit_ks_stat": 0.0075180261812101135,
+                  "pit_mean": 0.5009323363908167,
+                  "pit_sd": 0.2883335948729917,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.052127876196294,
+                  "tail_exceedance_99": 0.00848435484965726
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.07704918032786884,
+                      "empirical": 0.42295081967213116,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.06032786885245911,
+                      "empirical": 0.7396721311475409,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0416393442622951,
+                      "empirical": 0.8583606557377049,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.022786885245901556,
+                      "empirical": 0.9272131147540984,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0057377049180328266,
+                      "empirical": 0.9842622950819672,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.07704918032786884,
+                  "mean_abs_cal_error_50_95": 0.05045081967213115,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00011582269291404675,
+                  "pit_ks_stat": 0.05643354242770826,
+                  "pit_mean": 0.485028816694776,
+                  "pit_sd": 0.31143682988611343,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0727868852459016,
+                  "tail_exceedance_99": 0.015737704918032835
+                },
+                "gain_vs_normal_base_161": 0.07999076105401175,
+                "gain_vs_normal_base_211": 0.08633222206150562,
+                "ipw_joint_s05_161": 0.9118561340525857,
+                "ipw_joint_s05_211": 0.9068807007007623,
+                "m_rmse_pct_pts": 8.31790950820272,
+                "s05_delisted_mean_joint_score": 0.7622852655583748
+              },
+              "ridge_linear_10_normal": {
+                "active_mean_joint_score": 0.9508592361597347,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14657783161720173,
+                      "empirical": 0.6465778316172017,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0731829194427619,
+                      "empirical": 0.8731829194427619,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02557540884312537,
+                      "empirical": 0.9255754088431254,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0028316172016960017,
+                      "empirical": 0.952831617201696,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0102150211992732,
+                      "empirical": 0.9797849788007268,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14657783161720173,
+                  "mean_abs_cal_error_50_95": 0.06204194427619625,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 1.4793521612268481e-68,
+                  "pit_ks_stat": 0.07700026171593055,
+                  "pit_mean": 0.4991645609424676,
+                  "pit_sd": 0.24812205459403022,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04716838279830404,
+                  "tail_exceedance_99": 0.02021502119927321
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.13714111178985955,
+                      "empirical": 0.6371411117898595,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06811918821692797,
+                      "empirical": 0.868119188216928,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.022351184415936975,
+                      "empirical": 0.922351184415937,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.00038349283920458,
+                      "empirical": 0.9503834928392045,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.012127197447906024,
+                      "empirical": 0.977872802552094,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.13714111178985955,
+                  "mean_abs_cal_error_50_95": 0.05699874431548227,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 3.222163284407828e-64,
+                  "pit_ks_stat": 0.07055475232307654,
+                  "pit_mean": 0.49744967977905913,
+                  "pit_sd": 0.25123186216297805,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.049616507160795464,
+                  "tail_exceedance_99": 0.022127197447906033
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.055409836065573814,
+                      "empirical": 0.5554098360655738,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0242622950819672,
+                      "empirical": 0.8242622950819672,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.005573770491803298,
+                      "empirical": 0.8944262295081967,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02081967213114755,
+                      "empirical": 0.9291803278688524,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.02868852459016391,
+                      "empirical": 0.9613114754098361,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.055409836065573814,
+                  "mean_abs_cal_error_50_95": 0.026516393442622965,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.0005242093875849323,
+                  "pit_ks_stat": 0.05187764960403063,
+                  "pit_mean": 0.4825971221355845,
+                  "pit_sd": 0.27626250978364064,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07081967213114759,
+                  "tail_exceedance_99": 0.03868852459016392
+                },
+                "gain_vs_normal_base_161": -0.014551719513070448,
+                "gain_vs_normal_base_211": -0.01489400997593924,
+                "ipw_joint_s05_161": 0.8173136534855034,
+                "ipw_joint_s05_211": 0.8056544686633175,
+                "m_rmse_pct_pts": 8.295522321684958,
+                "s05_delisted_mean_joint_score": 0.7452734630227313
+              },
+              "ridge_linear_10_student_t": {
+                "active_mean_joint_score": 1.0106327539468987,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01309812235009089,
+                      "empirical": 0.5130981223500909,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.003679588128406963,
+                      "empirical": 0.803679588128407,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.0013476680799515695,
+                      "empirical": 0.9013476680799516,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0006359781950333598,
+                      "empirical": 0.9506359781950333,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.002125984251968527,
+                      "empirical": 0.9921259842519685,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01309812235009089,
+                  "mean_abs_cal_error_50_95": 0.004690339188370696,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 0.02469354960428094,
+                  "pit_ks_stat": 0.012885015569860436,
+                  "pit_mean": 0.5030441332766953,
+                  "pit_sd": 0.2856927569858565,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.049364021804966685,
+                  "tail_exceedance_99": 0.007874015748031482
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0036313038756532467,
+                      "empirical": 0.5036313038756532,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.003285142197787305,
+                      "empirical": 0.7967148578022127,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0033055046494264717,
+                      "empirical": 0.8966944953505736,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0018563768411049564,
+                      "empirical": 0.948143623158895,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0013120206339509721,
+                      "empirical": 0.991312020633951,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0036313038756532467,
+                  "mean_abs_cal_error_50_95": 0.003019581890992995,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.5065260540628267,
+                  "pit_ks_stat": 0.006772689776445184,
+                  "pit_mean": 0.501014414528559,
+                  "pit_sd": 0.28853564746642857,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.051856376841105,
+                  "tail_exceedance_99": 0.008687979366049037
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0783606557377049,
+                      "empirical": 0.4216393442622951,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.06360655737704923,
+                      "empirical": 0.7363934426229508,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.043606557377049215,
+                      "empirical": 0.8563934426229508,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02344262295081967,
+                      "empirical": 0.9265573770491803,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0057377049180328266,
+                      "empirical": 0.9842622950819672,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0783606557377049,
+                  "mean_abs_cal_error_50_95": 0.052254098360655754,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00013888990623589265,
+                  "pit_ks_stat": 0.05590516449899341,
+                  "pit_mean": 0.483435053725027,
+                  "pit_sd": 0.311523494114524,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07344262295081971,
+                  "tail_exceedance_99": 0.015737704918032835
+                },
+                "gain_vs_normal_base_161": 0.06277605336938466,
+                "gain_vs_normal_base_211": 0.0688537249026476,
+                "ipw_joint_s05_161": 0.8946414263679586,
+                "ipw_joint_s05_211": 0.8894022035419042,
+                "m_rmse_pct_pts": 8.295522321684958,
+                "s05_delisted_mean_joint_score": 0.8015507062672285
+              },
+              "small_mlp_16_normal_train_sigma": {
+                "active_mean_joint_score": 0.9972326808845395,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14423076923076927,
+                      "empirical": 0.6442307692307693,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06856450635978195,
+                      "empirical": 0.868564506359782,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.024212598425196852,
+                      "empirical": 0.9242125984251969,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.003058752271350773,
+                      "empirical": 0.9530587522713507,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011502119927316756,
+                      "empirical": 0.9784978800726832,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14423076923076927,
+                  "mean_abs_cal_error_50_95": 0.06001665657177471,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 2.0444569902655978e-73,
+                  "pit_ks_stat": 0.07969570132385598,
+                  "pit_mean": 0.5030375676470934,
+                  "pit_sd": 0.24991321909097947,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04694124772864927,
+                  "tail_exceedance_99": 0.021502119927316765
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1362587388854951,
+                      "empirical": 0.6362587388854951,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06330007466232268,
+                      "empirical": 0.8633000746623227,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.020382814090816548,
+                      "empirical": 0.9203828140908166,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0005192425167990233,
+                      "empirical": 0.950519242516799,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.013484694223851235,
+                      "empirical": 0.9765153057761488,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1362587388854951,
+                  "mean_abs_cal_error_50_95": 0.05511521753885834,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 1.3899283671227621e-67,
+                  "pit_ks_stat": 0.07238993852878495,
+                  "pit_mean": 0.5007091291051651,
+                  "pit_sd": 0.2529691176200552,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04948075748320102,
+                  "tail_exceedance_99": 0.023484694223851243
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.06721311475409841,
+                      "empirical": 0.5672131147540984,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.017704918032786843,
+                      "empirical": 0.8177049180327869,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.012786885245901658,
+                      "empirical": 0.8872131147540984,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02147540983606555,
+                      "empirical": 0.9285245901639344,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.03065573770491803,
+                      "empirical": 0.959344262295082,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.06721311475409841,
+                  "mean_abs_cal_error_50_95": 0.029795081967213116,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00011075491305390483,
+                  "pit_ks_stat": 0.056562945281103505,
+                  "pit_mean": 0.480542561064647,
+                  "pit_sd": 0.2772175282646174,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0714754098360656,
+                  "tail_exceedance_99": 0.04065573770491804
+                },
+                "gain_vs_normal_base_161": 0.04921998032927224,
+                "gain_vs_normal_base_211": 0.048967712458419854,
+                "ipw_joint_s05_161": 0.8810853533278461,
+                "ipw_joint_s05_211": 0.8695161910976765,
+                "m_rmse_pct_pts": 8.37561941696332,
+                "s05_delisted_mean_joint_score": 0.7791307211251274
+              },
+              "small_mlp_16_normal_val_sigma": {
+                "active_mean_joint_score": 0.9926157607757292,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.16119018776499094,
+                      "empirical": 0.6611901877649909,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07711992731677764,
+                      "empirical": 0.8771199273167777,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.0311023622047244,
+                      "empirical": 0.9311023622047244,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0072228952150212855,
+                      "empirical": 0.9572228952150212,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0102150211992732,
+                      "empirical": 0.9797849788007268,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.16119018776499094,
+                  "mean_abs_cal_error_50_95": 0.06915884312537857,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 8.820212851728642e-84,
+                  "pit_ks_stat": 0.08515885841367601,
+                  "pit_mean": 0.5018709423320672,
+                  "pit_sd": 0.24449700681743908,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04277710478497876,
+                  "tail_exceedance_99": 0.02021502119927321
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.15173420213126998,
+                      "empirical": 0.65173420213127,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07185230435077716,
+                      "empirical": 0.8718523043507772,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02696667345415049,
+                      "empirical": 0.9269666734541505,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.004252358650648214,
+                      "empirical": 0.9542523586506482,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.012127197447906024,
+                      "empirical": 0.977872802552094,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.15173420213126998,
+                  "mean_abs_cal_error_50_95": 0.06370138464671146,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 1.9896727184668867e-78,
+                  "pit_ks_stat": 0.07800935312505031,
+                  "pit_mean": 0.49970905685419714,
+                  "pit_sd": 0.24779195676298768,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04574764134935183,
+                  "tail_exceedance_99": 0.022127197447906033
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.06983606557377053,
+                      "empirical": 0.5698360655737705,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.02622950819672132,
+                      "empirical": 0.8262295081967214,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008852459016393421,
+                      "empirical": 0.8911475409836066,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02147540983606555,
+                      "empirical": 0.9285245901639344,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.02868852459016391,
+                      "empirical": 0.9613114754098361,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.06983606557377053,
+                  "mean_abs_cal_error_50_95": 0.031598360655737706,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 7.832676730214985e-05,
+                  "pit_ks_stat": 0.05755506304798397,
+                  "pit_mean": 0.48098500217110923,
+                  "pit_sd": 0.27396803522088314,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0714754098360656,
+                  "tail_exceedance_99": 0.03868852459016392
+                },
+                "gain_vs_normal_base_161": 0.05564808478729358,
+                "gain_vs_normal_base_211": 0.056526761705265514,
+                "ipw_joint_s05_161": 0.8875134577858674,
+                "ipw_joint_s05_211": 0.8770752403445222,
+                "m_rmse_pct_pts": 8.345702740630868,
+                "s05_delisted_mean_joint_score": 0.7839900228932042
+              },
+              "small_mlp_16_student_t_val_scale": {
+                "active_mean_joint_score": 1.061015108405749,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.008328285887341025,
+                      "empirical": 0.508328285887341,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.001620230163537295,
+                      "empirical": 0.7983797698364627,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0008479709267110724,
+                      "empirical": 0.899152029073289,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0022259236826166484,
+                      "empirical": 0.9522259236826166,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0011417322834645915,
+                      "empirical": 0.9911417322834646,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.008328285887341025,
+                  "mean_abs_cal_error_50_95": 0.00325560266505151,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 0.1300583622266478,
+                  "pit_ks_stat": 0.010158225709180346,
+                  "pit_mean": 0.5009756727730136,
+                  "pit_sd": 0.2868453524100902,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.047774076317383396,
+                  "tail_exceedance_99": 0.008858267716535417
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.001255684517749267,
+                      "empirical": 0.49874431548225073,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.00919025317314881,
+                      "empirical": 0.7908097468268512,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0058847485237222275,
+                      "empirical": 0.8941152514762778,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0009740039367406306,
+                      "empirical": 0.9490259960632593,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.00029389805199209196,
+                      "empirical": 0.9902938980519921,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.00919025317314881,
+                  "mean_abs_cal_error_50_95": 0.004326172537840234,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.2403681101536329,
+                  "pit_ks_stat": 0.008464834778116437,
+                  "pit_mean": 0.4987660284956636,
+                  "pit_sd": 0.28988077599213824,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.050974003936740675,
+                  "tail_exceedance_99": 0.009706101948007917
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0842622950819672,
+                      "empirical": 0.4157377049180328,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.07475409836065583,
+                      "empirical": 0.7252459016393442,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.04950819672131146,
+                      "empirical": 0.8504918032786886,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02868852459016391,
+                      "empirical": 0.921311475409836,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.007049180327868831,
+                      "empirical": 0.9829508196721312,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0842622950819672,
+                  "mean_abs_cal_error_50_95": 0.0593032786885246,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 3.7803276747200354e-06,
+                  "pit_ks_stat": 0.06559787230926731,
+                  "pit_mean": 0.47962833563321294,
+                  "pit_sd": 0.3142997191882693,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07868852459016396,
+                  "tail_exceedance_99": 0.01704918032786884
+                },
+                "gain_vs_normal_base_161": 0.1427318778144942,
+                "gain_vs_normal_base_211": 0.14909399266215795,
+                "ipw_joint_s05_161": 0.974597250813068,
+                "ipw_joint_s05_211": 0.9696424713014146,
+                "m_rmse_pct_pts": 8.345702740630868,
+                "s05_delisted_mean_joint_score": 0.8390221937200276
+              },
+              "small_mlp_8_reg1_student_t_val_scale": {
+                "active_mean_joint_score": 1.0529815403338842,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01128104179285283,
+                      "empirical": 0.5112810417928528,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.000560266505148399,
+                      "empirical": 0.7994397334948516,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.001756511205330158,
+                      "empirical": 0.8982434887946699,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.00012113870381580405,
+                      "empirical": 0.9498788612961842,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0006874621441550488,
+                      "empirical": 0.990687462144155,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01128104179285283,
+                  "mean_abs_cal_error_50_95": 0.003429739551786798,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 0.11947068507126501,
+                  "pit_ks_stat": 0.010315147239228495,
+                  "pit_mean": 0.5010772990687817,
+                  "pit_sd": 0.2864660291448076,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05012113870381585,
+                  "tail_exceedance_99": 0.00931253785584496
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0005769361297767173,
+                      "empirical": 0.5005769361297767,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.007900631236000821,
+                      "empirical": 0.7920993687639992,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.006834996266883886,
+                      "empirical": 0.8931650037331161,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.002942374261861058,
+                      "empirical": 0.9470576257381389,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.00031697549718323614,
+                      "empirical": 0.9896830245028168,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.007900631236000821,
+                  "mean_abs_cal_error_50_95": 0.004563734473630621,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.014806924822272999,
+                  "pit_ks_stat": 0.012891668956747537,
+                  "pit_mean": 0.49924114916788304,
+                  "pit_sd": 0.2895252864167301,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0529423742618611,
+                  "tail_exceedance_99": 0.010316975497183245
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.09213114754098362,
+                      "empirical": 0.4078688524590164,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0714754098360656,
+                      "empirical": 0.7285245901639344,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.050819672131147575,
+                      "empirical": 0.8491803278688524,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.027377049180327795,
+                      "empirical": 0.9226229508196722,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.00901639344262295,
+                      "empirical": 0.980983606557377,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.09213114754098362,
+                  "mean_abs_cal_error_50_95": 0.060450819672131145,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 4.9946356165867184e-05,
+                  "pit_ks_stat": 0.058818611849099756,
+                  "pit_mean": 0.4833382849770175,
+                  "pit_sd": 0.31433160553240186,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07737704918032784,
+                  "tail_exceedance_99": 0.01901639344262296
+                },
+                "gain_vs_normal_base_161": 0.15082597625862337,
+                "gain_vs_normal_base_211": 0.15707505694036808,
+                "ipw_joint_s05_161": 0.9826913492571973,
+                "ipw_joint_s05_211": 0.9776235355796248,
+                "m_rmse_pct_pts": 8.5203225249991,
+                "s05_delisted_mean_joint_score": 0.8305475348139424
+              }
+            },
+            "ranking_changed_by_161_vs_211": false,
+            "ranking_s05_161": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "small_mlp_16_student_t_val_scale",
+              "intercept_baseline_student_t",
+              "ridge_linear_10_student_t",
+              "small_mlp_16_normal_val_sigma",
+              "small_mlp_16_normal_train_sigma",
+              "intercept_baseline_normal",
+              "ridge_linear_10_normal"
+            ],
+            "ranking_s05_211": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "small_mlp_16_student_t_val_scale",
+              "intercept_baseline_student_t",
+              "ridge_linear_10_student_t",
+              "small_mlp_16_normal_val_sigma",
+              "small_mlp_16_normal_train_sigma",
+              "intercept_baseline_normal",
+              "ridge_linear_10_normal"
+            ]
+          },
+          "purged_time_block": {
+            "models": {
+              "intercept_baseline_normal": {
+                "active_mean_joint_score": 0.8929383663200293,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.15642035130224108,
+                      "empirical": 0.6564203513022411,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07083585705632944,
+                      "empirical": 0.8708358570563295,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.024894003634161055,
+                      "empirical": 0.9248940036341611,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0014688067837674845,
+                      "empirical": 0.9514688067837674,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011653543307086567,
+                      "empirical": 0.9783464566929134,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.15642035130224108,
+                  "mean_abs_cal_error_50_95": 0.06340475469412477,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 4.278026411729636e-80,
+                  "pit_ks_stat": 0.08325752013937893,
+                  "pit_mean": 0.4995256754945043,
+                  "pit_sd": 0.24734156071637237,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04853119321623256,
+                  "tail_exceedance_99": 0.021653543307086576
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1467114640602729,
+                      "empirical": 0.6467114640602729,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06513269530984855,
+                      "empirical": 0.8651326953098486,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02146881151157265,
+                      "empirical": 0.9214688115115727,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0007703794203488545,
+                      "empirical": 0.9492296205796511,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.013484694223851235,
+                      "empirical": 0.9765153057761488,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1467114640602729,
+                  "mean_abs_cal_error_50_95": 0.05852083757551074,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 6.880458525060265e-75,
+                  "pit_ks_stat": 0.0762213228701839,
+                  "pit_mean": 0.4980001785239491,
+                  "pit_sd": 0.2505132698323602,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0507703794203489,
+                  "tail_exceedance_99": 0.023484694223851243
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.06262295081967217,
+                      "empirical": 0.5626229508196722,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.015737704918032724,
+                      "empirical": 0.8157377049180328,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008196721311475419,
+                      "empirical": 0.8918032786885246,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.020163934426229435,
+                      "empirical": 0.9298360655737705,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.029344262295081913,
+                      "empirical": 0.9606557377049181,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.06262295081967217,
+                  "mean_abs_cal_error_50_95": 0.026680327868852438,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.0010602129033514193,
+                  "pit_ks_stat": 0.04960936274332928,
+                  "pit_mean": 0.4847878742701182,
+                  "pit_sd": 0.27611285792914964,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07016393442622948,
+                  "tail_exceedance_99": 0.03934426229508192
+                },
+                "gain_vs_normal_base_161": 0.0,
+                "gain_vs_normal_base_211": 0.0,
+                "ipw_joint_s05_161": 0.8218680536822222,
+                "ipw_joint_s05_211": 0.8108303515924739,
+                "m_rmse_pct_pts": 8.321203116751626,
+                "s05_delisted_mean_joint_score": 0.6881648047468889
+              },
+              "intercept_baseline_student_t": {
+                "active_mean_joint_score": 0.9552075958389132,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.016353725015142317,
+                      "empirical": 0.5163537250151423,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0016353725015142428,
+                      "empirical": 0.8016353725015143,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0013022410660206152,
+                      "empirical": 0.8986977589339794,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0014839491217443213,
+                      "empirical": 0.9485160508782556,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0022774076317383374,
+                      "empirical": 0.9922774076317383,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.016353725015142317,
+                  "mean_abs_cal_error_50_95": 0.005193821926105374,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 0.002234892990908776,
+                  "pit_ks_stat": 0.016027485888294224,
+                  "pit_mean": 0.5031436508950896,
+                  "pit_sd": 0.28514754770526757,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.051483949121744366,
+                  "tail_exceedance_99": 0.0077225923682616715
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.007092920654313439,
+                      "empirical": 0.5070929206543134,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.005525011878096842,
+                      "empirical": 0.7944749881219032,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.005545374329736008,
+                      "empirical": 0.894454625670264,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0036889974886309407,
+                      "empirical": 0.946311002511369,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0015835199891400809,
+                      "empirical": 0.9915835199891401,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.007092920654313439,
+                  "mean_abs_cal_error_50_95": 0.005463076087694307,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.16710992085453824,
+                  "pit_ks_stat": 0.00916589717687527,
+                  "pit_mean": 0.50134158031036,
+                  "pit_sd": 0.2881725801191863,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.053688997488630985,
+                  "tail_exceedance_99": 0.008416480010859928
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.07311475409836066,
+                      "empirical": 0.42688524590163934,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.06754098360655747,
+                      "empirical": 0.7324590163934426,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0422950819672131,
+                      "empirical": 0.8577049180327869,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.022786885245901556,
+                      "empirical": 0.9272131147540984,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.004426229508196711,
+                      "empirical": 0.9855737704918033,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.07311475409836066,
+                  "mean_abs_cal_error_50_95": 0.051434426229508196,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00011393791464591709,
+                  "pit_ks_stat": 0.05648103004011301,
+                  "pit_mean": 0.48573387651815775,
+                  "pit_sd": 0.31271801494913076,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0727868852459016,
+                  "tail_exceedance_99": 0.01442622950819672
+                },
+                "gain_vs_normal_base_161": 0.08223606732413355,
+                "gain_vs_normal_base_211": 0.08818957513520287,
+                "ipw_joint_s05_161": 0.9041041210063556,
+                "ipw_joint_s05_211": 0.8990199267276766,
+                "m_rmse_pct_pts": 8.321203116751626,
+                "s05_delisted_mean_joint_score": 0.744513514316221
+              },
+              "ridge_linear_10_normal": {
+                "active_mean_joint_score": 0.9131492874016209,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.149076317383404,
+                      "empirical": 0.649076317383404,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06856450635978195,
+                      "empirical": 0.868564506359782,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.024364021804966662,
+                      "empirical": 0.9243640218049667,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.002074500302846838,
+                      "empirical": 0.9520745003028468,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011502119927316756,
+                      "empirical": 0.9784978800726832,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.149076317383404,
+                  "mean_abs_cal_error_50_95": 0.06101983646274986,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 1.8700416184170995e-82,
+                  "pit_ks_stat": 0.08447959570561206,
+                  "pit_mean": 0.5054108925885339,
+                  "pit_sd": 0.2489935847301263,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04792549969715321,
+                  "tail_exceedance_99": 0.021502119927316765
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.13883798275979098,
+                      "empirical": 0.638837982759791,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0633679495011199,
+                      "empirical": 0.86336794950112,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.021061562478789098,
+                      "empirical": 0.9210615624787891,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0002952555487680808,
+                      "empirical": 0.9497047444512319,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.013416819385053902,
+                      "empirical": 0.9765831806149461,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.13883798275979098,
+                  "mean_abs_cal_error_50_95": 0.055890687572117015,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 4.4710783007606486e-79,
+                  "pit_ks_stat": 0.07833250121996635,
+                  "pit_mean": 0.5039465639614086,
+                  "pit_sd": 0.2521004192497148,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.050295255548768125,
+                  "tail_exceedance_99": 0.02341681938505391
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.05016393442622946,
+                      "empirical": 0.5501639344262295,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.018360655737704845,
+                      "empirical": 0.8183606557377049,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0075409836065574165,
+                      "empirical": 0.8924590163934426,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02081967213114755,
+                      "empirical": 0.9291803278688524,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.030000000000000027,
+                      "empirical": 0.96,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.05016393442622946,
+                  "mean_abs_cal_error_50_95": 0.024221311475409818,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.004905265381789727,
+                  "pit_ks_stat": 0.044276789164321984,
+                  "pit_mean": 0.4912640377272637,
+                  "pit_sd": 0.27723412970620137,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07081967213114759,
+                  "tail_exceedance_99": 0.040000000000000036
+                },
+                "gain_vs_normal_base_161": -0.057452232702287276,
+                "gain_vs_normal_base_211": -0.057315148889625536,
+                "ipw_joint_s05_161": 0.7644158209799349,
+                "ipw_joint_s05_211": 0.7535152027028483,
+                "m_rmse_pct_pts": 8.343062596347272,
+                "s05_delisted_mean_joint_score": 0.7240980652685005
+              },
+              "ridge_linear_10_student_t": {
+                "active_mean_joint_score": 0.9738633872082686,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.012643852210781348,
+                      "empirical": 0.5126438522107813,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0022259236826166484,
+                      "empirical": 0.7977740763173834,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0022107813446395896,
+                      "empirical": 0.8977892186553604,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0007268322228951574,
+                      "empirical": 0.9492731677771048,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0018988491823137554,
+                      "empirical": 0.9918988491823137,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.012643852210781348,
+                  "mean_abs_cal_error_50_95": 0.004451847365233186,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 8.024203327487398e-06,
+                  "pit_ks_stat": 0.02167523627330392,
+                  "pit_mean": 0.5097141017696242,
+                  "pit_sd": 0.2864354790588542,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0507268322228952,
+                  "tail_exceedance_99": 0.008101150817686253
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.004038552908436799,
+                      "empirical": 0.5040385529084368,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.00885087897916248,
+                      "empirical": 0.7911491210208376,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.00663137175049211,
+                      "empirical": 0.8933686282495079,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0035532478110363863,
+                      "empirical": 0.9464467521889636,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.001108396117559196,
+                      "empirical": 0.9911083961175592,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.00885087897916248,
+                  "mean_abs_cal_error_50_95": 0.005768512862281944,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 0.0013939343592111208,
+                  "pit_ks_stat": 0.015694536942107484,
+                  "pit_mean": 0.5079253054377906,
+                  "pit_sd": 0.2893881077855211,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05355324781103643,
+                  "tail_exceedance_99": 0.008891603882440813
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.07049180327868854,
+                      "empirical": 0.42950819672131146,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.06622950819672135,
+                      "empirical": 0.7337704918032787,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.04491803278688522,
+                      "empirical": 0.8550819672131148,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02803278688524591,
+                      "empirical": 0.921967213114754,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0057377049180328266,
+                      "empirical": 0.9842622950819672,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.07049180327868854,
+                  "mean_abs_cal_error_50_95": 0.052418032786885255,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.0009733027289524316,
+                  "pit_ks_stat": 0.049890311385138664,
+                  "pit_mean": 0.4924325697323112,
+                  "pit_sd": 0.3133737141286849,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07803278688524595,
+                  "tail_exceedance_99": 0.015737704918032835
+                },
+                "gain_vs_normal_base_161": 0.020723903839786097,
+                "gain_vs_normal_base_211": 0.0269186766095049,
+                "ipw_joint_s05_161": 0.8425919575220082,
+                "ipw_joint_s05_211": 0.8377490282019787,
+                "m_rmse_pct_pts": 8.343062596347272,
+                "s05_delisted_mean_joint_score": 0.7805985578683919
+              },
+              "small_mlp_16_normal_train_sigma": {
+                "active_mean_joint_score": 0.9556218875082542,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.12878558449424593,
+                      "empirical": 0.6287855844942459,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.05682919442761958,
+                      "empirical": 0.8568291944276196,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.015960024227740788,
+                      "empirical": 0.9159600242277408,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0034524530587521918,
+                      "empirical": 0.9465475469412478,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.013697758933979398,
+                      "empirical": 0.9763022410660206,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.12878558449424593,
+                  "mean_abs_cal_error_50_95": 0.05125681405208962,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 2.9020956905587656e-95,
+                  "pit_ks_stat": 0.09082597304816592,
+                  "pit_mean": 0.5221464747829045,
+                  "pit_sd": 0.2546909929289197,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.053452453058752236,
+                  "tail_exceedance_99": 0.023697758933979407
+                },
+                "calibration_all": {
+                  "calibration_verdict": "miscalibrated_mixed",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.12024027692934225,
+                      "empirical": 0.6202402769293422,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.051625602389194336,
+                      "empirical": 0.8516256023891944,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.01237358311274006,
+                      "empirical": 0.9123735831127401,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.005657367813751368,
+                      "empirical": 0.9443426321862486,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.01565668906536344,
+                      "empirical": 0.9743433109346366,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.12024027692934225,
+                  "mean_abs_cal_error_50_95": 0.047474207561257004,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 6.006268965073031e-91,
+                  "pit_ks_stat": 0.08402884326007468,
+                  "pit_mean": 0.5205517115235767,
+                  "pit_sd": 0.25771210155862456,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05565736781375141,
+                  "tail_exceedance_99": 0.025656689065363447
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.046229508196721336,
+                      "empirical": 0.5462295081967213,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.006557377049180246,
+                      "empirical": 0.8065573770491803,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.018688524590163902,
+                      "empirical": 0.8813114754098361,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.024754098360655674,
+                      "empirical": 0.9252459016393443,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.03262295081967215,
+                      "empirical": 0.9573770491803278,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.046229508196721336,
+                  "mean_abs_cal_error_50_95": 0.02405737704918029,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.015836158416587483,
+                  "pit_ks_stat": 0.03971674855459972,
+                  "pit_mean": 0.5067394930781978,
+                  "pit_sd": 0.2821526987235698,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07475409836065572,
+                  "tail_exceedance_99": 0.042622950819672156
+                },
+                "gain_vs_normal_base_161": 0.05353690137793813,
+                "gain_vs_normal_base_211": 0.053043409306279404,
+                "ipw_joint_s05_161": 0.8754049550601603,
+                "ipw_joint_s05_211": 0.8638737608987532,
+                "m_rmse_pct_pts": 8.532361784141672,
+                "s05_delisted_mean_joint_score": 0.735011169393315
+              },
+              "small_mlp_16_normal_val_sigma": {
+                "active_mean_joint_score": 0.9394285061494269,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1877649909145972,
+                      "empirical": 0.6877649909145972,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.08930950938824955,
+                      "empirical": 0.8893095093882496,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.035872198667474264,
+                      "empirical": 0.9358721986674743,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.009569957601453738,
+                      "empirical": 0.9595699576014537,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.007565112053301015,
+                      "empirical": 0.982434887946699,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1877649909145972,
+                  "mean_abs_cal_error_50_95": 0.08062916414294369,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 1.3296533991330209e-157,
+                  "pit_ks_stat": 0.11685925945192346,
+                  "pit_mean": 0.5170834463026157,
+                  "pit_sd": 0.23582906430166198,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.040430042398546306,
+                  "tail_exceedance_99": 0.017565112053301024
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.17854476345618675,
+                      "empirical": 0.6785447634561868,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.08481639856105339,
+                      "empirical": 0.8848163985610534,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.03361840765628177,
+                      "empirical": 0.9336184076562818,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.007578225751713852,
+                      "empirical": 0.9575782257517138,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.008733455508043164,
+                      "empirical": 0.9812665444919568,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.17854476345618675,
+                  "mean_abs_cal_error_50_95": 0.07613944885630894,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 2.1884067776618906e-161,
+                  "pit_ks_stat": 0.11198463706768516,
+                  "pit_mean": 0.5164414966281383,
+                  "pit_sd": 0.23887024676372529,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04242177424828619,
+                  "tail_exceedance_99": 0.018733455508043173
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "miscalibrated_mixed",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.09868852459016397,
+                      "empirical": 0.598688524590164,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.04590163934426228,
+                      "empirical": 0.8459016393442623,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.014098360655737663,
+                      "empirical": 0.9140983606557377,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.009672131147540952,
+                      "empirical": 0.940327868852459,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.01885245901639343,
+                      "empirical": 0.9711475409836066,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.09868852459016397,
+                  "mean_abs_cal_error_50_95": 0.04209016393442622,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 3.992545857079018e-07,
+                  "pit_ks_stat": 0.0709754600531618,
+                  "pit_mean": 0.5108815810212536,
+                  "pit_sd": 0.2636814704216111,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.059672131147541,
+                  "tail_exceedance_99": 0.02885245901639344
+                },
+                "gain_vs_normal_base_161": 0.049498752230123,
+                "gain_vs_normal_base_211": 0.05150550805390431,
+                "ipw_joint_s05_161": 0.8713668059123452,
+                "ipw_joint_s05_211": 0.862335859646378,
+                "m_rmse_pct_pts": 8.640139622694765,
+                "s05_delisted_mean_joint_score": 0.7496144930390506
+              },
+              "small_mlp_16_student_t_val_scale": {
+                "active_mean_joint_score": 1.0043474906754113,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.013855239248940054,
+                      "empirical": 0.51385523924894,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0032858873410055445,
+                      "empirical": 0.7967141126589945,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0016807995154451971,
+                      "empirical": 0.8983192004845548,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.000560266505148399,
+                      "empirical": 0.9505602665051484,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.004170199878861358,
+                      "empirical": 0.9941701998788613,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.013855239248940054,
+                  "mean_abs_cal_error_50_95": 0.004845548152634799,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 4.315294718231654e-31,
+                  "pit_ks_stat": 0.05167394579536866,
+                  "pit_mean": 0.5300392381398101,
+                  "pit_sd": 0.2847713926899321,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.049439733494851645,
+                  "tail_exceedance_99": 0.005829800121138651
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.004377927102423129,
+                      "empirical": 0.5043779271024231,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.009936876399918582,
+                      "empirical": 0.7900631236000815,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.005409624652141454,
+                      "empirical": 0.8945903753478586,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0009740039367406306,
+                      "empirical": 0.9490259960632593,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.003416140636665954,
+                      "empirical": 0.993416140636666,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.009936876399918582,
+                  "mean_abs_cal_error_50_95": 0.005174608022805949,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 1.0352816367413874e-27,
+                  "pit_ks_stat": 0.046154166364339055,
+                  "pit_mean": 0.5289444316138873,
+                  "pit_sd": 0.2877276690478041,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.050974003936740675,
+                  "tail_exceedance_99": 0.006583859363334055
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0777049180327869,
+                      "empirical": 0.4222950819672131,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.06754098360655747,
+                      "empirical": 0.7324590163934426,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.03770491803278686,
+                      "empirical": 0.8622950819672132,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.014262295081967191,
+                      "empirical": 0.9357377049180328,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.003114754098360595,
+                      "empirical": 0.9868852459016394,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0777049180327869,
+                  "mean_abs_cal_error_50_95": 0.049303278688524604,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 2.5027180537055263e-07,
+                  "pit_ks_stat": 0.07204226198556163,
+                  "pit_mean": 0.5194623302405175,
+                  "pit_sd": 0.31200214047817476,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.06426229508196724,
+                  "tail_exceedance_99": 0.013114754098360604
+                },
+                "gain_vs_normal_base_161": 0.1325539365280999,
+                "gain_vs_normal_base_211": 0.138039842288197,
+                "ipw_joint_s05_161": 0.954421990210322,
+                "ipw_joint_s05_211": 0.9488701938806708,
+                "m_rmse_pct_pts": 8.640139622694765,
+                "s05_delisted_mean_joint_score": 0.7898396755116867
+              },
+              "small_mlp_8_reg1_student_t_val_scale": {
+                "active_mean_joint_score": 1.0202369104063145,
+                "calibration_active": {
+                  "calibration_verdict": "miscalibrated_mixed",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.02771047849788011,
+                      "empirical": 0.5277104784978801,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.01253785584494238,
+                      "empirical": 0.8125378558449424,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.008388855239248927,
+                      "empirical": 0.908388855239249,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.00798001211387045,
+                      "empirical": 0.9579800121138704,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.004473046638400979,
+                      "empirical": 0.994473046638401,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.02771047849788011,
+                  "mean_abs_cal_error_50_95": 0.014154300423985466,
+                  "n_obs": 13208,
+                  "pit_ks_pvalue": 6.99032545090717e-16,
+                  "pit_ks_stat": 0.03668763166014463,
+                  "pit_mean": 0.5158307515664459,
+                  "pit_sd": 0.28025397066955116,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.042019987886129595,
+                  "tail_exceedance_99": 0.00552695336159903
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01903889228263078,
+                      "empirical": 0.5190388922826308,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.006353084911423279,
+                      "empirical": 0.8063530849114233,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.004703726328649904,
+                      "empirical": 0.9047037263286499,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0059492296205796436,
+                      "empirical": 0.9559492296205796,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.003823389669449506,
+                      "empirical": 0.9938233896694495,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01903889228263078,
+                  "mean_abs_cal_error_50_95": 0.009011233285820902,
+                  "n_obs": 14733,
+                  "pit_ks_pvalue": 9.586856976293814e-12,
+                  "pit_ks_stat": 0.029727163028699766,
+                  "pit_mean": 0.513595797640593,
+                  "pit_sd": 0.28330032734246074,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0440507703794204,
+                  "tail_exceedance_99": 0.006176610330550503
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.05606557377049182,
+                      "empirical": 0.4439344262295082,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.047213114754098395,
+                      "empirical": 0.7527868852459016,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.027213114754098378,
+                      "empirical": 0.8727868852459016,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.01163934426229507,
+                      "empirical": 0.9383606557377049,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.00180327868852459,
+                      "empirical": 0.9881967213114754,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.05606557377049182,
+                  "mean_abs_cal_error_50_95": 0.035532786885245915,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.005130863685962403,
+                  "pit_ks_stat": 0.04411052635690871,
+                  "pit_mean": 0.4942388983273702,
+                  "pit_sd": 0.3077502098106071,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.061639344262295115,
+                  "tail_exceedance_99": 0.011803278688524599
+                },
+                "gain_vs_normal_base_161": 0.13253660771890377,
+                "gain_vs_normal_base_211": 0.13878363480684877,
+                "ipw_joint_s05_161": 0.9544046614011259,
+                "ipw_joint_s05_211": 0.9496139863993226,
+                "m_rmse_pct_pts": 8.350467161099013,
+                "s05_delisted_mean_joint_score": 0.8135929773825422
+              }
+            },
+            "ranking_changed_by_161_vs_211": true,
+            "ranking_s05_161": [
+              "small_mlp_16_student_t_val_scale",
+              "small_mlp_8_reg1_student_t_val_scale",
+              "intercept_baseline_student_t",
+              "small_mlp_16_normal_train_sigma",
+              "small_mlp_16_normal_val_sigma",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_normal",
+              "ridge_linear_10_normal"
+            ],
+            "ranking_s05_211": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "small_mlp_16_student_t_val_scale",
+              "intercept_baseline_student_t",
+              "small_mlp_16_normal_train_sigma",
+              "small_mlp_16_normal_val_sigma",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_normal",
+              "ridge_linear_10_normal"
+            ]
+          }
+        }
+      },
+      "tw_only": {
+        "features": [
+          "lag1_w_gap",
+          "lag1_m_direction",
+          "trailing_12m_div_yield",
+          "imf_cpi_annual_pct",
+          "imf_gov_debt_gdp",
+          "bis_real_eer_broad"
+        ],
+        "n_companies": 110,
+        "n_rows": 12804,
+        "n_s05_rows": 1525,
+        "splits": {
+          "company_split": {
+            "models": {
+              "intercept_baseline_normal": {
+                "active_mean_joint_score": 0.9475237477400192,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.15484528770281059,
+                      "empirical": 0.6548452877028106,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07197446582143807,
+                      "empirical": 0.8719744658214381,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02623459526553773,
+                      "empirical": 0.9262345952655378,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.004960546147708134,
+                      "empirical": 0.9549605461477081,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.008973313236989133,
+                      "empirical": 0.9810266867630109,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.15484528770281059,
+                  "mean_abs_cal_error_50_95": 0.06450372373437363,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 2.9116992609259948e-62,
+                  "pit_ks_stat": 0.07937795228866715,
+                  "pit_mean": 0.4968117102749214,
+                  "pit_sd": 0.247443058111908,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04503945385229191,
+                  "tail_exceedance_99": 0.018973313236989142
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14190877850671668,
+                      "empirical": 0.6419087785067167,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06426116838487972,
+                      "empirical": 0.8642611683848798,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.021118400499843815,
+                      "empirical": 0.9211184004998438,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0013433302093096566,
+                      "empirical": 0.9513433302093096,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011711965010934078,
+                      "empirical": 0.9782880349890659,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14190877850671668,
+                  "mean_abs_cal_error_50_95": 0.05715791940018747,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 2.5250561828224597e-62,
+                  "pit_ks_stat": 0.0745452737323582,
+                  "pit_mean": 0.49472835202150633,
+                  "pit_sd": 0.2517340308963352,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04865666979069039,
+                  "tail_exceedance_99": 0.021711965010934087
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.046229508196721336,
+                      "empirical": 0.5462295081967213,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.00721311475409836,
+                      "empirical": 0.8072131147540984,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.016721311475409895,
+                      "empirical": 0.8832786885245901,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.025409836065573677,
+                      "empirical": 0.9245901639344263,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.031967213114754145,
+                      "empirical": 0.9580327868852458,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.046229508196721336,
+                  "mean_abs_cal_error_50_95": 0.023893442622950817,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00039550645494942373,
+                  "pit_ks_stat": 0.052757629214906676,
+                  "pit_mean": 0.47931969776559263,
+                  "pit_sd": 0.28096714366526426,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07540983606557372,
+                  "tail_exceedance_99": 0.041967213114754154
+                },
+                "gain_vs_normal_base_161": 0.0,
+                "gain_vs_normal_base_211": 0.0,
+                "ipw_joint_s05_161": 0.8403711870121445,
+                "ipw_joint_s05_211": 0.8001374578704499,
+                "m_rmse_pct_pts": 8.1386039208742,
+                "s05_delisted_mean_joint_score": 0.6882655951726548
+              },
+              "intercept_baseline_student_t": {
+                "active_mean_joint_score": 1.008503455395821,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.015293909034488906,
+                      "empirical": 0.5152939090344889,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.00583385051866292,
+                      "empirical": 0.805833850518663,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.0017643408103554803,
+                      "empirical": 0.9017643408103555,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0016801134852381105,
+                      "empirical": 0.9516801134852381,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0024638709105416767,
+                      "empirical": 0.9924638709105417,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.015293909034488906,
+                  "mean_abs_cal_error_50_95": 0.006143053462186354,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.0030779246972071233,
+                  "pit_ks_stat": 0.016929202569932772,
+                  "pit_mean": 0.50429750097889,
+                  "pit_sd": 0.2846662733683335,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.048319886514761934,
+                  "tail_exceedance_99": 0.007536129089458332
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0032802249297094743,
+                      "empirical": 0.5032802249297095,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0039206497969385135,
+                      "empirical": 0.7960793502030615,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.004654795376444865,
+                      "empirical": 0.8953452046235552,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.002093095907528819,
+                      "empirical": 0.9479069040924711,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0009403311465167041,
+                      "empirical": 0.9909403311465167,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.004654795376444865,
+                  "mean_abs_cal_error_50_95": 0.003487191502655418,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.3445692336220182,
+                  "pit_ks_stat": 0.008261714699220102,
+                  "pit_mean": 0.5018746311135766,
+                  "pit_sd": 0.28854037523895665,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.052093095907528864,
+                  "tail_exceedance_99": 0.009059668853483305
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.08557377049180326,
+                      "empirical": 0.41442622950819674,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.07606557377049183,
+                      "empirical": 0.7239344262295082,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.05213114754098358,
+                      "empirical": 0.8478688524590164,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.029999999999999916,
+                      "empirical": 0.92,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.010327868852458955,
+                      "empirical": 0.979672131147541,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.08557377049180326,
+                  "mean_abs_cal_error_50_95": 0.06094262295081965,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 2.0062928281483736e-05,
+                  "pit_ks_stat": 0.06130000256640317,
+                  "pit_mean": 0.4839549267130057,
+                  "pit_sd": 0.31514309325443035,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07999999999999996,
+                  "tail_exceedance_99": 0.020327868852458963
+                },
+                "gain_vs_normal_base_161": 0.13519883137989208,
+                "gain_vs_normal_base_211": 0.15491083771065217,
+                "ipw_joint_s05_161": 0.9755700183920366,
+                "ipw_joint_s05_211": 0.955048295581102,
+                "m_rmse_pct_pts": 8.1386039208742,
+                "s05_delisted_mean_joint_score": 0.7487935513167936
+              },
+              "ridge_linear_10_normal": {
+                "active_mean_joint_score": 1.0117658857335494,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14766379998226797,
+                      "empirical": 0.647663799982268,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07294972958595614,
+                      "empirical": 0.8729497295859562,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02694387800336906,
+                      "empirical": 0.9269438780033691,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.005049206489937119,
+                      "empirical": 0.9550492064899371,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.008441351183615553,
+                      "empirical": 0.9815586488163844,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14766379998226797,
+                  "mean_abs_cal_error_50_95": 0.06315165351538257,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 4.306690285163679e-59,
+                  "pit_ks_stat": 0.07731897939095475,
+                  "pit_mean": 0.49758862985862007,
+                  "pit_sd": 0.24788869069612,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.044950793510062925,
+                  "tail_exceedance_99": 0.018441351183615562
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.13472352389878162,
+                      "empirical": 0.6347235238987816,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06527647610121834,
+                      "empirical": 0.8652764761012184,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02174320524835982,
+                      "empirical": 0.9217432052483598,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0015776319900031588,
+                      "empirical": 0.9515776319900031,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011555763823805076,
+                      "empirical": 0.9784442361761949,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.13472352389878162,
+                  "mean_abs_cal_error_50_95": 0.055830209309590734,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 1.3360016697243211e-58,
+                  "pit_ks_stat": 0.07227065230408969,
+                  "pit_mean": 0.4953451077984594,
+                  "pit_sd": 0.2522630363614196,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.048422368009996886,
+                  "tail_exceedance_99": 0.021555763823805085
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.039016393442622976,
+                      "empirical": 0.539016393442623,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.008524590163934365,
+                      "empirical": 0.8085245901639344,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.016721311475409895,
+                      "empirical": 0.8832786885245901,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02409836065573767,
+                      "empirical": 0.9259016393442623,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.034590163934426266,
+                      "empirical": 0.9554098360655737,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.039016393442622976,
+                  "mean_abs_cal_error_50_95": 0.022090163934426227,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00023685767549100464,
+                  "pit_ks_stat": 0.054322516747936866,
+                  "pit_mean": 0.4787518715253111,
+                  "pit_sd": 0.28196712439856303,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07409836065573772,
+                  "tail_exceedance_99": 0.044590163934426275
+                },
+                "gain_vs_normal_base_161": 0.040791812254319444,
+                "gain_vs_normal_base_211": 0.038049951635512023,
+                "ipw_joint_s05_161": 0.881162999266464,
+                "ipw_joint_s05_211": 0.8381874095059619,
+                "m_rmse_pct_pts": 8.098536662878777,
+                "s05_delisted_mean_joint_score": 0.7445010891256522
+              },
+              "ridge_linear_10_student_t": {
+                "active_mean_joint_score": 1.0722798019216524,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01697845553683841,
+                      "empirical": 0.5169784555368384,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.004681266069686996,
+                      "empirical": 0.804681266069687,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.002207642521500075,
+                      "empirical": 0.9022076425215001,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0008821704051777957,
+                      "empirical": 0.9508821704051778,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.002641191594999537,
+                      "empirical": 0.9926411915949995,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01697845553683841,
+                  "mean_abs_cal_error_50_95": 0.006187383633300819,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.005373136986747388,
+                  "pit_ks_stat": 0.016184054289370198,
+                  "pit_mean": 0.5037355471498105,
+                  "pit_sd": 0.28476110796234005,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04911782959482225,
+                  "tail_exceedance_99": 0.007358808405000472
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.004295532646048095,
+                      "empirical": 0.5042955326460481,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.004935957513277134,
+                      "empirical": 0.7950640424867229,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0044204935957513625,
+                      "empirical": 0.8955795064042487,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.002717900656044936,
+                      "empirical": 0.947282099343955,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0010184317400812049,
+                      "empirical": 0.9910184317400812,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.004935957513277134,
+                  "mean_abs_cal_error_50_95": 0.004092471102780382,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.29540112619518466,
+                  "pit_ks_stat": 0.008621759980625754,
+                  "pit_mean": 0.5011112862817285,
+                  "pit_sd": 0.2887352929649147,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05271790065604498,
+                  "tail_exceedance_99": 0.008981568259918804
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0895081967213115,
+                      "empirical": 0.4104918032786885,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.07606557377049183,
+                      "empirical": 0.7239344262295082,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.053442622950819696,
+                      "empirical": 0.8465573770491803,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.029344262295081913,
+                      "empirical": 0.920655737704918,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.010983606557377068,
+                      "empirical": 0.9790163934426229,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0895081967213115,
+                  "mean_abs_cal_error_50_95": 0.062090163934426235,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 2.56196542167692e-06,
+                  "pit_ks_stat": 0.06655969947545037,
+                  "pit_mean": 0.48170208081871396,
+                  "pit_sd": 0.3159072457971737,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07934426229508196,
+                  "tail_exceedance_99": 0.020983606557377077
+                },
+                "gain_vs_normal_base_161": 0.17618933991993374,
+                "gain_vs_normal_base_211": 0.1934705349972,
+                "ipw_joint_s05_161": 1.0165605269320783,
+                "ipw_joint_s05_211": 0.9936079928676498,
+                "m_rmse_pct_pts": 8.098536662878777,
+                "s05_delisted_mean_joint_score": 0.8038342394516277
+              },
+              "small_mlp_16_normal_train_sigma": {
+                "active_mean_joint_score": 1.0431038569929918,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14057097260395424,
+                      "empirical": 0.6405709726039542,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06825073144782334,
+                      "empirical": 0.8682507314478234,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.025791293554393135,
+                      "empirical": 0.9257912935543932,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0032759996453586293,
+                      "empirical": 0.9532759996453586,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.008884652894760148,
+                      "empirical": 0.9811153471052398,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14057097260395424,
+                  "mean_abs_cal_error_50_95": 0.059472249312882336,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 3.499673345946514e-57,
+                  "pit_ks_stat": 0.07605142639789186,
+                  "pit_mean": 0.4981910324292343,
+                  "pit_sd": 0.2500084227649472,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.046724000354641415,
+                  "tail_exceedance_99": 0.018884652894760157
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.12746016869728205,
+                      "empirical": 0.627460168697282,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.05902842861605739,
+                      "empirical": 0.8590284286160574,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.019322086847860076,
+                      "empirical": 0.9193220868478601,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0005310840362385827,
+                      "empirical": 0.9494689159637614,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.012102467978756581,
+                      "empirical": 0.9778975320212434,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.12746016869728205,
+                  "mean_abs_cal_error_50_95": 0.051585442049359526,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 6.445878008165979e-57,
+                  "pit_ks_stat": 0.07121830214065761,
+                  "pit_mean": 0.4957492022214128,
+                  "pit_sd": 0.25461171817486616,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05053108403623863,
+                  "tail_exceedance_99": 0.02210246797875659
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0304918032786885,
+                      "empirical": 0.5304918032786885,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.009180327868852478,
+                      "empirical": 0.7908196721311476,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.028524590163934493,
+                      "empirical": 0.8714754098360655,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02868852459016391,
+                      "empirical": 0.921311475409836,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.03590163934426227,
+                      "empirical": 0.9540983606557377,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0304918032786885,
+                  "mean_abs_cal_error_50_95": 0.024221311475409846,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.00016032249010324796,
+                  "pit_ks_stat": 0.055484111300488026,
+                  "pit_mean": 0.47768926588435073,
+                  "pit_sd": 0.2857224218968143,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07868852459016396,
+                  "tail_exceedance_99": 0.04590163934426228
+                },
+                "gain_vs_normal_base_161": 0.05351967442071672,
+                "gain_vs_normal_base_211": 0.04987280844895065,
+                "ipw_joint_s05_161": 0.8938908614328613,
+                "ipw_joint_s05_211": 0.8500102663194005,
+                "m_rmse_pct_pts": 8.0252098827513,
+                "s05_delisted_mean_joint_score": 0.7662359544416149
+              },
+              "small_mlp_16_normal_val_sigma": {
+                "active_mean_joint_score": 1.0378688070226472,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.16424328397907617,
+                      "empirical": 0.6642432839790762,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.08181576380884825,
+                      "empirical": 0.8818157638088483,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.03297278127493575,
+                      "empirical": 0.9329727812749358,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.010368827023672367,
+                      "empirical": 0.9603688270236723,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.006934125365723909,
+                      "empirical": 0.9830658746342761,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.16424328397907617,
+                  "mean_abs_cal_error_50_95": 0.07235016402163313,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 2.5811873753110587e-81,
+                  "pit_ks_stat": 0.09076897433333686,
+                  "pit_mean": 0.4933796529678381,
+                  "pit_sd": 0.24201862620472453,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.03963117297632768,
+                  "tail_exceedance_99": 0.016934125365723918
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1512027491408935,
+                      "empirical": 0.6512027491408935,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07417994376757264,
+                      "empirical": 0.8741799437675727,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.028069353327085267,
+                      "empirical": 0.9280693533270853,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.005951265229615754,
+                      "empirical": 0.9559512652296157,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.009368947203998723,
+                      "empirical": 0.9806310527960013,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1512027491408935,
+                  "mean_abs_cal_error_50_95": 0.06485082786629179,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 8.5776113199952e-85,
+                  "pit_ks_stat": 0.08701222589540791,
+                  "pit_mean": 0.4903206692576533,
+                  "pit_sd": 0.24664966386314188,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04404873477038429,
+                  "tail_exceedance_99": 0.019368947203998732
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0547540983606557,
+                      "empirical": 0.5547540983606557,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.017704918032786843,
+                      "empirical": 0.8177049180327869,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008196721311475419,
+                      "empirical": 0.8918032786885246,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.026721311475409792,
+                      "empirical": 0.9232786885245902,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.027377049180327906,
+                      "empirical": 0.9626229508196721,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0547540983606557,
+                  "mean_abs_cal_error_50_95": 0.02684426229508194,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 1.109792314396152e-06,
+                  "pit_ks_stat": 0.06858227533054861,
+                  "pit_mean": 0.4676962251480311,
+                  "pit_sd": 0.27747537713397796,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07672131147540984,
+                  "tail_exceedance_99": 0.037377049180327915
+                },
+                "gain_vs_normal_base_161": 0.06601804632038315,
+                "gain_vs_normal_base_211": 0.0656393080384464,
+                "ipw_joint_s05_161": 0.9063892333325276,
+                "ipw_joint_s05_211": 0.8657767659088963,
+                "m_rmse_pct_pts": 8.000946941084095,
+                "s05_delisted_mean_joint_score": 0.7774032425372343
+              },
+              "small_mlp_16_student_t_val_scale": {
+                "active_mean_joint_score": 1.1010049992292472,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.010772231580813862,
+                      "empirical": 0.5107722315808139,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.00583385051866292,
+                      "empirical": 0.805833850518663,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.0005230960191505707,
+                      "empirical": 0.9005230960191506,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.00398528238319007,
+                      "empirical": 0.95398528238319,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.003173153648373117,
+                      "empirical": 0.9931731536483731,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.010772231580813862,
+                  "mean_abs_cal_error_50_95": 0.005278615125454356,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.10157011392266946,
+                  "pit_ks_stat": 0.0114788667325052,
+                  "pit_mean": 0.5022979185396294,
+                  "pit_sd": 0.2852881369753086,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.046014717616809975,
+                  "tail_exceedance_99": 0.006826846351626892
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0013277100905966788,
+                      "empirical": 0.4986722899094033,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0053264604810997485,
+                      "empirical": 0.7946735395189003,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.005748203686347986,
+                      "empirical": 0.894251796313652,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0007653858169321959,
+                      "empirical": 0.9492346141830678,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0016432364885973216,
+                      "empirical": 0.9916432364885973,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.005748203686347986,
+                  "mean_abs_cal_error_50_95": 0.003291940018744152,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.14473160910948502,
+                  "pit_ks_stat": 0.01011277804151356,
+                  "pit_mean": 0.4992718307244313,
+                  "pit_sd": 0.2894919154369255,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05076538581693224,
+                  "tail_exceedance_99": 0.008356763511402687
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.09081967213114756,
+                      "empirical": 0.40918032786885244,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.08786885245901643,
+                      "empirical": 0.7121311475409836,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.05213114754098358,
+                      "empirical": 0.8478688524590164,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.03590163934426227,
+                      "empirical": 0.9140983606557377,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.009672131147540952,
+                      "empirical": 0.980327868852459,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.09081967213114756,
+                  "mean_abs_cal_error_50_95": 0.06668032786885246,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 1.597565631916494e-08,
+                  "pit_ks_stat": 0.0780305442034869,
+                  "pit_mean": 0.476890686811239,
+                  "pit_sd": 0.3179742990830346,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.08590163934426231,
+                  "tail_exceedance_99": 0.01967213114754096
+                },
+                "gain_vs_normal_base_161": 0.20226121882931716,
+                "gain_vs_normal_base_211": 0.22084571268394293,
+                "ipw_joint_s05_161": 1.0426324058414618,
+                "ipw_joint_s05_211": 1.0209831705543928,
+                "m_rmse_pct_pts": 8.000946941084095,
+                "s05_delisted_mean_joint_score": 0.8301985407052862
+              },
+              "small_mlp_8_reg1_student_t_val_scale": {
+                "active_mean_joint_score": 1.0944275589763648,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01609185211454911,
+                      "empirical": 0.5160918521145491,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0028193988828796313,
+                      "empirical": 0.8028193988828797,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.002562283890415795,
+                      "empirical": 0.9025622838904158,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.003541980672045475,
+                      "empirical": 0.9535419806720454,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.002995832963915257,
+                      "empirical": 0.9929958329639152,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01609185211454911,
+                  "mean_abs_cal_error_50_95": 0.006253878889972503,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.03867608002583789,
+                  "pit_ks_stat": 0.013210550145818234,
+                  "pit_mean": 0.5014382017034251,
+                  "pit_sd": 0.28518122629292714,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04645801932795457,
+                  "tail_exceedance_99": 0.007004167036084752
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.002577319587628857,
+                      "empirical": 0.5025773195876289,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.007122774133083487,
+                      "empirical": 0.7928772258669166,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.003951890034364247,
+                      "empirical": 0.8960481099656358,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0006091846298031944,
+                      "empirical": 0.9493908153701968,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.001565135895032821,
+                      "empirical": 0.9915651358950328,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.007122774133083487,
+                  "mean_abs_cal_error_50_95": 0.0035652920962199464,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.07683503525733759,
+                  "pit_ks_stat": 0.011268424888130846,
+                  "pit_mean": 0.498931139872868,
+                  "pit_sd": 0.2892206099492678,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05060918462980324,
+                  "tail_exceedance_99": 0.008434864104967188
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.09737704918032786,
+                      "empirical": 0.40262295081967214,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.08065573770491807,
+                      "empirical": 0.719344262295082,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.05213114754098358,
+                      "empirical": 0.8478688524590164,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.03131147540983603,
+                      "empirical": 0.9186885245901639,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.00901639344262295,
+                      "empirical": 0.980983606557377,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.09737704918032786,
+                  "mean_abs_cal_error_50_95": 0.06536885245901639,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 4.868280945540553e-08,
+                  "pit_ks_stat": 0.07566281533967123,
+                  "pit_mean": 0.48038874617657046,
+                  "pit_sd": 0.31688929082378847,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.08131147540983608,
+                  "tail_exceedance_99": 0.01901639344262296
+                },
+                "gain_vs_normal_base_161": 0.20392305705470265,
+                "gain_vs_normal_base_211": 0.22342419437391725,
+                "ipw_joint_s05_161": 1.0442942440668472,
+                "ipw_joint_s05_211": 1.0235616522443671,
+                "m_rmse_pct_pts": 8.05649753742719,
+                "s05_delisted_mean_joint_score": 0.8302265569471827
+              }
+            },
+            "ranking_changed_by_161_vs_211": false,
+            "ranking_s05_161": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "small_mlp_16_student_t_val_scale",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_student_t",
+              "small_mlp_16_normal_val_sigma",
+              "small_mlp_16_normal_train_sigma",
+              "ridge_linear_10_normal",
+              "intercept_baseline_normal"
+            ],
+            "ranking_s05_211": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "small_mlp_16_student_t_val_scale",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_student_t",
+              "small_mlp_16_normal_val_sigma",
+              "small_mlp_16_normal_train_sigma",
+              "ridge_linear_10_normal",
+              "intercept_baseline_normal"
+            ]
+          },
+          "purged_time_block": {
+            "models": {
+              "intercept_baseline_normal": {
+                "active_mean_joint_score": 0.9244295509958987,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.15652983420515998,
+                      "empirical": 0.65652983420516,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07028991931908857,
+                      "empirical": 0.8702899193190886,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.023840766025356785,
+                      "empirical": 0.9238407660253568,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.0021234151963827053,
+                      "empirical": 0.9521234151963827,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.010835180423796387,
+                      "empirical": 0.9791648195762036,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.15652983420515998,
+                  "mean_abs_cal_error_50_95": 0.06319598368649701,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 6.356430655664074e-66,
+                  "pit_ks_stat": 0.08169090689425956,
+                  "pit_mean": 0.4970588515087652,
+                  "pit_sd": 0.2472404653950506,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04787658480361734,
+                  "tail_exceedance_99": 0.020835180423796396
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1430021868166198,
+                      "empirical": 0.6430021868166198,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06301155888784749,
+                      "empirical": 0.8630115588878475,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.019322086847860076,
+                      "empirical": 0.9193220868478601,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.000999687597625698,
+                      "empirical": 0.9490003124023743,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.013273976882224314,
+                      "empirical": 0.9767260231177757,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1430021868166198,
+                  "mean_abs_cal_error_50_95": 0.056583880037488266,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 3.494649339410197e-64,
+                  "pit_ks_stat": 0.07565510572329115,
+                  "pit_mean": 0.495111524921406,
+                  "pit_sd": 0.25135254724047756,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05099968759762574,
+                  "tail_exceedance_99": 0.023273976882224323
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0429508196721311,
+                      "empirical": 0.5429508196721311,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.009180327868852367,
+                      "empirical": 0.8091803278688524,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.014098360655737774,
+                      "empirical": 0.8859016393442622,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02409836065573767,
+                      "empirical": 0.9259016393442623,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.03131147540983603,
+                      "empirical": 0.958688524590164,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0429508196721311,
+                  "mean_abs_cal_error_50_95": 0.02258196721311473,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.0002272103110190378,
+                  "pit_ks_stat": 0.05444746467292794,
+                  "pit_mean": 0.4807089697877507,
+                  "pit_sd": 0.27947530372474905,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07409836065573772,
+                  "tail_exceedance_99": 0.04131147540983604
+                },
+                "gain_vs_normal_base_161": 0.0,
+                "gain_vs_normal_base_211": 0.0,
+                "ipw_joint_s05_161": 0.8148065709121319,
+                "ipw_joint_s05_211": 0.7733926219719961,
+                "m_rmse_pct_pts": 8.145764020695362,
+                "s05_delisted_mean_joint_score": 0.6722056055966452
+              },
+              "intercept_baseline_student_t": {
+                "active_mean_joint_score": 0.9864976565340087,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.01821970032804332,
+                      "empirical": 0.5182197003280433,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0027307385406507567,
+                      "empirical": 0.8027307385406508,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0031119780122351726,
+                      "empirical": 0.8968880219877648,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0009796967816295687,
+                      "empirical": 0.9490203032183704,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0019319088571682075,
+                      "empirical": 0.9919319088571682,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01821970032804332,
+                  "mean_abs_cal_error_50_95": 0.0062605284156397045,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.0006108015252302017,
+                  "pit_ks_stat": 0.018926765822351532,
+                  "pit_mean": 0.5043135564335224,
+                  "pit_sd": 0.2844886610785023,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05097969678162961,
+                  "tail_exceedance_99": 0.008068091142831801
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.00570134333020933,
+                      "empirical": 0.5057013433302093,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.00649796938456737,
+                      "empirical": 0.7935020306154327,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008637925648234956,
+                      "empirical": 0.8913620743517651,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.004123711340206171,
+                      "empirical": 0.9458762886597938,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0008622305529522034,
+                      "empirical": 0.9908622305529522,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.008637925648234956,
+                  "mean_abs_cal_error_50_95": 0.006240237425804457,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.08287708731236265,
+                  "pit_ks_stat": 0.011136622218207437,
+                  "pit_mean": 0.5020469866295366,
+                  "pit_sd": 0.2884110740806667,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.054123711340206215,
+                  "tail_exceedance_99": 0.009137769447047805
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.08688524590163932,
+                      "empirical": 0.4131147540983607,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.07475409836065583,
+                      "empirical": 0.7252459016393442,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.04950819672131146,
+                      "empirical": 0.8504918032786886,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.027377049180327795,
+                      "empirical": 0.9226229508196722,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.007049180327868831,
+                      "empirical": 0.9829508196721312,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.08688524590163932,
+                  "mean_abs_cal_error_50_95": 0.0596311475409836,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 1.6616416722760467e-05,
+                  "pit_ks_stat": 0.06180034885889987,
+                  "pit_mean": 0.4852832877317289,
+                  "pit_sd": 0.31540766327628,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07737704918032784,
+                  "tail_exceedance_99": 0.01704918032786884
+                },
+                "gain_vs_normal_base_161": 0.14225626324596277,
+                "gain_vs_normal_base_211": 0.16334960986138738,
+                "ipw_joint_s05_161": 0.9570628341580947,
+                "ipw_joint_s05_211": 0.9367422318333837,
+                "m_rmse_pct_pts": 8.145764020695362,
+                "s05_delisted_mean_joint_score": 0.7344675214947314
+              },
+              "ridge_linear_10_normal": {
+                "active_mean_joint_score": 0.9716119414779562,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.14057097260395424,
+                      "empirical": 0.6405709726039542,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0603599609894494,
+                      "empirical": 0.8603599609894494,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.01940774891391084,
+                      "empirical": 0.9194077489139109,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0007137157549427231,
+                      "empirical": 0.9492862842450572,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.011544463161627827,
+                      "empirical": 0.9784555368383722,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.14057097260395424,
+                  "mean_abs_cal_error_50_95": 0.0552630995655643,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 2.3631971036016473e-57,
+                  "pit_ks_stat": 0.07616546425394355,
+                  "pit_mean": 0.5010800811133502,
+                  "pit_sd": 0.2529366174180283,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05071371575494277,
+                  "tail_exceedance_99": 0.021544463161627836
+                },
+                "calibration_all": {
+                  "calibration_verdict": "miscalibrated_mixed",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.12769447047797566,
+                      "empirical": 0.6276944704779757,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.05293658231802556,
+                      "empirical": 0.8529365823180256,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.014714151827553867,
+                      "empirical": 0.9147141518275539,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.00404561074664167,
+                      "empirical": 0.9459543892533583,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.014289284598562935,
+                      "empirical": 0.9757107154014371,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.12769447047797566,
+                  "mean_abs_cal_error_50_95": 0.04984770384254919,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 1.811491382449119e-52,
+                  "pit_ks_stat": 0.06835908869178059,
+                  "pit_mean": 0.5000374342428071,
+                  "pit_sd": 0.25708940438970307,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.054045610746641715,
+                  "tail_exceedance_99": 0.024289284598562944
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.03245901639344262,
+                      "empirical": 0.5324590163934426,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.0019672131147541183,
+                      "empirical": 0.7980327868852459,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.020000000000000018,
+                      "empirical": 0.88,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02868852459016391,
+                      "empirical": 0.921311475409836,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.034590163934426266,
+                      "empirical": 0.9554098360655737,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.03245901639344262,
+                  "mean_abs_cal_error_50_95": 0.020778688524590166,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 0.018515009085486978,
+                  "pit_ks_stat": 0.039068511002240625,
+                  "pit_mean": 0.4923259496179828,
+                  "pit_sd": 0.28581906683425057,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07868852459016396,
+                  "tail_exceedance_99": 0.044590163934426275
+                },
+                "gain_vs_normal_base_161": 0.023600094257028973,
+                "gain_vs_normal_base_211": 0.020170593928363394,
+                "ipw_joint_s05_161": 0.8384066651691608,
+                "ipw_joint_s05_211": 0.7935632159003596,
+                "m_rmse_pct_pts": 8.32360565153552,
+                "s05_delisted_mean_joint_score": 0.6997292932717861
+              },
+              "ridge_linear_10_student_t": {
+                "active_mean_joint_score": 1.0315090446789372,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0057185920737653495,
+                      "empirical": 0.5057185920737653,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.007819842184590864,
+                      "empirical": 0.7921801578154092,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.008874900257115015,
+                      "empirical": 0.891125099742885,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.004082808759641732,
+                      "empirical": 0.9459171912403582,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0005133433815054378,
+                      "empirical": 0.9905133433815054,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.008874900257115015,
+                  "mean_abs_cal_error_50_95": 0.00662403581877824,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 0.008634082701636958,
+                  "pit_ks_stat": 0.015521568320824325,
+                  "pit_mean": 0.507420573413741,
+                  "pit_sd": 0.28892962726251564,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.054082808759641776,
+                  "tail_exceedance_99": 0.009486656618494571
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0061699468915963895,
+                      "empirical": 0.4938300531084036,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.01899406435488915,
+                      "empirical": 0.7810059356451109,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.014885973133395791,
+                      "empirical": 0.8851140268666042,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.007638238050609147,
+                      "empirical": 0.9423617619493908,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0005435801312090316,
+                      "empirical": 0.989456419868791,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01899406435488915,
+                  "mean_abs_cal_error_50_95": 0.01192205560762262,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 0.0001791581042359526,
+                  "pit_ks_stat": 0.019064221624018773,
+                  "pit_mean": 0.5061389417430849,
+                  "pit_sd": 0.2927922025143992,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05763823805060919,
+                  "tail_exceedance_99": 0.01054358013120904
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.09409836065573768,
+                      "empirical": 0.4059016393442623,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.10163934426229515,
+                      "empirical": 0.6983606557377049,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.05934426229508194,
+                      "empirical": 0.8406557377049181,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.03393442622950815,
+                      "empirical": 0.9160655737704918,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.008360655737704947,
+                      "empirical": 0.981639344262295,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.10163934426229515,
+                  "mean_abs_cal_error_50_95": 0.07225409836065573,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 3.058964806626442e-05,
+                  "pit_ks_stat": 0.06016522724100504,
+                  "pit_mean": 0.4966599098654915,
+                  "pit_sd": 0.3197558770111706,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0839344262295082,
+                  "tail_exceedance_99": 0.018360655737704956
+                },
+                "gain_vs_normal_base_161": 0.16159556475893358,
+                "gain_vs_normal_base_211": 0.17885012847856496,
+                "ipw_joint_s05_161": 0.9764021356710654,
+                "ipw_joint_s05_211": 0.9522427504505611,
+                "m_rmse_pct_pts": 8.32360565153552,
+                "s05_delisted_mean_joint_score": 0.7583218644871683
+              },
+              "small_mlp_16_normal_train_sigma": {
+                "active_mean_joint_score": 0.9550851417681625,
+                "calibration_active": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.10909655111268735,
+                      "empirical": 0.6090965511126873,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.03473712208529123,
+                      "empirical": 0.8347371220852913,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.0019593935632591375,
+                      "empirical": 0.8980406064367409,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.015963294618317136,
+                      "empirical": 0.9340367053816828,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.020499157726748818,
+                      "empirical": 0.9695008422732512,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.10909655111268735,
+                  "mean_abs_cal_error_50_95": 0.04043909034488871,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 3.402737015051569e-91,
+                  "pit_ks_stat": 0.0961427427600191,
+                  "pit_mean": 0.46899535260334757,
+                  "pit_sd": 0.26248074180154407,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.06596329461831718,
+                  "tail_exceedance_99": 0.030499157726748827
+                },
+                "calibration_all": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.09684473601999377,
+                      "empirical": 0.5968447360199938,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.026772883473914377,
+                      "empirical": 0.8267728834739144,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.007544517338331835,
+                      "empirical": 0.8924554826616682,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.020056232427366427,
+                      "empirical": 0.9299437675726335,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.02358325523273974,
+                      "empirical": 0.9664167447672602,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.09684473601999377,
+                  "mean_abs_cal_error_50_95": 0.0378045923149016,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 3.2348760425090523e-97,
+                  "pit_ks_stat": 0.09318808161459424,
+                  "pit_mean": 0.46602149835906265,
+                  "pit_sd": 0.2663266976887365,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07005623242736647,
+                  "tail_exceedance_99": 0.03358325523273975
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.006229508196721301,
+                      "empirical": 0.5062295081967213,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.03213114754098367,
+                      "empirical": 0.7678688524590164,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.04885245901639346,
+                      "empirical": 0.8511475409836066,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.05032786885245899,
+                      "empirical": 0.899672131147541,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.046393442622950865,
+                      "empirical": 0.9436065573770491,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.05032786885245899,
+                  "mean_abs_cal_error_50_95": 0.034385245901639355,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 9.968662477135617e-11,
+                  "pit_ks_stat": 0.08801255729390589,
+                  "pit_mean": 0.4440266773614958,
+                  "pit_sd": 0.29227149240160283,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.10032786885245903,
+                  "tail_exceedance_99": 0.05639344262295087
+                },
+                "gain_vs_normal_base_161": 0.0003405377262943327,
+                "gain_vs_normal_base_211": -0.00464210744766063,
+                "ipw_joint_s05_161": 0.8151471086384262,
+                "ipw_joint_s05_211": 0.7687505145243355,
+                "m_rmse_pct_pts": 8.787340193664408,
+                "s05_delisted_mean_joint_score": 0.6745573141802623
+              },
+              "small_mlp_16_normal_val_sigma": {
+                "active_mean_joint_score": 0.9205061471162178,
+                "calibration_active": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1687649614327511,
+                      "empirical": 0.6687649614327511,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.07357035198155859,
+                      "empirical": 0.8735703519815586,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.02818512279457397,
+                      "empirical": 0.928185122794574,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.007265715045660093,
+                      "empirical": 0.95726571504566,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.009416614948133728,
+                      "empirical": 0.9805833850518663,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1687649614327511,
+                  "mean_abs_cal_error_50_95": 0.06944653781363594,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 6.613499281854261e-155,
+                  "pit_ks_stat": 0.12533847313671975,
+                  "pit_mean": 0.4736377603621822,
+                  "pit_sd": 0.2418055553121859,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04273428495433995,
+                  "tail_exceedance_99": 0.019416614948133737
+                },
+                "calibration_all": {
+                  "calibration_verdict": "underconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.1565916900968447,
+                      "empirical": 0.6565916900968447,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.06629178381755696,
+                      "empirical": 0.866291783817557,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.023461418306779058,
+                      "empirical": 0.9234614183067791,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.003530146829115899,
+                      "empirical": 0.9535301468291159,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.010852858481724459,
+                      "empirical": 0.9791471415182755,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.1565916900968447,
+                  "mean_abs_cal_error_50_95": 0.062468759762574155,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 2.9546647350289413e-162,
+                  "pit_ks_stat": 0.12042119511481952,
+                  "pit_mean": 0.4713716180757738,
+                  "pit_sd": 0.24586266897452416,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.046469853170884146,
+                  "tail_exceedance_99": 0.020852858481724468
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident_in_tails_underconfident_in_center",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.0665573770491803,
+                      "empirical": 0.5665573770491803,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.012459016393442601,
+                      "empirical": 0.8124590163934426,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.011475409836065542,
+                      "empirical": 0.8885245901639345,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.02409836065573767,
+                      "empirical": 0.9259016393442623,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.02147540983606555,
+                      "empirical": 0.9685245901639344,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.0665573770491803,
+                  "mean_abs_cal_error_50_95": 0.02864754098360653,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 1.502821981875202e-12,
+                  "pit_ks_stat": 0.09547204823219879,
+                  "pit_mean": 0.45461108112600385,
+                  "pit_sd": 0.27342797652560447,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.07409836065573772,
+                  "tail_exceedance_99": 0.03147540983606556
+                },
+                "gain_vs_normal_base_161": -0.030899997531154775,
+                "gain_vs_normal_base_211": -0.031349000024349004,
+                "ipw_joint_s05_161": 0.7839065733809771,
+                "ipw_joint_s05_211": 0.7420436219476473,
+                "m_rmse_pct_pts": 8.911428923603518,
+                "s05_delisted_mean_joint_score": 0.6670843134021199
+              },
+              "small_mlp_16_student_t_val_scale": {
+                "active_mean_joint_score": 0.9816677183453888,
+                "calibration_active": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.0009309335934036822,
+                      "empirical": 0.4990690664065963,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.01845908325206136,
+                      "empirical": 0.7815409167479387,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.013307917368561073,
+                      "empirical": 0.886692082631439,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0022209415728344784,
+                      "empirical": 0.9477790584271655,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0040597570706623065,
+                      "empirical": 0.9940597570706623,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.01845908325206136,
+                  "mean_abs_cal_error_50_95": 0.008729718946715148,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 6.201453114293006e-12,
+                  "pit_ks_stat": 0.034255313169115176,
+                  "pit_mean": 0.48254308665494827,
+                  "pit_sd": 0.29112885507260033,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.05222094157283452,
+                  "tail_exceedance_99": 0.005940242929337702
+                },
+                "calibration_all": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.012652296157450782,
+                      "empirical": 0.4873477038425492,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.02938144329896908,
+                      "empirical": 0.770618556701031,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.019181505779443997,
+                      "empirical": 0.880818494220556,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.0059200249921899095,
+                      "empirical": 0.94407997500781,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.0030490471727585566,
+                      "empirical": 0.9930490471727585,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.02938144329896908,
+                  "mean_abs_cal_error_50_95": 0.016783817557013442,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 1.212549698707234e-19,
+                  "pit_ks_stat": 0.04154807525552415,
+                  "pit_mean": 0.4797158084694985,
+                  "pit_sd": 0.294804781841103,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.055920024992189954,
+                  "tail_exceedance_99": 0.006950952827241452
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.09934426229508198,
+                      "empirical": 0.400655737704918,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.11016393442622952,
+                      "empirical": 0.6898360655737705,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.06262295081967217,
+                      "empirical": 0.8373770491803278,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.03327868852459015,
+                      "empirical": 0.9167213114754098,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.004426229508196711,
+                      "empirical": 0.9855737704918033,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.11016393442622952,
+                  "mean_abs_cal_error_50_95": 0.07635245901639345,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 1.4804712280797584e-13,
+                  "pit_ks_stat": 0.09935196448379005,
+                  "pit_mean": 0.4588050736146213,
+                  "pit_sd": 0.31991169028161354,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.0832786885245902,
+                  "tail_exceedance_99": 0.01442622950819672
+                },
+                "gain_vs_normal_base_161": 0.1125341033413101,
+                "gain_vs_normal_base_211": 0.13107871889064585,
+                "ipw_joint_s05_161": 0.927340674253442,
+                "ipw_joint_s05_211": 0.904471340862642,
+                "m_rmse_pct_pts": 8.911428923603518,
+                "s05_delisted_mean_joint_score": 0.7170906485235
+              },
+              "small_mlp_8_reg1_student_t_val_scale": {
+                "active_mean_joint_score": 1.0374919684949477,
+                "calibration_active": {
+                  "calibration_verdict": "miscalibrated_mixed",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.023627981204007442,
+                      "empirical": 0.5236279812040074,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.012394715843603077,
+                      "empirical": 0.8123947158436031,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.009034488873127078,
+                      "empirical": 0.9090344888731271,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.009127582232467457,
+                      "empirical": 0.9591275822324674,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.005389662204096091,
+                      "empirical": 0.9953896622040961,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.023627981204007442,
+                  "mean_abs_cal_error_50_95": 0.013546192038301264,
+                  "n_obs": 11279,
+                  "pit_ks_pvalue": 3.6911796109650338e-09,
+                  "pit_ks_stat": 0.029840569198352707,
+                  "pit_mean": 0.5122586787725248,
+                  "pit_sd": 0.28176879451881415,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04087241776753259,
+                  "tail_exceedance_99": 0.004610337795903918
+                },
+                "calibration_all": {
+                  "calibration_verdict": "calibrated",
+                  "coverages": {
+                    "50pct": {
+                      "diff": 0.011949390815370164,
+                      "empirical": 0.5119493908153702,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": 0.0024835988753514338,
+                      "empirical": 0.8024835988753515,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": 0.003858169322086824,
+                      "empirical": 0.9038581693220868,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": 0.005716963448922252,
+                      "empirical": 0.9557169634489222,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": 0.004298656669790679,
+                      "empirical": 0.9942986566697907,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.011949390815370164,
+                  "mean_abs_cal_error_50_95": 0.006002030615432669,
+                  "n_obs": 12804,
+                  "pit_ks_pvalue": 5.5761530120711844e-05,
+                  "pit_ks_stat": 0.020223407935216764,
+                  "pit_mean": 0.5086567089283521,
+                  "pit_sd": 0.2856937195759653,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.04428303655107779,
+                  "tail_exceedance_99": 0.00570134333020933
+                },
+                "calibration_s05_delisted": {
+                  "calibration_verdict": "overconfident",
+                  "coverages": {
+                    "50pct": {
+                      "diff": -0.07442622950819672,
+                      "empirical": 0.4255737704918033,
+                      "nominal": 0.5
+                    },
+                    "80pct": {
+                      "diff": -0.07081967213114759,
+                      "empirical": 0.7291803278688525,
+                      "nominal": 0.8
+                    },
+                    "90pct": {
+                      "diff": -0.03442622950819674,
+                      "empirical": 0.8655737704918033,
+                      "nominal": 0.9
+                    },
+                    "95pct": {
+                      "diff": -0.019508196721311433,
+                      "empirical": 0.9304918032786885,
+                      "nominal": 0.95
+                    },
+                    "99pct": {
+                      "diff": -0.0037704918032787083,
+                      "empirical": 0.9862295081967213,
+                      "nominal": 0.99
+                    }
+                  },
+                  "max_abs_cal_error_50_95": 0.07442622950819672,
+                  "mean_abs_cal_error_50_95": 0.04979508196721312,
+                  "n_obs": 1525,
+                  "pit_ks_pvalue": 6.26585316837498e-05,
+                  "pit_ks_stat": 0.05818527141097557,
+                  "pit_mean": 0.4820163037661063,
+                  "pit_sd": 0.3119104091879031,
+                  "pit_sd_ideal_uniform": 0.2886751345948129,
+                  "tail_exceedance_95": 0.06950819672131148,
+                  "tail_exceedance_99": 0.013770491803278717
+                },
+                "gain_vs_normal_base_161": 0.16882425443387297,
+                "gain_vs_normal_base_211": 0.18971211292163578,
+                "ipw_joint_s05_161": 0.9836308253460049,
+                "ipw_joint_s05_211": 0.963104734893632,
+                "m_rmse_pct_pts": 8.314890150208488,
+                "s05_delisted_mean_joint_score": 0.7903568688022641
+              }
+            },
+            "ranking_changed_by_161_vs_211": true,
+            "ranking_s05_161": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_student_t",
+              "small_mlp_16_student_t_val_scale",
+              "ridge_linear_10_normal",
+              "small_mlp_16_normal_train_sigma",
+              "intercept_baseline_normal",
+              "small_mlp_16_normal_val_sigma"
+            ],
+            "ranking_s05_211": [
+              "small_mlp_8_reg1_student_t_val_scale",
+              "ridge_linear_10_student_t",
+              "intercept_baseline_student_t",
+              "small_mlp_16_student_t_val_scale",
+              "ridge_linear_10_normal",
+              "intercept_baseline_normal",
+              "small_mlp_16_normal_train_sigma",
+              "small_mlp_16_normal_val_sigma"
+            ]
+          }
+        }
+      }
+    },
     "intra_training_mlp_benchmark": {
       "features": [
         "lag1_w_gap",
@@ -7636,6 +11901,7 @@
       "total_strata_audited": 26,
       "us_delisted_strata_before_1999_11": 0
     },
+    "s05_161_vs_211_scientific_clarification": "Option 3a (S05=161) is NOT required to prevent look-ahead leakage: all 50 excluded entities delisted strictly before 2004-01-01 with 0 post-cutoff rows. Option 3a corrects Horvitz-Thompson target-population coverage bias (211/161 = 1.311x post-2004 S05 weight inflation).",
     "tw_q1_h1_stratum_summary": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
         "mean_m": 0.003268835622821501,

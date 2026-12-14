@@ -17,6 +17,7 @@ if str(PIPELINE_DIR) not in sys.path:
 from core.fetch_guard import DEFAULT_MAX_BYTES_PER_RESPONSE, DEFAULT_MIN_FREE_DISK_GB
 from core.locks import WINDOW_END_MONTH, WINDOW_START_MONTH, validate_month_range
 from core.paths import build_project_paths, find_repo_root
+from core.run_record import write_error_run_record
 from stages.gated_stages import GATED_STAGE_SPECS, run_gated_stage
 from stages.stage0 import (
     run_build_catalog,
@@ -145,6 +146,8 @@ def load_effective_config(args):
         "decisions": cfg.get("decisions", {}),
         "d02_preregistration": cfg.get("d02_preregistration"),
         "gate1_parameters_v1_sha256": str(cfg.get("gate1_parameters_v1_sha256", "")),
+        "gate1_parameters_v2_sha256": str(cfg.get("gate1_parameters_v2_sha256", "")),
+        "_config_file": str(Path(args.config).resolve()) if args.config else "",
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
@@ -215,8 +218,37 @@ def main(argv=None, repo_root=None, confirm_fn=None):
     prompt_fn = confirm_fn if confirm_fn is not None else (input if sys.stdin.isatty() else None)
 
     for segment_name in config["segments"]:
-        code = dispatch_segment(segment_name, paths, config, raw_argv, confirm_fn=prompt_fn)
+        try:
+            code = dispatch_segment(segment_name, paths, config, raw_argv, confirm_fn=prompt_fn)
+        except Exception as exc:
+            if not config.get("dry_run", False):
+                try:
+                    write_error_run_record(
+                        paths["run_records_dir"],
+                        segment=segment_name,
+                        argv=raw_argv,
+                        seed_text=config.get("seed", "20261211"),
+                        repo_root=root,
+                        exit_code=1,
+                        error_reason=f"{type(exc).__name__}: {exc}",
+                    )
+                except OSError:
+                    pass
+            raise
         if code != 0:
+            if not config.get("dry_run", False):
+                try:
+                    write_error_run_record(
+                        paths["run_records_dir"],
+                        segment=segment_name,
+                        argv=raw_argv,
+                        seed_text=config.get("seed", "20261211"),
+                        repo_root=root,
+                        exit_code=code,
+                        error_reason=f"Segment {segment_name!r} returned non-zero exit code {code}",
+                    )
+                except OSError:
+                    pass
             return code
     return 0
 

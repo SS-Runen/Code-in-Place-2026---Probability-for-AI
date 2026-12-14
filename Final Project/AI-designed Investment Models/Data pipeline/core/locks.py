@@ -74,6 +74,44 @@ def assert_not_frozen_overwrite(path):
         )
 
 
+def merge_frozen_gate1_with_addon_config(gate1_doc, addon_doc):
+    """Merges an immutable frozen Gate 1 lock dictionary with an add-on config, refusing any alteration or omission of overlapping frozen keys. Pure function."""
+    if not isinstance(gate1_doc, dict) or not gate1_doc.get("frozen"):
+        raise LockViolationError("Refused: base Gate 1 configuration must be frozen=True")
+    addon = addon_doc if isinstance(addon_doc, dict) else {}
+
+    def _verify_and_merge_dict(frozen_map, addon_map, key_path):
+        merged = dict(frozen_map)
+        for key, val in addon_map.items():
+            if key not in frozen_map:
+                merged[key] = val
+                continue
+            f_val = frozen_map[key]
+            if isinstance(f_val, dict) and isinstance(val, dict):
+                missing = [fk for fk in f_val if fk not in val]
+                if missing:
+                    raise LockViolationError(
+                        f"Refused: add-on config omits frozen key(s) under {key_path}.{key}: {', '.join(missing)}"
+                    )
+                merged[key] = _verify_and_merge_dict(f_val, val, f"{key_path}.{key}")
+            elif val != f_val:
+                raise LockViolationError(
+                    f"Refused: add-on config alters frozen key {key_path}.{key} from {f_val!r} to {val!r}"
+                )
+        return merged
+
+    merged_decisions = _verify_and_merge_dict(
+        gate1_doc.get("decisions", {}), addon.get("decisions", {}), "decisions"
+    )
+    out = dict(gate1_doc)
+    for k, v in addon.items():
+        if k not in ("decisions", "frozen"):
+            out[k] = v
+    out["decisions"] = merged_decisions
+    out["frozen"] = bool(gate1_doc.get("frozen", False) and addon.get("frozen", False))
+    return out
+
+
 def validate_open_training_request(
     rows,
     *,

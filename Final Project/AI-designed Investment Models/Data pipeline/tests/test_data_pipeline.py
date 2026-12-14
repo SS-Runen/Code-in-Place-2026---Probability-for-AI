@@ -1988,5 +1988,569 @@ class TestCalibrationDiagnostics(unittest.TestCase):
         self.assertEqual(null_res["n_worlds"], 5)
 
 
+class TestAudit098ce9cDefectMitigations(unittest.TestCase):
+    """SIMULATED and isolated regression tests verifying all commit-098ce9c defect mitigations and Option 2A Student-t(m) upgrades."""
+
+    @staticmethod
+    def _build_sim_em_and_rows(n_cos=24, months=None, *, seed_text="20261211", strata_split=True):
+        """Creates deterministic SIMULATED entity master and open Tier 2 rows without touching real data. Pure function."""
+        import numpy as np
+
+        months = months or [f"2010-{m:02d}" for m in range(1, 13)]
+        rng = np.random.default_rng(int(seed_text))
+        em = []
+        rows = []
+        for idx in range(n_cos):
+            eid = f"SIM_CO_{idx:03d}"
+            sid = "S00_very_complete" if (not strata_split or idx % 2 == 0) else "S01_mid"
+            em.append({"entity_id": eid, "sampling_stratum_id": sid, "side": "train_company"})
+        for _ in range(max(0, 120 - n_cos)):
+            idx = len(em)
+            sid = "S00_very_complete" if (not strata_split or idx % 2 == 0) else "S01_mid"
+            em.append({"entity_id": f"SIM_UNOBS_{idx:03d}", "sampling_stratum_id": sid, "side": "train_company"})
+
+        for m_i, ym in enumerate(months):
+            buy_m = ym
+            next_m = f"2010-{m_i + 2:02d}" if m_i + 2 <= 12 else "2011-01"
+            eco_signal = 0.8 * math.sin(m_i * 0.7)
+            for idx in range(n_cos):
+                eid = f"SIM_CO_{idx:03d}"
+                sid = "S00_very_complete" if (not strata_split or idx % 2 == 0) else "S01_mid"
+                mcap = 100.0 + 15.0 * idx + 5.0 * math.cos(idx + m_i)
+                lag_w = 0.04 + 0.015 * ((idx + m_i) % 3)
+                noise_t = float(rng.standard_t(3.0) * 0.04)
+                m_val = 0.002 + 0.025 * eco_signal + noise_t
+                w_val = max(0.005, 0.02 + 0.55 * lag_w + float(abs(rng.normal(0.0, 0.004))))
+                rows.append({
+                    "entity_id": eid,
+                    "jurisdiction_exchange": "US",
+                    "home_economy_iso2": "US",
+                    "sampling_stratum_id": sid,
+                    "side": "train_company",
+                    "train_cv_fold": str((idx % 5) + 1),
+                    "month": buy_m,
+                    "buy_month": buy_m,
+                    "sell_month": next_m,
+                    "horizon_months": "1",
+                    "input_period_end": buy_m,
+                    "macro_input_period_end": buy_m,
+                    "fund_input_period_end": buy_m,
+                    "m_direction": str(m_val),
+                    "w_gap": str(w_val),
+                    "lag1_w_gap": str(lag_w),
+                    "cbpol_rate": str(eco_signal),
+                    "us_fedfunds_rate": str(eco_signal * 0.9),
+                    "real_2025_usd_mcap_fx": str(mcap),
+                    "book_to_market": str(0.5 + 0.02 * idx),
+                    "status_flag": "observed_full_month",
+                    "target_status": "observed_full_month",
+                    "cutoff_2018_pair_role": "in_cutoff_train_pair",
+                })
+        return em, rows
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def02_student_t_em_batched_parity_and_heavy_tail(self):
+        from stages.stage3_evaluate import _fit_student_t_em_fixed_df
+
+        rng = _NP_CHECK.random.default_rng(20261211)
+        A = _NP_CHECK.column_stack([_NP_CHECK.ones(60), rng.normal(0.0, 1.0, (60, 2))])
+        m_sim = A @ _NP_CHECK.array([0.005, 0.03, -0.02]) + rng.standard_t(3.0, 60) * 0.04
+        for nu in (2.5, 6.0):
+            b1, s1 = _fit_student_t_em_fixed_df(A, m_sim, nu)
+            A_batch = _NP_CHECK.stack([A, A[:, [0, 2, 1]], rng.normal(0.0, 1.0, (60, 3))], axis=0)
+            bB, sB = _fit_student_t_em_fixed_df(A_batch, m_sim, nu)
+            self.assertLess(float(_NP_CHECK.max(_NP_CHECK.abs(b1 - bB[0]))), 1e-11)
+            self.assertLess(abs(float(s1) - float(sB[0])), 1e-11)
+
+        em, rows = self._build_sim_em_and_rows(n_cos=20)
+        dp = compute_realized_stratum_ipw_weights([r["entity_id"] for r in rows], em, side="train_company")["draw_prob_by_company"]
+        X_c = _NP_CHECK.array([[float(r["cbpol_rate"])] for r in rows], dtype=_NP_CHECK.float64)
+        m_v = _NP_CHECK.array([float(r["m_direction"]) for r in rows], dtype=_NP_CHECK.float64)
+        w_v = _NP_CHECK.array([float(r["w_gap"]) for r in rows], dtype=_NP_CHECK.float64)
+        eids = [r["entity_id"] for r in rows]
+        folds = build_purged_time_block_folds(rows, tier="tier2", horizon_months=1)
+
+        ev_norm = evaluate_cv_model_pair(X_c, m_v, w_v, eids, folds, dp, m_distribution="normal")
+        ev_stud = evaluate_cv_model_pair(X_c, m_v, w_v, eids, folds, dp, m_distribution="student_t")
+        self.assertGreater(ev_stud["cand_ipw_score"], ev_norm["cand_ipw_score"])
+
+        uniq_cos = sorted(set(eids))
+        c_to_i = {c: i for i, c in enumerate(uniq_cos)}
+        c_idx = _NP_CHECK.array([c_to_i[c] for c in eids], dtype=_NP_CHECK.int64)
+        raw_w = _NP_CHECK.array([1.0 / dp[c] for c in uniq_cos], dtype=_NP_CHECK.float64)
+        batched = evaluate_cv_gain_batched_placebos(
+            X_c[None, ...],
+            m_v,
+            w_v,
+            c_idx,
+            len(uniq_cos),
+            raw_w / _NP_CHECK.sum(raw_w),
+            folds,
+            ev_stud["base_ipw_score"],
+            m_distribution="student_t",
+            fixed_m_dfs_by_fold=ev_stud["fold_m_dfs"],
+        )
+        self.assertLess(abs(float(batched[0]) - float(ev_stud["gain_ipw"])), 1e-11)
+
+        bat = evaluate_family_battery(
+            rows,
+            em,
+            tier="tier2",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["policy_short_rates"],
+            n1_placebo=19,
+            n_total_override=19,
+            run_section75=False,
+            m_distribution="student_t",
+        )
+        self.assertEqual(bat["status"], "ok")
+        self.assertIn("Option 2A Student-t(m)", bat["model_story"])
+
+    def test_def04_s05_feasible_pool_override(self):
+        sim_em = (
+            [{"entity_id": f"S05_{i:03d}", "sampling_stratum_id": "S05_rest", "side": "train_company"} for i in range(211)]
+            + [{"entity_id": f"S01_{i:03d}", "sampling_stratum_id": "S01_a", "side": "train_company"} for i in range(100)]
+        )
+        def_w = compute_realized_stratum_ipw_weights(["S05_000", "S01_000"], sim_em, side="train_company")
+        ov_w = compute_realized_stratum_ipw_weights(
+            ["S05_000", "S01_000"],
+            sim_em,
+            side="train_company",
+            feasible_pool_overrides={"S05_rest": {"n_side_pool": 161, "n_frame_total": 201}},
+        )
+        self.assertAlmostEqual(def_w["ipw_weight_by_company"]["S05_000"], 211.0, places=12)
+        self.assertAlmostEqual(ov_w["ipw_weight_by_company"]["S05_000"], 161.0, places=12)
+        self.assertTrue(ov_w["stratum_details"]["S05_rest"]["pool_overridden"])
+        with self.assertRaises(ValueError):
+            compute_realized_stratum_ipw_weights(
+                ["S05_000"], sim_em, side="train_company", feasible_pool_overrides={"S05_rest": {"n_side_pool": 0}}
+            )
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def06_frozen_gate1_override_refused(self):
+        from core.locks import merge_frozen_gate1_with_addon_config
+        from core.run_record import sha256_file
+        from stages.stage3_evaluate import run_evaluate_value
+
+        base_lock = {
+            "frozen": True,
+            "decisions": {"G1-05": {"seed": "20261211", "k": 5}, "G1-24": {"n_eff_min": 30}},
+        }
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(
+                base_lock,
+                {"frozen": True, "decisions": {"G1-05": {"seed": "20261211", "k": 5}, "G1-24": {"n_eff_min": 5}}},
+            )
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(
+                base_lock,
+                {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}}},
+            )
+        merged = merge_frozen_gate1_with_addon_config(
+            base_lock,
+            {"frozen": True, "decisions": base_lock["decisions"], "d02_preregistration": {"cutoff_month": "2018-12"}},
+        )
+        self.assertEqual(merged["decisions"]["G1-24"]["n_eff_min"], 30)
+        self.assertEqual(merged["d02_preregistration"]["cutoff_month"], "2018-12")
+
+        real_v2 = (PIPELINE_DIR / "gate1_parameters_v2.json").read_text(encoding="utf-8")
+        v2_doc = json.loads(real_v2)
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            fake_pipe = tmp_root / "Final Project" / "AI-designed Investment Models" / "Data pipeline"
+            fake_pipe.mkdir(parents=True, exist_ok=True)
+            v2_p = fake_pipe / "gate1_parameters_v2.json"
+            v2_p.write_text(real_v2, encoding="utf-8")
+            tampered = dict(v2_doc)
+            tampered["gate1_parameters_v2_sha256"] = sha256_file(v2_p)
+            tampered_dec = json.loads(json.dumps(v2_doc["decisions"]))
+            tampered_dec["G1-24_thresholds_and_tolerances"]["n_eff_min"] = 5
+            tampered["decisions"] = tampered_dec
+            tampered["d02_preregistration"] = {
+                "cutoff_month": "2018-12",
+                "primary_tests": [{"tier": "tier2", "horizon_months": 1, "families": ["policy_short_rates"]}],
+            }
+
+            paths_d = build_project_paths(tmp_root)
+            out_buf = io.StringIO()
+            with contextlib.redirect_stdout(out_buf):
+                code = run_evaluate_value(paths_d, tampered, ["--segments", "evaluate-value"])
+            self.assertEqual(code, 2)
+            self.assertIn("refused\t", out_buf.getvalue().lower())
+
+    def test_def07_untracked_py_dirty_and_error_run_record(self):
+        import subprocess
+        from core.run_record import current_git_working_tree_dirty
+
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            (repo / "pipeline").mkdir(parents=True)
+            (repo / "unrelated.txt").write_text("hi\n", encoding="utf-8")
+            (repo / "pipeline" / "module_a.py").write_text("X = 1\n", encoding="utf-8")
+            git_env = {"GIT_TERMINAL_PROMPT": "0"}
+            subprocess.run(["git", "init", "--quiet"], cwd=repo, check=True, env=git_env)
+            subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "add", "unrelated.txt", "pipeline/module_a.py"],
+                cwd=repo,
+                check=True,
+                env=git_env,
+            )
+            subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "--quiet", "-m", "init"],
+                cwd=repo,
+                check=True,
+                env=git_env,
+            )
+            self.assertFalse(current_git_working_tree_dirty(repo))
+
+            (repo / "pipeline" / "module_b.py").write_text("NEW = 1\n", encoding="utf-8")
+            self.assertTrue(current_git_working_tree_dirty(repo))
+            rec = build_run_record_dict(segment="test", argv=["x"], seed_text="0", repo_root=repo)
+            self.assertTrue(rec["git_working_tree_dirty"])
+
+            # Error run-record creation on CLI failure
+            real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+            fake_paths = build_project_paths(repo)
+            fake_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            c_err, _, _ = _run_cli(["--segments", "evaluate-value", "--stage", "stage3"], repo_root=repo)
+            self.assertEqual(c_err, 2)
+            err_rec_p = fake_paths["run_records_dir"] / "evaluate-value_error_run_record.json"
+            self.assertTrue(err_rec_p.is_file())
+            err_doc = json.loads(err_rec_p.read_text(encoding="utf-8"))
+            self.assertEqual(err_doc["summary"]["status"], "error")
+            self.assertEqual(err_doc["summary"]["exit_code"], 2)
+            hist_files = list((fake_paths["run_records_dir"] / "history").glob("evaluate-value_error_run_record_*.json"))
+            self.assertGreaterEqual(len(hist_files), 1)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def09_tier1_mask_covers_all_stage4_columns(self):
+        import csv
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
+        from stages.stage3_evaluate import _load_open_q1_rows_from_aligned_tsv
+
+        self.assertEqual(len(TIER1_MASK_MACRO_COLS), 78)
+        self.assertEqual(len(TIER1_MASK_FIRM_COLS), 33)
+        self.assertIn("raw_unadj_mcap_local", TIER1_MASK_FIRM_COLS)
+        self.assertNotIn("anchor_basis_used", TIER1_MASK_FIRM_COLS)
+
+        with tempfile.TemporaryDirectory() as td:
+            tsv_p = Path(td) / "aligned_tier1_train.tsv"
+            base_row = {col: "" for col in ALIGNED_TIER1_COLUMNS}
+            base_row.update({
+                "entity_id": "SIM_E1",
+                "jurisdiction_exchange": "US",
+                "home_economy_iso2": "US",
+                "sampling_stratum_id": "S00_very_complete",
+                "side": "train_company",
+                "target_status": "observed_full_month",
+                "cutoff_2018_role": "in_cutoff_train_months",
+                "cutoff_2022_role": "in_cutoff_train_months",
+                "m_direction": "0.01",
+                "w_gap": "0.02",
+                "anchor_basis_used": "mi_index_close",
+            })
+            for c in TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS:
+                if c in base_row:
+                    base_row[c] = "1.23"
+            row_keep = dict(base_row, month="2018-06", macro_tier1_masked_2018="in_cutoff", fund_tier1_masked_2018="in_cutoff")
+            row_mask = dict(base_row, month="2018-12", macro_tier1_masked_2018="period_ends_after_cutoff", fund_tier1_masked_2018="period_ends_after_cutoff")
+            with open(tsv_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow(row_keep)
+                w.writerow(row_mask)
+
+            loaded, _ = _load_open_q1_rows_from_aligned_tsv(tsv_p, tier="tier1", cutoff_month="2018-12")
+            self.assertEqual(len(loaded), 2)
+            for c in TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS:
+                if c in loaded[1]:
+                    self.assertEqual(loaded[1][c], "", msg=f"Column {c} was not masked on post-cutoff row")
+                    self.assertEqual(loaded[0][c], "1.23")
+            self.assertEqual(loaded[1]["anchor_basis_used"], "mi_index_close")
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def10_n_eff_min_frame_establishment_label(self):
+        # Unequal inclusion across 16+1 companies gives Kish n_eff < 30
+        em_a, rows_a = self._build_sim_em_and_rows(n_cos=16, strata_split=False)
+        for i in range(100):
+            em_a.append({"entity_id": f"SIM_EXTRA_{i:03d}", "sampling_stratum_id": "S01_mid", "side": "train_company"})
+        em_a.append({"entity_id": "SIM_HEAVY_0", "sampling_stratum_id": "S01_mid", "side": "train_company"})
+        for r in list(rows_a):
+            if r["entity_id"] == "SIM_CO_000":
+                rows_a.append(dict(r, entity_id="SIM_HEAVY_0", sampling_stratum_id="S01_mid"))
+        bat = evaluate_family_battery(
+            rows_a,
+            em_a,
+            tier="tier2",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["policy_short_rates"],
+            n1_placebo=19,
+            n_total_override=19,
+            n_eff_min=30,
+            run_section75=False,
+        )
+        vt = bat["verdict_table"]["policy_short_rates"]
+        self.assertLess(vt["n_eff_kish"], 30.0)
+        self.assertFalse(vt["meets_n_eff_min"])
+        self.assertEqual(vt["frame_establishment_status"], "not established for the frame")
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def11_section75_min_company_floor_and_time_block_se(self):
+        em_small, rows_small = self._build_sim_em_and_rows(n_cos=10)
+        dp_small = compute_realized_stratum_ipw_weights([r["entity_id"] for r in rows_small], em_small, side="train_company")["draw_prob_by_company"]
+        folds_small = build_purged_time_block_folds(rows_small, tier="tier2", horizon_months=1)
+        res_small = run_section75_candidate_ladder(
+            rows_small,
+            ["policy_short_rates", "size_valuation"],
+            CANDIDATE_SPEC_BY_ID,
+            folds_small,
+            dp_small,
+            tier="tier2",
+            entity_master_rows=em_small,
+            min_common_companies=15,
+        )
+        self.assertEqual(res_small["status"], "insufficient_common_companies_below_floor")
+        self.assertEqual(res_small["n_common_companies"], 10)
+
+        em_big, rows_big = self._build_sim_em_and_rows(n_cos=18)
+        dp_big = compute_realized_stratum_ipw_weights([r["entity_id"] for r in rows_big], em_big, side="train_company")["draw_prob_by_company"]
+        folds_big = build_purged_time_block_folds(rows_big, tier="tier2", horizon_months=1)
+        res_big = run_section75_candidate_ladder(
+            rows_big,
+            ["policy_short_rates", "size_valuation"],
+            CANDIDATE_SPEC_BY_ID,
+            folds_big,
+            dp_big,
+            tier="tier2",
+            entity_master_rows=em_big,
+            min_common_companies=15,
+        )
+        self.assertEqual(res_big["status"], "ok")
+        self.assertEqual(res_big["n_common_companies"], 18)
+        sel = res_big["selection"]
+        self.assertTrue(sel["use_time_block_se_floor"])
+        for lrow in sel["ladder_table"]:
+            if lrow["paired_se_time_block"] is not None and lrow["model_id"] != sel["diagnostic_strictly_highest_model_id"]:
+                self.assertAlmostEqual(lrow["paired_se"], max(lrow["paired_se_company"], lrow["paired_se_time_block"]), places=12)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def12_secondary_exact_rational_and_exploratory_label(self):
+        from core.scoring import exact_placebo_p_le
+
+        self.assertTrue(exact_placebo_p_le(4, 99, 1, 20))
+        self.assertFalse(exact_placebo_p_le(5, 99, 1, 20))
+        self.assertEqual(
+            classify_family_across_strata(
+                "Exploratory signal (unadjusted)",
+                "Gain shown",
+                [{"verdict": "Exploratory signal (unadjusted)", "excess_gain": 0.02}],
+            ),
+            "General",
+        )
+
+        # Strong SIMULATED signal on 60 companies (30 S00 + 30 S01)
+        em = (
+            [{"entity_id": f"S00_{i:02d}", "sampling_stratum_id": "S00_very_complete", "side": "train_company"} for i in range(30)]
+            + [{"entity_id": f"S01_{i:02d}", "sampling_stratum_id": "S01_mid", "side": "train_company"} for i in range(30)]
+        )
+        rows = []
+        rng = _NP_CHECK.random.default_rng(20261211)
+        for m_i in range(1, 13):
+            bm = f"2010-{m_i:02d}"
+            sm = f"2010-{m_i + 1:02d}" if m_i < 12 else "2011-01"
+            for r_ent in em:
+                eid = r_ent["entity_id"]
+                lag_w = 0.03 + 0.02 * ((int(eid[-2:]) + m_i) % 4)
+                sz = 100.0 + 300.0 * (int(eid[-2:]) / 30.0)
+                m_val = 0.05 * math.log(sz) - 0.15 + float(rng.normal(0.0, 0.015))
+                w_val = max(0.005, 0.02 + 0.6 * lag_w + float(abs(rng.normal(0.0, 0.003))))
+                rows.append({
+                    "entity_id": eid,
+                    "jurisdiction_exchange": "US",
+                    "home_economy_iso2": "US",
+                    "sampling_stratum_id": r_ent["sampling_stratum_id"],
+                    "side": "train_company",
+                    "train_cv_fold": str((int(eid[-2:]) % 5) + 1),
+                    "month": bm,
+                    "buy_month": bm,
+                    "sell_month": sm,
+                    "horizon_months": "1",
+                    "input_period_end": bm,
+                    "macro_input_period_end": bm,
+                    "fund_input_period_end": bm,
+                    "m_direction": str(m_val),
+                    "w_gap": str(w_val),
+                    "lag1_w_gap": str(lag_w),
+                    "real_2025_usd_mcap_fx": str(sz),
+                    "book_to_market": str(0.5 + 0.01 * int(eid[-2:])),
+                    "status_flag": "observed_full_month",
+                    "target_status": "observed_full_month",
+                    "cutoff_2018_pair_role": "in_cutoff_train_pair",
+                })
+        bat = evaluate_family_battery(
+            rows,
+            em,
+            tier="tier2",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["size_valuation"],
+            n1_placebo=39,
+            n_total_override=39,
+            run_section75=False,
+        )
+        vt = bat["verdict_table"]["size_valuation"]
+        self.assertEqual(vt["verdict_bh_primary"], "Gain shown")
+        for sv in vt["stratum_verdicts"]:
+            self.assertNotEqual(sv["verdict"], "Gain shown")
+        self.assertTrue(any(sv["verdict"] == "Exploratory signal (unadjusted)" for sv in vt["stratum_verdicts"]))
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def13_g1_23_strict_bar_no_mc_slack(self):
+        cov = verify_g1_23_coverage_on_ses([0.01, 0.02, 0.03], draws=300, bar=0.88)
+        self.assertEqual(cov["pass_floor"], 0.88)
+        self.assertLess(cov["pass_floor_diagnostic_with_mc_slack"], 0.88)
+        self.assertEqual(cov["passes_bar"], cov["min_observed_coverage"] >= 0.88)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def15_replay_run_isolated_align_entries_and_evaluate_value(self):
+        import csv
+        from core.run_record import sha256_file
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        real_v2 = (PIPELINE_DIR / "gate1_parameters_v2.json").read_text(encoding="utf-8")
+        v2_doc = json.loads(real_v2)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            (tmp_root / ".git").mkdir()
+            (tmp_root / ".gitignore").write_text("Secrets/\n", encoding="utf-8")
+            t_paths = build_project_paths(tmp_root)
+            t_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            t_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+
+            v2_copy = t_paths["pipeline_dir"] / "gate1_parameters_v2.json"
+            v2_copy.parent.mkdir(parents=True, exist_ok=True)
+            v2_copy.write_text(real_v2, encoding="utf-8")
+
+            em, sim_rows = self._build_sim_em_and_rows(n_cos=8, strata_split=True)
+            locks_dir = t_paths["processed_dir"] / "locks"
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            em_p = locks_dir / "entity_master_v1.tsv"
+            with open(em_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "exchange_group", "home_economy_group", "primary_symbol", "all_symbols", "issuer_name", "sec_cik", "active_or_delisted", "ipo_date", "delisting_date", "is_very_complete_v1", "domestic_vs_foreign_filer", "sampling_stratum_id", "side", "train_cv_fold"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx_e, r in enumerate(em):
+                    w.writerow({
+                        "entity_id": r["entity_id"],
+                        "jurisdiction_exchange": "US",
+                        "exchange_group": "US",
+                        "home_economy_group": "US",
+                        "primary_symbol": f"S{idx_e:03d}",
+                        "all_symbols": f"S{idx_e:03d}",
+                        "issuer_name": f"Sim {idx_e}",
+                        "sec_cik": "",
+                        "active_or_delisted": "active",
+                        "ipo_date": "2005-01-01",
+                        "delisting_date": "",
+                        "is_very_complete_v1": "no",
+                        "domestic_vs_foreign_filer": "domestic",
+                        "sampling_stratum_id": r["sampling_stratum_id"],
+                        "side": r["side"],
+                        "train_cv_fold": str((idx_e % 5) + 1),
+                    })
+            cal_p = locks_dir / "calendar_master_v1.tsv"
+            with open(cal_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["month", "is_in_window"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for ym_c in ("2010-01", "2010-02", "2010-03"):
+                    w.writerow({"month": ym_c, "is_in_window": "yes"})
+            t_paths["dataset_index"].write_text("dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n", encoding="utf-8")
+            t_paths["download_index"].write_text("source_id\turl\tsha256\n", encoding="utf-8")
+
+            # 1) Confirm run_replay_run routes segment='align-entries' without 'no runner' warning
+            dummy_al_rec = t_paths["run_records_dir"] / "align-entries_run_record.json"
+            dummy_al_rec.parent.mkdir(parents=True, exist_ok=True)
+            dummy_al_rec.write_text(
+                json.dumps({
+                    "schema_version": "run_record_v2",
+                    "segment": "align-entries",
+                    "seed_text": "20261211",
+                    "command_argv": ["--config", str(v2_copy), "--segments", "align-entries"],
+                    "parameters_sha256": sha256_file(v2_copy),
+                    "inputs_sha256": {},
+                    "outputs_sha256": {},
+                    "summary": {"status": "ok"},
+                }),
+                encoding="utf-8",
+            )
+            c_rep_al, out_rep_al, _ = _run_cli(["--segments", "replay-run", "--run-record", str(dummy_al_rec)], repo_root=tmp_root)
+            self.assertEqual(c_rep_al, 0)
+            self.assertIn("replay_segment\talign-entries", out_rep_al)
+            self.assertNotIn("does not yet have an automated replay runner", out_rep_al)
+
+            # 2) Isolated evaluate-value run + replay-run on tiny SIMULATED aligned TSVs (zero live mutations)
+            aligned_dir = t_paths["processed_dir"] / "aligned_base"
+            aligned_dir.mkdir(parents=True, exist_ok=True)
+            t1_p = aligned_dir / "aligned_tier1_train.tsv"
+            t2_p = aligned_dir / "aligned_tier2_train.tsv"
+            with open(t1_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+            rng_null = _NP_CHECK.random.default_rng(20261211)
+            with open(t2_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for r in sim_rows:
+                    out_r = {c: "" for c in ALIGNED_TIER2_COLUMNS}
+                    for k_c in r:
+                        if k_c in out_r:
+                            out_r[k_c] = r[k_c]
+                    out_r["cbpol_rate"] = str(float(rng_null.normal(0.0, 0.01)))
+                    out_r["us_fedfunds_rate"] = str(float(rng_null.normal(0.0, 0.01)))
+                    w.writerow(out_r)
+
+            cfg_eval = {
+                "frozen": True,
+                "gate1_parameters_v2_sha256": sha256_file(v2_copy),
+                "decisions": v2_doc["decisions"],
+                "d02_preregistration": {
+                    "cutoff_month": "2018-12",
+                    "run_g1_23_real_se_check": False,
+                    "primary_tests": [{"tier": "tier2", "horizon_months": 1, "families": ["policy_short_rates"]}],
+                },
+            }
+            cfg_eval_p = t_paths["pipeline_dir"] / "eval_sim_cfg.json"
+            cfg_eval_p.write_text(json.dumps(cfg_eval), encoding="utf-8")
+            c_ev, out_ev, err_ev = _run_cli(["--config", str(cfg_eval_p), "--segments", "evaluate-value", "--stage", "stage3", "--overwrite", "--overwrite-mode", "direct"], repo_root=tmp_root)
+            self.assertEqual(c_ev, 0, msg=f"out={out_ev}\nerr={err_ev}")
+
+            ev_report_p = t_paths["processed_dir"] / "stage3_eval" / "evaluate_value_report.json"
+            pre_sha = sha256_file(ev_report_p)
+            ev_rec = t_paths["run_records_dir"] / "stage3_evaluate-value_run_record.json"
+            c_rep_ev, out_rep_ev, _ = _run_cli(["--segments", "replay-run", "--run-record", str(ev_rec)], repo_root=tmp_root)
+            self.assertEqual(c_rep_ev, 0)
+            self.assertIn("replay_matches\tyes", out_rep_ev)
+            self.assertIn("replay_differences\t0", out_rep_ev)
+            self.assertEqual(sha256_file(ev_report_p), pre_sha)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def16_verify_pipeline_expanded_22_checks(self):
+        from stages.stage0 import _compute_verify_pipeline_checks
+
+        checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
+        self.assertEqual(len(checks), 22)
+        for k, v in checks.items():
+            if isinstance(v, bool):
+                self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
+            else:
+                self.assertGreater(v, 0, msg=f"verify-pipeline check failed: {k}")
+
+
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]])
