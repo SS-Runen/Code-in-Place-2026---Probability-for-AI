@@ -2072,7 +2072,21 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
 
 def run_evaluate_value(paths, config, argv, confirm_fn=None):
     """Stage 3 / Stage 5 `evaluate-value` CLI handler: enforces frozen Gate 1 config, D-02 `m_primary` pre-registration lock, retain-by-default, gated open-training access, and zero individual price printing."""
-    err = _check_gate1_config_present(config)
+    eff_config = dict(config)
+    g1_ref_sha = str(config.get("gate1_parameters_v1_sha256") or "").strip()
+    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+    if g1_ref_sha and g1_param_path.is_file():
+        actual_sha = sha256_file(g1_param_path)
+        if actual_sha != g1_ref_sha:
+            print(f"refused\tgate1_parameters_v1.json SHA-256 mismatch: expected {g1_ref_sha}, got {actual_sha}")
+            return 2
+        g1_doc = json.loads(g1_param_path.read_text(encoding="utf-8"))
+        merged_decisions = dict(g1_doc.get("decisions", {}))
+        merged_decisions.update(config.get("decisions", {}))
+        eff_config["decisions"] = merged_decisions
+        eff_config["frozen"] = bool(g1_doc.get("frozen", False) and config.get("frozen", False))
+    err = _check_gate1_config_present(eff_config)
+    config = eff_config
     stage_tag = str(config.get("stage") or "stage3").strip().lower()
     if stage_tag not in ("stage3", "stage5"):
         stage_tag = "stage3"

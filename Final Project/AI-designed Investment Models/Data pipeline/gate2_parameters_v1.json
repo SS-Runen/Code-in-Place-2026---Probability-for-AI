@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "frozen": true,
+  "frozen_date": "2026-12-14",
+  "status": "FROZEN_IMMUTABLE_GATE2_PARAMETERS_V1_OPTION_A",
+  "authorized_by_log_entries": [161, 163, 189, 191, 195, 196, 197, 200, 201, 202, 203],
+  "gate1_parameters_v1_sha256": "ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b",
+  "d02_preregistration_v1_sha256": "e3566efc17b1c8fbaef72b247b036f6427b03464b31e014e8aa2608e15dc8a01",
+  "immutability_notice": "Unconditionally frozen Gate 2 -> Stage 4 Option A parameter lock (v1, authorized by Entries 197 & 203; finalized prior to any Stage 4 ledger entry or fetch). NEVER overwrite once locked in opening_ledger.tsv; future adjustments write gate2_parameters_v2.json beside v1 with student approval and an opening_ledger.tsv row.",
+  "decisions": {
+    "G2-01_stage4_scope_and_constraints": {
+      "selected_option": "Option_A_full_primary_academic_twse_mi_index_bwibbu_fmsrfk",
+      "max_wall_clock_seconds": 2880,
+      "student_hard_ceiling_seconds": 3600,
+      "paid_routes": "none_deferred",
+      "stage5_execution": "forbidden_until_student_orders_stage5",
+      "distanced_non_primary_sources_policy": "hf_data_library registered as fallback_no_requests (Closeness Rank 3, 0 requests in Stage 4) until closer direct key-free/API sources are exhausted (Entry 203).",
+      "anchor_working_choice": "Anchor_Option_1_uniform_prior_month_split_only_close_via_TWSE_MI_INDEX (working choice only, NOT irreversibly locked; pause to explain options and discrimination methods before any formal lock per Entry 203)."
+    },
+    "G2-02_frozen_test_side_draw": {
+      "stream_name": "stage4_test_nested_draw",
+      "master_seed": "20261211",
+      "tw_test_per_stratum": 60,
+      "us_vc_target": 30,
+      "us_non_vc_per_stratum": 5,
+      "lock_rule": "Zero locked_test_company price values read, aligned, or analysed in Stage 4; test-side draw manifests are frozen immediately to prevent reassignment or peeking."
+    },
+    "G2-03_free_primary_and_academic_macro_additions": {
+      "fed_board_ddp_direct": [
+        "fed_ddp_cp_zip",
+        "fed_ddp_g17_zip",
+        "fed_ddp_h10_zip",
+        "fed_ddp_sloos_zip",
+        "fed_ddp_chgdel_zip",
+        "fed_ddp_dsr_zip",
+        "fed_ddp_h8_zip",
+        "fed_ddp_g19_zip",
+        "fed_ddp_h15_zip",
+        "fed_ddp_h41_zip",
+        "fed_feds_2006_28_yc",
+        "fed_feds_2008_05_tips"
+      ],
+      "cbc_taiwan_direct": [
+        "cbc_EF01M01en",
+        "cbc_EF03M01en",
+        "cbc_EF15M01en",
+        "cbc_EG31M01en",
+        "cbc_EG37M01en",
+        "cbc_EG41M01en",
+        "cbc_EG43M01en",
+        "cbc_BP01M01en"
+      ],
+      "oecd_sdmx_direct": [
+        "oecd_stes_cli_fixed",
+        "oecd_stes_bts_fixed",
+        "oecd_stes_cs_fixed",
+        "oecd_stes_finmark_fixed",
+        "oecd_stes_sahm_fixed"
+      ],
+      "imf_datamapper_and_pcps": [
+        "imf_weo_LUR",
+        "imf_weo_NGDPDPC",
+        "imf_weo_PPPPC",
+        "imf_weo_GGR_G01_GDP_PT",
+        "imf_weo_GGXCNL_NGDP",
+        "imf_weo_Privatedebt_all",
+        "imf_weo_HH_ALL",
+        "imf_weo_NFC_ALL",
+        "dbnomics_imf_pcps_all_commodities",
+        "dbnomics_imf_pcps_oil_brent",
+        "dbnomics_imf_pcps_oil_wti",
+        "dbnomics_imf_pcps_energy",
+        "dbnomics_imf_pcps_metals"
+      ],
+      "us_treasury_ecb_dbnomics_open": [
+        "treasury_mts_table_1",
+        "treasury_avg_interest_rates",
+        "ecb_ciss_daily",
+        "dbnomics_fhfa_hpi_usa",
+        "dbnomics_bls_payrolls",
+        "dbnomics_bls_core_cpi"
+      ],
+      "academic_open_datasets": [
+        "epu_us_xlsx",
+        "epu_global_xlsx",
+        "gpr_iacoviello_xls",
+        "welch_goyal_xlsx",
+        "ken_french_us_5f_zip",
+        "ken_french_us_mom_zip",
+        "ken_french_apxjp_5f_zip",
+        "shiller_ie_data_xls"
+      ]
+    },
+    "G2-04_free_twse_mi_index_and_bwibbu": {
+      "mi_index_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+      "mi_index_start_month": "2004-02",
+      "mi_index_end_month": "2026-11",
+      "bwibbu_endpoint": "https://www.twse.com.tw/exchangeReport/BWIBBU_d",
+      "bwibbu_start_month": "2005-09",
+      "bwibbu_end_month": "2026-11",
+      "min_pause_seconds": 2.0,
+      "date_reuse_efficiency": "MI_INDEX discovers each month's exact last trading day YYYYMMDD once; BWIBBU_d reuses those exact discovered dates with zero redundant holiday probes.",
+      "bookkeeping_rule": "Full-market raw JSONs cached locally under raw/stage4_tw_mi_index/ and raw/stage4_tw_valuations/; align-entries filters strictly to side == 'train_company' only."
+    },
+    "G2-05_twse_train_fmsrfk_expansion": {
+      "priority_1": "Lift S03 (2010_on) and S05 (delisted) pre-2019 Q1 training counts to >= 30 (using target_pre19_per_stratum=34 buffer for S05 early-2004 delistings) along frozen nested draw prefixes.",
+      "priority_2": "Expand all 4 TW training strata (S02, S03, S04, S05) evenly round-robin along frozen nested draw prefixes up to target_total_per_stratum=80 or until max_wall_clock_seconds=2880 is reached.",
+      "min_pause_seconds": 2.0,
+      "side_guard": "strictly train_company only"
+    },
+    "G2-06_alpha_vantage_free_quota": {
+      "daily_hard_cap": 24,
+      "priority": "S00_very_complete plus >=20% exploration share along frozen nested draw prefix whenever daily quota < 24."
+    }
+  }
+}

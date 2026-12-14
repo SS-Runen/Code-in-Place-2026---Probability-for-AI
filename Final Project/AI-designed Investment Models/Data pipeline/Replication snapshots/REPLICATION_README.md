@@ -1,6 +1,6 @@
-# Replication and Independent Review Guide (Stages 0–3 Alignment)
+# Replication and Independent Review Guide (Stages 0–4 Locks & Gate 2 Evaluation)
 
-This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0, 1, 2, Gate 1 (`G1-07`, `G1-19`, `G1-21`), `lock-splits`, `draw-samples`, `fetch-batch-1`, `align-entries`, and the `SIMULATED`-calibrated `evaluate-value` stage.
+This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0, 1, 2, Gate 1 (`G1-07`, `G1-19`, `G1-21`), `lock-splits`, `draw-samples`, `fetch-batch-1`, `align-entries`, Gate 2 `evaluate-value` (`d02_preregistration_v1.json`), and Stage 4 locked-test sample freezing (`draw-samples --stage stage4`, `gate2_parameters_v1.json`).
 
 ---
 
@@ -38,12 +38,12 @@ Run from the repository root on Linux using the project's canonical isolated byt
 | :- | :- |
 | `reproducible_claims_audit_output.json` | Complete deterministic JSON output of `verify_reproducible_claims.py` (generated and verified byte-for-byte on Python `3.14.10`) covering all 5 claim groups: Stage 0 registry/probes (`21/22` OK + `bea_dataset_list` missing key), Stage 1 frame (`11,681` issuers, `4,393` excluded US derivatives) & all 4 `G1-07` diversity cuts, Stage 2 `37/37` datasets & `0/12` BLS-vs-DBnomics check, complete `G1-21` 20-currency & 5-US-deflator stability audit (full 16-currency Tier-2 distribution: min `0.38%`, Q1 `0.54%`, median `0.74%`, Q3 `0.89%`, max `2.15%`), Fed H.6 `M1`/`M2` break, BIS `WS_TC` credit breaks, 1,001-CIK SEC XBRL ASC 842 & ASC 606 tag counts, exact 0-diff Gate 1 lock/draw replay, dynamically counted Stage 3 fetches (`0` locked test companies, `0` unknown symbols, `24/24` `TWT49U` years OK with `19,112` events, `141` usable training companies = `120` TW across all 4 TW strata at `n_min=30` each + `21` US), and Stage 3 `align-entries` aggregate counts (`25,078` monthly entries, `100,312` Tier 2 horizon rows, `16` dropped `2026-12` bars, `266` intra-month split H/L flags). |
 | `split_manifest_v1.json` | Exact frozen Gate 1 manifest (`26` strata, `9,344` train, `2,337` locked test, `min_locked_test_in_any_stratum = 33`, `min_train_in_any_stratum = 130`, master seed `20261211`, and SHA-256 hashes of `entity_catalog_unsplit.tsv`, `entity_master_v1.tsv`, `calendar_master_v1.tsv`, and `gate1_parameters_v1.json`). |
-| `opening_ledger.tsv` | Immutable Gate 1 lock creation ledger entry (`LOCK_CREATED_GATE1`, authorized by Entries `161, 163`). |
+| `opening_ledger.tsv` | Immutable lock & pre-registration ledger recording Gate 1 (`LOCK_CREATED_GATE1`, Entries `161, 163`), D-02 pre-registration (`PREREGISTRATION_LOCKED_D02_V1`, Entries `191, 195`), and Stage 4 locked-test sample freeze (`TEST_SAMPLE_FROZEN_STAGE4_V1`, Entries `197, 203`). |
 | `stage0_endpoint_probe_report.tsv` | Schema-only Stage 0 endpoint probe table (`22` probes: HTTP statuses, byte counts, row counts, date spans, field names; zero individual prices). |
 | `stage1_survivorship_gauge.tsv` | Annual `1993`–`2026` SEC filer count vs. Alpha Vantage US stock coverage gauge. |
 | `stage1_frame_census_report.json` | Aggregate Stage 1 frame totals, availability skew, balance SMDs, and collapsed strata scenarios (zero individual company tickers or prices). |
 | `stage2_measure_census.tsv` | Complete `37`-dataset Stage 2 macro & TWSE fundamental census with spans, 9-field unit validation flags, and closeness ranks. |
-| `run_records_digest.json` | Consolidated snapshot of all Stage 0–3 run records from git-ignored `processed/run_records/` plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
+| `run_records_digest.json` | Consolidated snapshot of completed Stage 0–4 run records (`test-endpoints` through Gate 2 `evaluate-value` and `stage4_draw_samples`) from git-ignored `processed/run_records/` plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
 
 ---
 

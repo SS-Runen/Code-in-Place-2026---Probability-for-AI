@@ -31,6 +31,7 @@ from stages.stage2 import run_census_measures
 from stages.stage3_align import run_align_entries
 from stages.stage3_evaluate import run_evaluate_value
 from stages.stage3_lock_and_fetch import run_draw_samples, run_fetch_batch_1, run_lock_splits
+from stages.stage4_scale_up import run_draw_samples_stage4, run_scale_up_fetch
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -91,7 +92,8 @@ def build_arg_parser():
     parser.add_argument("--delete-raw-after-processing", action="store_true", help="Delete read-once raw files only after processed checks pass (off by default).")
     parser.add_argument("--max-tw-companies", type=int, default=12, help="Bounded Stage 3 TWSE training companies to fetch per invocation (retain-by-default).")
     parser.add_argument("--max-us-companies", type=int, default=9, help="Bounded Stage 3 free Alpha Vantage US training companies per invocation (guarded <=24 calls/day).")
-    parser.add_argument("--tw-start-year", type=int, default=2004, help="Earliest TWSE FMSRFK year floor for Stage 3 fetches (default: 2004).")
+    parser.add_argument("--tw-start-year", type=int, default=2004, help="Earliest TWSE FMSRFK year floor for Stage 3/4 fetches (default: 2004).")
+    parser.add_argument("--max-runtime-seconds", type=int, default=2880, help="Hard wall-clock runtime budget in seconds for Stage 4 scale-up-fetch (default: 2880 = 48 min, capped < 60 min).")
     return parser
 
 
@@ -137,10 +139,12 @@ def load_effective_config(args):
         "max_tw_companies": int(pick("max_tw_companies", args.max_tw_companies, 12)),
         "max_us_companies": int(pick("max_us_companies", args.max_us_companies, 9)),
         "tw_start_year": int(pick("tw_start_year", args.tw_start_year, 2004)),
+        "max_runtime_seconds": int(pick("max_runtime_seconds", args.max_runtime_seconds, 2880)),
         "pre_stage0_decisions": cfg.get("pre_stage0_decisions", {}),
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
         "d02_preregistration": cfg.get("d02_preregistration"),
+        "gate1_parameters_v1_sha256": str(cfg.get("gate1_parameters_v1_sha256", "")),
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
@@ -173,6 +177,8 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
     if segment_name == "lock-splits":
         return run_lock_splits(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "draw-samples":
+        if str(config.get("stage", "")).strip().lower() == "stage4":
+            return run_draw_samples_stage4(paths, config, argv, confirm_fn=confirm_fn)
         return run_draw_samples(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "fetch-batch-1":
         return run_fetch_batch_1(paths, config, argv, confirm_fn=confirm_fn)
@@ -180,6 +186,8 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
         return run_align_entries(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "evaluate-value":
         return run_evaluate_value(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "scale-up-fetch":
+        return run_scale_up_fetch(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)
     if segment_name == "replay-run":

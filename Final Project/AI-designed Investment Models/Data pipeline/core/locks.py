@@ -21,6 +21,9 @@ FROZEN_FILENAME_PATTERNS = (
     "split_manifest_v*.json",
     "opening_ledger.tsv",
     "gate*_parameters_v*.json",
+    "d02_preregistration_v*.json",
+    "stage4_nested_draw_order_test_v*.tsv",
+    "stage4_test_side_sample_v*.tsv",
 )
 
 OPENING_LEDGER_COLUMNS = (

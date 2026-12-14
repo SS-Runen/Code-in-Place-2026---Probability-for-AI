@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "frozen": true,
+  "frozen_date": "2026-12-14",
+  "status": "FROZEN_IMMUTABLE_D02_PREREGISTRATION_V1",
+  "authorized_by_log_entries": [161, 163, 184, 186, 189, 191, 195],
+  "gate1_parameters_v1_sha256": "ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b",
+  "immutability_notice": "Unconditionally frozen Decision D-02 pre-registration lock (v1) written strictly BEFORE scoring real open Q1(2018-12) training data. NEVER overwrite; future extensions to Tier 1, Tier 2 h in {12, 36, 60}, scaled-up Stage 5 batches, or cutoff 2022-12 write a new numbered d02_preregistration_v2.json beside v1 with student approval and an opening_ledger.tsv row.",
+  "decisions": {
+    "G1-05_locked_split": {
+      "method": "exact_stratified_decimal_round_half_up",
+      "test_share_p": 0.20,
+      "master_seed": "20261211",
+      "train_cv_folds_K": 5
+    },
+    "G1-19_primary_result_and_winning_rule": {
+      "winner_selection_rule": "cheapest_within_50pct_bound_ladder",
+      "z_bound": 0.6744897501960817,
+      "w_density_locked_D05": "Option A: Hurdle-LogNormal on w = ln(adj_high / adj_low) >= 0 (natural log ln)"
+    },
+    "G1-22_placebo_protocol": {
+      "k_max": 10,
+      "n1_initial_copies": 200,
+      "n_total_copies_min": 2200,
+      "copy_scaling": "Option 2 (N_total >= max(2200, 10 * m_primary - 1))"
+    },
+    "G1-23_unsampled_stratum_prior": {
+      "prior": "Option 2 adaptive HalfNormal(5 * max(median(s_h), tau_hat_DL))",
+      "coverage_bar": 0.88,
+      "draws": 40000
+    },
+    "G1-24_thresholds_and_tolerances": {
+      "delta_min_rule": "10pct_of_positive_control",
+      "funding_bars": [0.75, 0.90, 0.95],
+      "allocation_exponent_alpha": 0.5,
+      "min_back_to_back_periods": 3,
+      "exploration_share": 0.20,
+      "exploration_floor": 0.10,
+      "noise_floor_percentile": 95,
+      "bh_fdr": 0.10,
+      "by_fdr_diagnostic": 0.10,
+      "n_min": 30,
+      "n_eff_min": 30
+    }
+  },
+  "d02_preregistration": {
+    "option_selected": "Option 1A + Way (A)",
+    "cutoff_month": "2018-12",
+    "m_primary": 12,
+    "n_total_placebo_target": 2200,
+    "primary_fdr_mode": "bh",
+    "diagnostic_fdr_mode": "by",
+    "fdr_level": "0.10",
+    "run_g1_23_real_se_check": true,
+    "unscored_unseen_cells_preserved_for_future_v2": [
+      "tier1_same_month",
+      "tier2_h12",
+      "tier2_h36",
+      "tier2_h60",
+      "cutoff_2022_12_closed_2019_2022_months"
+    ],
+    "uncollected_stage2_families_disclosed": [
+      "credit_spreads"
+    ],
+    "primary_tests": [
+      {
+        "tier": "tier2",
+        "horizon_months": 1,
+        "families": [
+          "policy_short_rates",
+          "long_rates_yield_curve",
+          "inflation",
+          "private_household_credit",
+          "gov_debt_gdp",
+          "income_consumption_profits",
+          "housing_trade_money_fx",
+          "size_valuation",
+          "profitability",
+          "investment",
+          "debt_leverage",
+          "shares_payouts"
+        ]
+      }
+    ]
+  }
+}
