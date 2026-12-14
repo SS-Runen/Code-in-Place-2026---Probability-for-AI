@@ -1,0 +1,8 @@
+SIMULATED case: one shared company (c); B has three easy companies of its own
+  companies per candidate: A_dear 3, B_cheap 4 | shared by all: 1
+  mean score on the shared companies only: A_dear -0.9000 | B_cheap -3.0000
+  the rule raised ValueError: All candidates must be scored on identical company sets: candidate[1] ('B_cheap') differs from candidate[0] ('A_dear') (shared=1, cand0_only=2, cand1_only=3)
+SIMULATED case: two shared companies (c, d), on which B is worse; B has four easy companies of its own
+  companies per candidate: A_dear 4, B_cheap 6 | shared by all: 2
+  mean score on the shared companies only: A_dear -0.9500 | B_cheap -1.6000
+  the rule raised ValueError: All candidates must be scored on identical company sets: candidate[1] ('B_cheap') differs from candidate[0] ('A_dear') (shared=2, cand0_only=2, cand1_only=4)

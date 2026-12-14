@@ -1,0 +1,409 @@
+run	program	pipeline_dir	/tmp/claude-1000/s/201488495666/scratchpad/project_at_5572673/Final Project/AI-designed Investment Models/Data pipeline
+run	program	probes	winner-company-sets,winner-reference-agreement,winner-determinism,bh-exact,run-record,lock-count
+run	program	seed	20261214
+run	program	random_cases_of_winner-company-sets_winner-reference-agreement_bh-exact	2000,3000,2000
+run	program	processes_flip_tries_flip_processes_hash_seeds	20,200,8,random
+run	program	tests	144,800,1440,2880,16,9,14,37
+run	program	lock_count_real_folders_given	yes
+run	program	python_version	3.14.10
+run	program	python_flags_isolated_and_dont_write_bytecode	1,1
+run	core/scoring.py	sha256	9d9d628e52b2210ffc6acf89bcb921b86a6c0609120a5e74f772024502280d45
+run	core/run_record.py	sha256	0a8b9cc4f51d10eaa6c6595d32911cf41cb7dcd50216042f8b59ae82620fbc44
+run	stages/stage3_lock_and_fetch.py	sha256	f7fe2ca8ff47c34ff8bdc6b7b7606e719b1c0d98d09188fd0be3ad2aac70e22a
+winner-company-sets	function_present	select_winner_cheapest_within_50pct_bound	yes
+winner-company-sets	SIMULATED built-in case: one shared company (c); B has three easy companies of its own	raised	yes
+winner-company-sets	SIMULATED built-in case: one shared company (c); B has three easy companies of its own	error_type	ValueError
+winner-company-sets	SIMULATED built-in case: one shared company (c); B has three easy companies of its own	error_message	Need at least 2 common companies for paired SE, got 1
+winner-company-sets	SIMULATED built-in case: one shared company (c); B has three easy companies of its own	winner_model_id	
+winner-company-sets	SIMULATED built-in case: one shared company (c); B has three easy companies of its own	strictly_highest_model_id	
+winner-company-sets	SIMULATED built-in case: two shared companies (c, d), on which B is worse; B has four easy companies of its own	raised	no
+winner-company-sets	SIMULATED built-in case: two shared companies (c, d), on which B is worse; B has four easy companies of its own	error_type	
+winner-company-sets	SIMULATED built-in case: two shared companies (c, d), on which B is worse; B has four easy companies of its own	error_message	
+winner-company-sets	SIMULATED built-in case: two shared companies (c, d), on which B is worse; B has four easy companies of its own	winner_model_id	B_cheap
+winner-company-sets	SIMULATED built-in case: two shared companies (c, d), on which B is worse; B has four easy companies of its own	strictly_highest_model_id	B_cheap
+winner-company-sets	SIMULATED random cases with company sets that are not all the same	cases	2000
+winner-company-sets	SIMULATED random cases of kind proper_subset	cases	500
+winner-company-sets	SIMULATED random cases of kind proper_subset	refused_an_exception_was_raised	0
+winner-company-sets	SIMULATED random cases of kind proper_subset	accepted_a_result_was_returned	500
+winner-company-sets	SIMULATED random cases of kind partial_overlap_at_least_2_shared	cases	500
+winner-company-sets	SIMULATED random cases of kind partial_overlap_at_least_2_shared	refused_an_exception_was_raised	0
+winner-company-sets	SIMULATED random cases of kind partial_overlap_at_least_2_shared	accepted_a_result_was_returned	500
+winner-company-sets	SIMULATED random cases of kind exactly_1_shared	cases	500
+winner-company-sets	SIMULATED random cases of kind exactly_1_shared	refused_an_exception_was_raised	500
+winner-company-sets	SIMULATED random cases of kind exactly_1_shared	accepted_a_result_was_returned	0
+winner-company-sets	SIMULATED random cases of kind exactly_1_shared	refused_with_ValueError	500
+winner-company-sets	SIMULATED random cases of kind no_shared	cases	500
+winner-company-sets	SIMULATED random cases of kind no_shared	refused_an_exception_was_raised	500
+winner-company-sets	SIMULATED random cases of kind no_shared	accepted_a_result_was_returned	0
+winner-company-sets	SIMULATED random cases of kind no_shared	refused_with_ValueError	500
+winner-company-sets	SIMULATED random cases with the same company set in different dictionary orders	cases	500
+winner-company-sets	SIMULATED random cases with the same company set in different dictionary orders	accepted_a_result_was_returned	500
+winner-company-sets	SIMULATED random cases with the same company set in different dictionary orders	accepted_when_every_dictionary_is_in_sorted_order	500
+winner-company-sets	SIMULATED random cases with the same company set in different dictionary orders	result_identical_to_the_result_with_sorted_dictionaries	500
+winner-reference-agreement	function_present	select_winner_cheapest_within_50pct_bound	yes
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases	3000
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_the_pipeline_function_raised	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_with_an_exact_tie_of_the_highest_score_by_the_reference	618
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best	283
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_winner_model_id_differs_from_the_reference_winner	326
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_the_set_inside_the_band_differs_from_the_reference	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_compared_among_cases_with_an_exact_tie_of_the_highest_score	618
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_an_exact_tie_of_the_highest_score	283
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_an_exact_tie_of_the_highest_score	134
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_an_exact_tie_of_the_highest_score	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_compared_among_cases_with_means_on_the_grid_of_1_64	1500
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_means_on_the_grid_of_1_64	140
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_means_on_the_grid_of_1_64	158
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_means_on_the_grid_of_1_64	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_compared_among_cases_with_arbitrary_float_means	1500
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_arbitrary_float_means	143
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_arbitrary_float_means	168
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the exact value of its double	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_arbitrary_float_means	0
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	candidates_as_cost_rank_n_families_model_id	(3,2,cqe);(3,3,rxl)
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	reference_candidates_at_the_highest_score	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	reference_best	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	pipeline_diagnostic_strictly_highest_model_id	rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	reference_winner	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	pipeline_winner_model_id	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	reference_inside_the_band	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_exact_value_of_the_double	pipeline_inside_the_band	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	candidates_as_cost_rank_n_families_model_id	(1,1,agx);(3,2,hym);(1,3,ppd)
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	means_kind	grid_of_1_64
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	reference_candidates_at_the_highest_score	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	reference_best	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	pipeline_diagnostic_strictly_highest_model_id	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	reference_winner	agx
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	pipeline_winner_model_id	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	reference_inside_the_band	agx,ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_exact_value_of_the_double	pipeline_inside_the_band	agx,ppd
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	candidates_as_cost_rank_n_families_model_id	(1,2,rnf);(1,1,wok)
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	reference_candidates_at_the_highest_score	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	reference_best	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	pipeline_diagnostic_strictly_highest_model_id	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	reference_winner	wok
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	pipeline_winner_model_id	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	reference_inside_the_band	rnf,wok
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_exact_value_of_the_double	pipeline_inside_the_band	rnf,wok
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	candidates_as_cost_rank_n_families_model_id	(1,1,hwb);(1,2,hfb)
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	reference_candidates_at_the_highest_score	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	reference_best	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	pipeline_diagnostic_strictly_highest_model_id	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	reference_winner	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	pipeline_winner_model_id	hfb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	reference_inside_the_band	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_exact_value_of_the_double	pipeline_inside_the_band	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	candidates_as_cost_rank_n_families_model_id	(1,3,pjq);(1,1,iua)
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	means_kind	grid_of_1_64
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	reference_candidates_at_the_highest_score	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	reference_best	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	pipeline_diagnostic_strictly_highest_model_id	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	reference_winner	iua
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	pipeline_winner_model_id	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	reference_inside_the_band	iua,pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_exact_value_of_the_double	pipeline_inside_the_band	iua,pjq
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases	3000
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_the_pipeline_function_raised	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_with_an_exact_tie_of_the_highest_score_by_the_reference	618
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best	283
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_winner_model_id_differs_from_the_reference_winner	326
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_the_set_inside_the_band_differs_from_the_reference	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_compared_among_cases_with_an_exact_tie_of_the_highest_score	618
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_an_exact_tie_of_the_highest_score	283
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_an_exact_tie_of_the_highest_score	134
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_an_exact_tie_of_the_highest_score	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_compared_among_cases_with_means_on_the_grid_of_1_64	1500
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_means_on_the_grid_of_1_64	140
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_means_on_the_grid_of_1_64	158
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_means_on_the_grid_of_1_64	0
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_compared_among_cases_with_arbitrary_float_means	1500
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_diagnostic_strictly_highest_model_id_differs_from_the_reference_best_among_cases_with_arbitrary_float_means	143
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_winner_model_id_differs_from_the_reference_winner_among_cases_with_arbitrary_float_means	168
+winner-reference-agreement	SIMULATED random cases; reference reads each draw probability as the decimal fraction it was drawn as	cases_in_which_the_set_inside_the_band_differs_from_the_reference_among_cases_with_arbitrary_float_means	0
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	candidates_as_cost_rank_n_families_model_id	(3,2,cqe);(3,3,rxl)
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	reference_candidates_at_the_highest_score	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	reference_best	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	pipeline_diagnostic_strictly_highest_model_id	rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	reference_winner	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	pipeline_winner_model_id	cqe
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	reference_inside_the_band	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 5; reference reads each draw probability as_decimal_fraction	pipeline_inside_the_band	cqe,rxl
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	candidates_as_cost_rank_n_families_model_id	(1,1,agx);(3,2,hym);(1,3,ppd)
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	means_kind	grid_of_1_64
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	reference_candidates_at_the_highest_score	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	reference_best	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	pipeline_diagnostic_strictly_highest_model_id	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	reference_winner	agx
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	pipeline_winner_model_id	ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	reference_inside_the_band	agx,ppd
+winner-reference-agreement	SIMULATED differing case 8; reference reads each draw probability as_decimal_fraction	pipeline_inside_the_band	agx,ppd
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	candidates_as_cost_rank_n_families_model_id	(1,2,rnf);(1,1,wok)
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	reference_candidates_at_the_highest_score	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	reference_best	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	pipeline_diagnostic_strictly_highest_model_id	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	reference_winner	wok
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	pipeline_winner_model_id	rnf
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	reference_inside_the_band	rnf,wok
+winner-reference-agreement	SIMULATED differing case 9; reference reads each draw probability as_decimal_fraction	pipeline_inside_the_band	rnf,wok
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	candidates_as_cost_rank_n_families_model_id	(1,1,hwb);(1,2,hfb)
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	means_kind	arbitrary_floats
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	reference_candidates_at_the_highest_score	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	reference_best	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	pipeline_diagnostic_strictly_highest_model_id	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	reference_winner	hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	pipeline_winner_model_id	hfb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	reference_inside_the_band	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 21; reference reads each draw probability as_decimal_fraction	pipeline_inside_the_band	hfb,hwb
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	candidates_as_cost_rank_n_families_model_id	(1,3,pjq);(1,1,iua)
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	means_kind	grid_of_1_64
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	reference_candidates_at_the_highest_score	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	reference_best	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	pipeline_diagnostic_strictly_highest_model_id	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	reference_winner	iua
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	pipeline_winner_model_id	pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	reference_inside_the_band	iua,pjq
+winner-reference-agreement	SIMULATED differing case 24; reference reads each draw probability as_decimal_fraction	pipeline_inside_the_band	iua,pjq
+winner-determinism	function_present	select_winner_cheapest_within_50pct_bound	yes
+winner-determinism	interpreter	python_version	3.14.10
+winner-determinism	interpreter	python_builtin_sum_of_1e16_1_-1e16	1.0
+winner-determinism	interpreter	hash_seeds_of_the_child_processes	random
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	processes	20
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	distinct_outputs	1
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	largest_difference_between_two_processes_scores_in_units_of_the_last_place	0
+winner-determinism	SIMULATED flip search; all inputs	inputs_tried	200
+winner-determinism	SIMULATED flip search; all inputs	processes_per_input	8
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_tried	100
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_a_process_raised	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_an_ipw_score	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_diagnostic_strictly_highest_model_id	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_winner_model_id	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_tried	100
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_a_process_raised	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_an_ipw_score	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_diagnostic_strictly_highest_model_id	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_winner_model_id	0
+bh-exact	function_present	evaluate_bh_fdr_exact	no
+bh-exact	double precision, independent of the pipeline; m = 144, D = 1440	ranks	144
+bh-exact	double precision, independent of the pipeline; m = 144, D = 1440	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	3
+bh-exact	double precision, independent of the pipeline; m = 144, D = 1440	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 800, D = 8000	ranks	800
+bh-exact	double precision, independent of the pipeline; m = 800, D = 8000	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	10
+bh-exact	double precision, independent of the pipeline; m = 800, D = 8000	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 1440, D = 14400	ranks	1440
+bh-exact	double precision, independent of the pipeline; m = 1440, D = 14400	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	22
+bh-exact	double precision, independent of the pipeline; m = 1440, D = 14400	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 2880, D = 28800	ranks	2880
+bh-exact	double precision, independent of the pipeline; m = 2880, D = 28800	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	45
+bh-exact	double precision, independent of the pipeline; m = 2880, D = 28800	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 16, D = 160	ranks	16
+bh-exact	double precision, independent of the pipeline; m = 16, D = 160	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	0
+bh-exact	double precision, independent of the pipeline; m = 16, D = 160	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 9, D = 90	ranks	9
+bh-exact	double precision, independent of the pipeline; m = 9, D = 90	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	0
+bh-exact	double precision, independent of the pipeline; m = 9, D = 90	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 14, D = 140	ranks	14
+bh-exact	double precision, independent of the pipeline; m = 14, D = 140	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	0
+bh-exact	double precision, independent of the pipeline; m = 14, D = 140	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; m = 37, D = 370	ranks	37
+bh-exact	double precision, independent of the pipeline; m = 37, D = 370	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	0
+bh-exact	double precision, independent of the pipeline; m = 37, D = 370	rank_1_is_among_them	no
+bh-exact	double precision, independent of the pipeline; all m of --tests	ranks	5340
+bh-exact	double precision, independent of the pipeline; all m of --tests	ranks_for_which_k_over_D_le_k_times_0.10_over_m_is_False	80
+bh-exact	double precision, independent of the pipeline; all m of --tests	rank_1_is_ever_among_them	no
+bh-exact	exact ties through the function	not_run	function_absent
+bh-exact	function against the exact reference	not_run	function_absent
+bh-exact	statsmodels against the function	not_run	function_absent
+bh-exact	statsmodels	statsmodels_available	yes
+bh-exact	SIMULATED random families of kind b_uniform, mode bh	families	2000
+bh-exact	SIMULATED random families of kind b_uniform, mode bh	families_in_which_the_reference_rejects_at_least_one_test	63
+bh-exact	SIMULATED random families of kind b_uniform, mode bh	families_in_which_a_p_value_equals_the_threshold_of_its_rank_exactly	1
+bh-exact	SIMULATED random families of kind b_uniform, mode bh	families_compared_with_statsmodels_no_exact_tie	1999
+bh-exact	SIMULATED random families of kind b_uniform, mode bh	families_in_which_statsmodels_rejected_set_differs_from_the_references	0
+bh-exact	SIMULATED random families of kind b_uniform, mode by	families	2000
+bh-exact	SIMULATED random families of kind b_uniform, mode by	families_in_which_the_reference_rejects_at_least_one_test	13
+bh-exact	SIMULATED random families of kind b_uniform, mode by	families_in_which_a_p_value_equals_the_threshold_of_its_rank_exactly	0
+bh-exact	SIMULATED random families of kind b_uniform, mode by	families_compared_with_statsmodels_no_exact_tie	2000
+bh-exact	SIMULATED random families of kind b_uniform, mode by	families_in_which_statsmodels_rejected_set_differs_from_the_references	0
+bh-exact	SIMULATED random families of kind some_b_small, mode bh	families	2000
+bh-exact	SIMULATED random families of kind some_b_small, mode bh	families_in_which_the_reference_rejects_at_least_one_test	1630
+bh-exact	SIMULATED random families of kind some_b_small, mode bh	families_in_which_a_p_value_equals_the_threshold_of_its_rank_exactly	32
+bh-exact	SIMULATED random families of kind some_b_small, mode bh	families_compared_with_statsmodels_no_exact_tie	1968
+bh-exact	SIMULATED random families of kind some_b_small, mode bh	families_in_which_statsmodels_rejected_set_differs_from_the_references	0
+bh-exact	SIMULATED random families of kind some_b_small, mode by	families	2000
+bh-exact	SIMULATED random families of kind some_b_small, mode by	families_in_which_the_reference_rejects_at_least_one_test	168
+bh-exact	SIMULATED random families of kind some_b_small, mode by	families_in_which_a_p_value_equals_the_threshold_of_its_rank_exactly	0
+bh-exact	SIMULATED random families of kind some_b_small, mode by	families_compared_with_statsmodels_no_exact_tie	2000
+bh-exact	SIMULATED random families of kind some_b_small, mode by	families_in_which_statsmodels_rejected_set_differs_from_the_references	0
+bh-exact	text search outside evaluate_bh_fdr_exact; all .py files	files_searched	26
+bh-exact	text search outside evaluate_bh_fdr_exact; all .py files	lines_with_fdr_benjamini_or_bh__and_a_comparison_operator	0
+run-record	function_present	build_run_record_dict	yes
+run-record	function_present	write_run_record	yes
+run-record	function_present	current_git_working_tree_dirty	no
+run-record	build_run_record_dict	signature	(*, segment, argv, seed_text, repo_root, input_paths=(), output_paths=(), parameters_file=None, summary=None)
+run-record	record built in the clean temporary repository	schema_version	run_record_v1
+run-record	record built in the clean temporary repository	key_present_git_commit	yes
+run-record	record built in the clean temporary repository	value_of_git_commit	'81d5490073ad64cc1a5d585557dad79a1f273c47'
+run-record	record built in the clean temporary repository	key_present_git_working_tree_dirty	no
+run-record	record built in the clean temporary repository	value_of_git_working_tree_dirty	key_absent
+run-record	record built in the clean temporary repository	key_present_python_isolated	no
+run-record	record built in the clean temporary repository	value_of_python_isolated	key_absent
+run-record	record built in the clean temporary repository	key_present_python_dont_write_bytecode	no
+run-record	record built in the clean temporary repository	value_of_python_dont_write_bytecode	key_absent
+run-record	record built in the clean temporary repository	head_of_the_temporary_repository	81d5490073ad64cc1a5d585557dad79a1f273c47
+run-record	temporary repository in the state clean	record_git_working_tree_dirty	key_absent
+run-record	temporary repository in the state clean	record_git_commit_equals_head_of_the_temporary_repository	yes
+run-record	temporary repository in the state clean	current_git_working_tree_dirty_returns	function_absent
+run-record	temporary repository in the state unrelated_file_changed	record_git_working_tree_dirty	key_absent
+run-record	temporary repository in the state unrelated_file_changed	record_git_commit_equals_head_of_the_temporary_repository	yes
+run-record	temporary repository in the state unrelated_file_changed	current_git_working_tree_dirty_returns	function_absent
+run-record	temporary repository in the state pipeline_file_changed	record_git_working_tree_dirty	key_absent
+run-record	temporary repository in the state pipeline_file_changed	record_git_commit_equals_head_of_the_temporary_repository	yes
+run-record	temporary repository in the state pipeline_file_changed	current_git_working_tree_dirty_returns	function_absent
+run-record	temporary repository in the state untracked_pipeline_file_added	record_git_working_tree_dirty	key_absent
+run-record	temporary repository in the state untracked_pipeline_file_added	record_git_commit_equals_head_of_the_temporary_repository	yes
+run-record	temporary repository in the state untracked_pipeline_file_added	current_git_working_tree_dirty_returns	function_absent
+run-record	two calls of write_run_record to the same path with different content	files_in_the_records_folder_and_below	1
+run-record	two calls of write_run_record to the same path with different content	files_that_hold_the_content_of_the_first_call	0
+run-record	two calls of write_run_record to the same path with different content	files_that_hold_the_content_of_the_second_call	1
+run-record	two calls of write_run_record to the same path with different content	content_of_the_first_call_can_still_be_found	no
+run-record	two calls of write_run_record to the same path with different content	the_file_at_the_path_holds_the_content_of_the_second_call	yes
+lock-count	function_present	count_locked_test_files_on_disk	no
+lock-count	source of stages/stage3_lock_and_fetch.py	lines_that_hold_the_text_"locked_test_companies_touched": 0	1
+lock-count	SIMULATED entity master of 4 rows and empty files	not_run	function_absent
+lock-count	real folders, file names only	rows_of_the_entity_master	11681
+lock-count	real folders, file names only	function_returns	function_absent
+lock-count	real folders, file names only; TW folder	entries	123
+lock-count	real folders, file names only; TW folder	entries_not_of_the_form_<symbol>_<year>.json	0
+lock-count	real folders, file names only; US folder	entries	18
+lock-count	real folders, file names only; US folder	entries_of_neither_form_<symbol>_monthly_adj.json_nor_<symbol>_splits.json	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_on_disk	8
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_only	8
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_only	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_only	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_only	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_and_all_symbols	8
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; TW, names of the form <symbol>_<year>.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_on_disk	9
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_only	9
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_and_all_symbols	9
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_monthly_adj.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_on_disk	9
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_only	9
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_only	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_training_side_rows_only_matching_primary_symbol_and_all_symbols	9
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_test_side_rows_only_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_rows_of_both_sides_matching_primary_symbol_and_all_symbols	0
+lock-count	real folders, file names only; US, names of the form <symbol>_splits.json	distinct_symbols_that_belong_to_no_row_matching_primary_symbol_and_all_symbols	0

@@ -1,0 +1,34 @@
+planted-file tests of the lock guard; programs of commit 098ce9c in a scratch copy; the plants are SIMULATED files (a JSON text that says so); the project folder is mounted read-only, the folder Secrets is hidden, there is no network; written 2026-12-14 13:23:09 +0800
+test-side Taiwan companies whose primary symbol no training-side company uses (count only)	273
+case	A: a file named for a test-side Taiwan company	segment	align-entries	exit_code	1
+case	A: a file named for a test-side Taiwan company	segment	align-entries	lines_naming_LockViolationError_or_refused	2
+case	A: a file named for a test-side Taiwan company	segment	align-entries	stderr_tail	    raise LockViolationError(
+case	A: a file named for a test-side Taiwan company	segment	align-entries	stderr_tail	    ...<3 lines>...
+case	A: a file named for a test-side Taiwan company	segment	align-entries	stderr_tail	    )
+case	A: a file named for a test-side Taiwan company	segment	align-entries	stderr_tail	core.locks.LockViolationError: Refused align-entries: disk audit detected locked_test=1 (['TW:<the planted symbol>']), unknown=0 ([])
+case	A: a file named for a test-side Taiwan company	segment	align-entries	aligned_output_files_written_in_the_scratch_copy	0
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	exit_code	1
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	lines_naming_LockViolationError_or_refused	2
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	stderr_tail	    raise LockViolationError(
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	stderr_tail	    ...<3 lines>...
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	stderr_tail	    )
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	stderr_tail	core.locks.LockViolationError: Refused pre-fetch: disk audit detected locked_test=1 (['TW:<the planted symbol>']), unknown=0 ([]) under /tmp/claude-1000/s/201488495666/scratchpad/state_D_plant_test/Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/stage3_prices
+case	A: a file named for a test-side Taiwan company	segment	fetch-batch-1	aligned_output_files_written_in_the_scratch_copy	0
+case	A: a file named for a test-side Taiwan company	plant_removed	yes
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	exit_code	1
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	lines_naming_LockViolationError_or_refused	2
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	stderr_tail	    raise LockViolationError(
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	stderr_tail	    ...<3 lines>...
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	stderr_tail	    )
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	stderr_tail	core.locks.LockViolationError: Refused align-entries: disk audit detected locked_test=0 ([]), unknown=1 (['TW:<the planted symbol>'])
+case	B: a file named for a symbol that is in no row of the entity master	segment	align-entries	aligned_output_files_written_in_the_scratch_copy	0
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	exit_code	1
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	lines_naming_LockViolationError_or_refused	2
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	stderr_tail	    raise LockViolationError(
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	stderr_tail	    ...<3 lines>...
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	stderr_tail	    )
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	stderr_tail	core.locks.LockViolationError: Refused pre-fetch: disk audit detected locked_test=0 ([]), unknown=1 (['TW:<the planted symbol>']) under /tmp/claude-1000/s/201488495666/scratchpad/state_D_plant_test/Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/stage3_prices
+case	B: a file named for a symbol that is in no row of the entity master	segment	fetch-batch-1	aligned_output_files_written_in_the_scratch_copy	0
+case	B: a file named for a symbol that is in no row of the entity master	plant_removed	yes
+control without any planted file	segment	align-entries	exit_code	0
+control without any planted file	output_files_identical_to_those_on_disk_in_the_project	6 of 6

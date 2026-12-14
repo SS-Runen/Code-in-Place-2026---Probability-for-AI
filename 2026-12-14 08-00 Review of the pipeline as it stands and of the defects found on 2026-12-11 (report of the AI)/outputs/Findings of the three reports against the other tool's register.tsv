@@ -1,0 +1,248 @@
+part	finding_id	register_items	covered	register_verdict	item_id	finding_ids	claim_faithful	note
+finding	F001		no					
+finding	F002		no					LED lines 72-73 report 115 of 115 and 70 of 70 quotations exact; they do not mention the two rows without a quotation.
+finding	F003	R1-01	yes	R1-01: ACCEPT_AND_FIX_NOW				
+finding	F004	R1-01	yes	R1-01: ACCEPT_AND_FIX_NOW				
+finding	F005	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				
+finding	F006	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				Item i is named only as a label in a group of items; its point is not restated.
+finding	F007	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				Item j is named only as a label in a group of items; its point is not restated.
+finding	F008	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				Item t is named only as a label in a group of items; its point is not restated.
+finding	F009	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				Item nn is named only as a label in a group of items; its point is not restated.
+finding	F010	R1-02	yes	R1-02: ACCEPT_DOCUMENT_ONLY				Item qq is named only as a label in a group of items; its point is not restated.
+finding	F011	R1-03	yes	R1-03: ASK_CLARIFICATION				
+finding	F012		no					
+finding	F013	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the three-tier deflation. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F014	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the batch design. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F015	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the file formats. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F016	R1-03,R3-5.12	yes	R1-03: ASK_CLARIFICATION; R3-5.12: ACCEPT_DOCUMENT_ONLY				R3-5.12 states that the frozen G1-07 rule (3,299 companies) differs from the plan's wordings (145 or 420 companies); R1-03 states the general point.
+finding	F017	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F018	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F019	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F020	R3-5.11	yes	R3-5.11: ACCEPT_AND_FIX_NOW				
+finding	F021		no					
+finding	F022	R3-5.12	in_part	R3-5.12: ACCEPT_DOCUMENT_ONLY				Of the five pairs settled by frozen Gate 1 parameters only B-X05 (very complete stratum) is in a register row (R3-5.12); A-X01, B-X06, A-X03 and D-X07 are in no register row.
+finding	F023	R1-05	yes	R1-05: ACCEPT_FUTURE_STAGE_REQUIREMENT				R1-05 names all four pairs (C-X01, D-X04, D-X05, D-X06).
+finding	F024		no					
+finding	F025		no					
+finding	F026		no					
+finding	F027		no					
+finding	F028	R2-S1	yes	R2-S1: ACCEPT_DOCUMENT_ONLY				
+finding	F029	R2-S1	yes	R2-S1: ACCEPT_DOCUMENT_ONLY				REG names the error type as TypeError; R2 line 38 says only that the run ended with an error.
+finding	F030		no					
+finding	F031	R2-S2	yes	R2-S2: ACCEPT_AND_FIX_NOW				
+finding	F032	R2-S2	yes	R2-S2: ACCEPT_AND_FIX_NOW				
+finding	F033	R2-S3	yes	R2-S3: ACCEPT_AND_FIX_NOW				
+finding	F034	R2-S3	yes	R2-S3: ACCEPT_AND_FIX_NOW				
+finding	F035	R2-S4	yes	R2-S4: ACCEPT_AND_FIX_NOW				
+finding	F036	R2-S5	yes	R2-S5: ASK_CLARIFICATION				REG says 'not in a student log entry' and its check found the seed in AI Entry 176; R2 line 46 says the log holds neither 20261211 nor master_seed (0 matches). See the note of register row R2-S5.
+finding	F037	R2-S5	in_part	R2-S5: ASK_CLARIFICATION				REG's rationale says there is no evidence of several seeds being tried; it does not say that files cannot prove that none was.
+finding	F038	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				
+finding	F039	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				
+finding	F040	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				
+finding	F041	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				REG's rationale says analyses must explicitly restrict scope to covered strata.
+finding	F042	R2-S7	yes	R2-S7: ACCEPT_DOCUMENT_ONLY				
+finding	F043	R2-S7	yes	R2-S7: ACCEPT_DOCUMENT_ONLY				
+finding	F044	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the three-tier deflation. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F045	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the batch design. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F046	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the .tsv against .parquet lock files. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F047	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the sample file names. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F048	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the seed. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file. REG row R2-S5 is about the seed missing from the student's log entries, not about the seed missing from the plan text.
+finding	F049	R1-03	yes	R1-03: ASK_CLARIFICATION				
+finding	F050	R2-S9	yes	R2-S9: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F051	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F052	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F053	R2-S10	in_part	R2-S10: (none readable: the row has 10 of 12 fields)				REG independently web-verified the October 2008 limit from primary sources (check method and result); it does not state that R2 and R3 knew it from a search summary only. Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F054	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				REG adds a nuance: the aggregate M2 level has no step break at 2026-07 (LED line 108). Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F055	R2-S11	yes	R2-S11: ACCEPT_DOCUMENT_ONLY				
+finding	F056	R2-S12	yes	R2-S12: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F057	R2-S12	yes	R2-S12: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F058	R2-S12	yes	R2-S12: ACCEPT_FUTURE_STAGE_REQUIREMENT				REG names planted-dividend unit tests.
+finding	F059	R2-S13	yes	R2-S13: ASK_CLARIFICATION				
+finding	F060		no					
+finding	F061		no					
+finding	F062		no					
+finding	F063		no					
+finding	F064		no					
+finding	F065		no					
+finding	F066	R3-5.5	in_part	R3-5.5: ACCEPT_DOCUMENT_ONLY				R3-5.5 names the one-character fix of 2a but not the stop or its cause; LED line 34 states the stop at line 18 (`10%:`, ValueError) as text.
+finding	F067		text_only					LED lines 77-78 give the counts of values by match class (set 1: 141 rows, check4_full 123, check4_weaker 13, check4_none 3; set 2: 132 rows, 99, 6, 3) and 0 contradicting values; they do not say what the unmatched rows are and do not take up the difference between 'three numbers' (R3 lines 58 and 276) and the four numbers of R3 line 207.
+finding	F068	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				REG independently web-verified the October 2008 limit from primary sources. Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F069	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				REG independently web-verified ASC 842 (FASB ASU 2016-02) from the primary source. Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F070		no					
+finding	F071	R3-5.3c	in_part	R3-5.3c: ASK_CLARIFICATION				R3-5.3c cites Benjamini and Yekutieli (2001) in its check method but states no reading of the source; it replicates the arithmetic.
+finding	F072		no					
+finding	F073		no					
+finding	F074		no					
+finding	F075	R3-5.1	yes	R3-5.1: ACCEPT_DOCUMENT_ONLY				
+finding	F076	R3-5.1	yes	R3-5.1: ACCEPT_DOCUMENT_ONLY				
+finding	F077		no					
+finding	F078	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				LED line 113 confirms 2010-11 to 2015-12 = 61 months.
+finding	F079		no					
+finding	F080		no					
+finding	F081	R2-S7	yes	R2-S7: ACCEPT_DOCUMENT_ONLY				
+finding	F082	R3-5.3a	yes	R3-5.3a: ASK_CLARIFICATION				
+finding	F083	R3-5.3a	yes	R3-5.3a: ASK_CLARIFICATION				
+finding	F084	R3-5.3b	yes	R3-5.3b: ACCEPT_AND_FIX_NOW				
+finding	F085	R3-5.3b	yes	R3-5.3b: ACCEPT_AND_FIX_NOW				
+finding	F086	R3-5.3c	yes	R3-5.3c: ASK_CLARIFICATION				
+finding	F087	R3-5.3c	yes	R3-5.3c: ASK_CLARIFICATION				
+finding	F088		no					
+finding	F089		no					
+finding	F090	R3-5.5	in_part	R3-5.5: ACCEPT_DOCUMENT_ONLY				REG states that the corrected 2a agrees with 2b within Monte Carlo error (largest 2.30 standard errors); it does not state that the second decimal of each percentage is that of one run.
+finding	F091	R3-5.6	yes	R3-5.6: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F092	R3-5.6	yes	R3-5.6: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F093	R3-5.7_5.8	yes	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				
+finding	F094	R3-5.7_5.8	yes	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				
+finding	F095	R3-5.7_5.8	in_part	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				REG states 6.87x / 6.06x and n_eff 1.3-1.6; R3 line 151 states 5.2 to 6.9 times, 1.3 to 2.3 of 60 and the restriction that the second digit moves with the seed and the effect.
+finding	F096	R3-5.9c	yes	R3-5.9c: ASK_CLARIFICATION				
+finding	F097	R3-5.9a	yes	R3-5.9a: ACCEPT_AND_FIX_NOW				
+finding	F098	R3-5.9b	yes	R3-5.9b: ACCEPT_AND_FIX_NOW				
+finding	F099	R3-5.10	yes	R3-5.10: ASK_CLARIFICATION				
+finding	F100	R3-5.10	yes	R3-5.10: ASK_CLARIFICATION				
+finding	F101	R3-5.10	yes	R3-5.10: ASK_CLARIFICATION				
+finding	F102	R2-S13,R3-5.10	yes	R2-S13: ASK_CLARIFICATION; R3-5.10: ASK_CLARIFICATION				
+finding	F103	R2-S12	yes	R2-S12: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F104	R3-5.11	yes	R3-5.11: ACCEPT_AND_FIX_NOW				
+finding	F105	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				
+finding	F106	R3-5.11	yes	R3-5.11: ACCEPT_AND_FIX_NOW				
+finding	F107	R3-5.11	in_part	R3-5.11: ACCEPT_AND_FIX_NOW				REG states that core/scoring.py computes the Kish n_eff; it does not state that the frozen file is silent on which quantity n_eff_min means.
+finding	F108		no					
+finding	F109	R3-5.12	yes	R3-5.12: ACCEPT_DOCUMENT_ONLY				
+finding	F110	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F111		no					
+finding	F112		no					
+finding	F113		no					
+finding	F114	R3-5.14a	yes	R3-5.14a: ACCEPT_AND_FIX_NOW				
+finding	F115	R3-5.14b	yes	R3-5.14b: ACCEPT_AND_FIX_NOW				
+finding	F116	R3-5.14b	yes	R3-5.14b: ACCEPT_AND_FIX_NOW				
+finding	F117	R3-5.14c	yes	R3-5.14c: ASK_CLARIFICATION				
+finding	F118	R3-5.14c	yes	R3-5.14c: ASK_CLARIFICATION				
+finding	F119	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F120	R2-S10	in_part	R2-S10: (none readable: the row has 10 of 12 fields)				REG independently web-verified the October 2008 limit from primary sources; it does not state that the dates came from a search summary only. Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F121	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F122	R2-S10	yes	R2-S10: (none readable: the row has 10 of 12 fields)				Register row R2-S10 has no readable verdict cell (10 of 12 fields).
+finding	F123	R2-S1,R2-S2,R2-S3	yes	R2-S1: ACCEPT_DOCUMENT_ONLY; R2-S2: ACCEPT_AND_FIX_NOW; R2-S3: ACCEPT_AND_FIX_NOW				R1-01 is about the interpreter flags in the run records, not about this rule.
+finding	F124	R2-S11	yes	R2-S11: ACCEPT_DOCUMENT_ONLY				
+finding	F125	R2-S5	yes	R2-S5: ASK_CLARIFICATION				See the note of register row R2-S5 on 'no log entry' against 'no student log entry'.
+finding	F126		text_only					LED line 83 confirms the count (108 occurrences across 25 distinct values) but does not say what the values are.
+finding	F127		text_only					LED line 83 confirms the count (108 occurrences across 25 distinct values) but does not say what the values are.
+finding	F128	R3-5.18	yes	R3-5.18: ASK_CLARIFICATION				
+finding	F129	R3-5.18	yes	R3-5.18: ASK_CLARIFICATION				
+finding	F130	R3-5.18	in_part	R3-5.18: ASK_CLARIFICATION				REG states that it confirmed zero line-213 digits appear in Data pipeline/; R3 line 235 states that its own text search covered two of the nine values (0.00266 and 0.0078).
+finding	F131		no					LED line 123 says the code of worlds-of-part-c was audited line by line; no limit of part C is stated in REG, RAT or LED.
+finding	F132		no					LED line 123 says the code of worlds-of-part-c was audited line by line; no limit of part C is stated in REG, RAT or LED.
+finding	F133		no					LED line 123 says the code of worlds-of-part-c was audited line by line; no limit of part C is stated in REG, RAT or LED.
+finding	F134		no					LED line 123 says the code of worlds-of-part-c was audited line by line; no limit of part C is stated in REG, RAT or LED.
+finding	F135		no					
+finding	F136		no					
+finding	F137		no					
+finding	F138	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F139	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F140	R1-04	yes	R1-04: ACCEPT_DOCUMENT_ONLY				
+finding	F141	R3-5.11	yes	R3-5.11: ACCEPT_AND_FIX_NOW				
+finding	F142	R3-5.12	yes	R3-5.12: ACCEPT_DOCUMENT_ONLY				
+finding	F143		no					
+finding	F144		no					
+finding	F145		no					
+finding	F146		no					
+finding	F147	R1-05,R2-S9	yes	R1-05: ACCEPT_FUTURE_STAGE_REQUIREMENT; R2-S9: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F148	R1-05	yes	R1-05: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F149	R1-05	yes	R1-05: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F150	R1-05	yes	R1-05: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F151	R3-5.9b	yes	R3-5.9b: ACCEPT_AND_FIX_NOW				
+finding	F152	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes are not in the plan text; it does not mention that the options mended at audit place 22 were replaced by the three-tier deflation.
+finding	F153		text_only					LED line 83 confirms the count of strong numbers in no saved output (108 occurrences across 25 distinct values) but names none of them.
+finding	F154		no					
+finding	F155	R3-5.7_5.8	in_part	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				REG R3-5.7_5.8 retains the tool so that the caveats are reproducible; it does not state that the two simulations were never saved.
+finding	F156	R1-03,R3-5.12	yes	R1-03: ASK_CLARIFICATION; R3-5.12: ACCEPT_DOCUMENT_ONLY				R3-5.12 states that the frozen G1-07 rule differs from the plan's wordings; R1-03 states the general point.
+finding	F157	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the batch design. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F158	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the winner rule. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F159	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the score target. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F160	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the three-tier deflation. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F161	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the copies rule. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F162	R1-03	in_part	R1-03: ASK_CLARIFICATION				REG states only that Gate 1 changes live in gate1_parameters_v1.json and not in the plan text (claim of R1-03); it does not name the thresholds. Its check reads plan lines 1-3, Data collection plan/README.md lines 7 and 25 and the frozen file.
+finding	F163		no					
+finding	F164	R3-5.5	in_part	R3-5.5: ACCEPT_DOCUMENT_ONLY				R3-5.5 names the one-character fix of 2a but not the stop or its cause; LED lines 34-35 state the stop at line 18 and the stream patch as text.
+finding	F165		no					
+finding	F166	R3-5.18	yes	R3-5.18: ASK_CLARIFICATION				
+finding	F167	R3-5.7_5.8	in_part	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				REG R3-5.7_5.8 retains the tool so that the caveats are reproducible; it does not state that the simulations were run inline and not saved.
+finding	F168	R3-5.7_5.8	yes	R3-5.7_5.8: ACCEPT_DOCUMENT_ONLY				REG says the third digit is unsupported.
+finding	F169		no					
+finding	F170		no					
+finding	F171		no					README line 36 calls the mended copy a 'pure-function copy'; no register row, RAT or LED states the flat-script finding.
+finding	F172		no					
+finding	F173		no					
+finding	F174		no					
+finding	F175		no					
+finding	F176		no					
+finding	F177		no					
+finding	F178		no					
+finding	F179		no					
+finding	F180		no					
+finding	F181		no					
+finding	F182		no					
+finding	F183		no					
+finding	F184		no					
+finding	F185	R2-S10,R3-5.3c	in_part	R2-S10: (none readable: the row has 10 of 12 fields); R3-5.3c: ASK_CLARIFICATION				REG R2-S10 independently verified the calendar sources (FASB ASU 2016-02, Taiwan October 2008, Fed H.6) and R3-5.3c cites Benjamini and Yekutieli (2001) in its method; no register row reads Higgins et al., Phipson and Smyth, Austin or Gneiting and Raftery/Kish.
+finding	F186	R3-5.6	yes	R3-5.6: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F187		no					
+finding	F188		no					
+finding	F189	R3-5.5	yes	R3-5.5: ACCEPT_DOCUMENT_ONLY				LED section 3 (lines 43-65) also takes it up.
+finding	F190		no					
+finding	F191		no					
+finding	F192		no					
+finding	F193		no					
+finding	F194	R2-S5	yes	R2-S5: ASK_CLARIFICATION				REG calls it D-01. RAT line 74 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F195	R3-5.3a	yes	R3-5.3a: ASK_CLARIFICATION				REG calls it D-02. RAT line 77 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F196	R3-5.3c	yes	R3-5.3c: ASK_CLARIFICATION				REG calls it D-03. RAT line 82 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F197	R3-5.9c	yes	R3-5.9c: ASK_CLARIFICATION				REG calls it D-04. RAT line 84 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F198	R3-5.10	yes	R3-5.10: ASK_CLARIFICATION				REG calls it D-05. RAT line 87 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F199	R3-5.10	yes	R3-5.10: ASK_CLARIFICATION				REG calls it D-05 (log base). RAT line 87 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F200	R3-5.14b	yes	R3-5.14b: ACCEPT_AND_FIX_NOW				REG calls it D-06 and files the row under ACCEPT_AND_FIX_NOW, not ASK_CLARIFICATION. RAT line 91 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F201	R3-5.14c	yes	R3-5.14c: ASK_CLARIFICATION				REG calls it D-07. RAT line 94 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F202	R3-5.14c	yes	R3-5.14c: ASK_CLARIFICATION				REG calls it D-07. RAT line 94 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F203	R1-03	yes	R1-03: ASK_CLARIFICATION				REG calls it D-08. RAT line 97 marks an option Recommended; R3 line 309 says the report chooses none.
+finding	F204	R3-5.18	yes	R3-5.18: ASK_CLARIFICATION				REG calls it D-09. RAT line 101 marks an option Recommended; R3 line 309 says the report chooses none. (conditional on D-08).
+finding	F205	R3-5.3b	yes	R3-5.3b: ACCEPT_AND_FIX_NOW				
+finding	F206	R3-5.9a	yes	R3-5.9a: ACCEPT_AND_FIX_NOW				
+finding	F207	R3-5.9b	yes	R3-5.9b: ACCEPT_AND_FIX_NOW				
+finding	F208	R2-S6	yes	R2-S6: ACCEPT_AND_FIX_NOW				
+finding	F209	R2-S12	yes	R2-S12: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+finding	F210	R2-S13	yes	R2-S13: ASK_CLARIFICATION				R3 line 321 lists a rule for w = 0 as a need and not as a choice; REG row R2-S13 files it under ASK_CLARIFICATION as part of the student's probability model (D-05).
+finding	F211	R2-S2,R2-S3	yes	R2-S2: ACCEPT_AND_FIX_NOW; R2-S3: ACCEPT_AND_FIX_NOW				R1-01 is about the interpreter flags in the run records.
+finding	F212	R3-5.6	yes	R3-5.6: ACCEPT_FUTURE_STAGE_REQUIREMENT				
+register				ACCEPT_AND_FIX_NOW	R1-01	F003,F004	yes	R1 line 24: line 792 allows -B without -I in a restricted sandbox, run records do not say with which flags; R1 rates the effect 'Little', REG's verdict is ACCEPT_AND_FIX_NOW.
+register				ACCEPT_DOCUMENT_ONLY	R1-02	F005,F006,F007,F008,F009,F010	yes	REG's topic says six wording-only items (11.3 and items i, j, t, nn, qq); R1 lines 24-30 hold seven rows not fully met, Place 30 being R1-01. R1 line 26 rates item i 'Little', the others 'No' or 'Wording only'.
+register				ASK_CLARIFICATION	R1-03	F011,F013,F014,F015,F016,F044,F045,F046,F047,F048,F049,F152,F156,F157,F158,F159,F160,F161,F162,F203	yes	REG states the point in general terms (Plan v4 still says 'proposed', Gate 1 changes live in gate1_parameters_v1.json, not in the plan text) and lists none of the changes that R1 line 35, R2 line 52 and R3 line 278 list.
+register				ACCEPT_DOCUMENT_ONLY	R1-04	F017,F018,F019,F078,F110,F138,F139,F140	yes	R1 line 36: 'a share called 20% on line 354 is 20.5% of the batch size of line 352'; R3 line 248: '150 of 750 is 20%, 150 of 730 is 20.5%; moot since the batch changed' (REG's claim omits 'moot'). 61 vs 60 months and 10 vs 12 items agree with R1 line 36 and R3 lines 101, 181, 246-247.
+register				ACCEPT_FUTURE_STAGE_REQUIREMENT	R1-05	F023,F147,F148,F149,F150	yes	All four pairs and their line numbers agree with R3 lines 256-259.
+register				REJECT_LITERAL_OVERSTATEMENT	R1-06		yes	REG quotes R3 line 50 correctly ('all 345 lie inside a quotation of the inventory'). That statement says something holds, so it is not a finding of the reports and no row of the inventory is about it. REG's own counts (285 of 345 yes, 60 no) were not checked by me: they need 'numbers of the accepted plan by source.tsv', which the brief does not name; README line 62 of the first folder (named in REG's source_ref) was not read either.
+register				ACCEPT_DOCUMENT_ONLY	R2-S1	F028,F029,F123	yes	REG names the error type TypeError; R2 line 38 says only that the run ended with an error (argument names not accepted).
+register				ACCEPT_AND_FIX_NOW	R2-S2	F031,F032,F123,F211	yes	REG names stage3_lock_and_fetch.py as the program with the later-committed edits; R2 line 40 says only 'the program'.
+register				ACCEPT_AND_FIX_NOW	R2-S3	F033,F034,F123,F211	yes	
+register				ACCEPT_AND_FIX_NOW	R2-S4	F035	yes	REG adds the line number 891 of stage3_lock_and_fetch.py; R2 line 44 gives no line number.
+register				ASK_CLARIFICATION	R2-S5	F036,F037,F125,F194	in_part	REG: 'not in a student log entry', and its check result says the seed appears in AI Entry 176. R2 line 46: 'The log holds neither `20261211` nor `master_seed` (text search, 0 matches)' (the whole log); R3 line 203: 'the seed stands in no log entry'; R3 line 311: 'no log entry records it as the student's'. The files do not say whether entry 176 existed when R2 was written, so 'no log entry' against 'no student log entry' stays open.
+register				ACCEPT_AND_FIX_NOW	R2-S6	F038,F039,F040,F041,F105,F208	yes	Numbers agree with R2 line 48: factors 30, 3.75, 5; 8.0 relative; 3,906 of 9,344; 20 of 26 strata.
+register				ACCEPT_DOCUMENT_ONLY	R2-S7	F042,F043,F081	yes	REG's topic says '21 US exploration strata'; R2 line 50 says '21 of the 26 strata' without 'US exploration'; R3 line 139 gives the design as 4 of 60, 1 of 30, 21 of 5.
+register				ACCEPT_FUTURE_STAGE_REQUIREMENT	R2-S9	F050,F147	yes	REG names the columns exchange_group and domestic_vs_foreign_filer; R2 line 54 says 'the exchange group and the filer status'.
+register				(none readable: the row has 10 of 12 fields)	R2-S10	F051,F052,F053,F054,F068,F069,F119,F120,F121,F122,F185	yes	This row has 10 of the 12 fields. Read by position, its verdict cell (7th) holds 'Web primary-source verification summaries (Fed H.6 Technical Q&As, FASB ASU 2016-02, TWSE/CBC Oct 2008)' and its rationale_and_justification cell (8th) holds 'Frozen calendar_master_v1.tsv stays immutable; align-entries will add supplemental ...'; neither is a verdict, and I did not shift any cell. RAT line 15 and Category 2 item 3 (line 65) place S-10 under ACCEPT_FUTURE_STAGE_REQUIREMENT.
+register				ACCEPT_DOCUMENT_ONLY	R2-S11	F055,F124	yes	
+register				ACCEPT_FUTURE_STAGE_REQUIREMENT	R2-S12	F056,F057,F058,F103,F209	yes	REG adds a 'BONUS CATCH' (Alpha Vantage's partial month 2026-12) that is not in R2 line 60.
+register				ASK_CLARIFICATION	R2-S13	F059,F102,F210	yes	REG's 0/3,568 is 1,428 + 2,140 (R2 line 62 gives the two parts, R3 line 168 gives 3,568).
+register				ACCEPT_DOCUMENT_ONLY	R3-5.1	F075,F076	yes	Counts agree with R3 lines 95 to 98 and 100: at h=36, 2 periods (cutoff 2018-12) and 1 (cutoff 2022-12); at h=60, 1 and 0; Taiwan from 2004 to 2018-12: 2 periods at h=60.
+register				ASK_CLARIFICATION	R3-5.3a	F082,F083,F195	yes	
+register				ACCEPT_AND_FIX_NOW	R3-5.3b	F084,F085,F205	yes	80 of 5,340 agrees with R3 line 114; REG's example 'ranks 43, 81, 86 at m=144' is not in R3 line 114.
+register				ASK_CLARIFICATION	R3-5.3c	F071,F086,F087,F185,F196	yes	REG gives 28.3%, 33.8%, 55.5% (its own replication); R3 line 115 gives 28%, 34%, 56%.
+register				ACCEPT_DOCUMENT_ONLY	R3-5.5	F066,F090,F164,F189	yes	REG says '21 shares'; R3 line 127 says 21 of the 27 shares have a standard error of the difference that is not zero (the largest difference 2.30), R3 line 283 says 27 pairs.
+register				ACCEPT_FUTURE_STAGE_REQUIREMENT	R3-5.6	F091,F092,F186,F212	yes	REG calls the rule 'Adaptive HalfNormal'; R3 lines 130-142 say 'the adaptive rule' and do not use the word HalfNormal. Numbers (0.8870, standard error 0.0016, bar 0.88, 0.7865, 0.7973) agree with R3 line 140.
+register				ACCEPT_DOCUMENT_ONLY	R3-5.7_5.8	F093,F094,F095,F155,F167,F168	in_part	REG: 'new-months spread ratio is 6.87x / 6.06x (n_eff 1.3-1.6)' and '0.691 ... under company-split'; R3 line 151: 5.2 to 6.9 times, 0.98 to 1.05 times with one fixed path, effective number 1.3 to 2.3 of 60, 'Holds in size; the second digit moves with the seed and the effect'. R3 lines 146-147 name no validation design for the 68.4%. REG omits R3's restriction on the second digit.
+register				ACCEPT_AND_FIX_NOW	R3-5.9a	F097,F206	yes	
+register				ACCEPT_AND_FIX_NOW	R3-5.9b	F098,F151,F207	yes	R3 line 158 says the function 'takes the lower cost and then the name that sorts last' against the plan's 'alphabetical name' and names only 'fewest families' as the absent step; REG states both as defects (Z before A; n_families omitted).
+register				ASK_CLARIFICATION	R3-5.9c	F096,F197	yes	Probabilities agree with R3 line 156 (0.7500, 0.5693, 0.3724, 0.0925, 0.0100; simulated 0.7428 to 0.0100).
+register				ASK_CLARIFICATION	R3-5.10	F099,F100,F101,F102,F198,F199	yes	REG's topic adds the w=0 rule; the claim column does not state it (R2-S13 does).
+register				ACCEPT_AND_FIX_NOW	R3-5.11	F020,F104,F106,F107,F141	yes	0.797546 to 0.801724 agrees with R3 line 174; REG gives 0.5239%, R3 says 0.52%.
+register				ACCEPT_DOCUMENT_ONLY	R3-5.12	F016,F022,F109,F142,F156	yes	REG writes 145 as '12/12 @ >=90%' and 420 as '>=11/12 @ >=90%'; R3 line 181 words them as 'every item in at least 90% of fiscal years' (plan line 350) and 'line 766 read as 11 of 12 items', and R3 line 339 gives '12 of 12, and at least 11 of 12' over the column anchor_ge90_count.
+register				ACCEPT_AND_FIX_NOW	R3-5.14a	F114	yes	REG adds details not in R3 line 191 (BIS CPI, Tier 1, 'zero added RER drift').
+register				ACCEPT_AND_FIX_NOW	R3-5.14b	F115,F116,F200	yes	REG adds the IQR 0.54%-0.89%, which is not in R3 line 192; the other numbers agree.
+register				ASK_CLARIFICATION	R3-5.14c	F117,F118,F201,F202	in_part	REG: 'Fixed 2025 FX/PPP anchor', 'G1-17 keeps 2019-2022 closed'. R3 line 193: 'the base year 2025 and the fixed 2025 exchange rate' (no PPP), 'inside the months that G1-11 to G1-18 keep closed' (not G1-17 alone, no years named); the years 2019 to 2022 stand in R3 line 317.
+register				ASK_CLARIFICATION	R3-5.18	F128,F129,F130,F166,F204	yes	Numbers agree with R3 lines 220-233 (+0.00118, +0.00779, 15.6, 5th to 95th percentile factors of about 5 to 9).

@@ -1,0 +1,98 @@
+columns	input	role	bytes	sha256
+input	report	221025	659b81c62d5aec1e4d59556ce34d48d98ca014d72e43a221870b276fa0b32ba4
+input	verdicts	2470	bcf46005620bdb6cd8daeeaccbf15ab5718d5e60cf87e466cb00920f23fa19ad
+input	gate1	11203	ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b
+input	config	3015	e3566efc17b1c8fbaef72b247b036f6427b03464b31e014e8aa2608e15dc8a01
+input	program	108147	a0b2826f08de2b1b0e352139d0e4e3764c8d50c55f1d281ae2a2cbc06f49ecfa
+report	segment	evaluate-value	stage	stage3	cutoff_month	2018-12	cells	1	halted_cells	0	m_primary_total	12	n_total_placebo_target	2200
+pre_registered_cell	tier	tier2	horizon_months	1	families	12
+cell	tier2_h1	tier	tier2	horizon_months	1	cutoff_month	2018-12	status	ok	m_primary	12	n_total_placebo_target	2200
+cell_flags	tier2_h1	positive_control_passed	True	formal_verdict_allowed	True	delta_min	0.003136	delta_min_source	10pct_of_positive_control
+rows_loaded	tier2_h1	observed_full_month_rows	15350	total_in_cutoff_rows	15612	delisted_during_hold_count	25	back_to_back_periods	228
+scope	tier2_h1	covered_strata	6	missing_strata	20	observed_companies	122	side_pool_of_covered_strata	3910	side_total	9344	weight_basis	train
+columns	weight	cell	stratum	n_observed	n_side_pool	weight_per_company	share_of_total_weight_percent
+weight	tier2_h1	S00_very_complete	16	2639	164.94	67.49
+weight	tier2_h1	S02_rest	30	289	9.63	7.39
+weight	tier2_h1	S03_rest	18	338	18.78	8.64
+weight	tier2_h1	S04_rest	30	251	8.37	6.42
+weight	tier2_h1	S05_rest	27	211	7.81	5.40
+weight	tier2_h1	S09_rest	1	182	182.00	4.65
+kish_effective_number_if_every_company_had_equal_rows	tier2_h1	31.77
+positive_control	tier2_h1	n_companies	120	n_rows	14873	n_eff_kish	31.71	gain	+0.03202	excess_gain	+0.03136	se_effective	0.05290	exceedances	0	copies	2200	ten_percent_of_gain	0.003202	ten_percent_of_excess_gain	0.003136
+negative_control	tier2_h1	output_labour	n_companies	120	gain	-0.00647	excess_gain	-0.00421	p_float	0.7214	company_split_gain	+0.00045	time_block_gain	-0.00647
+negative_control	tier2_h1	output_labour_us_monthly	n_companies	14	gain	-0.00373	excess_gain	+0.00095	p_float	0.4726	company_split_gain	+0.00814	time_block_gain	-0.00373
+columns	family	cell	family	level	n_companies	n_strata	n_eff_kish	validation_mode	gain	placebo_centre	noise_floor_95	excess_gain	se_effective	exceedances	copies	p_exact	p_float	delta_min_over_se	upper_90_bound	centre_plus_delta_min	verdict_primary	verdict_diagnostic
+family	tier2_h1	debt_leverage	company	13	2	12.97	time_block	-0.00464	-0.00312	+0.00854	-0.00152	0.01033	130	200	131/201	0.651741	0.3037	+0.01234	+0.00001	Cannot tell	Cannot tell
+family	tier2_h1	gov_debt_gdp	economy	120	5	29.13	time_block	-0.00485	-0.01169	-0.00384	+0.00685	0.00943	23	200	8/67	0.119403	0.3327	+0.01066	-0.00856	Cannot tell	Cannot tell
+family	tier2_h1	housing_trade_money_fx	economy	120	5	29.13	time_block	-0.02657	-0.02364	+0.01040	-0.00292	0.03267	112	200	113/201	0.562189	0.0960	+0.02717	-0.02051	Cannot tell	Cannot tell
+family	tier2_h1	income_consumption_profits	economy	14	1	14.00	time_block	-0.00992	-0.00699	+0.01506	-0.00294	0.01516	125	200	42/67	0.626866	0.2069	+0.01501	-0.00385	Cannot tell	Cannot tell
+family	tier2_h1	inflation	economy	120	5	29.13	time_block	+0.00026	-0.00332	+0.00512	+0.00358	0.00910	51	200	52/201	0.258706	0.3447	+0.01523	-0.00018	Cannot tell	Cannot tell
+family	tier2_h1	investment	company	14	2	13.99	time_block	-0.00625	-0.00322	+0.01366	-0.00303	0.02222	138	200	139/201	0.691542	0.1411	+0.03030	-0.00008	Cannot tell	Cannot tell
+family	tier2_h1	long_rates_yield_curve	economy	14	1	14.00	time_block	+0.01023	-0.00624	+0.02851	+0.01647	0.03376	44	200	15/67	0.223881	0.0929	+0.06576	-0.00310	Cannot tell	Cannot tell
+family	tier2_h1	policy_short_rates	economy	17	2	16.99	time_block	-0.00371	-0.00381	+0.02922	+0.00010	0.02041	99	200	100/201	0.497512	0.1537	+0.02986	-0.00067	Cannot tell	Cannot tell
+family	tier2_h1	private_household_credit	economy	17	2	16.99	time_block	+0.00292	-0.00526	+0.03636	+0.00818	0.06051	81	200	82/201	0.407960	0.0518	+0.10245	-0.00213	Cannot tell	Cannot tell
+family	tier2_h1	profitability	company	15	2	15.00	time_block	-16.16706	-0.00630	+0.01464	-16.16076	16.12389	199	200	200/201	0.995025	0.0002	+10.35438	-0.00316	Cannot tell	Cannot tell
+family	tier2_h1	shares_payouts	company	115	5	29.07	time_block	-0.23282	-0.00994	+0.00235	-0.22288	0.22175	200	200	1	1.000000	0.0141	+0.13192	-0.00681	Cannot tell	Cannot tell
+family	tier2_h1	size_valuation	company	15	1	15.00	time_block	-0.76680	-0.03898	+0.00675	-0.72782	4.91777	180	200	181/201	0.900498	0.0006	+7.32222	-0.03585	Cannot tell	Cannot tell
+families	tier2_h1	count	12	frozen_n_eff_min	30	with_n_eff_kish_below_it	12	frozen_n_min	30	with_fewer_companies_than_it	8
+families_gains	tier2_h1	gain_negative	9	excess_gain_negative	7	gain_above_own_noise_floor	0	upper_90_bound_above_centre_plus_delta_min	12	largest_delta_min_over_se	0.3447
+step_up_recomputed	tier2_h1	level	1/10	tests	12	smallest_p	8/67	benjamini_hochberg_rejected	0	report_says	0	benjamini_yekutieli_rejected	0	report_says_diagnostic	0
+primary_verdict_labels	tier2_h1	Cannot tell	12
+columns	alternate_form	cell	family	n_companies	gain	excess_gain	exceedances	copies	p_exact	p_at_most_level_over_m_primary	verdict
+alternate_form	tier2_h1	debt_leverage	13	-0.00506	-0.00185	135	200	136/201	False	Cannot tell
+alternate_form	tier2_h1	gov_debt_gdp	118	+0.00539	+0.01071	26	200	9/67	False	Cannot tell
+alternate_form	tier2_h1	housing_trade_money_fx	118	+0.00227	+0.01025	26	200	9/67	False	Cannot tell
+alternate_form	tier2_h1	income_consumption_profits	14	-0.00117	+0.00338	63	200	64/201	False	Cannot tell
+alternate_form	tier2_h1	inflation	118	-0.00127	+0.00144	80	200	27/67	False	Cannot tell
+alternate_form	tier2_h1	investment	14	-0.00899	-0.00626	161	200	54/67	False	Cannot tell
+alternate_form	tier2_h1	long_rates_yield_curve	14	+0.02997	+0.03688	25	2200	26/2201	False	Cannot tell
+alternate_form	tier2_h1	policy_short_rates	17	+0.02221	+0.02584	75	2200	76/2201	False	Cannot tell
+alternate_form	tier2_h1	private_household_credit	17	+0.01042	+0.01310	70	200	71/201	False	Cannot tell
+alternate_form	tier2_h1	profitability	15	+0.01486	+0.02200	13	200	14/201	False	Cannot tell
+alternate_form	tier2_h1	shares_payouts	115	+0.01183	+0.01178	0	2200	1/2201	True	Gain shown
+alternate_form	tier2_h1	size_valuation	15	+0.01445	+0.01785	18	200	19/201	False	Cannot tell
+alternate_forms	tier2_h1	count	12	bar_level_over_m_primary	1/120	labelled_gain_shown	1	of_these_with_p_above_the_bar	0
+stratum_gain_shown	tier2_h1	shares_payouts	S02_rest	n_companies	30	excess_gain	+0.00483
+stratum_gain_shown	tier2_h1	shares_payouts	S04_rest	n_companies	30	excess_gain	+0.00947
+stratum_gain_shown	tier2_h1	shares_payouts	S05_rest	n_companies	24	excess_gain	+0.01909
+stratum_verdicts	tier2_h1	count	28	five_percent_of_count	1.40	Cannot tell	25	Gain shown	3
+stratum_verdicts_with_at_least_30_companies	tier2_h1	Cannot tell	6	Gain shown	2
+ladder	tier2_h1	global_tw_us_scope	status	ok	n_common_companies	114	n_common_rows	13743	n_sets_evaluated	11	winner	inflation	winner_score	+0.76748	highest	inflation	baseline_score	+0.75855	baseline_minus_highest	-0.00893	paired_se	0.00411
+ladder_winner_in_its_primary_test	tier2_h1	global_tw_us_scope	inflation	n_companies	120	n_rows	15117	gain	+0.00026	se_effective	0.00910
+ladder	tier2_h1	us_sec_covered_scope	status	ok	n_common_companies	8	n_common_rows	128	n_sets_evaluated	69	winner	housing_trade_money_fx	winner_score	+0.80000	highest	housing_trade_money_fx	baseline_score	+0.78820	baseline_minus_highest	-0.01180	paired_se	0.01290
+ladder_winner_in_its_primary_test	tier2_h1	us_sec_covered_scope	housing_trade_money_fx	n_companies	120	n_rows	15117	gain	-0.02657	se_effective	0.03267
+families_scored_equal_the_pre_registered_list	tier2_h1	True
+coverage_check	tier2_h1	status	SIMULATED_COVERAGE_CHECK	draws	40000	n_strata	5	target_bar	0.88	pass_floor	0.875126	standard_errors_below_the_bar	3.000	min_observed_coverage	0.92545	at_least_bar	True	passes_bar_by_report	True
+verdict_table	rows	12
+verdict_table_labels	Cannot tell	12
+verdict_table_rows_differing_from_the_report	0
+strings_in_the_report_containing	not established	0	partial-frame	34
+frozen_file_hash	config_names	ca1e28e779d1a9c1	file_has	ca1e28e779d1a9c1	equal	True
+decision_blocks	in_frozen_file	18	in_config	5	of_these_equal_to_frozen	2	differing	3	only_in_config	0
+decision_block	G1-05_locked_split	in_frozen	True	equal	True	leaves_missing_in_config	0	leaves_only_in_config	0	leaves_changed	0
+decision_block	G1-19_primary_result_and_winning_rule	in_frozen	True	equal	False	leaves_missing_in_config	10	leaves_only_in_config	2	leaves_changed	1
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/core_score_metric
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/mandatory_diagnostics_not_winner_rules
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/primary_tuple/cutoff
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/primary_tuple/horizon_months
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/primary_tuple/pass
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/primary_tuple/quadrant
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/primary_tuple/view
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/reference_doc
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/reference_implementation
+decision_leaf	G1-19_primary_result_and_winning_rule	missing_in_config	/target_representation
+decision_leaf	G1-19_primary_result_and_winning_rule	only_in_config	/w_density_locked_D05
+decision_leaf	G1-19_primary_result_and_winning_rule	only_in_config	/z_bound
+decision_leaf	G1-19_primary_result_and_winning_rule	changed	/winner_selection_rule
+decision_block	G1-22_placebo_protocol	in_frozen	True	equal	False	leaves_missing_in_config	0	leaves_only_in_config	2	leaves_changed	1
+decision_leaf	G1-22_placebo_protocol	only_in_config	/n1_initial_copies
+decision_leaf	G1-22_placebo_protocol	only_in_config	/n_total_copies_min
+decision_leaf	G1-22_placebo_protocol	changed	/copy_scaling
+decision_block	G1-23_unsampled_stratum_prior	in_frozen	True	equal	True	leaves_missing_in_config	0	leaves_only_in_config	0	leaves_changed	0
+decision_block	G1-24_thresholds_and_tolerances	in_frozen	True	equal	False	leaves_missing_in_config	3	leaves_only_in_config	1	leaves_changed	0
+decision_leaf	G1-24_thresholds_and_tolerances	missing_in_config	/cross_source_rel_tol
+decision_leaf	G1-24_thresholds_and_tolerances	missing_in_config	/numeric_replay_tol
+decision_leaf	G1-24_thresholds_and_tolerances	missing_in_config	/smd_imbalance_threshold
+decision_leaf	G1-24_thresholds_and_tolerances	only_in_config	/by_fdr_diagnostic
+lines_of_the_program_containing	n_eff_kish	2	n_eff_min	0	not established	0
+inputs_unchanged_during_the_run	yes

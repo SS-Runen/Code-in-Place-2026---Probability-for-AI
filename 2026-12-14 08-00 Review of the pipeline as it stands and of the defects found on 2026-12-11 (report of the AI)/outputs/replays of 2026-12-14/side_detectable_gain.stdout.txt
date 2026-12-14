@@ -1,0 +1,6 @@
+one-sided test at level 0.05, probability of finding the gain 0.8; the gain is in spreads between companies (standard deviations of the per-company gains)
+companies	normal_formula	exact_t_test
+5	1.1120	1.3594
+30	0.4540	0.4649
+60	0.3210	0.3247
+240	0.1605	0.1610

@@ -1,0 +1,21 @@
+paired numbers	first: plan_check_2b_placebo_and_verdict_rules, output as printed in the session.txt, lines 25-27	second: plan_check_2a with the one-character correction applied in a stream, output of 2026-12-11.txt, lines 27-29	positions in a line that are shares of independent trials: 3	trials behind such a share: first 300, second 300
+first_line	second_line	position_in_the_line	first	second	second_minus_first	second_divided_by_first	same_words_around_the_numbers	standard_error_of_the_difference_of_two_shares	difference_in_standard_errors
+25	27	1	0.0	0.0	+0.0		yes		
+25	27	2	300	300	+0	1.000	yes		
+25	27	3	0.060	0.063	+0.003	1.050	yes	0.01962	+0.15
+25	27	4	+0.02100	+0.01873	-0.00227	0.892	yes		
+25	27	5	+0.02104	+0.01880	-0.00224	0.894	yes		
+25	27	6	+0.02324	+0.02093	-0.00231	0.901	yes		
+26	28	1	0.1	0.1	+0.0	1.000	yes		
+26	28	2	300	300	+0	1.000	yes		
+26	28	3	1.000	1.000	+0.000	1.000	yes	0.00000	
+26	28	4	+0.02631	+0.02570	-0.00061	0.977	yes		
+26	28	5	+0.01976	+0.01924	-0.00052	0.974	yes		
+26	28	6	+0.02198	+0.02143	-0.00055	0.975	yes		
+27	29	1	0.3	0.3	+0.0	1.000	yes		
+27	29	2	300	300	+0	1.000	yes		
+27	29	3	1.000	1.000	+0.000	1.000	yes	0.00000	
+27	29	4	+0.04201	+0.04255	+0.00054	1.013	yes		
+27	29	5	+0.01944	+0.02004	+0.00060	1.031	yes		
+27	29	6	+0.02189	+0.02250	+0.00061	1.028	yes		
+pairs of numbers 18	printed identically 8	pairs of lines whose counts of numbers differ 0	pairs of lines whose words differ 0	largest absolute difference in standard errors among the shares 0.15

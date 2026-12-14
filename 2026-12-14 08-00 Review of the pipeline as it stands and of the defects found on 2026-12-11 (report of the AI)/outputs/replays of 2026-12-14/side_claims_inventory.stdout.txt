@@ -1,0 +1,24 @@
+rows 528 | rows that repeat an earlier claim 56 | distinct claims 472
+distinct claims by class: rule 279; closed-form 117; simulation 40; measured 30; threshold-with-reason 6
+distinct claims by way of checking: program test 267; arithmetic 64; probability formula 39; replay of the named program 38; count from files or pages 31; count of cases 24; new simulation 8; cannot be checked 1
+class	way_of_checking	distinct_claims
+closed-form	arithmetic	57
+closed-form	probability formula	38
+closed-form	count of cases	21
+closed-form	program test	1
+measured	count from files or pages	26
+measured	replay of the named program	2
+measured	cannot be checked	1
+measured	arithmetic	1
+rule	program test	265
+rule	replay of the named program	4
+rule	count from files or pages	4
+rule	count of cases	3
+rule	arithmetic	2
+rule	new simulation	1
+simulation	replay of the named program	32
+simulation	new simulation	7
+simulation	program test	1
+threshold-with-reason	arithmetic	4
+threshold-with-reason	count from files or pages	1
+threshold-with-reason	probability formula	1

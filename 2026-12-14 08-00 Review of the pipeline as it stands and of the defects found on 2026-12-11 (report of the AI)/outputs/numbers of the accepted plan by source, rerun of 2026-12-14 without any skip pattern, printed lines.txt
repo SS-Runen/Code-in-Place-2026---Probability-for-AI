@@ -1,0 +1,13 @@
+numbers_found	2659
+strong_numbers	397
+strong_numbers_found_in	check_1	19
+strong_numbers_found_in	check_2a	1
+strong_numbers_found_in	check_2b	23
+strong_numbers_found_in	check_3	49
+strong_numbers_found_in	check_4	211
+strong_numbers_found_in	third_version	86
+strong_numbers_found_in	my_revision_proposal	217
+strong_numbers_found_in	my_second_audit	236
+strong_numbers_in_no_reference	19
+strong_numbers_not_in_an_inventory_quote	104
+written	/tmp/claude-1000/s/201488495666/scratchpad/brief_5/part_D/numbers of the accepted plan by source, rerun of 2026-12-14 without any skip pattern.tsv

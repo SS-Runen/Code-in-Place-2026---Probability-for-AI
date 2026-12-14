@@ -1,0 +1,2 @@
+=== Segment: self-test (deterministic pure-function, error-path, real-tool, & retain/overwrite checks) ===
+  All 35 executed self-test checks PASSED.

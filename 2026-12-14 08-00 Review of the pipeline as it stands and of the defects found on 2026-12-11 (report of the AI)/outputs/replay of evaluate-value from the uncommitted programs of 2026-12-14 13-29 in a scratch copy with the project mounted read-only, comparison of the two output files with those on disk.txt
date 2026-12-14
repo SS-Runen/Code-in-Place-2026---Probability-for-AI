@@ -1,0 +1,19 @@
+replay of the segment evaluate-value: programs = the folder 'Data pipeline' of the working tree as copied at about 13:29 on 2026-12-14 (HEAD 098ce9c plus uncommitted changes to stages/stage3_evaluate.py, run_data_pipeline.py, core/locks.py and the untracked d02_preregistration_v1.json); Python 3.14.10 with -I -B; no network; the project folder mounted read-only; the folder Secrets hidden; inputs = the aligned tables and lock files of the project; run time 92 s; written 2026-12-14 13:32:10 +0800
+this shows that the files on disk are what these programs write from these inputs; it does not show that the method or its numbers are right
+file	bytes_on_disk_in_the_project	bytes_in_the_replay	sha256_on_disk_in_the_project	sha256_in_the_replay	identical
+evaluate_value_report.json	221025	221025	659b81c62d5aec1e4d59556ce34d48d98ca014d72e43a221870b276fa0b32ba4	659b81c62d5aec1e4d59556ce34d48d98ca014d72e43a221870b276fa0b32ba4	yes
+evaluate_value_verdicts.tsv	2470	2470	bcf46005620bdb6cd8daeeaccbf15ab5718d5e60cf87e466cb00920f23fa19ad	bcf46005620bdb6cd8daeeaccbf15ab5718d5e60cf87e466cb00920f23fa19ad	yes
+hash over the program files that the project's run record of evaluate-value names (pipeline_code_sha256)	a841d8e43334d737941741724947f6c4b53daaeecded950b0668df8140abc82d
+the same field in the run record of the replay	a841d8e43334d737941741724947f6c4b53daaeecded950b0668df8140abc82d
+sha256 of d02_preregistration_v1.json	e3566efc17b1c8fbaef72b247b036f6427b03464b31e014e8aa2608e15dc8a01
+the lines that the replay printed (labels and counts; no price value)
+cells_evaluated	1
+cutoff_month	2018-12
+halted_cells_count	0
+m_primary_total	12
+n_total_placebo_target	2200
+requests_sent	0
+segment	evaluate-value
+stage	stage3
+status	ok
+verdict_rows_written	12

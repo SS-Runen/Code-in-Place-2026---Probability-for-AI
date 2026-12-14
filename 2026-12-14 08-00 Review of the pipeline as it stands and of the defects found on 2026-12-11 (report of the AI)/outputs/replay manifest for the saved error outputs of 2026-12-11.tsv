@@ -1,0 +1,9 @@
+label	argv_json	stdin_path	reference_path	timeout_seconds
+error_output_of_worlds_of_part_c_1000_worlds	["cat", "{replays_new}/worlds_of_part_c_1000_worlds.stderr.txt"]		{oldf}/replays/part C of plan_check_2a over 1000 simulated worlds (SIMULATED), error output of 2026-12-11.txt	60
+error_output_of_plan_check_1	["cat", "{replays_new}/plan_check_1.stderr.txt"]		{oldf}/replays/plan_check_1_formulas_and_skew_adjustments, error output of the replay of 2026-12-11.txt	60
+error_output_of_plan_check_2a_mended_copy	["cat", "{replays_new}/plan_check_2a_mended_copy.stderr.txt"]		{oldf}/replays/plan_check_2a mended copy, error output of 2026-12-11.txt	60
+error_output_of_plan_check_2a_original	["cat", "{replays_new}/plan_check_2a_original.stderr.txt"]		{oldf}/replays/plan_check_2a_precision_of_the_noise_floor, error output of the replay of 2026-12-11.txt	60
+error_output_of_plan_check_2a_corrected_in_a_stream	["cat", "{replays_new}/plan_check_2a_corrected_in_a_stream.stderr.txt"]		{oldf}/replays/plan_check_2a with the one-character correction applied in a stream, error output of 2026-12-11.txt	60
+error_output_of_plan_check_2b	["cat", "{replays_new}/plan_check_2b.stderr.txt"]		{oldf}/replays/plan_check_2b_placebo_and_verdict_rules, error output of the replay of 2026-12-11.txt	60
+error_output_of_plan_check_3	["cat", "{replays_new}/plan_check_3.stderr.txt"]		{oldf}/replays/plan_check_3_formulas_recomputed, error output of the replay of 2026-12-11.txt	60
+error_output_of_plan_check_4_all_segments	["cat", "{replays_new}/plan_check_4_all_segments.stderr.txt"]		{oldf}/replays/plan_check_4_reconciled_checks, error output of the replay of 2026-12-11.txt	60

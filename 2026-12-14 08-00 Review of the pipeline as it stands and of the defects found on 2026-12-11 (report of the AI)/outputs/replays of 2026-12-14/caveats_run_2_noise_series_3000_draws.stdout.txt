@@ -1,0 +1,6 @@
+SIMULATED	noise-series	draws 3000	months 192	training-side companies 100	held-out companies 100	persistence 0.95	noise sd 2.0	seed 20261211
+K_series_without_information	median_gain_by_company_split_score_per_entry	median_of_gain_over_gain_of_common_part	interval_95_of_that_median_low	interval_95_of_that_median_high	ratio_of_the_two_medians	median_gain_by_time_blocks_score_per_entry	share_of_draws_with_gain_above_zero	median_gain_of_the_common_part_itself
+1	+0.00137	0.037	0.033	0.040	0.036	-0.00169	0.949	+0.03775
+5	+0.01108	0.298	0.292	0.306	0.293	-0.01756	1.000	+0.03775
+10	+0.01852	0.497	0.492	0.503	0.491	-0.02971	1.000	+0.03775
+20	+0.02599	0.691	0.687	0.695	0.689	-0.04185	1.000	+0.03775

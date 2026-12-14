@@ -1,0 +1,28 @@
+LABEL: power, one-sided 5% t test, 30 companies, gain 0.45 spreads between companies
+0.7769
+LABEL: smallest number of companies with power at least 0.80, by gain in spreads between companies (t test | normal formula 6.1826/gain^2)
+0.3 71 | 68.7
+0.2 156 | 154.6
+0.1 620 | 618.3
+LABEL: gain found with power 0.80 by a given number of companies, normal formula sqrt(6.1826/n)
+30 0.454
+220 0.1676
+6000 0.0321
+12880 0.0219
+12880.0 0.0219
+LABEL: (1.6449+0.8416)^2 and its root
+6.1826 2.4865
+LABEL: smallest gain worth collecting of 2.4865 spreads of the estimate, in spreads between companies, for 30, 170, 620 companies
+[np.float64(0.454), np.float64(0.1907), np.float64(0.0999)]
+LABEL: largest of 20 standard normal estimates: mean, and probability that it exceeds 1.6449
+1.8675 0.6415
+LABEL: complete cases: 0.9^10 ; share per measure needed for 80% complete with 10 measures
+0.3487 0.97793
+LABEL: log10(1.01)
+0.00432
+LABEL: false-discovery step 0.10/144 ; smallest p with 200 and 2200 copies
+0.000694 0.004975 0.000454
+LABEL: first batch 220+12*30+5*30+20 ; exploration share 150/750 ; stock rows 8501+7599 ; months at 750 a month ; months 2000-01 to 2025-12 ; 49/7599
+750 0.2 16100 21.47 312 0.0064
+LABEL: 0.6745 = normal quantile at 0.75
+0.6745

@@ -1,0 +1,7 @@
+SIMULATED	draws_per_cell	40000	seed	777	prior_scale_multiplier	5.0
+design	sampled_strata	tau	coverage_adaptive_G1_23	coverage_dl_z_1.6449	coverage_dl_t	t_quantile	monte_carlo_se_of_adaptive
+batch_1_as_drawn_26_strata	26	0.010	0.9705	0.7813	0.7931	1.7109	0.0008
+batch_1_as_drawn_26_strata	26	0.030	0.8893	0.8220	0.8346	1.7109	0.0016
+batch_1_as_drawn_26_strata	26	0.060	0.9011	0.8599	0.8728	1.7109	0.0015
+batch_1_as_drawn_26_strata	26	0.200	0.9083	0.8654	0.8800	1.7109	0.0014
+lowest_adaptive_coverage	batch_1_as_drawn_26_strata	0.8893

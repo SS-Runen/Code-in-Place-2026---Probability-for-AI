@@ -1,0 +1,131 @@
+run	program	pipeline_dir	/tmp/claude-1000/s/201488495666/scratchpad/project_as_it_stands_2026-12-14_1252/Final Project/AI-designed Investment Models/Data pipeline
+run	program	probes	winner-determinism
+run	program	seed	20261214
+run	program	random_cases_of_winner-company-sets_winner-reference-agreement_bh-exact	2000,3000,2000
+run	program	processes_flip_tries_flip_processes_hash_seeds	20,200,8,random
+run	program	tests	144,800,1440,2880,16,9,14,37
+run	program	lock_count_real_folders_given	no
+run	program	python_version	3.10.12
+run	program	python_flags_isolated_and_dont_write_bytecode	1,1
+run	core/scoring.py	sha256	69a54f83c3c9b1851e8a7d0afcc54897d09bc1bd1881f2dd8c2eeb6729f67e2d
+run	core/run_record.py	sha256	727f93ce3ddf65005a45e6903abeed9e63b82c02aafc5e4fc65fb88130222ad3
+run	stages/stage3_lock_and_fetch.py	sha256	75fe326193068a8b1bb21b87dcaaefd6987dadd125bcea0aad58084e798b7928
+winner-determinism	function_present	select_winner_cheapest_within_50pct_bound	yes
+winner-determinism	interpreter	python_version	3.10.12
+winner-determinism	interpreter	python_builtin_sum_of_1e16_1_-1e16	0.0
+winner-determinism	interpreter	hash_seeds_of_the_child_processes	random
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 01 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 02 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 03 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 04 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 05 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 06 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 07 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 08 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 09 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 10 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 11 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 12 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 13 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 14 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 15 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 16 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 17 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 18 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 19 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_1	-0x1.a421750fd4995p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_2	-0x1.5a55bc1cbe473p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	ipw_score_hex_of_model_3	-0x1.7584444a653b6p+0
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	winner_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; process 20 (hash seed random)	strictly_highest_model_id	model_2
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	processes	20
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	distinct_outputs	1
+winner-determinism	SIMULATED one input of 300 companies and 3 candidates; all processes	largest_difference_between_two_processes_scores_in_units_of_the_last_place	0
+winner-determinism	SIMULATED flip search; all inputs	inputs_tried	200
+winner-determinism	SIMULATED flip search; all inputs	processes_per_input	8
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_tried	100
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_a_process_raised	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_an_ipw_score	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_diagnostic_strictly_highest_model_id	0
+winner-determinism	SIMULATED flip search; means_uniform_in_minus_3_to_0	inputs_on_which_two_processes_disagreed_about_winner_model_id	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_tried	100
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_a_process_raised	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_an_ipw_score	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_diagnostic_strictly_highest_model_id	0
+winner-determinism	SIMULATED flip search; means_in_cancelling_pairs_of_sizes_2^-40_to_2^80	inputs_on_which_two_processes_disagreed_about_winner_model_id	0

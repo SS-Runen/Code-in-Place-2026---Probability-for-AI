@@ -1,0 +1,11 @@
+level 0.10 | numbers of tests m from 1 to 3000 for which rank 1 fails in double precision: 0
+tests_m	ranks	ranks_where_the_exact_tie_is_judged_False_in_double_precision	first_such_ranks
+144	144	3	43, 81, 86
+800	800	10	167, 329, 334, 339, 658
+1440	1440	22	43, 86, 172, 329, 344
+2880	2880	45	43, 86, 172, 329, 344
+16	16	0	
+9	9	0	
+14	14	0	
+37	37	0	
+all listed m together: 80 of 5340 pairs (m, rank) fail

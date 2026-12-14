@@ -1,0 +1,70 @@
+started	blind_set_1
+started	blind_set_2
+started	claims_per_section
+ended	claims_per_section	0	not_timed_out	0.1
+started	floor_precision_brackets
+ended	floor_precision_brackets	0	not_timed_out	0.9
+started	paired_numbers_part_A
+ended	paired_numbers_part_A	0	not_timed_out	0.1
+started	paired_numbers_part_B_30_and_170_companies
+ended	paired_numbers_part_B_30_and_170_companies	0	not_timed_out	0.1
+started	paired_numbers_part_B_620_companies
+ended	paired_numbers_part_B_620_companies	0	not_timed_out	0.1
+started	paired_numbers_part_C
+ended	paired_numbers_part_C	0	not_timed_out	0.1
+started	paired_numbers_part_D
+ended	paired_numbers_part_D	0	not_timed_out	0.1
+started	coverage_at_three_designs_10000_draws
+ended	blind_set_2	0	not_timed_out	1.7
+started	coverage_at_the_design_as_drawn_40000_draws
+ended	blind_set_1	0	not_timed_out	2.3
+started	worlds_of_part_c_1000_worlds
+ended	coverage_at_three_designs_10000_draws	0	not_timed_out	10.2
+started	plan_check_1
+ended	coverage_at_the_design_as_drawn_40000_draws	0	not_timed_out	11.5
+started	plan_check_2a_mended_copy
+ended	plan_check_1	0	not_timed_out	2.0
+started	plan_check_2a_original
+ended	plan_check_2a_original	1	not_timed_out	2.4
+started	plan_check_2a_corrected_in_a_stream
+ended	plan_check_2a_mended_copy	0	not_timed_out	23.3
+started	plan_check_2b
+ended	plan_check_2a_corrected_in_a_stream	0	not_timed_out	22.6
+started	plan_check_3
+ended	plan_check_3	0	not_timed_out	0.8
+started	plan_check_4_all_segments
+ended	plan_check_4_all_segments	0	not_timed_out	13.3
+started	plan_check_4_self_test
+ended	plan_check_4_self_test	0	not_timed_out	1.0
+started	split_and_draws_python_3_10
+ended	split_and_draws_python_3_10	0	not_timed_out	0.7
+started	split_and_draws_python_3_14
+ended	split_and_draws_python_3_14	0	not_timed_out	0.6
+started	side_periods
+ended	side_periods	0	not_timed_out	0.1
+started	side_detectable_gain
+ended	side_detectable_gain	0	not_timed_out	0.7
+started	side_bh_harmonic_bound
+ended	side_bh_harmonic_bound	0	not_timed_out	0.1
+started	side_bh_float_ties
+ended	side_bh_float_ties	0	not_timed_out	0.1
+started	side_winner_rule_simulation
+ended	plan_check_2b	0	not_timed_out	21.3
+started	side_winner_rule_company_sets
+ended	side_winner_rule_company_sets	0	not_timed_out	0.1
+started	side_training_share
+ended	side_training_share	0	not_timed_out	0.1
+started	side_claims_inventory
+ended	side_claims_inventory	0	not_timed_out	0.1
+started	caveats_run_1_noise_series_300_draws
+ended	caveats_run_1_noise_series_300_draws	0	not_timed_out	2.9
+started	caveats_run_2_noise_series_3000_draws
+ended	side_winner_rule_simulation	0	not_timed_out	5.9
+started	caveats_run_3_noise_series_300_draws_seed_20261210
+ended	caveats_run_3_noise_series_300_draws_seed_20261210	0	not_timed_out	3.0
+started	caveats_run_4_new_months_2000_replications
+ended	caveats_run_4_new_months_2000_replications	0	not_timed_out	11.5
+started	caveats_run_5_new_months_2000_replications_seed_20261210
+ended	caveats_run_5_new_months_2000_replications_seed_20261210	0	not_timed_out	11.7
+ended	caveats_run_2_noise_series_3000_draws	0	not_timed_out	28.0
+ended	worlds_of_part_c_1000_worlds	0	not_timed_out	1356.1

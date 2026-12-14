@@ -1,0 +1,58 @@
+# SHA-256 of every file under 'Data pipeline/', 'Data collection plan/' and of 'File_and_Folder_Catalog.md' in the project folder, as copied to the scratch folder for the second review. Clock when the copy was made: 2026-12-14 12:52:14 +0800. git HEAD: 4605ade. These files hold uncommitted changes of the other tool.
+40c554d7277532b8f2ba49826410fdae863d4b5896d1db8739a0530803b79688  ./Data collection plan/Checks of the numbers in the plan/plan_check_1_formulas_and_skew_adjustments, output of the saved program.txt
+d34912d8fee9034822023a5d4250e066abe34aa5c61bd1d938322084c2607d57  ./Data collection plan/Checks of the numbers in the plan/plan_check_1_formulas_and_skew_adjustments.py
+199123ef335681e2c8186e427494909781ea90d9d878b2b11b2131cf741aa658  ./Data collection plan/Checks of the numbers in the plan/plan_check_2a_precision_of_the_noise_floor, output as printed in the session.txt
+6a66c6b8cecc03709382d7a26f693a0825c4cdb4f95debdee62f6eb81d55c204  ./Data collection plan/Checks of the numbers in the plan/plan_check_2a_precision_of_the_noise_floor.py
+dd6362ccb0547a7bdebfc5d95007b24a99cf73c573906e694e9f227ebc6d90c7  ./Data collection plan/Checks of the numbers in the plan/plan_check_2b_placebo_and_verdict_rules, output as printed in the session.txt
+446c29f9b943ffcdb3f33d9b12f1268321c1583f5644c959d2a9ecc739b9d8c4  ./Data collection plan/Checks of the numbers in the plan/plan_check_2b_placebo_and_verdict_rules.py
+f94901822c66848973737dc4503893c2848ae67e3058d90e31660d31155efe92  ./Data collection plan/Checks of the numbers in the plan/plan_check_3_formulas_recomputed, output as printed in the session.txt
+be2c3a3ec467d88a8ba15ad1edfceb6a752572f69ade7317236f8d861c9ee8f0  ./Data collection plan/Checks of the numbers in the plan/plan_check_3_formulas_recomputed.py
+741b50490678ca65b8530b5de62d6531cc1dd111a0dbf8ffe1c32089afd5234c  ./Data collection plan/Checks of the numbers in the plan/plan_check_4_reconciled_checks, output of the saved program.txt
+f645efe334b9abf3187e688399922354b0be42e3045ecf892abd39b0225a21ee  ./Data collection plan/Checks of the numbers in the plan/plan_check_4_reconciled_checks.py
+a16d90a88f5318a6cae8e3cb2a37eeb9c7dce6560f4c7d6b592e04c0ce3da6f1  ./Data collection plan/Data collection plan, fourth version, proposed 2026-12-10.md
+8c684dbaea67b9e8a42b0bd1741df7c924d3e519e3a86ba2e79e23eb3fd33e1c  ./Data collection plan/README.md
+775391f8aae35ee555049b9de88914efa54dd7cb9a8cc0d0f4c7ad8b1916765a  ./Data pipeline/core/catalog.py
+553a578bb835ad66dfb2f8477fbf3d6c2576bdaaedced482bf54a6ca7596fc23  ./Data pipeline/core/deflation_stability.py
+0a5a2ad6f0bd11de8af60e83cf1620221f46deabeb4096e4a1a2a0275e73405c  ./Data pipeline/core/endpoints.py
+4fc62c863869ec73baf8ae8c26bb8861aa332296f03c107e2f4de7d0d3b9ee89  ./Data pipeline/core/fetch_guard.py
+3b65f92024719c09caf87411658d97e9cd6d95fd74bdd8d2697ceb590c996038  ./Data pipeline/core/indexes.py
+5a72bdfba6004011583242e721eb6052e037852adf1a0aa6024c4f75e9ca6099  ./Data pipeline/core/__init__.py
+09370f7b83460cd09956599c00282bd69c7f98333f7e35f182be18a89a7239d2  ./Data pipeline/core/locks.py
+0b82ba4febc401954844f14dbd809dcda0e06d39f3aeb61b2367794bad0278c4  ./Data pipeline/core/paths.py
+87b30bf5c186e78a3f19a17ea72418d1e99e63ed6295eddda5895a1c4fa83dbf  ./Data pipeline/core/registry.py
+d060f8b12f8ee86df89ebcd59af478c2403f9a2ff57a13a08395eb80b3103011  ./Data pipeline/core/retention.py
+727f93ce3ddf65005a45e6903abeed9e63b82c02aafc5e4fc65fb88130222ad3  ./Data pipeline/core/run_record.py
+69a54f83c3c9b1851e8a7d0afcc54897d09bc1bd1881f2dd8c2eeb6729f67e2d  ./Data pipeline/core/scoring.py
+a038303fe5f139c24faf81d41f2107f19b6009202ef5258113581d2df6699143  ./Data pipeline/core/stratification.py
+3bfdfbd027ff31c6e648ba0541a43436e3e224ab6cbdda5c6b3a46d781cc3580  ./Data pipeline/core/streams.py
+375c2c1b178db01824c468d2366d187ebbdedb149b22d74401f79af608d87191  ./Data pipeline/core/units.py
+f5c96ae9594a54ea60909fe82243fbcaf42e5bf3ac8b903897d09c18925b97ea  ./Data pipeline/G1_19_and_G1_21_Methodology_and_Assumption_Audit.md
+c581738382f0e7ebb87ad2b0dd2b67535013c39bd6c8138aadd1148c22eea908  ./Data pipeline/Gate1_Census_and_Diagnostics_Report.md
+44432b888bd9c936ecc9f2cbf846b92f7d619ce5c2129c2f0de85d676fd09927  ./Data pipeline/gate1_decisions_draft.json
+ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b  ./Data pipeline/gate1_parameters_v1.json
+d2c4d1ae54f40c23d30cff2392d52244d33c8406b6ee35fb9868211c52579d42  ./Data pipeline/__init__.py
+535da1a1497954bc8c51877dff4bc9b26d25cc4148237fce1891b95629332fae  ./Data pipeline/Replication snapshots/opening_ledger.tsv
+d5703bef1cd51993bee57320d54e38a2b563b9c369df1a6efd472f325cf49c64  ./Data pipeline/Replication snapshots/REPLICATION_README.md
+b196dc7a3d54748f125761d1b7ca2c7e9b2868dd67b51c125ba51716e37a8341  ./Data pipeline/Replication snapshots/reproducible_claims_audit_output.json
+ef2bdc0f90b1ea8b36a5ccaa50784f310d51cc82e40c77758757c0dff9b3a4b9  ./Data pipeline/Replication snapshots/run_records_digest.json
+7e0d16533f39a70c5074b9b33b63be57019af3f2c9035ddde5df4c08e02bd7e7  ./Data pipeline/Replication snapshots/split_manifest_v1.json
+1e8dd5c57cd2bb2cf6fe1a43459c4bbef75ff1b8a9c73378bc3b74dba4ed581a  ./Data pipeline/Replication snapshots/stage0_endpoint_probe_report.tsv
+b4a6c20dce27d27550affe79ba7dc3dcee8e84ca46967e51aaeb77df3f1fc379  ./Data pipeline/Replication snapshots/stage1_frame_census_report.json
+088b1d1aaf668b7d18aaa1a09737718931c42a5fe767a66765a8f47a9c05a37b  ./Data pipeline/Replication snapshots/stage1_survivorship_gauge.tsv
+631ef6677805e7d4baeb143034e297df85aa2480865a78d0b3a09d8b68efd623  ./Data pipeline/Replication snapshots/stage2_measure_census.tsv
+4a84afa727521735b044d79b6fda42f5560ba480b0935d72430a5ef7212eadd6  ./Data pipeline/run_data_pipeline.py
+d54fc57baf91120b9e8c2517a840e1ae1e96dcce8077bc40e0cf8c35b284d996  ./Data pipeline/Source registry.tsv
+6b1bf9393e9980a89987bfde8cb1ce8637df4f64b949b9c08933138bb467eec0  ./Data pipeline/stage0_confirmed_decisions.json
+402252f39e645c36c64d3227aa3c9c9c625d6c4d802b534114de8f465170b47f  ./Data pipeline/Stage2_Research_Register.md
+fe96869a6164ebe3c356ee31b1c96884512335ce11dc349c574cf9cc4c0c4708  ./Data pipeline/stages/gated_stages.py
+6d5c2e3adaabd35a087b710aedc8a528ed18fb250a852fc57490921931e4bac5  ./Data pipeline/stages/__init__.py
+f12591acb0056d8b06c55c513f218f60490359ef3dbcf14fd710e5c4c063d0c7  ./Data pipeline/stages/stage0.py
+1a1ccce25594320ab82a6aaa86e5e72611076ab0082c809bbcad3ad63870d3df  ./Data pipeline/stages/stage1.py
+e8e7163d6fa2294994fde0ce81fd085ddde6a81831f08c32a71080d5b27c5928  ./Data pipeline/stages/stage2.py
+a606d10dee700b6eb9024e3c30f706e41e7b43209ba34b6f1f985c530bb97c9b  ./Data pipeline/stages/stage3_align.py
+75fe326193068a8b1bb21b87dcaaefd6987dadd125bcea0aad58084e798b7928  ./Data pipeline/stages/stage3_lock_and_fetch.py
+2f7f46a9c30f46b4a48de31982785725573945064812ef686057f87f5dfe610e  ./Data pipeline/tests/__init__.py
+1ba268252f788e95cc1a44a9f87cfe8e6c28b01f013aa6a667c255f2c753c304  ./Data pipeline/tests/test_data_pipeline.py
+3adfbd318948126ee21d295d4d3da25154472031365d543dce41411dab227049  ./Data pipeline/Verified_API_Endpoints_and_Docs.md
+16c70f2cc0ed3cebb83a5a02294fd7b088cd2b893a1dcfad12e48bc012498345  ./Data pipeline/verify_reproducible_claims.py
+d514bdfcad330d97d5a6b15cdfe0a4b889c0bed950b98a3461fec3428907280c  ./File_and_Folder_Catalog.md

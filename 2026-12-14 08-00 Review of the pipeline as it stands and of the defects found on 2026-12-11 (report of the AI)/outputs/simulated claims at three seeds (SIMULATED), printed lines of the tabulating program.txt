@@ -1,0 +1,17 @@
+rows_read	coverage	coverage at the design as drawn, 40000 draws (SIMULATED), output of 2026-12-11.txt	13	seeds	20261210
+rows_read	coverage	coverage_at_the_design_as_drawn_40000_draws_seed_20261214.stdout.txt	13	seeds	20261214
+rows_read	coverage	coverage_at_the_design_as_drawn_40000_draws_seed_777.stdout.txt	13	seeds	777
+rows_read	noise-series	simulated caveats of the plan (SIMULATED), output of 2026-12-11.txt	16	seeds	20261211
+rows_read	noise-series	noise_series_3000_draws_seed_20261214.stdout.txt	16	seeds	20261214
+rows_read	noise-series	noise_series_3000_draws_seed_777.stdout.txt	16	seeds	777
+rows_read	new-months	simulated caveats of the plan (SIMULATED), output of 2026-12-11.txt	12	seeds	20261211
+rows_read	new-months	new_months_2000_replications_seed_20261214.stdout.txt	12	seeds	20261214
+rows_read	new-months	new_months_2000_replications_seed_777.stdout.txt	12	seeds	777
+rows_read	winner-rule-simulation	side calculations of the report, output of 2026-12-11.txt	10	seeds	20261211
+rows_read	winner-rule-simulation	winner_rule_simulation_4000_datasets_seed_20261214.stdout.txt	10	seeds	20261214
+rows_read	winner-rule-simulation	winner_rule_simulation_4000_datasets_seed_777.stdout.txt	10	seeds	777
+rows_read	worlds-of-part-c	part C of plan_check_2a over 1000 simulated worlds (SIMULATED), output of 2026-12-11.txt	99	seeds	20261211
+rows_read	worlds-of-part-c	worlds_of_part_c_1000_worlds_seed_20261214.stdout.txt	99	seeds	20261214
+rows_written	351
+quantities	150
+written	/home/joachim/Documents/GitHub/Code-in-Place-2026---Probability-for-AI/2026-12-14 08-00 Review of the pipeline as it stands and of the defects found on 2026-12-11 (report of the AI)/outputs/simulated claims at three seeds (SIMULATED).tsv

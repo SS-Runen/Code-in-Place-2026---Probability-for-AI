@@ -1,0 +1,24 @@
+paired numbers	first: plan_check_2a_precision_of_the_noise_floor, output as printed in the session.txt, lines 3-5	second: plan_check_2a with the one-character correction applied in a stream, output of 2026-12-11.txt, lines 2-4	positions in a line that are shares of independent trials: none	trials behind such a share: first None, second None
+first_line	second_line	position_in_the_line	first	second	second_minus_first	second_divided_by_first	same_words_around_the_numbers	standard_error_of_the_difference_of_two_shares	difference_in_standard_errors
+3	2	1	200	200	+0	1.000	yes		
+3	2	2	0.0544	0.0544	+0.0000	1.000	yes		
+3	2	3	0.0279	0.0279	+0.0000	1.000	yes		
+3	2	4	0.0897	0.0897	+0.0000	1.000	yes		
+3	2	5	1	1	+0	1.000	yes		
+3	2	6	1	1	+0	1.000	yes		
+3	2	7	0.00498	0.00498	+0.00000	1.000	yes		
+4	3	1	1000	1000	+0	1.000	yes		
+4	3	2	0.0510	0.0510	+0.0000	1.000	yes		
+4	3	3	0.0383	0.0383	+0.0000	1.000	yes		
+4	3	4	0.0652	0.0652	+0.0000	1.000	yes		
+4	3	5	1	1	+0	1.000	yes		
+4	3	6	1	1	+0	1.000	yes		
+4	3	7	0.00100	0.00100	+0.00000	1.000	yes		
+5	4	1	2200	2200	+0	1.000	yes		
+5	4	2	0.0504	0.0504	+0.0000	1.000	yes		
+5	4	3	0.0416	0.0416	+0.0000	1.000	yes		
+5	4	4	0.0599	0.0599	+0.0000	1.000	yes		
+5	4	5	1	1	+0	1.000	yes		
+5	4	6	1	1	+0	1.000	yes		
+5	4	7	0.00045	0.00045	+0.00000	1.000	yes		
+pairs of numbers 21	printed identically 21	pairs of lines whose counts of numbers differ 0	pairs of lines whose words differ 0	largest absolute difference in standard errors among the shares none

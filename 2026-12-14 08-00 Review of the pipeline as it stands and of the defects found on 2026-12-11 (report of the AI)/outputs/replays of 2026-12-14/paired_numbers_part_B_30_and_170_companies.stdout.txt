@@ -1,0 +1,33 @@
+paired numbers	first: plan_check_2b_placebo_and_verdict_rules, output as printed in the session.txt, lines 5-10	second: plan_check_2a with the one-character correction applied in a stream, output of 2026-12-11.txt, lines 8-13	positions in a line that are shares of independent trials: 2,3,4	trials behind such a share: first 20000, second 20000
+first_line	second_line	position_in_the_line	first	second	second_minus_first	second_divided_by_first	same_words_around_the_numbers	standard_error_of_the_difference_of_two_shares	difference_in_standard_errors
+5	8	1	30	30	+0	1.000	yes		
+5	8	2	0.0588	0.0625	+0.0037	1.063	yes	0.00239	+1.55
+5	8	3	0.7843	0.7799	-0.0044	0.994	yes	0.00413	-1.07
+5	8	4	0.0541	0.0546	+0.0005	1.009	yes	0.00227	+0.22
+5	8	5	0.4540	0.4540	+0.0000	1.000	yes		
+6	9	1	30	30	+0	1.000	yes		
+6	9	2	0.0026	0.0036	+0.0010	1.385	yes	0.00056	+1.80
+6	9	3	0.0510	0.0488	-0.0022	0.957	yes	0.00218	-1.01
+6	9	4	0.8059	0.8085	+0.0026	1.003	yes	0.00394	+0.66
+6	9	5	0.4540	0.4540	+0.0000	1.000	yes		
+7	10	1	30	30	+0	1.000	yes		
+7	10	2	0.0000	0.0000	+0.0000		yes	0.00000	
+7	10	3	0.0000	0.0000	+0.0000		yes	0.00000	
+7	10	4	0.9996	0.9991	-0.0005	0.999	yes	0.00025	-1.96
+7	10	5	0.4540	0.4540	+0.0000	1.000	yes		
+8	11	1	170	170	+0	1.000	yes		
+8	11	2	0.0401	0.0428	+0.0027	1.067	yes	0.00199	+1.35
+8	11	3	0.7980	0.7964	-0.0016	0.998	yes	0.00402	-0.40
+8	11	4	0.0563	0.0563	+0.0000	1.000	yes	0.00231	+0.00
+8	11	5	0.1907	0.1907	+0.0000	1.000	yes		
+9	12	1	170	170	+0	1.000	yes		
+9	12	2	0.0014	0.0024	+0.0010	1.714	yes	0.00044	+2.30
+9	12	3	0.0500	0.0512	+0.0012	1.024	yes	0.00219	+0.55
+9	12	4	0.8044	0.8039	-0.0005	0.999	yes	0.00397	-0.13
+9	12	5	0.1907	0.1907	+0.0000	1.000	yes		
+10	13	1	170	170	+0	1.000	yes		
+10	13	2	0.0000	0.0000	+0.0000		yes	0.00000	
+10	13	3	0.0000	0.0000	+0.0000		yes	0.00000	
+10	13	4	0.9997	0.9996	-0.0001	1.000	yes	0.00019	-0.53
+10	13	5	0.1907	0.1907	+0.0000	1.000	yes		
+pairs of numbers 30	printed identically 17	pairs of lines whose counts of numbers differ 0	pairs of lines whose words differ 0	largest absolute difference in standard errors among the shares 2.30

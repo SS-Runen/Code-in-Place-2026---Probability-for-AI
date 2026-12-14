@@ -1,0 +1,6 @@
+realized-weights	timing	seconds	0.2
+very-complete-and-training-share	timing	seconds	0.1
+price-fields	timing	seconds	0.2
+filer-status-drift	timing	seconds	32.6
+deflation-tier2	timing	seconds	4.6
+download-index	timing	seconds	0.0

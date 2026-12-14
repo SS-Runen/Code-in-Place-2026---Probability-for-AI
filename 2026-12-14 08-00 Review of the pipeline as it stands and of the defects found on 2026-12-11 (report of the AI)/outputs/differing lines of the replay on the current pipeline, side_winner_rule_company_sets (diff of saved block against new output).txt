@@ -1,0 +1,10 @@
+4c4
+<   the rule raised ValueError: Need at least 2 common companies for paired SE, got 1
+---
+>   the rule raised ValueError: All candidates must be scored on identical company sets: candidate[1] ('B_cheap') differs from candidate[0] ('A_dear') (shared=1, cand0_only=2, cand1_only=3)
+8,10c8
+<   no error raised | winner: B_cheap | strictly highest score: B_cheap
+<     A_dear | score on its own companies -1.0000 | paired difference to the best on the shared companies 0.6500 | paired standard error 0.0500 | inside the band: False
+<     B_cheap | score on its own companies -0.6000 | paired difference to the best on the shared companies 0.0000 | paired standard error 0.0000 | inside the band: True
+---
+>   the rule raised ValueError: All candidates must be scored on identical company sets: candidate[1] ('B_cheap') differs from candidate[0] ('A_dear') (shared=2, cand0_only=2, cand1_only=4)

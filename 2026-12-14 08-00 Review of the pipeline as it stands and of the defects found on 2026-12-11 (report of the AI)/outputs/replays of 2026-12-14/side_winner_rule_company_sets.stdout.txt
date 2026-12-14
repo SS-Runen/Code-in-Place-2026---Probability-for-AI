@@ -1,0 +1,10 @@
+SIMULATED case: one shared company (c); B has three easy companies of its own
+  companies per candidate: A_dear 3, B_cheap 4 | shared by all: 1
+  mean score on the shared companies only: A_dear -0.9000 | B_cheap -3.0000
+  the rule raised ValueError: Need at least 2 common companies for paired SE, got 1
+SIMULATED case: two shared companies (c, d), on which B is worse; B has four easy companies of its own
+  companies per candidate: A_dear 4, B_cheap 6 | shared by all: 2
+  mean score on the shared companies only: A_dear -0.9500 | B_cheap -1.6000
+  no error raised | winner: B_cheap | strictly highest score: B_cheap
+    A_dear | score on its own companies -1.0000 | paired difference to the best on the shared companies 0.6500 | paired standard error 0.0500 | inside the band: False
+    B_cheap | score on its own companies -0.6000 | paired difference to the best on the shared companies 0.0000 | paired standard error 0.0000 | inside the band: True

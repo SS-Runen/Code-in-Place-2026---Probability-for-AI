@@ -1,0 +1,31 @@
+paired numbers	first: plan_check_2b_placebo_and_verdict_rules, output as printed in the session.txt, lines 16-21	second: plan_check_2a with the one-character correction applied in a stream, output of 2026-12-11.txt, lines 19-24	positions in a line that are shares of independent trials: none	trials behind such a share: first None, second None
+first_line	second_line	position_in_the_line	first	second	second_minus_first	second_divided_by_first	same_words_around_the_numbers	standard_error_of_the_difference_of_two_shares	difference_in_standard_errors
+16	19	1	2,000	2,000	+0	1.000	yes		
+16	19	2	+0.00118	+0.00264	+0.00146	2.237	yes		
+16	19	3	+0.00779	+0.01638	+0.00859	2.103	yes		
+16	19	4	-0.00000	+0.00001	+0.00001		yes		
+16	19	5	0.944	0.965	+0.021	1.022	yes		
+17	20	1	2,000	2,000	+0	1.000	yes		
+17	20	2	12	12	+0	1.000	yes		
+17	20	3	+0.00541	+0.00892	+0.00351	1.649	yes		
+17	20	4	+0.01229	+0.02180	+0.00951	1.774	yes		
+17	20	5	+0.00191	+0.00281	+0.00090	1.471	yes		
+17	20	6	1.000	1.000	+0.000	1.000	yes		
+18	21	1	2,000	2,000	+0	1.000	yes		
+18	21	2	-0.00159	-0.00019	+0.00140	0.119	yes		
+18	21	3	+0.00827	+0.04936	+0.04109	5.969	yes		
+18	21	4	-0.04124	-0.06373	-0.02249	1.545	yes		
+18	21	5	0.380	0.489	+0.109	1.287	yes		
+19	22	1	+0.00069	+0.01128	+0.01059	16.348	yes		
+19	22	2	0.00017	0.00072	+0.00055	4.235	yes		
+19	22	3	2,000	2,000	+0	1.000	yes		
+19	22	4	0.00266	0.00556	+0.00290	2.090	yes		
+20	23	1	+0.02759	+0.04082	+0.01323	1.480	yes		
+20	23	2	12	12	+0	1.000	yes		
+20	23	3	+0.02863	+0.04137	+0.01274	1.445	yes		
+20	23	4	1.0000	1.0000	+0.0000	1.000	yes		
+20	23	5	1.0000	1.0000	+0.0000	1.000	yes		
+20	23	6	12	12	+0	1.000	yes		
+21	24	1	+0.00072	+0.01253	+0.01181	17.403	yes		
+21	24	2	0.3990	0.8890	+0.4900	2.228	yes		
+pairs of numbers 28	printed identically 10	pairs of lines whose counts of numbers differ 0	pairs of lines whose words differ 0	largest absolute difference in standard errors among the shares none

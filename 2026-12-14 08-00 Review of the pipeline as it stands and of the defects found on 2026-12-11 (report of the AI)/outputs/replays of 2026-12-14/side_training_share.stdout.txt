@@ -1,0 +1,9 @@
+companies 11681 | training-side companies 9344 | strata 26
+smallest training share 0.797546 (stratum of 163 companies, 130 on the training side) | largest 0.801724 (stratum of 232 companies, 186 on the training side)
+largest relative difference between the weights N_h/n_h and R_h/n_h across strata: 0.5239 percent
+strata in which 0.2 times the stratum size is a whole number: 3 of 26
+companies by is_very_complete_v1 and side:
+  no | locked_test_company | 1677
+  no | train_company | 6705
+  yes | locked_test_company | 660
+  yes | train_company | 2639

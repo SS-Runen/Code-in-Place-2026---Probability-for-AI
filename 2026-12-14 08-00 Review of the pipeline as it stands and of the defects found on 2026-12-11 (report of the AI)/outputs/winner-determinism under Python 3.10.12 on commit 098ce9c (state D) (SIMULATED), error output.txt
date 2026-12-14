@@ -1,0 +1,1 @@
+seconds	winner-determinism	1.7

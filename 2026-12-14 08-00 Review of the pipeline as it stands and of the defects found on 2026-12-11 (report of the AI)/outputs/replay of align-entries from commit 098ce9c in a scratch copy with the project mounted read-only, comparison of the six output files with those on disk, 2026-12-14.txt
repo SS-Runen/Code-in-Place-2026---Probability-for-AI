@@ -1,0 +1,26 @@
+replay of the segment align-entries: programs of commit 098ce9c (scratch copy), Python 3.14.10 with -I -B, no network, the project folder mounted read-only, the folder Secrets hidden; inputs = the raw files and lock files of the project as they stood at the time of the run; written 2026-12-14 13:15:57 +0800
+file	bytes_on_disk_in_the_project	bytes_in_the_replay	sha256_on_disk_in_the_project	sha256_in_the_replay	identical
+entries_monthly.tsv	11221380	11221380	64f83ef27ff4aa541475902eacaac305dc32ea2d052f420c304a76aa501c81a6	64f83ef27ff4aa541475902eacaac305dc32ea2d052f420c304a76aa501c81a6	yes
+aligned_base/aligned_tier1_train.tsv	14300869	14300869	da8b688f74d8458a01c60dfa4ef4865fbdd38d5746230bc3b5729e78633fe59a	da8b688f74d8458a01c60dfa4ef4865fbdd38d5746230bc3b5729e78633fe59a	yes
+aligned_base/aligned_tier2_train.tsv	54762838	54762838	ac8c28e2d097109430c26d8259fdd5ba25070555019d25c6d939749701eff32a	ac8c28e2d097109430c26d8259fdd5ba25070555019d25c6d939749701eff32a	yes
+aligned_base/macro_monthly_panel.tsv	4204484	4204484	aece862420aae71bbc5b589f70fde7ec7aaa922cb33b2f8920c77725669b6575	aece862420aae71bbc5b589f70fde7ec7aaa922cb33b2f8920c77725669b6575	yes
+aligned_base/sec_fundamentals_train.tsv	483915	483915	8c5cf6b677f9c7dc24472023007e538003860458fc19a3154b02369b0d943cd2	8c5cf6b677f9c7dc24472023007e538003860458fc19a3154b02369b0d943cd2	yes
+aligned_base/align_entries_summary.json	1029	1029	4bd1ec573ce2b217144cb187cdaad8228a9f70e5cfb0016297d9908564da6a1c	4bd1ec573ce2b217144cb187cdaad8228a9f70e5cfb0016297d9908564da6a1c	yes
+--- the hashes that the project's own run record of align-entries names for its outputs ---
+align_entries_summary.json	4bd1ec573ce2b217144cb187cdaad8228a9f70e5cfb0016297d9908564da6a1c
+aligned_tier1_train.tsv	da8b688f74d8458a01c60dfa4ef4865fbdd38d5746230bc3b5729e78633fe59a
+aligned_tier2_train.tsv	ac8c28e2d097109430c26d8259fdd5ba25070555019d25c6d939749701eff32a
+macro_monthly_panel.tsv	aece862420aae71bbc5b589f70fde7ec7aaa922cb33b2f8920c77725669b6575
+sec_fundamentals_train.tsv	8c5cf6b677f9c7dc24472023007e538003860458fc19a3154b02369b0d943cd2
+entries_monthly.tsv	64f83ef27ff4aa541475902eacaac305dc32ea2d052f420c304a76aa501c81a6
+recorded_at	2026-12-14 12:53:54 +0800
+--- files written by the replay below the scratch data folder (new files only; names) ---
+aligned_base/aligned_tier1_train.tsv	14300869 bytes
+aligned_base/aligned_tier2_train.tsv	54762838 bytes
+aligned_base/align_entries_summary.json	1029 bytes
+aligned_base/macro_monthly_panel.tsv	4204484 bytes
+aligned_base/sec_fundamentals_train.tsv	483915 bytes
+entries_monthly.tsv	11221380 bytes
+run_records/align-entries_run_record.json	3323 bytes
+run_records/history/align-entries_run_record_20261214T051540Z_6a619512.json	3323 bytes
+--- rows appended by the replay to the scratch copy of the dataset index: 5

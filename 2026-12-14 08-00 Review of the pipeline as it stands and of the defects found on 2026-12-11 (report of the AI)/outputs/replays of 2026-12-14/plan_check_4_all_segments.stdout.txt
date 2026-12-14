@@ -1,0 +1,108 @@
+=== Segment: calendar-splits (EXACT calendar arithmetic, window ends 2026-11 = 971 mo from 1946-01) ===
+  Test: Bonus 2019-01 cutoff (train <= 2018-12), through 2026-11   ( 95 mo) -> h=1: 94 buys (94 b2b) | h=12: 83 buys (7 b2b) | h=36: 59 buys (2 b2b) | h=60: 35 buys (1 b2b)
+  Test: Bonus 2019-01 cutoff (train <= 2018-12), through 2025-12   ( 84 mo) -> h=1: 83 buys (83 b2b) | h=12: 72 buys (6 b2b) | h=36: 48 buys (2 b2b) | h=60: 24 buys (1 b2b)
+  Test: 2023-01 cutoff       (train <= 2022-12), through 2026-11   ( 47 mo) -> h=1: 46 buys (46 b2b) | h=12: 35 buys (3 b2b) | h=36: 11 buys (1 b2b) | h=60: 0 buys (0 b2b)
+  Test: 2023-01 cutoff       (train <= 2022-12), through 2025-12   ( 36 mo) -> h=1: 35 buys (35 b2b) | h=12: 24 buys (2 b2b) | h=36: 0 buys (0 b2b) | h=60: 0 buys (0 b2b)
+  Train (assumed 2000-01 prices): <= 2018-12                       (228 mo) -> h=1: 227 buys (227 b2b) | h=12: 216 buys (18 b2b) | h=36: 192 buys (6 b2b) | h=60: 168 buys (3 b2b)
+  Train (assumed 2000-01 prices): <= 2022-12                       (276 mo) -> h=1: 275 buys (275 b2b) | h=12: 264 buys (22 b2b) | h=36: 240 buys (7 b2b) | h=60: 216 buys (4 b2b)
+  Train (assumed 2009-01 facts):  <= 2018-12                       (120 mo) -> h=1: 119 buys (119 b2b) | h=12: 108 buys (9 b2b) | h=36: 84 buys (3 b2b) | h=60: 60 buys (1 b2b)
+  Train (assumed 2009-01 facts):  <= 2022-12                       (168 mo) -> h=1: 167 buys (167 b2b) | h=12: 156 buys (13 b2b) | h=36: 132 buys (4 b2b) | h=60: 108 buys (2 b2b)
+  Exact per-view score counts (2 cutoffs, Tier 1 + h in {1,12,36,60}): 2 quadrants (Q3,Q4)=18; 3 quadrants (Q2,Q3,Q4) Opt 2 (h=60 excl for 2022-12)=27; 3 quadrants Opt 1 (h=60 kept in Q2(2022-12), 0 buys in Q3/Q4)=28
+
+=== Segment: multi-macro-leakage (SIMULATED, 192 months, 100 train / 100 held companies) ===
+  Share where bloated (1 signal + 10 noise AR(1)) beats clean (1 signal) across 200 SIMULATED datasets:
+    raw company-split:              1.000
+    placebo-subtracted comp-split:  0.000
+    time-block validation:          0.025
+
+=== Segment: selection-tool-edge-cases (MADE-UP tables run directly through real rows_equal_to_best.py) ===
+  best_spread_zero: best=Set_A_best, chosen_cheapest=Set_C_close, not_at_edge=None | Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_C_close (score -0.0012000, spread 0.00200, allowed 0.00135, equal=True); Set_B_worse (score -0.0020000, spread 0.00200, allowed 0.00135, equal=False)
+    real tool printed: cheapest_equal_row	Set_C_close	score -0.001	cost_per_task 60 | at_the_edge	none
+  best_spread_003: best=Set_A_best, chosen_cheapest=Set_B_worse, not_at_edge=None | Set_A_best (score +0.0000000, spread 0.00300, allowed 0.00286, equal=True); Set_C_close (score -0.0012000, spread 0.00200, allowed 0.00243, equal=True); Set_B_worse (score -0.0020000, spread 0.00200, allowed 0.00243, equal=True)
+    real tool printed: cheapest_equal_row	Set_B_worse	score -0.002	cost_per_task 50 | at_the_edge	none
+  exact_tie_unfixed: best=Set_T_tied, chosen_cheapest=Set_D_far, not_at_edge=None | Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00135, equal=True); Set_T_tied (score +0.0000000, spread 0.00200, allowed 0.00191, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00191, equal=True)
+    real tool printed: cheapest_equal_row	Set_D_far	score -0.002	cost_per_task 40 | at_the_edge	none
+  exact_tie_fixed: best=Set_A_best, chosen_cheapest=Set_T_tied, not_at_edge=Set_A_best | Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_T_tied (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00135, equal=False)
+    real tool printed: cheapest_equal_row	Set_T_tied	score 0.000	cost_per_task 90 | at_the_edge	Set_T_tied (equal, margin +0.00000) | cheapest_equal_row_not_at_the_edge	Set_A_best	score 0.000	cost_per_task 100
+  exact_tie_cheapest_first: best=Set_T_tied, chosen_cheapest=Set_T_tied, not_at_edge=None | Set_T_tied (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00135, equal=False)
+    real tool printed: cheapest_equal_row	Set_T_tied	score 0.000	cost_per_task 90 | at_the_edge	Set_A_best (equal, margin +0.00000)
+  near_tie_5dec_bug: best=Set_B_near, chosen_cheapest=Set_D_far, not_at_edge=None | Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00135, equal=True); Set_B_near (score -0.0000000, spread 0.00200, allowed 0.00191, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00191, equal=True)
+    real tool printed: cheapest_equal_row	Set_D_far	score -0.002	cost_per_task 40 | at_the_edge	none
+  near_tie_12dec_fixed: best=Set_A_best, chosen_cheapest=Set_B_near, not_at_edge=None | Set_A_best (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_B_near (score -0.0000001, spread 0.00200, allowed 0.00135, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00135, equal=False)
+    real tool printed: cheapest_equal_row	Set_B_near	score -0.000	cost_per_task 90 | at_the_edge	none
+  equal_cost_tie_dedup: best=Set_Z_2fam, chosen_cheapest=Set_Z_2fam, not_at_edge=None | Set_Z_2fam (score +0.0000000, spread 0.00000, allowed 0.00000, equal=True); Set_D_far (score -0.0018000, spread 0.00200, allowed 0.00135, equal=False)
+    real tool printed: cheapest_equal_row	Set_Z_2fam	score 0.000	cost_per_task 90 | at_the_edge	none
+
+=== Segment: verdict-overlap (EXACT normal formula, 144 BH tests at 10% FDR) ===
+  Overlap onset: noise-floor only = 3.2897 SEs; BH rank-1 = 4.8418 SEs
+  At se=0.0005, true_gain=0.0025, smallest_worth=0.0043: P(both noise-floor & upper90<sw) = 0.9743; P(both BH-1 & upper90<sw) = 0.9390
+
+=== Segment: unsampled-stratum-coverage (SIMULATED, H=12 unequal SEs 1x n=220 + 11x n=30; DL 50000 draws, trapezoid Grid-Bayes 10000 draws) ===
+  tau=0.001 | P(tau_hat=0)=0.553 | DL(1.645)=0.938 | DL(2.06)=0.976 | HN(0.01)=0.997 | HN(0.05)=1.000 | HN(0.20)=1.000 | HN_adapt(5x)=1.000 | HC(0.05)=1.000
+  tau=0.005 | P(tau_hat=0)=0.483 | DL(1.645)=0.844 | DL(2.06)=0.906 | HN(0.01)=0.964 | HN(0.05)=0.991 | HN(0.20)=0.993 | HN_adapt(5x)=0.992 | HC(0.05)=0.991
+  tau=0.010 | P(tau_hat=0)=0.311 | DL(1.645)=0.769 | DL(2.06)=0.830 | HN(0.01)=0.854 | HN(0.05)=0.947 | HN(0.20)=0.956 | HN_adapt(5x)=0.947 | HC(0.05)=0.944
+  tau=0.030 | P(tau_hat=0)=0.009 | DL(1.645)=0.836 | DL(2.06)=0.903 | HN(0.01)=0.708 | HN(0.05)=0.892 | HN(0.20)=0.904 | HN_adapt(5x)=0.898 | HC(0.05)=0.888
+  tau=0.060 | P(tau_hat=0)=0.000 | DL(1.645)=0.855 | DL(2.06)=0.923 | HN(0.01)=0.659 | HN(0.05)=0.884 | HN(0.20)=0.915 | HN_adapt(5x)=0.911 | HC(0.05)=0.892
+  tau=0.100 | P(tau_hat=0)=0.000 | DL(1.645)=0.859 | DL(2.06)=0.926 | HN(0.01)=0.541 | HN(0.05)=0.855 | HN(0.20)=0.913 | HN_adapt(5x)=0.913 | HC(0.05)=0.891
+  tau=0.200 | P(tau_hat=0)=0.000 | DL(1.645)=0.861 | DL(2.06)=0.928 | HN(0.01)=0.313 | HN(0.05)=0.778 | HN(0.20)=0.900 | HN_adapt(5x)=0.914 | HC(0.05)=0.888
+  High-precision SIMULATED check (40000 draws, MC SE ~0.0015..0.0016):
+    tau=0.030 -> HN_adapt(5x)=0.8951 (SE 0.0015) | HC(0.05)=0.8826 (SE 0.0016)
+    tau=0.200 -> HN_adapt(5x)=0.9125 (SE 0.0014) | HC(0.05)=0.8848 (SE 0.0016)
+
+=== Segment: power-and-correlation (EXACT formulas, 80% power, 10% BH FDR, sample-size footing & allocation-exponent check) ===
+  n=   30, rho=0.00 -> n_eff=   30.0 | single-5% norm(80%)=0.454 | BH-1(144) norm(80%)=0.737 (ratio 2.64x) | t_iid(80%)=0.465 | t_pow@0.45=0.7769 (norm 0.7939)
+  n=   30, rho=0.05 -> n_eff=   12.2 | single-5% norm(80%)=0.711 | BH-1(144) norm(80%)=1.154 (ratio 2.64x)
+  n=  200, rho=0.00 -> n_eff=  200.0 | single-5% norm(80%)=0.176 | BH-1(144) norm(80%)=0.286 (ratio 2.64x)
+  n=  200, rho=0.05 -> n_eff=   18.3 | single-5% norm(80%)=0.582 | BH-1(144) norm(80%)=0.945 (ratio 2.64x)
+  n=  220, rho=0.00 -> n_eff=  220.0 | single-5% norm(80%)=0.168 | BH-1(144) norm(80%)=0.272 (ratio 2.64x)
+  n=  220, rho=0.05 -> n_eff=   18.4 | single-5% norm(80%)=0.580 | BH-1(144) norm(80%)=0.941 (ratio 2.64x)
+  n=12880, rho=0.00 -> n_eff=12880.0 | single-5% norm(80%)=0.022 | BH-1(144) norm(80%)=0.036 (ratio 2.64x)
+  n=12880, rho=0.05 -> n_eff=   20.0 | single-5% norm(80%)=0.556 | BH-1(144) norm(80%)=0.904 (ratio 2.64x)
+  Single-test 5% 80%-power sample sizes (normal vs exact t): d=0.30->norm 69/t 71, d=0.20->norm 155/t 156, d=0.10->norm 619/t 620
+  BH multi-test placebo requirements (10% FDR, 2,200 fixed copies, n=30 normal 80% power):
+    m= 144 tests: BH-1 p<=0.000694 | copies needed for rank-1= 1439 | min rank w/ 2200 copies= 1 | BH-1 d80(n=30)=0.7373 spreads
+    m= 800 tests: BH-1 p<=0.000125 | copies needed for rank-1= 7999 | min rank w/ 2200 copies= 4 | BH-1 d80(n=30)=0.8223 spreads
+    m=1440 tests: BH-1 p<=0.000069 | copies needed for rank-1=14399 | min rank w/ 2200 copies= 7 | BH-1 d80(n=30)=0.8493 spreads
+    m=2880 tests: BH-1 p<=0.000035 | copies needed for rank-1=28799 | min rank w/ 2200 copies=14 | BH-1 d80(n=30)=0.8800 spreads
+  Allocation exponent check (S=[1, 4], N_total=500, equal cost): n prop to S -> n=[100.0, 400.0], SE=[0.1, 0.2] (unequal); n prop to S^2 -> n=[29.41, 470.59], SE=[0.1844, 0.1844] (equal)
+
+=== Segment: placebo-two-step (EXACT hypergeometric over ALL 2,201 attainable p-values + 4 ref levels & EXACT binomial power) ===
+  N_tot=2200, trigger X1 <=  0 (2201 attainable + 4 ref levels): max(P_H0(p<=a)-a) = +0.0000000 | P@0.000694=0.00045, P@0.05=0.04975, P@0.10=0.09950
+    true_p=0.001 at BH-1 : two-step=0.1107 vs uniform-2200=0.1107
+    true_p=0.001 at BH-5 : two-step=0.8150 vs uniform-2200=0.9926
+    true_p=0.001 at BH-10: two-step=0.8186 vs uniform-2200=1.0000
+    true_p=0.003 at BH-1 : two-step=0.0013 vs uniform-2200=0.0013
+    true_p=0.003 at BH-5 : two-step=0.3324 vs uniform-2200=0.5107
+    true_p=0.003 at BH-10: two-step=0.5476 vs uniform-2200=0.9967
+  N_tot=2200, trigger X1 <=  5 (2201 attainable + 4 ref levels): max(P_H0(p<=a)-a) = +0.0000000 | P@0.000694=0.00045, P@0.05=0.04934, P@0.10=0.09950
+    true_p=0.001 at BH-1 : two-step=0.1107 vs uniform-2200=0.1107
+    true_p=0.001 at BH-5 : two-step=0.9926 vs uniform-2200=0.9926
+    true_p=0.001 at BH-10: two-step=1.0000 vs uniform-2200=1.0000
+    true_p=0.003 at BH-1 : two-step=0.0013 vs uniform-2200=0.0013
+    true_p=0.003 at BH-5 : two-step=0.5107 vs uniform-2200=0.5107
+    true_p=0.003 at BH-10: two-step=0.9966 vs uniform-2200=0.9967
+  N_tot=2200, trigger X1 <= 10 (2201 attainable + 4 ref levels): max(P_H0(p<=a)-a) = +0.0000000 | P@0.000694=0.00045, P@0.05=0.04617, P@0.10=0.09946
+    true_p=0.001 at BH-1 : two-step=0.1107 vs uniform-2200=0.1107
+    true_p=0.001 at BH-5 : two-step=0.9926 vs uniform-2200=0.9926
+    true_p=0.001 at BH-10: two-step=1.0000 vs uniform-2200=1.0000
+    true_p=0.003 at BH-1 : two-step=0.0013 vs uniform-2200=0.0013
+    true_p=0.003 at BH-5 : two-step=0.5107 vs uniform-2200=0.5107
+    true_p=0.003 at BH-10: two-step=0.9967 vs uniform-2200=0.9967
+  N_tot=1439 (n1=200, n2=1239, gcd(201,1440)=3), trigger X1 <= 5 (1438 attainable): max(P_H0(p<=a)-a) = +0.0000000
+
+=== Segment: sampling-and-data-rules (EXACT binomial G1-05/G1-07, Decimal rounding, G1-08 request math, Section 10 ADR/split, & G1-21 FX/deflator invariance) ===
+  G1-05 Hash Binomial(60, 0.20): expected=12, 5th..95th=[7, 17], P(X<=6)=0.0308
+  G1-07 Min stratum size (exact draw ceil(30/min(p,1-p)) vs. ID-hash 95% reliability): p=0.10->exact 300 (hash P(test<30)=0.4719, P(both>=30)=0.5281, hash95=391); p=0.20->exact 150 (hash P(test<30)=0.4675, P(both>=30)=0.5325, hash95=193); p=0.25->exact 120 (hash P(test<30)=0.4650, P(both>=30)=0.5350, hash95=153); p=0.30->exact 100 (hash P(test<30)=0.4623, P(both>=30)=0.5377, hash95=127); p=0.50->exact 60 (hash P(test<30)=0.4487, P(both>=30)=0.1026, hash95=77)
+  G1-05 Exact Decimal ROUND_HALF_UP check: Decimal(0.35*90)=32 vs buggy float floor=31; Decimal(0.29*50)=15 vs buggy float floor=14; Decimal(0.50*5)=3 vs Python round(2.5)=2
+  G1-08 Batch 730 companies (1 sym/co) x 1 req/sym = 730 requests (30 days at 25/day; 30d covers 750 companies)
+  G1-08 Batch 730 companies (1 sym/co) x 2 req/sym = 1460 requests (59 days at 25/day; 30d covers 375 companies)
+  G1-08 Batch 730 companies (1 sym/co) x 3 req/sym = 2190 requests (88 days at 25/day; 30d covers 250 companies)
+  G1-08 Batch 750 companies (1 sym/co) x 1 req/sym = 750 requests (30 days at 25/day; 30d covers 750 companies)
+  G1-08 Batch 750 companies (1 sym/co) x 2 req/sym = 1500 requests (60 days at 25/day; 30d covers 375 companies)
+  G1-08 Batch 750 companies (1 sym/co) x 3 req/sym = 2250 requests (90 days at 25/day; 30d covers 250 companies)
+  G1-08 Opt1 retry: 730 companies (1 sym/co) x 1 req/sym + 20 retry = 750 requests (30 days at 25/day; 30d covers 730 companies)
+  G1-08 Opt1 retry: 730 companies (1 sym/co) x 2 req/sym + 20 retry = 1480 requests (60 days at 25/day; 30d covers 365 companies)
+  G1-08 Opt1 retry: 730 companies (1 sym/co) x 3 req/sym + 20 retry = 2210 requests (89 days at 25/day; 30d covers 243 companies)
+  Section 10 ADR check (price=50, r=10 ord/ADR, 1e9 ord shares): ord_price=5.00, correct_mcap=5000000000, wrong_mult_mcap=500000000000 (error factor 100x = r^2)
+  Section 10 Post-cutoff 2-for-1 split check: unadj_mcap_diff=0.0e+00, adj_target_log_ratio_diff=0.0e+00, buggy_adj_price_x_unadj_shares_ratio=0.50
+  G1-21 FX/deflator check (10x local CPI + 10x FX dep, 1x common CPI, true real=100): Opt1(FX->common CPI)=100.00, Opt2a(home CPI->base FX)=100.00, buggy(FX->home CPI)=10.00

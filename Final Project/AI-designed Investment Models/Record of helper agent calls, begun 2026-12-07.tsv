@@ -44,3 +44,13 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-11 14:33:50 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a52a0e67fe5d6ebbf	blind-checker						max			
 2026-12-11 15:23:49 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a35f61cc5397611ff	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Mended copy of check 2a	description, effort, model, prompt, subagent_type
 2026-12-11 15:35:56 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a35f61cc5397611ff	program-writer						high			
+2026-12-14 08:11:37 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	aa195041bcd797800	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Replay runner and code probes	description, effort, model, prompt, subagent_type
+2026-12-14 08:13:21 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a1c96c9b80ef459ef	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Data probes of the pipeline	description, effort, model, prompt, subagent_type
+2026-12-14 08:16:21 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	aa7b38b500acb5641	blind-checker	fable	max	claude-fable-5-2	yes	max		async_launched	Blind second derivations	description, effort, model, prompt, subagent_type
+2026-12-14 08:16:21 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	aee69fefba24c35f7	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Inventory of findings versus register	description, effort, model, prompt, subagent_type
+2026-12-14 08:23:15 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a9bf272fad6810284	data-analyst	fable	high	claude-fable-5-2	yes	max		async_launched	Replays and other-seed runs	description, effort, model, prompt, subagent_type
+2026-12-14 08:40:20 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	aa195041bcd797800	program-writer						high			
+2026-12-14 08:41:00 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a1c96c9b80ef459ef	program-writer						high			
+2026-12-14 08:45:23 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	aa7b38b500acb5641	blind-checker						max			
+2026-12-14 13:07:03 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	ad9482ead10c36d4c	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Probes of aligned tables	description, effort, model, prompt, subagent_type
+2026-12-14 13:40:15 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	ad9482ead10c36d4c	program-writer						high			

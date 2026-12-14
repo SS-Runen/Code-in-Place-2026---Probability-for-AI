@@ -1,0 +1,6 @@
+seconds	winner-company-sets	0.1
+seconds	winner-reference-agreement	5.0
+seconds	winner-determinism	3.0
+seconds	bh-exact	2.7
+seconds	run-record	0.1
+seconds	lock-count	0.2
