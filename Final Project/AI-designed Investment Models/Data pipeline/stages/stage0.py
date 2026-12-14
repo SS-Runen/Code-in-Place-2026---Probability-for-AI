@@ -280,6 +280,23 @@ def run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=None):
             fetched_count += 1
             print(f"{sid}\tfetched\tstatus={result['http_status']}\tbytes={result['bytes']}")
 
+    summary = {
+        "requests_sent": requests_sent,
+        "fetched": fetched_count,
+        "retained": retained_count,
+        "failed": failed_count,
+        "skipped": len(skipped),
+    }
+    record = build_run_record_dict(
+        segment="fetch-terms-and-check-registry",
+        argv=argv,
+        seed_text=str(config.get("seed", "20261211")),
+        repo_root=paths["repo_root"],
+        input_paths=[paths["source_registry"]],
+        output_paths=[paths["download_index"]],
+        summary=summary,
+    )
+    write_run_record(paths["run_records_dir"] / "fetch-terms-and-check-registry_run_record.json", record)
     print(f"requests_sent\t{requests_sent}\tfetched\t{fetched_count}\tretained\t{retained_count}\tfailed\t{failed_count}")
     return 0
 
@@ -785,6 +802,25 @@ def run_build_catalog(paths, config, argv):
         for row in render_missing_catalog_rows(paths["repo_root"], report["missing_from_catalog"]):
             print(row)
         print("suggested_rows_end")
+    if not config.get("dry_run", False):
+        record = build_run_record_dict(
+            segment="build-catalog",
+            argv=argv,
+            seed_text=str(config.get("seed", "20261211")),
+            repo_root=paths["repo_root"],
+            input_paths=[paths["catalog_file"]],
+            output_paths=[],
+            summary={
+                "disk_files": report["disk_count"],
+                "catalog_files": report["catalog_count"],
+                "missing_from_catalog": len(report["missing_from_catalog"]),
+                "missing_from_disk": len(report["missing_from_disk"]),
+                "duplicates": len(report["duplicates"]),
+                "docstring_mismatches": len(report["docstring_mismatches"]),
+                "catalog_check_ok": report["ok"],
+            },
+        )
+        write_run_record(paths["run_records_dir"] / "build-catalog_run_record.json", record)
     print(f"catalog_check_ok\t{'yes' if report['ok'] else 'no'}")
     if config.get("check", False):
         return 0 if report["ok"] else 1
@@ -835,6 +871,22 @@ def run_replay_run(paths, config, argv):
         return 0
 
     comparison = compare_run_records_for_replay(expected, replayed)
+    if not config.get("dry_run", False):
+        rec = build_run_record_dict(
+            segment="replay-run",
+            argv=argv,
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            input_paths=[Path(rec_arg)],
+            output_paths=[],
+            summary={
+                "replayed_segment": seg,
+                "replay_matches": comparison["matches"],
+                "replay_differences": len(comparison["differences"]),
+                "env_warnings_count": len(comparison["env_warnings"]),
+            },
+        )
+        write_run_record(paths["run_records_dir"] / "replay-run_run_record.json", rec)
     print(f"replay_segment\t{seg}")
     print(f"replay_matches\t{'yes' if comparison['matches'] else 'no'}")
     print(f"replay_differences\t{len(comparison['differences'])}")

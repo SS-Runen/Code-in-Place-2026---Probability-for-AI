@@ -150,60 +150,60 @@
           "iso3": "ARG",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.2415036260613004,
+              "jan_jump_ratio": 1.2415036260612997,
               "max_abs_1m_pct": 70.3609407216951,
-              "mean_abs_12m_pct": 12.709394060239514,
+              "mean_abs_12m_pct": 12.709394060239509,
               "n_months": 320,
-              "peak_to_trough_pct": 433.2531424336029,
+              "peak_to_trough_pct": 433.25314243360265,
               "status": "ok",
               "std_12m_pct": 22.1343194064681,
               "std_1m_pct": 5.518906422204655,
               "std_60m_pct": 31.946181822157826
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 1.239353937756159,
+              "jan_jump_ratio": 1.2393539377561555,
               "max_abs_1m_pct": 70.13468734021487,
-              "mean_abs_12m_pct": 12.767350417479854,
+              "mean_abs_12m_pct": 12.767350417479841,
               "n_months": 321,
-              "peak_to_trough_pct": 388.8428995784599,
+              "peak_to_trough_pct": 388.84289957845965,
               "status": "ok",
-              "std_12m_pct": 22.16093268609015,
+              "std_12m_pct": 22.160932686090142,
               "std_1m_pct": 5.502063597959025,
               "std_60m_pct": 32.24937079008444
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.3796946325438837e-14,
+              "max_abs_1m_pct": 0.0,
+              "mean_abs_12m_pct": 0.0,
               "n_months": 321,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
-              "peak_to_trough_pct": 4.440892098500626e-14,
+              "peak_to_trough_pct": 0.0,
               "status": "ok",
-              "std_12m_pct": 2.4793079866428978e-14,
-              "std_1m_pct": 2.486422227913529e-14,
-              "std_60m_pct": 2.553842279230092e-14
+              "std_12m_pct": 0.0,
+              "std_1m_pct": 0.0,
+              "std_60m_pct": 0.0
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 12.789857950627022,
-              "max_abs_1m_pct": 91.65249715657409,
-              "mean_abs_12m_pct": 7.212818999088588,
+              "max_abs_1m_pct": 91.65249715657407,
+              "mean_abs_12m_pct": 7.212818999088591,
               "n_months": 321,
-              "peak_to_trough_pct": 366.70750991361905,
+              "peak_to_trough_pct": 366.70750991361933,
               "status": "ok",
-              "std_12m_pct": 8.667537767675642,
+              "std_12m_pct": 8.667537767675643,
               "std_1m_pct": 9.6287780621954,
-              "std_60m_pct": 24.712157142267703
+              "std_60m_pct": 24.7121571422677
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 1.0133086922906276,
+              "jan_jump_ratio": 1.0133086922906256,
               "max_abs_1m_pct": 13.185034942722872,
-              "mean_abs_12m_pct": 6.764698522319463,
+              "mean_abs_12m_pct": 6.764698522319454,
               "n_months": 321,
               "peak_to_trough_pct": 219.73851284975444,
               "status": "ok",
-              "std_12m_pct": 7.976335611103391,
-              "std_1m_pct": 1.424145846072383,
+              "std_12m_pct": 7.9763356111033925,
+              "std_1m_pct": 1.4241458460723835,
               "std_60m_pct": 24.32684862787694
             }
           },
@@ -220,72 +220,72 @@
           "iso3": "AUS",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.8580182175053419,
+              "jan_jump_ratio": 0.858018217505352,
               "max_abs_1m_pct": 16.846572503896518,
-              "mean_abs_12m_pct": 8.887680711197998,
+              "mean_abs_12m_pct": 8.887680711198003,
               "n_months": 320,
               "peak_to_trough_pct": 126.08433881642944,
               "status": "ok",
-              "std_12m_pct": 11.433906570898262,
-              "std_1m_pct": 2.752422731108305,
+              "std_12m_pct": 11.433906570898266,
+              "std_1m_pct": 2.752422731108309,
               "std_60m_pct": 24.211216597198238
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 0.9015055523182042,
+              "jan_jump_ratio": 0.9015055523182068,
               "max_abs_1m_pct": 17.19924273738105,
-              "mean_abs_12m_pct": 8.834210611102765,
+              "mean_abs_12m_pct": 8.834210611102755,
               "n_months": 321,
-              "peak_to_trough_pct": 133.49711191959864,
+              "peak_to_trough_pct": 133.4971119195985,
               "status": "ok",
-              "std_12m_pct": 11.380128806382771,
-              "std_1m_pct": 2.741152530048419,
-              "std_60m_pct": 24.18022636835982
+              "std_12m_pct": 11.380128806382766,
+              "std_1m_pct": 2.7411525300484163,
+              "std_60m_pct": 24.18022636835981
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "max_abs_1m_pct": 8.881784197001252e-14,
-              "mean_abs_12m_pct": 3.190543837757732e-14,
+              "max_abs_1m_pct": 0.0,
+              "mean_abs_12m_pct": 0.0,
               "n_months": 321,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
-              "peak_to_trough_pct": 8.881784197001252e-14,
+              "peak_to_trough_pct": 0.0,
               "status": "ok",
-              "std_12m_pct": 5.331253840860122e-14,
-              "std_1m_pct": 3.22277154517303e-14,
-              "std_60m_pct": 5.8023986545139e-14
+              "std_12m_pct": 0.0,
+              "std_1m_pct": 0.0,
+              "std_60m_pct": 0.0
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 3.786904617001098,
-              "max_abs_1m_pct": 3.413349654512743,
-              "mean_abs_12m_pct": 1.4786776270023776,
+              "jan_jump_ratio": 3.7869046170011225,
+              "max_abs_1m_pct": 3.413349654512654,
+              "mean_abs_12m_pct": 1.4786776270023763,
               "n_months": 321,
-              "peak_to_trough_pct": 15.692456301926615,
+              "peak_to_trough_pct": 15.692456301926727,
               "status": "ok",
-              "std_12m_pct": 1.749606683832186,
-              "std_1m_pct": 0.6231986645172547,
-              "std_60m_pct": 4.9077910510058125
+              "std_12m_pct": 1.7496066838321853,
+              "std_1m_pct": 0.623198664517252,
+              "std_60m_pct": 4.907791051005817
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 1.4410816770909434,
-              "max_abs_1m_pct": 3.2709705523409127,
-              "mean_abs_12m_pct": 1.3468050695908085,
+              "jan_jump_ratio": 1.4410816770909398,
+              "max_abs_1m_pct": 3.270970552340824,
+              "mean_abs_12m_pct": 1.3468050695908114,
               "n_months": 321,
               "peak_to_trough_pct": 15.318372703188142,
               "status": "ok",
-              "std_12m_pct": 1.5746657849334187,
-              "std_1m_pct": 0.5012886633703935,
-              "std_60m_pct": 4.822846606108409
+              "std_12m_pct": 1.5746657849334218,
+              "std_1m_pct": 0.5012886633703963,
+              "std_60m_pct": 4.8228466061084205
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.7099552449998388,
+              "jan_jump_ratio": 1.7099552449998323,
               "max_abs_1m_pct": 3.3010512159014738,
-              "mean_abs_12m_pct": 0.4075054069386399,
+              "mean_abs_12m_pct": 0.4075054069386388,
               "n_months": 321,
-              "peak_to_trough_pct": 3.4355519323290284,
+              "peak_to_trough_pct": 3.4355519323289174,
               "status": "ok",
-              "std_12m_pct": 0.5487945999283609,
-              "std_1m_pct": 0.4686250246461828,
-              "std_60m_pct": 0.5586665098129167
+              "std_12m_pct": 0.5487945999283568,
+              "std_1m_pct": 0.46862502464618044,
+              "std_60m_pct": 0.5586665098129127
             }
           },
           "ppp_2025_per_usd": 1.428,
@@ -301,20 +301,20 @@
           "iso3": "BRA",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.7224984311089732,
-              "max_abs_1m_pct": 18.63561772073008,
-              "mean_abs_12m_pct": 13.274878034616064,
+              "jan_jump_ratio": 0.7224984311089713,
+              "max_abs_1m_pct": 18.635617720730124,
+              "mean_abs_12m_pct": 13.274878034616075,
               "n_months": 321,
-              "peak_to_trough_pct": 233.91546503137454,
+              "peak_to_trough_pct": 233.91546503137434,
               "status": "ok",
               "std_12m_pct": 16.155226048313153,
-              "std_1m_pct": 3.690764247574256,
+              "std_1m_pct": 3.6907642475742555,
               "std_60m_pct": 35.9703468632402
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 0.7511005967170469,
               "max_abs_1m_pct": 18.988287954214698,
-              "mean_abs_12m_pct": 13.295829089399883,
+              "mean_abs_12m_pct": 13.295829089399877,
               "n_months": 322,
               "peak_to_trough_pct": 243.79668327647755,
               "status": "ok",
@@ -338,18 +338,18 @@
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 10.84100059689677,
               "max_abs_1m_pct": 9.29628370255684,
-              "mean_abs_12m_pct": 1.5527225511777303,
+              "mean_abs_12m_pct": 1.55272255117773,
               "n_months": 322,
               "peak_to_trough_pct": 34.536638604486214,
               "status": "ok",
               "std_12m_pct": 1.7840785103099461,
-              "std_1m_pct": 1.4114363064417061,
-              "std_60m_pct": 6.271185759388359
+              "std_1m_pct": 1.411436306441706,
+              "std_60m_pct": 6.27118575938836
             },
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 0.9311743786386335,
               "max_abs_1m_pct": 1.9411654120166766,
-              "mean_abs_12m_pct": 1.5137837948298047,
+              "mean_abs_12m_pct": 1.5137837948298043,
               "n_months": 322,
               "peak_to_trough_pct": 27.472478135979507,
               "status": "ok",
@@ -365,7 +365,7 @@
               "peak_to_trough_pct": 4.605832484245931,
               "status": "ok",
               "std_12m_pct": 0.8774686041272075,
-              "std_1m_pct": 0.3257113039502754,
+              "std_1m_pct": 0.3257113039502755,
               "std_60m_pct": 0.7939281576889846
             }
           },
@@ -382,20 +382,20 @@
           "iso3": "CAN",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.9817646534478883,
-              "max_abs_1m_pct": 10.6733821422333,
-              "mean_abs_12m_pct": 5.723670522613701,
+              "jan_jump_ratio": 0.9817646534478819,
+              "max_abs_1m_pct": 10.67338214223339,
+              "mean_abs_12m_pct": 5.723670522613706,
               "n_months": 321,
               "peak_to_trough_pct": 61.682693245625074,
               "status": "ok",
-              "std_12m_pct": 7.423245445683787,
-              "std_1m_pct": 1.773041977768729,
+              "std_12m_pct": 7.423245445683786,
+              "std_1m_pct": 1.773041977768727,
               "std_60m_pct": 17.96696127544449
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.0098175009895922,
               "max_abs_1m_pct": 11.026052375717832,
-              "mean_abs_12m_pct": 5.6683942743837825,
+              "mean_abs_12m_pct": 5.668394274383781,
               "n_months": 322,
               "peak_to_trough_pct": 67.09836466857975,
               "status": "ok",
@@ -439,15 +439,15 @@
               "std_60m_pct": 2.4897906727249914
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 0.8744500043933179,
+              "jan_jump_ratio": 0.8744500043933368,
               "max_abs_1m_pct": 1.1111620816846468,
-              "mean_abs_12m_pct": 0.44008991736203434,
+              "mean_abs_12m_pct": 0.4400899173620355,
               "n_months": 322,
-              "peak_to_trough_pct": 2.8882970402908326,
+              "peak_to_trough_pct": 2.8882970402907437,
               "status": "ok",
-              "std_12m_pct": 0.5885047714295382,
-              "std_1m_pct": 0.3707199513127807,
-              "std_60m_pct": 0.5536000392056905
+              "std_12m_pct": 0.5885047714295385,
+              "std_1m_pct": 0.3707199513127825,
+              "std_60m_pct": 0.553600039205693
             }
           },
           "ppp_2025_per_usd": 1.163,
@@ -463,15 +463,15 @@
           "iso3": "CHE",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.9145447465584339,
-              "max_abs_1m_pct": 10.961695441645691,
-              "mean_abs_12m_pct": 5.8617330323167645,
+              "jan_jump_ratio": 0.9145447465584369,
+              "max_abs_1m_pct": 10.961695441645603,
+              "mean_abs_12m_pct": 5.861733032316771,
               "n_months": 321,
-              "peak_to_trough_pct": 91.9497444634586,
+              "peak_to_trough_pct": 91.94974446345843,
               "status": "ok",
-              "std_12m_pct": 7.495997857477272,
-              "std_1m_pct": 2.192672101351349,
-              "std_60m_pct": 13.827448454417231
+              "std_12m_pct": 7.495997857477277,
+              "std_1m_pct": 2.1926721013513504,
+              "std_60m_pct": 13.82744845441723
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 0.9341663986930572,
@@ -481,21 +481,21 @@
               "peak_to_trough_pct": 97.95898810144263,
               "status": "ok",
               "std_12m_pct": 7.454924048939696,
-              "std_1m_pct": 2.187612426990772,
+              "std_1m_pct": 2.1876124269907717,
               "std_60m_pct": 13.824403708064933
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "max_abs_1m_pct": 8.881784197001252e-14,
-              "mean_abs_12m_pct": 5.730183352904034e-16,
+              "max_abs_1m_pct": 0.0,
+              "mean_abs_12m_pct": 0.0,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
-              "peak_to_trough_pct": 8.881784197001252e-14,
+              "peak_to_trough_pct": 0.0,
               "status": "ok",
-              "std_12m_pct": 7.145555140556412e-15,
-              "std_1m_pct": 7.021666937153402e-15,
-              "std_60m_pct": 7.774902668920599e-15
+              "std_12m_pct": 0.0,
+              "std_1m_pct": 0.0,
+              "std_60m_pct": 0.0
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 6.02866335885992,
@@ -506,7 +506,7 @@
               "status": "ok",
               "std_12m_pct": 1.0052926455832139,
               "std_1m_pct": 0.6477703247156562,
-              "std_60m_pct": 2.922353972185627
+              "std_60m_pct": 2.9223539721856273
             },
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 1.5120724106915302,
@@ -520,15 +520,15 @@
               "std_60m_pct": 2.850159098732898
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.1587742023568766,
+              "jan_jump_ratio": 1.1587742023569052,
               "max_abs_1m_pct": 1.135000558697019,
-              "mean_abs_12m_pct": 0.297341581585661,
+              "mean_abs_12m_pct": 0.29734158158566154,
               "n_months": 322,
               "peak_to_trough_pct": 2.076526437141246,
               "status": "ok",
-              "std_12m_pct": 0.3772563301117244,
-              "std_1m_pct": 0.3181646688116591,
-              "std_60m_pct": 0.36350683587805144
+              "std_12m_pct": 0.3772563301117238,
+              "std_1m_pct": 0.3181646688116587,
+              "std_60m_pct": 0.3635068358780543
             }
           },
           "ppp_2025_per_usd": 0.951,
@@ -544,24 +544,24 @@
           "iso3": "CHL",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.1084223858136855,
+              "jan_jump_ratio": 1.1084223858136875,
               "max_abs_1m_pct": 13.500536402979858,
-              "mean_abs_12m_pct": 8.440778409320854,
+              "mean_abs_12m_pct": 8.44077840932086,
               "n_months": 321,
-              "peak_to_trough_pct": 75.36665167758616,
+              "peak_to_trough_pct": 75.3666516775862,
               "status": "ok",
-              "std_12m_pct": 9.997269542528308,
-              "std_1m_pct": 2.6171113576707214,
+              "std_12m_pct": 9.99726954252831,
+              "std_1m_pct": 2.617111357670723,
               "std_60m_pct": 18.684128389297097
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 1.1463294349430748,
+              "jan_jump_ratio": 1.146329434943074,
               "max_abs_1m_pct": 13.853206636464389,
-              "mean_abs_12m_pct": 8.384141059328725,
+              "mean_abs_12m_pct": 8.384141059328721,
               "n_months": 322,
               "peak_to_trough_pct": 75.66215940646508,
               "status": "ok",
-              "std_12m_pct": 9.932150806714962,
+              "std_12m_pct": 9.932150806714963,
               "std_1m_pct": 2.616120669293202,
               "std_60m_pct": 18.585328546866226
             },
@@ -569,19 +569,19 @@
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.3036167127856675e-14,
+              "mean_abs_12m_pct": 1.532824046901829e-14,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 2.409927513421212e-14,
-              "std_1m_pct": 2.444973323854826e-14,
-              "std_60m_pct": 2.5042577577071107e-14
+              "std_12m_pct": 2.6132221079118378e-14,
+              "std_1m_pct": 2.7194799110210365e-14,
+              "std_60m_pct": 2.8299034729534836e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 9.153014524875477,
               "max_abs_1m_pct": 9.009368333662703,
-              "mean_abs_12m_pct": 2.5436132010642196,
+              "mean_abs_12m_pct": 2.5436132010642205,
               "n_months": 322,
               "peak_to_trough_pct": 36.60822111097115,
               "status": "ok",
@@ -592,23 +592,23 @@
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 0.9215027510380996,
               "max_abs_1m_pct": 1.3200220199425683,
-              "mean_abs_12m_pct": 2.4409767170245877,
+              "mean_abs_12m_pct": 2.440976717024589,
               "n_months": 322,
               "peak_to_trough_pct": 34.48327066483081,
               "status": "ok",
               "std_12m_pct": 3.059553633192706,
-              "std_1m_pct": 0.44106403587538795,
+              "std_1m_pct": 0.441064035875388,
               "std_60m_pct": 5.908063315718842
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 0.9906168321863195,
+              "jan_jump_ratio": 0.990616832186336,
               "max_abs_1m_pct": 1.3297738681158577,
-              "mean_abs_12m_pct": 0.6847097131090202,
+              "mean_abs_12m_pct": 0.6847097131090185,
               "n_months": 322,
-              "peak_to_trough_pct": 5.330682398978137,
+              "peak_to_trough_pct": 5.3306823989781815,
               "status": "ok",
               "std_12m_pct": 0.9454474171298218,
-              "std_1m_pct": 0.3634215923518001,
+              "std_1m_pct": 0.3634215923517989,
               "std_60m_pct": 1.0079011368186503
             }
           },
@@ -625,20 +625,20 @@
           "iso3": "CHN",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.2991667079549991,
+              "jan_jump_ratio": 1.2991667079550084,
               "max_abs_1m_pct": 5.270976149157258,
-              "mean_abs_12m_pct": 3.8930089920940403,
+              "mean_abs_12m_pct": 3.8930089920940407,
               "n_months": 321,
               "peak_to_trough_pct": 51.9467171164101,
               "status": "ok",
-              "std_12m_pct": 5.106914171267034,
-              "std_1m_pct": 1.0874233464843623,
+              "std_12m_pct": 5.106914171267031,
+              "std_1m_pct": 1.0874233464843648,
               "std_60m_pct": 15.6730291747254
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.5655634261838387,
               "max_abs_1m_pct": 4.794417914070603,
-              "mean_abs_12m_pct": 3.822273059066341,
+              "mean_abs_12m_pct": 3.8222730590663367,
               "n_months": 322,
               "peak_to_trough_pct": 55.66764743807104,
               "status": "ok",
@@ -649,20 +649,20 @@
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.3179421711679277e-14,
+              "max_abs_1m_pct": 0.0,
+              "mean_abs_12m_pct": 0.0,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
-              "peak_to_trough_pct": 4.440892098500626e-14,
+              "peak_to_trough_pct": 0.0,
               "status": "ok",
-              "std_12m_pct": 2.4230057096691398e-14,
-              "std_1m_pct": 2.444973323854826e-14,
-              "std_60m_pct": 2.4417493125811404e-14
+              "std_12m_pct": 0.0,
+              "std_1m_pct": 0.0,
+              "std_60m_pct": 0.0
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 4.704949166924457,
               "max_abs_1m_pct": 5.1392821493124075,
-              "mean_abs_12m_pct": 1.7067876261254717,
+              "mean_abs_12m_pct": 1.7067876261254729,
               "n_months": 322,
               "peak_to_trough_pct": 32.45567392026949,
               "status": "ok",
@@ -673,24 +673,24 @@
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 1.1583219029425629,
               "max_abs_1m_pct": 2.1953451011333502,
-              "mean_abs_12m_pct": 1.6043227485551002,
+              "mean_abs_12m_pct": 1.604322748555102,
               "n_months": 322,
               "peak_to_trough_pct": 32.31015931230452,
               "status": "ok",
-              "std_12m_pct": 1.8076812362185266,
+              "std_12m_pct": 1.8076812362185268,
               "std_1m_pct": 0.6069687450446486,
               "std_60m_pct": 5.8097848870020865
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.5220675834809956,
-              "max_abs_1m_pct": 2.444427215601319,
-              "mean_abs_12m_pct": 0.593386515537667,
+              "jan_jump_ratio": 1.5220675834809831,
+              "max_abs_1m_pct": 2.4444272156012747,
+              "mean_abs_12m_pct": 0.5933865155376692,
               "n_months": 322,
-              "peak_to_trough_pct": 6.89746879457982,
+              "peak_to_trough_pct": 6.897468794579775,
               "status": "ok",
-              "std_12m_pct": 0.8347705353664028,
-              "std_1m_pct": 0.5817891258492309,
-              "std_60m_pct": 0.8572287565587016
+              "std_12m_pct": 0.8347705353664043,
+              "std_1m_pct": 0.58178912584923,
+              "std_60m_pct": 0.8572287565587036
             }
           },
           "ppp_2025_per_usd": 3.398,
@@ -706,39 +706,39 @@
           "iso3": "EMU",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.0963331588382557,
+              "jan_jump_ratio": 1.0963331588382514,
               "max_abs_1m_pct": 7.056150482888857,
-              "mean_abs_12m_pct": 7.153669356238515,
+              "mean_abs_12m_pct": 7.153669356238518,
               "n_months": 321,
-              "peak_to_trough_pct": 78.33641294623384,
+              "peak_to_trough_pct": 78.33641294623399,
               "status": "ok",
-              "std_12m_pct": 8.822418752693139,
-              "std_1m_pct": 2.1546297100749654,
-              "std_60m_pct": 17.22532777218134
+              "std_12m_pct": 8.82241875269314,
+              "std_1m_pct": 2.1546297100749645,
+              "std_60m_pct": 17.225327772181338
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.0541098230902157,
               "max_abs_1m_pct": 7.046877128501539,
-              "mean_abs_12m_pct": 7.115549426034021,
+              "mean_abs_12m_pct": 7.115549426034022,
               "n_months": 322,
               "peak_to_trough_pct": 83.81947255852947,
               "status": "ok",
               "std_12m_pct": 8.787549978114848,
-              "std_1m_pct": 2.1532263025076244,
+              "std_1m_pct": 2.153226302507624,
               "std_60m_pct": 17.33748096446213
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 8.881784197001252e-14,
-              "mean_abs_12m_pct": 1.1460366705808067e-15,
+              "mean_abs_12m_pct": 2.721837092629416e-14,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 1.0105340990459665e-14,
-              "std_1m_pct": 9.930136612989092e-15,
-              "std_60m_pct": 1.0995372800518284e-14
+              "std_12m_pct": 4.9246504084160967e-14,
+              "std_1m_pct": 5.063396036227355e-14,
+              "std_60m_pct": 4.885388067076634e-14
             }
           },
           "ppp_2025_per_usd": null,
@@ -754,20 +754,20 @@
           "iso3": "GBR",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.1422174908183305,
+              "jan_jump_ratio": 1.1422174908183131,
               "max_abs_1m_pct": 8.007396571802516,
-              "mean_abs_12m_pct": 6.51367458798936,
+              "mean_abs_12m_pct": 6.5136745879893665,
               "n_months": 321,
               "peak_to_trough_pct": 72.21106846162147,
               "status": "ok",
-              "std_12m_pct": 8.454588407502477,
-              "std_1m_pct": 2.0486119745333,
+              "std_12m_pct": 8.454588407502479,
+              "std_1m_pct": 2.0486119745333027,
               "std_60m_pct": 14.435313912940618
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.106921670913987,
               "max_abs_1m_pct": 8.75411471613905,
-              "mean_abs_12m_pct": 6.431474199112047,
+              "mean_abs_12m_pct": 6.4314741991120545,
               "n_months": 322,
               "peak_to_trough_pct": 62.96489193315817,
               "status": "ok",
@@ -835,72 +835,72 @@
           "iso3": "HKG",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.8964175596665408,
+              "jan_jump_ratio": 0.8964175596665434,
               "max_abs_1m_pct": 3.7033987456458473,
-              "mean_abs_12m_pct": 2.318023315115884,
+              "mean_abs_12m_pct": 2.3180233151158864,
               "n_months": 321,
-              "peak_to_trough_pct": 30.456227237230713,
+              "peak_to_trough_pct": 30.45622723723065,
               "status": "ok",
-              "std_12m_pct": 2.732215379605411,
-              "std_1m_pct": 0.9071043440116213,
+              "std_12m_pct": 2.7322153796054107,
+              "std_1m_pct": 0.9071043440116201,
               "std_60m_pct": 9.806932445232096
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 0.8485699591783734,
-              "max_abs_1m_pct": 3.23016189873937,
-              "mean_abs_12m_pct": 2.1480580670304015,
+              "jan_jump_ratio": 0.84856995917837,
+              "max_abs_1m_pct": 3.2301618987393255,
+              "mean_abs_12m_pct": 2.1480580670303997,
               "n_months": 322,
-              "peak_to_trough_pct": 25.108714098451877,
+              "peak_to_trough_pct": 25.108714098451944,
               "status": "ok",
               "std_12m_pct": 2.5667098863029465,
-              "std_1m_pct": 0.8295915602053519,
+              "std_1m_pct": 0.8295915602053524,
               "std_60m_pct": 9.320630478799046
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.5041731301373087e-14,
+              "mean_abs_12m_pct": 1.489847671755049e-14,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 2.588683524421701e-14,
-              "std_1m_pct": 2.4323767777952468e-14,
-              "std_60m_pct": 2.6482215736124575e-14
+              "std_12m_pct": 2.5762067159081456e-14,
+              "std_1m_pct": 2.275280134513746e-14,
+              "std_60m_pct": 2.5491723141939187e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 4.536792928040225,
+              "jan_jump_ratio": 4.536792928040207,
               "max_abs_1m_pct": 7.855779404447638,
-              "mean_abs_12m_pct": 1.6386175234575313,
+              "mean_abs_12m_pct": 1.6386175234575306,
               "n_months": 322,
-              "peak_to_trough_pct": 33.30521901805075,
+              "peak_to_trough_pct": 33.30521901805081,
               "status": "ok",
-              "std_12m_pct": 1.8235612068166638,
-              "std_1m_pct": 1.1828360817223604,
+              "std_12m_pct": 1.8235612068166644,
+              "std_1m_pct": 1.1828360817223609,
               "std_60m_pct": 4.253115036156079
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 0.7918352867180659,
-              "max_abs_1m_pct": 3.0002717134573142,
-              "mean_abs_12m_pct": 1.4335363624734871,
+              "jan_jump_ratio": 0.7918352867180732,
+              "max_abs_1m_pct": 3.00027171345727,
+              "mean_abs_12m_pct": 1.4335363624734856,
               "n_months": 322,
               "peak_to_trough_pct": 29.601069618954547,
               "status": "ok",
-              "std_12m_pct": 1.5601946443440613,
-              "std_1m_pct": 0.7970302369773375,
+              "std_12m_pct": 1.56019464434406,
+              "std_1m_pct": 0.7970302369773365,
               "std_60m_pct": 4.0974583836654075
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 0.8413314192444062,
+              "jan_jump_ratio": 0.8413314192444146,
               "max_abs_1m_pct": 3.003689537115539,
-              "mean_abs_12m_pct": 0.5881590019985937,
+              "mean_abs_12m_pct": 0.5881590019985931,
               "n_months": 322,
-              "peak_to_trough_pct": 4.579084031793612,
+              "peak_to_trough_pct": 4.579084031793523,
               "status": "ok",
-              "std_12m_pct": 0.8086672690311426,
-              "std_1m_pct": 0.7646938561285743,
-              "std_60m_pct": 0.9948827983570793
+              "std_12m_pct": 0.8086672690311429,
+              "std_1m_pct": 0.7646938561285724,
+              "std_60m_pct": 0.9948827983570792
             }
           },
           "ppp_2025_per_usd": 5.515,
@@ -916,72 +916,72 @@
           "iso3": "ISR",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.027007901018833,
-              "max_abs_1m_pct": 5.301428495887883,
-              "mean_abs_12m_pct": 5.8870819349160595,
+              "jan_jump_ratio": 1.0270079010188256,
+              "max_abs_1m_pct": 5.301428495887928,
+              "mean_abs_12m_pct": 5.887081934916061,
               "n_months": 320,
               "peak_to_trough_pct": 41.21927469235318,
               "status": "ok",
               "std_12m_pct": 7.3063544230305935,
-              "std_1m_pct": 1.7815718264863902,
-              "std_60m_pct": 11.772463032758603
+              "std_1m_pct": 1.7815718264863896,
+              "std_60m_pct": 11.772463032758601
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 0.9859274562923823,
+              "jan_jump_ratio": 0.9859274562923789,
               "max_abs_1m_pct": 5.253297273781143,
               "mean_abs_12m_pct": 5.8692130816628705,
               "n_months": 321,
               "peak_to_trough_pct": 48.45587661651649,
               "status": "ok",
-              "std_12m_pct": 7.341212601721511,
-              "std_1m_pct": 1.7745681612150115,
-              "std_60m_pct": 11.654514888029807
+              "std_12m_pct": 7.341212601721512,
+              "std_1m_pct": 1.7745681612150093,
+              "std_60m_pct": 11.654514888029805
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.3653228134548851e-14,
+              "mean_abs_12m_pct": 1.5809000997898668e-14,
               "n_months": 321,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 2.465983008217259e-14,
-              "std_1m_pct": 2.3058131160390534e-14,
-              "std_60m_pct": 2.6125693153776364e-14
+              "std_12m_pct": 2.6539406435475002e-14,
+              "std_1m_pct": 2.5839657766889004e-14,
+              "std_60m_pct": 2.641443250930745e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 4.199186497814035,
-              "max_abs_1m_pct": 4.253395864718268,
-              "mean_abs_12m_pct": 1.1250707202061623,
+              "jan_jump_ratio": 4.199186497814079,
+              "max_abs_1m_pct": 4.253395864718312,
+              "mean_abs_12m_pct": 1.1250707202061647,
               "n_months": 321,
               "peak_to_trough_pct": 12.961918704246568,
               "status": "ok",
-              "std_12m_pct": 1.4627857391299217,
-              "std_1m_pct": 0.6328890422107795,
-              "std_60m_pct": 3.395754737516579
+              "std_12m_pct": 1.4627857391299237,
+              "std_1m_pct": 0.6328890422107792,
+              "std_60m_pct": 3.3957547375165773
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 1.483770865893317,
+              "jan_jump_ratio": 1.4837708658933233,
               "max_abs_1m_pct": 1.3119185246114995,
-              "mean_abs_12m_pct": 1.020983869642197,
+              "mean_abs_12m_pct": 1.0209838696421965,
               "n_months": 321,
               "peak_to_trough_pct": 11.87328642396659,
               "status": "ok",
-              "std_12m_pct": 1.2749964301845451,
-              "std_1m_pct": 0.4161118437074363,
-              "std_60m_pct": 3.2930786166039137
+              "std_12m_pct": 1.274996430184546,
+              "std_1m_pct": 0.4161118437074336,
+              "std_60m_pct": 3.293078616603913
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.2709057916992013,
+              "jan_jump_ratio": 1.270905791699176,
               "max_abs_1m_pct": 1.1347502416036992,
-              "mean_abs_12m_pct": 0.5974776115428679,
+              "mean_abs_12m_pct": 0.597477611542868,
               "n_months": 321,
               "peak_to_trough_pct": 4.279203142730159,
               "status": "ok",
-              "std_12m_pct": 0.8431242967656936,
-              "std_1m_pct": 0.3997246818326047,
-              "std_60m_pct": 0.708840288985511
+              "std_12m_pct": 0.8431242967656932,
+              "std_1m_pct": 0.3997246818326043,
+              "std_60m_pct": 0.7088402889855112
             }
           },
           "ppp_2025_per_usd": 3.709,
@@ -997,18 +997,18 @@
           "iso3": "IND",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.8875080147891676,
+              "jan_jump_ratio": 0.8875080147891653,
               "max_abs_1m_pct": 5.953292276901911,
-              "mean_abs_12m_pct": 5.544633061436552,
+              "mean_abs_12m_pct": 5.544633061436554,
               "n_months": 320,
-              "peak_to_trough_pct": 54.45888888412771,
+              "peak_to_trough_pct": 54.45888888412769,
               "status": "ok",
-              "std_12m_pct": 7.069295023424855,
-              "std_1m_pct": 1.6185054352098154,
+              "std_12m_pct": 7.069295023424854,
+              "std_1m_pct": 1.6185054352098147,
               "std_60m_pct": 13.213615852349637
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 0.8821817496287616,
+              "jan_jump_ratio": 0.8821817496287628,
               "max_abs_1m_pct": 6.174829215618017,
               "mean_abs_12m_pct": 5.506513902253865,
               "n_months": 321,
@@ -1034,18 +1034,18 @@
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 5.159835835547963,
               "max_abs_1m_pct": 7.59982458010211,
-              "mean_abs_12m_pct": 1.9133349256417767,
+              "mean_abs_12m_pct": 1.9133349256417755,
               "n_months": 321,
               "peak_to_trough_pct": 37.32263458316485,
               "status": "ok",
-              "std_12m_pct": 2.3392583332764803,
+              "std_12m_pct": 2.3392583332764807,
               "std_1m_pct": 1.1965085497806716,
               "std_60m_pct": 7.8153706334154585
             },
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 1.0996223169777033,
               "max_abs_1m_pct": 2.7944730435532916,
-              "mean_abs_12m_pct": 1.8615169146904988,
+              "mean_abs_12m_pct": 1.861516914690497,
               "n_months": 321,
               "peak_to_trough_pct": 34.68140943714406,
               "status": "ok",
@@ -1054,9 +1054,9 @@
               "std_60m_pct": 7.734513188723795
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.232754847456935,
+              "jan_jump_ratio": 1.2327548474569336,
               "max_abs_1m_pct": 2.7525492747522193,
-              "mean_abs_12m_pct": 1.432640983663805,
+              "mean_abs_12m_pct": 1.4326409836638068,
               "n_months": 321,
               "peak_to_trough_pct": 17.520650206540324,
               "status": "ok",
@@ -1078,11 +1078,11 @@
           "iso3": "JPN",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.066998026701313,
-              "max_abs_1m_pct": 8.058861231596648,
-              "mean_abs_12m_pct": 8.01318820283269,
+              "jan_jump_ratio": 1.0669980267013104,
+              "max_abs_1m_pct": 8.058861231596643,
+              "mean_abs_12m_pct": 8.013188202832685,
               "n_months": 320,
-              "peak_to_trough_pct": 160.88976197506972,
+              "peak_to_trough_pct": 160.8897619750697,
               "status": "ok",
               "std_12m_pct": 9.735891596870488,
               "std_1m_pct": 2.3203805178690335,
@@ -1091,7 +1091,7 @@
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.0929505990836206,
               "max_abs_1m_pct": 7.986738280017603,
-              "mean_abs_12m_pct": 7.85706839670324,
+              "mean_abs_12m_pct": 7.8570683967032355,
               "n_months": 321,
               "peak_to_trough_pct": 147.44988167019056,
               "status": "ok",
@@ -1113,7 +1113,7 @@
               "std_60m_pct": 1.4578503183540352e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 7.494796434202675,
+              "jan_jump_ratio": 7.494796434202671,
               "max_abs_1m_pct": 5.963157826014154,
               "mean_abs_12m_pct": 1.0453389223044318,
               "n_months": 321,
@@ -1124,20 +1124,20 @@
               "std_60m_pct": 2.7482378252067616
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 0.8846852973478945,
+              "jan_jump_ratio": 0.8846852973478946,
               "max_abs_1m_pct": 1.906536417623038,
-              "mean_abs_12m_pct": 0.9439239261961644,
+              "mean_abs_12m_pct": 0.9439239261961642,
               "n_months": 321,
               "peak_to_trough_pct": 16.477118635975874,
               "status": "ok",
               "std_12m_pct": 1.019821215556987,
-              "std_1m_pct": 0.3209898961947572,
+              "std_1m_pct": 0.32098989619475715,
               "std_60m_pct": 2.65148725034173
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 0.93042900018861,
+              "jan_jump_ratio": 0.9304290001886101,
               "max_abs_1m_pct": 1.8532827783919348,
-              "mean_abs_12m_pct": 0.3484377217221562,
+              "mean_abs_12m_pct": 0.348437721722156,
               "n_months": 321,
               "peak_to_trough_pct": 2.4261946964906578,
               "status": "ok",
@@ -1159,20 +1159,20 @@
           "iso3": "KOR",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.04092114740513,
-              "max_abs_1m_pct": 14.442299586760043,
-              "mean_abs_12m_pct": 6.958374500968836,
+              "jan_jump_ratio": 1.0409211474051303,
+              "max_abs_1m_pct": 14.442299586760088,
+              "mean_abs_12m_pct": 6.958374500968835,
               "n_months": 321,
               "peak_to_trough_pct": 75.55607490357616,
               "status": "ok",
-              "std_12m_pct": 9.367641745204322,
-              "std_1m_pct": 2.2058880840521424,
+              "std_12m_pct": 9.367641745204324,
+              "std_1m_pct": 2.205888084052144,
               "std_60m_pct": 17.54167586888314
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 1.07000188737872,
+              "jan_jump_ratio": 1.0700018873787205,
               "max_abs_1m_pct": 14.794969820244619,
-              "mean_abs_12m_pct": 6.881885451760253,
+              "mean_abs_12m_pct": 6.8818854517602475,
               "n_months": 322,
               "peak_to_trough_pct": 64.91641195136076,
               "status": "ok",
@@ -1191,12 +1191,12 @@
               "status": "ok",
               "std_12m_pct": 4.373387824147417e-15,
               "std_1m_pct": 4.965068306494546e-15,
-              "std_60m_pct": 4.7581064081983405e-15
+              "std_60m_pct": 4.758106408198341e-15
             },
             "method2c_annual_imf_pppex_step_us_pce": {
               "jan_jump_ratio": 7.211663431627989,
               "max_abs_1m_pct": 12.936425179384958,
-              "mean_abs_12m_pct": 1.5874797820539268,
+              "mean_abs_12m_pct": 1.5874797820539261,
               "n_months": 322,
               "peak_to_trough_pct": 19.22538904387874,
               "status": "ok",
@@ -1213,7 +1213,7 @@
               "status": "ok",
               "std_12m_pct": 2.481667947018187,
               "std_1m_pct": 0.408436020485216,
-              "std_60m_pct": 3.4062493162484393
+              "std_60m_pct": 3.40624931624844
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
               "jan_jump_ratio": 1.5388780284343844,
@@ -1224,7 +1224,7 @@
               "status": "ok",
               "std_12m_pct": 0.44964408253099863,
               "std_1m_pct": 0.3373900841251684,
-              "std_60m_pct": 0.4577807938473669
+              "std_60m_pct": 0.4577807938473668
             }
           },
           "ppp_2025_per_usd": 788.445,
@@ -1240,72 +1240,72 @@
           "iso3": "MEX",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.1176013946580774,
-              "max_abs_1m_pct": 17.067189493511602,
-              "mean_abs_12m_pct": 7.596731511809021,
+              "jan_jump_ratio": 1.1176013946580747,
+              "max_abs_1m_pct": 17.06718949351165,
+              "mean_abs_12m_pct": 7.596731511809016,
               "n_months": 321,
-              "peak_to_trough_pct": 85.54695174440525,
+              "peak_to_trough_pct": 85.54695174440516,
               "status": "ok",
-              "std_12m_pct": 9.474991295149437,
+              "std_12m_pct": 9.474991295149438,
               "std_1m_pct": 2.6740896700303773,
               "std_60m_pct": 14.831622102385916
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.151319539644986,
-              "max_abs_1m_pct": 16.995860375881698,
-              "mean_abs_12m_pct": 7.682310281585611,
+              "max_abs_1m_pct": 16.995860375881723,
+              "mean_abs_12m_pct": 7.682310281585612,
               "n_months": 322,
-              "peak_to_trough_pct": 77.3458784663475,
+              "peak_to_trough_pct": 77.34587846634746,
               "status": "ok",
-              "std_12m_pct": 9.542167579693745,
-              "std_1m_pct": 2.6682370505291293,
-              "std_60m_pct": 15.293238096292416
+              "std_12m_pct": 9.542167579693743,
+              "std_1m_pct": 2.6682370505291297,
+              "std_60m_pct": 15.29323809629242
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 4.440892098500626e-14,
-              "mean_abs_12m_pct": 1.554312234475219e-14,
+              "mean_abs_12m_pct": 1.4468712966082684e-14,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 4.440892098500626e-14,
               "status": "ok",
-              "std_12m_pct": 2.0791269225596593e-14,
-              "std_1m_pct": 2.171330583734304e-14,
-              "std_60m_pct": 2.1466464878339493e-14
+              "std_12m_pct": 2.0208644511083926e-14,
+              "std_1m_pct": 1.874220964973462e-14,
+              "std_60m_pct": 1.9725930019350653e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 7.64741838510563,
+              "jan_jump_ratio": 7.64741838510565,
               "max_abs_1m_pct": 4.917097530481618,
-              "mean_abs_12m_pct": 1.2719944702255053,
+              "mean_abs_12m_pct": 1.2719944702255068,
               "n_months": 322,
               "peak_to_trough_pct": 22.893351697615884,
               "status": "ok",
-              "std_12m_pct": 1.5398471129644775,
-              "std_1m_pct": 0.9028746060312293,
-              "std_60m_pct": 3.766326642701417
+              "std_12m_pct": 1.539847112964477,
+              "std_1m_pct": 0.902874606031228,
+              "std_60m_pct": 3.7663266427014177
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 0.8009047876185251,
+              "jan_jump_ratio": 0.8009047876185303,
               "max_abs_1m_pct": 1.9424932020205787,
-              "mean_abs_12m_pct": 1.2318250860720308,
+              "mean_abs_12m_pct": 1.2318250860720303,
               "n_months": 322,
               "peak_to_trough_pct": 20.39901909464583,
               "status": "ok",
-              "std_12m_pct": 1.4364521053199293,
-              "std_1m_pct": 0.39170115667986877,
-              "std_60m_pct": 3.683564320369369
+              "std_12m_pct": 1.43645210531993,
+              "std_1m_pct": 0.39170115667986705,
+              "std_60m_pct": 3.683564320369368
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.1249203193121722,
-              "max_abs_1m_pct": 1.2974803464446794,
-              "mean_abs_12m_pct": 0.40590658913884065,
+              "jan_jump_ratio": 1.1249203193121715,
+              "max_abs_1m_pct": 1.2974803464446572,
+              "mean_abs_12m_pct": 0.4059065891388411,
               "n_months": 322,
               "peak_to_trough_pct": 2.339981055990603,
               "status": "ok",
-              "std_12m_pct": 0.5022331039947534,
-              "std_1m_pct": 0.33136042399347143,
-              "std_60m_pct": 0.4945332163485699
+              "std_12m_pct": 0.5022331039947547,
+              "std_1m_pct": 0.33136042399346993,
+              "std_60m_pct": 0.49453321634857017
             }
           },
           "ppp_2025_per_usd": 10.306,
@@ -1321,20 +1321,20 @@
           "iso3": "MYS",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 1.00428752942257,
-              "max_abs_1m_pct": 6.49178816011009,
-              "mean_abs_12m_pct": 4.864088302974548,
+              "jan_jump_ratio": 1.0042875294225648,
+              "max_abs_1m_pct": 6.491788160110135,
+              "mean_abs_12m_pct": 4.864088302974547,
               "n_months": 321,
-              "peak_to_trough_pct": 72.9179673144481,
+              "peak_to_trough_pct": 72.91796731444803,
               "status": "ok",
-              "std_12m_pct": 6.419761110582849,
-              "std_1m_pct": 1.533256422730437,
+              "std_12m_pct": 6.41976111058285,
+              "std_1m_pct": 1.5332564227304386,
               "std_60m_pct": 15.46684260964215
             },
             "method1_period_fx_us_pce": {
               "jan_jump_ratio": 1.0831052958806597,
               "max_abs_1m_pct": 6.640687307886184,
-              "mean_abs_12m_pct": 4.776562811661381,
+              "mean_abs_12m_pct": 4.776562811661375,
               "n_months": 322,
               "peak_to_trough_pct": 65.27898078957224,
               "status": "ok",
@@ -1378,15 +1378,15 @@
               "std_60m_pct": 5.647548720566932
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.271300486214731,
-              "max_abs_1m_pct": 3.455663363035244,
-              "mean_abs_12m_pct": 0.6092750951205806,
+              "jan_jump_ratio": 1.2713004862147665,
+              "max_abs_1m_pct": 3.4556633630351996,
+              "mean_abs_12m_pct": 0.6092750951205783,
               "n_months": 322,
-              "peak_to_trough_pct": 5.615875158411354,
+              "peak_to_trough_pct": 5.61587515841131,
               "status": "ok",
-              "std_12m_pct": 0.896205471612597,
-              "std_1m_pct": 0.39038254048046833,
-              "std_60m_pct": 0.935029522751598
+              "std_12m_pct": 0.8962054716125964,
+              "std_1m_pct": 0.39038254048046483,
+              "std_60m_pct": 0.9350295227515953
             }
           },
           "ppp_2025_per_usd": 1.356,
@@ -1402,72 +1402,72 @@
           "iso3": "SGP",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.9783182652542196,
+              "jan_jump_ratio": 0.9783182652542163,
               "max_abs_1m_pct": 4.321507873454866,
-              "mean_abs_12m_pct": 3.8732009590511964,
+              "mean_abs_12m_pct": 3.873200959051198,
               "n_months": 320,
               "peak_to_trough_pct": 53.593882898086285,
               "status": "ok",
-              "std_12m_pct": 4.979239511640359,
-              "std_1m_pct": 1.2924267917867442,
+              "std_12m_pct": 4.979239511640365,
+              "std_1m_pct": 1.2924267917867454,
               "std_60m_pct": 14.129849748368647
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 1.037595893048354,
+              "jan_jump_ratio": 1.0375958930483469,
               "max_abs_1m_pct": 4.232397297170198,
-              "mean_abs_12m_pct": 3.826128443023065,
+              "mean_abs_12m_pct": 3.826128443023068,
               "n_months": 321,
               "peak_to_trough_pct": 57.04046287108868,
               "status": "ok",
-              "std_12m_pct": 4.977198767546708,
-              "std_1m_pct": 1.2681972016854044,
-              "std_60m_pct": 14.012498632710166
+              "std_12m_pct": 4.977198767546709,
+              "std_1m_pct": 1.2681972016853995,
+              "std_60m_pct": 14.01249863271016
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
               "max_abs_1m_pct": 8.881784197001252e-14,
-              "mean_abs_12m_pct": 2.9031074559777553e-14,
+              "mean_abs_12m_pct": 5.748727635599517e-16,
               "n_months": 321,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
               "peak_to_trough_pct": 8.881784197001252e-14,
               "status": "ok",
-              "std_12m_pct": 5.086026134809367e-14,
-              "std_1m_pct": 4.8213515805154577e-14,
-              "std_60m_pct": 5.2144487101608464e-14
+              "std_12m_pct": 7.157145667461331e-15,
+              "std_1m_pct": 7.0326640730024774e-15,
+              "std_60m_pct": 5.497686400259141e-15
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 6.9454531478546775,
+              "jan_jump_ratio": 6.945453147854604,
               "max_abs_1m_pct": 8.090258119589855,
-              "mean_abs_12m_pct": 2.7041071121246714,
+              "mean_abs_12m_pct": 2.7041071121246723,
               "n_months": 321,
-              "peak_to_trough_pct": 23.131269954389055,
+              "peak_to_trough_pct": 23.131269954388944,
               "status": "ok",
-              "std_12m_pct": 3.4841639541517297,
-              "std_1m_pct": 1.023939018271819,
+              "std_12m_pct": 3.484163954151731,
+              "std_1m_pct": 1.0239390182718207,
               "std_60m_pct": 5.66216866909486
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 1.3121728229770127,
+              "jan_jump_ratio": 1.3121728229770069,
               "max_abs_1m_pct": 2.2085344725395473,
-              "mean_abs_12m_pct": 2.162659012845475,
+              "mean_abs_12m_pct": 2.162659012845479,
               "n_months": 321,
-              "peak_to_trough_pct": 21.674160074504222,
+              "peak_to_trough_pct": 21.67416007450431,
               "status": "ok",
-              "std_12m_pct": 2.6736524545161333,
-              "std_1m_pct": 0.5407248661963806,
+              "std_12m_pct": 2.6736524545161364,
+              "std_1m_pct": 0.5407248661963842,
               "std_60m_pct": 5.474578950255415
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.1891139450009314,
+              "jan_jump_ratio": 1.1891139450008974,
               "max_abs_1m_pct": 1.7915742690775893,
-              "mean_abs_12m_pct": 0.49742916367690765,
+              "mean_abs_12m_pct": 0.4974291636769027,
               "n_months": 321,
               "peak_to_trough_pct": 4.097896318426342,
               "status": "ok",
-              "std_12m_pct": 0.6649279713013184,
-              "std_1m_pct": 0.45819449987585276,
-              "std_60m_pct": 0.6811753497215405
+              "std_12m_pct": 0.6649279713013111,
+              "std_1m_pct": 0.4581944998758511,
+              "std_60m_pct": 0.6811753497215343
             }
           },
           "ppp_2025_per_usd": 0.791,
@@ -1483,20 +1483,20 @@
           "iso3": "TWN",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.9618010542959722,
-              "max_abs_1m_pct": 7.64309950238351,
-              "mean_abs_12m_pct": 4.34947567359312,
+              "jan_jump_ratio": 0.9618010542959697,
+              "max_abs_1m_pct": 7.643099502383555,
+              "mean_abs_12m_pct": 4.3494756735931235,
               "n_months": 321,
-              "peak_to_trough_pct": 51.64633510909604,
+              "peak_to_trough_pct": 51.646335109096,
               "status": "ok",
               "std_12m_pct": 5.2470708935307275,
-              "std_1m_pct": 1.2485858599203263,
-              "std_60m_pct": 8.452750025318684
+              "std_1m_pct": 1.2485858599203274,
+              "std_60m_pct": 8.452750025318682
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 1.010603812954872,
+              "jan_jump_ratio": 1.0106038129548716,
               "max_abs_1m_pct": 7.65773275661088,
-              "mean_abs_12m_pct": 4.254585085823946,
+              "mean_abs_12m_pct": 4.254585085823948,
               "n_months": 322,
               "peak_to_trough_pct": 38.982410474953234,
               "status": "ok",
@@ -1526,7 +1526,7 @@
               "status": "ok",
               "std_12m_pct": 1.6932219100943366,
               "std_1m_pct": 0.7643211675453334,
-              "std_60m_pct": 5.443901561585481
+              "std_60m_pct": 5.44390156158548
             },
             "method2c_imf_pppex_loglin_us_pce": {
               "jan_jump_ratio": 0.8223826354749315,
@@ -1536,7 +1536,7 @@
               "peak_to_trough_pct": 33.32296294170127,
               "status": "ok",
               "std_12m_pct": 1.5132408932161672,
-              "std_1m_pct": 0.22394627245278143,
+              "std_1m_pct": 0.22394627245278148,
               "std_60m_pct": 5.349032661046793
             }
           },
@@ -1565,72 +1565,72 @@
           "iso3": "ZAF",
           "methods": {
             "method1_period_fx_us_cpi": {
-              "jan_jump_ratio": 0.9260339762466135,
-              "max_abs_1m_pct": 17.82972938532954,
-              "mean_abs_12m_pct": 11.833555910898061,
+              "jan_jump_ratio": 0.9260339762466124,
+              "max_abs_1m_pct": 17.829729385329586,
+              "mean_abs_12m_pct": 11.833555910898072,
               "n_months": 321,
-              "peak_to_trough_pct": 134.42405932173065,
+              "peak_to_trough_pct": 134.4240593217306,
               "status": "ok",
-              "std_12m_pct": 15.02797371833532,
-              "std_1m_pct": 3.6110799383981753,
+              "std_12m_pct": 15.027973718335321,
+              "std_1m_pct": 3.611079938398176,
               "std_60m_pct": 23.60193702571139
             },
             "method1_period_fx_us_pce": {
-              "jan_jump_ratio": 0.9428357131735398,
-              "max_abs_1m_pct": 18.182399618814138,
-              "mean_abs_12m_pct": 11.683925895884087,
+              "jan_jump_ratio": 0.9428357131735408,
+              "max_abs_1m_pct": 18.182399618814117,
+              "mean_abs_12m_pct": 11.683925895884098,
               "n_months": 322,
-              "peak_to_trough_pct": 142.94435036650253,
+              "peak_to_trough_pct": 142.94435036650248,
               "status": "ok",
               "std_12m_pct": 14.936774545151973,
-              "std_1m_pct": 3.6120653151115207,
-              "std_60m_pct": 23.587837458654747
+              "std_1m_pct": 3.61206531511152,
+              "std_60m_pct": 23.587837458654743
             },
             "method2ab_local_cpi_fixed_2025_anchor": {
               "benchmark_scope": "relative_to_local_cpi_rer_drift_only",
               "jan_jump_ratio": 1.0,
-              "max_abs_1m_pct": 2.220446049250313e-14,
-              "mean_abs_12m_pct": 1.4325458382260084e-16,
+              "max_abs_1m_pct": 4.440892098500626e-14,
+              "mean_abs_12m_pct": 1.5041731301373087e-14,
               "n_months": 322,
               "note": "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error (e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies.",
-              "peak_to_trough_pct": 2.220446049250313e-14,
+              "peak_to_trough_pct": 6.661338147750939e-14,
               "status": "ok",
-              "std_12m_pct": 1.786388785139103e-15,
-              "std_1m_pct": 1.7554167342883505e-15,
-              "std_60m_pct": 1.3717961504849174e-15
+              "std_12m_pct": 2.067844740773006e-14,
+              "std_1m_pct": 1.9898904410560122e-14,
+              "std_60m_pct": 2.0934566115783668e-14
             },
             "method2c_annual_imf_pppex_step_us_pce": {
-              "jan_jump_ratio": 9.462135805684488,
+              "jan_jump_ratio": 9.462135805684554,
               "max_abs_1m_pct": 8.69021026187844,
-              "mean_abs_12m_pct": 1.4478247788037464,
+              "mean_abs_12m_pct": 1.4478247788037488,
               "n_months": 322,
               "peak_to_trough_pct": 24.894019723426553,
               "status": "ok",
-              "std_12m_pct": 1.8627170104329662,
-              "std_1m_pct": 1.2151463114440728,
-              "std_60m_pct": 4.245265086033114
+              "std_12m_pct": 1.8627170104329687,
+              "std_1m_pct": 1.2151463114440746,
+              "std_60m_pct": 4.245265086033115
             },
             "method2c_imf_pppex_loglin_us_pce": {
-              "jan_jump_ratio": 0.7605338330876239,
+              "jan_jump_ratio": 0.7605338330876465,
               "max_abs_1m_pct": 1.3546466441007432,
-              "mean_abs_12m_pct": 1.3652237851486904,
+              "mean_abs_12m_pct": 1.3652237851486895,
               "n_months": 322,
               "peak_to_trough_pct": 24.230038119598852,
               "status": "ok",
               "std_12m_pct": 1.7188026855925884,
-              "std_1m_pct": 0.4093289437636501,
-              "std_60m_pct": 4.19703456523261
+              "std_1m_pct": 0.40932894376365087,
+              "std_60m_pct": 4.1970345652326095
             },
             "tier2_imf_cpi_loglin_error_vs_bis": {
-              "jan_jump_ratio": 1.0553079774684604,
-              "max_abs_1m_pct": 1.0664012019350855,
-              "mean_abs_12m_pct": 0.657575203055636,
+              "jan_jump_ratio": 1.0553079774684568,
+              "max_abs_1m_pct": 1.0664012019351077,
+              "mean_abs_12m_pct": 0.657575203055633,
               "n_months": 322,
-              "peak_to_trough_pct": 4.924372736852378,
+              "peak_to_trough_pct": 4.924372736852356,
               "status": "ok",
-              "std_12m_pct": 0.997741713512667,
-              "std_1m_pct": 0.4027032854029854,
-              "std_60m_pct": 0.7611210368900051
+              "std_12m_pct": 0.9977417135126639,
+              "std_1m_pct": 0.40270328540298395,
+              "std_60m_pct": 0.7611210368900043
             }
           },
           "ppp_2025_per_usd": 7.421,
@@ -2004,64 +2004,100 @@
     }
   },
   "claim_group_5_stage3_checkpoint2_fetches": {
-    "alpha_vantage_query_calls_2026_12_11": 23,
-    "download_index_stage3_http_200": 165,
-    "download_index_stage3_requests": 165,
+    "alpha_vantage_query_calls_by_date": {
+      "2026-12-11": 23,
+      "2026-12-14": 24
+    },
+    "download_index_stage3_http_200": 1988,
+    "download_index_stage3_requests": 1988,
     "dynamically_verified_locked_test_companies_fetched": 0,
     "dynamically_verified_non_batch1_companies_fetched": 0,
-    "equal_high_low_months_across_fetched_rows": 0,
+    "dynamically_verified_unknown_symbols_on_disk": 0,
+    "equal_high_low_months_across_fetched_rows": 21,
     "realized_partial_batch_ipw_audit": {
-      "covered_strata_count": 6,
-      "covered_train_companies": 3906,
+      "covered_strata_count": 9,
+      "covered_train_companies": 4579,
       "is_partial_frame": true,
-      "missing_strata_count": 20,
-      "scope_statement": "Partial-frame estimate covering 6/26 strata (3906/9344 train_company entities; 20 strata unobserved and excluded from numerator/denominator).",
+      "missing_strata_count": 17,
+      "scope_statement": "Partial-frame estimate covering 9/26 strata (4579/9344 train_company entities; 17 strata unobserved and excluded from numerator/denominator).",
       "total_train_companies": 9344
     },
-    "total_fetched_monthly_rows_tw_plus_us": 3568,
+    "reused_primary_symbols_cross_side": 5,
+    "reused_primary_symbols_in_entity_master": 13,
+    "stage3_align_entries_summary": {
+      "dropped_out_of_window_rows": 16,
+      "entries_monthly_total": 25078,
+      "intra_month_split_hl_flagged": 266,
+      "locked_test_companies_aligned": 0,
+      "s9_filer_status_diff_2018": 0,
+      "s9_filer_status_diff_2022": 0,
+      "tier1_by_target_status": {
+        "observed_full_month": 24661,
+        "target_intra_month_split_unadjusted_hl": 266,
+        "target_missing_prior_month_anchor": 107,
+        "target_partial_month_excluded": 44
+      },
+      "tier1_observed_full_month": 24661,
+      "tier1_rows_total": 25078,
+      "tier2_by_target_status": {
+        "observed_full_month": 85737,
+        "target_delisted_during_hold": 2416,
+        "target_intra_month_split_unadjusted_hl": 814,
+        "target_partial_month_excluded": 22,
+        "target_price_source_unavailable": 300,
+        "target_sell_month_beyond_window": 11023
+      },
+      "tier2_observed_full_month": 85737,
+      "tier2_rows_total": 100312,
+      "train_companies_aligned": 141,
+      "tw_companies_aligned": 120,
+      "tw_ex_events": 1413,
+      "twse_oct2008_flagged_rows": 65,
+      "us_companies_aligned": 21,
+      "us_split_events": 13
+    },
+    "total_fetched_monthly_rows_tw_plus_us": 25283,
     "tw_by_stratum": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
         "active_or_delisted": "active",
-        "n_companies": 2,
-        "n_with_data": 2,
-        "total_months": 467
+        "n_companies": 30,
+        "n_with_data": 30,
+        "total_months": 7915
       },
       "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on": {
         "active_or_delisted": "active",
-        "n_companies": 2,
-        "n_with_data": 2,
-        "total_months": 254
+        "n_companies": 30,
+        "n_with_data": 30,
+        "total_months": 3159
       },
       "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000": {
         "active_or_delisted": "active",
-        "n_companies": 2,
-        "n_with_data": 2,
-        "total_months": 550
+        "n_companies": 30,
+        "n_with_data": 30,
+        "total_months": 8248
       },
       "S05_rest|exchange_group=TW|active_or_delisted=delisted": {
         "active_or_delisted": "delisted",
-        "n_companies": 2,
-        "n_with_data": 2,
-        "total_months": 157
+        "n_companies": 30,
+        "n_with_data": 30,
+        "total_months": 2115
       }
     },
-    "tw_companies_fetched_on_disk": 8,
-    "tw_fmsrfk_files_on_disk": 123,
-    "tw_total_monthly_rows": 1428,
-    "twt49u_non_ok_years": {
-      "2003": "\u67e5\u8a62\u958b\u59cb\u65e5\u671f\u5c0f\u65bc92\u5e745\u67085\u65e5\uff0c\u8acb\u91cd\u65b0\u67e5\u8a62!"
-    },
-    "twt49u_total_events": 18654,
-    "twt49u_years_ok": 23,
+    "tw_companies_fetched_on_disk": 120,
+    "tw_fmsrfk_files_on_disk": 1921,
+    "tw_total_monthly_rows": 21437,
+    "twt49u_non_ok_years": {},
+    "twt49u_total_events": 19112,
+    "twt49u_years_ok": 24,
     "twt49u_years_total": 24,
-    "us_active_ok": 8,
-    "us_companies_fetched_on_disk": 9,
-    "us_delisted_ok": 1,
-    "us_dividend_months_requiring_split_only_anchor": 156,
+    "us_active_ok": 18,
+    "us_companies_fetched_on_disk": 21,
+    "us_delisted_ok": 3,
+    "us_dividend_months_requiring_split_only_anchor": 486,
     "us_empty": 0,
-    "us_rows_after_2026_11_to_filter_in_align": 8,
-    "us_total_monthly_rows": 2140,
-    "us_total_splits": 6
+    "us_rows_after_2026_11_to_filter_in_align": 16,
+    "us_total_monthly_rows": 3846,
+    "us_total_splits": 13
   },
   "schema_version": "reproducible_claims_audit_v1"
 }

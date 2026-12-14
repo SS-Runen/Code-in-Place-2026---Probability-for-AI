@@ -82,6 +82,42 @@ from core.scoring import (
     invert_midpoint_and_gap_target,
     select_winner_cheapest_within_50pct_bound,
 )
+from stages.stage3_align import (
+    _load_dbnomics_period_map,
+    add_months,
+    classify_historical_sec_filer_status,
+    compute_split_only_adjusted_tw_entries,
+    compute_split_only_adjusted_us_entries,
+    is_intra_month_split_date,
+    map_sec_business_country_to_iso2,
+    parse_roc_date_to_iso,
+    parse_sec_companyfacts_for_entity,
+    parse_twse_twt49u_events,
+)
+from stages.stage3_evaluate import (
+    CANDIDATE_SPEC_BY_ID,
+    assign_four_state_verdict,
+    build_company_split_folds,
+    build_purged_time_block_folds,
+    classify_family_across_strata,
+    compute_adaptive_grid_bayes_pooling,
+    count_back_to_back_periods,
+    evaluate_cv_gain_batched_placebos,
+    evaluate_cv_model_pair,
+    evaluate_family_battery,
+    fit_economy_ar1_params,
+    fit_hurdle_lognormal_joint,
+    generate_economy_ar1_placebo_chunk,
+    run_section75_candidate_ladder,
+    score_hurdle_lognormal_joint,
+    verify_g1_23_coverage_on_ses,
+)
+try:
+    import numpy as _NP_CHECK
+    from scipy import stats as _SCIPY_CHECK
+    HAS_NUMPY_SCIPY = True
+except ImportError:
+    HAS_NUMPY_SCIPY = False
 from stages.stage3_lock_and_fetch import (
     build_calendar_master_rows,
     build_cutoff_safe_model_stratum_id,
@@ -89,6 +125,7 @@ from stages.stage3_lock_and_fetch import (
     build_stage3_train_sample_draws,
     compute_is_very_complete_v1,
     count_locked_test_files_on_disk,
+    find_reused_primary_symbols,
 )
 from verify_reproducible_claims import summarize_tier2_cross_currency_distribution
 from core.units import (
@@ -1004,6 +1041,463 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
             (us_dir / "SIMB_monthly_adj.json").write_text("{}", encoding="utf-8")
             leaked = count_locked_test_files_on_disk(tw_dir, us_dir, sim_master)
             self.assertEqual(leaked["locked_test_companies_touched"], 1)
+
+    def test_reused_primary_symbols_and_secondary_all_symbols_lock_audit(self):
+        # SIMULATED recycled US ticker across train_company (delisted) & locked_test_company (active), plus secondary alias
+        sim_master = [
+            {"entity_id": "US_OLD", "jurisdiction_exchange": "US", "primary_symbol": "RECY", "all_symbols": "RECY", "side": "train_company"},
+            {"entity_id": "US_NEW", "jurisdiction_exchange": "US", "primary_symbol": "RECY", "all_symbols": "RECY|RECYA", "side": "locked_test_company"},
+            {"entity_id": "US_TR", "jurisdiction_exchange": "US", "primary_symbol": "SAFE", "all_symbols": "SAFE", "side": "train_company"},
+        ]
+        reused = find_reused_primary_symbols(sim_master)
+        self.assertIn(("US", "RECY"), reused)
+        self.assertNotIn(("US", "SAFE"), reused)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tw_dir = Path(tmp) / "tw"
+            us_dir = Path(tmp) / "us"
+            tw_dir.mkdir()
+            us_dir.mkdir()
+            # Secondary alias of a locked_test_company MUST count as locked_test_companies_touched
+            (us_dir / "RECYA_monthly_adj.json").write_text("{}", encoding="utf-8")
+            # Unknown symbol MUST increment unknown_symbols_on_disk
+            (us_dir / "NOPE_monthly_adj.json").write_text("{}", encoding="utf-8")
+            res = count_locked_test_files_on_disk(tw_dir, us_dir, sim_master)
+            self.assertEqual(res["locked_test_companies_touched"], 1)
+            self.assertEqual(res["unknown_symbols_on_disk"], 1)
+            # Reused symbol shared with locked_test_company MUST also flag locked_test_companies_touched
+            (us_dir / "RECY_monthly_adj.json").write_text("{}", encoding="utf-8")
+            res2 = count_locked_test_files_on_disk(tw_dir, us_dir, sim_master)
+            self.assertEqual(res2["locked_test_companies_touched"], 2)
+
+    def test_scoring_sorted_key_and_fsum_order_invariance_simulated(self):
+        # SIMULATED ill-conditioned cancellation tie invariant to dict key insertion order
+        ids = [f"SIM_{i:02d}" for i in range(20)]
+        probs = {c: 0.1 + 0.02 * (i % 5) for i, c in enumerate(ids)}
+        vals = {c: (1e7 if i == 0 else (-1e7 if i == 1 else -0.314159265358979 * (i + 1))) for i, c in enumerate(ids)}
+        rev_vals = {c: vals[c] for c in reversed(ids)}
+        res_fwd = select_winner_cheapest_within_50pct_bound(
+            [
+                {"model_id": "M_A", "cost_rank": 1, "n_families": 1, "company_means": vals},
+                {"model_id": "M_B", "cost_rank": 2, "n_families": 2, "company_means": dict(vals)},
+            ],
+            probs,
+        )
+        res_rev = select_winner_cheapest_within_50pct_bound(
+            [
+                {"model_id": "M_A", "cost_rank": 1, "n_families": 1, "company_means": rev_vals},
+                {"model_id": "M_B", "cost_rank": 2, "n_families": 2, "company_means": dict(rev_vals)},
+            ],
+            probs,
+        )
+        self.assertEqual(res_fwd["winner_model_id"], "M_A")
+        self.assertEqual(res_rev["winner_model_id"], "M_A")
+        self.assertEqual(res_fwd["winner_ipw_score"], res_rev["winner_ipw_score"])
+
+    def test_us_split_only_ignores_av_adjusted_close_dividends_and_double_reverse_split_simulated(self):
+        # SIMULATED Alpha Vantage fixture with:
+        #   1. Planted huge cash dividend (5. adjusted close shifts, MUST be ignored!)
+        #   2. Planted 1-for-8 mid-month reverse split (2014-08-13, sf=0.125) where AV 5. adjusted close wrongly double-applied 1/64
+        #   3. Planted 1st-trading-day forward split (2017-08-01, sf=2.0) -> clean full month
+        #   4. Planted partial 2026-12 bar -> MUST be dropped outside WINDOW_END_MONTH=2026-11
+        sim_adj = {
+            "Monthly Adjusted Time Series": {
+                "2014-07-31": {"1. open": "1.00", "2. high": "1.20", "3. low": "0.90", "4. close": "1.00", "5. adjusted close": "64.00", "6. volume": "1000", "7. dividend amount": "0.00"},
+                "2014-08-29": {"1. open": "1.00", "2. high": "8.10", "3. low": "0.90", "4. close": "7.20", "5. adjusted close": "7.20", "6. volume": "1000", "7. dividend amount": "0.00"},
+                "2014-09-30": {"1. open": "7.20", "2. high": "7.50", "3. low": "6.80", "4. close": "7.00", "5. adjusted close": "5.00", "6. volume": "1000", "7. dividend amount": "2.00"},
+                "2017-07-31": {"1. open": "20.0", "2. high": "22.0", "3. low": "19.0", "4. close": "20.0", "5. adjusted close": "10.0", "6. volume": "1000", "7. dividend amount": "0.00"},
+                "2017-08-31": {"1. open": "10.0", "2. high": "11.0", "3. low": "9.5", "4. close": "10.5", "5. adjusted close": "10.5", "6. volume": "1000", "7. dividend amount": "0.00"},
+                "2026-12-10": {"1. open": "12.0", "2. high": "13.0", "3. low": "11.0", "4. close": "12.5", "5. adjusted close": "12.5", "6. volume": "500", "7. dividend amount": "0.00"},
+            }
+        }
+        sim_spl = {
+            "data": [
+                {"effective_date": "2014-08-13", "split_factor": "0.1250"},
+                {"effective_date": "2017-08-01", "split_factor": "2.0000"},
+            ]
+        }
+        rows, meta = compute_split_only_adjusted_us_entries(sim_adj, sim_spl)
+        self.assertEqual(meta["dropped_out_of_window"], 1)
+        by_m = {r["month"]: r for r in rows}
+        self.assertNotIn("2026-12", by_m)
+        # Verify exact true -10% return on 2014-08 (7.20 / (1.00 / 0.125) = 7.20 / 8.00 = 0.90), NOT AV's 1/64 phantom crash!
+        self.assertAlmostEqual(by_m["2014-08"]["adj_close"] / by_m["2014-07"]["adj_close"], 0.90, places=12)
+        # Intra-month split on 2014-08-13 MUST flag unadjusted H/L contamination
+        self.assertEqual(by_m["2014-08"]["intra_month_split_hl_contaminated"], "yes")
+        self.assertEqual(by_m["2014-08"]["entry_hl_status"], "intra_month_split_unadjusted_hl")
+        # Planted $2.00 cash dividend in 2014-09 MUST NOT alter split-only adjustment factor vs 2014-08!
+        self.assertAlmostEqual(by_m["2014-09"]["adj_close"] / by_m["2014-08"]["adj_close"], 7.00 / 7.20, places=12)
+        # 1st-trading-day split on 2017-08-01 (Tuesday) is NOT intra-month contaminated!
+        self.assertFalse(is_intra_month_split_date("2017-08-01", market="US"))
+        self.assertEqual(by_m["2017-08"]["intra_month_split_hl_contaminated"], "no")
+        self.assertEqual(by_m["2017-08"]["entry_hl_status"], "ok_full_month")
+        self.assertAlmostEqual(by_m["2017-08"]["adj_close"] / by_m["2017-07"]["adj_close"], 1.05, places=12)
+
+    def test_twse_twt49u_17col_and_15col_schemas_and_fmsrfk_alignment_simulated(self):
+        # SIMULATED TWSE 2006 (17-col) and 2024 (15-col) TWT49U + FMSRFK payloads
+        twt_2006 = {
+            "stat": "OK",
+            "fields": ["資料日期", "股票代號", "股票名稱", "除權息前收盤價", "除權息參考價", "權值", "息值", "權值+息值", "權/息", "漲停價格", "跌停價格", "開盤競價基準", "減除股利參考價", "詳細資料", "q", "bv", "eps"],
+            "data": [
+                ["95年07月10日", "9999", "SIMTW", "100.0", "98.0", "0.0", "2.0", "2.0", "息", "0", "0", "98.0", "98.0", "", "", "", ""],
+                ["95年08月01日", "9999", "SIMTW", "100.0", "90.0", "8.0", "2.0", "10.0", "權息", "0", "0", "90.0", "90.0", "", "", "", ""],
+            ],
+        }
+        twt_2024 = {
+            "stat": "OK",
+            "fields": ["資料日期", "股票代號", "股票名稱", "除權息前收盤價", "除權息參考價", "權值+息值", "權/息", "漲停價格", "跌停價格", "開盤競價基準", "減除股利參考價", "詳細資料", "q", "bv", "eps"],
+            "data": [
+                ["113年07月15日", "9999", "SIMTW", "50.0", "40.0", "10.0", "權", "0", "0", "40.0", "50.0", "", "", "", ""],
+            ],
+        }
+        ev_map = parse_twse_twt49u_events([twt_2006, twt_2024])
+        evs = ev_map["9999"]
+        self.assertEqual(len(evs), 3)
+        self.assertEqual(parse_roc_date_to_iso("95年07月10日"), "2006-07-10")
+        # Pure cash dividend ('息') has split_factor == 1.0
+        self.assertAlmostEqual(evs[0][1], 1.0, places=12)
+        # 2006 combined '權息' separates 息值=2.0 -> pure rights factor = (100 - 2) / 90
+        self.assertAlmostEqual(evs[1][1], 98.0 / 90.0, places=12)
+        # 2024 pure rights ('權') -> split_factor = 50 / 40 = 1.25
+        self.assertAlmostEqual(evs[2][1], 1.25, places=12)
+
+        fms = {
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交筆數", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["113", "6", "52.0", "48.0", "50.0", "10", "500", "10", "1.0"],
+                ["113", "7", "51.0", "39.0", "40.0", "10", "400", "10", "1.0"],
+            ],
+        }
+        tw_rows, _ = compute_split_only_adjusted_tw_entries([fms], evs)
+        by_m = {r["month"]: r for r in tw_rows}
+        # Pre-rights June VWAP 50.0 / 1.25 = 40.0 == July VWAP 40.0 -> 0% phantom return!
+        self.assertAlmostEqual(by_m["2024-07"]["adj_close"] / by_m["2024-06"]["adj_close"], 1.0, places=12)
+        # Mid-month 25% rights event on 2024-07-15 flags intra_month_split_hl_contaminated
+        self.assertEqual(by_m["2024-07"]["intra_month_split_hl_contaminated"], "yes")
+
+    def test_historical_sec_filer_status_and_asc842_asc606_extraction_simulated(self):
+        # SIMULATED S-9 filer switch: filed 20-F in 2017 (foreign), switched to 10-K in 2021 (mixed by 2022)
+        pairs = [("20-F", "2017-04-15"), ("6-K", "2018-08-01"), ("10-K", "2021-03-01")]
+        self.assertEqual(classify_historical_sec_filer_status(pairs, "2018-12-31"), "foreign")
+        self.assertEqual(classify_historical_sec_filer_status(pairs, "2022-12-31"), "mixed_domestic_foreign")
+
+        # SIMULATED companyfacts testing ASC 606 revenue coalescing + ASC 842 ROU/lease stripping
+        cf_doc = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "start": "2019-01-01", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 1000.0}]}},
+                    "OperatingLeaseRightOfUseAsset": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 100.0}]}},
+                    "LongTermDebt": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 300.0}]}},
+                    "OperatingLeaseLiability": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 90.0}]}},
+                    "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "start": "2019-01-01", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 500.0}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"form": "10-K", "end": "2019-12-31", "start": "2019-01-01", "filed": "2020-02-20", "fy": 2019, "fp": "FY", "val": 50.0}]}},
+                }
+            }
+        }
+        frows, adopted_fy = parse_sec_companyfacts_for_entity("SIM_E1", "0000000001", cf_doc, fiscal_year_end_mmdd="1231")
+        self.assertEqual(adopted_fy, "2019")
+        self.assertEqual(len(frows), 1)
+        self.assertEqual(frows[0]["xbrl_revenue_tag_used"], "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")
+        self.assertEqual(frows[0]["assets_ex_rou"], "900.00")
+        self.assertEqual(frows[0]["debt_ex_op_lease"], "210.00")
+        self.assertAlmostEqual(float(frows[0]["debt_to_assets"]), 0.30, places=6)
+        self.assertAlmostEqual(float(frows[0]["debt_ex_op_lease_to_assets_ex_rou"]), 210.0 / 900.0, places=6)
+        self.assertEqual(add_months("2018-12", 60), "2023-12")
+
+    def test_run_record_tracks_untracked_pipeline_code_and_code_sha256(self):
+        root = find_repo_root(PIPELINE_DIR)
+        r = build_run_record_dict(segment="verify-pipeline", argv=[], seed_text="20261211", repo_root=root)
+        self.assertIn("git_untracked_pipeline_code", r)
+        self.assertIn("pipeline_code_sha256", r)
+        self.assertEqual(len(r["pipeline_code_sha256"]), 64)
+
+    def test_sec_fpi_business_country_mapping_simulated(self):
+        self.assertEqual(map_sec_business_country_to_iso2("NY", "NY"), "US")
+        self.assertEqual(map_sec_business_country_to_iso2("CA", "CA"), "US")
+        self.assertEqual(map_sec_business_country_to_iso2("A6", "Ontario, Canada"), "CA")
+        self.assertEqual(map_sec_business_country_to_iso2("L2", "Ireland"), "XM")
+        self.assertEqual(map_sec_business_country_to_iso2("C9", "Belgium"), "XM")
+        self.assertEqual(map_sec_business_country_to_iso2("L3", "Israel"), "IL")
+        self.assertEqual(map_sec_business_country_to_iso2("K3", "Hong Kong"), "HK")
+        self.assertEqual(map_sec_business_country_to_iso2("F4", "China"), "CN")
+        self.assertEqual(map_sec_business_country_to_iso2("X0", "United Kingdom"), "GB")
+
+    def test_stage3_align_dbnomics_yyyymmdd_normalization_and_variable_n_bh_by_simulated(self):
+        # SIMULATED DBnomics Fed H.15 JSON with YYYY-MM-DD month-end dates and 0.00 yield
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "sim_dbnomics.json"
+            p.write_text(
+                json.dumps({
+                    "series": {
+                        "docs": [{
+                            "period": ["2015-01-31", "2015-02-28", "2020-Q1"],
+                            "value": [0.0, 2.15, 100.5],
+                        }]
+                    }
+                }),
+                encoding="utf-8",
+            )
+            m_pos = _load_dbnomics_period_map(p, allow_nonpositive=False)
+            self.assertNotIn("2015-01", m_pos)
+            self.assertAlmostEqual(m_pos["2015-02"], 2.15, places=9)
+            self.assertAlmostEqual(m_pos["2020-Q1"], 100.5, places=9)
+            m_all = _load_dbnomics_period_map(p, allow_nonpositive=True)
+            self.assertEqual(m_all["2015-01"], 0.0)
+
+        # Variable-N exact Fraction BH (primary) & BY (diagnostic) matching two-step placebo schedule (200 vs 2200)
+        ex = {"sig_1": 0, "sig_2": 5, "null_1": 40, "null_2": 100}
+        nc = {"sig_1": 2200, "sig_2": 2200, "null_1": 200, "null_2": 200}
+        res_bh = evaluate_bh_fdr_exact(ex, nc, fdr_level_text="0.10", dependence_mode="bh")
+        res_by = evaluate_bh_fdr_exact(ex, nc, fdr_level_text="0.10", dependence_mode="by")
+        self.assertEqual(res_bh["rejected_test_ids"], ["sig_1", "sig_2"])
+        self.assertEqual(res_by["rejected_test_ids"], ["sig_1", "sig_2"])
+        # Four-state disjoint verdict check (Audit Finding 3 resolution)
+        v1 = assign_four_state_verdict(0.0025, 0.0, 0.0010, 0.0005, 0.0043, passes_fdr=True)
+        self.assertEqual(v1["verdict"], "Gain shown, below collection threshold")
+        v2 = assign_four_state_verdict(0.0150, 0.0, 0.0020, 0.0020, 0.0043, passes_fdr=True)
+        self.assertEqual(v2["verdict"], "Gain shown")
+        v3 = assign_four_state_verdict(0.0001, 0.0, 0.0020, 0.0010, 0.0043, passes_fdr=False)
+        self.assertEqual(v3["verdict"], "No gain worth collecting")
+        v4 = assign_four_state_verdict(0.0010, 0.0, 0.0020, 0.0050, 0.0043, passes_fdr=False)
+        self.assertEqual(v4["verdict"], "Cannot tell")
+        # Back-to-back periods check (G1-24)
+        mos_180 = [add_months("2004-01", k) for k in range(180)]
+        self.assertEqual(count_back_to_back_periods(mos_180, 1), 180)
+        self.assertEqual(count_back_to_back_periods(mos_180, 12), 15)
+        self.assertEqual(count_back_to_back_periods(mos_180, 60), 3)
+
+    def test_evaluate_value_cli_dry_run_and_d02_preregistration_guard(self):
+        real_root = find_repo_root(PIPELINE_DIR)
+        c_dry, out_dry, err_dry = _run_cli(["--segments", "evaluate-value", "--dry-run"], repo_root=real_root)
+        self.assertEqual(c_dry, 0, msg=err_dry)
+        self.assertIn("segment\tevaluate-value\tmode\tdry-run", out_dry)
+        self.assertIn("d02_preregistration_present\tno_must_lock_D02_m_primary_before_real_run", out_dry)
+        # Running without locked D-02 pre-registration MUST refuse with exit code 2!
+        g1_cfg = real_root / "Final Project" / "AI-designed Investment Models" / "Data pipeline" / "gate1_parameters_v1.json"
+        c_ref, out_ref, _ = _run_cli(["--config", str(g1_cfg), "--segments", "evaluate-value"], repo_root=real_root)
+        self.assertEqual(c_ref, 2)
+        self.assertIn("D-02", out_ref)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "Requires Python 3.14.X scientific environment with numpy and scipy")
+    def test_evaluate_value_hurdle_lognormal_skew_immunity_and_batched_parity_simulated(self):
+        # SIMULATED Hurdle-LogNormal D-05 check: finite Scores on w=0, zero shift on active w>0 density under +5% injected w=0 skew, and exact <1e-11 batched parity
+        rng = _NP_CHECK.random.default_rng(20261214)
+        n = 600
+        X = rng.standard_normal((n, 2))
+        m = 0.01 + 0.03 * X[:, 0] + 0.08 * rng.standard_normal(n)
+        log_w = -1.9 + 0.25 * X[:, 1] + 0.50 * rng.standard_normal(n)
+        w = _NP_CHECK.exp(log_w)
+        w[:6] = 0.0  # 1% halted months
+
+        mod_clean = fit_hurdle_lognormal_joint(X, m, w)
+        # Inject 30 extra w=0 halted rows (+5% skew) with extreme X values -> active conditional (beta_z, var_z) MUST change only via standardization on X, or with identical X active params stay bit-identical when X has identical mean/sd
+        X_active_only = X[6:]
+        m_active_only = m[6:]
+        w_active_only = w[6:]
+        mod_a = fit_hurdle_lognormal_joint(X_active_only[:, :0], m_active_only, w_active_only)
+        mod_b = fit_hurdle_lognormal_joint(
+            _NP_CHECK.zeros((len(w_active_only) + 30, 0)),
+            _NP_CHECK.concatenate([m_active_only, _NP_CHECK.zeros(30)]),
+            _NP_CHECK.concatenate([w_active_only, _NP_CHECK.zeros(30)]),
+        )
+        # Conditional active-stock log-normal parameters are 100% invariant (0.000000000000 shift) to injected w=0 halted months!
+        self.assertAlmostEqual(float(mod_a["beta_z"][0]), float(mod_b["beta_z"][0]), places=12)
+        self.assertAlmostEqual(float(mod_a["var_z"]), float(mod_b["var_z"]), places=12)
+
+        # Scoring w == 0 produces finite log10 likelihood (zero -inf!)
+        sc = score_hurdle_lognormal_joint(mod_clean, X, m, w)
+        self.assertTrue(bool(_NP_CHECK.all(_NP_CHECK.isfinite(sc["joint_log10"]))))
+        self.assertAlmostEqual(float(sc["w_log10"][0]), math.log10(mod_clean["p0_hat"]), places=12)
+
+        # Batched vectorized placebo evaluator MUST match loop-over-evaluate_cv_model_pair to < 1e-11!
+        ent_ids = [f"SIM_C{i % 20:02d}" for i in range(n)]
+        rows = [{"entity_id": ent_ids[i], "train_cv_fold": str((i % 20) % 5)} for i in range(n)]
+        folds = build_company_split_folds(rows)
+        dp = {f"SIM_C{c:02d}": (0.2 if c < 10 else 0.5) for c in range(20)}
+        ref_base = evaluate_cv_model_pair(X, m, w, ent_ids, folds, dp)
+        X_batch = rng.standard_normal((5, n, 2))
+        uniq_cos = sorted(set(ent_ids))
+        co_map = {c: i for i, c in enumerate(uniq_cos)}
+        co_idx = _NP_CHECK.array([co_map[c] for c in ent_ids], dtype=_NP_CHECK.int64)
+        w_raw = _NP_CHECK.array([1.0 / dp[c] for c in uniq_cos], dtype=_NP_CHECK.float64)
+        batched_gains = evaluate_cv_gain_batched_placebos(
+            X_batch, m, w, co_idx, len(uniq_cos), w_raw / w_raw.sum(), folds, ref_base["base_ipw_score"]
+        )
+        for b in range(5):
+            single = evaluate_cv_model_pair(X_batch[b], m, w, ent_ids, folds, dp)
+            self.assertAlmostEqual(float(batched_gains[b]), float(single["gain_ipw"]), places=11)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "Requires Python 3.14.X scientific environment with numpy and scipy")
+    def test_evaluate_value_planted_gain_null_calibration_and_positive_control_halt_simulated(self):
+        # SIMULATED 45-company x 48-month training panel across 3 strata (<= 2018-12) verifying:
+        # 1. Positive control passes & sets dynamic delta_min
+        # 2. Planted strong company signal & economy signal receive 'Gain shown' under BH primary
+        # 3. Planted pure noise family does NOT pass BH
+        # 4. Destroying positive control HALTS gate immediately (Plan Sec 7.2)
+        # 5. Locked test row raises LockViolationError immediately
+        rng = _NP_CHECK.random.default_rng(20261211)
+        n_cos = 45
+        n_mos = 48
+        months = [add_months("2015-01", k) for k in range(n_mos)]
+        strata_names = ("S00_very_complete", "S02_tw_a", "S04_tw_b")
+
+        entity_master = []
+        for c in range(n_cos):
+            sid = strata_names[c % 3]
+            entity_master.append({
+                "entity_id": f"SIM_E{c:03d}",
+                "sampling_stratum_id": sid,
+                "side": "train_company",
+                "train_cv_fold": str(c % 5),
+            })
+        # Add 15 locked test entities to master so realized IPW ratios are realistic
+        for c in range(15):
+            entity_master.append({
+                "entity_id": f"SIM_TEST{c:03d}",
+                "sampling_stratum_id": strata_names[c % 3],
+                "side": "locked_test_company",
+                "train_cv_fold": "",
+            })
+
+        # Persistent AR(1) macro signal (rho=0.80) + macro noise
+        econ_sig = _NP_CHECK.zeros(n_mos)
+        econ_neg = _NP_CHECK.zeros(n_mos)
+        for t in range(1, n_mos):
+            econ_sig[t] = 0.80 * econ_sig[t - 1] + math.sqrt(1.0 - 0.64) * rng.standard_normal()
+            econ_neg[t] = 0.80 * econ_neg[t - 1] + math.sqrt(1.0 - 0.64) * rng.standard_normal()
+
+        sim_rows = []
+        for c in range(n_cos):
+            sid = strata_names[c % 3]
+            eco = "US" if c % 3 == 0 else "TW"
+            prev_w = 0.15
+            for t, ym in enumerate(months):
+                co_sig = float(rng.standard_normal())
+                co_null = float(rng.standard_normal())
+                # Strong planted effects in both m and w (stationary log-normal AR(1) volatility)
+                m_val = 0.005 + 0.045 * co_sig + 0.040 * float(econ_sig[t]) + 0.06 * float(rng.standard_normal())
+                log_w = -1.9 + 0.45 * (math.log(prev_w) + 1.9) + 0.25 * co_sig + 0.35 * float(rng.standard_normal())
+                w_val = math.exp(log_w)
+                sim_rows.append({
+                    "entity_id": f"SIM_E{c:03d}",
+                    "side": "train_company",
+                    "train_cv_fold": str(c % 5),
+                    "sampling_stratum_id": sid,
+                    "home_economy_iso2": eco,
+                    "month": ym,
+                    "target_status": "observed_full_month",
+                    "m_direction": f"{m_val:.8f}",
+                    "w_gap": f"{w_val:.8f}",
+                    "lag1_w_gap": f"{prev_w:.8f}",
+                    "imf_real_gdp_growth": f"{float(econ_neg[t]):.6f}",
+                    "us_unemp_rate": "",
+                    "us_ip_12m_pct": "",
+                    "imf_gov_debt_gdp": f"{float(econ_sig[t]):.6f}",
+                    "capex_to_assets": f"{co_sig:.6f}",
+                    "trailing_12m_div_yield": f"{co_null:.6f}",
+                    "input_period_end": "",
+                    "status_flag": "",
+                })
+                prev_w = w_val
+
+        res = evaluate_family_battery(
+            sim_rows,
+            entity_master,
+            tier="tier1",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["gov_debt_gdp", "investment", "shares_payouts"],
+            master_seed="20261211",
+            n1_placebo=60,
+            k_max=5,
+            n_total_override=120,
+            run_section75=True,
+            repo_root=find_repo_root(PIPELINE_DIR),
+        )
+        self.assertEqual(res["status"], "ok")
+        self.assertTrue(res["positive_control_passed"])
+        self.assertGreater(res["delta_min"], 0.0)
+        # Planted company signal (`investment`) MUST be detected as 'Gain shown' and expanded past step 1!
+        self.assertEqual(res["verdict_table"]["investment"]["verdict_bh_primary"], "Gain shown")
+        self.assertTrue(res["primary_family_details"]["investment"]["placebo"]["expanded_to_step2"])
+        # Planted economy signal (`gov_debt_gdp`) MUST be detected as 'Gain shown' under time-block CV!
+        self.assertEqual(res["primary_family_details"]["gov_debt_gdp"]["deciding_validation_mode"], "time_block")
+        self.assertEqual(res["verdict_table"]["gov_debt_gdp"]["verdict_bh_primary"], "Gain shown")
+        # Planted null family (`shares_payouts`) MUST NOT be 'Gain shown'!
+        self.assertNotEqual(res["verdict_table"]["shares_payouts"]["verdict_bh_primary"], "Gain shown")
+        # Section 7.5 ladder MUST cross-verify cleanly with real rows_equal_to_best.py!
+        s75 = res["section75_selection"].get("us_sec_covered_scope")
+        self.assertIsNotNone(s75)
+        self.assertEqual(s75["status"], "ok")
+        self.assertTrue(s75["rows_equal_to_best_verification"]["tool_verified"])
+        self.assertTrue(s75["rows_equal_to_best_verification"]["matches_core_scoring"])
+
+        # Planted broken positive control (pure noise lag1_w_gap) MUST trigger mandatory gate halt!
+        broken_rows = [dict(r, lag1_w_gap=f"{float(rng.standard_normal()):.6f}") for r in sim_rows]
+        res_halt = evaluate_family_battery(
+            broken_rows,
+            entity_master,
+            tier="tier1",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["investment"],
+            master_seed="20261211",
+            n1_placebo=50,
+            k_max=3,
+            n_total_override=80,
+            run_section75=False,
+        )
+        self.assertEqual(res_halt["status"], "HALTED_POSITIVE_CONTROL_FAILED")
+
+        # Locked test row leaked into evaluate_family_battery MUST raise LockViolationError!
+        leaked_rows = list(sim_rows)
+        leaked_rows[0] = dict(leaked_rows[0], side="locked_test_company")
+        with self.assertRaises(LockViolationError):
+            evaluate_family_battery(leaked_rows, entity_master, tier="tier1", cutoff_month="2018-12", primary_family_ids=["investment"])
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "Requires Python 3.14.X scientific environment with numpy and scipy")
+    def test_evaluate_value_ar1_placebo_persistence_and_grid_bayes_pooling_simulated(self):
+        # SIMULATED AR(1) placebo persistence & real-correlation check (Plan Section 18 item 4)
+        rng = _NP_CHECK.random.default_rng(20261214)
+        T = 180
+        months = [add_months("2004-01", k) for k in range(T)]
+        x = _NP_CHECK.zeros((T, 1))
+        for t in range(1, T):
+            x[t, 0] = 0.88 * x[t - 1, 0] + math.sqrt(1.0 - 0.88 ** 2) * rng.standard_normal()
+        ar1_p = fit_economy_ar1_params(x, ["US"] * T, months)
+        chunk, diag = generate_economy_ar1_placebo_chunk(ar1_p, ["US"] * T, months, rng, 150)
+        self.assertEqual(chunk.shape, (150, T, 1))
+        self.assertLess(diag["max_abs_rho_diff"], 0.08)
+        self.assertLess(abs(diag["mean_corr_with_real"]), 0.12)
+
+        # Adaptive Grid-Bayes pooling + LOO transfer + G1-23 coverage check on SIMULATED stratum SEs
+        s_recs = [
+            {"stratum_id": "S00", "theta_hat": 0.025, "se": 0.005},
+            {"stratum_id": "S02", "theta_hat": 0.018, "se": 0.006},
+            {"stratum_id": "S04", "theta_hat": 0.032, "se": 0.007},
+            {"stratum_id": "S05", "theta_hat": 0.012, "se": 0.010},
+        ]
+        pool = compute_adaptive_grid_bayes_pooling(s_recs, delta_min=0.0043)
+        self.assertEqual(pool["status"], "ok")
+        self.assertLess(pool["unsampled_q05"], pool["unsampled_q25"])
+        self.assertLess(pool["unsampled_q25"], pool["unsampled_q50"])
+        self.assertLess(pool["unsampled_q50"], pool["unsampled_q75"])
+        self.assertLess(pool["unsampled_q75"], pool["unsampled_q95"])
+        self.assertEqual(len(pool["leave_one_out_transfer"]), 4)
+        # Shrinkage pulls extreme S04 (0.032) downward toward the common mean
+        s04_shrunk = next(r["pooled_theta_hat"] for r in pool["shrunk_per_stratum"] if r["stratum_id"] == "S04")
+        self.assertLess(s04_shrunk, 0.032)
+
+        cov = verify_g1_23_coverage_on_ses(
+            [0.005, 0.006, 0.007, 0.010, 0.008, 0.009],
+            tau_grid=(0.005, 0.030, 0.100),
+            draws=1_500,
+            bar=0.88,
+            master_seed="20261211",
+        )
+        self.assertEqual(cov["status"], "SIMULATED_COVERAGE_CHECK")
+        self.assertTrue(cov["passes_bar"], msg=cov)
 
 
 if __name__ == "__main__":

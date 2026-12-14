@@ -149,20 +149,22 @@ def compute_ipw_company_mean_score(entry_log10_scores_by_company, draw_prob_by_c
     """
     company_means = {}
     weights = {}
-    for cid, scores in entry_log10_scores_by_company.items():
+    for cid in sorted(entry_log10_scores_by_company):
+        scores = entry_log10_scores_by_company[cid]
         if not scores:
             continue
         p = float(draw_prob_by_company[cid])
         if p <= 0.0 or p > 1.0:
             raise ValueError(f"Invalid draw probability {p!r} for company {cid!r}")
-        company_means[cid] = sum(float(x) for x in scores) / len(scores)
+        company_means[cid] = math.fsum(float(x) for x in scores) / len(scores)
         weights[cid] = 1.0 / p
     if not company_means:
         raise ValueError("No scored companies provided")
-    w_sum = sum(weights.values())
-    w_sq_sum = sum(w * w for w in weights.values())
-    ipw_score = sum(weights[c] * company_means[c] for c in company_means) / w_sum
-    equal_company_score = sum(company_means.values()) / len(company_means)
+    ordered_ids = sorted(company_means)
+    w_sum = math.fsum(weights[c] for c in ordered_ids)
+    w_sq_sum = math.fsum(weights[c] * weights[c] for c in ordered_ids)
+    ipw_score = math.fsum(weights[c] * company_means[c] for c in ordered_ids) / w_sum
+    equal_company_score = math.fsum(company_means[c] for c in ordered_ids) / len(ordered_ids)
     n_eff_kish = (w_sum * w_sum) / w_sq_sum
     return {
         "ipw_company_mean_score": ipw_score,
@@ -199,9 +201,9 @@ def compute_paired_score_difference_se(company_means_candidate, company_means_be
         raise ValueError(f"Need at least 2 common companies for paired SE, got {n}")
     diffs = [float(company_means_candidate[c]) - float(company_means_best[c]) for c in common]
     weights = [1.0 / float(draw_prob_by_company[c]) for c in common]
-    w_sum = sum(weights)
-    d_hat = sum(w * d for w, d in zip(weights, diffs)) / w_sum
-    var_hat = (n / (n - 1.0)) * sum(((w / w_sum) ** 2) * ((d - d_hat) ** 2) for w, d in zip(weights, diffs))
+    w_sum = math.fsum(weights)
+    d_hat = math.fsum(w * d for w, d in zip(weights, diffs)) / w_sum
+    var_hat = (n / (n - 1.0)) * math.fsum(((w / w_sum) ** 2) * ((d - d_hat) ** 2) for w, d in zip(weights, diffs))
     return {"paired_diff": d_hat, "paired_se": math.sqrt(max(0.0, var_hat)), "n_common_companies": n}
 
 
@@ -237,12 +239,13 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
                 f"(shared={len(cset & ref_company_set)}, cand0_only={len(ref_company_set - cset)}, cand{idx}_only={len(cset - ref_company_set)})"
             )
 
+    ref_company_ids = sorted(ref_company_set)
+    ref_weights = [1.0 / float(draw_prob_by_company[c]) for c in ref_company_ids]
+    ref_w_sum = math.fsum(ref_weights)
     scored = []
     for rec in candidate_records:
         cmeans = rec["company_means"]
-        weights = {c: 1.0 / float(draw_prob_by_company[c]) for c in ref_company_set}
-        w_sum = sum(weights.values())
-        ipw_score = sum(weights[c] * float(cmeans[c]) for c in ref_company_set) / w_sum
+        ipw_score = math.fsum(w * float(cmeans[c]) for c, w in zip(ref_company_ids, ref_weights)) / ref_w_sum
         scored.append({
             "model_id": str(rec["model_id"]),
             "cost_rank": float(rec["cost_rank"]),
@@ -298,17 +301,20 @@ def select_winner_cheapest_within_50pct_bound(candidate_records, draw_prob_by_co
 
 
 def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_level_text="0.10", dependence_mode="bh"):
-    """Exact rational/integer Benjamini-Hochberg ('bh') or Benjamini-Yekutieli ('by') step-up procedure over placebo p-values (b_i + 1) / (N_copies + 1).
+    """Exact rational/integer Benjamini-Hochberg ('bh') or Benjamini-Yekutieli ('by') step-up procedure over placebo p-values (b_i + 1) / (N_i + 1).
 
+    `n_placebo_copies` may be either a single positive integer (shared across all tests) or a mapping `{test_id: int}` (supporting two-step placebo schedules where early-stopped tests use N1=200 and expanded tests use N_total).
     Eliminates all IEEE-754 floating-point tie failures (where double precision misjudges 80/5,340 exact ties at N_total = 10*m - 1) by comparing exact `Fraction` inequalities:
-      Fraction(b_i + 1, N_copies + 1) <= Fraction(rank, m) * Fraction(fdr_level_text) / harmonic_divisor
+      Fraction(b_i + 1, N_i + 1) <= Fraction(rank, m) * Fraction(fdr_level_text) / harmonic_divisor
     where `harmonic_divisor = Fraction(1)` for 'bh' (assumes independence/PRDS) and `sum(Fraction(1, j) for j in 1..m)` for 'by' (valid under arbitrary dependence). Pure function.
     """
     if not exceedance_counts_by_test:
         raise ValueError("exceedance_counts_by_test must be non-empty")
-    n_copies = int(n_placebo_copies)
-    if n_copies < 1:
-        raise ValueError(f"n_placebo_copies must be >= 1, got {n_copies}")
+    per_test_n = isinstance(n_placebo_copies, dict)
+    if not per_test_n:
+        n_copies_shared = int(n_placebo_copies)
+        if n_copies_shared < 1:
+            raise ValueError(f"n_placebo_copies must be >= 1, got {n_copies_shared}")
     if dependence_mode not in ("bh", "by"):
         raise ValueError(f"dependence_mode must be 'bh' or 'by', got {dependence_mode!r}")
 
@@ -317,12 +323,22 @@ def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_le
         raise ValueError(f"fdr_level_text must lie in (0, 1], got {fdr_level_text!r}")
 
     items = []
+    n_used_by_test = {}
     for test_id, b_raw in exceedance_counts_by_test.items():
+        if per_test_n:
+            if test_id not in n_placebo_copies:
+                raise ValueError(f"Missing n_placebo_copies entry for test_id {test_id!r}")
+            n_i = int(n_placebo_copies[test_id])
+            if n_i < 1:
+                raise ValueError(f"n_placebo_copies[{test_id!r}] must be >= 1, got {n_i}")
+        else:
+            n_i = n_copies_shared
         b = int(b_raw)
-        if b < 0 or b > n_copies:
-            raise ValueError(f"Exceedance count for {test_id!r} must lie in [0, {n_copies}], got {b}")
-        p_frac = Fraction(b + 1, n_copies + 1)
-        items.append((p_frac, str(test_id), b))
+        if b < 0 or b > n_i:
+            raise ValueError(f"Exceedance count for {test_id!r} must lie in [0, {n_i}], got {b}")
+        p_frac = Fraction(b + 1, n_i + 1)
+        items.append((p_frac, str(test_id), b, n_i))
+        n_used_by_test[str(test_id)] = n_i
 
     m = len(items)
     items.sort(key=lambda t: (t[0], t[1]))
@@ -330,7 +346,7 @@ def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_le
 
     max_passing_rank = 0
     rows = []
-    for rank, (p_frac, test_id, b) in enumerate(items, start=1):
+    for rank, (p_frac, test_id, b, n_i) in enumerate(items, start=1):
         thresh_frac = Fraction(rank, m) * q_frac / harmonic_divisor
         at_or_below = p_frac <= thresh_frac
         if at_or_below:
@@ -339,6 +355,7 @@ def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_le
             "test_id": test_id,
             "rank": rank,
             "exceedance_count_b": b,
+            "n_placebo_copies": n_i,
             "p_value_exact": f"{p_frac.numerator}/{p_frac.denominator}",
             "p_value_float": float(p_frac),
             "threshold_exact": f"{thresh_frac.numerator}/{thresh_frac.denominator}",
@@ -353,7 +370,7 @@ def evaluate_bh_fdr_exact(exceedance_counts_by_test, n_placebo_copies, *, fdr_le
         "dependence_mode": dependence_mode,
         "fdr_level_text": str(fdr_level_text),
         "n_tests_m": m,
-        "n_placebo_copies": n_copies,
+        "n_placebo_copies": (n_used_by_test if per_test_n else n_copies_shared),
         "harmonic_divisor_float": float(harmonic_divisor),
         "max_passing_rank": max_passing_rank,
         "n_rejected": max_passing_rank,
@@ -372,6 +389,6 @@ def compute_log_return_mae_rmse_pct(predicted_values, actual_values):
     sq_errs = [((p - a) * 100.0) ** 2 for p, a in zip(preds, acts)]
     return {
         "n_entries": len(preds),
-        "mae_log_return_pct_pts": sum(abs_errs) / len(abs_errs),
-        "rmse_log_return_pct_pts": math.sqrt(sum(sq_errs) / len(sq_errs)),
+        "mae_log_return_pct_pts": math.fsum(abs_errs) / len(abs_errs),
+        "rmse_log_return_pct_pts": math.sqrt(math.fsum(sq_errs) / len(sq_errs)),
     }

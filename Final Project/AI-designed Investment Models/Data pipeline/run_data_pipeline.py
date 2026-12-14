@@ -28,6 +28,8 @@ from stages.stage0 import (
 )
 from stages.stage1 import run_census_frame
 from stages.stage2 import run_census_measures
+from stages.stage3_align import run_align_entries
+from stages.stage3_evaluate import run_evaluate_value
 from stages.stage3_lock_and_fetch import run_draw_samples, run_fetch_batch_1, run_lock_splits
 
 ALL_SEGMENTS = (
@@ -138,6 +140,7 @@ def load_effective_config(args):
         "pre_stage0_decisions": cfg.get("pre_stage0_decisions", {}),
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
+        "d02_preregistration": cfg.get("d02_preregistration"),
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
@@ -173,6 +176,10 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
         return run_draw_samples(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "fetch-batch-1":
         return run_fetch_batch_1(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "align-entries":
+        return run_align_entries(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "evaluate-value":
+        return run_evaluate_value(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)
     if segment_name == "replay-run":

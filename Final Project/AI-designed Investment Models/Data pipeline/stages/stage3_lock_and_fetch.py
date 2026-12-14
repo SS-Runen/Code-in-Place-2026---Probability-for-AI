@@ -668,44 +668,92 @@ def _year_bounds_for_tw_entity(row, start_year_floor=2004, end_year_cap=2026):
     return list(range(s_yr, e_yr + 1))
 
 
+def find_reused_primary_symbols(entity_master_rows):
+    """Identifies `(jurisdiction_exchange, primary_symbol_upper)` keys shared by >1 legal issuer in `entity_master_rows` (e.g., 13 recycled US tickers including 5 cross-side pairs). Pure function."""
+    grouped = {}
+    for row in entity_master_rows:
+        jx = str(row.get("jurisdiction_exchange", "")).strip().upper()
+        sym = str(row.get("primary_symbol", "")).strip().upper()
+        if not jx or not sym:
+            continue
+        grouped.setdefault((jx, sym), []).append(row)
+    return {
+        k: sorted(rows, key=lambda r: str(r.get("entity_id", "")))
+        for k, rows in grouped.items()
+        if len(rows) > 1
+    }
+
+
+def _extract_row_symbols(row):
+    """Returns normalized non-empty uppercase symbols from both `primary_symbol` and `all_symbols`. Pure function."""
+    syms = set()
+    p = str(row.get("primary_symbol", "")).strip().upper()
+    if p:
+        syms.add(p)
+    raw_all = str(row.get("all_symbols", "") or "")
+    for sep in ("|", ",", ";"):
+        raw_all = raw_all.replace(sep, " ")
+    for tok in raw_all.split():
+        cleaned = tok.strip().upper()
+        if cleaned:
+            syms.add(cleaned)
+    return syms
+
+
 def count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows):
     """Dynamically audits fetched TWSE FMSRFK and Alpha Vantage US price files on disk against frozen `entity_master_rows` (fixes S-4).
 
-    Never relies on a hardcoded zero; inspects actual filenames in `tw_fms_dir` and `av_us_dir` and maps each symbol to its frozen `side`.
-    Returns dict(tw_companies_on_disk, us_companies_on_disk, locked_test_companies_touched, unknown_symbols_on_disk). Pure given directory state.
+    Inspects BOTH `primary_symbol` and secondary `all_symbols` for every entity. If a symbol on disk maps to ANY `locked_test_company`
+    (including recycled symbols shared across sides), it increments `locked_test_companies_touched`; symbols absent from `entity_master_rows`
+    increment `unknown_symbols_on_disk`. Pure given directory state.
     """
-    tw_side_by_sym = {
-        str(r["primary_symbol"]).strip(): str(r["side"]).strip()
-        for r in entity_master_rows
-        if r.get("jurisdiction_exchange") == "TW"
-    }
-    us_side_by_sym = {
-        str(r["primary_symbol"]).strip(): str(r["side"]).strip()
-        for r in entity_master_rows
-        if r.get("jurisdiction_exchange") == "US"
-    }
-    tw_syms = sorted({p.stem.split("_")[0] for p in Path(tw_fms_dir).glob("*.json")}) if Path(tw_fms_dir).is_dir() else []
-    us_syms = sorted({p.name.replace("_monthly_adj.json", "") for p in Path(av_us_dir).glob("*_monthly_adj.json")}) if Path(av_us_dir).is_dir() else []
+    tw_sides_by_sym = {}
+    us_sides_by_sym = {}
+    for r in entity_master_rows:
+        jx = str(r.get("jurisdiction_exchange", "")).strip().upper()
+        side = str(r.get("side", "")).strip()
+        target_map = tw_sides_by_sym if jx == "TW" else (us_sides_by_sym if jx == "US" else None)
+        if target_map is None:
+            continue
+        for sym in _extract_row_symbols(r):
+            target_map.setdefault(sym, set()).add(side)
+
+    tw_syms = sorted({p.stem.split("_")[0].strip().upper() for p in Path(tw_fms_dir).glob("*.json")}) if Path(tw_fms_dir).is_dir() else []
+    us_syms = sorted(
+        {
+            p.name.replace("_monthly_adj.json", "").replace("_splits.json", "").strip().upper()
+            for p in Path(av_us_dir).glob("*.json")
+            if p.name.endswith("_monthly_adj.json") or p.name.endswith("_splits.json")
+        }
+    ) if Path(av_us_dir).is_dir() else []
 
     locked_touched = 0
     unknown = 0
+    unknown_list = []
+    locked_list = []
     for sym in tw_syms:
-        side = tw_side_by_sym.get(sym)
-        if side is None:
+        sides = tw_sides_by_sym.get(sym)
+        if not sides:
             unknown += 1
-        elif side != "train_company":
+            unknown_list.append(f"TW:{sym}")
+        elif any(s != "train_company" for s in sides):
             locked_touched += 1
+            locked_list.append(f"TW:{sym}")
     for sym in us_syms:
-        side = us_side_by_sym.get(sym)
-        if side is None:
+        sides = us_sides_by_sym.get(sym)
+        if not sides:
             unknown += 1
-        elif side != "train_company":
+            unknown_list.append(f"US:{sym}")
+        elif any(s != "train_company" for s in sides):
             locked_touched += 1
+            locked_list.append(f"US:{sym}")
     return {
         "tw_companies_on_disk": len(tw_syms),
         "us_companies_on_disk": len(us_syms),
         "locked_test_companies_touched": locked_touched,
         "unknown_symbols_on_disk": unknown,
+        "locked_symbols_detected": locked_list,
+        "unknown_symbols_detected": unknown_list,
     }
 
 
@@ -763,8 +811,19 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     tw_twt_dir = raw_stage3 / "twse_twt49u"
     tw_fms_dir = raw_stage3 / "twse_fmsrfk"
     av_us_dir = raw_stage3 / "av_us"
+    reused_primary_symbols = find_reused_primary_symbols(entity_master_rows)
+
     for d in (tw_twt_dir, tw_fms_dir, av_us_dir):
         d.mkdir(parents=True, exist_ok=True)
+
+    # Pre-fetch fail-closed disk lock audit (checks both primary_symbol and all_symbols; refuses locked-test or unknown files BEFORE any request)
+    pre_lock_audit = count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows)
+    if pre_lock_audit["locked_test_companies_touched"] > 0 or pre_lock_audit["unknown_symbols_on_disk"] > 0:
+        raise LockViolationError(
+            f"Refused pre-fetch: disk audit detected locked_test={pre_lock_audit['locked_test_companies_touched']} "
+            f"({pre_lock_audit['locked_symbols_detected']}), unknown={pre_lock_audit['unknown_symbols_on_disk']} "
+            f"({pre_lock_audit['unknown_symbols_detected']}) under {raw_stage3}"
+        )
 
     last_by_host = {}
     requests_sent = 0
@@ -776,6 +835,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     tw_companies_processed = 0
     us_companies_fetched = 0
     us_companies_retained = 0
+    us_skipped_reused_symbol_guard = 0
     us_av_calls_sent = 0
     av_stopped_quota = False
     offline_hit = ""
@@ -822,12 +882,22 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         return "fetched", res["http_status"], res["bytes"], exhausted
 
     # Phase A: TWSE Full-Market Annual Ex-Rights / Splits (TWT49U 2003-05-05..2026-12-31; TWSE earliest date is ROC 92/05/05)
+    tw_pause = max(2.0, float(registry["twse_taiwan"].get("min_pause_seconds") or 2.0))
+    av_pause = max(1.5, float(registry["alpha_vantage"].get("min_pause_seconds") or 1.5))
     if do_tw:
         for yr in range(2003, 2027):
             dest = tw_twt_dir / f"twt49u_{yr}.json"
+            if yr == 2003 and dest.is_file() and not overwrite:
+                # If legacy 2003-01-01 error payload exists, save clean 2003-05-05 fetch beside it without violating PRE-2 retain-by-default
+                try:
+                    existing_doc = json.loads(dest.read_text(encoding="utf-8"))
+                    if existing_doc.get("stat") != "OK":
+                        dest = tw_twt_dir / "twt49u_2003_20030505.json"
+                except Exception:
+                    dest = tw_twt_dir / "twt49u_2003_20030505.json"
             start_dt = "20030505" if yr == 2003 else f"{yr}0101"
             url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={start_dt}&endDate={yr}1231&response=json"
-            action, status, _, _ = _paced_fetch("twse_taiwan", url, dest, 2.2, f"Stage 3 TWSE full-market TWT49U ex-rights/splits ({yr})")
+            action, status, _, _ = _paced_fetch("twse_taiwan", url, dest, tw_pause, f"Stage 3 TWSE full-market TWT49U ex-rights/splits ({yr})")
             if action == "offline":
                 print(f"stopped\toffline_dns_failure\t{offline_hit}")
                 return 1
@@ -837,7 +907,11 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 tw_twt_fetched += 1
 
         # Phase B: TWSE Drawn Training-Side Monthly Prices (FMSRFK)
-        tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW"][:max_tw_companies]
+        entity_filter = set(config.get("entities") or [])
+        if entity_filter:
+            tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW" and r["entity_id"] in entity_filter]
+        else:
+            tw_rows = [r for r in batch1_rows if r["jurisdiction_exchange"] == "TW"][:max_tw_companies]
         for row in tw_rows:
             code = row["primary_symbol"].strip()
             years = _year_bounds_for_tw_entity(row, start_year_floor=tw_start_year, end_year_cap=2026)
@@ -848,7 +922,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                     "twse_taiwan",
                     url,
                     dest,
-                    2.5,
+                    tw_pause,
                     f"Stage 3 TWSE train FMSRFK {row['entity_id']} ({yr})",
                 )
                 if action == "offline":
@@ -876,6 +950,10 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         fetched_this_run = 0
         for row in us_rows:
             sym = row["primary_symbol"].strip()
+            if ("US", sym.upper()) in reused_primary_symbols:
+                # Fail-closed guard (D-10): never query Alpha Vantage by bare ticker when 2 legal issuers share the symbol
+                us_skipped_reused_symbol_guard += 1
+                continue
             adj_dest = av_us_dir / f"{sym}_monthly_adj.json"
             spl_dest = av_us_dir / f"{sym}_splits.json"
             both_present = (
@@ -905,7 +983,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                     "alpha_vantage",
                     url,
                     dest_p,
-                    1.6,
+                    av_pause,
                     f"Stage 3 AV train {row['entity_id']} ({tag}; keep-private)",
                     secret_values=(av_key,),
                 )
@@ -924,9 +1002,11 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             us_companies_fetched += 1
 
     disk_lock_audit = count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows)
-    if disk_lock_audit["locked_test_companies_touched"] > 0:
+    if disk_lock_audit["locked_test_companies_touched"] > 0 or disk_lock_audit["unknown_symbols_on_disk"] > 0:
         raise LockViolationError(
-            f"Refused: dynamic disk audit detected {disk_lock_audit['locked_test_companies_touched']} non-train price file(s) under {raw_stage3}"
+            f"Refused post-fetch: dynamic disk audit detected locked_test={disk_lock_audit['locked_test_companies_touched']} "
+            f"({disk_lock_audit['locked_symbols_detected']}), unknown={disk_lock_audit['unknown_symbols_on_disk']} "
+            f"({disk_lock_audit['unknown_symbols_detected']}) under {raw_stage3}"
         )
 
     master_seed = str(
@@ -944,9 +1024,11 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_monthly_rows_total": tw_fms_ok_rows,
         "us_companies_fetched_now": us_companies_fetched,
         "us_companies_retained": us_companies_retained,
+        "us_skipped_reused_symbol_guard": us_skipped_reused_symbol_guard,
         "us_av_calls_sent_now": us_av_calls_sent,
         "av_stopped_daily_cap": str(av_stopped_quota),
         "locked_test_companies_touched": disk_lock_audit["locked_test_companies_touched"],
+        "unknown_symbols_on_disk": disk_lock_audit["unknown_symbols_on_disk"],
         "dynamically_counted_tw_companies_on_disk": disk_lock_audit["tw_companies_on_disk"],
         "dynamically_counted_us_companies_on_disk": disk_lock_audit["us_companies_on_disk"],
         "requests_sent": requests_sent,

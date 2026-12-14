@@ -1,34 +1,33 @@
-# Replication and Independent Review Guide (Stages 0–3 Checkpoint 2)
+# Replication and Independent Review Guide (Stages 0–3 Alignment)
 
-This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0, 1, 2, Gate 1 (`G1-07`, `G1-19`, `G1-21`), `lock-splits`, `draw-samples`, and Stage 3 Checkpoint 2.
+This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0, 1, 2, Gate 1 (`G1-07`, `G1-19`, `G1-21`), `lock-splits`, `draw-samples`, `fetch-batch-1`, `align-entries`, and the `SIMULATED`-calibrated `evaluate-value` stage.
 
 ---
 
 ## 1. Exact Offline Verification Commands (Zero Network, Zero Paid Keys)
 
-Run from the repository root using bytecode-free isolated Python (`-I -B`):
+Run from the repository root on Linux using the project's canonical isolated bytecode-free Python **`3.14.X`** (`~/Downloads/python_venv/.venv-3.14/bin/python -I -B`, standardized by student decision on 2026-12-14):
 
-1. **Unit tests on SIMULATED / MADE-UP fixtures (`33` tests, `< 1s`):**
+1. **Unit & `SIMULATED` calibration tests on SIMULATED / MADE-UP fixtures (`45` tests, `~2.4s`):**
    ```bash
-   python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
    ```
-   *(Verified identically under both sandbox `/usr/bin/python3 -I -B` `3.10.12` and project Python `3.14.10 -I -B`; `0` diffs on Gate 1 split/draws across both versions.)*
 2. **Pipeline safety/contract self-checks (`14/14`) and exact file-catalog bijection (`build-catalog --check`):**
    ```bash
-   python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py" --segments verify-pipeline,build-catalog --check
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py" --segments verify-pipeline,build-catalog --check
    ```
 3. **Plan Version 4 numerical check program (pure math / SIMULATED data):**
    ```bash
-   python3 -I -B "Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_4_reconciled_checks.py" --segments all
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_4_reconciled_checks.py" --segments all
    ```
 4. **APA 7th edition citation & reference verification (`0` findings on both files):**
    ```bash
-   python3 -I -B "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/check_reference_list.py" "Final Project/AI-designed Investment Models/Data Sources.md"
-   python3 -I -B "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/check_reference_list.py" "Final Project/AI-designed Investment Models/Data pipeline/Stage2_Research_Register.md"
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/check_reference_list.py" "Final Project/AI-designed Investment Models/Data Sources.md"
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/check_reference_list.py" "Final Project/AI-designed Investment Models/Data pipeline/Stage2_Research_Register.md"
    ```
 5. **Full offline empirical corroboration & byte-for-byte replay against committed snapshot** *(requires local git-ignored `Data Downloads/Pipeline data/raw/` and `processed/` caches populated by Stages 0–3)*:
    ```bash
-   python3 -I -B "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py" --verify-snapshot
+   ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py" --verify-snapshot
    ```
 
 ---
@@ -37,7 +36,7 @@ Run from the repository root using bytecode-free isolated Python (`-I -B`):
 
 | File | What It Lets a Reviewer Verify |
 | :- | :- |
-| `reproducible_claims_audit_output.json` | Complete deterministic JSON output of `verify_reproducible_claims.py` covering all 5 claim groups: Stage 0 registry/probes (`21/22` OK + `bea_dataset_list` missing key), Stage 1 frame (`11,681` issuers, `4,393` excluded US derivatives) & all 4 `G1-07` diversity cuts, Stage 2 `37/37` datasets & `0/12` BLS-vs-DBnomics check, complete `G1-21` 20-currency & 5-US-deflator stability audit (including full 16-currency Tier-2 distribution: min `0.38%`, Q1 `0.54%`, median `0.74%`, Q3 `0.89%`, max `2.15%`), Fed H.6 `M1`/`M2` break, BIS `WS_TC` credit breaks, 1,001-CIK SEC XBRL ASC 842 & ASC 606 tag counts, exact 0-diff Gate 1 lock/draw replay, and dynamically counted Stage 3 Checkpoint 2 fetches (`0` locked test companies fetched, `3,568` training monthly rows, `0` equal high/low rows). |
+| `reproducible_claims_audit_output.json` | Complete deterministic JSON output of `verify_reproducible_claims.py` (generated and verified byte-for-byte on Python `3.14.10`) covering all 5 claim groups: Stage 0 registry/probes (`21/22` OK + `bea_dataset_list` missing key), Stage 1 frame (`11,681` issuers, `4,393` excluded US derivatives) & all 4 `G1-07` diversity cuts, Stage 2 `37/37` datasets & `0/12` BLS-vs-DBnomics check, complete `G1-21` 20-currency & 5-US-deflator stability audit (full 16-currency Tier-2 distribution: min `0.38%`, Q1 `0.54%`, median `0.74%`, Q3 `0.89%`, max `2.15%`), Fed H.6 `M1`/`M2` break, BIS `WS_TC` credit breaks, 1,001-CIK SEC XBRL ASC 842 & ASC 606 tag counts, exact 0-diff Gate 1 lock/draw replay, dynamically counted Stage 3 fetches (`0` locked test companies, `0` unknown symbols, `24/24` `TWT49U` years OK with `19,112` events, `141` usable training companies = `120` TW across all 4 TW strata at `n_min=30` each + `21` US), and Stage 3 `align-entries` aggregate counts (`25,078` monthly entries, `100,312` Tier 2 horizon rows, `16` dropped `2026-12` bars, `266` intra-month split H/L flags). |
 | `split_manifest_v1.json` | Exact frozen Gate 1 manifest (`26` strata, `9,344` train, `2,337` locked test, `min_locked_test_in_any_stratum = 33`, `min_train_in_any_stratum = 130`, master seed `20261211`, and SHA-256 hashes of `entity_catalog_unsplit.tsv`, `entity_master_v1.tsv`, `calendar_master_v1.tsv`, and `gate1_parameters_v1.json`). |
 | `opening_ledger.tsv` | Immutable Gate 1 lock creation ledger entry (`LOCK_CREATED_GATE1`, authorized by Entries `161, 163`). |
 | `stage0_endpoint_probe_report.tsv` | Schema-only Stage 0 endpoint probe table (`22` probes: HTTP statuses, byte counts, row counts, date spans, field names; zero individual prices). |

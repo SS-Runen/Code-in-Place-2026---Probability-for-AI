@@ -164,12 +164,22 @@ def expand_annual_index_to_monthly_log_linear(annual_index, start_ym="2000-01", 
 
 
 def annual_average_from_monthly(monthly_series, year):
-    """Computes arithmetic mean over all observed months in `year`. Returns None if fewer than 6 months observed. Pure function."""
+    """Computes arithmetic mean over all observed months in `year` using exact `math.fsum` for cross-Python bit parity. Returns None if fewer than 6 months observed. Pure function."""
     prefix = f"{year:04d}-"
-    vals = [v for k, v in monthly_series.items() if k.startswith(prefix) and v > 0.0]
+    vals = [monthly_series[k] for k in sorted(monthly_series) if k.startswith(prefix) and monthly_series[k] > 0.0]
     if len(vals) < 6:
         return None
-    return sum(vals) / len(vals)
+    return math.fsum(vals) / len(vals)
+
+
+def _sample_stdev_fsum(values):
+    """Computes exact-fsum two-pass sample standard deviation (ddof=1) for bit-exact parity across Python 3.10 and 3.14. Pure function."""
+    n = len(values)
+    if n < 2:
+        return math.nan
+    mean = math.fsum(values) / n
+    ss = math.fsum((x - mean) ** 2 for x in values)
+    return math.sqrt(max(0.0, ss / (n - 1)))
 
 
 def compute_log_series_distortion_metrics(log_series_by_month):
@@ -205,8 +215,8 @@ def compute_log_series_distortion_metrics(log_series_by_month):
 
     p2t_log = max(vals) - min(vals)
     p2t_pct = (math.exp(p2t_log) - 1.0) * 100.0
-    mean_jan = (sum(jan_abs) / len(jan_abs)) if jan_abs else 0.0
-    mean_non_jan = (sum(non_jan_abs) / len(non_jan_abs)) if non_jan_abs else 0.0
+    mean_jan = (math.fsum(jan_abs) / len(jan_abs)) if jan_abs else 0.0
+    mean_non_jan = (math.fsum(non_jan_abs) / len(non_jan_abs)) if non_jan_abs else 0.0
     if mean_non_jan > 1e-12:
         jan_ratio = mean_jan / mean_non_jan
     elif mean_jan <= 1e-12 and jan_abs and non_jan_abs:
@@ -216,10 +226,10 @@ def compute_log_series_distortion_metrics(log_series_by_month):
     return {
         "n_months": n,
         "status": "ok",
-        "std_1m_pct": (statistics.stdev(d1) * 100.0) if len(d1) >= 2 else math.nan,
-        "std_12m_pct": (statistics.stdev(d12) * 100.0) if len(d12) >= 2 else math.nan,
-        "std_60m_pct": (statistics.stdev(d60) * 100.0) if len(d60) >= 2 else math.nan,
-        "mean_abs_12m_pct": (sum(abs(x) for x in d12) / len(d12) * 100.0) if d12 else math.nan,
+        "std_1m_pct": (_sample_stdev_fsum(d1) * 100.0) if len(d1) >= 2 else math.nan,
+        "std_12m_pct": (_sample_stdev_fsum(d12) * 100.0) if len(d12) >= 2 else math.nan,
+        "std_60m_pct": (_sample_stdev_fsum(d60) * 100.0) if len(d60) >= 2 else math.nan,
+        "mean_abs_12m_pct": (math.fsum(abs(x) for x in d12) / len(d12) * 100.0) if d12 else math.nan,
         "max_abs_1m_pct": (max(abs(x) for x in d1) * 100.0) if d1 else math.nan,
         "peak_to_trough_pct": p2t_pct,
         "jan_jump_ratio": jan_ratio,
@@ -456,7 +466,7 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             us_comparison[name] = {
                 "latest_month_on_disk": max(ser) if ser else "",
                 "cum_inflation_2000_01_to_2025_01_pct": round(cum_pct, 2),
-                "monthly_change_std_pct": round(statistics.stdev(d1), 3),
+                "monthly_change_std_pct": round(_sample_stdev_fsum(d1), 3),
                 "max_rel_diff_vs_bls_nsa_pct": round(max_ratio_dev_vs_bls_nsa, 4),
             }
 

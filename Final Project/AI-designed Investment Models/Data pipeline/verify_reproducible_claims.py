@@ -33,6 +33,8 @@ from stages.stage3_lock_and_fetch import (
     build_calendar_master_rows,
     build_locked_entity_master_rows,
     build_stage3_train_sample_draws,
+    count_locked_test_files_on_disk,
+    find_reused_primary_symbols,
 )
 
 MAX_XBRL_MEMBER_BYTES = 25_000_000
@@ -312,18 +314,22 @@ def audit_stage3_checkpoint2_fetches(paths):
     sym_to_em_us = {r["primary_symbol"].strip(): r for r in em_rows if r["jurisdiction_exchange"] == "US"}
     b1_ids = {r["entity_id"] for r in b1_rows}
 
-    # Audit TWT49U files
-    twt_ok = 0
+    # Audit TWT49U files by unique calendar year (recognizing clean twt49u_2003_20030505.json alongside legacy 2003 error file)
+    twt_ok_years = set()
     twt_events = 0
     twt_non_ok = {}
     for p in sorted((raw_s3 / "twse_twt49u").glob("twt49u_*.json")):
-        yr = p.stem.split("_")[-1]
+        parts = p.stem.split("_")
+        yr = parts[1] if len(parts) >= 2 and parts[1].isdigit() else parts[-1]
         doc = json.loads(p.read_text(encoding="utf-8"))
         if doc.get("stat") == "OK" and isinstance(doc.get("data"), list):
-            twt_ok += 1
-            twt_events += len(doc["data"])
-        else:
+            if yr not in twt_ok_years:
+                twt_ok_years.add(yr)
+                twt_events += len(doc["data"])
+            twt_non_ok.pop(yr, None)
+        elif yr not in twt_ok_years:
             twt_non_ok[yr] = doc.get("stat", "")
+    twt_ok = len(twt_ok_years)
 
     # Dynamically inspect actual TWSE FMSRFK files on disk
     tw_syms_on_disk = sorted({p.stem.split("_")[0] for p in (raw_s3 / "twse_fmsrfk").glob("*.json")})
@@ -405,18 +411,26 @@ def audit_stage3_checkpoint2_fetches(paths):
         else:
             us_empty += 1
 
-    # Audit Download index.tsv Stage 3 rows and AV daily total
+    # Audit Download index.tsv Stage 3 rows and AV daily totals by date
     s3_rows = 0
     s3_http_200 = 0
-    av_calls_2026_12_11 = 0
+    av_calls_by_date = {}
     with open(paths["download_index"], encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             if row.get("event_kind") == "stage3_batch1_fetch":
                 s3_rows += 1
                 if row.get("http_status") == "200":
                     s3_http_200 += 1
-            if row.get("source_id") == "alpha_vantage" and str(row.get("requested_at", "")).startswith("2026-12-11") and "/query?" in str(row.get("redacted_url", "")):
-                av_calls_2026_12_11 += 1
+            if row.get("source_id") == "alpha_vantage" and "/query?" in str(row.get("redacted_url", "")):
+                d_prefix = str(row.get("requested_at", ""))[:10]
+                if d_prefix:
+                    av_calls_by_date[d_prefix] = av_calls_by_date.get(d_prefix, 0) + 1
+
+    disk_lock_audit = count_locked_test_files_on_disk(raw_s3 / "twse_fmsrfk", raw_s3 / "av_us", em_rows)
+    reused_syms = find_reused_primary_symbols(em_rows)
+    reused_cross_side = sum(1 for rows_list in reused_syms.values() if len({r["side"] for r in rows_list}) > 1)
+    align_summary_path = paths["processed_dir"] / "aligned_base" / "align_entries_summary.json"
+    align_summary = json.loads(align_summary_path.read_text(encoding="utf-8")) if align_summary_path.is_file() else {}
 
     realized_ipw_summary = {}
     if fetched_entity_ids:
@@ -450,11 +464,15 @@ def audit_stage3_checkpoint2_fetches(paths):
         "total_fetched_monthly_rows_tw_plus_us": tw_total_months + us_total_months,
         "equal_high_low_months_across_fetched_rows": tw_equal_hl_months + us_equal_hl_months,
         "realized_partial_batch_ipw_audit": realized_ipw_summary,
-        "dynamically_verified_locked_test_companies_fetched": tw_locked_test_fetched + us_locked_test_fetched,
+        "dynamically_verified_locked_test_companies_fetched": disk_lock_audit["locked_test_companies_touched"],
+        "dynamically_verified_unknown_symbols_on_disk": disk_lock_audit["unknown_symbols_on_disk"],
         "dynamically_verified_non_batch1_companies_fetched": tw_not_in_batch1 + us_not_in_batch1,
+        "reused_primary_symbols_in_entity_master": len(reused_syms),
+        "reused_primary_symbols_cross_side": reused_cross_side,
         "download_index_stage3_requests": s3_rows,
         "download_index_stage3_http_200": s3_http_200,
-        "alpha_vantage_query_calls_2026_12_11": av_calls_2026_12_11,
+        "alpha_vantage_query_calls_by_date": dict(sorted(av_calls_by_date.items())),
+        "stage3_align_entries_summary": align_summary,
     }
 
 

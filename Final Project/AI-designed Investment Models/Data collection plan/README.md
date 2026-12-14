@@ -2,6 +2,10 @@
 
 Written by the AI (Claude Fable 5.2, main conversation) on 2026-12-07. This folder holds the plan for the data collection of the project in `Final Project/AI-designed Investment Models/` and the programs that produced numbers the plan cites. It holds no data of any provider: the programs use simulated or made-up numbers only.
 
+## State on 2026-12-14
+
+- At the student's explicit instruction on 2026-12-14, `Data collection plan, fourth version, proposed 2026-12-10.md` was brought up to date in place with Group A (`PRE-1`–`PRE-5`) confirmations, frozen Gate 1 decisions (`Data pipeline/gate1_parameters_v1.json`), verified audit errata (`n_eff,corr` vs. `n_eff,Kish`, 61-month example clarification, `12`-item `0.90^12 = 28.2%`, `150/750 = 20.0%` vs `150/730 = 20.5%`, 1,000-world caveat on line 213, 16-currency `G1-21` Tier-2 distribution), Stage 3 real-data split/intra-month H/L and `13`-reused-US-ticker guards, and a new Section 20 governance & open-decisions index (`D-01`–`D-07`, `D-09`, `D-10`). The original untouched approved baseline text (SHA-256 `b014716a22c71dca...`) remains permanently preserved in git commit `3d476af`.
+
 ## State on 2026-12-11
 
 - The student approved the fourth version of the data collection plan (`Data collection plan, fourth version, proposed 2026-12-10.md`, SHA-256 `b014716a22c71dca...`; log entry 149). Per Choice C1 (log entry 142), Version 4 now stands alone as the **approved plan in force**, superseding Version 3 (`Data collection plan, third version, approved 2026-12-07.md`, which was then removed cleanly via `git rm` at the student's order in log entry 153 and remains preserved permanently in git commit `6990397`). The filename and header of the approved Version 4 file remain untouched as the approved baseline text.

@@ -64,6 +64,44 @@ def current_git_working_tree_dirty(repo_root):
     return None
 
 
+def current_git_pipeline_untracked(repo_root):
+    """Returns sorted list of untracked files under `Data pipeline/` via git (respecting .gitignore; never accesses Secrets/), or None if git is unavailable."""
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain", "--", "Final Project/AI-designed Investment Models/Data pipeline"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if proc.returncode == 0:
+            untracked = []
+            for line in proc.stdout.splitlines():
+                if line.startswith("?? "):
+                    untracked.append(line[3:].strip().strip('"'))
+            return sorted(untracked)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def hash_pipeline_code_files(repo_root):
+    """Computes a single deterministic SHA-256 digest over all sorted `.py` files under `Data pipeline/` (bounded streaming; excludes `__pycache__`, never touches Secrets/)."""
+    pipeline_dir = Path(repo_root).resolve() / "Final Project" / "AI-designed Investment Models" / "Data pipeline"
+    if not pipeline_dir.is_dir():
+        return ""
+    combined = hashlib.sha256()
+    py_files = sorted(
+        p for p in pipeline_dir.rglob("*.py")
+        if p.is_file() and "__pycache__" not in p.parts
+    )
+    for p in py_files:
+        rel = p.relative_to(pipeline_dir).as_posix()
+        combined.update(f"{rel}\t{sha256_file(p)}\n".encode("utf-8"))
+    return combined.hexdigest()
+
+
 def build_run_record_dict(
     *,
     segment,
@@ -89,6 +127,7 @@ def build_run_record_dict(
                 result[rel] = sha256_file(p)
         return result
 
+    untracked_pipeline = current_git_pipeline_untracked(root)
     record = {
         "schema_version": "run_record_v2",
         "segment": segment,
@@ -97,6 +136,8 @@ def build_run_record_dict(
         "seed_text": str(seed_text),
         "git_commit": current_git_commit(root),
         "git_working_tree_dirty": current_git_working_tree_dirty(root),
+        "git_untracked_pipeline_code": untracked_pipeline,
+        "pipeline_code_sha256": hash_pipeline_code_files(root),
         "python_version": sys.version.split()[0],
         "python_isolated": bool(sys.flags.isolated),
         "python_dont_write_bytecode": bool(sys.flags.dont_write_bytecode),
@@ -149,7 +190,16 @@ def compare_run_records_for_replay(expected_record, replayed_record):
     """
     differences = []
     env_warnings = []
-    for env_key in ("python_version", "python_isolated", "python_dont_write_bytecode", "platform", "git_commit", "git_working_tree_dirty"):
+    for env_key in (
+        "python_version",
+        "python_isolated",
+        "python_dont_write_bytecode",
+        "platform",
+        "git_commit",
+        "git_working_tree_dirty",
+        "git_untracked_pipeline_code",
+        "pipeline_code_sha256",
+    ):
         if expected_record.get(env_key) != replayed_record.get(env_key):
             env_warnings.append(f"{env_key} differs: expected={expected_record.get(env_key)!r}, replayed={replayed_record.get(env_key)!r}")
     for check_key in ("segment", "seed_text", "parameters_sha256", "inputs_sha256", "outputs_sha256", "summary"):
