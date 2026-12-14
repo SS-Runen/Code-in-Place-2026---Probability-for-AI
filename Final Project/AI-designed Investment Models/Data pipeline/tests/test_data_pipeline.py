@@ -7,6 +7,7 @@ Run from any folder:
 """
 import contextlib
 import csv
+import datetime
 import io
 import json
 import math
@@ -3815,6 +3816,76 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
             (fp["raw_dir"] / "stage4_locked_test_prices" / "av_us" / "SIMTR_monthly_adj.json").write_text("{}", encoding="utf-8")
             with self.assertRaises(LockViolationError):
                 run_scale_up_fetch(fp, cfg_tw, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--skip-limited-apis"])
+
+    def test_count_requests_in_utc_day_or_rolling_window(self):
+        from core.indexes import append_download_index_row, count_requests_in_utc_day_or_rolling_window
+
+        with tempfile.TemporaryDirectory() as tmp:
+            idx = Path(tmp) / "Download index.tsv"
+            for sec in ("01", "02"):
+                append_download_index_row(
+                    idx,
+                    {
+                        "source_id": "alpha_vantage",
+                        "redacted_url": "https://www.alphavantage.co/query?function=SPLITS&symbol=SIM&apikey=REDACTED",
+                        "requested_at": f"2026-12-14 09:40:{sec} +0800",
+                        "http_status": "200",
+                        "bytes": "40",
+                        "sha256": "a" * 64,
+                        "relative_path": "",
+                        "event_kind": "stage3_batch1_fetch",
+                    },
+                )
+            append_download_index_row(
+                idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": "https://www.alphavantage.co/terms_of_service/",
+                    "requested_at": "2026-12-14 09:35:00 +0800",
+                    "http_status": "200",
+                    "bytes": "100",
+                    "sha256": "b" * 64,
+                    "relative_path": "",
+                    "event_kind": "terms_fetch",
+                },
+            )
+            append_download_index_row(
+                idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": "https://www.alphavantage.co/query?function=SPLITS&symbol=DEL&apikey=REDACTED",
+                    "requested_at": "2026-12-14 09:40:05 +0800",
+                    "http_status": "200",
+                    "bytes": "40",
+                    "sha256": "c" * 64,
+                    "relative_path": "",
+                    "event_kind": "deleted_after_processing",
+                },
+            )
+
+            # Local +0800 crossed to 2026-12-15 (02:05 +0800), still 2026-12-14 18:05 UTC (<24h)
+            t_local_next = datetime.datetime(2026, 12, 14, 18, 5, 0, tzinfo=datetime.timezone.utc)
+            self.assertEqual(
+                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_local_next, url_substring="/query?"),
+                2,
+            )
+            # Without url_substring filter, terms_fetch in same UTC day/window is also counted
+            self.assertEqual(
+                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_local_next),
+                3,
+            )
+            # UTC day changed (2026-12-15 00:30 UTC), but <24h elapsed since 2026-12-14 01:40 UTC
+            t_utc_next_lt24 = datetime.datetime(2026, 12, 15, 0, 30, 0, tzinfo=datetime.timezone.utc)
+            self.assertEqual(
+                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_utc_next_lt24, url_substring="/query?"),
+                2,
+            )
+            # UTC day changed AND >=24h elapsed (2026-12-15 01:41 UTC) -> 0
+            t_unlocked = datetime.datetime(2026, 12, 15, 1, 41, 0, tzinfo=datetime.timezone.utc)
+            self.assertEqual(
+                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_unlocked, url_substring="/query?"),
+                0,
+            )
 
 
 if __name__ == "__main__":

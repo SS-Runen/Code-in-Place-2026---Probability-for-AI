@@ -137,6 +137,80 @@ def append_dataset_index_row(index_path, row):
     return line
 
 
+def _normalize_utc_datetime(value):
+    """Normalizes a naive or timezone-aware datetime to UTC (defaults to current UTC time). Pure function."""
+    if value is None:
+        return datetime.datetime.now(datetime.timezone.utc)
+    if value.tzinfo is None:
+        return value.replace(tzinfo=datetime.timezone.utc)
+    return value.astimezone(datetime.timezone.utc)
+
+
+def _parse_index_timestamp_utc(raw_ts):
+    """Parses a Download index.tsv `requested_at` timestamp into `(dt_utc_or_None, utc_YYYY_MM_DD)`. Pure function."""
+    ts = str(raw_ts or "").strip()
+    if not ts:
+        return None, ""
+    try:
+        dt_utc = datetime.datetime.strptime(ts, CLOCK_FORMAT).astimezone(datetime.timezone.utc)
+        return dt_utc, dt_utc.strftime("%Y-%m-%d")
+    except ValueError:
+        pass
+    if len(ts) >= 19:
+        try:
+            dt_utc = datetime.datetime.strptime(ts[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+            return dt_utc, dt_utc.strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    if len(ts) >= 10:
+        try:
+            datetime.date.fromisoformat(ts[:10])
+            return None, ts[:10]
+        except ValueError:
+            pass
+    return None, ""
+
+
+def count_requests_in_utc_day_or_rolling_window(
+    index_path,
+    source_id,
+    *,
+    now_utc=None,
+    window_hours=24.0,
+    url_substring="",
+):
+    """Streams Download index.tsv in bounded memory and returns max(UTC calendar-day count, rolling window_hours count) so timezone offsets cannot bypass daily caps. Pure given index state and now_utc."""
+    path = Path(index_path)
+    if not path.is_file():
+        return 0
+    if path.stat().st_size > MAX_INDEX_BYTES:
+        raise ValueError(f"Download index exceeds {MAX_INDEX_BYTES} bytes")
+    now_dt = _normalize_utc_datetime(now_utc)
+    now_utc_date = now_dt.strftime("%Y-%m-%d")
+    window_sec = float(window_hours) * 3600.0
+    substr = str(url_substring or "")
+    utc_day_count = 0
+    rolling_count = 0
+    with open(path, "r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        for row in reader:
+            if (row.get("source_id") or "").strip() != source_id:
+                continue
+            event_kind = (row.get("event_kind") or "").strip()
+            if event_kind == "deleted_after_processing":
+                continue
+            if substr and substr not in str(row.get("redacted_url") or ""):
+                continue
+            dt_utc, utc_date = _parse_index_timestamp_utc(row.get("requested_at"))
+            if utc_date == now_utc_date:
+                utc_day_count += 1
+            if window_sec > 0.0 and dt_utc is not None:
+                age_sec = (now_dt - dt_utc).total_seconds()
+                if 0.0 <= age_sec < window_sec:
+                    rolling_count += 1
+    return max(utc_day_count, rolling_count)
+
+
 def count_daily_requests_in_index(index_path, source_id, utc_or_local_date_prefix):
     """Streams Download index.tsv line-by-line (bounded memory) and counts requests matching `source_id` whose `requested_at` starts with `utc_or_local_date_prefix` (e.g., '2026-12-11')."""
     path = Path(index_path)

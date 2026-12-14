@@ -18,7 +18,12 @@ from core.fetch_guard import (
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
-from core.indexes import append_dataset_index_row, append_download_index_row, count_daily_requests_in_index, redact_url_secrets
+from core.indexes import (
+    append_dataset_index_row,
+    append_download_index_row,
+    count_requests_in_utc_day_or_rolling_window,
+    redact_url_secrets,
+)
 from core.locks import (
     WINDOW_END_MONTH,
     LockViolationError,
@@ -1205,7 +1210,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                 tw_reqs_rem += 1
 
     today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+    av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
 
     if config.get("dry_run", False):
@@ -1399,7 +1404,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         })
 
     if do_us and us_plan and not stats["offline_dns_failure"]:
-        used_today = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+        used_today = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
         av_key = None
         for ent in us_plan:
             if time.monotonic() >= deadline - 15.0:
@@ -1569,8 +1574,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     ).strip()
 
     if config.get("dry_run", False):
-        today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-        av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+        av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
         av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
         preview_plan = None
         if (not skip_limited) and exp_sid:
@@ -1684,7 +1688,6 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     deadline = t0 + max_runtime_sec
     min_disk_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
     max_bytes = int(config.get("max_bytes", STAGE4_MAX_BYTES))
-    today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
 
     def _pace(host_key, min_pause):
         if host_key in last_host_ts:
@@ -1743,7 +1746,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_errors": 0,
         "wave1_only": bool(config.get("wave1_only", False)),
         "skip_limited_apis": skip_limited,
-        "av_daily_used_before": count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str),
+        "av_daily_used_before": count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?"),
         "av_requests_sent_now": 0,
         "av_fetch_rc": 0,
         "av_companies_newly_fetched": 0,
@@ -1936,12 +1939,12 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
 
     # --- PHASE 5: Free Alpha Vantage controlled US expansion (skipped under --skip-limited-apis; guarded <= 24/day) ---
     av_rc = 0
-    av_used_now = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+    av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
     if skip_limited:
         stats["av_note"] = "Skipped limited API calls (--skip-limited-apis / source filter): 0 Alpha Vantage requests sent."
     elif av_rem < 2:
-        stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} on {today_str}); 0 AV requests sent to stay compliant with 25/day limit."
+        stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day / rolling-24h window); 0 AV requests sent to stay compliant with 25/day limit."
     elif time.monotonic() < deadline - 30.0:
         max_us_today = av_rem // 2
         if not exp_sid:
@@ -1972,7 +1975,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 av_cfg["max_tw_companies"] = 0
                 av_cfg["max_us_companies"] = len(us_plan)
                 av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
-                av_after = count_daily_requests_in_index(paths["download_index"], "alpha_vantage", today_str)
+                av_after = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
                 newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
                 stats["av_fetch_rc"] = av_rc
                 stats["av_companies_newly_fetched"] = newly_fetched

@@ -18,7 +18,12 @@ from core.fetch_guard import (
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
-from core.indexes import append_dataset_index_row, append_download_index_row, redact_url_secrets
+from core.indexes import (
+    append_dataset_index_row,
+    append_download_index_row,
+    count_requests_in_utc_day_or_rolling_window,
+    redact_url_secrets,
+)
 from core.locks import (
     LockViolationError,
     WINDOW_END_MONTH,
@@ -1011,8 +1016,9 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
 
     # Phase C: Alpha Vantage Drawn Training-Side US Monthly Adjusted + Splits (free <= 24 API calls/day guard!)
     if do_us and max_us_companies > 0:
-        today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-        used_today = _count_av_api_calls_on_date(paths["download_index"], today_prefix)
+        used_today = count_requests_in_utc_day_or_rolling_window(
+            paths["download_index"], "alpha_vantage", url_substring="/query?"
+        )
         av_key = None
         if us_rows_selected is not None:
             us_rows = us_rows_selected

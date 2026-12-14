@@ -1,6 +1,6 @@
 # Replication and Independent Review Guide (Stages 0–4 Locks & Gate 2 Evaluation)
 
-This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py`, `Data pipeline/core/calibration_diagnostics.py`, and `Data pipeline/core/precollection_and_ablation_diagnostics.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0–4, Gate 1 (`gate1_parameters_v1.json`, `gate1_parameters_v2.json`, and active confirmed `Option 3a` lock `gate1_parameters_v3.json`), `lock-splits`, `draw-samples`, `fetch-batch-1`, `align-entries`, Gate 2 `evaluate-value` (`d02_preregistration_v1.json`), and Stage 4 locked-test sample freezing (`draw-samples --stage stage4`, `gate2_parameters_v1.json`). Stage 4b data/pipeline mitigations (`DEF-19`–`DEF-24`), Step 6a free TWSE Wave-1 collection (`177` TW cos), Step 7 clean alignment/verification, and staged `2026-12-15` Step 6b AV readiness are tracked in `Data pipeline/Stage4_OptionE1_Mitigation_and_Status_Tracker.md`.
+This folder holds small, non-private, zero-price, zero-secret aggregate snapshots exported directly from local pipeline runs by `Data pipeline/verify_reproducible_claims.py`, `Data pipeline/core/calibration_diagnostics.py`, and `Data pipeline/core/precollection_and_ablation_diagnostics.py` so any reviewer can inspect, replicate, corroborate, or reject every empirical claim made across Stages 0–4, Gate 1 (`gate1_parameters_v1.json`, `gate1_parameters_v2.json`, and active confirmed `Option 3a` lock `gate1_parameters_v3.json`), `lock-splits`, `draw-samples`, `fetch-batch-1`, `align-entries`, Gate 2 `evaluate-value` (`d02_preregistration_v1.json`), and Stage 4 locked-test sample freezing (`draw-samples --stage stage4`, `gate2_parameters_v1.json`). Stage 4b data/pipeline mitigations (`DEF-19`–`DEF-24`), Step 6a free TWSE Wave-1 collection (`177` TW cos), Step 7 clean alignment/verification, completed sealed `TW-Test-A`/`TW-Test-B` free TWSE bookkeeping (`263/263` cos, `4,108` OK files, `0` AV calls), AV UTC-day/rolling-24h cap guard hardening, and pending `AV-4` Day 1 (`>= 2026-12-15 01:41 UTC`) / Day 2 (`UTC >= 2026-12-16`) execution are tracked in `Data pipeline/Stage4_OptionE1_Mitigation_and_Status_Tracker.md`.
 
 ---
 
@@ -8,7 +8,7 @@ This folder holds small, non-private, zero-price, zero-secret aggregate snapshot
 
 Run from the repository root on Linux using the project's canonical isolated bytecode-free Python **`3.14.X`** (`~/Downloads/python_venv/.venv-3.14/bin/python -I -B`, standardized by student decision on 2026-12-14):
 
-1. **Unit & `SIMULATED` calibration tests on SIMULATED / MADE-UP fixtures (`80` tests):**
+1. **Unit & `SIMULATED` calibration tests on SIMULATED / MADE-UP fixtures (`81` tests):**
    ```bash
    ~/Downloads/python_venv/.venv-3.14/bin/python -I -B "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
    ```
@@ -45,7 +45,7 @@ Run from the repository root on Linux using the project's canonical isolated byt
 | `stage1_survivorship_gauge.tsv` | Annual `1993`–`2026` SEC filer count vs. Alpha Vantage US stock coverage gauge. |
 | `stage1_frame_census_report.json` | Aggregate Stage 1 frame totals, availability skew, balance SMDs, and collapsed strata scenarios (zero individual company tickers or prices). |
 | `stage2_measure_census.tsv` | Complete `37`-dataset Stage 2 macro & TWSE fundamental census with spans, 9-field unit validation flags, and closeness ranks. |
-| `run_records_digest.json` | Consolidated snapshot of all `13` completed Stage 0–4 run records (`test-endpoints` through Gate 2 `evaluate-value`, `stage4_draw_samples`, Stage 4b `scale-up-fetch`, refreshed `align-entries`, `replay-run`, `verify-pipeline`, and `build-catalog`) from git-ignored `processed/run_records/` (`0` error records) plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
+| `run_records_digest.json` | Consolidated snapshot of all `14` completed Stage 0–4 run records (`test-endpoints` through Gate 2 `evaluate-value`, `stage4_draw_samples`, Stage 4b `scale-up-fetch`, completed sealed `scale-up-fetch_locked_test_run_record.json` [`263/263` TW feasible cos = `223/223` `TW-Test-B` + `40/40` `TW-Test-A` extension, `4,108` OK JSONs, `0` errors, `0` AV calls], refreshed `align-entries`, `replay-run`, `verify-pipeline`, and `build-catalog`) from git-ignored `processed/run_records/` (`0` error records) plus explicit documentation of the initial `lock-splits` run-record bug (fixed in `833ef06`) and verified 0-diff replay hashes. |
 
 ---
 
