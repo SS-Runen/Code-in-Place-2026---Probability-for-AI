@@ -2540,16 +2540,216 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
             self.assertEqual(sha256_file(ev_report_p), pre_sha)
 
     @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
-    def test_def16_verify_pipeline_expanded_22_checks(self):
+    def test_def16_verify_pipeline_expanded_23_checks(self):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 22)
+        self.assertEqual(len(checks), 23)
+        self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
             else:
                 self.assertGreater(v, 0, msg=f"verify-pipeline check failed: {k}")
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_option3a_gate1_v3_lock_and_s05_161_204_weights(self):
+        import csv
+        from core.run_record import sha256_file
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS
+        from stages.stage3_evaluate import run_evaluate_value
+
+        real_v2_p = PIPELINE_DIR / "gate1_parameters_v2.json"
+        real_v3_p = PIPELINE_DIR / "gate1_parameters_v3.json"
+        v3_text = real_v3_p.read_text(encoding="utf-8")
+        v3_doc = json.loads(v3_text)
+        self.assertTrue(v3_doc["frozen"])
+        self.assertEqual(v3_doc["gate1_parameters_v2_sha256"], sha256_file(real_v2_p))
+        s05_sid = "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+        ov = v3_doc["decisions"]["G1-03_frame_definition"]["s05_feasible_pool_override"]
+        self.assertEqual(ov[s05_sid]["n_side_pool"], 161)
+        self.assertEqual(ov[s05_sid]["n_frame_total"], 204)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            (tmp_root / ".git").mkdir()
+            (tmp_root / ".gitignore").write_text("Secrets/\n", encoding="utf-8")
+            t_paths = build_project_paths(tmp_root)
+            real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+            t_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            t_paths["pipeline_dir"].mkdir(parents=True, exist_ok=True)
+            v3_copy = t_paths["pipeline_dir"] / "gate1_parameters_v3.json"
+            v3_copy.write_text(v3_text, encoding="utf-8")
+
+            # Tampered v3 override MUST refuse fail-closed
+            bad_cfg = {
+                "frozen": True,
+                "gate1_parameters_v3_sha256": sha256_file(v3_copy),
+                "decisions": json.loads(json.dumps(v3_doc["decisions"])),
+                "d02_preregistration": {"cutoff_month": "2018-12", "primary_tests": [{"tier": "tier2", "horizon_months": 1, "families": ["policy_short_rates"]}]},
+            }
+            bad_cfg["decisions"]["G1-03_frame_definition"]["s05_feasible_pool_override"] = None
+            out_buf = io.StringIO()
+            with contextlib.redirect_stdout(out_buf):
+                bad_code = run_evaluate_value(t_paths, bad_cfg, ["--segments", "evaluate-value"])
+            self.assertEqual(bad_code, 2)
+            self.assertIn("refused\t", out_buf.getvalue().lower())
+
+            # Clean v3 config propagates S05=161/204 weights into SIMULATED evaluate-value report
+            locks_dir = t_paths["processed_dir"] / "locks"
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            em_rows = (
+                [{"entity_id": f"TW_D{i:03d}", "sampling_stratum_id": s05_sid, "side": "train_company"} for i in range(211)]
+                + [{"entity_id": f"TW_T{i:03d}", "sampling_stratum_id": s05_sid, "side": "locked_test_company"} for i in range(53)]
+                + [{"entity_id": f"US_S{i:03d}", "sampling_stratum_id": "S00_very_complete", "side": "train_company"} for i in range(40)]
+            )
+            with open(locks_dir / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for r in em_rows:
+                    w.writerow(r)
+
+            aligned_dir = t_paths["processed_dir"] / "aligned_base"
+            aligned_dir.mkdir(parents=True, exist_ok=True)
+            with open(aligned_dir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n").writeheader()
+
+            rng = _NP_CHECK.random.default_rng(20261211)
+            obs_cos = [em_rows[0], em_rows[1], em_rows[2], em_rows[264], em_rows[265], em_rows[266]]
+            with open(aligned_dir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for m_i in range(1, 10):
+                    bm = f"2010-{m_i:02d}"
+                    sm = f"2010-{m_i + 1:02d}"
+                    sig = float(rng.normal(0.0, 0.02))
+                    for c_i, ent in enumerate(obs_cos):
+                        row = {c: "" for c in ALIGNED_TIER2_COLUMNS}
+                        lagw = 0.03 + 0.01 * ((m_i + c_i) % 3)
+                        row.update({
+                            "entity_id": ent["entity_id"],
+                            "jurisdiction_exchange": "TW" if ent["entity_id"].startswith("TW") else "US",
+                            "home_economy_iso2": "TW" if ent["entity_id"].startswith("TW") else "US",
+                            "sampling_stratum_id": ent["sampling_stratum_id"],
+                            "side": "train_company",
+                            "train_cv_fold": str((c_i % 5) + 1),
+                            "buy_month": bm,
+                            "sell_month": sm,
+                            "horizon_months": "1",
+                            "cutoff_2018_pair_role": "in_cutoff_train_pair",
+                            "cutoff_2022_pair_role": "in_cutoff_train_pair",
+                            "target_status": "observed_full_month",
+                            "m_direction": str(float(rng.standard_t(4.0) * 0.04)),
+                            "w_gap": str(max(0.005, 0.02 + 0.5 * lagw + float(abs(rng.normal(0.0, 0.003))))),
+                            "lag1_w_gap": str(lagw),
+                            "cbpol_rate": str(sig),
+                            "macro_input_period_end": bm,
+                        })
+                        wr.writerow(row)
+            t_paths["dataset_index"].write_text("dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n", encoding="utf-8")
+
+            good_cfg = {
+                "frozen": True,
+                "gate1_parameters_v3_sha256": sha256_file(v3_copy),
+                "decisions": v3_doc["decisions"],
+                "d02_preregistration": {
+                    "cutoff_month": "2018-12",
+                    "run_g1_23_real_se_check": False,
+                    "primary_tests": [{"tier": "tier2", "horizon_months": 1, "families": ["policy_short_rates"]}],
+                },
+            }
+            cfg_p = t_paths["pipeline_dir"] / "eval_v3_cfg.json"
+            cfg_p.write_text(json.dumps(good_cfg), encoding="utf-8")
+            c_ok, out_ok, err_ok = _run_cli(
+                ["--config", str(cfg_p), "--segments", "evaluate-value", "--stage", "stage3", "--overwrite", "--overwrite-mode", "direct"],
+                repo_root=tmp_root,
+            )
+            self.assertEqual(c_ok, 0, msg=f"out={out_ok}\nerr={err_ok}")
+            rep = json.loads((t_paths["processed_dir"] / "stage3_eval" / "evaluate_value_report.json").read_text(encoding="utf-8"))
+            c_rep = rep["cells"]["tier2_h1"]
+            self.assertTrue(c_rep["s05_feasible_pool_override_active"])
+            self.assertEqual(c_rep["ipw_train_scope"]["stratum_details"][s05_sid]["n_side_pool"], 161)
+            self.assertEqual(c_rep["ipw_frame_scope_check"]["stratum_details"][s05_sid]["n_frame_total"], 204)
+
+    def test_stage4_tw_expansion_preserves_contiguous_prefix_with_interleaved_post2018_ipos_simulated(self):
+        # SIMULATED TW stratum where rank 2 has a 2024 IPO between 2010 IPOs at ranks 1, 3, 4 -> rank 2 MUST NOT be skipped!
+        sim_nest = [
+            {"entity_id": "TW_S0", "jurisdiction_exchange": "TW", "primary_symbol": "8001", "sampling_stratum_id": "S03_rest", "side": "train_company", "stratum_draw_rank": "1", "ipo_date": "2010-05-01", "delisting_date": ""},
+            {"entity_id": "TW_S1", "jurisdiction_exchange": "TW", "primary_symbol": "8002", "sampling_stratum_id": "S03_rest", "side": "train_company", "stratum_draw_rank": "2", "ipo_date": "2024-08-20", "delisting_date": ""},
+            {"entity_id": "TW_S2", "jurisdiction_exchange": "TW", "primary_symbol": "8003", "sampling_stratum_id": "S03_rest", "side": "train_company", "stratum_draw_rank": "3", "ipo_date": "2016-03-10", "delisting_date": ""},
+            {"entity_id": "TW_S3", "jurisdiction_exchange": "TW", "primary_symbol": "8004", "sampling_stratum_id": "S03_rest", "side": "train_company", "stratum_draw_rank": "4", "ipo_date": "2022-01-15", "delisting_date": ""},
+            {"entity_id": "TW_S4", "jurisdiction_exchange": "TW", "primary_symbol": "8005", "sampling_stratum_id": "S03_rest", "side": "train_company", "stratum_draw_rank": "5", "ipo_date": "2012-07-01", "delisting_date": ""},
+        ]
+        # Scenario A: rank 1 fetched; target 2 pre-2019 entities requires prefix through rank 3 -> ranks 2 AND 3 in wave 1!
+        q_a = plan_stage4_tw_train_expansion(sim_nest, fetched_tw_syms=["8001"], target_pre19_per_stratum=2, delisted_pre19_buffer=0, target_total_per_stratum=5)
+        self.assertEqual([(r["stratum_draw_rank"], r["expansion_wave"]) for r in q_a[:2]], [("2", "wave1_pre19_n_min_fill"), ("3", "wave1_pre19_n_min_fill")])
+        self.assertEqual([r["stratum_draw_rank"] for r in q_a[2:]], ["4", "5"])
+
+        # Scenario B: if rank 3 was already fetched earlier while rank 2 was skipped, Wave 1 STILL repairs gap rank 2 first!
+        q_b = plan_stage4_tw_train_expansion(sim_nest, fetched_tw_syms=["8001", "8003"], target_pre19_per_stratum=2, delisted_pre19_buffer=0, target_total_per_stratum=5)
+        self.assertEqual(q_b[0]["stratum_draw_rank"], "2")
+        self.assertEqual(q_b[0]["expansion_wave"], "wave1_pre19_n_min_fill")
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_precollection_and_ablation_diagnostics_simulated(self):
+        from core.calibration_diagnostics import assert_no_private_identifiers
+        from core.precollection_and_ablation_diagnostics import (
+            _evaluate_ablation_scope,
+            run_feature_redundancy_and_missingness_audit,
+        )
+
+        # Fail-closed privacy assertion test on synthetic entity_id and forbidden price key
+        with self.assertRaises(LockViolationError):
+            assert_no_private_identifiers({"bad": "leaked E_TW_001 symbol"})
+        with self.assertRaises(LockViolationError):
+            assert_no_private_identifiers({"adj_high": 100.0})
+
+        # SIMULATED heteroskedastic open-Q1 fixture where lag1_w_gap drives true sigma_m
+        em, base_rows = self._build_sim_em_and_rows(n_cos=30, months=[f"2010-{m:02d}" for m in range(1, 13)], strata_split=True)
+        rng = _NP_CHECK.random.default_rng(20261211)
+        sim_rows = []
+        for idx_r, r in enumerate(base_rows):
+            lw = 0.02 if (idx_r % 3 != 0) else 0.14
+            m_val = float(rng.standard_t(4.0) * (0.35 * lw))
+            w_val = max(0.004, 0.01 + 0.65 * lw + float(abs(rng.normal(0.0, 0.002))))
+            nr = dict(r)
+            nr.update({
+                "m_direction": str(m_val),
+                "w_gap": str(w_val),
+                "lag1_w_gap": str(lw),
+                "lag1_m_direction": str(float(rng.normal(0.0, 0.02))),
+                "trailing_12m_div_yield": str(2.0 + 0.05 * (idx_r % 10)),
+                "imf_cpi_annual_pct": str(1.5 + 0.1 * ((idx_r // 30) % 5)),
+                "imf_gov_debt_gdp": str(60.0 + 0.5 * ((idx_r // 30) % 5)),
+                "bis_real_eer_broad": str(100.0 + float(r["cbpol_rate"])),
+                "ea_10y_yield": str(3.0 + 2.0 * float(r["cbpol_rate"])),  # intentional collinear pair vs cbpol_rate
+                "operating_margin": "" if (idx_r % 4 == 0) else str(0.15 + 0.01 * (idx_r % 5)),
+                "earnings_yield": str(0.07 + 0.002 * (idx_r % 7)),
+                "home_credit_spread": str(1.2),
+                "twse_price_limit_regime_buy": "pct_7",
+            })
+            sim_rows.append(nr)
+
+        em_161 = list(em)
+        ab = _evaluate_ablation_scope(sim_rows, em, em_161, master_seed="20261211", scope_tag="sim_test", run_mlps=False)
+        self.assertEqual(ab["status"], "ok")
+        assert_no_private_identifiers(ab)
+        tb = ab["splits"]["purged_time_block"]
+        self.assertGreater(tb["models"]["M1a_pred_heterosk_lagw"]["ipw_joint_3a"], tb["models"]["M0_ridge10"]["ipw_joint_3a"])
+        self.assertIn("share_abs_m_over_w_le_050", ab["m4_geometry_diagnostic"])
+        self.assertIn("calibration_verdict", tb["models"]["M4_factorized_joint_t"]["subgroup_m_calibration"]["all"])
+
+        fake_ctx = {
+            "entity_master_rows": em,
+            "t2_h1_rows": sim_rows,
+            "t2_fieldnames": list(sim_rows[0].keys()),
+        }
+        sc = run_feature_redundancy_and_missingness_audit(fake_ctx)
+        assert_no_private_identifiers(sc)
+        pair_cols = {tuple(sorted((p["col_a"], p["col_b"]))) for p in sc["collinear_pairs_abs_r_ge_090"]}
+        self.assertIn(("bis_real_eer_broad", "cbpol_rate"), pair_cols)
+        self.assertTrue(any(m["missingness_flag_id"] == "miss_sec_fund" for m in sc["missingness_mechanism_option2a"]))
 
 
 if __name__ == "__main__":

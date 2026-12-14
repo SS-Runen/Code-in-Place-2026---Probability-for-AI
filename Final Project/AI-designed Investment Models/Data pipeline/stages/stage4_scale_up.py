@@ -669,8 +669,8 @@ def plan_stage4_tw_train_expansion(
 ):
     """Builds the deterministic Stage 4 Taiwan training expansion queue strictly along the frozen nested draw order (`side == 'train_company'`).
 
-    Priority 1: Unfetched pre-2019 (ipo <= 2018, delist >= 2005 for delisted / >= 2004 active) companies in any TW stratum currently under target (`target_pre19_per_stratum`, plus `delisted_pre19_buffer` on delisted stratum S05 so early-2004 no-anchor exits still leave >= 30 scored Q1 companies).
-    Priority 2: All remaining unfetched post-2003 TW training companies up to `target_total_per_stratum` per stratum, interleaved round-robin by `stratum_draw_rank` so every TW stratum grows evenly inside the time budget.
+    Priority 1 (`wave1_pre19_n_min_fill`): Finds the smallest contiguous prefix `members[:prefix_end]` covering at least `target_pre19_per_stratum + delisted_pre19_buffer` pre-2019 entities (and always reaching past the highest already-fetched post-2003 rank), then enqueues EVERY unfetched post-2003 feasible entity inside `members[:prefix_end]` in ascending `stratum_draw_rank` so interleaved post-2018 IPOs never create rank gaps inside a sampled prefix.
+    Priority 2 (`wave2_round_robin_scaleup`): Remaining unfetched post-2003 TW training companies beyond `prefix_end` up to `target_total_per_stratum` per stratum, interleaved round-robin by `stratum_draw_rank` so every TW stratum grows contiguously inside the time budget.
     Pure function.
     """
     tw_rows = [
@@ -692,39 +692,38 @@ def plan_stage4_tw_train_expansion(
         pre19_goal = int(target_pre19_per_stratum) + (int(delisted_pre19_buffer) if is_delisted_stratum else 0)
         min_del_yr = 2005 if is_delisted_stratum else 2004
 
-        cur_pre19 = 0
-        cur_total = 0
-        for m in members:
+        pre19_cum = 0
+        last_pre19_prefix_end = 0
+        max_fetched_feasible_idx = -1
+        for idx_m, m in enumerate(members):
             sym = m["primary_symbol"].strip().upper()
             ipo_y = int(m["ipo_date"][:4]) if len(m.get("ipo_date", "")) >= 4 and m["ipo_date"][:4].isdigit() else 2004
             del_y = int(m["delisting_date"][:4]) if len(m.get("delisting_date", "")) >= 4 and m["delisting_date"][:4].isdigit() else 2026
             is_post03 = (del_y >= 2004)
             is_pre19 = (del_y >= min_del_yr) and (ipo_y <= 2018)
-            if sym in fetched_set:
-                if is_post03:
-                    cur_total += 1
-                if is_pre19:
-                    cur_pre19 += 1
+            if sym in fetched_set and is_post03:
+                max_fetched_feasible_idx = idx_m
+            if is_pre19 and pre19_cum < pre19_goal:
+                pre19_cum += 1
+                last_pre19_prefix_end = idx_m + 1
 
-        need_pre19 = max(0, pre19_goal - cur_pre19)
-        added_pre19 = 0
-        for m in members:
-            if added_pre19 >= need_pre19:
-                break
+        # Contiguous feasible prefix boundary: fills both pre-2019 goal AND any interleaved skipped ranks below max fetched rank
+        prefix_end = max(last_pre19_prefix_end, max_fetched_feasible_idx + 1)
+        cur_total = 0
+        for m in members[:prefix_end]:
             sym = m["primary_symbol"].strip().upper()
+            del_y = int(m["delisting_date"][:4]) if len(m.get("delisting_date", "")) >= 4 and m["delisting_date"][:4].isdigit() else 2026
+            if del_y < 2004:
+                continue
+            cur_total += 1
             if sym in fetched_set or m["entity_id"] in chosen_ids:
                 continue
-            ipo_y = int(m["ipo_date"][:4]) if len(m.get("ipo_date", "")) >= 4 and m["ipo_date"][:4].isdigit() else 2004
-            del_y = int(m["delisting_date"][:4]) if len(m.get("delisting_date", "")) >= 4 and m["delisting_date"][:4].isdigit() else 2026
-            if del_y >= min_del_yr and ipo_y <= 2018:
-                priority1.append(dict(m, expansion_wave="wave1_pre19_n_min_fill"))
-                chosen_ids.add(m["entity_id"])
-                added_pre19 += 1
-                cur_total += 1
+            priority1.append(dict(m, expansion_wave="wave1_pre19_n_min_fill"))
+            chosen_ids.add(m["entity_id"])
 
         need_more = max(0, int(target_total_per_stratum) - cur_total)
         added_more = 0
-        for m in members:
+        for m in members[prefix_end:]:
             if added_more >= need_more:
                 break
             sym = m["primary_symbol"].strip().upper()

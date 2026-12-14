@@ -2231,6 +2231,8 @@ def evaluate_family_battery(
         "delta_min": delta_min,
         "delta_min_source": delta_min_source,
         "delta_min_reference_0043": float(delta_min_fallback),
+        "s05_feasible_pool_override_active": bool(feasible_pool_overrides),
+        "feasible_pool_overrides": feasible_pool_overrides,
         "ipw_train_scope": {k: v for k, v in ipw_train.items() if k not in ("draw_prob_by_company", "ipw_weight_by_company")},
         "ipw_frame_scope_check": {k: v for k, v in ipw_frame.items() if k not in ("draw_prob_by_company", "ipw_weight_by_company")},
         "positive_control": pos_res,
@@ -2310,10 +2312,14 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
 def run_evaluate_value(paths, config, argv, confirm_fn=None):
     """Stage 3 / Stage 5 `evaluate-value` CLI handler: enforces frozen Gate 1 config, D-02 `m_primary` pre-registration lock, retain-by-default, gated open-training access, and zero individual price printing."""
     eff_config = dict(config)
+    g3_ref_sha = str(config.get("gate1_parameters_v3_sha256") or "").strip()
     g2_ref_sha = str(config.get("gate1_parameters_v2_sha256") or "").strip()
     g1_ref_sha = str(config.get("gate1_parameters_v1_sha256") or "").strip()
     cfg_file_raw = str(config.get("_config_file") or "").strip()
-    if g2_ref_sha:
+    if g3_ref_sha:
+        base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
+        expected_g1_sha = g3_ref_sha
+    elif g2_ref_sha:
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
         expected_g1_sha = g2_ref_sha
     elif g1_ref_sha:
@@ -2322,6 +2328,8 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
     else:
         if cfg_file_raw and Path(cfg_file_raw).is_file():
             base_g1_path = Path(cfg_file_raw)
+        elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
         else:

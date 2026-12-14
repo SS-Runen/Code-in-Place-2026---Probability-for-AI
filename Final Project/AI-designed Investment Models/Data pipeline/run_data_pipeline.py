@@ -147,6 +147,7 @@ def load_effective_config(args):
         "d02_preregistration": cfg.get("d02_preregistration"),
         "gate1_parameters_v1_sha256": str(cfg.get("gate1_parameters_v1_sha256", "")),
         "gate1_parameters_v2_sha256": str(cfg.get("gate1_parameters_v2_sha256", "")),
+        "gate1_parameters_v3_sha256": str(cfg.get("gate1_parameters_v3_sha256", "")),
         "_config_file": str(Path(args.config).resolve()) if args.config else "",
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }

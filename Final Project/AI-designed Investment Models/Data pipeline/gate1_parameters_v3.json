@@ -1,0 +1,214 @@
+{
+  "schema_version": "3.0",
+  "frozen": true,
+  "frozen_date": "2026-12-14",
+  "status": "FROZEN_IMMUTABLE_GATE1_PARAMETERS_V3",
+  "supersedes": "gate1_parameters_v2.json",
+  "gate1_parameters_v1_sha256": "ca1e28e779d1a9c1a94b91c1196857d751db729b04c8c755b01e98f1e1c5035b",
+  "authorized_by_log_entries": [
+    153,
+    154,
+    156,
+    159,
+    160,
+    161,
+    163,
+    184,
+    186,
+    189,
+    191,
+    195,
+    211,
+    213,
+    215,
+    217
+  ],
+  "immutability_notice": "Unconditionally frozen Gate 1 parameter lock (v3). NEVER overwrite; leaves gate1_parameters_v1.json and gate1_parameters_v2.json untouched on disk. Any further revision requires a numbered gate1_parameters_v4.json plus student approval and opening_ledger.tsv entry.",
+  "decisions": {
+    "G1-01_research_question": "Which economic and business metrics improve probabilistic predictions (higher log10 likelihood Score) of a company's monthly [low, high] stock price envelope (both same-month explanation Tier 1 and 1-60 month buy-to-sell Tier 2) across the deduplicated operating-company frame? This question covers data split and cut-off period variants described as 'quadrants' that require distinct modelling assumptions and train-test configurations per quadrant.",
+    "G1-02_price_sources_and_granularity": {
+      "us_source": "alpha_vantage (free personal key, keep-private, 25 req/day hard-guarded at <=24/day; TIME_SERIES_MONTHLY_ADJUSTED + SPLITS = 2 req/symbol; paid plans deferred per Entry 163)",
+      "tw_source": "twse_taiwan (free OGDL v1.0 / CC BY 4.0-compatible, no daily cap; historical monthly FMSRFK + full-market annual ex-rights/splits TWT49U + MI_INDEX month-end closes + BWIBBU_d valuation ratios)",
+      "granularity_rule": "Retain monthly [low, high] envelope plus all verified metrics useful for baseline modeling; training-side-only analytics permitted before student forms initial guess (strictly zero locked test exposure)."
+    },
+    "G1-03_frame_definition": {
+      "locked_frame_v1": "Clean 11,681 deduplicated operating-company legal issuers (10,319 US common stocks/ADRs + 1,362 TWSE; 4,393 non-common US derivatives archived separately in excluded_non_common_us_securities.tsv)",
+      "extensibility": "Versioned snapshots (entity_master_v2+) permitted if new sources are added later while strictly preserving prior side and train_cv_fold assignments.",
+      "s05_feasible_pool_override": {
+        "S05_rest|exchange_group=TW|active_or_delisted=delisted": {
+          "n_side_pool": 161,
+          "n_frame_total": 204
+        }
+      },
+      "s05_frame_note": "Student confirmed Option 3a (Entries 215, 217): excludes ONLY the 50 train + 10 locked_test = 60 TW S05_rest entities delisted 2001-01-20..2003-11-12 before 2004-01 FMSRFK tracking from the IPW denominator (161 train / 204 frame feasible pool with pi_i > 0), retaining all 30 fetched post-2004 S05 companies (1865 Q1 h=1 rows) and pairing Option 3b (211/264) as sensitivity.",
+      "s05_pre_source_excluded_counts": {
+        "stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+        "source_start_month": "2004-01",
+        "excluded_delisting_date_range": "2001-01-20..2003-11-12",
+        "excluded_train_entities": 50,
+        "excluded_locked_test_entities": 10,
+        "excluded_frame_total": 60,
+        "retained_feasible_train_pool": 161,
+        "retained_feasible_locked_test_pool": 43,
+        "retained_feasible_frame_total": 204,
+        "retained_fetched_post2004_s05_train_companies": 30,
+        "retained_post2004_s05_q1_h1_rows": 1865
+      },
+      "s05_sensitivity_counterfactual": "S05_rest full frame (n_side_pool=211, n_frame_total=264) retained as mandatory paired sensitivity comparison alongside Option 3a primary (161/204)."
+    },
+    "G1-04_historical_window_and_missingness": {
+      "window_start_month": "1946-01",
+      "window_end_month": "2026-11",
+      "policy": "Include widest available range (1946-01..2026-11 macro; 2000-01+ US & 2003/2004+ TW prices; 2009+ SEC XBRL) with zero canonical imputation, explicit missingness/survivorship/regime flags, and Section 7.3 survivor replay.",
+      "paid_paths": "Deferred per Entry 163; prioritize most permissive free sources."
+    },
+    "G1-05_locked_split": {
+      "method": "exact_stratified_decimal_round_half_up",
+      "test_share_p": 0.2,
+      "master_seed": "20261211",
+      "train_cv_folds_K": 5
+    },
+    "G1-06_post_draw_contamination": "Remove any locked test-side company discovered to have contaminated training if deterministic, replicable decontamination is impossible (write versioned entity_master_v2 + opening_ledger.tsv row + leakage report).",
+    "G1-07_strata_and_very_complete_cut": {
+      "very_complete_rule": "sec_tagged_reporter == 'yes' AND anchor_ge80_count >= 9 (of 12) AND xbrl_n_fys >= 5",
+      "very_complete_count": 3299,
+      "min_stratum_population": 150,
+      "expected_strata_count": 26,
+      "us_strata_count": 22,
+      "tw_strata_count": 4,
+      "min_test_per_stratum": 30,
+      "min_train_per_stratum": 120,
+      "ongoing_assumption_audit": "Required at every major data milestone; AI permitted to propose evidence-backed changes if new data contradicts initial assumptions."
+    },
+    "G1-08_batch1_free_only_design": {
+      "mode": "free_sources_only_nested_prefix",
+      "paid_plans": "none_deferred",
+      "tw_batch1_train_per_stratum": 60,
+      "tw_batch1_train_total": 240,
+      "tw_extensible_up_to_all_train": true,
+      "us_batch1_strategy": "Deterministic nested-prefix training draw prioritizing S00_very_complete (30 target) + 20% exploration share across US strata, collected incrementally at <= 24 free AV API calls/day (<= 12 US companies/day) with retain-by-default resume.",
+      "us_72h_constraint_disclosed": "Free AV 25 req/day caps 72-hour US pulls at <= 35 companies total; full US multi-stratum power requires multi-day daily resumes or future budget revision, whereas Taiwan achieves full multi-stratum power (all 4 strata, >= 60 train/stratum) FREE within hours."
+    },
+    "G1-09_pilot_measure_families": "All 9 cheap macro families (expanded Stage 4 DDP/CBC/OECD/IMF/Treasury/ECB/BLS/academic on disk) + 5 streamlined SEC XBRL / TWSE core company fundamental families + lagged price range (positive control); expensive off-balance-sheet footnote parsers deferred.",
+    "G1-10_baseline_model_and_modularity": {
+      "architecture": "Paired log-envelope baseline story on invertible (m, w) target with modular centralized CLI architecture enabling rapid pivoting to alternative baselines or models.",
+      "anchor_price_locked": "Anchor Option 1 (prior_month_split_only_close uniformly across US & TW via MI_INDEX month-end close, with transparent fallback & preserved anchor_basis metadata; raw VWAP kept alongside)",
+      "screening_story_locked": "Option 2A: independent marginals for data-collection screening with m | X ~ Student-t (df estimated per fold on baseline training residuals clamped to [2.05, 200.0]) + w | X ~ Hurdle-LogNormal (D-05 Option A, natural log ln); scale-coupled (m, w), Hurdle-LogStudent-t(w), and neural-network models deferred to Stage 5+ predictive modeling.",
+      "m_distribution": "student_t",
+      "m_df_bounds": [
+        2.05,
+        200.0
+      ],
+      "m_df_estimation": "fold_baseline_mle_fixed_within_fold",
+      "w_density": "hurdle_lognormal",
+      "mw_screening_structure": "independent_marginals"
+    },
+    "G1-11_to_G1-18_evaluation_architecture": {
+      "G1-11_horizons": [
+        1,
+        12,
+        36,
+        60
+      ],
+      "G1-11_impossible_timeline_guard": "h=60 evaluated under 2018-12 cutoff only; any date where t+h exceeds window or cutoff carries explicit incalculable_reason flag.",
+      "G1-12_delisted_during_hold": "Exclude target_delisted_during_hold from accuracy scoring and explicitly report delisting share (zero imputation).",
+      "G1-13_tier1_cutoff_mask": "Mask ALL Stage 3+Stage 4 Tier 1 macro and firm inputs with input_period_end > c as period_ends_after_cutoff in cutoff views via canonical single-source exports in stages/stage3_align.py.",
+      "G1-14_view1_quadrants": [
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "G1-15_views3_4": "Run both cutoff and no-cutoff forms (labelled explicitly); no-cutoff fit capped <= 2025-12; training-side monthly average only.",
+      "G1-16_cutoff_comparison": "Separate model weights per cutoff (<= 2018-12 completely distinct from <= 2022-12 even with identical story) plus unchanged frozen pre-COVID refits on <= 2022-12.",
+      "G1-17_2019_2022_opening_order": "Keep 2019-2022 closed until pre-COVID family selection finishes; compartmentalized preprocessing/grading per quadrant.",
+      "G1-18_hindsight_and_research": "Narrow new_to_development tag + hindsight caveat + pre-2019 Research Register (17 verified DOIs) + automated ladder."
+    },
+    "G1-19_primary_result_and_winning_rule": {
+      "primary_tuple": {
+        "view": "View 1 (strict frozen cutoff)",
+        "cutoff": "2018-12",
+        "quadrant": "Q4 (locked test companies in future months 2019-01..2026-11)",
+        "pass": "Tier 2 (buy-sell)",
+        "horizon_months": 1
+      },
+      "core_score_metric": "IPW per-company mean joint log10 likelihood Score (averaged within company first, then weighted across companies by w_i = 1 / draw_probability_i)",
+      "target_representation": "Invertible (m, w) = (0.5 * log((adj_high * adj_low) / adj_anchor^2), log(adj_high / adj_low)) with |det J| = 1 under Anchor Option 1 prior-month split-only close",
+      "winner_selection_rule": "cheapest_within_50pct_bound_ladder (|d_i| <= 0.67448975 * SE(d_i) against highest-scoring model b on identical company set; pick cheapest/simplest model inside 50% tie band; self-comparison d_b=0, SE(d_b)=0; economy-containing sets enforce max(paired_se_company, paired_se_time_block))",
+      "mandatory_diagnostics_not_winner_rules": [
+        "strictly_highest_ipw_company_mean_log10_likelihood_score (retained separately for comparison/context only)",
+        "marginal_m_direction_log10_score_and_marginal_w_gap_log10_score",
+        "plain_mae_and_rmse_in_log_return_percentage_points_for_applicable_quadrants",
+        "pit_calibration_metrics_50_80_90_95_99"
+      ],
+      "reference_implementation": "Data pipeline/core/scoring.py",
+      "reference_doc": "Data pipeline/G1_19_and_G1_21_Methodology_and_Assumption_Audit.md"
+    },
+    "G1-20_validation_design": "Option 3 (both company-split and time-block validation; time-block decides economy-level sets).",
+    "G1-21_common_unit_and_non_material_guards": {
+      "jurisdiction_mapping": "home_economy_macro",
+      "common_currency": "USD",
+      "base_year": 2025,
+      "empirical_winner": "3-tier local-CPI deflation to constant 2025 local currency + single fixed 2025 anchor (eliminates 100% of historical RER noise of 51.6%-433.3% and 4.5x-13.6x annual PPP Jan spikes)",
+      "tiers": [
+        "tier0_usd_native: Direct US deflation via unrevised BIS/BLS US CPI NSA (WS_LONG_CPI US through 2026-10; paired with BEA Fisher-ideal PCE Chained DPCERG-M sensitivity flag)",
+        "tier1_bis_local_cpi: Monthly local BIS WS_LONG_CPI (covers 19/20 frame currencies through 2026-10) -> constant 2025 local currency -> fixed 2025 anchor",
+        "tier2_imf_cpi_loglin: Smooth log-linear monthly chain of IMF WEO PCPIPCH (covers Taiwan TWD cleanly where BIS WS_LONG_CPI is absent; cross-validated 0.38%-2.15% 12m error vs BIS, median 0.74%, IQR 0.54%-0.88%) -> constant 2025 local currency -> fixed 2025 anchor",
+        "tier3_fx_then_us_deflator: Fallback period BIS WS_XRU market FX -> nominal USD -> US deflator (0/20 current currencies need fallback)"
+      ],
+      "anchor_by_quantity_class": {
+        "tradable_financial_level": "fixed_2025_market_fx (preserves cross-exchange ADR arbitrage parity; prevents 2.28x TWD PPP inflation of market_cap)",
+        "domestic_economic_level": "fixed_2025_imf_ppp (falls back to fixed_2025_market_fx where IMF PPP absent such as EMU)"
+      },
+      "mandatory_metadata_columns": [
+        "deflation_tier",
+        "deflation_method_flag",
+        "anchor_basis"
+      ],
+      "fx_free_robustness": "Within-exchange market-cap percentile ranks (100% FX- and CPI-free) always computed alongside 2025 USD size",
+      "non_material_break_guards": {
+        "fed_h6_money": "Use continuous M2 only; exclude raw M1 (+235.9% May 2020 Reg D break)",
+        "bis_total_credit": "Enforce TC_ADJUST='A' (Break-Adjusted) exclusively (removes 5.8%-66.7% unadjusted breaks)",
+        "sec_asc842_2019": "Emit asc842_regime flag + lease-stripped balance-sheet ratios (assets_ex_rou, debt_ex_op_lease) alongside raw ratios",
+        "sec_asc606_2018": "Multi-tag canonical revenue coalescing with xbrl_tag_used flag",
+        "twse_price_limit_2015": "Emit twse_price_limit_regime flag (pct_7 <= 2015-05, pct_10 >= 2015-06) + TWT49U split/rights adjustments"
+      },
+      "reference_implementation": "Data pipeline/core/deflation_stability.py"
+    },
+    "G1-22_placebo_protocol": {
+      "k_max": 10,
+      "copy_scaling": "Option 2 (small pre-registered m_primary with N_total >= 10 * m_primary - 1; secondary cells apart)"
+    },
+    "G1-23_unsampled_stratum_prior": {
+      "prior": "Option 2 adaptive HalfNormal(5 * max(median(s_h), tau_hat_DL))",
+      "coverage_bar": 0.88,
+      "strict_bar_no_mc_slack": true,
+      "draws": 40000
+    },
+    "G1-24_thresholds_and_tolerances": {
+      "delta_min_rule": "10pct_of_positive_control_excess_gain",
+      "funding_bars": [
+        0.75,
+        0.9,
+        0.95
+      ],
+      "allocation_exponent_alpha": 0.5,
+      "min_back_to_back_periods": 3,
+      "exploration_share": 0.2,
+      "exploration_floor": 0.1,
+      "noise_floor_percentile": 95,
+      "bh_fdr": 0.1,
+      "n_min": 30,
+      "n_eff_min": 30,
+      "under_n_eff_min_label": "not established for the frame",
+      "section75_min_common_companies": 15,
+      "section75_economy_se_rule": "max(paired_se_company, paired_se_time_block)",
+      "secondary_diagnostic_label": "Exploratory signal (unadjusted)",
+      "ratio_extreme_reporting": "p01_p99_quantiles_only",
+      "smd_imbalance_threshold": 0.1,
+      "cross_source_rel_tol": 0.01,
+      "numeric_replay_tol": 1e-09
+    },
+    "G1-25_guess_timing": "Deferred until training-side data processing and skew management finish (strictly prior to model training and strictly zero locked test-set exposure)."
+  },
+  "gate1_parameters_v2_sha256": "ba952d6424f676b258e8e74f5bea02f200f673a06c0f4dc4a5bf6f03ea1b78d4"
+}

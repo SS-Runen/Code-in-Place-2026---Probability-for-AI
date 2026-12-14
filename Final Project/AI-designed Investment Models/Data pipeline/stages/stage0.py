@@ -864,6 +864,32 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and int(v2_dec.get("G1-24_thresholds_and_tolerances", {}).get("n_eff_min", 0)) == 30
         and callable(verify_g1_23_coverage_on_ses)
     )
+
+    # Option 3a v3 lock: gate1_parameters_v3.json chains to v2 SHA-256 and sets S05_rest feasible override (161 train / 204 frame)
+    from core.run_record import sha256_file as _sha256_v3
+    v3_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
+    if not v3_path.is_file():
+        v3_path = Path(__file__).resolve().parent.parent / "gate1_parameters_v3.json"
+    v3_doc = json.loads(v3_path.read_text(encoding="utf-8")) if v3_path.is_file() else {}
+    v3_dec = v3_doc.get("decisions", {})
+    v3_ov = v3_dec.get("G1-03_frame_definition", {}).get("s05_feasible_pool_override") or {}
+    s05_sid = "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+    s05_ov = v3_ov.get(s05_sid, {}) if isinstance(v3_ov, dict) else {}
+    v3_sim_em = (
+        [{"entity_id": f"E5_{i:03d}", "sampling_stratum_id": s05_sid, "side": "train_company"} for i in range(211)]
+        + [{"entity_id": f"T5_{i:03d}", "sampling_stratum_id": s05_sid, "side": "locked_test_company"} for i in range(53)]
+    )
+    v3_w_tr = compute_realized_stratum_ipw_weights(["E5_000"], v3_sim_em, side="train_company", weight_basis="train", feasible_pool_overrides=v3_ov if isinstance(v3_ov, dict) else None)
+    v3_w_fr = compute_realized_stratum_ipw_weights(["E5_000"], v3_sim_em, side="train_company", weight_basis="frame", feasible_pool_overrides=v3_ov if isinstance(v3_ov, dict) else None)
+    checks["option3a_v3_lock_and_s05_161_204_ok"] = (
+        bool(v3_doc.get("frozen", False))
+        and v2_path.is_file()
+        and v3_doc.get("gate1_parameters_v2_sha256") == _sha256_v3(v2_path)
+        and s05_ov.get("n_side_pool") == 161
+        and s05_ov.get("n_frame_total") == 204
+        and abs(v3_w_tr["ipw_weight_by_company"]["E5_000"] - 161.0) < 1e-12
+        and abs(v3_w_fr["ipw_weight_by_company"]["E5_000"] - 204.0) < 1e-12
+    )
     return checks
 
 
@@ -1006,6 +1032,8 @@ def run_replay_run(paths, config, argv):
 
         if cfg_arg:
             cfg_p = Path(cfg_arg) if Path(cfg_arg).is_absolute() else (paths["repo_root"] / cfg_arg)
+        elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
+            cfg_p = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
             cfg_p = paths["pipeline_dir"] / "gate1_parameters_v2.json"
         else:
