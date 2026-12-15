@@ -2044,7 +2044,7 @@
     "stage3_align_entries_summary": {
       "dropped_out_of_window_rows": 30,
       "entries_monthly_total": 35138,
-      "input_manifest_file_count": 3199,
+      "input_manifest_file_count": 3190,
       "intra_month_split_hl_flagged": 350,
       "locked_test_companies_aligned": 0,
       "parser_schema_audit": {

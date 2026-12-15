@@ -11,20 +11,18 @@
         "--overwrite-mode",
         "direct"
       ],
-      "git_commit": "32226b4a9c0373b9cd002e75e0b5607589d903dd",
+      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "847b3430452b2c5d8374086fec9e158f497390d211183205a017a6a14bf1e28d",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "322e86b96401cb3a1828ad1c70be7a1842a99cc38731bcb7771723e117ea4aa6",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/calendar_master_v1.tsv": "7588113bfa36a395e7578896461d066d72183284d5f0bd9678fc332c0f180c8b",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/entity_master_v1.tsv": "a39dad4e990f8aea3da5ff938a298e2132d74d6f79a949cda1290d6a4af6cd5c"
       },
       "outputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "847b3430452b2c5d8374086fec9e158f497390d211183205a017a6a14bf1e28d",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "9a34f9d51735e5222df992ec1273d959c0ceb2e469a948a5b656c3f0d23823a4",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "322e86b96401cb3a1828ad1c70be7a1842a99cc38731bcb7771723e117ea4aa6",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "d68d573736a4e0eff2f6bfe559d8a5ea4b588a734cc9f8982ebcb98df70507f3",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier1_train.tsv": "fe37d4b52db4651c410be0853f04221e50fb0f60d717af919052a7d7d6b909b0",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier2_train.tsv": "4259068aa9e8487a76140bc159ef45d6d214c861ecf88708e687abbddfa21ed9",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/macro_monthly_panel.tsv": "2fa6b6e228598f34ad91cc9233edda9ba439d4bc5ed224d4f5e5e59af16c4026",
@@ -32,19 +30,19 @@
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/entries_monthly.tsv": "4cf1e9407994f01bb6e17af341f6758a0e1de0278913742b6391d6c4202a5c10"
       },
       "parameters_sha256": "781a16e25a223d818ff2a9724d22a23f37048cb49a1146e15b30b5aa413583b4",
-      "pipeline_code_sha256": "7af24cd940dd3a0760a6c4dc62f7a7387f0ceb272bd3926652333cccf51d452f",
+      "pipeline_code_sha256": "b08d4347da2a77be743febbf0de466d38d5332b84168e8b57baa848c09209603",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 15:36:41 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:16:24 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "align-entries",
       "summary": {
         "dropped_out_of_window_rows": 30,
         "entries_monthly_total": 35138,
-        "input_manifest_file_count": 3199,
+        "input_manifest_file_count": 3190,
         "intra_month_split_hl_flagged": 350,
         "locked_test_companies_aligned": 0,
         "parser_schema_audit": {
@@ -137,16 +135,12 @@
         "verify-pipeline,build-catalog",
         "--check"
       ],
-      "git_commit": "32226b4a9c0373b9cd002e75e0b5607589d903dd",
+      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/Defect_Audit_and_Verification_Register.md",
-        "Final Project/AI-designed Investment Models/Data pipeline/Replication snapshots/pipeline_sanity_and_before_after_audit.json",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "0b357f449f30c3f632a44488c6d9ca42324c628f68b982e5d2c69f0f0c85c93f"
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "3cc480b104de2d5c92a35ca7ff63d2f0283741a2696fdd91f7bc2135018a3d1b"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
@@ -155,7 +149,7 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 16:09:30 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:19:31 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "build-catalog",
@@ -394,16 +388,12 @@
         "--run-record",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json"
       ],
-      "git_commit": "32226b4a9c0373b9cd002e75e0b5607589d903dd",
+      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/Defect_Audit_and_Verification_Register.md",
-        "Final Project/AI-designed Investment Models/Data pipeline/Replication snapshots/pipeline_sanity_and_before_after_audit.json",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json": "5913b6b7bb3024445a0dbf88c3713074137e182ca4de9657552d0c3d5f8ddb27"
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json": "e727a58eeb98cafd927cbd268d32f4385e7a076e7af07cfadc7a1e3a97273929"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
@@ -412,12 +402,12 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 16:10:13 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:22:44 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "replay-run",
       "summary": {
-        "env_warnings_count": 2,
+        "env_warnings_count": 0,
         "replay_differences": 0,
         "replay_matches": true,
         "replayed_segment": "align-entries"
@@ -689,13 +679,9 @@
         "verify-pipeline,build-catalog",
         "--check"
       ],
-      "git_commit": "32226b4a9c0373b9cd002e75e0b5607589d903dd",
+      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/Defect_Audit_and_Verification_Register.md",
-        "Final Project/AI-designed Investment Models/Data pipeline/Replication snapshots/pipeline_sanity_and_before_after_audit.json",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
         "Final Project/AI-designed Investment Models/Data Downloads/Download tools/fetch_pages.py": "568de93c8dbcb9f7e66f29c3b15e28c57ec1b17de0dc9927bbf9d26e553b4061",
@@ -708,7 +694,7 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 16:09:29 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:19:30 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "verify-pipeline",

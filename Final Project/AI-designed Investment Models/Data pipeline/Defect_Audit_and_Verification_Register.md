@@ -104,3 +104,36 @@ python -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data
 python -I -B "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py" --segments replay-run --run-record "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json"
 python -I -B "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py" --verify-snapshot
 ```
+
+---
+
+## 5. Independent Layers 0–4 Verification Archive & Redundant-Data Cleanup (`2026-12-15`)
+
+### 5.1 Git Archival of Standalone Independent Verification Suite (`9ac42aa`)
+To preserve all independent verification artifacts generated after `ed76a6f` without consuming permanent working-tree disk space, all `20` sanitized verification scripts, extracted inline terminal verification checks, Layer 4 blind adversarial audit output, JSON summaries, and earlier 2026-12-14/15 pre-commit audit scripts/baselines (`1,273,844` bytes total, `0` local home-directory paths, `0` `entity_id`/`sec_cik`/price/key leaks) were committed to local Git history at commit **`9ac42aa`** (`9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d`) under `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15)/`, then removed from the working tree in the cleanup commit. Any archived file can be inspected or restored via:
+```bash
+git show 9ac42aa:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15)/README.md"
+```
+
+### 5.2 Summary of Corroborated Findings from Independent Layers 2 & 4 (`11` Items Pending Before AV-4 Day 2)
+While Layers 0, 1 (`15,930/15,930` SEC raw XBRL fact traces, `10,894` Tier 1 + `38,221` Tier 2 targets, DP/Kish/EB parity), and 3 (`100%` live SEC EDGAR, BLS v1, IMF `EURO`, OECD CLI, and Fed H.15 spot-checks) confirmed faithful execution of `ed76a6f`, Layers 2 (streaming cell diff) and 4 (blind adversarial audit) uncovered **`11` corroborated specification/implementation defects** (`0` AV calls required to fix; currently awaiting student Priority 1/2 fix selection before executing AV-4 Day 2):
+- **Priority 1 (High-Severity Causal, Scale, & Macro/Deflation Integrity — `#1`–`#6`):**
+  1. `stages/stage3_align.py` (`_select_latest_shares_fundamental`, `_causal_split_adjusted_shares_at_month`): unconditional non-PIT share fallback + un-adjustment omission for post-split `filed_date > month_cap` (plus `prev_cands`/`p_mult`/`<15%` split bugs), distorting `24` Tier-2 `h=1` months (`2` US cos) and `37`–`86` Tier-1 months (`2x–10x`).
+  2. `stages/stage3_align.py` (`filed_date = min(valid_filed_dates)`): `44` rows in `sec_fundamentals_train.tsv` stamp `shares_outstanding` 1–3 years earlier than its actual first filing date, bypassing Option B's PIT guard.
+  3. `stages/stage3_align.py` (`resolve_sec_shares_scale_anomalies` `50.0x` threshold): misses a `9.52x` zero-split transient XBRL unit drop-and-rebound (`2020-05..2020-06`), inflating `book_to_market`/`earnings_yield` `~10.8x`.
+  4. `stages/stage3_align.py` (`_select_macro_row_option_b`): checks only `q_end_ym` (`2026-09`) without falling back to the prior populated quarter (`2026-06`), blanking `bis_credit_*`, `bis_spp_yoy_pct`, and `us_fed_dsr_pct` across `2026-09..11` (`510` `h=1` rows).
+  5. `stages/stage3_align.py` + `core/deflation_stability.py`: validated `bls_direct_2017_2026.json` US CPI is not spliced onto US deflation (`2025-10`, `2026-11`), and H2 (`Jul–Dec`) annual-to-monthly interpolation uses `Y+1` / `2027` IMF WEO forecasts.
+  6. `stages/stage3_align.py` (US CP spreads): subtracts investment-basis 3M CMT (`RIFLGFCM03_N.M`) from discount-basis CP (`RIFSPPNAAD90_N.M` / `RIFSPPFAAD90_N.M`), inflating negative spreads across `40–45` months (`us_cp_3m_nonfin_spread`, `us_cp_3m_fin_spread`, `home_credit_spread`).
+- **Priority 2 (Medium-Severity Consistency & Allocation Diagnostics — `#7`–`#11`):**
+  7. Pre-`1981-09` Fed Funds splice in `home_short_rate` / `home_yield_curve`.
+  8. `real_2025_usd_public_float` deflated at `month` instead of `period_end_month` (`110` Tier-1 rows lag `> 12m`, up to `7.87%–12.09%` error).
+  9. Tier 1 `fund_tier1_masked_2018` flags `28/28` `"period_ends_after_cutoff"` rows without blanking the underlying feature values (`fund_form` track mismatch).
+  10. SEC parser edge cases (`_stmt_or_ann_flow_ratio` 3m/12m mixing, FPI `USD`/local unit mixing, `ytd_order` overwriting `3m` in `114` rows, `10-KT` forced into `300–400`d).
+  11. `core/precollection_and_ablation_diagnostics.py`: `68` `count_us8_sec_aligned_families_in_window` mismatches vs `aligned_tier2_train.tsv` and Plan §5.3 EB $S_h$ formula divergences ($c_h=1$ vs $2$, outcome dispersion vs excess gain, omitted $n_h \ge 30$).
+
+### 5.3 Verified Redundant-Data Cleanup & Byte-Exact Rebuild Invariance
+Per student authorization (`2026-12-15`), all verified redundant data (`541,849,243` bytes / `516.75 MiB` total) was removed while strictly preserving Tier 1 `PROTECTED_SCARCE_QUOTA_AND_UNIQUE_RAW/` (`86/86` files SHA-256 intact, `6,548,411` bytes):
+- **Tier 2 expendable backups deleted:** `Data Downloads/Pipeline data/processed/backups/EXPENDABLE_REDUNDANT_DERIVED/` (`513,642,247` bytes / `489.85 MiB`; documented in `BACKUP_POLICY.md`).
+- **`9` redundant / failed-error raw files deleted (`25,299,247` bytes / `24.13 MiB`, logged as `deleted_redundant_raw` rows in `Download index.tsv`):** `stage4_macro/fed_feds200628_nominal_yc.csv`, `stage4_macro/fed_ddp_CP.zip`, `stage4_macro/fed_ddp_H10.zip`, `stage4_macro/cbc_EG31M01en.json`, `stage4_macro/cbc_BP01M01en.json`, `stage2_measures/fed_g17_ip.csv` (`0` B), `stage2_measures/oecd_cli.csv` (`49` B HTTP `403`), `stage2_measures/oecd_kei_rates_ip.csv` (`49` B HTTP `403`), and `stage3_prices/twse_twt49u/twt49u_2003.json` (`67` B legacy error).
+- **Working-tree verification archive & conversation scratch cleared:** `Independent Verification Archive (2026-12-15)/` (`1,273,844` bytes, preserved in commit `9ac42aa`) and `65` scratch files (`1,633,905` bytes).
+- **Byte-Exact Rebuild Proof:** Re-running `align-entries` (`gate1_parameters_v3.json`) reduced `input_manifest_file_count` from `3,199` to `3,190` while reproducing **5/5 canonical tables bit-for-bit identically** (`entries_monthly.tsv` `4cf1e940...`, `macro_monthly_panel.tsv` `2fa6b6e2...`, `sec_fundamentals_train.tsv` `517fb249...`, `aligned_tier1_train.tsv` `fe37d4b5...`, and `aligned_tier2_train.tsv` `4259068a...`).
