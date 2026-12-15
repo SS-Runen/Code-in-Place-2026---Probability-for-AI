@@ -218,9 +218,9 @@ STAGE4_OPEN_MACRO_SPECS = (
         "fetch_id": "oecd_stes_cli_fixed",
         "source_id": "oecd_sdmx",
         "family": "output_labour",
-        "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+JPN+GBR+KOR+DEU+EA19.M.LI...AA...H?format=csvfile",
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+CAN+JPN+GBR+KOR+DEU+EA19+AUS+CHE+CHN+MEX+BRA+IND+ZAF+ISR.M.LI...AA...H?format=csvfile",
         "rel_subpath": "stage4_macro/oecd_stes_cli_multi.csv",
-        "description": "OECD direct SDMX Composite Leading Indicators (fixed 9-dim key, USA/JPN/GBR/KOR/DEU/EA19)",
+        "description": "OECD direct SDMX Composite Leading Indicators (fixed 9-dim key, all covered CURRENCY_AREA_MAP economies)",
     },
     # --- 4. IMF DataMapper v1 (TWN + USA Verified Live) & IMF/PCPS Global Monthly Commodities ---
     {
@@ -577,28 +577,39 @@ def enumerate_months_inclusive(start_ym, end_ym):
 
 
 def parse_twse_mi_index_payload(payload):
-    """Parses a TWSE `MI_INDEX` (`type=ALLBUT0999`) JSON payload strictly by header name (`證券代號`, `開盤價`, `最高價`, `最低價`, `收盤價`).
+    """Parses a TWSE `MI_INDEX` (`type=ALLBUT0999`) JSON payload strictly by header name (`證券代號`, `開盤價`, `最高價`, `最低價`, `收盤價`; and `指數`, `收盤指數` for TAIEX with `taiex_header_mismatch` flag when missing).
 
-    Returns `(stock_closes_dict, meta_dict)` where `stock_closes_dict` maps `{stock_code: {close, open, high, low, volume}}` and `meta_dict` holds `trade_date` and `taiex_close` (if present). Pure function.
+    Returns `(stock_closes_dict, meta_dict)` where `stock_closes_dict` maps `{stock_code: {close, open, high, low, volume}}` and `meta_dict` holds `trade_date`, `taiex_close`, and `taiex_header_mismatch`. Pure function.
     """
     if not isinstance(payload, dict) or payload.get("stat") != "OK":
         return {}, {}
     tables = payload.get("tables") or []
     stock_tbl = None
     taiex_close = None
+    taiex_header_mismatch = False
     for t in tables:
         flds = [str(f).strip() for f in (t.get("fields") or [])]
         if "證券代號" in flds and "收盤價" in flds:
             stock_tbl = t
         elif any("指數" in f for f in flds) and taiex_close is None:
+            t_idx = {name: i for i, name in enumerate(flds)}
+            name_i = t_idx.get("指數")
+            close_idx_i = t_idx.get("收盤指數")
+            if name_i is None or close_idx_i is None:
+                taiex_header_mismatch = True
+                continue
             for row in t.get("data") or []:
-                if isinstance(row, list) and len(row) >= 2 and "發行量加權股價指數" in str(row[0]):
-                    v = _parse_tw_num(row[1])
+                if isinstance(row, list) and len(row) > max(name_i, close_idx_i) and "發行量加權股價指數" in str(row[name_i]):
+                    v = _parse_tw_num(row[close_idx_i])
                     if v is not None and v > 0.0:
                         taiex_close = v
                         break
     if stock_tbl is None:
-        return {}, {"trade_date": str(payload.get("date") or ""), "taiex_close": taiex_close}
+        return {}, {
+            "trade_date": str(payload.get("date") or ""),
+            "taiex_close": taiex_close,
+            "taiex_header_mismatch": taiex_header_mismatch,
+        }
 
     idx = {str(name).strip(): i for i, name in enumerate(stock_tbl.get("fields") or [])}
     code_i = idx["證券代號"]
@@ -629,7 +640,11 @@ def parse_twse_mi_index_payload(payload):
             "low": lo if (lo is not None and lo > 0.0) else None,
             "volume": vo if (vo is not None and vo >= 0.0) else None,
         }
-    return stocks, {"trade_date": str(payload.get("date") or ""), "taiex_close": taiex_close}
+    return stocks, {
+        "trade_date": str(payload.get("date") or ""),
+        "taiex_close": taiex_close,
+        "taiex_header_mismatch": taiex_header_mismatch,
+    }
 
 
 def parse_twse_bwibbu_payload(payload):

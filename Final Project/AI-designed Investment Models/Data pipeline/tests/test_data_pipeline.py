@@ -91,15 +91,27 @@ from core.stage4_parsers import (
     WELCH_GOYAL_FORBIDDEN_COLS,
     load_cbc_taiwan_table,
     load_ecb_ciss_monthly,
+    load_epu_monthly,
     load_fed_ddp_xml_series,
     load_ken_french_monthly_zip,
     load_oecd_cli_multi,
+    load_shiller_cape_monthly,
     load_treasury_avg_ir_notes,
     load_welch_goyal_monthly,
+    select_single_zip_member,
 )
 from stages.stage3_align import (
+    ALIGNED_TIER2_COLUMNS,
+    _causal_split_adjusted_shares_at_month,
     _compute_firm_metrics_at_month,
+    _convert_stmt_amount_to_price_currency,
+    _deflate_local_amount_2025_usd,
     _load_dbnomics_period_map,
+    _select_latest_annual_fundamental,
+    _select_latest_expected_vol_fundamental,
+    _select_latest_public_float_fundamental,
+    _select_latest_shares_fundamental,
+    _select_latest_statement_fundamental,
     _select_macro_row_option_b,
     add_months,
     classify_historical_sec_filer_status,
@@ -1703,7 +1715,21 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
                 '</row>'
                 '</sheetData></worksheet>'
             )
+            wb_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                '<sheets><sheet name="Monthly" sheetId="1" r:id="rId1"/></sheets></workbook>'
+            )
+            rels_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" '
+                'Target="worksheets/sheet1.xml"/></Relationships>'
+            )
             with zipfile.ZipFile(wg_p, "w") as zf:
+                zf.writestr("xl/workbook.xml", wb_xml)
+                zf.writestr("xl/_rels/workbook.xml.rels", rels_xml)
                 zf.writestr("xl/worksheets/sheet1.xml", sheet_xml)
             wg = load_welch_goyal_monthly(wg_p)
             for forb in WELCH_GOYAL_FORBIDDEN_COLS:
@@ -2575,8 +2601,11 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 23)
+        self.assertEqual(len(checks), 26)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
+        self.assertTrue(checks.get("source_mapping_bijection_ok"))
+        self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
+        self.assertTrue(checks.get("currency_area_map_imf_euro_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
@@ -4435,6 +4464,1267 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
                 })
             with self.assertRaises(LockViolationError):
                 evaluate_multiquadrant_guardrailed_targeting(root, em_rows, nested_rows, {"SIMU1"})
+
+
+class TestParserAndSecAlignmentHardening(unittest.TestCase):
+    """SIMULATED and MADE-UP regression tests for CODE-ALIGN-DEI-SHADOW, wrong-parsing hardening, and schema parity."""
+
+    @staticmethod
+    def _build_minimal_biff8_xls(sheet_name, cells):
+        """Constructs a minimal single-sheet BIFF8 OLE2 `.xls` byte buffer strictly for isolated unit tests. Pure function."""
+        import struct
+
+        sst = []
+        sst_idx = {}
+        for _, _, v in cells:
+            if isinstance(v, str) and v not in sst_idx:
+                sst_idx[v] = len(sst)
+                sst.append(v)
+
+        def _rec(rid, payload):
+            return struct.pack("<HH", rid, len(payload)) + payload
+
+        sst_payload = bytearray(struct.pack("<II", len(sst), len(sst)))
+        for s in sst:
+            bs = s.encode("latin-1")
+            sst_payload.extend(struct.pack("<HB", len(bs), 0) + bs)
+
+        sheet_recs = bytearray()
+        for r, c, v in cells:
+            if isinstance(v, str):
+                sheet_recs.extend(_rec(0x00FD, struct.pack("<HHHI", r, c, 0, sst_idx[v])))
+            else:
+                sheet_recs.extend(_rec(0x0203, struct.pack("<HHH", r, c, 0) + struct.pack("<d", float(v))))
+        sheet_recs.extend(_rec(0x000A, b""))
+
+        name_b = sheet_name.encode("latin-1")
+        sst_rec = _rec(0x00FC, bytes(sst_payload))
+        eof_rec = _rec(0x000A, b"")
+        # Dummy boundsheet to measure exact size first, then patch offset
+        dummy_bs = _rec(0x0085, struct.pack("<IHBB", 0, 0, len(name_b), 0) + name_b)
+        sheet_off = len(sst_rec) + len(dummy_bs) + len(eof_rec)
+        bs_rec = _rec(0x0085, struct.pack("<IHBB", sheet_off, 0, len(name_b), 0) + name_b)
+        wb_bytes = sst_rec + bs_rec + eof_rec + bytes(sheet_recs)
+
+        sec_size = 512
+        n_wb_secs = max(1, (len(wb_bytes) + sec_size - 1) // sec_size)
+        wb_padded = wb_bytes + b"\x00" * (n_wb_secs * sec_size - len(wb_bytes))
+
+        # Sector 0 = FAT, Sector 1 = Directory, Sectors 2..(2+n_wb_secs-1) = Workbook
+        hdr = bytearray(sec_size)
+        hdr[:8] = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+        struct.pack_into("<HHHH", hdr, 24, 0x003E, 0x0003, 0xFFFE, 9)
+        struct.pack_into("<I", hdr, 44, 1)  # 1 FAT sector
+        struct.pack_into("<I", hdr, 48, 1)  # first dir sector = 1
+        struct.pack_into("<I", hdr, 60, 0xFFFFFFFE)
+        struct.pack_into("<I", hdr, 64, 0xFFFFFFFE)
+        struct.pack_into("<I", hdr, 68, 0xFFFFFFFE)
+        struct.pack_into("<I", hdr, 72, 0)
+        difat = [0] + [0xFFFFFFFF] * 108
+        struct.pack_into("<109I", hdr, 76, *difat)
+
+        fat = bytearray([0xFF] * sec_size)
+        fat_ints = [0xFFFFFFFF] * (sec_size // 4)
+        fat_ints[0] = 0xFFFFFFFD
+        fat_ints[1] = 0xFFFFFFFE
+        for i in range(n_wb_secs):
+            sec_id = 2 + i
+            fat_ints[sec_id] = (sec_id + 1) if (i + 1 < n_wb_secs) else 0xFFFFFFFE
+        struct.pack_into(f"<{len(fat_ints)}I", fat, 0, *fat_ints)
+
+        dir_sec = bytearray(sec_size)
+        # Root Entry (entry 0) + Workbook stream (entry 1)
+        root_nm = "Root Entry".encode("utf-16-le") + b"\x00\x00"
+        dir_sec[:len(root_nm)] = root_nm
+        struct.pack_into("<HBB", dir_sec, 64, len(root_nm), 5, 1)
+        struct.pack_into("<I", dir_sec, 76, 1)  # child = entry 1
+        struct.pack_into("<I", dir_sec, 116, 0xFFFFFFFE)
+
+        wb_nm = "Workbook".encode("utf-16-le") + b"\x00\x00"
+        dir_sec[128 : 128 + len(wb_nm)] = wb_nm
+        struct.pack_into("<HBB", dir_sec, 128 + 64, len(wb_nm), 2, 1)
+        struct.pack_into("<IIII", dir_sec, 128 + 68, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0)
+        struct.pack_into("<II", dir_sec, 128 + 116, 2, len(wb_bytes))
+
+        return bytes(hdr) + bytes(fat) + bytes(dir_sec) + wb_padded
+
+    def test_code_align_dei_shadow_and_duration_enforcement_simulated(self):
+        # SIMULATED multi-year companyfacts with:
+        # 1) FY2020 & FY2021 10-K (incl. later comparative filed_date that must NOT overwrite earliest 2021-02-15)
+        # 2) Rejected 90d 10-K quarterly footnote EPS/NI obs (even when placed before 12m!)
+        # 3) 10-K cover-page DEI shares (02-15) & DEI public float (06-30) + 10-Q cover-page DEI shares (05-05, 08-05, 11-05)
+        # 4) 10-Q with YTD placed BEFORE 3m in obs_list, YTD-only OCF/CapEx, and 10-year repurchased_shares footnote
+        # 5) Comparative FYE BS-only 10-Q row + a DEF-21 1000x scale-anomaly cover-page row
+        cf_doc = {
+            "facts": {
+                "dei": {
+                    "EntityCommonStockSharesOutstanding": {
+                        "units": {
+                            "shares": [
+                                {"form": "10-Q", "end": "2020-11-05", "filed": "2020-11-10", "fy": 2020, "fp": "Q3", "val": 99.0},
+                                {"form": "10-K", "end": "2021-02-15", "filed": "2021-02-20", "fy": 2020, "fp": "FY", "val": 100.0},
+                                {"form": "10-Q", "end": "2021-05-05", "filed": "2021-05-10", "fy": 2021, "fp": "Q1", "val": 102.0},
+                                {"form": "10-Q", "end": "2021-08-05", "filed": "2021-08-10", "fy": 2021, "fp": "Q2", "val": 104.0},
+                                {"form": "10-Q", "end": "2021-11-05", "filed": "2021-11-10", "fy": 2021, "fp": "Q3", "val": 105.0},
+                                {"form": "10-K", "end": "2022-02-15", "filed": "2022-02-20", "fy": 2021, "fp": "FY", "val": 106.0},
+                                {"form": "10-Q", "end": "2022-05-05", "filed": "2022-05-10", "fy": 2022, "fp": "Q1", "val": 108.0},
+                                # DEF-21 1000x unit error on cover-page share count in 2022-08
+                                {"form": "10-Q", "end": "2022-08-05", "filed": "2022-08-10", "fy": 2022, "fp": "Q2", "val": 108_000.0},
+                                {"form": "10-Q", "end": "2022-11-05", "filed": "2022-11-10", "fy": 2022, "fp": "Q3", "val": 110.0},
+                            ]
+                        }
+                    },
+                    "EntityPublicFloat": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "end": "2021-06-30", "filed": "2022-02-20", "fy": 2021, "fp": "FY", "val": 900.0},
+                                {"form": "10-K", "end": "2022-06-30", "filed": "2023-02-20", "fy": 2022, "fp": "FY", "val": 1100.0},
+                            ]
+                        }
+                    },
+                },
+                "us-gaap": {
+                    "Assets": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 1000.0},
+                                {"form": "10-K", "end": "2020-12-31", "filed": "2022-02-20", "fy": 2021, "fp": "FY", "val": 1000.0},
+                                {"form": "10-Q", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 1100.0},
+                                {"form": "10-K", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 1200.0},
+                                # Comparative FYE balance-sheet row inside a 10-Q (must not beat 10-K in tier1_covering!)
+                                {"form": "10-Q", "end": "2021-12-31", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 1200.0},
+                                {"form": "10-Q", "end": "2022-03-31", "filed": "2022-05-01", "fy": 2022, "fp": "Q1", "val": 1250.0},
+                                {"form": "10-Q", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 1300.0},
+                                {"form": "10-Q", "end": "2022-09-30", "filed": "2022-11-01", "fy": 2022, "fp": "Q3", "val": 1350.0},
+                            ]
+                        }
+                    },
+                    "StockholdersEquity": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 500.0},
+                                {"form": "10-Q", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 550.0},
+                                {"form": "10-K", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 600.0},
+                                {"form": "10-Q", "end": "2021-12-31", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 600.0},
+                                {"form": "10-Q", "end": "2022-03-31", "filed": "2022-05-01", "fy": 2022, "fp": "Q1", "val": 620.0},
+                                {"form": "10-Q", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 640.0},
+                                {"form": "10-Q", "end": "2022-09-30", "filed": "2022-11-01", "fy": 2022, "fp": "Q3", "val": 660.0},
+                            ]
+                        }
+                    },
+                    "Revenues": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 400.0},
+                                {"form": "10-Q", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 240.0},
+                                {"form": "10-Q", "start": "2021-04-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 120.0},
+                                # 90d footnote inside 10-K placed BEFORE 365d -> MUST be rejected!
+                                {"form": "10-K", "start": "2021-10-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 130.0},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 480.0},
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-03-31", "filed": "2022-05-01", "fy": 2022, "fp": "Q1", "val": 130.0},
+                                # YTD placed BEFORE 3m in obs_list -> TTM uses YTD(300) + FY(480) - prevYTD(240) = 540, operating_margin uses 3m(160)!
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 300.0},
+                                {"form": "10-Q", "start": "2022-04-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 170.0},
+                                {"form": "10-Q", "start": "2022-07-01", "end": "2022-09-30", "filed": "2022-11-01", "fy": 2022, "fp": "Q3", "val": 150.0},
+                            ]
+                        }
+                    },
+                    "OperatingIncomeLoss": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 80.0},
+                                {"form": "10-Q", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 48.0},
+                                {"form": "10-Q", "start": "2021-04-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 24.0},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 96.0},
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 75.0},
+                                {"form": "10-Q", "start": "2022-04-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 51.0},
+                            ]
+                        }
+                    },
+                    "NetIncomeLoss": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 60.0},
+                                {"form": "10-Q", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 36.0},
+                                {"form": "10-Q", "start": "2021-04-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 18.0},
+                                # 90d footnote in 10-K placed BEFORE 365d -> MUST be rejected!
+                                {"form": "10-K", "start": "2021-10-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 20.0},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 72.0},
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-03-31", "filed": "2022-05-01", "fy": 2022, "fp": "Q1", "val": 22.0},
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 50.0},
+                                {"form": "10-Q", "start": "2022-04-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 28.0},
+                                {"form": "10-Q", "start": "2022-07-01", "end": "2022-09-30", "filed": "2022-11-01", "fy": 2022, "fp": "Q3", "val": 30.0},
+                            ]
+                        }
+                    },
+                    "NetCashProvidedByUsedInOperatingActivities": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 90.0},
+                                {"form": "10-Q", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 50.0},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 110.0},
+                                # YTD-only in Q2 2022 -> TTM OCF = 110 + 70 - 50 = 130
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 70.0},
+                            ]
+                        }
+                    },
+                    "PaymentsToAcquirePropertyPlantAndEquipment": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 20.0},
+                                {"form": "10-Q", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-01", "fy": 2021, "fp": "Q2", "val": 10.0},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 25.0},
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 15.0},
+                            ]
+                        }
+                    },
+                    "EarningsPerShareDiluted": {
+                        "units": {
+                            "USD/shares": [
+                                {"form": "10-K", "start": "2020-10-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 0.15},
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 0.60},
+                                {"form": "10-K", "start": "2021-10-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 0.20},
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 0.72},
+                            ]
+                        }
+                    },
+                    "PaymentsForRepurchaseOfCommonStock": {
+                        "units": {
+                            "USD": [
+                                {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 18.0},
+                            ]
+                        }
+                    },
+                    "StockRepurchasedDuringPeriodShares": {
+                        "units": {
+                            "shares": [
+                                # 10-year program summary footnote that used to stretch period_start -> MUST be rejected!
+                                {"form": "10-Q", "start": "2012-01-01", "end": "2022-06-30", "filed": "2022-08-01", "fy": 2022, "fp": "Q2", "val": 50.0},
+                            ]
+                        }
+                    },
+                },
+            }
+        }
+
+        frows, _, audit = parse_sec_companyfacts_for_entity("SIM_SHADOW", "0000000001", cf_doc, return_audit=True)
+        # 4 non-FY 10-K flows rejected + 1 multi-year quarterly repurchase footnote rejected
+        self.assertGreaterEqual(audit["sec_annual_non_fy_flow_rejected"], 4)
+        self.assertGreaterEqual(audit["sec_quarterly_invalid_span_rejected"], 1)
+        self.assertGreaterEqual(audit["sec_ttm_computed_rows"], 1)
+
+        by_key = {(r["period_end"], "annual" if r["form"] in {"10-K", "20-F", "40-F"} else "quarterly"): r for r in frows}
+        # Comparative 2022-02-20 filing MUST NOT overwrite 2020-12-31 earliest filed_date (2021-02-15)
+        r20 = by_key[("2020-12-31", "annual")]
+        self.assertEqual(r20["filed_date"], "2021-02-15")
+        self.assertAlmostEqual(float(r20["eps_diluted"]), 0.60, places=6)
+
+        r21 = by_key[("2021-12-31", "annual")]
+        self.assertAlmostEqual(float(r21["revenue"]), 480.0, places=4)
+        self.assertAlmostEqual(float(r21["net_income"]), 72.0, places=4)
+        self.assertAlmostEqual(float(r21["eps_diluted"]), 0.72, places=6)
+
+        # Q2 2022-06-30: period_start is 2022-04-01 (NOT stretched to 2012-01-01!),
+        # operating_margin = standalone 3m 51/170 = 0.30, while roa/asset_turnover/fcf_to_assets/accruals_to_assets use exact GAAP TTM!
+        r22_q2 = by_key[("2022-06-30", "quarterly")]
+        self.assertEqual(r22_q2["period_start"], "2022-04-01")
+        self.assertEqual(r22_q2["record_kind"], "core_statement")
+        self.assertEqual(r22_q2["flow_duration_basis"], "3m_and_ttm_exact")
+        self.assertAlmostEqual(float(r22_q2["operating_margin"]), 51.0 / 170.0, places=6)
+        # TTM net_income = 72 + 50 - 36 = 86; roa = 86 / 1300
+        self.assertAlmostEqual(float(r22_q2["roa"]), 86.0 / 1300.0, places=6)
+        # TTM rev = 480 + 300 - 240 = 540; asset_turnover = 540 / 1300
+        self.assertAlmostEqual(float(r22_q2["asset_turnover"]), 540.0 / 1300.0, places=6)
+        # TTM ocf = 110 + 70 - 50 = 130; TTM capex = 25 + 15 - 10 = 30; fcf_to_assets = (130 - 30) / 1300; accruals_to_assets = (86 - 130) / 1300
+        self.assertAlmostEqual(float(r22_q2["fcf_to_assets"]), 100.0 / 1300.0, places=6)
+        self.assertAlmostEqual(float(r22_q2["accruals_to_assets"]), -44.0 / 1300.0, places=6)
+
+        # Concept-gated _find_prior_12m_bucket: 2021-12-31 -> 2020-12-31 ignoring 2021-02-15 DEI row;
+        # cover-page DEI shares 2022-05-05 -> 2021-05-05 share_issuance_12m = log(108/102)
+        self.assertAlmostEqual(float(r21["asset_growth_12m"]), 0.20, places=6)
+        self.assertAlmostEqual(float(r21["revenue_growth_12m"]), 0.20, places=6)
+        r22_sh_q1 = by_key[("2022-05-05", "quarterly")]
+        self.assertEqual(r22_sh_q1["record_kind"], "dei_shares_cover")
+        self.assertAlmostEqual(float(r22_sh_q1["share_issuance_12m"]), math.log(108.0 / 102.0), places=6)
+
+        # Fail-closed DEF-21 on 2022-08-05 cover-page shares
+        r22_sh_anom = by_key[("2022-08-05", "quarterly")]
+        self.assertEqual(r22_sh_anom["shares_outstanding"], "")
+        self.assertIn("sec_xbrl_shares_scale_anomaly", r22_sh_anom["incalculable_reason"])
+
+        fund_sorted = sorted(frows, key=lambda r: (r["period_end"], r["form"]))
+        # In tier1_covering at 2021-10: both 10-K (2021-12-31, 12m_annual) and comparative 10-Q (2021-12-31, none_instant) cover; 10-K MUST win!
+        t1_stmt = _select_latest_statement_fundamental(fund_sorted, "2021-10", mode="tier1_covering")
+        self.assertIsNotNone(t1_stmt)
+        self.assertEqual(t1_stmt["form"], "10-K")
+        self.assertEqual(t1_stmt["period_end"], "2021-12-31")
+
+        # G1-13 Tier 1 cutoff mask check across secondary tracks: f_stmt ends <= 2018-12 (2018-10)
+        # while covering secondary f_shares ends 2019-01 -> max(track_ends) > "2018-12" MUST mask!
+        g113_rows = [
+            {"entity_id": "SIM_C", "form": "10-Q", "period_start": "2018-08-01", "period_end": "2018-10-31", "period_end_month": "2018-10", "record_kind": "core_statement", "flow_duration_basis": "3m_only_no_ttm", "assets": "100.0", "revenue": "20.0", "shares_outstanding": ""},
+            {"entity_id": "SIM_C", "form": "10-Q", "period_start": "2018-11-01", "period_end": "2019-01-31", "period_end_month": "2019-01", "record_kind": "dei_shares_cover", "flow_duration_basis": "none_instant", "shares_outstanding": "50.0", "incalculable_reason": ""},
+        ]
+        c_st = _select_latest_statement_fundamental(g113_rows, "2018-12", mode="tier1_covering")
+        c_sh = _select_latest_shares_fundamental(g113_rows, "2018-12", mode="tier1_covering")
+        c_ends = [r["period_end_month"] for r in (c_st, c_sh) if r]
+        self.assertEqual(c_st["period_end_month"], "2018-10")
+        self.assertEqual(c_sh["period_end_month"], "2019-01")
+        self.assertGreater(max(c_ends), "2018-12")
+
+        # Across ALL 12 calendar months of 2022 (excluding anomaly month 2022-08/09/10 for mcap),
+        # 5 independent tracks keep statement ratios, annual yields, AND public_float populated year-round!
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {f"2022-{m:02d}": 100.0 for m in range(1, 13)}},
+            "bis_cpi_base_2025": {"US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "bis_fx_by_iso2": {"US": {f"2022-{m:02d}": 1.0 for m in range(1, 13)}},
+            "us_cpi_base_2025": 100.0,
+        }
+        for m in range(1, 13):
+            ym = f"2022-{m:02d}"
+            f_st = _select_latest_statement_fundamental(fund_sorted, ym, mode="tier2_option_b")
+            f_an = _select_latest_annual_fundamental(fund_sorted, ym, mode="tier2_option_b")
+            f_sh = _select_latest_shares_fundamental(fund_sorted, ym, mode="tier2_option_b")
+            f_pf = _select_latest_public_float_fundamental(fund_sorted, ym, mode="tier2_option_b")
+            f_ev = _select_latest_expected_vol_fundamental(fund_sorted, ym, mode="tier2_option_b")
+            for tr in (f_st, f_an, f_sh, f_pf, f_ev):
+                if tr:
+                    self.assertLessEqual(tr["period_end_month"], ym)
+            fm = _compute_firm_metrics_at_month(
+                jx="US", currency="USD", home_iso2="US", month=ym,
+                er={"raw_close": 10.0, "volume": 10.0, "trade_value_local": 100.0, "anchor_basis": "prior_month_split_only_close"},
+                f_row=f_st, f_ann=f_an, defl_ctx=defl_ctx,
+                f_shares=f_sh, f_pub_float=f_pf, f_exp_vol=f_ev,
+            )
+            self.assertNotEqual(fm["roa"], "", msg=f"roa missing at {ym}")
+            self.assertNotEqual(fm["operating_margin"], "", msg=f"operating_margin missing at {ym}")
+            self.assertNotEqual(fm["real_2025_usd_public_float"], "", msg=f"public_float missing at {ym}")
+            if ym in ("2022-08", "2022-09", "2022-10"):
+                # DEF-21 fail-closed anomaly on cover-page share row MUST block fallback to older unflagged row AND whole-entity market-cap yields!
+                self.assertEqual(fm["mcap_incalculable_reason"], "sec_xbrl_shares_scale_anomaly")
+                self.assertEqual(fm["book_to_market"], "")
+                self.assertEqual(fm["earnings_yield"], "")
+                self.assertEqual(fm["share_issuance_12m"], "")
+            else:
+                self.assertNotEqual(fm["earnings_yield"], "", msg=f"earnings_yield missing at {ym}")
+                self.assertNotEqual(fm["share_issuance_12m"], "", msg=f"share_issuance_12m missing at {ym}")
+                self.assertNotEqual(fm["book_to_market"], "", msg=f"book_to_market missing at {ym}")
+                self.assertNotEqual(fm["fcf_yield"], "", msg=f"fcf_yield missing at {ym}")
+                self.assertNotEqual(fm["buyback_yield"], "", msg=f"buyback_yield missing at {ym}")
+                if ym == "2022-06":
+                    # Whole-entity TTM net income (86.0) / raw_mcap (10.0 * 108.0), NOT stale annual EPS/P
+                    self.assertAlmostEqual(float(fm["earnings_yield"]), 86.0 / (10.0 * 108.0), places=5)
+
+    def test_tag_enforced_parsers_reject_positional_fallback_simulated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+
+            # 1. OOXML EPU & Welch-Goyal: wrong sheet name / wrong header MUST fail closed (not fallback to sheet1/col 0,1,2)
+            epu_p = td / "sim_epu.xlsx"
+            s1_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+                '<row r="1"><c r="A1" t="inlineStr"><is><t>Year</t></is></c>'
+                '<c r="B1" t="inlineStr"><is><t>Month</t></is></c>'
+                '<c r="C1" t="inlineStr"><is><t>DummyCol</t></is></c></row>'
+                '<row r="2"><c r="A2"><v>2020</v></c><c r="B2"><v>5</v></c><c r="C2"><v>999.0</v></c></row>'
+                '</sheetData></worksheet>'
+            )
+            s2_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+                '<row r="1"><c r="A1" t="inlineStr"><is><t>Month</t></is></c>'
+                '<c r="B1" t="inlineStr"><is><t>Year</t></is></c>'
+                '<c r="C1" t="inlineStr"><is><t>News_Based_Policy_Uncert_Index</t></is></c></row>'
+                '<row r="2"><c r="A2"><v>5</v></c><c r="B2"><v>2020</v></c><c r="C2"><v>188.5</v></c></row>'
+                '</sheetData></worksheet>'
+            )
+            wb_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                '<sheets><sheet name="WrongFirst" sheetId="1" r:id="rId1"/>'
+                '<sheet name="Main News Index" sheetId="2" r:id="rId2"/></sheets></workbook>'
+            )
+            rels_xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="/xl/worksheets/sheet1.xml"/>'
+                '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+                '</Relationships>'
+            )
+            with zipfile.ZipFile(epu_p, "w") as zf:
+                zf.writestr("xl/workbook.xml", wb_xml)
+                zf.writestr("xl/_rels/workbook.xml.rels", rels_xml)
+                zf.writestr("xl/worksheets/sheet1.xml", s1_xml)
+                zf.writestr("xl/worksheets/sheet2.xml", s2_xml)
+            epu_ok, a_ok = load_epu_monthly(epu_p, sheet_name="Main News Index", value_col="News_Based_Policy_Uncert_Index", return_audit=True)
+            self.assertEqual(a_ok["schema_mismatches"], [])
+            self.assertAlmostEqual(epu_ok["2020-05"], 188.5, places=6)
+            epu_bad_col, a_bad = load_epu_monthly(epu_p, sheet_name="WrongFirst", value_col="News_Based_Policy_Uncert_Index", return_audit=True)
+            self.assertEqual(epu_bad_col, {})
+            self.assertTrue(a_bad["schema_mismatches"])
+            epu_bad_sheet, a_bs = load_epu_monthly(epu_p, sheet_name="NonExistent", value_col="News_Based_Policy_Uncert_Index", return_audit=True)
+            self.assertEqual(epu_bad_sheet, {})
+            self.assertTrue(a_bs["schema_mismatches"])
+
+            wg_bad = td / "sim_wg_missing_sheet.xlsx"
+            with zipfile.ZipFile(wg_bad, "w") as zf:
+                zf.writestr("xl/workbook.xml", wb_xml)
+                zf.writestr("xl/_rels/workbook.xml.rels", rels_xml)
+                zf.writestr("xl/worksheets/sheet1.xml", s1_xml)
+            wg_res, wg_aud = load_welch_goyal_monthly(wg_bad, sheet_name="Monthly", return_audit=True)
+            self.assertEqual(wg_res, {"wg_baa_aaa_spread": {}, "wg_svar": {}, "wg_ntis": {}})
+            self.assertTrue(wg_aud["schema_mismatches"])
+
+            # 2. Shiller BIFF8: shifted header row (row 2), stacked Date/Fraction distractor in col 4
+            #    (matching Yale ie_data.xls), reordered columns (col 3=Date, col 5=CAPE, col 7=Excess CAPE Yield),
+            #    plus TR CAPE distractor in col 6 (must NOT match CAPE!)
+            sh_ok_p = td / "sim_shiller_shifted.xls"
+            sh_ok_p.write_bytes(self._build_minimal_biff8_xls("Data", [
+                (0, 5, "Cyclically Adjusted"),
+                (0, 6, "Total Return"),
+                (1, 4, "Date  "),
+                (1, 5, "P/E10 or"),
+                (1, 6, "TR P/E10"),
+                (1, 7, "Excess CAPE"),
+                (2, 3, "Date"),
+                (2, 4, "Fraction"),
+                (2, 5, "CAPE"),
+                (2, 6, "TR CAPE"),
+                (2, 7, "Yield"),
+                (3, 3, 2020.06),
+                (3, 4, 2020.4583),
+                (3, 5, 29.5),
+                (3, 6, 33.1),
+                (3, 7, 0.042),
+            ]))
+            c_m, e_m, sh_aud = load_shiller_cape_monthly(sh_ok_p, return_audit=True)
+            self.assertEqual(sh_aud["schema_mismatches"], [])
+            self.assertAlmostEqual(c_m["2020-06"], 29.5, places=6)
+            self.assertAlmostEqual(e_m["2020-06"], 0.042, places=6)
+
+            sh_bad_p = td / "sim_shiller_bad.xls"
+            sh_bad_p.write_bytes(self._build_minimal_biff8_xls("Data", [
+                (2, 0, "NotDate"), (2, 12, "CAPE"), (3, 0, 2020.06), (3, 12, 29.5),
+            ]))
+            cb_m, eb_m, sh_bad_aud = load_shiller_cape_monthly(sh_bad_p, return_audit=True)
+            self.assertEqual(cb_m, {})
+            self.assertEqual(eb_m, {})
+            self.assertTrue(sh_bad_aud["schema_mismatches"])
+
+            # 3. OECD SDMX tag enforcement & duplicate rejection
+            oecd_p = td / "sim_oecd_tags.csv"
+            oecd_p.write_text(
+                "REF_AREA,FREQ,MEASURE,ADJUSTMENT,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE\n"
+                "USA,M,OTHER,AA,IX,2020-01,999.0\n"
+                "USA,M,LI,AA,IX,2020-01,100.2\n"
+                "USA,M,LI,AA,IX,2020-01,888.0\n",
+                encoding="utf-8",
+            )
+            oecd_d, oecd_aud = load_oecd_cli_multi(oecd_p, return_audit=True)
+            self.assertAlmostEqual(oecd_d["US"]["2020-01"], 100.2, places=6)
+            self.assertEqual(oecd_aud["oecd_rejected_tag_rows"], 1)
+            self.assertEqual(oecd_aud["oecd_duplicate_key_rows"], 1)
+
+            # 4. CBC natural Table1..Table10 order + width mismatch rejection
+            cbc_p = td / "sim_cbc_nat.json"
+            cbc_p.write_text(json.dumps({
+                "data": {
+                    "structure": {
+                        "Table2": [{"data": "X"}],
+                        "Table10": [{"data": "Y"}],
+                    },
+                    "dataSets": [
+                        ["2020M01", "1.25"],
+                        ["2020M02", "2.50", "EXTRA_CELL"],
+                    ],
+                }
+            }), encoding="utf-8")
+            c_cols, c_map, c_aud = load_cbc_taiwan_table(cbc_p, return_audit=True)
+            self.assertEqual(c_cols, ["X | Y"])
+            self.assertAlmostEqual(c_map["X | Y"]["2020-01"], 1.25, places=6)
+            self.assertNotIn("2020-02", c_map["X | Y"])
+            self.assertEqual(c_aud["cbc_row_width_mismatch"], 1)
+
+            # 5. TWSE MI_INDEX TAIEX reordered columns + mismatch detection
+            stocks, m_reord = parse_twse_mi_index_payload({
+                "stat": "OK",
+                "date": "20200130",
+                "tables": [{
+                    "fields": ["漲跌點數", "收盤指數", "指數"],
+                    "data": [["+10", "12,345.67", "發行量加權股價指數"]],
+                }],
+            })
+            self.assertFalse(m_reord["taiex_header_mismatch"])
+            self.assertAlmostEqual(m_reord["taiex_close"], 12345.67, places=4)
+            _, m_mis = parse_twse_mi_index_payload({
+                "stat": "OK",
+                "tables": [{"fields": ["指數名", "數值"], "data": [["發行量加權股價指數", "12345"]]}],
+            })
+            self.assertTrue(m_mis["taiex_header_mismatch"])
+            self.assertIsNone(m_mis["taiex_close"])
+
+            # 6. Ambiguous zip member & mismatched DBnomics series_code fail closed
+            amb_zip = td / "ambiguous.zip"
+            with zipfile.ZipFile(amb_zip, "w") as zf:
+                zf.writestr("a.csv", "col\n1\n")
+                zf.writestr("b.csv", "col\n2\n")
+            with zipfile.ZipFile(amb_zip) as zf:
+                mem, zerr = select_single_zip_member(zf, suffix=".csv", label="amb.zip")
+            self.assertIsNone(mem)
+            self.assertIn("ambiguous_2_members", zerr)
+
+            dbn_p = td / "sim_dbn_mismatch.json"
+            dbn_p.write_text(json.dumps({
+                "series": {"docs": [{"series_code": "WRONG_CODE", "period": ["2020-01"], "value": [5.0]}]}
+            }), encoding="utf-8")
+            dbn_m, dbn_aud = _load_dbnomics_period_map(dbn_p, expected_series_code="EXPECTED_CODE", return_audit=True)
+            self.assertEqual(dbn_m, {})
+            self.assertTrue(dbn_aud["schema_mismatches"])
+
+    def test_us8_sec_aligned_families_schema_parity(self):
+        from core.precollection_and_ablation_diagnostics import (
+            US8_SEC_ALIGNED_FAMILIES,
+            US8_SEC_FAMILIES,
+            count_us8_sec_aligned_families_in_window,
+        )
+
+        self.assertEqual(US8_SEC_FAMILIES, US8_SEC_ALIGNED_FAMILIES)
+        aligned_set = set(ALIGNED_TIER2_COLUMNS)
+        for fam, cols in US8_SEC_ALIGNED_FAMILIES:
+            for col in cols:
+                self.assertIn(col, aligned_set, msg=f"{fam}:{col} missing from ALIGNED_TIER2_COLUMNS")
+
+        # Assets-only core row + shares-only row MUST NOT unlock efficiency/earnings_yield/profitability without real ratios
+        sparse_recs = [
+            {"form": "10-Q", "record_kind": "core_statement", "assets": "1000.00", "equity": "400.00"},
+            {"form": "10-Q", "record_kind": "dei_shares_cover", "shares_outstanding": "100.00"},
+        ]
+        self.assertEqual(count_us8_sec_aligned_families_in_window(sparse_recs), 1)  # valuation_book only (equity + shares)
+
+    def test_sec_parser_permutation_invariance_multicurrency_and_ifrs_6k_simulated(self):
+        import copy
+        import random
+
+        base_cf = {
+            "facts": {
+                "us-gaap": {
+                    # Census fallback ONLY — must NEVER populate `liabilities` in aligned SEC table!
+                    "LiabilitiesAndStockholdersEquity": {
+                        "units": {"USD": [{"form": "10-K", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 9999.0}]}
+                    },
+                    "WeightedAverageNumberOfSharesOutstandingBasic": {
+                        "units": {
+                            "shares": [
+                                # Same (end, fb, filed, accn), different start spans (3m vs 9m YTD): MUST NOT depend on obs_list order!
+                                {"form": "10-Q", "start": "2022-01-01", "end": "2022-09-30", "filed": "2022-11-01", "accn": "0001-22-0001", "fy": 2022, "fp": "Q3", "val": 210.0},
+                                {"form": "10-Q", "start": "2022-07-01", "end": "2022-09-30", "filed": "2022-11-01", "accn": "0001-22-0001", "fy": 2022, "fp": "Q3", "val": 200.0},
+                            ]
+                        }
+                    },
+                },
+                "ifrs-full": {
+                    "Assets": {
+                        "units": {
+                            "EUR": [
+                                {"form": "20-F", "end": "2020-12-31", "filed": "2021-03-01", "accn": "0002-21-0001", "fy": 2020, "fp": "FY", "val": 1000.0},
+                                {"form": "6-K", "end": "2021-06-30", "filed": "2021-08-15", "accn": "0002-21-0002", "fy": 2021, "fp": "H1", "val": 1100.0},
+                                {"form": "20-F", "end": "2021-12-31", "filed": "2022-03-01", "accn": "0002-22-0001", "fy": 2021, "fp": "FY", "val": 1200.0},
+                                {"form": "20-F/A", "end": "2021-12-31", "filed": "2022-03-01", "accn": "0002-22-0002", "fy": 2021, "fp": "FY", "val": 1200.0},
+                                {"form": "6-K", "end": "2022-06-30", "filed": "2022-08-15", "accn": "0002-22-0003", "fy": 2022, "fp": "H1", "val": 1300.0},
+                            ],
+                            # Multi-currency tag: 2020/2021 only EUR, while 2022-12 has BOTH USD & EUR -> USD deterministically wins on 2022-12,
+                            # AND if Revenue on 2022-12 is EUR-only, mixed-currency ratios MUST fail closed!
+                            "USD": [
+                                {"form": "20-F", "end": "2022-12-31", "filed": "2023-03-01", "accn": "0002-23-0001", "fy": 2022, "fp": "FY", "val": 1500.0},
+                            ],
+                        }
+                    },
+                    "Equity": {
+                        "units": {
+                            "EUR": [
+                                {"form": "20-F", "end": "2020-12-31", "filed": "2021-03-01", "fy": 2020, "fp": "FY", "val": 500.0},
+                                {"form": "6-K", "end": "2021-06-30", "filed": "2021-08-15", "fy": 2021, "fp": "H1", "val": 550.0},
+                                {"form": "20-F", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 600.0},
+                                {"form": "6-K", "end": "2022-06-30", "filed": "2022-08-15", "fy": 2022, "fp": "H1", "val": 650.0},
+                            ]
+                        }
+                    },
+                    "Revenue": {
+                        "units": {
+                            "EUR": [
+                                {"form": "20-F", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-03-01", "fy": 2020, "fp": "FY", "val": 800.0},
+                                {"form": "6-K", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-15", "fy": 2021, "fp": "H1", "val": 420.0},
+                                {"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 900.0},
+                                {"form": "6-K", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-15", "fy": 2022, "fp": "H1", "val": 500.0},
+                                # Mixed-currency test at 2022-12 (Assets USD vs Revenue EUR)
+                                {"form": "20-F", "start": "2022-01-01", "end": "2022-12-31", "filed": "2023-03-01", "fy": 2022, "fp": "FY", "val": 1100.0},
+                            ]
+                        }
+                    },
+                    "ProfitLossFromOperatingActivities": {
+                        "units": {
+                            "EUR": [
+                                {"form": "20-F", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-03-01", "fy": 2020, "fp": "FY", "val": 80.0},
+                                {"form": "6-K", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-15", "fy": 2021, "fp": "H1", "val": 42.0},
+                                {"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 90.0},
+                                {"form": "6-K", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-15", "fy": 2022, "fp": "H1", "val": 60.0},
+                            ]
+                        }
+                    },
+                    "ProfitLoss": {
+                        "units": {
+                            "EUR": [
+                                {"form": "20-F", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-03-01", "fy": 2020, "fp": "FY", "val": 60.0},
+                                {"form": "6-K", "start": "2021-01-01", "end": "2021-06-30", "filed": "2021-08-15", "fy": 2021, "fp": "H1", "val": 30.0},
+                                {"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 70.0},
+                                {"form": "6-K", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-15", "fy": 2022, "fp": "H1", "val": 45.0},
+                            ]
+                        }
+                    },
+                    "DepreciationAndAmortisationExpense": {
+                        "units": {"EUR": [{"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 18.0}]}
+                    },
+                    "CurrentLeaseLiabilities": {
+                        "units": {"EUR": [{"form": "20-F", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 15.0}]}
+                    },
+                    "NoncurrentLeaseLiabilities": {
+                        "units": {"EUR": [{"form": "20-F", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 45.0}]}
+                    },
+                    "DividendsPaid": {
+                        "units": {"EUR": [{"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 12.0}]}
+                    },
+                    "ShorttermBorrowings": {
+                        "units": {"EUR": [{"form": "20-F", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 25.0}]}
+                    },
+                    "AdjustedWeightedAverageShares": {
+                        "units": {"shares": [
+                            {"form": "20-F", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 100.0},
+                            {"form": "6-K", "start": "2022-01-01", "end": "2022-06-30", "filed": "2022-08-15", "fy": 2022, "fp": "H1", "val": 100.0},
+                        ]}
+                    },
+                },
+            }
+        }
+        ref_rows, _, ref_aud = parse_sec_companyfacts_for_entity("SIM_IFRS", "0000000099", base_cf, return_audit=True)
+        self.assertGreaterEqual(ref_aud["sec_currency_mismatch_blocked"], 1)
+
+        rng = random.Random(20261215)
+        for _ in range(5):
+            perm_cf = copy.deepcopy(base_cf)
+            for tax, tags in perm_cf["facts"].items():
+                items = list(tags.items())
+                rng.shuffle(items)
+                new_tags = {}
+                for tname, tobj in items:
+                    u_items = list(tobj["units"].items())
+                    rng.shuffle(u_items)
+                    for u_k, obs_l in u_items:
+                        rng.shuffle(obs_l)
+                    tobj["units"] = dict(u_items)
+                    new_tags[tname] = tobj
+                perm_cf["facts"][tax] = new_tags
+            p_rows, _, p_aud = parse_sec_companyfacts_for_entity("SIM_IFRS", "0000000099", perm_cf, return_audit=True)
+            self.assertEqual(p_rows, ref_rows)
+            self.assertEqual(p_aud, ref_aud)
+
+        by_key = {(r["period_end"], r["form"]): r for r in ref_rows}
+        # LiabilitiesAndStockholdersEquity NEVER leaks into liabilities!
+        self.assertEqual(by_key[("2021-12-31", "20-F")]["liabilities"], "")
+        self.assertAlmostEqual(float(by_key[("2021-12-31", "20-F")]["da"]), 18.0, places=4)
+        self.assertAlmostEqual(float(by_key[("2021-12-31", "20-F")]["operating_lease_liability"]), 60.0, places=4)
+        self.assertAlmostEqual(float(by_key[("2021-12-31", "20-F")]["dividends_paid"]), 12.0, places=4)
+        self.assertAlmostEqual(float(by_key[("2021-12-31", "20-F")]["short_term_debt"]), 25.0, places=4)
+        # Q3 2022-09-30 picks 3m 200.0 deterministically over 9m 210.0 regardless of shuffle
+        self.assertAlmostEqual(float(by_key[("2022-09-30", "10-Q")]["shares_outstanding"]), 200.0, places=4)
+        # 6-K 2022-06-30 computes exact half-year TTM: NI=70+45-30=85, Rev=900+500-420=980, OpInc=90+60-42=108
+        r_6k = by_key[("2022-06-30", "6-K")]
+        self.assertEqual(r_6k["period_start"], "2022-01-01")
+        self.assertEqual(r_6k["flow_duration_basis"], "ytd_and_ttm_exact")
+        self.assertAlmostEqual(float(r_6k["net_income_12m"]), 85.0, places=4)
+        self.assertAlmostEqual(float(r_6k["roa"]), 85.0 / 1300.0, places=6)
+        self.assertAlmostEqual(float(r_6k["asset_turnover"]), 980.0 / 1300.0, places=6)
+        self.assertAlmostEqual(float(r_6k["operating_margin"]), 108.0 / 980.0, places=6)
+        # Mixed-currency 2022-12 (Assets USD vs Revenue EUR): mixed ratios MUST block while pure EUR YoY revenue growth still computes!
+        r_mix = by_key[("2022-12-31", "20-F")]
+        self.assertIn("currency_mismatch_in_ratio", r_mix["incalculable_reason"])
+        self.assertEqual(r_mix["asset_turnover"], "")
+        self.assertEqual(r_mix["asset_growth_12m"], "")
+        self.assertAlmostEqual(float(r_mix["revenue_growth_12m"]), 1100.0 / 900.0 - 1.0, places=5)
+
+        # Cross-currency conversion (EUR statement vs USD share price)
+        defl_fx = {
+            "bis_cpi_by_iso2": {"US": {"2022-08": 100.0}},
+            "bis_cpi_base_2025": {"US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "bis_fx_by_iso2": {"XM": {f"2022-{m:02d}": 0.80 for m in range(1, 9)}},
+            "us_cpi_base_2025": 100.0,
+        }
+        conv_eq, converted, err_fx = _convert_stmt_amount_to_price_currency(800.0, "EUR", "USD", "2022-06", "2022-08", defl_fx, is_flow=False)
+        self.assertTrue(converted)
+        self.assertEqual(err_fx, "")
+        self.assertAlmostEqual(conv_eq, 1000.0, places=4)
+
+    def test_whole_entity_earnings_yield_and_causal_split_mcap_continuity_simulated(self):
+        cf_split = {
+            "facts": {
+                "dei": {
+                    "EntityCommonStockSharesOutstanding": {
+                        "units": {
+                            "shares": [
+                                {"form": "10-Q", "end": "2017-05-01", "filed": "2017-05-05", "fy": 2017, "fp": "Q1", "val": 100_000_000.0},
+                                # Cover-page shares measured BEFORE 2017-08-01 0.031x reverse split, filed AFTER 2017-08-09 -> MUST adjust by 0.031!
+                                {"form": "10-Q", "end": "2017-07-28", "filed": "2017-08-09", "fy": 2017, "fp": "Q2", "val": 100_000_000.0},
+                                {"form": "10-Q", "end": "2018-03-16", "filed": "2018-03-17", "fy": 2018, "fp": "Q1", "val": 30_000_000.0},
+                                # Retroactive post-split 10-Q filed AFTER 2018-04-13 0.3333x split -> ALREADY restated 30M -> 10M, MUST NOT double-adjust!
+                                {"form": "10-Q", "end": "2018-04-02", "filed": "2018-05-12", "fy": 2018, "fp": "Q1", "val": 10_000_000.0},
+                            ]
+                        }
+                    }
+                },
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [
+                        {"form": "10-K", "end": "2017-12-31", "filed": "2018-02-15", "fy": 2017, "fp": "FY", "val": 500_000_000.0},
+                    ]}},
+                    "StockholdersEquity": {"units": {"USD": [
+                        {"form": "10-K", "end": "2017-12-31", "filed": "2018-02-15", "fy": 2017, "fp": "FY", "val": 200_000_000.0},
+                    ]}},
+                    "CommonStockSharesOutstanding": {"units": {"shares": [
+                        # ASC 260-10-55-12 retroactively restated 2018-03-31 BS shares filed AFTER 2018-04-13 1:3 reverse split -> PIT-primary selection MUST NOT peek at this before 2018-05!
+                        {"form": "10-Q", "end": "2018-03-31", "filed": "2018-05-12", "fy": 2018, "fp": "Q1", "val": 10_000_000.0},
+                    ]}},
+                    "NetIncomeLoss": {"units": {"USD": [
+                        {"form": "10-K", "start": "2017-01-01", "end": "2017-12-31", "filed": "2018-02-15", "fy": 2017, "fp": "FY", "val": 40_000_000.0},
+                    ]}},
+                    "EarningsPerShareDiluted": {"units": {"USD/shares": [
+                        # Deliberately stale/unadjusted EPS trap: whole-entity earnings_yield MUST ignore this!
+                        {"form": "10-K", "start": "2017-01-01", "end": "2017-12-31", "filed": "2018-02-15", "fy": 2017, "fp": "FY", "val": 999.0},
+                    ]}},
+                },
+            }
+        }
+        splits_pre = [("2017-08-01", 0.031), ("2018-04-13", 0.3333333333)]
+        splits_with_post_cutoff = splits_pre + [("2019-06-15", 2.0)]
+
+        frows, _ = parse_sec_companyfacts_for_entity("SIM_SPL", "0000000077", cf_split, us_split_events=splits_pre)
+        f_sorted = sorted(frows, key=lambda r: (r["period_end"], r["form"], r["filed_date"]))
+        f_sh_aug17 = _select_latest_shares_fundamental(f_sorted, "2017-08", mode="tier2_option_b")
+        adj_aug17, did_aug17 = _causal_split_adjusted_shares_at_month(f_sh_aug17, "2017-08", f_sorted, splits_pre)
+        self.assertTrue(did_aug17)
+        self.assertAlmostEqual(adj_aug17, 3_100_000.0, places=2)
+
+        f_sh_mar18 = _select_latest_shares_fundamental(f_sorted, "2018-03", mode="tier2_option_b")
+        adj_mar18, did_mar18 = _causal_split_adjusted_shares_at_month(f_sh_mar18, "2018-03", f_sorted, splits_pre)
+        self.assertEqual(f_sh_mar18["period_end"], "2018-03-16")
+        self.assertFalse(did_mar18)
+        self.assertAlmostEqual(adj_mar18, 30_000_000.0, places=2)
+
+        f_sh_apr18 = _select_latest_shares_fundamental(f_sorted, "2018-04", mode="tier2_option_b")
+        adj_apr18, did_apr18 = _causal_split_adjusted_shares_at_month(f_sh_apr18, "2018-04", f_sorted, splits_pre)
+        self.assertEqual(f_sh_apr18["period_end"], "2018-03-16")
+        self.assertTrue(did_apr18)
+        self.assertAlmostEqual(adj_apr18, 10_000_000.0, places=2)
+
+        f_sh_may18 = _select_latest_shares_fundamental(f_sorted, "2018-05", mode="tier2_option_b")
+        adj_may18_a, did_may18_a = _causal_split_adjusted_shares_at_month(f_sh_may18, "2018-05", f_sorted, splits_pre)
+        self.assertFalse(did_may18_a)
+        self.assertAlmostEqual(adj_may18_a, 10_000_000.0, places=2)
+
+        # Planted post-cutoff 2-for-1 split on 2019-06-15 MUST leave all pre-2018-12 inputs bit-identical (diff == 0.0)!
+        adj_may18_b, _ = _causal_split_adjusted_shares_at_month(f_sh_may18, "2018-12", f_sorted, splits_with_post_cutoff)
+        self.assertEqual(adj_may18_a, adj_may18_b)
+
+        f_st_18 = _select_latest_statement_fundamental(f_sorted, "2018-12", mode="tier2_option_b")
+        f_an_18 = _select_latest_annual_fundamental(f_sorted, "2018-12", mode="tier2_option_b")
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {"2018-12": 90.0}},
+            "bis_cpi_base_2025": {"US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "bis_fx_by_iso2": {"US": {"2018-12": 1.0}},
+            "us_cpi_base_2025": 100.0,
+        }
+        fm_a = _compute_firm_metrics_at_month(
+            jx="US", currency="USD", home_iso2="US", month="2018-12",
+            er={"raw_close": 20.0, "volume": 100.0, "trade_value_local": 2000.0, "anchor_basis": "prior_month_split_only_close"},
+            f_row=f_st_18, f_ann=f_an_18, defl_ctx=defl_ctx, f_shares=f_sh_may18, shares_at_month_override=adj_may18_a,
+        )
+        fm_b = _compute_firm_metrics_at_month(
+            jx="US", currency="USD", home_iso2="US", month="2018-12",
+            er={"raw_close": 20.0, "volume": 100.0, "trade_value_local": 2000.0, "anchor_basis": "prior_month_split_only_close"},
+            f_row=f_st_18, f_ann=f_an_18, defl_ctx=defl_ctx, f_shares=f_sh_may18, shares_at_month_override=adj_may18_b,
+        )
+        for col in ("raw_unadj_mcap_local", "real_2025_usd_mcap_fx", "book_to_market", "earnings_yield"):
+            self.assertEqual(fm_a[col], fm_b[col])
+        self.assertAlmostEqual(float(fm_a["raw_unadj_mcap_local"]), 200_000_000.0, places=2)
+        self.assertAlmostEqual(float(fm_a["earnings_yield"]), 40_000_000.0 / 200_000_000.0, places=6)
+
+    def test_usd_tier2_imf_cpi_fallback_for_missing_bis_month(self):
+        res_ok = compute_tiered_real_2025_usd(
+            1000.0,
+            currency="USD",
+            month="2025-10",
+            target_quantity_class="tradable_financial_level",
+            imf_cpi_monthly_interp=150.0,
+            imf_cpi_base_2025=148.5,
+            us_deflator_monthly=None,
+            us_deflator_base_2025=148.0,
+        )
+        self.assertEqual(res_ok["status_flag"], "ok")
+        self.assertEqual(res_ok["deflation_tier"], "tier2_imf_cpi_interp")
+        self.assertEqual(res_ok["deflation_method_flag"], "usd_imf_weo_cpi_loglin_2025")
+        self.assertAlmostEqual(res_ok["value_2025_usd"], 1000.0 * (148.5 / 150.0), places=6)
+
+        res_miss = compute_tiered_real_2025_usd(
+            1000.0,
+            currency="USD",
+            month="2025-10",
+            target_quantity_class="tradable_financial_level",
+            imf_cpi_monthly_interp=None,
+            imf_cpi_base_2025=None,
+            us_deflator_monthly=None,
+            us_deflator_base_2025=148.0,
+        )
+        self.assertEqual(res_miss["status_flag"], "incalculable")
+        self.assertEqual(res_miss["deflation_method_flag"], "missing_us_deflator")
+
+        # Currency-matched ADR check: foreign-domiciled USD ADRs (XM without IMF series, CA with distinct IMF CPI)
+        # MUST use US IMF CPI rather than failing or leaking home_iso2 CPI!
+        adr_defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {"2025-10": None}, "CA": {"2025-10": None}, "XM": {"2025-10": None}},
+            "bis_cpi_base_2025": {"US": 148.0, "CA": 130.0, "XM": 125.0},
+            "imf_cpi_monthly": {"US": {"2025-10": 150.0}, "CA": {"2025-10": 200.0}},
+            "imf_cpi_base_2025": {"US": 148.5, "CA": 180.0},
+            "fixed_2025_fx": {"US": 1.0, "CA": 1.38, "XM": 0.90},
+            "fixed_2025_ppp": {"US": 1.0, "CA": 1.25, "XM": 0.80},
+            "bis_fx_by_iso2": {"US": {"2025-10": 1.0}, "CA": {"2025-10": 1.39}, "XM": {"2025-10": 0.91}},
+            "us_cpi_base_2025": 148.0,
+        }
+        v_xm, tier_xm, flag_xm, err_xm = _deflate_local_amount_2025_usd(
+            1000.0, currency="USD", home_iso2="XM", month="2025-10", defl_ctx=adr_defl_ctx
+        )
+        self.assertEqual(err_xm, "")
+        self.assertEqual(tier_xm, "tier2_imf_cpi_interp")
+        self.assertEqual(flag_xm, "usd_imf_weo_cpi_loglin_2025")
+        self.assertAlmostEqual(v_xm, 1000.0 * (148.5 / 150.0), places=6)
+
+        v_ca, tier_ca, flag_ca, err_ca = _deflate_local_amount_2025_usd(
+            1000.0, currency="USD", home_iso2="CA", month="2025-10", defl_ctx=adr_defl_ctx
+        )
+        self.assertEqual(err_ca, "")
+        self.assertEqual(tier_ca, "tier2_imf_cpi_interp")
+        self.assertEqual(flag_ca, "usd_imf_weo_cpi_loglin_2025")
+        self.assertAlmostEqual(v_ca, 1000.0 * (148.5 / 150.0), places=6)
+
+
+class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
+    """SIMULATED and MADE-UP tests for source-to-measure bijection, macro EURO/GPR/US3M/BLS fixes, adaptive quota DP, pool-aware Kish, EB S_h, and quality regression gating."""
+
+    def test_source_mapping_contract_bijection_and_planted_faults(self):
+        from core.paths import build_project_paths, find_repo_root
+        from core.source_mapping_and_sanity_audit import (
+            CANONICAL_MEASURE_SOURCE_MAP,
+            audit_measure_to_source_contract,
+        )
+        from stages.stage3_align import ALIGNED_TIER2_COLUMNS
+
+        paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        ok_res = audit_measure_to_source_contract(paths, check_disk_files=False)
+        self.assertTrue(ok_res["contract_ok"])
+        self.assertEqual(ok_res["overlap_cols"], [])
+        self.assertEqual(ok_res["unmapped_cols"], [])
+        self.assertEqual(ok_res["missing_family_cols"], [])
+        self.assertEqual(ok_res["registry_violations"], [])
+        self.assertEqual(ok_res["data_sources_missing"], [])
+        self.assertEqual(ok_res["currency_area_map_eur"], ("XM", "EURO"))
+
+        # Planted fault 1: unmapped column in canonical table schema
+        bad_schema = audit_measure_to_source_contract(
+            paths,
+            check_disk_files=False,
+            schema_tables={"sim_tier2": ALIGNED_TIER2_COLUMNS + ("sim_unmapped_col",)},
+        )
+        self.assertFalse(bad_schema["schema_bijection_ok"])
+        self.assertIn("sim_unmapped_col", bad_schema["unmapped_cols"])
+
+        # Planted fault 2: excluded_by_terms ('fred') or fallback_no_requests ('hf_data_library') source referenced
+        bad_map = dict(CANONICAL_MEASURE_SOURCE_MAP)
+        bad_map["cbpol_rate"] = {
+            **bad_map["cbpol_rate"],
+            "primary_source_ids": ("fred",),
+            "fallback_source_ids": ("hf_data_library",),
+        }
+        bad_src = audit_measure_to_source_contract(paths, check_disk_files=False, measure_source_map=bad_map)
+        self.assertFalse(bad_src["registry_terms_ok"])
+        self.assertTrue(any("fred" in v for v in bad_src["registry_violations"]))
+        self.assertTrue(any("hf_data_library" in v for v in bad_src["registry_violations"]))
+
+        # Planted fault 3: dbnomics without an accompanying verified origin source
+        bad_db = dict(CANONICAL_MEASURE_SOURCE_MAP)
+        bad_db["us_pce_12m_pct"] = {
+            **bad_db["us_pce_12m_pct"],
+            "primary_source_ids": ("dbnomics",),
+            "fallback_source_ids": (),
+        }
+        res_db = audit_measure_to_source_contract(paths, check_disk_files=False, measure_source_map=bad_db)
+        self.assertFalse(res_db["registry_terms_ok"])
+        self.assertTrue(any("dbnomics_missing_verified_origin_source" in v for v in res_db["registry_violations"]))
+
+    def test_macro_euro_imf_code_gpr_generalization_us3m_basis_and_bls_direct_parser(self):
+        import datetime
+        import tempfile
+        import zipfile
+        from core.deflation_stability import CURRENCY_AREA_MAP, load_imf_datamapper_annual
+        from core.stage4_parsers import load_bls_direct_v1_json, load_gpr_monthly, load_oecd_cli_multi
+        from stages.stage3_align import build_stage2_macro_monthly_panel
+
+        self.assertEqual(CURRENCY_AREA_MAP["EUR"], ("XM", "EURO"))
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            # 1. IMF DataMapper audit modes + EURO mapping
+            imf_ok_p = td / "imf_ok.json"
+            imf_ok_p.write_text(json.dumps({"values": {"PCPIPCH": {"EURO": {"2024": 2.4}, "USA": {"2024": 2.9}}}}), encoding="utf-8")
+            imf_res, imf_aud = load_imf_datamapper_annual(imf_ok_p, "PCPIPCH", ["EURO", "USA"], return_audit=True)
+            self.assertEqual(imf_aud["status"], "ok")
+            self.assertAlmostEqual(imf_res["EURO"][2024], 2.4, places=6)
+
+            _, imf_bad_aud = load_imf_datamapper_annual(imf_ok_p, "WRONG_IND", ["USA"], return_audit=True)
+            self.assertEqual(imf_bad_aud["status"], "indicator_mismatch")
+
+            # 2. GPR BIFF8 dynamic GPRC_* discovery (including GPRC_CAN and GPRC_ISR)
+            serial_jan20 = float((datetime.date(2020, 1, 15) - datetime.date(1899, 12, 30)).days)
+            gpr_xls_p = td / "sim_gpr.xls"
+            gpr_xls_p.write_bytes(TestParserAndSecAlignmentHardening._build_minimal_biff8_xls("Sheet1", [
+                (0, 0, "month"),
+                (0, 1, "GPR"),
+                (0, 2, "GPRH"),
+                (0, 3, "GPRC_CAN"),
+                (0, 4, "GPRC_ISR"),
+                (1, 0, serial_jan20),
+                (1, 1, 110.5),
+                (1, 2, 108.0),
+                (1, 3, 0.42),
+                (1, 4, 1.85),
+            ]))
+            gpr_out, gpr_aud = load_gpr_monthly(gpr_xls_p, return_audit=True)
+            self.assertEqual(gpr_aud["schema_mismatches"], [])
+            self.assertAlmostEqual(gpr_out["GPRC_CAN"]["2020-01"], 0.42, places=6)
+            self.assertAlmostEqual(gpr_out["GPRC_ISR"]["2020-01"], 1.85, places=6)
+
+            # 3. Expanded OECD CLI multi ISO map & EA19/EA20 handling vs true duplicate check
+            oecd_p = td / "sim_oecd_multi.csv"
+            oecd_p.write_text(
+                "REF_AREA,FREQ,MEASURE,ADJUSTMENT,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE\n"
+                "CAN,M,LI,AA,IX,2024-06,101.25\n"
+                "AUS,M,LI,AA,IX,2024-06,99.80\n"
+                "ISR,M,LI,AA,IX,2024-06,100.40\n"
+                "EA20,M,LI,AA,IX,2024-06,98.00\n"
+                "EA19,M,LI,AA,IX,2024-06,99.10\n"
+                "CAN,M,LI,AA,IX,2024-06,999.00\n",
+                encoding="utf-8",
+            )
+            oecd_d, oecd_aud = load_oecd_cli_multi(oecd_p, return_audit=True)
+            self.assertAlmostEqual(oecd_d["CA"]["2024-06"], 101.25, places=6)
+            self.assertAlmostEqual(oecd_d["AU"]["2024-06"], 99.80, places=6)
+            self.assertAlmostEqual(oecd_d["IL"]["2024-06"], 100.40, places=6)
+            self.assertAlmostEqual(oecd_d["XM"]["2024-06"], 99.10, places=6)
+            self.assertEqual(oecd_aud["oecd_duplicate_key_rows"], 1)
+
+            # 4. BLS API v1 JSON parser (M01..M12 accepted, M13 skipped, missing series caught)
+            bls_ok_p = td / "sim_bls_ok.json"
+            bls_ok_p.write_text(json.dumps({
+                "status": "REQUEST_SUCCEEDED",
+                "Results": {
+                    "series": [
+                        {
+                            "seriesID": "LNS14000000",
+                            "data": [
+                                {"year": "2024", "period": "M13", "value": "9.9"},
+                                {"year": "2024", "period": "M01", "value": "3.7"},
+                                {"year": "2026", "period": "M06", "value": "4.2"},
+                            ],
+                        },
+                        {"seriesID": "CES0000000001", "data": [{"year": "2024", "period": "M01", "value": "157000"}]},
+                        {"seriesID": "CUSR0000SA0L1E", "data": [{"year": "2024", "period": "M01", "value": "314.0"}]},
+                        {"seriesID": "CUSR0000SA0", "data": [{"year": "2024", "period": "M01", "value": "309.0"}]},
+                        {"seriesID": "CUUR0000SA0", "data": [{"year": "2024", "period": "M01", "value": "308.4"}]},
+                    ]
+                },
+            }), encoding="utf-8")
+            bls_parsed, bls_aud = load_bls_direct_v1_json(
+                bls_ok_p,
+                ("LNS14000000", "CES0000000001", "CUSR0000SA0L1E", "CUSR0000SA0", "CUUR0000SA0"),
+                return_audit=True,
+            )
+            self.assertEqual(bls_aud["schema_mismatches"], [])
+            self.assertAlmostEqual(bls_parsed["LNS14000000"]["2026-06"], 4.2, places=6)
+            _, bls_miss_aud = load_bls_direct_v1_json(bls_ok_p, ("LNS14000000", "NO_SUCH_SERIES"), return_audit=True)
+            self.assertTrue(any("missing_seriesID:NO_SUCH_SERIES" in x for x in bls_miss_aud["schema_mismatches"]))
+
+            # 5. End-to-end build_stage2_macro_monthly_panel verifying RIFLGFCM03_N.M CMT, EURO IMF, & BLS overlap
+            s2 = td / "stage2_measures"
+            s4m = td / "stage4_macro"
+            s4a = td / "stage4_academic"
+            s2.mkdir(); s4m.mkdir(); s4a.mkdir()
+            for zname in (
+                "bis_WS_LONG_CPI_csv_col.zip", "bis_WS_XRU_csv_col.zip", "bis_WS_CBPOL_csv_col.zip",
+                "bis_WS_TC_csv_col.zip", "bis_WS_CREDIT_GAP_csv_col.zip", "bis_WS_DSR_csv_col.zip",
+                "bis_WS_EER_csv_col.zip", "bis_WS_SPP_csv_col.zip",
+            ):
+                with zipfile.ZipFile(s2 / zname, "w") as zf:
+                    zf.writestr("data.csv", "REF_AREA,FREQ,UNIT_MEASURE,COLLECTION,TC_BORROWERS,TC_LENDERS,VALUATION,UNIT_TYPE,TC_ADJUST,CG_DTYPE,DSR_BORROWERS,EER_TYPE,EER_BASKET,VALUE,2024-01,2024-Q1\n")
+            for jname in (
+                "imf_weo_PPPEX.json", "imf_weo_GGXWDG_NGDP.json", "imf_weo_NGDP_RPCH.json",
+                "imf_weo_BCA_NGDPD.json", "imf_weo_LUR.json", "imf_weo_NGDPDPC.json",
+                "imf_weo_PPPPC.json", "imf_weo_GGR_G01_GDP_PT.json", "imf_weo_GGXCNL_NGDP.json",
+                "imf_Privatedebt_all.json", "imf_HH_ALL.json", "imf_NFC_ALL.json",
+            ):
+                (s2 / jname).write_text("{}", encoding="utf-8")
+            (s2 / "imf_weo_PCPIPCH.json").write_text(json.dumps({"values": {"PCPIPCH": {"EURO": {"2024": 2.4}, "USA": {"2024": 2.9}}}}), encoding="utf-8")
+            (s2 / "dbnomics_bls_unemp.json").write_text(json.dumps({"series": {"docs": [{"series_code": "LNS14000000", "period": ["2024-01"], "value": [3.7]}]}}), encoding="utf-8")
+            with zipfile.ZipFile(s4m / "fed_ddp_H15.zip", "w") as zf:
+                zf.writestr(
+                    "H15_data.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<DataSet>'
+                    '<Series SERIES_NAME="RIFLGFCM03_N.M"><Obs TIME_PERIOD="2024-01" OBS_VALUE="5.45" OBS_STATUS="A"/></Series>'
+                    '<Series SERIES_NAME="RIFSGFSM03_N.M"><Obs TIME_PERIOD="2024-01" OBS_VALUE="9.99" OBS_STATUS="A"/></Series>'
+                    '</DataSet>',
+                )
+            shutil.copy2(bls_ok_p, s4m / "bls_direct_2017_2026.json")
+            _, mlook, ctx_meta = build_stage2_macro_monthly_panel(s2, ["2024-01", "2026-06"], stage4_macro_dir=s4m, stage4_academic_dir=s4a)
+            self.assertAlmostEqual(float(mlook[("XM", "2024-01")]["imf_cpi_annual_pct"]), 2.4, places=4)
+            self.assertAlmostEqual(float(mlook[("US", "2024-01")]["us_3m_tbill_yield"]), 5.45, places=4)
+            self.assertAlmostEqual(float(mlook[("US", "2026-06")]["us_unemp_rate"]), 4.2, places=4)
+            ov = ctx_meta["parser_schema_audit"]["bls_direct_vs_dbnomics_overlap"]
+            self.assertAlmostEqual(ov["LNS14000000"]["max_abs_diff"], 0.0, places=6)
+
+            # Inject >0.35 pp drift on LNS14000000 and verify fail-closed detection
+            (s2 / "dbnomics_bls_unemp.json").write_text(json.dumps({"series": {"docs": [{"series_code": "LNS14000000", "period": ["2024-01"], "value": [2.0]}]}}), encoding="utf-8")
+            _, _, ctx_drift = build_stage2_macro_monthly_panel(s2, ["2024-01"], stage4_macro_dir=s4m, stage4_academic_dir=s4a)
+            self.assertTrue(any("overlap_abs_diff" in x for x in ctx_drift["parser_schema_audit"]["macro_schema_mismatches"]))
+
+    def test_allocation_quota_stopping_dp_kish_frame_eff_n_and_eb_sh(self):
+        from core.precollection_and_ablation_diagnostics import (
+            _compute_kish_from_stratum_counts,
+            compute_adaptive_quota_stopping_distribution,
+            compute_plan53_empirical_bayes_sh_allocation,
+        )
+
+        # 1. Exact DP under used + 2 <= daily_cap stops at 23 (never 24!) for n_queued=24, p_split=0
+        dp0 = compute_adaptive_quota_stopping_distribution(24, 0.0, daily_cap=24)
+        self.assertEqual(dp0["max_k_zero_splits"], 23)
+        self.assertAlmostEqual(dp0["expected_k"], 23.0, places=4)
+        self.assertEqual(dp0["prob_all_queued_fit"], 0.0)
+        self.assertAlmostEqual(sum(dp0["k_pmf"].values()), 1.0, places=6)
+
+        dp18 = compute_adaptive_quota_stopping_distribution(18, 0.5, daily_cap=24)
+        self.assertEqual(dp18["min_feasible_k"], 12)
+        self.assertAlmostEqual(sum(dp18["k_pmf"].values()), 1.0, places=6)
+        self.assertTrue(0.0 < dp18["prob_all_queued_fit"] < 1.0)
+        self.assertTrue(12.0 <= dp18["expected_k"] <= 18.0)
+
+        # 2. Pool-aware Kish n_eff
+        kish = _compute_kish_from_stratum_counts({"S1": 10}, {"S1": 20, "S2": 80})
+        self.assertAlmostEqual(kish["n_eff_kish"], 10.0, places=6)
+        self.assertAlmostEqual(kish["covered_pool_share"], 0.2, places=6)
+        self.assertAlmostEqual(kish["uncovered_pool_share"], 0.8, places=6)
+        self.assertAlmostEqual(kish["frame_effective_n"], 2.0, places=6)
+
+        # 3. Empirical Bayes S_h allocation shrinks singleton strata to grand median
+        rows = [
+            {"sampling_stratum_id": "S_LO", "entity_id": "E1", "m_direction": "0.01", "w_gap": "0.05"},
+            {"sampling_stratum_id": "S_LO", "entity_id": "E2", "m_direction": "0.02", "w_gap": "0.06"},
+            {"sampling_stratum_id": "S_HI", "entity_id": "E3", "m_direction": "-0.10", "w_gap": "0.02"},
+            {"sampling_stratum_id": "S_HI", "entity_id": "E4", "m_direction": "0.20", "w_gap": "0.32"},
+            {"sampling_stratum_id": "S_SINGLE", "entity_id": "E5", "m_direction": "0.05", "w_gap": "0.10"},
+        ]
+        pool = {"S_LO": 100, "S_HI": 50, "S_SINGLE": 30}
+        eb = compute_plan53_empirical_bayes_sh_allocation(rows, pool, shrinkage_kappa=5.0, alphas=(0.5,))
+        self.assertEqual(eb["n_strata_with_ge2_obs"], 2)
+        self.assertGreater(eb["dispersion_ratio_max_over_min"], 1.0)
+        self.assertAlmostEqual(eb["stratum_dispersion"]["S_SINGLE"]["s_eb"], eb["grand_median_s_raw"], places=6)
+        a05 = eb["allocation_by_alpha"]["alpha_0.5"]
+        self.assertAlmostEqual(a05["us_target_share_eb_sh"] + a05["tw_target_share_eb_sh"], 1.0, places=6)
+
+    def test_compare_data_quality_metrics_catches_regression_and_accepts_documented_artifact_fix(self):
+        from core.source_mapping_and_sanity_audit import compare_data_quality_metrics
+
+        def _make_audit(*, roa_q1=0.60, pf_q3=0.50, spread_roa=20.0, xm_imf=8, locked=0, us3m_m=971, yc_m=884):
+            return {
+                "safety_invariants": {
+                    "locked_test_rows_total": locked,
+                    "lookahead_violations_total": 0,
+                    "tier1_mask_violations_total": 0,
+                    "macro_schema_mismatch_count": 0,
+                },
+                "macro_coverage_and_freshness": {
+                    "xm_imf_populated_indicators": xm_imf,
+                    "oecd_cli_economies_with_data_count": 6,
+                    "gpr_home_country_non_null_months_by_iso2": {"US": 100},
+                    "macro_non_null_months": {
+                        "oecd_cli_index": 3000,
+                        "us_unemp_rate": 300,
+                        "us_payrolls_12m_pct": 300,
+                        "us_core_cpi_12m_pct": 300,
+                        "us_3m_tbill_yield": us3m_m,
+                        "us_yield_curve_10y_3m": yc_m,
+                    },
+                },
+                "sec_dei_shadow_diagnostics": {
+                    "us_q3_h1_calendar_month_spread": {"roa": {"spread_pp": spread_roa}},
+                },
+                "plan_section6_completeness": {
+                    q: {
+                        "n_rows_h1": 100,
+                        "n_companies_h1": 10,
+                        "share_h1": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3" else 0.2},
+                        "share_all_horizons": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3" else 0.2},
+                    }
+                    for q in ("Q1", "Q2", "Q3", "Q4")
+                },
+                "open_q1_h1_23_families": {"profitability": {"n_companies_h1": 25, "n_eff_h1_3a": 12.0}},
+                "families_ge_30_count": 10,
+            }
+
+        before = _make_audit(roa_q1=0.60, pf_q3=0.50, spread_roa=70.0, xm_imf=0)
+        after_good = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, xm_imf=8)
+        res_good = compare_data_quality_metrics(before, after_good)
+        self.assertTrue(res_good["all_valid_metrics_better_or_equal"])
+        self.assertEqual(res_good["regressions"], [])
+
+        after_reg = _make_audit(roa_q1=0.55, pf_q3=0.65, spread_roa=10.0, xm_imf=8)
+        res_reg = compare_data_quality_metrics(before, after_reg)
+        self.assertFalse(res_reg["all_valid_metrics_better_or_equal"])
+        self.assertTrue(any(r["metric"] == "quad.Q1.share_h1.roa" for r in res_reg["regressions"]))
+
+        after_art = _make_audit(roa_q1=0.80, pf_q3=0.40, spread_roa=10.0, xm_imf=8)
+        res_art_unflagged = compare_data_quality_metrics(before, after_art)
+        self.assertFalse(res_art_unflagged["all_valid_metrics_better_or_equal"])
+        res_art_flagged = compare_data_quality_metrics(
+            before,
+            after_art,
+            documented_bug_artifact_fixes={
+                "quad.Q3.share_h1.real_2025_usd_public_float": "DEI bug-artifact fix",
+                "quad.Q3.share_all_horizons.real_2025_usd_public_float": "DEI bug-artifact fix",
+            },
+        )
+        self.assertTrue(res_art_flagged["all_valid_metrics_better_or_equal"])
+        self.assertEqual(res_art_flagged["summary_counts"]["DOCUMENTED_BUG_ARTIFACT_CORRECTION"], 2)
+
+        # All 6 macro_non_null_months keys checked: dropping us_3m_tbill_yield fails unless explicitly documented
+        after_3m = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, xm_imf=8, us3m_m=543, yc_m=543)
+        res_3m_unflagged = compare_data_quality_metrics(before, after_3m)
+        self.assertFalse(res_3m_unflagged["all_valid_metrics_better_or_equal"])
+        self.assertIn("macro.non_null_months.us_3m_tbill_yield", {r["metric"] for r in res_3m_unflagged["regressions"]})
+        self.assertIn("macro.non_null_months.us_yield_curve_10y_3m", {r["metric"] for r in res_3m_unflagged["regressions"]})
+        res_3m_flagged = compare_data_quality_metrics(
+            before,
+            after_3m,
+            documented_bug_artifact_fixes={
+                "macro.non_null_months.us_3m_tbill_yield": "CODE-MACRO-US3M-BASIS-SPLICE fix",
+                "macro.non_null_months.us_yield_curve_10y_3m": "CODE-MACRO-US3M-BASIS-SPLICE fix",
+            },
+        )
+        self.assertTrue(res_3m_flagged["all_valid_metrics_better_or_equal"])
+        self.assertEqual(res_3m_flagged["summary_counts"]["DOCUMENTED_BUG_ARTIFACT_CORRECTION"], 2)
+
+    def test_audit_tier1_mask_vs_tier2_causal_lookahead_simulated(self):
+        import tempfile
+        from core.paths import build_project_paths
+        from core.source_mapping_and_sanity_audit import audit_raw_to_aligned_data_integrity
+        from stages.stage3_align import (
+            ALIGNED_TIER1_COLUMNS,
+            ALIGNED_TIER2_COLUMNS,
+            ENTRIES_MONTHLY_COLUMNS,
+            MACRO_PANEL_COLUMNS,
+            SEC_FUNDAMENTALS_COLUMNS,
+        )
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            adir = td / "sim_aligned"
+            adir.mkdir()
+            (adir / "entries_monthly.tsv").write_text("\t".join(ENTRIES_MONTHLY_COLUMNS) + "\n", encoding="utf-8")
+            (adir / "macro_monthly_panel.tsv").write_text("\t".join(MACRO_PANEL_COLUMNS) + "\n", encoding="utf-8")
+            (adir / "sec_fundamentals_train.tsv").write_text("\t".join(SEC_FUNDAMENTALS_COLUMNS) + "\n", encoding="utf-8")
+
+            def _write_t1_t2(t1_rows, t2_rows):
+                with open(adir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                    w.writeheader()
+                    for r in t1_rows:
+                        w.writerow({c: r.get(c, "") for c in ALIGNED_TIER1_COLUMNS})
+                with open(adir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                    w.writeheader()
+                    for r in t2_rows:
+                        w.writerow({c: r.get(c, "") for c in ALIGNED_TIER2_COLUMNS})
+
+            # Valid Tier 1 covering row (2018-01 covered by 2018-12 within cutoff) + valid post-cutoff masked row
+            _write_t1_t2(
+                [
+                    {
+                        "entity_id": "SIM_01", "side": "train_company", "month": "2018-01",
+                        "cutoff_2018_role": "in_cutoff_train_months", "macro_input_period_end": "2018-12",
+                        "macro_tier1_masked_2018": "no", "macro_tier1_masked_2022": "no",
+                        "fund_tier1_masked_2018": "no", "fund_tier1_masked_2022": "no",
+                    },
+                    {
+                        "entity_id": "SIM_01", "side": "train_company", "month": "2018-11",
+                        "cutoff_2018_role": "in_cutoff_train_months", "fund_input_period_end": "2019-02",
+                        "macro_tier1_masked_2018": "no", "macro_tier1_masked_2022": "no",
+                        "fund_tier1_masked_2018": "period_ends_after_cutoff", "fund_tier1_masked_2022": "no",
+                    },
+                ],
+                [
+                    {
+                        "entity_id": "SIM_01", "side": "train_company", "buy_month": "2018-11", "horizon_months": "1",
+                        "target_status": "observed_full_month", "fund_input_period_end": "2018-11", "macro_input_period_end": "2018-10",
+                    }
+                ],
+            )
+            ok_aud = audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+            self.assertEqual(ok_aud["safety_invariants"]["lookahead_violations_total"], 0)
+            self.assertEqual(ok_aud["safety_invariants"]["tier1_mask_violations_total"], 0)
+            self.assertEqual(ok_aud["safety_invariants"]["tier1_cutoff_masked_rows_2018"], 1)
+            q1_s = ok_aud["plan_section6_completeness"]["Q1"]["share_h1"]
+            self.assertNotIn("us_3m_tbill_yield", q1_s)
+            self.assertIn("us_yield_curve_10y_3m", q1_s)
+            self.assertIn("us_10y_cmt_yield", q1_s)
+            self.assertEqual(set(q1_s) - set(ALIGNED_TIER2_COLUMNS), set())
+
+            # Unmasked post-cutoff Tier 1 row must trigger tier1_mask_violations_total, and Tier 2 lookahead must trigger lookahead_violations_total
+            _write_t1_t2(
+                [
+                    {
+                        "entity_id": "SIM_01", "side": "train_company", "month": "2018-11",
+                        "fund_input_period_end": "2019-02", "fund_tier1_masked_2018": "no",
+                    }
+                ],
+                [
+                    {
+                        "entity_id": "SIM_01", "side": "train_company", "buy_month": "2018-11", "horizon_months": "1",
+                        "target_status": "observed_full_month", "fund_input_period_end": "2018-12", "macro_input_period_end": "2018-11",
+                    }
+                ],
+            )
+            bad_aud = audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+            self.assertEqual(bad_aud["safety_invariants"]["tier1_mask_violations_total"], 1)
+            self.assertEqual(bad_aud["safety_invariants"]["lookahead_violations_total"], 1)
 
 
 if __name__ == "__main__":

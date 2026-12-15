@@ -10,13 +10,15 @@ import statistics
 import zipfile
 from pathlib import Path
 
+from core.stage4_parsers import select_single_zip_member
+
 # Mapping of frame reporting currencies to BIS WS_LONG_CPI / WS_XRU ISO2 area codes and IMF WEO ISO3 codes.
 CURRENCY_AREA_MAP = {
     "USD": ("US", "USA"),
     "TWD": ("TW", "TWN"),
     "CNY": ("CN", "CHN"),
     "CAD": ("CA", "CAN"),
-    "EUR": ("XM", "EMU"),
+    "EUR": ("XM", "EURO"),
     "BRL": ("BR", "BRA"),
     "JPY": ("JP", "JPN"),
     "HKD": ("HK", "HKG"),
@@ -35,14 +37,23 @@ CURRENCY_AREA_MAP = {
 }
 
 
-def load_bis_monthly_cpi_index(bis_cpi_zip_path, area_codes):
-    """Loads monthly BIS WS_LONG_CPI index (UNIT_MEASURE=='628', 2010=100) for requested ISO2 codes. Bounded streaming read. Pure function."""
+def load_bis_monthly_cpi_index(bis_cpi_zip_path, area_codes, *, return_audit=False):
+    """Loads monthly BIS WS_LONG_CPI index (UNIT_MEASURE=='628', 2010=100) for requested ISO2 codes via strict single-member zip selection and header checks. Bounded streaming read. Pure function."""
     wanted = set(area_codes)
     result = {code: {} for code in wanted}
-    with zipfile.ZipFile(bis_cpi_zip_path) as zf:
-        member = zf.namelist()[0]
+    p = Path(bis_cpi_zip_path)
+    audit = {"file": p.name, "schema_mismatches": [], "duplicate_area_rows": 0}
+    with zipfile.ZipFile(p) as zf:
+        member, err = select_single_zip_member(zf, suffix=".csv", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (result, audit) if return_audit else result
         with zf.open(member) as fh:
             reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8"))
+            flds = set(reader.fieldnames or [])
+            if not {"REF_AREA", "FREQ", "UNIT_MEASURE"} <= flds:
+                audit["schema_mismatches"].append(f"{p.name}:missing_required_headers")
+                return (result, audit) if return_audit else result
             time_cols = [c for c in reader.fieldnames if len(c) == 7 and c[4] == "-" and c[:4].isdigit()]
             for row in reader:
                 ref = row.get("REF_AREA", "")
@@ -54,18 +65,32 @@ def load_bis_monthly_cpi_index(bis_cpi_zip_path, area_codes):
                             val = float(raw)
                             if val > 0.0:
                                 series[col] = val
-                    result[ref] = series
-    return result
+                    if result[ref]:
+                        audit["duplicate_area_rows"] += 1
+                    elif series:
+                        result[ref] = series
+    if audit["duplicate_area_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:duplicate_area_rows={audit['duplicate_area_rows']}")
+    return (result, audit) if return_audit else result
 
 
-def load_bis_monthly_fx_per_usd(bis_xru_zip_path, area_codes):
-    """Loads monthly average BIS WS_XRU bilateral exchange rates (national currency units per 1 USD; COLLECTION=='A'). Pure function."""
+def load_bis_monthly_fx_per_usd(bis_xru_zip_path, area_codes, *, return_audit=False):
+    """Loads monthly average BIS WS_XRU bilateral exchange rates (national currency units per 1 USD; COLLECTION=='A') via strict single-member zip selection. Pure function."""
     wanted = set(area_codes)
     result = {code: {} for code in wanted}
-    with zipfile.ZipFile(bis_xru_zip_path) as zf:
-        member = zf.namelist()[0]
+    p = Path(bis_xru_zip_path)
+    audit = {"file": p.name, "schema_mismatches": [], "duplicate_area_rows": 0}
+    with zipfile.ZipFile(p) as zf:
+        member, err = select_single_zip_member(zf, suffix=".csv", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (result, audit) if return_audit else result
         with zf.open(member) as fh:
             reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8"))
+            flds = set(reader.fieldnames or [])
+            if not {"REF_AREA", "FREQ", "COLLECTION"} <= flds:
+                audit["schema_mismatches"].append(f"{p.name}:missing_required_headers")
+                return (result, audit) if return_audit else result
             time_cols = [c for c in reader.fieldnames if len(c) == 7 and c[4] == "-" and c[:4].isdigit()]
             for row in reader:
                 ref = row.get("REF_AREA", "")
@@ -77,15 +102,34 @@ def load_bis_monthly_fx_per_usd(bis_xru_zip_path, area_codes):
                             val = float(raw)
                             if val > 0.0:
                                 series[col] = val
-                    if len(series) > len(result[ref]):
+                    if result[ref]:
+                        audit["duplicate_area_rows"] += 1
+                    elif series:
                         result[ref] = series
-    return result
+    if audit["duplicate_area_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:duplicate_area_rows={audit['duplicate_area_rows']}")
+    return (result, audit) if return_audit else result
 
 
-def load_imf_datamapper_annual(json_path, indicator_code, iso3_codes):
+def load_imf_datamapper_annual(json_path, indicator_code, iso3_codes, *, return_audit=False):
     """Loads annual IMF DataMapper indicator dict {iso3: {int_year: float}} for requested ISO3 codes. Pure function."""
-    payload = json.loads(Path(json_path).read_text(encoding="utf-8"))
-    values = payload.get("values", {}).get(indicator_code, {})
+    p = Path(json_path)
+    if not p.is_file():
+        audit = {"source_path": str(p), "indicator": indicator_code, "status": "missing_file", "series_count": 0, "matched_iso3_count": 0}
+        return ({}, audit) if return_audit else {}
+    try:
+        payload = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        audit = {"source_path": str(p), "indicator": indicator_code, "status": "invalid_json", "error": str(exc), "series_count": 0, "matched_iso3_count": 0}
+        return ({}, audit) if return_audit else {}
+    values_root = payload.get("values", {}) if isinstance(payload, dict) else {}
+    if not isinstance(values_root, dict):
+        audit = {"source_path": str(p), "indicator": indicator_code, "status": "invalid_schema", "series_count": 0, "matched_iso3_count": 0}
+        return ({}, audit) if return_audit else {}
+    if values_root and indicator_code not in values_root:
+        audit = {"source_path": str(p), "indicator": indicator_code, "status": "indicator_mismatch", "present_indicators": sorted(values_root.keys()), "series_count": 0, "matched_iso3_count": 0}
+        return ({}, audit) if return_audit else {}
+    values = values_root.get(indicator_code, {})
     result = {}
     for iso3 in iso3_codes:
         raw_map = values.get(iso3, {})
@@ -94,28 +138,49 @@ def load_imf_datamapper_annual(json_path, indicator_code, iso3_codes):
             if str(yr_str).isdigit() and val is not None:
                 parsed[int(yr_str)] = float(val)
         result[iso3] = parsed
-    return result
+    matched = sum(1 for v in result.values() if v)
+    audit = {
+        "source_path": str(p),
+        "indicator": indicator_code,
+        "status": "empty_file" if not values_root else ("ok" if matched > 0 else "empty_match"),
+        "series_count": sum(len(v) for v in result.values()),
+        "matched_iso3_count": matched,
+    }
+    return (result, audit) if return_audit else result
 
 
-def load_dbnomics_series_map(json_path):
-    """Loads DBnomics single-series JSON into {period_str: float}. Pure function."""
-    payload = json.loads(Path(json_path).read_text(encoding="utf-8"))
+def load_dbnomics_series_map(json_path, *, expected_series_code=None, return_audit=False):
+    """Loads DBnomics single-series JSON into `{period_str: float}`, strictly verifying single `docs` match and `expected_series_code` when supplied instead of blind `docs[0]`. Pure function."""
+    p = Path(json_path)
+    audit = {"file": p.name, "expected_series_code": expected_series_code, "schema_mismatches": []}
+    payload = json.loads(p.read_text(encoding="utf-8"))
     docs = payload.get("series", {}).get("docs", [])
-    if not docs:
-        return {}
-    doc = docs[0]
+    if not isinstance(docs, list) or not docs:
+        audit["schema_mismatches"].append(f"{p.name}:empty_docs")
+        return ({}, audit) if return_audit else {}
+    if expected_series_code:
+        matched = [d for d in docs if str(d.get("series_code") or "").strip() == expected_series_code]
+        if len(matched) != 1:
+            audit["schema_mismatches"].append(f"{p.name}:series_code_mismatch_expected_{expected_series_code}_got_{[d.get('series_code') for d in docs]}")
+            return ({}, audit) if return_audit else {}
+        doc = matched[0]
+    else:
+        if len(docs) != 1:
+            audit["schema_mismatches"].append(f"{p.name}:ambiguous_docs_count_{len(docs)}")
+            return ({}, audit) if return_audit else {}
+        doc = docs[0]
     periods = doc.get("period", [])
     values = doc.get("value", [])
     out = {}
-    for p, v in zip(periods, values):
+    for per, v in zip(periods, values):
         if v is not None and v != "NA":
             try:
                 fv = float(v)
                 if math.isfinite(fv) and fv > 0.0:
-                    out[str(p)] = fv
+                    out[str(per)] = fv
             except (TypeError, ValueError):
                 continue
-    return out
+    return (out, audit) if return_audit else out
 
 
 def build_annual_cpi_index_from_pct_change(pct_change_by_year, base_year=2025):
@@ -251,6 +316,8 @@ def compute_tiered_real_2025_usd(
     period_fx_per_usd=None,
     us_deflator_monthly=None,
     us_deflator_base_2025=None,
+    us_imf_cpi_monthly_interp=None,
+    us_imf_cpi_base_2025=None,
 ):
     """Applies the verified minimum-non-material-distortion tiered G1-21 conversion to constant 2025 USD with explicit method metadata.
 
@@ -276,6 +343,15 @@ def compute_tiered_real_2025_usd(
                 "value_2025_usd": amt * (float(us_deflator_base_2025) / float(us_deflator_monthly)),
                 "deflation_tier": "tier0_usd_native",
                 "deflation_method_flag": "usd_direct_deflator_2025",
+                "status_flag": "ok",
+            }
+        u_imf_m = us_imf_cpi_monthly_interp if (us_imf_cpi_monthly_interp and us_imf_cpi_base_2025) else imf_cpi_monthly_interp
+        u_imf_b = us_imf_cpi_base_2025 if (us_imf_cpi_monthly_interp and us_imf_cpi_base_2025) else imf_cpi_base_2025
+        if u_imf_m and u_imf_b and u_imf_m > 0.0 and u_imf_b > 0.0:
+            return {
+                "value_2025_usd": amt * (float(u_imf_b) / float(u_imf_m)),
+                "deflation_tier": "tier2_imf_cpi_interp",
+                "deflation_method_flag": "usd_imf_weo_cpi_loglin_2025",
                 "status_flag": "ok",
             }
         return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "missing_us_deflator", "status_flag": "incalculable"}
@@ -326,16 +402,27 @@ def compute_tiered_real_2025_usd(
             "deflation_method_flag": "period_market_fx_then_us_deflator",
             "status_flag": "ok",
         }
+    if period_fx_per_usd and us_imf_cpi_monthly_interp and us_imf_cpi_base_2025 and period_fx_per_usd > 0.0 and us_imf_cpi_monthly_interp > 0.0 and us_imf_cpi_base_2025 > 0.0:
+        nominal_usd = amt / float(period_fx_per_usd)
+        return {
+            "value_2025_usd": nominal_usd * (float(us_imf_cpi_base_2025) / float(us_imf_cpi_monthly_interp)),
+            "deflation_tier": "tier3_fx_then_us_imf_deflator",
+            "deflation_method_flag": "period_market_fx_then_us_imf_deflator",
+            "status_flag": "ok",
+        }
 
     return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "missing_deflator_and_fx", "status_flag": "incalculable"}
 
 
 def audit_bis_credit_breaks(bis_tc_zip_path, area_codes=("US", "GB", "JP", "CN", "HK", "KR", "XM")):
-    """Measures exact max single-quarter relative divergence (%) between BIS WS_TC Unadjusted ('U') vs Break-Adjusted ('A') private non-financial credit (UNIT_TYPE=='XDC'). Pure function."""
+    """Measures exact max single-quarter relative divergence (%) between BIS WS_TC Unadjusted ('U') vs Break-Adjusted ('A') private non-financial credit (UNIT_TYPE=='XDC') via strict single-member zip selection. Pure function."""
     wanted = set(area_codes)
     series = {c: {} for c in wanted}
     with zipfile.ZipFile(bis_tc_zip_path) as zf:
-        with zf.open(zf.namelist()[0]) as fh:
+        member, err = select_single_zip_member(zf, suffix=".csv", label=Path(bis_tc_zip_path).name)
+        if err:
+            return {cty: {"common_quarters": 0, "status": f"zip_error:{err}"} for cty in sorted(wanted)}
+        with zf.open(member) as fh:
             reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8"))
             tcols = [c for c in reader.fieldnames if "-Q" in c and c[:4].isdigit()]
             for row in reader:
@@ -425,10 +512,18 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
     imf_pcp = load_imf_datamapper_annual(s2 / "imf_weo_PCPIPCH.json", "PCPIPCH", iso3_codes)
     imf_ppp = load_imf_datamapper_annual(s2 / "imf_weo_PPPEX.json", "PPPEX", iso3_codes)
 
-    bls_sa = load_dbnomics_series_map(s2 / "dbnomics_bls_cpiu.json")
-    bls_nsa = load_dbnomics_series_map(s2 / "dbnomics_bls_cpiu_nsa.json")
-    bea_pce = load_dbnomics_series_map(s2 / "dbnomics_bea_pce_price.json")
-    bea_gdp_q = load_dbnomics_series_map(s2 / "dbnomics_bea_gdp_deflator.json")
+    bls_sa = load_dbnomics_series_map(s2 / "dbnomics_bls_cpiu.json", expected_series_code="CUSR0000SA0")
+    bls_nsa = load_dbnomics_series_map(s2 / "dbnomics_bls_cpiu_nsa.json", expected_series_code="CUUR0000SA0")
+    bls_direct_path = s2.parent / "stage4_macro" / "bls_direct_2017_2026.json"
+    if bls_direct_path.is_file():
+        from core.stage4_parsers import load_bls_direct_v1_json
+        bls_direct = load_bls_direct_v1_json(bls_direct_path, ("CUSR0000SA0", "CUUR0000SA0"))
+        if bls_direct.get("CUSR0000SA0"):
+            bls_sa = {**bls_sa, **bls_direct["CUSR0000SA0"]}
+        if bls_direct.get("CUUR0000SA0"):
+            bls_nsa = {**bls_nsa, **bls_direct["CUUR0000SA0"]}
+    bea_pce = load_dbnomics_series_map(s2 / "dbnomics_bea_pce_price.json", expected_series_code="DPCERG-M")
+    bea_gdp_q = load_dbnomics_series_map(s2 / "dbnomics_bea_gdp_deflator.json", expected_series_code="A191RD-Q")
     bis_us_cpi = bis_cpi.get("US", {})
 
     # Expand quarterly BEA GDP deflator to monthly step for comparison
@@ -569,6 +664,17 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
                 rec["methods"]["method2c_imf_pppex_loglin_us_pce"] = compute_log_series_distortion_metrics(m2c_ppp_smooth_log)
 
         currency_results[cur] = rec
+
+    n_bis_imf = sum(1 for rec in currency_results.values() if "tier2_imf_cpi_loglin_error_vs_bis" in rec.get("methods", {}))
+    for rec in currency_results.values():
+        m2ab = rec.get("methods", {}).get("method2ab_local_cpi_fixed_2025_anchor")
+        if m2ab is not None:
+            m2ab["note"] = (
+                "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. "
+                "Measures ZERO added Real Exchange Rate (RER) distortion relative to local CPI; does NOT measure true local-CPI basket/substitution error "
+                "(e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from "
+                f"{n_bis_imf} BIS+IMF currencies."
+            )
 
     return {
         "window": f"{start_ym}..{end_ym}",

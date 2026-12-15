@@ -33,6 +33,7 @@ from core.retention import decide_batch_overwrite_action
 from core.run_record import build_run_record_dict, sha256_file, write_run_record
 from core.scoring import compute_midpoint_and_gap_target
 from core.stage4_parsers import (
+    load_bls_direct_v1_json,
     load_cbc_taiwan_table,
     load_ecb_ciss_monthly,
     load_epu_monthly,
@@ -45,6 +46,7 @@ from core.stage4_parsers import (
     load_treasury_avg_ir_notes,
     load_treasury_mts_deficit_ratio_12m,
     load_welch_goyal_monthly,
+    select_single_zip_member,
 )
 from core.streams import canonical_sort_records
 from core.units import format_safe_aggregate_summary
@@ -67,9 +69,11 @@ ASC842_ROU_TAGS = (
 )
 ASC842_LEASE_LIAB_CURRENT_TAGS = (
     ("us-gaap", "OperatingLeaseLiabilityCurrent"),
+    ("ifrs-full", "CurrentLeaseLiabilities"),
 )
 ASC842_LEASE_LIAB_NONCURRENT_TAGS = (
     ("us-gaap", "OperatingLeaseLiabilityNoncurrent"),
+    ("ifrs-full", "NoncurrentLeaseLiabilities"),
 )
 ASC842_LEASE_LIAB_TOTAL_TAGS = (
     ("us-gaap", "OperatingLeaseLiability"),
@@ -79,6 +83,7 @@ DIVIDENDS_PAID_TAGS = (
     ("us-gaap", "PaymentsOfDividends"),
     ("us-gaap", "PaymentsOfDividendsCommonStock"),
     ("ifrs-full", "DividendsPaidClassifiedAsFinancingActivities"),
+    ("ifrs-full", "DividendsPaid"),
 )
 # Stage 4 Option A untapped SEC XBRL concepts already present in raw/sec_bulk/companyfacts.zip (Entry 202)
 SEC_EXTRA_CONCEPTS = {
@@ -100,6 +105,7 @@ SEC_EXTRA_CONCEPTS = {
         ("us-gaap", "DepreciationDepletionAndAmortization"),
         ("us-gaap", "DepreciationAndAmortization"),
         ("us-gaap", "Depreciation"),
+        ("ifrs-full", "DepreciationAndAmortisationExpense"),
     ),
     "rd_expense": (
         ("us-gaap", "ResearchAndDevelopmentExpense"),
@@ -120,6 +126,8 @@ SEC_EXTRA_CONCEPTS = {
         ("us-gaap", "ShortTermBorrowings"),
         ("us-gaap", "DebtCurrent"),
         ("us-gaap", "LongTermDebtCurrent"),
+        ("ifrs-full", "ShorttermBorrowings"),
+        ("ifrs-full", "CurrentPortionOfLongtermBorrowings"),
     ),
     "eps_diluted": (("us-gaap", "EarningsPerShareDiluted"), ("ifrs-full", "DilutedEarningsLossPerShare")),
     "expected_vol": (
@@ -127,6 +135,52 @@ SEC_EXTRA_CONCEPTS = {
         ("us-gaap", "ShareBasedCompensationArrangementByShareBasedPaymentAwardFairValueAssumptionsExpectedVolatilityRateMinimum"),
     ),
 }
+
+SEC_ANNUAL_FORMS = frozenset({"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"})
+SEC_CORE_STATEMENT_COLS = (
+    "assets",
+    "liabilities",
+    "equity",
+    "revenue",
+    "operating_income",
+    "net_income",
+    "operating_cash_flow",
+)
+SEC_ANNUAL_FLOW_COLS = (
+    "eps_diluted",
+    "net_income",
+    "operating_cash_flow",
+    "revenue",
+    "operating_income",
+)
+SEC_FLOW_CONCEPTS = frozenset({
+    "revenue",
+    "gross_profit",
+    "cost_of_revenue",
+    "operating_income",
+    "interest_expense",
+    "net_income",
+    "da",
+    "rd_expense",
+    "operating_cash_flow",
+    "capex",
+    "dividends_paid",
+    "buybacks_cash",
+    "repurchased_shares",
+    "eps_diluted",
+})
+SEC_TTM_FLOW_CONCEPTS = (
+    "revenue",
+    "gross_profit",
+    "cost_of_revenue",
+    "operating_income",
+    "interest_expense",
+    "net_income",
+    "da",
+    "rd_expense",
+    "operating_cash_flow",
+    "capex",
+)
 
 ROC_DATE_RE = re.compile(r"^(\d{2,3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日$")
 
@@ -350,7 +404,11 @@ SEC_FUNDAMENTALS_COLUMNS = (
     "asset_growth_12m",
     "revenue_growth_12m",
     "share_issuance_12m",
+    "net_income_12m",
+    "fcf_12m",
     "incalculable_reason",
+    "record_kind",
+    "flow_duration_basis",
 )
 
 STAGE4_ALIGNED_MACRO_COLS = (
@@ -1205,6 +1263,17 @@ def resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=None, *, sc
     pending_same_date = []
     cur_end_dt = None
 
+    def _norm_cand(c):
+        if len(c) >= 7:
+            pri, dpref, fkey, accn, sp_days, tag, cval = c[:7]
+            f_str = str(fkey or "")
+            f_norm = f_str if len(f_str) >= 10 else "9999-99-99"
+            return (int(pri), int(dpref), f_norm, str(accn or "~"), int(sp_days), str(tag or ""), cval)
+        pri, fdt, cval, tag = c[:4]
+        f_str = str(fdt or "")
+        f_norm = f_str if len(f_str) >= 10 else "9999-99-99"
+        return (int(pri), 0, f_norm, "~", -1, str(tag or ""), cval)
+
     for (end_dt, _fb), b in sorted_items:
         if end_dt != cur_end_dt:
             if pending_same_date:
@@ -1222,7 +1291,8 @@ def resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=None, *, sc
                 b["shares_scale_anomaly"] = False
                 continue
 
-        pos_cands = [c for c in cands if c[2] is not None and c[2] > 0.0]
+        norm_cands = [_norm_cand(c) for c in cands]
+        pos_cands = [nc for nc in norm_cands if nc[6] is not None and nc[6] > 0.0]
         if not pos_cands:
             # Preserve raw zero share counts (handled downstream as 'zero_shares_outstanding', not a >=50x unit-scale error)
             b["shares_scale_anomaly"] = False
@@ -1242,13 +1312,14 @@ def resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=None, *, sc
                 refs.append(p_sh * mult)
             return _median_positive(refs) if refs else None
 
-        # Prefer highest tag priority first, earliest filed_date on tie so restatements only rescue failed earliest filings
-        pos_cands.sort(key=lambda c: (c[0], c[1] if len(c[1]) >= 10 else "9999-99-99", c[3]))
+        # Strict total order independent of JSON obs_list iteration: tag priority, duration pref, earliest filed_date, accession, span, tag, val
+        pos_cands.sort(key=lambda nc: (nc[0], nc[1], nc[2], nc[3], nc[4], nc[5], nc[6]))
 
         chosen = None
-        for pri, f_dt, c_val, c_tag in pos_cands:
+        for pri, _dp, f_key, _accn, _sp, c_tag, c_val in pos_cands:
             if c_val is None or c_val <= 0.0:
                 continue
+            f_dt = "" if f_key == "9999-99-99" else f_key
             ni_ok = True
             if ni_eps_implied is not None and ni_eps_implied > 0.0:
                 ni_ok = max(c_val / ni_eps_implied, ni_eps_implied / c_val) < scale_ratio_threshold
@@ -1288,14 +1359,97 @@ def resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=None, *, sc
             b["shares_scale_anomaly"] = True
 
 
-def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_mmdd="", us_split_events=None):
-    """Extracts streamlined + Stage 4 canonical SEC XBRL fundamental intervals (annual/quarterly), ASC 606 revenue tag provenance, ASC 842 per-company adoption FY + lease-stripped ratios, and derived profitability/liquidity/leverage/cash-flow/growth ratios with causal `shares_outstanding` scale-anomaly checks. Pure function."""
+def _iso_span_days(start_dt, end_dt):
+    """Returns `(end_date - start_date).days` for valid ISO YYYY-MM-DD strings, else None. Pure function."""
+    s = str(start_dt or "").strip()
+    e = str(end_dt or "").strip()
+    if len(s) < 10 or len(e) < 10:
+        return None
+    try:
+        return (datetime.date.fromisoformat(e[:10]) - datetime.date.fromisoformat(s[:10])).days
+    except ValueError:
+        return None
+
+
+def _ym_index(ym):
+    """Converts a YYYY-MM string to a monotonic integer month index. Pure function."""
+    return int(ym[:4]) * 12 + int(ym[5:7])
+
+
+def _compute_exact_ttm_flow(cname, cur_end, cur_bucket_obj, annual_by_end, ytd_by_end):
+    """Computes exact 12-month trailing flow (`FY_prior + YTD_cur - YTD_prior_q`) strictly from causally observed GAAP filings (`<= cur_end`) with fiscal continuity verification. Returns None if any exact component is missing (zero imputation). Pure function."""
+    if cur_bucket_obj["form_bucket"] == "annual":
+        return cur_bucket_obj["values"].get(cname)
+    cur_y = cur_bucket_obj.get("values_ytd", {}).get(cname)
+    if cur_y is None:
+        return None
+    dur_bucket, _r_c, val_cur, start_dt_cur, _e_c, _f_c, _t_c, unit_cur, _fp_c = cur_y
+    cur_m = _ym_index(cur_end[:7])
+
+    best_fy = None
+    best_fy_end = ""
+    for fe in sorted(annual_by_end, reverse=True):
+        if fe >= cur_end:
+            continue
+        m_diff = cur_m - _ym_index(fe[:7])
+        if not (2 <= m_diff <= 10):
+            continue
+        fy_rec = annual_by_end[fe].get("values_annual", {}).get(cname)
+        if fy_rec is None or fy_rec[6] != unit_cur:
+            continue
+        gap_cur = _iso_span_days(fe, start_dt_cur)
+        if gap_cur is None or not (-2 <= gap_cur <= 10):
+            continue
+        best_fy = fy_rec
+        best_fy_end = fe
+        break
+    if best_fy is None:
+        return None
+
+    _r_f, val_fy, start_dt_fy, _e_f, _f_f, _t_f, _u_f, _fp_f = best_fy
+    target_pq_m = cur_m - 12
+    pq_cands = []
+    for pe, pb in ytd_by_end.items():
+        if pe >= best_fy_end:
+            continue
+        dist = abs(_ym_index(pe[:7]) - target_pq_m)
+        if dist > 1:
+            continue
+        pq_rec = pb.get("values_ytd", {}).get(cname)
+        if pq_rec is None or pq_rec[0] != dur_bucket or pq_rec[7] != unit_cur:
+            continue
+        gap_pq = _iso_span_days(start_dt_fy, pq_rec[3])
+        if gap_pq is None or not (-10 <= gap_pq <= 10):
+            continue
+        pq_cands.append((dist, pe, pq_rec[2]))
+    if not pq_cands:
+        return None
+    pq_cands.sort(key=lambda x: (x[0], x[1]))
+    return float(val_fy) + float(val_cur) - float(pq_cands[0][2])
+
+
+def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_mmdd="", us_split_events=None, *, return_audit=False):
+    """Extracts duration-enforced, point-in-time-vintage-safe, permutation-invariant SEC XBRL fundamental intervals (annual `[300, 400]`d and quarterly/semi-annual `10-Q`/`10-QT`/`6-K` + exact GAAP TTM `12m`), ASC 606 revenue tag provenance, ASC 842 per-company adoption FY + lease-stripped ratios, and derived same-currency profitability/liquidity/leverage/cash-flow/growth ratios with causal `shares_outstanding` scale-anomaly checks. Pure function."""
+    empty_audit = {
+        "sec_annual_non_fy_flow_rejected": 0,
+        "sec_quarterly_invalid_span_rejected": 0,
+        "sec_flow_missing_start_rejected": 0,
+        "sec_annual_short_wavg_shares_rejected": 0,
+        "sec_ttm_computed_rows": 0,
+        "sec_ttm_missing_prior_rows": 0,
+        "sec_currency_mismatch_blocked": 0,
+    }
     facts = cf_doc.get("facts", {})
     if not isinstance(facts, dict):
-        return [], ""
+        return ([], "", empty_audit) if return_audit else ([], "")
 
-    # Gather candidate observations by (period_end, form_bucket)
-    concept_map = dict(SEC_ANCHOR_CONCEPTS)
+    # Exclude generic `dividends_or_payouts` aggregator and remove Assets==Liabilities fallback (`LiabilitiesAndStockholdersEquity`) from alignment
+    concept_map = {k: v for k, v in dict(SEC_ANCHOR_CONCEPTS).items() if k != "dividends_or_payouts"}
+    concept_map["liabilities"] = (("us-gaap", "Liabilities"), ("ifrs-full", "Liabilities"))
+    concept_map["shares_outstanding"] = tuple(concept_map["shares_outstanding"]) + (
+        ("ifrs-full", "WeightedAverageShares"),
+        ("ifrs-full", "AdjustedWeightedAverageShares"),
+    )
     concept_map["rou_assets"] = ASC842_ROU_TAGS
     concept_map["op_lease_curr"] = ASC842_LEASE_LIAB_CURRENT_TAGS
     concept_map["op_lease_noncurr"] = ASC842_LEASE_LIAB_NONCURRENT_TAGS
@@ -1303,13 +1457,16 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
     concept_map["dividends_paid"] = DIVIDENDS_PAID_TAGS
     concept_map.update(SEC_EXTRA_CONCEPTS)
 
-    allowed_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "10-Q", "20-F", "40-F"}
-    annual_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"}
+    allowed_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "10-Q", "10-QT", "20-F", "40-F", "6-K"}
+    annual_forms = SEC_ANNUAL_FORMS
     share_concepts = {"shares_outstanding", "repurchased_shares"}
+    ytd_order = {"9m": 0, "6m": 1, "3m": 2}
     records_by_key = {}
     asc842_first_fy = None
+    audit = dict(empty_audit)
 
     for cname, tag_specs in concept_map.items():
+        is_flow = cname in SEC_FLOW_CONCEPTS
         for priority_idx, (tax, tag) in enumerate(tag_specs):
             tag_obj = facts.get(tax, {}).get(tag)
             if not isinstance(tag_obj, dict):
@@ -1319,17 +1476,29 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 is_shares = cname in share_concepts
                 is_pure = cname == "expected_vol"
                 is_per_share = cname == "eps_diluted"
-                if is_shares and unit_name != "shares":
+                u_clean = str(unit_name or "").strip()
+                if is_shares and u_clean != "shares":
                     continue
-                if is_pure and unit_name != "pure":
+                if is_pure and u_clean != "pure":
                     continue
-                if is_per_share and "/shares" not in unit_name.lower():
+                if is_per_share and "/shares" not in u_clean.lower():
                     continue
-                if not (is_shares or is_pure or is_per_share) and (len(unit_name) != 3 or not unit_name.isalpha()):
+                u_norm = u_clean.upper()
+                if not (is_shares or is_pure or is_per_share) and (len(u_norm) != 3 or not u_norm.isalpha()):
                     continue
                 is_monetary = not (is_shares or is_pure or is_per_share)
+                eps_cur = ""
+                if is_per_share:
+                    u_pre = u_clean.split("/", 1)[0].strip().upper()
+                    if len(u_pre) == 3 and u_pre.isalpha():
+                        eps_cur = u_pre
+                mon_cur = eps_cur if is_per_share else (u_norm if is_monetary else "")
+                unit_pref = 0 if mon_cur == "USD" else (1 if mon_cur else 2)
+
                 for obs in obs_list:
-                    form = str(obs.get("form") or "").strip().upper().replace("/A", "")
+                    form_raw = str(obs.get("form") or "").strip().upper()
+                    is_amend = 1 if form_raw.endswith("/A") else 0
+                    form = form_raw.replace("/A", "")
                     if form not in allowed_forms:
                         continue
                     end_dt = str(obs.get("end") or "").strip()
@@ -1342,37 +1511,189 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                     filed_dt = str(obs.get("filed") or "").strip()
                     fy = obs.get("fy")
                     fp = str(obs.get("fp") or "").strip().upper()
+                    fb = "annual" if form in annual_forms else "quarterly"
+                    span_days = _iso_span_days(start_dt, end_dt) if start_dt else None
+
+                    # Enforce explicit XBRL duration tags instead of JSON obs_list positional order
+                    if is_flow:
+                        if span_days is None:
+                            audit["sec_flow_missing_start_rejected"] += 1
+                            continue
+                        if fb == "annual":
+                            if not (300 <= span_days <= 400):
+                                audit["sec_annual_non_fy_flow_rejected"] += 1
+                                continue
+                        else:
+                            if not ((60 <= span_days <= 120) or (150 <= span_days <= 305)):
+                                audit["sec_quarterly_invalid_span_rejected"] += 1
+                                continue
+                    elif cname == "shares_outstanding" and start_dt and span_days is not None:
+                        if fb == "annual" and not (300 <= span_days <= 400):
+                            audit["sec_annual_short_wavg_shares_rejected"] += 1
+                            continue
+                        if fb == "quarterly" and span_days > 310:
+                            audit["sec_quarterly_invalid_span_rejected"] += 1
+                            continue
+
                     if cname in ("rou_assets", "op_lease_total", "op_lease_noncurr") and end_dt >= "2019-01-01":
                         fy_int = int(fy) if str(fy or "").isdigit() else int(end_dt[:4])
                         if asc842_first_fy is None or fy_int < asc842_first_fy:
                             asc842_first_fy = fy_int
-                    key = (end_dt, "annual" if form in annual_forms else "quarterly")
+
+                    key = (end_dt, fb)
                     bucket = records_by_key.setdefault(key, {
-                        "period_start": start_dt,
+                        "period_start": "",
                         "period_end": end_dt,
                         "form": form,
-                        "form_bucket": key[1],
+                        "form_bucket": fb,
                         "fy": str(fy or ""),
-                        "fp": fp or ("FY" if key[1] == "annual" else ""),
-                        "filed_date": filed_dt,
-                        "currency": unit_name if is_monetary else "",
+                        "fp": fp or ("FY" if fb == "annual" else ""),
+                        "filed_date": "",
+                        "currency": "",
                         "values": {},
                         "priorities": {},
                         "tags": {},
+                        "values_annual": {},
+                        "values_3m": {},
+                        "values_ytd": {},
+                        "inst_obs": {},
+                        "currencies": {},
+                        "meta_cands": [],
                     })
-                    if is_monetary and not bucket["currency"]:
-                        bucket["currency"] = unit_name
-                    if start_dt and (not bucket["period_start"] or start_dt < bucket["period_start"]):
-                        bucket["period_start"] = start_dt
-                    if filed_dt and filed_dt > bucket["filed_date"]:
-                        bucket["filed_date"] = filed_dt
-                    if cname == "shares_outstanding" and val > 0.0:
-                        bucket.setdefault("shares_candidates", []).append((priority_idx, filed_dt, val, f"{tax}:{tag}"))
-                    prev_pri = bucket["priorities"].get(cname)
-                    if prev_pri is None or priority_idx < prev_pri:
-                        bucket["values"][cname] = val
-                        bucket["priorities"][cname] = priority_idx
-                        bucket["tags"][cname] = f"{tax}:{tag}"
+                    filed_key = filed_dt if len(filed_dt) >= 10 else "9999-99-99"
+                    accn_key = str(obs.get("accn") or "").strip() or "~"
+                    full_tag = f"{tax}:{tag}"
+                    rank = (priority_idx, unit_pref, mon_cur, filed_key, is_amend, accn_key, start_dt, full_tag, val)
+                    bucket["meta_cands"].append(
+                        (
+                            0 if cname in SEC_CORE_STATEMENT_COLS else 1,
+                            priority_idx,
+                            unit_pref,
+                            mon_cur,
+                            filed_key,
+                            is_amend,
+                            accn_key,
+                            form,
+                            str(fy or ""),
+                            fp,
+                        )
+                    )
+
+                    if is_flow:
+                        if fb == "annual":
+                            cur = bucket["values_annual"].get(cname)
+                            cand = (rank, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+                            if cur is None or rank < cur[0]:
+                                bucket["values_annual"][cname] = cand
+                        else:
+                            if 60 <= span_days <= 120:
+                                cur3 = bucket["values_3m"].get(cname)
+                                cand3 = (rank, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+                                if cur3 is None or rank < cur3[0]:
+                                    bucket["values_3m"][cname] = cand3
+                                cury = bucket["values_ytd"].get(cname)
+                                if cury is None or (ytd_order["3m"], rank) < (ytd_order[cury[0]], cury[1]):
+                                    bucket["values_ytd"][cname] = ("3m", rank, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+                            else:
+                                db = "6m" if span_days <= 220 else "9m"
+                                cury = bucket["values_ytd"].get(cname)
+                                if cury is None or (ytd_order[db], rank) < (ytd_order[cury[0]], cury[1]):
+                                    bucket["values_ytd"][cname] = (db, rank, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+                    else:
+                        if cname == "shares_outstanding":
+                            sp_sort = span_days if span_days is not None else -1
+                            dur_pref = 0 if (
+                                not start_dt
+                                or (fb == "annual" and span_days is not None and 300 <= span_days <= 400)
+                                or (fb == "quarterly" and span_days is not None and 60 <= span_days <= 120)
+                            ) else 1
+                            if val > 0.0:
+                                bucket.setdefault("shares_candidates", []).append(
+                                    (priority_idx, dur_pref, filed_key, accn_key, sp_sort, full_tag, val)
+                                )
+                            s_rank = (priority_idx, dur_pref, filed_key, is_amend, accn_key, sp_sort, full_tag, val)
+                            cur_i = bucket["inst_obs"].get(cname)
+                            if cur_i is None or s_rank < cur_i[0]:
+                                bucket["inst_obs"][cname] = (s_rank, priority_idx, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+                        else:
+                            cur_i = bucket["inst_obs"].get(cname)
+                            if cur_i is None or rank < cur_i[0]:
+                                bucket["inst_obs"][cname] = (rank, priority_idx, val, start_dt, end_dt, filed_dt, full_tag, mon_cur, fp)
+
+    # Finalize selected observations deterministically per bucket BEFORE DEF-21 share validation & TTM construction
+    for (end_dt, fb), b in records_by_key.items():
+        valid_filed_dates = []
+        selected_mon_curs = []
+        flow_starts = []
+        if b.get("meta_cands"):
+            best_meta = min(b["meta_cands"])
+            b["form"] = best_meta[7]
+            b["fy"] = best_meta[8]
+            b["fp"] = best_meta[9] or ("FY" if fb == "annual" else "")
+
+        for cname, rec_i in b["inst_obs"].items():
+            _r, pri, val, _st, _en, fdt, full_tag, mon_cur, _fp = rec_i
+            b["values"][cname] = val
+            b["priorities"][cname] = pri
+            b["tags"][cname] = full_tag
+            if len(fdt) >= 10:
+                valid_filed_dates.append(fdt)
+            if mon_cur:
+                b["currencies"][cname] = mon_cur
+                selected_mon_curs.append(mon_cur)
+
+        if fb == "annual":
+            for cname, rec_a in b["values_annual"].items():
+                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_a
+                b["values"][cname] = val
+                b["priorities"][cname] = rank[0]
+                b["tags"][cname] = full_tag
+                if st:
+                    flow_starts.append(st)
+                if len(fdt) >= 10:
+                    valid_filed_dates.append(fdt)
+                if mon_cur:
+                    b["currencies"][cname] = mon_cur
+                    selected_mon_curs.append(mon_cur)
+            if flow_starts:
+                b["period_start"] = min(flow_starts)
+            elif any(b["values"].get(c) is not None for c in SEC_CORE_STATEMENT_COLS):
+                b["period_start"] = f"{end_dt[:4]}-01-01"
+            else:
+                b["period_start"] = end_dt
+        else:
+            for cname, rec_3 in b["values_3m"].items():
+                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_3
+                b["values"][cname] = val
+                b["priorities"][cname] = rank[0]
+                b["tags"][cname] = full_tag
+                if st:
+                    flow_starts.append(st)
+                if len(fdt) >= 10:
+                    valid_filed_dates.append(fdt)
+                if mon_cur:
+                    b["currencies"][cname] = mon_cur
+                    selected_mon_curs.append(mon_cur)
+            if flow_starts:
+                b["period_start"] = min(flow_starts)
+            else:
+                ytd_starts = [y[3] for y in b["values_ytd"].values() if y[3]]
+                b["period_start"] = min(ytd_starts) if ytd_starts else end_dt
+            # Collect earliest valid filed_date and currency from YTD/6-K flows when 3m flows were absent
+            for cname, rec_y in b["values_ytd"].items():
+                if cname not in b["values_3m"]:
+                    if len(rec_y[5]) >= 10:
+                        valid_filed_dates.append(rec_y[5])
+                    if rec_y[7]:
+                        b["currencies"].setdefault(cname, rec_y[7])
+                        selected_mon_curs.append(rec_y[7])
+
+        # Point-in-time vintage preservation: earliest filing date that produced the selected bucket values
+        b["filed_date"] = min(valid_filed_dates) if valid_filed_dates else ""
+        core_mon_curs = [b["currencies"][c] for c in SEC_CORE_STATEMENT_COLS if b["currencies"].get(c)]
+        pref_pool = core_mon_curs or selected_mon_curs
+        if pref_pool:
+            b["currency"] = "USD" if "USD" in pref_pool else sorted(pref_pool)[0]
 
     # Fallback ASC 842 adoption FY per FASB ASU 2016-02 (PBE fiscal years beginning after 2018-12-15)
     if asc842_first_fy is None:
@@ -1386,7 +1707,10 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
     sorted_items = sorted(records_by_key.items())
     resolve_sec_shares_scale_anomalies(sorted_items, us_split_events=us_split_events)
 
-    def _find_prior_12m_bucket(cur_end_ym, cur_bucket, cur_fp, *, require_same_flow):
+    annual_by_end = {end_dt: b for (end_dt, fb), b in sorted_items if fb == "annual"}
+    ytd_by_end = {end_dt: b for (end_dt, fb), b in sorted_items if fb == "quarterly" and b["values_ytd"]}
+
+    def _find_prior_12m_bucket(cur_end_ym, cur_bucket, cur_fp, *, require_same_flow, required_concept=None):
         target_ym = add_months(cur_end_ym, -12)
         lo_ym = add_months(target_ym, -1)
         hi_ym = add_months(target_ym, 1)
@@ -1395,30 +1719,55 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             p_ym = p_end[:7]
             if not (lo_ym <= p_ym <= hi_ym):
                 continue
+            if required_concept is not None:
+                rv = pb["values"].get(required_concept)
+                if rv is None or rv <= 0.0:
+                    continue
             if require_same_flow:
                 if p_fb != cur_bucket:
                     continue
                 if cur_fp and pb["fp"] and pb["fp"] != cur_fp:
                     continue
-            dist = abs((int(p_ym[:4]) * 12 + int(p_ym[5:7])) - (int(target_ym[:4]) * 12 + int(target_ym[5:7])))
+            dist = abs(_ym_index(p_ym) - _ym_index(target_ym))
             same_fb = 0 if p_fb == cur_bucket else 1
-            cands.append((same_fb, dist, pb))
+            cands.append((same_fb, dist, p_end, p_fb, pb))
         if not cands:
             return None
-        cands.sort(key=lambda x: (x[0], x[1]))
-        return cands[0][2]
+        cands.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+        return cands[0][4]
 
     out_rows = []
     for (end_dt, fb), b in sorted_items:
         v = b["values"]
+        b_curs = b["currencies"]
+        incalc = []
+        if b.get("shares_scale_anomaly"):
+            incalc.append("sec_xbrl_shares_scale_anomaly")
+
+        def _same_cur(*cnames):
+            cs = {b_curs.get(c) for c in cnames if b_curs.get(c)}
+            if len(cs) <= 1:
+                return True
+            incalc.append("currency_mismatch_in_ratio")
+            audit["sec_currency_mismatch_blocked"] += 1
+            return False
+
         assets = v.get("assets")
         rou = v.get("rou_assets")
-        assets_ex_rou = (assets - rou) if (assets is not None and rou is not None) else assets
+        assets_ex_rou = (assets - rou) if (assets is not None and rou is not None and _same_cur("assets", "rou_assets")) else (assets if rou is None else None)
+        if b_curs.get("op_lease_curr") and b_curs.get("op_lease_noncurr") and _same_cur("op_lease_curr", "op_lease_noncurr"):
+            op_lease_pair_ok = True
+        else:
+            op_lease_pair_ok = (v.get("op_lease_curr") is None or v.get("op_lease_noncurr") is None)
         op_lease = v.get("op_lease_total")
-        if op_lease is None and (v.get("op_lease_curr") is not None or v.get("op_lease_noncurr") is not None):
+        if op_lease is None and op_lease_pair_ok and (v.get("op_lease_curr") is not None or v.get("op_lease_noncurr") is not None):
             op_lease = (v.get("op_lease_curr") or 0.0) + (v.get("op_lease_noncurr") or 0.0)
         lt_debt = v.get("long_term_debt")
-        debt_ex_lease = (max(0.0, lt_debt - op_lease) if (lt_debt is not None and op_lease is not None) else lt_debt)
+        if lt_debt is not None and op_lease is not None:
+            lease_src = "op_lease_total" if v.get("op_lease_total") is not None else ("op_lease_noncurr" if v.get("op_lease_noncurr") is not None else "op_lease_curr")
+            debt_ex_lease = max(0.0, lt_debt - op_lease) if _same_cur("long_term_debt", lease_src) else None
+        else:
+            debt_ex_lease = lt_debt
         rev = v.get("revenue")
         op_inc = v.get("operating_income")
         net_inc = v.get("net_income")
@@ -1429,67 +1778,171 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         sh = v.get("shares_outstanding")
 
         gp = v.get("gross_profit")
-        if gp is None and rev is not None and v.get("cost_of_revenue") is not None:
+        if gp is None and rev is not None and v.get("cost_of_revenue") is not None and _same_cur("revenue", "cost_of_revenue"):
             gp = rev - v["cost_of_revenue"]
         int_exp = v.get("interest_expense")
         da = v.get("da")
-        ebitda = (op_inc + da) if (op_inc is not None and da is not None) else None
         rd = v.get("rd_expense")
         ac = v.get("assets_current")
         lc = v.get("liab_current")
         st_debt = v.get("short_term_debt")
-        tot_debt = ((lt_debt or 0.0) + (st_debt or 0.0)) if (lt_debt is not None or st_debt is not None) else None
-        net_debt = (tot_debt - cash) if (tot_debt is not None and cash is not None) else None
-        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
+        if lt_debt is not None and st_debt is not None:
+            tot_debt = (lt_debt + st_debt) if _same_cur("long_term_debt", "short_term_debt") else None
+            tot_debt_key = "long_term_debt"
+        elif lt_debt is not None:
+            tot_debt = lt_debt
+            tot_debt_key = "long_term_debt"
+        elif st_debt is not None:
+            tot_debt = st_debt
+            tot_debt_key = "short_term_debt"
+        else:
+            tot_debt = None
+            tot_debt_key = None
+        net_debt = (tot_debt - cash) if (tot_debt is not None and cash is not None and _same_cur(tot_debt_key, "cash")) else None
 
-        incalc = []
-        if b.get("shares_scale_anomaly"):
-            incalc.append("sec_xbrl_shares_scale_anomaly")
-        if rev is not None and op_inc is not None:
+        # Exact 12-month flows for ALL flow-to-stock ratios (12m annual on 10-K/20-F; exact GAAP TTM on 10-Q/6-K)
+        if fb == "annual":
+            rev_12m = rev
+            gp_12m = gp
+            op_inc_12m = op_inc
+            int_exp_12m = int_exp
+            net_inc_12m = net_inc
+            da_12m = da
+            rd_12m = rd
+            ocf_12m = ocf
+            capex_12m = capex
+            ttm_used = False
+        else:
+            rev_12m = _compute_exact_ttm_flow("revenue", end_dt, b, annual_by_end, ytd_by_end)
+            cor_12m = _compute_exact_ttm_flow("cost_of_revenue", end_dt, b, annual_by_end, ytd_by_end)
+            gp_12m = _compute_exact_ttm_flow("gross_profit", end_dt, b, annual_by_end, ytd_by_end)
+            if gp_12m is None and rev_12m is not None and cor_12m is not None and _same_cur("revenue", "cost_of_revenue"):
+                gp_12m = rev_12m - cor_12m
+            op_inc_12m = _compute_exact_ttm_flow("operating_income", end_dt, b, annual_by_end, ytd_by_end)
+            int_exp_12m = _compute_exact_ttm_flow("interest_expense", end_dt, b, annual_by_end, ytd_by_end)
+            net_inc_12m = _compute_exact_ttm_flow("net_income", end_dt, b, annual_by_end, ytd_by_end)
+            da_12m = _compute_exact_ttm_flow("da", end_dt, b, annual_by_end, ytd_by_end)
+            rd_12m = _compute_exact_ttm_flow("rd_expense", end_dt, b, annual_by_end, ytd_by_end)
+            ocf_12m = _compute_exact_ttm_flow("operating_cash_flow", end_dt, b, annual_by_end, ytd_by_end)
+            capex_12m = _compute_exact_ttm_flow("capex", end_dt, b, annual_by_end, ytd_by_end)
+            ttm_used = any(x is not None for x in (rev_12m, gp_12m, op_inc_12m, net_inc_12m, ocf_12m, capex_12m, rd_12m))
+            if b["values_ytd"]:
+                if ttm_used:
+                    audit["sec_ttm_computed_rows"] += 1
+                else:
+                    audit["sec_ttm_missing_prior_rows"] += 1
+
+        fcf_12m = (ocf_12m - abs(capex_12m)) if (ocf_12m is not None and capex_12m is not None and _same_cur("operating_cash_flow", "capex")) else None
+
+        # Exact same-duration, same-currency flow-to-flow margins
+        if rev is not None and op_inc is not None and _same_cur("operating_income", "revenue"):
             if rev > 0.0:
                 op_margin = op_inc / rev
             else:
                 op_margin = None
                 incalc.append("zero_or_neg_revenue")
+        elif fb == "quarterly" and rev_12m is not None and op_inc_12m is not None and rev_12m > 0.0 and _same_cur("operating_income", "revenue"):
+            op_margin = op_inc_12m / rev_12m
         else:
             op_margin = None
 
-        ebitda_margin = (ebitda / rev) if (ebitda is not None and rev is not None and rev > 0.0) else None
-        int_cov = (op_inc / abs(int_exp)) if (op_inc is not None and int_exp is not None and abs(int_exp) > 0.0) else None
-        curr_ratio = (ac / lc) if (ac is not None and lc is not None and lc > 0.0) else None
-        roe = (net_inc / eq) if (net_inc is not None and eq is not None and eq > 0.0) else None
+        if rev is not None and rev > 0.0 and op_inc is not None and da is not None and _same_cur("operating_income", "da", "revenue"):
+            ebitda_margin = (op_inc + da) / rev
+        elif fb == "quarterly" and rev_12m is not None and rev_12m > 0.0 and op_inc_12m is not None and da_12m is not None and _same_cur("operating_income", "da", "revenue"):
+            ebitda_margin = (op_inc_12m + da_12m) / rev_12m
+        else:
+            ebitda_margin = None
+
+        if op_inc is not None and int_exp is not None and abs(int_exp) > 0.0 and _same_cur("operating_income", "interest_expense"):
+            int_cov = op_inc / abs(int_exp)
+        elif fb == "quarterly" and op_inc_12m is not None and int_exp_12m is not None and abs(int_exp_12m) > 0.0 and _same_cur("operating_income", "interest_expense"):
+            int_cov = op_inc_12m / abs(int_exp_12m)
+        else:
+            int_cov = None
+
+        curr_ratio = (ac / lc) if (ac is not None and lc is not None and lc > 0.0 and _same_cur("assets_current", "liab_current")) else None
+        roe = (net_inc_12m / eq) if (net_inc_12m is not None and eq is not None and eq > 0.0 and _same_cur("net_income", "equity")) else None
 
         if assets is not None and assets > 0.0:
-            roa = (net_inc / assets) if net_inc is not None else None
-            d2a = (lt_debt / assets) if lt_debt is not None else None
-            c2a = (capex / assets) if capex is not None else None
-            gp_a = (gp / assets) if gp is not None else None
-            cash_a = (cash / assets) if cash is not None else None
-            nd_a = (net_debt / assets) if net_debt is not None else None
-            fcf_a = (fcf / assets) if fcf is not None else None
-            accr_a = ((net_inc - ocf) / assets) if (net_inc is not None and ocf is not None) else None
-            aturn = (rev / assets) if rev is not None else None
-            rd_a = (rd / assets) if rd is not None else None
+            roa = (net_inc_12m / assets) if (net_inc_12m is not None and _same_cur("net_income", "assets")) else None
+            d2a = (lt_debt / assets) if (lt_debt is not None and _same_cur("long_term_debt", "assets")) else None
+            c2a = (capex_12m / assets) if (capex_12m is not None and _same_cur("capex", "assets")) else None
+            gp_key = "gross_profit" if b_curs.get("gross_profit") else "revenue"
+            gp_a = (gp_12m / assets) if (gp_12m is not None and _same_cur(gp_key, "assets")) else None
+            cash_a = (cash / assets) if (cash is not None and _same_cur("cash", "assets")) else None
+            nd_a = (net_debt / assets) if (net_debt is not None and _same_cur(tot_debt_key, "cash", "assets")) else None
+            fcf_a = (fcf_12m / assets) if (fcf_12m is not None and _same_cur("operating_cash_flow", "capex", "assets")) else None
+            accr_a = ((net_inc_12m - ocf_12m) / assets) if (net_inc_12m is not None and ocf_12m is not None and _same_cur("net_income", "operating_cash_flow", "assets")) else None
+            aturn = (rev_12m / assets) if (rev_12m is not None and _same_cur("revenue", "assets")) else None
+            rd_a = (rd_12m / assets) if (rd_12m is not None and _same_cur("rd_expense", "assets")) else None
         else:
             roa = d2a = c2a = gp_a = cash_a = nd_a = fcf_a = accr_a = aturn = rd_a = None
             if assets is not None:
                 incalc.append("zero_or_neg_assets")
 
-        if assets_ex_rou is not None and assets_ex_rou > 0.0 and debt_ex_lease is not None:
+        if assets_ex_rou is not None and assets_ex_rou > 0.0 and debt_ex_lease is not None and _same_cur("long_term_debt", "assets"):
             d2a_ex_lease = debt_ex_lease / assets_ex_rou
         else:
             d2a_ex_lease = None
 
-        prev_bs = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=False)
-        prev_fl = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=True)
+        prev_bs = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=False, required_concept="assets")
+        prev_fl = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=True, required_concept="revenue")
+        prev_sh_b = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=False, required_concept="shares_outstanding")
         prev_assets = prev_bs["values"].get("assets") if prev_bs else None
-        asset_g12 = ((assets / prev_assets) - 1.0) if (assets is not None and prev_assets is not None and prev_assets > 0.0) else None
+        cur_ac = b_curs.get("assets") or b["currency"]
+        prev_ac = (prev_bs["currencies"].get("assets") or prev_bs["currency"]) if prev_bs else ""
+        if assets is not None and prev_assets is not None and prev_assets > 0.0:
+            if not cur_ac or not prev_ac or cur_ac == prev_ac:
+                asset_g12 = (assets / prev_assets) - 1.0
+            else:
+                asset_g12 = None
+                incalc.append("currency_mismatch_in_ratio")
+                audit["sec_currency_mismatch_blocked"] += 1
+        else:
+            asset_g12 = None
+
         prev_rev = prev_fl["values"].get("revenue") if prev_fl else None
-        rev_g12 = ((rev / prev_rev) - 1.0) if (rev is not None and prev_rev is not None and prev_rev > 0.0) else None
-        prev_sh = prev_bs["values"].get("shares_outstanding") if prev_bs else None
+        cur_rc = b_curs.get("revenue") or b["currency"]
+        prev_rc = (prev_fl["currencies"].get("revenue") or prev_fl["currency"]) if prev_fl else ""
+        if rev is not None and prev_rev is not None and prev_rev > 0.0:
+            if not cur_rc or not prev_rc or cur_rc == prev_rc:
+                rev_g12 = (rev / prev_rev) - 1.0
+            else:
+                rev_g12 = None
+                incalc.append("currency_mismatch_in_ratio")
+                audit["sec_currency_mismatch_blocked"] += 1
+        else:
+            rev_g12 = None
+
+        prev_sh = prev_sh_b["values"].get("shares_outstanding") if prev_sh_b else None
         sh_iss12 = math.log(sh / prev_sh) if (sh is not None and prev_sh is not None and sh > 0.0 and prev_sh > 0.0) else None
 
-        pstart = b["period_start"] or (f"{end_dt[:4]}-01-01" if b["fp"] == "FY" else end_dt)
+        n_core_present = sum(1 for col in SEC_CORE_STATEMENT_COLS if v.get(col) is not None)
+        if assets is not None or n_core_present >= 2:
+            rec_kind = "core_statement"
+        elif n_core_present >= 1:
+            rec_kind = "single_core_fragment"
+        elif sh is not None or b.get("shares_scale_anomaly"):
+            rec_kind = "dei_shares_cover"
+        elif v.get("public_float") is not None:
+            rec_kind = "dei_public_float"
+        else:
+            rec_kind = "footnote_only"
+
+        if fb == "annual" and b["values_annual"]:
+            dur_basis = "12m_annual"
+        elif fb == "quarterly" and b["values_3m"] and ttm_used:
+            dur_basis = "3m_and_ttm_exact"
+        elif fb == "quarterly" and ttm_used:
+            dur_basis = "ytd_and_ttm_exact"
+        elif fb == "quarterly" and b["values_3m"]:
+            dur_basis = "3m_only_no_ttm"
+        elif fb == "quarterly" and b["values_ytd"]:
+            dur_basis = "ytd_only_no_ttm"
+        else:
+            dur_basis = "none_instant"
+
+        pstart = b["period_start"] or end_dt
         out_rows.append({
             "entity_id": entity_id,
             "sec_cik": cik10,
@@ -1551,21 +2004,38 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             "asset_growth_12m": _fmt_float(asset_g12, 6),
             "revenue_growth_12m": _fmt_float(rev_g12, 6),
             "share_issuance_12m": _fmt_float(sh_iss12, 6),
+            "net_income_12m": _fmt_float(net_inc_12m, 2),
+            "fcf_12m": _fmt_float(fcf_12m, 2),
             "incalculable_reason": ";".join(sorted(set(incalc))),
+            "record_kind": rec_kind,
+            "flow_duration_basis": dur_basis,
         })
 
+    if return_audit:
+        return out_rows, str(asc842_first_fy), audit
     return out_rows, str(asc842_first_fy)
 
 
-def _load_bis_monthly_by_filter(zip_path, area_col, filter_fn):
-    """Streams a BIS CSV-in-ZIP and extracts `{area: {YYYY-MM: float}}` matching `filter_fn(row)`. Bounded memory."""
+def _load_bis_monthly_by_filter(zip_path, area_col, filter_fn, *, return_audit=False):
+    """Streams a BIS CSV-in-ZIP via strict single-member zip selection and extracts `{area: {YYYY-MM: float}}` matching `filter_fn(row)` while detecting header/duplicate collisions. Bounded memory."""
     out = {}
-    if not Path(zip_path).is_file():
-        return out
-    with zipfile.ZipFile(zip_path) as zf:
-        with zf.open(zf.namelist()[0]) as fh:
+    p = Path(zip_path)
+    audit = {"file": p.name, "schema_mismatches": [], "duplicate_area_rows": 0}
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    with zipfile.ZipFile(p) as zf:
+        member, err = select_single_zip_member(zf, suffix=".csv", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (out, audit) if return_audit else out
+        with zf.open(member) as fh:
             reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8"))
-            tcols = [c for c in reader.fieldnames if len(c) == 7 and c[4] == "-" and c[:4].isdigit()]
+            flds = reader.fieldnames or []
+            if area_col not in flds:
+                audit["schema_mismatches"].append(f"{p.name}:missing_area_col:{area_col}")
+                return (out, audit) if return_audit else out
+            tcols = [c for c in flds if len(c) == 7 and c[4] == "-" and c[:4].isdigit()]
             for row in reader:
                 if not filter_fn(row):
                     continue
@@ -1577,20 +2047,35 @@ def _load_bis_monthly_by_filter(zip_path, area_col, filter_fn):
                     v = _parse_float_clean(row.get(c))
                     if v is not None:
                         ser[c] = v
-                if len(ser) > len(out.get(area, {})):
+                if area in out and out[area]:
+                    audit["duplicate_area_rows"] += 1
+                elif ser:
                     out[area] = ser
-    return out
+    if audit["duplicate_area_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:duplicate_area_rows={audit['duplicate_area_rows']}")
+    return (out, audit) if return_audit else out
 
 
-def _load_bis_quarterly_by_filter(zip_path, area_col, filter_fn):
-    """Streams a quarterly BIS CSV-in-ZIP and returns `{area: {quarter_end_month: (period_start_ym, period_end_ym, float)}}`. Bounded memory."""
+def _load_bis_quarterly_by_filter(zip_path, area_col, filter_fn, *, return_audit=False):
+    """Streams a quarterly BIS CSV-in-ZIP via strict single-member zip selection and returns `{area: {quarter_end_month: (period_start_ym, period_end_ym, float)}}`. Bounded memory."""
     out = {}
-    if not Path(zip_path).is_file():
-        return out
-    with zipfile.ZipFile(zip_path) as zf:
-        with zf.open(zf.namelist()[0]) as fh:
+    p = Path(zip_path)
+    audit = {"file": p.name, "schema_mismatches": [], "duplicate_area_rows": 0}
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    with zipfile.ZipFile(p) as zf:
+        member, err = select_single_zip_member(zf, suffix=".csv", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (out, audit) if return_audit else out
+        with zf.open(member) as fh:
             reader = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8"))
-            qcols = [c for c in reader.fieldnames if "-Q" in c and len(c) == 7 and c[:4].isdigit()]
+            flds = reader.fieldnames or []
+            if area_col not in flds:
+                audit["schema_mismatches"].append(f"{p.name}:missing_area_col:{area_col}")
+                return (out, audit) if return_audit else out
+            qcols = [c for c in flds if "-Q" in c and len(c) == 7 and c[:4].isdigit()]
             for row in reader:
                 if not filter_fn(row):
                     continue
@@ -1606,39 +2091,62 @@ def _load_bis_quarterly_by_filter(zip_path, area_col, filter_fn):
                         s_ym = f"{yr:04d}-{(qn - 1) * 3 + 1:02d}"
                         e_ym = f"{yr:04d}-{qn * 3:02d}"
                         ser[e_ym] = (s_ym, e_ym, v)
-                if len(ser) > len(out.get(area, {})):
+                if area in out and out[area]:
+                    audit["duplicate_area_rows"] += 1
+                elif ser:
                     out[area] = ser
-    return out
+    if audit["duplicate_area_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:duplicate_area_rows={audit['duplicate_area_rows']}")
+    return (out, audit) if return_audit else out
 
 
-def _load_fed_h6_m2_only(fed_h6_csv_path):
+def _load_fed_h6_m2_only(fed_h6_csv_path, *, return_audit=False):
     """Loads strictly continuous Fed H.6 M2 SA (`M2.M`) only — NEVER raw M1 (May 2020 Reg D break; G1-21). Pure function."""
+    p = Path(fed_h6_csv_path)
+    audit = {"file": p.name, "schema_mismatches": [], "months": 0}
     out = {}
-    if not Path(fed_h6_csv_path).is_file():
-        return out
-    lines = Path(fed_h6_csv_path).read_text(encoding="utf-8", errors="replace").splitlines()
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
     hidx = next((i for i, l in enumerate(lines[:15]) if "Time Period" in l), None)
     if hidx is None:
-        return out
-    for row in csv.DictReader(lines[hidx:]):
+        audit["schema_mismatches"].append(f"{p.name}:missing_Time_Period_header")
+        return (out, audit) if return_audit else out
+    reader = csv.DictReader(lines[hidx:])
+    if "M2.M" not in (reader.fieldnames or []):
+        audit["schema_mismatches"].append(f"{p.name}:missing_M2.M_column")
+        return (out, audit) if return_audit else out
+    for row in reader:
         tp = str(row.get("Time Period", "")).strip()
         if len(tp) == 7 and tp[4] == "-" and WINDOW_START_MONTH <= tp <= WINDOW_END_MONTH:
             v = _parse_float_clean(row.get("M2.M"))
             if v is not None and v > 0.0:
                 out[tp] = v
-    return out
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_M2.M_series")
+    return (out, audit) if return_audit else out
 
 
-def _load_fed_daily_to_monthly_avg(csv_path, col_name):
+def _load_fed_daily_to_monthly_avg(csv_path, col_name, *, return_audit=False):
     """Aggregates daily Fed H.15 CSV column to calendar-month arithmetic averages using exact `math.fsum`. Pure function."""
+    p = Path(csv_path)
+    audit = {"file": p.name, "column": col_name, "schema_mismatches": [], "months": 0}
     buckets = {}
-    if not Path(csv_path).is_file():
-        return {}
-    lines = Path(csv_path).read_text(encoding="utf-8", errors="replace").splitlines()
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return ({}, audit) if return_audit else {}
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
     hidx = next((i for i, l in enumerate(lines[:15]) if "Time Period" in l), None)
     if hidx is None:
-        return {}
-    for row in csv.DictReader(lines[hidx:]):
+        audit["schema_mismatches"].append(f"{p.name}:missing_Time_Period_header")
+        return ({}, audit) if return_audit else {}
+    reader = csv.DictReader(lines[hidx:])
+    if col_name not in (reader.fieldnames or []):
+        audit["schema_mismatches"].append(f"{p.name}:missing_column_{col_name}")
+        return ({}, audit) if return_audit else {}
+    for row in reader:
         tp = str(row.get("Time Period", "")).strip()
         if len(tp) >= 7:
             ym = tp[:7]
@@ -1646,33 +2154,61 @@ def _load_fed_daily_to_monthly_avg(csv_path, col_name):
                 v = _parse_float_clean(row.get(col_name))
                 if v is not None:
                     buckets.setdefault(ym, []).append(v)
-    return {ym: math.fsum(vals) / len(vals) for ym, vals in buckets.items() if vals}
+    out = {ym: math.fsum(vals) / len(vals) for ym, vals in buckets.items() if vals}
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_{col_name}_series")
+    return (out, audit) if return_audit else out
 
 
-def _load_ecb_monthly_yield(csv_path):
+def _load_ecb_monthly_yield(csv_path, *, return_audit=False):
     """Loads ECB euro-area 10Y monthly yield CSV into `{YYYY-MM: float}`. Pure function."""
+    p = Path(csv_path)
+    audit = {"file": p.name, "schema_mismatches": [], "months": 0}
     out = {}
-    if not Path(csv_path).is_file():
-        return out
-    with open(csv_path, encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    with open(p, encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        flds = set(reader.fieldnames or [])
+        if not {"TIME_PERIOD", "OBS_VALUE"} <= flds:
+            audit["schema_mismatches"].append(f"{p.name}:missing_TIME_PERIOD_or_OBS_VALUE")
+            return (out, audit) if return_audit else out
+        for row in reader:
             tp = str(row.get("TIME_PERIOD") or "").strip()
             v = _parse_float_clean(row.get("OBS_VALUE"))
             if len(tp) == 7 and v is not None and WINDOW_START_MONTH <= tp <= WINDOW_END_MONTH:
                 out[tp] = v
-    return out
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_series")
+    return (out, audit) if return_audit else out
 
 
-def _load_dbnomics_period_map(json_path, *, allow_nonpositive=False):
-    """Loads DBnomics single-series JSON into `{period_key: float}`, normalizing month-end `YYYY-MM-DD` strings (e.g., Fed H.15 / G.17) to `YYYY-MM` while keeping `YYYY-MM` and `YYYY-Q#` intact. Pure function."""
+def _load_dbnomics_period_map(json_path, *, allow_nonpositive=False, expected_series_code=None, return_audit=False):
+    """Loads DBnomics single-series JSON into `{period_key: float}`, strictly verifying single-series `docs` membership and `expected_series_code` when supplied instead of blind `docs[0]`, and normalizing month-end `YYYY-MM-DD` strings (e.g., Fed H.15 / G.17) to `YYYY-MM`. Pure function."""
     p_path = Path(json_path)
+    audit = {"file": p_path.name, "expected_series_code": expected_series_code, "schema_mismatches": []}
     if not p_path.is_file():
-        return {}
+        audit["schema_mismatches"].append(f"missing_file:{p_path.name}")
+        return ({}, audit) if return_audit else {}
     payload = json.loads(p_path.read_text(encoding="utf-8"))
     docs = payload.get("series", {}).get("docs", [])
-    if not docs:
-        return {}
-    doc = docs[0]
+    if not isinstance(docs, list) or not docs:
+        audit["schema_mismatches"].append(f"{p_path.name}:empty_docs")
+        return ({}, audit) if return_audit else {}
+    if expected_series_code:
+        matched = [d for d in docs if str(d.get("series_code") or "").strip() == expected_series_code]
+        if len(matched) != 1:
+            audit["schema_mismatches"].append(f"{p_path.name}:series_code_mismatch_expected_{expected_series_code}_got_{[d.get('series_code') for d in docs]}")
+            return ({}, audit) if return_audit else {}
+        doc = matched[0]
+    else:
+        if len(docs) != 1:
+            audit["schema_mismatches"].append(f"{p_path.name}:ambiguous_docs_count_{len(docs)}")
+            return ({}, audit) if return_audit else {}
+        doc = docs[0]
     out = {}
     for p_raw, v in zip(doc.get("period", []), doc.get("value", [])):
         if v is None or v == "NA":
@@ -1687,7 +2223,7 @@ def _load_dbnomics_period_map(json_path, *, allow_nonpositive=False):
         if len(ps) == 10 and ps[4] == "-" and ps[7] == "-":
             ps = ps[:7]
         out[ps] = fv
-    return out
+    return (out, audit) if return_audit else out
 
 
 def _quarter_end_map_to_tuples(q_end_map):
@@ -1730,61 +2266,78 @@ def build_stage2_macro_monthly_panel(
     iso2_list = sorted(iso2_to_meta)
     iso3_list = sorted({v[0] for v in iso2_to_meta.values()})
 
-    bis_cpi = load_bis_monthly_cpi_index(s2 / "bis_WS_LONG_CPI_csv_col.zip", iso2_list)
-    bis_fx = load_bis_monthly_fx_per_usd(s2 / "bis_WS_XRU_csv_col.zip", iso2_list)
-    bis_cbpol = _load_bis_monthly_by_filter(s2 / "bis_WS_CBPOL_csv_col.zip", "REF_AREA", lambda r: r.get("FREQ") == "M")
+    schema_mismatches = []
+
+    def _rec_audit(aud):
+        if aud and aud.get("schema_mismatches"):
+            schema_mismatches.extend(aud["schema_mismatches"])
+
+    def _rec_imf_audit(aud):
+        if aud and aud.get("status") not in ("ok", "empty_file", "missing_file"):
+            schema_mismatches.append(f"{Path(aud.get('source_path', '')).name}:{aud.get('indicator')}:{aud.get('status')}")
+
+    bls_overlap_audit = {}
+
+    bis_cpi, a = load_bis_monthly_cpi_index(s2 / "bis_WS_LONG_CPI_csv_col.zip", iso2_list, return_audit=True); _rec_audit(a)
+    bis_fx, a = load_bis_monthly_fx_per_usd(s2 / "bis_WS_XRU_csv_col.zip", iso2_list, return_audit=True); _rec_audit(a)
+    bis_cbpol, a = _load_bis_monthly_by_filter(s2 / "bis_WS_CBPOL_csv_col.zip", "REF_AREA", lambda r: r.get("FREQ") == "M", return_audit=True); _rec_audit(a)
     # Enforce TC_ADJUST='A' (Break-Adjusted) exclusively per G1-21!
-    bis_tc_gdp = _load_bis_quarterly_by_filter(
+    bis_tc_gdp, a = _load_bis_quarterly_by_filter(
         s2 / "bis_WS_TC_csv_col.zip",
         "BORROWERS_CTY",
         lambda r: r.get("TC_BORROWERS") == "P" and r.get("TC_LENDERS") == "A" and r.get("VALUATION") == "M" and r.get("UNIT_TYPE") == "770" and r.get("TC_ADJUST") == "A",
-    )
-    bis_cgap = _load_bis_quarterly_by_filter(
+        return_audit=True,
+    ); _rec_audit(a)
+    bis_cgap, a = _load_bis_quarterly_by_filter(
         s2 / "bis_WS_CREDIT_GAP_csv_col.zip",
         "BORROWERS_CTY",
         lambda r: r.get("TC_BORROWERS") == "P" and r.get("TC_LENDERS") == "A" and r.get("CG_DTYPE") == "C",
-    )
-    bis_dsr = _load_bis_quarterly_by_filter(
+        return_audit=True,
+    ); _rec_audit(a)
+    bis_dsr, a = _load_bis_quarterly_by_filter(
         s2 / "bis_WS_DSR_csv_col.zip",
         "BORROWERS_CTY",
         lambda r: r.get("DSR_BORROWERS") == "P",
-    )
-    bis_eer = _load_bis_monthly_by_filter(
+        return_audit=True,
+    ); _rec_audit(a)
+    bis_eer, a = _load_bis_monthly_by_filter(
         s2 / "bis_WS_EER_csv_col.zip",
         "REF_AREA",
         lambda r: r.get("FREQ") == "M" and r.get("EER_TYPE") == "R" and r.get("EER_BASKET") == "B",
-    )
-    bis_spp = _load_bis_quarterly_by_filter(
+        return_audit=True,
+    ); _rec_audit(a)
+    bis_spp, a = _load_bis_quarterly_by_filter(
         s2 / "bis_WS_SPP_csv_col.zip",
         "REF_AREA",
         lambda r: r.get("VALUE") == "R" and r.get("UNIT_MEASURE") == "771",
-    )
+        return_audit=True,
+    ); _rec_audit(a)
 
-    imf_cpi_pct = load_imf_datamapper_annual(s2 / "imf_weo_PCPIPCH.json", "PCPIPCH", iso3_list)
-    imf_ppp = load_imf_datamapper_annual(s2 / "imf_weo_PPPEX.json", "PPPEX", iso3_list)
-    imf_debt = load_imf_datamapper_annual(s2 / "imf_weo_GGXWDG_NGDP.json", "GGXWDG_NGDP", iso3_list)
-    imf_gdp = load_imf_datamapper_annual(s2 / "imf_weo_NGDP_RPCH.json", "NGDP_RPCH", iso3_list)
-    imf_ca = load_imf_datamapper_annual(s2 / "imf_weo_BCA_NGDPD.json", "BCA_NGDPD", iso3_list)
+    imf_cpi_pct, a = load_imf_datamapper_annual(s2 / "imf_weo_PCPIPCH.json", "PCPIPCH", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_ppp, a = load_imf_datamapper_annual(s2 / "imf_weo_PPPEX.json", "PPPEX", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_debt, a = load_imf_datamapper_annual(s2 / "imf_weo_GGXWDG_NGDP.json", "GGXWDG_NGDP", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_gdp, a = load_imf_datamapper_annual(s2 / "imf_weo_NGDP_RPCH.json", "NGDP_RPCH", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_ca, a = load_imf_datamapper_annual(s2 / "imf_weo_BCA_NGDPD.json", "BCA_NGDPD", iso3_list, return_audit=True); _rec_imf_audit(a)
     # Stage 4 Option A IMF WEO + Global Debt Database annual series (stored in raw/stage2_measures/)
-    imf_lur = load_imf_datamapper_annual(s2 / "imf_weo_LUR.json", "LUR", iso3_list)
-    imf_gdppc = load_imf_datamapper_annual(s2 / "imf_weo_NGDPDPC.json", "NGDPDPC", iso3_list)
-    imf_pppppc = load_imf_datamapper_annual(s2 / "imf_weo_PPPPC.json", "PPPPC", iso3_list)
-    imf_govrev = load_imf_datamapper_annual(s2 / "imf_weo_GGR_G01_GDP_PT.json", "GGR_G01_GDP_PT", iso3_list)
-    imf_govbal = load_imf_datamapper_annual(s2 / "imf_weo_GGXCNL_NGDP.json", "GGXCNL_NGDP", iso3_list)
-    imf_privdebt = load_imf_datamapper_annual(s2 / "imf_Privatedebt_all.json", "Privatedebt_all", iso3_list)
-    imf_hhdebt = load_imf_datamapper_annual(s2 / "imf_HH_ALL.json", "HH_ALL", iso3_list)
-    imf_nfcdebt = load_imf_datamapper_annual(s2 / "imf_NFC_ALL.json", "NFC_ALL", iso3_list)
+    imf_lur, a = load_imf_datamapper_annual(s2 / "imf_weo_LUR.json", "LUR", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_gdppc, a = load_imf_datamapper_annual(s2 / "imf_weo_NGDPDPC.json", "NGDPDPC", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_pppppc, a = load_imf_datamapper_annual(s2 / "imf_weo_PPPPC.json", "PPPPC", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_govrev, a = load_imf_datamapper_annual(s2 / "imf_weo_GGR_G01_GDP_PT.json", "GGR_G01_GDP_PT", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_govbal, a = load_imf_datamapper_annual(s2 / "imf_weo_GGXCNL_NGDP.json", "GGXCNL_NGDP", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_privdebt, a = load_imf_datamapper_annual(s2 / "imf_Privatedebt_all.json", "Privatedebt_all", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_hhdebt, a = load_imf_datamapper_annual(s2 / "imf_HH_ALL.json", "HH_ALL", iso3_list, return_audit=True); _rec_imf_audit(a)
+    imf_nfcdebt, a = load_imf_datamapper_annual(s2 / "imf_NFC_ALL.json", "NFC_ALL", iso3_list, return_audit=True); _rec_imf_audit(a)
 
-    us_fedfunds = _load_fed_daily_to_monthly_avg(s2 / "fed_h15_fedfunds.csv", "RIFSPFF_N.D")
-    us_10y = _load_dbnomics_period_map(s2 / "dbnomics_fed_h15_10y.json", allow_nonpositive=True)
-    us_3m = _load_dbnomics_period_map(s2 / "dbnomics_fed_h15_3m_tbill.json", allow_nonpositive=True)
-    ea_10y = _load_ecb_monthly_yield(s2 / "ecb_ea_10y_yield.csv")
-    us_pce = _load_dbnomics_period_map(s2 / "dbnomics_bea_pce_price.json")
-    us_rdpi = _load_dbnomics_period_map(s2 / "dbnomics_bea_rdpi.json")
-    us_unemp = _load_dbnomics_period_map(s2 / "dbnomics_bls_unemp.json", allow_nonpositive=True)
-    us_ip = _load_dbnomics_period_map(s2 / "dbnomics_fed_g17_ip.json")
-    us_m2 = _load_fed_h6_m2_only(s2 / "fed_h6_money.csv")
-    us_corp_q_raw = _load_dbnomics_period_map(s2 / "dbnomics_bea_corp_profits.json", allow_nonpositive=True)
+    us_fedfunds, a = _load_fed_daily_to_monthly_avg(s2 / "fed_h15_fedfunds.csv", "RIFSPFF_N.D", return_audit=True); _rec_audit(a)
+    us_10y, a = _load_dbnomics_period_map(s2 / "dbnomics_fed_h15_10y.json", allow_nonpositive=True, expected_series_code="RIFLGFCY10_N.M", return_audit=True); _rec_audit(a)
+    us_3m, a = _load_dbnomics_period_map(s2 / "dbnomics_fed_h15_3m_tbill.json", allow_nonpositive=True, expected_series_code="RIFLGFCM03_N.M", return_audit=True); _rec_audit(a)
+    ea_10y, a = _load_ecb_monthly_yield(s2 / "ecb_ea_10y_yield.csv", return_audit=True); _rec_audit(a)
+    us_pce, a = _load_dbnomics_period_map(s2 / "dbnomics_bea_pce_price.json", expected_series_code="DPCERG-M", return_audit=True); _rec_audit(a)
+    us_rdpi, a = _load_dbnomics_period_map(s2 / "dbnomics_bea_rdpi.json", expected_series_code="A067RX-M", return_audit=True); _rec_audit(a)
+    us_unemp, a = _load_dbnomics_period_map(s2 / "dbnomics_bls_unemp.json", allow_nonpositive=True, expected_series_code="LNS14000000", return_audit=True); _rec_audit(a)
+    us_ip, a = _load_dbnomics_period_map(s2 / "dbnomics_fed_g17_ip.json", expected_series_code="IP.B50001.S", return_audit=True); _rec_audit(a)
+    us_m2, a = _load_fed_h6_m2_only(s2 / "fed_h6_money.csv", return_audit=True); _rec_audit(a)
+    us_corp_q_raw, a = _load_dbnomics_period_map(s2 / "dbnomics_bea_corp_profits.json", allow_nonpositive=True, expected_series_code="A051RC-Q", return_audit=True); _rec_audit(a)
     us_corp_q = {}
     for qstr, val in us_corp_q_raw.items():
         if "-Q" in qstr and len(qstr) == 7:
@@ -1827,62 +2380,121 @@ def build_stage2_macro_monthly_panel(
     pcps_metals = {}
 
     if s4m and s4m.is_dir():
-        h15_d = load_fed_ddp_xml_series(
+        h15_d, a = load_fed_ddp_xml_series(
             s4m / "fed_ddp_H15.zip",
-            ("RIFSPFF_N.M", "RIFLGFCY10_N.M", "RIFLGFCY02_N.M", "RIFSGFSM03_N.M", "RIFSPPNAAD90_N.M", "RIFSPPFAAD90_N.M", "RIFSPBLP_N.M"),
-        )
-        # Prefer direct Fed Board H.15 monthly XML (Closeness Rank 1) over DBnomics/daily fallbacks
+            ("RIFSPFF_N.M", "RIFLGFCY10_N.M", "RIFLGFCY02_N.M", "RIFLGFCM03_N.M", "RIFSPPNAAD90_N.M", "RIFSPPFAAD90_N.M", "RIFSPBLP_N.M"),
+            return_audit=True,
+        ); _rec_audit(a)
+        # Prefer direct Fed Board H.15 monthly XML (Closeness Rank 1) over DBnomics/daily fallbacks (keep consistent 3M CMT basis!)
         us_fedfunds = {**us_fedfunds, **h15_d.get("RIFSPFF_N.M", {})}
         us_10y = {**us_10y, **h15_d.get("RIFLGFCY10_N.M", {})}
-        us_3m = {**us_3m, **h15_d.get("RIFSGFSM03_N.M", {})}
+        us_3m = {**us_3m, **h15_d.get("RIFLGFCM03_N.M", {})}
         us_2y = h15_d.get("RIFLGFCY02_N.M", {})
         us_cp_nf90 = h15_d.get("RIFSPPNAAD90_N.M", {})
         us_cp_f90 = h15_d.get("RIFSPPFAAD90_N.M", {})
         us_prime = h15_d.get("RIFSPBLP_N.M", {})
 
-        g17_d = load_fed_ddp_xml_series(s4m / "fed_ddp_G17.zip", ("IP.B50001.S", "CAPUTL.B50001.S"))
+        g17_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_G17.zip", ("IP.B50001.S", "CAPUTL.B50001.S"), return_audit=True); _rec_audit(a)
         us_ip = {**us_ip, **g17_d.get("IP.B50001.S", {})}
         us_caputl = g17_d.get("CAPUTL.B50001.S", {})
 
-        sloos_d = load_fed_ddp_xml_series(s4m / "fed_ddp_SLOOS.zip", ("SUBLPDCILS_N.Q",))
+        sloos_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_SLOOS.zip", ("SUBLPDCILS_N.Q",), return_audit=True); _rec_audit(a)
         us_sloos_q = _quarter_end_map_to_tuples(sloos_d.get("SUBLPDCILS_N.Q", {}))
-        chgdel_d = load_fed_ddp_xml_series(s4m / "fed_ddp_CHGDEL.zip", ("STFBQD%STFBAIL_XEOP_MA.Q",))
+        chgdel_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_CHGDEL.zip", ("STFBQD%STFBAIL_XEOP_MA.Q",), return_audit=True); _rec_audit(a)
         us_chgdel_q = _quarter_end_map_to_tuples(chgdel_d.get("STFBQD%STFBAIL_XEOP_MA.Q", {}))
-        dsr_d = load_fed_ddp_xml_series(s4m / "fed_ddp_DSR.zip", ("DSR_RATIO",))
+        dsr_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_DSR.zip", ("DSR_RATIO",), return_audit=True); _rec_audit(a)
         us_fed_dsr_q = _quarter_end_map_to_tuples(dsr_d.get("DSR_RATIO", {}))
 
-        g19_d = load_fed_ddp_xml_series(s4m / "fed_ddp_G19.zip", ("DTCTL.M",))
+        g19_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_G19.zip", ("DTCTL.M",), return_audit=True); _rec_audit(a)
         us_g19_lvl = g19_d.get("DTCTL.M", {})
-        h8_d = load_fed_ddp_xml_series(s4m / "fed_ddp_H8.zip", ("B1001NCBAM", "B1023NCBAM"))
+        h8_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_H8.zip", ("B1001NCBAM", "B1023NCBAM"), return_audit=True); _rec_audit(a)
         us_h8_bkcred = h8_d.get("B1001NCBAM", {})
         us_h8_ci = h8_d.get("B1023NCBAM", {})
-        h41_d = load_fed_ddp_xml_series(s4m / "fed_ddp_H41.zip", ("RESPPA_N.WW",))
+        h41_d, a = load_fed_ddp_xml_series(s4m / "fed_ddp_H41.zip", ("RESPPA_N.WW",), return_audit=True); _rec_audit(a)
         us_fed_assets_lvl = h41_d.get("RESPPA_N.WW", {})
 
-        us_tips10, us_bkeven10 = load_fed_tips_monthly(s4m / "fed_feds200805_tips_breakeven.csv")
-        treasury_avg_ir = load_treasury_avg_ir_notes(s4m / "treasury_avg_interest_rates.json")
-        treasury_mts_deficit_12m = load_treasury_mts_deficit_ratio_12m(s4m / "treasury_mts_table_1.json")
-        ecb_ciss = load_ecb_ciss_monthly(s4m / "ecb_ciss_daily.csv")
-        oecd_cli_by_iso2 = load_oecd_cli_multi(s4m / "oecd_stes_cli_multi.csv")
-        us_payrolls = _load_dbnomics_period_map(s4m / "dbnomics_bls_payrolls.json")
-        us_core_cpi = _load_dbnomics_period_map(s4m / "dbnomics_bls_core_cpi.json")
-        pcps_all = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_all.json")
-        pcps_energy = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_energy.json")
-        pcps_metals = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_metals.json")
+        (us_tips10, us_bkeven10), a = load_fed_tips_monthly(s4m / "fed_feds200805_tips_breakeven.csv", return_audit=True); _rec_audit(a)
+        treasury_avg_ir, a = load_treasury_avg_ir_notes(s4m / "treasury_avg_interest_rates.json", return_audit=True); _rec_audit(a)
+        treasury_mts_deficit_12m, a = load_treasury_mts_deficit_ratio_12m(s4m / "treasury_mts_table_1.json", return_audit=True); _rec_audit(a)
+        ecb_ciss, a = load_ecb_ciss_monthly(s4m / "ecb_ciss_daily.csv", return_audit=True); _rec_audit(a)
+        oecd_cli_by_iso2, a = load_oecd_cli_multi(s4m / "oecd_stes_cli_multi.csv", return_audit=True); _rec_audit(a)
+        us_payrolls, a = _load_dbnomics_period_map(s4m / "dbnomics_bls_payrolls.json", expected_series_code="CES0000000001", return_audit=True); _rec_audit(a)
+        us_core_cpi, a = _load_dbnomics_period_map(s4m / "dbnomics_bls_core_cpi.json", expected_series_code="CUSR0000SA0L1E", return_audit=True); _rec_audit(a)
+        bls_dir_p = s4m / "bls_direct_2017_2026.json"
+        if bls_dir_p.is_file():
+            bls_dir_map, a = load_bls_direct_v1_json(
+                bls_dir_p,
+                ("LNS14000000", "CES0000000001", "CUSR0000SA0L1E", "CUSR0000SA0", "CUUR0000SA0"),
+                return_audit=True,
+            ); _rec_audit(a)
+            db_cpi_sa, _ = _load_dbnomics_period_map(s2 / "dbnomics_bls_cpiu.json", expected_series_code="CUSR0000SA0", return_audit=True)
+            db_cpi_nsa, _ = _load_dbnomics_period_map(s2 / "dbnomics_bls_cpiu_nsa.json", expected_series_code="CUUR0000SA0", return_audit=True)
+            for sid, old_ser in (
+                ("LNS14000000", us_unemp),
+                ("CES0000000001", us_payrolls),
+                ("CUSR0000SA0L1E", us_core_cpi),
+                ("CUSR0000SA0", db_cpi_sa),
+                ("CUUR0000SA0", db_cpi_nsa),
+            ):
+                new_ser = bls_dir_map.get(sid, {})
+                overlap_yms = sorted(ym for ym in (set(old_ser) & set(new_ser)) if "2017-01" <= ym <= "2024-12")
+                if overlap_yms:
+                    max_abs = max(abs(new_ser[ym] - old_ser[ym]) for ym in overlap_yms)
+                    max_rel = max(
+                        abs(new_ser[ym] - old_ser[ym]) / max(abs(old_ser[ym]), 1e-12)
+                        for ym in overlap_yms
+                    )
+                    bls_overlap_audit[sid] = {
+                        "overlap_months_2017_2024": len(overlap_yms),
+                        "max_abs_diff": round(max_abs, 6),
+                        "max_rel_diff": round(max_rel, 6),
+                        "latest_month": max(new_ser) if new_ser else "",
+                    }
+                    if sid == "LNS14000000":
+                        if max_abs > 0.35:
+                            schema_mismatches.append(f"bls_direct_2017_2026.json:{sid}:overlap_abs_diff_{max_abs:.6f}_gt_0.35")
+                    elif sid == "CUUR0000SA0":
+                        if max_rel > 0.002:
+                            schema_mismatches.append(f"bls_direct_2017_2026.json:{sid}:overlap_rel_diff_{max_rel:.6f}_gt_0.002")
+                    elif sid in ("CUSR0000SA0", "CUSR0000SA0L1E"):
+                        if max_rel > 0.010:
+                            schema_mismatches.append(f"bls_direct_2017_2026.json:{sid}:overlap_rel_diff_{max_rel:.6f}_gt_0.010")
+                    elif sid == "CES0000000001":
+                        if max_rel > 0.015:
+                            schema_mismatches.append(f"bls_direct_2017_2026.json:{sid}:overlap_rel_diff_{max_rel:.6f}_gt_0.015")
+                    elif max_rel > 0.015:
+                        schema_mismatches.append(f"bls_direct_2017_2026.json:{sid}:overlap_rel_diff_{max_rel:.6f}_gt_0.015")
+            us_unemp = {**us_unemp, **bls_dir_map.get("LNS14000000", {})}
+            us_payrolls = {**us_payrolls, **bls_dir_map.get("CES0000000001", {})}
+            us_core_cpi = {**us_core_cpi, **bls_dir_map.get("CUSR0000SA0L1E", {})}
+        pcps_all, a = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_all.json", expected_series_code="M.W00.PALLFNF.IX", return_audit=True); _rec_audit(a)
+        pcps_energy, a = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_energy.json", expected_series_code="M.W00.PNRG.IX", return_audit=True); _rec_audit(a)
+        pcps_metals, a = _load_dbnomics_period_map(s4m / "dbnomics_imf_pcps_metals.json", expected_series_code="M.W00.PMETA.IX", return_audit=True); _rec_audit(a)
 
-        _, cbc_m2 = load_cbc_taiwan_table(s4m / "cbc_EF15M01en.json")
-        tw_m2_12m_map = cbc_m2.get("Monetary aggregates-M2 | Annual growth rate", {})
-        _, cbc_res = load_cbc_taiwan_table(s4m / "cbc_EF01M01en.json")
-        tw_reserve_money_12m_map = cbc_res.get("Reserve money | End of period | Annual growth rate", {})
-        _, cbc_fxdep = load_cbc_taiwan_table(s4m / "cbc_EF03M01en.json")
-        tw_fx_deposits_12m_map = cbc_fxdep.get(
-            "Deposits of monetary institutions-Deposits held by enterprises & individuals-Foreign currency deposits | Annual growth rate",
-            {},
-        )
-        _, cbc_mm = load_cbc_taiwan_table(s4m / "cbc_EG41M01en.json")
+        _, cbc_m2, a = load_cbc_taiwan_table(s4m / "cbc_EF15M01en.json", return_audit=True); _rec_audit(a)
+        cbc_m2_key = "Monetary aggregates-M2 | Annual growth rate"
+        if cbc_m2_key not in cbc_m2: schema_mismatches.append(f"cbc_EF15M01en.json:missing_col:{cbc_m2_key}")
+        tw_m2_12m_map = cbc_m2.get(cbc_m2_key, {})
+
+        _, cbc_res, a = load_cbc_taiwan_table(s4m / "cbc_EF01M01en.json", return_audit=True); _rec_audit(a)
+        cbc_res_key = "Reserve money | End of period | Annual growth rate"
+        if cbc_res_key not in cbc_res: schema_mismatches.append(f"cbc_EF01M01en.json:missing_col:{cbc_res_key}")
+        tw_reserve_money_12m_map = cbc_res.get(cbc_res_key, {})
+
+        _, cbc_fxdep, a = load_cbc_taiwan_table(s4m / "cbc_EF03M01en.json", return_audit=True); _rec_audit(a)
+        cbc_fxdep_key = "Deposits of monetary institutions-Deposits held by enterprises & individuals-Foreign currency deposits | Annual growth rate"
+        if cbc_fxdep_key not in cbc_fxdep: schema_mismatches.append(f"cbc_EF03M01en.json:missing_col:{cbc_fxdep_key}")
+        tw_fx_deposits_12m_map = cbc_fxdep.get(cbc_fxdep_key, {})
+
+        _, cbc_mm, a = load_cbc_taiwan_table(s4m / "cbc_EG41M01en.json", return_audit=True); _rec_audit(a)
+        for cbc_k in ("Interbank call loans", "Commercial paper-Secondary market-31-90 days"):
+            if cbc_k not in cbc_mm: schema_mismatches.append(f"cbc_EG41M01en.json:missing_col:{cbc_k}")
         tw_interbank = cbc_mm.get("Interbank call loans", {})
         tw_cp_31_90 = cbc_mm.get("Commercial paper-Secondary market-31-90 days", {})
-        _, cbc_bd = load_cbc_taiwan_table(s4m / "cbc_EG43M01en.json")
+
+        _, cbc_bd, a = load_cbc_taiwan_table(s4m / "cbc_EG43M01en.json", return_audit=True); _rec_audit(a)
+        for cbc_k in ("Bond market-10-year gov't bond rates in secondary market", "Government bonds-5-year", "Corporate bonds-5-year"):
+            if cbc_k not in cbc_bd: schema_mismatches.append(f"cbc_EG43M01en.json:missing_col:{cbc_k}")
         tw_10y_gov = cbc_bd.get("Bond market-10-year gov't bond rates in secondary market", {})
         tw_gov_5y = cbc_bd.get("Government bonds-5-year", {})
         tw_corp_5y = cbc_bd.get("Corporate bonds-5-year", {})
@@ -1899,16 +2511,26 @@ def build_stage2_macro_monthly_panel(
     kf_apxjp_5f = {}
 
     if s4a and s4a.is_dir():
-        epu_us = load_epu_monthly(s4a / "epu_us_monthly.xlsx", col_index=2)
-        epu_global = load_epu_monthly(s4a / "epu_global_monthly.xlsx", col_index=2)
-        gpr_dict = load_gpr_monthly(s4a / "gpr_caldara_iacoviello.xls")
-        wg_dict = load_welch_goyal_monthly(s4a / "welch_goyal_data.xlsx")
-        shiller_cape, shiller_ecy = load_shiller_cape_monthly(s4a / "shiller_ie_data.xls")
-        kf_us_5f = load_ken_french_monthly_zip(s4a / "ken_french_us_5f_csv.zip")
-        kf_us_mom = load_ken_french_monthly_zip(s4a / "ken_french_us_mom_csv.zip")
-        kf_apxjp_5f = load_ken_french_monthly_zip(s4a / "ken_french_apxjp_5f_csv.zip")
+        epu_us, a = load_epu_monthly(
+            s4a / "epu_us_monthly.xlsx",
+            sheet_name="Main News Index",
+            value_col="News_Based_Policy_Uncert_Index",
+            return_audit=True,
+        ); _rec_audit(a)
+        epu_global, a = load_epu_monthly(
+            s4a / "epu_global_monthly.xlsx",
+            sheet_name="Sheet1",
+            value_col="GEPU_current",
+            return_audit=True,
+        ); _rec_audit(a)
+        gpr_dict, a = load_gpr_monthly(s4a / "gpr_caldara_iacoviello.xls", return_audit=True); _rec_audit(a)
+        wg_dict, a = load_welch_goyal_monthly(s4a / "welch_goyal_data.xlsx", sheet_name="Monthly", return_audit=True); _rec_audit(a)
+        shiller_cape, shiller_ecy, a = load_shiller_cape_monthly(s4a / "shiller_ie_data.xls", return_audit=True); _rec_audit(a)
+        kf_us_5f, a = load_ken_french_monthly_zip(s4a / "ken_french_us_5f_csv.zip", return_audit=True); _rec_audit(a)
+        kf_us_mom, a = load_ken_french_monthly_zip(s4a / "ken_french_us_mom_csv.zip", return_audit=True); _rec_audit(a)
+        kf_apxjp_5f, a = load_ken_french_monthly_zip(s4a / "ken_french_apxjp_5f_csv.zip", return_audit=True); _rec_audit(a)
 
-    gpr_iso2_key = {"TW": "GPRC_TWN", "US": "GPRC_USA", "CN": "GPRC_CHN", "GB": "GPRC_GBR", "JP": "GPRC_JPN", "KR": "GPRC_KOR"}
+    gpr_iso2_key = {iso2: f"GPRC_{iso3}" for iso2, (iso3, _cur) in iso2_to_meta.items() if f"GPRC_{iso3}" in gpr_dict}
     apxjp_iso2 = frozenset({"TW", "HK", "KR", "AU", "SG", "CN"})
 
     us_cpi_base_2025 = annual_average_from_monthly(bis_cpi.get("US", {}), base_year)
@@ -2092,6 +2714,8 @@ def build_stage2_macro_monthly_panel(
                 period_fx_per_usd=fx_ser.get(ym),
                 us_deflator_monthly=bis_cpi.get("US", {}).get(ym),
                 us_deflator_base_2025=us_cpi_base_2025,
+                us_imf_cpi_monthly_interp=imf_cpi_monthly.get("US", {}).get(ym),
+                us_imf_cpi_base_2025=imf_cpi_base_2025.get("US"),
             )
             if cur == "USD" and bis_cpi.get("US", {}).get(ym) and us_cpi_base_2025:
                 defl_factor = us_cpi_base_2025 / bis_cpi["US"][ym]
@@ -2224,6 +2848,11 @@ def build_stage2_macro_monthly_panel(
         "fixed_2025_fx": fixed_2025_fx,
         "fixed_2025_ppp": fixed_2025_ppp,
         "us_cpi_base_2025": us_cpi_base_2025,
+        "parser_schema_audit": {
+            "macro_schema_mismatch_count": len(schema_mismatches),
+            "macro_schema_mismatches": sorted(set(schema_mismatches)),
+            "bls_direct_vs_dbnomics_overlap": bls_overlap_audit,
+        },
     }
 
 
@@ -2322,8 +2951,8 @@ def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
             if f["period_start"][:7] <= target_month <= f["period_end_month"]
         ]
         if covering:
-            # Prefer shortest valid covering interval (quarterly over annual), then latest end date
-            covering.sort(key=lambda f: (f["form"] in ("10-K", "20-F", "40-F"), f["period_end"]), reverse=False)
+            # Prefer flow-bearing covering interval (quarterly before annual, never letting instant-only comparative BS/DEI beat a full statement), then earliest covering end
+            covering.sort(key=lambda f: (f.get("flow_duration_basis") == "none_instant", f["form"] in SEC_ANNUAL_FORMS, f["period_end"]), reverse=False)
             return covering[0]
     eligible = [
         f for f in fund_rows_sorted
@@ -2331,35 +2960,100 @@ def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
     ]
     if not eligible:
         return None
-    eligible.sort(key=lambda f: (f["period_end"], f["form"] in ("10-K", "20-F", "40-F")))
+    eligible.sort(key=lambda f: (f["period_end"], f.get("flow_duration_basis") != "none_instant", f["form"] in SEC_ANNUAL_FORMS))
     return eligible[-1]
 
 
+def _is_core_statement_row(f):
+    """Returns True if an SEC fundamental row represents a core BS/IS/CF statement rather than a DEI cover-page or standalone footnote row. Pure function."""
+    rk = f.get("record_kind")
+    if rk:
+        return rk == "core_statement"
+    return bool(f.get("assets")) or sum(1 for col in SEC_CORE_STATEMENT_COLS if f.get(col)) >= 2
+
+
+def _has_any_core_concept(f):
+    """Returns True if an SEC fundamental row contains at least one core BS/IS/CF concept. Pure function."""
+    return any(f.get(col) for col in SEC_CORE_STATEMENT_COLS)
+
+
+def _select_latest_statement_fundamental(fund_rows_sorted, target_month, *, mode):
+    """Selects latest SEC BS/IS/CF statement row (never overshadowed by DEI cover-page shares, EntityPublicFloat, or footnote-only buckets). Falls back to single-core fragments only when no multi-core statement exists inside the 18m window. Pure function."""
+    rows = fund_rows_sorted or []
+    core = [f for f in rows if _is_core_statement_row(f)]
+    pick = _select_latest_fundamental(core, target_month, mode=mode)
+    if pick is not None:
+        return pick
+    frag = [f for f in rows if _has_any_core_concept(f)]
+    return _select_latest_fundamental(frag, target_month, mode=mode)
+
+
 def _select_latest_annual_fundamental(fund_rows_sorted, target_month, *, mode):
-    """Selects latest full-year (`10-K`/`20-F`/`40-F`) SEC fundamental record for 12-month flow yields (never mixing quarterly 3m flows with annual 12m flows). Pure function."""
-    ann_forms = {"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"}
-    ann_only = [f for f in (fund_rows_sorted or []) if f.get("form") in ann_forms]
+    """Selects latest full-year (`10-K`/`20-F`/`40-F`) SEC IS/CF/EPS statement record for 12-month flow yields (never shadowed by cover-page shares, Q2 EntityPublicFloat, or BS-only equity rollforwards). Pure function."""
+    ann_only = [
+        f for f in (fund_rows_sorted or [])
+        if f.get("form") in SEC_ANNUAL_FORMS and any(f.get(c) for c in SEC_ANNUAL_FLOW_COLS)
+    ]
     return _select_latest_fundamental(ann_only, target_month, mode=mode)
 
 
+def _select_latest_shares_fundamental(fund_rows_sorted, target_month, *, mode):
+    """Selects latest causally available share-count observation (cover-page DEI or BS/wavg shares), preferring point-in-time `filed_date <= target_month-31` under Option B so future retroactive split restatements cannot leak backwards, while strictly preserving `sec_xbrl_shares_scale_anomaly` fail-closed flags (`DEF-21`). Pure function."""
+    sh_rows = [
+        f for f in (fund_rows_sorted or [])
+        if f.get("shares_outstanding") or ("sec_xbrl_shares_scale_anomaly" in str(f.get("incalculable_reason") or ""))
+    ]
+    if mode == "tier2_option_b":
+        month_cap = f"{target_month}-31"
+        pit_sh = [
+            f for f in sh_rows
+            if len(str(f.get("filed_date") or "")) >= 10
+            and str(f.get("filed_date") or "") <= month_cap
+            and f["period_end_month"] <= target_month
+            and add_months(f["period_end_month"], 18) >= target_month
+        ]
+        if pit_sh:
+            pit_sh.sort(key=lambda f: (f["period_end"], f["filed_date"], f.get("flow_duration_basis") != "none_instant", f.get("form") in SEC_ANNUAL_FORMS))
+            return pit_sh[-1]
+    return _select_latest_fundamental(sh_rows, target_month, mode=mode)
+
+
+def _select_latest_public_float_fundamental(fund_rows_sorted, target_month, *, mode):
+    """Selects latest annual (`10-K`/`20-F`/`40-F`) `EntityPublicFloat` observation within the 18m staleness window. Pure function."""
+    pf_rows = [
+        f for f in (fund_rows_sorted or [])
+        if f.get("form") in SEC_ANNUAL_FORMS and f.get("public_float")
+    ]
+    return _select_latest_fundamental(pf_rows, target_month, mode=mode)
+
+
+def _select_latest_expected_vol_fundamental(fund_rows_sorted, target_month, *, mode):
+    """Selects latest `expected_vol` (ASC 718 option-pricing assumption) observation within the 18m staleness window. Pure function."""
+    ev_rows = [f for f in (fund_rows_sorted or []) if f.get("expected_vol")]
+    return _select_latest_fundamental(ev_rows, target_month, mode=mode)
+
+
 def _deflate_local_amount_2025_usd(amount, *, currency, home_iso2, month, defl_ctx):
-    """Deflates a positive or non-negative local monetary amount to constant 2025 USD (`tradable_financial_level`) using the G1-21 3-tier helper. Pure function."""
+    """Deflates a positive or non-negative monetary amount to constant 2025 USD (`tradable_financial_level`) using the G1-21 3-tier helper anchored by the amount's own currency area (`cur_iso2`). Pure function."""
     if amount is None:
         return None, "", "", ""
+    cur_iso2 = CURRENCY_AREA_MAP.get(currency, (home_iso2, ""))[0] if currency else home_iso2
     dm = compute_tiered_real_2025_usd(
         amount,
         currency=currency,
         month=month,
         target_quantity_class="tradable_financial_level",
-        local_cpi_monthly=defl_ctx["bis_cpi_by_iso2"].get(home_iso2, {}).get(month),
-        local_cpi_base_2025=defl_ctx["bis_cpi_base_2025"].get(home_iso2),
-        imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get(home_iso2, {}).get(month),
-        imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get(home_iso2),
-        fixed_2025_fx_per_usd=defl_ctx["fixed_2025_fx"].get(home_iso2),
-        fixed_2025_ppp_per_usd=defl_ctx["fixed_2025_ppp"].get(home_iso2),
-        period_fx_per_usd=defl_ctx["bis_fx_by_iso2"].get(home_iso2, {}).get(month),
+        local_cpi_monthly=defl_ctx["bis_cpi_by_iso2"].get(cur_iso2, {}).get(month),
+        local_cpi_base_2025=defl_ctx["bis_cpi_base_2025"].get(cur_iso2),
+        imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get(cur_iso2, {}).get(month),
+        imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get(cur_iso2),
+        fixed_2025_fx_per_usd=defl_ctx["fixed_2025_fx"].get(cur_iso2),
+        fixed_2025_ppp_per_usd=defl_ctx["fixed_2025_ppp"].get(cur_iso2),
+        period_fx_per_usd=defl_ctx["bis_fx_by_iso2"].get(cur_iso2, {}).get(month),
         us_deflator_monthly=defl_ctx["bis_cpi_by_iso2"].get("US", {}).get(month),
         us_deflator_base_2025=defl_ctx["us_cpi_base_2025"],
+        us_imf_cpi_monthly_interp=defl_ctx["imf_cpi_monthly"].get("US", {}).get(month),
+        us_imf_cpi_base_2025=defl_ctx["imf_cpi_base_2025"].get("US"),
     )
     if dm["status_flag"] == "ok":
         return dm["value_2025_usd"], dm["deflation_tier"], dm["deflation_method_flag"], ""
@@ -2392,6 +3086,101 @@ def _select_twt49u_bvps_eps(bvps_eps_list, target_month):
     return best_bv, best_eps
 
 
+def _convert_stmt_amount_to_price_currency(val, stmt_cur, price_cur, period_end_ym, month, defl_ctx, *, is_flow):
+    """Converts a monetary SEC statement amount from `stmt_cur` into `price_cur` via BIS monthly FX (period-end for stocks; 12-month average ending at `period_end_ym` for flows). Fails closed when FX unavailable. Pure function."""
+    if val is None:
+        return None, False, ""
+    sc = str(stmt_cur or "").strip().upper()
+    pc = str(price_cur or "").strip().upper()
+    if not sc or sc == pc:
+        return float(val), False, ""
+
+    def _fx_per_usd(cur_code):
+        if cur_code == "USD":
+            return 1.0
+        entry = CURRENCY_AREA_MAP.get(cur_code)
+        if not entry:
+            return None
+        fx_ser = defl_ctx.get("bis_fx_by_iso2", {}).get(entry[0], {})
+        ref_ym = period_end_ym if (period_end_ym and len(period_end_ym) >= 7) else month
+        if not is_flow:
+            rate = fx_ser.get(ref_ym) or fx_ser.get(month)
+            return float(rate) if (rate and rate > 0.0) else None
+        for anchor_ym in (ref_ym, month):
+            if not anchor_ym or len(anchor_ym) < 7:
+                continue
+            vals_12 = [fx_ser[add_months(anchor_ym, -k)] for k in range(12) if add_months(anchor_ym, -k) in fx_ser and fx_ser[add_months(anchor_ym, -k)] > 0.0]
+            if len(vals_12) >= 6:
+                return math.fsum(vals_12) / len(vals_12)
+        return None
+
+    sc_fx = _fx_per_usd(sc)
+    pc_fx = _fx_per_usd(pc)
+    if sc_fx is None or sc_fx <= 0.0 or pc_fx is None or pc_fx <= 0.0:
+        return None, False, "missing_stmt_fx_rate"
+    return float(val) * (pc_fx / sc_fx), True, ""
+
+
+def _causal_split_adjusted_shares_at_month(sh_row, month, fund_rows_sorted, us_split_events):
+    """Adjusts a US `sh_row` strictly forward for splits `(period_end, month-end]` (zero future information), skipping splits >= `filed_date` only when prior causally filed share history confirms the filing already restated shares post-split. Pure function."""
+    if sh_row is None:
+        return None, False
+    sh = _parse_float_clean(sh_row.get("shares_outstanding"))
+    if sh is None or sh <= 0.0:
+        return sh, False
+    end_dt = str(sh_row.get("period_end") or "").strip()
+    filed_dt = str(sh_row.get("filed_date") or "").strip()
+    month_cap = f"{month}-31"
+    if len(end_dt) < 10 or not us_split_events:
+        return sh, False
+
+    splits = sorted(
+        (eff, sf) for eff, sf in us_split_events
+        if len(str(eff or "")) >= 10 and sf is not None and sf > 0.0
+    )
+    rel_splits = [(eff, sf) for eff, sf in splits if end_dt < eff <= month_cap]
+    if not rel_splits:
+        return sh, False
+
+    mult = 1.0
+    adjusted = False
+    valid_hist = fund_rows_sorted or ()
+    for s_d, s_f in rel_splits:
+        if len(filed_dt) >= 10 and filed_dt < s_d:
+            mult *= s_f
+            adjusted = True
+            continue
+        # When filed_date >= s_d (or missing), inspect strictly prior rows filed before s_d to detect retroactive post-split restatement
+        prev_cands = [
+            fr for fr in valid_hist
+            if str(fr.get("period_end") or "") < s_d
+            and len(str(fr.get("filed_date") or "")) >= 10
+            and str(fr.get("filed_date") or "") < s_d
+            and (_parse_float_clean(fr.get("shares_outstanding")) or 0.0) > 0.0
+        ]
+        if not prev_cands:
+            continue
+        prev_row = max(prev_cands, key=lambda r: (r["period_end"], r.get("form", ""), r.get("filed_date", "")))
+        prev_sh = _parse_float_clean(prev_row.get("shares_outstanding"))
+        prev_end = str(prev_row.get("period_end") or "")
+        if not prev_sh or prev_sh <= 0.0:
+            continue
+        p_mult = 1.0
+        for d0, f0 in splits:
+            if prev_end < d0 < s_d:
+                p_mult *= f0
+        pre_ref = prev_sh * p_mult
+        if pre_ref > 0.0 and max(s_f, 1.0 / s_f) >= 1.15:
+            err_restated = abs(math.log(sh / (pre_ref * s_f)))
+            err_unadj = abs(math.log(sh / pre_ref))
+            if err_restated < err_unadj:
+                continue
+        mult *= s_f
+        adjusted = True
+
+    return sh * mult, adjusted
+
+
 def _compute_firm_metrics_at_month(
     *,
     jx,
@@ -2408,13 +3197,17 @@ def _compute_firm_metrics_at_month(
     share_issuance_12m_adj=None,
     sic_code="",
     form_8k_months=None,
+    f_shares=None,
+    f_pub_float=None,
+    f_exp_vol=None,
+    shares_at_month_override=None,
 ):
-    """Computes unified cross-market firm valuation, size, liquidity, and quality metrics at `month` cleanly for both Tier 1 and Tier 2 Option B. Pure function."""
+    """Computes unified cross-market firm valuation, size, liquidity, and quality metrics at `month` cleanly across independent statement (`f_row`), annual flow (`f_ann`), share count (`f_shares`), public float (`f_pub_float`), and expected volatility (`f_exp_vol`) tracks for both Tier 1 and Tier 2 Option B. Uses whole-entity split-invariant earnings/FCF yields with BIS FX conversion when statement and price currencies differ. Pure function."""
     raw_mcap = None
     real_mcap_2025 = None
     mcap_tier = ""
     mcap_flag = ""
-    mcap_incalc = ""
+    mcap_reasons = []
     b2m = None
     earnings_yield = None
     fcf_yield = None
@@ -2426,70 +3219,148 @@ def _compute_firm_metrics_at_month(
     real_pub_float_2025 = None
     exp_vol = None
 
+    def _add_mcap_reason(tok):
+        if tok and tok not in mcap_reasons:
+            mcap_reasons.append(tok)
+
+    sh_row = f_shares if f_shares is not None else f_row
+    pf_row = f_pub_float if f_pub_float is not None else f_ann
+
     if er.get("trade_value_local") is not None and er["trade_value_local"] >= 0.0:
         real_dvol_2025, _, _, _ = _deflate_local_amount_2025_usd(
             er["trade_value_local"], currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
         )
 
     if jx == "US":
-        sh = _parse_float_clean(f_row["shares_outstanding"]) if f_row else None
-        if f_row and sh is not None:
+        sh_raw = _parse_float_clean(sh_row["shares_outstanding"]) if sh_row else None
+        sh = (
+            shares_at_month_override
+            if (sh_raw is not None and shares_at_month_override is not None)
+            else sh_raw
+        )
+        if sh_row and sh is not None:
             if sh > 0.0:
                 raw_mcap = er["raw_close"] * sh
-                real_mcap_2025, mcap_tier, mcap_flag, mcap_incalc = _deflate_local_amount_2025_usd(
+                real_mcap_2025, mcap_tier, mcap_flag, defl_reason = _deflate_local_amount_2025_usd(
                     raw_mcap, currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
                 )
+                if defl_reason:
+                    _add_mcap_reason(defl_reason)
                 if monthly_turn is None and er.get("volume") is not None and er["volume"] >= 0.0:
                     monthly_turn = 100.0 * er["volume"] / sh
-                if f_row["equity"] and f_row["currency"] == currency:
-                    eq_v = float(f_row["equity"])
-                    if eq_v > 0.0 and raw_mcap > 0.0:
-                        b2m = eq_v / raw_mcap
-                    elif eq_v <= 0.0:
-                        mcap_incalc = (mcap_incalc + ";" if mcap_incalc else "") + "negative_book_equity"
+                if f_row and f_row.get("equity") and raw_mcap > 0.0:
+                    eq_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
+                        float(f_row["equity"]),
+                        f_row.get("currency") or currency,
+                        currency,
+                        f_row.get("period_end_month") or "",
+                        month,
+                        defl_ctx,
+                        is_flow=False,
+                    )
+                    if fx_err:
+                        _add_mcap_reason(fx_err)
+                    elif eq_conv is not None and eq_conv > 0.0:
+                        b2m = eq_conv / raw_mcap
+                    elif eq_conv is not None and eq_conv <= 0.0:
+                        _add_mcap_reason("negative_book_equity")
             else:
-                mcap_incalc = "zero_shares_outstanding"
-        elif f_row:
-            if "sec_xbrl_shares_scale_anomaly" in str(f_row.get("incalculable_reason") or ""):
-                mcap_incalc = "sec_xbrl_shares_scale_anomaly"
+                _add_mcap_reason("zero_shares_outstanding")
+        elif sh_row:
+            if "sec_xbrl_shares_scale_anomaly" in str(sh_row.get("incalculable_reason") or ""):
+                _add_mcap_reason("sec_xbrl_shares_scale_anomaly")
             else:
-                mcap_incalc = "missing_share_class_count"
+                _add_mcap_reason("missing_share_class_count")
 
-        # Annual 12-month flow yields (strictly from latest annual filing so flows are always 12-month!)
-        if f_ann:
-            eps_v = _parse_float_clean(f_ann.get("eps_diluted"))
-            if eps_v is not None and er["raw_close"] > 0.0 and f_ann.get("currency") == currency:
-                earnings_yield = eps_v / er["raw_close"]
-            elif raw_mcap and raw_mcap > 0.0 and f_ann.get("net_income") and f_ann.get("currency") == currency:
-                earnings_yield = float(f_ann["net_income"]) / raw_mcap
+        # Whole-entity split-invariant 12m earnings & cash-flow yields (never per-share EPS/P!)
+        if raw_mcap and raw_mcap > 0.0:
+            ni_src_val = _parse_float_clean(f_row.get("net_income_12m")) if f_row else None
+            ni_src_row = f_row
+            if ni_src_val is None and f_ann:
+                ni_src_val = _parse_float_clean(f_ann.get("net_income"))
+                ni_src_row = f_ann
+            if ni_src_val is not None and ni_src_row:
+                ni_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
+                    ni_src_val,
+                    ni_src_row.get("currency") or currency,
+                    currency,
+                    ni_src_row.get("period_end_month") or "",
+                    month,
+                    defl_ctx,
+                    is_flow=True,
+                )
+                if fx_err:
+                    _add_mcap_reason(fx_err)
+                elif ni_conv is not None:
+                    earnings_yield = ni_conv / raw_mcap
 
-            if raw_mcap and raw_mcap > 0.0 and f_ann.get("currency") == currency:
+            fcf_src_val = _parse_float_clean(f_row.get("fcf_12m")) if f_row else None
+            fcf_src_row = f_row
+            if fcf_src_val is None and f_ann:
                 ocf_v = _parse_float_clean(f_ann.get("operating_cash_flow"))
                 cap_v = _parse_float_clean(f_ann.get("capex"))
-                if ocf_v is not None and cap_v is not None:
-                    fcf_yield = (ocf_v - abs(cap_v)) / raw_mcap
+                if ocf_v is not None and cap_v is not None and "currency_mismatch_in_ratio" not in str(f_ann.get("incalculable_reason") or ""):
+                    fcf_src_val = ocf_v - abs(cap_v)
+                    fcf_src_row = f_ann
+            if fcf_src_val is not None and fcf_src_row:
+                fcf_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
+                    fcf_src_val,
+                    fcf_src_row.get("currency") or currency,
+                    currency,
+                    fcf_src_row.get("period_end_month") or "",
+                    month,
+                    defl_ctx,
+                    is_flow=True,
+                )
+                if fx_err:
+                    _add_mcap_reason(fx_err)
+                elif fcf_conv is not None:
+                    fcf_yield = fcf_conv / raw_mcap
+
+            if f_ann:
                 bb_v = _parse_float_clean(f_ann.get("buybacks_cash"))
                 if bb_v is not None:
-                    buyback_yield = abs(bb_v) / raw_mcap
-                    if ttm_div_yield is not None:
-                        tot_sh_yield = ttm_div_yield + buyback_yield
-            pf_v = _parse_float_clean(f_ann.get("public_float"))
+                    bb_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
+                        bb_v,
+                        f_ann.get("currency") or currency,
+                        currency,
+                        f_ann.get("period_end_month") or "",
+                        month,
+                        defl_ctx,
+                        is_flow=True,
+                    )
+                    if fx_err:
+                        _add_mcap_reason(fx_err)
+                    elif bb_conv is not None:
+                        buyback_yield = abs(bb_conv) / raw_mcap
+                        if ttm_div_yield is not None:
+                            tot_sh_yield = ttm_div_yield + buyback_yield
+
+        if pf_row:
+            pf_v = _parse_float_clean(pf_row.get("public_float"))
             if pf_v is not None and pf_v > 0.0:
                 real_pub_float_2025, _, _, _ = _deflate_local_amount_2025_usd(
-                    pf_v, currency=f_ann.get("currency") or currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
+                    pf_v, currency=pf_row.get("currency") or currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
                 )
-        ev_raw = (f_row.get("expected_vol") if f_row else "") or (f_ann.get("expected_vol") if f_ann else "")
+
+        ev_raw = (
+            (f_exp_vol.get("expected_vol") if f_exp_vol else "")
+            or (f_row.get("expected_vol") if f_row else "")
+            or (f_ann.get("expected_vol") if f_ann else "")
+        )
         exp_vol = _parse_float_clean(ev_raw)
     else:
         # Taiwan: FMSRFK empirical implied shares -> monthly market cap + BWIBBU_d primary (TWT49U fallback) valuation ratios
         sh_imp = er.get("implied_shares_fmsrfk")
         if sh_imp is not None and sh_imp > 0.0:
             raw_mcap = er["raw_close"] * sh_imp
-            real_mcap_2025, mcap_tier, mcap_flag, mcap_incalc = _deflate_local_amount_2025_usd(
+            real_mcap_2025, mcap_tier, mcap_flag, defl_reason = _deflate_local_amount_2025_usd(
                 raw_mcap, currency=currency, home_iso2=home_iso2, month=month, defl_ctx=defl_ctx
             )
+            if defl_reason:
+                _add_mcap_reason(defl_reason)
         else:
-            mcap_incalc = "missing_fmsrfk_turnover_shares"
+            _add_mcap_reason("missing_fmsrfk_turnover_shares")
         if bwibbu_rec:
             b2m = bwibbu_rec.get("book_to_market")
             earnings_yield = bwibbu_rec.get("earnings_yield")
@@ -2501,10 +3372,18 @@ def _compute_firm_metrics_at_month(
             if earnings_yield is None and eps_fb is not None and er["raw_close"] > 0.0:
                 earnings_yield = eps_fb / er["raw_close"]
 
+    mcap_incalc = ";".join(mcap_reasons)
+
     sh_iss_final = share_issuance_12m_adj
-    if sh_iss_final is None and f_row:
-        sh_iss_final = _parse_float_clean(f_row.get("share_issuance_12m"))
+    if sh_iss_final is None and sh_row:
+        sh_iss_final = _parse_float_clean(sh_row.get("share_issuance_12m"))
     cnt_8k = _count_trailing_12m_8k(form_8k_months, month) if jx == "US" else None
+
+    def _stmt_or_ann_flow_ratio(col):
+        val = f_row.get(col, "") if f_row else ""
+        if val != "":
+            return val
+        return f_ann.get(col, "") if f_ann else ""
 
     return {
         "raw_unadj_mcap_local": _fmt_float(raw_mcap, 2),
@@ -2521,19 +3400,24 @@ def _compute_firm_metrics_at_month(
         "fcf_yield": _fmt_float(fcf_yield, 6),
         "buyback_yield": _fmt_float(buyback_yield, 6),
         "total_shareholder_yield": _fmt_float(tot_sh_yield, 6),
-        "gross_profitability": f_row["gross_profitability"] if f_row else "",
-        "ebitda_margin": f_row["ebitda_margin"] if f_row else "",
-        "interest_coverage": f_row["interest_coverage"] if f_row else "",
-        "current_ratio": f_row["current_ratio"] if f_row else "",
-        "cash_to_assets": f_row["cash_to_assets"] if f_row else "",
-        "net_debt_to_assets": f_row["net_debt_to_assets"] if f_row else "",
-        "fcf_to_assets": f_row["fcf_to_assets"] if f_row else "",
-        "accruals_to_assets": f_row["accruals_to_assets"] if f_row else "",
-        "roe": f_row["roe"] if f_row else "",
-        "asset_turnover": f_row["asset_turnover"] if f_row else "",
-        "rd_to_assets": f_row["rd_to_assets"] if f_row else "",
-        "asset_growth_12m": f_row["asset_growth_12m"] if f_row else "",
-        "revenue_growth_12m": f_row["revenue_growth_12m"] if f_row else "",
+        "operating_margin": _stmt_or_ann_flow_ratio("operating_margin"),
+        "roa": _stmt_or_ann_flow_ratio("roa"),
+        "debt_to_assets": f_row.get("debt_to_assets", "") if f_row else "",
+        "debt_ex_op_lease_to_assets_ex_rou": f_row.get("debt_ex_op_lease_to_assets_ex_rou", "") if f_row else "",
+        "capex_to_assets": _stmt_or_ann_flow_ratio("capex_to_assets"),
+        "gross_profitability": _stmt_or_ann_flow_ratio("gross_profitability"),
+        "ebitda_margin": _stmt_or_ann_flow_ratio("ebitda_margin"),
+        "interest_coverage": _stmt_or_ann_flow_ratio("interest_coverage"),
+        "current_ratio": f_row.get("current_ratio", "") if f_row else "",
+        "cash_to_assets": f_row.get("cash_to_assets", "") if f_row else "",
+        "net_debt_to_assets": f_row.get("net_debt_to_assets", "") if f_row else "",
+        "fcf_to_assets": _stmt_or_ann_flow_ratio("fcf_to_assets"),
+        "accruals_to_assets": _stmt_or_ann_flow_ratio("accruals_to_assets"),
+        "roe": _stmt_or_ann_flow_ratio("roe"),
+        "asset_turnover": _stmt_or_ann_flow_ratio("asset_turnover"),
+        "rd_to_assets": _stmt_or_ann_flow_ratio("rd_to_assets"),
+        "asset_growth_12m": f_row.get("asset_growth_12m", "") if f_row else "",
+        "revenue_growth_12m": f_row.get("revenue_growth_12m", "") if f_row else "",
         "share_issuance_12m": _fmt_float(sh_iss_final, 6),
         "real_2025_usd_public_float": _fmt_float(real_pub_float_2025, 2),
         "expected_volatility": _fmt_float(exp_vol, 6),
@@ -2542,13 +3426,14 @@ def _compute_firm_metrics_at_month(
     }
 
 
-def _load_stage4_tw_train_panels(mi_dir, bwibbu_dir, allowed_tw_train_syms):
+def _load_stage4_tw_train_panels(mi_dir, bwibbu_dir, allowed_tw_train_syms, *, return_audit=False):
     """Loads TWSE `MI_INDEX` month-end closing prices and `BWIBBU_d` valuation ratios strictly filtered to `allowed_tw_train_syms` (ZERO locked-test symbols stored in memory). Bounded memory."""
     allowed = {s.strip().upper() for s in allowed_tw_train_syms}
     mi_close_by_sym = {}
     bwibbu_by_sym = {}
     mi_months_loaded = 0
     bwibbu_months_loaded = 0
+    taiex_header_mismatches = 0
 
     if mi_dir.is_dir():
         for p in sorted(mi_dir.glob("mi_index_*.json")):
@@ -2562,7 +3447,9 @@ def _load_stage4_tw_train_panels(mi_dir, bwibbu_dir, allowed_tw_train_syms):
                 doc = json.loads(p.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            stocks, _ = parse_twse_mi_index_payload(doc)
+            stocks, mmeta = parse_twse_mi_index_payload(doc)
+            if mmeta.get("taiex_header_mismatch"):
+                taiex_header_mismatches += 1
             if stocks:
                 mi_months_loaded += 1
                 for code in allowed:
@@ -2590,6 +3477,8 @@ def _load_stage4_tw_train_panels(mi_dir, bwibbu_dir, allowed_tw_train_syms):
                     if rec:
                         bwibbu_by_sym.setdefault(code, {})[ym] = rec
 
+    if return_audit:
+        return mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded, {"tw_mi_taiex_header_mismatches": taiex_header_mismatches}
     return mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded
 
 
@@ -2803,10 +3692,11 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 continue
     twt_events_by_code = parse_twse_twt49u_events(twt_payloads)
     twt_bvps_eps_by_code = parse_twse_twt49u_bvps_eps(twt_payloads)
-    mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded = _load_stage4_tw_train_panels(
+    mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded, tw_panel_audit = _load_stage4_tw_train_panels(
         paths["raw_dir"] / "stage4_tw_mi_index",
         paths["raw_dir"] / "stage4_tw_valuations",
         fetched_tw_syms,
+        return_audit=True,
     )
 
     # 3. Stream historical SEC filer statuses (S-9) & SEC companyfacts ONLY for fetched US train entities
@@ -2832,6 +3722,16 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     sec_fund_rows_all = []
     fund_by_entity = {}
     asc842_fy_by_entity = {}
+    sec_parse_audit_totals = {
+        "sec_annual_non_fy_flow_rejected": 0,
+        "sec_quarterly_invalid_span_rejected": 0,
+        "sec_flow_missing_start_rejected": 0,
+        "sec_annual_short_wavg_shares_rejected": 0,
+        "sec_ttm_computed_rows": 0,
+        "sec_ttm_missing_prior_rows": 0,
+        "sec_currency_mismatch_blocked": 0,
+        "sec_causal_split_share_adjustments": 0,
+    }
     if target_ciks and sec_cf_zip.is_file():
         with zipfile.ZipFile(sec_cf_zip) as zf:
             cf_avail = set(zf.namelist())
@@ -2841,15 +3741,18 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     continue
                 cf_doc = json.loads(zf.read(fname).decode("utf-8"))
                 fye = hist_filer_by_cik.get(cik10, {}).get("fiscal_year_end_mmdd", "")
-                frows, adopted_fy = parse_sec_companyfacts_for_entity(
+                frows, adopted_fy, ent_audit = parse_sec_companyfacts_for_entity(
                     eid,
                     cik10,
                     cf_doc,
                     fiscal_year_end_mmdd=fye,
                     us_split_events=us_splits_by_eid.get(eid, ()),
+                    return_audit=True,
                 )
+                for ak, av in ent_audit.items():
+                    sec_parse_audit_totals[ak] = sec_parse_audit_totals.get(ak, 0) + int(av)
                 sec_fund_rows_all.extend(frows)
-                fund_by_entity[eid] = sorted(frows, key=lambda r: (r["period_end"], r["form"]))
+                fund_by_entity[eid] = sorted(frows, key=lambda r: (r["period_end"], r["form"], r.get("filed_date", "")))
                 asc842_fy_by_entity[eid] = adopted_fy
 
     # 4. Build canonical entries_monthly rows + Tier 1 + Tier 2 rows
@@ -2876,6 +3779,11 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "us_sec_shares_scale_anomalies_flagged": sum(
             1 for r in sec_fund_rows_all if "sec_xbrl_shares_scale_anomaly" in str(r.get("incalculable_reason") or "")
         ),
+        "sec_parse_audit": dict(sec_parse_audit_totals),
+        "parser_schema_audit": {
+            **defl_ctx.get("parser_schema_audit", {"macro_schema_mismatch_count": 0, "macro_schema_mismatches": []}),
+            **tw_panel_audit,
+        },
         "tw_fmsrfk_rows_skipped": 0,
         "intra_month_split_hl_flagged": 0,
         "twse_oct2008_flagged_rows": 0,
@@ -3099,11 +4007,20 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 m_miss = "source_unavailable"
                 m_mask_18 = m_mask_22 = "no"
 
-            # Tier 1 fundamental alignment (covering month `ym`)
-            f_row = _select_latest_fundamental(ent_funds, ym, mode="tier1_covering")
-            f_ann = _select_latest_annual_fundamental(ent_funds, ym, mode="tier1_covering")
-            if f_row:
-                f_end = f_row["period_end_month"]
+            # Tier 1 fundamental alignment (covering month `ym`) across 5 independent pure SEC tracks
+            f_stmt = _select_latest_statement_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_ann_stmt = _select_latest_annual_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_shares = _select_latest_shares_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_pub_float = _select_latest_public_float_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_exp_vol = _select_latest_expected_vol_fundamental(ent_funds, ym, mode="tier1_covering")
+            f_row_meta = f_stmt or f_shares or f_ann_stmt or f_pub_float or f_exp_vol
+            track_ends_t1 = [
+                r["period_end_month"]
+                for r in (f_stmt, f_ann_stmt, f_shares, f_pub_float, f_exp_vol)
+                if r and r.get("period_end_month")
+            ]
+            if track_ends_t1:
+                f_end = max(track_ends_t1)
                 f_miss = ""
                 f_mask_18 = "period_ends_after_cutoff" if (ym <= CUTOFF_2018 and f_end > CUTOFF_2018) else "no"
                 f_mask_22 = "period_ends_after_cutoff" if (ym <= CUTOFF_2022 and f_end > CUTOFF_2022) else "no"
@@ -3112,23 +4029,23 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_miss = "not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (ym in ent_bwibbu or er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable")
                 f_mask_18 = f_mask_22 = "no"
 
-            # Split-invariant 12m net share issuance (both TW via FMSRFK implied shares & US via SEC shares * cum_sf)
+            # Strictly causal split-adjusted US shares up to month `ym` (never reads post-ym splits) & 12m net share issuance
             sh_iss_adj = None
+            t1_sh_override = None
             ym_m12 = add_months(ym, -12)
+            ent_us_splits = us_splits_by_eid.get(eid, ())
             if jx == "TW":
                 s_now = adj_shares_by_month.get(ym)
                 s_p12 = adj_shares_by_month.get(ym_m12)
                 if s_now and s_p12 and s_now > 0.0 and s_p12 > 0.0:
                     sh_iss_adj = math.log(s_now / s_p12)
-            elif f_row and f_row["shares_outstanding"]:
-                sh_now = _parse_float_clean(f_row["shares_outstanding"])
-                f_p12 = _select_latest_fundamental(ent_funds, ym_m12, mode="tier1_covering")
-                sh_p12 = _parse_float_clean(f_p12["shares_outstanding"]) if f_p12 else None
-                if sh_now and sh_p12 and sh_now > 0.0 and sh_p12 > 0.0 and ym_m12 in ent_by_month:
-                    cf_now = ent_by_month.get(f_row["period_end_month"], {}).get("er", er)["cum_split_factor_to_latest"]
-                    cf_p12 = ent_by_month.get(f_p12["period_end_month"], ent_by_month[ym_m12])["er"]["cum_split_factor_to_latest"]
-                    if cf_now > 0.0 and cf_p12 > 0.0:
-                        sh_iss_adj = math.log((sh_now * cf_now) / (sh_p12 * cf_p12))
+            elif f_shares and f_shares["shares_outstanding"]:
+                sh_now_adj, _ = _causal_split_adjusted_shares_at_month(f_shares, ym, ent_funds, ent_us_splits)
+                t1_sh_override = sh_now_adj
+                f_p12 = _select_latest_shares_fundamental(ent_funds, ym_m12, mode="tier1_covering")
+                sh_p12_adj, _ = _causal_split_adjusted_shares_at_month(f_p12, ym, ent_funds, ent_us_splits)
+                if sh_now_adj and sh_p12_adj and sh_now_adj > 0.0 and sh_p12_adj > 0.0:
+                    sh_iss_adj = math.log(sh_now_adj / sh_p12_adj)
 
             firm_t1 = _compute_firm_metrics_at_month(
                 jx=jx,
@@ -3136,8 +4053,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 home_iso2=home_iso2,
                 month=ym,
                 er=er,
-                f_row=f_row,
-                f_ann=f_ann,
+                f_row=f_stmt,
+                f_ann=f_ann_stmt,
                 defl_ctx=defl_ctx,
                 bwibbu_rec=ent_bwibbu.get(ym),
                 twt_bvps_eps_list=ent_twt_bvps,
@@ -3145,7 +4062,18 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 share_issuance_12m_adj=sh_iss_adj,
                 sic_code=sic_code,
                 form_8k_months=form_8k_months,
+                f_shares=f_shares,
+                f_pub_float=f_pub_float,
+                f_exp_vol=f_exp_vol,
+                shares_at_month_override=t1_sh_override,
             )
+            t1_incalc_tokens = {
+                tok.strip()
+                for part in (f_stmt, f_shares)
+                if part and part.get("incalculable_reason")
+                for tok in str(part["incalculable_reason"]).split(";")
+                if tok.strip()
+            }
 
             t1_rec = {
                 "entity_id": eid,
@@ -3199,9 +4127,9 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 "bis_spp_yoy_pct": m_row["bis_spp_yoy_pct"] if m_row else "",
                 "deflation_tier": m_row["deflation_tier"] if m_row else "missing",
                 "deflation_method_flag": m_row["deflation_method_flag"] if m_row else "missing",
-                "fund_input_period_start": f_row["period_start"][:7] if f_row else "",
+                "fund_input_period_start": f_row_meta["period_start"][:7] if f_row_meta else "",
                 "fund_input_period_end": f_end,
-                "fund_form": f_row["form"] if f_row else "",
+                "fund_form": f_row_meta["form"] if f_row_meta else "",
                 "fund_missing_reason": f_miss,
                 "fund_tier1_masked_2018": f_mask_18,
                 "fund_tier1_masked_2022": f_mask_22,
@@ -3211,12 +4139,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 "mcap_deflation_method_flag": firm_t1["mcap_deflation_method_flag"],
                 "mcap_incalculable_reason": firm_t1["mcap_incalculable_reason"],
                 "book_to_market": firm_t1["book_to_market"],
-                "operating_margin": f_row["operating_margin"] if f_row else "",
-                "roa": f_row["roa"] if f_row else "",
-                "debt_to_assets": f_row["debt_to_assets"] if f_row else "",
-                "debt_ex_op_lease_to_assets_ex_rou": f_row["debt_ex_op_lease_to_assets_ex_rou"] if f_row else "",
-                "capex_to_assets": f_row["capex_to_assets"] if f_row else "",
-                "fund_incalculable_reason": f_row["incalculable_reason"] if f_row else "",
+                "operating_margin": firm_t1["operating_margin"],
+                "roa": firm_t1["roa"],
+                "debt_to_assets": firm_t1["debt_to_assets"],
+                "debt_ex_op_lease_to_assets_ex_rou": firm_t1["debt_ex_op_lease_to_assets_ex_rou"],
+                "capex_to_assets": firm_t1["capex_to_assets"],
+                "fund_incalculable_reason": ";".join(sorted(t1_incalc_tokens)),
             }
             for col in STAGE4_ALIGNED_MACRO_COLS:
                 t1_rec[col] = m_row.get(col, "") if m_row else ""
@@ -3235,26 +4163,37 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
             buy_anchor = buy_er["adj_close"]
             m_opt_b, m_b_end = _select_macro_row_option_b(macro_lookup, home_iso2, buy_ym)
             m_b_miss = "" if m_opt_b else "source_unavailable"
-            f_opt_b = _select_latest_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
+            # Tier 2 fundamental alignment (Option B: strictly <= buy_month across 5 independent pure SEC tracks)
+            f_stmt_b = _select_latest_statement_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
             f_ann_b = _select_latest_annual_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
-            f_b_miss = "" if f_opt_b else ("not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (buy_ym in ent_bwibbu or buy_er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable"))
+            f_shares_b = _select_latest_shares_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
+            f_pub_float_b = _select_latest_public_float_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
+            f_exp_vol_b = _select_latest_expected_vol_fundamental(ent_funds, buy_ym, mode="tier2_option_b")
+            track_ends_t2 = [
+                r["period_end_month"]
+                for r in (f_stmt_b, f_ann_b, f_shares_b, f_pub_float_b, f_exp_vol_b)
+                if r and r.get("period_end_month")
+            ]
+            f_b_end = max(track_ends_t2) if track_ends_t2 else ""
+            f_b_miss = "" if track_ends_t2 else ("not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (buy_ym in ent_bwibbu or buy_er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable"))
 
             b_sh_iss_adj = None
+            t2_sh_override = None
             buy_m12 = add_months(buy_ym, -12)
             if jx == "TW":
                 s_now = adj_shares_by_month.get(buy_ym)
                 s_p12 = adj_shares_by_month.get(buy_m12)
                 if s_now and s_p12 and s_now > 0.0 and s_p12 > 0.0:
                     b_sh_iss_adj = math.log(s_now / s_p12)
-            elif f_opt_b and f_opt_b["shares_outstanding"]:
-                sh_now = _parse_float_clean(f_opt_b["shares_outstanding"])
-                f_p12 = _select_latest_fundamental(ent_funds, buy_m12, mode="tier2_option_b")
-                sh_p12 = _parse_float_clean(f_p12["shares_outstanding"]) if f_p12 else None
-                if sh_now and sh_p12 and sh_now > 0.0 and sh_p12 > 0.0 and buy_m12 in ent_by_month:
-                    cf_now = ent_by_month.get(f_opt_b["period_end_month"], buy_ctx)["er"]["cum_split_factor_to_latest"]
-                    cf_p12 = ent_by_month.get(f_p12["period_end_month"], ent_by_month[buy_m12])["er"]["cum_split_factor_to_latest"]
-                    if cf_now > 0.0 and cf_p12 > 0.0:
-                        b_sh_iss_adj = math.log((sh_now * cf_now) / (sh_p12 * cf_p12))
+            elif f_shares_b and f_shares_b["shares_outstanding"]:
+                sh_now_adj_b, t2_sp_adj = _causal_split_adjusted_shares_at_month(f_shares_b, buy_ym, ent_funds, ent_us_splits)
+                t2_sh_override = sh_now_adj_b
+                if t2_sp_adj:
+                    stats["sec_parse_audit"]["sec_causal_split_share_adjustments"] += 1
+                f_p12 = _select_latest_shares_fundamental(ent_funds, buy_m12, mode="tier2_option_b")
+                sh_p12_adj_b, _ = _causal_split_adjusted_shares_at_month(f_p12, buy_ym, ent_funds, ent_us_splits)
+                if sh_now_adj_b and sh_p12_adj_b and sh_now_adj_b > 0.0 and sh_p12_adj_b > 0.0:
+                    b_sh_iss_adj = math.log(sh_now_adj_b / sh_p12_adj_b)
 
             firm_t2 = _compute_firm_metrics_at_month(
                 jx=jx,
@@ -3262,7 +4201,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 home_iso2=home_iso2,
                 month=buy_ym,
                 er=buy_er,
-                f_row=f_opt_b,
+                f_row=f_stmt_b,
                 f_ann=f_ann_b,
                 defl_ctx=defl_ctx,
                 bwibbu_rec=ent_bwibbu.get(buy_ym),
@@ -3271,7 +4210,18 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 share_issuance_12m_adj=b_sh_iss_adj,
                 sic_code=sic_code,
                 form_8k_months=form_8k_months,
+                f_shares=f_shares_b,
+                f_pub_float=f_pub_float_b,
+                f_exp_vol=f_exp_vol_b,
+                shares_at_month_override=t2_sh_override,
             )
+            t2_incalc_tokens = {
+                tok.strip()
+                for part in (f_stmt_b, f_shares_b)
+                if part and part.get("incalculable_reason")
+                for tok in str(part["incalculable_reason"]).split(";")
+                if tok.strip()
+            }
 
             for h in TIER2_HORIZONS_LOCKED:
                 sell_ym = add_months(buy_ym, h)
@@ -3349,17 +4299,17 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     "bis_spp_yoy_pct": m_opt_b["bis_spp_yoy_pct"] if m_opt_b else "",
                     "deflation_tier": m_opt_b["deflation_tier"] if m_opt_b else "missing",
                     "deflation_method_flag": m_opt_b["deflation_method_flag"] if m_opt_b else "missing",
-                    "fund_input_period_end": f_opt_b["period_end_month"] if f_opt_b else "",
+                    "fund_input_period_end": f_b_end,
                     "fund_missing_reason": f_b_miss,
                     "real_2025_usd_mcap_fx": firm_t2["real_2025_usd_mcap_fx"],
                     "mcap_incalculable_reason": firm_t2["mcap_incalculable_reason"],
                     "book_to_market": firm_t2["book_to_market"],
-                    "operating_margin": f_opt_b["operating_margin"] if f_opt_b else "",
-                    "roa": f_opt_b["roa"] if f_opt_b else "",
-                    "debt_to_assets": f_opt_b["debt_to_assets"] if f_opt_b else "",
-                    "debt_ex_op_lease_to_assets_ex_rou": f_opt_b["debt_ex_op_lease_to_assets_ex_rou"] if f_opt_b else "",
-                    "capex_to_assets": f_opt_b["capex_to_assets"] if f_opt_b else "",
-                    "fund_incalculable_reason": f_opt_b["incalculable_reason"] if f_opt_b else "",
+                    "operating_margin": firm_t2["operating_margin"],
+                    "roa": firm_t2["roa"],
+                    "debt_to_assets": firm_t2["debt_to_assets"],
+                    "debt_ex_op_lease_to_assets_ex_rou": firm_t2["debt_ex_op_lease_to_assets_ex_rou"],
+                    "capex_to_assets": firm_t2["capex_to_assets"],
+                    "fund_incalculable_reason": ";".join(sorted(t2_incalc_tokens)),
                 }
                 for col in STAGE4_ALIGNED_MACRO_COLS:
                     t2_rec[col] = m_opt_b.get(col, "") if m_opt_b else ""
@@ -3485,6 +4435,10 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_neg_vwap_repaired": stats["tw_fmsrfk_neg_vwap_repaired"],
         "tw_fmsrfk_neg_turnover_nulled": stats["tw_fmsrfk_neg_turnover_nulled"],
         "us_sec_shares_scale_anomalies_flagged": stats["us_sec_shares_scale_anomalies_flagged"],
+        "sec_annual_non_fy_flow_rejected": stats["sec_parse_audit"]["sec_annual_non_fy_flow_rejected"],
+        "sec_ttm_computed_rows": stats["sec_parse_audit"]["sec_ttm_computed_rows"],
+        "macro_schema_mismatch_count": stats["parser_schema_audit"]["macro_schema_mismatch_count"],
+        "tw_mi_taiex_header_mismatches": stats["parser_schema_audit"]["tw_mi_taiex_header_mismatches"],
         "tw_fmsrfk_rows_skipped": stats["tw_fmsrfk_rows_skipped"],
         "intra_month_split_hl_flagged": stats["intra_month_split_hl_flagged"],
         "s9_filer_status_diff_2018": stats["s9_filer_status_diff_2018"],

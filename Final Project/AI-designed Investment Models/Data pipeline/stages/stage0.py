@@ -890,6 +890,18 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and abs(v3_w_tr["ipw_weight_by_company"]["E5_000"] - 161.0) < 1e-12
         and abs(v3_w_fr["ipw_weight_by_company"]["E5_000"] - 204.0) < 1e-12
     )
+
+    from core.deflation_stability import CURRENCY_AREA_MAP
+    from core.source_mapping_and_sanity_audit import audit_measure_to_source_contract
+    ds_p = paths["project_dir"] / "Data Sources.md"
+    contract = audit_measure_to_source_contract(
+        paths,
+        check_disk_files=False,
+        require_data_sources_md=ds_p.is_file(),
+    )
+    checks["source_mapping_bijection_ok"] = bool(contract["schema_bijection_ok"] and contract["family_columns_ok"])
+    checks["source_registry_terms_bijection_ok"] = bool(contract["registry_terms_ok"])
+    checks["currency_area_map_imf_euro_ok"] = (CURRENCY_AREA_MAP.get("EUR") == ("XM", "EURO"))
     return checks
 
 

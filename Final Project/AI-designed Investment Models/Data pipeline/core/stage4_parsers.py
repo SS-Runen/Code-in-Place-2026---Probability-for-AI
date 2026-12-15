@@ -8,6 +8,7 @@ import io
 import itertools
 import json
 import math
+import re
 import struct
 import xml.etree.ElementTree as ET
 import zipfile
@@ -230,20 +231,84 @@ def _xlsx_col_ref_to_idx(cell_ref):
     return max(0, col - 1)
 
 
-def parse_xlsx_sheet_rows(xlsx_path, *, sheet_index_1based=1):
-    """Parses one sheet of a `.xlsx` workbook into a list of `{col_idx: str_value}` rows using pure stdlib (`zipfile` + `ET`). Bounded memory."""
+def select_single_zip_member(zf, *, suffix, label=""):
+    """Deterministically selects a single ZIP archive member matching `suffix` (excluding `__MACOSX/` entries); fails closed with a descriptive reason on zero or ambiguous matches instead of blind `[0]` indexing. Pure function."""
+    sfx = str(suffix or "").lower()
+    matches = [
+        name for name in zf.namelist()
+        if not name.startswith("__MACOSX/") and not name.endswith("/") and name.lower().endswith(sfx)
+    ]
+    if len(matches) == 1:
+        return matches[0], None
+    if not matches:
+        return None, f"{label or 'zip'}:missing_member_suffix_{suffix}"
+    return None, f"{label or 'zip'}:ambiguous_{len(matches)}_members_suffix_{suffix}"
+
+
+def _resolve_xlsx_sheet_path(zf, *, sheet_name=None, sheet_index_1based=1):
+    """Resolves the OOXML worksheet XML path strictly via `xl/workbook.xml` + `xl/_rels/workbook.xml.rels` when `sheet_name` is supplied, failing closed without positional fallback on mismatch. Pure function."""
+    names = set(zf.namelist())
+    if sheet_name is None:
+        sxml = f"xl/worksheets/sheet{int(sheet_index_1based)}.xml"
+        if sxml not in names:
+            return None, f"missing_worksheet_index:{sheet_index_1based}"
+        return sxml, None
+
+    if "xl/workbook.xml" not in names or "xl/_rels/workbook.xml.rels" not in names:
+        return None, f"missing_ooxml_workbook_or_rels_for_sheet:{sheet_name}"
+
+    wanted = str(sheet_name).strip()
+    try:
+        wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
+        rels_root = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+    except ET.ParseError:
+        return None, f"malformed_ooxml_metadata_for_sheet:{wanted}"
+
+    rel_id = None
+    for el in wb_root.iter():
+        if el.tag.endswith("}sheet") or el.tag == "sheet":
+            if str(el.attrib.get("name") or "").strip() == wanted:
+                rel_id = (
+                    el.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                    or el.attrib.get("r:id")
+                    or el.attrib.get("id")
+                )
+                break
+    if not rel_id:
+        return None, f"missing_sheet_name:{wanted}"
+
+    target = None
+    for el in rels_root.iter():
+        if (el.tag.endswith("}Relationship") or el.tag == "Relationship") and el.attrib.get("Id") == rel_id:
+            target = str(el.attrib.get("Target") or "").strip()
+            break
+    if not target:
+        return None, f"missing_sheet_relationship:{wanted}:{rel_id}"
+
+    norm = target.lstrip("/")
+    sxml = norm if norm.startswith("xl/") else f"xl/{norm}"
+    if sxml not in names:
+        return None, f"missing_sheet_target_xml:{wanted}:{sxml}"
+    return sxml, None
+
+
+def parse_xlsx_sheet_rows(xlsx_path, *, sheet_name=None, sheet_index_1based=1, return_audit=False):
+    """Parses one sheet of a `.xlsx` workbook into a list of `{col_idx: str_value}` rows using pure stdlib (`zipfile` + `ET`), resolving `sheet_name` strictly via `workbook.xml` + `workbook.xml.rels` with zero positional fallback. Bounded memory."""
     p = Path(xlsx_path)
+    audit = {"file": p.name, "sheet_name": sheet_name, "schema_mismatches": []}
     if not p.is_file():
-        return []
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return ([], audit) if return_audit else []
     with zipfile.ZipFile(p) as zf:
         ss = []
         if "xl/sharedStrings.xml" in zf.namelist():
             root_ss = ET.fromstring(zf.read("xl/sharedStrings.xml"))
             for si in root_ss:
                 ss.append("".join(t.text or "" for t in si.iter() if t.tag.endswith("t")))
-        sxml = f"xl/worksheets/sheet{int(sheet_index_1based)}.xml"
-        if sxml not in zf.namelist():
-            return []
+        sxml, err = _resolve_xlsx_sheet_path(zf, sheet_name=sheet_name, sheet_index_1based=sheet_index_1based)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return ([], audit) if return_audit else []
         rows = []
         with zf.open(sxml) as fh:
             for ev, el in ET.iterparse(fh, events=("end",)):
@@ -264,21 +329,25 @@ def parse_xlsx_sheet_rows(xlsx_path, *, sheet_index_1based=1):
                         rmap[cidx] = v
                     rows.append(rmap)
                     el.clear()
-        return rows
+        return (rows, audit) if return_audit else rows
 
 
-def load_fed_ddp_xml_series(zip_path, wanted_series_names):
-    """Streams a Federal Reserve Board DDP XML zip (`*_data.xml`) with bounded RAM and extracts `{series_name: {period_key: float}}` strictly for `wanted_series_names` (monthly normalized to `YYYY-MM`, quarterly normalized to `YYYY-MM` quarter-end, and intra-month weekly observations deterministically retaining the latest `TIME_PERIOD` per `YYYY-MM`), rejecting any non-valid `<Obs>` whose `OBS_STATUS` attribute is present and `!= 'A'` (e.g. `-9999` with `ND`/`NA`/`NC`)."""
+def load_fed_ddp_xml_series(zip_path, wanted_series_names, *, return_audit=False):
+    """Streams a Federal Reserve Board DDP XML zip (`*_data.xml`) with bounded RAM via strict single-member zip selection and extracts `{series_name: {period_key: float}}` strictly for `wanted_series_names`, rejecting any `<Obs>` whose `OBS_STATUS` attribute is present and `!= 'A'`."""
     p = Path(zip_path)
     wanted = set(wanted_series_names)
     out = {}
+    audit = {"file": p.name, "schema_mismatches": [], "missing_series": []}
     if not p.is_file() or not wanted:
-        return out
+        if not p.is_file():
+            audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
     with zipfile.ZipFile(p) as zf:
-        xml_names = [n for n in zf.namelist() if n.lower().endswith("_data.xml")]
-        if not xml_names:
-            return out
-        with zf.open(xml_names[0]) as fh:
+        xml_member, err = select_single_zip_member(zf, suffix="_data.xml", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (out, audit) if return_audit else out
+        with zf.open(xml_member) as fh:
             for ev, el in ET.iterparse(fh, events=("end",)):
                 if el.tag.endswith("Series"):
                     sn = el.attrib.get("SERIES_NAME", "")
@@ -306,14 +375,20 @@ def load_fed_ddp_xml_series(zip_path, wanted_series_names):
                         if len(ser) > len(out.get(sn, {})):
                             out[sn] = ser
                     el.clear()
-    return out
+    missing = sorted(wanted - set(out))
+    if missing:
+        audit["missing_series"] = missing
+        audit["schema_mismatches"].append(f"{p.name}:missing_series:{','.join(missing)}")
+    return (out, audit) if return_audit else out
 
 
-def load_fed_tips_monthly(csv_path):
+def load_fed_tips_monthly(csv_path, *, return_audit=False):
     """Aggregates daily Fed Board `feds200805.csv` TIPS real yields (`TIPSY10`) & breakeven inflation (`BKEVEN10`) to calendar-month arithmetic averages using exact `math.fsum`. Pure given file."""
     p = Path(csv_path)
+    audit = {"file": p.name, "schema_mismatches": [], "tips_months": 0, "bkeven_months": 0}
     if not p.is_file():
-        return {}, {}
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (({}, {}), audit) if return_audit else ({}, {})
     tips10_b = {}
     bkeven10_b = {}
     with open(p, encoding="utf-8", errors="replace", newline="") as fh:
@@ -323,7 +398,8 @@ def load_fed_tips_monthly(csv_path):
                 header = [c.strip() for c in line.strip().split(",")]
                 break
         if not header or "TIPSY10" not in header or "BKEVEN10" not in header:
-            return {}, {}
+            audit["schema_mismatches"].append(f"{p.name}:missing_required_columns_Date_TIPSY10_BKEVEN10")
+            return (({}, {}), audit) if return_audit else ({}, {})
         dt_i = header.index("Date")
         t10_i = header.index("TIPSY10")
         bk10_i = header.index("BKEVEN10")
@@ -342,28 +418,42 @@ def load_fed_tips_monthly(csv_path):
             bv = _parse_finite_float(row[bk10_i])
             if bv is not None:
                 bkeven10_b.setdefault(ym, []).append(bv)
-    return (
-        {ym: math.fsum(vs) / len(vs) for ym, vs in tips10_b.items() if vs},
-        {ym: math.fsum(vs) / len(vs) for ym, vs in bkeven10_b.items() if vs},
-    )
+    tips_out = {ym: math.fsum(vs) / len(vs) for ym, vs in tips10_b.items() if vs}
+    bk_out = {ym: math.fsum(vs) / len(vs) for ym, vs in bkeven10_b.items() if vs}
+    audit["tips_months"] = len(tips_out)
+    audit["bkeven_months"] = len(bk_out)
+    if not tips_out or not bk_out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_tips_or_bkeven_series")
+    res = (tips_out, bk_out)
+    return (res, audit) if return_audit else res
 
 
-def load_cbc_taiwan_table(json_path):
-    """Parses a Taiwan Central Bank (`cpx.cbc.gov.tw`) JSON file into `(col_names, {col_name: {YYYY-MM: float}})`. Pure given file."""
+def _natural_sort_key(text):
+    """Natural numeric sort key (`Table1 < Table2 < Table10`). Pure function."""
+    return tuple((0, int(tok)) if tok.isdigit() else (1, tok) for tok in re.split(r"(\d+)", str(text)))
+
+
+def load_cbc_taiwan_table(json_path, *, return_audit=False):
+    """Parses a Taiwan Central Bank (`cpx.cbc.gov.tw`) JSON file into `(col_names, {col_name: {YYYY-MM: float}})` using natural dimension key order and strict row-width enforcement (`len(row) == len(cols) + 1`). Pure given file."""
     p = Path(json_path)
+    audit = {"file": p.name, "schema_mismatches": [], "cbc_row_width_mismatch": 0}
     if not p.is_file():
-        return [], {}
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return ([], {}, audit) if return_audit else ([], {})
     doc = json.loads(p.read_text(encoding="utf-8"))
     data = doc.get("data", {})
     st = data.get("structure", {})
     ds = data.get("dataSets", [])
-    if not isinstance(st, dict) or not isinstance(ds, list):
-        return [], {}
-    dims = [[x.get("data", "").strip() for x in st[k]] for k in sorted(st.keys())]
+    if not isinstance(st, dict) or not st or not isinstance(ds, list):
+        audit["schema_mismatches"].append(f"{p.name}:invalid_structure_or_datasets")
+        return ([], {}, audit) if return_audit else ([], {})
+    dims = [[str(x.get("data", "")).strip() for x in st[k]] for k in sorted(st.keys(), key=_natural_sort_key)]
     cols = [" | ".join(prod) for prod in itertools.product(*dims)]
     out = {c: {} for c in cols}
+    expected_len = len(cols) + 1
     for row in ds:
-        if not isinstance(row, list) or len(row) < 2:
+        if not isinstance(row, list) or len(row) != expected_len:
+            audit["cbc_row_width_mismatch"] += 1
             continue
         dt_raw = str(row[0]).strip()
         if "M" in dt_raw and len(dt_raw) == 7 and dt_raw[:4].isdigit() and dt_raw[5:7].isdigit():
@@ -375,55 +465,143 @@ def load_cbc_taiwan_table(json_path):
         if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
             continue
         for i, col_name in enumerate(cols):
-            if i + 1 < len(row):
-                fv = _parse_finite_float(row[i + 1])
-                if fv is not None:
-                    out[col_name][ym] = fv
-    return cols, out
+            fv = _parse_finite_float(row[i + 1])
+            if fv is not None:
+                out[col_name][ym] = fv
+    if audit["cbc_row_width_mismatch"]:
+        audit["schema_mismatches"].append(f"{p.name}:row_width_mismatch={audit['cbc_row_width_mismatch']}")
+    return (cols, out, audit) if return_audit else (cols, out)
 
 
-def load_oecd_cli_multi(csv_path):
-    """Loads OECD SDMX `DF_CLI` CSV into `{iso2: {YYYY-MM: float}}`. Pure given file."""
+def load_oecd_cli_multi(csv_path, *, return_audit=False):
+    """Loads OECD SDMX `DF_CLI` CSV into `{iso2: {YYYY-MM: float}}` while strictly enforcing required header columns, expected SDMX dimension tags (`FREQ=M`, `MEASURE=LI`, `ADJUSTMENT=AA`, `UNIT_MEASURE=IX` when present), and duplicate-key conflict detection. Pure given file."""
     p = Path(csv_path)
     out = {}
+    audit = {
+        "file": p.name,
+        "schema_mismatches": [],
+        "oecd_rejected_tag_rows": 0,
+        "oecd_duplicate_key_rows": 0,
+    }
     if not p.is_file():
-        return out
-    iso_map = {"USA": "US", "JPN": "JP", "GBR": "GB", "KOR": "KR", "DEU": "DE", "EA19": "XM"}
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    iso_map = {
+        "USA": "US",
+        "CAN": "CA",
+        "JPN": "JP",
+        "GBR": "GB",
+        "KOR": "KR",
+        "DEU": "DE",
+        "EA19": "XM",
+        "EA20": "XM",
+        "AUS": "AU",
+        "CHE": "CH",
+        "CHN": "CN",
+        "MEX": "MX",
+        "BRA": "BR",
+        "IND": "IN",
+        "ZAF": "ZA",
+        "ISR": "IL",
+        "CHL": "CL",
+        "ARG": "AR",
+        "HKG": "HK",
+        "SGP": "SG",
+        "MYS": "MY",
+        "TWN": "TW",
+    }
+    seen_ref_area_tp = set()
+    required_sdmx_tags = {
+        "FREQ": "M",
+        "MEASURE": "LI",
+        "ADJUSTMENT": "AA",
+        "UNIT_MEASURE": "IX",
+    }
     with open(p, encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            area = iso_map.get(str(row.get("REF_AREA") or "").strip().upper())
+        reader = csv.DictReader(fh)
+        flds = set(reader.fieldnames or [])
+        if not {"REF_AREA", "TIME_PERIOD", "OBS_VALUE"} <= flds:
+            audit["schema_mismatches"].append(f"{p.name}:missing_required_columns")
+            return (out, audit) if return_audit else out
+        present_tag_cols = [(c, exp) for c, exp in required_sdmx_tags.items() if c in flds]
+        for row in reader:
+            tag_ok = True
+            for col, exp in present_tag_cols:
+                if str(row.get(col) or "").strip().upper() != exp:
+                    tag_ok = False
+                    break
+            if not tag_ok:
+                audit["oecd_rejected_tag_rows"] += 1
+                continue
+            ref_area = str(row.get("REF_AREA") or "").strip().upper()
+            area = iso_map.get(ref_area)
             tp = str(row.get("TIME_PERIOD") or "").strip()
             v = _parse_finite_float(row.get("OBS_VALUE"))
             if area and len(tp) == 7 and v is not None and WINDOW_START_MONTH <= tp <= WINDOW_END_MONTH:
-                out.setdefault(area, {})[tp] = v
-    return out
+                if (ref_area, tp) in seen_ref_area_tp:
+                    audit["oecd_duplicate_key_rows"] += 1
+                    continue
+                seen_ref_area_tp.add((ref_area, tp))
+                area_map = out.setdefault(area, {})
+                if tp in area_map:
+                    # Prefer canonical EA19 over EA20 if both map to XM without counting as duplicate same-series key
+                    if ref_area == "EA19":
+                        area_map[tp] = v
+                    continue
+                area_map[tp] = v
+    if audit["oecd_rejected_tag_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:rejected_sdmx_tag_rows={audit['oecd_rejected_tag_rows']}")
+    if audit["oecd_duplicate_key_rows"]:
+        audit["schema_mismatches"].append(f"{p.name}:duplicate_key_rows={audit['oecd_duplicate_key_rows']}")
+    return (out, audit) if return_audit else out
 
 
-def load_ecb_ciss_monthly(csv_path):
+def load_ecb_ciss_monthly(csv_path, *, return_audit=False):
     """Aggregates daily ECB CISS systemic stress CSV to monthly averages using exact `math.fsum`. Pure given file."""
     p = Path(csv_path)
+    audit = {"file": p.name, "schema_mismatches": [], "months": 0}
     buckets = {}
     if not p.is_file():
-        return {}
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return ({}, audit) if return_audit else {}
     with open(p, encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
+        reader = csv.DictReader(fh)
+        flds = set(reader.fieldnames or [])
+        if not {"TIME_PERIOD", "OBS_VALUE"} <= flds:
+            audit["schema_mismatches"].append(f"{p.name}:missing_required_columns_TIME_PERIOD_OBS_VALUE")
+            return ({}, audit) if return_audit else {}
+        for row in reader:
             tp = str(row.get("TIME_PERIOD") or "").strip()
             v = _parse_finite_float(row.get("OBS_VALUE"))
             if len(tp) >= 7 and v is not None:
                 ym = tp[:7]
                 if WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH:
                     buckets.setdefault(ym, []).append(v)
-    return {ym: math.fsum(vs) / len(vs) for ym, vs in buckets.items() if vs}
+    out = {ym: math.fsum(vs) / len(vs) for ym, vs in buckets.items() if vs}
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_series")
+    return (out, audit) if return_audit else out
 
 
-def load_treasury_avg_ir_notes(json_path):
+def load_treasury_avg_ir_notes(json_path, *, return_audit=False):
     """Extracts monthly average interest rate on marketable U.S. Treasury Notes from Fiscal Data JSON. Pure given file."""
     p = Path(json_path)
+    audit = {"file": p.name, "schema_mismatches": [], "months": 0}
     out = {}
     if not p.is_file():
-        return out
-    doc = json.loads(p.read_text(encoding="utf-8"))
-    for row in doc.get("data", []):
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        audit["schema_mismatches"].append(f"{p.name}:invalid_json:{exc}")
+        return (out, audit) if return_audit else out
+    rows = doc.get("data") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        audit["schema_mismatches"].append(f"{p.name}:missing_data_list")
+        return (out, audit) if return_audit else out
+    for row in rows:
         if str(row.get("security_desc") or "").strip() != "Treasury Notes":
             continue
         rd = str(row.get("record_date") or "").strip()
@@ -432,16 +610,62 @@ def load_treasury_avg_ir_notes(json_path):
             ym = rd[:7]
             if WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH:
                 out[ym] = v
-    return out
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_treasury_notes_series")
+    return (out, audit) if return_audit else out
 
 
-def load_epu_monthly(xlsx_path, *, col_index=2):
-    """Loads Baker-Bloom-Davis US or Global monthly EPU XLSX into `{YYYY-MM: float}`. Pure given file."""
+def load_epu_monthly(xlsx_path, *, sheet_name=None, value_col=None, return_audit=False):
+    """Loads Baker-Bloom-Davis US or Global monthly EPU XLSX into `{YYYY-MM: float}` strictly by OOXML `sheet_name` and exact header tags (`Year`, `Month`, and `value_col`), failing closed without positional fallback on mismatch. Pure given file."""
+    p = Path(xlsx_path)
+    audit = {"file": p.name, "sheet_name": sheet_name, "value_col": value_col, "schema_mismatches": []}
     out = {}
-    for rmap in parse_xlsx_sheet_rows(xlsx_path, sheet_index_1based=1):
-        yr_v = _parse_finite_float(rmap.get(0))
-        mo_v = _parse_finite_float(rmap.get(1))
-        val = _parse_finite_float(rmap.get(col_index))
+    if not value_col:
+        audit["schema_mismatches"].append(f"{p.name}:missing_required_value_col")
+        return (out, audit) if return_audit else out
+    if sheet_name is None:
+        if not p.is_file():
+            audit["schema_mismatches"].append(f"missing_file:{p.name}")
+            return (out, audit) if return_audit else out
+        with zipfile.ZipFile(p) as zf:
+            if "xl/workbook.xml" not in zf.namelist():
+                audit["schema_mismatches"].append(f"{p.name}:missing_workbook_xml")
+                return (out, audit) if return_audit else out
+            wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
+            s_names = [
+                str(el.attrib.get("name") or "").strip()
+                for el in wb_root.iter()
+                if el.tag.endswith("}sheet") or el.tag == "sheet"
+            ]
+        if len(s_names) != 1 or not s_names[0]:
+            audit["schema_mismatches"].append(f"{p.name}:ambiguous_or_missing_sheet_name:{s_names}")
+            return (out, audit) if return_audit else out
+        resolved_sheet = s_names[0]
+    else:
+        resolved_sheet = str(sheet_name).strip()
+
+    rows, x_audit = parse_xlsx_sheet_rows(xlsx_path, sheet_name=resolved_sheet, return_audit=True)
+    audit["schema_mismatches"].extend(x_audit["schema_mismatches"])
+    if not rows:
+        return (out, audit) if return_audit else out
+
+    hdr_idx = None
+    yr_col = mo_col = val_col = None
+    for idx, rmap in enumerate(rows[:15]):
+        hdr = {str(v).strip(): c for c, v in rmap.items() if str(v).strip()}
+        if "Year" in hdr and "Month" in hdr and value_col in hdr:
+            hdr_idx = idx
+            yr_col, mo_col, val_col = hdr["Year"], hdr["Month"], hdr[value_col]
+            break
+    if hdr_idx is None:
+        audit["schema_mismatches"].append(f"{p.name}:{resolved_sheet}:missing_expected_tags(Year,Month,{value_col})")
+        return (out, audit) if return_audit else out
+
+    for rmap in rows[hdr_idx + 1:]:
+        yr_v = _parse_finite_float(rmap.get(yr_col))
+        mo_v = _parse_finite_float(rmap.get(mo_col))
+        val = _parse_finite_float(rmap.get(val_col))
         if yr_v is None or mo_v is None or val is None:
             continue
         yr, mo = int(round(yr_v)), int(round(mo_v))
@@ -449,26 +673,35 @@ def load_epu_monthly(xlsx_path, *, col_index=2):
             ym = f"{yr:04d}-{mo:02d}"
             if WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH:
                 out[ym] = val
-    return out
+    return (out, audit) if return_audit else out
 
 
-def load_gpr_monthly(xls_path):
-    """Loads Caldara & Iacoviello `data_gpr_export.xls` via pure-stdlib BIFF8 parser into `{series_key: {YYYY-MM: float}}` for `GPR`, `GPRH`, `GPRC_TWN`, `GPRC_USA`, `GPRC_CHN`, `GPRC_GBR`, `GPRC_JPN`, `GPRC_KOR`. Pure given file."""
+def load_gpr_monthly(xls_path, *, return_audit=False):
+    """Loads Caldara & Iacoviello `data_gpr_export.xls` via pure-stdlib BIFF8 parser into `{series_key: {YYYY-MM: float}}` for `GPR`, `GPRH`, and all `GPRC_<ISO3>` columns present in `Sheet1`. Pure given file."""
     p = Path(xls_path)
-    want_cols = ("GPR", "GPRH", "GPRC_TWN", "GPRC_USA", "GPRC_CHN", "GPRC_GBR", "GPRC_JPN", "GPRC_KOR")
-    out = {k: {} for k in want_cols}
+    audit = {"file": p.name, "schema_mismatches": [], "series_keys": []}
+    out = {"GPR": {}, "GPRH": {}}
     if not p.is_file():
-        return out
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
     wb = read_ole2_workbook_stream(p.read_bytes())
     sheets = parse_biff8_xls_sheets(wb, target_sheets=("Sheet1",))
     rows = sheets.get("Sheet1", {})
     if 0 not in rows:
-        return out
-    hdr = {str(v).strip(): c for c, v in rows[0].items() if isinstance(v, str)}
+        audit["schema_mismatches"].append(f"{p.name}:missing_Sheet1_header_row")
+        return (out, audit) if return_audit else out
+    hdr = {str(v).strip(): c for c, v in rows[0].items() if isinstance(v, str) and str(v).strip()}
     m_col = hdr.get("month")
     if m_col is None:
-        return out
-    col_map = {k: hdr[k] for k in want_cols if k in hdr}
+        audit["schema_mismatches"].append(f"{p.name}:missing_month_column")
+        return (out, audit) if return_audit else out
+    want_cols = tuple(sorted(k for k in hdr if k in ("GPR", "GPRH") or k.startswith("GPRC_")))
+    for req_base in ("GPR", "GPRH"):
+        if req_base not in hdr:
+            audit["schema_mismatches"].append(f"{p.name}:missing_column_{req_base}")
+    for k in want_cols:
+        out.setdefault(k, {})
+    col_map = {k: hdr[k] for k in want_cols}
     excel_epoch = datetime.date(1899, 12, 30)
     for ridx in sorted(rows):
         if ridx == 0:
@@ -485,15 +718,21 @@ def load_gpr_monthly(xls_path):
             fv = _parse_finite_float(rmap.get(ci))
             if fv is not None:
                 out[k][ym] = fv
-    return out
+    audit["series_keys"] = sorted(k for k, v in out.items() if v)
+    if not audit["series_keys"]:
+        audit["schema_mismatches"].append(f"{p.name}:empty_gpr_series")
+    return (out, audit) if return_audit else out
 
 
-def load_welch_goyal_monthly(xlsx_path):
-    """Loads Welch & Goyal `Monthly` sheet strictly EXCLUDING post-2022 FRED/Bloomberg columns (`lty`, `ltr`, `corpr`), returning `{wg_baa_aaa_spread, wg_svar, wg_ntis}` maps `{YYYY-MM: float}`. Pure given file."""
+def load_welch_goyal_monthly(xlsx_path, *, sheet_name="Monthly", return_audit=False):
+    """Loads Welch & Goyal `Monthly` sheet by exact OOXML sheet name strictly EXCLUDING post-2022 FRED/Bloomberg columns (`lty`, `ltr`, `corpr`), returning `{wg_baa_aaa_spread, wg_svar, wg_ntis}` maps `{YYYY-MM: float}`. Pure given file."""
+    p = Path(xlsx_path)
     out = {"wg_baa_aaa_spread": {}, "wg_svar": {}, "wg_ntis": {}}
-    rows = parse_xlsx_sheet_rows(xlsx_path, sheet_index_1based=1)
+    audit = {"file": p.name, "sheet_name": sheet_name, "schema_mismatches": []}
+    rows, x_audit = parse_xlsx_sheet_rows(xlsx_path, sheet_name=sheet_name, return_audit=True)
+    audit["schema_mismatches"].extend(x_audit["schema_mismatches"])
     if not rows:
-        return out
+        return (out, audit) if return_audit else out
     hdr = {str(v).strip(): c for c, v in rows[0].items() if str(v).strip()}
     # Enforce compliance guardrail explicitly
     for forb in WELCH_GOYAL_FORBIDDEN_COLS:
@@ -504,7 +743,11 @@ def load_welch_goyal_monthly(xlsx_path):
     svar_c = hdr.get("svar")
     ntis_c = hdr.get("ntis")
     if ym_c is None:
-        return out
+        audit["schema_mismatches"].append(f"{p.name}:{sheet_name}:missing_yyyymm_header")
+        return (out, audit) if return_audit else out
+    for req_col in ("AAA", "BAA", "svar", "ntis"):
+        if req_col not in hdr:
+            audit["schema_mismatches"].append(f"{p.name}:{sheet_name}:missing_col_{req_col}")
     for rmap in rows[1:]:
         ym_raw = str(rmap.get(ym_c) or "").strip()
         if ym_raw.endswith(".0"):
@@ -524,18 +767,23 @@ def load_welch_goyal_monthly(xlsx_path):
         nt = _parse_finite_float(rmap.get(ntis_c)) if ntis_c is not None else None
         if nt is not None:
             out["wg_ntis"][ym] = nt
-    return out
+    return (out, audit) if return_audit else out
 
 
-def load_ken_french_monthly_zip(zip_path):
-    """Loads a Kenneth French monthly factor CSV zip (`F-F_Research_Data_5_Factors`, `F-F_Momentum_Factor`, `Asia_Pacific_ex_Japan_5_Factors`) into `{YYYY-MM: {col_name: float}}`, stopping cleanly before the Annual Factors section and treating `-99.99` as missing. Pure given file."""
+def load_ken_french_monthly_zip(zip_path, *, return_audit=False):
+    """Loads a Kenneth French monthly factor CSV zip (`F-F_Research_Data_5_Factors`, `F-F_Momentum_Factor`, `Asia_Pacific_ex_Japan_5_Factors`) via strict single-member zip selection into `{YYYY-MM: {col_name: float}}`, stopping cleanly before the Annual Factors section and treating `-99.99` as missing. Pure given file."""
     p = Path(zip_path)
     out = {}
+    audit = {"file": p.name, "schema_mismatches": []}
     if not p.is_file():
-        return out
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
     with zipfile.ZipFile(p) as zf:
-        csv_name = zf.namelist()[0]
-        lines = zf.read(csv_name).decode("utf-8", errors="replace").splitlines()
+        csv_name, err = select_single_zip_member(zf, suffix=".csv", label=p.name)
+        if err:
+            audit["schema_mismatches"].append(err)
+            return (out, audit) if return_audit else out
+        lines = zf.read(csv_name).decode("utf-8-sig", errors="replace").splitlines()
     cols = None
     in_monthly = False
     for line in lines:
@@ -566,24 +814,85 @@ def load_ken_french_monthly_zip(zip_path):
                     rec[cname] = fv
         if rec:
             out[ym] = rec
-    return out
+    if not in_monthly or not cols:
+        audit["schema_mismatches"].append(f"{p.name}:missing_monthly_factor_header")
+    return (out, audit) if return_audit else out
 
 
-def load_shiller_cape_monthly(xls_path):
-    """Loads Robert Shiller `ie_data.xls` (`Data` sheet) via pure-stdlib BIFF8 parser into `{shiller_cape: {YYYY-MM: float}, shiller_excess_cape_yield: {YYYY-MM: float}}`. Pure given file."""
+def load_shiller_cape_monthly(xls_path, *, return_audit=False):
+    """Loads Robert Shiller `ie_data.xls` (`Data` sheet) via pure-stdlib BIFF8 parser using dynamic stacked header tag lookup (`Date`, `CAPE` w/o `TR`/`Excess`, `Excess CAPE Yield`) instead of hardcoded row/column indices, failing closed on tag mismatch. Pure given file."""
     p = Path(xls_path)
     cape_map = {}
     ecy_map = {}
+    audit = {"file": p.name, "schema_mismatches": []}
     if not p.is_file():
-        return cape_map, ecy_map
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (cape_map, ecy_map, audit) if return_audit else (cape_map, ecy_map)
     wb = read_ole2_workbook_stream(p.read_bytes())
     sheets = parse_biff8_xls_sheets(wb, target_sheets=("Data",))
     rows = sheets.get("Data", {})
+    if not rows:
+        audit["schema_mismatches"].append(f"{p.name}:missing_Data_sheet")
+        return (cape_map, ecy_map, audit) if return_audit else (cape_map, ecy_map)
+
+    hdr_row = None
     for ridx in sorted(rows):
-        if ridx < 8:
+        if ridx > 25:
+            break
+        vals = rows[ridx].values()
+        if hdr_row is not None and any(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and 1800.0 <= float(v) <= 2100.0
+            for v in vals
+        ):
+            break
+        if any(str(v).strip() == "Date" for v in vals):
+            hdr_row = ridx
+    if hdr_row is None:
+        audit["schema_mismatches"].append(f"{p.name}:missing_Date_header_row")
+        return (cape_map, ecy_map, audit) if return_audit else (cape_map, ecy_map)
+
+    all_cols = sorted({ci for ri in range(hdr_row + 1) if ri in rows for ci in rows[ri]})
+    stacked = {}
+    leaf = {}
+    for ci in all_cols:
+        parts = [
+            " ".join(str(rows[ri][ci]).strip().split()).lower()
+            for ri in range(hdr_row + 1)
+            if ri in rows and ci in rows[ri] and str(rows[ri][ci]).strip()
+        ]
+        stacked[ci] = " ".join(parts)
+        leaf[ci] = " ".join(str(rows[hdr_row].get(ci, "")).strip().split())
+
+    date_cols = [ci for ci in all_cols if leaf[ci] == "Date"]
+    cape_cols = [
+        ci for ci in all_cols
+        if leaf[ci] == "CAPE"
+        and "p/e10" in stacked[ci]
+        and "tr " not in f" {stacked[ci]} "
+        and "excess" not in stacked[ci]
+    ]
+    ecy_cols = [
+        ci for ci in all_cols
+        if "excess" in stacked[ci] and "cape" in stacked[ci] and "yield" in stacked[ci]
+    ]
+
+    if len(date_cols) != 1:
+        audit["schema_mismatches"].append(f"{p.name}:date_col_mismatch:{date_cols}")
+        return (cape_map, ecy_map, audit) if return_audit else (cape_map, ecy_map)
+    if len(cape_cols) != 1:
+        audit["schema_mismatches"].append(f"{p.name}:cape_col_mismatch:{cape_cols}")
+    if len(ecy_cols) != 1:
+        audit["schema_mismatches"].append(f"{p.name}:excess_cape_yield_col_mismatch:{ecy_cols}")
+
+    dt_col = date_cols[0]
+    cape_col = cape_cols[0] if len(cape_cols) == 1 else None
+    ecy_col = ecy_cols[0] if len(ecy_cols) == 1 else None
+
+    for ridx in sorted(rows):
+        if ridx <= hdr_row:
             continue
         rmap = rows[ridx]
-        dt_val = _parse_finite_float(rmap.get(0))
+        dt_val = _parse_finite_float(rmap.get(dt_col))
         if dt_val is None or dt_val < 1946.0 or dt_val > 2027.0:
             continue
         yr = int(math.floor(dt_val))
@@ -593,20 +902,24 @@ def load_shiller_cape_monthly(xls_path):
         ym = f"{yr:04d}-{mo:02d}"
         if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
             continue
-        cv = _parse_finite_float(rmap.get(12))
-        if cv is not None and cv > 0.0:
-            cape_map[ym] = cv
-        ev = _parse_finite_float(rmap.get(16))
-        if ev is not None:
-            ecy_map[ym] = ev
-    return cape_map, ecy_map
+        if cape_col is not None:
+            cv = _parse_finite_float(rmap.get(cape_col))
+            if cv is not None and cv > 0.0:
+                cape_map[ym] = cv
+        if ecy_col is not None:
+            ev = _parse_finite_float(rmap.get(ecy_col))
+            if ev is not None:
+                ecy_map[ym] = ev
+    return (cape_map, ecy_map, audit) if return_audit else (cape_map, ecy_map)
 
 
-def load_treasury_mts_deficit_ratio_12m(json_path):
+def load_treasury_mts_deficit_ratio_12m(json_path, *, return_audit=False):
     """Computes trailing 12-month U.S. Treasury Monthly Treasury Statement (MTS Table 1) deficit/surplus as % of gross outlays (`math.fsum(dfct) / math.fsum(outly) * 100.0`) from Fiscal Data JSON. Matches `classification_desc` month name to `record_calendar_month` and keeps the highest `sequence_number_cd` (current FY `2.x` over prior FY `1.x`). Pure given file."""
     p = Path(json_path)
+    audit = {"file": p.name, "schema_mismatches": [], "months": 0}
     if not p.is_file():
-        return {}
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return ({}, audit) if return_audit else {}
     month_name_to_num = {
         "january": 1,
         "february": 2,
@@ -621,9 +934,17 @@ def load_treasury_mts_deficit_ratio_12m(json_path):
         "november": 11,
         "december": 12,
     }
-    doc = json.loads(p.read_text(encoding="utf-8"))
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        audit["schema_mismatches"].append(f"{p.name}:invalid_json:{exc}")
+        return ({}, audit) if return_audit else {}
+    rows = doc.get("data") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        audit["schema_mismatches"].append(f"{p.name}:missing_data_list")
+        return ({}, audit) if return_audit else {}
     best_by_ym = {}
-    for row in doc.get("data", []):
+    for row in rows:
         cls_name = str(row.get("classification_desc") or "").strip().lower()
         cls_m = month_name_to_num.get(cls_name)
         if cls_m is None:
@@ -670,4 +991,64 @@ def load_treasury_mts_deficit_ratio_12m(json_path):
         sum_outly = math.fsum(win_outly)
         if sum_outly > 0.0:
             out[ym] = (math.fsum(win_dfct) / sum_outly) * 100.0
-    return out
+    audit["months"] = len(out)
+    if not out:
+        audit["schema_mismatches"].append(f"{p.name}:empty_mts_12m_series")
+    return (out, audit) if return_audit else out
+
+
+def load_bls_direct_v1_json(json_path, expected_series_ids, *, return_audit=False):
+    """Parses BLS Public Data API v1 JSON into `{series_id: {YYYY-MM: float}}`, skipping `M13` annual rows and validating `REQUEST_SUCCEEDED` + expected `seriesID` tags. Pure given file."""
+    p = Path(json_path)
+    want_ids = tuple(expected_series_ids)
+    out = {sid: {} for sid in want_ids}
+    audit = {"file": p.name, "schema_mismatches": [], "series_counts": {}}
+    if not p.is_file():
+        audit["schema_mismatches"].append(f"missing_file:{p.name}")
+        return (out, audit) if return_audit else out
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        audit["schema_mismatches"].append(f"{p.name}:invalid_json:{exc}")
+        return (out, audit) if return_audit else out
+    if not isinstance(doc, dict) or doc.get("status") != "REQUEST_SUCCEEDED":
+        audit["schema_mismatches"].append(f"{p.name}:bad_bls_status:{doc.get('status') if isinstance(doc, dict) else type(doc).__name__}")
+        return (out, audit) if return_audit else out
+    series_list = (doc.get("Results") or {}).get("series")
+    if not isinstance(series_list, list):
+        audit["schema_mismatches"].append(f"{p.name}:missing_Results_series_list")
+        return (out, audit) if return_audit else out
+    seen_ids = set()
+    for s_obj in series_list:
+        if not isinstance(s_obj, dict):
+            continue
+        sid = str(s_obj.get("seriesID") or "").strip()
+        if not sid:
+            continue
+        seen_ids.add(sid)
+        if sid not in out:
+            continue
+        for item in s_obj.get("data", []):
+            yr_s = str(item.get("year") or "").strip()
+            per_s = str(item.get("period") or "").strip()
+            if not yr_s.isdigit() or len(yr_s) != 4:
+                continue
+            if per_s == "M13":
+                continue
+            if not (len(per_s) == 3 and per_s.startswith("M") and per_s[1:].isdigit()):
+                audit["schema_mismatches"].append(f"{p.name}:{sid}:unexpected_period:{per_s}")
+                continue
+            mo = int(per_s[1:])
+            if not (1 <= mo <= 12):
+                continue
+            ym = f"{yr_s}-{mo:02d}"
+            if not (WINDOW_START_MONTH <= ym <= WINDOW_END_MONTH):
+                continue
+            fv = _parse_finite_float(item.get("value"))
+            if fv is not None:
+                out[sid][ym] = fv
+    for sid in want_ids:
+        if sid not in seen_ids:
+            audit["schema_mismatches"].append(f"{p.name}:missing_seriesID:{sid}")
+        audit["series_counts"][sid] = len(out[sid])
+    return (out, audit) if return_audit else out
