@@ -7,6 +7,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 - Cached raw HTTP bodies and extracted plain-text dumps under `Final Project/AI-designed Investment Models/Data Downloads/Reference pages/Pages as fetched/` and `Pages as text/` (indexed via `fetch record.tsv` and the round address `.tsv` files listed below).
 - Git-ignored local raw and processed pipeline data under `Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/` and `processed/` (indexed via tracked `Download index.tsv` and `Dataset index.tsv` listed below).
 - `Independent Verification Archive (2026-12-15)/` (`20` sanitized independent verification scripts, extracted inline terminal checks, Layer 4 blind adversarial report, result JSONs, and earlier audit scripts/baselines) — archived in Git history at commit `9ac42aa` (`9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d`) and removed from the working tree on `2026-12-15` to reduce disk space (`git show 9ac42aa:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15)/README.md"`).
+- `Independent Verification Archive (2026-12-15 Option A)/` (`4` sanitized files: `README.md`, `independent_option_a_verifier.py`, `independent_option_a_results.json`, `pre_option_a_audit.json`) — archived in Git history at commit `967087c` (`967087c5fe7d78bf65e7d4a7936b45cbe34a2d3b`) and removed from the working tree on `2026-12-15` to reduce disk space (`git show 967087c:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/README.md"`).
 
 ## Top-level project files and records
 
@@ -186,12 +187,3 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Data pipeline/stages/gated_stages.py` | Gate-enforced stage stubs for Stages 1 through 6 refusing execution until prerequisite gates, verified terms, and locked manifests exist. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/__init__.py` | Unit test package using SIMULATED and MADE-UP fixtures for Data pipeline/. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py` | Comprehensive stdlib unit tests on SIMULATED and MADE-UP fixtures verifying Stage 0 Data pipeline/ modules and every planted fault in Version 4 Section 18. |
-
-## Independent Verification Archive (`Independent Verification Archive (2026-12-15 Option A)/`)
-
-| Path (repository-relative) | Role / Description |
-| :- | :- |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/README.md` | Overview, hygiene sanitization notes (`pre_option_a_audit.json`), SHA-256 inventory, and Git recovery instructions for the Wave 2 Option A independent verification archive. |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/independent_option_a_results.json` | Clean-room zero-import Option A verification and 100% streaming cell-level diff JSON results (`468,858` cell mutations explained, `0` unexplained). |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/independent_option_a_verifier.py` | Clean-room ZERO-IMPORT independent verifier & 100% streaming cell-level diff for Option A fixes. |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/pre_option_a_audit.json` | Pre-Option-A baseline sanity audit JSON (`aligned_dir` local path sanitized to `<REPO_ROOT>`). |
