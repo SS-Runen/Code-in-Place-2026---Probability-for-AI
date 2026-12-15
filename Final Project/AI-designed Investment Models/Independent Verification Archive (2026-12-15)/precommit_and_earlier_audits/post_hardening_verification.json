@@ -1,0 +1,215 @@
+{
+  "macro_and_entries_parity": {
+    "entries_matches_32226b4": true,
+    "entries_sha256": "4cf1e9407994f01bb6e17af341f6758a0e1de0278913742b6391d6c4202a5c10",
+    "macro_nonempty_count_mismatches": {
+      "oecd_cli_index": [
+        2949,
+        6954
+      ],
+      "us_payrolls_12m_pct": [
+        949,
+        971
+      ],
+      "us_unemp_rate": [
+        925,
+        946
+      ]
+    },
+    "us_2025_10_2026_11_deflators": {
+      "2025-10": {
+        "cpi_index_bis": "",
+        "deflation_method_flag": "usd_imf_weo_cpi_loglin_2025",
+        "deflation_tier": "tier2_imf_cpi_interp",
+        "deflator_to_2025_local_factor": "0.99085727"
+      },
+      "2026-11": {
+        "cpi_index_bis": "",
+        "deflation_method_flag": "usd_imf_weo_cpi_loglin_2025",
+        "deflation_tier": "tier2_imf_cpi_interp",
+        "deflator_to_2025_local_factor": "0.95638743"
+      }
+    }
+  },
+  "permutation_invariance_36_cos": {
+    "col_diffs": {},
+    "key_diffs": 0,
+    "row_audit_diffs": 0
+  },
+  "q3_18_m10_recovery": {
+    "earnings_yield_pct": 98.21,
+    "mcap_pct": 98.21,
+    "missing_mcap_by_ym": {
+      "2022-10": 1,
+      "2025-10": 1,
+      "2026-10": 2
+    },
+    "missing_mcap_reasons": {
+      "missing_share_class_count": 2,
+      "sec_xbrl_shares_scale_anomaly": 1,
+      "usd_direct_deflator_2025": 1
+    },
+    "n_rows": 224,
+    "public_float_pct": 86.61,
+    "roa_pct": 99.55
+  },
+  "q3_18_quarterly_medians": {
+    "03": {
+      "median_asset_turnover": 0.641083,
+      "median_operating_margin": 0.024636,
+      "median_roa": 0.020688
+    },
+    "06": {
+      "median_asset_turnover": 0.644564,
+      "median_operating_margin": 0.048416,
+      "median_roa": 0.022528
+    },
+    "09": {
+      "median_asset_turnover": 0.644187,
+      "median_operating_margin": 0.061497,
+      "median_roa": 0.023056
+    },
+    "12": {
+      "median_asset_turnover": 0.638551,
+      "median_operating_margin": 0.044138,
+      "median_roa": 0.021607
+    }
+  },
+  "sec_table": {
+    "ann_short_eps_lt300d": 0,
+    "currencies": {
+      "CNY": 8,
+      "EUR": 4,
+      "HKD": 7,
+      "USD": 4298
+    },
+    "flow_duration_bases": {
+      "12m_annual": 496,
+      "3m_and_ttm_exact": 1247,
+      "3m_only_no_ttm": 110,
+      "none_instant": 2457,
+      "ytd_and_ttm_exact": 3,
+      "ytd_only_no_ttm": 4
+    },
+    "forms": {
+      "10-K": 1284,
+      "10-KT": 9,
+      "10-Q": 2877,
+      "20-F": 44,
+      "40-F": 15,
+      "6-K": 88
+    },
+    "liab_eq_assets": 0,
+    "liab_present": 1707,
+    "record_kinds": {
+      "core_statement": 2304,
+      "dei_public_float": 391,
+      "dei_shares_cover": 1500,
+      "footnote_only": 57,
+      "single_core_fragment": 65
+    },
+    "total_rows": 4317
+  },
+  "split_continuity_us_train": {
+    "events": [
+      {
+        "adj_applied_now": true,
+        "ratio": 1.1369,
+        "sf": 1.228,
+        "split_date": "2020-11-18"
+      },
+      {
+        "adj_applied_now": false,
+        "ratio": 1.0529,
+        "sf": 3.0,
+        "split_date": "2022-07-01"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.9637,
+        "sf": 3.0,
+        "split_date": "2013-06-24"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.7883,
+        "sf": 0.031,
+        "split_date": "2017-08-01"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 1.1668,
+        "sf": 2.0,
+        "split_date": "2010-09-03"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 1.0978,
+        "sf": 2.0,
+        "split_date": "2013-09-27"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.9352,
+        "sf": 5.0,
+        "split_date": "2024-12-20"
+      },
+      {
+        "adj_applied_now": false,
+        "ratio": 0.4588,
+        "sf": 2.0,
+        "split_date": "2010-08-31"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.9067,
+        "sf": 0.125,
+        "split_date": "2014-08-13"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 1.0024,
+        "sf": 1.253,
+        "split_date": "2021-11-08"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 1.2073,
+        "sf": 0.1,
+        "split_date": "2020-12-09"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.9211,
+        "sf": 1.221,
+        "split_date": "2021-07-15"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 1.0445,
+        "sf": 0.3333,
+        "split_date": "2016-04-13"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.6017,
+        "sf": 0.1,
+        "split_date": "2017-10-24"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.8912,
+        "sf": 0.1,
+        "split_date": "2023-04-25"
+      },
+      {
+        "adj_applied_now": true,
+        "ratio": 0.5707,
+        "sf": 0.0833,
+        "split_date": "2026-02-13"
+      }
+    ],
+    "events_with_shares": 16,
+    "jumps_gt_2_5x": 0
+  }
+}

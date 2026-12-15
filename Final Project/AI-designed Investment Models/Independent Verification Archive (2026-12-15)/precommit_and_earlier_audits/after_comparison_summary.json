@@ -1,0 +1,1219 @@
+{
+  "aligned_tier1_train_us_obs": {
+    "after": {
+      "n_masked_2018": 28,
+      "n_obs": 7282,
+      "n_roa": 5260
+    },
+    "before": {
+      "n_masked_2018": 3,
+      "n_obs": 7282,
+      "n_roa": 3638
+    }
+  },
+  "aligned_tier2_train_us_h1": {
+    "after": {
+      "q3_18_cal_month_pct": {
+        "01": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 99.12,
+            "asset_turnover": 94.25,
+            "book_to_market": 97.35,
+            "buyback_yield": 64.6,
+            "debt_to_assets": 78.76,
+            "earnings_yield": 99.12,
+            "fcf_to_assets": 67.7,
+            "fcf_yield": 66.81,
+            "operating_margin": 77.88,
+            "real_2025_usd_mcap_fx": 99.12,
+            "real_2025_usd_public_float": 88.94,
+            "roa": 100.0,
+            "roe": 98.23,
+            "share_issuance_12m": 99.12
+          }
+        },
+        "02": {
+          "n_rows": 227,
+          "pct": {
+            "accruals_to_assets": 99.12,
+            "asset_turnover": 94.27,
+            "book_to_market": 96.92,
+            "buyback_yield": 64.32,
+            "debt_to_assets": 78.41,
+            "earnings_yield": 98.68,
+            "fcf_to_assets": 67.84,
+            "fcf_yield": 66.52,
+            "operating_margin": 77.97,
+            "real_2025_usd_mcap_fx": 99.12,
+            "real_2025_usd_public_float": 88.55,
+            "roa": 100.0,
+            "roe": 98.24,
+            "share_issuance_12m": 99.12
+          }
+        },
+        "03": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 98.67,
+            "asset_turnover": 93.78,
+            "book_to_market": 95.11,
+            "buyback_yield": 63.56,
+            "debt_to_assets": 75.11,
+            "earnings_yield": 97.33,
+            "fcf_to_assets": 67.11,
+            "fcf_yield": 64.89,
+            "operating_margin": 80.0,
+            "real_2025_usd_mcap_fx": 97.78,
+            "real_2025_usd_public_float": 88.44,
+            "roa": 99.56,
+            "roe": 97.78,
+            "share_issuance_12m": 97.78
+          }
+        },
+        "04": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 98.67,
+            "asset_turnover": 93.78,
+            "book_to_market": 95.11,
+            "buyback_yield": 63.11,
+            "debt_to_assets": 74.67,
+            "earnings_yield": 97.33,
+            "fcf_to_assets": 67.11,
+            "fcf_yield": 64.89,
+            "operating_margin": 80.0,
+            "real_2025_usd_mcap_fx": 97.78,
+            "real_2025_usd_public_float": 88.44,
+            "roa": 99.56,
+            "roe": 97.78,
+            "share_issuance_12m": 97.78
+          }
+        },
+        "05": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 98.67,
+            "asset_turnover": 93.78,
+            "book_to_market": 96.0,
+            "buyback_yield": 63.56,
+            "debt_to_assets": 75.11,
+            "earnings_yield": 98.22,
+            "fcf_to_assets": 66.67,
+            "fcf_yield": 65.33,
+            "operating_margin": 80.0,
+            "real_2025_usd_mcap_fx": 98.67,
+            "real_2025_usd_public_float": 88.0,
+            "roa": 99.56,
+            "roe": 97.78,
+            "share_issuance_12m": 98.67
+          }
+        },
+        "06": {
+          "n_rows": 224,
+          "pct": {
+            "accruals_to_assets": 98.66,
+            "asset_turnover": 94.2,
+            "book_to_market": 95.54,
+            "buyback_yield": 62.95,
+            "debt_to_assets": 76.34,
+            "earnings_yield": 97.77,
+            "fcf_to_assets": 66.52,
+            "fcf_yield": 64.73,
+            "operating_margin": 80.36,
+            "real_2025_usd_mcap_fx": 98.21,
+            "real_2025_usd_public_float": 87.95,
+            "roa": 99.55,
+            "roe": 97.77,
+            "share_issuance_12m": 98.21
+          }
+        },
+        "07": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 98.22,
+            "asset_turnover": 93.33,
+            "book_to_market": 95.56,
+            "buyback_yield": 63.11,
+            "debt_to_assets": 75.56,
+            "earnings_yield": 97.78,
+            "fcf_to_assets": 66.22,
+            "fcf_yield": 64.89,
+            "operating_margin": 79.56,
+            "real_2025_usd_mcap_fx": 98.22,
+            "real_2025_usd_public_float": 88.0,
+            "roa": 99.11,
+            "roe": 97.33,
+            "share_issuance_12m": 98.22
+          }
+        },
+        "08": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 98.23,
+            "asset_turnover": 93.36,
+            "book_to_market": 95.13,
+            "buyback_yield": 63.27,
+            "debt_to_assets": 75.22,
+            "earnings_yield": 97.79,
+            "fcf_to_assets": 66.37,
+            "fcf_yield": 64.6,
+            "operating_margin": 79.65,
+            "real_2025_usd_mcap_fx": 98.23,
+            "real_2025_usd_public_float": 87.61,
+            "roa": 99.12,
+            "roe": 97.35,
+            "share_issuance_12m": 98.23
+          }
+        },
+        "09": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 97.79,
+            "asset_turnover": 93.36,
+            "book_to_market": 95.58,
+            "buyback_yield": 62.83,
+            "debt_to_assets": 76.55,
+            "earnings_yield": 97.35,
+            "fcf_to_assets": 65.93,
+            "fcf_yield": 64.16,
+            "operating_margin": 79.65,
+            "real_2025_usd_mcap_fx": 98.23,
+            "real_2025_usd_public_float": 87.61,
+            "roa": 99.12,
+            "roe": 98.23,
+            "share_issuance_12m": 98.23
+          }
+        },
+        "10": {
+          "n_rows": 224,
+          "pct": {
+            "accruals_to_assets": 97.77,
+            "asset_turnover": 93.3,
+            "book_to_market": 95.54,
+            "buyback_yield": 62.95,
+            "debt_to_assets": 76.79,
+            "earnings_yield": 97.32,
+            "fcf_to_assets": 66.52,
+            "fcf_yield": 64.73,
+            "operating_margin": 79.46,
+            "real_2025_usd_mcap_fx": 85.71,
+            "real_2025_usd_public_float": 76.34,
+            "roa": 99.11,
+            "roe": 98.21,
+            "share_issuance_12m": 98.21
+          }
+        },
+        "11": {
+          "n_rows": 196,
+          "pct": {
+            "accruals_to_assets": 98.98,
+            "asset_turnover": 94.39,
+            "book_to_market": 96.43,
+            "buyback_yield": 63.27,
+            "debt_to_assets": 77.55,
+            "earnings_yield": 98.47,
+            "fcf_to_assets": 66.84,
+            "fcf_yield": 65.31,
+            "operating_margin": 80.61,
+            "real_2025_usd_mcap_fx": 98.98,
+            "real_2025_usd_public_float": 87.76,
+            "roa": 100.0,
+            "roe": 97.96,
+            "share_issuance_12m": 98.47
+          }
+        },
+        "12": {
+          "n_rows": 198,
+          "pct": {
+            "accruals_to_assets": 99.49,
+            "asset_turnover": 93.94,
+            "book_to_market": 96.46,
+            "buyback_yield": 63.13,
+            "debt_to_assets": 77.78,
+            "earnings_yield": 98.48,
+            "fcf_to_assets": 67.17,
+            "fcf_yield": 65.66,
+            "operating_margin": 77.78,
+            "real_2025_usd_mcap_fx": 98.99,
+            "real_2025_usd_public_float": 87.88,
+            "roa": 100.0,
+            "roe": 97.98,
+            "share_issuance_12m": 98.99
+          }
+        }
+      },
+      "q3_18_quarterly_sawtooth_medians": {
+        "03": {
+          "median_asset_turnover": 0.641083,
+          "median_operating_margin": 0.024636,
+          "median_roa": 0.020688,
+          "n_asset_turnover": 211,
+          "n_operating_margin": 180,
+          "n_roa": 224
+        },
+        "06": {
+          "median_asset_turnover": 0.644564,
+          "median_operating_margin": 0.048416,
+          "median_roa": 0.022528,
+          "n_asset_turnover": 211,
+          "n_operating_margin": 180,
+          "n_roa": 223
+        },
+        "09": {
+          "median_asset_turnover": 0.649037,
+          "median_operating_margin": 0.061779,
+          "median_roa": 0.023471,
+          "n_asset_turnover": 211,
+          "n_operating_margin": 180,
+          "n_roa": 224
+        },
+        "12": {
+          "median_asset_turnover": 0.638551,
+          "median_operating_margin": 0.044138,
+          "median_roa": 0.021607,
+          "n_asset_turnover": 186,
+          "n_operating_margin": 154,
+          "n_roa": 198
+        }
+      },
+      "quadrant_pct": {
+        "Q1_18": {
+          "n_rows": 4606,
+          "pct": {
+            "accruals_to_assets": 44.77,
+            "asset_turnover": 42.23,
+            "book_to_market": 50.98,
+            "buyback_yield": 32.81,
+            "debt_to_assets": 35.63,
+            "earnings_yield": 53.78,
+            "fcf_to_assets": 32.76,
+            "fcf_yield": 34.8,
+            "operating_margin": 39.41,
+            "real_2025_usd_mcap_fx": 53.71,
+            "real_2025_usd_public_float": 44.4,
+            "roa": 50.07,
+            "roe": 54.28,
+            "share_issuance_12m": 47.26
+          }
+        },
+        "Q1_22": {
+          "n_rows": 5974,
+          "pct": {
+            "accruals_to_assets": 57.21,
+            "asset_turnover": 54.47,
+            "book_to_market": 61.58,
+            "buyback_yield": 39.47,
+            "debt_to_assets": 45.26,
+            "earnings_yield": 64.23,
+            "fcf_to_assets": 41.16,
+            "fcf_yield": 42.58,
+            "operating_margin": 48.88,
+            "real_2025_usd_mcap_fx": 64.16,
+            "real_2025_usd_public_float": 55.31,
+            "roa": 61.5,
+            "roe": 64.33,
+            "share_issuance_12m": 59.17
+          }
+        },
+        "Q3_18": {
+          "n_rows": 2647,
+          "pct": {
+            "accruals_to_assets": 98.6,
+            "asset_turnover": 93.8,
+            "book_to_market": 95.88,
+            "buyback_yield": 63.39,
+            "debt_to_assets": 76.46,
+            "earnings_yield": 97.96,
+            "fcf_to_assets": 66.83,
+            "fcf_yield": 65.21,
+            "operating_margin": 79.41,
+            "real_2025_usd_mcap_fx": 97.39,
+            "real_2025_usd_public_float": 87.12,
+            "roa": 99.55,
+            "roe": 97.88,
+            "share_issuance_12m": 98.41
+          }
+        },
+        "Q3_22": {
+          "n_rows": 1279,
+          "pct": {
+            "accruals_to_assets": 97.97,
+            "asset_turnover": 91.87,
+            "book_to_market": 94.45,
+            "buyback_yield": 65.21,
+            "debt_to_assets": 75.22,
+            "earnings_yield": 96.4,
+            "fcf_to_assets": 64.11,
+            "fcf_yield": 61.45,
+            "operating_margin": 78.03,
+            "real_2025_usd_mcap_fx": 95.31,
+            "real_2025_usd_public_float": 81.94,
+            "roa": 99.06,
+            "roe": 97.65,
+            "share_issuance_12m": 97.5
+          }
+        }
+      }
+    },
+    "before": {
+      "q3_18_cal_month_pct": {
+        "01": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 77.88,
+            "asset_turnover": 72.57,
+            "book_to_market": 75.66,
+            "buyback_yield": 45.58,
+            "debt_to_assets": 59.29,
+            "earnings_yield": 74.78,
+            "fcf_to_assets": 52.65,
+            "fcf_yield": 49.12,
+            "operating_margin": 58.41,
+            "real_2025_usd_mcap_fx": 94.25,
+            "real_2025_usd_public_float": 5.31,
+            "roa": 78.32,
+            "roe": 76.55,
+            "share_issuance_12m": 93.81
+          }
+        },
+        "02": {
+          "n_rows": 227,
+          "pct": {
+            "accruals_to_assets": 27.75,
+            "asset_turnover": 27.75,
+            "book_to_market": 26.87,
+            "buyback_yield": 4.41,
+            "debt_to_assets": 14.54,
+            "earnings_yield": 26.87,
+            "fcf_to_assets": 21.15,
+            "fcf_yield": 18.94,
+            "operating_margin": 27.31,
+            "real_2025_usd_mcap_fx": 96.48,
+            "real_2025_usd_public_float": 5.73,
+            "roa": 27.75,
+            "roe": 27.75,
+            "share_issuance_12m": 96.48
+          }
+        },
+        "03": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 70.67,
+            "asset_turnover": 68.44,
+            "book_to_market": 66.67,
+            "buyback_yield": 0.89,
+            "debt_to_assets": 53.78,
+            "earnings_yield": 23.56,
+            "fcf_to_assets": 47.56,
+            "fcf_yield": 9.78,
+            "operating_margin": 65.78,
+            "real_2025_usd_mcap_fx": 74.22,
+            "real_2025_usd_public_float": 13.33,
+            "roa": 71.56,
+            "roe": 71.11,
+            "share_issuance_12m": 72.89
+          }
+        },
+        "04": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 34.22,
+            "asset_turnover": 33.78,
+            "book_to_market": 32.0,
+            "buyback_yield": 0.89,
+            "debt_to_assets": 20.89,
+            "earnings_yield": 22.67,
+            "fcf_to_assets": 24.0,
+            "fcf_yield": 9.33,
+            "operating_margin": 35.11,
+            "real_2025_usd_mcap_fx": 83.56,
+            "real_2025_usd_public_float": 12.89,
+            "roa": 34.22,
+            "roe": 35.11,
+            "share_issuance_12m": 83.11
+          }
+        },
+        "05": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 16.44,
+            "asset_turnover": 16.44,
+            "book_to_market": 15.11,
+            "buyback_yield": 1.33,
+            "debt_to_assets": 10.67,
+            "earnings_yield": 26.22,
+            "fcf_to_assets": 12.89,
+            "fcf_yield": 9.33,
+            "operating_margin": 17.33,
+            "real_2025_usd_mcap_fx": 96.0,
+            "real_2025_usd_public_float": 12.44,
+            "roa": 16.44,
+            "roe": 16.89,
+            "share_issuance_12m": 96.0
+          }
+        },
+        "06": {
+          "n_rows": 224,
+          "pct": {
+            "accruals_to_assets": 33.04,
+            "asset_turnover": 29.91,
+            "book_to_market": 31.7,
+            "buyback_yield": 3.57,
+            "debt_to_assets": 21.43,
+            "earnings_yield": 26.34,
+            "fcf_to_assets": 26.79,
+            "fcf_yield": 12.95,
+            "operating_margin": 37.05,
+            "real_2025_usd_mcap_fx": 39.73,
+            "real_2025_usd_public_float": 64.73,
+            "roa": 34.38,
+            "roe": 34.82,
+            "share_issuance_12m": 39.73
+          }
+        },
+        "07": {
+          "n_rows": 225,
+          "pct": {
+            "accruals_to_assets": 21.33,
+            "asset_turnover": 18.22,
+            "book_to_market": 20.44,
+            "buyback_yield": 3.11,
+            "debt_to_assets": 12.89,
+            "earnings_yield": 26.67,
+            "fcf_to_assets": 19.11,
+            "fcf_yield": 12.44,
+            "operating_margin": 20.89,
+            "real_2025_usd_mcap_fx": 72.89,
+            "real_2025_usd_public_float": 68.0,
+            "roa": 21.33,
+            "roe": 22.22,
+            "share_issuance_12m": 72.89
+          }
+        },
+        "08": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 15.04,
+            "asset_turnover": 15.04,
+            "book_to_market": 13.72,
+            "buyback_yield": 3.54,
+            "debt_to_assets": 8.85,
+            "earnings_yield": 27.43,
+            "fcf_to_assets": 14.16,
+            "fcf_yield": 11.95,
+            "operating_margin": 15.04,
+            "real_2025_usd_mcap_fx": 93.81,
+            "real_2025_usd_public_float": 67.7,
+            "roa": 15.04,
+            "roe": 15.04,
+            "share_issuance_12m": 93.36
+          }
+        },
+        "09": {
+          "n_rows": 226,
+          "pct": {
+            "accruals_to_assets": 77.43,
+            "asset_turnover": 73.89,
+            "book_to_market": 74.78,
+            "buyback_yield": 7.96,
+            "debt_to_assets": 58.41,
+            "earnings_yield": 31.86,
+            "fcf_to_assets": 54.42,
+            "fcf_yield": 17.7,
+            "operating_margin": 69.91,
+            "real_2025_usd_mcap_fx": 82.74,
+            "real_2025_usd_public_float": 50.0,
+            "roa": 79.2,
+            "roe": 78.32,
+            "share_issuance_12m": 82.3
+          }
+        },
+        "10": {
+          "n_rows": 224,
+          "pct": {
+            "accruals_to_assets": 38.39,
+            "asset_turnover": 36.61,
+            "book_to_market": 37.5,
+            "buyback_yield": 6.25,
+            "debt_to_assets": 24.55,
+            "earnings_yield": 30.8,
+            "fcf_to_assets": 27.68,
+            "fcf_yield": 15.62,
+            "operating_margin": 35.71,
+            "real_2025_usd_mcap_fx": 78.57,
+            "real_2025_usd_public_float": 42.41,
+            "roa": 39.29,
+            "roe": 40.18,
+            "share_issuance_12m": 90.18
+          }
+        },
+        "11": {
+          "n_rows": 196,
+          "pct": {
+            "accruals_to_assets": 20.41,
+            "asset_turnover": 17.35,
+            "book_to_market": 18.37,
+            "buyback_yield": 2.55,
+            "debt_to_assets": 12.24,
+            "earnings_yield": 32.65,
+            "fcf_to_assets": 16.33,
+            "fcf_yield": 13.27,
+            "operating_margin": 17.86,
+            "real_2025_usd_mcap_fx": 96.94,
+            "real_2025_usd_public_float": 55.61,
+            "roa": 20.41,
+            "roe": 19.39,
+            "share_issuance_12m": 96.43
+          }
+        },
+        "12": {
+          "n_rows": 198,
+          "pct": {
+            "accruals_to_assets": 88.89,
+            "asset_turnover": 83.33,
+            "book_to_market": 85.86,
+            "buyback_yield": 53.54,
+            "debt_to_assets": 67.17,
+            "earnings_yield": 81.82,
+            "fcf_to_assets": 59.6,
+            "fcf_yield": 53.03,
+            "operating_margin": 67.68,
+            "real_2025_usd_mcap_fx": 94.95,
+            "real_2025_usd_public_float": 8.08,
+            "roa": 89.39,
+            "roe": 87.37,
+            "share_issuance_12m": 94.44
+          }
+        }
+      },
+      "q3_18_quarterly_sawtooth_medians": {
+        "03": {
+          "median_asset_turnover": 0.169774,
+          "median_roa": 0.003699,
+          "n_asset_turnover": 154,
+          "n_roa": 161
+        },
+        "06": {
+          "median_asset_turnover": 0.553484,
+          "median_roa": 0.014609,
+          "n_asset_turnover": 67,
+          "n_roa": 77
+        },
+        "09": {
+          "median_asset_turnover": 0.475422,
+          "median_roa": 0.01647,
+          "n_asset_turnover": 167,
+          "n_roa": 179
+        },
+        "12": {
+          "median_asset_turnover": 0.475422,
+          "median_roa": 0.01306,
+          "n_asset_turnover": 165,
+          "n_roa": 177
+        }
+      },
+      "quadrant_pct": {
+        "Q1_18": {
+          "n_rows": 4606,
+          "pct": {
+            "accruals_to_assets": 14.13,
+            "asset_turnover": 13.27,
+            "book_to_market": 16.96,
+            "buyback_yield": 7.84,
+            "debt_to_assets": 10.14,
+            "earnings_yield": 35.52,
+            "fcf_to_assets": 11.88,
+            "fcf_yield": 10.59,
+            "operating_margin": 20.71,
+            "real_2025_usd_mcap_fx": 39.36,
+            "real_2025_usd_public_float": 15.96,
+            "roa": 15.91,
+            "roe": 18.15,
+            "share_issuance_12m": 34.24
+          }
+        },
+        "Q1_22": {
+          "n_rows": 5974,
+          "pct": {
+            "accruals_to_assets": 19.85,
+            "asset_turnover": 18.68,
+            "book_to_market": 21.76,
+            "buyback_yield": 8.39,
+            "debt_to_assets": 14.3,
+            "earnings_yield": 36.47,
+            "fcf_to_assets": 15.8,
+            "fcf_yield": 12.45,
+            "operating_margin": 24.42,
+            "real_2025_usd_mcap_fx": 48.91,
+            "real_2025_usd_public_float": 21.04,
+            "roa": 21.23,
+            "roe": 22.9,
+            "share_issuance_12m": 44.79
+          }
+        },
+        "Q3_18": {
+          "n_rows": 2647,
+          "pct": {
+            "accruals_to_assets": 43.26,
+            "asset_turnover": 40.95,
+            "book_to_market": 41.37,
+            "buyback_yield": 10.8,
+            "debt_to_assets": 30.22,
+            "earnings_yield": 35.55,
+            "fcf_to_assets": 31.24,
+            "fcf_yield": 19.19,
+            "operating_margin": 38.95,
+            "real_2025_usd_mcap_fx": 83.45,
+            "real_2025_usd_public_float": 33.85,
+            "roa": 43.75,
+            "roe": 43.56,
+            "share_issuance_12m": 84.1
+          }
+        },
+        "Q3_22": {
+          "n_rows": 1279,
+          "pct": {
+            "accruals_to_assets": 47.62,
+            "asset_turnover": 45.27,
+            "book_to_market": 45.04,
+            "buyback_yield": 11.57,
+            "debt_to_assets": 32.37,
+            "earnings_yield": 31.12,
+            "fcf_to_assets": 33.78,
+            "fcf_yield": 19.78,
+            "operating_margin": 41.2,
+            "real_2025_usd_mcap_fx": 85.85,
+            "real_2025_usd_public_float": 29.16,
+            "roa": 48.63,
+            "roe": 48.55,
+            "share_issuance_12m": 87.96
+          }
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "miss_sec_fund_family": {
+      "after": null,
+      "before": null
+    },
+    "n_min30_families_by_horizon": {
+      "after": {
+        "h1": 15,
+        "h12": 13,
+        "h36": 13,
+        "h60": 13
+      },
+      "before": {
+        "h1": 15,
+        "h12": 13,
+        "h36": 13,
+        "h60": 13
+      }
+    },
+    "sec_aligned_quality_audit": {
+      "aligned_family_columns": {
+        "cash_flow": [
+          "fcf_to_assets",
+          "accruals_to_assets",
+          "fcf_yield"
+        ],
+        "earnings_yield": [
+          "earnings_yield"
+        ],
+        "efficiency": [
+          "asset_turnover"
+        ],
+        "growth_reinvestment": [
+          "revenue_growth_12m",
+          "asset_growth_12m",
+          "capex_to_assets"
+        ],
+        "leverage_liquidity": [
+          "debt_to_assets",
+          "current_ratio",
+          "cash_to_assets",
+          "net_debt_to_assets"
+        ],
+        "profitability": [
+          "roa",
+          "roe",
+          "operating_margin",
+          "gross_profitability"
+        ],
+        "shares_payouts": [
+          "share_issuance_12m",
+          "buyback_yield",
+          "real_2025_usd_mcap_fx"
+        ],
+        "valuation_book": [
+          "book_to_market"
+        ]
+      },
+      "by_quadrant_us_h1": {
+        "Q1_18": {
+          "families": {
+            "cash_flow": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 47.79
+            },
+            "earnings_yield": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 53.78
+            },
+            "efficiency": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 42.23
+            },
+            "growth_reinvestment": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 50.13
+            },
+            "leverage_liquidity": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 50.46
+            },
+            "profitability": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 55.45
+            },
+            "shares_payouts": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 53.71
+            },
+            "valuation_book": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 50.98
+            }
+          },
+          "n_us_h1_rows": 4606
+        },
+        "Q1_22": {
+          "families": {
+            "cash_flow": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 59.54
+            },
+            "earnings_yield": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 64.23
+            },
+            "efficiency": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 54.47
+            },
+            "growth_reinvestment": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 61.55
+            },
+            "leverage_liquidity": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 61.8
+            },
+            "profitability": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 65.65
+            },
+            "shares_payouts": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 64.16
+            },
+            "valuation_book": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 61.58
+            }
+          },
+          "n_us_h1_rows": 5974
+        },
+        "Q3_18": {
+          "families": {
+            "cash_flow": {
+              "n_companies": 33,
+              "row_nonmissing_pct": 98.6
+            },
+            "earnings_yield": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 97.96
+            },
+            "efficiency": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 93.8
+            },
+            "growth_reinvestment": {
+              "n_companies": 33,
+              "row_nonmissing_pct": 99.55
+            },
+            "leverage_liquidity": {
+              "n_companies": 33,
+              "row_nonmissing_pct": 99.55
+            },
+            "profitability": {
+              "n_companies": 33,
+              "row_nonmissing_pct": 99.55
+            },
+            "shares_payouts": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 98.45
+            },
+            "valuation_book": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 95.88
+            }
+          },
+          "n_us_h1_rows": 2647
+        },
+        "Q3_22": {
+          "families": {
+            "cash_flow": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 97.97
+            },
+            "earnings_yield": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 96.4
+            },
+            "efficiency": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 91.87
+            },
+            "growth_reinvestment": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 99.06
+            },
+            "leverage_liquidity": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 99.06
+            },
+            "profitability": {
+              "n_companies": 32,
+              "row_nonmissing_pct": 99.06
+            },
+            "shares_payouts": {
+              "n_companies": 31,
+              "row_nonmissing_pct": 97.5
+            },
+            "valuation_book": {
+              "n_companies": 30,
+              "row_nonmissing_pct": 94.45
+            }
+          },
+          "n_us_h1_rows": 1279
+        }
+      },
+      "q3_18_calendar_month_min_max_pct": {
+        "book_to_market": {
+          "max_month": "01",
+          "max_pct": 97.35,
+          "min_month": "03",
+          "min_pct": 95.11,
+          "spread_pp": 2.24
+        },
+        "earnings_yield": {
+          "max_month": "01",
+          "max_pct": 99.12,
+          "min_month": "10",
+          "min_pct": 97.32,
+          "spread_pp": 1.8
+        },
+        "real_2025_usd_public_float": {
+          "max_month": "01",
+          "max_pct": 88.94,
+          "min_month": "10",
+          "min_pct": 76.34,
+          "spread_pp": 12.6
+        },
+        "roa": {
+          "max_month": "12",
+          "max_pct": 100.0,
+          "min_month": "07",
+          "min_pct": 99.11,
+          "spread_pp": 0.89
+        }
+      }
+    },
+    "stage3_us_sec_covered_scope": {
+      "after": {
+        "failure_reason": "",
+        "n_companies": 15,
+        "n_rows": 658,
+        "passes_floor_15": true
+      },
+      "before": {
+        "failure_reason": "",
+        "n_companies": 15,
+        "n_rows": 188,
+        "passes_floor_15": true
+      }
+    },
+    "suite_c_sec_missingness": {},
+    "suite_d_comparison": {
+      "cross_market_tw_us": {
+        "company_split": {
+          "after_best": "M2a_hybrid_lin_m_mlp8_w",
+          "after_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "before_best": "M2a_hybrid_lin_m_mlp8_w",
+          "before_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "models_ipw_joint_3a": {
+            "M0_intercept": {
+              "after": 0.8822206087037033,
+              "before": 0.8822206087037033,
+              "delta": 0.0
+            },
+            "M0_ridge10": {
+              "after": 0.9212010830660563,
+              "before": 0.9212010830660563,
+              "delta": 0.0
+            },
+            "M1a_pred_heterosk_lagw": {
+              "after": 0.9408625236168172,
+              "before": 0.9408625236168172,
+              "delta": 0.0
+            },
+            "M1b_pred_heterosk_multi": {
+              "after": 0.9407311010385224,
+              "before": 0.9407311010385224,
+              "delta": 0.0
+            },
+            "M2a_hybrid_lin_m_mlp8_w": {
+              "after": 0.9868011006230832,
+              "before": 0.9868011006230832,
+              "delta": 0.0
+            },
+            "M2b_full_mlp8_heterosk": {
+              "after": 0.9854148769184211,
+              "before": 0.9854148769184211,
+              "delta": 0.0
+            },
+            "M2c_full_mlp8_homosk": {
+              "after": 0.9663279920377199,
+              "before": 0.9663279920377199,
+              "delta": 0.0
+            },
+            "M3_pred_heterosk_hurdle_log_t": {
+              "after": 0.9633438354008435,
+              "before": 0.9633438354008435,
+              "delta": 0.0
+            },
+            "M4_factorized_joint_t": {
+              "after": 1.0795933484728704,
+              "before": 1.0795933484728704,
+              "delta": 0.0
+            }
+          }
+        },
+        "purged_time_block": {
+          "after_best": "M2a_hybrid_lin_m_mlp8_w",
+          "after_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "before_best": "M2a_hybrid_lin_m_mlp8_w",
+          "before_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "models_ipw_joint_3a": {
+            "M0_intercept": {
+              "after": 0.8755178041552226,
+              "before": 0.8755178041552226,
+              "delta": 0.0
+            },
+            "M0_ridge10": {
+              "after": 0.8999427734903563,
+              "before": 0.8999427734903563,
+              "delta": 0.0
+            },
+            "M1a_pred_heterosk_lagw": {
+              "after": 0.9223435615329683,
+              "before": 0.9223435615329683,
+              "delta": 0.0
+            },
+            "M1b_pred_heterosk_multi": {
+              "after": 0.9200858688584668,
+              "before": 0.9200858688584668,
+              "delta": 0.0
+            },
+            "M2a_hybrid_lin_m_mlp8_w": {
+              "after": 0.9798424542853197,
+              "before": 0.9798424542853197,
+              "delta": 0.0
+            },
+            "M2b_full_mlp8_heterosk": {
+              "after": 0.9787694546907887,
+              "before": 0.9787694546907887,
+              "delta": 0.0
+            },
+            "M2c_full_mlp8_homosk": {
+              "after": 0.9577797535463864,
+              "before": 0.9577797535463864,
+              "delta": 0.0
+            },
+            "M3_pred_heterosk_hurdle_log_t": {
+              "after": 0.9556997390296937,
+              "before": 0.9556997390296937,
+              "delta": 0.0
+            },
+            "M4_factorized_joint_t": {
+              "after": 1.0583425334589234,
+              "before": 1.0583425334589234,
+              "delta": 0.0
+            }
+          }
+        }
+      },
+      "tw_only": {
+        "company_split": {
+          "after_best": "M2b_full_mlp8_heterosk",
+          "after_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "before_best": "M2b_full_mlp8_heterosk",
+          "before_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "models_ipw_joint_3a": {
+            "M0_intercept": {
+              "after": 0.9706073627910252,
+              "before": 0.9706073627910252,
+              "delta": 0.0
+            },
+            "M0_ridge10": {
+              "after": 1.0159863419719162,
+              "before": 1.0159863419719162,
+              "delta": 0.0
+            },
+            "M1a_pred_heterosk_lagw": {
+              "after": 1.036574678965544,
+              "before": 1.036574678965544,
+              "delta": 0.0
+            },
+            "M1b_pred_heterosk_multi": {
+              "after": 1.0386455731588837,
+              "before": 1.0386455731588837,
+              "delta": 0.0
+            },
+            "M2a_hybrid_lin_m_mlp8_w": {
+              "after": 1.0650486007977953,
+              "before": 1.0650486007977953,
+              "delta": 0.0
+            },
+            "M2b_full_mlp8_heterosk": {
+              "after": 1.0654123850618993,
+              "before": 1.0654123850618993,
+              "delta": 0.0
+            },
+            "M2c_full_mlp8_homosk": {
+              "after": 1.0446157718979847,
+              "before": 1.0446157718979847,
+              "delta": 0.0
+            },
+            "M3_pred_heterosk_hurdle_log_t": {
+              "after": 1.0441124240254656,
+              "before": 1.0441124240254656,
+              "delta": 0.0
+            },
+            "M4_factorized_joint_t": {
+              "after": 1.1865495960804848,
+              "before": 1.1865495960804848,
+              "delta": 0.0
+            }
+          }
+        },
+        "purged_time_block": {
+          "after_best": "M2a_hybrid_lin_m_mlp8_w",
+          "after_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "before_best": "M2a_hybrid_lin_m_mlp8_w",
+          "before_winner": "M2a_hybrid_lin_m_mlp8_w",
+          "models_ipw_joint_3a": {
+            "M0_intercept": {
+              "after": 0.9524035938523647,
+              "before": 0.9524035938523647,
+              "delta": 0.0
+            },
+            "M0_ridge10": {
+              "after": 0.9825742927402651,
+              "before": 0.9825742927402651,
+              "delta": 0.0
+            },
+            "M1a_pred_heterosk_lagw": {
+              "after": 1.0053224809397259,
+              "before": 1.0053224809397259,
+              "delta": 0.0
+            },
+            "M1b_pred_heterosk_multi": {
+              "after": 1.0036671777630275,
+              "before": 1.0036671777630275,
+              "delta": 0.0
+            },
+            "M2a_hybrid_lin_m_mlp8_w": {
+              "after": 1.0320727480614695,
+              "before": 1.0320727480614695,
+              "delta": 0.0
+            },
+            "M2b_full_mlp8_heterosk": {
+              "after": 0.9918034133284516,
+              "before": 0.9918034133284516,
+              "delta": 0.0
+            },
+            "M2c_full_mlp8_homosk": {
+              "after": 0.9736442708406746,
+              "before": 0.9736442708406746,
+              "delta": 0.0
+            },
+            "M3_pred_heterosk_hurdle_log_t": {
+              "after": 1.0134369695938588,
+              "before": 1.0134369695938588,
+              "delta": 0.0
+            },
+            "M4_factorized_joint_t": {
+              "after": 1.1568157656941194,
+              "before": 1.1568157656941194,
+              "delta": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "macro_parity": {
+    "checked_cols": 16,
+    "count_mismatch_count": 0,
+    "digest_matches_nul": 0,
+    "digest_matches_raw": 0,
+    "entries_file_matches_32226b4": true,
+    "entries_file_sha256": "4cf1e9407994f01bb6e17af341f6758a0e1de0278913742b6391d6c4202a5c10",
+    "macro_file_matches_32226b4": true,
+    "macro_file_sha256": "5a33a02ba728486c1a3446f8a7745e5c2a88958f8c226ecb06526a0f9ea6b4fc"
+  },
+  "sec_fundamentals_train": {
+    "after": {
+      "ann_with_eps_12m": 442,
+      "core_bs_is_rows": 2280,
+      "filed_gt_pe_plus_180d": 673,
+      "flow_duration_bases": {
+        "12m_annual": 496,
+        "3m_and_ttm_exact": 1201,
+        "3m_only_no_ttm": 104,
+        "none_instant": 2428
+      },
+      "max_span_days": 371,
+      "non_core_rows": 1949,
+      "nonempty_asset_growth_12m": 1984,
+      "nonempty_revenue_growth_12m": 1407,
+      "nonempty_share_issuance_12m": 3353,
+      "pre2019_with_filed_gt_2018": 104,
+      "record_kinds": {
+        "core_statement": 2229,
+        "dei_public_float": 391,
+        "dei_shares_cover": 1500,
+        "footnote_only": 56,
+        "single_core_fragment": 53
+      },
+      "total_rows": 4229
+    },
+    "before": {
+      "ann_with_eps_12m": 454,
+      "ann_with_eps_short_lt300d": 450,
+      "core_bs_is_rows": 2794,
+      "filed_gt_pe_plus_180d": 2975,
+      "max_span_days": 4231,
+      "non_core_rows": 1838,
+      "nonempty_asset_growth_12m": 1910,
+      "nonempty_revenue_growth_12m": 1722,
+      "nonempty_share_issuance_12m": 3306,
+      "pre2019_with_filed_gt_2018": 397,
+      "total_rows": 4632
+    }
+  }
+}

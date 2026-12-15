@@ -1,0 +1,65 @@
+{
+  "macro_agencies_live_spot_check": {
+    "bls_api_v1_live": {
+      "checks": 11,
+      "http_status": 200,
+      "matches": 11,
+      "max_abs_err": 5e-05
+    },
+    "fed_h15_3m_cmt_live": {
+      "checks": 4,
+      "http_status": 200,
+      "matches": 4,
+      "max_abs_err": 0.0,
+      "total_live_obs": 543
+    },
+    "imf_datamapper_euro_live": {
+      "checks": 4,
+      "http_status": 200,
+      "matches": 4,
+      "max_abs_err": 0.0
+    },
+    "oecd_sdmx_cli_live": {
+      "checks": 12,
+      "http_status": 200,
+      "live_rows_2025_plus": 69,
+      "matches": 12,
+      "max_abs_err": 4e-05
+    }
+  },
+  "schema_version": "independent_layer3_external_ground_truth_v1",
+  "sec_edgar_live_spot_check": {
+    "samples": [
+      {
+        "aligned_rows": 162,
+        "historical_fact_checks": 448,
+        "historical_fact_matches": 448,
+        "http_status": 200,
+        "match_rate_pct": 100.0,
+        "max_rel_err": 0.0,
+        "post_2026_12_11_live_obs_count": 0,
+        "sample_label": "us_cik_sample_0"
+      },
+      {
+        "aligned_rows": 106,
+        "historical_fact_checks": 295,
+        "historical_fact_matches": 295,
+        "http_status": 200,
+        "match_rate_pct": 100.0,
+        "max_rel_err": 0.0,
+        "post_2026_12_11_live_obs_count": 0,
+        "sample_label": "us_cik_sample_1"
+      },
+      {
+        "aligned_rows": 162,
+        "historical_fact_checks": 449,
+        "historical_fact_matches": 449,
+        "http_status": 200,
+        "match_rate_pct": 100.0,
+        "max_rel_err": 0.0,
+        "post_2026_12_11_live_obs_count": 0,
+        "sample_label": "us_cik_sample_2"
+      }
+    ]
+  }
+}

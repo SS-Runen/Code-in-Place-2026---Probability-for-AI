@@ -1,0 +1,337 @@
+{
+  "schema_version": "independent_cleanroom_oracle_v1",
+  "stage_a_macro": {
+    "bls_direct_v1": {
+      "2025_02_to_2026_11_cells_checked": 63,
+      "max_abs_err": 5e-05,
+      "mismatches": 0,
+      "overlap_2017_2024_vs_dbnomics": {
+        "CES0000000001": {
+          "max_abs": 610.0,
+          "max_rel_pct": 0.383826,
+          "n_months": 96
+        },
+        "CUSR0000SA0": {
+          "max_abs": 0.238,
+          "max_rel_pct": 0.076256,
+          "n_months": 96
+        },
+        "CUSR0000SA0L1E": {
+          "max_abs": 0.103,
+          "max_rel_pct": 0.032104,
+          "n_months": 96
+        },
+        "CUUR0000SA0": {
+          "max_abs": 0.0,
+          "max_rel_pct": 0.0,
+          "n_months": 96
+        },
+        "LNS14000000": {
+          "max_abs": 0.1,
+          "max_rel_pct": 2.631579,
+          "n_months": 96
+        }
+      }
+    },
+    "fed_h15_3m_cmt": {
+      "cells_checked": 1086,
+      "max_abs_err": 0.0,
+      "max_month": "2026-11",
+      "min_month": "1981-09",
+      "mismatches": 0,
+      "panel_non_null_months": 543,
+      "pre_1981_09_us3m_non_null": 0,
+      "pre_1981_09_yc_non_null": 0,
+      "xml_obs_count": 543
+    },
+    "gpr_excel": {
+      "cells_checked": 9054,
+      "economies_in_panel": [
+        "AR",
+        "AU",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "GB",
+        "HK",
+        "IL",
+        "IN",
+        "JP",
+        "KR",
+        "MX",
+        "MY",
+        "TW",
+        "US",
+        "ZA"
+      ],
+      "economies_in_panel_count": 18,
+      "max_abs_err": 5e-05,
+      "mismatches": 0
+    },
+    "oecd_cli": {
+      "areas_in_raw_csv": [
+        "AUS",
+        "BRA",
+        "CAN",
+        "CHN",
+        "DEU",
+        "GBR",
+        "IND",
+        "JPN",
+        "KOR",
+        "MEX",
+        "USA",
+        "ZAF"
+      ],
+      "cells_checked": 6954,
+      "economies_in_panel": [
+        "AU",
+        "BR",
+        "CA",
+        "CN",
+        "GB",
+        "IN",
+        "JP",
+        "KR",
+        "MX",
+        "US",
+        "ZA"
+      ],
+      "economies_in_panel_count": 11,
+      "max_abs_err": 5e-05,
+      "mismatches": 0
+    },
+    "xm_imf": {
+      "cells_checked": 3316,
+      "max_abs_err": 0.005,
+      "mismatches": 0,
+      "populated_indicators": [
+        "imf_cpi_annual_pct",
+        "imf_gov_debt_gdp",
+        "imf_real_gdp_growth",
+        "imf_current_account_gdp",
+        "imf_unemp_rate",
+        "imf_gdp_per_capita_usd",
+        "imf_gov_revenue_gdp",
+        "imf_gov_balance_gdp"
+      ],
+      "populated_indicators_count": 8,
+      "xm_deflator_max_rel_err": 5e-09,
+      "xm_deflator_months_checked": 442
+    }
+  },
+  "stage_b_sec_companyfacts": {
+    "annual_flow_span_min_max_days": [
+      323,
+      370
+    ],
+    "currencies_seen": [
+      "CNY",
+      "EUR",
+      "HKD",
+      "USD"
+    ],
+    "dei_cover_rows_with_core_statement_leak": 0,
+    "false_rejection_audit": {
+      "annual_flow_150_299d_orphan_transition": 144,
+      "annual_flow_150_299d_with_fy_sibling": 86,
+      "annual_flow_accepted_300_400d": 13702,
+      "annual_flow_accepted_52_53wk_350_380d": 13701,
+      "annual_flow_gt_400d_multiyear": 7,
+      "annual_flow_lt_150d_comparative": 5231,
+      "flow_missing_start": 46,
+      "foreign_20f_40f_6k_flow_obs": 2741,
+      "foreign_20f_40f_6k_orphan_transition": 0,
+      "quarterly_flow_invalid_span_121_149": 1,
+      "quarterly_flow_invalid_span_gt305": 143,
+      "quarterly_flow_invalid_span_lt60": 25,
+      "shares_annual_short_wavg_lt300d": 110,
+      "total_flow_obs_scanned": 58443
+    },
+    "foreign_20f_40f_6k_ciks": 7,
+    "raw_fact_trace_checks": 15930,
+    "raw_fact_trace_mismatches": 0,
+    "record_kind_counts": {
+      "core_statement": 2304,
+      "dei_public_float": 391,
+      "dei_shares_cover": 1500,
+      "footnote_only": 57,
+      "single_core_fragment": 65
+    },
+    "ttm_4q_exact_matches": 0,
+    "ttm_4q_standalone_cross_checked": 15,
+    "ttm_4q_within_1pct": 9,
+    "ttm_extreme_divergence_gt_2_5x": 0,
+    "ttm_rows_audited": 1225,
+    "us_ciks_audited": 36
+  },
+  "stage_c_aligned_targets_ratios": {
+    "global_firewall_and_masks": {
+      "tier1_cutoff_mask_violations": 48728,
+      "tier1_locked_test_rows": 0,
+      "tier1_neg_turnover_rows": 0,
+      "tier2_locked_test_rows": 0,
+      "tier2_lookahead_fund": 0,
+      "tier2_lookahead_macro": 0,
+      "tier2_neg_turnover_rows": 0
+    },
+    "target_recomputation_56_cos": {
+      "tier1_target_max_abs_err": 5.471e-06,
+      "tier1_target_mismatches": 55,
+      "tier1_targets_checked": 10039,
+      "tier2_target_max_abs_err": 2.239,
+      "tier2_target_mismatches": 34578,
+      "tier2_targets_by_horizon": {
+        "1": 9983,
+        "12": 9396,
+        "36": 8260,
+        "60": 7214
+      },
+      "tier2_targets_checked": 34853,
+      "tw_sample_cos": 18,
+      "us_cos": 36
+    },
+    "us_ratios_and_causality_36_cos_h1": {
+      "option_b_disclosure_lag_share": 0.4047,
+      "option_b_period_end_le_buy_but_filed_after_buy_count": 8274,
+      "option_b_track_selections": 20446,
+      "post_buy_month_split_leaks": 0,
+      "ratio_agreement": {
+        "asset_turnover": {
+          "checked": 4420,
+          "matched": 4420,
+          "max_rel_err": 0.0
+        },
+        "book_to_market": {
+          "checked": 4977,
+          "matched": 4977,
+          "max_rel_err": 0.0010304006637876489
+        },
+        "buyback_yield": {
+          "checked": 3254,
+          "matched": 3254,
+          "max_rel_err": 0.007333597926010043
+        },
+        "debt_to_assets": {
+          "checked": 3657,
+          "matched": 3657,
+          "max_rel_err": 0.0
+        },
+        "earnings_yield": {
+          "checked": 5096,
+          "matched": 5096,
+          "max_rel_err": 0.007164887559544092
+        },
+        "fcf_to_assets": {
+          "checked": 3264,
+          "matched": 3264,
+          "max_rel_err": 0.0
+        },
+        "fcf_yield": {
+          "checked": 3399,
+          "matched": 3399,
+          "max_rel_err": 0.009470064971428415
+        },
+        "operating_margin": {
+          "checked": 3863,
+          "matched": 3863,
+          "max_rel_err": 0.0
+        },
+        "real_2025_usd_mcap_fx": {
+          "checked": 5158,
+          "matched": 5158,
+          "max_rel_err": 5.213104111088009e-09
+        },
+        "real_2025_usd_public_float": {
+          "checked": 4409,
+          "matched": 4409,
+          "max_rel_err": 7.505135593912649e-09
+        },
+        "roa": {
+          "checked": 4940,
+          "matched": 4940,
+          "max_rel_err": 0.0
+        },
+        "roe": {
+          "checked": 5042,
+          "matched": 5042,
+          "max_rel_err": 0.0
+        }
+      },
+      "us_q3_calendar_month_spreads": {
+        "book_to_market": {
+          "max_pct": 96.92,
+          "min_pct": 95.58,
+          "spread_pp": 1.34
+        },
+        "buyback_yield": {
+          "max_pct": 64.6,
+          "min_pct": 63.13,
+          "spread_pp": 1.47
+        },
+        "earnings_yield": {
+          "max_pct": 98.68,
+          "min_pct": 97.79,
+          "spread_pp": 0.89
+        },
+        "fcf_yield": {
+          "max_pct": 66.52,
+          "min_pct": 64.16,
+          "spread_pp": 2.36
+        },
+        "real_2025_usd_public_float": {
+          "max_pct": 88.94,
+          "min_pct": 86.61,
+          "spread_pp": 2.33
+        },
+        "roa": {
+          "max_pct": 100.0,
+          "min_pct": 99.55,
+          "spread_pp": 0.45
+        }
+      }
+    }
+  },
+  "stage_d_allocation_math": {
+    "day1_18_dp_vs_mc_vs_snapshot": {
+      "clean_dp_expected_k": 16.0808,
+      "clean_dp_prob_all_fit": 0.157936,
+      "max_k_zero_splits": 18,
+      "mc_100k_expected_k": 16.0791,
+      "mc_100k_prob_all_fit": 0.15917,
+      "snapshot_dp_expected_k": 16.0808,
+      "snapshot_dp_prob_all_fit": 0.157936
+    },
+    "day2_24_dp_vs_mc_vs_snapshot": {
+      "clean_dp_expected_k": 16.1361,
+      "max_k_zero_splits": 23,
+      "mc_100k_expected_k": 16.1347,
+      "snapshot_dp_expected_k": 16.1361
+    },
+    "empirical_split_rate": {
+      "abs_diff": 4.4e-05,
+      "oracle": 0.4444,
+      "snapshot": 0.4444
+    },
+    "open_q1_3a_kish": {
+      "abs_diff_frame_n_eff": 0.737039,
+      "abs_diff_n_eff": 1.310657,
+      "oracle_frame_effective_n": 24.3756,
+      "oracle_n_eff_train": 55.9209,
+      "snapshot_frame_effective_n": 23.63857439373151,
+      "snapshot_n_eff_train": 54.61021884547369
+    },
+    "plan53_eb_sh": {
+      "abs_diff_dispersion": 0.015572,
+      "oracle_dispersion_ratio": 4.8049,
+      "oracle_grand_median_s_raw": 0.066691,
+      "oracle_n_strata_ge2": 7,
+      "snapshot_dispersion_ratio": 4.8205,
+      "snapshot_grand_median_s_raw": 0.067855,
+      "snapshot_n_strata_ge2": 7
+    }
+  },
+  "zero_pipeline_imports": true
+}
