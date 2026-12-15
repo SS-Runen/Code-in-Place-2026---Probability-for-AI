@@ -29,7 +29,7 @@ from core.scoring import (
 )
 from core.streams import derive_stream_seed_int
 from core.units import format_safe_aggregate_summary
-from stages.stage3_align import TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
+from stages.stage3_align import TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS, apply_tier1_cutoff_mask
 from stages.stage3_lock_and_fetch import _check_gate1_config_present
 
 LN10 = math.log(10.0)
@@ -2283,15 +2283,7 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
                 f_end = row.get("fund_input_period_end", "")
                 row["input_period_end"] = max([x for x in (m_end, f_end) if x], default="")
             else:
-                if row.get(macro_mask_col) == "period_ends_after_cutoff":
-                    for c in TIER1_MASK_MACRO_COLS:
-                        if c in row:
-                            row[c] = ""
-                if row.get(fund_mask_col) == "period_ends_after_cutoff":
-                    for c in TIER1_MASK_FIRM_COLS:
-                        if c in row:
-                            row[c] = ""
-                # For Tier 1 loader validation: any remaining unmasked input must end <= cutoff
+                row = apply_tier1_cutoff_mask(row, cutoff_month)
                 if row.get(macro_mask_col) == "period_ends_after_cutoff" or row.get(fund_mask_col) == "period_ends_after_cutoff":
                     row["status_flag"] = "period_ends_after_cutoff"
                 row["input_period_end"] = ""

@@ -48,6 +48,7 @@ from stages.stage3_align import (
     ALIGNED_TIER2_COLUMNS,
     SEC_ANNUAL_FORMS,
     TIER2_HORIZONS_LOCKED,
+    add_months,
     map_sec_business_country_to_iso2,
     parse_sec_companyfacts_for_entity,
 )
@@ -452,8 +453,18 @@ def compute_adaptive_quota_stopping_distribution(n_queued, p_split, *, daily_cap
     }
 
 
-def compute_plan53_empirical_bayes_sh_allocation(q1_h1_rows, pool_counts_by_stratum, *, shrinkage_kappa=5.0, alphas=(0.0, 0.5, 1.0)):
-    """Computes empirical within-stratum outcome dispersion S_h (`sqrt(var(m) + var(w))` from per-company Q1 h=1 means), shrunk via empirical Bayes toward the grand median for n<=1 strata, and compares Plan §5.3 allocation shares against uniform S_h=1. Pure function."""
+def compute_plan53_empirical_bayes_sh_allocation(
+    q1_h1_rows,
+    pool_counts_by_stratum,
+    *,
+    shrinkage_kappa=5.0,
+    alphas=(0.0, 0.5, 1.0),
+    cost_by_stratum=None,
+    excess_gain_spread_by_stratum=None,
+    min_stratum_floor=30,
+    total_budget=375,
+):
+    """Computes Plan §5.3 empirical Bayes $S_h$ allocation (`n_h ~ N_h^alpha * S_h / sqrt(c_h)`), supporting supplied excess-gain spreads or pre-Batch-1 outcome dispersion fallback, supplied per-stratum empirical costs $c_h$, and `n_h >= min(min_stratum_floor, N_h)` constrained budget allocations alongside unconstrained shares. Pure function."""
     by_co = {}
     for r in (q1_h1_rows or ()):
         sid = str(r.get("sampling_stratum_id") or "")
@@ -474,18 +485,28 @@ def compute_plan53_empirical_bayes_sh_allocation(q1_h1_rows, pool_counts_by_stra
 
     raw_s_by_sid = {}
     std_details = {}
-    for sid, pts in sorted(co_means_by_sid.items()):
-        n_obs = len(pts)
-        if n_obs >= 2:
-            mean_m = math.fsum(p[0] for p in pts) / n_obs
-            mean_w = math.fsum(p[1] for p in pts) / n_obs
-            var_m = math.fsum((p[0] - mean_m) ** 2 for p in pts) / (n_obs - 1)
-            var_w = math.fsum((p[1] - mean_w) ** 2 for p in pts) / (n_obs - 1)
-            s_raw = math.sqrt(var_m + var_w)
-            raw_s_by_sid[sid] = s_raw
-            std_details[sid] = {"n_obs": n_obs, "std_m": round(math.sqrt(var_m), 6), "std_w": round(math.sqrt(var_w), 6), "s_raw": round(s_raw, 6)}
-        else:
-            std_details[sid] = {"n_obs": n_obs, "std_m": None, "std_w": None, "s_raw": None}
+    if excess_gain_spread_by_stratum is not None:
+        s_h_proxy_mode = "plan53_excess_gain_spread"
+        for sid, s_val in sorted(excess_gain_spread_by_stratum.items()):
+            sv = _parse_float_opt(s_val)
+            if sv is not None and sv > 0.0:
+                n_obs = len(co_means_by_sid.get(sid, []))
+                raw_s_by_sid[sid] = sv
+                std_details[sid] = {"n_obs": n_obs, "std_m": None, "std_w": None, "s_raw": round(sv, 6)}
+    else:
+        s_h_proxy_mode = "outcome_dispersion_pre_batch1_fallback"
+        for sid, pts in sorted(co_means_by_sid.items()):
+            n_obs = len(pts)
+            if n_obs >= 2:
+                mean_m = math.fsum(p[0] for p in pts) / n_obs
+                mean_w = math.fsum(p[1] for p in pts) / n_obs
+                var_m = math.fsum((p[0] - mean_m) ** 2 for p in pts) / (n_obs - 1)
+                var_w = math.fsum((p[1] - mean_w) ** 2 for p in pts) / (n_obs - 1)
+                s_raw = math.sqrt(var_m + var_w)
+                raw_s_by_sid[sid] = s_raw
+                std_details[sid] = {"n_obs": n_obs, "std_m": round(math.sqrt(var_m), 6), "std_w": round(math.sqrt(var_w), 6), "s_raw": round(s_raw, 6)}
+            else:
+                std_details[sid] = {"n_obs": n_obs, "std_m": None, "std_w": None, "s_raw": None}
 
     if raw_s_by_sid:
         s_vals = sorted(raw_s_by_sid.values())
@@ -500,8 +521,13 @@ def compute_plan53_empirical_bayes_sh_allocation(q1_h1_rows, pool_counts_by_stra
     s_eb_by_sid = {}
     for sid in sorted(pool_counts_by_stratum):
         n_obs = len(co_means_by_sid.get(sid, []))
-        if sid in raw_s_by_sid and n_obs >= 2:
-            w = float(n_obs - 1) / (float(n_obs - 1) + kappa)
+        if sid in raw_s_by_sid:
+            if excess_gain_spread_by_stratum is not None and n_obs < 2:
+                w = 1.0 / (1.0 + kappa) if kappa > 0.0 else 1.0
+            elif n_obs >= 2:
+                w = float(n_obs - 1) / (float(n_obs - 1) + kappa)
+            else:
+                w = 0.0
             s_eb = w * raw_s_by_sid[sid] + (1.0 - w) * s_grand_median
         else:
             s_eb = s_grand_median
@@ -509,13 +535,21 @@ def compute_plan53_empirical_bayes_sh_allocation(q1_h1_rows, pool_counts_by_stra
         if sid in std_details:
             std_details[sid]["s_eb"] = round(s_eb, 6)
 
+    cost_basis = "supplied_empirical_per_stratum" if cost_by_stratum is not None else "default_unit_cost_1tw_2us"
+    active_pool = {sid: int(nh) for sid, nh in pool_counts_by_stratum.items() if int(nh) > 0}
+    floor_by_sid = {sid: min(int(min_stratum_floor), nh) for sid, nh in active_pool.items()}
+    min_budget_all_floor = sum(floor_by_sid.values())
+
     alloc_comparison = {}
     for a in alphas:
         a_key = f"alpha_{a:g}"
         raw_eb_cost = {}
         raw_uni_cost = {}
         for sid, nh in pool_counts_by_stratum.items():
-            c_h = 1.0 if "|exchange_group=TW|" in sid else 2.0
+            if cost_by_stratum is not None and sid in cost_by_stratum and float(cost_by_stratum[sid]) > 0.0:
+                c_h = float(cost_by_stratum[sid])
+            else:
+                c_h = 1.0 if "|exchange_group=TW|" in sid else 2.0
             n_pow = float(nh) ** float(a) if nh > 0 else 0.0
             raw_eb_cost[sid] = (n_pow * s_eb_by_sid[sid]) / math.sqrt(c_h)
             raw_uni_cost[sid] = n_pow / math.sqrt(c_h)
@@ -526,20 +560,43 @@ def compute_plan53_empirical_bayes_sh_allocation(q1_h1_rows, pool_counts_by_stra
         us_eb = math.fsum(v for k, v in sh_eb_map.items() if "|exchange_group=TW|" not in k)
         us_uni = math.fsum(v for k, v in sh_uni_map.items() if "|exchange_group=TW|" not in k)
         max_abs_shift = max(abs(sh_eb_map[s] - sh_uni_map[s]) for s in pool_counts_by_stratum) if pool_counts_by_stratum else 0.0
+
+        # Plan §5.3 constrained floor-30 budget allocation over feasible strata
+        budget_eff = float(max(0, int(total_budget)))
+        if budget_eff >= float(min_budget_all_floor) and min_budget_all_floor > 0:
+            rem_b = budget_eff - float(min_budget_all_floor)
+            floor_alloc = {sid: float(floor_by_sid.get(sid, 0)) + rem_b * sh_eb_map[sid] for sid in sorted(pool_counts_by_stratum)}
+        else:
+            f_scale = (budget_eff / float(min_budget_all_floor)) if min_budget_all_floor > 0 else 0.0
+            floor_alloc = {sid: float(floor_by_sid.get(sid, 0)) * f_scale for sid in sorted(pool_counts_by_stratum)}
+        tot_floor_alloc = math.fsum(floor_alloc.values()) or 1.0
+        us_floor = math.fsum(v for k, v in floor_alloc.items() if "|exchange_group=TW|" not in k) / tot_floor_alloc
+
         alloc_comparison[a_key] = {
             "us_target_share_eb_sh": round(us_eb, 6),
             "us_target_share_uniform_sh": round(us_uni, 6),
             "tw_target_share_eb_sh": round(1.0 - us_eb, 6),
             "tw_target_share_uniform_sh": round(1.0 - us_uni, 6),
             "max_abs_stratum_share_shift": round(max_abs_shift, 6),
+            "floor30_constrained_allocation": {
+                "total_budget": int(total_budget),
+                "min_stratum_floor": int(min_stratum_floor),
+                "min_budget_for_all_strata_floor": min_budget_all_floor,
+                "budget_meets_all_floors": budget_eff >= float(min_budget_all_floor),
+                "n_strata_meeting_floor30": sum(1 for sid, v in floor_alloc.items() if v + 1e-9 >= float(min_stratum_floor)),
+                "us_target_share_floor30": round(us_floor, 6),
+                "tw_target_share_floor30": round(1.0 - us_floor, 6),
+            },
             "top5_eb_shares": [
-                {"stratum_id": sid, "share_eb_sh": round(sh_eb_map[sid], 6), "share_uniform_sh": round(sh_uni_map[sid], 6)}
+                {"stratum_id": sid, "share_eb_sh": round(sh_eb_map[sid], 6), "share_uniform_sh": round(sh_uni_map[sid], 6), "floor30_budget_n": round(floor_alloc[sid], 2)}
                 for sid in sorted(pool_counts_by_stratum, key=lambda k: (-sh_eb_map[k], k))[:5]
             ],
         }
 
     return {
         "n_strata_with_ge2_obs": len(raw_s_by_sid),
+        "s_h_proxy_mode": s_h_proxy_mode,
+        "cost_basis": cost_basis,
         "grand_median_s_raw": round(s_grand_median, 6),
         "dispersion_ratio_max_over_min": round(disp_ratio, 4) if disp_ratio is not None else None,
         "shrinkage_kappa": kappa,
@@ -897,8 +954,13 @@ def run_stratum_targeting_and_balance_audit(ctx):
     ]
     g_s4_rows = [r for r in q1_h1 if all(_parse_float_opt(r.get(c)) is not None for c in global_cols_s4_macro)]
 
-    # Plan §5.3 Empirical-Bayes S_h sensitivity + Section 7.3 6-axis frame-vs-sample SMD balance
-    eb_sh_sensitivity = compute_plan53_empirical_bayes_sh_allocation(q1_h1, pool_train_3a)
+    # Plan §5.3 Empirical-Bayes S_h sensitivity (both empirical HTTP-request cost & scarce-quota unit cost) + Section 7.3 SMD balance
+    emp_cost_by_sid = {
+        sid: (tw_avg_reqs.get(sid, 10.0) if jx == "TW" else 1.5)
+        for sid, jx in jx_by_stratum.items()
+    }
+    eb_sh_sensitivity = compute_plan53_empirical_bayes_sh_allocation(q1_h1, pool_train_3a, cost_by_stratum=emp_cost_by_sid)
+    eb_sh_sensitivity["scarce_quota_unit_cost"] = compute_plan53_empirical_bayes_sh_allocation(q1_h1, pool_train_3a)
     obs_q1_eids = {r["entity_id"] for r in q1_h1}
     dp_obs_3a = compute_realized_stratum_ipw_weights(sorted(obs_q1_eids), em_161, side="train_company")["draw_prob_by_company"]
     obs_rows_em = [r for r in em_161 if r["entity_id"] in obs_q1_eids]
@@ -1032,6 +1094,8 @@ def count_us8_sec_aligned_families_in_window(sub_recs):
     ann_core = [r for r in core_recs if r.get("form") in SEC_ANNUAL_FORMS]
     sh_recs = []
     for r in (sub_recs or ()):
+        if "sec_xbrl_shares_scale_anomaly" in str(r.get("incalculable_reason") or ""):
+            continue
         sh_raw = r.get("shares_outstanding")
         if sh_raw not in (None, ""):
             try:
@@ -1056,10 +1120,15 @@ def count_us8_sec_aligned_families_in_window(sub_recs):
         if any(r.get(c) not in (None, "") for c in ("roa", "roe", "operating_margin", "gross_profitability"))
     )
     checks = {
-        "profitability": prof_n >= min(2, max(1, len(core_recs))),
+        "profitability": prof_n >= 1,
         "cash_flow": (
             any(r.get("fcf_to_assets") not in (None, "") or r.get("accruals_to_assets") not in (None, "") for r in core_recs)
-            or any(r.get("operating_cash_flow") not in (None, "") and r.get("capex") not in (None, "") for r in ann_core)
+            or any(
+                r.get("operating_cash_flow") not in (None, "")
+                and r.get("capex") not in (None, "")
+                and "currency_mismatch_in_ratio" not in str(r.get("incalculable_reason") or "")
+                for r in ann_core
+            )
         ),
         "leverage_liquidity": any(
             any(r.get(c) not in (None, "") for c in ("debt_to_assets", "current_ratio", "cash_to_assets", "net_debt_to_assets"))
@@ -1412,12 +1481,24 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 gaap = (cdoc.get("facts") or {}).get("us-gaap") or {}
                 has_split_tag = any("StockSplit" in tag or "ReverseStockSplit" in tag for tag in gaap)
                 recs, _ = parse_sec_companyfacts_for_entity(eid, cik_raw.zfill(10), cdoc)
+                jx_r = str(row.get("jurisdiction_exchange") or "US").strip().upper()
+                floor_ym = "2004-02" if jx_r == "TW" else "2000-02"
+                ipo_raw = str(row.get("ipo_date") or "").strip()
+                dl_raw = str(row.get("delisting_date") or "").strip()
+                ipo_ym = ipo_raw[:7] if len(ipo_raw) >= 7 else "1900-01"
+                dl_ym = dl_raw[:7] if len(dl_raw) >= 7 else "2099-12"
                 for q, w0, w1 in MULTIQUADRANT_WINDOWS:
-                    lo = f"{int(w0[:4]) - 1}-01-01"
-                    hi = f"{w1}-31"
+                    s_ym = max(floor_ym, ipo_ym, w0)
+                    e_ym = min(w1, dl_ym)
+                    if e_ym < s_ym:
+                        fams_by_q[q] = 0
+                        continue
+                    lo_ym = add_months(s_ym, -18)
+                    hi_ym = e_ym
                     sub_recs = [
                         rec for rec in recs
-                        if rec.get("period_end", "") and lo <= rec["period_end"] <= hi and (rec.get("filed_date", "") or "") <= hi
+                        if (rec.get("period_end_month") or str(rec.get("period_end") or "")[:7])
+                        and lo_ym <= (rec.get("period_end_month") or str(rec.get("period_end") or "")[:7]) <= hi_ym
                     ]
                     fams_by_q[q] = count_us8_sec_aligned_families_in_window(sub_recs)
             except (OSError, ValueError, RuntimeError):
@@ -1660,6 +1741,9 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 "max_w": max(q_h1[q]["max_w"] for q, _, _ in MULTIQUADRANT_WINDOWS),
                 "q1_pool": q_h1["Q1_18"]["covered_pool_share"],
                 "q3_pool": q_h1["Q3_18"]["covered_pool_share"],
+                "q1_22_pool": q_h1["Q1_22"]["covered_pool_share"],
+                "q3_22_pool": q_h1["Q3_22"]["covered_pool_share"],
+                "avg4Q_pool": sum(q_h1[q]["covered_pool_share"] for q, _, _ in MULTIQUADRANT_WINDOWS) / 4.0,
                 "n_covered_strata_q1": q_h1["Q1_18"]["n_covered_strata"],
                 "n_covered_strata_q3": q_h1["Q3_18"]["n_covered_strata"],
                 "exp_months": sum(_price_months_in_window(r, "2000-02", "2026-11") for r in exps),
@@ -1802,6 +1886,9 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 "max_w": max(q_h1[q]["max_w"] for q, _, _ in MULTIQUADRANT_WINDOWS),
                 "q1_pool": q_h1["Q1_18"]["covered_pool_share"],
                 "q3_pool": q_h1["Q3_18"]["covered_pool_share"],
+                "q1_22_pool": q_h1["Q1_22"]["covered_pool_share"],
+                "q3_22_pool": q_h1["Q3_22"]["covered_pool_share"],
+                "avg4Q_pool": sum(q_h1[q]["covered_pool_share"] for q, _, _ in MULTIQUADRANT_WINDOWS) / 4.0,
                 "n_covered_strata_q1": q_h1["Q1_18"]["n_covered_strata"],
                 "n_covered_strata_q3": q_h1["Q3_18"]["n_covered_strata"],
                 "exp_months": sum(m["tot_mo"] for m in exps_m),
@@ -1845,6 +1932,18 @@ def evaluate_multiquadrant_guardrailed_targeting(
             "day2_matches",
             "exp_months",
         )
+        core10_frame_aware_keys = (
+            "avg4Q_h1",
+            "min4Q_h1",
+            "avg4Q_frame_eff_n",
+            "min4Q_frame_eff_n",
+            "avg4Q_h36",
+            "q1_pool",
+            "q3_pool",
+            "q1_22_pool",
+            "q3_22_pool",
+            "full_4q_8sec",
+        )
         full10_keys = (
             "avg4Q_h1",
             "min4Q_h1",
@@ -1859,10 +1958,12 @@ def evaluate_multiquadrant_guardrailed_targeting(
         )
         core6_nondom = _compute_pareto_skyline(all_combos, core6_keys)
         core8_nondom = _compute_pareto_skyline(all_combos, core8_pool_aware_keys)
+        core10_nondom = _compute_pareto_skyline(all_combos, core10_frame_aware_keys)
         full10_nondom = _compute_pareto_skyline(all_combos, full10_keys)
         for cand in all_combos:
             cand["is_core6_pareto_nondominated"] = cand["label"] in core6_nondom
             cand["is_core8_pool_aware_pareto_nondominated"] = cand["label"] in core8_nondom
+            cand["is_core10_frame_aware_pareto_nondominated"] = cand["label"] in core10_nondom
             cand["is_full10_pareto_nondominated"] = cand["label"] in full10_nondom
 
         by_label = {c["label"]: c for c in all_combos}
@@ -1892,6 +1993,9 @@ def evaluate_multiquadrant_guardrailed_targeting(
             "max_w",
             "q1_pool",
             "q3_pool",
+            "q1_22_pool",
+            "q3_22_pool",
+            "avg4Q_pool",
             "n_covered_strata_q1",
             "n_covered_strata_q3",
             "exp_months",
@@ -1919,6 +2023,7 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 rec["exhaustive_label"] = match_c["label"]
                 rec["is_core6_pareto_nondominated"] = match_c["is_core6_pareto_nondominated"]
                 rec["is_core8_pool_aware_pareto_nondominated"] = match_c["is_core8_pool_aware_pareto_nondominated"]
+                rec["is_core10_frame_aware_pareto_nondominated"] = match_c["is_core10_frame_aware_pareto_nondominated"]
                 rec["is_full10_pareto_nondominated"] = match_c["is_full10_pareto_nondominated"]
                 rec["rank_avg4Q_h1"] = avg_rank_map[match_c["label"]]
                 rec["rank_min4Q_h1"] = min_rank_map[match_c["label"]]
@@ -1931,6 +2036,7 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 "present": row is not None,
                 "is_core6_pareto_nondominated": row["is_core6_pareto_nondominated"] if row else None,
                 "is_core8_pool_aware_pareto_nondominated": row["is_core8_pool_aware_pareto_nondominated"] if row else None,
+                "is_core10_frame_aware_pareto_nondominated": row["is_core10_frame_aware_pareto_nondominated"] if row else None,
                 "is_full10_pareto_nondominated": row["is_full10_pareto_nondominated"] if row else None,
                 "rank_avg4Q_h1": avg_rank_map.get(lbl),
                 "rank_min4Q_h1": min_rank_map.get(lbl),
@@ -1940,6 +2046,9 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 ) if row else None,
                 "dominated_by_count_core8": sum(
                     1 for c in all_combos if c["label"] != lbl and _pareto_dominates(c, row, core8_pool_aware_keys)
+                ) if row else None,
+                "dominated_by_count_core10": sum(
+                    1 for c in all_combos if c["label"] != lbl and _pareto_dominates(c, row, core10_frame_aware_keys)
                 ) if row else None,
                 "dominated_by_count_full10": sum(
                     1 for c in all_combos if c["label"] != lbl and _pareto_dominates(c, row, full10_keys)
@@ -1967,6 +2076,8 @@ def evaluate_multiquadrant_guardrailed_targeting(
                 "n_core6_pareto_nondominated": len(core6_nondom),
                 "core8_pool_aware_pareto_objectives_all_maximized": list(core8_pool_aware_keys),
                 "n_core8_pool_aware_pareto_nondominated": len(core8_nondom),
+                "core10_frame_aware_pareto_objectives_all_maximized": list(core10_frame_aware_keys),
+                "n_core10_frame_aware_pareto_nondominated": len(core10_nondom),
                 "full10_pareto_objectives_all_maximized": list(full10_keys),
                 "n_full10_pareto_nondominated": len(full10_nondom),
                 "top10_by_avg4Q_h1": by_avg[:10],

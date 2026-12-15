@@ -201,9 +201,14 @@ def build_annual_cpi_index_from_pct_change(pct_change_by_year, base_year=2025):
     return {yr: val * scale for yr, val in raw_idx.items()}
 
 
-def expand_annual_index_to_monthly_log_linear(annual_index, start_ym="2000-01", end_ym="2026-10"):
-    """Log-linearly interpolates annual average price index (anchored at mid-year June/July) to smooth monthly values without Dec->Jan step jumps. Pure function."""
-    if not annual_index:
+def expand_annual_index_to_monthly_log_linear(annual_index, start_ym="2000-01", end_ym="2026-10", *, max_year=None):
+    """Log-linearly interpolates annual average price index (anchored at mid-year June/July) to smooth monthly values without Dec->Jan step jumps, optionally capping annual inputs at `<= max_year` to block post-window WEO forecasts. Pure function."""
+    capped_index = (
+        {yr: val for yr, val in annual_index.items() if yr <= int(max_year)}
+        if (annual_index and max_year is not None)
+        else (annual_index or {})
+    )
+    if not capped_index:
         return {}
     out = {}
     y0, m0 = int(start_ym[:4]), int(start_ym[5:7])
@@ -216,11 +221,35 @@ def expand_annual_index_to_monthly_log_linear(annual_index, start_ym="2000-01", 
         k_lo = int(math.floor(t - 0.5))
         k_hi = k_lo + 1
         frac = (t - (k_lo + 0.5))
-        if k_lo in annual_index and k_hi in annual_index:
-            log_v = (1.0 - frac) * math.log(annual_index[k_lo]) + frac * math.log(annual_index[k_hi])
+        if k_lo in capped_index and k_hi in capped_index:
+            log_v = (1.0 - frac) * math.log(capped_index[k_lo]) + frac * math.log(capped_index[k_hi])
             out[f"{y:04d}-{m:02d}"] = math.exp(log_v)
-        elif y in annual_index:
-            out[f"{y:04d}-{m:02d}"] = annual_index[y]
+        elif y in capped_index:
+            out[f"{y:04d}-{m:02d}"] = capped_index[y]
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
+    return out
+
+
+def expand_annual_index_to_monthly_causal(annual_index, start_ym="2000-01", end_ym="2026-10", *, max_year=None):
+    """Strictly causal Option-B monthly expansion of annual IMF CPI indices matching `imf_annual_period_end`: December uses year Y (`Y-12 <= buy_month`), while Jan–Nov use completed year Y-1 (`(Y-1)-12 <= buy_month`), preventing Y+1 and 2027+ WEO forecast leakage. Pure function."""
+    capped_index = (
+        {yr: val for yr, val in annual_index.items() if yr <= int(max_year)}
+        if (annual_index and max_year is not None)
+        else (annual_index or {})
+    )
+    if not capped_index:
+        return {}
+    out = {}
+    y0, m0 = int(start_ym[:4]), int(start_ym[5:7])
+    y1, m1 = int(end_ym[:4]), int(end_ym[5:7])
+    y, m = y0, m0
+    while (y, m) <= (y1, m1):
+        k_lat = y if m == 12 else (y - 1)
+        if k_lat in capped_index:
+            out[f"{y:04d}-{m:02d}"] = capped_index[k_lat]
         m += 1
         if m > 12:
             m = 1
@@ -318,6 +347,7 @@ def compute_tiered_real_2025_usd(
     us_deflator_base_2025=None,
     us_imf_cpi_monthly_interp=None,
     us_imf_cpi_base_2025=None,
+    imf_method_suffix="loglin",
 ):
     """Applies the verified minimum-non-material-distortion tiered G1-21 conversion to constant 2025 USD with explicit method metadata.
 
@@ -333,6 +363,9 @@ def compute_tiered_real_2025_usd(
       - Missing: NaN with `status_flag='incalculable'` and explicit reason (zero silent imputation).
     Pure function.
     """
+    if imf_method_suffix not in ("loglin", "causal"):
+        raise ValueError(f"Unsupported imf_method_suffix: {imf_method_suffix!r}")
+
     amt = float(nominal_local_amount)
     if not math.isfinite(amt):
         return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "non_finite_input", "status_flag": "incalculable"}
@@ -351,7 +384,7 @@ def compute_tiered_real_2025_usd(
             return {
                 "value_2025_usd": amt * (float(u_imf_b) / float(u_imf_m)),
                 "deflation_tier": "tier2_imf_cpi_interp",
-                "deflation_method_flag": "usd_imf_weo_cpi_loglin_2025",
+                "deflation_method_flag": f"usd_imf_weo_cpi_{imf_method_suffix}_2025",
                 "status_flag": "ok",
             }
         return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "missing_us_deflator", "status_flag": "incalculable"}
@@ -383,13 +416,13 @@ def compute_tiered_real_2025_usd(
             "status_flag": "ok",
         }
 
-    # Tier 2: IMF WEO PCPIPCH log-linear monthly chain -> fixed 2025 anchor (covers TWD where BIS CPI is absent)
+    # Tier 2: IMF WEO PCPIPCH monthly chain -> fixed 2025 anchor (covers TWD where BIS CPI is absent)
     if imf_cpi_monthly_interp and imf_cpi_base_2025 and anchor_divisor and imf_cpi_monthly_interp > 0.0 and imf_cpi_base_2025 > 0.0:
         real_local_2025 = amt * (float(imf_cpi_base_2025) / float(imf_cpi_monthly_interp))
         return {
             "value_2025_usd": real_local_2025 / anchor_divisor,
             "deflation_tier": "tier2_imf_cpi_interp",
-            "deflation_method_flag": f"imf_weo_cpi_loglin_then_{anchor_label}",
+            "deflation_method_flag": f"imf_weo_cpi_{imf_method_suffix}_then_{anchor_label}",
             "status_flag": "ok",
         }
 
@@ -524,7 +557,16 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             bls_nsa = {**bls_nsa, **bls_direct["CUUR0000SA0"]}
     bea_pce = load_dbnomics_series_map(s2 / "dbnomics_bea_pce_price.json", expected_series_code="DPCERG-M")
     bea_gdp_q = load_dbnomics_series_map(s2 / "dbnomics_bea_gdp_deflator.json", expected_series_code="A191RD-Q")
-    bis_us_cpi = bis_cpi.get("US", {})
+    bis_us_cpi = dict(bis_cpi.get("US", {}))
+    if bls_direct_path.is_file() and bis_us_cpi and bls_nsa:
+        ov_yms = sorted(ym for ym in (set(bis_us_cpi) & set(bls_nsa)) if "2017-01" <= ym <= "2024-12" and bls_nsa[ym] > 0.0 and bis_us_cpi[ym] > 0.0)
+        if len(ov_yms) >= 12:
+            ov_ratios = sorted(bis_us_cpi[ym] / bls_nsa[ym] for ym in ov_yms)
+            r_mid = ov_ratios[len(ov_ratios) // 2] if (len(ov_ratios) % 2 == 1) else 0.5 * (ov_ratios[len(ov_ratios) // 2 - 1] + ov_ratios[len(ov_ratios) // 2])
+            for ym, val in bls_nsa.items():
+                if ym <= end_ym and ym not in bis_us_cpi and val > 0.0:
+                    bis_us_cpi[ym] = val * r_mid
+    max_yr = int(end_ym[:4])
 
     # Expand quarterly BEA GDP deflator to monthly step for comparison
     bea_gdp_m = {}
@@ -570,12 +612,12 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
     bea_pce_base_2025 = annual_average_from_monthly(bea_pce, base_year)
     currency_results = {}
     for cur, (iso2, iso3) in sorted(CURRENCY_AREA_MAP.items()):
-        c_cpi = bis_cpi.get(iso2, {})
+        c_cpi = bis_us_cpi if iso2 == "US" else bis_cpi.get(iso2, {})
         c_fx = bis_fx.get(iso2, {})
-        c_imf_pcp = imf_pcp.get(iso3, {})
-        c_imf_ppp = imf_ppp.get(iso3, {})
+        c_imf_pcp = {yr: val for yr, val in imf_pcp.get(iso3, {}).items() if yr <= max_yr}
+        c_imf_ppp = {yr: val for yr, val in imf_ppp.get(iso3, {}).items() if yr <= max_yr}
         imf_ann_idx = build_annual_cpi_index_from_pct_change(c_imf_pcp, base_year=base_year)
-        imf_mon_interp = expand_annual_index_to_monthly_log_linear(imf_ann_idx, start_ym=start_ym, end_ym=end_ym)
+        imf_mon_interp = expand_annual_index_to_monthly_log_linear(imf_ann_idx, start_ym=start_ym, end_ym=end_ym, max_year=max_yr)
 
         # Coverage flags
         has_bis_cpi = len([m for m in c_cpi if start_ym <= m <= end_ym]) >= 240
@@ -616,7 +658,7 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             # Method 2c: Annual Time-Varying IMF PPPEX (stepped by year) -> US BEA PCE
             m2c_ppp_step_log = {}
             # Method 2c-smooth: Log-linearly interpolated IMF PPPEX -> US BEA PCE
-            imf_ppp_interp = expand_annual_index_to_monthly_log_linear(c_imf_ppp, start_ym=start_ym, end_ym=end_ym)
+            imf_ppp_interp = expand_annual_index_to_monthly_log_linear(c_imf_ppp, start_ym=start_ym, end_ym=end_ym, max_year=max_yr)
             m2c_ppp_smooth_log = {}
 
             for m in sorted(ref_cpi):

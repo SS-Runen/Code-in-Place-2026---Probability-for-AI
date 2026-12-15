@@ -47,6 +47,7 @@ from stages.stage3_align import (
     SEC_FUNDAMENTALS_COLUMNS,
     TIER1_MASK_FIRM_COLS,
     TIER1_MASK_MACRO_COLS,
+    apply_tier1_cutoff_mask,
 )
 from stages.stage3_evaluate import CANDIDATE_FAMILY_SPECS, CONTROL_FAMILY_SPECS
 from stages.stage4_scale_up import STAGE4_OPEN_MACRO_SPECS
@@ -137,6 +138,7 @@ CANONICAL_METADATA_AND_FLAG_COLUMNS = frozenset({
     "fp",
     "derived_q4_flag",
     "filed_date",
+    "shares_filed_date",
     "xbrl_revenue_tag_used",
     "incalculable_reason",
     "record_kind",
@@ -777,6 +779,7 @@ def audit_raw_to_aligned_data_integrity(
     locked_test_rows_total = 0
     lookahead_violations_total = 0
     tier1_mask_violations_total = 0
+    tier1_mask_contract_violations = 0
     tier1_cutoff_masked_rows_2018 = 0
     tier1_cutoff_masked_rows_2022 = 0
 
@@ -815,6 +818,22 @@ def audit_raw_to_aligned_data_integrity(
                     tier1_mask_violations_total += 1
                 if ym <= "2022-12" and fpe and fpe[:7] > "2022-12" and r.get("fund_tier1_masked_2022") != "period_ends_after_cutoff":
                     tier1_mask_violations_total += 1
+                if r.get("macro_tier1_masked_2018") == "period_ends_after_cutoff":
+                    m18 = apply_tier1_cutoff_mask(r, "2018-12")
+                    if any(m18.get(c, "") != "" for c in TIER1_MASK_MACRO_COLS if c in m18):
+                        tier1_mask_contract_violations += 1
+                if r.get("fund_tier1_masked_2018") == "period_ends_after_cutoff":
+                    f18 = apply_tier1_cutoff_mask(r, "2018-12")
+                    if any(f18.get(c, "") != "" for c in TIER1_MASK_FIRM_COLS if c in f18):
+                        tier1_mask_contract_violations += 1
+                if r.get("macro_tier1_masked_2022") == "period_ends_after_cutoff":
+                    m22 = apply_tier1_cutoff_mask(r, "2022-12")
+                    if any(m22.get(c, "") != "" for c in TIER1_MASK_MACRO_COLS if c in m22):
+                        tier1_mask_contract_violations += 1
+                if r.get("fund_tier1_masked_2022") == "period_ends_after_cutoff":
+                    f22 = apply_tier1_cutoff_mask(r, "2022-12")
+                    if any(f22.get(c, "") != "" for c in TIER1_MASK_FIRM_COLS if c in f22):
+                        tier1_mask_contract_violations += 1
 
     # 2. SEC fundamentals DEI & statement breakdown
     sec_rows_total = 0
@@ -822,6 +841,8 @@ def audit_raw_to_aligned_data_integrity(
     sec_shares_only_shadow_rows = 0
     sec_pf_only_shadow_rows = 0
     sec_other_non_stmt_rows = 0
+    sec_currency_mismatch_rows = 0
+    sec_shares_filed_date_populated_rows = 0
     core_stmt_cols = ("assets", "equity", "revenue", "operating_income", "net_income", "operating_cash_flow")
     if sec_path.is_file():
         with open(sec_path, encoding="utf-8", newline="") as fh:
@@ -829,6 +850,10 @@ def audit_raw_to_aligned_data_integrity(
                 sec_rows_total += 1
                 if r.get("side") == "locked_test_company":
                     locked_test_rows_total += 1
+                if "currency_mismatch_in_ratio" in str(r.get("incalculable_reason") or ""):
+                    sec_currency_mismatch_rows += 1
+                if str(r.get("shares_filed_date") or "").strip():
+                    sec_shares_filed_date_populated_rows += 1
                 has_core = any(r.get(c, "") != "" for c in core_stmt_cols)
                 if has_core:
                     sec_statement_rows += 1
@@ -865,12 +890,24 @@ def audit_raw_to_aligned_data_integrity(
     }
     macro_non_null_months = {k: 0 for k in latest_macro_month}
     macro_panel_rows = 0
+    us_2026_11_deflation_tier = ""
+    us_cp_nonfin_negative_months = 0
+    us_cp_fin_negative_months = 0
     if macro_path.is_file():
         with open(macro_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 macro_panel_rows += 1
                 iso2 = r.get("economy_iso2", "")
                 ym = r.get("month", "")
+                if iso2 == "US" and ym == "2026-11":
+                    us_2026_11_deflation_tier = r.get("deflation_tier", "")
+                if iso2 == "US":
+                    cp_nf_s = r.get("us_cp_3m_nonfin_spread", "").strip()
+                    cp_fn_s = r.get("us_cp_3m_fin_spread", "").strip()
+                    if cp_nf_s and float(cp_nf_s) < 0.0:
+                        us_cp_nonfin_negative_months += 1
+                    if cp_fn_s and float(cp_fn_s) < 0.0:
+                        us_cp_fin_negative_months += 1
                 if iso2 == "XM":
                     for c in xm_imf_cols:
                         if r.get(c, "") != "":
@@ -1117,6 +1154,7 @@ def audit_raw_to_aligned_data_integrity(
             "locked_test_rows_total": locked_test_rows_total,
             "lookahead_violations_total": lookahead_violations_total,
             "tier1_mask_violations_total": tier1_mask_violations_total,
+            "tier1_mask_contract_violations": tier1_mask_contract_violations,
             "tier1_cutoff_masked_rows_2018": tier1_cutoff_masked_rows_2018,
             "tier1_cutoff_masked_rows_2022": tier1_cutoff_masked_rows_2022,
             "macro_schema_mismatch_count": macro_schema_mismatch_count,
@@ -1135,6 +1173,8 @@ def audit_raw_to_aligned_data_integrity(
             "sec_shares_only_shadow_rows": sec_shares_only_shadow_rows,
             "sec_pf_only_shadow_rows": sec_pf_only_shadow_rows,
             "sec_other_non_stmt_rows": sec_other_non_stmt_rows,
+            "sec_currency_mismatch_rows": sec_currency_mismatch_rows,
+            "sec_shares_filed_date_populated_rows": sec_shares_filed_date_populated_rows,
             "us_q3_h1_calendar_month_spread": us_q3_calendar_spread,
         },
         "macro_coverage_and_freshness": {
@@ -1146,6 +1186,9 @@ def audit_raw_to_aligned_data_integrity(
             "latest_populated_month": latest_macro_month,
             "macro_non_null_months": macro_non_null_months,
             "bls_direct_vs_dbnomics_overlap": bls_overlap_audit,
+            "us_2026_11_deflation_tier": us_2026_11_deflation_tier,
+            "us_cp_nonfin_negative_months": us_cp_nonfin_negative_months,
+            "us_cp_fin_negative_months": us_cp_fin_negative_months,
         },
         "plan_section6_completeness": completeness_by_quad,
         "open_q1_h1_23_families": q1_families,
@@ -1705,6 +1748,24 @@ def main(argv=None):
                         "RIFSGFSM03_N.M rows erroneously spliced onto 3M CMT RIFLGFCM03_N.M; 100% of "
                         "1981-09..2026-11 CMT history (543 months) and 1999-2026 study quadrants Q1-Q4 preserved."
                     )
+            if (
+                baud.get("sec_dei_shadow_diagnostics", {}).get("sec_shares_filed_date_populated_rows", 0) == 0
+                and cur.get("sec_dei_shadow_diagnostics", {}).get("sec_shares_filed_date_populated_rows", 0) > 0
+            ):
+                b_q1_comp = baud.get("plan_section6_completeness", {}).get("Q1", {})
+                c_q1_comp = cur.get("plan_section6_completeness", {}).get("Q1", {})
+                for sh_key in ("share_h1", "share_all_horizons"):
+                    b_map = b_q1_comp.get(sh_key, {})
+                    c_map = c_q1_comp.get(sh_key, {})
+                    for col in ("real_2025_usd_mcap_fx", "book_to_market", "earnings_yield", "fcf_yield"):
+                        b_q1 = b_map.get(col)
+                        c_q1 = c_map.get(col)
+                        if b_q1 is not None and c_q1 is not None and 0.0 < (b_q1 - c_q1) <= 0.00025:
+                            doc_fixes[f"quad.Q1.{sh_key}.{col}"] = (
+                                "OPTION-A-FIX1-PIT-SHARES-LOOKAHEAD: removal of future-filed comparative 6-K/20-F "
+                                "share restatements leaked backwards before shares_filed_date (4 verified Q1 months "
+                                "2013-11..2014-02; 0 regressions in Q2/Q3/Q4 and us_q3_calendar_spread_pp)."
+                            )
             cmp_res = compare_data_quality_metrics(baud, cur, documented_bug_artifact_fixes=doc_fixes or None)
             comp_out[bp.name] = {
                 "before_audit": baud,

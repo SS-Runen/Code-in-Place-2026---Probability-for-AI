@@ -186,3 +186,12 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Data pipeline/stages/gated_stages.py` | Gate-enforced stage stubs for Stages 1 through 6 refusing execution until prerequisite gates, verified terms, and locked manifests exist. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/__init__.py` | Unit test package using SIMULATED and MADE-UP fixtures for Data pipeline/. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py` | Comprehensive stdlib unit tests on SIMULATED and MADE-UP fixtures verifying Stage 0 Data pipeline/ modules and every planted fault in Version 4 Section 18. |
+
+## Independent Verification Archive (`Independent Verification Archive (2026-12-15 Option A)/`)
+
+| Path (repository-relative) | Role / Description |
+| :- | :- |
+| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/README.md` | Overview, hygiene sanitization notes (`pre_option_a_audit.json`), SHA-256 inventory, and Git recovery instructions for the Wave 2 Option A independent verification archive. |
+| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/independent_option_a_results.json` | Clean-room zero-import Option A verification and 100% streaming cell-level diff JSON results (`468,858` cell mutations explained, `0` unexplained). |
+| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/independent_option_a_verifier.py` | Clean-room ZERO-IMPORT independent verifier & 100% streaming cell-level diff for Option A fixes. |
+| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/pre_option_a_audit.json` | Pre-Option-A baseline sanity audit JSON (`aligned_dir` local path sanitized to `<REPO_ROOT>`). |

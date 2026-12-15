@@ -4725,12 +4725,13 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
         self.assertAlmostEqual(float(r21["eps_diluted"]), 0.72, places=6)
 
         # Q2 2022-06-30: period_start is 2022-04-01 (NOT stretched to 2012-01-01!),
-        # operating_margin = standalone 3m 51/170 = 0.30, while roa/asset_turnover/fcf_to_assets/accruals_to_assets use exact GAAP TTM!
+        # and flow margin & asset ratios share an apples-to-apples exact GAAP TTM basis
+        # (TTM op_inc = 96 + 75 - 48 = 123; TTM rev = 480 + 300 - 240 = 540 -> 123/540).
         r22_q2 = by_key[("2022-06-30", "quarterly")]
         self.assertEqual(r22_q2["period_start"], "2022-04-01")
         self.assertEqual(r22_q2["record_kind"], "core_statement")
         self.assertEqual(r22_q2["flow_duration_basis"], "3m_and_ttm_exact")
-        self.assertAlmostEqual(float(r22_q2["operating_margin"]), 51.0 / 170.0, places=6)
+        self.assertAlmostEqual(float(r22_q2["operating_margin"]), 123.0 / 540.0, places=6)
         # TTM net_income = 72 + 50 - 36 = 86; roa = 86 / 1300
         self.assertAlmostEqual(float(r22_q2["roa"]), 86.0 / 1300.0, places=6)
         # TTM rev = 480 + 300 - 240 = 540; asset_turnover = 540 / 1300
@@ -4775,13 +4776,13 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
         # Across ALL 12 calendar months of 2022 (excluding anomaly month 2022-08/09/10 for mcap),
         # 5 independent tracks keep statement ratios, annual yields, AND public_float populated year-round!
         defl_ctx = {
-            "bis_cpi_by_iso2": {"US": {f"2022-{m:02d}": 100.0 for m in range(1, 13)}},
+            "bis_cpi_by_iso2": {"US": {f"{yr}-{m:02d}": 100.0 for yr in (2021, 2022) for m in range(1, 13)}},
             "bis_cpi_base_2025": {"US": 100.0},
             "imf_cpi_monthly": {},
             "imf_cpi_base_2025": {},
             "fixed_2025_fx": {"US": 1.0},
             "fixed_2025_ppp": {"US": 1.0},
-            "bis_fx_by_iso2": {"US": {f"2022-{m:02d}": 1.0 for m in range(1, 13)}},
+            "bis_fx_by_iso2": {"US": {f"{yr}-{m:02d}": 1.0 for yr in (2021, 2022) for m in range(1, 13)}},
             "us_cpi_base_2025": 100.0,
         }
         for m in range(1, 13):
@@ -5725,6 +5726,530 @@ class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
             bad_aud = audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
             self.assertEqual(bad_aud["safety_invariants"]["tier1_mask_violations_total"], 1)
             self.assertEqual(bad_aud["safety_invariants"]["lookahead_violations_total"], 1)
+
+
+class TestOptionARegressionFixes(unittest.TestCase):
+    """Simulated regression tests verifying Option A pipeline fixes #1-#11 on made-up fixtures (zero network, zero real raw data)."""
+
+    def test_fix1_fix2_pit_shares_filed_date_and_bidirectional_causal_splits(self):
+        from stages.stage3_align import SEC_FUNDAMENTALS_COLUMNS
+
+        self.assertIn("shares_filed_date", SEC_FUNDAMENTALS_COLUMNS)
+        self.assertEqual(
+            SEC_FUNDAMENTALS_COLUMNS.index("shares_filed_date"),
+            SEC_FUNDAMENTALS_COLUMNS.index("filed_date") + 1,
+        )
+
+        # Reverse-chronological JSON where late amended 10-K share restatement appears BEFORE earlier PIT 10-Q/DEI filing
+        cf_doc = {
+            "entityName": "SIMULATED SHARES CO",
+            "facts": {
+                "us-gaap": {
+                    "Assets": {
+                        "units": {
+                            "USD": [
+                                {"end": "2020-06-30", "val": 5000.0, "form": "10-Q", "filed": "2020-11-10", "fy": 2020, "fp": "Q2"},
+                            ]
+                        }
+                    },
+                    "CommonStockSharesOutstanding": {
+                        "units": {
+                            "shares": [
+                                {"end": "2020-06-30", "val": 400.0, "form": "10-Q", "filed": "2021-03-01", "fy": 2020, "fp": "Q2"},
+                            ]
+                        }
+                    },
+                },
+                "dei": {
+                    "EntityCommonStockSharesOutstanding": {
+                        "units": {
+                            "shares": [
+                                {"end": "2020-06-30", "val": 100.0, "form": "10-Q", "filed": "2020-07-31", "fy": 2020, "fp": "Q2"},
+                            ]
+                        }
+                    }
+                },
+            },
+        }
+        splits = [("2020-08-15", 4.0)]
+        recs, _, _ = parse_sec_companyfacts_for_entity("SIM_FIX_1", "0000900001", cf_doc, us_split_events=splits, return_audit=True)
+        q2 = next(r for r in recs if r["period_end"] == "2020-06-30" and r["record_kind"] == "core_statement")
+        self.assertEqual(q2["filed_date"], "2020-11-10")
+        self.assertEqual(q2["shares_filed_date"], "2020-07-31")
+        self.assertAlmostEqual(float(q2["shares_outstanding"]), 100.0, places=6)
+
+        # Option B share selection (mode='tier2_option_b') uses shares_filed_date independently of bucket filed_date
+        pick_q2 = _select_latest_shares_fundamental(recs, "2020-07", mode="tier2_option_b")
+        self.assertIsNotNone(pick_q2)
+        self.assertEqual(pick_q2["period_end"], "2020-06-30")
+        early_sh = dict(q2, period_end="2020-03-31", period_end_month="2020-03", filed_date="2020-04-15", shares_filed_date="2020-04-15")
+        late_sh = dict(q2, period_end="2020-06-30", period_end_month="2020-06", shares_filed_date="2020-09-01")
+        pick_pit = _select_latest_shares_fundamental([early_sh, late_sh], "2020-08", mode="tier2_option_b")
+        self.assertIsNotNone(pick_pit)
+        self.assertEqual(pick_pit["period_end"], "2020-03-31")
+
+        # #1b Same-period_end valid primary 20-F beats comparative 6-K scale-anomaly, while newer period_end scale-anomaly still fails closed (DEF-21)
+        f20_ok = {"period_end": "2022-12-31", "period_end_month": "2022-12", "form": "20-F", "filed_date": "2023-03-01", "shares_filed_date": "2023-03-01", "flow_duration_basis": "12m_annual", "shares_outstanding": "100.0", "incalculable_reason": ""}
+        s6k_same_anom = {"period_end": "2022-12-31", "period_end_month": "2022-12", "form": "6-K", "filed_date": "2023-05-01", "shares_filed_date": "2023-05-01", "flow_duration_basis": "none_instant", "shares_outstanding": "", "incalculable_reason": "sec_xbrl_shares_scale_anomaly"}
+        s6k_newer_anom = {"period_end": "2023-06-30", "period_end_month": "2023-06", "form": "6-K", "filed_date": "2023-08-01", "shares_filed_date": "2023-08-01", "flow_duration_basis": "3m_only_no_ttm", "shares_outstanding": "", "incalculable_reason": "sec_xbrl_shares_scale_anomaly"}
+        pick_same = _select_latest_shares_fundamental([f20_ok, s6k_same_anom], "2023-06", mode="tier2_option_b")
+        self.assertIsNotNone(pick_same)
+        self.assertEqual(pick_same["form"], "20-F")
+        self.assertEqual(pick_same["shares_outstanding"], "100.0")
+        pick_newer = _select_latest_shares_fundamental([f20_ok, s6k_same_anom, s6k_newer_anom], "2023-09", mode="tier2_option_b")
+        self.assertIsNotNone(pick_newer)
+        self.assertEqual(pick_newer["period_end"], "2023-06-30")
+        self.assertIn("sec_xbrl_shares_scale_anomaly", pick_newer["incalculable_reason"])
+
+        # Reverse un-adjustment when covering interval spans split (2020-08-31 > split 2020-08-15 > target 2020-07)
+        sh_cov = {
+            "period_end": "2020-08-31",
+            "filed_date": "2020-09-05",
+            "shares_filed_date": "2020-09-05",
+            "shares_outstanding": "400.0",
+            "record_kind": "core_statement",
+        }
+        adj_uncov, changed_uncov = _causal_split_adjusted_shares_at_month(sh_cov, "2020-07", [sh_cov], splits)
+        self.assertTrue(changed_uncov)
+        self.assertAlmostEqual(adj_uncov, 100.0, places=6)
+
+        # Strip retroactive restatement on fallback row (period_end 2020-07-31, filed 2020-09-01 after 2020-08-15 split) at month 2020-06
+        hist = [
+            {"period_end": "2020-06-30", "filed_date": "2020-07-15", "shares_filed_date": "2020-07-15", "shares_outstanding": "100.0", "form": "10-Q", "record_kind": "core_statement"},
+            {"period_end": "2020-07-31", "filed_date": "2020-09-01", "shares_filed_date": "2020-09-01", "shares_outstanding": "400.0", "form": "10-K", "record_kind": "core_statement"},
+        ]
+        adj_retro, changed_retro = _causal_split_adjusted_shares_at_month(hist[1], "2020-06", hist, splits)
+        self.assertTrue(changed_retro)
+        self.assertAlmostEqual(adj_retro, 100.0, places=6)
+
+        # p_mult chaining + <15% small stock dividend (sf=1.05): distinguish already-restated vs un-restated rows
+        chain_splits = [("2020-05-01", 2.0), ("2020-07-01", 1.05)]
+        r_prev = {"period_end": "2020-03-31", "filed_date": "2020-04-15", "shares_filed_date": "2020-04-15", "shares_outstanding": "100.0", "form": "10-Q", "record_kind": "core_statement"}
+        r_restated = {"period_end": "2020-06-30", "filed_date": "2020-07-10", "shares_filed_date": "2020-07-10", "shares_outstanding": "210.0", "form": "10-Q", "record_kind": "core_statement"}
+        r_unadj = {"period_end": "2020-06-30", "filed_date": "2020-07-10", "shares_filed_date": "2020-07-10", "shares_outstanding": "200.0", "form": "10-Q", "record_kind": "core_statement"}
+        val_rest, ch_rest = _causal_split_adjusted_shares_at_month(r_restated, "2020-07", [r_prev, r_restated], chain_splits)
+        val_unadj, ch_unadj = _causal_split_adjusted_shares_at_month(r_unadj, "2020-07", [r_prev, r_unadj], chain_splits)
+        self.assertFalse(ch_rest)
+        self.assertAlmostEqual(val_rest, 210.0, places=6)
+        self.assertTrue(ch_unadj)
+        self.assertAlmostEqual(val_unadj, 210.0, places=6)
+
+    def test_fix3_dual_corroborated_unit_typo_vs_split_and_nci(self):
+        from stages.stage3_align import resolve_sec_shares_scale_anomalies
+
+        def _mk_b(end_dt, fb, cands, ni=10.0, eps=0.10, cur="USD"):
+            return (
+                (end_dt, fb),
+                {
+                    "filed_date": cands[0][1] if len(cands[0]) == 4 else cands[0][2],
+                    "values": {"assets": 1000.0, "net_income": ni, "eps_diluted": eps, "shares_outstanding": cands[0][-1]},
+                    "priorities": {"shares_outstanding": 0},
+                    "tags": {"shares_outstanding": cands[0][3] if len(cands[0]) == 4 else cands[0][5]},
+                    "shares_candidates": cands,
+                    "currency": cur,
+                },
+            )
+
+        # Case A: 10x unit typo with same-bucket sane alternative -> selects sane candidate
+        items_a = [
+            _mk_b("2020-03-31", "quarterly", [(0, "2020-04-15", 100.0, "tagA")]),
+            _mk_b("2020-06-30", "quarterly", [(0, "2020-07-15", 1000.0, "tagA"), (1, "2020-07-15", 100.0, "tagB")]),
+        ]
+        resolve_sec_shares_scale_anomalies(items_a)
+        self.assertFalse(items_a[1][1]["shares_scale_anomaly"])
+        self.assertAlmostEqual(items_a[1][1]["values"]["shares_outstanding"], 100.0, places=6)
+
+        # Case B: Sole 10x typo contradicted by both prior_valid and NI/EPS -> flagged anomaly
+        items_b = [
+            _mk_b("2020-03-31", "quarterly", [(0, "2020-04-15", 100.0, "tagA")]),
+            _mk_b("2020-06-30", "quarterly", [(0, "2020-07-15", 1000.0, "tagA")], ni=10.0, eps=0.10),
+        ]
+        resolve_sec_shares_scale_anomalies(items_b)
+        self.assertTrue(items_b[1][1]["shares_scale_anomaly"])
+        self.assertIsNone(items_b[1][1]["values"]["shares_outstanding"])
+
+        # Case C: 30x real split + 36x NCI NI/EPS distortion must NOT false-trigger
+        items_c = [
+            _mk_b("2020-03-31", "quarterly", [(0, "2020-04-15", 100.0, "tagA")], ni=10.0, eps=0.10),
+            _mk_b("2020-06-30", "quarterly", [(0, "2020-07-15", 3000.0, "tagA")], ni=300.0, eps=0.10),
+            _mk_b("2020-09-30", "quarterly", [(0, "2020-10-15", 3060.0, "tagA")], ni=11016.0, eps=0.10),  # 36x NCI spread vs shares
+        ]
+        resolve_sec_shares_scale_anomalies(items_c, us_split_events=[("2020-05-15", 30.0)])
+        self.assertFalse(items_c[1][1]["shares_scale_anomaly"])
+        self.assertAlmostEqual(items_c[1][1]["values"]["shares_outstanding"], 3000.0, places=6)
+        self.assertFalse(items_c[2][1]["shares_scale_anomaly"])
+        self.assertAlmostEqual(items_c[2][1]["values"]["shares_outstanding"], 3060.0, places=6)
+
+    def test_fix4_fix5_fix6_fix7_macro_option_b_bls_causal_imf_and_h15_spreads(self):
+        from core.deflation_stability import expand_annual_index_to_monthly_causal
+        from stages.stage3_align import build_stage2_macro_monthly_panel
+
+        # Causal annual IMF expansion respects max_year and uses completed year Y-1 for Jan..Nov, Y for Dec
+        ann = {2024: 100.0, 2025: 103.0, 2026: 106.0, 2027: 199.0}
+        m_causal = expand_annual_index_to_monthly_causal(ann, start_ym="2025-11", end_ym="2026-12", max_year=2026)
+        self.assertAlmostEqual(m_causal["2025-11"], 100.0, places=6)
+        self.assertAlmostEqual(m_causal["2025-12"], 103.0, places=6)
+        self.assertAlmostEqual(m_causal["2026-11"], 103.0, places=6)
+        self.assertAlmostEqual(m_causal["2026-12"], 106.0, places=6)
+        r_caus = compute_tiered_real_2025_usd(
+            100.0,
+            currency="USD",
+            month="2026-11",
+            target_quantity_class="tradable_financial_level",
+            imf_cpi_monthly_interp=m_causal["2026-11"],
+            imf_cpi_base_2025=103.0,
+            imf_method_suffix="causal",
+        )
+        self.assertEqual(r_caus["deflation_method_flag"], "usd_imf_weo_cpi_causal_2025")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tp = Path(tmp)
+            s2 = tp / "s2"
+            s4m = tp / "s4m"
+            s2.mkdir(parents=True)
+            s4m.mkdir(parents=True)
+
+            # Minimal BIS zips; WS_LONG_CPI spans 2017-01..2026-10 (omitting 2026-11 so BLS splice fills it)
+            months_bis = []
+            y, m = 2017, 1
+            while (y, m) <= (2026, 10):
+                months_bis.append(f"{y:04d}-{m:02d}")
+                m += 1
+                if m > 12:
+                    y, m = y + 1, 1
+            bis_hdr = ["REF_AREA", "FREQ", "UNIT_MEASURE", *months_bis]
+            bis_vals = [100.0 + 0.2 * i for i in range(len(months_bis))]
+            with zipfile.ZipFile(s2 / "bis_WS_LONG_CPI_csv_col.zip", "w") as zf:
+                zf.writestr("data.csv", ",".join(bis_hdr) + "\n" + ",".join(["US", "M", "628"] + [f"{v:.4f}" for v in bis_vals]) + "\n")
+            with zipfile.ZipFile(s2 / "bis_WS_CBPOL_csv_col.zip", "w") as zf:
+                zf.writestr("data.csv", "REF_AREA,FREQ,1970-01,1981-08,1981-09\nUS,M,8.98,17.82,15.87\n")
+            for zname in (
+                "bis_WS_XRU_csv_col.zip",
+                "bis_WS_TC_csv_col.zip",
+                "bis_WS_CREDIT_GAP_csv_col.zip",
+                "bis_WS_DSR_csv_col.zip",
+                "bis_WS_EER_csv_col.zip",
+                "bis_WS_SPP_csv_col.zip",
+            ):
+                with zipfile.ZipFile(s2 / zname, "w") as zf:
+                    zf.writestr("data.csv", "REF_AREA,BORROWERS_CTY,FREQ,COLLECTION,UNIT_MEASURE,TC_BORROWERS,TC_LENDERS,VALUATION,UNIT_TYPE,TC_ADJUST,CG_DTYPE,DSR_BORROWERS,EER_TYPE,EER_BASKET,VALUE,2020-01,2020-Q1\n")
+
+            # IMF PCPIPCH with forecast years beyond 2026
+            (s2 / "imf_weo_PCPIPCH.json").write_text(
+                json.dumps({"values": {"PCPIPCH": {"USA": {"2024": 3.0, "2025": 2.5, "2026": 2.4, "2027": 2.2}}}}),
+                encoding="utf-8",
+            )
+            # BLS Direct API CUUR0000SA0 = 2.0 * BIS CPI on 2017-2024 overlap, plus 2026-11 = 248.0 -> spliced BIS = 124.0
+            bls_series = []
+            cuur_data = []
+            for idx, ym in enumerate(months_bis):
+                yr_s, mo_s = ym.split("-")
+                cuur_data.append({"year": yr_s, "period": f"M{mo_s}", "value": f"{2.0 * bis_vals[idx]:.4f}"})
+            cuur_data.append({"year": "2026", "period": "M11", "value": "248.0000"})
+            bls_series.append({"seriesID": "CUUR0000SA0", "data": cuur_data})
+            for extra_id, base_v in (("LNS14000000", "4.0"), ("CES0000000001", "150000"), ("CUSR0000SA0L1E", "300.0"), ("CUSR0000SA0", "305.0")):
+                bls_series.append({"seriesID": extra_id, "data": [{"year": "2026", "period": "M11", "value": base_v}]})
+            (s4m / "bls_direct_2017_2026.json").write_text(
+                json.dumps({"status": "REQUEST_SUCCEEDED", "Results": {"series": bls_series}}),
+                encoding="utf-8",
+            )
+
+            # Fed H.15 XML: CMT RIFLGFCM03_N.M absent in 1970-01/1981-08 (#7); discount RIFSGFSM03_N.M used for CP (#6)
+            h15_xml = (
+                "<Root>"
+                "<Series SERIES_NAME='RIFSPFF_N.M'><Obs TIME_PERIOD='1970-01' OBS_VALUE='8.98'/><Obs TIME_PERIOD='1981-08' OBS_VALUE='17.82'/><Obs TIME_PERIOD='1981-09' OBS_VALUE='15.87'/><Obs TIME_PERIOD='2026-09' OBS_VALUE='4.10'/><Obs TIME_PERIOD='2026-11' OBS_VALUE='4.10'/></Series>"
+                "<Series SERIES_NAME='RIFLGFCY10_N.M'><Obs TIME_PERIOD='1981-08' OBS_VALUE='14.94'/><Obs TIME_PERIOD='1981-09' OBS_VALUE='15.32'/><Obs TIME_PERIOD='2026-09' OBS_VALUE='4.20'/><Obs TIME_PERIOD='2026-11' OBS_VALUE='4.30'/></Series>"
+                "<Series SERIES_NAME='RIFLGFCY02_N.M'><Obs TIME_PERIOD='2026-09' OBS_VALUE='3.80'/><Obs TIME_PERIOD='2026-11' OBS_VALUE='3.85'/></Series>"
+                "<Series SERIES_NAME='RIFLGFCM03_N.M'><Obs TIME_PERIOD='1981-09' OBS_VALUE='14.95'/><Obs TIME_PERIOD='2026-09' OBS_VALUE='4.05'/><Obs TIME_PERIOD='2026-11' OBS_VALUE='4.05'/></Series>"
+                "<Series SERIES_NAME='RIFSGFSM03_N.M'><Obs TIME_PERIOD='2026-09' OBS_VALUE='3.95'/><Obs TIME_PERIOD='2026-11' OBS_VALUE='3.95'/></Series>"
+                "<Series SERIES_NAME='RIFSPPNAAD90_N.M'><Obs TIME_PERIOD='2026-09' OBS_VALUE='4.02'/></Series>"
+                "<Series SERIES_NAME='RIFSPPFAAD90_N.M'><Obs TIME_PERIOD='2026-09' OBS_VALUE='4.01'/></Series>"
+                "<Series SERIES_NAME='RIFSPBLP_N.M'><Obs TIME_PERIOD='2026-09' OBS_VALUE='7.50'/></Series>"
+                "</Root>"
+            )
+            with zipfile.ZipFile(s4m / "fed_ddp_H15.zip", "w") as zf:
+                zf.writestr("H15_data.xml", h15_xml)
+            with zipfile.ZipFile(s4m / "fed_ddp_SLOOS.zip", "w") as zf:
+                zf.writestr("SLOOS_data.xml", "<Root><Series SERIES_NAME='SUBLPDCILS_N.Q'><Obs TIME_PERIOD='2026-Q2' OBS_VALUE='12.5'/><Obs TIME_PERIOD='2026-Q3' OBS_VALUE='15.0'/></Series></Root>")
+            with zipfile.ZipFile(s4m / "fed_ddp_DSR.zip", "w") as zf:
+                zf.writestr("DSR_data.xml", "<Root><Series SERIES_NAME='DSR_RATIO'><Obs TIME_PERIOD='2026-Q2' OBS_VALUE='9.8'/></Series></Root>")
+
+            _, macro_lookup, defl_ctx = build_stage2_macro_monthly_panel(
+                s2,
+                ["1970-01", "1981-08", "1981-09", "2026-06", "2026-09", "2026-11"],
+                stage4_macro_dir=s4m,
+            )
+            self.assertNotIn("2027", str(sorted(defl_ctx["imf_cpi_monthly_causal"].get("US", {}))))
+            self.assertEqual(macro_lookup[("US", "2026-11")]["deflation_tier"], "tier0_usd_native")
+            self.assertAlmostEqual(defl_ctx["bis_cpi_by_iso2"]["US"]["2026-11"], 124.0, places=6)
+
+            # Fix #6: discount-basis CP minus RIFSGFSM03_N.M (3.95), NOT CMT RIFLGFCM03_N.M (4.05 -> negative)
+            self.assertAlmostEqual(float(macro_lookup[("US", "2026-09")]["us_cp_3m_nonfin_spread"]), 0.07, places=4)
+            self.assertAlmostEqual(float(macro_lookup[("US", "2026-09")]["us_cp_3m_fin_spread"]), 0.06, places=4)
+            self.assertAlmostEqual(float(macro_lookup[("US", "2026-09")]["us_prime_tbill_spread"]), 3.45, places=4)
+
+            # Fix #7: no pre-1981-09 Fed Funds/cbpol splice in US home_short_rate / home_yield_curve
+            self.assertEqual(macro_lookup[("US", "1970-01")]["home_short_rate"], "")
+            self.assertEqual(macro_lookup[("US", "1981-08")]["home_short_rate"], "")
+            self.assertEqual(macro_lookup[("US", "1981-08")]["home_yield_curve"], "")
+            self.assertAlmostEqual(float(macro_lookup[("US", "1981-09")]["home_short_rate"]), 14.95, places=4)
+            self.assertAlmostEqual(float(macro_lookup[("US", "1981-09")]["home_yield_curve"]), 0.37, places=4)
+
+            # Fix #4: Option B independent 4Q lookback preserves 2026-06 DSR alongside 2026-09 SLOOS
+            opt_b_row, _ = _select_macro_row_option_b(macro_lookup, "US", "2026-11")
+            self.assertAlmostEqual(float(opt_b_row["us_sloos_ci_tightening"]), 15.0, places=4)
+            self.assertAlmostEqual(float(opt_b_row["us_fed_dsr_pct"]), 9.8, places=4)
+
+    def test_fix8_fix9_public_float_period_end_and_tier1_cutoff_mask(self):
+        from stages.stage3_align import TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS, apply_tier1_cutoff_mask
+
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {"2020-06": 100.0, "2025-06": 200.0}},
+            "bis_cpi_base_2025": {"US": 200.0},
+            "imf_cpi_monthly": {"US": {"2020-06": 100.0, "2025-06": 200.0}},
+            "imf_cpi_base_2025": {"US": 200.0},
+            "imf_cpi_monthly_causal": {"US": {"2020-06": 100.0, "2025-06": 200.0}},
+            "imf_cpi_base_2025_causal": {"US": 200.0},
+            "bis_fx_by_iso2": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "us_cpi_base_2025": 200.0,
+        }
+        res = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="US",
+            month="2025-06",
+            er={"raw_close": 10.0, "volume": 100.0, "trade_value_local": 1000.0},
+            f_row=None,
+            f_ann=None,
+            defl_ctx=defl_ctx,
+            f_pub_float={"period_end_month": "2020-06", "public_float": "1000.0", "currency": "USD"},
+            causal_deflation=True,
+        )
+        # Deflated from public_float's own 2020-06 period_end_month (1000 * 200/100 = 2000), NOT buy_month 2025-06 (1000)
+        self.assertEqual(res["real_2025_usd_public_float"], "2000.00")
+
+        # apply_tier1_cutoff_mask blanks only the flagged track for the targeted cutoff
+        sample = {
+            "month": "2018-11",
+            "macro_tier1_masked_2018": "period_ends_after_cutoff",
+            "fund_tier1_masked_2018": "no",
+            "macro_tier1_masked_2022": "no",
+            "fund_tier1_masked_2022": "period_ends_after_cutoff",
+            TIER1_MASK_MACRO_COLS[0]: "4.5",
+            TIER1_MASK_FIRM_COLS[0]: "1000.0",
+        }
+        m18 = apply_tier1_cutoff_mask(sample, "2018-12")
+        self.assertEqual(m18[TIER1_MASK_MACRO_COLS[0]], "")
+        self.assertEqual(m18[TIER1_MASK_FIRM_COLS[0]], "1000.0")
+        m22 = apply_tier1_cutoff_mask(sample, "2022-12")
+        self.assertEqual(m22[TIER1_MASK_MACRO_COLS[0]], "4.5")
+        self.assertEqual(m22[TIER1_MASK_FIRM_COLS[0]], "")
+
+    def test_fix10abcd_flow_margin_ttm_fpi_currency_continuity_and_10kt_transition(self):
+        # #10b FPI continuity: prior FY23 HKD -> FY24 20-F reporting both full HKD and convenience USD stays HKD
+        cf_fpi = {
+            "entityName": "SIMULATED FPI CO",
+            "facts": {
+                "ifrs-full": {
+                    "Assets": {
+                        "units": {
+                            "HKD": [
+                                {"end": "2023-12-31", "val": 1000.0, "form": "20-F", "filed": "2024-04-20", "fy": 2023, "fp": "FY"},
+                                {"end": "2024-12-31", "val": 1200.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                            "USD": [
+                                {"end": "2024-12-31", "val": 154.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                        }
+                    },
+                    "Revenue": {
+                        "units": {
+                            "HKD": [
+                                {"start": "2023-01-01", "end": "2023-12-31", "val": 500.0, "form": "20-F", "filed": "2024-04-20", "fy": 2023, "fp": "FY"},
+                                {"start": "2024-01-01", "end": "2024-12-31", "val": 600.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                            "USD": [
+                                {"start": "2024-01-01", "end": "2024-12-31", "val": 77.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                        }
+                    },
+                    "ProfitLoss": {
+                        "units": {
+                            "HKD": [
+                                {"start": "2023-01-01", "end": "2023-12-31", "val": 80.0, "form": "20-F", "filed": "2024-04-20", "fy": 2023, "fp": "FY"},
+                                {"start": "2024-01-01", "end": "2024-12-31", "val": 96.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                            "USD": [
+                                {"start": "2024-01-01", "end": "2024-12-31", "val": 12.3, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"},
+                            ],
+                        }
+                    },
+                }
+            },
+        }
+        fpi_recs, _, _ = parse_sec_companyfacts_for_entity("SIM_FPI_1", "0000900002", cf_fpi, return_audit=True)
+        fy24 = next(r for r in fpi_recs if r["period_end"] == "2024-12-31")
+        self.assertEqual(fy24["currency"], "HKD")
+        self.assertAlmostEqual(float(fy24["assets"]), 1200.0, places=4)
+        self.assertNotIn("currency_mismatch_in_ratio", fy24["incalculable_reason"])
+
+        # #10c Mixed currency inside a single bucket flags currency_mismatch_in_ratio without cross-currency ratio math
+        cf_mix = {
+            "entityName": "SIMULATED MIXED CUR CO",
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"end": "2024-12-31", "val": 1000.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"}]}},
+                    "Revenues": {"units": {"EUR": [{"start": "2024-01-01", "end": "2024-12-31", "val": 500.0, "form": "20-F", "filed": "2025-04-20", "fy": 2024, "fp": "FY"}]}},
+                }
+            },
+        }
+        mix_recs, _, _ = parse_sec_companyfacts_for_entity("SIM_MIX_1", "0000900003", cf_mix, return_audit=True)
+        mix_fy = next(r for r in mix_recs if r["period_end"] == "2024-12-31")
+        self.assertIn("currency_mismatch_in_ratio", mix_fy["incalculable_reason"])
+        self.assertEqual(mix_fy["asset_turnover"], "")
+
+        # #10d 10-KT transition filing (~90d): flow stays quarterly and companion instant BS shell merges cleanly (no flowless orphan)
+        cf_10kt = {
+            "entityName": "SIMULATED 10KT CO",
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"end": "2023-03-31", "val": 500.0, "form": "10-KT", "filed": "2023-06-15", "fy": 2023, "fp": "FY"}]}},
+                    "Revenues": {"units": {"USD": [{"start": "2023-01-01", "end": "2023-03-31", "val": 150.0, "form": "10-KT", "filed": "2023-06-15", "fy": 2023, "fp": "FY"}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"start": "2023-01-01", "end": "2023-03-31", "val": 30.0, "form": "10-KT", "filed": "2023-06-15", "fy": 2023, "fp": "FY"}]}},
+                }
+            },
+        }
+        kt_recs, _, _ = parse_sec_companyfacts_for_entity("SIM_10KT_1", "0000900004", cf_10kt, return_audit=True)
+        self.assertEqual(len(kt_recs), 1)
+        self.assertEqual(kt_recs[0]["form"], "10-KT")
+        self.assertEqual(kt_recs[0]["period_start"], "2023-01-01")
+        self.assertEqual(kt_recs[0]["flow_duration_basis"], "3m_only_no_ttm")
+        self.assertAlmostEqual(float(kt_recs[0]["assets"]), 500.0, places=4)
+        self.assertAlmostEqual(float(kt_recs[0]["operating_margin"]), 0.2, places=6)
+
+        # #10d-1 _select_latest_annual_fundamental ignores short-period 10-KT transition row and picks prior 12m 10-K
+        f_10k_12m = {"period_end": "2022-03-31", "period_end_month": "2022-03", "period_start": "2021-04-01", "form": "10-K", "flow_duration_basis": "12m_annual", "net_income": "120.0", "operating_margin": "0.15"}
+        pick_ann = _select_latest_annual_fundamental([f_10k_12m, kt_recs[0]], "2023-07", mode="tier2_option_b")
+        self.assertIsNotNone(pick_ann)
+        self.assertEqual(pick_ann["form"], "10-K")
+        self.assertEqual(pick_ann["flow_duration_basis"], "12m_annual")
+
+        # #10d-2 Same-end-date 10-KT quarterly transition flow does NOT swallow separate 10-K dei:EntityPublicFloat
+        cf_10kt_pf = {
+            "entityName": "SIMULATED 10KT PF CO",
+            "facts": {
+                "us-gaap": {
+                    "Revenues": {"units": {"USD": [{"start": "2022-10-01", "end": "2022-12-31", "val": 120.0, "form": "10-KT", "filed": "2023-03-01", "fy": 2022, "fp": "FY"}]}},
+                },
+                "dei": {
+                    "EntityPublicFloat": {"units": {"USD": [{"end": "2022-12-31", "val": 900.0, "form": "10-K", "filed": "2023-03-01", "fy": 2022, "fp": "FY"}]}},
+                },
+            },
+        }
+        pf_kt_recs, _, _ = parse_sec_companyfacts_for_entity("SIM_10KT_PF", "0000900005", cf_10kt_pf, return_audit=True)
+        self.assertEqual(len(pf_kt_recs), 2)
+        self.assertTrue(any(r["record_kind"] == "dei_public_float" and r["form"] == "10-K" and float(r["public_float"]) == 900.0 for r in pf_kt_recs))
+
+        # #10e Exact 0.0 footnote Revenues does not shadow positive SalesRevenueNet, while genuinely negative revenue is preserved
+        cf_zero_rev = {
+            "entityName": "SIMULATED ZERO REV SHADOW CO",
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [
+                        {"end": "2021-12-31", "val": 10000.0, "form": "10-K", "filed": "2022-03-01", "fy": 2021, "fp": "FY"},
+                        {"end": "2022-12-31", "val": 10000.0, "form": "10-K", "filed": "2023-03-01", "fy": 2022, "fp": "FY"},
+                    ]}},
+                    "Revenues": {"units": {"USD": [
+                        {"start": "2021-01-01", "end": "2021-12-31", "val": 0.0, "form": "10-K", "filed": "2022-03-01", "fy": 2021, "fp": "FY"},
+                        {"start": "2022-01-01", "end": "2022-12-31", "val": -2700.0, "form": "10-K", "filed": "2023-03-01", "fy": 2022, "fp": "FY"},
+                    ]}},
+                    "SalesRevenueNet": {"units": {"USD": [
+                        {"start": "2021-01-01", "end": "2021-12-31", "val": 4500.0, "form": "10-K", "filed": "2022-03-01", "fy": 2021, "fp": "FY"},
+                    ]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [
+                        {"start": "2021-01-01", "end": "2021-12-31", "val": 450.0, "form": "10-K", "filed": "2022-03-01", "fy": 2021, "fp": "FY"},
+                        {"start": "2022-01-01", "end": "2022-12-31", "val": -500.0, "form": "10-K", "filed": "2023-03-01", "fy": 2022, "fp": "FY"},
+                    ]}},
+                }
+            },
+        }
+        zr_recs, _, _ = parse_sec_companyfacts_for_entity("SIM_ZREV_1", "0000900006", cf_zero_rev, return_audit=True)
+        r21_z = next(r for r in zr_recs if r["period_end"] == "2021-12-31")
+        r22_z = next(r for r in zr_recs if r["period_end"] == "2022-12-31")
+        self.assertEqual(r21_z["xbrl_revenue_tag_used"], "us-gaap:SalesRevenueNet")
+        self.assertAlmostEqual(float(r21_z["revenue"]), 4500.0, places=4)
+        self.assertAlmostEqual(float(r21_z["operating_margin"]), 0.1, places=6)
+        self.assertEqual(r22_z["xbrl_revenue_tag_used"], "us-gaap:Revenues")
+        self.assertAlmostEqual(float(r22_z["revenue"]), -2700.0, places=4)
+        self.assertIn("zero_or_neg_revenue", r22_z["incalculable_reason"])
+
+        # #10a _compute_firm_metrics_at_month: standalone 3m f_row falls back to f_ann operating_margin instead of mixing horizons
+        defl_min = {
+            "bis_cpi_by_iso2": {"US": {"2024-03": 100.0}},
+            "bis_cpi_base_2025": {"US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "imf_cpi_monthly_causal": {},
+            "imf_cpi_base_2025_causal": {},
+            "bis_fx_by_iso2": {},
+            "fixed_2025_fx": {"US": 1.0},
+            "fixed_2025_ppp": {"US": 1.0},
+            "us_cpi_base_2025": 100.0,
+        }
+        m_fb = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="US",
+            month="2024-03",
+            er={"raw_close": 10.0},
+            f_row={"flow_duration_basis": "3m_only_no_ttm", "operating_margin": "0.100000", "period_end_month": "2023-03", "currency": "USD", "shares_outstanding": ""},
+            f_ann={"flow_duration_basis": "12m_annual", "operating_margin": "0.250000", "period_end_month": "2022-12", "currency": "USD"},
+            defl_ctx=defl_min,
+        )
+        self.assertEqual(m_fb["operating_margin"], "0.250000")
+
+    def test_fix11_us8_aligned_families_and_plan53_eb_cost_floor30(self):
+        from core.precollection_and_ablation_diagnostics import (
+            compute_plan53_empirical_bayes_sh_allocation,
+            count_us8_sec_aligned_families_in_window,
+        )
+
+        # 1) prof_n == 1 satisfies profitability; scale anomaly excluded from shares; currency_mismatch excluded from ann_core
+        recs_ok = [{"record_kind": "core_statement", "form": "10-Q", "roa": "0.08", "incalculable_reason": ""}]
+        self.assertEqual(count_us8_sec_aligned_families_in_window(recs_ok), 1)
+
+        recs_anom = [
+            {
+                "record_kind": "core_statement",
+                "form": "10-K",
+                "equity": "100.0",
+                "shares_outstanding": "5000000.0",
+                "net_income": "10.0",
+                "operating_cash_flow": "12.0",
+                "capex": "3.0",
+                "incalculable_reason": "sec_xbrl_shares_scale_anomaly;currency_mismatch_in_ratio",
+            }
+        ]
+        self.assertEqual(count_us8_sec_aligned_families_in_window(recs_anom), 0)
+
+        # 2) Plan 5.3 EB S_h custom cost + excess gain spread + constrained floor-30 math
+        eb = compute_plan53_empirical_bayes_sh_allocation(
+            q1_h1_rows=[],
+            pool_counts_by_stratum={"TW1|exchange_group=TW|x": 100, "US1|exchange_group=US|y": 40},
+            alphas=(0.5,),
+            cost_by_stratum={"TW1|exchange_group=TW|x": 1.0, "US1|exchange_group=US|y": 4.0},
+            excess_gain_spread_by_stratum={"TW1|exchange_group=TW|x": 2.0, "US1|exchange_group=US|y": 2.0},
+            min_stratum_floor=30,
+            total_budget=100,
+        )
+        self.assertEqual(eb["s_h_proxy_mode"], "plan53_excess_gain_spread")
+        self.assertEqual(eb["cost_basis"], "supplied_empirical_per_stratum")
+        fl = eb["allocation_by_alpha"]["alpha_0.5"]["floor30_constrained_allocation"]
+        self.assertEqual(fl["min_budget_for_all_strata_floor"], 60)
+        self.assertTrue(fl["budget_meets_all_floors"])
+        self.assertEqual(fl["n_strata_meeting_floor30"], 2)
 
 
 if __name__ == "__main__":
