@@ -171,15 +171,14 @@ def _parse_index_timestamp_utc(raw_ts):
     return None, ""
 
 
-def count_requests_in_utc_day_or_rolling_window(
+def count_requests_in_utc_day(
     index_path,
     source_id,
     *,
     now_utc=None,
-    window_hours=24.0,
     url_substring="",
 ):
-    """Streams Download index.tsv in bounded memory and returns max(UTC calendar-day count, rolling window_hours count) so timezone offsets cannot bypass daily caps. Pure given index state and now_utc."""
+    """Streams Download index.tsv in bounded memory and counts requests for `source_id` on the current UTC calendar date (no rolling 24h window). Pure given index state and now_utc."""
     path = Path(index_path)
     if not path.is_file():
         return 0
@@ -187,10 +186,8 @@ def count_requests_in_utc_day_or_rolling_window(
         raise ValueError(f"Download index exceeds {MAX_INDEX_BYTES} bytes")
     now_dt = _normalize_utc_datetime(now_utc)
     now_utc_date = now_dt.strftime("%Y-%m-%d")
-    window_sec = float(window_hours) * 3600.0
     substr = str(url_substring or "")
     utc_day_count = 0
-    rolling_count = 0
     with open(path, "r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
         for row in reader:
@@ -201,14 +198,10 @@ def count_requests_in_utc_day_or_rolling_window(
                 continue
             if substr and substr not in str(row.get("redacted_url") or ""):
                 continue
-            dt_utc, utc_date = _parse_index_timestamp_utc(row.get("requested_at"))
+            _, utc_date = _parse_index_timestamp_utc(row.get("requested_at"))
             if utc_date == now_utc_date:
                 utc_day_count += 1
-            if window_sec > 0.0 and dt_utc is not None:
-                age_sec = (now_dt - dt_utc).total_seconds()
-                if 0.0 <= age_sec < window_sec:
-                    rolling_count += 1
-    return max(utc_day_count, rolling_count)
+    return utc_day_count
 
 
 def count_daily_requests_in_index(index_path, source_id, utc_or_local_date_prefix):

@@ -770,7 +770,7 @@ def run_stratum_targeting_and_balance_audit(ctx):
                 "n_rows": len(u_s3_rows),
                 "n_companies": len({r["entity_id"] for r in u_s3_rows}),
                 "passes_floor_15": len({r["entity_id"] for r in u_s3_rows}) >= 15,
-                "failure_reason": "Includes all-zero/small-sample US SEC fundamental families; currently < 15 companies.",
+                "failure_reason": "" if len({r["entity_id"] for r in u_s3_rows}) >= 15 else "Includes all-zero/small-sample US SEC fundamental families; currently < 15 companies.",
             },
         "stage4_cross_market_macro_overlap": {
             "n_rows": len(g_s4_rows),

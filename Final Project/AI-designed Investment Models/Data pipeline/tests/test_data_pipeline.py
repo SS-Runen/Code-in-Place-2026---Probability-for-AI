@@ -3817,8 +3817,8 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
             with self.assertRaises(LockViolationError):
                 run_scale_up_fetch(fp, cfg_tw, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--skip-limited-apis"])
 
-    def test_count_requests_in_utc_day_or_rolling_window(self):
-        from core.indexes import append_download_index_row, count_requests_in_utc_day_or_rolling_window
+    def test_count_requests_in_utc_day(self):
+        from core.indexes import append_download_index_row, count_requests_in_utc_day
 
         with tempfile.TemporaryDirectory() as tmp:
             idx = Path(tmp) / "Download index.tsv"
@@ -3863,27 +3863,21 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
                 },
             )
 
-            # Local +0800 crossed to 2026-12-15 (02:05 +0800), still 2026-12-14 18:05 UTC (<24h)
+            # Local +0800 crossed to 2026-12-15 (02:05 +0800), still 2026-12-14 18:05 UTC -> stays locked on same UTC day
             t_local_next = datetime.datetime(2026, 12, 14, 18, 5, 0, tzinfo=datetime.timezone.utc)
             self.assertEqual(
-                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_local_next, url_substring="/query?"),
+                count_requests_in_utc_day(idx, "alpha_vantage", now_utc=t_local_next, url_substring="/query?"),
                 2,
             )
-            # Without url_substring filter, terms_fetch in same UTC day/window is also counted
+            # Without url_substring filter, terms_fetch in same UTC day is also counted
             self.assertEqual(
-                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_local_next),
+                count_requests_in_utc_day(idx, "alpha_vantage", now_utc=t_local_next),
                 3,
             )
-            # UTC day changed (2026-12-15 00:30 UTC), but <24h elapsed since 2026-12-14 01:40 UTC
+            # Next UTC day even <24h after requests (2026-12-15 00:30 UTC, <24h after 2026-12-14 01:40 UTC) -> 0 (no 24h rolling lock)
             t_utc_next_lt24 = datetime.datetime(2026, 12, 15, 0, 30, 0, tzinfo=datetime.timezone.utc)
             self.assertEqual(
-                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_utc_next_lt24, url_substring="/query?"),
-                2,
-            )
-            # UTC day changed AND >=24h elapsed (2026-12-15 01:41 UTC) -> 0
-            t_unlocked = datetime.datetime(2026, 12, 15, 1, 41, 0, tzinfo=datetime.timezone.utc)
-            self.assertEqual(
-                count_requests_in_utc_day_or_rolling_window(idx, "alpha_vantage", now_utc=t_unlocked, url_substring="/query?"),
+                count_requests_in_utc_day(idx, "alpha_vantage", now_utc=t_utc_next_lt24, url_substring="/query?"),
                 0,
             )
 

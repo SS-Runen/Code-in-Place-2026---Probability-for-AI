@@ -21,7 +21,7 @@ from core.fetch_guard import (
 from core.indexes import (
     append_dataset_index_row,
     append_download_index_row,
-    count_requests_in_utc_day_or_rolling_window,
+    count_requests_in_utc_day,
     redact_url_secrets,
 )
 from core.locks import (
@@ -1286,7 +1286,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                 tw_reqs_rem += 1
 
     today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
+    av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
 
     if config.get("dry_run", False):
@@ -1486,7 +1486,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         })
 
     if do_us and us_plan and not stats["offline_dns_failure"]:
-        used_today = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
+        used_today = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
         av_key = None
         for ent in us_plan:
             if time.monotonic() >= deadline - 15.0:
@@ -1682,7 +1682,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     adaptive_splits = bool(config.get("adaptive_splits", False))
 
     if config.get("dry_run", False):
-        av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
+        av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
         av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
         preview_plan = None
         if (not skip_limited) and exp_sid:
@@ -1855,7 +1855,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_errors": 0,
         "wave1_only": bool(config.get("wave1_only", False)),
         "skip_limited_apis": skip_limited,
-        "av_daily_used_before": count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?"),
+        "av_daily_used_before": count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?"),
         "adaptive_splits": adaptive_splits,
         "av_requests_sent_now": 0,
         "av_splits_calls_saved": 0,
@@ -2051,12 +2051,12 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
 
     # --- PHASE 5: Free Alpha Vantage controlled US expansion (skipped under --skip-limited-apis; guarded <= 24/day) ---
     av_rc = 0
-    av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
+    av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
     if skip_limited:
         stats["av_note"] = "Skipped limited API calls (--skip-limited-apis / source filter): 0 Alpha Vantage requests sent."
     elif av_rem < 2:
-        stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day / rolling-24h window); 0 AV requests sent to stay compliant with 25/day limit."
+        stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day window); 0 AV requests sent to stay compliant with 25/day limit."
     elif time.monotonic() < deadline - 30.0:
         max_us_today = min(av_rem, 18) if adaptive_splits else (av_rem // 2)
         if not exp_sid:
@@ -2089,7 +2089,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 av_cfg["adaptive_splits"] = adaptive_splits
                 av_cfg["_config_file"] = str(g1_path)
                 av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
-                av_after = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
+                av_after = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
                 newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
                 stats["av_fetch_rc"] = av_rc
                 stats["av_companies_newly_fetched"] = newly_fetched

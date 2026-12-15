@@ -2006,51 +2006,52 @@
   "claim_group_5_stage3_checkpoint2_fetches": {
     "alpha_vantage_query_calls_by_date": {
       "2026-12-11": 23,
-      "2026-12-14": 24
+      "2026-12-14": 24,
+      "2026-12-15": 23
     },
-    "download_index_stage3_http_200": 1988,
-    "download_index_stage3_requests": 1988,
+    "download_index_stage3_http_200": 2011,
+    "download_index_stage3_requests": 2011,
     "dynamically_verified_locked_test_companies_fetched": 0,
     "dynamically_verified_non_batch1_companies_fetched": 12,
     "dynamically_verified_unknown_symbols_on_disk": 0,
-    "equal_high_low_months_across_fetched_rows": 22,
+    "equal_high_low_months_across_fetched_rows": 30,
     "realized_partial_batch_ipw_audit": {
-      "covered_strata_count": 9,
-      "covered_train_companies": 4579,
+      "covered_strata_count": 10,
+      "covered_train_companies": 4742,
       "is_partial_frame": true,
-      "missing_strata_count": 17,
-      "scope_statement": "Partial-frame estimate covering 9/26 strata (4579/9344 train_company entities; 17 strata unobserved and excluded from numerator/denominator).",
+      "missing_strata_count": 16,
+      "scope_statement": "Partial-frame estimate covering 10/26 strata (4742/9344 train_company entities; 16 strata unobserved and excluded from numerator/denominator).",
       "total_train_companies": 9344
     },
     "reused_primary_symbols_cross_side": 5,
     "reused_primary_symbols_in_entity_master": 13,
     "stage3_align_entries_summary": {
-      "dropped_out_of_window_rows": 16,
-      "entries_monthly_total": 31626,
-      "input_manifest_file_count": 3168,
-      "intra_month_split_hl_flagged": 339,
+      "dropped_out_of_window_rows": 30,
+      "entries_monthly_total": 35138,
+      "input_manifest_file_count": 3198,
+      "intra_month_split_hl_flagged": 350,
       "locked_test_companies_aligned": 0,
       "s9_filer_status_diff_2018": 0,
       "s9_filer_status_diff_2022": 0,
       "tier1_by_target_status": {
-        "observed_full_month": 31075,
-        "target_intra_month_split_unadjusted_hl": 339,
-        "target_missing_prior_month_anchor": 128,
-        "target_partial_month_excluded": 84
+        "observed_full_month": 34560,
+        "target_intra_month_split_unadjusted_hl": 350,
+        "target_missing_prior_month_anchor": 143,
+        "target_partial_month_excluded": 85
       },
-      "tier1_observed_full_month": 31075,
-      "tier1_rows_total": 31626,
+      "tier1_observed_full_month": 34560,
+      "tier1_rows_total": 35138,
       "tier2_by_target_status": {
-        "observed_full_month": 106102,
-        "target_delisted_during_hold": 3311,
-        "target_intra_month_split_unadjusted_hl": 1020,
-        "target_partial_month_excluded": 25,
+        "observed_full_month": 118529,
+        "target_delisted_during_hold": 3384,
+        "target_intra_month_split_unadjusted_hl": 1060,
+        "target_partial_month_excluded": 29,
         "target_price_source_unavailable": 300,
-        "target_sell_month_beyond_window": 15746
+        "target_sell_month_beyond_window": 17250
       },
-      "tier2_observed_full_month": 106102,
-      "tier2_rows_total": 126504,
-      "train_companies_aligned": 198,
+      "tier2_observed_full_month": 118529,
+      "tier2_rows_total": 140552,
+      "train_companies_aligned": 213,
       "tw_anchor_close_rows": 27467,
       "tw_anchor_vwap_fallback_rows": 329,
       "tw_bwibbu_months_loaded": 255,
@@ -2062,11 +2063,11 @@
       "tw_mi_index_months_loaded": 274,
       "twse_oct2008_flagged_rows": 76,
       "twt49u_json_parse_errors": 0,
-      "us_companies_aligned": 21,
-      "us_sec_shares_scale_anomalies_flagged": 5,
-      "us_split_events": 13
+      "us_companies_aligned": 36,
+      "us_sec_shares_scale_anomalies_flagged": 18,
+      "us_split_events": 24
     },
-    "total_fetched_monthly_rows_tw_plus_us": 31647,
+    "total_fetched_monthly_rows_tw_plus_us": 35173,
     "tw_by_stratum": {
       "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009": {
         "active_or_delisted": "active",
@@ -2100,14 +2101,14 @@
     "twt49u_total_events": 19112,
     "twt49u_years_ok": 24,
     "twt49u_years_total": 24,
-    "us_active_ok": 18,
-    "us_companies_fetched_on_disk": 21,
-    "us_delisted_ok": 3,
-    "us_dividend_months_requiring_split_only_anchor": 486,
+    "us_active_ok": 32,
+    "us_companies_fetched_on_disk": 36,
+    "us_delisted_ok": 4,
+    "us_dividend_months_requiring_split_only_anchor": 1038,
     "us_empty": 0,
-    "us_rows_after_2026_11_to_filter_in_align": 16,
-    "us_total_monthly_rows": 3846,
-    "us_total_splits": 13
+    "us_rows_after_2026_11_to_filter_in_align": 30,
+    "us_total_monthly_rows": 7372,
+    "us_total_splits": 24
   },
   "schema_version": "reproducible_claims_audit_v1"
 }

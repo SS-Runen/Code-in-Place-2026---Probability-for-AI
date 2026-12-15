@@ -22,7 +22,7 @@ from core.fetch_guard import (
 from core.indexes import (
     append_dataset_index_row,
     append_download_index_row,
-    count_requests_in_utc_day_or_rolling_window,
+    count_requests_in_utc_day,
     redact_url_secrets,
 )
 from core.locks import (
@@ -1092,7 +1092,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     us_splits_calls_saved = 0
     us_provider_no_data_skipped = 0
     if do_us and max_us_companies > 0:
-        used_today = count_requests_in_utc_day_or_rolling_window(
+        used_today = count_requests_in_utc_day(
             paths["download_index"], "alpha_vantage", url_substring="/query?"
         )
         av_key = None
