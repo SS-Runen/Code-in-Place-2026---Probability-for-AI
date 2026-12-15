@@ -1,6 +1,6 @@
-"""Reusable open-training pre-collection targeting diagnostics (Kish n_eff, balance, overlap, feasibility, non-peeking collinearity/missingness) and deferred M0-M4 predictive-mitigation ablations across dual CV and h={1,12,36,60} (zero Stage 5 locks, zero locked-test access, zero individual prices emitted).
+"""Reusable open-training pre-collection targeting diagnostics (Kish n_eff, balance, overlap, feasibility, value-free 4-quadrant 5-guardrail targeting audit, non-peeking collinearity/missingness) and deferred M0-M4 predictive-mitigation ablations across dual CV and h={1,12,36,60} (zero Stage 5 locks, zero locked-test access, zero individual prices emitted).
 
-Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing Audit_098ce9c_Revalidation_and_Mitigation_Plan.md Section 6 and User Entry 217 under Agent_Governance_and_Quality_Gates.md. Strictly consumes open Q1 (<= 2018-12) training rows (`side == 'train_company'`) with zero Stage 5 steps, zero D-02 v2 locks, zero individual stock prices, ticker symbols, or company identifiers emitted.
+Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing Audit_098ce9c_Revalidation_and_Mitigation_Plan.md Section 6 and User Entry 217 under Agent_Governance_and_Quality_Gates.md. Suites B-E strictly consume open Q1 (<= 2018-12) training rows (`side == 'train_company'`), and Suite A's 4-quadrant targeting audit strictly reads value-free training availability/stratum metadata plus public SEC/locked-test metadata with zero Stage 5 steps, zero D-02 v2 locks, and zero individual stock prices, ticker symbols, or company identifiers emitted.
 """
 import argparse
 import csv
@@ -8,6 +8,9 @@ import datetime
 import json
 import math
 import sys
+import zipfile
+from collections import Counter
+from itertools import combinations_with_replacement
 from pathlib import Path
 
 PIPELINE_DIR = Path(__file__).resolve().parents[1]
@@ -40,7 +43,12 @@ from core.scoring import (
     select_winner_cheapest_within_50pct_bound,
 )
 from core.streams import derive_stream_seed_int
-from stages.stage3_align import TIER2_HORIZONS_LOCKED
+from stages.stage3_align import (
+    TIER2_HORIZONS_LOCKED,
+    map_sec_business_country_to_iso2,
+    parse_sec_companyfacts_for_entity,
+)
+from stages.stage3_lock_and_fetch import find_reused_primary_symbols
 from stages.stage4_scale_up import plan_stage4_us_train_expansion
 from stages.stage3_evaluate import (
     CANDIDATE_FAMILY_SPECS,
@@ -614,6 +622,11 @@ def run_stratum_targeting_and_balance_audit(ctx):
             }
         return out_rec
 
+    s06_sid = "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown"
+    s07_sid = "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated"
+    s08_sid = "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated"
+    s09_sid = "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
+    s14_sid = "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009"
     s17_sid = "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated"
     s20_sid = "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
     s21_sid = "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009"
@@ -621,9 +634,7 @@ def run_stratum_targeting_and_balance_audit(ctx):
         "E1_A_S17_recommended": _simulate_exact_us_schedule(s17_sid),
         "E1_B_S20": _simulate_exact_us_schedule(s20_sid),
         "E1_C_S21": _simulate_exact_us_schedule(s21_sid),
-        "E1_D_S09": _simulate_exact_us_schedule(
-            "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
-        ),
+        "E1_D_S09": _simulate_exact_us_schedule(s09_sid),
         "warning_literal_S12": _simulate_exact_us_schedule(
             "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on"
         ),
@@ -633,6 +644,12 @@ def run_stratum_targeting_and_balance_audit(ctx):
         "B2_S17_2_S20_2_18": _simulate_exact_us_schedule(f"{s17_sid}:2,{s20_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
         "B3_S20_2_S21_2_18": _simulate_exact_us_schedule(f"{s20_sid}:2,{s21_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
         "B4_S17_4_18": _simulate_exact_us_schedule(s17_sid, s00_add=14, exp_add=4, adaptive_splits=True),
+        "ALT_U_S08_1_S09_1_S20_2_18": _simulate_exact_us_schedule(f"{s08_sid}:1,{s09_sid}:1,{s20_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "ALT_U_S14_S08_1_S09_1_S14_2_18": _simulate_exact_us_schedule(f"{s08_sid}:1,{s09_sid}:1,{s14_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "TOP_S14_ACT_S06_1_S08_1_S14_2_18": _simulate_exact_us_schedule(f"{s06_sid}:1,{s08_sid}:1,{s14_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "ALT_W_S08_1_S20_3_18": _simulate_exact_us_schedule(f"{s08_sid}:1,{s20_sid}:3", s00_add=14, exp_add=4, adaptive_splits=True),
+        "ALT_H_S09_2_S20_2_18": _simulate_exact_us_schedule(f"{s09_sid}:2,{s20_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "ALT_Q_S07_1_S09_1_S20_2_18": _simulate_exact_us_schedule(f"{s07_sid}:1,{s09_sid}:1,{s20_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
     }
 
     sched_3a_cos = dict(obs_h1_counts)
@@ -755,14 +772,747 @@ def run_stratum_targeting_and_balance_audit(ctx):
                 "passes_floor_15": len({r["entity_id"] for r in u_s3_rows}) >= 15,
                 "failure_reason": "Includes all-zero/small-sample US SEC fundamental families; currently < 15 companies.",
             },
-            "stage4_cross_market_macro_overlap": {
-                "n_rows": len(g_s4_rows),
-                "n_companies": len({r["entity_id"] for r in g_s4_rows}),
-                "n_tw": len({r["entity_id"] for r in g_s4_rows if r["jurisdiction_exchange"] == "TW"}),
-                "n_us": len({r["entity_id"] for r in g_s4_rows if r["jurisdiction_exchange"] == "US"}),
-            },
+        "stage4_cross_market_macro_overlap": {
+            "n_rows": len(g_s4_rows),
+            "n_companies": len({r["entity_id"] for r in g_s4_rows}),
+            "n_tw": len({r["entity_id"] for r in g_s4_rows if r["jurisdiction_exchange"] == "TW"}),
+            "n_us": len({r["entity_id"] for r in g_s4_rows if r["jurisdiction_exchange"] == "US"}),
         },
+    },
     }
+
+
+MULTIQUADRANT_WINDOWS = (
+    ("Q1_18", "2000-02", "2018-12"),
+    ("Q3_18", "2019-01", "2026-11"),
+    ("Q1_22", "2000-02", "2022-12"),
+    ("Q3_22", "2023-01", "2026-11"),
+)
+US8_SEC_FAMILIES = (
+    ("profitability", ("roa", "roe", "operating_margin", "gross_profitability")),
+    ("cash_flow", ("fcf_to_assets", "accruals_to_assets", "operating_cash_flow")),
+    ("leverage_liquidity", ("debt_to_assets", "current_ratio", "cash_to_assets")),
+    ("growth_reinvestment", ("revenue_growth_12m", "asset_growth_12m", "capex_to_assets")),
+    ("shares_payouts", ("share_issuance_12m", "shares_outstanding")),
+    ("valuation_book", ("equity", "shares_outstanding")),
+    ("efficiency", ("asset_turnover", "revenue", "assets")),
+    ("earnings_per_share", ("eps_diluted", "net_income")),
+)
+def _price_months_in_window(row, w0, w1):
+    """Computes source-feasible price months overlapping `[w0, w1]` strictly from listing/delisting metadata. Pure function."""
+    jx = str(row.get("jurisdiction_exchange") or "US").strip().upper()
+    floor_ym = "2004-02" if jx == "TW" else "2000-02"
+    ipo_raw = str(row.get("ipo_date") or "").strip()
+    dl_raw = str(row.get("delisting_date") or "").strip()
+    ipo_ym = ipo_raw[:7] if len(ipo_raw) >= 7 else "1900-01"
+    dl_ym = dl_raw[:7] if len(dl_raw) >= 7 else "2099-12"
+    s_ym = max(floor_ym, ipo_ym, w0)
+    e_ym = min(w1, dl_ym)
+    if e_ym < s_ym:
+        return 0
+    return (int(e_ym[:4]) - int(s_ym[:4])) * 12 + (int(e_ym[5:7]) - int(s_ym[5:7])) + 1
+
+
+def _kish_with_max_weight(obs_counts, pool_counts):
+    """Computes Kish n_eff, covered pool share, stratum count, and maximum IPW weight from stratum counts. Pure function."""
+    base = _compute_kish_from_stratum_counts(obs_counts, pool_counts)
+    max_w = 0.0
+    max_w_stratum = ""
+    for sid, n_obs in obs_counts.items():
+        if int(n_obs) > 0 and sid in pool_counts:
+            w_h = float(pool_counts[sid]) / float(n_obs)
+            if w_h > max_w or (w_h == max_w and sid < max_w_stratum):
+                max_w = w_h
+                max_w_stratum = sid.split("|")[0]
+    base["max_w"] = max_w
+    base["max_w_stratum"] = max_w_stratum
+    return base
+
+
+def _pareto_dominates(cand_b, cand_a, keys):
+    """Returns True iff candidate B strictly Pareto-dominates candidate A on maximization objectives `keys`. Pure function."""
+    at_least_all = True
+    strictly_one = False
+    for k in keys:
+        vb = cand_b[k]
+        va = cand_a[k]
+        if vb + 1e-12 < va:
+            at_least_all = False
+            break
+        if vb > va + 1e-12:
+            strictly_one = True
+    return at_least_all and strictly_one
+
+
+def _compute_pareto_skyline(items, keys):
+    """Computes exact non-dominated label set maximizing `keys` (`1e-12` tolerance) matching `_pareto_dominates`. Pure function."""
+    k_list = tuple(keys)
+    if not items or not k_list:
+        return set()
+    n_k = len(k_list)
+    records = [(tuple(float(item[k]) for k in k_list), item["label"]) for item in items]
+    records.sort(key=lambda r: tuple(-v for v in r[0]) + (r[1],))
+    front = []
+    for vals, lbl in records:
+        dominated = False
+        for f_vals, _ in front:
+            at_least = True
+            strictly = False
+            for idx in range(n_k):
+                fb = f_vals[idx]
+                ca = vals[idx]
+                if fb + 1e-12 < ca:
+                    at_least = False
+                    break
+                if fb > ca + 1e-12:
+                    strictly = True
+            if at_least and strictly:
+                dominated = True
+                break
+        if dominated:
+            continue
+        if front and front[-1][0][0] <= vals[0] + 1e-12:
+            kept = []
+            for f_vals, f_lbl in front:
+                if f_vals[0] <= vals[0] + 1e-12:
+                    at_least = True
+                    strictly = False
+                    for idx in range(n_k):
+                        va = vals[idx]
+                        fb = f_vals[idx]
+                        if va + 1e-12 < fb:
+                            at_least = False
+                            break
+                        if va > fb + 1e-12:
+                            strictly = True
+                    if at_least and strictly:
+                        continue
+                kept.append((f_vals, f_lbl))
+            front = kept
+        front.append((vals, lbl))
+    return {lbl for _, lbl in front}
+
+
+def evaluate_multiquadrant_guardrailed_targeting(
+    data_dir,
+    entity_master_rows=None,
+    nested_train_rows=None,
+    fetched_us_syms=None,
+):
+    """Value-free 4-quadrant (`Q1_18`, `Q3_18`, `Q1_22`, `Q3_22`) & 5-guardrail Pareto targeting audit (zero price values, zero locked_test_prices reads, zero Stage 5 steps). Pure given files on disk."""
+    dpath = Path(data_dir)
+    proc = dpath / "processed"
+    raw = dpath / "raw"
+
+    em_path = proc / "locks" / "entity_master_v1.tsv"
+    em_disk_by_id = {}
+    if em_path.is_file():
+        with open(em_path, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                em_disk_by_id[r["entity_id"]] = r
+
+    if entity_master_rows is None:
+        em_full = list(em_disk_by_id.values())
+    else:
+        em_full = []
+        for r in entity_master_rows:
+            merged = dict(em_disk_by_id.get(r["entity_id"], {}))
+            merged.update(r)
+            em_full.append(merged)
+
+    if nested_train_rows is None:
+        nt_path = proc / "stage3_nested_draw_order_train.tsv"
+        with open(nt_path, encoding="utf-8", newline="") as fh:
+            nested_rows = [
+                {
+                    "entity_id": r["entity_id"],
+                    "jurisdiction_exchange": r["jurisdiction_exchange"],
+                    "sampling_stratum_id": r["sampling_stratum_id"],
+                    "side": r["side"],
+                    "ipo_date": r.get("ipo_date", ""),
+                    "delisting_date": r.get("delisting_date", ""),
+                    "primary_symbol": r.get("primary_symbol", ""),
+                    "stratum_draw_rank": int(r["stratum_draw_rank"]),
+                }
+                for r in csv.DictReader(fh, delimiter="\t")
+            ]
+    else:
+        nested_rows = list(nested_train_rows)
+
+    if fetched_us_syms is None:
+        us_dir = raw / "stage3_prices" / "av_us"
+        fetched_us_set = {p.name.replace("_monthly_adj.json", "").strip().upper() for p in us_dir.glob("*_monthly_adj.json")} if us_dir.is_dir() else set()
+    else:
+        fetched_us_set = {str(s or "").strip().upper() for s in fetched_us_syms}
+
+    em_by_id = {r["entity_id"]: r for r in em_full}
+    em_161 = _build_em_161_pool(em_full)
+    pool_train_3a = {}
+    for r in em_161:
+        if r.get("side") == "train_company":
+            sid = r["sampling_stratum_id"]
+            pool_train_3a[sid] = pool_train_3a.get(sid, 0) + 1
+
+    # Stream ONLY value-free availability metadata columns from aligned_tier2_train.tsv (never read y_high/y_low/m_direction/w_gap!)
+    base_by_qh = {(q, h): set() for q, _, _ in MULTIQUADRANT_WINDOWS for h in TIER2_HORIZONS_LOCKED}
+    baseline_econ = Counter()
+    seen_train_eids = set()
+    t2_path = proc / "aligned_base" / "aligned_tier2_train.tsv"
+    if t2_path.is_file():
+        with open(t2_path, encoding="utf-8", newline="") as fh:
+            for raw_r in csv.DictReader(fh, delimiter="\t"):
+                if raw_r.get("side") != "train_company":
+                    raise LockViolationError(f"Non-train row found in {t2_path.name} during value-free targeting audit")
+                eid = raw_r["entity_id"]
+                if eid not in seen_train_eids:
+                    seen_train_eids.add(eid)
+                    iso2 = str(raw_r.get("home_economy_iso2") or "").strip() or "UNKNOWN"
+                    baseline_econ[iso2] += 1
+                if raw_r.get("target_status") != "observed_full_month":
+                    continue
+                try:
+                    h = int(raw_r.get("horizon_months") or 0)
+                except ValueError:
+                    continue
+                if h not in TIER2_HORIZONS_LOCKED:
+                    continue
+                bm = raw_r.get("buy_month", "")
+                sm = raw_r.get("sell_month", "")
+                if sm and sm <= "2018-12":
+                    base_by_qh[("Q1_18", h)].add(eid)
+                if bm >= "2019-01" and sm and sm <= "2026-11":
+                    base_by_qh[("Q3_18", h)].add(eid)
+                if sm and sm <= "2022-12":
+                    base_by_qh[("Q1_22", h)].add(eid)
+                if bm >= "2023-01" and sm and sm <= "2026-11":
+                    base_by_qh[("Q3_22", h)].add(eid)
+
+    base_by_s_h1 = {}
+    base_by_s_h36 = {}
+    baseline_open_quadrants = {}
+    for q, _, _ in MULTIQUADRANT_WINDOWS:
+        eids_h1 = base_by_qh[(q, 1)]
+        eids_h36 = base_by_qh[(q, 36)]
+        s_h1 = Counter(em_by_id[e]["sampling_stratum_id"] for e in eids_h1 if e in em_by_id)
+        s_h36 = Counter(em_by_id[e]["sampling_stratum_id"] for e in eids_h36 if e in em_by_id)
+        base_by_s_h1[q] = s_h1
+        base_by_s_h36[q] = s_h36
+        k1 = _kish_with_max_weight(s_h1, pool_train_3a) if s_h1 else {"n_eff_kish": 0.0, "n_observed_companies": 0, "n_covered_strata": 0, "covered_pool_share": 0.0, "max_w": 0.0, "max_w_stratum": ""}
+        n_tw = sum(1 for e in eids_h1 if em_by_id.get(e, {}).get("jurisdiction_exchange") == "TW")
+        n_us = sum(1 for e in eids_h1 if em_by_id.get(e, {}).get("jurisdiction_exchange") == "US")
+        by_h = {}
+        for h in TIER2_HORIZONS_LOCKED:
+            s_h = base_by_qh[(q, h)]
+            by_h[f"h{h}"] = {
+                "n_us": sum(1 for e in s_h if em_by_id.get(e, {}).get("jurisdiction_exchange") == "US"),
+                "n_total": len(s_h),
+            }
+        baseline_open_quadrants[q] = {
+            "h1_n_companies": len(eids_h1),
+            "h1_n_tw_companies": n_tw,
+            "h1_n_us_companies": n_us,
+            "h1_tw_company_share": (n_tw / max(1, n_tw + n_us)),
+            "h1_n_eff_kish": k1["n_eff_kish"],
+            "h1_covered_pool_share": k1["covered_pool_share"],
+            "h1_n_covered_strata": k1["n_covered_strata"],
+            "h1_max_w": k1["max_w"],
+            "h1_max_w_stratum": k1["max_w_stratum"],
+            "by_horizon": by_h,
+        }
+
+    # Bounded-memory lazy readers for public SEC bulk archives (companyfacts.zip & submissions.zip, never locked_test_prices)
+    cf_zip_path = raw / "sec_bulk" / "companyfacts.zip"
+    sub_zip_path = raw / "sec_bulk" / "submissions.zip"
+    cf_zip = zipfile.ZipFile(cf_zip_path) if cf_zip_path.is_file() else None
+    sub_zip = zipfile.ZipFile(sub_zip_path) if sub_zip_path.is_file() else None
+    cf_names = set(cf_zip.namelist()) if cf_zip is not None else set()
+    sub_names = set(sub_zip.namelist()) if sub_zip is not None else set()
+    sec_cache = {}
+    econ_cache = {}
+    split_hint_cache = {}
+
+    def _sec_and_econ(row):
+        eid = row["entity_id"]
+        if eid in sec_cache:
+            return sec_cache[eid], econ_cache[eid]
+        cik_raw = str(row.get("sec_cik") or "").strip()
+        fn = f"CIK{cik_raw.zfill(10)}.json" if cik_raw.isdigit() else ""
+        iso2 = "US"
+        if sub_zip is not None and fn and fn in sub_names:
+            try:
+                sdoc = json.loads(sub_zip.read(fn))
+                biz = (sdoc.get("addresses") or {}).get("business") or {}
+                iso2 = map_sec_business_country_to_iso2(
+                    biz.get("stateOrCountry", ""),
+                    biz.get("stateOrCountryDescription", ""),
+                ) or "US"
+            except (OSError, ValueError, RuntimeError):
+                iso2 = "US"
+        econ_cache[eid] = iso2
+
+        fams_by_q = {q: 0 for q, _, _ in MULTIQUADRANT_WINDOWS}
+        has_split_tag = False
+        if cf_zip is not None and fn and fn in cf_names:
+            try:
+                cdoc = json.loads(cf_zip.read(fn))
+                gaap = (cdoc.get("facts") or {}).get("us-gaap") or {}
+                has_split_tag = any("StockSplit" in tag or "ReverseStockSplit" in tag for tag in gaap)
+                recs, _ = parse_sec_companyfacts_for_entity(eid, cik_raw.zfill(10), cdoc)
+                for q, w0, w1 in MULTIQUADRANT_WINDOWS:
+                    lo = f"{int(w0[:4]) - 1}-01-01"
+                    hi = f"{w1}-31"
+                    sub_recs = [
+                        rec for rec in recs
+                        if rec.get("period_end", "") and lo <= rec["period_end"] <= hi and (rec.get("filed_date", "") or "") <= hi
+                    ]
+                    fams_by_q[q] = sum(
+                        1
+                        for _, cols in US8_SEC_FAMILIES
+                        if any(any(rec.get(col) not in (None, "") for rec in sub_recs) for col in cols)
+                    )
+            except (OSError, ValueError, RuntimeError):
+                pass
+        sec_cache[eid] = fams_by_q
+        split_hint_cache[eid] = has_split_tag
+        return fams_by_q, iso2
+
+    try:
+        # Value-free Day-2 locked-test metadata & public SEC alignment (NEVER opens raw/stage4_locked_test_prices)
+        test_sample_path = proc / "locks" / "stage4_test_side_sample_v1.tsv"
+        day2_meta = {"present": False, "top_cuts": {}, "top24_non_s00_prefixes": []}
+        day2_non_s00_set = set()
+        if test_sample_path.is_file():
+            with open(test_sample_path, encoding="utf-8", newline="") as fh:
+                us_ts = [r for r in csv.DictReader(fh, delimiter="\t") if r.get("jurisdiction_exchange") == "US"]
+            us_ts.sort(key=lambda r: (int(r.get("test_sample_priority_rank") or 999999), r.get("entity_id", "")))
+            day2_meta["present"] = True
+            for k in (12, 18, 24):
+                sub_k = us_ts[:k]
+                st_counts = dict(sorted(Counter(r["sampling_stratum_id"].split("|")[0] for r in sub_k).items()))
+                p_cov = {}
+                f8_cov = {}
+                full4 = 0
+                for r in sub_k:
+                    full_r = em_by_id.get(r["entity_id"], r)
+                    fams, _ = _sec_and_econ(full_r)
+                    ok4 = True
+                    for q, w0, w1 in MULTIQUADRANT_WINDOWS:
+                        tq = q.replace("Q1", "Q2").replace("Q3", "Q4")
+                        pm_ok = _price_months_in_window(full_r, w0, w1) >= 3
+                        f8_ok = pm_ok and (fams[q] == 8)
+                        p_cov[tq] = p_cov.get(tq, 0) + (1 if pm_ok else 0)
+                        f8_cov[tq] = f8_cov.get(tq, 0) + (1 if f8_ok else 0)
+                        if not f8_ok:
+                            ok4 = False
+                    if ok4:
+                        full4 += 1
+                day2_meta["top_cuts"][f"top_{k}"] = {
+                    "n_us_test_entities": len(sub_k),
+                    "stratum_prefix_counts": st_counts,
+                    "price_cov_by_quadrant": p_cov,
+                    "full_8fam_sec_by_quadrant": f8_cov,
+                    "all_4q_full8": full4,
+                }
+            day2_non_s00_set = {
+                r["sampling_stratum_id"].split("|")[0]
+                for r in us_ts[:24]
+                if r.get("sampling_stratum_id") != "S00_very_complete"
+            }
+            day2_meta["top24_non_s00_prefixes"] = sorted(day2_non_s00_set)
+
+        # Group ALL unfetched US train candidates by stratum using exact Stage 4 sort order
+        reused = find_reused_primary_symbols(em_full)
+        by_stratum_unfetched = {}
+        sid_by_prefix = {}
+        for r in nested_rows:
+            if r.get("jurisdiction_exchange") != "US" or r.get("side") != "train_company":
+                continue
+            sid = r["sampling_stratum_id"]
+            pref = sid.split("|")[0]
+            sid_by_prefix[pref] = sid
+            sym_up = str(r.get("primary_symbol") or "").strip().upper()
+            if sym_up and ("US", sym_up) not in reused and sym_up not in fetched_us_set:
+                by_stratum_unfetched.setdefault(sid, []).append(r)
+
+        for sid in by_stratum_unfetched:
+            by_stratum_unfetched[sid].sort(key=lambda r: (int(r["stratum_draw_rank"]), r["entity_id"]))
+
+        unfetched_cnt_by_prefix = Counter({pref: len(by_stratum_unfetched.get(sid, [])) for pref, sid in sid_by_prefix.items()})
+        avail_prefixes = sorted(
+            p for p in unfetched_cnt_by_prefix if p != "S00_very_complete" and unfetched_cnt_by_prefix[p] > 0
+        )
+
+        def _evaluate_schedule(label, exp_counts_dict):
+            spec = ",".join(f"{sid_by_prefix[p]}:{cnt}" for p, cnt in sorted(exp_counts_dict.items()))
+            total_exp_req = sum(exp_counts_dict.values())
+            plan = plan_stage4_us_train_expansion(
+                nested_rows,
+                em_full,
+                fetched_us_set,
+                s00_target_add=14,
+                exploration_stratum_id=spec,
+                exploration_target_add=total_exp_req,
+                max_us_companies=14 + total_exp_req,
+            )
+            s00s = [em_by_id[p["entity_id"]] for p in plan if p["expansion_role"] != "us_exploration"]
+            exps = [em_by_id[p["entity_id"]] for p in plan if p["expansion_role"] == "us_exploration"]
+            alls = [em_by_id[p["entity_id"]] for p in plan]
+
+            q_h1, q_w12, q_h36 = {}, {}, {}
+            for q, w0, w1 in MULTIQUADRANT_WINDOWS:
+                b1 = Counter(base_by_s_h1[q])
+                b12 = Counter(base_by_s_h1[q])
+                b36 = Counter(base_by_s_h36[q])
+                for idx, p in enumerate(plan):
+                    r = em_by_id[p["entity_id"]]
+                    pm = _price_months_in_window(r, w0, w1)
+                    if pm >= 3:
+                        b1[r["sampling_stratum_id"]] += 1
+                        if idx < 12:
+                            b12[r["sampling_stratum_id"]] += 1
+                    if pm >= 38:
+                        b36[r["sampling_stratum_id"]] += 1
+                q_h1[q] = _kish_with_max_weight(b1, pool_train_3a) if b1 else {"n_eff_kish": 0.0, "covered_pool_share": 0.0, "n_covered_strata": 0, "max_w": 0.0, "max_w_stratum": ""}
+                q_w12[q] = _kish_with_max_weight(b12, pool_train_3a) if b12 else {"n_eff_kish": 0.0}
+                q_h36[q] = _kish_with_max_weight(b36, pool_train_3a) if b36 else {"n_eff_kish": 0.0}
+
+            exp_econ = Counter(_sec_and_econ(r)[1] for r in exps)
+            sics_all = {str(r.get("sic") or "")[:2] for r in alls if len(str(r.get("sic") or "")) >= 2}
+            for r in alls:
+                _sec_and_econ(r)
+            s00_hints = sum(1 for r in s00s if split_hint_cache.get(r["entity_id"], False))
+            exp_hints = sum(1 for r in exps if split_hint_cache.get(r["entity_id"], False))
+            exp_h_by_q = {}
+            q_full8 = {}
+            for q, w0, w1 in MULTIQUADRANT_WINDOWS:
+                exp_h_by_q[q] = {
+                    f"h{h}": sum(1 for r in exps if _price_months_in_window(r, w0, w1) >= (h + 2))
+                    for h in TIER2_HORIZONS_LOCKED
+                }
+                q_full8[q] = sum(
+                    1 for r in alls if _price_months_in_window(r, w0, w1) >= 3 and _sec_and_econ(r)[0][q] == 8
+                )
+            full_4q_8sec = sum(
+                1 for r in alls if all(_price_months_in_window(r, w0, w1) >= 3 and _sec_and_econ(r)[0][q] == 8 for q, w0, w1 in MULTIQUADRANT_WINDOWS)
+            )
+            q_neffs = [q_h1[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            w12_neffs = [q_w12[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            h36_neffs = [q_h36[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            return {
+                "label": label,
+                "exploration_stratum_spec": spec,
+                "planned_companies_total": len(plan),
+                "q1_18_h1_neff": q_h1["Q1_18"]["n_eff_kish"],
+                "q3_18_h1_neff": q_h1["Q3_18"]["n_eff_kish"],
+                "q1_22_h1_neff": q_h1["Q1_22"]["n_eff_kish"],
+                "q3_22_h1_neff": q_h1["Q3_22"]["n_eff_kish"],
+                "avg4Q_h1": sum(q_neffs) / 4.0,
+                "min4Q_h1": min(q_neffs),
+                "avg_w12_h1": sum(w12_neffs) / 4.0,
+                "min_w12_h1": min(w12_neffs),
+                "avg4Q_h36": sum(h36_neffs) / 4.0,
+                "max_w": max(q_h1[q]["max_w"] for q, _, _ in MULTIQUADRANT_WINDOWS),
+                "q1_pool": q_h1["Q1_18"]["covered_pool_share"],
+                "q3_pool": q_h1["Q3_18"]["covered_pool_share"],
+                "n_covered_strata_q1": q_h1["Q1_18"]["n_covered_strata"],
+                "n_covered_strata_q3": q_h1["Q3_18"]["n_covered_strata"],
+                "exp_months": sum(_price_months_in_window(r, "2000-02", "2026-11") for r in exps),
+                "exp_months_sec_era_2009plus": sum(_price_months_in_window(r, "2009-01", "2026-11") for r in exps),
+                "exp_horizon_reach": exp_h_by_q,
+                "delisted_count": sum(1 for r in exps if r.get("active_or_delisted") == "delisted"),
+                "exp_home_economy_iso2": dict(sorted(exp_econ.items())),
+                "non_us_fpi_count": sum(v for k, v in exp_econ.items() if k != "US"),
+                "all18_2digit_sic_count": len(sics_all),
+                "sec_split_tag_hints": {"s00_hints": s00_hints, "exp_hints": exp_hints, "total_hints": s00_hints + exp_hints},
+                "split_tag_hints_total": s00_hints + exp_hints,
+                "per_q_full_8sec": q_full8,
+                "full_4q_8sec": full_4q_8sec,
+                "day2_matches": sum(1 for p in exp_counts_dict if p in day2_non_s00_set),
+            }
+
+        # Named Option A1 benchmarks (filtered safely when partial test strata exist)
+        named_defs = (
+            ("ALT_U", {"S08_rest": 1, "S09_rest": 1, "S20_rest": 2}),
+            ("ALT_U_S14", {"S08_rest": 1, "S09_rest": 1, "S14_rest": 2}),
+            ("TOP_S14_ACT", {"S06_rest": 1, "S08_rest": 1, "S14_rest": 2}),
+            ("ALT_W_S14", {"S08_rest": 1, "S14_rest": 3}),
+            ("ALT_W", {"S08_rest": 1, "S20_rest": 3}),
+            ("ALT_H", {"S09_rest": 2, "S20_rest": 2}),
+            ("ALT_Q", {"S07_rest": 1, "S09_rest": 1, "S20_rest": 2}),
+            ("B1", {"S20_rest": 4}),
+            ("B2", {"S17_rest": 2, "S20_rest": 2}),
+            ("B3", {"S20_rest": 2, "S21_rest": 2}),
+            ("B4", {"S17_rest": 4}),
+            ("TOP1_AVG4Q_1S06_1S08_2S09", {"S06_rest": 1, "S08_rest": 1, "S09_rest": 2}),
+            ("TOP_D2_1S06_1S07_1S08_1S09", {"S06_rest": 1, "S07_rest": 1, "S08_rest": 1, "S09_rest": 1}),
+            ("TOP_BAL_ACT_1S06_1S08_2S20", {"S06_rest": 1, "S08_rest": 1, "S20_rest": 2}),
+        )
+        named_candidates = {}
+        for nm, cmap in named_defs:
+            if all(p in sid_by_prefix and unfetched_cnt_by_prefix[p] >= cnt for p, cnt in cmap.items()):
+                named_candidates[nm] = _evaluate_schedule(nm, cmap)
+
+        # Precompute bounded per-candidate metadata once so ALL 21 non-VC US strata (up to 10,626 schedules) evaluate cleanly
+        def _cand_meta(row):
+            fams, iso2 = _sec_and_econ(row)
+            pms = {q: _price_months_in_window(row, w0, w1) for q, w0, w1 in MULTIQUADRANT_WINDOWS}
+            f8 = {q: (pms[q] >= 3 and fams[q] == 8) for q, _, _ in MULTIQUADRANT_WINDOWS}
+            sic_raw = str(row.get("sic") or "")
+            return {
+                "sid": row["sampling_stratum_id"],
+                "pms": pms,
+                "tot_mo": _price_months_in_window(row, "2000-02", "2026-11"),
+                "mo_2009plus": _price_months_in_window(row, "2009-01", "2026-11"),
+                "f8": f8,
+                "all4_f8": all(f8.values()),
+                "del": 1 if row.get("active_or_delisted") == "delisted" else 0,
+                "iso2": iso2,
+                "fpi": 1 if iso2 != "US" else 0,
+                "sic2": sic_raw[:2] if len(sic_raw) >= 2 else "",
+                "split_hint": 1 if split_hint_cache.get(row["entity_id"], False) else 0,
+                "h_by_q": {
+                    q: {f"h{h}": (1 if pms[q] >= (h + 2) else 0) for h in TIER2_HORIZONS_LOCKED}
+                    for q, _, _ in MULTIQUADRANT_WINDOWS
+                },
+            }
+
+        s00_unfetched_14 = [em_by_id[r["entity_id"]] for r in by_stratum_unfetched.get("S00_very_complete", [])[:14]]
+        s00_meta_full = [_cand_meta(r) for r in s00_unfetched_14]
+        s00_meta_w12 = s00_meta_full[:8]
+        cand_meta_by_pref = {
+            p: [_cand_meta(em_by_id[r["entity_id"]]) for r in by_stratum_unfetched[sid_by_prefix[p]][:4]]
+            for p in avail_prefixes
+        }
+
+        bp_h1 = {
+            q: base_by_s_h1[q] + Counter(m["sid"] for m in s00_meta_full if m["pms"][q] >= 3)
+            for q, _, _ in MULTIQUADRANT_WINDOWS
+        }
+        bp_w12 = {
+            q: base_by_s_h1[q] + Counter(m["sid"] for m in s00_meta_w12 if m["pms"][q] >= 3)
+            for q, _, _ in MULTIQUADRANT_WINDOWS
+        }
+        bp_h36 = {
+            q: base_by_s_h36[q] + Counter(m["sid"] for m in s00_meta_full if m["pms"][q] >= 38)
+            for q, _, _ in MULTIQUADRANT_WINDOWS
+        }
+        s00_sics = {m["sic2"] for m in s00_meta_full if m["sic2"]}
+        s00_f8 = {q: sum(1 for m in s00_meta_full if m["f8"][q]) for q, _, _ in MULTIQUADRANT_WINDOWS}
+        s00_4q8 = sum(1 for m in s00_meta_full if m["all4_f8"])
+        s00_split_hints = sum(m["split_hint"] for m in s00_meta_full)
+        planned_total_fast = 4 + len(s00_meta_full)
+
+        def _evaluate_fast_combo(label, cnts):
+            exps_m = []
+            for p, cnt in sorted(cnts.items()):
+                exps_m.extend(cand_meta_by_pref[p][:cnt])
+            q_h1, q_w12, q_h36 = {}, {}, {}
+            for q, _, _ in MULTIQUADRANT_WINDOWS:
+                b1 = Counter(bp_h1[q])
+                b12 = Counter(bp_w12[q])
+                b36 = Counter(bp_h36[q])
+                for m in exps_m:
+                    if m["pms"][q] >= 3:
+                        b1[m["sid"]] += 1
+                        b12[m["sid"]] += 1
+                    if m["pms"][q] >= 38:
+                        b36[m["sid"]] += 1
+                q_h1[q] = _kish_with_max_weight(b1, pool_train_3a) if b1 else {"n_eff_kish": 0.0, "covered_pool_share": 0.0, "n_covered_strata": 0, "max_w": 0.0, "max_w_stratum": ""}
+                q_w12[q] = _kish_with_max_weight(b12, pool_train_3a) if b12 else {"n_eff_kish": 0.0}
+                q_h36[q] = _kish_with_max_weight(b36, pool_train_3a) if b36 else {"n_eff_kish": 0.0}
+            exp_econ = Counter(m["iso2"] for m in exps_m)
+            sics_all = s00_sics | {m["sic2"] for m in exps_m if m["sic2"]}
+            exp_hints = sum(m["split_hint"] for m in exps_m)
+            exp_h_by_q = {
+                q: {
+                    f"h{h}": sum(m["h_by_q"][q][f"h{h}"] for m in exps_m)
+                    for h in TIER2_HORIZONS_LOCKED
+                }
+                for q, _, _ in MULTIQUADRANT_WINDOWS
+            }
+            q_full8 = {
+                q: s00_f8[q] + sum(1 for m in exps_m if m["f8"][q])
+                for q, _, _ in MULTIQUADRANT_WINDOWS
+            }
+            q_neffs = [q_h1[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            w12_neffs = [q_w12[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            h36_neffs = [q_h36[q]["n_eff_kish"] for q, _, _ in MULTIQUADRANT_WINDOWS]
+            return {
+                "label": label,
+                "exploration_stratum_spec": ",".join(f"{sid_by_prefix[p]}:{cnt}" for p, cnt in sorted(cnts.items())),
+                "planned_companies_total": planned_total_fast,
+                "q1_18_h1_neff": q_h1["Q1_18"]["n_eff_kish"],
+                "q3_18_h1_neff": q_h1["Q3_18"]["n_eff_kish"],
+                "q1_22_h1_neff": q_h1["Q1_22"]["n_eff_kish"],
+                "q3_22_h1_neff": q_h1["Q3_22"]["n_eff_kish"],
+                "avg4Q_h1": sum(q_neffs) / 4.0,
+                "min4Q_h1": min(q_neffs),
+                "avg_w12_h1": sum(w12_neffs) / 4.0,
+                "min_w12_h1": min(w12_neffs),
+                "avg4Q_h36": sum(h36_neffs) / 4.0,
+                "max_w": max(q_h1[q]["max_w"] for q, _, _ in MULTIQUADRANT_WINDOWS),
+                "q1_pool": q_h1["Q1_18"]["covered_pool_share"],
+                "q3_pool": q_h1["Q3_18"]["covered_pool_share"],
+                "n_covered_strata_q1": q_h1["Q1_18"]["n_covered_strata"],
+                "n_covered_strata_q3": q_h1["Q3_18"]["n_covered_strata"],
+                "exp_months": sum(m["tot_mo"] for m in exps_m),
+                "exp_months_sec_era_2009plus": sum(m["mo_2009plus"] for m in exps_m),
+                "exp_horizon_reach": exp_h_by_q,
+                "delisted_count": sum(m["del"] for m in exps_m),
+                "exp_home_economy_iso2": dict(sorted(exp_econ.items())),
+                "non_us_fpi_count": sum(m["fpi"] for m in exps_m),
+                "all18_2digit_sic_count": len(sics_all),
+                "sec_split_tag_hints": {"s00_hints": s00_split_hints, "exp_hints": exp_hints, "total_hints": s00_split_hints + exp_hints},
+                "split_tag_hints_total": s00_split_hints + exp_hints,
+                "per_q_full_8sec": q_full8,
+                "full_4q_8sec": s00_4q8 + sum(1 for m in exps_m if m["all4_f8"]),
+                "day2_matches": sum(1 for p in cnts if p in day2_non_s00_set),
+            }
+
+        # Exhaustive combinatorial search across ALL available non-VC US strata
+        all_combos = []
+        if avail_prefixes:
+            for combo in combinations_with_replacement(avail_prefixes, 4):
+                cnts = Counter(combo)
+                if all(unfetched_cnt_by_prefix[p] >= cnt for p, cnt in cnts.items()):
+                    lbl = "+".join(f"{cnt}{p[:3]}" for p, cnt in sorted(cnts.items()))
+                    all_combos.append(_evaluate_fast_combo(lbl, cnts))
+
+        core6_keys = (
+            "avg4Q_h1",
+            "min4Q_h1",
+            "avg4Q_h36",
+            "full_4q_8sec",
+            "day2_matches",
+            "exp_months",
+        )
+        full10_keys = (
+            "avg4Q_h1",
+            "min4Q_h1",
+            "avg4Q_h36",
+            "q1_pool",
+            "q3_pool",
+            "exp_months",
+            "full_4q_8sec",
+            "delisted_count",
+            "non_us_fpi_count",
+            "day2_matches",
+        )
+        core6_nondom = _compute_pareto_skyline(all_combos, core6_keys)
+        full10_nondom = _compute_pareto_skyline(all_combos, full10_keys)
+        for cand in all_combos:
+            cand["is_core6_pareto_nondominated"] = cand["label"] in core6_nondom
+            cand["is_full10_pareto_nondominated"] = cand["label"] in full10_nondom
+
+        by_label = {c["label"]: c for c in all_combos}
+        by_avg = sorted(all_combos, key=lambda c: (-c["avg4Q_h1"], c["label"]))
+        by_min = sorted(all_combos, key=lambda c: (-c["min4Q_h1"], c["label"]))
+        by_h36 = sorted(all_combos, key=lambda c: (-c["avg4Q_h36"], c["label"]))
+        avg_rank_map = {c["label"]: i for i, c in enumerate(by_avg, 1)}
+        min_rank_map = {c["label"]: i for i, c in enumerate(by_min, 1)}
+        h36_rank_map = {c["label"]: i for i, c in enumerate(by_h36, 1)}
+        top10_full4q8_ge15_maxw182 = [
+            c for c in by_avg if c["full_4q_8sec"] >= 15 and c["max_w"] <= 182.0 + 1e-12
+        ][:10]
+
+        parity_fields = (
+            "planned_companies_total",
+            "q1_18_h1_neff",
+            "q3_18_h1_neff",
+            "q1_22_h1_neff",
+            "q3_22_h1_neff",
+            "avg4Q_h1",
+            "min4Q_h1",
+            "avg_w12_h1",
+            "min_w12_h1",
+            "avg4Q_h36",
+            "max_w",
+            "q1_pool",
+            "q3_pool",
+            "n_covered_strata_q1",
+            "n_covered_strata_q3",
+            "exp_months",
+            "exp_months_sec_era_2009plus",
+            "delisted_count",
+            "non_us_fpi_count",
+            "all18_2digit_sic_count",
+            "split_tag_hints_total",
+            "full_4q_8sec",
+            "day2_matches",
+        )
+        for nm, rec in named_candidates.items():
+            cmap_lbl = "+".join(
+                f"{part.split(':')[1]}{part.split(':')[0][:3]}"
+                for part in rec["exploration_stratum_spec"].split(",")
+                if ":" in part
+            ) if ":" in rec["exploration_stratum_spec"] else f"4{rec['exploration_stratum_spec'][:3]}"
+            match_c = by_label.get(cmap_lbl)
+            if match_c is not None:
+                for pf in parity_fields:
+                    if abs(float(rec[pf]) - float(match_c[pf])) > 1e-12:
+                        raise ValueError(
+                            f"Fast-loop parity mismatch for {nm} ({cmap_lbl}) on {pf}: {rec[pf]} != {match_c[pf]}"
+                        )
+                rec["exhaustive_label"] = match_c["label"]
+                rec["is_core6_pareto_nondominated"] = match_c["is_core6_pareto_nondominated"]
+                rec["is_full10_pareto_nondominated"] = match_c["is_full10_pareto_nondominated"]
+                rec["rank_avg4Q_h1"] = avg_rank_map[match_c["label"]]
+                rec["rank_min4Q_h1"] = min_rank_map[match_c["label"]]
+                rec["rank_avg4Q_h36"] = h36_rank_map[match_c["label"]]
+
+        def _build_sched_summary(lbl):
+            row = by_label.get(lbl)
+            return {
+                "label": lbl,
+                "present": row is not None,
+                "is_core6_pareto_nondominated": row["is_core6_pareto_nondominated"] if row else None,
+                "is_full10_pareto_nondominated": row["is_full10_pareto_nondominated"] if row else None,
+                "rank_avg4Q_h1": avg_rank_map.get(lbl),
+                "rank_min4Q_h1": min_rank_map.get(lbl),
+                "rank_avg4Q_h36": h36_rank_map.get(lbl),
+                "dominated_by_count_core6": sum(
+                    1 for c in all_combos if c["label"] != lbl and _pareto_dominates(c, row, core6_keys)
+                ) if row else None,
+                "dominated_by_count_full10": sum(
+                    1 for c in all_combos if c["label"] != lbl and _pareto_dominates(c, row, full10_keys)
+                ) if row else None,
+            }
+
+        return {
+            "methodology_note": (
+                "Plan Section 5.3 defines non-exploration allocation via n_h proportional to N_h^alpha * S_h / sqrt(c_h) using "
+                "within-stratum excess-gain dispersion S_h. While non-S00 US strata have n <= 1 observed company, S_h is unestimable "
+                "inside those strata, so Stage 4 operationalizes Section 5.3 using Option 3a Kish n_eff (implicitly uniform S_h) paired "
+                "with 5 guardrails (4-quadrant/per-quadrant 8/8 SEC completeness vs survivorship bias, h={1,12,36,60} horizon reach, "
+                "core-6 and full-10 Pareto frontiers with max_w and company-month depth, home_economy_iso2 + 2-digit SIC diversity, "
+                "and Day-2 metadata overlap) under Plan Section 0.2 and D-X05 strictly value-free bookkeeping "
+                "(zero price values or raw/stage4_locked_test_prices reads)."
+            ),
+            "baseline_open_train_quadrants": baseline_open_quadrants,
+            "baseline_home_economy_iso2": dict(sorted(baseline_econ.items())),
+            "day2_locked_test_metadata_alignment": day2_meta,
+            "named_option_a1_candidates_4q": named_candidates,
+            "exhaustive_all_us_non_vc_pareto_summary": {
+                "n_non_vc_strata_searched": len(avail_prefixes),
+                "n_evaluated": len(all_combos),
+                "core6_pareto_objectives_all_maximized": list(core6_keys),
+                "n_core6_pareto_nondominated": len(core6_nondom),
+                "full10_pareto_objectives_all_maximized": list(full10_keys),
+                "n_full10_pareto_nondominated": len(full10_nondom),
+                "top10_by_avg4Q_h1": by_avg[:10],
+                "top5_by_min4Q_h1": by_min[:5],
+                "top5_by_avg4Q_h36": by_h36[:5],
+                "top10_full4q8_ge15_maxw182": top10_full4q8_ge15_maxw182,
+                "alt_u_summary": _build_sched_summary("1S08+1S09+2S20"),
+                "alt_u_s14_summary": _build_sched_summary("1S08+1S09+2S14"),
+                "top_s14_act_summary": _build_sched_summary("1S06+1S08+2S14"),
+            },
+        }
+    finally:
+        if cf_zip is not None:
+            cf_zip.close()
+        if sub_zip is not None:
+            sub_zip.close()
 
 
 def run_source_feasibility_and_exploration_audit(ctx, repo_root):
@@ -1680,6 +2430,12 @@ def run_all_precollection_and_ablation_diagnostics(data_dir, repo_root, *, maste
     """Runs Suites A-E strictly on open Stage 4 Q1 (<= 2018-12) training data with zero Stage 5 steps, zero locked-test access, and zero individual price leakage. Pure given files on disk."""
     ctx = load_open_q1_multiview_context(data_dir)
     suite_a = run_stratum_targeting_and_balance_audit(ctx)
+    suite_a["multiquadrant_guardrailed_targeting_v1"] = evaluate_multiquadrant_guardrailed_targeting(
+        data_dir,
+        ctx["entity_master_rows"],
+        ctx["nested_train_rows"],
+        ctx["fetched_us_syms"],
+    )
     suite_b = run_source_feasibility_and_exploration_audit(ctx, repo_root)
     suite_c = run_feature_redundancy_and_missingness_audit(ctx)
     suite_d = run_predictive_mitigation_ablations(ctx, master_seed=master_seed, run_mlps=run_mlps)

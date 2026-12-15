@@ -4,7 +4,7 @@
     "s05_sensitivity_train_pool": 211,
     "s05_train_pool": 161
   },
-  "generated_at_utc": "2026-12-15T02:08:17Z",
+  "generated_at_utc": "2026-12-15T03:29:51Z",
   "master_seed": "20261211",
   "schema_version": "1.0",
   "scope_note": "Strictly open Stage 4 Q1 (<= 2018-12) training rows across Tier 1 & Tier 2 h={1,12,36,60}; zero Stage 5 locks or BH selection run, zero locked_test_company access, zero post-2018-12 exposure, zero individual prices/IDs emitted.",
@@ -1538,6 +1538,3377 @@
         "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009+pre_2000"
       }
     ],
+    "multiquadrant_guardrailed_targeting_v1": {
+      "baseline_home_economy_iso2": {
+        "CA": 1,
+        "HK": 1,
+        "IL": 1,
+        "TW": 177,
+        "US": 16,
+        "XM": 2
+      },
+      "baseline_open_train_quadrants": {
+        "Q1_18": {
+          "by_horizon": {
+            "h1": {
+              "n_total": 154,
+              "n_us": 17
+            },
+            "h12": {
+              "n_total": 145,
+              "n_us": 15
+            },
+            "h36": {
+              "n_total": 129,
+              "n_us": 12
+            },
+            "h60": {
+              "n_total": 113,
+              "n_us": 11
+            }
+          },
+          "h1_covered_pool_share": 0.4153217129330751,
+          "h1_max_w": 182.0,
+          "h1_max_w_stratum": "S09_rest",
+          "h1_n_companies": 154,
+          "h1_n_covered_strata": 6,
+          "h1_n_eff_kish": 31.237746608874296,
+          "h1_n_tw_companies": 137,
+          "h1_n_us_companies": 17,
+          "h1_tw_company_share": 0.8896103896103896
+        },
+        "Q1_22": {
+          "by_horizon": {
+            "h1": {
+              "n_total": 170,
+              "n_us": 18
+            },
+            "h12": {
+              "n_total": 162,
+              "n_us": 17
+            },
+            "h36": {
+              "n_total": 147,
+              "n_us": 16
+            },
+            "h60": {
+              "n_total": 129,
+              "n_us": 15
+            }
+          },
+          "h1_covered_pool_share": 0.43447385409941897,
+          "h1_max_w": 182.0,
+          "h1_max_w_stratum": "S09_rest",
+          "h1_n_companies": 170,
+          "h1_n_covered_strata": 7,
+          "h1_n_eff_kish": 32.12776201985853,
+          "h1_n_tw_companies": 152,
+          "h1_n_us_companies": 18,
+          "h1_tw_company_share": 0.8941176470588236
+        },
+        "Q3_18": {
+          "by_horizon": {
+            "h1": {
+              "n_total": 164,
+              "n_us": 19
+            },
+            "h12": {
+              "n_total": 161,
+              "n_us": 18
+            },
+            "h36": {
+              "n_total": 136,
+              "n_us": 15
+            },
+            "h60": {
+              "n_total": 125,
+              "n_us": 13
+            }
+          },
+          "h1_covered_pool_share": 0.46772111039380243,
+          "h1_max_w": 361.0,
+          "h1_max_w_stratum": "S08_rest",
+          "h1_n_companies": 164,
+          "h1_n_covered_strata": 8,
+          "h1_n_eff_kish": 30.221901847489494,
+          "h1_n_tw_companies": 145,
+          "h1_n_us_companies": 19,
+          "h1_tw_company_share": 0.8841463414634146
+        },
+        "Q3_22": {
+          "by_horizon": {
+            "h1": {
+              "n_total": 159,
+              "n_us": 18
+            },
+            "h12": {
+              "n_total": 154,
+              "n_us": 15
+            },
+            "h36": {
+              "n_total": 131,
+              "n_us": 13
+            },
+            "h60": {
+              "n_total": 0,
+              "n_us": 0
+            }
+          },
+          "h1_covered_pool_share": 0.46772111039380243,
+          "h1_max_w": 361.0,
+          "h1_max_w_stratum": "S08_rest",
+          "h1_n_companies": 159,
+          "h1_n_covered_strata": 8,
+          "h1_n_eff_kish": 27.994254509016674,
+          "h1_n_tw_companies": 141,
+          "h1_n_us_companies": 18,
+          "h1_tw_company_share": 0.8867924528301887
+        }
+      },
+      "day2_locked_test_metadata_alignment": {
+        "present": true,
+        "top24_non_s00_prefixes": [
+          "S06_rest",
+          "S07_rest",
+          "S08_rest",
+          "S09_rest"
+        ],
+        "top_cuts": {
+          "top_12": {
+            "all_4q_full8": 7,
+            "full_8fam_sec_by_quadrant": {
+              "Q2_18": 9,
+              "Q2_22": 11,
+              "Q4_18": 12,
+              "Q4_22": 10
+            },
+            "n_us_test_entities": 12,
+            "price_cov_by_quadrant": {
+              "Q2_18": 10,
+              "Q2_22": 11,
+              "Q4_18": 12,
+              "Q4_22": 10
+            },
+            "stratum_prefix_counts": {
+              "S00_very_complete": 10,
+              "S06_rest": 1,
+              "S07_rest": 1
+            }
+          },
+          "top_18": {
+            "all_4q_full8": 11,
+            "full_8fam_sec_by_quadrant": {
+              "Q2_18": 13,
+              "Q2_22": 16,
+              "Q4_18": 18,
+              "Q4_22": 16
+            },
+            "n_us_test_entities": 18,
+            "price_cov_by_quadrant": {
+              "Q2_18": 15,
+              "Q2_22": 16,
+              "Q4_18": 18,
+              "Q4_22": 16
+            },
+            "stratum_prefix_counts": {
+              "S00_very_complete": 15,
+              "S06_rest": 1,
+              "S07_rest": 1,
+              "S08_rest": 1
+            }
+          },
+          "top_24": {
+            "all_4q_full8": 13,
+            "full_8fam_sec_by_quadrant": {
+              "Q2_18": 17,
+              "Q2_22": 22,
+              "Q4_18": 22,
+              "Q4_22": 19
+            },
+            "n_us_test_entities": 24,
+            "price_cov_by_quadrant": {
+              "Q2_18": 19,
+              "Q2_22": 22,
+              "Q4_18": 22,
+              "Q4_22": 20
+            },
+            "stratum_prefix_counts": {
+              "S00_very_complete": 20,
+              "S06_rest": 1,
+              "S07_rest": 1,
+              "S08_rest": 1,
+              "S09_rest": 1
+            }
+          }
+        }
+      },
+      "exhaustive_all_us_non_vc_pareto_summary": {
+        "alt_u_s14_summary": {
+          "dominated_by_count_core6": 0,
+          "dominated_by_count_full10": 0,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "1S08+1S09+2S14",
+          "present": true,
+          "rank_avg4Q_h1": 8,
+          "rank_avg4Q_h36": 540,
+          "rank_min4Q_h1": 93
+        },
+        "alt_u_summary": {
+          "dominated_by_count_core6": 0,
+          "dominated_by_count_full10": 0,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "1S08+1S09+2S20",
+          "present": true,
+          "rank_avg4Q_h1": 13,
+          "rank_avg4Q_h36": 639,
+          "rank_min4Q_h1": 91
+        },
+        "core6_pareto_objectives_all_maximized": [
+          "avg4Q_h1",
+          "min4Q_h1",
+          "avg4Q_h36",
+          "full_4q_8sec",
+          "day2_matches",
+          "exp_months"
+        ],
+        "full10_pareto_objectives_all_maximized": [
+          "avg4Q_h1",
+          "min4Q_h1",
+          "avg4Q_h36",
+          "q1_pool",
+          "q3_pool",
+          "exp_months",
+          "full_4q_8sec",
+          "delisted_count",
+          "non_us_fpi_count",
+          "day2_matches"
+        ],
+        "n_core6_pareto_nondominated": 57,
+        "n_evaluated": 10626,
+        "n_full10_pareto_nondominated": 4199,
+        "n_non_vc_strata_searched": 21,
+        "top10_by_avg4Q_h1": [
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 56.574932762442934,
+            "avg4Q_h36": 51.13728291841261,
+            "avg_w12_h1": 47.93301082928124,
+            "day2_matches": 3,
+            "delisted_count": 2,
+            "exp_home_economy_iso2": {
+              "CA": 1,
+              "US": 3
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 442,
+            "exp_months_sec_era_2009plus": 404,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:2",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+2S09",
+            "max_w": 182.0,
+            "min4Q_h1": 49.838104743472016,
+            "min_w12_h1": 44.05083247499884,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 1,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 16,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 59.18046052812048,
+            "q1_22_h1_neff": 61.19097285108139,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 56.090192927097846,
+            "q3_22_h1_neff": 49.838104743472016,
+            "q3_pool": 0.48730363675489563,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 13,
+            "avg4Q_h1": 55.98837516264952,
+            "avg4Q_h36": 49.994305512340304,
+            "avg_w12_h1": 47.813882401431954,
+            "day2_matches": 4,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 374,
+            "exp_months_sec_era_2009plus": 374,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S07+1S08+1S09",
+            "max_w": 182.0,
+            "min4Q_h1": 50.882787634841144,
+            "min_w12_h1": 44.865000160940795,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 16,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 58.06309801095616,
+            "q1_22_h1_neff": 60.13464110441134,
+            "q1_pool": 0.42930923176242736,
+            "q3_18_h1_neff": 54.87297390038942,
+            "q3_22_h1_neff": 50.882787634841144,
+            "q3_pool": 0.48730363675489563,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.8617531577333,
+            "avg4Q_h36": 50.019774282871964,
+            "avg_w12_h1": 47.67194508481128,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 0,
+                "h12": 0,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 238,
+            "exp_months_sec_era_2009plus": 238,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3",
+            "full_4q_8sec": 13,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+3S08",
+            "max_w": 182.0,
+            "min4Q_h1": 54.40824584941563,
+            "min_w12_h1": 44.893971401772646,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 8,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 14,
+              "Q1_22": 14,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 54.40824584941563,
+            "q1_22_h1_neff": 54.70902761483046,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 59.69455357183111,
+            "q3_22_h1_neff": 54.63518559485599,
+            "q3_pool": 0.46772111039380243,
+            "sec_split_tag_hints": {
+              "exp_hints": 2,
+              "s00_hints": 6,
+              "total_hints": 8
+            },
+            "split_tag_hints_total": 8
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.72091876249698,
+            "avg4Q_h36": 52.40095862788682,
+            "avg_w12_h1": 47.7178057717508,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 557,
+            "exp_months_sec_era_2009plus": 515,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+2S14",
+            "max_w": 182.0,
+            "min4Q_h1": 51.923781608499,
+            "min_w12_h1": 45.62598791886615,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 56.36602587546957,
+            "q1_22_h1_neff": 58.47030250797352,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 56.12356505804582,
+            "q3_22_h1_neff": 51.923781608499,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 13,
+            "avg4Q_h1": 55.708682621282065,
+            "avg4Q_h36": 49.5862196579367,
+            "avg_w12_h1": 47.481847802756334,
+            "day2_matches": 3,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 1,
+                "h12": 1,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q1_22": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 279,
+            "exp_months_sec_era_2009plus": 279,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+1S09+1S15",
+            "max_w": 182.0,
+            "min4Q_h1": 50.632071107793976,
+            "min_w12_h1": 44.96778053263993,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 15,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.91060773300804,
+            "q1_22_h1_neff": 59.94895490599554,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 54.343096738330715,
+            "q3_22_h1_neff": 50.632071107793976,
+            "q3_pool": 0.5016139444803098,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.61486464714013,
+            "avg4Q_h36": 49.73799918427533,
+            "avg_w12_h1": 47.44788985105508,
+            "day2_matches": 3,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 395,
+            "exp_months_sec_era_2009plus": 395,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:2,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "2S06+1S08+1S09",
+            "max_w": 182.0,
+            "min4Q_h1": 50.48586671451784,
+            "min_w12_h1": 44.556128263453786,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 15,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 56.42604046404834,
+            "q1_22_h1_neff": 61.13590953680635,
+            "q1_pool": 0.43447385409941897,
+            "q3_18_h1_neff": 54.41164187318799,
+            "q3_22_h1_neff": 50.48586671451784,
+            "q3_pool": 0.48730363675489563,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 13,
+            "avg4Q_h1": 55.47838262149849,
+            "avg4Q_h36": 52.09466306520491,
+            "avg_w12_h1": 47.688075025342776,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 729,
+            "exp_months_sec_era_2009plus": 515,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+2S20",
+            "max_w": 182.0,
+            "min4Q_h1": 51.85577053808475,
+            "min_w12_h1": 45.684664381568936,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 55.9938922136251,
+            "q1_22_h1_neff": 58.11055044631672,
+            "q1_pool": 0.43780933935872607,
+            "q3_18_h1_neff": 55.95331728796739,
+            "q3_22_h1_neff": 51.85577053808475,
+            "q3_pool": 0.49020873681945343,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 55.47387594264821,
+            "avg4Q_h36": 50.413874591146886,
+            "avg_w12_h1": 47.64959779685133,
+            "day2_matches": 2,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 671,
+            "exp_months_sec_era_2009plus": 629,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+1S09+2S14",
+            "max_w": 182.0,
+            "min4Q_h1": 49.95476894932194,
+            "min_w12_h1": 44.49543879575041,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 59.816266912887336,
+            "q1_22_h1_neff": 58.61011147324261,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 53.514356435140975,
+            "q3_22_h1_neff": 49.95476894932194,
+            "q3_pool": 0.5048418334409296,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.339410169326044,
+            "avg4Q_h36": 49.5862196579367,
+            "avg_w12_h1": 47.039784366791224,
+            "day2_matches": 3,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 1,
+                "h12": 1,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q1_22": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q3_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 266,
+            "exp_months_sec_era_2009plus": 266,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": false,
+            "label": "1S06+1S08+1S09+1S19",
+            "max_w": 182.0,
+            "min4Q_h1": 49.838104743472016,
+            "min_w12_h1": 44.05083247499884,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 15,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.91060773300804,
+            "q1_22_h1_neff": 59.94895490599554,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 53.65997329482857,
+            "q3_22_h1_neff": 49.838104743472016,
+            "q3_pool": 0.48730363675489563,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.31573333606666,
+            "avg4Q_h36": 49.756905688520106,
+            "avg_w12_h1": 47.31571990927742,
+            "day2_matches": 3,
+            "delisted_count": 2,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 444,
+            "exp_months_sec_era_2009plus": 337,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+1S09+1S26",
+            "max_w": 182.0,
+            "min4Q_h1": 49.838104743472016,
+            "min_w12_h1": 44.05083247499884,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.84385565921459,
+            "q1_22_h1_neff": 59.92099964675144,
+            "q1_pool": 0.43017000215192597,
+            "q3_18_h1_neff": 53.65997329482857,
+            "q3_22_h1_neff": 49.838104743472016,
+            "q3_pool": 0.48730363675489563,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          }
+        ],
+        "top10_full4q8_ge15_maxw182": [
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.72091876249698,
+            "avg4Q_h36": 52.40095862788682,
+            "avg_w12_h1": 47.7178057717508,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 557,
+            "exp_months_sec_era_2009plus": 515,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+2S14",
+            "max_w": 182.0,
+            "min4Q_h1": 51.923781608499,
+            "min_w12_h1": 45.62598791886615,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 56.36602587546957,
+            "q1_22_h1_neff": 58.47030250797352,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 56.12356505804582,
+            "q3_22_h1_neff": 51.923781608499,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 55.47387594264821,
+            "avg4Q_h36": 50.413874591146886,
+            "avg_w12_h1": 47.64959779685133,
+            "day2_matches": 2,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 671,
+            "exp_months_sec_era_2009plus": 629,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+1S09+2S14",
+            "max_w": 182.0,
+            "min4Q_h1": 49.95476894932194,
+            "min_w12_h1": 44.49543879575041,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 59.816266912887336,
+            "q1_22_h1_neff": 58.61011147324261,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 53.514356435140975,
+            "q3_22_h1_neff": 49.95476894932194,
+            "q3_pool": 0.5048418334409296,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.246972126371276,
+            "avg4Q_h36": 50.229379920309555,
+            "avg_w12_h1": 47.63146080792317,
+            "day2_matches": 2,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 843,
+            "exp_months_sec_era_2009plus": 629,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+1S09+2S20",
+            "max_w": 182.0,
+            "min4Q_h1": 49.9689413908027,
+            "min_w12_h1": 44.60089205574511,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 59.31629331142964,
+            "q1_22_h1_neff": 58.24566014815638,
+            "q1_pool": 0.43780933935872607,
+            "q3_18_h1_neff": 53.45699365509638,
+            "q3_22_h1_neff": 49.9689413908027,
+            "q3_pool": 0.5097912631805466,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.056129621230006,
+            "avg4Q_h36": 49.47870968980577,
+            "avg_w12_h1": 47.38355316718122,
+            "day2_matches": 3,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 515,
+            "exp_months_sec_era_2009plus": 479,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:1",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S08+1S09+1S14",
+            "max_w": 182.0,
+            "min4Q_h1": 50.24636473071097,
+            "min_w12_h1": 44.72663535059801,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.01684943653804,
+            "q1_22_h1_neff": 59.11217627495493,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 53.849128042716075,
+            "q3_22_h1_neff": 50.24636473071097,
+            "q3_pool": 0.5048418334409296,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.889120211813115,
+            "avg4Q_h36": 49.566213459934886,
+            "avg_w12_h1": 47.10350070935965,
+            "day2_matches": 2,
+            "delisted_count": 3,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 0,
+                "h60": 0
+              }
+            },
+            "exp_months": 674,
+            "exp_months_sec_era_2009plus": 460,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+1S09+2S26",
+            "max_w": 182.0,
+            "min4Q_h1": 48.78625482285153,
+            "min_w12_h1": 43.5159767358062,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 59.90821950123571,
+            "q1_22_h1_neff": 58.64742588430121,
+            "q1_pool": 0.43017000215192597,
+            "q3_18_h1_neff": 52.21458063886401,
+            "q3_22_h1_neff": 48.78625482285153,
+            "q3_pool": 0.5021519259737465,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.85472390562658,
+            "avg4Q_h36": 52.15838248799108,
+            "avg_w12_h1": 47.1990967645833,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 986,
+            "exp_months_sec_era_2009plus": 665,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:3",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+3S20",
+            "max_w": 182.0,
+            "min4Q_h1": 50.76983956175357,
+            "min_w12_h1": 44.839711317199395,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.407320824358244,
+            "q1_22_h1_neff": 56.55065714601977,
+            "q1_pool": 0.43780933935872607,
+            "q3_18_h1_neff": 54.69107809037472,
+            "q3_22_h1_neff": 50.76983956175357,
+            "q3_pool": 0.49020873681945343,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.68902566465082,
+            "avg4Q_h36": 51.5362030041548,
+            "avg_w12_h1": 47.18525603450942,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 602,
+            "exp_months_sec_era_2009plus": 560,
+            "exploration_stratum_spec": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S07+1S08+2S14",
+            "max_w": 182.0,
+            "min4Q_h1": 50.962119137758066,
+            "min_w12_h1": 44.881785155865394,
+            "n_covered_strata_q1": 8,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 56.728796603678084,
+            "q1_22_h1_neff": 56.06346063015675,
+            "q1_pool": 0.44684742844846137,
+            "q3_18_h1_neff": 55.00172628701038,
+            "q3_22_h1_neff": 50.962119137758066,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 54.61311246048198,
+            "avg4Q_h36": 51.953873174409324,
+            "avg_w12_h1": 46.87650189373893,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 758,
+            "exp_months_sec_era_2009plus": 665,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:3",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+3S14",
+            "max_w": 182.0,
+            "min4Q_h1": 50.45371205915682,
+            "min_w12_h1": 44.48698791402328,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.248919959518965,
+            "q1_22_h1_neff": 56.33982479027479,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 54.40999303297733,
+            "q3_22_h1_neff": 50.45371205915682,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.53881689894781,
+            "avg4Q_h36": 48.99127919676922,
+            "avg_w12_h1": 46.904689186890025,
+            "day2_matches": 2,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 402,
+            "exp_months_sec_era_2009plus": 402,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": false,
+            "label": "1S08+1S09+2S15",
+            "max_w": 182.0,
+            "min4Q_h1": 49.81993794739661,
+            "min_w12_h1": 44.326041041320394,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 16,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.98358980581698,
+            "q1_22_h1_neff": 56.94308941936353,
+            "q1_pool": 0.4296320206584893,
+            "q3_18_h1_neff": 53.4086504232141,
+            "q3_22_h1_neff": 49.81993794739661,
+            "q3_pool": 0.5016139444803098,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 54.43044634284578,
+            "avg4Q_h36": 49.81055383203099,
+            "avg_w12_h1": 46.89992227136879,
+            "day2_matches": 2,
+            "delisted_count": 2,
+            "exp_home_economy_iso2": {
+              "CA": 1,
+              "US": 3
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 0
+              }
+            },
+            "exp_months": 628,
+            "exp_months_sec_era_2009plus": 554,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:2,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:1",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S08+2S09+1S14",
+            "max_w": 182.0,
+            "min4Q_h1": 48.49297882462192,
+            "min_w12_h1": 43.331974189882345,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 1,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 17,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 58.147758419779954,
+            "q1_22_h1_neff": 57.13691663570624,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 53.94413149127498,
+            "q3_22_h1_neff": 48.49297882462192,
+            "q3_pool": 0.5048418334409296,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          }
+        ],
+        "top5_by_avg4Q_h36": [
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 52.654984269475136,
+            "avg4Q_h36": 53.41046940598666,
+            "avg_w12_h1": 45.40037871786157,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 0
+              }
+            },
+            "exp_months": 1031,
+            "exp_months_sec_era_2009plus": 710,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:3",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+3S20",
+            "max_w": 361.0,
+            "min4Q_h1": 45.3048098055248,
+            "min_w12_h1": 40.52251652616853,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.407320824358244,
+            "q1_22_h1_neff": 59.506258003528174,
+            "q1_pool": 0.43780933935872607,
+            "q3_18_h1_neff": 48.401548444489315,
+            "q3_22_h1_neff": 45.3048098055248,
+            "q3_pool": 0.49020873681945343,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 52.403121977655736,
+            "avg4Q_h36": 53.22253708628159,
+            "avg_w12_h1": 45.07285953404252,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q1_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 0
+              }
+            },
+            "exp_months": 803,
+            "exp_months_sec_era_2009plus": 710,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:3",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+3S14",
+            "max_w": 361.0,
+            "min4Q_h1": 44.95424496679142,
+            "min_w12_h1": 40.155520630134994,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 17,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.248919959518965,
+            "q1_22_h1_neff": 59.34088098435202,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 48.06844199996055,
+            "q3_22_h1_neff": 44.95424496679142,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 52.034335601981596,
+            "avg4Q_h36": 52.87428197810846,
+            "avg_w12_h1": 45.38106006549184,
+            "day2_matches": 0,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q1_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 0
+              }
+            },
+            "exp_months": 1116,
+            "exp_months_sec_era_2009plus": 860,
+            "exploration_stratum_spec": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "2S14+2S20",
+            "max_w": 361.0,
+            "min4Q_h1": 45.02664636980447,
+            "min_w12_h1": 40.58910845909896,
+            "n_covered_strata_q1": 8,
+            "n_covered_strata_q3": 10,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 18,
+              "Q1_22": 18,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 57.96562356705827,
+            "q1_22_h1_neff": 57.28153367073645,
+            "q1_pool": 0.4553475360447601,
+            "q3_18_h1_neff": 47.863538800327184,
+            "q3_22_h1_neff": 45.02664636980447,
+            "q3_pool": 0.5077469335054874,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 51.63417161429251,
+            "avg4Q_h36": 52.812428489395664,
+            "avg_w12_h1": 44.61422567198539,
+            "day2_matches": 0,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q1_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 0
+              }
+            },
+            "exp_months": 1288,
+            "exp_months_sec_era_2009plus": 860,
+            "exploration_stratum_spec": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:4",
+            "full_4q_8sec": 16,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "4S20",
+            "max_w": 361.0,
+            "min4Q_h1": 44.1295485478637,
+            "min_w12_h1": 39.579695030804714,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 18,
+              "Q1_22": 18,
+              "Q3_18": 16,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 58.14113608486337,
+            "q1_22_h1_neff": 57.20349757840934,
+            "q1_pool": 0.43780933935872607,
+            "q3_18_h1_neff": 47.062504246033626,
+            "q3_22_h1_neff": 44.1295485478637,
+            "q3_pool": 0.49020873681945343,
+            "sec_split_tag_hints": {
+              "exp_hints": 0,
+              "s00_hints": 6,
+              "total_hints": 6
+            },
+            "split_tag_hints_total": 6
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 52.366468185907735,
+            "avg4Q_h36": 52.72172865986043,
+            "avg_w12_h1": 45.31303188140217,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q1_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 4
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 4,
+                "h60": 0
+              }
+            },
+            "exp_months": 647,
+            "exp_months_sec_era_2009plus": 605,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+            "full_4q_8sec": 15,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+1S07+2S14",
+            "max_w": 361.0,
+            "min4Q_h1": 45.3574166338007,
+            "min_w12_h1": 40.47690409927645,
+            "n_covered_strata_q1": 8,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 16,
+              "Q1_22": 17,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 56.728796603678084,
+            "q1_22_h1_neff": 58.84996516082069,
+            "q1_pool": 0.44684742844846137,
+            "q3_18_h1_neff": 48.52969434533145,
+            "q3_22_h1_neff": 45.3574166338007,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 1,
+              "s00_hints": 6,
+              "total_hints": 7
+            },
+            "split_tag_hints_total": 7
+          }
+        ],
+        "top5_by_min4Q_h1": [
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 55.8617531577333,
+            "avg4Q_h36": 50.019774282871964,
+            "avg_w12_h1": 47.67194508481128,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 0,
+                "h12": 0,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 238,
+            "exp_months_sec_era_2009plus": 238,
+            "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3",
+            "full_4q_8sec": 13,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S06+3S08",
+            "max_w": 182.0,
+            "min4Q_h1": 54.40824584941563,
+            "min_w12_h1": 44.893971401772646,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 8,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 14,
+              "Q1_22": 14,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 54.40824584941563,
+            "q1_22_h1_neff": 54.70902761483046,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 59.69455357183111,
+            "q3_22_h1_neff": 54.63518559485599,
+            "q3_pool": 0.46772111039380243,
+            "sec_split_tag_hints": {
+              "exp_hints": 2,
+              "s00_hints": 6,
+              "total_hints": 8
+            },
+            "split_tag_hints_total": 8
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.914276984970776,
+            "avg4Q_h36": 49.44842003244857,
+            "avg_w12_h1": 47.17781349131979,
+            "day2_matches": 2,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 1,
+                "h12": 1,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 283,
+            "exp_months_sec_era_2009plus": 283,
+            "exploration_stratum_spec": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3",
+            "full_4q_8sec": 13,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "1S07+3S08",
+            "max_w": 182.0,
+            "min4Q_h1": 53.07715387873319,
+            "min_w12_h1": 45.64455551564699,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 8,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 14,
+              "Q1_22": 15,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 54.755627695165614,
+            "q1_22_h1_neff": 53.07715387873319,
+            "q1_pool": 0.42930923176242736,
+            "q3_18_h1_neff": 58.332396450380315,
+            "q3_22_h1_neff": 53.49192991560399,
+            "q3_pool": 0.46772111039380243,
+            "sec_split_tag_hints": {
+              "exp_hints": 2,
+              "s00_hints": 6,
+              "total_hints": 8
+            },
+            "split_tag_hints_total": 8
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 53.8654128511437,
+            "avg4Q_h36": 48.91255319726947,
+            "avg_w12_h1": 46.672600097546365,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 1,
+                "h12": 1,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 3,
+                "h36": 1,
+                "h60": 1
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 3
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 3,
+                "h60": 0
+              }
+            },
+            "exp_months": 424,
+            "exp_months_sec_era_2009plus": 388,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:1",
+            "full_4q_8sec": 14,
+            "is_core6_pareto_nondominated": true,
+            "is_full10_pareto_nondominated": true,
+            "label": "3S08+1S14",
+            "max_w": 182.0,
+            "min4Q_h1": 52.38564809439477,
+            "min_w12_h1": 45.151023291912495,
+            "n_covered_strata_q1": 7,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 15,
+              "Q1_22": 15,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 53.873510535157635,
+            "q1_22_h1_neff": 52.538936253515075,
+            "q1_pool": 0.4328599096191091,
+            "q3_18_h1_neff": 56.66355652150732,
+            "q3_22_h1_neff": 52.38564809439477,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 2,
+              "s00_hints": 6,
+              "total_hints": 8
+            },
+            "split_tag_hints_total": 8
+          },
+          {
+            "all18_2digit_sic_count": 15,
+            "avg4Q_h1": 53.999096679708195,
+            "avg4Q_h36": 49.0165630944967,
+            "avg_w12_h1": 46.6083371250114,
+            "day2_matches": 1,
+            "delisted_count": 1,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 0,
+                "h12": 0,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q1_22": {
+                "h1": 3,
+                "h12": 2,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 3,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 191,
+            "exp_months_sec_era_2009plus": 191,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3,S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=unknown:1",
+            "full_4q_8sec": 13,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": true,
+            "label": "3S08+1S25",
+            "max_w": 182.0,
+            "min4Q_h1": 52.38564809439477,
+            "min_w12_h1": 44.893971401772646,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 14,
+              "Q1_22": 14,
+              "Q3_18": 17,
+              "Q3_22": 16
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 54.40824584941563,
+            "q1_22_h1_neff": 52.538936253515075,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 56.66355652150732,
+            "q3_22_h1_neff": 52.38564809439477,
+            "q3_pool": 0.48525930707983644,
+            "sec_split_tag_hints": {
+              "exp_hints": 3,
+              "s00_hints": 6,
+              "total_hints": 9
+            },
+            "split_tag_hints_total": 9
+          },
+          {
+            "all18_2digit_sic_count": 14,
+            "avg4Q_h1": 54.250842823622925,
+            "avg4Q_h36": 49.0165630944967,
+            "avg_w12_h1": 46.653563160186636,
+            "day2_matches": 1,
+            "delisted_count": 0,
+            "exp_home_economy_iso2": {
+              "US": 4
+            },
+            "exp_horizon_reach": {
+              "Q1_18": {
+                "h1": 0,
+                "h12": 0,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q1_22": {
+                "h1": 2,
+                "h12": 2,
+                "h36": 0,
+                "h60": 0
+              },
+              "Q3_18": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 2
+              },
+              "Q3_22": {
+                "h1": 4,
+                "h12": 4,
+                "h36": 2,
+                "h60": 0
+              }
+            },
+            "exp_months": 188,
+            "exp_months_sec_era_2009plus": 188,
+            "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:3,S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting:1",
+            "full_4q_8sec": 13,
+            "is_core6_pareto_nondominated": false,
+            "is_full10_pareto_nondominated": true,
+            "label": "3S08+1S15",
+            "max_w": 182.0,
+            "min4Q_h1": 52.36376259500655,
+            "min_w12_h1": 44.893971401772646,
+            "n_covered_strata_q1": 6,
+            "n_covered_strata_q3": 9,
+            "non_us_fpi_count": 0,
+            "per_q_full_8sec": {
+              "Q1_18": 14,
+              "Q1_22": 14,
+              "Q3_18": 17,
+              "Q3_22": 17
+            },
+            "planned_companies_total": 18,
+            "q1_18_h1_neff": 54.40824584941563,
+            "q1_22_h1_neff": 52.36376259500655,
+            "q1_pool": 0.4153217129330751,
+            "q3_18_h1_neff": 57.33046299832282,
+            "q3_22_h1_neff": 52.90089985174671,
+            "q3_pool": 0.4820314181192167,
+            "sec_split_tag_hints": {
+              "exp_hints": 2,
+              "s00_hints": 6,
+              "total_hints": 8
+            },
+            "split_tag_hints_total": 8
+          }
+        ],
+        "top_s14_act_summary": {
+          "dominated_by_count_core6": 0,
+          "dominated_by_count_full10": 0,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "1S06+1S08+2S14",
+          "present": true,
+          "rank_avg4Q_h1": 4,
+          "rank_avg4Q_h36": 10,
+          "rank_min4Q_h1": 12
+        }
+      },
+      "methodology_note": "Plan Section 5.3 defines non-exploration allocation via n_h proportional to N_h^alpha * S_h / sqrt(c_h) using within-stratum excess-gain dispersion S_h. While non-S00 US strata have n <= 1 observed company, S_h is unestimable inside those strata, so Stage 4 operationalizes Section 5.3 using Option 3a Kish n_eff (implicitly uniform S_h) paired with 5 guardrails (4-quadrant/per-quadrant 8/8 SEC completeness vs survivorship bias, h={1,12,36,60} horizon reach, core-6 and full-10 Pareto frontiers with max_w and company-month depth, home_economy_iso2 + 2-digit SIC diversity, and Day-2 metadata overlap) under Plan Section 0.2 and D-X05 strictly value-free bookkeeping (zero price values or raw/stage4_locked_test_prices reads).",
+      "named_option_a1_candidates_4q": {
+        "ALT_H": {
+          "all18_2digit_sic_count": 15,
+          "avg4Q_h1": 52.841909187966266,
+          "avg4Q_h36": 51.712743177311154,
+          "avg_w12_h1": 45.62556422363857,
+          "day2_matches": 1,
+          "delisted_count": 2,
+          "exhaustive_label": "2S09+2S20",
+          "exp_home_economy_iso2": {
+            "CA": 1,
+            "US": 3
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 2,
+              "h60": 0
+            }
+          },
+          "exp_months": 1001,
+          "exp_months_sec_era_2009plus": 749,
+          "exploration_stratum_spec": "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:2,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_H",
+          "max_w": 361.0,
+          "min4Q_h1": 43.63938764263429,
+          "min_w12_h1": 39.4886633563803,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 1,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 18,
+            "Q3_18": 15,
+            "Q3_22": 15
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 60.513143700608225,
+          "q1_22_h1_neff": 59.30288260511025,
+          "q1_pool": 0.43780933935872607,
+          "q3_18_h1_neff": 47.9122228035123,
+          "q3_22_h1_neff": 43.63938764263429,
+          "q3_pool": 0.5097912631805466,
+          "rank_avg4Q_h1": 214,
+          "rank_avg4Q_h36": 60,
+          "rank_min4Q_h1": 1834,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "ALT_Q": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 52.42258112889318,
+          "avg4Q_h36": 50.70431744895681,
+          "avg_w12_h1": 45.579390306284424,
+          "day2_matches": 2,
+          "delisted_count": 1,
+          "exhaustive_label": "1S07+1S09+2S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 0
+            }
+          },
+          "exp_months": 933,
+          "exp_months_sec_era_2009plus": 719,
+          "exploration_stratum_spec": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_Q",
+          "max_w": 361.0,
+          "min4Q_h1": 44.36820226281036,
+          "min_w12_h1": 40.08448369486602,
+          "n_covered_strata_q1": 8,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 18,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 59.56084775160492,
+          "q1_22_h1_neff": 58.66446102145667,
+          "q1_pool": 0.45179685818807835,
+          "q3_18_h1_neff": 47.096813479700764,
+          "q3_22_h1_neff": 44.36820226281036,
+          "q3_pool": 0.5097912631805466,
+          "rank_avg4Q_h1": 298,
+          "rank_avg4Q_h36": 326,
+          "rank_min4Q_h1": 1262,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "ALT_U": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 55.246972126371276,
+          "avg4Q_h36": 50.229379920309555,
+          "avg_w12_h1": 47.63146080792317,
+          "day2_matches": 2,
+          "delisted_count": 1,
+          "exhaustive_label": "1S08+1S09+2S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 2,
+              "h60": 0
+            }
+          },
+          "exp_months": 843,
+          "exp_months_sec_era_2009plus": 629,
+          "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_U",
+          "max_w": 182.0,
+          "min4Q_h1": 49.9689413908027,
+          "min_w12_h1": 44.60089205574511,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 17,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 59.31629331142964,
+          "q1_22_h1_neff": 58.24566014815638,
+          "q1_pool": 0.43780933935872607,
+          "q3_18_h1_neff": 53.45699365509638,
+          "q3_22_h1_neff": 49.9689413908027,
+          "q3_pool": 0.5097912631805466,
+          "rank_avg4Q_h1": 13,
+          "rank_avg4Q_h36": 639,
+          "rank_min4Q_h1": 91,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "ALT_U_S14": {
+          "all18_2digit_sic_count": 15,
+          "avg4Q_h1": 55.47387594264821,
+          "avg4Q_h36": 50.413874591146886,
+          "avg_w12_h1": 47.64959779685133,
+          "day2_matches": 2,
+          "delisted_count": 1,
+          "exhaustive_label": "1S08+1S09+2S14",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 2,
+              "h60": 0
+            }
+          },
+          "exp_months": 671,
+          "exp_months_sec_era_2009plus": 629,
+          "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+          "full_4q_8sec": 16,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_U_S14",
+          "max_w": 182.0,
+          "min4Q_h1": 49.95476894932194,
+          "min_w12_h1": 44.49543879575041,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 17,
+            "Q3_18": 17,
+            "Q3_22": 17
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 59.816266912887336,
+          "q1_22_h1_neff": 58.61011147324261,
+          "q1_pool": 0.4328599096191091,
+          "q3_18_h1_neff": 53.514356435140975,
+          "q3_22_h1_neff": 49.95476894932194,
+          "q3_pool": 0.5048418334409296,
+          "rank_avg4Q_h1": 8,
+          "rank_avg4Q_h36": 540,
+          "rank_min4Q_h1": 93,
+          "sec_split_tag_hints": {
+            "exp_hints": 1,
+            "s00_hints": 6,
+            "total_hints": 7
+          },
+          "split_tag_hints_total": 7
+        },
+        "ALT_W": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 54.85472390562658,
+          "avg4Q_h36": 52.15838248799108,
+          "avg_w12_h1": 47.1990967645833,
+          "day2_matches": 1,
+          "delisted_count": 0,
+          "exhaustive_label": "1S08+3S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 0
+            }
+          },
+          "exp_months": 986,
+          "exp_months_sec_era_2009plus": 665,
+          "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:3",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_W",
+          "max_w": 182.0,
+          "min4Q_h1": 50.76983956175357,
+          "min_w12_h1": 44.839711317199395,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 17,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 57.407320824358244,
+          "q1_22_h1_neff": 56.55065714601977,
+          "q1_pool": 0.43780933935872607,
+          "q3_18_h1_neff": 54.69107809037472,
+          "q3_22_h1_neff": 50.76983956175357,
+          "q3_pool": 0.49020873681945343,
+          "rank_avg4Q_h1": 23,
+          "rank_avg4Q_h36": 25,
+          "rank_min4Q_h1": 41,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "ALT_W_S14": {
+          "all18_2digit_sic_count": 15,
+          "avg4Q_h1": 54.61311246048198,
+          "avg4Q_h36": 51.953873174409324,
+          "avg_w12_h1": 46.87650189373893,
+          "day2_matches": 1,
+          "delisted_count": 0,
+          "exhaustive_label": "1S08+3S14",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 0
+            }
+          },
+          "exp_months": 758,
+          "exp_months_sec_era_2009plus": 665,
+          "exploration_stratum_spec": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:3",
+          "full_4q_8sec": 16,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "ALT_W_S14",
+          "max_w": 182.0,
+          "min4Q_h1": 50.45371205915682,
+          "min_w12_h1": 44.48698791402328,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 17,
+            "Q3_18": 17,
+            "Q3_22": 17
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 57.248919959518965,
+          "q1_22_h1_neff": 56.33982479027479,
+          "q1_pool": 0.4328599096191091,
+          "q3_18_h1_neff": 54.40999303297733,
+          "q3_22_h1_neff": 50.45371205915682,
+          "q3_pool": 0.48525930707983644,
+          "rank_avg4Q_h1": 35,
+          "rank_avg4Q_h36": 46,
+          "rank_min4Q_h1": 58,
+          "sec_split_tag_hints": {
+            "exp_hints": 1,
+            "s00_hints": 6,
+            "total_hints": 7
+          },
+          "split_tag_hints_total": 7
+        },
+        "B1": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 51.63417161429251,
+          "avg4Q_h36": 52.812428489395664,
+          "avg_w12_h1": 44.61422567198539,
+          "day2_matches": 0,
+          "delisted_count": 0,
+          "exhaustive_label": "4S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 0
+            }
+          },
+          "exp_months": 1288,
+          "exp_months_sec_era_2009plus": 860,
+          "exploration_stratum_spec": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:4",
+          "full_4q_8sec": 16,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "B1",
+          "max_w": 361.0,
+          "min4Q_h1": 44.1295485478637,
+          "min_w12_h1": 39.579695030804714,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 18,
+            "Q1_22": 18,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 58.14113608486337,
+          "q1_22_h1_neff": 57.20349757840934,
+          "q1_pool": 0.43780933935872607,
+          "q3_18_h1_neff": 47.062504246033626,
+          "q3_22_h1_neff": 44.1295485478637,
+          "q3_pool": 0.49020873681945343,
+          "rank_avg4Q_h1": 528,
+          "rank_avg4Q_h36": 4,
+          "rank_min4Q_h1": 1407,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "B2": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 45.43688696700598,
+          "avg4Q_h36": 41.77544119631709,
+          "avg_w12_h1": 41.03568467771981,
+          "day2_matches": 0,
+          "delisted_count": 0,
+          "exhaustive_label": "2S17+2S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 2
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 0
+            }
+          },
+          "exp_months": 910,
+          "exp_months_sec_era_2009plus": 696,
+          "exploration_stratum_spec": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated:2,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "full_4q_8sec": 16,
+          "is_core6_pareto_nondominated": false,
+          "is_full10_pareto_nondominated": true,
+          "label": "B2",
+          "max_w": 361.0,
+          "min4Q_h1": 41.45112321689616,
+          "min_w12_h1": 38.155493470366174,
+          "n_covered_strata_q1": 8,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 18,
+            "Q1_22": 18,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 48.19240125000813,
+          "q1_22_h1_neff": 48.616557130296066,
+          "q1_pool": 0.495696148052507,
+          "q3_18_h1_neff": 43.487466270823575,
+          "q3_22_h1_neff": 41.45112321689616,
+          "q3_pool": 0.5480955455132344,
+          "rank_avg4Q_h1": 6650,
+          "rank_avg4Q_h36": 8665,
+          "rank_min4Q_h1": 4541,
+          "sec_split_tag_hints": {
+            "exp_hints": 1,
+            "s00_hints": 6,
+            "total_hints": 7
+          },
+          "split_tag_hints_total": 7
+        },
+        "B3": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 50.00647981104213,
+          "avg4Q_h36": 50.482153512082945,
+          "avg_w12_h1": 44.004791538060836,
+          "day2_matches": 0,
+          "delisted_count": 2,
+          "exhaustive_label": "2S20+2S21",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 3,
+              "h60": 2
+            },
+            "Q3_22": {
+              "h1": 3,
+              "h12": 2,
+              "h36": 2,
+              "h60": 0
+            }
+          },
+          "exp_months": 1011,
+          "exp_months_sec_era_2009plus": 644,
+          "exploration_stratum_spec": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2,S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009:2",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": false,
+          "is_full10_pareto_nondominated": true,
+          "label": "B3",
+          "max_w": 361.0,
+          "min4Q_h1": 42.21086481344537,
+          "min_w12_h1": 38.43211719717199,
+          "n_covered_strata_q1": 8,
+          "n_covered_strata_q3": 10,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 18,
+            "Q1_22": 18,
+            "Q3_18": 15,
+            "Q3_22": 15
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 56.839251574433405,
+          "q1_22_h1_neff": 56.38824692898066,
+          "q1_pool": 0.46599956961480526,
+          "q3_18_h1_neff": 44.58755592730907,
+          "q3_22_h1_neff": 42.21086481344537,
+          "q3_pool": 0.5183989670755326,
+          "rank_avg4Q_h1": 1521,
+          "rank_avg4Q_h36": 428,
+          "rank_min4Q_h1": 3592,
+          "sec_split_tag_hints": {
+            "exp_hints": 1,
+            "s00_hints": 6,
+            "total_hints": 7
+          },
+          "split_tag_hints_total": 7
+        },
+        "B4": {
+          "all18_2digit_sic_count": 13,
+          "avg4Q_h1": 50.04274021251909,
+          "avg4Q_h36": 45.325493483911245,
+          "avg_w12_h1": 44.30863297677073,
+          "day2_matches": 0,
+          "delisted_count": 0,
+          "exhaustive_label": "4S17",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 1,
+              "h60": 0
+            },
+            "Q1_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 4
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 4,
+              "h60": 0
+            }
+          },
+          "exp_months": 471,
+          "exp_months_sec_era_2009plus": 471,
+          "exploration_stratum_spec": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated:4",
+          "full_4q_8sec": 16,
+          "is_core6_pareto_nondominated": false,
+          "is_full10_pareto_nondominated": false,
+          "label": "B4",
+          "max_w": 361.0,
+          "min4Q_h1": 44.87180090257548,
+          "min_w12_h1": 40.730584515032355,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 17,
+            "Q1_22": 18,
+            "Q3_18": 17,
+            "Q3_22": 17
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 52.23025020249522,
+          "q1_22_h1_neff": 55.57946936121836,
+          "q1_pool": 0.47320852162685606,
+          "q3_18_h1_neff": 47.4894403837873,
+          "q3_22_h1_neff": 44.87180090257548,
+          "q3_pool": 0.5256079190875834,
+          "rank_avg4Q_h1": 1491,
+          "rank_avg4Q_h36": 7790,
+          "rank_min4Q_h1": 1043,
+          "sec_split_tag_hints": {
+            "exp_hints": 3,
+            "s00_hints": 6,
+            "total_hints": 9
+          },
+          "split_tag_hints_total": 9
+        },
+        "TOP1_AVG4Q_1S06_1S08_2S09": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 56.574932762442934,
+          "avg4Q_h36": 51.13728291841261,
+          "avg_w12_h1": 47.93301082928124,
+          "day2_matches": 3,
+          "delisted_count": 2,
+          "exhaustive_label": "1S06+1S08+2S09",
+          "exp_home_economy_iso2": {
+            "CA": 1,
+            "US": 3
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 2,
+              "h12": 2,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q3_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 1,
+              "h60": 0
+            }
+          },
+          "exp_months": 442,
+          "exp_months_sec_era_2009plus": 404,
+          "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:2",
+          "full_4q_8sec": 14,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "TOP1_AVG4Q_1S06_1S08_2S09",
+          "max_w": 182.0,
+          "min4Q_h1": 49.838104743472016,
+          "min_w12_h1": 44.05083247499884,
+          "n_covered_strata_q1": 6,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 1,
+          "per_q_full_8sec": {
+            "Q1_18": 15,
+            "Q1_22": 16,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 59.18046052812048,
+          "q1_22_h1_neff": 61.19097285108139,
+          "q1_pool": 0.4153217129330751,
+          "q3_18_h1_neff": 56.090192927097846,
+          "q3_22_h1_neff": 49.838104743472016,
+          "q3_pool": 0.48730363675489563,
+          "rank_avg4Q_h1": 1,
+          "rank_avg4Q_h36": 161,
+          "rank_min4Q_h1": 133,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "TOP_BAL_ACT_1S06_1S08_2S20": {
+          "all18_2digit_sic_count": 13,
+          "avg4Q_h1": 55.47838262149849,
+          "avg4Q_h36": 52.09466306520491,
+          "avg_w12_h1": 47.688075025342776,
+          "day2_matches": 2,
+          "delisted_count": 0,
+          "exhaustive_label": "1S06+1S08+2S20",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 2,
+              "h12": 2,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 0
+            }
+          },
+          "exp_months": 729,
+          "exp_months_sec_era_2009plus": 515,
+          "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "full_4q_8sec": 14,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "TOP_BAL_ACT_1S06_1S08_2S20",
+          "max_w": 182.0,
+          "min4Q_h1": 51.85577053808475,
+          "min_w12_h1": 45.684664381568936,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 16,
+            "Q1_22": 16,
+            "Q3_18": 16,
+            "Q3_22": 16
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 55.9938922136251,
+          "q1_22_h1_neff": 58.11055044631672,
+          "q1_pool": 0.43780933935872607,
+          "q3_18_h1_neff": 55.95331728796739,
+          "q3_22_h1_neff": 51.85577053808475,
+          "q3_pool": 0.49020873681945343,
+          "rank_avg4Q_h1": 7,
+          "rank_avg4Q_h36": 34,
+          "rank_min4Q_h1": 14,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "TOP_D2_1S06_1S07_1S08_1S09": {
+          "all18_2digit_sic_count": 13,
+          "avg4Q_h1": 55.98837516264952,
+          "avg4Q_h36": 49.994305512340304,
+          "avg_w12_h1": 47.813882401431954,
+          "day2_matches": 4,
+          "delisted_count": 1,
+          "exhaustive_label": "1S06+1S07+1S08+1S09",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 2,
+              "h12": 2,
+              "h36": 1,
+              "h60": 1
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 2,
+              "h60": 0
+            }
+          },
+          "exp_months": 374,
+          "exp_months_sec_era_2009plus": 374,
+          "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1",
+          "full_4q_8sec": 14,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "TOP_D2_1S06_1S07_1S08_1S09",
+          "max_w": 182.0,
+          "min4Q_h1": 50.882787634841144,
+          "min_w12_h1": 44.865000160940795,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 15,
+            "Q1_22": 16,
+            "Q3_18": 17,
+            "Q3_22": 17
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 58.06309801095616,
+          "q1_22_h1_neff": 60.13464110441134,
+          "q1_pool": 0.42930923176242736,
+          "q3_18_h1_neff": 54.87297390038942,
+          "q3_22_h1_neff": 50.882787634841144,
+          "q3_pool": 0.48730363675489563,
+          "rank_avg4Q_h1": 2,
+          "rank_avg4Q_h36": 821,
+          "rank_min4Q_h1": 37,
+          "sec_split_tag_hints": {
+            "exp_hints": 0,
+            "s00_hints": 6,
+            "total_hints": 6
+          },
+          "split_tag_hints_total": 6
+        },
+        "TOP_S14_ACT": {
+          "all18_2digit_sic_count": 14,
+          "avg4Q_h1": 55.72091876249698,
+          "avg4Q_h36": 52.40095862788682,
+          "avg_w12_h1": 47.7178057717508,
+          "day2_matches": 2,
+          "delisted_count": 0,
+          "exhaustive_label": "1S06+1S08+2S14",
+          "exp_home_economy_iso2": {
+            "US": 4
+          },
+          "exp_horizon_reach": {
+            "Q1_18": {
+              "h1": 2,
+              "h12": 2,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q1_22": {
+              "h1": 3,
+              "h12": 3,
+              "h36": 2,
+              "h60": 2
+            },
+            "Q3_18": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 3
+            },
+            "Q3_22": {
+              "h1": 4,
+              "h12": 4,
+              "h36": 3,
+              "h60": 0
+            }
+          },
+          "exp_months": 557,
+          "exp_months_sec_era_2009plus": 515,
+          "exploration_stratum_spec": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+          "full_4q_8sec": 15,
+          "is_core6_pareto_nondominated": true,
+          "is_full10_pareto_nondominated": true,
+          "label": "TOP_S14_ACT",
+          "max_w": 182.0,
+          "min4Q_h1": 51.923781608499,
+          "min_w12_h1": 45.62598791886615,
+          "n_covered_strata_q1": 7,
+          "n_covered_strata_q3": 9,
+          "non_us_fpi_count": 0,
+          "per_q_full_8sec": {
+            "Q1_18": 16,
+            "Q1_22": 16,
+            "Q3_18": 17,
+            "Q3_22": 17
+          },
+          "planned_companies_total": 18,
+          "q1_18_h1_neff": 56.36602587546957,
+          "q1_22_h1_neff": 58.47030250797352,
+          "q1_pool": 0.4328599096191091,
+          "q3_18_h1_neff": 56.12356505804582,
+          "q3_22_h1_neff": 51.923781608499,
+          "q3_pool": 0.48525930707983644,
+          "rank_avg4Q_h1": 4,
+          "rank_avg4Q_h36": 10,
+          "rank_min4Q_h1": 12,
+          "sec_split_tag_hints": {
+            "exp_hints": 1,
+            "s00_hints": 6,
+            "total_hints": 7
+          },
+          "split_tag_hints_total": 7
+        }
+      }
+    },
     "open_q1_h1_totals": {
       "n_companies": 154,
       "n_rows": 18330,
@@ -1571,6 +4942,151 @@
         }
       },
       "option_a1_adaptive_18_candidates": {
+        "ALT_H_S09_2_S20_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 4,
+          "exploration_stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:2,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4069,
+            "covered_pool_share": 0.43780933935872607,
+            "n_covered_strata": 7,
+            "n_eff_kish": 60.51314370060823,
+            "n_observed_companies": 172,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 4,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4069,
+              "covered_pool_share": 0.43780933935872607,
+              "n_covered_strata": 7,
+              "n_eff_kish": 49.92358957889942,
+              "n_observed_companies": 166,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "ALT_Q_S07_1_S09_1_S20_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 4,
+          "exploration_stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4199,
+            "covered_pool_share": 0.45179685818807835,
+            "n_covered_strata": 8,
+            "n_eff_kish": 59.56084775160492,
+            "n_observed_companies": 172,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 4,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4199,
+              "covered_pool_share": 0.45179685818807835,
+              "n_covered_strata": 8,
+              "n_eff_kish": 49.79796166004171,
+              "n_observed_companies": 166,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "ALT_U_S08_1_S09_1_S20_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 3,
+          "exploration_stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4069,
+            "covered_pool_share": 0.43780933935872607,
+            "n_covered_strata": 7,
+            "n_eff_kish": 59.31629331142964,
+            "n_observed_companies": 171,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 3,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4069,
+              "covered_pool_share": 0.43780933935872607,
+              "n_covered_strata": 7,
+              "n_eff_kish": 49.10614597399744,
+              "n_observed_companies": 165,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "ALT_U_S14_S08_1_S09_1_S14_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 3,
+          "exploration_stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4023,
+            "covered_pool_share": 0.4328599096191091,
+            "n_covered_strata": 7,
+            "n_eff_kish": 59.816266912887336,
+            "n_observed_companies": 171,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 3,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4023,
+              "covered_pool_share": 0.4328599096191091,
+              "n_covered_strata": 7,
+              "n_eff_kish": 49.25197435865993,
+              "n_observed_companies": 165,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "ALT_W_S08_1_S20_3_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 3,
+          "exploration_stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:3",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4069,
+            "covered_pool_share": 0.43780933935872607,
+            "n_covered_strata": 7,
+            "n_eff_kish": 57.40732082435823,
+            "n_observed_companies": 171,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 3,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4069,
+              "covered_pool_share": 0.43780933935872607,
+              "n_covered_strata": 7,
+              "n_eff_kish": 47.79050952321293,
+              "n_observed_companies": 165,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
         "B1_S20_18": {
           "est_av_requests": 24,
           "exploration_q1_yield": 4,
@@ -1682,6 +5198,35 @@
               "n_covered_strata": 7,
               "n_eff_kish": 45.15396846177874,
               "n_observed_companies": 165,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "TOP_S14_ACT_S06_1_S08_1_S14_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 2,
+          "exploration_stratum_id": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown:1,S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated:1,S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4023,
+            "covered_pool_share": 0.4328599096191091,
+            "n_covered_strata": 7,
+            "n_eff_kish": 56.36602587546957,
+            "n_observed_companies": 170,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 2,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4023,
+              "covered_pool_share": 0.4328599096191091,
+              "n_covered_strata": 7,
+              "n_eff_kish": 46.888749686400985,
+              "n_observed_companies": 164,
               "total_pool_entities": 9294
             },
             "s00_q1_yield": 8

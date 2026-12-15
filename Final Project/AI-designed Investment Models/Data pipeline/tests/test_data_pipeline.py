@@ -4286,6 +4286,162 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
             self.assertEqual(m_by_sym["TSTERR"], "provider_no_data")
             self.assertEqual(m_by_sym["TSTOK"], "complete")
 
+    def test_multiquadrant_guardrailed_targeting_value_free_and_pareto(self):
+        from core.calibration_diagnostics import assert_no_private_identifiers
+        from core.precollection_and_ablation_diagnostics import (
+            _compute_pareto_skyline,
+            _pareto_dominates,
+            evaluate_multiquadrant_guardrailed_targeting,
+        )
+
+        s08_sid = "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated"
+        s09_sid = "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
+        s20_sid = "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
+        s05_sid = "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proc = root / "processed"
+            locks = proc / "locks"
+            aligned = proc / "aligned_base"
+            locks.mkdir(parents=True)
+            aligned.mkdir(parents=True)
+
+            # Strictly SIMULATED entity_master + nested_draw_order (incl. 1 pre-2004 S05 exclusion for Option 3a)
+            em_rows = [
+                {
+                    "entity_id": "SIM_US_001", "jurisdiction_exchange": "US", "primary_symbol": "SIMU1",
+                    "sampling_stratum_id": "S00_very_complete", "side": "train_company",
+                    "ipo_date": "2010-01-01", "delisting_date": "", "active_or_delisted": "active",
+                    "sec_cik": "", "sic": "7370",
+                },
+                {
+                    "entity_id": "SIM_TW_001", "jurisdiction_exchange": "TW", "primary_symbol": "9901",
+                    "sampling_stratum_id": s05_sid, "side": "train_company",
+                    "ipo_date": "2004-02-01", "delisting_date": "2015-06-01", "active_or_delisted": "delisted",
+                    "sec_cik": "", "sic": "2330",
+                },
+                {
+                    "entity_id": "SIM_TW_PRE04", "jurisdiction_exchange": "TW", "primary_symbol": "9900",
+                    "sampling_stratum_id": s05_sid, "side": "train_company",
+                    "ipo_date": "2000-01-01", "delisting_date": "2003-06-01", "active_or_delisted": "delisted",
+                    "sec_cik": "", "sic": "2330",
+                },
+            ]
+            # Add unfetched US draw candidates across S00, S08, S09, S20
+            nested_rows = []
+            for idx in range(1, 7):
+                eid = f"SIM_US_S00_{idx:02d}"
+                r = {
+                    "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": f"USV{idx}",
+                    "sampling_stratum_id": "S00_very_complete", "side": "train_company",
+                    "ipo_date": "2005-01-01", "delisting_date": "", "active_or_delisted": "active",
+                    "sec_cik": "", "sic": str(1000 + idx * 100), "stratum_draw_rank": str(idx),
+                }
+                em_rows.append(r)
+                nested_rows.append(dict(r))
+            for idx in range(1, 5):
+                for sid, pref, act, iy, dy in (
+                    (s08_sid, "US8", "active", "2020-01-01", ""),
+                    (s09_sid, "US9", "delisted", "2010-01-01", "2024-03-01"),
+                    (s20_sid, "US2", "active", "1998-01-01", ""),
+                ):
+                    eid = f"SIM_US_{pref}_{idx:02d}"
+                    r = {
+                        "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": f"{pref}{idx}",
+                        "sampling_stratum_id": sid, "side": "train_company",
+                        "ipo_date": iy, "delisting_date": dy, "active_or_delisted": act,
+                        "sec_cik": "", "sic": str(3000 + idx * 100), "stratum_draw_rank": str(idx),
+                    }
+                    em_rows.append(r)
+                    nested_rows.append(dict(r))
+
+            em_cols = list(em_rows[0].keys())
+            with open(locks / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=em_cols, delimiter="\t", extrasaction="ignore")
+                w.writeheader()
+                w.writerows(em_rows)
+            nt_cols = list(nested_rows[0].keys())
+            with open(proc / "stage3_nested_draw_order_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=nt_cols, delimiter="\t")
+                w.writeheader()
+                w.writerows(nested_rows)
+
+            # Value-free aligned_tier2_train.tsv (NO y_high/y_low/m_direction/w_gap columns exist on disk!)
+            t2_cols = ("entity_id", "side", "jurisdiction_exchange", "home_economy_iso2", "sampling_stratum_id", "buy_month", "sell_month", "horizon_months", "target_status")
+            # Option 3a pools: S00=7, S05=1 (pre-2004 excluded!), S08=4, S09=4, S20=4
+            t2_rows = [
+                # Q1_18: SIM_US_001 (S00 n=1 -> w=7) + SIM_TW_001 (S05 n=1 -> w=1), both h=1 & h=60
+                {"entity_id": "SIM_US_001", "side": "train_company", "jurisdiction_exchange": "US", "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete", "buy_month": "2018-11", "sell_month": "2018-12", "horizon_months": "1", "target_status": "observed_full_month"},
+                {"entity_id": "SIM_TW_001", "side": "train_company", "jurisdiction_exchange": "TW", "home_economy_iso2": "TW", "sampling_stratum_id": s05_sid, "buy_month": "2018-11", "sell_month": "2018-12", "horizon_months": "1", "target_status": "observed_full_month"},
+                {"entity_id": "SIM_US_001", "side": "train_company", "jurisdiction_exchange": "US", "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete", "buy_month": "2013-12", "sell_month": "2018-12", "horizon_months": "60", "target_status": "observed_full_month"},
+                # Q3_18: SIM_US_001 only (h=1)
+                {"entity_id": "SIM_US_001", "side": "train_company", "jurisdiction_exchange": "US", "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete", "buy_month": "2019-01", "sell_month": "2019-02", "horizon_months": "1", "target_status": "observed_full_month"},
+                # Q1_22: SIM_US_001 (h=1)
+                {"entity_id": "SIM_US_001", "side": "train_company", "jurisdiction_exchange": "US", "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete", "buy_month": "2022-11", "sell_month": "2022-12", "horizon_months": "1", "target_status": "observed_full_month"},
+                # Q3_22: SIM_US_001 only (h=1; h=60 strictly 0)
+                {"entity_id": "SIM_US_001", "side": "train_company", "jurisdiction_exchange": "US", "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete", "buy_month": "2023-01", "sell_month": "2023-02", "horizon_months": "1", "target_status": "observed_full_month"},
+            ]
+            with open(aligned / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=t2_cols, delimiter="\t")
+                w.writeheader()
+                w.writerows(t2_rows)
+
+            res = evaluate_multiquadrant_guardrailed_targeting(root, em_rows, nested_rows, {"SIMU1"})
+            self.assertTrue(assert_no_private_identifiers(res))
+
+            b_q1 = res["baseline_open_train_quadrants"]["Q1_18"]
+            # S00 N=7,n=1 (w=7) and S05 N=1,n=1 (w=1; pre-2004 excluded) -> n_eff = (7+1)^2 / (49+1) = 64/50 = 1.28, max_w = 7.0
+            self.assertAlmostEqual(b_q1["h1_n_eff_kish"], 1.28, places=6)
+            self.assertAlmostEqual(b_q1["h1_max_w"], 7.0, places=6)
+            self.assertEqual(b_q1["by_horizon"]["h60"]["n_total"], 1)
+            self.assertEqual(res["baseline_open_train_quadrants"]["Q3_22"]["by_horizon"]["h60"]["n_total"], 0)
+            self.assertEqual(res["baseline_open_train_quadrants"]["Q3_18"]["h1_n_companies"], 1)
+            # Q1_22 (<= 2022-12) nests Q1_18 (SIM_TW_001) + SIM_US_001 -> 2 companies
+            self.assertEqual(res["baseline_open_train_quadrants"]["Q1_22"]["h1_n_companies"], 2)
+
+            pareto = res["exhaustive_all_us_non_vc_pareto_summary"]
+            self.assertEqual(pareto["n_non_vc_strata_searched"], 3)
+            self.assertEqual(pareto["n_evaluated"], 15)  # combinations_with_replacement(3 strata, 4 slots) = C(6,4) = 15
+            self.assertGreaterEqual(pareto["n_core6_pareto_nondominated"], 1)
+            self.assertGreaterEqual(pareto["n_full10_pareto_nondominated"], pareto["n_core6_pareto_nondominated"])
+            self.assertTrue(pareto["alt_u_summary"]["present"])
+            self.assertIn("exp_months_sec_era_2009plus", res["named_option_a1_candidates_4q"]["ALT_U"])
+            self.assertIn("is_core6_pareto_nondominated", res["named_option_a1_candidates_4q"]["ALT_U"])
+            self.assertIn("is_full10_pareto_nondominated", res["named_option_a1_candidates_4q"]["ALT_U"])
+            self.assertEqual(
+                pareto["alt_u_summary"]["is_core6_pareto_nondominated"],
+                pareto["alt_u_summary"]["dominated_by_count_core6"] == 0,
+            )
+
+            # Deterministic Pareto check + skyline parity against brute-force _pareto_dominates (including near-1e-12 edge)
+            keys = ("a", "b")
+            self.assertTrue(_pareto_dominates({"a": 2.0, "b": 1.0}, {"a": 1.0, "b": 1.0}, keys))
+            self.assertFalse(_pareto_dominates({"a": 2.0, "b": 0.5}, {"a": 1.0, "b": 1.0}, keys))
+            synth = [
+                {"label": "P1", "a": 2.0 + 5e-13, "b": 1.0},
+                {"label": "P2", "a": 2.0, "b": 3.0},  # dominates P1 even though sorted after P1 by a
+                {"label": "P3", "a": 1.5, "b": 4.0},
+                {"label": "P4", "a": 1.0, "b": 2.0},  # dominated by P2
+            ]
+            brute_front = {
+                x["label"]
+                for x in synth
+                if not any(y["label"] != x["label"] and _pareto_dominates(y, x, keys) for y in synth)
+            }
+            self.assertEqual(_compute_pareto_skyline(synth, keys), brute_front)
+            self.assertEqual(brute_front, {"P2", "P3"})
+
+            # Fail-closed LockViolationError if any locked_test_company row is injected into aligned_tier2_train.tsv
+            with open(aligned / "aligned_tier2_train.tsv", "a", encoding="utf-8", newline="") as fh:
+                csv.DictWriter(fh, fieldnames=t2_cols, delimiter="\t").writerow({
+                    "entity_id": "SIM_LT_999", "side": "locked_test_company", "jurisdiction_exchange": "US",
+                    "home_economy_iso2": "US", "sampling_stratum_id": "S00_very_complete",
+                    "buy_month": "2018-11", "sell_month": "2018-12", "horizon_months": "1", "target_status": "observed_full_month",
+                })
+            with self.assertRaises(LockViolationError):
+                evaluate_multiquadrant_guardrailed_targeting(root, em_rows, nested_rows, {"SIMU1"})
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]])
