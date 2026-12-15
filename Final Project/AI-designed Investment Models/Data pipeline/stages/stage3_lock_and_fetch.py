@@ -5,6 +5,7 @@ Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Versi
 import csv
 import datetime
 import json
+import math
 import socket
 import time
 import urllib.parse
@@ -641,6 +642,78 @@ def run_draw_samples(paths, config, argv, confirm_fn=None):
     return 0
 
 
+def detect_us_splits_needed_from_monthly_adjusted(
+    adj_doc,
+    *,
+    nodiv_tol=0.002,
+    div_tol=0.025,
+    cum_tol=0.02,
+):
+    """Fail-closed detector deciding from Alpha Vantage `TIME_SERIES_MONTHLY_ADJUSTED` JSON alone whether a `SPLITS` API call is needed. Pure function."""
+    if not isinstance(adj_doc, dict):
+        return True, "invalid_payload_fetch_splits"
+    if "Monthly Adjusted Time Series" not in adj_doc:
+        if any(k in adj_doc for k in ("Error Message", "Note", "Information")):
+            return False, "provider_error_or_notice_skip_splits"
+        return True, "missing_monthly_series_fetch_splits"
+    ts = adj_doc.get("Monthly Adjusted Time Series")
+    if not isinstance(ts, dict):
+        return True, "invalid_monthly_series_fetch_splits"
+    if len(ts) == 0:
+        return False, "empty_monthly_series_skip_splits"
+
+    rows = []
+    for dt_str, rec in sorted(ts.items()):
+        if not isinstance(rec, dict):
+            continue
+        try:
+            c = float(rec.get("4. close") or 0.0)
+            ac = float(rec.get("5. adjusted close") or 0.0)
+            div = float(rec.get("7. dividend amount") or 0.0)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(c) and math.isfinite(ac) and math.isfinite(div) and c > 0.0 and ac > 0.0 and div >= 0.0:
+            rows.append((dt_str, c, ac, div))
+
+    if len(rows) < 2:
+        return False, "single_month_no_prior_bar"
+
+    cum_div_factor = 1.0
+    for i in range(1, len(rows)):
+        _, cp, acp, _ = rows[i - 1]
+        _, cc, acc, dc = rows[i]
+        gross_fac = (acc / cc) / (acp / cp)
+        if dc == 0.0:
+            if abs(gross_fac - 1.0) > float(nodiv_tol):
+                return True, "nodiv_factor_jump"
+        else:
+            df = (cc + dc) / cc
+            cum_div_factor *= df
+            if abs((gross_fac / df) - 1.0) > float(div_tol):
+                return True, "div_month_factor_jump"
+
+    actual_cum = (rows[-1][2] / rows[-1][1]) / (rows[0][2] / rows[0][1])
+    if cum_div_factor > 0.0 and abs((actual_cum / cum_div_factor) - 1.0) > float(cum_tol):
+        return True, "cumulative_factor_drift"
+    return False, "verified_zero_split"
+
+
+def resolve_adaptive_splits_from_monthly_file(adj_dest, spl_dest, sym):
+    """Evaluates `adj_dest` in memory and writes an explicit verified empty `*_splits.json` when zero splits are proven, returning `(needs_splits_fetch, reason)`."""
+    try:
+        adj_doc = json.loads(Path(adj_dest).read_text(encoding="utf-8", errors="replace"))
+    except (OSError, ValueError):
+        return True, "json_read_error_fetch_splits"
+    needs_spl, reason = detect_us_splits_needed_from_monthly_adjusted(adj_doc)
+    if not needs_spl:
+        Path(spl_dest).parent.mkdir(parents=True, exist_ok=True)
+        Path(spl_dest).write_text(
+            json.dumps({"symbol": str(sym).upper(), "data": [], "split_source": f"adaptive_{reason}"}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return needs_spl, reason
+
+
 def _count_av_api_calls_on_date(download_index_path, date_prefix):
     """Counts Alpha Vantage /query? API requests logged in Download index.tsv on `date_prefix` (YYYY-MM-DD). Pure given file state."""
     p = Path(download_index_path)
@@ -1015,6 +1088,9 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             tw_companies_processed += 1
 
     # Phase C: Alpha Vantage Drawn Training-Side US Monthly Adjusted + Splits (free <= 24 API calls/day guard!)
+    adaptive_splits = bool(config.get("adaptive_splits", False))
+    us_splits_calls_saved = 0
+    us_provider_no_data_skipped = 0
     if do_us and max_us_companies > 0:
         used_today = count_requests_in_utc_day_or_rolling_window(
             paths["download_index"], "alpha_vantage", url_substring="/query?"
@@ -1051,30 +1127,58 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 break
             if av_key is None:
                 av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
-            for fn, dest_p, tag in (
-                ("TIME_SERIES_MONTHLY_ADJUSTED", adj_dest, "monthly_adj"),
-                ("SPLITS", spl_dest, "splits"),
-            ):
-                url = f"https://www.alphavantage.co/query?function={fn}&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
-                action, status, _, exhausted = _paced_fetch(
+
+            adj_url = f"https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+            adj_action, adj_status, _, adj_exhausted = _paced_fetch(
+                "alpha_vantage",
+                adj_url,
+                adj_dest,
+                av_pause,
+                f"Stage 3 AV train {row['entity_id']} (monthly_adj; keep-private)",
+                secret_values=(av_key,),
+            )
+            if adj_action == "offline":
+                print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                return 1
+            if adj_action == "fetched":
+                used_today += 1
+                us_av_calls_sent += 1
+            if adj_exhausted:
+                av_stopped_quota = True
+                break
+            if adj_action == "fetched" and (adj_status != 200 or not adj_dest.is_file()):
+                continue
+
+            spl_cached = spl_dest.is_file() and spl_dest.stat().st_size > 0 and not overwrite
+            fetch_spl_http = not spl_cached
+            if adaptive_splits and fetch_spl_http and adj_dest.is_file():
+                need_spl_http, spl_reason = resolve_adaptive_splits_from_monthly_file(adj_dest, spl_dest, sym)
+                if not need_spl_http:
+                    us_splits_calls_saved += 1
+                    if spl_reason in ("provider_error_or_notice_skip_splits", "empty_monthly_series_skip_splits"):
+                        us_provider_no_data_skipped += 1
+                    fetch_spl_http = False
+
+            if fetch_spl_http:
+                spl_url = f"https://www.alphavantage.co/query?function=SPLITS&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+                spl_action, spl_status, _, spl_exhausted = _paced_fetch(
                     "alpha_vantage",
-                    url,
-                    dest_p,
+                    spl_url,
+                    spl_dest,
                     av_pause,
-                    f"Stage 3 AV train {row['entity_id']} ({tag}; keep-private)",
+                    f"Stage 3 AV train {row['entity_id']} (splits; keep-private)",
                     secret_values=(av_key,),
                 )
-                if action == "offline":
+                if spl_action == "offline":
                     print(f"stopped\toffline_dns_failure\t{offline_hit}")
                     return 1
-                if action == "fetched":
+                if spl_action == "fetched":
                     used_today += 1
                     us_av_calls_sent += 1
-                if exhausted:
+                if spl_exhausted:
                     av_stopped_quota = True
                     break
-            if av_stopped_quota:
-                break
+
             fetched_this_run += 1
             us_companies_fetched += 1
 
@@ -1103,6 +1207,9 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "us_companies_retained": us_companies_retained,
         "us_skipped_reused_symbol_guard": us_skipped_reused_symbol_guard,
         "us_av_calls_sent_now": us_av_calls_sent,
+        "us_splits_calls_saved": us_splits_calls_saved,
+        "us_provider_no_data_skipped": us_provider_no_data_skipped,
+        "adaptive_splits": adaptive_splits,
         "av_stopped_daily_cap": str(av_stopped_quota),
         "locked_test_companies_touched": disk_lock_audit["locked_test_companies_touched"],
         "unknown_symbols_on_disk": disk_lock_audit["unknown_symbols_on_disk"],
@@ -1110,7 +1217,14 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "dynamically_counted_us_companies_on_disk": disk_lock_audit["us_companies_on_disk"],
         "requests_sent": requests_sent,
     }
-    g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+    cfg_file_raw = str(config.get("_config_file") or "").strip()
+    cfg_file_p = Path(cfg_file_raw) if cfg_file_raw else None
+    if cfg_file_p is not None and cfg_file_p.is_file() and cfg_file_p.name.startswith("gate1_parameters_"):
+        g1_param_path = cfg_file_p
+    elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
+    else:
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
     rec = build_run_record_dict(
         segment="fetch-batch-1",
         argv=argv,

@@ -3887,6 +3887,405 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
                 0,
             )
 
+    def test_detect_us_splits_needed_from_monthly_adjusted(self):
+        from stages.stage3_lock_and_fetch import detect_us_splits_needed_from_monthly_adjusted
+
+        # Zero-split steady + regular dividend series -> False
+        zero_split_doc = {
+            "Monthly Adjusted Time Series": {
+                "2024-01-31": {"4. close": "100.00", "5. adjusted close": "98.00", "7. dividend amount": "0.00"},
+                "2024-02-29": {"4. close": "105.00", "5. adjusted close": "102.90", "7. dividend amount": "0.00"},
+                "2024-03-29": {"4. close": "100.00", "5. adjusted close": "98.98", "7. dividend amount": "1.00"},
+                "2024-04-30": {"4. close": "103.00", "5. adjusted close": "101.9494", "7. dividend amount": "0.00"},
+            }
+        }
+        need, reason = detect_us_splits_needed_from_monthly_adjusted(zero_split_doc)
+        self.assertFalse(need)
+        self.assertEqual(reason, "verified_zero_split")
+
+        # Non-dividend 2:1 split (close drops by 2, adjusted close continuous -> gross_fac ~ 2.0) -> True
+        split_2to1_doc = {
+            "Monthly Adjusted Time Series": {
+                "2024-01-31": {"4. close": "100.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+                "2024-02-29": {"4. close": "50.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+            }
+        }
+        need2, reason2 = detect_us_splits_needed_from_monthly_adjusted(split_2to1_doc)
+        self.assertTrue(need2)
+        self.assertEqual(reason2, "nodiv_factor_jump")
+
+        # Dividend-month 2:1 split -> True
+        div_split_doc = {
+            "Monthly Adjusted Time Series": {
+                "2024-01-31": {"4. close": "100.00", "5. adjusted close": "49.50", "7. dividend amount": "0.00"},
+                "2024-02-29": {"4. close": "50.00", "5. adjusted close": "50.00", "7. dividend amount": "1.00"},
+            }
+        }
+        need3, reason3 = detect_us_splits_needed_from_monthly_adjusted(div_split_doc)
+        self.assertTrue(need3)
+        self.assertEqual(reason3, "div_month_factor_jump")
+
+        # AV double-applied 0.125 reverse split (gross_fac = 0.015625) -> True
+        rev_bug_doc = {
+            "Monthly Adjusted Time Series": {
+                "2014-07-31": {"4. close": "1.00", "5. adjusted close": "64.00", "7. dividend amount": "0.00"},
+                "2014-08-29": {"4. close": "8.00", "5. adjusted close": "8.00", "7. dividend amount": "0.00"},
+            }
+        }
+        need4, reason4 = detect_us_splits_needed_from_monthly_adjusted(rev_bug_doc)
+        self.assertTrue(need4)
+        self.assertEqual(reason4, "nodiv_factor_jump")
+
+        # Small cumulative drift across dividend adjustments exceeding 2% -> True
+        drift_doc = {
+            "Monthly Adjusted Time Series": {
+                "2024-01-31": {"4. close": "100.00", "5. adjusted close": "95.00", "7. dividend amount": "0.00"},
+                "2024-02-29": {"4. close": "100.00", "5. adjusted close": "96.50", "7. dividend amount": "1.00"},
+                "2024-03-29": {"4. close": "100.00", "5. adjusted close": "98.10", "7. dividend amount": "1.00"},
+                "2024-04-30": {"4. close": "100.00", "5. adjusted close": "99.80", "7. dividend amount": "1.00"},
+                "2024-05-31": {"4. close": "100.00", "5. adjusted close": "101.50", "7. dividend amount": "1.00"},
+            }
+        }
+        need5, reason5 = detect_us_splits_needed_from_monthly_adjusted(drift_doc)
+        self.assertTrue(need5)
+        self.assertEqual(reason5, "cumulative_factor_drift")
+
+        # Fail-open skip on AV Error Message / empty / single-month, fail-closed on missing Monthly Adjusted key stub
+        self.assertEqual(detect_us_splits_needed_from_monthly_adjusted({"Error Message": "Invalid API call"}), (False, "provider_error_or_notice_skip_splits"))
+        self.assertEqual(detect_us_splits_needed_from_monthly_adjusted({"Monthly Adjusted Time Series": {}}), (False, "empty_monthly_series_skip_splits"))
+        self.assertEqual(
+            detect_us_splits_needed_from_monthly_adjusted({"Monthly Adjusted Time Series": {"2026-11-30": {"4. close": "10", "5. adjusted close": "10", "7. dividend amount": "0"}}}),
+            (False, "single_month_no_prior_bar"),
+        )
+        self.assertEqual(detect_us_splits_needed_from_monthly_adjusted({"Meta Data": {"sim": True}}), (True, "missing_monthly_series_fetch_splits"))
+
+    def test_adaptive_splits_and_multi_stratum_train_and_sealed_test(self):
+        from stages.stage4_scale_up import plan_stage4_us_train_expansion, run_scale_up_fetch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fp, _, g2_doc = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(Path(tmp), include_batch1=True)
+            em_path = fp["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            nt_path = fp["processed_dir"] / "stage3_nested_draw_order_train.tsv"
+
+            # Extend simulated repo with S20_sim, S21_sim, extra S00 up to 14 unfetched, plus locked-test US entities
+            with open(em_path, encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            with open(nt_path, encoding="utf-8", newline="") as fh:
+                nt_rows = list(csv.DictReader(fh, delimiter="\t"))
+
+            for idx in range(13, 19):
+                eid = f"SIM_NEST_S00_{idx}"
+                sym = f"S00SYM{idx}"
+                em_rows.append({
+                    "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": sym,
+                    "all_symbols": sym, "side": "train_company", "sampling_stratum_id": "S00_very_complete",
+                })
+                nt_rows.append({
+                    "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": sym,
+                    "sampling_stratum_id": "S00_very_complete", "side": "train_company",
+                    "stratum_draw_rank": str(idx), "ipo_date": "2005-01-01", "delisting_date": "",
+                })
+            for sid, prefix in (("S20_sim", "S20SYM"), ("S21_sim", "S21SYM")):
+                for idx in (1, 2, 3):
+                    eid = f"SIM_{sid}_{idx}"
+                    sym = f"{prefix}{idx}"
+                    em_rows.append({
+                        "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": sym,
+                        "all_symbols": sym, "side": "train_company", "sampling_stratum_id": sid,
+                    })
+                    nt_rows.append({
+                        "entity_id": eid, "jurisdiction_exchange": "US", "primary_symbol": sym,
+                        "sampling_stratum_id": sid, "side": "train_company",
+                        "stratum_draw_rank": str(idx), "ipo_date": "2005-01-01", "delisting_date": "",
+                    })
+            for idx, sym in ((1, "TSTUS0"), (2, "TSTUSS")):
+                em_rows.append({
+                    "entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym,
+                    "all_symbols": sym, "side": "locked_test_company", "sampling_stratum_id": "S00_very_complete",
+                })
+
+            with open(em_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+            with open(nt_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(nt_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(nt_rows)
+
+            sample_cols = ("test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side")
+            sample_rows = [
+                {"test_sample_priority_rank": "1", "entity_id": "SIM_LK_1", "jurisdiction_exchange": "US", "primary_symbol": "TSTUS0", "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"},
+                {"test_sample_priority_rank": "2", "entity_id": "SIM_LK_2", "jurisdiction_exchange": "US", "primary_symbol": "TSTUSS", "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"},
+            ]
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "TSTUS0"), (2, "TSTUSS")):
+                    w.writerow({"entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company", "stratum_draw_rank": str(idx)})
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=sample_cols, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(sample_rows)
+
+            # Validate multi-stratum planning & fail-closed refusals
+            plan_multi = plan_stage4_us_train_expansion(
+                nt_rows,
+                em_rows,
+                set(),
+                s00_target_add=14,
+                exploration_stratum_id="S20_sim:2,S21_sim:2",
+                exploration_target_add=4,
+                max_us_companies=18,
+            )
+            self.assertEqual(len(plan_multi), 18)
+            self.assertEqual([r["entity_id"] for r in plan_multi[:4]], ["SIM_S20_sim_1", "SIM_S20_sim_2", "SIM_S21_sim_1", "SIM_S21_sim_2"])
+            self.assertEqual(sum(1 for r in plan_multi if r["expansion_role"] == "us_s00_vc"), 14)
+            for bad in ("S00_very_complete:2,S20_sim:2", "S20_sim:1,S20_sim:1", "S99_bad:2", "S20_sim:0", "S20_sim,S21_sim"):
+                with self.assertRaises(ValueError):
+                    plan_stage4_us_train_expansion(nt_rows, em_rows, set(), exploration_stratum_id=bad)
+
+            zero_payload = {
+                "Monthly Adjusted Time Series": {
+                    "2024-01-31": {"4. close": "100.00", "5. adjusted close": "100.00", "7. dividend amount": "0.00"},
+                    "2024-02-29": {"4. close": "104.00", "5. adjusted close": "104.00", "7. dividend amount": "0.00"},
+                }
+            }
+            split_payload = {
+                "Monthly Adjusted Time Series": {
+                    "2024-01-31": {"4. close": "100.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+                    "2024-02-29": {"4. close": "50.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+                }
+            }
+
+            train_http_calls = []
+
+            def _fake_adaptive_train(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                nm = Path(output_path).name
+                train_http_calls.append(nm)
+                if nm.endswith("_monthly_adj.json"):
+                    doc = split_payload if nm.startswith("S21SYM1_") else zero_payload
+                else:
+                    doc = {"symbol": nm.split("_")[0], "data": [{"effective_date": "2024-02-15", "split_factor": "2.0"}]}
+                raw_txt = json.dumps(doc)
+                Path(output_path).write_text(raw_txt, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url), "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200, "bytes": len(raw_txt), "sha256": "3" * 64,
+                    "truncated": False, "allowance_exhausted": "", "host_refusal": "", "error": "",
+                }
+
+            cfg_day1 = {
+                "frozen": True, "decisions": g2_doc["decisions"], "wave1_only": True,
+                "us_exploration_stratum": "S20_sim:2,S21_sim:2", "adaptive_splits": True, "max_runtime_seconds": 300,
+            }
+            with unittest.mock.patch("stages.stage4_scale_up.STAGE4_OPEN_MACRO_SPECS", ()), unittest.mock.patch(
+                "stages.stage4_scale_up.MI_INDEX_START_MONTH", "2026-12"
+            ), unittest.mock.patch("stages.stage4_scale_up.BWIBBU_START_MONTH", "2026-12"), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_adaptive_train
+            ), unittest.mock.patch("stages.stage3_lock_and_fetch.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+                rc_d1 = run_scale_up_fetch(fp, cfg_day1, ["--segments", "scale-up-fetch", "--wave1-only", "--adaptive-splits"])
+            self.assertEqual(rc_d1, 0)
+            self.assertIn("S21SYM1_splits.json", train_http_calls)
+            self.assertNotIn("S20SYM1_splits.json", train_http_calls)
+            self.assertTrue((fp["raw_dir"] / "stage3_prices" / "av_us" / "S20SYM1_splits.json").is_file())
+            stub_s20 = json.loads((fp["raw_dir"] / "stage3_prices" / "av_us" / "S20SYM1_splits.json").read_text(encoding="utf-8"))
+            self.assertEqual(stub_s20["data"], [])
+            self.assertEqual(stub_s20["split_source"], "adaptive_verified_zero_split")
+            self.assertLessEqual(len(train_http_calls), 24)
+            s_d1 = json.loads((fp["processed_dir"] / "stage4_scale_up_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(s_d1["av_companies_newly_fetched"], 18)
+            self.assertEqual(s_d1["av_requests_sent_now"], 19)
+
+            # Sealed Day 2 locked-test adaptive SPLITS (fresh Download index so full 24/day cap applies)
+            (fp["download_index"]).write_text(
+                "source_id\tredacted_url\trequested_at\thttp_status\tbytes\tsha256\trelative_path\tevent_kind\treplaces_sha256\tnotes\n",
+                encoding="utf-8",
+            )
+            sealed_http_calls = []
+
+            def _fake_adaptive_sealed(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                nm = Path(output_path).name
+                sealed_http_calls.append(nm)
+                if nm.endswith("_monthly_adj.json"):
+                    doc = split_payload if nm.startswith("TSTUSS_") else zero_payload
+                else:
+                    doc = {"symbol": "TSTUSS", "data": [{"effective_date": "2024-02-15", "split_factor": "2.0"}]}
+                raw_txt = json.dumps(doc)
+                Path(output_path).write_text(raw_txt, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url), "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200, "bytes": len(raw_txt), "sha256": "4" * 64,
+                    "truncated": False, "allowance_exhausted": "", "host_refusal": "", "error": "",
+                }
+
+            cfg_d2 = {
+                "frozen": True, "decisions": g2_doc["decisions"], "locked_test_bookkeeping": True,
+                "sources": ["alpha_vantage"], "adaptive_splits": True, "us_locked_test_limit": 24, "max_runtime_seconds": 300,
+            }
+            out_d2 = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_adaptive_sealed), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(out_d2):
+                rc_d2 = run_scale_up_fetch(fp, cfg_d2, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits"])
+            self.assertEqual(rc_d2, 0)
+            self.assertEqual(sealed_http_calls, ["TSTUS0_monthly_adj.json", "TSTUSS_monthly_adj.json", "TSTUSS_splits.json"])
+            self.assertIn("av_splits_calls_saved\t1", out_d2.getvalue())
+            self.assertIn("av_requests_sent_now\t3", out_d2.getvalue())
+            self.assertIn("av_companies_newly_fetched\t2", out_d2.getvalue())
+            self.assertIn("sealed_dir_train_touched\t0", out_d2.getvalue())
+
+    def test_defects_abd_sealed_storage_path_provider_no_data_and_v3_run_record(self):
+        from core.indexes import redact_url_secrets
+        from core.run_record import sha256_file
+        from stages.stage4_scale_up import _classify_us_sealed_bookkeeping_status, run_scale_up_fetch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            adj_p = tdir / "A_monthly_adj.json"
+            spl_p = tdir / "A_splits.json"
+            self.assertEqual(_classify_us_sealed_bookkeeping_status(adj_p, spl_p), (0, "pending"))
+            adj_p.write_text('{"Monthly Adjusted Time Series": {"2024-01-31": {"4. close": "10"}}}', encoding="utf-8")
+            self.assertEqual(_classify_us_sealed_bookkeeping_status(adj_p, spl_p), (1, "partial"))
+            spl_p.write_text('{"symbol": "A", "data": []}', encoding="utf-8")
+            self.assertEqual(_classify_us_sealed_bookkeeping_status(adj_p, spl_p), (2, "complete"))
+            adj_p.write_text('{"Error Message": "Invalid API call."}', encoding="utf-8")
+            self.assertEqual(_classify_us_sealed_bookkeeping_status(adj_p, spl_p), (2, "provider_no_data"))
+            adj_p.write_text('{"Monthly Adjusted Time Series": {}}', encoding="utf-8")
+            self.assertEqual(_classify_us_sealed_bookkeeping_status(adj_p, spl_p), (2, "provider_no_data"))
+
+            fp, _, g2_doc = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(tdir / "repo", include_batch1=True)
+            em_path = fp["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            with open(em_path, encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            for idx, sym in ((1, "TSTERR"), (2, "TSTOK")):
+                em_rows.append({
+                    "entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym,
+                    "all_symbols": sym, "side": "locked_test_company", "sampling_stratum_id": "S00_very_complete",
+                })
+            with open(em_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "TSTERR"), (2, "TSTOK")):
+                    w.writerow({"entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company", "stratum_draw_rank": str(idx)})
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "TSTERR"), (2, "TSTOK")):
+                    w.writerow({"test_sample_priority_rank": str(idx), "entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"})
+
+            # Defect A: --dry-run sealed storage path must point to Data Downloads/Pipeline data/raw/...
+            rc_dry, out_dry, err_dry = _run_cli(
+                [
+                    "--config", str(fp["pipeline_dir"] / "gate2_parameters_v1.json"),
+                    "--segments", "scale-up-fetch",
+                    "--locked-test-bookkeeping",
+                    "--sources", "alpha_vantage",
+                    "--adaptive-splits",
+                    "--dry-run",
+                ],
+                repo_root=tdir / "repo",
+            )
+            self.assertEqual(rc_dry, 0, msg=err_dry)
+            self.assertIn("storage_root_sealed\tFinal Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/stage4_locked_test_prices", out_dry)
+            self.assertNotIn("Data pipeline/raw/stage4_locked_test_prices", out_dry)
+
+            # Defect B + Defect D on Day 1 train
+            train_calls = []
+
+            def _fake_train_err(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                nm = Path(output_path).name
+                train_calls.append(nm)
+                if nm == "S17SYM1_monthly_adj.json":
+                    doc = {"Error Message": "Invalid API call."}
+                elif nm == "S17SYM2_monthly_adj.json":
+                    doc = {"Monthly Adjusted Time Series": {}}
+                elif nm.endswith("_monthly_adj.json"):
+                    doc = {
+                        "Monthly Adjusted Time Series": {
+                            "2024-01-31": {"4. close": "100.00", "5. adjusted close": "100.00", "7. dividend amount": "0.00"},
+                            "2024-02-29": {"4. close": "102.00", "5. adjusted close": "102.00", "7. dividend amount": "0.00"},
+                        }
+                    }
+                else:
+                    doc = {"data": []}
+                raw_txt = json.dumps(doc)
+                Path(output_path).write_text(raw_txt, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url), "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200, "bytes": len(raw_txt), "sha256": "5" * 64,
+                    "truncated": False, "allowance_exhausted": "", "host_refusal": "", "error": "",
+                }
+
+            cfg_d1 = {
+                "frozen": True, "decisions": g2_doc["decisions"], "wave1_only": True,
+                "us_exploration_stratum": "S17_sim:2", "adaptive_splits": True, "max_runtime_seconds": 300,
+            }
+            out_d1 = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.STAGE4_OPEN_MACRO_SPECS", ()), unittest.mock.patch(
+                "stages.stage4_scale_up.MI_INDEX_START_MONTH", "2026-12"
+            ), unittest.mock.patch("stages.stage4_scale_up.BWIBBU_START_MONTH", "2026-12"), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_train_err
+            ), unittest.mock.patch("stages.stage3_lock_and_fetch.time.sleep"), contextlib.redirect_stdout(out_d1):
+                rc_d1 = run_scale_up_fetch(fp, cfg_d1, ["--segments", "scale-up-fetch", "--wave1-only", "--adaptive-splits"])
+            self.assertEqual(rc_d1, 0)
+            self.assertNotIn("S17SYM1_splits.json", train_calls)
+            self.assertNotIn("S17SYM2_splits.json", train_calls)
+            self.assertIn("av_provider_no_data_companies\t2", out_d1.getvalue())
+            b1_rec = json.loads((fp["run_records_dir"] / "fetch_batch_1_run_record.json").read_text(encoding="utf-8"))
+            self.assertEqual(b1_rec["summary"]["us_provider_no_data_skipped"], 2)
+            self.assertEqual(b1_rec["parameters_sha256"], sha256_file(fp["pipeline_dir"] / "gate1_parameters_v3.json"))
+
+            # Defect B on Day 2 sealed locked-test manifest
+            sealed_calls = []
+
+            def _fake_sealed_err(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                nm = Path(output_path).name
+                sealed_calls.append(nm)
+                if nm == "TSTERR_monthly_adj.json":
+                    doc = {"Error Message": "Invalid API call."}
+                elif nm == "TSTOK_monthly_adj.json":
+                    doc = {
+                        "Monthly Adjusted Time Series": {
+                            "2024-01-31": {"4. close": "100.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+                            "2024-02-29": {"4. close": "50.00", "5. adjusted close": "50.00", "7. dividend amount": "0.00"},
+                        }
+                    }
+                else:
+                    doc = {"symbol": "TSTOK", "data": [{"effective_date": "2024-02-15", "split_factor": "2.0"}]}
+                raw_txt = json.dumps(doc)
+                Path(output_path).write_text(raw_txt, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url), "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200, "bytes": len(raw_txt), "sha256": "6" * 64,
+                    "truncated": False, "allowance_exhausted": "", "host_refusal": "", "error": "",
+                }
+
+            cfg_d2 = {
+                "frozen": True, "decisions": g2_doc["decisions"], "locked_test_bookkeeping": True,
+                "sources": ["alpha_vantage"], "adaptive_splits": True, "us_locked_test_limit": 24, "max_runtime_seconds": 300,
+            }
+            out_d2 = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_sealed_err), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(out_d2):
+                rc_d2 = run_scale_up_fetch(fp, cfg_d2, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits"])
+            self.assertEqual(rc_d2, 0)
+            self.assertEqual(sealed_calls, ["TSTERR_monthly_adj.json", "TSTOK_monthly_adj.json", "TSTOK_splits.json"])
+            self.assertIn("av_provider_no_data_companies\t1", out_d2.getvalue())
+            with open(fp["processed_dir"] / "stage4_locked_test_bookkeeping_manifest.tsv", encoding="utf-8", newline="") as fh:
+                m_by_sym = {r["primary_symbol"]: r["bookkeeping_status"] for r in csv.DictReader(fh, delimiter="\t")}
+            self.assertEqual(m_by_sym["TSTERR"], "provider_no_data")
+            self.assertEqual(m_by_sym["TSTOK"], "complete")
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]])

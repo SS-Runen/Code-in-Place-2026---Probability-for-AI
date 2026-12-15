@@ -4,7 +4,7 @@
     "s05_sensitivity_train_pool": 211,
     "s05_train_pool": 161
   },
-  "generated_at_utc": "2026-12-14T13:11:01Z",
+  "generated_at_utc": "2026-12-15T02:08:17Z",
   "master_seed": "20261211",
   "schema_version": "1.0",
   "scope_note": "Strictly open Stage 4 Q1 (<= 2018-12) training rows across Tier 1 & Tier 2 h={1,12,36,60}; zero Stage 5 locks or BH selection run, zero locked_test_company access, zero post-2018-12 exposure, zero individual prices/IDs emitted.",
@@ -1570,6 +1570,124 @@
           "total_pool_entities": 9294
         }
       },
+      "option_a1_adaptive_18_candidates": {
+        "B1_S20_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 4,
+          "exploration_stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4069,
+            "covered_pool_share": 0.43780933935872607,
+            "n_covered_strata": 7,
+            "n_eff_kish": 58.14113608486337,
+            "n_observed_companies": 172,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 4,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4069,
+              "covered_pool_share": 0.43780933935872607,
+              "n_covered_strata": 7,
+              "n_eff_kish": 48.297975032367546,
+              "n_observed_companies": 166,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "B2_S17_2_S20_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 4,
+          "exploration_stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated:2,S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4607,
+            "covered_pool_share": 0.495696148052507,
+            "n_covered_strata": 8,
+            "n_eff_kish": 48.19240125000813,
+            "n_observed_companies": 172,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 4,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4607,
+              "covered_pool_share": 0.495696148052507,
+              "n_covered_strata": 8,
+              "n_eff_kish": 42.58118028397732,
+              "n_observed_companies": 166,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "B3_S20_2_S21_2_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 4,
+          "exploration_stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000:2,S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009:2",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4331,
+            "covered_pool_share": 0.46599956961480526,
+            "n_covered_strata": 8,
+            "n_eff_kish": 56.839251574433405,
+            "n_observed_companies": 172,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 4,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4331,
+              "covered_pool_share": 0.46599956961480526,
+              "n_covered_strata": 8,
+              "n_eff_kish": 48.33841072966086,
+              "n_observed_companies": 166,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        },
+        "B4_S17_4_18": {
+          "est_av_requests": 24,
+          "exploration_q1_yield": 3,
+          "exploration_stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated",
+          "planned_companies_total": 18,
+          "result": {
+            "covered_pool_entities": 4398,
+            "covered_pool_share": 0.47320852162685606,
+            "n_covered_strata": 7,
+            "n_eff_kish": 52.23025020249522,
+            "n_observed_companies": 171,
+            "total_pool_entities": 9294
+          },
+          "s00_q1_yield": 14,
+          "worst_case_all_split_12": {
+            "est_av_requests": 24,
+            "exploration_q1_yield": 3,
+            "planned_companies_total": 12,
+            "result": {
+              "covered_pool_entities": 4398,
+              "covered_pool_share": 0.47320852162685606,
+              "n_covered_strata": 7,
+              "n_eff_kish": 45.15396846177874,
+              "n_observed_companies": 165,
+              "total_pool_entities": 9294
+            },
+            "s00_q1_yield": 8
+          }
+        }
+      },
       "option_e1_us_candidates_exact_contiguous": {
         "E1_A_S17_recommended": {
           "est_av_requests": 24,
@@ -2194,7 +2312,7 @@
   },
   "suite_b_source_feasibility_and_exploration": {
     "anti_skew_exploration_status": {
-      "av_free_quota_note": "24 req/day = 12 US companies/day. 20% exploration minimum implies >= 3 non-VC US exploration companies for every 12 S00 companies fetched.",
+      "av_free_quota_note": "24 req/day = 12 US companies/day at fixed 2 calls/co (9 S00 + 3 non-very_complete = 25.0%), or 18 queued under Option A1 adaptive SPLITS (14 S00 + 4 non-very_complete = 22.2%, >= 20% guaranteed at every stopping point because exploration runs first).",
       "open_q1_h1_non_vc_share": 0.8961038961038961,
       "open_q1_h1_non_vc_tw_count": 137,
       "open_q1_h1_non_vc_us_count": 1,

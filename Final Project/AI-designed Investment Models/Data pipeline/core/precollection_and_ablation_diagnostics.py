@@ -555,8 +555,17 @@ def run_stratum_targeting_and_balance_audit(ctx):
         reverse=True,
     )
 
-    # 3. Exact contiguous-rank Option E1 1-day (24 AV reqs) & multi-day schedules (DEF-24)
-    def _simulate_exact_us_schedule(exp_sid, *, s00_add=9, exp_add=3, base_counts=obs_h1_counts):
+    # 3. Exact contiguous-rank Option E1 1-day (24 AV reqs) & Option A1 adaptive-SPLITS (18 queued / worst-case 12) schedules (DEF-24, Entry 228)
+    def _simulate_exact_us_schedule(
+        exp_sid,
+        *,
+        s00_add=9,
+        exp_add=3,
+        max_us_override=None,
+        adaptive_splits=False,
+        base_counts=obs_h1_counts,
+    ):
+        max_total = int(max_us_override) if max_us_override is not None else (int(s00_add) + int(exp_add))
         selected = plan_stage4_us_train_expansion(
             ctx["nested_train_rows"],
             em_rows,
@@ -564,48 +573,66 @@ def run_stratum_targeting_and_balance_audit(ctx):
             s00_target_add=s00_add,
             exploration_stratum_id=exp_sid,
             exploration_target_add=exp_add,
-            max_us_companies=s00_add + exp_add,
+            max_us_companies=max_total,
         )
-        mod = dict(base_counts)
-        s00_q1_yield = 0
-        exp_q1_yield = 0
-        for sel in selected:
-            ipo = str(sel.get("ipo_date") or "")
-            dl = str(sel.get("delisting_date") or "")
-            is_q1 = (not ipo or ipo <= "2018-10-31") and (not dl or dl >= "2004-01-01")
-            if is_q1:
-                sid_sel = sel["sampling_stratum_id"]
-                mod[sid_sel] = mod.get(sid_sel, 0) + 1
-                if sid_sel == "S00_very_complete":
-                    s00_q1_yield += 1
-                else:
-                    exp_q1_yield += 1
-        k_res = _compute_kish_from_stratum_counts(mod, pool_train_3a)
-        return {
+
+        def _eval_prefix(prefix_rows):
+            mod = dict(base_counts)
+            s00_q1_yield = 0
+            exp_q1_yield = 0
+            for sel in prefix_rows:
+                ipo = str(sel.get("ipo_date") or "")
+                dl = str(sel.get("delisting_date") or "")
+                min_dl = "2000-02-01" if sel.get("jurisdiction_exchange") == "US" else "2004-02-01"
+                is_q1 = (not ipo or ipo <= "2018-10-31") and (not dl or dl >= min_dl)
+                if is_q1:
+                    sid_sel = sel["sampling_stratum_id"]
+                    mod[sid_sel] = mod.get(sid_sel, 0) + 1
+                    if sid_sel == "S00_very_complete":
+                        s00_q1_yield += 1
+                    else:
+                        exp_q1_yield += 1
+            return s00_q1_yield, exp_q1_yield, _compute_kish_from_stratum_counts(mod, pool_train_3a)
+
+        s00_q1_yield, exp_q1_yield, k_res = _eval_prefix(selected)
+        out_rec = {
             "exploration_stratum_id": exp_sid,
             "planned_companies_total": len(selected),
-            "est_av_requests": 2 * len(selected),
+            "est_av_requests": 2 * len(selected) if not adaptive_splits else min(24, 2 * len(selected)),
             "s00_q1_yield": s00_q1_yield,
             "exploration_q1_yield": exp_q1_yield,
             "result": k_res,
         }
+        if adaptive_splits and len(selected) > 12:
+            w_s00, w_exp, w_res = _eval_prefix(selected[:12])
+            out_rec["worst_case_all_split_12"] = {
+                "planned_companies_total": 12,
+                "est_av_requests": 24,
+                "s00_q1_yield": w_s00,
+                "exploration_q1_yield": w_exp,
+                "result": w_res,
+            }
+        return out_rec
 
+    s17_sid = "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated"
+    s20_sid = "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
+    s21_sid = "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009"
     option_e1_candidates = {
-        "E1_A_S17_recommended": _simulate_exact_us_schedule(
-            "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated"
-        ),
-        "E1_B_S20": _simulate_exact_us_schedule(
-            "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
-        ),
-        "E1_C_S21": _simulate_exact_us_schedule(
-            "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009"
-        ),
+        "E1_A_S17_recommended": _simulate_exact_us_schedule(s17_sid),
+        "E1_B_S20": _simulate_exact_us_schedule(s20_sid),
+        "E1_C_S21": _simulate_exact_us_schedule(s21_sid),
         "E1_D_S09": _simulate_exact_us_schedule(
             "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
         ),
         "warning_literal_S12": _simulate_exact_us_schedule(
             "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on"
         ),
+    }
+    option_a1_adaptive_candidates = {
+        "B1_S20_18": _simulate_exact_us_schedule(s20_sid, s00_add=14, exp_add=4, adaptive_splits=True),
+        "B2_S17_2_S20_2_18": _simulate_exact_us_schedule(f"{s17_sid}:2,{s20_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "B3_S20_2_S21_2_18": _simulate_exact_us_schedule(f"{s20_sid}:2,{s21_sid}:2", s00_add=14, exp_add=4, adaptive_splits=True),
+        "B4_S17_4_18": _simulate_exact_us_schedule(s17_sid, s00_add=14, exp_add=4, adaptive_splits=True),
     }
 
     sched_3a_cos = dict(obs_h1_counts)
@@ -707,6 +734,7 @@ def run_stratum_targeting_and_balance_audit(ctx):
                 "result": option_e1_candidates["E1_A_S17_recommended"]["result"],
             },
             "option_e1_us_candidates_exact_contiguous": option_e1_candidates,
+            "option_a1_adaptive_18_candidates": option_a1_adaptive_candidates,
             "multi_day_combined_target": {
                 "description": f"TW S03 contiguous fill to >=30 Q1 (~{int(s03_reqs)} free TWSE reqs remaining) + US S00 ->30 + US exploration S07/S09/S12/S14/S21 to >=5 each",
                 "result": k_combo,
@@ -824,7 +852,11 @@ def run_source_feasibility_and_exploration_audit(ctx, repo_root):
             "us_fetched_on_disk_non_vc": us_disk_non_vc,
             "us_fetched_on_disk_non_vc_share": (us_disk_non_vc / us_disk_tot) if us_disk_tot > 0 else 0.0,
             "us_meets_20pct_exploration_floor": ((us_disk_non_vc / us_disk_tot) >= 0.20) if us_disk_tot > 0 else False,
-            "av_free_quota_note": "24 req/day = 12 US companies/day. 20% exploration minimum implies >= 3 non-VC US exploration companies for every 12 S00 companies fetched.",
+            "av_free_quota_note": (
+                "24 req/day = 12 US companies/day at fixed 2 calls/co (9 S00 + 3 non-very_complete = 25.0%), "
+                "or 18 queued under Option A1 adaptive SPLITS (14 S00 + 4 non-very_complete = 22.2%, >= 20% "
+                "guaranteed at every stopping point because exploration runs first)."
+            ),
         },
         "grid_bayes_prior_readiness": {
             "current_strata_ge_30_in_q1_h1": sum(1 for v in obs_h1.values() if len(v) >= 30),

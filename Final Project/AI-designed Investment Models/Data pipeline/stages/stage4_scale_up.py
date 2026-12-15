@@ -38,7 +38,9 @@ from stages.stage3_lock_and_fetch import (
     AV_DAILY_SAFE_CAP,
     _extract_row_symbols,
     count_locked_test_files_on_disk,
+    detect_us_splits_needed_from_monthly_adjusted,
     find_reused_primary_symbols,
+    resolve_adaptive_splits_from_monthly_file,
     run_fetch_batch_1,
 )
 
@@ -752,6 +754,45 @@ def plan_stage4_tw_train_expansion(
     return priority1 + priority2
 
 
+def parse_us_exploration_targets(exploration_stratum_id, default_count, valid_us_strata):
+    """Parses either a single non-VC US stratum ID or comma-separated `<stratum_id>:<count>` pairs with fail-closed validation. Pure function."""
+    raw = str(exploration_stratum_id or "").strip()
+    if not raw:
+        return []
+    if "," not in raw and ":" not in raw:
+        if raw == "S00_very_complete":
+            raise ValueError("exploration_stratum_id must select a non-VC exploration stratum, not S00_very_complete")
+        if raw not in valid_us_strata:
+            raise ValueError(f"Unknown US train exploration_stratum_id: {raw!r}")
+        return [(raw, max(0, int(default_count)))]
+
+    specs = []
+    seen = set()
+    for part in raw.split(","):
+        tok = part.strip()
+        if not tok:
+            raise ValueError(f"Empty token in multi-stratum exploration_stratum_id: {raw!r}")
+        if ":" not in tok:
+            raise ValueError(f"Multi-stratum entries must use '<stratum_id>:<count>' syntax: {tok!r}")
+        sid_part, cnt_part = tok.rsplit(":", 1)
+        sid = sid_part.strip()
+        try:
+            cnt = int(cnt_part.strip())
+        except ValueError as exc:
+            raise ValueError(f"Invalid integer count in exploration_stratum_id token: {tok!r}") from exc
+        if cnt <= 0:
+            raise ValueError(f"Stratum count must be > 0 in exploration_stratum_id token: {tok!r}")
+        if sid == "S00_very_complete":
+            raise ValueError("exploration_stratum_id must select non-VC exploration strata, not S00_very_complete")
+        if sid not in valid_us_strata:
+            raise ValueError(f"Unknown US train exploration_stratum_id: {sid!r}")
+        if sid in seen:
+            raise ValueError(f"Duplicate stratum in exploration_stratum_id: {sid!r}")
+        seen.add(sid)
+        specs.append((sid, cnt))
+    return specs
+
+
 def plan_stage4_us_train_expansion(
     nested_train_rows,
     entity_master_rows,
@@ -763,7 +804,7 @@ def plan_stage4_us_train_expansion(
     max_us_companies=12,
     min_exploration_share=0.20,
 ):
-    """Builds a deterministic Stage 4 US training expansion plan along frozen `stratum_draw_rank` (`side == 'train_company'`), enforcing the fail-closed reused-symbol guard and `>= min_exploration_share` non-VC exploration floor (`DEF-24`). Pure function."""
+    """Builds a deterministic Stage 4 US training expansion plan along frozen `stratum_draw_rank` (`side == 'train_company'`), enforcing the fail-closed reused-symbol guard, optional multi-stratum `<sid>:<count>` targets, and `>= min_exploration_share` non-VC exploration floor (`DEF-24`). Pure function."""
     reused_syms = find_reused_primary_symbols(entity_master_rows)
     fetched_set = {str(s or "").strip().upper() for s in fetched_us_syms}
     valid_us_strata = set()
@@ -781,18 +822,16 @@ def plan_stage4_us_train_expansion(
         by_stratum[sid].sort(key=lambda r: (int(r["stratum_draw_rank"]), r["entity_id"]))
 
     max_total = max(0, int(max_us_companies))
-    exp_cap = min(max(0, int(exploration_target_add)), max_total)
-    exp_sid = str(exploration_stratum_id or "").strip()
-    exp_rows = []
-    if exp_sid:
-        if exp_sid == "S00_very_complete":
-            raise ValueError("exploration_stratum_id must select a non-VC exploration stratum, not S00_very_complete")
-        if exp_sid not in valid_us_strata:
-            raise ValueError(f"Unknown US train exploration_stratum_id: {exp_sid!r}")
-        for r in by_stratum.get(exp_sid, [])[:exp_cap]:
-            exp_rows.append(dict(r, expansion_role="us_exploration"))
-    elif exp_cap > 0:
+    exp_specs = parse_us_exploration_targets(exploration_stratum_id, exploration_target_add, valid_us_strata)
+    if not exp_specs and int(exploration_target_add) > 0:
         raise ValueError("exploration_stratum_id is required when exploration_target_add > 0")
+
+    exp_rows = []
+    for sid, cnt in exp_specs:
+        rem_exp = max(0, max_total - len(exp_rows))
+        take = min(cnt, rem_exp)
+        for r in by_stratum.get(sid, [])[:take]:
+            exp_rows.append(dict(r, expansion_role="us_exploration"))
 
     rem_slots = max(0, max_total - len(exp_rows))
     s00_cap = min(max(0, int(s00_target_add)), rem_slots)
@@ -1132,6 +1171,40 @@ def count_sealed_locked_test_files_on_disk(sealed_tw_dir, sealed_av_dir, entity_
     }
 
 
+def _classify_us_sealed_bookkeeping_status(adj_path, spl_path):
+    """Classifies sealed US locked-test bookkeeping status (`pending`, `partial`, `provider_no_data`, `complete`) strictly from file presence and top-level metadata keys without reading price values. Pure function."""
+    has_adj = adj_path.is_file() and adj_path.stat().st_size > 0
+    has_spl = spl_path.is_file() and spl_path.stat().st_size > 0
+    n_f = int(has_adj) + int(has_spl)
+    if n_f == 0:
+        return 0, "pending"
+    if n_f == 1:
+        return 1, "partial"
+    try:
+        spl_doc = json.loads(spl_path.read_text(encoding="utf-8", errors="replace"))
+        if isinstance(spl_doc, dict) and str(spl_doc.get("split_source") or "") in (
+            "adaptive_provider_error_or_notice_skip_splits",
+            "adaptive_empty_monthly_series_skip_splits",
+        ):
+            return 2, "provider_no_data"
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        adj_doc = json.loads(adj_path.read_text(encoding="utf-8", errors="replace"))
+        if isinstance(adj_doc, dict):
+            if any(k in adj_doc for k in ("Error Message", "Note", "Information")):
+                return 2, "provider_no_data"
+            if (
+                "Monthly Adjusted Time Series" in adj_doc
+                and isinstance(adj_doc["Monthly Adjusted Time Series"], dict)
+                and len(adj_doc["Monthly Adjusted Time Series"]) == 0
+            ):
+                return 2, "provider_no_data"
+    except (OSError, ValueError, TypeError):
+        pass
+    return 2, "complete"
+
+
 def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
     """Sealed Stage 4 `locked_test_company` price bookkeeping into `raw/stage4_locked_test_prices/`. Strictly zero alignment, zero test price reads, zero Stage 5 steps."""
     err = _check_gate2_config_present(config)
@@ -1176,8 +1249,11 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         start_year_floor=tw_start_floor,
         end_year_cap=2026,
     )
+    adaptive_splits = bool(config.get("adaptive_splits", False))
     fetched_sealed_us = _scan_fetched_us_symbols(sealed_av_dir)
     us_limit = max(0, int(config.get("us_locked_test_limit", 12)))
+    if adaptive_splits and us_limit == 12 and not any("--us-locked-test-limit" in str(a) for a in argv):
+        us_limit = AV_DAILY_SAFE_CAP
     skip_limited = bool(config.get("skip_limited_apis", False)) or (
         bool(config.get("sources")) and "alpha_vantage" not in set(config.get("sources") or [])
     )
@@ -1226,9 +1302,12 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         print(f"tw_estimated_hours_at_2s_pause\t{round(((tw_reqs_rem * 2.3) / 3600.0) if do_tw else 0.0, 2)}")
         print(f"av_daily_used_today\t{av_used_now}")
         print(f"av_daily_remaining_today\t{av_rem}")
+        print(f"adaptive_splits\t{adaptive_splits}")
         print(f"planned_us_locked_test_companies\t{len(us_plan)}")
-        print(f"planned_us_av_requests\t{len(us_plan) * 2}")
-        print("storage_root_sealed\tFinal Project/AI-designed Investment Models/Data pipeline/raw/stage4_locked_test_prices")
+        print(f"planned_us_av_requests\t{len(us_plan) * 2 if not adaptive_splits else (min(AV_DAILY_SAFE_CAP, len(us_plan) * 2) if len(us_plan) > 0 else 0)}")
+        if adaptive_splits:
+            print(f"planned_us_av_requests_max\t{len(us_plan) * 2}")
+        print(f"storage_root_sealed\t{sealed_root.relative_to(paths['repo_root']).as_posix()}")
         print("requests_sent\t0")
         return 0
 
@@ -1278,7 +1357,10 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         "tw_companies_fully_complete": 0,
         "tw_b_sample_fully_complete": 0,
         "tw_a_extension_fully_complete": 0,
+        "adaptive_splits": adaptive_splits,
         "av_requests_sent_now": 0,
+        "av_splits_calls_saved": 0,
+        "av_provider_no_data_companies": 0,
         "av_companies_newly_fetched": 0,
         "av_stopped_quota": False,
         "stopped_by_wall_clock_budget": False,
@@ -1422,18 +1504,13 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
             if av_key is None:
                 av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
             ok_pair = True
-            for fn, dest_p, tag, do_req in (
-                ("TIME_SERIES_MONTHLY_ADJUSTED", adj_dest, "monthly_adj", need_adj),
-                ("SPLITS", spl_dest, "splits", need_spl),
-            ):
-                if not do_req:
-                    continue
-                url = f"https://www.alphavantage.co/query?function={fn}&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+            if need_adj:
+                adj_url = f"https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
                 res = _sealed_fetch(
                     "alpha_vantage",
-                    url,
-                    dest_p,
-                    f"Stage 4 sealed AV locked-test {ent['entity_id']} ({tag}; sealed-no-peek)",
+                    adj_url,
+                    adj_dest,
+                    f"Stage 4 sealed AV locked-test {ent['entity_id']} (monthly_adj; sealed-no-peek)",
                     av_pause,
                     secret_values=(av_key,),
                 )
@@ -1442,10 +1519,36 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                     break
                 used_today += 1
                 stats["av_requests_sent_now"] += 1
-                if res.get("allowance_exhausted") or res["http_status"] != 200 or not dest_p.is_file():
+                if res.get("allowance_exhausted") or res["http_status"] != 200 or not adj_dest.is_file():
                     stats["av_stopped_quota"] = bool(res.get("allowance_exhausted"))
                     ok_pair = False
-                    break
+            if ok_pair and need_spl:
+                fetch_spl_http = True
+                if adaptive_splits and adj_dest.is_file():
+                    need_spl_http, spl_reason = resolve_adaptive_splits_from_monthly_file(adj_dest, spl_dest, sym)
+                    if not need_spl_http:
+                        stats["av_splits_calls_saved"] += 1
+                        if spl_reason in ("provider_error_or_notice_skip_splits", "empty_monthly_series_skip_splits"):
+                            stats["av_provider_no_data_companies"] += 1
+                        fetch_spl_http = False
+                if fetch_spl_http:
+                    spl_url = f"https://www.alphavantage.co/query?function=SPLITS&symbol={urllib.parse.quote(sym)}&apikey={urllib.parse.quote(av_key)}"
+                    res = _sealed_fetch(
+                        "alpha_vantage",
+                        spl_url,
+                        spl_dest,
+                        f"Stage 4 sealed AV locked-test {ent['entity_id']} (splits; sealed-no-peek)",
+                        av_pause,
+                        secret_values=(av_key,),
+                    )
+                    if stats["offline_dns_failure"]:
+                        ok_pair = False
+                        break
+                    used_today += 1
+                    stats["av_requests_sent_now"] += 1
+                    if res.get("allowance_exhausted") or res["http_status"] != 200 or not spl_dest.is_file():
+                        stats["av_stopped_quota"] = bool(res.get("allowance_exhausted"))
+                        ok_pair = False
             if ok_pair:
                 stats["av_companies_newly_fetched"] += 1
             if stats["av_stopped_quota"] or stats["offline_dns_failure"]:
@@ -1458,8 +1561,9 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
     )
     for r in seen_us_sample:
         sym = str(r.get("primary_symbol") or "").strip().upper()
-        n_f = int((sealed_av_dir / f"{sym}_monthly_adj.json").is_file() and (sealed_av_dir / f"{sym}_monthly_adj.json").stat().st_size > 0) + int(
-            (sealed_av_dir / f"{sym}_splits.json").is_file() and (sealed_av_dir / f"{sym}_splits.json").stat().st_size > 0
+        n_f, us_b_stat = _classify_us_sealed_bookkeeping_status(
+            sealed_av_dir / f"{sym}_monthly_adj.json",
+            sealed_av_dir / f"{sym}_splits.json",
         )
         manifest_rows_us.append({
             "entity_id": str(r.get("entity_id") or "").strip(),
@@ -1470,7 +1574,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
             "tw_test_subset": "us_test_sample",
             "planned_years": "2",
             "files_on_disk": str(n_f),
-            "bookkeeping_status": "complete" if n_f == 2 else ("partial" if n_f == 1 else "pending"),
+            "bookkeeping_status": us_b_stat,
             "storage_subdir": "raw/stage4_locked_test_prices/av_us",
         })
 
@@ -1547,6 +1651,9 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         "sealed_tw_companies_on_disk": stats["sealed_tw_companies_on_disk"],
         "sealed_us_companies_on_disk": stats["sealed_us_companies_on_disk"],
         "av_requests_sent_now": stats["av_requests_sent_now"],
+        "av_splits_calls_saved": stats["av_splits_calls_saved"],
+        "av_provider_no_data_companies": stats["av_provider_no_data_companies"],
+        "adaptive_splits": adaptive_splits,
         "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
         "train_dir_locked_test_touched": stats["train_dir_locked_test_touched"],
         "sealed_dir_train_touched": stats["sealed_dir_train_touched"],
@@ -1572,6 +1679,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         config.get("us_exploration_stratum")
         or config.get("decisions", {}).get("G2-06_us_train_expansion", {}).get("exploration_stratum_id", "")
     ).strip()
+    adaptive_splits = bool(config.get("adaptive_splits", False))
 
     if config.get("dry_run", False):
         av_used_now = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
@@ -1594,10 +1702,10 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                         nested_train_rows,
                         entity_master_rows,
                         fetched_us_syms,
-                        s00_target_add=9,
+                        s00_target_add=14 if adaptive_splits else 9,
                         exploration_stratum_id=exp_sid,
-                        exploration_target_add=3,
-                        max_us_companies=AV_DAILY_SAFE_CAP // 2,
+                        exploration_target_add=4 if adaptive_splits else 3,
+                        max_us_companies=18 if adaptive_splits else (AV_DAILY_SAFE_CAP // 2),
                     )
                 except ValueError as exc:
                     print(f"refused\t{exc}")
@@ -1618,6 +1726,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             exp_share_preview = (n_exp_preview / len(preview_plan)) if preview_plan else 0.0
             print(f"av_daily_used_today\t{av_used_now}")
             print(f"av_daily_remaining_today\t{av_rem}")
+            print(f"adaptive_splits\t{adaptive_splits}")
             print(f"planned_us_exploration_stratum\t{exp_sid}")
             print(f"planned_us_next_full_day_total\t{len(preview_plan)}")
             print(f"planned_us_next_full_day_s00\t{n_s00_preview}")
@@ -1747,7 +1856,10 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "wave1_only": bool(config.get("wave1_only", False)),
         "skip_limited_apis": skip_limited,
         "av_daily_used_before": count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?"),
+        "adaptive_splits": adaptive_splits,
         "av_requests_sent_now": 0,
+        "av_splits_calls_saved": 0,
+        "av_provider_no_data_companies": 0,
         "av_fetch_rc": 0,
         "av_companies_newly_fetched": 0,
         "av_note": "",
@@ -1946,7 +2058,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     elif av_rem < 2:
         stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day / rolling-24h window); 0 AV requests sent to stay compliant with 25/day limit."
     elif time.monotonic() < deadline - 30.0:
-        max_us_today = av_rem // 2
+        max_us_today = min(av_rem, 18) if adaptive_splits else (av_rem // 2)
         if not exp_sid:
             stats["av_note"] = "Refused blind US Batch-1 fallback (DEF-24): specify --us-exploration-stratum to authorize Step 6b Alpha Vantage calls."
         else:
@@ -1955,9 +2067,9 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 nested_train_rows,
                 entity_master_rows,
                 fetched_us_syms,
-                s00_target_add=max(0, min(9, max_us_today - 3)),
+                s00_target_add=14 if adaptive_splits else max(0, min(9, max_us_today - 3)),
                 exploration_stratum_id=exp_sid,
-                exploration_target_add=min(3, max_us_today),
+                exploration_target_add=min(4 if adaptive_splits else 3, max_us_today),
                 max_us_companies=max_us_today,
             )
             g1_path = paths["pipeline_dir"] / (
@@ -1974,12 +2086,23 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 av_cfg["entities"] = [r["entity_id"] for r in us_plan]
                 av_cfg["max_tw_companies"] = 0
                 av_cfg["max_us_companies"] = len(us_plan)
+                av_cfg["adaptive_splits"] = adaptive_splits
+                av_cfg["_config_file"] = str(g1_path)
                 av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
                 av_after = count_requests_in_utc_day_or_rolling_window(paths["download_index"], "alpha_vantage", url_substring="/query?")
                 newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
                 stats["av_fetch_rc"] = av_rc
                 stats["av_companies_newly_fetched"] = newly_fetched
                 stats["av_requests_sent_now"] = max(0, av_after - av_used_now)
+                b1_rec_path = paths["run_records_dir"] / "fetch_batch_1_run_record.json"
+                if b1_rec_path.is_file():
+                    try:
+                        b1_rec = json.loads(b1_rec_path.read_text(encoding="utf-8"))
+                        b1_sum = b1_rec.get("summary") or {}
+                        stats["av_splits_calls_saved"] = int(b1_sum.get("us_splits_calls_saved") or 0)
+                        stats["av_provider_no_data_companies"] = int(b1_sum.get("us_provider_no_data_skipped") or 0)
+                    except (OSError, ValueError):
+                        pass
                 stats["requests_sent"] += stats["av_requests_sent_now"]
                 stats["av_note"] = (
                     f"Pulled {newly_fetched}/{len(us_plan)} planned US companies (+S00 + {exp_sid}) using remaining {av_rem} daily calls (av_rc={av_rc})."
@@ -2027,6 +2150,9 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "dynamically_counted_tw_companies_on_disk": stats["dynamically_counted_tw_companies_on_disk"],
         "dynamically_counted_us_companies_on_disk": stats["dynamically_counted_us_companies_on_disk"],
         "av_requests_sent_now": stats["av_requests_sent_now"],
+        "av_splits_calls_saved": stats["av_splits_calls_saved"],
+        "av_provider_no_data_companies": stats["av_provider_no_data_companies"],
+        "adaptive_splits": adaptive_splits,
         "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
         "av_fetch_rc": av_rc,
         "hf_data_library_requests_sent": 0,

@@ -97,7 +97,8 @@ def build_arg_parser():
     parser.add_argument("--max-runtime-seconds", type=int, default=2880, help="Hard wall-clock runtime budget in seconds for Stage 4 scale-up-fetch (default: 2880 = 48 min, capped < 60 min).")
     parser.add_argument("--wave1-only", action="store_true", help="Stage 4 scale-up-fetch: run TWSE Wave-1 pre-2019 n_min fill only (skip Wave 2).")
     parser.add_argument("--skip-limited-apis", action="store_true", help="Stage 4 scale-up-fetch: skip rate-limited APIs (e.g. Alpha Vantage); run free uncapped sources only.")
-    parser.add_argument("--us-exploration-stratum", default="", help="Optional Stage 4 US exploration stratum ID for plan_stage4_us_train_expansion().")
+    parser.add_argument("--us-exploration-stratum", default="", help="Optional Stage 4 US exploration stratum ID (or '<sid1>:<n1>,<sid2>:<n2>') for plan_stage4_us_train_expansion().")
+    parser.add_argument("--adaptive-splits", action="store_true", help="Enable fail-closed adaptive SPLITS detection from monthly_adj to avoid redundant zero-split AV calls.")
     parser.add_argument("--locked-test-bookkeeping", action="store_true", help="Stage 4 scale-up-fetch: run sealed locked_test_company price bookkeeping into raw/stage4_locked_test_prices/ (zero alignment or test evaluation).")
     parser.add_argument("--tw-test-mode", choices=("tw_test_a", "tw_test_b"), default="tw_test_a", help="TWSE locked-test bookkeeping mode: tw_test_a (all 263 feasible TW locked-test cos, prioritizing 223 TW-Test-B first) or tw_test_b (223 TW-Test-B sample only).")
     parser.add_argument("--us-locked-test-limit", type=int, default=12, help="Max US locked_test_company entities to fetch from free Alpha Vantage daily budget per locked-test-bookkeeping run (0 to skip).")
@@ -150,6 +151,7 @@ def load_effective_config(args):
         "wave1_only": bool(args.wave1_only or cfg.get("wave1_only", False)),
         "skip_limited_apis": bool(args.skip_limited_apis or cfg.get("skip_limited_apis", False)),
         "us_exploration_stratum": str(pick("us_exploration_stratum", args.us_exploration_stratum, "")),
+        "adaptive_splits": bool(args.adaptive_splits or cfg.get("adaptive_splits", False)),
         "locked_test_bookkeeping": bool(args.locked_test_bookkeeping or cfg.get("locked_test_bookkeeping", False)),
         "tw_test_mode": str(pick("tw_test_mode", args.tw_test_mode, "tw_test_a")),
         "us_locked_test_limit": int(pick("us_locked_test_limit", args.us_locked_test_limit, 12)),
