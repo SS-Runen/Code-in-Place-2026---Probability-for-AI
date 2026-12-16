@@ -7,6 +7,7 @@ import csv
 import datetime
 import io
 import json
+import sys
 import time
 import urllib.parse
 import zipfile
@@ -16,18 +17,22 @@ from core.fetch_guard import (
     DEFAULT_MAX_BYTES_PER_RESPONSE,
     DEFAULT_MIN_FREE_DISK_GB,
     compute_wait_seconds_reusing_fetch_pages,
+    detect_alpha_vantage_non_data_notice,
     fetch_url_bounded,
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
 from core.indexes import (
+    ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
     append_dataset_index_row,
     append_download_index_row,
     count_requests_in_utc_day,
+    format_quota_window_refusal_message,
+    inspect_source_quota_window,
 )
 from core.registry import check_data_fetch_allowed, load_source_registry
 from core.retention import decide_batch_overwrite_action
-from core.run_record import build_run_record_dict, sha256_file, write_run_record
+from core.run_record import build_run_record_dict, sha256_file, write_error_run_record, write_run_record
 from core.stratification import (
     classify_listing_era,
     collapse_seven_dimension_strata,
@@ -38,6 +43,16 @@ from core.stratification import (
 # Explicit pre-computed bounded cap from Stage 0 HEAD measurements (1.37 GiB & 1.51 GiB -> 2.05 GiB cap)
 SEC_BULK_MAX_BYTES = 2_200_000_000
 STAGE1_STANDARD_MAX_BYTES = 40_000_000
+
+
+class AlphaVantageQuotaWindowError(RuntimeError):
+    """Raised when Stage 1 Alpha Vantage listing fetch is blocked pre-flight or fails on server quota/HTTP error."""
+
+    def __init__(self, message, *, exit_code=2, failure_category="pre_flight_quota_window_blocked", quota_info=None):
+        super().__init__(message)
+        self.exit_code = int(exit_code)
+        self.failure_category = str(failure_category)
+        self.quota_info = quota_info
 
 ANNUAL_FORM_TYPES = frozenset({"10-K", "10-K405", "10-KSB", "10-KT", "20-F", "40-F"})
 DOMESTIC_ANNUAL_FORMS = frozenset({"10-K", "10-K405", "10-KSB", "10-KT"})
@@ -598,9 +613,28 @@ def _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=None):
         daily_cap_text = row.get("daily_request_limit", "none")
         if daily_cap_text != "none":
             daily_cap = int(daily_cap_text)
-            used_today = count_requests_in_utc_day(paths["download_index"], sid)
-            if used_today >= daily_cap:
-                raise RuntimeError(f"{sid}: daily_request_limit reached ({used_today}/{daily_cap})")
+            eff_cap = 24 if (sid == "alpha_vantage" and daily_cap >= 25) else daily_cap
+            eff_win = ALPHA_VANTAGE_ROLLING_WINDOW_HOURS if sid == "alpha_vantage" else 0.0
+            eff_sub = "/query?" if sid == "alpha_vantage" else ""
+            q_info = inspect_source_quota_window(
+                paths["download_index"],
+                sid,
+                safe_cap=eff_cap,
+                window_hours=eff_win,
+                url_substring=eff_sub,
+            )
+            if q_info["effective_remaining"] < 1:
+                msg = format_quota_window_refusal_message(
+                    q_info, needed_calls=1, context=f"census-frame:{spec['fetch_id']}"
+                )
+                if sid == "alpha_vantage":
+                    raise AlphaVantageQuotaWindowError(
+                        msg,
+                        exit_code=2,
+                        failure_category="pre_flight_quota_window_blocked",
+                        quota_info=q_info,
+                    )
+                raise RuntimeError(msg)
 
         url = spec["url_template"]
         sec_ua = None
@@ -643,6 +677,72 @@ def _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=None):
             if target_file.is_file() and target_file.stat().st_size == 0:
                 target_file.unlink()
             raise ConnectionError(f"offline_dns_failure on {spec['fetch_id']}: {res['error']}")
+
+        if sid == "alpha_vantage":
+            raw_av_stage1 = target_file.read_bytes() if (target_file.is_file() and res.get("sha256")) else b""
+            notice_err = detect_alpha_vantage_non_data_notice(raw_av_stage1)
+            if res.get("allowance_exhausted") or notice_err:
+                target_file.unlink(missing_ok=True)
+                err_txt = notice_err or res.get("allowance_exhausted") or "Alpha Vantage quota notice discarded"
+                append_download_index_row(
+                    paths["download_index"],
+                    {
+                        "source_id": sid,
+                        "redacted_url": res["redacted_url"],
+                        "http_status": str(res["http_status"]),
+                        "bytes": "0",
+                        "sha256": "",
+                        "relative_path": "",
+                        "event_kind": "stage1_census_replacement" if action == "overwrite" else "stage1_census_fetch",
+                        "replaces_sha256": old_sha,
+                        "notes": f"{err_txt} [QUOTA_NOTICE_DISCARDED]",
+                    },
+                    secret_values=tuple(secret_values),
+                )
+                q_after = inspect_source_quota_window(
+                    paths["download_index"],
+                    "alpha_vantage",
+                    safe_cap=24,
+                    window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                    url_substring="/query?",
+                )
+                raise AlphaVantageQuotaWindowError(
+                    f"Stage 1 {spec['fetch_id']} hit Alpha Vantage server quota notice: {err_txt}",
+                    exit_code=1,
+                    failure_category="server_quota_notice",
+                    quota_info=q_after,
+                )
+            if res.get("error") or res.get("host_refusal") or res["http_status"] >= 400 or res["http_status"] == 0:
+                target_file.unlink(missing_ok=True)
+                err_txt = res.get("host_refusal") or res.get("error") or f"HTTP {res['http_status']}"
+                append_download_index_row(
+                    paths["download_index"],
+                    {
+                        "source_id": sid,
+                        "redacted_url": res["redacted_url"],
+                        "http_status": str(res["http_status"]),
+                        "bytes": "0",
+                        "sha256": "",
+                        "relative_path": "",
+                        "event_kind": "stage1_census_replacement" if action == "overwrite" else "stage1_census_fetch",
+                        "replaces_sha256": old_sha,
+                        "notes": err_txt,
+                    },
+                    secret_values=tuple(secret_values),
+                )
+                q_after = inspect_source_quota_window(
+                    paths["download_index"],
+                    "alpha_vantage",
+                    safe_cap=24,
+                    window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                    url_substring="/query?",
+                )
+                raise AlphaVantageQuotaWindowError(
+                    f"Stage 1 fetch failed for {spec['fetch_id']}: {err_txt}",
+                    exit_code=1,
+                    failure_category="server_http_error",
+                    quota_info=q_after,
+                )
 
         rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if (target_file.is_file() and res.get("sha256") and not res.get("error")) else ""
         append_download_index_row(
@@ -692,6 +792,18 @@ def run_census_frame(paths, config, argv, confirm_fn=None):
         for spec in STAGE1_FETCH_SPECS:
             target = paths["raw_dir"] / spec["rel_subpath"]
             print(f"plan_fetch\t{spec['fetch_id']}\t{spec['source_id']}\texists={target.is_file()}\t{spec['url_template'].replace('{SECRET}', 'REDACTED')}")
+        av_q = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=24,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
+        print(f"av_window_status\t{av_q['window_status']}")
+        print(f"av_daily_used_today\t{av_q['effective_used']}")
+        print(f"av_daily_remaining_today\t{av_q['effective_remaining']}")
+        print(f"av_next_1_call_unlock_utc\t{av_q['next_1_call_unlock_utc']}")
+        print(f"av_ready_for_live_fetch\t{'yes' if av_q['effective_remaining'] >= 1 else 'no'}")
         print("planned_outputs\tprocessed/entity_catalog_unsplit.tsv,processed/sec_anchor_availability_by_item_unit_year.tsv,processed/stage1_survivorship_gauge.tsv,processed/stage1_frame_census_report.json")
         print("requests_sent\t0")
         return 0
@@ -702,8 +814,29 @@ def run_census_frame(paths, config, argv, confirm_fn=None):
 
     try:
         fetch_info = _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=confirm_fn)
+    except AlphaVantageQuotaWindowError as exc:
+        tag = "refused" if exc.exit_code == 2 else "error"
+        print(f"{tag}\t{exc}")
+        print(f"{tag}\t{exc}", file=sys.stderr)
+        write_error_run_record(
+            paths["run_records_dir"],
+            segment="census-frame",
+            argv=argv,
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            exit_code=exc.exit_code,
+            error_reason=str(exc),
+            input_paths=[paths["source_registry"]],
+            extra_summary={
+                "failure_category": exc.failure_category,
+                "av_quota_window": exc.quota_info,
+            },
+        )
+        config["_error_record_written"] = True
+        return exc.exit_code
     except ConnectionError as exc:
         print(f"stopped\t{exc}")
+        print(f"error\t{exc}", file=sys.stderr)
         return 1
     except Exception as exc:
         print(f"refused\t{exc}")

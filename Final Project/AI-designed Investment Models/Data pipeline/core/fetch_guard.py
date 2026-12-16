@@ -130,6 +130,35 @@ def detect_exhausted_allowance(http_status, body_prefix_bytes):
     return ""
 
 
+def detect_alpha_vantage_non_data_notice(payload_or_bytes):
+    """Detects Alpha Vantage JSON non-data notices (`Information` / `Note` without `Monthly Adjusted Time Series`, `Monthly Time Series`, or `data`). Pure function."""
+    if isinstance(payload_or_bytes, dict):
+        doc = payload_or_bytes
+    else:
+        if isinstance(payload_or_bytes, (bytes, bytearray)):
+            text = bytes(payload_or_bytes).decode("utf-8", errors="replace").strip()
+        elif isinstance(payload_or_bytes, str):
+            text = payload_or_bytes.strip()
+        else:
+            return ""
+        if not text or not text.startswith("{"):
+            return ""
+        try:
+            doc = json.loads(text)
+        except ValueError:
+            return ""
+    if not isinstance(doc, dict):
+        return ""
+    if any(k in doc for k in ("Monthly Adjusted Time Series", "Monthly Time Series", "data")):
+        return ""
+    for key in ("Information", "Note"):
+        val = doc.get(key)
+        if val is not None and str(val).strip():
+            snippet = " ".join(str(val).split())[:180]
+            return f"Alpha Vantage non-data advisory in JSON key {key!r}: {snippet}"
+    return ""
+
+
 def detect_host_refusal_or_bot_gate(http_status, body_prefix_bytes):
     """Returns a non-empty reason string if HTTP status or body signals host refusal, sign-in wall, or CAPTCHA/bot gate (never bypassed), else ''. Pure function."""
     if http_status in (401, 403):

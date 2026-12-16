@@ -206,8 +206,18 @@ def write_error_run_record(
     error_reason,
     parameters_file=None,
     input_paths=(),
+    extra_summary=None,
 ):
     """Writes a deterministic `<segment>_error_run_record.json` (plus `history/` copy) on any failed or refused segment execution without leaking secrets."""
+    summary_payload = {
+        "status": "error",
+        "exit_code": int(exit_code),
+        "error_reason": str(error_reason)[:500],
+    }
+    if isinstance(extra_summary, dict):
+        for k, v in extra_summary.items():
+            if k not in summary_payload:
+                summary_payload[k] = v
     rec = build_run_record_dict(
         segment=segment,
         argv=argv,
@@ -216,11 +226,7 @@ def write_error_run_record(
         input_paths=input_paths,
         output_paths=(),
         parameters_file=parameters_file,
-        summary={
-            "status": "error",
-            "exit_code": int(exit_code),
-            "error_reason": str(error_reason)[:500],
-        },
+        summary=summary_payload,
     )
     out_path = Path(run_records_dir) / f"{segment}_error_run_record.json"
     return write_run_record(out_path, rec, archive_history=True)

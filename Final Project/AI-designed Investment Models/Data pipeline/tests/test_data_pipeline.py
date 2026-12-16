@@ -2644,7 +2644,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 29)
+        self.assertEqual(len(checks), 30)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         self.assertTrue(checks.get("source_mapping_bijection_ok"))
         self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
@@ -2652,6 +2652,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         self.assertTrue(checks.get("stage4_no_deleted_raw_specs_ok"))
         self.assertTrue(checks.get("snapshot_no_home_leaks_ok"))
         self.assertTrue(checks.get("reference_lists_valid_ok"))
+        self.assertTrue(checks.get("av_zero_http_quota_window_guard_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
@@ -4354,6 +4355,529 @@ class TestFinalCycleMacroAndLockedTestBookkeeping(unittest.TestCase):
                 m_by_sym = {r["primary_symbol"]: r["bookkeeping_status"] for r in csv.DictReader(fh, delimiter="\t")}
             self.assertEqual(m_by_sym["TSTERR"], "provider_no_data")
             self.assertEqual(m_by_sym["TSTOK"], "complete")
+
+    def test_sealed_fetch_discards_generic_av_notice_and_stops_quota(self):
+        from core.indexes import redact_url_secrets
+        from stages.stage4_scale_up import run_scale_up_fetch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            fp, _, g2_doc = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(tdir / "repo", include_batch1=True)
+            em_path = fp["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            with open(em_path, encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            for idx, sym in ((1, "TSTNTC1"), (2, "TSTNTC2")):
+                em_rows.append({
+                    "entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym,
+                    "all_symbols": sym, "side": "locked_test_company", "sampling_stratum_id": "S00_very_complete",
+                })
+            with open(em_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "TSTNTC1"), (2, "TSTNTC2")):
+                    w.writerow({"entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company", "stratum_draw_rank": str(idx)})
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "TSTNTC1"), (2, "TSTNTC2")):
+                    w.writerow({"test_sample_priority_rank": str(idx), "entity_id": f"SIM_LK_{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"})
+
+            calls = []
+
+            def _fake_generic_notice(url, output_path, **kwargs):
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                calls.append(Path(output_path).name)
+                raw_txt = json.dumps({"Information": "Generic provider advisory without rate-limit keyword"})
+                Path(output_path).write_text(raw_txt, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200,
+                    "bytes": len(raw_txt),
+                    "sha256": "7" * 64,
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "",
+                }
+
+            cfg = {
+                "frozen": True,
+                "decisions": g2_doc["decisions"],
+                "locked_test_bookkeeping": True,
+                "sources": ["alpha_vantage"],
+                "adaptive_splits": True,
+                "us_locked_test_limit": 24,
+                "max_runtime_seconds": 300,
+            }
+            out = io.StringIO()
+            err_out = io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_generic_notice), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err_out):
+                rc = run_scale_up_fetch(fp, cfg, ["--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits"])
+            self.assertEqual(rc, 1)
+            out_txt = out.getvalue()
+            err_txt = err_out.getvalue()
+            self.assertIn("status\tfailed_av_server_quota_notice", out_txt)
+            self.assertIn("av_companies_newly_fetched\t0", out_txt)
+            self.assertIn("server quota notice", err_txt.lower())
+            self.assertEqual(calls, ["TSTNTC1_monthly_adj.json"])
+
+            err_rec_p = fp["run_records_dir"] / "scale-up-fetch_error_run_record.json"
+            self.assertTrue(err_rec_p.is_file())
+            err_rec_txt = err_rec_p.read_text(encoding="utf-8")
+            err_rec = json.loads(err_rec_txt)
+            self.assertEqual(err_rec["summary"]["exit_code"], 1)
+            self.assertEqual(err_rec["summary"]["mode"], "locked_test_bookkeeping")
+            self.assertEqual(err_rec["summary"]["failure_category"], "server_quota_notice")
+            for forbidden in ("TSTNTC1", "TSTNTC2", "SIM_LK_1", "SIM_LK_2"):
+                self.assertNotIn(forbidden, err_rec_txt)
+                self.assertNotIn(forbidden, err_txt)
+            hist_err = list((fp["run_records_dir"] / "history").glob("scale-up-fetch_error_run_record_*.json"))
+            self.assertEqual(len(hist_err), 1)
+
+            sealed_av_dir = fp["raw_dir"] / "stage4_locked_test_prices" / "av_us"
+            self.assertEqual(list(sealed_av_dir.glob("*_monthly_adj.json")), [])
+            self.assertEqual(list(sealed_av_dir.glob("*_splits.json")), [])
+
+            with open(fp["download_index"], encoding="utf-8", newline="") as fh:
+                dl_rows = [r for r in csv.DictReader(fh, delimiter="\t") if r.get("event_kind") == "stage4_locked_test_bookkeeping"]
+            self.assertEqual(len(dl_rows), 1)
+            self.assertIn("[QUOTA_NOTICE_DISCARDED]", dl_rows[0]["notes"])
+            self.assertEqual(dl_rows[0]["bytes"], "0")
+            self.assertEqual(dl_rows[0]["sha256"], "")
+            self.assertEqual(dl_rows[0]["relative_path"], "")
+
+            with open(fp["processed_dir"] / "stage4_locked_test_bookkeeping_manifest.tsv", encoding="utf-8", newline="") as fh:
+                m_by_sym = {r["primary_symbol"]: r["bookkeeping_status"] for r in csv.DictReader(fh, delimiter="\t")}
+            self.assertEqual(m_by_sym["TSTNTC1"], "pending")
+            self.assertEqual(m_by_sym["TSTNTC2"], "pending")
+
+    def test_inspect_source_quota_window_rolling_24h_server_cooldown_and_unlock_math(self):
+        from core.indexes import append_download_index_row, format_quota_window_refusal_message, inspect_source_quota_window
+
+        with tempfile.TemporaryDirectory() as tmp:
+            idx = Path(tmp) / "Download index.tsv"
+            for i in range(23):
+                append_download_index_row(
+                    idx,
+                    {
+                        "source_id": "alpha_vantage",
+                        "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=P{i:02d}&apikey=REDACTED",
+                        "requested_at": f"2026-12-15 12:10:{i + 1:02d} +0800",
+                        "http_status": "200",
+                        "bytes": "140",
+                        "sha256": "a" * 64,
+                        "relative_path": "",
+                        "event_kind": "stage3_batch1_fetch",
+                        "notes": "prior burst",
+                    },
+                )
+            # Non-query terms fetch & deleted_ row MUST be excluded when url_substring="/query?"
+            append_download_index_row(
+                idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": "https://www.alphavantage.co/terms_of_service/",
+                    "requested_at": "2026-12-16 08:00:00 +0800",
+                    "http_status": "200",
+                    "bytes": "500",
+                    "sha256": "c" * 64,
+                    "relative_path": "",
+                    "event_kind": "terms_fetch",
+                },
+            )
+            append_download_index_row(
+                idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": "https://www.alphavantage.co/query?function=SPLITS&symbol=DEL&apikey=REDACTED",
+                    "requested_at": "2026-12-16 08:05:00 +0800",
+                    "http_status": "200",
+                    "bytes": "50",
+                    "sha256": "d" * 64,
+                    "relative_path": "",
+                    "event_kind": "deleted_redundant_raw",
+                },
+            )
+            for i, (sz, note_txt) in enumerate(((18000, "ok1"), (96000, "ok2"), (0, "sealed [QUOTA_NOTICE_DISCARDED]"))):
+                append_download_index_row(
+                    idx,
+                    {
+                        "source_id": "alpha_vantage",
+                        "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=T{i:02d}&apikey=REDACTED",
+                        "requested_at": f"2026-12-16 09:04:{36 + i * 2:02d} +0800",
+                        "http_status": "200",
+                        "bytes": str(sz),
+                        "sha256": "b" * 64 if sz > 0 else "",
+                        "relative_path": "",
+                        "event_kind": "stage4_locked_test_bookkeeping",
+                        "notes": note_txt,
+                    },
+                )
+
+            q_blk = inspect_source_quota_window(
+                idx,
+                "alpha_vantage",
+                safe_cap=24,
+                window_hours=24.0,
+                safety_buffer_seconds=30,
+                url_substring="/query?",
+                now_utc=datetime.datetime(2026, 12, 16, 2, 0, 0, tzinfo=datetime.timezone.utc),
+            )
+            self.assertEqual(q_blk["utc_day_total_count"], 3)
+            self.assertEqual(q_blk["utc_day_accepted_count"], 2)
+            self.assertEqual(q_blk["rolling_24h_total_count"], 26)
+            self.assertEqual(q_blk["rolling_24h_accepted_count"], 25)
+            self.assertEqual(q_blk["rolling_24h_quota_notices"], 1)
+            self.assertTrue(q_blk["server_quota_cooldown_active"])
+            self.assertEqual(q_blk["calls_expired_since_last_notice"], 0)
+            self.assertEqual(q_blk["effective_remaining"], 0)
+            self.assertEqual(q_blk["window_status"], "blocked_rolling_24h")
+            self.assertEqual(q_blk["next_1_call_unlock_utc"], "2026-12-16T04:10:33Z")
+            self.assertEqual(q_blk["next_2_calls_unlock_utc"], "2026-12-16T04:10:34Z")
+            self.assertEqual(q_blk["prior_utc_burst_unlock_utc"], "2026-12-16T04:10:53Z")
+            self.assertEqual(q_blk["remaining_after_prior_burst"], 21)
+            self.assertEqual(q_blk["full_window_unlock_utc"], "2026-12-17T01:05:10Z")
+            msg = format_quota_window_refusal_message(q_blk, needed_calls=2, context="sim")
+            self.assertIn("0 HTTP calls sent", msg)
+            self.assertIn("2026-12-16T04:10:34Z", msg)
+
+            q_rdy = inspect_source_quota_window(
+                idx,
+                "alpha_vantage",
+                safe_cap=24,
+                window_hours=24.0,
+                safety_buffer_seconds=30,
+                url_substring="/query?",
+                now_utc=datetime.datetime(2026, 12, 16, 4, 11, 30, tzinfo=datetime.timezone.utc),
+            )
+            self.assertEqual(q_rdy["calls_expired_since_last_notice"], 23)
+            self.assertFalse(q_rdy["server_quota_cooldown_active"])
+            self.assertEqual(q_rdy["rolling_24h_total_count"], 3)
+            self.assertEqual(q_rdy["effective_remaining"], 21)
+            self.assertEqual(q_rdy["window_status"], "ready")
+            self.assertEqual(q_rdy["next_2_calls_unlock_utc"], "")
+
+            # External-key exhaustion: <24 logged local calls on same UTC day, notice triggers server cooldown
+            idx_cd = Path(tmp) / "Download_index_cd.tsv"
+            for i, (sz, n_tag) in enumerate(((100, "ok"), (0, "[QUOTA_NOTICE_DISCARDED]"))):
+                append_download_index_row(
+                    idx_cd,
+                    {
+                        "source_id": "alpha_vantage",
+                        "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=E{i}&apikey=REDACTED",
+                        "requested_at": f"2026-12-16 09:00:0{i} +0800",
+                        "http_status": "200",
+                        "bytes": str(sz),
+                        "sha256": "e" * 64 if sz > 0 else "",
+                        "relative_path": "",
+                        "event_kind": "stage4_locked_test_bookkeeping",
+                        "notes": n_tag,
+                    },
+                )
+            q_cd = inspect_source_quota_window(
+                idx_cd,
+                "alpha_vantage",
+                url_substring="/query?",
+                now_utc=datetime.datetime(2026, 12, 16, 2, 0, 0, tzinfo=datetime.timezone.utc),
+            )
+            self.assertTrue(q_cd["server_quota_cooldown_active"])
+            self.assertEqual(q_cd["effective_remaining"], 0)
+            self.assertEqual(q_cd["window_status"], "blocked_server_quota_notice")
+            self.assertEqual(q_cd["next_1_call_unlock_utc"], "2026-12-17T01:00:30Z")
+
+    def test_av_preflight_zero_http_failure_and_error_records_all_5_stages(self):
+        from core.indexes import append_download_index_row
+        from run_data_pipeline import main as pipeline_main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp) / "repo"
+            fp, _, g2_doc = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(troot, include_batch1=True)
+
+            # Add sealed US locked-test entity in entity_master and stage4_test_side_sample_v1
+            em_path = fp["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            with open(em_path, encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            em_rows.append({
+                "entity_id": "SIM_LK_AV1",
+                "jurisdiction_exchange": "US",
+                "primary_symbol": "LKTST1",
+                "all_symbols": "LKTST1",
+                "side": "locked_test_company",
+                "sampling_stratum_id": "S00_very_complete",
+            })
+            with open(em_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"entity_id": "SIM_LK_AV1", "jurisdiction_exchange": "US", "primary_symbol": "LKTST1", "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company", "stratum_draw_rank": "1"})
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"test_sample_priority_rank": "1", "entity_id": "SIM_LK_AV1", "jurisdiction_exchange": "US", "primary_symbol": "LKTST1", "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"})
+
+            # Pre-populate 24 AV /query? rows 3 hours before current UTC time (active inside 24h rolling window)
+            now_utc = datetime.datetime.now(datetime.timezone.utc)
+            base_ts = now_utc - datetime.timedelta(hours=3)
+            for i in range(24):
+                ts_str = (base_ts + datetime.timedelta(seconds=i)).strftime("%Y-%m-%d %H:%M:%S +0000")
+                append_download_index_row(
+                    fp["download_index"],
+                    {
+                        "source_id": "alpha_vantage",
+                        "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=SIMB{i:02d}&apikey=REDACTED",
+                        "requested_at": ts_str,
+                        "http_status": "200",
+                        "bytes": "100",
+                        "sha256": "a" * 64,
+                        "relative_path": "",
+                        "event_kind": "stage3_batch1_fetch",
+                        "notes": "sim rolling 24h burn",
+                    },
+                )
+
+            # Create non-AV Stage 1 files on disk so census-frame retains them and stops ONLY at unretained av_listing_active
+            from stages.stage1 import STAGE1_FETCH_SPECS
+            for spec in STAGE1_FETCH_SPECS:
+                if spec["source_id"] != "alpha_vantage":
+                    p = fp["raw_dir"] / spec["rel_subpath"]
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text("{}", encoding="utf-8")
+
+            s01_cfg = Path(tmp) / "s01_cfg.json"
+            s01_cfg.write_text(
+                json.dumps({
+                    "pre_stage0_decisions": {
+                        "PRE-1": "both",
+                        "PRE-3_alpha_vantage_non_commercial_confirmed": True,
+                    },
+                }),
+                encoding="utf-8",
+            )
+            g1_cfg = fp["pipeline_dir"] / "gate1_parameters_v3.json"
+            g2_cfg = fp["pipeline_dir"] / "gate2_parameters_v1.json"
+
+            http_spy = unittest.mock.MagicMock(side_effect=AssertionError("HTTP MUST NOT be called when AV quota window is blocked!"))
+            with unittest.mock.patch("stages.stage0.fetch_url_bounded", http_spy), unittest.mock.patch(
+                "stages.stage1.fetch_url_bounded", http_spy
+            ), unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", http_spy), unittest.mock.patch(
+                "stages.stage4_scale_up.fetch_url_bounded", http_spy
+            ), unittest.mock.patch("stages.stage4_scale_up.STAGE4_OPEN_MACRO_SPECS", ()), unittest.mock.patch(
+                "stages.stage4_scale_up.MI_INDEX_START_MONTH", "2026-12"
+            ), unittest.mock.patch("stages.stage4_scale_up.BWIBBU_START_MONTH", "2026-12"):
+                # Verify --dry-run succeeds cleanly (0, requests_sent=0, av_ready_for_live_fetch=no, 0 error records)
+                dry_out = io.StringIO()
+                with contextlib.redirect_stdout(dry_out):
+                    rc_dry = pipeline_main(
+                        ["--config", str(g2_cfg), "--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits", "--dry-run"],
+                        repo_root=troot,
+                    )
+                self.assertEqual(rc_dry, 0)
+                self.assertIn("requests_sent\t0", dry_out.getvalue())
+                self.assertIn("av_ready_for_live_fetch\tno", dry_out.getvalue())
+                self.assertEqual(list(fp["run_records_dir"].glob("*_error_run_record.json")), [])
+
+                cases = (
+                    ("test-endpoints", ["--config", str(s01_cfg), "--segments", "test-endpoints", "--sources", "alpha_vantage"], None),
+                    ("census-frame", ["--config", str(s01_cfg), "--segments", "census-frame"], None),
+                    ("fetch-batch-1", ["--config", str(g1_cfg), "--segments", "fetch-batch-1", "--sources", "alpha_vantage"], None),
+                    ("scale-up-fetch", ["--config", str(g2_cfg), "--segments", "scale-up-fetch", "--wave1-only", "--us-exploration-stratum", "S17_sim", "--sources", "alpha_vantage"], "open_train_scale_up"),
+                    ("scale-up-fetch", ["--config", str(g2_cfg), "--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits"], "locked_test_bookkeeping"),
+                )
+                for idx_c, (seg_name, cli_args, expected_mode) in enumerate(cases):
+                    for old_err in fp["run_records_dir"].glob("*_error_run_record.json"):
+                        old_err.unlink()
+                    hist_dir = fp["run_records_dir"] / "history"
+                    if hist_dir.is_dir():
+                        for old_h in hist_dir.glob("*_error_run_record_*.json"):
+                            old_h.unlink()
+
+                    o_buf, e_buf = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(o_buf), contextlib.redirect_stderr(e_buf):
+                        rc = pipeline_main(cli_args, repo_root=troot)
+                    self.assertEqual(rc, 2, msg=f"{seg_name} ({idx_c}) stdout={o_buf.getvalue()} stderr={e_buf.getvalue()}")
+                    self.assertIn("0 HTTP calls sent", e_buf.getvalue())
+                    err_files = list(fp["run_records_dir"].glob("*_error_run_record.json"))
+                    self.assertEqual([p.name for p in err_files], [f"{seg_name}_error_run_record.json"])
+                    err_txt = err_files[0].read_text(encoding="utf-8")
+                    err_doc = json.loads(err_txt)
+                    self.assertEqual(err_doc["summary"]["exit_code"], 2)
+                    self.assertEqual(err_doc["summary"]["failure_category"], "pre_flight_quota_window_blocked")
+                    self.assertEqual(err_doc["summary"]["av_quota_window"]["effective_remaining"], 0)
+                    if expected_mode is not None:
+                        self.assertEqual(err_doc["summary"]["mode"], expected_mode)
+                    self.assertNotIn("LKTST1", err_txt)
+                    self.assertNotIn("SIM_LK_AV1", err_txt)
+                    self.assertNotIn("LKTST1", e_buf.getvalue())
+                    # Verify main() did not duplicate history archive
+                    self.assertEqual(len(list(hist_dir.glob(f"{seg_name}_error_run_record_*.json"))), 1)
+            self.assertEqual(http_spy.call_count, 0)
+
+    def test_av_midrun_server_notice_and_http_error_fail_fast_with_records(self):
+        from core.indexes import redact_url_secrets
+        from run_data_pipeline import main as pipeline_main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp) / "repo"
+            fp, _, _ = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(troot, include_batch1=True)
+            em_path = fp["processed_dir"] / "locks" / "entity_master_v1.tsv"
+            with open(em_path, encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            for idx, sym in ((1, "LKER1"), (2, "LKER2")):
+                em_rows.append({
+                    "entity_id": f"SIM_LK_E{idx}",
+                    "jurisdiction_exchange": "US",
+                    "primary_symbol": sym,
+                    "all_symbols": sym,
+                    "side": "locked_test_company",
+                    "sampling_stratum_id": "S00_very_complete",
+                })
+            with open(em_path, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerows(em_rows)
+            with open(fp["processed_dir"] / "locks" / "stage4_nested_draw_order_test_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side", "stratum_draw_rank"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "LKER1"), (2, "LKER2")):
+                    w.writerow({"entity_id": f"SIM_LK_E{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company", "stratum_draw_rank": str(idx)})
+            with open(fp["processed_dir"] / "locks" / "stage4_test_side_sample_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["test_sample_priority_rank", "entity_id", "jurisdiction_exchange", "primary_symbol", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for idx, sym in ((1, "LKER1"), (2, "LKER2")):
+                    w.writerow({"test_sample_priority_rank": str(idx), "entity_id": f"SIM_LK_E{idx}", "jurisdiction_exchange": "US", "primary_symbol": sym, "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"})
+
+            # 1) Stage 0 test-endpoints mid-run server notice short-circuits remaining 2 AV probes after 1st failure
+            s0_cfg = Path(tmp) / "s0_cfg.json"
+            s0_cfg.write_text(
+                json.dumps({
+                    "pre_stage0_decisions": {
+                        "PRE-1": "both",
+                        "PRE-3_alpha_vantage_non_commercial_confirmed": True,
+                    },
+                }),
+                encoding="utf-8",
+            )
+            s0_calls = []
+
+            def _fake_s0_notice(url, output_path, **kwargs):
+                s0_calls.append(url)
+                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+                raw = json.dumps({"Information": "Standard API rate limit is 25 requests per day."})
+                Path(output_path).write_text(raw, encoding="utf-8")
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 200,
+                    "bytes": len(raw),
+                    "sha256": "1" * 64,
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "",
+                }
+
+            o0, e0 = io.StringIO(), io.StringIO()
+            with unittest.mock.patch("stages.stage0.fetch_url_bounded", side_effect=_fake_s0_notice), unittest.mock.patch(
+                "stages.stage0.time.sleep"
+            ), contextlib.redirect_stdout(o0), contextlib.redirect_stderr(e0):
+                rc0 = pipeline_main(["--config", str(s0_cfg), "--segments", "test-endpoints", "--sources", "alpha_vantage"], repo_root=troot)
+            self.assertEqual(rc0, 1)
+            self.assertEqual(len(s0_calls), 1)
+            self.assertEqual(len(list((fp["run_records_dir"] / "history").glob("test-endpoints_error_run_record_*.json"))), 1)
+            err0 = json.loads((fp["run_records_dir"] / "test-endpoints_error_run_record.json").read_text(encoding="utf-8"))
+            self.assertEqual(err0["summary"]["failure_category"], "server_quota_notice")
+
+            # 2) Sealed scale-up-fetch HTTP 503 fails fast after 1 call with error record and zero symbol leak
+            # Reset Download index so Step 1's server quota notice cooldown does not pre-flight-block Step 2
+            fp["download_index"].write_text(
+                "source_id\tredacted_url\trequested_at\thttp_status\tbytes\tsha256\trelative_path\tevent_kind\treplaces_sha256\tnotes\n",
+                encoding="utf-8",
+            )
+            http503_calls = []
+
+            def _fake_503(url, output_path, **kwargs):
+                http503_calls.append(Path(output_path).name)
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 503,
+                    "bytes": 0,
+                    "sha256": "",
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "HTTP 503",
+                }
+
+            g2_cfg = fp["pipeline_dir"] / "gate2_parameters_v1.json"
+            o2, e2 = io.StringIO(), io.StringIO()
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=_fake_503), unittest.mock.patch(
+                "stages.stage4_scale_up.time.sleep"
+            ), contextlib.redirect_stdout(o2), contextlib.redirect_stderr(e2):
+                rc2 = pipeline_main(
+                    ["--config", str(g2_cfg), "--segments", "scale-up-fetch", "--locked-test-bookkeeping", "--sources", "alpha_vantage", "--adaptive-splits"],
+                    repo_root=troot,
+                )
+            self.assertEqual(rc2, 1)
+            self.assertEqual(http503_calls, ["LKER1_monthly_adj.json"])
+            err2_p = fp["run_records_dir"] / "scale-up-fetch_error_run_record.json"
+            self.assertTrue(err2_p.is_file())
+            err2_txt = err2_p.read_text(encoding="utf-8")
+            err2_doc = json.loads(err2_txt)
+            self.assertEqual(err2_doc["summary"]["exit_code"], 1)
+            self.assertEqual(err2_doc["summary"]["failure_category"], "server_http_error")
+            self.assertEqual(err2_doc["summary"]["mode"], "locked_test_bookkeeping")
+            self.assertNotIn("LKER1", err2_txt)
+            self.assertNotIn("LKER2", err2_txt)
+            self.assertNotIn("LKER1", e2.getvalue())
+            self.assertEqual(len(list((fp["run_records_dir"] / "history").glob("scale-up-fetch_error_run_record_*.json"))), 1)
+
+            # 3) fetch-batch-1 mid-run HTTP 503 stops after 1 call with error record and zero wasted follow-ups
+            fp["download_index"].write_text(
+                "source_id\tredacted_url\trequested_at\thttp_status\tbytes\tsha256\trelative_path\tevent_kind\treplaces_sha256\tnotes\n",
+                encoding="utf-8",
+            )
+            b1_calls = []
+
+            def _fake_b1_503(url, output_path, **kwargs):
+                b1_calls.append(Path(output_path).name)
+                return {
+                    "redacted_url": redact_url_secrets(url),
+                    "final_redacted_url": redact_url_secrets(url),
+                    "http_status": 503,
+                    "bytes": 0,
+                    "sha256": "",
+                    "truncated": False,
+                    "allowance_exhausted": "",
+                    "host_refusal": "",
+                    "error": "HTTP 503",
+                }
+
+            g1_cfg = fp["pipeline_dir"] / "gate1_parameters_v3.json"
+            o1, e1 = io.StringIO(), io.StringIO()
+            with unittest.mock.patch("stages.stage3_lock_and_fetch.fetch_url_bounded", side_effect=_fake_b1_503), unittest.mock.patch(
+                "stages.stage3_lock_and_fetch.time.sleep"
+            ), contextlib.redirect_stdout(o1), contextlib.redirect_stderr(e1):
+                rc1 = pipeline_main(
+                    ["--config", str(g1_cfg), "--segments", "fetch-batch-1", "--sources", "alpha_vantage"],
+                    repo_root=troot,
+                )
+            self.assertEqual(rc1, 1)
+            self.assertEqual(len(b1_calls), 1)
+            err1_doc = json.loads((fp["run_records_dir"] / "fetch-batch-1_error_run_record.json").read_text(encoding="utf-8"))
+            self.assertEqual(err1_doc["summary"]["exit_code"], 1)
+            self.assertEqual(err1_doc["summary"]["failure_category"], "server_http_error")
+            self.assertEqual(len(list((fp["run_records_dir"] / "history").glob("fetch-batch-1_error_run_record_*.json"))), 1)
 
     def test_multiquadrant_guardrailed_targeting_value_free_and_pareto(self):
         from core.calibration_diagnostics import assert_no_private_identifiers

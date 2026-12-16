@@ -272,7 +272,7 @@ def main(argv=None, repo_root=None, confirm_fn=None):
                     pass
             raise
         if code != 0:
-            if not config.get("dry_run", False):
+            if not config.get("dry_run", False) and not config.get("_error_record_written", False):
                 try:
                     write_error_run_record(
                         paths["run_records_dir"],
@@ -281,7 +281,8 @@ def main(argv=None, repo_root=None, confirm_fn=None):
                         seed_text=config.get("seed", "20261211"),
                         repo_root=root,
                         exit_code=code,
-                        error_reason=f"Segment {segment_name!r} returned non-zero exit code {code}",
+                        error_reason=config.get("_last_error_reason") or f"Segment {segment_name!r} returned non-zero exit code {code}",
+                        extra_summary=config.get("_last_error_details") if isinstance(config.get("_last_error_details"), dict) else None,
                     )
                 except OSError:
                     pass

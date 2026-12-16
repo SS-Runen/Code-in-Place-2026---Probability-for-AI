@@ -7,6 +7,7 @@ import csv
 import datetime
 import json
 import math
+import sys
 import time
 import urllib.parse
 from pathlib import Path
@@ -14,14 +15,18 @@ from pathlib import Path
 from core.fetch_guard import (
     DEFAULT_MIN_FREE_DISK_GB,
     compute_wait_seconds_reusing_fetch_pages,
+    detect_alpha_vantage_non_data_notice,
     fetch_url_bounded,
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
 from core.indexes import (
+    ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
     append_dataset_index_row,
     append_download_index_row,
     count_requests_in_utc_day,
+    format_quota_window_refusal_message,
+    inspect_source_quota_window,
     redact_url_secrets,
 )
 from core.locks import (
@@ -31,12 +36,13 @@ from core.locks import (
     assert_not_frozen_overwrite,
 )
 from core.registry import check_daily_request_limit_available, check_data_fetch_allowed, load_source_registry
-from core.run_record import build_run_record_dict, sha256_file, write_run_record
+from core.run_record import build_run_record_dict, sha256_file, write_error_run_record, write_run_record
 from core.streams import canonical_sort_records, make_named_rng
 from core.units import format_safe_aggregate_summary
 from stages.stage3_lock_and_fetch import (
     AV_DAILY_SAFE_CAP,
     _extract_row_symbols,
+    _print_av_quota_window_dry_run_lines,
     count_locked_test_files_on_disk,
     detect_us_splits_needed_from_monthly_adjusted,
     find_cross_side_symbol_collisions,
@@ -1274,8 +1280,23 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                 tw_reqs_rem += 1
 
     today_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
-    av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+    av_quota = inspect_source_quota_window(
+        paths["download_index"],
+        "alpha_vantage",
+        safe_cap=AV_DAILY_SAFE_CAP,
+        window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+        url_substring="/query?",
+    )
+    first_needed = 2
+    if us_plan:
+        first_sym = str(us_plan[0].get("primary_symbol") or "").strip().upper()
+        if first_sym:
+            f_adj = sealed_av_dir / f"{first_sym}_monthly_adj.json"
+            f_spl = sealed_av_dir / f"{first_sym}_splits.json"
+            calc_need = (0 if (f_adj.is_file() and f_adj.stat().st_size > 0) else 1) + (
+                0 if (f_spl.is_file() and f_spl.stat().st_size > 0) else 1
+            )
+            first_needed = max(1, calc_need)
 
     if config.get("dry_run", False):
         print("segment\tscale-up-fetch\tmode\tlocked-test-bookkeeping-dry-run")
@@ -1288,8 +1309,8 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         print(f"planned_tw_a_extension_companies\t{tw_ext_cnt if do_tw else 0}")
         print(f"planned_tw_fmsrfk_requests_remaining\t{tw_reqs_rem if do_tw else 0}")
         print(f"tw_estimated_hours_at_2s_pause\t{round(((tw_reqs_rem * 2.3) / 3600.0) if do_tw else 0.0, 2)}")
-        print(f"av_daily_used_today\t{av_used_now}")
-        print(f"av_daily_remaining_today\t{av_rem}")
+        _print_av_quota_window_dry_run_lines(av_quota, needed_calls=first_needed)
+        print(f"av_first_entity_calls_needed\t{first_needed}")
         print(f"adaptive_splits\t{adaptive_splits}")
         print(f"planned_us_locked_test_companies\t{len(us_plan)}")
         print(f"planned_us_av_requests\t{len(us_plan) * 2 if not adaptive_splits else (min(AV_DAILY_SAFE_CAP, len(us_plan) * 2) if len(us_plan) > 0 else 0)}")
@@ -1351,6 +1372,12 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         "av_provider_no_data_companies": 0,
         "av_companies_newly_fetched": 0,
         "av_stopped_quota": False,
+        "av_server_quota_error": False,
+        "av_server_http_error": False,
+        "av_failure_category": "",
+        "av_failure_reason": "",
+        "av_quota_window_before": av_quota,
+        "av_quota_window_after": None,
         "stopped_by_wall_clock_budget": False,
         "offline_dns_failure": False,
         "hf_data_library_requests_sent": 0,
@@ -1378,22 +1405,32 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         last_host_ts[source_id] = time.monotonic()
         stats["requests_sent"] += 1
         exhausted = bool(res.get("allowance_exhausted"))
+        if source_id == "alpha_vantage" and not exhausted and dest_path.is_file():
+            notice_err = detect_alpha_vantage_non_data_notice(dest_path.read_bytes())
+            if notice_err:
+                dest_path.unlink(missing_ok=True)
+                exhausted = True
+                res = dict(res, allowance_exhausted=notice_err, bytes=0, sha256="")
         safe_redacted_url = res.get("redacted_url") or redact_url_secrets(url)
         for sec in secret_values:
             if sec:
                 safe_redacted_url = safe_redacted_url.replace(sec, "REDACTED")
+        http_err_tag = ""
+        if not exhausted and (res.get("error") or res.get("host_refusal") or res["http_status"] >= 400 or res["http_status"] == 0):
+            err_detail = str(res.get("host_refusal") or res.get("error") or f"HTTP {res['http_status']}")
+            http_err_tag = f" [ERROR:{err_detail}]"
         append_download_index_row(
             paths["download_index"],
             {
                 "source_id": source_id,
                 "redacted_url": safe_redacted_url,
                 "http_status": str(res["http_status"]),
-                "bytes": str(res["bytes"]),
-                "sha256": res["sha256"],
+                "bytes": str(res["bytes"]) if dest_path.is_file() else "0",
+                "sha256": res["sha256"] if dest_path.is_file() else "",
                 "relative_path": str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
                 "event_kind": "stage4_locked_test_bookkeeping",
                 "replaces_sha256": "",
-                "notes": f"{note}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+                "notes": f"{note}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}{http_err_tag}",
             },
             secret_values=secret_values,
         )
@@ -1474,7 +1511,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         })
 
     if do_us and us_plan and not stats["offline_dns_failure"]:
-        used_today = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
+        av_remaining_live = av_quota["effective_remaining"]
         av_key = None
         for ent in us_plan:
             if time.monotonic() >= deadline - 15.0:
@@ -1486,8 +1523,17 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
             need_adj = not (adj_dest.is_file() and adj_dest.stat().st_size > 0)
             need_spl = not (spl_dest.is_file() and spl_dest.stat().st_size > 0)
             needed = (1 if need_adj else 0) + (1 if need_spl else 0)
-            if used_today + needed > AV_DAILY_SAFE_CAP:
+            if needed == 0:
+                continue
+            if av_remaining_live < needed:
                 stats["av_stopped_quota"] = True
+                if stats["av_requests_sent_now"] == 0 and stats["av_companies_newly_fetched"] == 0:
+                    stats["av_failure_category"] = "pre_flight_quota_window_blocked"
+                    stats["av_failure_reason"] = format_quota_window_refusal_message(
+                        av_quota,
+                        needed_calls=needed,
+                        context="scale-up-fetch --locked-test-bookkeeping",
+                    )
                 break
             if av_key is None:
                 av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
@@ -1504,11 +1550,27 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                 )
                 if stats["offline_dns_failure"]:
                     ok_pair = False
+                    stats["av_failure_category"] = "offline_dns_failure"
+                    stats["av_failure_reason"] = "Sealed AV monthly_adj failed with offline DNS error."
                     break
-                used_today += 1
+                av_remaining_live = max(0, av_remaining_live - 1)
                 stats["av_requests_sent_now"] += 1
-                if res.get("allowance_exhausted") or res["http_status"] != 200 or not adj_dest.is_file():
-                    stats["av_stopped_quota"] = bool(res.get("allowance_exhausted"))
+                if res.get("allowance_exhausted"):
+                    stats["av_stopped_quota"] = True
+                    stats["av_server_quota_error"] = True
+                    stats["av_failure_category"] = "server_quota_notice"
+                    stats["av_failure_reason"] = (
+                        f"Sealed AV locked-test monthly_adj hit server quota notice after {stats['av_requests_sent_now']} AV call(s) "
+                        f"({stats['av_companies_newly_fetched']} US entities completed): {res.get('allowance_exhausted')}"
+                    )
+                    ok_pair = False
+                elif res["http_status"] != 200 or res.get("error") or res.get("host_refusal") or not adj_dest.is_file():
+                    stats["av_server_http_error"] = True
+                    stats["av_failure_category"] = "server_http_error"
+                    err_detail = res.get("host_refusal") or res.get("error") or f"HTTP {res['http_status']}"
+                    stats["av_failure_reason"] = (
+                        f"Sealed AV locked-test monthly_adj failed after {stats['av_requests_sent_now']} AV call(s): {err_detail}"
+                    )
                     ok_pair = False
             if ok_pair and need_spl:
                 fetch_spl_http = True
@@ -1531,15 +1593,31 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
                     )
                     if stats["offline_dns_failure"]:
                         ok_pair = False
+                        stats["av_failure_category"] = "offline_dns_failure"
+                        stats["av_failure_reason"] = "Sealed AV splits failed with offline DNS error."
                         break
-                    used_today += 1
+                    av_remaining_live = max(0, av_remaining_live - 1)
                     stats["av_requests_sent_now"] += 1
-                    if res.get("allowance_exhausted") or res["http_status"] != 200 or not spl_dest.is_file():
-                        stats["av_stopped_quota"] = bool(res.get("allowance_exhausted"))
+                    if res.get("allowance_exhausted"):
+                        stats["av_stopped_quota"] = True
+                        stats["av_server_quota_error"] = True
+                        stats["av_failure_category"] = "server_quota_notice"
+                        stats["av_failure_reason"] = (
+                            f"Sealed AV locked-test splits hit server quota notice after {stats['av_requests_sent_now']} AV call(s) "
+                            f"({stats['av_companies_newly_fetched']} US entities completed): {res.get('allowance_exhausted')}"
+                        )
+                        ok_pair = False
+                    elif res["http_status"] != 200 or res.get("error") or res.get("host_refusal") or not spl_dest.is_file():
+                        stats["av_server_http_error"] = True
+                        stats["av_failure_category"] = "server_http_error"
+                        err_detail = res.get("host_refusal") or res.get("error") or f"HTTP {res['http_status']}"
+                        stats["av_failure_reason"] = (
+                            f"Sealed AV locked-test splits failed after {stats['av_requests_sent_now']} AV call(s): {err_detail}"
+                        )
                         ok_pair = False
             if ok_pair:
                 stats["av_companies_newly_fetched"] += 1
-            if stats["av_stopped_quota"] or stats["offline_dns_failure"]:
+            if stats["av_stopped_quota"] or stats["av_server_http_error"] or stats["offline_dns_failure"]:
                 break
 
     manifest_rows_us = []
@@ -1607,6 +1685,30 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
     stats["sealed_dir_train_touched"] = post_sealed_audit["train_companies_touched"]
     stats["sealed_tw_companies_on_disk"] = post_sealed_audit["sealed_tw_companies_on_disk"]
     stats["sealed_us_companies_on_disk"] = post_sealed_audit["sealed_us_companies_on_disk"]
+    stats["av_quota_window_after"] = (
+        inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
+        if do_us
+        else av_quota
+    )
+    if stats["offline_dns_failure"]:
+        lt_status, lt_rc = "offline_stopped", 1
+    elif stats["av_server_quota_error"]:
+        lt_status, lt_rc = "failed_av_server_quota_notice", 1
+    elif stats["av_server_http_error"]:
+        lt_status, lt_rc = "failed_av_http_error", 1
+    elif stats["av_failure_category"] == "pre_flight_quota_window_blocked":
+        lt_status, lt_rc = "refused_av_quota_window", 2
+    elif stats["av_stopped_quota"]:
+        lt_status, lt_rc = "quota_guarded", 0
+    else:
+        lt_status, lt_rc = "ok", 0
+    stats["status"] = lt_status
 
     master_seed = str(config.get("decisions", {}).get("G2-02_frozen_test_side_draw", {}).get("master_seed") or config.get("seed", "20261211"))
     g2_param_path = paths["pipeline_dir"] / "gate2_parameters_v1.json"
@@ -1624,7 +1726,7 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
     print(format_safe_aggregate_summary({
         "segment": "scale-up-fetch",
         "mode": "locked_test_bookkeeping",
-        "status": "offline_stopped" if stats["offline_dns_failure"] else ("quota_guarded" if stats["av_stopped_quota"] else "ok"),
+        "status": lt_status,
         "tw_test_mode": tw_test_mode,
         "elapsed_wall_clock_seconds": stats["elapsed_wall_clock_seconds"],
         "requests_sent": stats["requests_sent"],
@@ -1643,11 +1745,37 @@ def _run_scale_up_locked_test_bookkeeping(paths, config, argv):
         "av_provider_no_data_companies": stats["av_provider_no_data_companies"],
         "adaptive_splits": adaptive_splits,
         "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
+        "av_failure_category": stats["av_failure_category"],
         "train_dir_locked_test_touched": stats["train_dir_locked_test_touched"],
         "sealed_dir_train_touched": stats["sealed_dir_train_touched"],
         "stopped_by_wall_clock_budget": stats["stopped_by_wall_clock_budget"],
     }))
-    return 1 if stats["offline_dns_failure"] else 0
+    if lt_rc != 0:
+        fail_reason = stats["av_failure_reason"] or f"scale-up-fetch --locked-test-bookkeeping failed with status={lt_status}"
+        tag = "refused" if lt_rc == 2 else "error"
+        print(f"{tag}\t{fail_reason}", file=sys.stderr)
+        write_error_run_record(
+            paths["run_records_dir"],
+            segment="scale-up-fetch",
+            argv=argv,
+            seed_text=master_seed,
+            repo_root=paths["repo_root"],
+            exit_code=lt_rc,
+            error_reason=fail_reason,
+            parameters_file=g2_param_path if g2_param_path.is_file() else None,
+            input_paths=(em_path, nested_test_path, test_sample_path),
+            extra_summary={
+                "mode": "locked_test_bookkeeping",
+                "failure_category": stats["av_failure_category"] or lt_status,
+                "av_quota_window": stats["av_quota_window_after"],
+                "requests_sent": stats["requests_sent"],
+                "av_requests_sent_now": stats["av_requests_sent_now"],
+                "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
+            },
+        )
+        config["_error_record_written"] = True
+        return lt_rc
+    return 0
 
 
 def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
@@ -1680,8 +1808,13 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     adaptive_splits = bool(config.get("adaptive_splits", False))
 
     if config.get("dry_run", False):
-        av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
-        av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+        av_q = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
         planned_macro_specs = [sp for sp in STAGE4_OPEN_MACRO_SPECS if (not source_filter or sp["source_id"] in source_filter)]
         preview_plan = None
         if (not skip_limited) and exp_sid:
@@ -1726,14 +1859,15 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             n_s00_preview = sum(1 for r in preview_plan if r.get("expansion_role") == "us_s00_vc")
             n_exp_preview = sum(1 for r in preview_plan if r.get("expansion_role") == "us_exploration")
             exp_share_preview = (n_exp_preview / len(preview_plan)) if preview_plan else 0.0
-            print(f"av_daily_used_today\t{av_used_now}")
-            print(f"av_daily_remaining_today\t{av_rem}")
+            _print_av_quota_window_dry_run_lines(av_q, needed_calls=2)
             print(f"adaptive_splits\t{adaptive_splits}")
             print(f"planned_us_exploration_stratum\t{exp_sid}")
             print(f"planned_us_next_full_day_total\t{len(preview_plan)}")
             print(f"planned_us_next_full_day_s00\t{n_s00_preview}")
             print(f"planned_us_next_full_day_exploration\t{n_exp_preview}")
             print(f"planned_us_next_full_day_exploration_share\t{exp_share_preview:.4f}")
+        elif not skip_limited:
+            _print_av_quota_window_dry_run_lines(av_q, needed_calls=2)
         print("requests_sent\t0")
         return 0
 
@@ -1840,6 +1974,13 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         )
         return res
 
+    av_quota_start = inspect_source_quota_window(
+        paths["download_index"],
+        "alpha_vantage",
+        safe_cap=AV_DAILY_SAFE_CAP,
+        window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+        url_substring="/query?",
+    )
     stats = {
         "max_runtime_seconds": max_runtime_sec,
         "macro_and_academic_fetched": 0,
@@ -1863,12 +2004,16 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "tw_fmsrfk_errors": 0,
         "wave1_only": bool(config.get("wave1_only", False)),
         "skip_limited_apis": skip_limited,
-        "av_daily_used_before": count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?"),
+        "av_daily_used_before": av_quota_start["effective_used"],
+        "av_quota_window_before": av_quota_start,
+        "av_quota_window_after": None,
         "adaptive_splits": adaptive_splits,
         "av_requests_sent_now": 0,
         "av_splits_calls_saved": 0,
         "av_provider_no_data_companies": 0,
         "av_fetch_rc": 0,
+        "av_failure_category": "",
+        "av_failure_reason": "",
         "av_companies_newly_fetched": 0,
         "av_note": "",
         "hf_data_library_requests_sent": 0,
@@ -2087,69 +2232,114 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             else:
                 stats["tw_fmsrfk_wave2_companies_completed"] += 1
 
-    # --- PHASE 5: Free Alpha Vantage controlled US expansion (skipped under --skip-limited-apis; guarded <= 24/day) ---
+    # --- PHASE 5: Free Alpha Vantage controlled US expansion (skipped under --skip-limited-apis; guarded <= 24/rolling-24h) ---
     av_rc = 0
-    av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
-    av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+    av_quota_phase5 = inspect_source_quota_window(
+        paths["download_index"],
+        "alpha_vantage",
+        safe_cap=AV_DAILY_SAFE_CAP,
+        window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+        url_substring="/query?",
+    )
+    av_used_now = av_quota_phase5["effective_used"]
+    av_rem = av_quota_phase5["effective_remaining"]
+    requested_cap = int(cfg_max_us) if cfg_max_us is not None else (18 if adaptive_splits else (AV_DAILY_SAFE_CAP // 2))
     if skip_limited:
         stats["av_note"] = "Skipped limited API calls (--skip-limited-apis / source filter): 0 Alpha Vantage requests sent."
     elif stats["offline_dns_failure"]:
-        stats["av_note"] = "Skipped Phase 5 Alpha Vantage due to offline DNS failure in earlier phase."
+        av_rc = 1
+        stats["av_fetch_rc"] = 1
+        stats["av_failure_category"] = "offline_dns_failure"
+        stats["av_failure_reason"] = "Skipped Phase 5 Alpha Vantage due to offline DNS failure in earlier phase."
+        stats["av_note"] = stats["av_failure_reason"]
+    elif requested_cap == 0:
+        stats["av_note"] = "Skipped Phase 5 Alpha Vantage (--max-us-companies 0): 0 AV requests sent."
+    elif not exp_sid:
+        av_rc = 2
+        stats["av_fetch_rc"] = 2
+        stats["av_failure_category"] = "missing_exploration_stratum"
+        stats["av_failure_reason"] = "Refused blind US Batch-1 fallback (DEF-24): specify --us-exploration-stratum to authorize Step 6b Alpha Vantage calls."
+        stats["av_note"] = stats["av_failure_reason"]
     elif av_rem < 2:
-        stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day window); 0 AV requests sent to stay compliant with 25/day limit."
+        av_rc = 2
+        stats["av_fetch_rc"] = 2
+        stats["av_failure_category"] = "pre_flight_quota_window_blocked"
+        stats["av_failure_reason"] = format_quota_window_refusal_message(
+            av_quota_phase5,
+            needed_calls=2,
+            context="scale-up-fetch Phase 5",
+        )
+        stats["av_note"] = stats["av_failure_reason"]
     elif time.monotonic() < deadline - 30.0:
         default_cap = min(av_rem, 18) if adaptive_splits else (av_rem // 2)
-        max_us_today = min(av_rem, int(cfg_max_us)) if cfg_max_us is not None else default_cap
-        if not exp_sid:
-            stats["av_note"] = "Refused blind US Batch-1 fallback (DEF-24): specify --us-exploration-stratum to authorize Step 6b Alpha Vantage calls."
-        else:
-            fetched_us_syms = _scan_fetched_us_symbols(av_us_dir)
-            exp_target = int(cfg_exp_add) if cfg_exp_add is not None else min(4 if adaptive_splits else 3, max_us_today)
-            s00_target = int(cfg_s00_add) if cfg_s00_add is not None else (14 if adaptive_splits else max(0, min(9, max_us_today - exp_target)))
-            us_plan = plan_stage4_us_train_expansion(
-                nested_train_rows,
-                entity_master_rows,
-                fetched_us_syms,
-                s00_target_add=s00_target,
-                exploration_stratum_id=exp_sid,
-                exploration_target_add=exp_target,
-                max_us_companies=max_us_today,
+        max_us_today = min(av_rem, requested_cap)
+        fetched_us_syms = _scan_fetched_us_symbols(av_us_dir)
+        exp_target = int(cfg_exp_add) if cfg_exp_add is not None else min(4 if adaptive_splits else 3, max_us_today)
+        s00_target = int(cfg_s00_add) if cfg_s00_add is not None else (14 if adaptive_splits else max(0, min(9, max_us_today - exp_target)))
+        us_plan = plan_stage4_us_train_expansion(
+            nested_train_rows,
+            entity_master_rows,
+            fetched_us_syms,
+            s00_target_add=s00_target,
+            exploration_stratum_id=exp_sid,
+            exploration_target_add=exp_target,
+            max_us_companies=max_us_today,
+        )
+        g1_path = paths["pipeline_dir"] / (
+            "gate1_parameters_v3.json"
+            if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file()
+            else "gate1_parameters_v1.json"
+        )
+        if g1_path.is_file() and us_plan:
+            g1_doc = json.loads(g1_path.read_text(encoding="utf-8"))
+            av_cfg = dict(config)
+            av_cfg["decisions"] = g1_doc["decisions"]
+            av_cfg["frozen"] = True
+            av_cfg["sources"] = ["alpha_vantage"]
+            av_cfg["entities"] = [r["entity_id"] for r in us_plan]
+            av_cfg["max_tw_companies"] = 0
+            av_cfg["max_us_companies"] = len(us_plan)
+            av_cfg["adaptive_splits"] = adaptive_splits
+            av_cfg["_config_file"] = str(g1_path)
+            av_cfg["_suppress_error_run_record"] = True
+            av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
+            av_after_q = inspect_source_quota_window(
+                paths["download_index"],
+                "alpha_vantage",
+                safe_cap=AV_DAILY_SAFE_CAP,
+                window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                url_substring="/query?",
             )
-            g1_path = paths["pipeline_dir"] / (
-                "gate1_parameters_v3.json"
-                if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file()
-                else "gate1_parameters_v1.json"
+            newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
+            stats["av_fetch_rc"] = av_rc
+            stats["av_quota_window_after"] = av_after_q
+            stats["av_companies_newly_fetched"] = newly_fetched
+            stats["av_failure_category"] = str(av_cfg.get("_last_error_category") or "")
+            stats["av_failure_reason"] = str(av_cfg.get("_last_error_reason") or "")
+            b1_rec_path = paths["run_records_dir"] / "fetch_batch_1_run_record.json"
+            if b1_rec_path.is_file():
+                try:
+                    b1_rec = json.loads(b1_rec_path.read_text(encoding="utf-8"))
+                    b1_sum = b1_rec.get("summary") or {}
+                    stats["av_requests_sent_now"] = int(b1_sum.get("us_av_calls_sent_now") or 0)
+                    stats["av_splits_calls_saved"] = int(b1_sum.get("us_splits_calls_saved") or 0)
+                    stats["av_provider_no_data_companies"] = int(b1_sum.get("us_provider_no_data_skipped") or 0)
+                except (OSError, ValueError):
+                    stats["av_requests_sent_now"] = max(0, av_after_q["effective_used"] - av_used_now)
+            else:
+                stats["av_requests_sent_now"] = max(0, av_after_q["effective_used"] - av_used_now)
+            stats["requests_sent"] += stats["av_requests_sent_now"]
+            stats["av_note"] = (
+                f"Pulled {newly_fetched}/{len(us_plan)} planned US companies (+S00 + {exp_sid}) using remaining {av_rem} calls (av_rc={av_rc})."
             )
-            if g1_path.is_file() and us_plan:
-                g1_doc = json.loads(g1_path.read_text(encoding="utf-8"))
-                av_cfg = dict(config)
-                av_cfg["decisions"] = g1_doc["decisions"]
-                av_cfg["frozen"] = True
-                av_cfg["sources"] = ["alpha_vantage"]
-                av_cfg["entities"] = [r["entity_id"] for r in us_plan]
-                av_cfg["max_tw_companies"] = 0
-                av_cfg["max_us_companies"] = len(us_plan)
-                av_cfg["adaptive_splits"] = adaptive_splits
-                av_cfg["_config_file"] = str(g1_path)
-                av_rc = run_fetch_batch_1(paths, av_cfg, argv, confirm_fn=confirm_fn)
-                av_after = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
-                newly_fetched = len(_scan_fetched_us_symbols(av_us_dir) - fetched_us_syms)
-                stats["av_fetch_rc"] = av_rc
-                stats["av_companies_newly_fetched"] = newly_fetched
-                stats["av_requests_sent_now"] = max(0, av_after - av_used_now)
-                b1_rec_path = paths["run_records_dir"] / "fetch_batch_1_run_record.json"
-                if b1_rec_path.is_file():
-                    try:
-                        b1_rec = json.loads(b1_rec_path.read_text(encoding="utf-8"))
-                        b1_sum = b1_rec.get("summary") or {}
-                        stats["av_splits_calls_saved"] = int(b1_sum.get("us_splits_calls_saved") or 0)
-                        stats["av_provider_no_data_companies"] = int(b1_sum.get("us_provider_no_data_skipped") or 0)
-                    except (OSError, ValueError):
-                        pass
-                stats["requests_sent"] += stats["av_requests_sent_now"]
-                stats["av_note"] = (
-                    f"Pulled {newly_fetched}/{len(us_plan)} planned US companies (+S00 + {exp_sid}) using remaining {av_rem} daily calls (av_rc={av_rc})."
-                )
+    if stats["av_quota_window_after"] is None:
+        stats["av_quota_window_after"] = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
 
     # Post-fetch fail-closed lock audit
     post_audit = count_locked_test_files_on_disk(tw_fms_dir, av_us_dir, entity_master_rows)
@@ -2163,6 +2353,16 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     stats["unknown_symbols_on_disk"] = post_audit["unknown_symbols_on_disk"]
     stats["mi_index_total_months_on_disk"] = len(list(mi_index_dir.glob("mi_index_*.json")))
     stats["bwibbu_total_months_on_disk"] = len(list(bwibbu_dir.glob("bwibbu_*.json")))
+    open_status = (
+        "ok"
+        if av_rc == 0
+        else (
+            "refused_av_quota_window"
+            if stats["av_failure_category"] == "pre_flight_quota_window_blocked"
+            else f"error_av_rc_{av_rc}"
+        )
+    )
+    stats["status"] = open_status
 
     summary_path = paths["processed_dir"] / "stage4_scale_up_summary.json"
     summary_path.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -2182,7 +2382,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     write_run_record(paths["run_records_dir"] / "scale-up-fetch_run_record.json", rec)
     print(format_safe_aggregate_summary({
         "segment": "scale-up-fetch",
-        "status": "ok" if av_rc == 0 else f"error_av_rc_{av_rc}",
+        "status": open_status,
         "elapsed_wall_clock_seconds": stats["elapsed_wall_clock_seconds"],
         "requests_sent": stats["requests_sent"],
         "macro_and_academic_fetched": stats["macro_and_academic_fetched"],
@@ -2198,8 +2398,34 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "adaptive_splits": adaptive_splits,
         "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
         "av_fetch_rc": av_rc,
+        "av_failure_category": stats["av_failure_category"],
         "hf_data_library_requests_sent": 0,
         "locked_test_companies_touched": stats["locked_test_companies_touched"],
         "stopped_by_wall_clock_budget": stats["stopped_by_wall_clock_budget"],
     }))
-    return av_rc if av_rc != 0 else 0
+    if av_rc != 0:
+        fail_reason = stats["av_failure_reason"] or f"scale-up-fetch Phase 5 failed with exit code {av_rc}"
+        tag = "refused" if av_rc == 2 else "error"
+        print(f"{tag}\t{fail_reason}", file=sys.stderr)
+        write_error_run_record(
+            paths["run_records_dir"],
+            segment="scale-up-fetch",
+            argv=argv,
+            seed_text=master_seed,
+            repo_root=paths["repo_root"],
+            exit_code=av_rc,
+            error_reason=fail_reason,
+            parameters_file=g2_param_path if g2_param_path.is_file() else None,
+            input_paths=(em_path, nested_train_path),
+            extra_summary={
+                "mode": "open_train_scale_up",
+                "failure_category": stats["av_failure_category"] or open_status,
+                "av_quota_window": stats["av_quota_window_after"],
+                "requests_sent": stats["requests_sent"],
+                "av_requests_sent_now": stats["av_requests_sent_now"],
+                "av_companies_newly_fetched": stats["av_companies_newly_fetched"],
+            },
+        )
+        config["_error_record_written"] = True
+        return av_rc
+    return 0

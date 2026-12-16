@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 import tempfile
 import time
 import urllib.parse
@@ -20,11 +21,13 @@ from core.fetch_guard import (
     DEFAULT_MIN_FREE_DISK_GB,
     check_free_disk_gb,
     compute_wait_seconds_reusing_fetch_pages,
+    detect_alpha_vantage_non_data_notice,
     fetch_url_bounded,
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
 from core.indexes import (
+    ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
     DATASET_INDEX_COLUMNS,
     DOWNLOAD_INDEX_COLUMNS,
     append_dataset_index_row,
@@ -32,6 +35,8 @@ from core.indexes import (
     assert_url_has_no_unredacted_secret,
     count_requests_in_utc_day,
     ensure_index_header,
+    format_quota_window_refusal_message,
+    inspect_source_quota_window,
     redact_url_secrets,
 )
 from core.locks import (
@@ -45,6 +50,7 @@ from core.run_record import (
     build_run_record_dict,
     compare_run_records_for_replay,
     load_run_record,
+    write_error_run_record,
     write_run_record,
 )
 from core.streams import make_named_rng
@@ -353,6 +359,19 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
         for probe, _row in eligible_probes[:max_requests]:
             red_url = probe["url_template"].replace("{SECRET}", "REDACTED")
             print(f"plan_probe\t{probe['probe_id']}\t{probe['source_id']}\t{probe['method']}\t{red_url}")
+        if filter_sources is None or "alpha_vantage" in filter_sources:
+            av_q = inspect_source_quota_window(
+                paths["download_index"],
+                "alpha_vantage",
+                safe_cap=24,
+                window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                url_substring="/query?",
+            )
+            print(f"av_window_status\t{av_q['window_status']}")
+            print(f"av_daily_used_today\t{av_q['effective_used']}")
+            print(f"av_daily_remaining_today\t{av_q['effective_remaining']}")
+            print(f"av_next_1_call_unlock_utc\t{av_q['next_1_call_unlock_utc']}")
+            print(f"av_ready_for_live_fetch\t{'yes' if av_q['effective_remaining'] >= 1 else 'no'}")
         for sid, why in blocked_sources:
             print(f"blocked\t{sid}\t{why}")
         print("requests_sent\t0")
@@ -382,12 +401,20 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
         repo_root=paths["repo_root"],
     )
 
+    today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
     last_by_host = {}
     requests_sent = 0
     retained_count = 0
     ok_count = 0
     failed_count = 0
     report_rows = []
+    av_quota_short_circuit = False
+    av_quota_blocked = False
+    av_server_quota_failed = False
+    av_http_failed = False
+    av_failure_category = ""
+    av_failure_reason = ""
+    av_quota_window = None
 
     for (probe, row), target_file in zip(planned_slice, body_targets):
         pid = probe["probe_id"]
@@ -437,20 +464,50 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
             print(f"{pid}\tretained\tstatus={status}\tparse_ok={'yes' if summary['parse_ok'] else 'no'}\trows={summary['row_count']}\t{summary['schema_notes']}")
             continue
 
-        # Enforce daily allowance limit before sending any request
+        if sid == "alpha_vantage" and av_quota_short_circuit:
+            failed_count += 1
+            report_rows.append(
+                {
+                    "probe_id": pid,
+                    "source_id": sid,
+                    "method": probe["method"],
+                    "action": "stopped_quota_window",
+                    "http_status": 0,
+                    "bytes": 0,
+                    "parse_ok": "no",
+                    "row_count": 0,
+                    "total_available": 0,
+                    "date_span": "",
+                    "field_names": "",
+                    "schema_notes": av_failure_reason,
+                }
+            )
+            print(f"{pid}\tstopped\t{av_failure_reason}")
+            continue
+
+        # Enforce daily allowance limit (plus 24h rolling window + server cooldown for Alpha Vantage) before sending any request
         daily_cap_text = row.get("daily_request_limit", "none")
         if daily_cap_text != "none":
             daily_cap = int(daily_cap_text)
-            used_today = count_requests_in_utc_day(paths["download_index"], sid)
-            if used_today >= daily_cap:
+            eff_cap = 24 if (sid == "alpha_vantage" and daily_cap >= 25) else daily_cap
+            eff_win = ALPHA_VANTAGE_ROLLING_WINDOW_HOURS if sid == "alpha_vantage" else 0.0
+            eff_sub = "/query?" if sid == "alpha_vantage" else ""
+            q_info = inspect_source_quota_window(
+                paths["download_index"],
+                sid,
+                safe_cap=eff_cap,
+                window_hours=eff_win,
+                url_substring=eff_sub,
+            )
+            if q_info["effective_remaining"] < 1:
                 failed_count += 1
-                msg = f"daily_request_limit reached ({used_today}/{daily_cap})"
+                msg = format_quota_window_refusal_message(q_info, needed_calls=1, context=f"test-endpoints:{pid}")
                 report_rows.append(
                     {
                         "probe_id": pid,
                         "source_id": sid,
                         "method": probe["method"],
-                        "action": "stopped_daily_cap",
+                        "action": "stopped_quota_window",
                         "http_status": 0,
                         "bytes": 0,
                         "parse_ok": "no",
@@ -461,7 +518,14 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
                         "schema_notes": msg,
                     }
                 )
-                print(f"{pid}\tstopped\t{msg}")
+                print(f"refused\t{pid}\t{msg}")
+                print(f"refused\t{pid}\t{msg}", file=sys.stderr)
+                if sid == "alpha_vantage":
+                    av_quota_blocked = True
+                    av_quota_short_circuit = True
+                    av_failure_category = "pre_flight_quota_window_blocked"
+                    av_failure_reason = msg
+                    av_quota_window = q_info
                 continue
 
         # Runtime-only secret resolution (never printed or logged)
@@ -545,7 +609,110 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
             if target_file.is_file() and target_file.stat().st_size == 0:
                 target_file.unlink()
             print(f"stopped\toffline_dns_failure\t{pid}\t{res['error']}")
+            print(f"error\toffline_dns_failure\t{pid}\t{res['error']}", file=sys.stderr)
             return 1
+
+        if sid == "alpha_vantage" and probe["method"] != "HEAD":
+            raw_av_probe = target_file.read_bytes() if (target_file.is_file() and res.get("sha256")) else b""
+            notice_err = detect_alpha_vantage_non_data_notice(raw_av_probe)
+            if res.get("allowance_exhausted") or notice_err:
+                target_file.unlink(missing_ok=True)
+                err_txt = notice_err or res.get("allowance_exhausted") or "Alpha Vantage quota notice discarded"
+                append_download_index_row(
+                    paths["download_index"],
+                    {
+                        "source_id": sid,
+                        "redacted_url": res["redacted_url"],
+                        "http_status": str(res["http_status"]),
+                        "bytes": "0",
+                        "sha256": "",
+                        "relative_path": "",
+                        "event_kind": "stage0_probe_replacement" if action == "overwrite" else "stage0_probe",
+                        "replaces_sha256": old_sha,
+                        "notes": f"PRE-1 probe {pid}: {err_txt} [QUOTA_NOTICE_DISCARDED]",
+                    },
+                    secret_values=tuple(secret_values),
+                )
+                failed_count += 1
+                report_rows.append(
+                    {
+                        "probe_id": pid,
+                        "source_id": sid,
+                        "method": probe["method"],
+                        "action": "server_quota_notice",
+                        "http_status": res["http_status"],
+                        "bytes": 0,
+                        "parse_ok": "no",
+                        "row_count": 0,
+                        "total_available": 0,
+                        "date_span": "",
+                        "field_names": "",
+                        "schema_notes": err_txt,
+                    }
+                )
+                print(f"error\t{pid}\t{err_txt}")
+                print(f"error\t{pid}\t{err_txt}", file=sys.stderr)
+                av_server_quota_failed = True
+                av_quota_short_circuit = True
+                av_failure_category = "server_quota_notice"
+                av_failure_reason = f"test-endpoints probe {pid} failed on server quota notice: {err_txt}"
+                av_quota_window = inspect_source_quota_window(
+                    paths["download_index"],
+                    "alpha_vantage",
+                    safe_cap=24,
+                    window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                    url_substring="/query?",
+                )
+                continue
+            if res.get("host_refusal") or res.get("error") or res["http_status"] >= 400 or res["http_status"] == 0:
+                target_file.unlink(missing_ok=True)
+                err_txt = res.get("host_refusal") or res.get("error") or f"HTTP {res['http_status']}"
+                append_download_index_row(
+                    paths["download_index"],
+                    {
+                        "source_id": sid,
+                        "redacted_url": res["redacted_url"],
+                        "http_status": str(res["http_status"]),
+                        "bytes": "0",
+                        "sha256": "",
+                        "relative_path": "",
+                        "event_kind": "stage0_probe_replacement" if action == "overwrite" else "stage0_probe",
+                        "replaces_sha256": old_sha,
+                        "notes": f"PRE-1 probe {pid}: {err_txt}",
+                    },
+                    secret_values=tuple(secret_values),
+                )
+                failed_count += 1
+                report_rows.append(
+                    {
+                        "probe_id": pid,
+                        "source_id": sid,
+                        "method": probe["method"],
+                        "action": "server_http_error",
+                        "http_status": res["http_status"],
+                        "bytes": 0,
+                        "parse_ok": "no",
+                        "row_count": 0,
+                        "total_available": 0,
+                        "date_span": "",
+                        "field_names": "",
+                        "schema_notes": err_txt,
+                    }
+                )
+                print(f"error\t{pid}\t{err_txt}")
+                print(f"error\t{pid}\t{err_txt}", file=sys.stderr)
+                av_http_failed = True
+                av_quota_short_circuit = True
+                av_failure_category = "server_http_error"
+                av_failure_reason = f"test-endpoints probe {pid} failed: {err_txt}"
+                av_quota_window = inspect_source_quota_window(
+                    paths["download_index"],
+                    "alpha_vantage",
+                    safe_cap=24,
+                    window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+                    url_substring="/query?",
+                )
+                continue
 
         if probe["method"] == "HEAD":
             if 0 < res["http_status"] < 400 and not res["error"]:
@@ -655,6 +822,19 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
             "notes": f"PRE-1 Option 3 schema-only endpoint probes: ok={ok_count}, failed={failed_count}, retained={retained_count}, requests_sent={requests_sent}",
         },
     )
+    if av_quota_window is None and (filter_sources is None or "alpha_vantage" in filter_sources):
+        av_quota_window = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=24,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
+    te_status = (
+        "failed"
+        if (av_server_quota_failed or av_http_failed)
+        else ("refused_av_quota_window" if av_quota_blocked else "ok")
+    )
     record = build_run_record_dict(
         segment="test-endpoints",
         argv=argv,
@@ -662,10 +842,39 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
         repo_root=paths["repo_root"],
         input_paths=[paths["source_registry"]],
         output_paths=[report_tsv, report_json],
-        summary={"probes_total": len(report_rows), "ok_count": ok_count, "failed_count": failed_count, "retained_count": retained_count, "requests_sent": requests_sent},
+        summary={
+            "status": te_status,
+            "probes_total": len(report_rows),
+            "ok_count": ok_count,
+            "failed_count": failed_count,
+            "retained_count": retained_count,
+            "requests_sent": requests_sent,
+            "av_failure_category": av_failure_category,
+            "av_failure_reason": av_failure_reason,
+            "av_quota_window": av_quota_window,
+        },
     )
     write_run_record(paths["run_records_dir"] / "test-endpoints_run_record.json", record)
     print(f"stage0_probes_summary\ttotal={len(report_rows)}\tok={ok_count}\tfailed={failed_count}\tretained={retained_count}\trequests_sent={requests_sent}")
+    if av_server_quota_failed or av_http_failed or av_quota_blocked:
+        fail_rc = 1 if (av_server_quota_failed or av_http_failed) else 2
+        write_error_run_record(
+            paths["run_records_dir"],
+            segment="test-endpoints",
+            argv=argv,
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            exit_code=fail_rc,
+            error_reason=av_failure_reason,
+            input_paths=[paths["source_registry"]],
+            extra_summary={
+                "failure_category": av_failure_category,
+                "requests_sent": requests_sent,
+                "av_quota_window": av_quota_window,
+            },
+        )
+        config["_error_record_written"] = True
+        return fail_rc
     return 0
 
 
@@ -1026,6 +1235,88 @@ def _compute_verify_pipeline_checks(paths, seed_text):
                     ref_ok = False
                     break
     checks["reference_lists_valid_ok"] = ref_ok
+
+    # Check #30: Zero-HTTP Alpha Vantage rolling-24h + server-cooldown + non-data JSON notice guard (pure temp fixture)
+    with tempfile.TemporaryDirectory(prefix="pai_av_qchk_") as qtmp:
+        q_root = Path(qtmp)
+        q_idx = q_root / "Download index.tsv"
+        for sec_i in range(23):
+            append_download_index_row(
+                q_idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=SIM{sec_i:02d}&apikey=REDACTED",
+                    "requested_at": f"2026-12-15 12:10:{sec_i:02d} +0800",
+                    "http_status": "200",
+                    "bytes": "120",
+                    "sha256": "a" * 64,
+                    "relative_path": "",
+                    "event_kind": "stage3_batch1_fetch",
+                    "notes": "sim prior burst",
+                },
+            )
+        for sec_i, (b_sz, n_tag) in enumerate(((1000, "ok1"), (1000, "ok2"), (0, "[QUOTA_NOTICE_DISCARDED]"))):
+            append_download_index_row(
+                q_idx,
+                {
+                    "source_id": "alpha_vantage",
+                    "redacted_url": f"https://www.alphavantage.co/query?function=SPLITS&symbol=NOW{sec_i:02d}&apikey=REDACTED",
+                    "requested_at": f"2026-12-16 09:04:3{sec_i} +0800",
+                    "http_status": "200",
+                    "bytes": str(b_sz),
+                    "sha256": "b" * 64 if b_sz > 0 else "",
+                    "relative_path": "",
+                    "event_kind": "stage4_locked_test_bookkeeping",
+                    "notes": n_tag,
+                },
+            )
+        q_blk = inspect_source_quota_window(
+            q_idx,
+            "alpha_vantage",
+            url_substring="/query?",
+            now_utc=datetime.datetime(2026, 12, 16, 2, 0, 0, tzinfo=datetime.timezone.utc),
+        )
+        q_rdy = inspect_source_quota_window(
+            q_idx,
+            "alpha_vantage",
+            url_substring="/query?",
+            now_utc=datetime.datetime(2026, 12, 16, 4, 11, 30, tzinfo=datetime.timezone.utc),
+        )
+        q_cd_idx = q_root / "Download_index_cd.tsv"
+        append_download_index_row(
+            q_cd_idx,
+            {
+                "source_id": "alpha_vantage",
+                "redacted_url": "https://www.alphavantage.co/query?function=SPLITS&symbol=CD0&apikey=REDACTED",
+                "requested_at": "2026-12-16 09:04:40 +0800",
+                "http_status": "200",
+                "bytes": "0",
+                "sha256": "",
+                "relative_path": "",
+                "event_kind": "stage4_locked_test_bookkeeping",
+                "notes": "[QUOTA_NOTICE_DISCARDED]",
+            },
+        )
+        q_cd = inspect_source_quota_window(
+            q_cd_idx,
+            "alpha_vantage",
+            url_substring="/query?",
+            now_utc=datetime.datetime(2026, 12, 16, 2, 0, 0, tzinfo=datetime.timezone.utc),
+        )
+        av_guard_ok = (
+            q_blk["effective_remaining"] == 0
+            and q_blk["rolling_24h_total_count"] == 26
+            and q_blk["window_status"] == "blocked_rolling_24h"
+            and q_rdy["effective_remaining"] == 21
+            and q_rdy["calls_expired_since_last_notice"] == 23
+            and q_rdy["window_status"] == "ready"
+            and q_cd["server_quota_cooldown_active"] is True
+            and q_cd["effective_remaining"] == 0
+            and q_cd["window_status"] == "blocked_server_quota_notice"
+            and bool(detect_alpha_vantage_non_data_notice({"Information": "Generic provider advisory"}))
+            and detect_alpha_vantage_non_data_notice({"Monthly Adjusted Time Series": {"2026-11-30": {}}}) == ""
+        )
+    checks["av_zero_http_quota_window_guard_ok"] = bool(av_guard_ok)
     return checks
 
 

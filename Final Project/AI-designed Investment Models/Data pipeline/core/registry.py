@@ -124,8 +124,17 @@ def check_data_fetch_allowed(row, will_write_raw_to_disk=True, origin_row=None):
     return reasons
 
 
-def check_daily_request_limit_available(row, index_path, *, url_substring="", pending_requests=1, now_utc=None):
-    """Checks `daily_request_limit` on a registry row against `Download index.tsv` UTC-day request counts. Returns refusal string if quota would be exceeded, else empty string. Pure given index state."""
+def check_daily_request_limit_available(
+    row,
+    index_path,
+    *,
+    url_substring="",
+    pending_requests=1,
+    now_utc=None,
+    window_hours=None,
+    safe_cap_override=None,
+):
+    """Checks `daily_request_limit` on a registry row against `Download index.tsv` UTC-day (and 24h rolling window for `alpha_vantage`) counts. Returns refusal string if quota would be exceeded, else empty string. Pure given index state."""
     if row is None:
         return "missing registry row for daily quota check"
     sid = (row.get("source_id") or "").strip() or "<unknown>"
@@ -138,11 +147,21 @@ def check_daily_request_limit_available(row, index_path, *, url_substring="", pe
         return f"{sid}: invalid daily_request_limit {limit_text!r}"
     if cap <= 0:
         return f"{sid}: daily_request_limit must be > 0, got {cap}"
-    from core.indexes import count_requests_in_utc_day
+    effective_cap = int(safe_cap_override) if safe_cap_override is not None else (24 if sid == "alpha_vantage" and cap >= 25 else cap)
+    effective_window = (24.0 if sid == "alpha_vantage" else 0.0) if window_hours is None else float(window_hours)
+    from core.indexes import format_quota_window_refusal_message, inspect_source_quota_window
 
-    used = count_requests_in_utc_day(index_path, sid, now_utc=now_utc, url_substring=url_substring)
-    if used + int(pending_requests) > cap:
-        return f"{sid}: UTC-day request limit reached ({used}/{cap} used, pending={pending_requests})"
+    quota_info = inspect_source_quota_window(
+        index_path,
+        sid,
+        safe_cap=effective_cap,
+        window_hours=effective_window,
+        url_substring=url_substring,
+        now_utc=now_utc,
+    )
+    need = int(pending_requests)
+    if quota_info["effective_remaining"] < need:
+        return format_quota_window_refusal_message(quota_info, needed_calls=need)
     return ""
 
 

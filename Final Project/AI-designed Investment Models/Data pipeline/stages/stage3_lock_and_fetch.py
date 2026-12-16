@@ -7,6 +7,7 @@ import datetime
 import json
 import math
 import socket
+import sys
 import time
 import urllib.parse
 from pathlib import Path
@@ -14,15 +15,19 @@ from pathlib import Path
 from core.fetch_guard import (
     DEFAULT_MIN_FREE_DISK_GB,
     compute_wait_seconds_reusing_fetch_pages,
+    detect_alpha_vantage_non_data_notice,
     detect_exhausted_allowance,
     fetch_url_bounded,
     load_fetch_pages_module,
     read_secret_at_runtime,
 )
 from core.indexes import (
+    ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
     append_dataset_index_row,
     append_download_index_row,
     count_requests_in_utc_day,
+    format_quota_window_refusal_message,
+    inspect_source_quota_window,
     redact_url_secrets,
 )
 from core.locks import (
@@ -33,13 +38,31 @@ from core.locks import (
     assert_not_frozen_overwrite,
 )
 from core.registry import check_data_fetch_allowed, load_source_registry
-from core.run_record import build_run_record_dict, sha256_file, write_run_record
+from core.run_record import build_run_record_dict, sha256_file, write_error_run_record, write_run_record
 from core.stratification import collapse_seven_dimension_strata, min_stratum_population_for_exact_split
 from core.streams import canonical_sort_records, make_named_rng
 from core.units import exact_decimal_round_half_up_count, format_safe_aggregate_summary
 
 STAGE3_MAX_BYTES = 20_000_000
 AV_DAILY_SAFE_CAP = 24  # Keeps 1-call safety margin beneath free 25 req/day limit
+
+
+def _print_av_quota_window_dry_run_lines(quota_info, *, needed_calls=2):
+    """Prints canonical zero-HTTP Alpha Vantage quota-window status lines for --dry-run inspection."""
+    need = int(needed_calls)
+    next_unlock = quota_info.get("next_2_calls_unlock_utc", "") if need >= 2 else quota_info.get("next_1_call_unlock_utc", "")
+    print(f"av_utc_day_used\t{quota_info['utc_day_total_count']}")
+    print(f"av_rolling_24h_used\t{quota_info['rolling_24h_total_count']}")
+    print(f"av_rolling_24h_accepted\t{quota_info['rolling_24h_accepted_count']}")
+    print(f"av_rolling_24h_quota_notices\t{quota_info['rolling_24h_quota_notices']}")
+    print(f"av_daily_used_today\t{quota_info['effective_used']}")
+    print(f"av_daily_remaining_today\t{quota_info['effective_remaining']}")
+    print(f"av_window_status\t{quota_info['window_status']}")
+    print(f"av_next_unlock_utc\t{next_unlock}")
+    print(f"av_prior_utc_burst_unlock_utc\t{quota_info['prior_utc_burst_unlock_utc']}")
+    print(f"av_remaining_after_prior_burst\t{quota_info['remaining_after_prior_burst']}")
+    print(f"av_full_window_unlock_utc\t{quota_info['full_window_unlock_utc']}")
+    print(f"av_ready_for_live_fetch\t{'yes' if quota_info['effective_remaining'] >= need else 'no'}")
 
 ENTITY_MASTER_COLUMNS = (
     "entity_id",
@@ -902,9 +925,17 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     """Stage 3 `fetch-batch-1`: resumable, retain-by-default free-source price & split collector (TWSE TWT49U + FMSRFK, and daily-capped free Alpha Vantage US; STRICTLY train_company only, ZERO individual prices printed)."""
     err = _check_gate1_config_present(config)
     if config.get("dry_run", False):
+        av_q = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
         print("segment\tfetch-batch-1\tmode\tdry-run")
         print(f"config_status\t{'valid_frozen_gate1' if not err else err}")
         print("planned_sources\ttwse_taiwan (TWT49U 2003..2026 + FMSRFK train draw), alpha_vantage (keep-private free <=24/day train draw)")
+        _print_av_quota_window_dry_run_lines(av_q, needed_calls=2)
         print("requests_sent\t0")
         return 0
     if err:
@@ -1012,10 +1043,17 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     us_skipped_reused_symbol_guard = 0
     us_av_calls_sent = 0
     av_stopped_quota = False
+    av_server_quota_error = False
+    av_server_http_error = False
+    av_failure_category = ""
+    av_failure_reason = ""
+    av_quota_window_start = None
+    last_fetch_error = ""
     offline_hit = ""
 
     def _paced_fetch(source_id, url, dest_path, min_pause, notes, secret_values=()):
-        nonlocal requests_sent, offline_hit
+        nonlocal requests_sent, offline_hit, last_fetch_error
+        last_fetch_error = ""
         if dest_path.is_file() and dest_path.stat().st_size > 0 and not overwrite:
             return "retained", 200, dest_path.stat().st_size, False
         host = urllib.parse.urlsplit(url).netloc.lower()
@@ -1031,28 +1069,27 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             timeout_seconds=45,
             secret_values=secret_values,
         )
-        err_msg = str(res.get("error") or "")
+        err_msg = str(res.get("error") or res.get("host_refusal") or "")
         if res.get("http_status") == 0 and ("Temporary failure in name resolution" in err_msg or "gaierror" in err_msg):
             offline_hit = f"{source_id}: {err_msg}"
+            last_fetch_error = err_msg
             return "offline", 0, 0, False
         last_by_host[host] = time.monotonic()
         requests_sent += 1
         exhausted = bool(res.get("allowance_exhausted"))
         notice_tag = " [QUOTA_NOTICE_DISCARDED]" if exhausted else ""
         if source_id == "alpha_vantage" and not exhausted and dest_path.is_file():
-            try:
-                _av_doc = json.loads(dest_path.read_text(encoding="utf-8", errors="replace"))
-            except (OSError, ValueError):
-                _av_doc = None
-            if (
-                isinstance(_av_doc, dict)
-                and "Monthly Adjusted Time Series" not in _av_doc
-                and "data" not in _av_doc
-                and any(k in _av_doc for k in ("Information", "Note"))
-            ):
+            notice_err = detect_alpha_vantage_non_data_notice(dest_path.read_bytes())
+            if notice_err:
                 dest_path.unlink(missing_ok=True)
                 exhausted = True
+                err_msg = notice_err
                 notice_tag = " [QUOTA_NOTICE_DISCARDED]"
+        if exhausted:
+            last_fetch_error = err_msg or str(res.get("allowance_exhausted") or "Alpha Vantage quota notice")
+        elif err_msg:
+            last_fetch_error = err_msg
+        err_tag = f" [ERROR:{last_fetch_error}]" if (last_fetch_error and not exhausted) else ""
         append_download_index_row(
             paths["download_index"],
             {
@@ -1064,7 +1101,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 "relative_path": str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
                 "event_kind": "stage3_batch1_fetch",
                 "replaces_sha256": "",
-                "notes": f"{notes}{notice_tag}",
+                "notes": f"{notes}{notice_tag}{err_tag}",
             },
             secret_values=secret_values,
         )
@@ -1129,14 +1166,19 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                         pass
             tw_companies_processed += 1
 
-    # Phase C: Alpha Vantage Drawn Training-Side US Monthly Adjusted + Splits (free <= 24 API calls/day guard!)
+    # Phase C: Alpha Vantage Drawn Training-Side US Monthly Adjusted + Splits (free <= 24 API calls/rolling-24h guard!)
     adaptive_splits = bool(config.get("adaptive_splits", False))
     us_splits_calls_saved = 0
     us_provider_no_data_skipped = 0
     if do_us and max_us_companies > 0:
-        used_today = count_requests_in_utc_day(
-            paths["download_index"], "alpha_vantage", url_substring="/query?"
+        av_quota_window_start = inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
         )
+        av_remaining_live = av_quota_window_start["effective_remaining"]
         em_syms_by_eid = {
             str(em_r.get("entity_id") or "").strip(): _extract_row_symbols(em_r)
             for em_r in entity_master_rows
@@ -1170,8 +1212,15 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             needed = (0 if (adj_dest.is_file() and adj_dest.stat().st_size > 0 and not overwrite) else 1) + (
                 0 if (spl_dest.is_file() and spl_dest.stat().st_size > 0 and not overwrite) else 1
             )
-            if used_today + needed > AV_DAILY_SAFE_CAP:
+            if av_remaining_live < needed:
                 av_stopped_quota = True
+                if us_av_calls_sent == 0 and us_companies_fetched == 0:
+                    av_failure_category = "pre_flight_quota_window_blocked"
+                    av_failure_reason = format_quota_window_refusal_message(
+                        av_quota_window_start,
+                        needed_calls=needed,
+                        context="fetch-batch-1",
+                    )
                 break
             if av_key is None:
                 av_key = read_secret_at_runtime(paths["secrets_dir"], registry["alpha_vantage"]["secret_file_name"])
@@ -1187,16 +1236,26 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
             )
             if adj_action == "offline":
                 print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                print(f"error\toffline_dns_failure\t{offline_hit}", file=sys.stderr)
+                config["_last_error_reason"] = f"offline_dns_failure: {offline_hit}"
                 return 1
             if adj_action == "fetched":
-                used_today += 1
+                av_remaining_live = max(0, av_remaining_live - 1)
                 us_av_calls_sent += 1
             if adj_exhausted:
                 av_stopped_quota = True
+                av_server_quota_error = True
+                av_failure_category = "server_quota_notice"
+                av_failure_reason = (
+                    f"fetch-batch-1 hit Alpha Vantage server quota notice on monthly_adj after {us_av_calls_sent} AV call(s) "
+                    f"({us_companies_fetched} US companies completed): {last_fetch_error}"
+                )
                 break
-            if adj_action == "fetched" and (adj_status != 200 or not adj_dest.is_file()):
-                us_provider_no_data_skipped += 1
-                continue
+            if adj_action == "fetched" and (adj_status != 200 or last_fetch_error or not adj_dest.is_file()):
+                av_server_http_error = True
+                av_failure_category = "server_http_error"
+                av_failure_reason = f"fetch-batch-1 AV monthly_adj failed: status={adj_status} err={last_fetch_error or 'missing_file'}"
+                break
 
             spl_cached = spl_dest.is_file() and spl_dest.stat().st_size > 0 and not overwrite
             fetch_spl_http = not spl_cached
@@ -1220,12 +1279,25 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 )
                 if spl_action == "offline":
                     print(f"stopped\toffline_dns_failure\t{offline_hit}")
+                    print(f"error\toffline_dns_failure\t{offline_hit}", file=sys.stderr)
+                    config["_last_error_reason"] = f"offline_dns_failure: {offline_hit}"
                     return 1
                 if spl_action == "fetched":
-                    used_today += 1
+                    av_remaining_live = max(0, av_remaining_live - 1)
                     us_av_calls_sent += 1
                 if spl_exhausted:
                     av_stopped_quota = True
+                    av_server_quota_error = True
+                    av_failure_category = "server_quota_notice"
+                    av_failure_reason = (
+                        f"fetch-batch-1 hit Alpha Vantage server quota notice on splits after {us_av_calls_sent} AV call(s) "
+                        f"({us_companies_fetched} US companies completed): {last_fetch_error}"
+                    )
+                    break
+                if spl_action == "fetched" and (spl_status != 200 or last_fetch_error or not spl_dest.is_file()):
+                    av_server_http_error = True
+                    av_failure_category = "server_http_error"
+                    av_failure_reason = f"fetch-batch-1 AV splits failed: status={spl_status} err={last_fetch_error or 'missing_file'}"
                     break
 
             fetched_this_run += 1
@@ -1243,9 +1315,33 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         config.get("decisions", {}).get("G1-05_locked_split", {}).get("master_seed")
         or config.get("seed", "20261211")
     )
+    av_quota_window_after = (
+        inspect_source_quota_window(
+            paths["download_index"],
+            "alpha_vantage",
+            safe_cap=AV_DAILY_SAFE_CAP,
+            window_hours=ALPHA_VANTAGE_ROLLING_WINDOW_HOURS,
+            url_substring="/query?",
+        )
+        if do_us
+        else None
+    )
+    b1_status = (
+        "failed_av_server_quota_notice"
+        if av_server_quota_error
+        else (
+            "failed_av_http_error"
+            if av_server_http_error
+            else (
+                "refused_av_quota_window"
+                if av_failure_category == "pre_flight_quota_window_blocked"
+                else ("ok_quota_guarded" if av_stopped_quota else "ok")
+            )
+        )
+    )
     summary = {
         "segment": "fetch-batch-1",
-        "status": "ok_quota_guarded" if av_stopped_quota else "ok",
+        "status": b1_status,
         "tw_twt49u_fetched": tw_twt_fetched,
         "tw_twt49u_retained": tw_twt_retained,
         "tw_companies_processed": tw_companies_processed,
@@ -1260,6 +1356,9 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         "us_provider_no_data_skipped": us_provider_no_data_skipped,
         "adaptive_splits": adaptive_splits,
         "av_stopped_daily_cap": str(av_stopped_quota),
+        "av_failure_category": av_failure_category,
+        "av_failure_reason": av_failure_reason,
+        "av_quota_window_after": av_quota_window_after,
         "locked_test_companies_touched": disk_lock_audit["locked_test_companies_touched"],
         "unknown_symbols_on_disk": disk_lock_audit["unknown_symbols_on_disk"],
         "dynamically_counted_tw_companies_on_disk": disk_lock_audit["tw_companies_on_disk"],
@@ -1285,7 +1384,35 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         summary=summary,
     )
     write_run_record(paths["run_records_dir"] / "fetch_batch_1_run_record.json", rec)
-    print(format_safe_aggregate_summary(summary))
+    print(format_safe_aggregate_summary({k: v for k, v in summary.items() if k != "av_quota_window_after"}))
+    if b1_status in ("failed_av_server_quota_notice", "failed_av_http_error", "refused_av_quota_window"):
+        fail_rc = 2 if av_failure_category == "pre_flight_quota_window_blocked" else 1
+        tag = "refused" if fail_rc == 2 else "error"
+        print(f"{tag}\t{av_failure_reason}", file=sys.stderr)
+        config["_last_error_reason"] = av_failure_reason
+        config["_last_error_category"] = av_failure_category
+        config["_last_error_details"] = {
+            "failure_category": av_failure_category,
+            "av_quota_window": av_quota_window_after,
+            "requests_sent": requests_sent,
+            "us_av_calls_sent_now": us_av_calls_sent,
+            "us_companies_fetched_now": us_companies_fetched,
+        }
+        if not config.get("_suppress_error_run_record", False):
+            write_error_run_record(
+                paths["run_records_dir"],
+                segment="fetch-batch-1",
+                argv=argv,
+                seed_text=master_seed,
+                repo_root=paths["repo_root"],
+                exit_code=fail_rc,
+                error_reason=av_failure_reason,
+                parameters_file=g1_param_path if g1_param_path.is_file() else None,
+                input_paths=tuple(p for p in (batch1_path, nested_train_path) if p.is_file()),
+                extra_summary=config["_last_error_details"],
+            )
+            config["_error_record_written"] = True
+        return fail_rc
     return 0
 
 
