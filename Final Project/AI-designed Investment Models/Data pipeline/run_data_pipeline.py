@@ -33,6 +33,7 @@ from stages.stage3_align import run_align_entries
 from stages.stage3_evaluate import run_evaluate_value
 from stages.stage3_lock_and_fetch import run_draw_samples, run_fetch_batch_1, run_lock_splits
 from stages.stage4_scale_up import run_draw_samples_stage4, run_scale_up_fetch
+from stages.stage5_analyze_gaps import run_analyze_gaps
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -226,6 +227,8 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
         return run_evaluate_value(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "scale-up-fetch":
         return run_scale_up_fetch(paths, config, argv, confirm_fn=confirm_fn)
+    if segment_name == "analyze-gaps":
+        return run_analyze_gaps(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)
     if segment_name == "replay-run":

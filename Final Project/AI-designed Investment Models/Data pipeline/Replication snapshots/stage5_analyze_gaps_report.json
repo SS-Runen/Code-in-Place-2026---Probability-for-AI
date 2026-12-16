@@ -1,0 +1,5451 @@
+{
+  "cross_market_confounding_and_asymmetry_audit": {
+    "adhoc_open_q1_hazard_stress_test": {
+      "exchange_confounding_macro_test": {
+        "gpr_home_country_index": {
+          "delta_macro_net_of_exchange": 0.0001442533652224135,
+          "is_tw_only": {
+            "joint_gain": 0.004145565096068192,
+            "m_gain": -8.034380684979288e-05,
+            "w_gain": 0.004225908902917987
+          },
+          "is_tw_plus_within_economy_z": {
+            "joint_gain": 0.0042898184612906055,
+            "m_gain": 3.158335795922142e-05,
+            "w_gain": 0.004258235103331387
+          },
+          "n_test": 7285,
+          "n_train": 12656,
+          "raw_level_only": {
+            "joint_gain": 0.003240651702275433,
+            "m_gain": -8.281898431949847e-05,
+            "w_gain": 0.003323470686594933
+          },
+          "status": "ok",
+          "within_economy_z_only": {
+            "joint_gain": 0.00014816167658175645,
+            "m_gain": 0.00011169140866410345,
+            "w_gain": 3.647026791765153e-05
+          }
+        },
+        "imf_current_account_gdp": {
+          "delta_macro_net_of_exchange": 0.01010545794585479,
+          "is_tw_only": {
+            "joint_gain": 0.0045571780681779115,
+            "m_gain": -9.163967563725874e-05,
+            "w_gain": 0.004648817743815172
+          },
+          "is_tw_plus_within_economy_z": {
+            "joint_gain": 0.014662636014032702,
+            "m_gain": 0.00036739303405963346,
+            "w_gain": 0.014295242979973071
+          },
+          "n_test": 7285,
+          "n_train": 12889,
+          "raw_level_only": {
+            "joint_gain": 0.012124597979308387,
+            "m_gain": 4.971408060322895e-05,
+            "w_gain": 0.01207488389870516
+          },
+          "status": "ok",
+          "within_economy_z_only": {
+            "joint_gain": 0.010234917405961823,
+            "m_gain": 0.00045960551759794717,
+            "w_gain": 0.009775311888363877
+          }
+        },
+        "imf_gov_debt_gdp": {
+          "delta_macro_net_of_exchange": 0.010440216365733366,
+          "is_tw_only": {
+            "joint_gain": 0.003415944998622199,
+            "m_gain": -0.00010104516905849642,
+            "w_gain": 0.0035169901676806955
+          },
+          "is_tw_plus_within_economy_z": {
+            "joint_gain": 0.013856161364355565,
+            "m_gain": -0.00011482990079565001,
+            "w_gain": 0.013970991265151216
+          },
+          "n_test": 7232,
+          "n_train": 12658,
+          "raw_level_only": {
+            "joint_gain": 0.0009335857244013346,
+            "m_gain": -0.00011816433158314458,
+            "w_gain": 0.0010517500559844809
+          },
+          "status": "ok",
+          "within_economy_z_only": {
+            "joint_gain": 0.010084005566084667,
+            "m_gain": -1.1305058276132783e-05,
+            "w_gain": 0.0100953106243608
+          }
+        }
+      },
+      "heavy_tail_ratio_form_test": {
+        "book_to_market": {
+          "n_test": 6183,
+          "n_train": 9653,
+          "raw_level": {
+            "joint_gain": 6.621855671146478e-05,
+            "m_gain": 0.0004317944804547651,
+            "w_gain": -0.0003655759237432986
+          },
+          "status": "ok",
+          "train_p01": 0.08330592,
+          "train_p99": 3.2774189599999533,
+          "train_winsor_p01_p99": {
+            "joint_gain": -0.0019630482722090598,
+            "m_gain": 0.0005235863383027346,
+            "w_gain": -0.002486634610511794
+          },
+          "within_month_rank": {
+            "joint_gain": 0.00041341793933893234,
+            "m_gain": 8.85023672352823e-05,
+            "w_gain": 0.0003249155721036493
+          }
+        },
+        "earnings_yield": {
+          "n_test": 5036,
+          "n_train": 7561,
+          "raw_level": {
+            "joint_gain": 0.0007007124835142911,
+            "m_gain": -3.6899944913024704e-05,
+            "w_gain": 0.0007376124284273152
+          },
+          "status": "ok",
+          "train_p01": -0.17572279999999998,
+          "train_p99": 0.3136681999999995,
+          "train_winsor_p01_p99": {
+            "joint_gain": 0.0011633637478699194,
+            "m_gain": 0.00029889095215245427,
+            "w_gain": 0.0008644727957174647
+          },
+          "within_month_rank": {
+            "joint_gain": 0.0033725486810151067,
+            "m_gain": 0.0001265094532825095,
+            "w_gain": 0.003246039227732598
+          }
+        },
+        "operating_margin": {
+          "n_test": 504,
+          "n_train": 1207,
+          "raw_level": {
+            "joint_gain": -0.57980325884747,
+            "m_gain": 6.813931098955734e-05,
+            "w_gain": -0.5798713981584596
+          },
+          "status": "ok",
+          "train_p01": -11.225058,
+          "train_p99": 0.588138,
+          "train_winsor_p01_p99": {
+            "joint_gain": 0.006363966710068744,
+            "m_gain": 8.109244399803128e-06,
+            "w_gain": 0.006355857465668939
+          },
+          "within_month_rank": {
+            "joint_gain": 0.07123618579214915,
+            "m_gain": 3.7664932310098366e-06,
+            "w_gain": 0.07123241929891812
+          }
+        },
+        "trailing_12m_div_yield": {
+          "n_test": 6607,
+          "n_train": 11993,
+          "raw_level": {
+            "joint_gain": 0.0013876115008503974,
+            "m_gain": 9.299804677645035e-05,
+            "w_gain": 0.0012946134540739484
+          },
+          "status": "ok",
+          "train_p01": 0.0,
+          "train_p99": 0.1329572,
+          "train_winsor_p01_p99": {
+            "joint_gain": 0.014450996709018742,
+            "m_gain": 8.44688330311455e-05,
+            "w_gain": 0.014366527875987595
+          },
+          "within_month_rank": {
+            "joint_gain": 0.018413768787365718,
+            "m_gain": 8.290927973090051e-05,
+            "w_gain": 0.018330859507634814
+          }
+        }
+      },
+      "n_test_companies": 67,
+      "n_test_rows": 7285,
+      "n_train_companies": 101,
+      "n_train_rows": 13064,
+      "scope_qualifier": "Ad-hoc independent open-Q1(2018-12) company split (folds 1-3 train -> folds 4-5 test) data-quality hazard stress test ONLY (zero locked test, zero 2019-2022 values, zero final PAI predictor/model selection).",
+      "status": "ok"
+    },
+    "cross_market_asymmetries": {
+      "authentic_heavy_tail_counts": {
+        "asset_turnover_lt_0": 15,
+        "book_to_market_gt_10": 22,
+        "gross_profitability_gt_2": 61,
+        "operating_margin_lt_m5": 53,
+        "roe_abs_gt_5": 10,
+        "tw_div_yield_gt_0_5": 0,
+        "us_div_yield_gt_0_5": 26
+      },
+      "earnings_yield_mnar_truncation": {
+        "tw_book_to_market_missing_rate": 0.12208600647907009,
+        "tw_missing_rate": 0.322238455186432,
+        "tw_neg_rows": 0,
+        "tw_total_rows": 15743,
+        "tw_valid_rows": 10670,
+        "us_missing_rate": 0.5816326530612245,
+        "us_neg_rows": 593,
+        "us_total_rows": 4606,
+        "us_valid_rows": 1927
+      }
+    },
+    "exchange_confounded_shared_columns": [
+      {
+        "column": "imf_gov_revenue_gdp",
+        "r_with_is_tw": -0.954665,
+        "ranges_disjoint": true,
+        "tw_max": 18.4273,
+        "tw_min": 15.0462,
+        "tw_n": 15743,
+        "tw_p01": 15.0462,
+        "tw_p50": 16.0937,
+        "tw_p99": 18.4273,
+        "us_max": 47.0248,
+        "us_min": 28.2218,
+        "us_n": 4147,
+        "us_p01": 28.2218,
+        "us_p50": 30.8529,
+        "us_p99": 46.4491
+      },
+      {
+        "column": "imf_gdp_per_capita_usd",
+        "r_with_is_tw": -0.926192,
+        "ranges_disjoint": false,
+        "tw_max": 25102.09,
+        "tw_min": 14040.6,
+        "tw_n": 15743,
+        "tw_p01": 14040.6,
+        "tw_p50": 20838.59,
+        "tw_p99": 25102.09,
+        "us_max": 60292.98,
+        "us_min": 19629.58,
+        "us_n": 4431,
+        "us_p01": 21624.24,
+        "us_p50": 48470.55,
+        "us_p99": 60292.98
+      },
+      {
+        "column": "imf_gov_debt_gdp",
+        "r_with_is_tw": -0.918746,
+        "ranges_disjoint": true,
+        "tw_max": 39.2,
+        "tw_min": 32.1,
+        "tw_n": 15743,
+        "tw_p01": 32.1,
+        "tw_p50": 35.9,
+        "tw_p99": 39.2,
+        "us_max": 107.5,
+        "us_min": 53.5,
+        "us_n": 4147,
+        "us_p01": 53.5,
+        "us_p50": 95.7,
+        "us_p99": 107.5
+      },
+      {
+        "column": "imf_current_account_gdp",
+        "r_with_is_tw": 0.880286,
+        "ranges_disjoint": true,
+        "tw_max": 14.0,
+        "tw_min": 4.0,
+        "tw_n": 15743,
+        "tw_p01": 4.0,
+        "tw_p50": 8.9,
+        "tw_p99": 14.0,
+        "us_max": 3.3,
+        "us_min": -5.8,
+        "us_n": 4431,
+        "us_p01": -5.8,
+        "us_p50": -2.7,
+        "us_p99": 2.3
+      },
+      {
+        "column": "gpr_home_country_index",
+        "r_with_is_tw": -0.849741,
+        "ranges_disjoint": false,
+        "tw_max": 0.209,
+        "tw_min": 0.0,
+        "tw_n": 15743,
+        "tw_p01": 0.0038,
+        "tw_p50": 0.026,
+        "tw_p99": 0.1641,
+        "us_max": 13.229,
+        "us_min": 0.0565,
+        "us_n": 4198,
+        "us_p01": 0.8201,
+        "us_p50": 2.0432,
+        "us_p99": 7.8901
+      },
+      {
+        "column": "home_10y_yield",
+        "r_with_is_tw": -0.694902,
+        "ranges_disjoint": false,
+        "tw_max": 2.97,
+        "tw_min": 0.66,
+        "tw_n": 15743,
+        "tw_p01": 0.68,
+        "tw_p50": 1.47,
+        "tw_p99": 2.85,
+        "us_max": 6.66,
+        "us_min": 0.6112,
+        "us_n": 4390,
+        "us_p01": 1.361873,
+        "us_p50": 3.0,
+        "us_p99": 6.262199999999993
+      },
+      {
+        "column": "imf_gov_balance_gdp",
+        "r_with_is_tw": 0.652236,
+        "ranges_disjoint": false,
+        "tw_max": 0.1,
+        "tw_min": -4.3,
+        "tw_n": 15743,
+        "tw_p01": -4.3,
+        "tw_p50": -0.9,
+        "tw_p99": 0.1,
+        "us_max": 0.2,
+        "us_min": -13.2,
+        "us_n": 4147,
+        "us_p01": -13.2,
+        "us_p50": -4.4,
+        "us_p99": -0.5
+      }
+    ]
+  },
+  "d02_v2_readiness_diagnostics": {
+    "family_quantile_profiles_p01_p50_p99": [
+      {
+        "columns": [
+          {
+            "column": "cbpol_rate",
+            "heavy_tail_flag": false,
+            "n_valid": 4431,
+            "p01": 0.05,
+            "p50": 0.875,
+            "p99": 6.5
+          }
+        ],
+        "family_id": "policy_short_rates",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "us_yield_curve_10y_3m",
+            "heavy_tail_flag": false,
+            "n_valid": 4157,
+            "p01": -0.52,
+            "p50": 1.97,
+            "p99": 3.67
+          },
+          {
+            "column": "us_10y_cmt_yield",
+            "heavy_tail_flag": false,
+            "n_valid": 4157,
+            "p01": 1.53,
+            "p50": 2.93,
+            "p99": 6.28
+          }
+        ],
+        "family_id": "long_rates_yield_curve",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "imf_cpi_annual_pct",
+            "heavy_tail_flag": false,
+            "n_valid": 20174,
+            "p01": -0.9,
+            "p50": 1.4,
+            "p99": 3.8
+          }
+        ],
+        "family_id": "inflation",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "bis_credit_priv_gdp_adj_a",
+            "heavy_tail_flag": false,
+            "n_valid": 4431,
+            "p01": 133.1,
+            "p50": 153.1,
+            "p99": 172.0
+          },
+          {
+            "column": "bis_credit_gap_adj_a",
+            "heavy_tail_flag": false,
+            "n_valid": 4321,
+            "p01": -17.2503,
+            "p50": -6.6822,
+            "p99": 11.6378
+          }
+        ],
+        "family_id": "private_household_credit",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "imf_gov_debt_gdp",
+            "heavy_tail_flag": false,
+            "n_valid": 19890,
+            "p01": 32.1,
+            "p50": 36.7,
+            "p99": 107.5
+          }
+        ],
+        "family_id": "gov_debt_gdp",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "us_rdpi_12m_pct",
+            "heavy_tail_flag": false,
+            "n_valid": 4157,
+            "p01": -2.3794,
+            "p50": 2.7088,
+            "p99": 5.6408
+          },
+          {
+            "column": "us_corp_profits_12m_pct",
+            "heavy_tail_flag": true,
+            "n_valid": 4157,
+            "p01": -31.0755,
+            "p50": 4.4546,
+            "p99": 48.8083
+          }
+        ],
+        "family_id": "income_consumption_profits",
+        "heavy_tail_form_review_needed": true,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "bis_real_eer_broad",
+            "heavy_tail_flag": false,
+            "n_valid": 20174,
+            "p01": 80.69,
+            "p50": 93.86,
+            "p99": 109.09700000000004
+          },
+          {
+            "column": "imf_current_account_gdp",
+            "heavy_tail_flag": false,
+            "n_valid": 20174,
+            "p01": -5.8,
+            "p50": 8.3,
+            "p99": 14.0
+          }
+        ],
+        "family_id": "housing_trade_money_fx",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "real_2025_usd_mcap_fx",
+            "heavy_tail_flag": true,
+            "n_valid": 17507,
+            "p01": 6844254.1197999995,
+            "p50": 248934462.32,
+            "p99": 23979615336.496334
+          },
+          {
+            "column": "book_to_market",
+            "heavy_tail_flag": true,
+            "n_valid": 15836,
+            "p01": 0.07659229999999999,
+            "p50": 0.8,
+            "p99": 2.941176
+          }
+        ],
+        "family_id": "size_valuation",
+        "heavy_tail_form_review_needed": true,
+        "level": "company",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "operating_margin",
+            "heavy_tail_flag": true,
+            "n_valid": 1711,
+            "p01": -16.423319399999993,
+            "p50": 0.077458,
+            "p99": 0.525074
+          },
+          {
+            "column": "roa",
+            "heavy_tail_flag": true,
+            "n_valid": 2050,
+            "p01": -1.071465,
+            "p50": 0.0164015,
+            "p99": 0.249844
+          }
+        ],
+        "family_id": "profitability",
+        "heavy_tail_form_review_needed": true,
+        "level": "company",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "capex_to_assets",
+            "heavy_tail_flag": false,
+            "n_valid": 1510,
+            "p01": 0.000222,
+            "p50": 0.0257965,
+            "p99": 0.1741678300000006
+          }
+        ],
+        "family_id": "investment",
+        "heavy_tail_form_review_needed": false,
+        "level": "company",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "debt_ex_op_lease_to_assets_ex_rou",
+            "heavy_tail_flag": false,
+            "n_valid": 1525,
+            "p01": 0.010302,
+            "p50": 0.220174,
+            "p99": 0.493338
+          }
+        ],
+        "family_id": "debt_leverage",
+        "heavy_tail_form_review_needed": false,
+        "level": "company",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "trailing_12m_div_yield",
+            "heavy_tail_flag": true,
+            "n_valid": 18600,
+            "p01": 0.0,
+            "p50": 0.016300500000000002,
+            "p99": 0.13752713999999966
+          }
+        ],
+        "family_id": "shares_payouts",
+        "heavy_tail_form_review_needed": true,
+        "level": "company",
+        "origin": "stage3_registry"
+      },
+      {
+        "columns": [
+          {
+            "column": "home_credit_spread",
+            "heavy_tail_flag": false,
+            "n_valid": 19840,
+            "p01": -0.098,
+            "p50": 0.198,
+            "p99": 0.7
+          },
+          {
+            "column": "wg_baa_aaa_spread",
+            "heavy_tail_flag": false,
+            "n_valid": 20349,
+            "p01": 0.57,
+            "p50": 0.92,
+            "p99": 3.09
+          }
+        ],
+        "family_id": "credit_spreads_stage4",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "home_short_rate",
+            "heavy_tail_flag": true,
+            "n_valid": 20174,
+            "p01": 0.02,
+            "p50": 0.387,
+            "p99": 5.09
+          },
+          {
+            "column": "home_10y_yield",
+            "heavy_tail_flag": false,
+            "n_valid": 20133,
+            "p01": 0.7,
+            "p50": 1.6,
+            "p99": 5.24
+          },
+          {
+            "column": "home_yield_curve",
+            "heavy_tail_flag": false,
+            "n_valid": 20133,
+            "p01": -0.21,
+            "p50": 0.97,
+            "p99": 3.42
+          }
+        ],
+        "family_id": "home_yield_curve_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "home_m2_12m_pct",
+            "heavy_tail_flag": false,
+            "n_valid": 19900,
+            "p01": 1.35,
+            "p50": 5.54,
+            "p99": 9.6606
+          }
+        ],
+        "family_id": "home_m2_stage4",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "epu_global_index",
+            "heavy_tail_flag": false,
+            "n_valid": 20349,
+            "p01": 54.58,
+            "p50": 117.9431,
+            "p99": 245.6771
+          },
+          {
+            "column": "gpr_home_country_index",
+            "heavy_tail_flag": true,
+            "n_valid": 19941,
+            "p01": 0.0039,
+            "p50": 0.0343,
+            "p99": 3.8405
+          }
+        ],
+        "family_id": "uncertainty_epu_gpr_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "ecb_ciss_monthly",
+            "heavy_tail_flag": false,
+            "n_valid": 20349,
+            "p01": 0.002569,
+            "p50": 0.102645,
+            "p99": 0.882599
+          },
+          {
+            "column": "oecd_cli_index",
+            "heavy_tail_flag": false,
+            "n_valid": 4198,
+            "p01": 95.0005,
+            "p50": 100.1037,
+            "p99": 102.1464
+          }
+        ],
+        "family_id": "oecd_ecb_stress_stage4",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "kf_home_mkt_rf",
+            "heavy_tail_flag": true,
+            "n_valid": 19900,
+            "p01": -15.79,
+            "p50": 1.15,
+            "p99": 13.95
+          },
+          {
+            "column": "shiller_cape",
+            "heavy_tail_flag": false,
+            "n_valid": 20349,
+            "p01": 14.9819,
+            "p50": 25.6442,
+            "p99": 33.3073
+          }
+        ],
+        "family_id": "academic_factors_cape_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "home_cb_balance_sheet_12m_pct",
+            "heavy_tail_flag": true,
+            "n_valid": 19307,
+            "p01": -6.86,
+            "p50": 6.09,
+            "p99": 113.9671
+          }
+        ],
+        "family_id": "cb_liquidity_fx_fiscal_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "tw_fx_deposits_12m_pct",
+            "heavy_tail_flag": false,
+            "n_valid": 15743,
+            "p01": -3.02,
+            "p50": 11.41,
+            "p99": 29.2
+          }
+        ],
+        "family_id": "tw_fx_deposits_stage4",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "us_treasury_deficit_outlay_pct",
+            "heavy_tail_flag": false,
+            "n_valid": 839,
+            "p01": 10.8334,
+            "p50": 16.646,
+            "p99": 21.0728
+          }
+        ],
+        "family_id": "us_treasury_mts_stage4",
+        "heavy_tail_form_review_needed": false,
+        "level": "economy",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "book_to_market",
+            "heavy_tail_flag": true,
+            "n_valid": 15836,
+            "p01": 0.07659229999999999,
+            "p50": 0.8,
+            "p99": 2.941176
+          },
+          {
+            "column": "earnings_yield",
+            "heavy_tail_flag": true,
+            "n_valid": 12597,
+            "p01": -0.18022132000000002,
+            "p50": 0.063694,
+            "p99": 0.308642
+          }
+        ],
+        "family_id": "tw_us_valuation_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "company",
+        "origin": "stage4_newly_aligned"
+      },
+      {
+        "columns": [
+          {
+            "column": "gross_profitability",
+            "heavy_tail_flag": true,
+            "n_valid": 1392,
+            "p01": -0.014169,
+            "p50": 0.330075,
+            "p99": 8.250964
+          },
+          {
+            "column": "roe",
+            "heavy_tail_flag": true,
+            "n_valid": 2040,
+            "p01": -2.3566686,
+            "p50": 0.054519,
+            "p99": 2.027764
+          },
+          {
+            "column": "revenue_growth_12m",
+            "heavy_tail_flag": true,
+            "n_valid": 1978,
+            "p01": -0.835341,
+            "p50": 0.069315,
+            "p99": 2.883041
+          }
+        ],
+        "family_id": "sec_profitability_growth_stage4",
+        "heavy_tail_form_review_needed": true,
+        "level": "company",
+        "origin": "stage4_newly_aligned"
+      }
+    ],
+    "group_vif_collinearity_audit": [
+      {
+        "columns": [
+          "home_credit_spread",
+          "wg_baa_aaa_spread",
+          "home_short_rate",
+          "home_10y_yield",
+          "home_yield_curve",
+          "home_m2_12m_pct",
+          "epu_global_index",
+          "gpr_home_country_index",
+          "ecb_ciss_monthly",
+          "kf_home_mkt_rf",
+          "shiller_cape",
+          "home_cb_balance_sheet_12m_pct"
+        ],
+        "exact_collinear_columns": [
+          "home_short_rate",
+          "home_10y_yield",
+          "home_yield_curve"
+        ],
+        "group_id": "stage4_global_macro_overlap",
+        "has_vif_ge_10": true,
+        "has_vif_ge_5": true,
+        "max_vif": 1000000000000.0,
+        "n_complete_rows": 19247,
+        "vif_by_column": {
+          "ecb_ciss_monthly": 6.5346,
+          "epu_global_index": 3.0216,
+          "gpr_home_country_index": 3.0443,
+          "home_10y_yield": 1000000000000.0,
+          "home_cb_balance_sheet_12m_pct": 1.5202,
+          "home_credit_spread": 1.3687,
+          "home_m2_12m_pct": 1.4644,
+          "home_short_rate": 1000000000000.0,
+          "home_yield_curve": 1000000000000.0,
+          "kf_home_mkt_rf": 1.0728,
+          "shiller_cape": 3.7064,
+          "wg_baa_aaa_spread": 4.4047
+        }
+      },
+      {
+        "columns": [
+          "home_short_rate",
+          "home_10y_yield",
+          "home_yield_curve"
+        ],
+        "exact_collinear_columns": [
+          "home_short_rate",
+          "home_10y_yield",
+          "home_yield_curve"
+        ],
+        "group_id": "stage4_newly_aligned|home_yield_curve_stage4",
+        "has_vif_ge_10": true,
+        "has_vif_ge_5": true,
+        "max_vif": 1000000000000.0,
+        "n_complete_rows": 20133,
+        "vif_by_column": {
+          "home_10y_yield": 1000000000000.0,
+          "home_short_rate": 1000000000000.0,
+          "home_yield_curve": 1000000000000.0
+        }
+      },
+      {
+        "columns": [
+          "book_to_market",
+          "earnings_yield"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|tw_us_valuation_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 2.2847,
+        "n_complete_rows": 12587,
+        "vif_by_column": {
+          "book_to_market": 2.2847,
+          "earnings_yield": 2.2847
+        }
+      },
+      {
+        "columns": [
+          "ecb_ciss_monthly",
+          "oecd_cli_index"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|oecd_ecb_stress_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.8804,
+        "n_complete_rows": 4198,
+        "vif_by_column": {
+          "ecb_ciss_monthly": 1.8804,
+          "oecd_cli_index": 1.8804
+        }
+      },
+      {
+        "columns": [
+          "operating_margin",
+          "roa"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|profitability",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0824,
+        "n_complete_rows": 1675,
+        "vif_by_column": {
+          "operating_margin": 1.0824,
+          "roa": 1.0824
+        }
+      },
+      {
+        "columns": [
+          "bis_credit_priv_gdp_adj_a",
+          "bis_credit_gap_adj_a"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|private_household_credit",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.074,
+        "n_complete_rows": 4321,
+        "vif_by_column": {
+          "bis_credit_gap_adj_a": 1.074,
+          "bis_credit_priv_gdp_adj_a": 1.074
+        }
+      },
+      {
+        "columns": [
+          "us_yield_curve_10y_3m",
+          "us_10y_cmt_yield"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|long_rates_yield_curve",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0505,
+        "n_complete_rows": 4157,
+        "vif_by_column": {
+          "us_10y_cmt_yield": 1.0505,
+          "us_yield_curve_10y_3m": 1.0505
+        }
+      },
+      {
+        "columns": [
+          "bis_real_eer_broad",
+          "imf_current_account_gdp"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|housing_trade_money_fx",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0279,
+        "n_complete_rows": 20174,
+        "vif_by_column": {
+          "bis_real_eer_broad": 1.0279,
+          "imf_current_account_gdp": 1.0279
+        }
+      },
+      {
+        "columns": [
+          "gross_profitability",
+          "roe",
+          "revenue_growth_12m"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|sec_profitability_growth_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0128,
+        "n_complete_rows": 1322,
+        "vif_by_column": {
+          "gross_profitability": 1.0127,
+          "revenue_growth_12m": 1.0128,
+          "roe": 1.0002
+        }
+      },
+      {
+        "columns": [
+          "us_rdpi_12m_pct",
+          "us_corp_profits_12m_pct"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|income_consumption_profits",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.007,
+        "n_complete_rows": 4157,
+        "vif_by_column": {
+          "us_corp_profits_12m_pct": 1.007,
+          "us_rdpi_12m_pct": 1.007
+        }
+      },
+      {
+        "columns": [
+          "home_credit_spread",
+          "wg_baa_aaa_spread"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|credit_spreads_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0027,
+        "n_complete_rows": 19840,
+        "vif_by_column": {
+          "home_credit_spread": 1.0027,
+          "wg_baa_aaa_spread": 1.0027
+        }
+      },
+      {
+        "columns": [
+          "kf_home_mkt_rf",
+          "shiller_cape"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|academic_factors_cape_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0003,
+        "n_complete_rows": 19900,
+        "vif_by_column": {
+          "kf_home_mkt_rf": 1.0003,
+          "shiller_cape": 1.0003
+        }
+      },
+      {
+        "columns": [
+          "real_2025_usd_mcap_fx",
+          "book_to_market"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage3_registry|size_valuation",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0002,
+        "n_complete_rows": 15824,
+        "vif_by_column": {
+          "book_to_market": 1.0002,
+          "real_2025_usd_mcap_fx": 1.0002
+        }
+      },
+      {
+        "columns": [
+          "epu_global_index",
+          "gpr_home_country_index"
+        ],
+        "exact_collinear_columns": [],
+        "group_id": "stage4_newly_aligned|uncertainty_epu_gpr_stage4",
+        "has_vif_ge_10": false,
+        "has_vif_ge_5": false,
+        "max_vif": 1.0,
+        "n_complete_rows": 19941,
+        "vif_by_column": {
+          "epu_global_index": 1.0,
+          "gpr_home_country_index": 1.0
+        }
+      }
+    ],
+    "heavy_tail_families": [
+      "income_consumption_profits",
+      "size_valuation",
+      "profitability",
+      "shares_payouts",
+      "home_yield_curve_stage4",
+      "uncertainty_epu_gpr_stage4",
+      "academic_factors_cape_stage4",
+      "cb_liquidity_fx_fiscal_stage4",
+      "tw_us_valuation_stage4",
+      "sec_profitability_growth_stage4"
+    ],
+    "high_vif_ge_10_groups": [
+      "stage4_global_macro_overlap",
+      "stage4_newly_aligned|home_yield_curve_stage4"
+    ]
+  },
+  "exploration_register_summary": {
+    "built_in_controls": 3,
+    "candidate_families": 23,
+    "families_below_n_min_30_q1_18": [
+      "long_rates_yield_curve",
+      "income_consumption_profits",
+      "profitability",
+      "investment",
+      "debt_leverage",
+      "oecd_ecb_stress_stage4",
+      "us_treasury_mts_stage4",
+      "sec_profitability_growth_stage4"
+    ],
+    "heavy_tail_review_families": [
+      "income_consumption_profits",
+      "size_valuation",
+      "profitability",
+      "shares_payouts",
+      "home_yield_curve_stage4",
+      "uncertainty_epu_gpr_stage4",
+      "academic_factors_cape_stage4",
+      "cb_liquidity_fx_fiscal_stage4",
+      "tw_us_valuation_stage4",
+      "sec_profitability_growth_stage4"
+    ],
+    "total_rows": 26
+  },
+  "feasible_pool_overrides": {
+    "S05_rest|exchange_group=TW|active_or_delisted=delisted": {
+      "n_frame_total": 204,
+      "n_side_pool": 161
+    }
+  },
+  "m_distribution": "student_t",
+  "master_seed": "20261211",
+  "s05_feasible_pool_override_active": true,
+  "schema_version": "stage5_analyze_gaps_v1",
+  "scope_boundaries_enforced": {
+    "d02_v2_preregistration_created": false,
+    "locked_test_rows_read": 0,
+    "open_value_cutoff_month": "2018-12",
+    "post_2018_value_rows_stored": 0,
+    "predictive_model_designed": false,
+    "stage5_evaluate_value_executed": false
+  },
+  "section6_metrics": {
+    "accuracy_and_causal_contracts": {
+      "align_entries_summary": {
+        "dropped_out_of_window_rows": 30,
+        "entries_monthly_total": 35138,
+        "input_manifest_file_count": 3454,
+        "intra_month_split_hl_flagged": 574,
+        "locked_test_companies_aligned": 0,
+        "parser_schema_audit": {
+          "bls_direct_vs_dbnomics_overlap": {
+            "CES0000000001": {
+              "latest_month": "2026-11",
+              "max_abs_diff": 610.0,
+              "max_rel_diff": 0.003838,
+              "overlap_months_2017_2024": 96
+            },
+            "CUSR0000SA0": {
+              "latest_month": "2026-11",
+              "max_abs_diff": 0.238,
+              "max_rel_diff": 0.000763,
+              "overlap_months_2017_2024": 96
+            },
+            "CUSR0000SA0L1E": {
+              "latest_month": "2026-11",
+              "max_abs_diff": 0.103,
+              "max_rel_diff": 0.000321,
+              "overlap_months_2017_2024": 96
+            },
+            "CUUR0000SA0": {
+              "latest_month": "2026-11",
+              "max_abs_diff": 0.0,
+              "max_rel_diff": 0.0,
+              "overlap_months_2017_2024": 96
+            },
+            "LNS14000000": {
+              "latest_month": "2026-11",
+              "max_abs_diff": 0.1,
+              "max_rel_diff": 0.026316,
+              "overlap_months_2017_2024": 96
+            }
+          },
+          "macro_schema_mismatch_count": 0,
+          "macro_schema_mismatches": [],
+          "tw_mi_taiex_header_mismatches": 0
+        },
+        "s9_filer_status_diff_2018": 0,
+        "s9_filer_status_diff_2022": 0,
+        "sec_parse_audit": {
+          "sec_annual_non_fy_flow_rejected": 5538,
+          "sec_annual_short_wavg_shares_rejected": 107,
+          "sec_causal_split_share_adjustments": 30,
+          "sec_comparative_future_concept_rejected": 1290,
+          "sec_currency_mismatch_blocked": 0,
+          "sec_debt_exceeds_liabilities_blocked": 3,
+          "sec_dual_partial_revenue_rejected": 0,
+          "sec_flow_missing_start_rejected": 46,
+          "sec_quarterly_invalid_span_rejected": 173,
+          "sec_ttm_computed_rows": 1239,
+          "sec_ttm_missing_prior_rows": 117
+        },
+        "tier1_by_target_status": {
+          "observed_full_month": 34336,
+          "target_intra_month_split_unadjusted_hl": 567,
+          "target_invalid_price_envelope": 7,
+          "target_missing_prior_month_anchor": 143,
+          "target_partial_month_excluded": 85
+        },
+        "tier1_observed_full_month": 34336,
+        "tier1_rows_total": 35138,
+        "tier2_by_target_status": {
+          "observed_full_month": 117424,
+          "target_delisted_during_hold": 3384,
+          "target_intra_month_split_unadjusted_hl": 1724,
+          "target_invalid_price_envelope": 4,
+          "target_partial_month_excluded": 29,
+          "target_price_source_unavailable": 300,
+          "target_sell_month_beyond_window": 17250,
+          "target_spans_unresolved_split_break": 437
+        },
+        "tier2_observed_full_month": 117424,
+        "tier2_rows_total": 140552,
+        "train_companies_aligned": 213,
+        "tw_anchor_close_rows": 27467,
+        "tw_anchor_vwap_fallback_rows": 329,
+        "tw_bwi_neg_pe_preserved_blank_count": 5747,
+        "tw_bwibbu_months_loaded": 255,
+        "tw_companies_aligned": 177,
+        "tw_ex_events": 1928,
+        "tw_fmsrfk_neg_turnover_nulled": 378,
+        "tw_fmsrfk_neg_vwap_repaired": 378,
+        "tw_fmsrfk_rows_skipped": 5,
+        "tw_mi_index_months_loaded": 274,
+        "twse_oct2008_flagged_rows": 76,
+        "twt49u_json_parse_errors": 0,
+        "us_companies_aligned": 36,
+        "us_sec_shares_scale_anomalies_flagged": 28,
+        "us_split_events": 24
+      },
+      "bls_direct_vs_dbnomics_overlap": {
+        "CES0000000001": {
+          "latest_month": "2026-11",
+          "max_abs_diff": 610.0,
+          "max_rel_diff": 0.003838,
+          "overlap_months_2017_2024": 96
+        },
+        "CUSR0000SA0": {
+          "latest_month": "2026-11",
+          "max_abs_diff": 0.238,
+          "max_rel_diff": 0.000763,
+          "overlap_months_2017_2024": 96
+        },
+        "CUSR0000SA0L1E": {
+          "latest_month": "2026-11",
+          "max_abs_diff": 0.103,
+          "max_rel_diff": 0.000321,
+          "overlap_months_2017_2024": 96
+        },
+        "CUUR0000SA0": {
+          "latest_month": "2026-11",
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "overlap_months_2017_2024": 96
+        },
+        "LNS14000000": {
+          "latest_month": "2026-11",
+          "max_abs_diff": 0.1,
+          "max_rel_diff": 0.026316,
+          "overlap_months_2017_2024": 96
+        }
+      },
+      "locked_test_companies_aligned": 0,
+      "macro_schema_mismatch_count": 0,
+      "sec_parse_audit": {
+        "sec_annual_non_fy_flow_rejected": 5538,
+        "sec_annual_short_wavg_shares_rejected": 107,
+        "sec_causal_split_share_adjustments": 30,
+        "sec_comparative_future_concept_rejected": 1290,
+        "sec_currency_mismatch_blocked": 0,
+        "sec_debt_exceeds_liabilities_blocked": 3,
+        "sec_dual_partial_revenue_rejected": 0,
+        "sec_flow_missing_start_rejected": 46,
+        "sec_quarterly_invalid_span_rejected": 173,
+        "sec_ttm_computed_rows": 1239,
+        "sec_ttm_missing_prior_rows": 117
+      },
+      "tw_fmsrfk_neg_turnover_nulled": 378,
+      "tw_fmsrfk_neg_vwap_repaired": 378,
+      "us_sec_shares_scale_anomalies_flagged": 28
+    },
+    "completeness": {
+      "family_coverage_h1_all_quadrants": [
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 30,
+              "n_rows": 4431,
+              "n_tw": 0,
+              "n_us": 30
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 31,
+              "n_rows": 5751,
+              "n_tw": 0,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 31,
+              "n_rows": 2511,
+              "n_tw": 0,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 30,
+              "n_rows": 1191,
+              "n_tw": 0,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "cbpol_rate"
+          ],
+          "family_id": "policy_short_rates",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 228,
+              "n_companies": 27,
+              "n_rows": 4157,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 276,
+              "n_companies": 27,
+              "n_rows": 5368,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 27,
+              "n_rows": 2249,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 26,
+              "n_rows": 1039,
+              "n_tw": 0,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "us_yield_curve_10y_3m",
+            "us_10y_cmt_yield"
+          ],
+          "family_id": "long_rates_yield_curve",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 167,
+              "n_rows": 20174,
+              "n_tw": 137,
+              "n_us": 30
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 183,
+              "n_rows": 26832,
+              "n_tw": 152,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 176,
+              "n_rows": 13716,
+              "n_tw": 145,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 171,
+              "n_rows": 7048,
+              "n_tw": 141,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "imf_cpi_annual_pct"
+          ],
+          "family_id": "inflation",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 30,
+              "n_rows": 4321,
+              "n_tw": 0,
+              "n_us": 30
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 31,
+              "n_rows": 5641,
+              "n_tw": 0,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 31,
+              "n_rows": 2511,
+              "n_tw": 0,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 30,
+              "n_rows": 1191,
+              "n_tw": 0,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "bis_credit_priv_gdp_adj_a",
+            "bis_credit_gap_adj_a"
+          ],
+          "family_id": "private_household_credit",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 227,
+              "n_companies": 167,
+              "n_rows": 19890,
+              "n_tw": 137,
+              "n_us": 30
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 275,
+              "n_companies": 183,
+              "n_rows": 26548,
+              "n_tw": 152,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 176,
+              "n_rows": 13716,
+              "n_tw": 145,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 171,
+              "n_rows": 7048,
+              "n_tw": 141,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "imf_gov_debt_gdp"
+          ],
+          "family_id": "gov_debt_gdp",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 228,
+              "n_companies": 27,
+              "n_rows": 4157,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 276,
+              "n_companies": 27,
+              "n_rows": 5368,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 27,
+              "n_rows": 2249,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 26,
+              "n_rows": 1039,
+              "n_tw": 0,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "us_rdpi_12m_pct",
+            "us_corp_profits_12m_pct"
+          ],
+          "family_id": "income_consumption_profits",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 167,
+              "n_rows": 20174,
+              "n_tw": 137,
+              "n_us": 30
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 183,
+              "n_rows": 26832,
+              "n_tw": 152,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 176,
+              "n_rows": 13716,
+              "n_tw": 145,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 171,
+              "n_rows": 7048,
+              "n_tw": 141,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "bis_real_eer_broad",
+            "imf_current_account_gdp"
+          ],
+          "family_id": "housing_trade_money_fx",
+          "level": "economy",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 159,
+              "n_companies": 150,
+              "n_rows": 15824,
+              "n_tw": 122,
+              "n_us": 28
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 207,
+              "n_companies": 166,
+              "n_rows": 22359,
+              "n_tw": 137,
+              "n_us": 29
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 174,
+              "n_rows": 13526,
+              "n_tw": 143,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 170,
+              "n_rows": 6982,
+              "n_tw": 140,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "real_2025_usd_mcap_fx",
+            "book_to_market"
+          ],
+          "family_id": "size_valuation",
+          "level": "company",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 113,
+              "n_companies": 24,
+              "n_rows": 1675,
+              "n_tw": 0,
+              "n_us": 24
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 161,
+              "n_companies": 26,
+              "n_rows": 2784,
+              "n_tw": 0,
+              "n_us": 26
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 28,
+              "n_rows": 2145,
+              "n_tw": 0,
+              "n_us": 28
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 26,
+              "n_rows": 1035,
+              "n_tw": 0,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "operating_margin",
+            "roa"
+          ],
+          "family_id": "profitability",
+          "level": "company",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 100,
+              "n_companies": 23,
+              "n_rows": 1510,
+              "n_tw": 0,
+              "n_us": 23
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 148,
+              "n_companies": 25,
+              "n_rows": 2470,
+              "n_tw": 0,
+              "n_us": 25
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 26,
+              "n_rows": 1750,
+              "n_tw": 0,
+              "n_us": 26
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 23,
+              "n_rows": 791,
+              "n_tw": 0,
+              "n_us": 23
+            }
+          },
+          "columns": [
+            "capex_to_assets"
+          ],
+          "family_id": "investment",
+          "level": "company",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 113,
+              "n_companies": 26,
+              "n_rows": 1525,
+              "n_tw": 0,
+              "n_us": 26
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 161,
+              "n_companies": 28,
+              "n_rows": 2574,
+              "n_tw": 0,
+              "n_us": 28
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 29,
+              "n_rows": 2002,
+              "n_tw": 0,
+              "n_us": 29
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 25,
+              "n_rows": 956,
+              "n_tw": 0,
+              "n_us": 25
+            }
+          },
+          "columns": [
+            "debt_ex_op_lease_to_assets_ex_rou"
+          ],
+          "family_id": "debt_leverage",
+          "level": "company",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 217,
+              "n_companies": 159,
+              "n_rows": 18600,
+              "n_tw": 130,
+              "n_us": 29
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 265,
+              "n_companies": 176,
+              "n_rows": 25114,
+              "n_tw": 145,
+              "n_us": 31
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 176,
+              "n_rows": 13347,
+              "n_tw": 143,
+              "n_us": 33
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 171,
+              "n_rows": 6820,
+              "n_tw": 139,
+              "n_us": 32
+            }
+          },
+          "columns": [
+            "trailing_12m_div_yield"
+          ],
+          "family_id": "shares_payouts",
+          "level": "company",
+          "origin": "stage3_registry"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 164,
+              "n_rows": 19840,
+              "n_tw": 137,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 179,
+              "n_rows": 26364,
+              "n_tw": 152,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 84,
+              "n_companies": 169,
+              "n_rows": 11737,
+              "n_tw": 143,
+              "n_us": 26
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 36,
+              "n_companies": 164,
+              "n_rows": 5204,
+              "n_tw": 139,
+              "n_us": 25
+            }
+          },
+          "columns": [
+            "home_credit_spread",
+            "wg_baa_aaa_spread"
+          ],
+          "family_id": "credit_spreads_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 166,
+              "n_rows": 20133,
+              "n_tw": 137,
+              "n_us": 29
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 181,
+              "n_rows": 26730,
+              "n_tw": 152,
+              "n_us": 29
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 173,
+              "n_rows": 13548,
+              "n_tw": 145,
+              "n_us": 28
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 168,
+              "n_rows": 6942,
+              "n_tw": 141,
+              "n_us": 27
+            }
+          },
+          "columns": [
+            "home_short_rate",
+            "home_10y_yield",
+            "home_yield_curve"
+          ],
+          "family_id": "home_yield_curve_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 164,
+              "n_rows": 19900,
+              "n_tw": 137,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 179,
+              "n_rows": 26449,
+              "n_tw": 152,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 172,
+              "n_rows": 13454,
+              "n_tw": 145,
+              "n_us": 27
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 167,
+              "n_rows": 6896,
+              "n_tw": 141,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "home_m2_12m_pct"
+          ],
+          "family_id": "home_m2_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 165,
+              "n_rows": 19941,
+              "n_tw": 137,
+              "n_us": 28
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 181,
+              "n_rows": 26551,
+              "n_tw": 152,
+              "n_us": 29
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 175,
+              "n_rows": 13622,
+              "n_tw": 145,
+              "n_us": 30
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 170,
+              "n_rows": 7002,
+              "n_tw": 141,
+              "n_us": 29
+            }
+          },
+          "columns": [
+            "epu_global_index",
+            "gpr_home_country_index"
+          ],
+          "family_id": "uncertainty_epu_gpr_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 228,
+              "n_companies": 28,
+              "n_rows": 4198,
+              "n_tw": 0,
+              "n_us": 28
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 276,
+              "n_companies": 28,
+              "n_rows": 5457,
+              "n_tw": 0,
+              "n_us": 28
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 28,
+              "n_rows": 2343,
+              "n_tw": 0,
+              "n_us": 28
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 27,
+              "n_rows": 1085,
+              "n_tw": 0,
+              "n_us": 27
+            }
+          },
+          "columns": [
+            "ecb_ciss_monthly",
+            "oecd_cli_index"
+          ],
+          "family_id": "oecd_ecb_stress_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 164,
+              "n_rows": 19900,
+              "n_tw": 137,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 276,
+              "n_companies": 179,
+              "n_rows": 26449,
+              "n_tw": 152,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 173,
+              "n_rows": 13468,
+              "n_tw": 145,
+              "n_us": 28
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 168,
+              "n_rows": 6910,
+              "n_tw": 141,
+              "n_us": 27
+            }
+          },
+          "columns": [
+            "kf_home_mkt_rf",
+            "shiller_cape"
+          ],
+          "family_id": "academic_factors_cape_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 180,
+              "n_companies": 164,
+              "n_rows": 19307,
+              "n_tw": 137,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 228,
+              "n_companies": 179,
+              "n_rows": 25856,
+              "n_tw": 152,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 172,
+              "n_rows": 13454,
+              "n_tw": 145,
+              "n_us": 27
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 167,
+              "n_rows": 6896,
+              "n_tw": 141,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "home_cb_balance_sheet_12m_pct"
+          ],
+          "family_id": "cb_liquidity_fx_fiscal_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 179,
+              "n_companies": 137,
+              "n_rows": 15743,
+              "n_tw": 137,
+              "n_us": 0
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 227,
+              "n_companies": 152,
+              "n_rows": 21081,
+              "n_tw": 152,
+              "n_us": 0
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 145,
+              "n_rows": 11205,
+              "n_tw": 145,
+              "n_us": 0
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 141,
+              "n_rows": 5857,
+              "n_tw": 141,
+              "n_us": 0
+            }
+          },
+          "columns": [
+            "tw_fx_deposits_12m_pct"
+          ],
+          "family_id": "tw_fx_deposits_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 34,
+              "n_companies": 27,
+              "n_rows": 839,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 82,
+              "n_companies": 27,
+              "n_rows": 2050,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 27,
+              "n_rows": 2249,
+              "n_tw": 0,
+              "n_us": 27
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 26,
+              "n_rows": 1039,
+              "n_tw": 0,
+              "n_us": 26
+            }
+          },
+          "columns": [
+            "us_treasury_deficit_outlay_pct"
+          ],
+          "family_id": "us_treasury_mts_stage4",
+          "level": "economy",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": true,
+              "months_covered": 159,
+              "n_companies": 148,
+              "n_rows": 12587,
+              "n_tw": 121,
+              "n_us": 27
+            },
+            "Q1_22": {
+              "meets_n_min_30": true,
+              "months_covered": 207,
+              "n_companies": 164,
+              "n_rows": 18027,
+              "n_tw": 135,
+              "n_us": 29
+            },
+            "Q3_18": {
+              "meets_n_min_30": true,
+              "months_covered": 94,
+              "n_companies": 170,
+              "n_rows": 11032,
+              "n_tw": 139,
+              "n_us": 31
+            },
+            "Q3_22": {
+              "meets_n_min_30": true,
+              "months_covered": 46,
+              "n_companies": 163,
+              "n_rows": 5578,
+              "n_tw": 133,
+              "n_us": 30
+            }
+          },
+          "columns": [
+            "book_to_market",
+            "earnings_yield"
+          ],
+          "family_id": "tw_us_valuation_stage4",
+          "level": "company",
+          "origin": "stage4_newly_aligned"
+        },
+        {
+          "by_quadrant_h1": {
+            "Q1_18": {
+              "meets_n_min_30": false,
+              "months_covered": 113,
+              "n_companies": 19,
+              "n_rows": 1322,
+              "n_tw": 0,
+              "n_us": 19
+            },
+            "Q1_22": {
+              "meets_n_min_30": false,
+              "months_covered": 161,
+              "n_companies": 22,
+              "n_rows": 2215,
+              "n_tw": 0,
+              "n_us": 22
+            },
+            "Q3_18": {
+              "meets_n_min_30": false,
+              "months_covered": 94,
+              "n_companies": 25,
+              "n_rows": 1646,
+              "n_tw": 0,
+              "n_us": 25
+            },
+            "Q3_22": {
+              "meets_n_min_30": false,
+              "months_covered": 46,
+              "n_companies": 21,
+              "n_rows": 753,
+              "n_tw": 0,
+              "n_us": 21
+            }
+          },
+          "columns": [
+            "gross_profitability",
+            "roe",
+            "revenue_growth_12m"
+          ],
+          "family_id": "sec_profitability_growth_stage4",
+          "level": "company",
+          "origin": "stage4_newly_aligned"
+        }
+      ],
+      "macro_panel_by_economy_out_of_971": [
+        {
+          "economy_iso2": "AR",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 30
+        },
+        {
+          "economy_iso2": "AU",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 38
+        },
+        {
+          "economy_iso2": "BM",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 13
+        },
+        {
+          "economy_iso2": "BR",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 36
+        },
+        {
+          "economy_iso2": "CA",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 36
+        },
+        {
+          "economy_iso2": "CH",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 35
+        },
+        {
+          "economy_iso2": "CL",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 34
+        },
+        {
+          "economy_iso2": "CN",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 38
+        },
+        {
+          "economy_iso2": "GB",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 36
+        },
+        {
+          "economy_iso2": "HK",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 37
+        },
+        {
+          "economy_iso2": "IL",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 34
+        },
+        {
+          "economy_iso2": "IN",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 33
+        },
+        {
+          "economy_iso2": "JP",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 36
+        },
+        {
+          "economy_iso2": "KR",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 41
+        },
+        {
+          "economy_iso2": "KY",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 13
+        },
+        {
+          "economy_iso2": "MX",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 36
+        },
+        {
+          "economy_iso2": "MY",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 32
+        },
+        {
+          "economy_iso2": "SG",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 33
+        },
+        {
+          "economy_iso2": "TW",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 44
+        },
+        {
+          "economy_iso2": "US",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 74
+        },
+        {
+          "economy_iso2": "XM",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 32
+        },
+        {
+          "economy_iso2": "ZA",
+          "first_month": "1946-01",
+          "last_month": "2026-11",
+          "longest_gap_months": 0,
+          "months_present": 971,
+          "pct_of_971": 1.0,
+          "populated_macro_columns": 33
+        }
+      ],
+      "q1_18_usable_entries_by_buy_year": {
+        "h1": {
+          "1999": 12,
+          "2000": 147,
+          "2001": 162,
+          "2002": 167,
+          "2003": 166,
+          "2004": 1118,
+          "2005": 1121,
+          "2006": 1115,
+          "2007": 1127,
+          "2008": 1114,
+          "2009": 1163,
+          "2010": 1221,
+          "2011": 1305,
+          "2012": 1368,
+          "2013": 1432,
+          "2014": 1503,
+          "2015": 1548,
+          "2016": 1547,
+          "2017": 1563,
+          "2018": 1450
+        },
+        "h12": {
+          "1999": 12,
+          "2000": 148,
+          "2001": 161,
+          "2002": 166,
+          "2003": 167,
+          "2004": 1065,
+          "2005": 1064,
+          "2006": 1090,
+          "2007": 1092,
+          "2008": 1110,
+          "2009": 1147,
+          "2010": 1205,
+          "2011": 1285,
+          "2012": 1360,
+          "2013": 1425,
+          "2014": 1492,
+          "2015": 1510,
+          "2016": 1512,
+          "2017": 1529
+        },
+        "h36": {
+          "1999": 12,
+          "2000": 146,
+          "2001": 161,
+          "2002": 168,
+          "2003": 168,
+          "2004": 988,
+          "2005": 1011,
+          "2006": 1050,
+          "2007": 1067,
+          "2008": 1077,
+          "2009": 1118,
+          "2010": 1188,
+          "2011": 1267,
+          "2012": 1351,
+          "2013": 1382,
+          "2014": 1415,
+          "2015": 1437
+        },
+        "h60": {
+          "1999": 12,
+          "2000": 148,
+          "2001": 162,
+          "2002": 167,
+          "2003": 168,
+          "2004": 948,
+          "2005": 981,
+          "2006": 1014,
+          "2007": 1040,
+          "2008": 1057,
+          "2009": 1102,
+          "2010": 1188,
+          "2011": 1237,
+          "2012": 1276,
+          "2013": 1312
+        }
+      },
+      "quadrants": {
+        "Q1_18": {
+          "cutoff_month": "2018-12",
+          "data_exposure_mode": "open_pre_cutoff_2018",
+          "tier1": {
+            "n_companies": 168,
+            "n_eff_kish_3a": 54.61021884547369,
+            "n_tw_companies": 137,
+            "n_us_companies": 31,
+            "observed_full_month_rows": 20349,
+            "target_status_counts": {
+              "observed_full_month": 20349,
+              "target_intra_month_split_unadjusted_hl": 436,
+              "target_invalid_price_envelope": 7,
+              "target_missing_prior_month_anchor": 135,
+              "target_partial_month_excluded": 45
+            },
+            "total_rows": 20972
+          },
+          "tier2": {
+            "h1": {
+              "back_to_back_periods": 228,
+              "covered_pool_share_3a": 0.4328599096191091,
+              "delisted_during_hold_count": 33,
+              "delisted_during_hold_share": 0.0015837972739489346,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 23.63857439373151,
+              "meets_min_3_b2b": true,
+              "n_companies": 168,
+              "n_covered_strata": 7,
+              "n_eff_kish_3a": 54.61021884547369,
+              "n_eff_kish_3b": 55.88131689860081,
+              "n_tw_companies": 137,
+              "n_us_companies": 31,
+              "observed_full_month_rows": 20349,
+              "section75_scopes": {
+                "stage3_global_tw_us_scope": 158,
+                "stage3_us_sec_covered_passes_15": false,
+                "stage3_us_sec_covered_scope": 13,
+                "stage4_cross_market_macro_overlap": 164,
+                "us_8of8_sec_aligned_companies": 24
+              },
+              "target_status_counts": {
+                "observed_full_month": 20349,
+                "target_delisted_during_hold": 33,
+                "target_intra_month_split_unadjusted_hl": 436,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 4,
+                "target_price_source_unavailable": 7,
+                "target_spans_unresolved_split_break": 6
+              },
+              "total_in_role_rows": 20836,
+              "tw_company_share": 0.8154761904761905
+            },
+            "h12": {
+              "back_to_back_periods": 19,
+              "covered_pool_share_3a": 0.4328599096191091,
+              "delisted_during_hold_count": 354,
+              "delisted_during_hold_share": 0.01827662760080541,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 21.669048385561354,
+              "meets_min_3_b2b": true,
+              "n_companies": 159,
+              "n_covered_strata": 7,
+              "n_eff_kish_3a": 50.06018784375024,
+              "n_eff_kish_3b": 51.22296928404454,
+              "n_tw_companies": 130,
+              "n_us_companies": 29,
+              "observed_full_month_rows": 18540,
+              "target_status_counts": {
+                "observed_full_month": 18540,
+                "target_delisted_during_hold": 354,
+                "target_intra_month_split_unadjusted_hl": 371,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 3,
+                "target_price_source_unavailable": 28,
+                "target_spans_unresolved_split_break": 72
+              },
+              "total_in_role_rows": 19369,
+              "tw_company_share": 0.8176100628930818
+            },
+            "h36": {
+              "back_to_back_periods": 6,
+              "covered_pool_share_3a": 0.4328599096191091,
+              "delisted_during_hold_count": 762,
+              "delisted_during_hold_share": 0.046999321532103865,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 19.50537130014552,
+              "meets_min_3_b2b": true,
+              "n_companies": 143,
+              "n_covered_strata": 7,
+              "n_eff_kish_3a": 45.061625867151996,
+              "n_eff_kish_3b": 46.089235804288776,
+              "n_tw_companies": 117,
+              "n_us_companies": 26,
+              "observed_full_month_rows": 15006,
+              "target_status_counts": {
+                "observed_full_month": 15006,
+                "target_delisted_during_hold": 762,
+                "target_intra_month_split_unadjusted_hl": 263,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 3,
+                "target_price_source_unavailable": 24,
+                "target_spans_unresolved_split_break": 154
+              },
+              "total_in_role_rows": 16213,
+              "tw_company_share": 0.8181818181818182
+            },
+            "h60": {
+              "back_to_back_periods": 3,
+              "covered_pool_share_3a": 0.4328599096191091,
+              "delisted_during_hold_count": 884,
+              "delisted_during_hold_share": 0.06746031746031746,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 18.655670786820018,
+              "meets_min_3_b2b": true,
+              "n_companies": 127,
+              "n_covered_strata": 7,
+              "n_eff_kish_3a": 43.0986339280898,
+              "n_eff_kish_3b": 44.04825887093609,
+              "n_tw_companies": 102,
+              "n_us_companies": 25,
+              "observed_full_month_rows": 11812,
+              "target_status_counts": {
+                "observed_full_month": 11812,
+                "target_delisted_during_hold": 884,
+                "target_intra_month_split_unadjusted_hl": 180,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 1,
+                "target_price_source_unavailable": 21,
+                "target_spans_unresolved_split_break": 205
+              },
+              "total_in_role_rows": 13104,
+              "tw_company_share": 0.8031496062992126
+            }
+          }
+        },
+        "Q1_22": {
+          "cutoff_month": "2022-12",
+          "data_exposure_mode": "availability_count_only_g1_17_closed",
+          "tier1": {
+            "n_companies": 184,
+            "n_eff_kish_3a": 53.98565618215577,
+            "n_tw_companies": 152,
+            "n_us_companies": 32,
+            "observed_full_month_rows": 27055,
+            "target_status_counts": {
+              "observed_full_month": 27055,
+              "target_intra_month_split_unadjusted_hl": 497,
+              "target_invalid_price_envelope": 7,
+              "target_missing_prior_month_anchor": 137,
+              "target_partial_month_excluded": 60
+            },
+            "total_rows": 27756
+          },
+          "tier2": {
+            "h1": {
+              "back_to_back_periods": 276,
+              "covered_pool_share_3a": 0.452012050785453,
+              "delisted_during_hold_count": 39,
+              "delisted_during_hold_share": 0.0014124805331208576,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 24.4021671638946,
+              "meets_min_3_b2b": true,
+              "n_companies": 184,
+              "n_covered_strata": 8,
+              "n_eff_kish_3a": 53.98565618215577,
+              "n_eff_kish_3b": 55.193496858640266,
+              "n_tw_companies": 152,
+              "n_us_companies": 32,
+              "observed_full_month_rows": 27055,
+              "section75_scopes": {
+                "stage3_global_tw_us_scope": 175,
+                "stage3_us_sec_covered_passes_15": true,
+                "stage3_us_sec_covered_scope": 16,
+                "stage4_cross_market_macro_overlap": 179,
+                "us_8of8_sec_aligned_companies": 28
+              },
+              "target_status_counts": {
+                "observed_full_month": 27055,
+                "target_delisted_during_hold": 39,
+                "target_intra_month_split_unadjusted_hl": 497,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 6,
+                "target_price_source_unavailable": 7,
+                "target_spans_unresolved_split_break": 6
+              },
+              "total_in_role_rows": 27611,
+              "tw_company_share": 0.8260869565217391
+            },
+            "h12": {
+              "back_to_back_periods": 23,
+              "covered_pool_share_3a": 0.452012050785453,
+              "delisted_during_hold_count": 429,
+              "delisted_during_hold_share": 0.01648605026516025,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 23.206053700031614,
+              "meets_min_3_b2b": true,
+              "n_companies": 176,
+              "n_covered_strata": 8,
+              "n_eff_kish_3a": 51.339458007163486,
+              "n_eff_kish_3b": 52.48528242907648,
+              "n_tw_companies": 145,
+              "n_us_companies": 31,
+              "observed_full_month_rows": 25054,
+              "target_status_counts": {
+                "observed_full_month": 25054,
+                "target_delisted_during_hold": 429,
+                "target_intra_month_split_unadjusted_hl": 430,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 5,
+                "target_price_source_unavailable": 31,
+                "target_spans_unresolved_split_break": 72
+              },
+              "total_in_role_rows": 26022,
+              "tw_company_share": 0.8238636363636364
+            },
+            "h36": {
+              "back_to_back_periods": 7,
+              "covered_pool_share_3a": 0.4328599096191091,
+              "delisted_during_hold_count": 1028,
+              "delisted_during_hold_share": 0.04543445593564925,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 22.403757988947834,
+              "meets_min_3_b2b": true,
+              "n_companies": 161,
+              "n_covered_strata": 7,
+              "n_eff_kish_3a": 51.757525913318716,
+              "n_eff_kish_3b": 52.926135027039415,
+              "n_tw_companies": 131,
+              "n_us_companies": 30,
+              "observed_full_month_rows": 21074,
+              "target_status_counts": {
+                "observed_full_month": 21074,
+                "target_delisted_during_hold": 1028,
+                "target_intra_month_split_unadjusted_hl": 321,
+                "target_invalid_price_envelope": 1,
+                "target_partial_month_excluded": 6,
+                "target_price_source_unavailable": 42,
+                "target_spans_unresolved_split_break": 154
+              },
+              "total_in_role_rows": 22626,
+              "tw_company_share": 0.8136645962732919
+            },
+            "h60": {
+              "back_to_back_periods": 0,
+              "covered_pool_share_3a": 0.0,
+              "delisted_during_hold_count": 0,
+              "delisted_during_hold_share": 0.0,
+              "families_meeting_n_min_30": 0,
+              "families_total": 23,
+              "frame_effective_n_3a": 0.0,
+              "meets_min_3_b2b": false,
+              "n_companies": 0,
+              "n_covered_strata": 0,
+              "n_eff_kish_3a": 0.0,
+              "n_eff_kish_3b": 0.0,
+              "n_tw_companies": 0,
+              "n_us_companies": 0,
+              "observed_full_month_rows": 0,
+              "target_status_counts": {},
+              "total_in_role_rows": 0,
+              "tw_company_share": 0.0
+            }
+          }
+        },
+        "Q3_18": {
+          "cutoff_month": "2018-12",
+          "data_exposure_mode": "availability_count_only_g1_17_closed",
+          "tier1": {
+            "n_companies": 179,
+            "n_eff_kish_3a": 51.29622772649305,
+            "n_tw_companies": 145,
+            "n_us_companies": 34,
+            "observed_full_month_rows": 13987,
+            "target_status_counts": {
+              "observed_full_month": 13987,
+              "target_intra_month_split_unadjusted_hl": 131,
+              "target_missing_prior_month_anchor": 8,
+              "target_partial_month_excluded": 40
+            },
+            "total_rows": 14166
+          },
+          "tier2": {
+            "h1": {
+              "back_to_back_periods": 94,
+              "covered_pool_share_3a": 0.5048418334409296,
+              "delisted_during_hold_count": 8,
+              "delisted_during_hold_share": 0.0005647324579980235,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 25.896481654046198,
+              "meets_min_3_b2b": true,
+              "n_companies": 179,
+              "n_covered_strata": 10,
+              "n_eff_kish_3a": 51.29622772649305,
+              "n_eff_kish_3b": 51.94506980946875,
+              "n_tw_companies": 145,
+              "n_us_companies": 34,
+              "observed_full_month_rows": 13852,
+              "section75_scopes": {
+                "stage3_global_tw_us_scope": 173,
+                "stage3_us_sec_covered_passes_15": false,
+                "stage3_us_sec_covered_scope": 14,
+                "stage4_cross_market_macro_overlap": 169,
+                "us_8of8_sec_aligned_companies": 30
+              },
+              "target_status_counts": {
+                "observed_full_month": 13852,
+                "target_delisted_during_hold": 8,
+                "target_intra_month_split_unadjusted_hl": 130,
+                "target_partial_month_excluded": 4,
+                "target_price_source_unavailable": 2,
+                "target_sell_month_beyond_window": 170
+              },
+              "total_in_role_rows": 14166,
+              "tw_company_share": 0.8100558659217877
+            },
+            "h12": {
+              "back_to_back_periods": 7,
+              "covered_pool_share_3a": 0.5048418334409296,
+              "delisted_during_hold_count": 85,
+              "delisted_during_hold_share": 0.006000282366228999,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 25.3087727545578,
+              "meets_min_3_b2b": true,
+              "n_companies": 176,
+              "n_covered_strata": 10,
+              "n_eff_kish_3a": 50.132083116125365,
+              "n_eff_kish_3b": 50.7761025267811,
+              "n_tw_companies": 143,
+              "n_us_companies": 33,
+              "observed_full_month_rows": 11913,
+              "target_status_counts": {
+                "observed_full_month": 11913,
+                "target_delisted_during_hold": 85,
+                "target_intra_month_split_unadjusted_hl": 111,
+                "target_partial_month_excluded": 4,
+                "target_price_source_unavailable": 24,
+                "target_sell_month_beyond_window": 2029
+              },
+              "total_in_role_rows": 14166,
+              "tw_company_share": 0.8125
+            },
+            "h36": {
+              "back_to_back_periods": 2,
+              "covered_pool_share_3a": 0.452012050785453,
+              "delisted_during_hold_count": 191,
+              "delisted_during_hold_share": 0.01348298743470281,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 21.450092540936218,
+              "meets_min_3_b2b": false,
+              "n_companies": 150,
+              "n_covered_strata": 8,
+              "n_eff_kish_3a": 47.454691758024566,
+              "n_eff_kish_3b": 47.79423395050768,
+              "n_tw_companies": 121,
+              "n_us_companies": 29,
+              "observed_full_month_rows": 8041,
+              "target_status_counts": {
+                "observed_full_month": 8041,
+                "target_delisted_during_hold": 191,
+                "target_intra_month_split_unadjusted_hl": 68,
+                "target_partial_month_excluded": 2,
+                "target_price_source_unavailable": 72,
+                "target_sell_month_beyond_window": 5792
+              },
+              "total_in_role_rows": 14166,
+              "tw_company_share": 0.8066666666666666
+            },
+            "h60": {
+              "back_to_back_periods": 1,
+              "covered_pool_share_3a": 0.452012050785453,
+              "delisted_during_hold_count": 189,
+              "delisted_during_hold_share": 0.013341804320203304,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 19.279230157508824,
+              "meets_min_3_b2b": false,
+              "n_companies": 139,
+              "n_covered_strata": 8,
+              "n_eff_kish_3a": 42.65202691832588,
+              "n_eff_kish_3b": 41.79460795693397,
+              "n_tw_companies": 112,
+              "n_us_companies": 27,
+              "observed_full_month_rows": 4615,
+              "target_status_counts": {
+                "observed_full_month": 4615,
+                "target_delisted_during_hold": 189,
+                "target_intra_month_split_unadjusted_hl": 31,
+                "target_partial_month_excluded": 2,
+                "target_price_source_unavailable": 70,
+                "target_sell_month_beyond_window": 9259
+              },
+              "total_in_role_rows": 14166,
+              "tw_company_share": 0.8057553956834532
+            }
+          }
+        },
+        "Q3_22": {
+          "cutoff_month": "2022-12",
+          "data_exposure_mode": "availability_count_only_g1_17_closed",
+          "tier1": {
+            "n_companies": 174,
+            "n_eff_kish_3a": 47.876229439807005,
+            "n_tw_companies": 141,
+            "n_us_companies": 33,
+            "observed_full_month_rows": 7281,
+            "target_status_counts": {
+              "observed_full_month": 7281,
+              "target_intra_month_split_unadjusted_hl": 70,
+              "target_missing_prior_month_anchor": 6,
+              "target_partial_month_excluded": 25
+            },
+            "total_rows": 7382
+          },
+          "tier2": {
+            "h1": {
+              "back_to_back_periods": 46,
+              "covered_pool_share_3a": 0.5048418334409296,
+              "delisted_during_hold_count": 2,
+              "delisted_during_hold_share": 0.000270929287455974,
+              "families_meeting_n_min_30": 15,
+              "families_total": 23,
+              "frame_effective_n_3a": 24.16992344863078,
+              "meets_min_3_b2b": true,
+              "n_companies": 174,
+              "n_covered_strata": 10,
+              "n_eff_kish_3a": 47.876229439807005,
+              "n_eff_kish_3b": 47.00086833819697,
+              "n_tw_companies": 141,
+              "n_us_companies": 33,
+              "observed_full_month_rows": 7136,
+              "section75_scopes": {
+                "stage3_global_tw_us_scope": 168,
+                "stage3_us_sec_covered_passes_15": false,
+                "stage3_us_sec_covered_scope": 11,
+                "stage4_cross_market_macro_overlap": 164,
+                "us_8of8_sec_aligned_companies": 28
+              },
+              "target_status_counts": {
+                "observed_full_month": 7136,
+                "target_delisted_during_hold": 2,
+                "target_intra_month_split_unadjusted_hl": 70,
+                "target_partial_month_excluded": 2,
+                "target_price_source_unavailable": 2,
+                "target_sell_month_beyond_window": 170
+              },
+              "total_in_role_rows": 7382,
+              "tw_company_share": 0.8103448275862069
+            },
+            "h12": {
+              "back_to_back_periods": 3,
+              "covered_pool_share_3a": 0.5048418334409296,
+              "delisted_during_hold_count": 24,
+              "delisted_during_hold_share": 0.003251151449471688,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 22.46110081604216,
+              "meets_min_3_b2b": true,
+              "n_companies": 169,
+              "n_covered_strata": 10,
+              "n_eff_kish_3a": 44.49136210236484,
+              "n_eff_kish_3b": 43.798274931276936,
+              "n_tw_companies": 139,
+              "n_us_companies": 30,
+              "observed_full_month_rows": 5279,
+              "target_status_counts": {
+                "observed_full_month": 5279,
+                "target_delisted_during_hold": 24,
+                "target_intra_month_split_unadjusted_hl": 40,
+                "target_partial_month_excluded": 2,
+                "target_price_source_unavailable": 8,
+                "target_sell_month_beyond_window": 2029
+              },
+              "total_in_role_rows": 7382,
+              "tw_company_share": 0.8224852071005917
+            },
+            "h36": {
+              "back_to_back_periods": 1,
+              "covered_pool_share_3a": 0.41510652033570045,
+              "delisted_during_hold_count": 22,
+              "delisted_during_hold_share": 0.002980222162015714,
+              "families_meeting_n_min_30": 13,
+              "families_total": 23,
+              "frame_effective_n_3a": 17.435725567216032,
+              "meets_min_3_b2b": false,
+              "n_companies": 144,
+              "n_covered_strata": 6,
+              "n_eff_kish_3a": 42.00301540220472,
+              "n_eff_kish_3b": 42.00301540220472,
+              "n_tw_companies": 118,
+              "n_us_companies": 26,
+              "observed_full_month_rows": 1546,
+              "target_status_counts": {
+                "observed_full_month": 1546,
+                "target_delisted_during_hold": 22,
+                "target_intra_month_split_unadjusted_hl": 14,
+                "target_price_source_unavailable": 8,
+                "target_sell_month_beyond_window": 5792
+              },
+              "total_in_role_rows": 7382,
+              "tw_company_share": 0.8194444444444444
+            },
+            "h60": {
+              "back_to_back_periods": 0,
+              "covered_pool_share_3a": 0.0,
+              "delisted_during_hold_count": 0,
+              "delisted_during_hold_share": 0.0,
+              "families_meeting_n_min_30": 0,
+              "families_total": 23,
+              "frame_effective_n_3a": 0.0,
+              "meets_min_3_b2b": false,
+              "n_companies": 0,
+              "n_covered_strata": 0,
+              "n_eff_kish_3a": 0.0,
+              "n_eff_kish_3b": 0.0,
+              "n_tw_companies": 0,
+              "n_us_companies": 0,
+              "observed_full_month_rows": 0,
+              "target_status_counts": {},
+              "total_in_role_rows": 0,
+              "tw_company_share": 0.0
+            }
+          }
+        }
+      },
+      "tier1_missing_reason_counts": {
+        "fund_incalculable_reason": {
+          "": 35056,
+          "negative_da": 3,
+          "sec_lt_debt_exceeds_liabilities": 2,
+          "sec_xbrl_shares_scale_anomaly": 59,
+          "zero_or_neg_revenue": 18
+        },
+        "fund_missing_reason": {
+          "": 5692,
+          "not_reported": 1650,
+          "twse_bwibbu_and_fmsrfk_derived": 27414,
+          "twse_historical_fundamentals_unavailable": 382
+        },
+        "macro_missing_reason": {
+          "": 35138
+        },
+        "mcap_incalculable_reason": {
+          "": 34393,
+          "missing_adr_ratio": 217,
+          "missing_fmsrfk_turnover_shares": 404,
+          "negative_book_equity": 65,
+          "sec_xbrl_shares_scale_anomaly": 59
+        }
+      },
+      "tier2_missing_reason_counts": {
+        "fund_incalculable_reason": {
+          "": 140276,
+          "negative_da": 16,
+          "sec_lt_debt_exceeds_liabilities": 16,
+          "sec_st_debt_exceeds_current_liabilities": 28,
+          "sec_xbrl_shares_scale_anomaly": 156,
+          "zero_or_neg_revenue": 60
+        },
+        "fund_missing_reason": {
+          "": 19436,
+          "not_reported": 9932,
+          "twse_bwibbu_and_fmsrfk_derived": 109656,
+          "twse_historical_fundamentals_unavailable": 1528
+        },
+        "macro_missing_reason": {
+          "": 140552
+        },
+        "mcap_incalculable_reason": {
+          "": 137888,
+          "missing_adr_ratio": 736,
+          "missing_fmsrfk_turnover_shares": 1616,
+          "negative_book_equity": 248,
+          "sec_xbrl_shares_scale_anomaly": 64
+        }
+      }
+    },
+    "precision": {
+      "sec_validity_period_exactness": "Exact 10-K/10-Q/20-F period_start/period_end + PIT filed_date <= buy_month-31 enforced in Tier 2",
+      "stage2_census_datasets": 37,
+      "stage2_native_frequency_counts": {
+        "annual": 8,
+        "daily": 3,
+        "monthly": 18,
+        "quarterly": 8
+      },
+      "stage2_unit_records_valid": 37,
+      "twse_valuation_precision": "BWIBBU_d exact last trading day per month; FMSRFK exact calendar month H/L + MI_INDEX close"
+    }
+  },
+  "section73_zero_cost_replays": {
+    "completeness_replay_s00": {
+      "era_missing_patterns": {
+        "s00_very_complete": {
+          "2009_2018": {
+            "col_missing_rate": {
+              "book_to_market": 0.3020792467634366,
+              "home_credit_spread": 0.10945468811298549,
+              "imf_cpi_annual_pct": 0.04668497449980384,
+              "lag1_w_gap": 0.009415457041977247,
+              "operating_margin": 0.3872106708513142,
+              "trailing_12m_div_yield": 0.03648489603766183
+            },
+            "n_rows": 2549
+          },
+          "pre_2009": {
+            "col_missing_rate": {
+              "book_to_market": 1.0,
+              "home_credit_spread": 0.1341756919374248,
+              "imf_cpi_annual_pct": 0.03369434416365824,
+              "lag1_w_gap": 0.02527075812274368,
+              "operating_margin": 1.0,
+              "trailing_12m_div_yield": 0.11853188929001203
+            },
+            "n_rows": 1662
+          }
+        },
+        "tw_non_vc": {
+          "2009_2018": {
+            "col_missing_rate": {
+              "book_to_market": 0.030814576634512324,
+              "home_credit_spread": 0.0,
+              "imf_cpi_annual_pct": 0.0,
+              "lag1_w_gap": 0.029117541979278315,
+              "operating_margin": 1.0,
+              "trailing_12m_div_yield": 0.043319042515183995
+            },
+            "n_rows": 11196
+          },
+          "pre_2009": {
+            "col_missing_rate": {
+              "book_to_market": 0.3468220804926325,
+              "home_credit_spread": 0.0,
+              "imf_cpi_annual_pct": 0.0,
+              "lag1_w_gap": 0.0835715856608753,
+              "operating_margin": 1.0,
+              "trailing_12m_div_yield": 0.2056300857708379
+            },
+            "n_rows": 4547
+          }
+        },
+        "us_non_vc": {
+          "2009_2018": {
+            "col_missing_rate": {
+              "book_to_market": 0.3352112676056338,
+              "home_credit_spread": 0.016901408450704224,
+              "imf_cpi_annual_pct": 0.0,
+              "lag1_w_gap": 0.014084507042253521,
+              "operating_margin": 0.5802816901408451,
+              "trailing_12m_div_yield": 0.0647887323943662
+            },
+            "n_rows": 355
+          },
+          "pre_2009": {
+            "col_missing_rate": {
+              "book_to_market": 1.0,
+              "home_credit_spread": 0.025,
+              "imf_cpi_annual_pct": 0.0,
+              "lag1_w_gap": 0.1,
+              "operating_margin": 1.0,
+              "trailing_12m_div_yield": 0.4
+            },
+            "n_rows": 40
+          }
+        }
+      },
+      "observed_tw_non_vc_option2a": {
+        "baseline_tb_ipw_score": 0.9245079615063131,
+        "benchmark_gains": {
+          "gov_debt_gdp_primary": {
+            "n_companies": 137,
+            "n_rows": 15743,
+            "se_company_ipw": 0.004588700455578345,
+            "se_fold_block": 0.016376671020817156,
+            "status": "ok",
+            "tb_gain_ipw": 0.006682648889222542,
+            "tb_gain_m_ipw": -0.00013810844356321184,
+            "tb_gain_w_ipw": 0.0068207573327858095
+          },
+          "inflation_primary": {
+            "n_companies": 137,
+            "n_rows": 15743,
+            "se_company_ipw": 0.0013935482429164234,
+            "se_fold_block": 0.0033670427629163718,
+            "status": "ok",
+            "tb_gain_ipw": -0.004902979343677449,
+            "tb_gain_m_ipw": 0.0006768296447656752,
+            "tb_gain_w_ipw": -0.0055798089884431246
+          },
+          "positive_control_past_range": {
+            "n_companies": 135,
+            "n_rows": 15037,
+            "se_company_ipw": 0.005712385667529629,
+            "se_fold_block": 0.006889387019428429,
+            "status": "ok",
+            "tb_gain_ipw": 0.05213083783370509,
+            "tb_gain_m_ipw": -0.0004291225949495381,
+            "tb_gain_w_ipw": 0.05255996042865474
+          },
+          "shares_payouts_alt_rank": {
+            "n_companies": 130,
+            "n_rows": 14323,
+            "se_company_ipw": 0.004232170088493191,
+            "se_fold_block": 0.0033191145481980865,
+            "status": "ok",
+            "tb_gain_ipw": 0.0206987094038672,
+            "tb_gain_m_ipw": 0.00018391639929815629,
+            "tb_gain_w_ipw": 0.020514793004569043
+          },
+          "shares_payouts_primary": {
+            "n_companies": 130,
+            "n_rows": 14323,
+            "se_company_ipw": 0.00276780130339436,
+            "se_fold_block": 0.0058991298437675145,
+            "status": "ok",
+            "tb_gain_ipw": 0.010852135898560933,
+            "tb_gain_m_ipw": 0.00014784143382107207,
+            "tb_gain_w_ipw": 0.010704294464739916
+          }
+        },
+        "m_mae_pct_pts": 5.529274130690085,
+        "m_rmse_pct_pts": 7.957373734391514,
+        "n_companies": 137,
+        "n_eff_kish": 125.8159058746928,
+        "n_rows": 15743,
+        "status": "ok"
+      },
+      "observed_us_non_vc_option2a": {
+        "baseline_tb_ipw_score": 0.5693310628392005,
+        "benchmark_gains": {
+          "gov_debt_gdp_primary": {
+            "n_companies": 4,
+            "n_rows": 395,
+            "se_company_ipw": 0.04220473122766443,
+            "se_fold_block": 0.19814243919074176,
+            "status": "ok",
+            "tb_gain_ipw": -0.06475653842684237,
+            "tb_gain_m_ipw": -0.0027178116170325506,
+            "tb_gain_w_ipw": -0.06203872680980976
+          },
+          "inflation_primary": {
+            "n_companies": 4,
+            "n_rows": 395,
+            "se_company_ipw": 0.004922886705942385,
+            "se_fold_block": 0.022557331686310245,
+            "status": "ok",
+            "tb_gain_ipw": 0.004753041125938107,
+            "tb_gain_m_ipw": 0.000325745158254398,
+            "tb_gain_w_ipw": 0.004427295967683681
+          },
+          "positive_control_past_range": {
+            "n_companies": 4,
+            "n_rows": 386,
+            "se_company_ipw": 0.07160777676079198,
+            "se_fold_block": 0.09611542980026266,
+            "status": "ok",
+            "tb_gain_ipw": -0.08431052538858175,
+            "tb_gain_m_ipw": -0.009506016279888119,
+            "tb_gain_w_ipw": -0.07480450910869346
+          },
+          "shares_payouts_alt_rank": {
+            "n_companies": 3,
+            "n_rows": 356,
+            "se_company_ipw": 2.3075168323062073e-17,
+            "se_fold_block": 7.529898907871223e-17,
+            "status": "ok",
+            "tb_gain_ipw": 0.0,
+            "tb_gain_m_ipw": 0.0,
+            "tb_gain_w_ipw": 0.0
+          },
+          "shares_payouts_primary": {
+            "n_companies": 3,
+            "n_rows": 356,
+            "se_company_ipw": 2.3075168323062073e-17,
+            "se_fold_block": 7.529898907871223e-17,
+            "status": "ok",
+            "tb_gain_ipw": 0.0,
+            "tb_gain_m_ipw": 0.0,
+            "tb_gain_w_ipw": 0.0
+          }
+        },
+        "m_mae_pct_pts": 7.589663890995444,
+        "m_rmse_pct_pts": 15.326124120842856,
+        "n_companies": 4,
+        "n_eff_kish": 3.9879047794548774,
+        "n_rows": 395,
+        "status": "ok"
+      },
+      "s00_masked_replays": {
+        "s00_masked_to_tw_non_vc": {
+          "baseline_tb_ipw_score": 0.8082664628806684,
+          "benchmark_gains": {
+            "gov_debt_gdp_primary": {
+              "n_companies": 26,
+              "n_rows": 3752,
+              "se_company_ipw": 0.013494756627839125,
+              "se_fold_block": 0.020477168771295393,
+              "status": "ok",
+              "tb_gain_ipw": 0.0075649043728096554,
+              "tb_gain_m_ipw": -0.00110113193390865,
+              "tb_gain_w_ipw": 0.008666036306718361
+            },
+            "inflation_primary": {
+              "n_companies": 26,
+              "n_rows": 4036,
+              "se_company_ipw": 0.002885052233506399,
+              "se_fold_block": 0.00494471747808582,
+              "status": "ok",
+              "tb_gain_ipw": 0.0021292639427867854,
+              "tb_gain_m_ipw": -0.0006297377773967217,
+              "tb_gain_w_ipw": 0.002759001720183507
+            },
+            "positive_control_past_range": {
+              "n_companies": 27,
+              "n_rows": 3992,
+              "se_company_ipw": 0.012188810536214754,
+              "se_fold_block": 0.01004401309523432,
+              "status": "ok",
+              "tb_gain_ipw": 0.08534233507055988,
+              "tb_gain_m_ipw": -0.00018912136595600204,
+              "tb_gain_w_ipw": 0.08553145643651577
+            },
+            "shares_payouts_alt_rank": {
+              "n_companies": 26,
+              "n_rows": 3751,
+              "se_company_ipw": 0.011466989521154637,
+              "se_fold_block": 0.007392806490104596,
+              "status": "ok",
+              "tb_gain_ipw": 0.009184023235841776,
+              "tb_gain_m_ipw": -0.00024200993760226108,
+              "tb_gain_w_ipw": 0.00942603317344387
+            },
+            "shares_payouts_primary": {
+              "n_companies": 26,
+              "n_rows": 3751,
+              "se_company_ipw": 0.022700180536957944,
+              "se_fold_block": 0.033991611393535605,
+              "status": "ok",
+              "tb_gain_ipw": -0.024557470904200795,
+              "tb_gain_m_ipw": -0.0007361886427236786,
+              "tb_gain_w_ipw": -0.023821282261477117
+            }
+          },
+          "m_mae_pct_pts": 6.305087415091398,
+          "m_rmse_pct_pts": 9.493254400166364,
+          "n_companies": 27,
+          "n_eff_kish": 26.999999999999996,
+          "n_rows": 4211,
+          "status": "ok"
+        },
+        "s00_masked_to_us_non_vc": {
+          "baseline_tb_ipw_score": 0.8082664628806684,
+          "benchmark_gains": {
+            "gov_debt_gdp_primary": {
+              "n_companies": 26,
+              "n_rows": 3752,
+              "se_company_ipw": 0.013494756627839125,
+              "se_fold_block": 0.020477168771295393,
+              "status": "ok",
+              "tb_gain_ipw": 0.0075649043728096554,
+              "tb_gain_m_ipw": -0.00110113193390865,
+              "tb_gain_w_ipw": 0.008666036306718361
+            },
+            "inflation_primary": {
+              "n_companies": 26,
+              "n_rows": 4036,
+              "se_company_ipw": 0.002885052233506399,
+              "se_fold_block": 0.00494471747808582,
+              "status": "ok",
+              "tb_gain_ipw": 0.0021292639427867854,
+              "tb_gain_m_ipw": -0.0006297377773967217,
+              "tb_gain_w_ipw": 0.002759001720183507
+            },
+            "positive_control_past_range": {
+              "n_companies": 27,
+              "n_rows": 4007,
+              "se_company_ipw": 0.010505598022299561,
+              "se_fold_block": 0.009627258952714025,
+              "status": "ok",
+              "tb_gain_ipw": 0.08424110011728703,
+              "tb_gain_m_ipw": -0.0003637188917602341,
+              "tb_gain_w_ipw": 0.08460481900904737
+            },
+            "shares_payouts_alt_rank": {
+              "n_companies": 26,
+              "n_rows": 3395,
+              "se_company_ipw": 0.011187436841350767,
+              "se_fold_block": 0.007022392500844616,
+              "status": "ok",
+              "tb_gain_ipw": 0.009443071895672395,
+              "tb_gain_m_ipw": -0.00032168856650260924,
+              "tb_gain_w_ipw": 0.009764760462175004
+            },
+            "shares_payouts_primary": {
+              "n_companies": 26,
+              "n_rows": 3395,
+              "se_company_ipw": 0.011370785016248604,
+              "se_fold_block": 0.017678913072703587,
+              "status": "ok",
+              "tb_gain_ipw": -0.01324687790495549,
+              "tb_gain_m_ipw": -0.0005571400816580807,
+              "tb_gain_w_ipw": -0.012689737823297353
+            }
+          },
+          "m_mae_pct_pts": 6.305087415091398,
+          "m_rmse_pct_pts": 9.493254400166364,
+          "n_companies": 27,
+          "n_eff_kish": 26.999999999999996,
+          "n_rows": 4211,
+          "status": "ok"
+        }
+      },
+      "s00_unmasked_option2a": {
+        "baseline_tb_ipw_score": 0.8082664628806684,
+        "benchmark_gains": {
+          "gov_debt_gdp_primary": {
+            "n_companies": 26,
+            "n_rows": 3752,
+            "se_company_ipw": 0.013494756627839125,
+            "se_fold_block": 0.020477168771295393,
+            "status": "ok",
+            "tb_gain_ipw": 0.0075649043728096554,
+            "tb_gain_m_ipw": -0.00110113193390865,
+            "tb_gain_w_ipw": 0.008666036306718361
+          },
+          "inflation_primary": {
+            "n_companies": 26,
+            "n_rows": 4036,
+            "se_company_ipw": 0.002885052233506399,
+            "se_fold_block": 0.00494471747808582,
+            "status": "ok",
+            "tb_gain_ipw": 0.0021292639427867854,
+            "tb_gain_m_ipw": -0.0006297377773967217,
+            "tb_gain_w_ipw": 0.002759001720183507
+          },
+          "positive_control_past_range": {
+            "n_companies": 27,
+            "n_rows": 4145,
+            "se_company_ipw": 0.010195398636488674,
+            "se_fold_block": 0.009694382354169112,
+            "status": "ok",
+            "tb_gain_ipw": 0.08321249740547776,
+            "tb_gain_m_ipw": -0.00041991539630492625,
+            "tb_gain_w_ipw": 0.08363241280178274
+          },
+          "shares_payouts_alt_rank": {
+            "n_companies": 26,
+            "n_rows": 3921,
+            "se_company_ipw": 0.011695904278526768,
+            "se_fold_block": 0.0075281431409393645,
+            "status": "ok",
+            "tb_gain_ipw": 0.008849231502555344,
+            "tb_gain_m_ipw": -0.0002325787470393581,
+            "tb_gain_w_ipw": 0.009081810249594646
+          },
+          "shares_payouts_primary": {
+            "n_companies": 26,
+            "n_rows": 3921,
+            "se_company_ipw": 0.023858023339892526,
+            "se_fold_block": 0.03633266258949496,
+            "status": "ok",
+            "tb_gain_ipw": -0.025868413627359477,
+            "tb_gain_m_ipw": -0.0005659655404998132,
+            "tb_gain_w_ipw": -0.025302448086859775
+          }
+        },
+        "m_mae_pct_pts": 6.305087415091398,
+        "m_rmse_pct_pts": 9.493254400166364,
+        "n_companies": 27,
+        "n_eff_kish": 26.999999999999996,
+        "n_rows": 4211,
+        "status": "ok"
+      },
+      "status": "ok"
+    },
+    "jurisdiction_mapping_fpi_test": {
+      "by_home_economy": {
+        "BM": {
+          "n_companies": 1,
+          "n_rows": 175
+        },
+        "CA": {
+          "n_companies": 1,
+          "n_rows": 41
+        },
+        "XM": {
+          "n_companies": 2,
+          "n_rows": 233
+        }
+      },
+      "common_row_tb_score_comparison_option2a": {
+        "gov_debt_gdp": {
+          "common_companies": 3,
+          "common_n_rows": 262,
+          "delta_home_minus_listing_us": 0.008427919301110864,
+          "home_n_rows": 274,
+          "home_tb_gain_ipw": 0.154267039305648,
+          "listing_us_n_rows": 437,
+          "listing_us_tb_gain_ipw": 0.14583912000453714
+        },
+        "home_m2_stage4": {
+          "common_n_rows": 0,
+          "home_n_rows": 0,
+          "listing_us_n_rows": 449
+        },
+        "housing_trade_money_fx": {
+          "common_companies": 3,
+          "common_n_rows": 274,
+          "delta_home_minus_listing_us": -0.18032349774385115,
+          "home_n_rows": 274,
+          "home_tb_gain_ipw": -0.5989564129077578,
+          "listing_us_n_rows": 449,
+          "listing_us_tb_gain_ipw": -0.41863291516390666
+        },
+        "inflation": {
+          "common_companies": 3,
+          "common_n_rows": 274,
+          "delta_home_minus_listing_us": -0.05266662911908282,
+          "home_n_rows": 274,
+          "home_tb_gain_ipw": -0.04125438990908481,
+          "listing_us_n_rows": 449,
+          "listing_us_tb_gain_ipw": 0.01141223920999801
+        }
+      },
+      "macro_column_coverage_comparison": [
+        {
+          "column": "cbpol_rate",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_cpi_annual_pct",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_gov_debt_gdp",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 0.9732739420935412,
+          "listing_us_valid_rows": 437
+        },
+        {
+          "column": "imf_real_gdp_growth",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_current_account_gdp",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "bis_credit_priv_gdp_adj_a",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "bis_credit_gap_adj_a",
+          "home_coverage_rate": 0.36525612472160357,
+          "home_economy_valid_rows": 164,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "bis_dsr_priv",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "bis_real_eer_broad",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "bis_spp_yoy_pct",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "home_short_rate",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "home_10y_yield",
+          "home_coverage_rate": 0.5189309576837416,
+          "home_economy_valid_rows": 233,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "home_yield_curve",
+          "home_coverage_rate": 0.5189309576837416,
+          "home_economy_valid_rows": 233,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "home_credit_spread",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 0.9821826280623608,
+          "listing_us_valid_rows": 441
+        },
+        {
+          "column": "home_m2_12m_pct",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "oecd_cli_index",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_unemp_rate",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_gdp_per_capita_usd",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_gdp_per_capita_yoy_pct",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_gdp_per_capita_ppp",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_gov_revenue_gdp",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 0.9732739420935412,
+          "listing_us_valid_rows": 437
+        },
+        {
+          "column": "imf_gov_balance_gdp",
+          "home_coverage_rate": 0.6102449888641426,
+          "home_economy_valid_rows": 274,
+          "listing_us_coverage_rate": 0.9732739420935412,
+          "listing_us_valid_rows": 437
+        },
+        {
+          "column": "imf_priv_debt_gdp",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_hh_debt_gdp",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "imf_nfc_debt_gdp",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "gpr_home_country_index",
+          "home_coverage_rate": 0.09131403118040089,
+          "home_economy_valid_rows": 41,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "kf_home_mkt_rf",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "kf_home_smb",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "kf_home_hml",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "kf_home_rmw",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "kf_home_cma",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 1.0,
+          "listing_us_valid_rows": 449
+        },
+        {
+          "column": "home_cb_balance_sheet_12m_pct",
+          "home_coverage_rate": 0.0,
+          "home_economy_valid_rows": 0,
+          "listing_us_coverage_rate": 0.8953229398663697,
+          "listing_us_valid_rows": 402
+        }
+      ],
+      "n_fpi_companies": 4,
+      "n_fpi_rows": 449,
+      "scope_qualifier": "Descriptive diagnostic strictly over 4 US-listed non-US FPI training companies (449 Q1_18 h=1 rows); zero formal inference.",
+      "status": "descriptive_small_n_fpi_diagnostic"
+    },
+    "leave_one_stratum_out_transfer": {
+      "direct_model_transfer_option2a": [
+        {
+          "baseline_joint_score": 0.8110542691708452,
+          "baseline_m_calibration_verdict": "overconfident",
+          "baseline_m_cov50": 0.46948468297316553,
+          "baseline_m_cov90": 0.8753265257658513,
+          "baseline_m_cov95": 0.927570648302066,
+          "baseline_w_pos_cal_verdict": "calibrated",
+          "baseline_w_pos_cov95": 0.9403942056518642,
+          "held_out_stratum": "S00_very_complete",
+          "n_held_companies": 27,
+          "n_held_rows": 4211,
+          "observed_zero_w_rate": 0.0,
+          "out_of_stratum_predictor_gains": {
+            "lag1_w_gap": {
+              "n_test_rows": 4145,
+              "out_of_stratum_joint_gain": 0.07688169040436654,
+              "out_of_stratum_m_gain": 0.00022259634136164908,
+              "out_of_stratum_w_gain": 0.07665909406300489
+            },
+            "shares_payouts_alt_rank": {
+              "n_test_rows": 3921,
+              "out_of_stratum_joint_gain": 0.014165679397965375,
+              "out_of_stratum_m_gain": -0.000366033538845808,
+              "out_of_stratum_w_gain": 0.014531712936811183
+            }
+          },
+          "predicted_zero_w_p0": 0.0002858231707317073
+        },
+        {
+          "baseline_joint_score": 0.9660518807604183,
+          "baseline_m_calibration_verdict": "calibrated",
+          "baseline_m_cov50": 0.5029670922495953,
+          "baseline_m_cov90": 0.8991188635137565,
+          "baseline_m_cov95": 0.9519870526883654,
+          "baseline_w_pos_cal_verdict": "underconfident",
+          "baseline_w_pos_cov95": 0.9618705035971223,
+          "held_out_stratum": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+          "n_held_companies": 34,
+          "n_held_rows": 5561,
+          "observed_zero_w_rate": 0.0001798237727027513,
+          "out_of_stratum_predictor_gains": {
+            "lag1_w_gap": {
+              "n_test_rows": 5302,
+              "out_of_stratum_joint_gain": 0.053132353784045655,
+              "out_of_stratum_m_gain": -0.00024072669469175676,
+              "out_of_stratum_w_gain": 0.053373080478737414
+            },
+            "shares_payouts_alt_rank": {
+              "n_test_rows": 5207,
+              "out_of_stratum_joint_gain": 0.023613600990053475,
+              "out_of_stratum_m_gain": 4.87139478503775e-05,
+              "out_of_stratum_w_gain": 0.023564887042203102
+            }
+          },
+          "predicted_zero_w_p0": 0.00024315687091843824
+        },
+        {
+          "baseline_joint_score": 1.076996162009108,
+          "baseline_m_calibration_verdict": "underconfident",
+          "baseline_m_cov50": 0.5399325084364455,
+          "baseline_m_cov90": 0.9347581552305961,
+          "baseline_m_cov95": 0.9668166479190101,
+          "baseline_w_pos_cal_verdict": "underconfident",
+          "baseline_w_pos_cov95": 0.9752530933633295,
+          "held_out_stratum": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+          "n_held_companies": 32,
+          "n_held_rows": 1778,
+          "observed_zero_w_rate": 0.0,
+          "out_of_stratum_predictor_gains": {
+            "lag1_w_gap": {
+              "n_test_rows": 1682,
+              "out_of_stratum_joint_gain": 0.04503456840731293,
+              "out_of_stratum_m_gain": -0.0003464703976422035,
+              "out_of_stratum_w_gain": 0.04538103880495513
+            },
+            "shares_payouts_alt_rank": {
+              "n_test_rows": 1462,
+              "out_of_stratum_joint_gain": 0.014778847491886784,
+              "out_of_stratum_m_gain": 0.00027108177196706314,
+              "out_of_stratum_w_gain": 0.014507765719919718
+            }
+          },
+          "predicted_zero_w_p0": 0.0002475656048852946
+        },
+        {
+          "baseline_joint_score": 0.9935114818635653,
+          "baseline_m_calibration_verdict": "underconfident",
+          "baseline_m_cov50": 0.552326558037964,
+          "baseline_m_cov90": 0.918360490508987,
+          "baseline_m_cov95": 0.9632118259700991,
+          "baseline_w_pos_cal_verdict": "overconfident",
+          "baseline_w_pos_cov95": 0.9331092436974789,
+          "held_out_stratum": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+          "n_held_companies": 34,
+          "n_held_rows": 5953,
+          "observed_zero_w_rate": 0.0005039475894506972,
+          "out_of_stratum_predictor_gains": {
+            "lag1_w_gap": {
+              "n_test_rows": 5759,
+              "out_of_stratum_joint_gain": 0.06053688397519113,
+              "out_of_stratum_m_gain": 2.1895340190725917e-05,
+              "out_of_stratum_w_gain": 0.060514988635000405
+            },
+            "shares_payouts_alt_rank": {
+              "n_test_rows": 5581,
+              "out_of_stratum_joint_gain": 0.018934738198492587,
+              "out_of_stratum_m_gain": -6.0804030706092924e-05,
+              "out_of_stratum_w_gain": 0.018995542229198678
+            }
+          },
+          "predicted_zero_w_p0": 0.00010712755320668476
+        },
+        {
+          "baseline_joint_score": 0.7605603458340394,
+          "baseline_m_calibration_verdict": "overconfident",
+          "baseline_m_cov50": 0.42676458588331295,
+          "baseline_m_cov90": 0.8523051815585475,
+          "baseline_m_cov95": 0.9228886168910648,
+          "baseline_w_pos_cal_verdict": "calibrated",
+          "baseline_w_pos_cov95": 0.9363525091799265,
+          "held_out_stratum": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+          "n_held_companies": 37,
+          "n_held_rows": 2451,
+          "observed_zero_w_rate": 0.0,
+          "out_of_stratum_predictor_gains": {
+            "lag1_w_gap": {
+              "n_test_rows": 2294,
+              "out_of_stratum_joint_gain": 0.040359316980644946,
+              "out_of_stratum_m_gain": 0.00038434135125594275,
+              "out_of_stratum_w_gain": 0.039974975629389
+            },
+            "shares_payouts_alt_rank": {
+              "n_test_rows": 2073,
+              "out_of_stratum_joint_gain": 0.0004172515834669469,
+              "out_of_stratum_m_gain": 0.0002527788788005197,
+              "out_of_stratum_w_gain": 0.00016447270466642388
+            }
+          },
+          "predicted_zero_w_p0": 0.00025708409506398536
+        }
+      ],
+      "eligible_strata": [
+        "S00_very_complete",
+        "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+        "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+        "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+        "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+      ],
+      "grid_bayes_g1_23_loso_transfer": {
+        "gov_debt_gdp_primary": {
+          "leave_one_out_transfer": [
+            {
+              "approx_total_sd": 0.036445594996612846,
+              "held_out_stratum": "S00_very_complete",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.5033143587286533,
+              "loo_obs_pred_q05": -0.0437412745117281,
+              "loo_obs_pred_q95": 0.06424700191232915,
+              "loo_pred_q05": -0.030523426910994262,
+              "loo_pred_q50": 0.005867291569325046,
+              "loo_pred_q95": 0.054137215404370984,
+              "observed_se": 0.020477168771295393,
+              "observed_theta_hat": 0.0075649043728096554
+            },
+            {
+              "approx_total_sd": 0.03627865192686683,
+              "held_out_stratum": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.543926503847507,
+              "loo_obs_pred_q05": -0.04081647430982803,
+              "loo_obs_pred_q95": 0.06267889335320911,
+              "loo_pred_q05": -0.03424782753025657,
+              "loo_pred_q50": 0.005592270460544727,
+              "loo_pred_q95": 0.057595773590515195,
+              "observed_se": 0.015136216890122144,
+              "observed_theta_hat": 0.009550681250365733
+            },
+            {
+              "approx_total_sd": 0.030807291412933816,
+              "held_out_stratum": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.19436159258268887,
+              "loo_obs_pred_q05": -0.026387915955935027,
+              "loo_obs_pred_q95": 0.05767779961602911,
+              "loo_pred_q05": -0.025672332641233815,
+              "loo_pred_q50": 0.014999030390948215,
+              "loo_pred_q95": 0.05699511956167275,
+              "observed_se": 0.005030947251110922,
+              "observed_theta_hat": -0.0011215178562096195
+            },
+            {
+              "approx_total_sd": 0.037251993227383824,
+              "held_out_stratum": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.731684640601581,
+              "loo_obs_pred_q05": -0.05024993215355489,
+              "loo_obs_pred_q95": 0.06357168515678269,
+              "loo_pred_q05": -0.028353098943567908,
+              "loo_pred_q50": 0.004161182531043939,
+              "loo_pred_q95": 0.04498174570468136,
+              "observed_se": 0.026016711612110215,
+              "observed_theta_hat": 0.025395938358349968
+            },
+            {
+              "approx_total_sd": 0.033534052376755295,
+              "held_out_stratum": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.7561763726777693,
+              "loo_obs_pred_q05": -0.04187885438624024,
+              "loo_obs_pred_q95": 0.055469330767431754,
+              "loo_pred_q05": -0.030185091431369954,
+              "loo_pred_q50": 0.003425010746780739,
+              "loo_pred_q95": 0.04634577468796505,
+              "observed_se": 0.018448442636657913,
+              "observed_theta_hat": 0.022704071212287014
+            }
+          ],
+          "loo_inside_90_count": 5,
+          "loo_total_checks": 5,
+          "n_strata_pooled": 5,
+          "post_mean_mu": 0.007228612355432022,
+          "post_mean_tau": 0.013870917077633825,
+          "tau_hat_dl": 0.0
+        },
+        "inflation_primary": {
+          "leave_one_out_transfer": [
+            {
+              "approx_total_sd": 0.011534929572777608,
+              "held_out_stratum": "S00_very_complete",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.8028468727433502,
+              "loo_obs_pred_q05": -0.023144702567111305,
+              "loo_obs_pred_q95": 0.010784096289412504,
+              "loo_pred_q05": -0.021436174050935897,
+              "loo_pred_q50": -0.004502782047589706,
+              "loo_pred_q95": 0.008648383211423203,
+              "observed_se": 0.00494471747808582,
+              "observed_theta_hat": 0.0021292639427867854
+            },
+            {
+              "approx_total_sd": 0.01261956372455096,
+              "held_out_stratum": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.4426398021122525,
+              "loo_obs_pred_q05": -0.02333532426052535,
+              "loo_obs_pred_q95": 0.013843269948497756,
+              "loo_pred_q05": -0.02212563316613935,
+              "loo_pred_q50": -0.0033242625704687744,
+              "loo_pred_q95": 0.012487614988348921,
+              "observed_se": 0.004453645951072712,
+              "observed_theta_hat": -0.004859265215624853
+            },
+            {
+              "approx_total_sd": 0.011635536317263714,
+              "held_out_stratum": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.7368032020766189,
+              "loo_obs_pred_q05": -0.02285042675070173,
+              "loo_obs_pred_q95": 0.011080421650290906,
+              "loo_pred_q05": -0.02271371435593008,
+              "loo_pred_q50": -0.005497476228787559,
+              "loo_pred_q95": 0.010938285111350183,
+              "observed_se": 0.001463837728954416,
+              "observed_theta_hat": -0.0013357646692526703
+            },
+            {
+              "approx_total_sd": 0.011655814162972995,
+              "held_out_stratum": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.27513368356748924,
+              "loo_obs_pred_q05": -0.02103414161703978,
+              "loo_obs_pred_q95": 0.013456740890553437,
+              "loo_pred_q05": -0.01882942076498307,
+              "loo_pred_q50": -0.0027570712864749243,
+              "loo_pred_q95": 0.01090714385054407,
+              "observed_se": 0.0055901771431093004,
+              "observed_theta_hat": -0.008311409963128069
+            },
+            {
+              "approx_total_sd": 0.010037229672173645,
+              "held_out_stratum": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.10210179907988741,
+              "loo_obs_pred_q05": -0.017488664695470668,
+              "loo_obs_pred_q95": 0.012211014792204877,
+              "loo_pred_q05": -0.014031385599437451,
+              "loo_pred_q50": -0.0021543937342789676,
+              "loo_pred_q95": 0.008328163730244083,
+              "observed_se": 0.005994260526677988,
+              "observed_theta_hat": -0.013239244123443794
+            }
+          ],
+          "loo_inside_90_count": 5,
+          "loo_total_checks": 5,
+          "n_strata_pooled": 5,
+          "post_mean_mu": -0.003861712753353063,
+          "post_mean_tau": 0.005371979907713696,
+          "tau_hat_dl": 0.0028343798833582808
+        },
+        "lag1_w_gap": {
+          "leave_one_out_transfer": [
+            {
+              "approx_total_sd": 0.037688763441079735,
+              "held_out_stratum": "S00_very_complete",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.8839254648596148,
+              "loo_obs_pred_q05": -0.0083395526559179,
+              "loo_obs_pred_q95": 0.10424101035300859,
+              "loo_pred_q05": -0.006196471156344388,
+              "loo_pred_q50": 0.04997022184902199,
+              "loo_pred_q95": 0.10196962936185167,
+              "observed_se": 0.010195398636488674,
+              "observed_theta_hat": 0.08321249740547776
+            },
+            {
+              "approx_total_sd": 0.056776634517618614,
+              "held_out_stratum": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.5538745995678056,
+              "loo_obs_pred_q05": -0.03068152474895626,
+              "loo_obs_pred_q95": 0.13770232046239245,
+              "loo_pred_q05": -0.029404605986282147,
+              "loo_pred_q50": 0.05507118387638948,
+              "loo_pred_q95": 0.13638795580567753,
+              "observed_se": 0.009491911935863427,
+              "observed_theta_hat": 0.05974760372585752
+            },
+            {
+              "approx_total_sd": 0.034816480772122085,
+              "held_out_stratum": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.10845111095078565,
+              "loo_obs_pred_q05": 0.009886255057688153,
+              "loo_obs_pred_q95": 0.11439295618656908,
+              "loo_pred_q05": 0.013049106600746612,
+              "loo_pred_q50": 0.06459813217742943,
+              "loo_pred_q95": 0.1109056789783123,
+              "observed_se": 0.012036254933240677,
+              "observed_theta_hat": 0.028965877116483796
+            },
+            {
+              "approx_total_sd": 0.05420693141781481,
+              "held_out_stratum": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.660321825108072,
+              "loo_obs_pred_q05": -0.028915954743188768,
+              "loo_obs_pred_q95": 0.13214354993458804,
+              "loo_pred_q05": -0.027258419952122616,
+              "loo_pred_q50": 0.053202158814284466,
+              "loo_pred_q95": 0.13043337963631174,
+              "observed_se": 0.010558239193611109,
+              "observed_theta_hat": 0.06744163739459963
+            },
+            {
+              "approx_total_sd": 0.048276629663378236,
+              "held_out_stratum": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.21980668575862175,
+              "loo_obs_pred_q05": -0.012463965618943827,
+              "loo_obs_pred_q95": 0.1325914834127363,
+              "loo_pred_q05": -0.0064393682641001575,
+              "loo_pred_q50": 0.06063407727589362,
+              "loo_pred_q95": 0.1264814770580574,
+              "observed_se": 0.018403845726078793,
+              "observed_theta_hat": 0.032149671528539425
+            }
+          ],
+          "loo_inside_90_count": 5,
+          "loo_total_checks": 5,
+          "n_strata_pooled": 5,
+          "post_mean_mu": 0.05601145043123369,
+          "post_mean_tau": 0.028627334745611573,
+          "tau_hat_dl": 0.018618039900663127
+        },
+        "shares_payouts_alt_rank": {
+          "leave_one_out_transfer": [
+            {
+              "approx_total_sd": 0.018388593962210025,
+              "held_out_stratum": "S00_very_complete",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.25805567589797646,
+              "loo_obs_pred_q05": -0.008755557396818684,
+              "loo_obs_pred_q95": 0.04614483543896013,
+              "loo_pred_q05": -0.0006297632139818249,
+              "loo_pred_q50": 0.018836802686448703,
+              "loo_pred_q95": 0.03782295214551604,
+              "observed_se": 0.011695904278526768,
+              "observed_theta_hat": 0.008849231502555344
+            },
+            {
+              "approx_total_sd": 0.018301339493157424,
+              "held_out_stratum": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.6916749641491083,
+              "loo_obs_pred_q05": -0.00988768119447728,
+              "loo_obs_pred_q95": 0.04051253364673928,
+              "loo_pred_q05": -0.007617363721261217,
+              "loo_pred_q50": 0.015610265138346272,
+              "loo_pred_q95": 0.03813956813819391,
+              "observed_se": 0.0067174672829735105,
+              "observed_theta_hat": 0.02162003711307492
+            },
+            {
+              "approx_total_sd": 0.019184290765127027,
+              "held_out_stratum": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.5632537197771985,
+              "loo_obs_pred_q05": -0.011901557004248295,
+              "loo_obs_pred_q95": 0.045172365911584175,
+              "loo_pred_q05": -0.004514625303112649,
+              "loo_pred_q50": 0.017182892841612403,
+              "loo_pred_q95": 0.037108808635468046,
+              "observed_se": 0.011754565288123818,
+              "observed_theta_hat": 0.019508734794338123
+            },
+            {
+              "approx_total_sd": 0.019080954260125123,
+              "held_out_stratum": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.4802647058398817,
+              "loo_obs_pred_q05": -0.0095648438679709,
+              "loo_obs_pred_q95": 0.0432387145276755,
+              "loo_pred_q05": -0.007643995378994579,
+              "loo_pred_q50": 0.017687339093067144,
+              "loo_pred_q95": 0.04109891100892796,
+              "observed_se": 0.006528032369954817,
+              "observed_theta_hat": 0.01700183960271462
+            },
+            {
+              "approx_total_sd": 0.02049502098585942,
+              "held_out_stratum": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+              "inside_predictive_90_with_obs_se": true,
+              "loo_obs_cdf": 0.4389466331631475,
+              "loo_obs_pred_q05": -0.013897987201861797,
+              "loo_obs_pred_q95": 0.04884300750303859,
+              "loo_pred_q05": -0.002476631008301468,
+              "loo_pred_q50": 0.017771608068986845,
+              "loo_pred_q95": 0.03690485732713958,
+              "observed_se": 0.014507258717223432,
+              "observed_theta_hat": 0.014935778569367897
+            }
+          ],
+          "loo_inside_90_count": 5,
+          "loo_total_checks": 5,
+          "n_strata_pooled": 5,
+          "post_mean_mu": 0.017389636285725197,
+          "post_mean_tau": 0.006751176424564541,
+          "tau_hat_dl": 0.0
+        }
+      },
+      "status": "ok"
+    },
+    "survivor_replay_2010_2018": {
+      "cohorts": {
+        "all_2010_2018_unbiased": {
+          "m_direction_stats": {
+            "mean": -0.00027126886372420177,
+            "p01": -0.18207128879999998,
+            "p50": -0.00054739,
+            "p99": 0.18729191199999978,
+            "sd": 0.07013130039784457
+          },
+          "n_companies": 154,
+          "n_delisted_companies": 27,
+          "n_rows": 12937,
+          "n_tw_companies": 123,
+          "n_us_companies": 31,
+          "option2a_evaluation": {
+            "baseline_tb_ipw_score": 0.9449738034367516,
+            "benchmark_gains": {
+              "gov_debt_gdp_primary": {
+                "n_companies": 153,
+                "n_rows": 12830,
+                "se_company_ipw": 0.013731372439816876,
+                "se_fold_block": 0.006351725993477159,
+                "status": "ok",
+                "tb_gain_ipw": 0.0009696255380171603,
+                "tb_gain_m_ipw": -0.00023999114228001606,
+                "tb_gain_w_ipw": 0.0012096166802971764
+              },
+              "inflation_primary": {
+                "n_companies": 153,
+                "n_rows": 12830,
+                "se_company_ipw": 0.0005710189282221042,
+                "se_fold_block": 0.0031625917850394668,
+                "status": "ok",
+                "tb_gain_ipw": -0.003168098114371909,
+                "tb_gain_m_ipw": -0.0016255252673507137,
+                "tb_gain_w_ipw": -0.0015425728470210287
+              },
+              "positive_control_past_range": {
+                "n_companies": 152,
+                "n_rows": 12616,
+                "se_company_ipw": 0.031614558931009895,
+                "se_fold_block": 0.01258819135189076,
+                "status": "ok",
+                "tb_gain_ipw": 0.033986680666969415,
+                "tb_gain_m_ipw": 0.00016553860402623854,
+                "tb_gain_w_ipw": 0.03382114206294323
+              },
+              "shares_payouts_alt_rank": {
+                "n_companies": 148,
+                "n_rows": 12382,
+                "se_company_ipw": 0.010884122286507116,
+                "se_fold_block": 0.005815695333699868,
+                "status": "ok",
+                "tb_gain_ipw": 0.02088828203526083,
+                "tb_gain_m_ipw": -0.00015853297068735284,
+                "tb_gain_w_ipw": 0.021046815005948127
+              },
+              "shares_payouts_primary": {
+                "n_companies": 148,
+                "n_rows": 12382,
+                "se_company_ipw": 0.020219766371145222,
+                "se_fold_block": 0.023445298548839748,
+                "status": "ok",
+                "tb_gain_ipw": -0.00980404094132159,
+                "tb_gain_m_ipw": -9.54735505900306e-05,
+                "tb_gain_w_ipw": -0.009708567390731615
+              }
+            },
+            "m_mae_pct_pts": 4.845226642477955,
+            "m_rmse_pct_pts": 7.015030627907799,
+            "n_companies": 154,
+            "n_eff_kish": 54.53175428459372,
+            "n_rows": 12937,
+            "status": "ok"
+          },
+          "w_gap_stats": {
+            "mean": 0.15125396669552446,
+            "p01": 0.02457126,
+            "p50": 0.12654222,
+            "p99": 0.524833605999999,
+            "sd": 0.10607915694208737,
+            "zero_rate": 0.0007729767334003246
+          }
+        },
+        "drop_all_delisted_2026_survivor_bias": {
+          "m_direction_stats": {
+            "mean": 0.0003278581307247665,
+            "p01": -0.1791570592,
+            "p50": -0.00039796,
+            "p99": 0.18580844279999978,
+            "sd": 0.06837795152601457
+          },
+          "n_companies": 127,
+          "n_delisted_companies": 0,
+          "n_rows": 11245,
+          "n_tw_companies": 100,
+          "n_us_companies": 27,
+          "option2a_evaluation": {
+            "baseline_tb_ipw_score": 0.9596435497898916,
+            "benchmark_gains": {
+              "gov_debt_gdp_primary": {
+                "n_companies": 126,
+                "n_rows": 11138,
+                "se_company_ipw": 0.018855004963323325,
+                "se_fold_block": 0.008120420017024874,
+                "status": "ok",
+                "tb_gain_ipw": 0.0024712203040956338,
+                "tb_gain_m_ipw": -0.0004244054814561693,
+                "tb_gain_w_ipw": 0.0028956257855517475
+              },
+              "inflation_primary": {
+                "n_companies": 126,
+                "n_rows": 11138,
+                "se_company_ipw": 0.0006826656312954477,
+                "se_fold_block": 0.003494669576903291,
+                "status": "ok",
+                "tb_gain_ipw": -0.0032998851445430466,
+                "tb_gain_m_ipw": -0.001575836249393392,
+                "tb_gain_w_ipw": -0.0017240488951497102
+              },
+              "positive_control_past_range": {
+                "n_companies": 125,
+                "n_rows": 10978,
+                "se_company_ipw": 0.013978022958056833,
+                "se_fold_block": 0.008067987271927656,
+                "status": "ok",
+                "tb_gain_ipw": 0.07646829938707322,
+                "tb_gain_m_ipw": -0.00014035413845037148,
+                "tb_gain_w_ipw": 0.0766086535255237
+              },
+              "shares_payouts_alt_rank": {
+                "n_companies": 123,
+                "n_rows": 10811,
+                "se_company_ipw": 0.012978805428879766,
+                "se_fold_block": 0.008781943343837275,
+                "status": "ok",
+                "tb_gain_ipw": 0.02804652617757364,
+                "tb_gain_m_ipw": -0.00011538678179601192,
+                "tb_gain_w_ipw": 0.02816191295936954
+              },
+              "shares_payouts_primary": {
+                "n_companies": 123,
+                "n_rows": 10811,
+                "se_company_ipw": 0.02877828173140503,
+                "se_fold_block": 0.03333390075451636,
+                "status": "ok",
+                "tb_gain_ipw": -0.015927344804813504,
+                "tb_gain_m_ipw": -5.0942023832156735e-05,
+                "tb_gain_w_ipw": -0.015876402780981347
+              }
+            },
+            "m_mae_pct_pts": 4.747761140945306,
+            "m_rmse_pct_pts": 6.839635583378544,
+            "n_companies": 127,
+            "n_eff_kish": 45.18095166824525,
+            "n_rows": 11245,
+            "status": "ok"
+          },
+          "w_gap_stats": {
+            "mean": 0.14824535143708317,
+            "p01": 0.0263643856,
+            "p50": 0.12277556,
+            "p99": 0.5199050455999998,
+            "sd": 0.10318921168210334,
+            "zero_rate": 0.00026678523788350376
+          }
+        },
+        "drop_delisted_le_2018": {
+          "m_direction_stats": {
+            "mean": -9.245792525557242e-05,
+            "p01": -0.18087687090000001,
+            "p50": -0.0006142000000000001,
+            "p99": 0.1855706937,
+            "sd": 0.06912739079411959
+          },
+          "n_companies": 135,
+          "n_delisted_companies": 8,
+          "n_rows": 11934,
+          "n_tw_companies": 105,
+          "n_us_companies": 30,
+          "option2a_evaluation": {
+            "baseline_tb_ipw_score": 0.9535174799398701,
+            "benchmark_gains": {
+              "gov_debt_gdp_primary": {
+                "n_companies": 134,
+                "n_rows": 11827,
+                "se_company_ipw": 0.015204236685967598,
+                "se_fold_block": 0.006262402961318248,
+                "status": "ok",
+                "tb_gain_ipw": 0.0012540703749407411,
+                "tb_gain_m_ipw": -0.0002900022041781858,
+                "tb_gain_w_ipw": 0.0015440725791189824
+              },
+              "inflation_primary": {
+                "n_companies": 134,
+                "n_rows": 11827,
+                "se_company_ipw": 0.00063599840517107,
+                "se_fold_block": 0.0029491656524144715,
+                "status": "ok",
+                "tb_gain_ipw": -0.0027662152436239706,
+                "tb_gain_m_ipw": -0.0014383439626340921,
+                "tb_gain_w_ipw": -0.001327871280989823
+              },
+              "positive_control_past_range": {
+                "n_companies": 133,
+                "n_rows": 11652,
+                "se_company_ipw": 0.019914014374556335,
+                "se_fold_block": 0.02254105752611548,
+                "status": "ok",
+                "tb_gain_ipw": 0.05588443252686637,
+                "tb_gain_m_ipw": -0.0001888668841808494,
+                "tb_gain_w_ipw": 0.05607329941104727
+              },
+              "shares_payouts_alt_rank": {
+                "n_companies": 130,
+                "n_rows": 11465,
+                "se_company_ipw": 0.011814546526435982,
+                "se_fold_block": 0.006055310763593583,
+                "status": "ok",
+                "tb_gain_ipw": 0.020868366479386502,
+                "tb_gain_m_ipw": -0.00013846200999922953,
+                "tb_gain_w_ipw": 0.021006828489385898
+              },
+              "shares_payouts_primary": {
+                "n_companies": 130,
+                "n_rows": 11465,
+                "se_company_ipw": 0.023720604351159462,
+                "se_fold_block": 0.027060637721282668,
+                "status": "ok",
+                "tb_gain_ipw": -0.013367768096534838,
+                "tb_gain_m_ipw": -7.364720154134918e-05,
+                "tb_gain_w_ipw": -0.013294120894993378
+              }
+            },
+            "m_mae_pct_pts": 4.784590102912149,
+            "m_rmse_pct_pts": 6.914671384801146,
+            "n_companies": 135,
+            "n_eff_kish": 50.98933042633312,
+            "n_rows": 11934,
+            "status": "ok"
+          },
+          "w_gap_stats": {
+            "mean": 0.14956905512401542,
+            "p01": 0.025934486,
+            "p50": 0.12429772,
+            "p99": 0.5199446742,
+            "sd": 0.10456349365902368,
+            "zero_rate": 0.0008379420144126027
+          }
+        }
+      },
+      "status": "ok",
+      "survivorship_bias_deltas_vs_unbiased": {
+        "drop_all_delisted_2026_survivor_bias": {
+          "delta_baseline_tb_score": 0.01466974635314,
+          "delta_benchmark_gains": {
+            "gov_debt_gdp_primary": 0.0015015947660784734,
+            "inflation_primary": -0.0001317870301711377,
+            "positive_control_past_range": 0.04248161872010381,
+            "shares_payouts_alt_rank": 0.0071582441423128085,
+            "shares_payouts_primary": -0.0061233038634919135
+          },
+          "delta_companies": -27,
+          "delta_mean_m": 0.0005991269944489682,
+          "delta_mean_w": -0.0030086152584412884,
+          "delta_rows": -1692
+        },
+        "drop_delisted_le_2018": {
+          "delta_baseline_tb_score": 0.008543676503118491,
+          "delta_benchmark_gains": {
+            "gov_debt_gdp_primary": 0.0002844448369235808,
+            "inflation_primary": 0.00040188287074793827,
+            "positive_control_past_range": 0.021897751859896952,
+            "shares_payouts_alt_rank": -1.9915555874328028e-05,
+            "shares_payouts_primary": -0.0035637271552132477
+          },
+          "delta_companies": -19,
+          "delta_mean_m": 0.00017881093846862936,
+          "delta_mean_w": -0.0016849115715090457,
+          "delta_rows": -1003
+        }
+      }
+    }
+  },
+  "segment": "analyze-gaps",
+  "skew_and_balance": {
+    "missingness_correlations": [
+      {
+        "2009_2018_missing_rate": 0.8786524822695035,
+        "columns": [
+          "operating_margin"
+        ],
+        "corr_with_delisted": 0.0453,
+        "corr_with_era_2009plus": -0.2017,
+        "corr_with_exchange_TW": 0.5602,
+        "corr_with_sic_lt_50": 0.1352,
+        "missing_flag_id": "miss_sec_fund",
+        "overall_missing_rate": 0.9159172440906187,
+        "pre_2009_missing_rate": 1.0,
+        "tw_missing_rate": 1.0,
+        "us_missing_rate": 0.6285280069474598
+      },
+      {
+        "2009_2018_missing_rate": 0.0875177304964539,
+        "columns": [
+          "book_to_market"
+        ],
+        "corr_with_delisted": 0.132,
+        "corr_with_era_2009plus": -0.4855,
+        "corr_with_exchange_TW": -0.4436,
+        "corr_with_sic_lt_50": -0.212,
+        "missing_flag_id": "miss_bwibbu_val",
+        "overall_missing_rate": 0.22177994004619392,
+        "pre_2009_missing_rate": 0.5247239558329333,
+        "tw_missing_rate": 0.12208600647907006,
+        "us_missing_rate": 0.5625271385149805
+      },
+      {
+        "2009_2018_missing_rate": 0.042624113475177305,
+        "columns": [
+          "trailing_12m_div_yield"
+        ],
+        "corr_with_delisted": 0.0783,
+        "corr_with_era_2009plus": -0.2322,
+        "corr_with_exchange_TW": 0.028,
+        "corr_with_sic_lt_50": -0.057,
+        "missing_flag_id": "miss_div_yield",
+        "overall_missing_rate": 0.08595016954150081,
+        "pre_2009_missing_rate": 0.18370939350296048,
+        "tw_missing_rate": 0.09019881852251795,
+        "us_missing_rate": 0.07142857142857142
+      },
+      {
+        "2009_2018_missing_rate": 0.2643262411347518,
+        "columns": [
+          "earnings_yield"
+        ],
+        "corr_with_delisted": 0.1259,
+        "corr_with_era_2009plus": -0.3607,
+        "corr_with_exchange_TW": -0.2235,
+        "corr_with_sic_lt_50": -0.1392,
+        "missing_flag_id": "miss_earnings_yield",
+        "overall_missing_rate": 0.38095238095238093,
+        "pre_2009_missing_rate": 0.6441030564890382,
+        "tw_missing_rate": 0.32223845518643207,
+        "us_missing_rate": 0.5816326530612245
+      },
+      {
+        "2009_2018_missing_rate": 0.02021276595744681,
+        "columns": [
+          "home_credit_spread"
+        ],
+        "corr_with_delisted": -0.0543,
+        "corr_with_era_2009plus": -0.0462,
+        "corr_with_exchange_TW": -0.2961,
+        "corr_with_sic_lt_50": -0.0977,
+        "missing_flag_id": "miss_home_credit_spread",
+        "overall_missing_rate": 0.025013514177600865,
+        "pre_2009_missing_rate": 0.035845735317650826,
+        "tw_missing_rate": 0.0,
+        "us_missing_rate": 0.11050803300043421
+      },
+      {
+        "2009_2018_missing_rate": 0.8113475177304964,
+        "columns": [
+          "oecd_cli_index"
+        ],
+        "corr_with_delisted": 0.0241,
+        "corr_with_era_2009plus": 0.0655,
+        "corr_with_exchange_TW": 0.9425,
+        "corr_with_sic_lt_50": 0.2574,
+        "missing_flag_id": "miss_oecd_cli",
+        "overall_missing_rate": 0.7936999361147968,
+        "pre_2009_missing_rate": 0.7538806208993439,
+        "tw_missing_rate": 1.0,
+        "us_missing_rate": 0.08858011289622232
+      },
+      {
+        "2009_2018_missing_rate": 0.8024822695035461,
+        "columns": [
+          "cbpol_rate"
+        ],
+        "corr_with_delisted": 0.0331,
+        "corr_with_era_2009plus": 0.0736,
+        "corr_with_exchange_TW": 0.9754,
+        "corr_with_sic_lt_50": 0.2375,
+        "missing_flag_id": "miss_cbpol_rate",
+        "overall_missing_rate": 0.782249742002064,
+        "pre_2009_missing_rate": 0.736597855656905,
+        "tw_missing_rate": 1.0,
+        "us_missing_rate": 0.037993920972644375
+      },
+      {
+        "2009_2018_missing_rate": 0.8024822695035461,
+        "columns": [
+          "bis_credit_priv_gdp_adj_a"
+        ],
+        "corr_with_delisted": 0.0331,
+        "corr_with_era_2009plus": 0.0736,
+        "corr_with_exchange_TW": 0.9754,
+        "corr_with_sic_lt_50": 0.2375,
+        "missing_flag_id": "miss_credit_priv",
+        "overall_missing_rate": 0.782249742002064,
+        "pre_2009_missing_rate": 0.736597855656905,
+        "tw_missing_rate": 1.0,
+        "us_missing_rate": 0.037993920972644375
+      }
+    ],
+    "q1_h1_entry_shares": {
+      "by_decade": {
+        "2000s": {
+          "rows": 7400,
+          "share": 0.36365423362327387
+        },
+        "2010s_pre_covid": {
+          "rows": 12937,
+          "share": 0.6357560568086884
+        },
+        "pre_2000": {
+          "rows": 12,
+          "share": 0.0005897095680377414
+        }
+      },
+      "by_home_economy": {
+        "BM": {
+          "rows": 175,
+          "share": 0.008599931200550396
+        },
+        "CA": {
+          "rows": 41,
+          "share": 0.00201484102412895
+        },
+        "TW": {
+          "rows": 15743,
+          "share": 0.7736498108015136
+        },
+        "US": {
+          "rows": 4157,
+          "share": 0.20428522286107426
+        },
+        "XM": {
+          "rows": 233,
+          "share": 0.011450194112732813
+        }
+      },
+      "by_jurisdiction": {
+        "TW": {
+          "rows": 15743,
+          "share": 0.7736498108015136
+        },
+        "US": {
+          "rows": 4606,
+          "share": 0.2263501891984864
+        }
+      },
+      "by_listing_era": {
+        "2000_2009": {
+          "rows": 7015,
+          "share": 0.344734384982063
+        },
+        "2010_on": {
+          "rows": 2164,
+          "share": 0.10634429210280603
+        },
+        "pre_2000": {
+          "rows": 8719,
+          "share": 0.42847314364342226
+        },
+        "unknown": {
+          "rows": 2451,
+          "share": 0.12044817927170869
+        }
+      },
+      "by_sic2_top15": [
+        {
+          "rows": 2451,
+          "share": 0.12044817927170869,
+          "sic2": "unknown"
+        },
+        {
+          "rows": 1680,
+          "share": 0.0825593395252838,
+          "sic2": "28"
+        },
+        {
+          "rows": 1389,
+          "share": 0.06825888250036857,
+          "sic2": "24"
+        },
+        {
+          "rows": 1335,
+          "share": 0.06560518944419873,
+          "sic2": "25"
+        },
+        {
+          "rows": 960,
+          "share": 0.04717676544301931,
+          "sic2": "26"
+        },
+        {
+          "rows": 874,
+          "share": 0.04295051353874883,
+          "sic2": "04"
+        },
+        {
+          "rows": 857,
+          "share": 0.042115091650695366,
+          "sic2": "14"
+        },
+        {
+          "rows": 641,
+          "share": 0.03150031942601602,
+          "sic2": "12"
+        },
+        {
+          "rows": 623,
+          "share": 0.03061575507395941,
+          "sic2": "27"
+        },
+        {
+          "rows": 603,
+          "share": 0.029632905793896505,
+          "sic2": "38"
+        },
+        {
+          "rows": 593,
+          "share": 0.029141481153865056,
+          "sic2": "10"
+        },
+        {
+          "rows": 523,
+          "share": 0.025701508673644898,
+          "sic2": "03"
+        },
+        {
+          "rows": 513,
+          "share": 0.025210084033613446,
+          "sic2": "17"
+        },
+        {
+          "rows": 501,
+          "share": 0.024620374465575703,
+          "sic2": "35"
+        },
+        {
+          "rows": 499,
+          "share": 0.024522089537569413,
+          "sic2": "18"
+        }
+      ],
+      "n_distinct_known_sic2": 44
+    },
+    "smd_balance": {
+      "n_imbalanced_ipw_3a_gt_0_1": 9,
+      "n_imbalanced_unweighted_3a_gt_0_1": 10,
+      "open_q1_h1_vs_feasible_frame_3a": [
+        {
+          "attribute": "exchange_is_US",
+          "frame_share": 0.888,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.7417,
+          "sample_unweighted_share": 0.1845,
+          "smd_ipw": -0.3833,
+          "smd_unweighted": -1.9898
+        },
+        {
+          "attribute": "exchange_is_TW",
+          "frame_share": 0.112,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.2583,
+          "sample_unweighted_share": 0.8155,
+          "smd_ipw": 0.3833,
+          "smd_unweighted": 1.9898
+        },
+        {
+          "attribute": "is_active",
+          "frame_share": 0.6271,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.8661,
+          "sample_unweighted_share": 0.756,
+          "smd_ipw": 0.5717,
+          "smd_unweighted": 0.2818
+        },
+        {
+          "attribute": "is_delisted",
+          "frame_share": 0.3729,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.1339,
+          "sample_unweighted_share": 0.244,
+          "smd_ipw": -0.5717,
+          "smd_unweighted": -0.2818
+        },
+        {
+          "attribute": "sec_tagged_reporter",
+          "frame_share": 0.6947,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.7417,
+          "sample_unweighted_share": 0.1845,
+          "smd_ipw": 0.1047,
+          "smd_unweighted": -1.1982
+        },
+        {
+          "attribute": "listing_pre_2000",
+          "frame_share": 0.2208,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.3782,
+          "sample_unweighted_share": 0.2798,
+          "smd_ipw": 0.3489,
+          "smd_unweighted": 0.1364
+        },
+        {
+          "attribute": "listing_2000_2009",
+          "frame_share": 0.1748,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.2807,
+          "sample_unweighted_share": 0.256,
+          "smd_ipw": 0.2547,
+          "smd_unweighted": 0.1985
+        },
+        {
+          "attribute": "listing_2010_on",
+          "frame_share": 0.5869,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.301,
+          "sample_unweighted_share": 0.244,
+          "smd_ipw": -0.6008,
+          "smd_unweighted": -0.742
+        },
+        {
+          "attribute": "domestic_filer",
+          "frame_share": 0.6622,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.853,
+          "sample_unweighted_share": 0.9048,
+          "smd_ipw": 0.4566,
+          "smd_unweighted": 0.6161
+        },
+        {
+          "attribute": "foreign_filer",
+          "frame_share": 0.1278,
+          "imbalanced_ipw_gt_0_1": false,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.1001,
+          "sample_unweighted_share": 0.0833,
+          "smd_ipw": -0.0872,
+          "smd_unweighted": -0.145
+        }
+      ],
+      "open_q1_h1_vs_raw_frame_3b_sensitivity": [
+        {
+          "attribute": "exchange_is_US",
+          "frame_share": 0.8834,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.7326,
+          "sample_unweighted_share": 0.1845,
+          "smd_ipw": -0.39,
+          "smd_unweighted": -1.9631
+        },
+        {
+          "attribute": "exchange_is_TW",
+          "frame_share": 0.1166,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.2674,
+          "sample_unweighted_share": 0.8155,
+          "smd_ipw": 0.39,
+          "smd_unweighted": 1.9631
+        },
+        {
+          "attribute": "is_active",
+          "frame_share": 0.6238,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.8555,
+          "sample_unweighted_share": 0.756,
+          "smd_ipw": 0.5474,
+          "smd_unweighted": 0.2886
+        },
+        {
+          "attribute": "is_delisted",
+          "frame_share": 0.3762,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.1445,
+          "sample_unweighted_share": 0.244,
+          "smd_ipw": -0.5474,
+          "smd_unweighted": -0.2886
+        },
+        {
+          "attribute": "sec_tagged_reporter",
+          "frame_share": 0.6911,
+          "imbalanced_ipw_gt_0_1": false,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.7326,
+          "sample_unweighted_share": 0.1845,
+          "smd_ipw": 0.0917,
+          "smd_unweighted": -1.1876
+        },
+        {
+          "attribute": "listing_pre_2000",
+          "frame_share": 0.2197,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.3736,
+          "sample_unweighted_share": 0.2798,
+          "smd_ipw": 0.3419,
+          "smd_unweighted": 0.1392
+        },
+        {
+          "attribute": "listing_2000_2009",
+          "frame_share": 0.1739,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.2773,
+          "sample_unweighted_share": 0.256,
+          "smd_ipw": 0.2494,
+          "smd_unweighted": 0.2008
+        },
+        {
+          "attribute": "listing_2010_on",
+          "frame_share": 0.5839,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.2973,
+          "sample_unweighted_share": 0.244,
+          "smd_ipw": -0.6028,
+          "smd_unweighted": -0.735
+        },
+        {
+          "attribute": "domestic_filer",
+          "frame_share": 0.664,
+          "imbalanced_ipw_gt_0_1": true,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.8548,
+          "sample_unweighted_share": 0.9048,
+          "smd_ipw": 0.4579,
+          "smd_unweighted": 0.6123
+        },
+        {
+          "attribute": "foreign_filer",
+          "frame_share": 0.1271,
+          "imbalanced_ipw_gt_0_1": false,
+          "imbalanced_unweighted_gt_0_1": true,
+          "sample_ipw_share": 0.0989,
+          "sample_unweighted_share": 0.0833,
+          "smd_ipw": -0.0894,
+          "smd_unweighted": -0.1431
+        }
+      ],
+      "very_complete_vs_full_frame": []
+    },
+    "stratum_table_26": [
+      {
+        "feasible_pool_share_3a": 0.2839466322358511,
+        "feasible_train_pool_3a": 2639,
+        "ipw_weight_3a": 97.74074074074075,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 27,
+        "raw_pool_share_3b": 0.2824272260273973,
+        "raw_train_pool_3b": 2639,
+        "sample_share": 0.16071428571428573,
+        "stratum_id": "S00_very_complete"
+      },
+      {
+        "feasible_pool_share_3a": 0.03109533032063697,
+        "feasible_train_pool_3a": 289,
+        "ipw_weight_3a": 8.5,
+        "jurisdiction_exchange": "TW",
+        "meets_n_min_30": true,
+        "n_q1_h1_observed": 34,
+        "raw_pool_share_3b": 0.030928938356164382,
+        "raw_train_pool_3b": 289,
+        "sample_share": 0.20238095238095238,
+        "stratum_id": "S02_rest|exchange_group=TW|active_or_delisted=active|listing_era=2000_2009"
+      },
+      {
+        "feasible_pool_share_3a": 0.0363675489563159,
+        "feasible_train_pool_3a": 338,
+        "ipw_weight_3a": 10.5625,
+        "jurisdiction_exchange": "TW",
+        "meets_n_min_30": true,
+        "n_q1_h1_observed": 32,
+        "raw_pool_share_3b": 0.03617294520547945,
+        "raw_train_pool_3b": 338,
+        "sample_share": 0.19047619047619047,
+        "stratum_id": "S03_rest|exchange_group=TW|active_or_delisted=active|listing_era=2010_on"
+      },
+      {
+        "feasible_pool_share_3a": 0.027006670970518613,
+        "feasible_train_pool_3a": 251,
+        "ipw_weight_3a": 7.382352941176471,
+        "jurisdiction_exchange": "TW",
+        "meets_n_min_30": true,
+        "n_q1_h1_observed": 34,
+        "raw_pool_share_3b": 0.026862157534246575,
+        "raw_train_pool_3b": 251,
+        "sample_share": 0.20238095238095238,
+        "stratum_id": "S04_rest|exchange_group=TW|active_or_delisted=active|listing_era=pre_2000"
+      },
+      {
+        "feasible_pool_share_3a": 0.01732300408865935,
+        "feasible_train_pool_3a": 161,
+        "ipw_weight_3a": 4.351351351351352,
+        "jurisdiction_exchange": "TW",
+        "meets_n_min_30": true,
+        "n_q1_h1_observed": 37,
+        "raw_pool_share_3b": 0.022581335616438356,
+        "raw_train_pool_3b": 211,
+        "sample_share": 0.22023809523809523,
+        "stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+      },
+      {
+        "feasible_pool_share_3a": 0.019152141166343877,
+        "feasible_train_pool_3a": 178,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.019049657534246575,
+        "raw_train_pool_3b": 178,
+        "sample_share": 0.0,
+        "stratum_id": "S06_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=accelerated+unknown"
+      },
+      {
+        "feasible_pool_share_3a": 0.01398751882935227,
+        "feasible_train_pool_3a": 130,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.013912671232876712,
+        "raw_train_pool_3b": 130,
+        "sample_share": 0.0,
+        "stratum_id": "S07_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=large_accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.03884226382612438,
+        "feasible_train_pool_3a": 361,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.038634417808219176,
+        "raw_train_pool_3b": 361,
+        "sample_share": 0.0,
+        "stratum_id": "S08_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=active|sec_size_class=non_accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.01958252636109318,
+        "feasible_train_pool_3a": 182,
+        "ipw_weight_3a": 91.0,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 2,
+        "raw_pool_share_3b": 0.0194777397260274,
+        "raw_train_pool_3b": 182,
+        "sample_share": 0.011904761904761904,
+        "stratum_id": "S09_rest|exchange_group=US|home_economy_group=US_or_FPI+non_US_FPI|active_or_delisted=delisted"
+      },
+      {
+        "feasible_pool_share_3a": 0.036797934151065206,
+        "feasible_train_pool_3a": 342,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.036601027397260275,
+        "raw_train_pool_3b": 342,
+        "sample_share": 0.0,
+        "stratum_id": "S10_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=active"
+      },
+      {
+        "feasible_pool_share_3a": 0.02689907467183129,
+        "feasible_train_pool_3a": 250,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.02675513698630137,
+        "raw_train_pool_3b": 250,
+        "sample_share": 0.0,
+        "stratum_id": "S11_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2000_2009+pre_2000"
+      },
+      {
+        "feasible_pool_share_3a": 0.10017215407789971,
+        "feasible_train_pool_3a": 931,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.0996361301369863,
+        "raw_train_pool_3b": 931,
+        "sample_share": 0.0,
+        "stratum_id": "S12_rest|exchange_group=US|home_economy_group=US_unmatched_sec|active_or_delisted=delisted|listing_era=2010_on"
+      },
+      {
+        "feasible_pool_share_3a": 0.024531956100710135,
+        "feasible_train_pool_3a": 228,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.02440068493150685,
+        "raw_train_pool_3b": 228,
+        "sample_share": 0.0,
+        "stratum_id": "S13_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=no"
+      },
+      {
+        "feasible_pool_share_3a": 0.017538196686034,
+        "feasible_train_pool_3a": 163,
+        "ipw_weight_3a": 81.5,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 2,
+        "raw_pool_share_3b": 0.017444349315068493,
+        "raw_train_pool_3b": 163,
+        "sample_share": 0.011904761904761904,
+        "stratum_id": "S14_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2000_2009"
+      },
+      {
+        "feasible_pool_share_3a": 0.014310307725414246,
+        "feasible_train_pool_3a": 133,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.014233732876712328,
+        "raw_train_pool_3b": 133,
+        "sample_share": 0.0,
+        "stratum_id": "S15_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=accelerated+smaller_reporting"
+      },
+      {
+        "feasible_pool_share_3a": 0.032494082203572194,
+        "feasible_train_pool_3a": 302,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.03232020547945205,
+        "raw_train_pool_3b": 302,
+        "sample_share": 0.0,
+        "stratum_id": "S16_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=large_accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.05788680869378093,
+        "feasible_train_pool_3a": 538,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.05757705479452055,
+        "raw_train_pool_3b": 538,
+        "sample_share": 0.0,
+        "stratum_id": "S17_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=non_accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.0333548525930708,
+        "feasible_train_pool_3a": 310,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.0331763698630137,
+        "raw_train_pool_3b": 310,
+        "sample_share": 0.0,
+        "stratum_id": "S18_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=domestic|sec_size_class=unknown"
+      },
+      {
+        "feasible_pool_share_3a": 0.02560791908758339,
+        "feasible_train_pool_3a": 238,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.025470890410958905,
+        "raw_train_pool_3b": 238,
+        "sample_share": 0.0,
+        "stratum_id": "S19_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=2010_on|domestic_vs_foreign_filer=unknown"
+      },
+      {
+        "feasible_pool_share_3a": 0.02248762642565096,
+        "feasible_train_pool_3a": 209,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.022367294520547944,
+        "raw_train_pool_3b": 209,
+        "sample_share": 0.0,
+        "stratum_id": "S20_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=active|listing_era=pre_2000"
+      },
+      {
+        "feasible_pool_share_3a": 0.02819023025607919,
+        "feasible_train_pool_3a": 262,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.028039383561643837,
+        "raw_train_pool_3b": 262,
+        "sample_share": 0.0,
+        "stratum_id": "S21_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2000_2009"
+      },
+      {
+        "feasible_pool_share_3a": 0.018506563374219926,
+        "feasible_train_pool_3a": 172,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.018407534246575343,
+        "raw_train_pool_3b": 172,
+        "sample_share": 0.0,
+        "stratum_id": "S22_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.020012911555842477,
+        "feasible_train_pool_3a": 186,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.01990582191780822,
+        "raw_train_pool_3b": 186,
+        "sample_share": 0.0,
+        "stratum_id": "S23_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=large_accelerated"
+      },
+      {
+        "feasible_pool_share_3a": 0.021519259737465032,
+        "feasible_train_pool_3a": 200,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.021404109589041095,
+        "raw_train_pool_3b": 200,
+        "sample_share": 0.0,
+        "stratum_id": "S24_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=non_accelerated+smaller_reporting"
+      },
+      {
+        "feasible_pool_share_3a": 0.017538196686034,
+        "feasible_train_pool_3a": 163,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.017444349315068493,
+        "raw_train_pool_3b": 163,
+        "sample_share": 0.0,
+        "stratum_id": "S25_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=2010_on|sec_size_class=unknown"
+      },
+      {
+        "feasible_pool_share_3a": 0.014848289218850872,
+        "feasible_train_pool_3a": 138,
+        "ipw_weight_3a": null,
+        "jurisdiction_exchange": "US",
+        "meets_n_min_30": false,
+        "n_q1_h1_observed": 0,
+        "raw_pool_share_3b": 0.014768835616438356,
+        "raw_train_pool_3b": 138,
+        "sample_share": 0.0,
+        "stratum_id": "S26_rest|exchange_group=US|home_economy_group=US|sec_tagged_reporter=yes|active_or_delisted=delisted|listing_era=pre_2000"
+      }
+    ]
+  },
+  "stage": "stage5",
+  "stage4_closure_summary": {
+    "families_q1_18_below_30": 8,
+    "families_q1_18_ge_30": 15,
+    "families_total": 23,
+    "open_q1_18_h1_companies": 168,
+    "open_q1_18_h1_n_eff_3a": 54.61021884547369,
+    "open_q1_18_h1_rows": 20349,
+    "sealed_test_metadata_only": {
+      "status": "ok_metadata_only",
+      "tw_bookkeeping_status": {
+        "complete": 244,
+        "partial": 19
+      },
+      "tw_test_a": {
+        "Q2_18": {
+          "covered_pool_share_3a": 0.41082939406961755,
+          "frame_effective_n_3a": 9.150031931448027,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 6,
+          "n_eff_kish_3a": 22.272096552802882,
+          "n_eff_kish_3b": 22.72811144479701,
+          "tw_feasible_cos": 221,
+          "us_complete_cos": 12
+        },
+        "Q2_22": {
+          "covered_pool_share_3a": 0.41082939406961755,
+          "frame_effective_n_3a": 9.964778741934312,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 6,
+          "n_eff_kish_3a": 24.2552721051058,
+          "n_eff_kish_3b": 24.75069356378341,
+          "tw_feasible_cos": 242,
+          "us_complete_cos": 13
+        },
+        "Q4_18": {
+          "covered_pool_share_3a": 0.4688440051568543,
+          "frame_effective_n_3a": 11.655726216579374,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 8,
+          "n_eff_kish_3a": 24.860563616847116,
+          "n_eff_kish_3b": 25.279401008222926,
+          "tw_feasible_cos": 231,
+          "us_complete_cos": 15
+        },
+        "Q4_22": {
+          "covered_pool_share_3a": 0.4688440051568543,
+          "frame_effective_n_3a": 9.979446363407543,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 8,
+          "n_eff_kish_3a": 21.285216945599775,
+          "n_eff_kish_3b": 21.492716628512646,
+          "tw_feasible_cos": 220,
+          "us_complete_cos": 13
+        }
+      },
+      "tw_test_b": {
+        "Q2_18": {
+          "covered_pool_share_3a": 0.41082939406961755,
+          "frame_effective_n_3a": 9.131652638825273,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 6,
+          "n_eff_kish_3a": 22.227359508939756,
+          "n_eff_kish_3b": 22.682483197299383,
+          "tw_feasible_cos": 194,
+          "us_complete_cos": 12
+        },
+        "Q2_22": {
+          "covered_pool_share_3a": 0.41082939406961755,
+          "frame_effective_n_3a": 9.946600295018786,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 6,
+          "n_eff_kish_3a": 24.211023939862674,
+          "n_eff_kish_3b": 24.70556830427145,
+          "tw_feasible_cos": 207,
+          "us_complete_cos": 13
+        },
+        "Q4_18": {
+          "covered_pool_share_3a": 0.4688440051568543,
+          "frame_effective_n_3a": 11.642847753848333,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 8,
+          "n_eff_kish_3a": 24.833095071682006,
+          "n_eff_kish_3b": 25.25151265450821,
+          "tw_feasible_cos": 192,
+          "us_complete_cos": 15
+        },
+        "Q4_22": {
+          "covered_pool_share_3a": 0.4688440051568543,
+          "frame_effective_n_3a": 9.970004292383003,
+          "meets_n_eff_30": false,
+          "n_covered_strata": 8,
+          "n_eff_kish_3a": 21.265077899519017,
+          "n_eff_kish_3b": 21.472554159197955,
+          "tw_feasible_cos": 181,
+          "us_complete_cos": 13
+        }
+      },
+      "us_bookkeeping_status": {
+        "complete": 15,
+        "pending": 120
+      }
+    }
+  }
+}

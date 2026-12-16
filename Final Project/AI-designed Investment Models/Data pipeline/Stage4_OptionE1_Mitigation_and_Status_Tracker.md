@@ -1,5 +1,8 @@
 # Stage 4b Operational Tracker: Clean Data Corrections, Option E1 Collection & Defect Mitigations (`DEF-19`–`DEF-24`)
 
+> **STAGE 4 STATUS: FORMALLY CLOSED (2026-12-16, Entry `250`, `opening_ledger.tsv` row `7`, local commit `f12cd60`).**  
+> Stage 4 data gathering, cleaning, verification, and sealed locked-test bookkeeping (`213` open training companies = `177` TW + `36` US; `263` TW + `15` complete US sealed locked-test companies; `116/116` protected Tier-1 backups intact) are closed. Initial Stage 5 `analyze-gaps` diagnostics and the pre-modeling readiness report are published in [Stage5_Analyze_Gaps_and_Readiness_Report.md](Stage5_Analyze_Gaps_and_Readiness_Report.md) (`0`-diff strict replay verified), stopping strictly short of `d02_preregistration_v2.json` and predictive model/predictor design.
+
 **Purpose & Separation of Concerns:** This file serves strictly as the active operational self-tracking ledger for **Stage 4b** (`DEF-19`–`DEF-24` data-quality mitigations, Step 6a free uncapped TWSE collection, Step 7 interim clean re-alignment & verification, and deferred Step 6b limited Alpha Vantage collection), cleanly separating live quota/execution state and Go/No-Go checklists from:
 1. the standalone methodology & requirements specification ([Data collection plan, fourth version, proposed 2026-12-10.md](../Data%20collection%20plan/Data%20collection%20plan,%20fourth%20version,%20proposed%202026-12-10.md)),
 2. the closed commit `098ce9c` revalidation register (`DEF-01`–`DEF-18`) and pre-Phase-1 diagnostics ([Audit_098ce9c_Revalidation_and_Mitigation_Plan.md](Audit_098ce9c_Revalidation_and_Mitigation_Plan.md)),

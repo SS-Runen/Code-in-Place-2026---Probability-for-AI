@@ -1317,6 +1317,67 @@ def _compute_verify_pipeline_checks(paths, seed_text):
             and detect_alpha_vantage_non_data_notice({"Monthly Adjusted Time Series": {"2026-11-30": {}}}) == ""
         )
     checks["av_zero_http_quota_window_guard_ok"] = bool(av_guard_ok)
+
+    # Check #31: Stage 5 analyze-gaps ledger gate, 23-family schema subset, dry-run zero HTTP, & anti-leakage boundary
+    import contextlib
+    import io
+    from core.paths import build_project_paths
+    from stages.stage3_align import ALIGNED_TIER2_COLUMNS
+    from stages.stage5_analyze_gaps import build_canonical_23_family_specs, run_analyze_gaps
+
+    s5_specs = build_canonical_23_family_specs()
+    s5_tier2_set = set(ALIGNED_TIER2_COLUMNS)
+    s5_specs_ok = (
+        len(s5_specs) == 23
+        and len({sp["family_id"] for sp in s5_specs}) == 23
+        and all(set(sp["columns"]).issubset(s5_tier2_set) for sp in s5_specs)
+    )
+    with tempfile.TemporaryDirectory(prefix="pai_s5_chk_") as td_s5:
+        s5_root = Path(td_s5)
+        (s5_root / ".git").mkdir()
+        s5_paths = build_project_paths(s5_root)
+        s5_locks = s5_paths["processed_dir"] / "locks"
+        s5_locks.mkdir(parents=True, exist_ok=True)
+        s5_paths["pipeline_dir"].mkdir(parents=True, exist_ok=True)
+        src_g3 = paths["pipeline_dir"] / "gate1_parameters_v3.json"
+        if src_g3.is_file():
+            g3_cfg = json.loads(src_g3.read_text(encoding="utf-8"))
+            (s5_paths["pipeline_dir"] / "gate1_parameters_v3.json").write_text(
+                src_g3.read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            (s5_locks / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\taction\tversion\tsnapshot_id\tlog_entry\tnotes\n",
+                encoding="utf-8",
+            )
+            sink_s5 = io.StringIO()
+            with contextlib.redirect_stdout(sink_s5):
+                rc_refuse = run_analyze_gaps(s5_paths, dict(g3_cfg, dry_run=False), ["--segments", "analyze-gaps"])
+                rc_dry = run_analyze_gaps(s5_paths, dict(g3_cfg, dry_run=True), ["--segments", "analyze-gaps", "--dry-run"])
+            s5_cli_ok = (
+                rc_refuse == 2
+                and "STAGE4_CLOSED_ENTER_STAGE5" in sink_s5.getvalue()
+                and rc_dry == 0
+                and "requests_sent\t0" in sink_s5.getvalue()
+            )
+        else:
+            s5_cli_ok = False
+
+    s5_guard_ok = False
+    try:
+        validate_open_training_request(
+            [{"entity_id": "X1", "side": "locked_test_company", "month": "2018-01", "buy_month": "2018-01", "sell_month": "2018-02", "cutoff_2018_pair_role": "in_cutoff_train_pair"}],
+            feature_columns=(), cutoff_month="2018-12", tier="tier2", allow_locked_test=False, allow_closed_post_cutoff=False,
+        )
+    except LockViolationError:
+        try:
+            validate_open_training_request(
+                [{"entity_id": "X1", "side": "train_company", "month": "2019-01", "buy_month": "2018-12", "sell_month": "2019-01", "cutoff_2018_pair_role": "post_cutoff_future_pair"}],
+                feature_columns=(), cutoff_month="2018-12", tier="tier2", allow_locked_test=False, allow_closed_post_cutoff=False,
+            )
+        except LockViolationError:
+            s5_guard_ok = True
+
+    checks["stage5_analyze_gaps_contract_ok"] = bool(s5_specs_ok and s5_cli_ok and s5_guard_ok)
     return checks
 
 
@@ -1436,16 +1497,17 @@ def run_replay_run(paths, config, argv):
             output_paths=[paths["download_index"], paths["dataset_index"]],
             summary=replayed_summary,
         )
-    elif seg in ("align-entries", "evaluate-value"):
+    elif seg in ("align-entries", "evaluate-value", "analyze-gaps"):
         import contextlib
         import io
         import shutil
         from stages.stage3_align import run_align_entries
         from stages.stage3_evaluate import run_evaluate_value
+        from stages.stage5_analyze_gaps import run_analyze_gaps
 
         cmd_argv = list(expected.get("command_argv", []))
         cfg_arg = ""
-        stage_arg = str(expected.get("summary", {}).get("stage") or config.get("stage") or "stage3")
+        stage_arg = str(expected.get("summary", {}).get("stage") or config.get("stage") or ("stage5" if seg == "analyze-gaps" else "stage3"))
         for idx_a, tok in enumerate(cmd_argv):
             if tok == "--config" and idx_a + 1 < len(cmd_argv):
                 cfg_arg = str(cmd_argv[idx_a + 1])
@@ -1482,17 +1544,34 @@ def run_replay_run(paths, config, argv):
             tmp_processed = tmp_root / "processed"
             tmp_locks = tmp_processed / "locks"
             tmp_locks.mkdir(parents=True, exist_ok=True)
-            for lock_name in ("entity_master_v1.tsv", "calendar_master_v1.tsv", "opening_ledger.tsv"):
+            lock_names = ["entity_master_v1.tsv", "calendar_master_v1.tsv", "opening_ledger.tsv"]
+            if seg == "analyze-gaps":
+                lock_names.append("stage4_test_side_sample_v1.tsv")
+            for lock_name in lock_names:
                 src_l = paths["processed_dir"] / "locks" / lock_name
                 if src_l.is_file():
                     shutil.copy2(src_l, tmp_locks / lock_name)
-            if seg == "evaluate-value":
+            if seg in ("evaluate-value", "analyze-gaps"):
                 tmp_aligned = tmp_processed / "aligned_base"
                 tmp_aligned.mkdir(parents=True, exist_ok=True)
-                for al_name in ("aligned_tier1_train.tsv", "aligned_tier2_train.tsv"):
+                al_names = ["aligned_tier1_train.tsv", "aligned_tier2_train.tsv"]
+                if seg == "analyze-gaps":
+                    al_names.extend(["macro_monthly_panel.tsv", "align_entries_summary.json"])
+                for al_name in al_names:
                     src_a = paths["processed_dir"] / "aligned_base" / al_name
                     if src_a.is_file():
                         shutil.copy2(src_a, tmp_aligned / al_name)
+            if seg == "analyze-gaps":
+                for rel_opt in (
+                    "stage4_locked_test_bookkeeping_manifest.tsv",
+                    "stage2_measure_census.tsv",
+                    "stage3_eval/evaluate_value_verdicts.tsv",
+                ):
+                    src_opt = paths["processed_dir"] / rel_opt
+                    if src_opt.is_file():
+                        dst_opt = tmp_processed / rel_opt
+                        dst_opt.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src_opt, dst_opt)
 
             replay_paths = dict(
                 paths,
@@ -1509,9 +1588,12 @@ def run_replay_run(paths, config, argv):
                 if seg == "align-entries":
                     rc = run_align_entries(replay_paths, replay_cfg, cmd_argv)
                     rec_file = replay_paths["run_records_dir"] / "align-entries_run_record.json"
-                else:
+                elif seg == "evaluate-value":
                     rc = run_evaluate_value(replay_paths, replay_cfg, cmd_argv)
                     rec_file = replay_paths["run_records_dir"] / f"{stage_arg}_evaluate-value_run_record.json"
+                else:
+                    rc = run_analyze_gaps(replay_paths, replay_cfg, cmd_argv)
+                    rec_file = replay_paths["run_records_dir"] / "analyze-gaps_run_record.json"
 
             replay_rc = int(rc)
             if rc != 0 or not rec_file.is_file():

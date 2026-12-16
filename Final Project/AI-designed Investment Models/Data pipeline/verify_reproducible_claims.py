@@ -607,6 +607,8 @@ def export_public_replication_snapshots(paths, audit_result, *, overwrite=False)
         (proc / "stage1_survivorship_gauge.tsv", snap_dir / "stage1_survivorship_gauge.tsv"),
         (proc / "stage1_frame_census_report.json", snap_dir / "stage1_frame_census_report.json"),
         (proc / "stage2_measure_census.tsv", snap_dir / "stage2_measure_census.tsv"),
+        (proc / "stage5_gaps" / "analyze_gaps_report.json", snap_dir / "stage5_analyze_gaps_report.json"),
+        (proc / "stage5_gaps" / "exploration_and_set_aside_register.tsv", snap_dir / "stage5_exploration_and_set_aside_register.tsv"),
     )
     exported = []
     for src, dst in copies:

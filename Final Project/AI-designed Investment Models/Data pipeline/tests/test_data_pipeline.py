@@ -2644,7 +2644,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 30)
+        self.assertEqual(len(checks), 31)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         self.assertTrue(checks.get("source_mapping_bijection_ok"))
         self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
@@ -2653,6 +2653,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         self.assertTrue(checks.get("snapshot_no_home_leaks_ok"))
         self.assertTrue(checks.get("reference_lists_valid_ok"))
         self.assertTrue(checks.get("av_zero_http_quota_window_guard_ok"))
+        self.assertTrue(checks.get("stage5_analyze_gaps_contract_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
@@ -9678,6 +9679,406 @@ class TestPlantedDefectMutationGates(unittest.TestCase):
             with unittest.mock.patch.object(audit_mod, "find_repo_root", return_value=td):
                 with self.assertRaises(FileNotFoundError):
                     audit_mod.main(["--compare-backups", "nonexistent_backup_xyz"])
+
+
+@unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+class TestStage5AnalyzeGaps(unittest.TestCase):
+    """Tests Stage 5 analyze-gaps ledger gate, anti-leakage boundaries, Option 2A/3a diagnostics, retain semantics, and strict 0-diff replay."""
+
+    def _build_simulated_stage5_repo(self, td_str):
+        """Constructs a minimal SIMULATED repository with closed Stage 4 ledger and open/post-cutoff/sealed fixtures."""
+        import json
+        from stages.stage3_align import ALIGNED_TIER2_COLUMNS
+
+        td = Path(td_str)
+        (td / ".git").mkdir(exist_ok=True)
+        paths = build_project_paths(td)
+        locks_dir = paths["processed_dir"] / "locks"
+        aligned_dir = paths["processed_dir"] / "aligned_base"
+        paths["pipeline_dir"].mkdir(parents=True, exist_ok=True)
+        locks_dir.mkdir(parents=True, exist_ok=True)
+        aligned_dir.mkdir(parents=True, exist_ok=True)
+        (paths["processed_dir"] / "stage3_eval").mkdir(parents=True, exist_ok=True)
+
+        real_g3 = PIPELINE_DIR / "gate1_parameters_v3.json"
+        g3_txt = real_g3.read_text(encoding="utf-8")
+        g3_cfg = json.loads(g3_txt)
+        (paths["pipeline_dir"] / "gate1_parameters_v3.json").write_text(g3_txt, encoding="utf-8")
+
+        em_cols = [
+            "entity_id", "jurisdiction_exchange", "exchange_group", "exchange_names", "home_economy_group",
+            "primary_symbol", "all_symbols", "symbol_count", "issuer_name", "sec_cik", "match_method",
+            "active_or_delisted", "ipo_date", "delisting_date", "listing_era", "sec_tagged_reporter",
+            "domestic_vs_foreign_filer", "sec_size_class", "sic", "xbrl_currencies", "xbrl_first_fy",
+            "xbrl_last_fy", "xbrl_n_fys", "anchor_ge80_count", "anchor_ge90_count", "is_very_complete_v1",
+            "sampling_stratum_id", "model_stratum_id_2018", "model_stratum_id_2022", "side", "train_cv_fold",
+        ]
+        em_rows = []
+        # 20 TW S00 active open companies
+        for idx in range(20):
+            em_rows.append({
+                "entity_id": f"SIM_TW_S00_{idx:03d}", "jurisdiction_exchange": "TW", "exchange_group": "TW",
+                "exchange_names": "TWSE", "home_economy_group": "TW", "primary_symbol": f"9{idx:03d}",
+                "all_symbols": f"9{idx:03d}", "symbol_count": "1", "issuer_name": f"SIM Co {idx}",
+                "active_or_delisted": "active", "ipo_date": "1998-01-01", "delisting_date": "",
+                "listing_era": "pre_2000", "sec_tagged_reporter": "no", "domestic_vs_foreign_filer": "domestic",
+                "sic": "3674", "is_very_complete_v1": "yes", "sampling_stratum_id": "S00_very_complete",
+                "model_stratum_id_2018": "M2018|TW|TW|sec=no|pre_2000|domestic",
+                "model_stratum_id_2022": "M2022|TW|TW|sec=no|pre_2000|domestic",
+                "side": "train_company", "train_cv_fold": str((idx % 5) + 1),
+            })
+        # 4 TW S05 delisted train + 43 locked_test post-2004, plus 157/204 filler to match Option 3a override (161/204 vs 211/264)
+        for idx in range(211):
+            dl_d = "2002-06-01" if idx >= 161 else "2016-06-01"
+            em_rows.append({
+                "entity_id": f"SIM_TW_S05_TR_{idx:03d}", "jurisdiction_exchange": "TW", "exchange_group": "TW",
+                "exchange_names": "TWSE", "home_economy_group": "TW", "primary_symbol": f"8{idx:03d}",
+                "all_symbols": f"8{idx:03d}", "symbol_count": "1", "issuer_name": f"SIM Del {idx}",
+                "active_or_delisted": "delisted", "ipo_date": "1995-01-01", "delisting_date": dl_d,
+                "listing_era": "pre_2000", "sec_tagged_reporter": "no", "domestic_vs_foreign_filer": "domestic",
+                "sic": "2834", "is_very_complete_v1": "no", "sampling_stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+                "side": "train_company", "train_cv_fold": str((idx % 5) + 1),
+            })
+        for idx in range(53):
+            dl_d = "2002-07-01" if idx >= 43 else "2017-05-01"
+            em_rows.append({
+                "entity_id": f"SIM_TW_S05_TE_{idx:03d}", "jurisdiction_exchange": "TW", "exchange_group": "TW",
+                "exchange_names": "TWSE", "home_economy_group": "TW", "primary_symbol": f"7{idx:03d}",
+                "all_symbols": f"7{idx:03d}", "symbol_count": "1", "issuer_name": f"SIM Te Del {idx}",
+                "active_or_delisted": "delisted", "ipo_date": "1996-01-01", "delisting_date": dl_d,
+                "listing_era": "pre_2000", "sec_tagged_reporter": "no", "domestic_vs_foreign_filer": "domestic",
+                "sic": "2834", "is_very_complete_v1": "no", "sampling_stratum_id": "S05_rest|exchange_group=TW|active_or_delisted=delisted",
+                "side": "locked_test_company", "train_cv_fold": "",
+            })
+        # 5 US train (3 domestic S00 + 2 TW-FPI in S14_rest) + 2 US locked_test
+        for idx in range(3):
+            em_rows.append({
+                "entity_id": f"SIM_US_S00_{idx:03d}", "jurisdiction_exchange": "US", "exchange_group": "US",
+                "exchange_names": "NASDAQ", "home_economy_group": "US", "primary_symbol": f"US{idx}",
+                "all_symbols": f"US{idx}", "symbol_count": "1", "issuer_name": f"SIM US {idx}",
+                "sec_cik": f"000000100{idx}", "match_method": "sec_edgar", "active_or_delisted": "active",
+                "ipo_date": "2001-01-01", "delisting_date": "", "listing_era": "2000_2009",
+                "sec_tagged_reporter": "yes", "domestic_vs_foreign_filer": "domestic",
+                "sic": "7372", "is_very_complete_v1": "yes", "sampling_stratum_id": "S00_very_complete",
+                "side": "train_company", "train_cv_fold": str((idx % 5) + 1),
+            })
+        for idx in range(2):
+            em_rows.append({
+                "entity_id": f"SIM_US_FPI_{idx:03d}", "jurisdiction_exchange": "US", "exchange_group": "US",
+                "exchange_names": "NYSE", "home_economy_group": "TW", "primary_symbol": f"FPI{idx}",
+                "all_symbols": f"FPI{idx}", "symbol_count": "1", "issuer_name": f"SIM FPI {idx}",
+                "sec_cik": f"000000200{idx}", "match_method": "sec_edgar", "active_or_delisted": "active",
+                "ipo_date": "2002-01-01", "delisting_date": "", "listing_era": "2000_2009",
+                "sec_tagged_reporter": "yes", "domestic_vs_foreign_filer": "foreign",
+                "sic": "3674", "is_very_complete_v1": "no",
+                "sampling_stratum_id": "S14_rest|exchange_group=US|active_or_delisted=active|sec_tagged_reporter=yes|listing_era=2000_2009|domestic_vs_foreign_filer=foreign",
+                "side": "train_company", "train_cv_fold": "1",
+            })
+        for idx in range(2):
+            em_rows.append({
+                "entity_id": f"SIM_US_TE_{idx:03d}", "jurisdiction_exchange": "US", "exchange_group": "US",
+                "exchange_names": "NYSE", "home_economy_group": "US", "primary_symbol": f"UST{idx}",
+                "all_symbols": f"UST{idx}", "symbol_count": "1", "issuer_name": f"SIM UST {idx}",
+                "sec_cik": f"000000300{idx}", "match_method": "sec_edgar", "active_or_delisted": "active",
+                "ipo_date": "2003-01-01", "delisting_date": "", "listing_era": "2000_2009",
+                "sec_tagged_reporter": "yes", "domestic_vs_foreign_filer": "domestic",
+                "sic": "3571", "is_very_complete_v1": "yes", "sampling_stratum_id": "S00_very_complete",
+                "side": "locked_test_company", "train_cv_fold": "",
+            })
+
+        with open(locks_dir / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=em_cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            for r in em_rows:
+                w.writerow({c: r.get(c, "") for c in em_cols})
+
+        (locks_dir / "calendar_master_v1.tsv").write_text("month\n2015-01\n2015-02\n2019-06\n2023-06\n", encoding="utf-8")
+        (locks_dir / "opening_ledger.tsv").write_text(
+            "timestamp\tactor\taction\tversion\tsnapshot_id\tlog_entry\tnotes\n"
+            "2026-12-16 13:52:00 +0800\tAI\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tsim_closed\t250\tsimulated Stage 4 close\n",
+            encoding="utf-8",
+        )
+        (locks_dir / "stage4_test_side_sample_v1.tsv").write_text(
+            "entity_id\tjurisdiction_exchange\nSIM_TW_S05_TE_000\tTW\n", encoding="utf-8"
+        )
+        (paths["processed_dir"] / "stage4_locked_test_bookkeeping_manifest.tsv").write_text(
+            "entity_id\tjurisdiction_exchange\tbookkeeping_status\tfiles_on_disk\n"
+            "SIM_TW_S05_TE_000\tTW\tcomplete\t1\n"
+            "SIM_US_TE_000\tUS\tcomplete\t1\n",
+            encoding="utf-8",
+        )
+
+        # Macro monthly panel (TW + US across 2015..2023)
+        macro_cols = [
+            "economy_iso2", "month", "cbpol_rate", "imf_cpi_annual_pct", "imf_gov_debt_gdp",
+            "imf_real_gdp_growth", "imf_current_account_gdp", "bis_credit_priv_gdp_adj_a",
+            "bis_credit_gap_adj_a", "bis_dsr_priv", "bis_real_eer_broad", "bis_spp_yoy_pct",
+            "home_short_rate", "home_10y_yield", "home_yield_curve", "home_credit_spread",
+            "home_m2_12m_pct", "oecd_cli_index", "imf_unemp_rate", "imf_gdp_per_capita_usd",
+            "imf_gdp_per_capita_yoy_pct", "imf_gdp_per_capita_ppp", "imf_gov_revenue_gdp",
+            "imf_gov_balance_gdp", "imf_priv_debt_gdp", "imf_hh_debt_gdp", "imf_nfc_debt_gdp",
+            "imf_pcps_all_12m_pct", "epu_us_index", "epu_global_index", "gpr_global_index",
+            "gpr_home_country_index", "wg_baa_aaa_spread", "wg_svar", "wg_ntis", "shiller_cape",
+            "kf_home_mkt_rf", "kf_home_smb", "kf_home_hml", "kf_home_rmw", "kf_home_cma",
+            "kf_us_mom", "home_cb_balance_sheet_12m_pct", "tw_fx_deposits_12m_pct",
+            "us_treasury_deficit_outlay_pct", "us_fed_assets_12m_pct", "tw_reserve_money_12m_pct",
+        ]
+        all_months = [f"{y}-{m:02d}" for y in range(2015, 2024) for m in (1, 2, 3, 6)]
+        with open(aligned_dir / "macro_monthly_panel.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=macro_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            for eco_i, eco in enumerate(("TW", "US")):
+                for mi, ym in enumerate(all_months):
+                    row = {c: str(round(1.5 + 0.1 * eco_i + 0.02 * mi + 0.01 * ci, 4)) for ci, c in enumerate(macro_cols)}
+                    row["economy_iso2"] = eco
+                    row["month"] = ym
+                    w.writerow(row)
+
+        # Tier 1 & Tier 2 training rows
+        t1_cols = [
+            "entity_id", "jurisdiction_exchange", "home_economy_iso2", "side", "sampling_stratum_id",
+            "month", "cutoff_2018_role", "cutoff_2022_role", "target_status",
+            "macro_missing_reason", "fund_missing_reason", "mcap_incalculable_reason", "fund_incalculable_reason",
+        ]
+        sample_train_em = [
+            r for r in em_rows
+            if r["side"] == "train_company"
+            and (r["jurisdiction_exchange"] == "US" or r["entity_id"].startswith("SIM_TW_S00_") or r["entity_id"] in {"SIM_TW_S05_TR_000", "SIM_TW_S05_TR_001", "SIM_TW_S05_TR_002", "SIM_TW_S05_TR_003"})
+        ]
+        t1_months = (
+            ("2015-01", "in_cutoff_train_months", "in_cutoff_train_months"),
+            ("2015-02", "in_cutoff_train_months", "in_cutoff_train_months"),
+            ("2015-03", "in_cutoff_train_months", "in_cutoff_train_months"),
+            ("2015-06", "in_cutoff_train_months", "in_cutoff_train_months"),
+            ("2019-06", "future_post_cutoff_months", "in_cutoff_train_months"),
+            ("2023-06", "future_post_cutoff_months", "future_post_cutoff_months"),
+        )
+        with open(aligned_dir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=t1_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            for em in sample_train_em:
+                for ym, r18, r22 in t1_months:
+                    w.writerow({
+                        "entity_id": em["entity_id"],
+                        "jurisdiction_exchange": em["jurisdiction_exchange"],
+                        "home_economy_iso2": em["home_economy_group"],
+                        "side": "train_company",
+                        "sampling_stratum_id": em["sampling_stratum_id"],
+                        "month": ym,
+                        "cutoff_2018_role": r18,
+                        "cutoff_2022_role": r22,
+                        "target_status": "observed_full_month",
+                        "macro_missing_reason": "", "fund_missing_reason": "",
+                        "mcap_incalculable_reason": "", "fund_incalculable_reason": "",
+                    })
+
+        t2_cols = list(ALIGNED_TIER2_COLUMNS)
+        pair_specs = (
+            ("2015-01", "2015-02", 1, "in_cutoff_train_pair", "in_cutoff_train_pair"),
+            ("2015-02", "2015-03", 1, "in_cutoff_train_pair", "in_cutoff_train_pair"),
+            ("2015-03", "2015-04", 1, "in_cutoff_train_pair", "in_cutoff_train_pair"),
+            ("2019-06", "2019-07", 1, "post_cutoff_future_pair", "in_cutoff_train_pair"),
+            ("2023-06", "2023-07", 1, "post_cutoff_future_pair", "post_cutoff_future_pair"),
+        )
+        with open(aligned_dir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=t2_cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            for ei, em in enumerate(sample_train_em):
+                for pi, (bm, sm, h, p18, p22) in enumerate(pair_specs):
+                    base_val = 0.02 * ((ei % 7) - 3) + 0.01 * pi
+                    w_val = 0.0 if (ei + pi) % 5 == 0 else (0.04 + 0.01 * ((ei + pi) % 4))
+                    row = {c: str(round(0.5 + 0.03 * (ei % 5) + 0.02 * (pi % 3) + 0.005 * (ci % 9), 4)) for ci, c in enumerate(t2_cols)}
+                    row.update({
+                        "entity_id": em["entity_id"],
+                        "jurisdiction_exchange": em["jurisdiction_exchange"],
+                        "home_economy_iso2": em["home_economy_group"],
+                        "side": "train_company",
+                        "train_cv_fold": em["train_cv_fold"],
+                        "sampling_stratum_id": em["sampling_stratum_id"],
+                        "model_stratum_id_2018_hist": em.get("model_stratum_id_2018", ""),
+                        "model_stratum_id_2022_hist": em.get("model_stratum_id_2022", ""),
+                        "buy_month": bm,
+                        "sell_month": sm,
+                        "horizon_months": str(h),
+                        "cutoff_2018_pair_role": p18,
+                        "cutoff_2022_pair_role": p22,
+                        "target_status": "observed_full_month",
+                        "m_direction": str(round(base_val, 6)),
+                        "w_gap": str(round(w_val, 6)),
+                        "lag1_w_gap": str(round(0.03 + 0.01 * (ei % 3), 6)),
+                        "lag1_m_direction": str(round(0.01 * ((ei % 3) - 1), 6)),
+                        "sic_code": em["sic"],
+                        "macro_missing_reason": "", "fund_missing_reason": "",
+                        "mcap_incalculable_reason": "", "fund_incalculable_reason": "",
+                    })
+                    w.writerow(row)
+
+        (aligned_dir / "align_entries_summary.json").write_text(
+            json.dumps({"parser_schema_audit": {"macro_schema_mismatch_count": 0}, "sec_parse_audit": {}, "locked_test_companies_aligned": 0}),
+            encoding="utf-8",
+        )
+        (paths["processed_dir"] / "stage2_measure_census.tsv").write_text(
+            "measure_id\tnative_frequency\tunit_record_valid\nm1\tmonthly\tyes\n", encoding="utf-8"
+        )
+        (paths["processed_dir"] / "stage3_eval" / "evaluate_value_verdicts.tsv").write_text(
+            "family_id\tn_companies\tn_rows\texact_p_float\tverdict_bh_primary\ninflation\t10\t30\t0.42\tCannot tell\n", encoding="utf-8"
+        )
+        paths["dataset_index"].write_text(
+            "dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n",
+            encoding="utf-8",
+        )
+        return paths, g3_cfg
+
+    def test_refuse_without_stage4_ledger_entry_and_dry_run_ok(self):
+        import contextlib
+        import io
+        from stages.stage5_analyze_gaps import run_analyze_gaps
+
+        with tempfile.TemporaryDirectory() as td_str:
+            paths, g3_cfg = self._build_simulated_stage5_repo(td_str)
+            (paths["processed_dir"] / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\taction\tversion\tsnapshot_id\tlog_entry\tnotes\n",
+                encoding="utf-8",
+            )
+            out_dry = io.StringIO()
+            with contextlib.redirect_stdout(out_dry):
+                rc_dry = run_analyze_gaps(paths, dict(g3_cfg, dry_run=True), ["--segments", "analyze-gaps", "--dry-run"])
+            self.assertEqual(rc_dry, 0)
+            self.assertIn("requests_sent\t0", out_dry.getvalue())
+            self.assertIn("no_requires_STAGE4_CLOSED_ENTER_STAGE5", out_dry.getvalue())
+
+            out_ref = io.StringIO()
+            with contextlib.redirect_stdout(out_ref):
+                rc_ref = run_analyze_gaps(paths, dict(g3_cfg, dry_run=False), ["--segments", "analyze-gaps"])
+            self.assertEqual(rc_ref, 2)
+            self.assertIn("STAGE4_CLOSED_ENTER_STAGE5", out_ref.getvalue())
+
+    def test_anti_leakage_blocks_locked_test_disguised_train_and_post_2018_value(self):
+        from core.locks import LockViolationError
+        from stages.stage5_analyze_gaps import build_canonical_23_family_specs, stream_multiquadrant_and_q1_dataset
+
+        fspecs = build_canonical_23_family_specs()
+        with tempfile.TemporaryDirectory() as td_str:
+            paths, g3_cfg = self._build_simulated_stage5_repo(td_str)
+            with open(paths["processed_dir"] / "locks" / "entity_master_v1.tsv", encoding="utf-8", newline="") as fh:
+                em_rows = list(csv.DictReader(fh, delimiter="\t"))
+            t1 = paths["processed_dir"] / "aligned_base" / "aligned_tier1_train.tsv"
+            t2 = paths["processed_dir"] / "aligned_base" / "aligned_tier2_train.tsv"
+            mc = paths["processed_dir"] / "aligned_base" / "macro_monthly_panel.tsv"
+            orig_t2 = t2.read_text(encoding="utf-8")
+
+            # (a) Explicit locked_test_company in tier2
+            lines = orig_t2.splitlines()
+            first_row = lines[1].split("\t")
+            cols = lines[0].split("\t")
+            r_locked = dict(zip(cols, first_row))
+            r_locked["entity_id"] = "SIM_US_TE_000"
+            r_locked["side"] = "locked_test_company"
+            t2.write_text(orig_t2 + "\t".join(r_locked[c] for c in cols) + "\n", encoding="utf-8")
+            with self.assertRaises(LockViolationError):
+                stream_multiquadrant_and_q1_dataset(
+                    entity_master_rows=em_rows, tier1_path=t1, tier2_path=t2, macro_path=mc,
+                    family_specs=fspecs, feasible_pool_overrides=g3_cfg["decisions"]["G1-03_frame_definition"]["s05_feasible_pool_override"],
+                )
+
+            # (b) Disguised side="train_company" whose entity_id is locked_test_company in entity_master_v1.tsv
+            r_disguised = dict(zip(cols, first_row))
+            r_disguised["entity_id"] = "SIM_US_TE_000"
+            r_disguised["side"] = "train_company"
+            t2.write_text(orig_t2 + "\t".join(r_disguised[c] for c in cols) + "\n", encoding="utf-8")
+            with self.assertRaises(LockViolationError):
+                stream_multiquadrant_and_q1_dataset(
+                    entity_master_rows=em_rows, tier1_path=t1, tier2_path=t2, macro_path=mc,
+                    family_specs=fspecs, feasible_pool_overrides=g3_cfg["decisions"]["G1-03_frame_definition"]["s05_feasible_pool_override"],
+                )
+
+            # (c) Post-2018-12 row mislabeled as in_cutoff_train_pair
+            r_post = dict(zip(cols, first_row))
+            r_post["buy_month"] = "2018-12"
+            r_post["sell_month"] = "2019-01"
+            r_post["cutoff_2018_pair_role"] = "in_cutoff_train_pair"
+            t2.write_text(orig_t2 + "\t".join(r_post[c] for c in cols) + "\n", encoding="utf-8")
+            with self.assertRaises(LockViolationError):
+                stream_multiquadrant_and_q1_dataset(
+                    entity_master_rows=em_rows, tier1_path=t1, tier2_path=t2, macro_path=mc,
+                    family_specs=fspecs, feasible_pool_overrides=g3_cfg["decisions"]["G1-03_frame_definition"]["s05_feasible_pool_override"],
+                )
+
+    def test_end_to_end_analyze_gaps_retain_and_strict_replay(self):
+        import contextlib
+        import io
+        import json
+        from core.calibration_diagnostics import assert_no_private_identifiers
+        from stages.stage0 import run_replay_run
+        from stages.stage5_analyze_gaps import run_analyze_gaps
+
+        with tempfile.TemporaryDirectory() as td_str:
+            paths, g3_cfg = self._build_simulated_stage5_repo(td_str)
+            cfg_file = paths["pipeline_dir"] / "gate1_parameters_v3.json"
+            argv = ["--segments", "analyze-gaps", "--config", str(cfg_file)]
+            run_cfg = dict(g3_cfg, overwrite=False, overwrite_mode="confirm", dry_run=False, _config_file=str(cfg_file))
+
+            out1 = io.StringIO()
+            with contextlib.redirect_stdout(out1):
+                rc1 = run_analyze_gaps(paths, run_cfg, argv)
+            self.assertEqual(rc1, 0)
+            self.assertIn("requests_sent\t0", out1.getvalue())
+
+            rep_p = paths["processed_dir"] / "stage5_gaps" / "analyze_gaps_report.json"
+            reg_p = paths["processed_dir"] / "stage5_gaps" / "exploration_and_set_aside_register.tsv"
+            rec_p = paths["run_records_dir"] / "analyze-gaps_run_record.json"
+            self.assertTrue(rep_p.is_file())
+            self.assertTrue(reg_p.is_file())
+            self.assertTrue(rec_p.is_file())
+
+            rep = json.loads(rep_p.read_text(encoding="utf-8"))
+            assert_no_private_identifiers(rep)
+            self.assertEqual(rep["scope_boundaries_enforced"]["locked_test_rows_read"], 0)
+            self.assertEqual(rep["scope_boundaries_enforced"]["post_2018_value_rows_stored"], 0)
+            self.assertFalse(rep["scope_boundaries_enforced"]["d02_v2_preregistration_created"])
+            self.assertFalse(rep["scope_boundaries_enforced"]["stage5_evaluate_value_executed"])
+            self.assertFalse(rep["scope_boundaries_enforced"]["predictive_model_designed"])
+            self.assertEqual(rep["stage4_closure_summary"]["families_total"], 23)
+            self.assertIn("cross_market_confounding_and_asymmetry_audit", rep)
+            h_aud = rep["cross_market_confounding_and_asymmetry_audit"]
+            self.assertIn("exchange_confounded_shared_columns", h_aud)
+            self.assertIn("cross_market_asymmetries", h_aud)
+            self.assertIn("adhoc_open_q1_hazard_stress_test", h_aud)
+            max_q1_rows = rep["stage4_closure_summary"]["open_q1_18_h1_rows"]
+            for fam_prof in rep["d02_v2_readiness_diagnostics"]["family_quantile_profiles_p01_p50_p99"]:
+                for col_st in fam_prof["columns"]:
+                    self.assertLessEqual(col_st["n_valid"], max_q1_rows)
+
+            with open(reg_p, encoding="utf-8", newline="") as fh:
+                reg_rows = list(csv.DictReader(fh, delimiter="\t"))
+            self.assertEqual(len(reg_rows), 26)
+            for rr in reg_rows:
+                self.assertNotIn("n_eff=)", rr["gate2_historical_verdict"])
+                self.assertNotIn("rows=;", rr["gate2_historical_verdict"])
+                for k, v in rr.items():
+                    self.assertTrue(str(v).strip(), msg=f"Blank register field {k} in {rr['family_id']}")
+            # Jurisdiction mapping detects the SIM_US_FPI TW-domiciled issuers
+            jx_m = rep["section73_zero_cost_replays"]["jurisdiction_mapping_fpi_test"]
+            self.assertEqual(jx_m["n_fpi_companies"], 2)
+
+            # Second run defaults to retain-existing without overwrite
+            out2 = io.StringIO()
+            with contextlib.redirect_stdout(out2):
+                rc2 = run_analyze_gaps(paths, run_cfg, argv)
+            self.assertEqual(rc2, 0)
+            self.assertIn("retained_existing", out2.getvalue())
+
+            # Strict replay must reproduce bit-exact SHA-256 outputs
+            out_rp = io.StringIO()
+            with contextlib.redirect_stdout(out_rp):
+                rc_rp = run_replay_run(
+                    paths,
+                    {"run_record": str(rec_p), "strict": True},
+                    ["--segments", "replay-run", "--run-record", str(rec_p), "--strict"],
+                )
+            self.assertEqual(rc_rp, 0, msg=out_rp.getvalue())
+            self.assertIn("replay_matches\tyes", out_rp.getvalue())
+            self.assertIn("replay_differences\t0", out_rp.getvalue())
 
 
 if __name__ == "__main__":
