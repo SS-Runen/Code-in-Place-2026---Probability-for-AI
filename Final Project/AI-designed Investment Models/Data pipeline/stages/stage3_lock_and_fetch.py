@@ -675,6 +675,11 @@ def detect_us_splits_needed_from_monthly_adjusted(
         if math.isfinite(c) and math.isfinite(ac) and math.isfinite(div) and c > 0.0 and ac > 0.0 and div >= 0.0:
             rows.append((dt_str, c, ac, div))
 
+    if len(rows) >= 1:
+        _, last_c, last_ac, _ = rows[-1]
+        if abs((last_ac / last_c) - 1.0) > float(cum_tol):
+            return True, "terminal_bar_adj_close_mismatch"
+
     if len(rows) < 2:
         return False, "single_month_no_prior_bar"
 
@@ -705,7 +710,10 @@ def resolve_adaptive_splits_from_monthly_file(adj_dest, spl_dest, sym):
     except (OSError, ValueError):
         return True, "json_read_error_fetch_splits"
     needs_spl, reason = detect_us_splits_needed_from_monthly_adjusted(adj_doc)
-    if not needs_spl:
+    is_notice_only = isinstance(adj_doc, dict) and "Monthly Adjusted Time Series" not in adj_doc and any(
+        k in adj_doc for k in ("Information", "Note")
+    )
+    if not needs_spl and not is_notice_only:
         Path(spl_dest).parent.mkdir(parents=True, exist_ok=True)
         Path(spl_dest).write_text(
             json.dumps({"symbol": str(sym).upper(), "data": [], "split_source": f"adaptive_{reason}"}, indent=2) + "\n",
@@ -760,6 +768,24 @@ def find_reused_primary_symbols(entity_master_rows):
         for k, rows in grouped.items()
         if len(rows) > 1
     }
+
+
+def find_cross_side_symbol_collisions(entity_master_rows):
+    """Identifies `(jurisdiction_exchange, symbol_upper)` keys appearing across >1 side (scanning BOTH `primary_symbol` and `all_symbols`). Pure function."""
+    grouped = {}
+    for row in entity_master_rows:
+        jx = str(row.get("jurisdiction_exchange", "")).strip().upper()
+        if not jx:
+            continue
+        for sym in _extract_row_symbols(row):
+            grouped.setdefault((jx, sym), []).append(row)
+    collisions = {}
+    for k, rows in grouped.items():
+        sides = {str(r.get("side", "")).strip() for r in rows if str(r.get("side", "")).strip()}
+        if len(sides) > 1:
+            unique_rows = {str(r.get("entity_id", "")): r for r in rows}
+            collisions[k] = sorted(unique_rows.values(), key=lambda r: str(r.get("entity_id", "")))
+    return collisions
 
 
 def _extract_row_symbols(row):
@@ -959,6 +985,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     tw_fms_dir = raw_stage3 / "twse_fmsrfk"
     av_us_dir = raw_stage3 / "av_us"
     reused_primary_symbols = find_reused_primary_symbols(entity_master_rows)
+    cross_side_symbol_collisions = find_cross_side_symbol_collisions(entity_master_rows)
 
     for d in (tw_twt_dir, tw_fms_dir, av_us_dir):
         d.mkdir(parents=True, exist_ok=True)
@@ -1011,18 +1038,33 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         last_by_host[host] = time.monotonic()
         requests_sent += 1
         exhausted = bool(res.get("allowance_exhausted"))
+        notice_tag = " [QUOTA_NOTICE_DISCARDED]" if exhausted else ""
+        if source_id == "alpha_vantage" and not exhausted and dest_path.is_file():
+            try:
+                _av_doc = json.loads(dest_path.read_text(encoding="utf-8", errors="replace"))
+            except (OSError, ValueError):
+                _av_doc = None
+            if (
+                isinstance(_av_doc, dict)
+                and "Monthly Adjusted Time Series" not in _av_doc
+                and "data" not in _av_doc
+                and any(k in _av_doc for k in ("Information", "Note"))
+            ):
+                dest_path.unlink(missing_ok=True)
+                exhausted = True
+                notice_tag = " [QUOTA_NOTICE_DISCARDED]"
         append_download_index_row(
             paths["download_index"],
             {
                 "source_id": source_id,
                 "redacted_url": res.get("redacted_url") or redact_url_secrets(url),
                 "http_status": str(res["http_status"]),
-                "bytes": str(res["bytes"]),
-                "sha256": res["sha256"],
+                "bytes": str(res["bytes"]) if dest_path.is_file() else "0",
+                "sha256": res["sha256"] if dest_path.is_file() else "",
                 "relative_path": str(dest_path.relative_to(paths["repo_root"])) if dest_path.is_file() else "",
                 "event_kind": "stage3_batch1_fetch",
                 "replaces_sha256": "",
-                "notes": f"{notes}{' [QUOTA_NOTICE_DISCARDED]' if exhausted else ''}",
+                "notes": f"{notes}{notice_tag}",
             },
             secret_values=secret_values,
         )
@@ -1095,6 +1137,10 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         used_today = count_requests_in_utc_day(
             paths["download_index"], "alpha_vantage", url_substring="/query?"
         )
+        em_syms_by_eid = {
+            str(em_r.get("entity_id") or "").strip(): _extract_row_symbols(em_r)
+            for em_r in entity_master_rows
+        }
         av_key = None
         if us_rows_selected is not None:
             us_rows = us_rows_selected
@@ -1103,8 +1149,10 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
         fetched_this_run = 0
         for row in us_rows:
             sym = row["primary_symbol"].strip()
-            if ("US", sym.upper()) in reused_primary_symbols:
-                # Fail-closed guard (D-10): never query Alpha Vantage by bare ticker when 2 legal issuers share the symbol
+            eid_r = str(row.get("entity_id") or "").strip()
+            row_syms = _extract_row_symbols(row) | em_syms_by_eid.get(eid_r, set())
+            if ("US", sym.upper()) in reused_primary_symbols or any(("US", s) in cross_side_symbol_collisions for s in row_syms):
+                # Fail-closed guard (D-10): never query Alpha Vantage by bare ticker when 2 legal issuers or cross-side all_symbols collide
                 us_skipped_reused_symbol_guard += 1
                 continue
             adj_dest = av_us_dir / f"{sym}_monthly_adj.json"
@@ -1147,6 +1195,7 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
                 av_stopped_quota = True
                 break
             if adj_action == "fetched" and (adj_status != 200 or not adj_dest.is_file()):
+                us_provider_no_data_skipped += 1
                 continue
 
             spl_cached = spl_dest.is_file() and spl_dest.stat().st_size > 0 and not overwrite
@@ -1238,3 +1287,252 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     write_run_record(paths["run_records_dir"] / "fetch_batch_1_run_record.json", rec)
     print(format_safe_aggregate_summary(summary))
     return 0
+
+
+def _tw_roc_date_compact(raw_date):
+    """Converts ROC `'113年05月30日'` or `'113/05/30'` into compact Gregorian `'20240530'` (or `''` if invalid). Pure function."""
+    txt = str(raw_date or "").strip()
+    if not txt:
+        return ""
+    for sep in ("年", "月", "日", "/"):
+        txt = txt.replace(sep, "-")
+    parts = [p.strip() for p in txt.split("-") if p.strip()]
+    if len(parts) < 3 or not all(p.isdigit() for p in parts[:3]):
+        return ""
+    y_raw, m, d = int(parts[0]), int(parts[1]), int(parts[2])
+    y = y_raw + (1911 if y_raw < 1900 else 0)
+    if not (1990 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31):
+        return ""
+    return f"{y:04d}{m:02d}{d:02d}"
+
+
+def fetch_twse_corporate_action_supplements(
+    paths,
+    *,
+    open_tw_syms,
+    locked_tw_syms=(),
+    max_bytes=STAGE3_MAX_BYTES,
+    min_free_disk_gb=DEFAULT_MIN_FREE_DISK_GB,
+    overwrite=False,
+    fetch_fn=None,
+    sleep_fn=None,
+):
+    """Politely fetches TWSE full-market `TWTAUU` (`2011..2026`), full-market `TWTB8U` (`2004..2026`), and strictly open `train_company` `TWTAVUDetail` + `TWT49UDetail` JSONs (`>= 2.0s` pacing, retain-by-default, atomic JSON validation, ZERO AV/locked-test requests).
+
+    Raises `LockViolationError` on any open/locked overlap. Aborts safely on offline DNS failures.
+    """
+    open_set = {str(s or "").strip().upper() for s in open_tw_syms if str(s or "").strip()}
+    locked_set = {str(s or "").strip().upper() for s in locked_tw_syms if str(s or "").strip()}
+    em_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
+    if em_path.is_file():
+        with open(em_path, "r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                if str(row.get("jurisdiction_exchange") or "").strip().upper() == "TW" and str(row.get("side") or "").strip() == "locked_test_company":
+                    sym_u = str(row.get("primary_symbol") or "").strip().upper()
+                    if sym_u:
+                        locked_set.add(sym_u)
+    overlap = open_set & locked_set
+    if overlap:
+        raise LockViolationError(f"Refused TWSE corporate-action fetch: open_tw_syms overlaps locked_test_company: {sorted(overlap)[:5]}")
+
+    registry = load_source_registry(paths["source_registry"])
+    reasons = check_data_fetch_allowed(registry.get("twse_taiwan"), will_write_raw_to_disk=True)
+    if reasons:
+        raise LockViolationError(f"Refused TWSE fetch: {'; '.join(reasons)}")
+
+    fp_mod = load_fetch_pages_module(paths["fetch_pages_script"])
+    tw_pause = max(2.0, float(registry["twse_taiwan"].get("min_pause_seconds") or 2.0))
+    fetcher = fetch_fn or fetch_url_bounded
+    sleeper = sleep_fn or time.sleep
+
+    raw_s3 = paths["raw_dir"] / "stage3_prices"
+    twtauu_dir = raw_s3 / "twse_twtauu"
+    twtb8u_dir = raw_s3 / "twse_twtb8u"
+    twtauu_det_dir = raw_s3 / "twse_twtauu_detail"
+    twt49u_det_dir = raw_s3 / "twse_twt49u_detail"
+    twt49u_dir = raw_s3 / "twse_twt49u"
+    for d in (twtauu_dir, twtb8u_dir, twtauu_det_dir, twt49u_det_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    last_ts = None
+    stats = {
+        "twtauu_fetched": 0,
+        "twtauu_retained": 0,
+        "twtb8u_fetched": 0,
+        "twtb8u_retained": 0,
+        "twtauu_detail_fetched": 0,
+        "twtauu_detail_retained": 0,
+        "twt49u_detail_fetched": 0,
+        "twt49u_detail_retained": 0,
+        "errors": 0,
+        "requests_sent": 0,
+        "offline_hit": "",
+    }
+
+    def _safe_tw_json_fetch(url, dest, note):
+        nonlocal last_ts
+        if dest.is_file() and dest.stat().st_size > 0 and not overwrite:
+            return "retained"
+        wait_s = compute_wait_seconds_reusing_fetch_pages(fp_mod, time.monotonic(), last_ts, tw_pause)
+        if wait_s > 0.0:
+            sleeper(wait_s)
+        tmp = dest.parent / f".tmp_{dest.name}"
+        res = fetcher(
+            url,
+            tmp,
+            fetch_pages_module=fp_mod,
+            max_bytes=max_bytes,
+            min_free_disk_gb=min_free_disk_gb,
+            timeout_seconds=45,
+        )
+        err_msg = str(res.get("error") or "")
+        if res.get("http_status") == 0 and ("Temporary failure in name resolution" in err_msg or "gaierror" in err_msg):
+            tmp.unlink(missing_ok=True)
+            stats["offline_hit"] = err_msg
+            return "offline"
+        last_ts = time.monotonic()
+        stats["requests_sent"] += 1
+        valid_json = False
+        if res.get("http_status") == 200 and tmp.is_file():
+            try:
+                doc = json.loads(tmp.read_text(encoding="utf-8"))
+                valid_json = isinstance(doc, dict) and isinstance(doc.get("stat"), str)
+            except Exception:
+                valid_json = False
+        if valid_json and not res.get("error"):
+            tmp.replace(dest)
+            rel_str = str(dest.relative_to(paths["repo_root"]))
+            final_sha = res.get("sha256", "")
+            final_bytes = res.get("bytes", 0)
+        else:
+            tmp.unlink(missing_ok=True)
+            rel_str = ""
+            final_sha = ""
+            final_bytes = 0
+            stats["errors"] += 1
+        append_download_index_row(
+            paths["download_index"],
+            {
+                "source_id": "twse_taiwan",
+                "redacted_url": res.get("redacted_url") or redact_url_secrets(url),
+                "http_status": str(res.get("http_status", 0)),
+                "bytes": str(final_bytes),
+                "sha256": final_sha,
+                "relative_path": rel_str,
+                "event_kind": "stage3_twse_corp_action_supplement",
+                "replaces_sha256": "",
+                "notes": note if valid_json else f"{note} [INVALID_OR_ERROR_DISCARDED]",
+            },
+        )
+        return "fetched" if valid_json else "error"
+
+    # 1. Full-market TWTAUU annual payloads (2011..2026)
+    for yr in range(2011, 2027):
+        dest = twtauu_dir / f"twtauu_{yr}.json"
+        url = f"https://www.twse.com.tw/exchangeReport/TWTAUU?startDate={yr}0101&endDate={yr}1231&response=json"
+        act = _safe_tw_json_fetch(url, dest, f"Stage 3/4 TWSE full-market TWTAUU capital reductions ({yr})")
+        if act == "offline":
+            return stats
+        if act == "retained":
+            stats["twtauu_retained"] += 1
+        elif act == "fetched":
+            stats["twtauu_fetched"] += 1
+
+    # 2. Full-market TWTB8U par-value changes (2004..2026)
+    b8_dest = twtb8u_dir / "twtb8u_2004_2026.json"
+    b8_url = "https://www.twse.com.tw/exchangeReport/TWTB8U?startDate=20040101&endDate=20261231&response=json"
+    b8_act = _safe_tw_json_fetch(b8_url, b8_dest, "Stage 3/4 TWSE full-market TWTB8U par-value changes (2004-2026)")
+    if b8_act == "offline":
+        return stats
+    if b8_act == "retained":
+        stats["twtb8u_retained"] += 1
+    elif b8_act == "fetched":
+        stats["twtb8u_fetched"] += 1
+
+    # 3. Open-train TWTAVUDetail breakdown strictly for open_set codes (ZERO locked_test queries)
+    tauu_detail_seen = set()
+    for p in sorted(twtauu_dir.glob("twtauu_*.json")):
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(doc, dict) or str(doc.get("stat") or "").upper() != "OK":
+            continue
+        flds = [str(x).strip() for x in (doc.get("fields") or [])]
+        if "股票代號" not in flds:
+            continue
+        ci = flds.index("股票代號")
+        det_i = flds.index("詳細資料") if "詳細資料" in flds else None
+        for row in doc.get("data") or []:
+            if not isinstance(row, list) or len(row) <= ci:
+                continue
+            code = str(row[ci]).strip().upper()
+            if code not in open_set or code in locked_set:
+                continue
+            if det_i is None or det_i >= len(row):
+                continue
+            det_parts = [x.strip() for x in str(row[det_i] or "").split(",") if x.strip()]
+            if len(det_parts) < 2 or not det_parts[1].isdigit():
+                continue
+            stk, fdate = det_parts[0].upper(), det_parts[1]
+            if stk != code or stk not in open_set or stk in locked_set:
+                continue
+            if (stk, fdate) in tauu_detail_seen:
+                continue
+            tauu_detail_seen.add((stk, fdate))
+            d_dest = twtauu_det_dir / f"{stk}_{fdate}.json"
+            d_url = f"https://www.twse.com.tw/rwd/zh/reducation/TWTAVUDetail?STK_NO={urllib.parse.quote(stk)}&FILE_DATE={urllib.parse.quote(fdate)}&response=json"
+            d_act = _safe_tw_json_fetch(d_url, d_dest, f"Stage 3/4 TWSE open-train TWTAVUDetail {stk} ({fdate})")
+            if d_act == "offline":
+                return stats
+            if d_act == "retained":
+                stats["twtauu_detail_retained"] += 1
+            elif d_act == "fetched":
+                stats["twtauu_detail_fetched"] += 1
+
+    # 4. Open-train TWT49UDetail breakdown strictly for 2009+ open_set combined "權息" events
+    qxi_seen = set()
+    for p in sorted(twt49u_dir.glob("twt49u_*.json")):
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(doc, dict) or str(doc.get("stat") or "").upper() != "OK":
+            continue
+        flds = [str(x).strip() for x in (doc.get("fields") or [])]
+        if "資料日期" not in flds or "股票代號" not in flds or "權/息" not in flds:
+            continue
+        di, ci, ki = flds.index("資料日期"), flds.index("股票代號"), flds.index("權/息")
+        det_i = flds.index("詳細資料") if "詳細資料" in flds else None
+        has_explicit_div = "息值" in flds
+        if has_explicit_div:
+            continue
+        for row in doc.get("data") or []:
+            if not isinstance(row, list) or len(row) <= max(di, ci, ki):
+                continue
+            if str(row[ki]).strip() != "權息":
+                continue
+            code = str(row[ci]).strip().upper()
+            if code not in open_set or code in locked_set:
+                continue
+            t1_compact = ""
+            if det_i is not None and det_i < len(row):
+                det_parts = [x.strip() for x in str(row[det_i] or "").split(",") if x.strip()]
+                if len(det_parts) >= 2 and det_parts[0].upper() == code and det_parts[1].isdigit():
+                    t1_compact = det_parts[1]
+            if not t1_compact:
+                t1_compact = _tw_roc_date_compact(row[di])
+            if not t1_compact or t1_compact < "20090101" or (code, t1_compact) in qxi_seen:
+                continue
+            qxi_seen.add((code, t1_compact))
+            q_dest = twt49u_det_dir / f"{code}_{t1_compact}.json"
+            q_url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO={urllib.parse.quote(code)}&T1={urllib.parse.quote(t1_compact)}&response=json"
+            q_act = _safe_tw_json_fetch(q_url, q_dest, f"Stage 3/4 TWSE open-train TWT49UDetail 權息 {code} ({t1_compact})")
+            if q_act == "offline":
+                return stats
+            if q_act == "retained":
+                stats["twt49u_detail_retained"] += 1
+            elif q_act == "fetched":
+                stats["twt49u_detail_fetched"] += 1
+
+    return stats

@@ -9,6 +9,7 @@ Usage (from any folder):
 """
 import argparse
 import csv
+import datetime
 import json
 import math
 import statistics
@@ -30,10 +31,12 @@ from core.stratification import collapse_seven_dimension_strata, compute_frame_b
 from stages.stage3_lock_and_fetch import (
     CALENDAR_MASTER_COLUMNS,
     ENTITY_MASTER_COLUMNS,
+    _extract_row_symbols,
     build_calendar_master_rows,
     build_locked_entity_master_rows,
     build_stage3_train_sample_draws,
     count_locked_test_files_on_disk,
+    find_cross_side_symbol_collisions,
     find_reused_primary_symbols,
 )
 
@@ -195,7 +198,7 @@ def audit_sec_xbrl_asc842_asc606_bounded(companyfacts_zip_path, max_ciks=1001):
     yr_counts = {t: {str(y): 0 for y in range(2015, 2023)} for t in tags}
     scanned = 0
     with zipfile.ZipFile(p) as zf:
-        for info in zf.infolist():
+        for info in sorted(zf.infolist(), key=lambda x: x.filename):
             if not info.filename.endswith(".json") or info.file_size > MAX_XBRL_MEMBER_BYTES:
                 continue
             scanned += 1
@@ -310,8 +313,15 @@ def audit_stage3_checkpoint2_fetches(paths):
     with open(b1_path, encoding="utf-8", newline="") as fh:
         b1_rows = list(csv.DictReader(fh, delimiter="\t"))
 
-    sym_to_em_tw = {r["primary_symbol"].strip(): r for r in em_rows if r["jurisdiction_exchange"] == "TW"}
-    sym_to_em_us = {r["primary_symbol"].strip(): r for r in em_rows if r["jurisdiction_exchange"] == "US"}
+    sym_to_em_tw = {}
+    sym_to_em_us = {}
+    for r in em_rows:
+        jx_em = str(r.get("jurisdiction_exchange") or "").strip().upper()
+        tmap = sym_to_em_tw if jx_em == "TW" else (sym_to_em_us if jx_em == "US" else None)
+        if tmap is None:
+            continue
+        for s_tok in _extract_row_symbols(r):
+            tmap.setdefault(s_tok, []).append(r)
     b1_ids = {r["entity_id"] for r in b1_rows}
 
     # Audit TWT49U files by unique calendar year (recognizing clean twt49u_2003_20030505.json alongside legacy 2003 error file)
@@ -331,18 +341,24 @@ def audit_stage3_checkpoint2_fetches(paths):
             twt_non_ok[yr] = doc.get("stat", "")
     twt_ok = len(twt_ok_years)
 
-    # Dynamically inspect actual TWSE FMSRFK files on disk
-    tw_syms_on_disk = sorted({p.stem.split("_")[0] for p in (raw_s3 / "twse_fmsrfk").glob("*.json")})
+    def _pick_em(ems):
+        if not ems:
+            return None
+        return sorted(ems, key=lambda r: (0 if r.get("side") == "train_company" else 1, str(r.get("entity_id", ""))))[0]
+
+    # Dynamically inspect actual TWSE FMSRFK files on disk (supporting recycled / multi-entity symbols)
+    tw_syms_on_disk = sorted({p.stem.split("_")[0].strip().upper() for p in (raw_s3 / "twse_fmsrfk").glob("*.json")})
     tw_locked_test_fetched = 0
     tw_not_in_batch1 = 0
     tw_by_stratum = {}
     tw_total_months = 0
     tw_equal_hl_months = 0
     for code in tw_syms_on_disk:
-        em = sym_to_em_tw.get(code)
-        if not em or em["side"] != "train_company":
+        ems = sym_to_em_tw.get(code, [])
+        em = _pick_em(ems)
+        if not ems or any(e.get("side") != "train_company" for e in ems):
             tw_locked_test_fetched += 1
-        if not em or em["entity_id"] not in b1_ids:
+        if not ems or not any(e.get("entity_id") in b1_ids for e in ems):
             tw_not_in_batch1 += 1
         sid = em["sampling_stratum_id"] if em else "unknown"
         bucket = tw_by_stratum.setdefault(sid, {"n_companies": 0, "n_with_data": 0, "total_months": 0, "active_or_delisted": em["active_or_delisted"] if em else ""})
@@ -360,8 +376,8 @@ def audit_stage3_checkpoint2_fetches(paths):
         bucket["total_months"] += m_cnt
         tw_total_months += m_cnt
 
-    # Dynamically inspect actual Alpha Vantage US files on disk
-    us_syms_on_disk = sorted({p.name.replace("_monthly_adj.json", "") for p in (raw_s3 / "av_us").glob("*_monthly_adj.json")})
+    # Dynamically inspect actual Alpha Vantage US files on disk (adaptive-splits safe + multi-entity recycled ticker check)
+    us_syms_on_disk = sorted({p.name.replace("_monthly_adj.json", "").strip().upper() for p in (raw_s3 / "av_us").glob("*_monthly_adj.json")})
     us_locked_test_fetched = 0
     us_not_in_batch1 = 0
     us_active_ok = 0
@@ -369,24 +385,37 @@ def audit_stage3_checkpoint2_fetches(paths):
     us_empty = 0
     us_total_months = 0
     us_total_splits = 0
+    us_adaptive_splits_skipped = 0
     us_equal_hl_months = 0
     us_dividend_months = 0
     us_months_after_window_end = 0
     fetched_entity_ids = []
     for code in tw_syms_on_disk:
-        em = sym_to_em_tw.get(code)
+        em = _pick_em(sym_to_em_tw.get(code, []))
         if em and em["side"] == "train_company":
             fetched_entity_ids.append(em["entity_id"])
     for sym in us_syms_on_disk:
-        em = sym_to_em_us.get(sym)
-        if not em or em["side"] != "train_company":
+        ems = sym_to_em_us.get(sym, [])
+        em = _pick_em(ems)
+        if not ems or any(e.get("side") != "train_company" for e in ems):
             us_locked_test_fetched += 1
-        else:
+        elif len(ems) == 1:
             fetched_entity_ids.append(em["entity_id"])
-        if not em or em["entity_id"] not in b1_ids:
+        else:
+            for e in ems:
+                if e.get("side") == "train_company":
+                    fetched_entity_ids.append(e["entity_id"])
+        if not ems or not any(e.get("entity_id") in b1_ids for e in ems):
             us_not_in_batch1 += 1
         adj_doc = json.loads((raw_s3 / "av_us" / f"{sym}_monthly_adj.json").read_text(encoding="utf-8"))
-        spl_doc = json.loads((raw_s3 / "av_us" / f"{sym}_splits.json").read_text(encoding="utf-8"))
+        spl_p = raw_s3 / "av_us" / f"{sym}_splits.json"
+        if spl_p.is_file():
+            spl_doc = json.loads(spl_p.read_text(encoding="utf-8"))
+            if str(spl_doc.get("split_source") or "").startswith("adaptive_verified_zero_split"):
+                us_adaptive_splits_skipped += 1
+        else:
+            spl_doc = {}
+            us_adaptive_splits_skipped += 1
         ser = adj_doc.get("Monthly Adjusted Time Series", {})
         spl = spl_doc.get("data", []) if isinstance(spl_doc.get("data"), list) else []
         n_m = len(ser) if isinstance(ser, dict) else 0
@@ -411,24 +440,62 @@ def audit_stage3_checkpoint2_fetches(paths):
         else:
             us_empty += 1
 
-    # Audit Download index.tsv Stage 3 rows and AV daily totals by date
+    # Audit Download index.tsv Stage 3 & Stage 4 rows and AV UTC daily totals (excluding deleted_* admin rows)
     s3_rows = 0
     s3_http_200 = 0
+    s4_rows = 0
+    s4_http_200 = 0
+    s3_tw_supp_rows = 0
+    s3_tw_supp_http_200 = 0
+    s4_locked_bk_rows = 0
+    s4_sync_rows = 0
     av_calls_by_date = {}
     with open(paths["download_index"], encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            if row.get("event_kind") == "stage3_batch1_fetch":
+            ek = str(row.get("event_kind") or "").strip()
+            st_s = str(row.get("http_status") or "").strip()
+            if ek == "stage3_batch1_fetch":
                 s3_rows += 1
-                if row.get("http_status") == "200":
+                if st_s == "200":
                     s3_http_200 += 1
-            if row.get("source_id") == "alpha_vantage" and "/query?" in str(row.get("redacted_url", "")):
-                d_prefix = str(row.get("requested_at", ""))[:10]
+            elif ek == "stage4_scale_up_fetch":
+                s4_rows += 1
+                if st_s == "200":
+                    s4_http_200 += 1
+            elif ek == "stage3_twse_corp_action_supplement":
+                s3_tw_supp_rows += 1
+                if st_s == "200":
+                    s3_tw_supp_http_200 += 1
+            elif ek == "stage4_locked_test_bookkeeping":
+                s4_locked_bk_rows += 1
+            elif ek.startswith("sync_free_remote_"):
+                s4_sync_rows += 1
+            if (
+                row.get("source_id") == "alpha_vantage"
+                and "/query?" in str(row.get("redacted_url", ""))
+                and not ek.startswith("deleted_")
+                and st_s not in ("", "0")
+            ):
+                ts_raw = str(row.get("requested_at", "")).strip()
+                d_prefix = ts_raw[:10]
+                if len(ts_raw) >= 24:
+                    try:
+                        dt_utc = datetime.datetime.strptime(ts_raw, "%Y-%m-%d %H:%M:%S %z").astimezone(datetime.timezone.utc)
+                        d_prefix = dt_utc.strftime("%Y-%m-%d")
+                    except ValueError:
+                        pass
                 if d_prefix:
                     av_calls_by_date[d_prefix] = av_calls_by_date.get(d_prefix, 0) + 1
 
     disk_lock_audit = count_locked_test_files_on_disk(raw_s3 / "twse_fmsrfk", raw_s3 / "av_us", em_rows)
     reused_syms = find_reused_primary_symbols(em_rows)
+    cross_side_syms = find_cross_side_symbol_collisions(em_rows)
     reused_cross_side = sum(1 for rows_list in reused_syms.values() if len({r["side"] for r in rows_list}) > 1)
+    cross_side_fetched = sum(
+        1 for s in us_syms_on_disk if ("US", s) in cross_side_syms
+    ) + sum(
+        1 for c in tw_syms_on_disk if ("TW", c) in cross_side_syms
+    )
     align_summary_path = paths["processed_dir"] / "aligned_base" / "align_entries_summary.json"
     align_summary = json.loads(align_summary_path.read_text(encoding="utf-8")) if align_summary_path.is_file() else {}
 
@@ -459,6 +526,7 @@ def audit_stage3_checkpoint2_fetches(paths):
         "us_empty": us_empty,
         "us_total_monthly_rows": us_total_months,
         "us_total_splits": us_total_splits,
+        "us_adaptive_splits_skipped_count": us_adaptive_splits_skipped,
         "us_dividend_months_requiring_split_only_anchor": us_dividend_months,
         "us_rows_after_2026_11_to_filter_in_align": us_months_after_window_end,
         "total_fetched_monthly_rows_tw_plus_us": tw_total_months + us_total_months,
@@ -469,8 +537,16 @@ def audit_stage3_checkpoint2_fetches(paths):
         "dynamically_verified_non_batch1_companies_fetched": tw_not_in_batch1 + us_not_in_batch1,
         "reused_primary_symbols_in_entity_master": len(reused_syms),
         "reused_primary_symbols_cross_side": reused_cross_side,
+        "cross_side_symbol_collisions_all_symbols": len(cross_side_syms),
+        "dynamically_verified_cross_side_collisions_fetched": cross_side_fetched,
         "download_index_stage3_requests": s3_rows,
         "download_index_stage3_http_200": s3_http_200,
+        "download_index_stage3_twse_corp_action_supplement_requests": s3_tw_supp_rows,
+        "download_index_stage3_twse_corp_action_supplement_http_200": s3_tw_supp_http_200,
+        "download_index_stage4_requests": s4_rows,
+        "download_index_stage4_http_200": s4_http_200,
+        "download_index_stage4_locked_test_bookkeeping_rows": s4_locked_bk_rows,
+        "download_index_stage4_sync_free_remote_rows": s4_sync_rows,
         "alpha_vantage_query_calls_by_date": dict(sorted(av_calls_by_date.items())),
         "stage3_align_entries_summary": align_summary,
     }
@@ -609,7 +685,17 @@ def main(argv=None):
     print(f"gate1_replay_diffs\tem={cg4['entity_master_replay_diffs']} cal={cg4['calendar_master_replay_diffs']} nested={cg4['nested_train_replay_diffs']} batch1={cg4['batch1_train_replay_diffs']} sha_ok={cg4['manifest_sha256_all_match']}")
     print(f"stage3_dynamic_locked_test_fetched\t{cg5['dynamically_verified_locked_test_companies_fetched']}")
     print(f"stage3_fetched_rows\ttw={cg5['tw_total_monthly_rows']} us={cg5['us_total_monthly_rows']} total={cg5['total_fetched_monthly_rows_tw_plus_us']} eq_hl={cg5['equal_high_low_months_across_fetched_rows']}")
-    return 0
+    all_invariants_ok = (
+        bool(cg4.get("manifest_sha256_all_match"))
+        and int(cg4.get("entity_master_replay_diffs", 1)) == 0
+        and int(cg4.get("calendar_master_replay_diffs", 1)) == 0
+        and int(cg4.get("nested_train_replay_diffs", 1)) == 0
+        and int(cg4.get("batch1_train_replay_diffs", 1)) == 0
+        and int(cg5.get("dynamically_verified_locked_test_companies_fetched", 1)) == 0
+        and int(cg5.get("dynamically_verified_unknown_symbols_on_disk", 1)) == 0
+        and int(cg5.get("dynamically_verified_cross_side_collisions_fetched", 1)) == 0
+    )
+    return 0 if all_invariants_ok else 1
 
 
 if __name__ == "__main__":

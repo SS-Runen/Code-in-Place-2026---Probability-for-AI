@@ -734,9 +734,10 @@ def load_welch_goyal_monthly(xlsx_path, *, sheet_name="Monthly", return_audit=Fa
     if not rows:
         return (out, audit) if return_audit else out
     hdr = {str(v).strip(): c for c, v in rows[0].items() if str(v).strip()}
-    # Enforce compliance guardrail explicitly
-    for forb in WELCH_GOYAL_FORBIDDEN_COLS:
-        hdr.pop(forb, None)
+    # Enforce compliance guardrail explicitly (exact & case-insensitive column matching)
+    for k in list(hdr):
+        if k.lower() in WELCH_GOYAL_FORBIDDEN_COLS:
+            hdr.pop(k, None)
     ym_c = hdr.get("yyyymm")
     aaa_c = hdr.get("AAA")
     baa_c = hdr.get("BAA")

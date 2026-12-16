@@ -6,6 +6,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -36,7 +37,7 @@ from core.precollection_and_ablation_diagnostics import (
     US8_SEC_ALIGNED_FAMILIES,
     _compute_kish_from_stratum_counts,
 )
-from core.registry import check_data_fetch_allowed, load_source_registry
+from core.registry import check_daily_request_limit_available, check_data_fetch_allowed, load_source_registry
 from core.run_record import sha256_file
 from core.stage4_parsers import load_bls_direct_v1_json, load_oecd_cli_multi
 from stages.stage3_align import (
@@ -122,6 +123,7 @@ CANONICAL_METADATA_AND_FLAG_COLUMNS = frozenset({
     "deflation_method_flag",
     "fund_input_period_start",
     "fund_input_period_end",
+    "fund_filed_date",
     "fund_form",
     "fund_missing_reason",
     "fund_tier1_masked_2018",
@@ -139,6 +141,8 @@ CANONICAL_METADATA_AND_FLAG_COLUMNS = frozenset({
     "derived_q4_flag",
     "filed_date",
     "shares_filed_date",
+    "public_float_currency",
+    "buybacks_currency",
     "xbrl_revenue_tag_used",
     "incalculable_reason",
     "record_kind",
@@ -150,6 +154,7 @@ def _spec(
     primary_source_ids,
     *,
     fallback_source_ids=(),
+    origin_source_ids=(),
     raw_paths=(),
     optional_raw_paths=(),
     parser_symbol="",
@@ -160,6 +165,7 @@ def _spec(
     return {
         "primary_source_ids": tuple(primary_source_ids),
         "fallback_source_ids": tuple(fallback_source_ids),
+        "origin_source_ids": tuple(origin_source_ids),
         "raw_paths": tuple(raw_paths),
         "optional_raw_paths": tuple(optional_raw_paths),
         "parser_symbol": parser_symbol,
@@ -207,6 +213,12 @@ def _build_canonical_measure_source_map():
                 "stage3_prices/av_us",
                 "stage4_tw_mi_index",
             ),
+            optional_raw_paths=(
+                "stage3_prices/twse_twtauu",
+                "stage3_prices/twse_twtb8u",
+                "stage3_prices/twse_twtauu_detail",
+                "stage3_prices/twse_twt49u_detail",
+            ),
             parser_symbol="stages.stage3_align.run_align_entries",
             measure_family="price_target_microstructure",
             plan_section="Section 6 / G1-17",
@@ -233,7 +245,7 @@ def _build_canonical_measure_source_map():
         plan_section="Section 20.3",
     )
 
-    # 2. SEC XBRL statement, balance-sheet, flow & derived firm ratios (+ TWSE BWIBBU_d/TWT49U for TW book_to_market)
+    # 2. SEC XBRL statement, balance-sheet, flow & derived firm ratios (+ TWSE BWIBBU_d strictly for TW book_to_market / earnings_yield; zero TWT49U BVPS/EPS)
     sec_raw_all = (
         "sec_bulk/companyfacts.zip",
         "sec_bulk/submissions.zip",
@@ -316,7 +328,8 @@ def _build_canonical_measure_source_map():
         m[col] = _spec(
             ("twse_taiwan", "sec_edgar_bulk_index", "sec_edgar", "alpha_vantage", "bis_bulk"),
             fallback_source_ids=("imf_sdmx",),
-            raw_paths=sec_raw_all + ("stage4_tw_valuations", "stage3_prices/twse_twt49u"),
+            raw_paths=sec_raw_all + ("stage4_tw_valuations",),
+            optional_raw_paths=(("stage3_prices/twse_twt49u",) if col == "total_shareholder_yield" else ()),
             parser_symbol="stages.stage3_align._compute_firm_metrics_at_month",
             measure_family="size_valuation_and_payouts",
             plan_section="Section 6 / Section 10 / Section 20.3",
@@ -345,11 +358,12 @@ def _build_canonical_measure_source_map():
 
     m["deflator_to_2025_local_factor"] = _spec(
         ("bis_bulk",),
-        fallback_source_ids=("imf_sdmx",),
+        fallback_source_ids=("imf_sdmx", "bls"),
         raw_paths=(
             "stage2_measures/bis_WS_LONG_CPI_csv_col.zip",
             "stage2_measures/imf_weo_PCPIPCH.json",
         ),
+        optional_raw_paths=("stage4_macro/bls_direct_2017_2026.json",),
         parser_symbol="core.deflation_stability.compute_tiered_real_2025_usd",
         measure_family="g1_21_deflators",
         plan_section="Section 10 / G1-21",
@@ -387,6 +401,7 @@ def _build_canonical_measure_source_map():
     ):
         m[col] = _spec(
             ("dbnomics", "imf_sdmx"),
+            origin_source_ids=("imf_sdmx",),
             raw_paths=(rp,),
             parser_symbol="stages.stage3_align._load_dbnomics_period_map",
             measure_family="inflation",
@@ -422,6 +437,7 @@ def _build_canonical_measure_source_map():
         m[col] = _spec(
             ("fed_board_ddp",),
             fallback_source_ids=fb,
+            origin_source_ids=("fed_board_ddp",) if "dbnomics" in fb else (),
             raw_paths=(rp,),
             parser_symbol=psym,
             measure_family=fam,
@@ -439,6 +455,7 @@ def _build_canonical_measure_source_map():
     ):
         m[col] = _spec(
             ("dbnomics", "bea"),
+            origin_source_ids=("bea",),
             raw_paths=(rp,),
             parser_symbol="stages.stage3_align._load_dbnomics_period_map",
             measure_family=fam,
@@ -453,6 +470,7 @@ def _build_canonical_measure_source_map():
         m[col] = _spec(
             ("bls",),
             fallback_source_ids=("dbnomics",),
+            origin_source_ids=("bls",),
             raw_paths=(db_rp,),
             optional_raw_paths=("stage4_macro/bls_direct_2017_2026.json",),
             parser_symbol="core.stage4_parsers.load_bls_direct_v1_json",
@@ -500,7 +518,7 @@ def _build_canonical_measure_source_map():
 
     for col, rp, fam in (
         ("tw_m2_12m_pct", "stage4_macro/cbc_EF15M01en.json", "home_m2_stage4"),
-        ("tw_interbank_call_rate", "stage4_macro/cbc_EG37M01en.json", "home_yield_curve_stage4"),
+        ("tw_interbank_call_rate", "stage4_macro/cbc_EG41M01en.json", "home_yield_curve_stage4"),
         ("tw_10y_gov_yield", "stage4_macro/cbc_EG43M01en.json", "home_yield_curve_stage4"),
         ("tw_yield_curve_10y_short", "stage4_macro/cbc_EG43M01en.json", "home_yield_curve_stage4"),
         ("tw_cp_interbank_spread", "stage4_macro/cbc_EG41M01en.json", "credit_spreads_stage4"),
@@ -517,7 +535,7 @@ def _build_canonical_measure_source_map():
         )
 
     for col, srcs, rps, fam in (
-        ("home_short_rate", ("fed_board_ddp", "cbc_taiwan", "bis_bulk"), ("stage4_macro/fed_ddp_H15.zip", "stage4_macro/cbc_EG37M01en.json", "stage2_measures/bis_WS_CBPOL_csv_col.zip"), "home_yield_curve_stage4"),
+        ("home_short_rate", ("fed_board_ddp", "cbc_taiwan", "bis_bulk"), ("stage4_macro/fed_ddp_H15.zip", "stage4_macro/cbc_EG41M01en.json", "stage2_measures/bis_WS_CBPOL_csv_col.zip"), "home_yield_curve_stage4"),
         ("home_10y_yield", ("fed_board_ddp", "cbc_taiwan", "ecb_sdmx"), ("stage4_macro/fed_ddp_H15.zip", "stage4_macro/cbc_EG43M01en.json", "stage2_measures/ecb_ea_10y_yield.csv"), "home_yield_curve_stage4"),
         ("home_yield_curve", ("fed_board_ddp", "cbc_taiwan", "ecb_sdmx", "bis_bulk"), ("stage4_macro/fed_ddp_H15.zip", "stage4_macro/cbc_EG43M01en.json", "stage2_measures/ecb_ea_10y_yield.csv", "stage2_measures/bis_WS_CBPOL_csv_col.zip"), "home_yield_curve_stage4"),
         ("home_credit_spread", ("fed_board_ddp", "cbc_taiwan"), ("stage4_macro/fed_ddp_H15.zip", "stage4_macro/cbc_EG41M01en.json"), "credit_spreads_stage4"),
@@ -574,8 +592,9 @@ def audit_measure_to_source_contract(
     measure_source_map=None,
     schema_tables=None,
 ):
-    """Deterministically verifies 100% column bijection between canonical pipeline schemas, model feature families, Source registry.tsv terms-verified sources, Data Sources.md active sources, and raw files on disk. Pure given inputs and disk state."""
+    """Deterministically verifies 100% column bijection between canonical pipeline schemas, model feature families, importable parser symbols, Source registry.tsv terms-verified sources, Data Sources.md active sources, and non-empty raw files on disk. Pure given inputs and disk state."""
     mmap = CANONICAL_MEASURE_SOURCE_MAP if measure_source_map is None else measure_source_map
+    check_reverse_bijection = (schema_tables is None) or (measure_source_map is not None)
     tables = CANONICAL_SCHEMA_TABLES if schema_tables is None else schema_tables
 
     all_schema_cols = sorted({c for cols in tables.values() for c in cols})
@@ -584,6 +603,29 @@ def audit_measure_to_source_contract(
         c for c in all_schema_cols
         if c not in mmap and c not in CANONICAL_METADATA_AND_FLAG_COLUMNS
     ]
+    dead_mapping_cols = (
+        sorted(set(mmap) - set(all_schema_cols))
+        if check_reverse_bijection
+        else []
+    )
+
+    missing_parser_symbols = []
+    checked_symbols = set()
+    for col_name, sp in sorted(mmap.items()):
+        psym = str(sp.get("parser_symbol") or "").strip()
+        if not psym or "." not in psym:
+            missing_parser_symbols.append(f"{col_name}:{psym!r}")
+            continue
+        if psym in checked_symbols:
+            continue
+        checked_symbols.add(psym)
+        mod_name, _, attr_name = psym.rpartition(".")
+        try:
+            mod = importlib.import_module(mod_name)
+            if not hasattr(mod, attr_name):
+                missing_parser_symbols.append(f"{psym}:missing_attr")
+        except Exception as exc:
+            missing_parser_symbols.append(f"{psym}:{type(exc).__name__}")
 
     tier2_set = set(ALIGNED_TIER2_COLUMNS)
     family_col_sets = []
@@ -610,22 +652,48 @@ def audit_measure_to_source_contract(
     ds_text = ds_path.read_text(encoding="utf-8") if has_ds else ""
     active_marker = "## Confirmed Active Open Sources"
     dist_marker = "## Distanced / Lower-Priority"
-    if active_marker in ds_text and dist_marker in ds_text:
+    data_sources_headings_ok = bool(has_ds and active_marker in ds_text and dist_marker in ds_text)
+    if data_sources_headings_ok:
         ds_active_block = ds_text.split(active_marker, 1)[1].split(dist_marker, 1)[0]
     else:
-        ds_active_block = ds_text
+        ds_active_block = ""
 
     referenced_sids = set()
-    for sp in mmap.values():
-        referenced_sids.update(sp["primary_source_ids"])
-        referenced_sids.update(sp["fallback_source_ids"])
-    for item in STAGE4_OPEN_MACRO_SPECS:
-        referenced_sids.add(item["source_id"])
-        if item.get("origin_source_id"):
-            referenced_sids.add(item["origin_source_id"])
-
+    dbnomics_origins = set()
     registry_violations = []
     data_sources_missing = []
+
+    if (require_data_sources_md or has_ds) and not has_ds:
+        data_sources_missing.append("missing_Data_Sources_md")
+    elif (require_data_sources_md or has_ds) and not data_sources_headings_ok:
+        data_sources_missing.append("missing_Data_Sources_md_headings")
+
+    for col_name, sp in sorted(mmap.items()):
+        p_sids = tuple(sp.get("primary_source_ids", ()))
+        f_sids = tuple(sp.get("fallback_source_ids", ()))
+        o_sids = tuple(sp.get("origin_source_ids", ()))
+        referenced_sids.update(p_sids)
+        referenced_sids.update(f_sids)
+        referenced_sids.update(o_sids)
+        all_sids = p_sids + f_sids
+        if "dbnomics" in all_sids:
+            paired = set(o_sids) | {x for x in all_sids if x != "dbnomics"}
+            if not paired:
+                registry_violations.append(f"{col_name}:dbnomics_missing_verified_origin_source")
+            else:
+                dbnomics_origins.update(paired)
+
+    for item in STAGE4_OPEN_MACRO_SPECS:
+        referenced_sids.add(item["source_id"])
+        osid = item.get("origin_source_id", "")
+        if osid:
+            referenced_sids.add(osid)
+        if item["source_id"] == "dbnomics":
+            if not osid:
+                registry_violations.append(f"{item['fetch_id']}:dbnomics_spec_missing_origin_source_id")
+            else:
+                dbnomics_origins.add(osid)
+
     for sid in sorted(referenced_sids):
         row = reg.get(sid)
         if row is None:
@@ -635,23 +703,26 @@ def audit_measure_to_source_contract(
             registry_violations.append(f"{sid}:bad_status:{row.get('status')}")
         if row.get("terms_verified") != "yes" or row.get("student_confirmed") != "yes":
             registry_violations.append(f"{sid}:unverified_or_unconfirmed")
-        reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=(sid != "dbnomics"))
-        if reasons:
-            registry_violations.extend(reasons)
+        if sid == "dbnomics":
+            if not dbnomics_origins:
+                registry_violations.extend(check_data_fetch_allowed(row, will_write_raw_to_disk=True, origin_row=None))
+            else:
+                for osid in sorted(dbnomics_origins):
+                    orow = reg.get(osid)
+                    if orow is None:
+                        registry_violations.append(f"dbnomics:missing_origin_row:{osid}")
+                    registry_violations.extend(check_data_fetch_allowed(row, will_write_raw_to_disk=True, origin_row=orow))
+        else:
+            reasons = check_data_fetch_allowed(row, will_write_raw_to_disk=True)
+            if reasons:
+                registry_violations.extend(reasons)
         if require_data_sources_md or has_ds:
             terms_url = str(row.get("terms_url") or "").strip()
-            if not terms_url or terms_url not in ds_active_block:
+            if not terms_url or (data_sources_headings_ok and terms_url not in ds_active_block):
                 data_sources_missing.append(f"{sid}:terms_url_not_in_active_Data_Sources_md")
 
-    for col_name, sp in sorted(mmap.items()):
-        all_sids = tuple(sp["primary_source_ids"]) + tuple(sp["fallback_source_ids"])
-        if "dbnomics" in all_sids and not any(x != "dbnomics" for x in all_sids):
-            registry_violations.append(f"{col_name}:dbnomics_missing_verified_origin_source")
-    for item in STAGE4_OPEN_MACRO_SPECS:
-        if item["source_id"] == "dbnomics" and not item.get("origin_source_id"):
-            registry_violations.append(f"{item['fetch_id']}:dbnomics_spec_missing_origin_source_id")
-
     missing_raw_paths = []
+    empty_raw_paths = []
     optional_raw_present = {}
     if check_disk_files:
         raw_dir = paths["raw_dir"]
@@ -662,34 +733,56 @@ def audit_measure_to_source_contract(
                 if rp in checked_req:
                     continue
                 checked_req.add(rp)
-                if not (raw_dir / rp).exists():
+                target_rp = raw_dir / rp
+                if not target_rp.exists():
                     missing_raw_paths.append(rp)
+                elif target_rp.is_file() and target_rp.stat().st_size <= 0:
+                    empty_raw_paths.append(rp)
             for orp in sp.get("optional_raw_paths", ()):
                 if orp in checked_opt:
                     continue
                 checked_opt.add(orp)
-                optional_raw_present[orp] = (raw_dir / orp).exists()
+                target_orp = raw_dir / orp
+                exists_orp = target_orp.exists()
+                optional_raw_present[orp] = exists_orp
+                if exists_orp and target_orp.is_file() and target_orp.stat().st_size <= 0:
+                    empty_raw_paths.append(orp)
 
-    schema_bijection_ok = (len(overlap_cols) == 0 and len(unmapped_cols) == 0)
+    schema_bijection_ok = (len(overlap_cols) == 0 and len(unmapped_cols) == 0 and len(dead_mapping_cols) == 0)
+    parser_symbols_ok = (len(missing_parser_symbols) == 0)
     family_columns_ok = (len(missing_family_cols) == 0)
-    registry_terms_ok = (len(registry_violations) == 0 and len(data_sources_missing) == 0)
-    disk_raw_ok = (len(missing_raw_paths) == 0) if check_disk_files else True
+    registry_terms_ok = (len(registry_violations) == 0 and len(data_sources_missing) == 0 and (not (require_data_sources_md or has_ds) or data_sources_headings_ok))
+    disk_raw_ok = (len(missing_raw_paths) == 0 and len(empty_raw_paths) == 0) if check_disk_files else True
+    currency_area_map_imf_euro_ok = (CURRENCY_AREA_MAP.get("EUR") == ("XM", "EURO"))
     return {
         "schema_bijection_ok": schema_bijection_ok,
+        "parser_symbols_ok": parser_symbols_ok,
         "family_columns_ok": family_columns_ok,
         "registry_terms_ok": registry_terms_ok,
+        "data_sources_headings_ok": data_sources_headings_ok,
         "disk_raw_ok": disk_raw_ok,
-        "contract_ok": bool(schema_bijection_ok and family_columns_ok and registry_terms_ok and disk_raw_ok),
+        "currency_area_map_imf_euro_ok": currency_area_map_imf_euro_ok,
+        "contract_ok": bool(
+            schema_bijection_ok
+            and parser_symbols_ok
+            and family_columns_ok
+            and registry_terms_ok
+            and disk_raw_ok
+            and currency_area_map_imf_euro_ok
+        ),
         "total_canonical_columns": len(all_schema_cols),
         "mapped_measure_columns": len(mmap),
         "metadata_flag_columns": len(CANONICAL_METADATA_AND_FLAG_COLUMNS),
         "overlap_cols": overlap_cols,
         "unmapped_cols": unmapped_cols,
+        "dead_mapping_cols": dead_mapping_cols,
+        "missing_parser_symbols": sorted(missing_parser_symbols),
         "missing_family_cols": missing_family_cols,
         "referenced_source_ids": sorted(referenced_sids),
-        "registry_violations": registry_violations,
-        "data_sources_missing": data_sources_missing,
+        "registry_violations": sorted(set(registry_violations)),
+        "data_sources_missing": sorted(set(data_sources_missing)),
         "missing_raw_paths": sorted(missing_raw_paths),
+        "empty_raw_paths": sorted(empty_raw_paths),
         "optional_raw_present": optional_raw_present,
         "currency_area_map_eur": CURRENCY_AREA_MAP.get("EUR"),
     }
@@ -708,25 +801,44 @@ def _quantile_sorted(sorted_vals, q):
 
 
 def _append_bounded_quantile(samples, val, total_seen, max_len=MAX_QUANTILE_SAMPLE):
-    """Maintains a deterministic bounded reservoir sample of finite floats in volatile RAM. Mutates `samples` list strictly <= `max_len`."""
+    """Maintains a deterministic bounded reservoir sample of finite floats in volatile RAM via SplitMix64 mixing. Mutates `samples` list strictly <= `max_len`."""
     if len(samples) < max_len:
         samples.append(val)
     else:
-        idx = (total_seen * 2654435761) % total_seen
+        z = (int(total_seen) + 0x9E3779B97F4A7C15) & 0xFFFFFFFFFFFFFFFF
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & 0xFFFFFFFFFFFFFFFF
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & 0xFFFFFFFFFFFFFFFF
+        z = z ^ (z >> 31)
+        idx = z % int(total_seen)
         if idx < max_len:
             samples[idx] = val
 
 
-def _quadrant_for_month(ym):
-    """Maps calendar YYYY-MM to open Plan §6 quadrants (Q1 <= 2018-12, Q2 2019-2022, Q3 2019-2026, Q4 2023-2026). Pure function."""
+def _quadrants_for_pair(buy_month, sell_month=""):
+    """Maps a (buy_month, sell_month) pair to open/closed training evaluation windows matching Plan §6 / allocation cutoffs. Pure function.
+
+    - Q1_18: sell_month <= 2018-12 (strictly pre-2018-12 cutoff, zero crossing pairs)
+    - Q1_22: sell_month <= 2022-12 (strictly pre-2022-12 cutoff)
+    - Q3_18: buy_month >= 2019-01 and sell_month <= 2026-11 (post-2018-12 cutoff)
+    - Q3_22: buy_month >= 2023-01 and sell_month <= 2026-11 (post-2022-12 cutoff)
+    """
+    bm = str(buy_month or "").strip()
+    sm = str(sell_month or bm).strip()
     out = []
-    if ym <= "2018-12":
-        out.append("Q1")
-    elif "2019-01" <= ym <= "2022-12":
-        out.extend(("Q2", "Q3"))
-    elif "2023-01" <= ym <= "2026-11":
-        out.extend(("Q3", "Q4"))
+    if bm and sm <= "2018-12":
+        out.append("Q1_18")
+    if bm and sm <= "2022-12":
+        out.append("Q1_22")
+    if "2019-01" <= bm and sm <= "2026-11":
+        out.append("Q3_18")
+    if "2023-01" <= bm and sm <= "2026-11":
+        out.append("Q3_22")
     return out
+
+
+def _quadrant_for_month(ym):
+    """Maps single calendar YYYY-MM to training window labels via _quadrants_for_pair(ym, ym). Pure function."""
+    return _quadrants_for_pair(ym, ym)
 
 
 def audit_raw_to_aligned_data_integrity(
@@ -735,13 +847,17 @@ def audit_raw_to_aligned_data_integrity(
     aligned_dir=None,
     run_record_path=None,
 ):
-    """Performs bounded streaming audit of aligned TSVs for lookahead/lock/mask safety, SEC DEI shadowing, Plan §6 per-quadrant completeness, Q1 Kish n_eff across all 23 families, and macro freshness. Never emits individual prices, tickers, or entity_ids. Pure given disk state."""
-    adir = Path(aligned_dir) if aligned_dir is not None else (paths["processed_dir"] / "aligned_base")
-    entries_path = adir / "entries_monthly.tsv"
-    if not entries_path.is_file():
-        entries_path = adir.parent / "entries_monthly.tsv"
-    if not entries_path.is_file():
-        entries_path = paths["processed_dir"] / "entries_monthly.tsv"
+    """Performs bounded streaming audit of aligned TSVs for lookahead/lock/mask/PIT safety, SEC DEI shadowing, Plan §6 per-quadrant completeness, Q1_18 Kish n_eff across all 23 families, and macro freshness. Never emits individual prices, tickers, entity_ids, or /home paths. Pure given disk state."""
+    if aligned_dir is not None:
+        adir = Path(aligned_dir)
+        entries_path = adir / "entries_monthly.tsv"
+        if not entries_path.is_file() and adir.name == "aligned_base" and (adir.parent / "entries_monthly.tsv").is_file():
+            entries_path = adir.parent / "entries_monthly.tsv"
+    else:
+        adir = paths["processed_dir"] / "aligned_base"
+        entries_path = adir / "entries_monthly.tsv"
+        if not entries_path.is_file():
+            entries_path = paths["processed_dir"] / "entries_monthly.tsv"
     macro_path = adir / "macro_monthly_panel.tsv"
     sec_path = adir / "sec_fundamentals_train.tsv"
     tier1_path = adir / "aligned_tier1_train.tsv"
@@ -749,19 +865,24 @@ def audit_raw_to_aligned_data_integrity(
 
     if run_record_path is not None:
         rr_p = Path(run_record_path)
-    else:
+    elif aligned_dir is not None:
         rr_p = adir.parent / "run_records" / "align-entries_run_record.json"
-        if not rr_p.is_file():
-            rr_p = paths["run_records_dir"] / "align-entries_run_record.json"
+    else:
+        rr_p = paths["run_records_dir"] / "align-entries_run_record.json"
 
     em_path = paths["processed_dir"] / "locks" / "entity_master_v1.tsv"
     pool_train_3a = {}
+    locked_test_eids = set()
     if em_path.is_file():
         with open(em_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
-                if r.get("side") == "train_company":
+                side_em = (r.get("side") or "").strip()
+                eid_em = (r.get("entity_id") or "").strip()
+                if side_em == "train_company":
                     sid = r["sampling_stratum_id"]
                     pool_train_3a[sid] = pool_train_3a.get(sid, 0) + 1
+                elif side_em == "locked_test_company" and eid_em:
+                    locked_test_eids.add(eid_em)
         for sid, ov in S05_OPTION3A_OVERRIDES.items():
             if sid in pool_train_3a:
                 pool_train_3a[sid] = int(ov["n_side_pool"])
@@ -778,18 +899,31 @@ def audit_raw_to_aligned_data_integrity(
 
     locked_test_rows_total = 0
     lookahead_violations_total = 0
+    sec_optionb_filing_lag_violations = 0
+    sec_optionb_unjoined_stmt_rows = 0
     tier1_mask_violations_total = 0
-    tier1_mask_contract_violations = 0
+    expected_t1_macro_cols = (set(ALIGNED_TIER1_COLUMNS) & set(MACRO_PANEL_COLUMNS)) - CANONICAL_METADATA_AND_FLAG_COLUMNS
+    expected_t1_firm_cols = (
+        set(ALIGNED_TIER1_COLUMNS)
+        - set(MACRO_PANEL_COLUMNS)
+        - CANONICAL_METADATA_AND_FLAG_COLUMNS
+        - {"y_high", "y_low", "m_direction", "w_gap", "lag1_w_gap", "lag1_m_direction", "trailing_12m_div_yield"}
+    )
+    tier1_mask_contract_violations = (
+        len(expected_t1_macro_cols - set(TIER1_MASK_MACRO_COLS))
+        + len(expected_t1_firm_cols - set(TIER1_MASK_FIRM_COLS))
+    )
     tier1_cutoff_masked_rows_2018 = 0
     tier1_cutoff_masked_rows_2022 = 0
 
-    # 1. Entries & Tier 1 lock/mask/lookahead scan
+    # 1. Entries & Tier 1 lock/mask/lookahead scan (zero-trust vs entity_master_v1.tsv)
     entries_rows = 0
     if entries_path.is_file():
         with open(entries_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 entries_rows += 1
-                if r.get("side") == "locked_test_company":
+                eid_r = (r.get("entity_id") or "").strip()
+                if r.get("side") == "locked_test_company" or (eid_r and eid_r in locked_test_eids):
                     locked_test_rows_total += 1
                     raise LockViolationError("locked_test_company detected in entries_monthly")
 
@@ -798,7 +932,8 @@ def audit_raw_to_aligned_data_integrity(
         with open(tier1_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 tier1_rows += 1
-                if r.get("side") == "locked_test_company":
+                eid_r = (r.get("entity_id") or "").strip()
+                if r.get("side") == "locked_test_company" or (eid_r and eid_r in locked_test_eids):
                     locked_test_rows_total += 1
                     raise LockViolationError("locked_test_company detected in aligned_tier1_train")
                 ym = r.get("month", "")
@@ -820,22 +955,22 @@ def audit_raw_to_aligned_data_integrity(
                     tier1_mask_violations_total += 1
                 if r.get("macro_tier1_masked_2018") == "period_ends_after_cutoff":
                     m18 = apply_tier1_cutoff_mask(r, "2018-12")
-                    if any(m18.get(c, "") != "" for c in TIER1_MASK_MACRO_COLS if c in m18):
+                    if any(m18.get(c, "") != "" for c in expected_t1_macro_cols if c in m18):
                         tier1_mask_contract_violations += 1
                 if r.get("fund_tier1_masked_2018") == "period_ends_after_cutoff":
                     f18 = apply_tier1_cutoff_mask(r, "2018-12")
-                    if any(f18.get(c, "") != "" for c in TIER1_MASK_FIRM_COLS if c in f18):
+                    if any(f18.get(c, "") != "" for c in expected_t1_firm_cols if c in f18):
                         tier1_mask_contract_violations += 1
                 if r.get("macro_tier1_masked_2022") == "period_ends_after_cutoff":
                     m22 = apply_tier1_cutoff_mask(r, "2022-12")
-                    if any(m22.get(c, "") != "" for c in TIER1_MASK_MACRO_COLS if c in m22):
+                    if any(m22.get(c, "") != "" for c in expected_t1_macro_cols if c in m22):
                         tier1_mask_contract_violations += 1
                 if r.get("fund_tier1_masked_2022") == "period_ends_after_cutoff":
                     f22 = apply_tier1_cutoff_mask(r, "2022-12")
-                    if any(f22.get(c, "") != "" for c in TIER1_MASK_FIRM_COLS if c in f22):
+                    if any(f22.get(c, "") != "" for c in expected_t1_firm_cols if c in f22):
                         tier1_mask_contract_violations += 1
 
-    # 2. SEC fundamentals DEI & statement breakdown
+    # 2. SEC fundamentals DEI & statement breakdown (plus zero-trust locked-test check and PIT lookup)
     sec_rows_total = 0
     sec_statement_rows = 0
     sec_shares_only_shadow_rows = 0
@@ -843,13 +978,20 @@ def audit_raw_to_aligned_data_integrity(
     sec_other_non_stmt_rows = 0
     sec_currency_mismatch_rows = 0
     sec_shares_filed_date_populated_rows = 0
+    stmt_filed_by_eid_pe = {}
+    stmt_filed_by_eid_ym = {}
+    sec_eids_seen = set()
     core_stmt_cols = ("assets", "equity", "revenue", "operating_income", "net_income", "operating_cash_flow")
     if sec_path.is_file():
         with open(sec_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 sec_rows_total += 1
-                if r.get("side") == "locked_test_company":
+                eid_sec = (r.get("entity_id") or "").strip()
+                if r.get("side") == "locked_test_company" or (eid_sec and eid_sec in locked_test_eids):
                     locked_test_rows_total += 1
+                    raise LockViolationError("locked_test_company detected in sec_fundamentals_train")
+                if eid_sec:
+                    sec_eids_seen.add(eid_sec)
                 if "currency_mismatch_in_ratio" in str(r.get("incalculable_reason") or ""):
                     sec_currency_mismatch_rows += 1
                 if str(r.get("shares_filed_date") or "").strip():
@@ -857,6 +999,11 @@ def audit_raw_to_aligned_data_integrity(
                 has_core = any(r.get(c, "") != "" for c in core_stmt_cols)
                 if has_core:
                     sec_statement_rows += 1
+                    pe_sec = (r.get("period_end") or "").strip()
+                    fd_sec = (r.get("filed_date") or "").strip()
+                    if eid_sec and pe_sec:
+                        stmt_filed_by_eid_pe.setdefault((eid_sec, pe_sec), []).append(fd_sec)
+                        stmt_filed_by_eid_ym.setdefault((eid_sec, pe_sec[:7]), []).append(fd_sec)
                 elif r.get("public_float", "") != "" and r.get("shares_outstanding", "") == "":
                     sec_pf_only_shadow_rows += 1
                 elif r.get("shares_outstanding", "") != "" and r.get("public_float", "") == "":
@@ -864,7 +1011,7 @@ def audit_raw_to_aligned_data_integrity(
                 else:
                     sec_other_non_stmt_rows += 1
 
-    # 3. Macro panel coverage & freshness
+    # 3. Macro panel coverage & freshness across ALL canonical macro measure columns
     xm_imf_cols = (
         "imf_cpi_annual_pct",
         "imf_gov_debt_gdp",
@@ -880,15 +1027,14 @@ def audit_raw_to_aligned_data_integrity(
     xm_imf_counts = {c: 0 for c in xm_imf_cols}
     gpr_by_iso2 = {}
     oecd_cli_months_by_iso2 = {}
-    latest_macro_month = {
-        "us_unemp_rate": "",
-        "us_payrolls_12m_pct": "",
-        "us_core_cpi_12m_pct": "",
-        "us_3m_tbill_yield": "",
-        "us_yield_curve_10y_3m": "",
-        "oecd_cli_index": "",
+    tracked_macro_cols = sorted(c for c in MACRO_PANEL_COLUMNS if c not in CANONICAL_METADATA_AND_FLAG_COLUMNS)
+    latest_macro_month = {c: "" for c in tracked_macro_cols}
+    macro_non_null_months = {c: 0 for c in tracked_macro_cols}
+    us_single_series_cols = {
+        c for c in tracked_macro_cols
+        if c.startswith("us_") or c in ("treasury_avg_ir_notes", "epu_us_index", "shiller_cape", "shiller_excess_cape_yield", "wg_baa_aaa_spread", "wg_svar", "wg_ntis", "kf_us_mom")
     }
-    macro_non_null_months = {k: 0 for k in latest_macro_month}
+    tw_single_series_cols = {c for c in tracked_macro_cols if c.startswith("tw_")}
     macro_panel_rows = 0
     us_2026_11_deflation_tier = ""
     us_cp_nonfin_negative_months = 0
@@ -916,14 +1062,17 @@ def audit_raw_to_aligned_data_integrity(
                     gpr_by_iso2[iso2] = gpr_by_iso2.get(iso2, 0) + 1
                 if r.get("oecd_cli_index", "") != "":
                     oecd_cli_months_by_iso2[iso2] = oecd_cli_months_by_iso2.get(iso2, 0) + 1
-                for mk in latest_macro_month:
-                    if mk in ("oecd_cli_index",) or iso2 == "US":
-                        if r.get(mk, "") != "":
-                            macro_non_null_months[mk] += 1
-                            if ym > latest_macro_month[mk]:
-                                latest_macro_month[mk] = ym
+                for mk in tracked_macro_cols:
+                    if mk in us_single_series_cols and iso2 != "US":
+                        continue
+                    if mk in tw_single_series_cols and iso2 != "TW":
+                        continue
+                    if r.get(mk, "") != "":
+                        macro_non_null_months[mk] += 1
+                        if ym > latest_macro_month[mk]:
+                            latest_macro_month[mk] = ym
 
-    # 4. Tier 2 Plan §6 per-quadrant completeness, Q3 calendar spreads, Q1 23-family n_eff, quantiles
+    # 4. Tier 2 Plan §6 per-quadrant completeness, Q3 calendar spreads, Q1_18 23-family n_eff, quantiles
     all_families = [
         (sp["family_id"], sp["columns"], "stage2_3")
         for sp in CANDIDATE_FAMILY_SPECS
@@ -969,7 +1118,7 @@ def audit_raw_to_aligned_data_integrity(
     if _non_t2:
         raise ValueError(f"tracked_measures contains non-Tier-2 columns: {_non_t2}")
 
-    quads = ("Q1", "Q2", "Q3", "Q4")
+    quads = ("Q1_18", "Q1_22", "Q3_18", "Q3_22")
     q_all_rows = {q: 0 for q in quads}
     q_h1_rows = {q: 0 for q in quads}
     q_all_cos = {q: set() for q in quads}
@@ -999,23 +1148,50 @@ def audit_raw_to_aligned_data_integrity(
     tier2_obs_h1 = 0
     q_samples = {"m_direction": [], "w_gap": [], "real_2025_usd_mcap_fx": []}
     q_seen = {"m_direction": 0, "w_gap": 0, "real_2025_usd_mcap_fx": 0}
+    us_sec_stmt_check_cols = (
+        "roa",
+        "operating_margin",
+        "debt_to_assets",
+        "debt_ex_op_lease_to_assets_ex_rou",
+        "capex_to_assets",
+        "roe",
+        "asset_turnover",
+        "gross_profitability",
+        "ebitda_margin",
+        "fcf_to_assets",
+    )
 
     if tier2_path.is_file():
         with open(tier2_path, encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 tier2_rows_total += 1
-                if r.get("side") == "locked_test_company":
+                eid = (r.get("entity_id") or "").strip()
+                if r.get("side") == "locked_test_company" or (eid and eid in locked_test_eids):
                     locked_test_rows_total += 1
                     raise LockViolationError("locked_test_company detected in aligned_tier2_train")
                 bm = r.get("buy_month", "")
+                sm = r.get("sell_month", "")
                 fpe = r.get("fund_input_period_end", "")
                 mpe = r.get("macro_input_period_end", "")
                 if (fpe and fpe[:7] > bm) or (mpe and mpe[:7] > bm):
                     lookahead_violations_total += 1
+                jx = r.get("jurisdiction_exchange", "")
+                fd_col = (r.get("fund_filed_date") or "").strip()
+                if "fund_filed_date" in r and fd_col and jx == "US":
+                    if len(fd_col) < 10 or fd_col[:10] > f"{bm}-31":
+                        sec_optionb_filing_lag_violations += 1
+                elif jx == "US" and fpe and any(r.get(c, "") != "" for c in us_sec_stmt_check_cols):
+                    fds = (
+                        stmt_filed_by_eid_pe.get((eid, fpe))
+                        if len(fpe) >= 10
+                        else stmt_filed_by_eid_ym.get((eid, fpe[:7]))
+                    )
+                    if fds is None:
+                        sec_optionb_unjoined_stmt_rows += 1
+                    elif not any(len(fd) >= 10 and fd[:10] <= f"{bm}-31" for fd in fds):
+                        sec_optionb_filing_lag_violations += 1
                 if r.get("target_status") != "observed_full_month":
                     continue
-                eid = r["entity_id"]
-                jx = r.get("jurisdiction_exchange", "")
                 sid = r.get("sampling_stratum_id", "")
                 is_h1 = (r.get("horizon_months") == "1")
                 if is_h1:
@@ -1030,7 +1206,7 @@ def audit_raw_to_aligned_data_integrity(
                             if math.isfinite(fv):
                                 q_seen[sk] += 1
                                 _append_bounded_quantile(q_samples[sk], fv, q_seen[sk])
-                qs = _quadrant_for_month(bm)
+                qs = _quadrants_for_pair(bm, sm)
                 non_empty_tracked = {c for c in tracked_measures if r.get(c, "") != ""}
                 for q in qs:
                     q_all_rows[q] += 1
@@ -1050,7 +1226,7 @@ def audit_raw_to_aligned_data_integrity(
                             q_h1_us_rows[q] += 1
                             for c in non_empty_tracked:
                                 q_h1_us_nn[q][c] += 1
-                if is_h1 and bm <= "2018-12":
+                if is_h1 and "Q1_18" in qs:
                     for fid, cols, _grp in all_families:
                         if all(c in non_empty_tracked for c in cols):
                             if eid not in fam_q1_h1_cos[fid]:
@@ -1147,12 +1323,19 @@ def audit_raw_to_aligned_data_integrity(
             "p99": round(_quantile_sorted(s_arr, 0.99), 6) if s_arr else None,
         }
 
+    try:
+        aligned_dir_label = adir.resolve().relative_to(paths["repo_root"].resolve()).as_posix()
+    except ValueError:
+        aligned_dir_label = "<external_backup>"
+
     return {
-        "aligned_dir": str(adir),
+        "aligned_dir": aligned_dir_label,
         "file_sha256": file_hashes,
         "safety_invariants": {
             "locked_test_rows_total": locked_test_rows_total,
             "lookahead_violations_total": lookahead_violations_total,
+            "sec_optionb_filing_lag_violations": sec_optionb_filing_lag_violations,
+            "sec_optionb_unjoined_stmt_rows": sec_optionb_unjoined_stmt_rows,
             "tier1_mask_violations_total": tier1_mask_violations_total,
             "tier1_mask_contract_violations": tier1_mask_contract_violations,
             "tier1_cutoff_masked_rows_2018": tier1_cutoff_masked_rows_2018,
@@ -1383,7 +1566,7 @@ def reconstruct_baseline_from_git(
 
 
 def compare_data_quality_metrics(before_audit, after_audit, *, documented_bug_artifact_fixes=None):
-    """Compares every valid Plan §6 quality metric, macro coverage metric, DEI spread, and safety invariant between `before_audit` and `after_audit`. Any unattributed regression sets `all_valid_metrics_better_or_equal = False`. Pure function."""
+    """Compares every valid Plan §6 quality metric, macro coverage metric, DEI spread & floor, US/TW split completeness, and safety invariant between `before_audit` and `after_audit`. Any unattributed regression sets `all_valid_metrics_better_or_equal = False`. Pure function."""
     doc_fixes = dict(documented_bug_artifact_fixes or {})
     tol = 1e-9
     comparisons = {}
@@ -1391,21 +1574,7 @@ def compare_data_quality_metrics(before_audit, after_audit, *, documented_bug_ar
     documented_corrections = []
     counts = {"IMPROVED": 0, "EQUAL": 0, "DOCUMENTED_BUG_ARTIFACT_CORRECTION": 0, "REGRESSION": 0}
 
-    def _check(key, bval, aval, direction):
-        if bval is None or aval is None:
-            return
-        if direction == "higher":
-            is_imp = (aval > bval + tol)
-            is_reg = (aval < bval - tol)
-        elif direction == "lower":
-            is_imp = (aval < bval - tol)
-            is_reg = (aval > bval + tol)
-        elif direction == "zero_required":
-            is_imp = (aval < bval)
-            is_reg = (aval > 0 or aval > bval)
-        else:
-            raise ValueError(f"Unknown direction: {direction}")
-
+    def _record_result(key, bval, aval, direction, is_imp, is_reg):
         if not is_reg:
             status = "IMPROVED" if is_imp else "EQUAL"
         elif key in doc_fixes:
@@ -1427,62 +1596,122 @@ def compare_data_quality_metrics(before_audit, after_audit, *, documented_bug_ar
         counts[status] += 1
         comparisons[key] = {"before": bval, "after": aval, "status": status}
 
+    def _check(key, bval, aval, direction):
+        if bval is None and aval is None:
+            return
+        if bval is not None and aval is None:
+            _record_result(key, bval, aval, direction, False, True)
+            return
+        if bval is None:
+            return
+        if direction == "higher":
+            is_imp = (aval > bval + tol)
+            is_reg = (aval < bval - tol)
+        elif direction == "lower":
+            is_imp = (aval < bval - tol)
+            is_reg = (aval > bval + tol)
+        elif direction == "zero_required":
+            is_imp = (aval < bval and aval == 0)
+            is_reg = (aval > 0 or aval > bval)
+        else:
+            raise ValueError(f"Unknown direction: {direction}")
+        _record_result(key, bval, aval, direction, is_imp, is_reg)
+
+    def _check_month_str(key, bval, aval):
+        if not bval and not aval:
+            return
+        if bval and not aval:
+            _record_result(key, bval, aval, "higher", False, True)
+            return
+        if not bval:
+            return
+        is_imp = (str(aval) > str(bval))
+        is_reg = (str(aval) < str(bval))
+        _record_result(key, bval, aval, "higher", is_imp, is_reg)
+
     # 1. Safety invariants
     bsaf = before_audit["safety_invariants"]
     asaf = after_audit["safety_invariants"]
-    for sk in ("locked_test_rows_total", "lookahead_violations_total", "tier1_mask_violations_total"):
+    for sk in (
+        "locked_test_rows_total",
+        "lookahead_violations_total",
+        "sec_optionb_filing_lag_violations",
+        "tier1_mask_violations_total",
+        "tier1_mask_contract_violations",
+    ):
         _check(f"safety.{sk}", bsaf.get(sk), asaf.get(sk), "zero_required")
-    if bsaf.get("macro_schema_mismatch_count") is not None and asaf.get("macro_schema_mismatch_count") is not None:
-        _check("safety.macro_schema_mismatch_count", bsaf["macro_schema_mismatch_count"], asaf["macro_schema_mismatch_count"], "zero_required")
+    _check("safety.macro_schema_mismatch_count", bsaf.get("macro_schema_mismatch_count"), asaf.get("macro_schema_mismatch_count"), "zero_required")
 
-    # 2. Macro coverage & freshness
+    # 2. Macro coverage & freshness (full key unions)
     bmac = before_audit["macro_coverage_and_freshness"]
     amac = after_audit["macro_coverage_and_freshness"]
     _check("macro.xm_imf_populated_indicators", bmac.get("xm_imf_populated_indicators"), amac.get("xm_imf_populated_indicators"), "higher")
     _check("macro.oecd_cli_economies_with_data_count", bmac.get("oecd_cli_economies_with_data_count"), amac.get("oecd_cli_economies_with_data_count"), "higher")
-    for iso2 in ("TW", "US", "GB", "JP", "CN", "KR", "CA", "HK", "IL"):
-        _check(
-            f"macro.gpr_months.{iso2}",
-            bmac.get("gpr_home_country_non_null_months_by_iso2", {}).get(iso2, 0),
-            amac.get("gpr_home_country_non_null_months_by_iso2", {}).get(iso2, 0),
-            "higher",
-        )
-    for mk in (
-        "oecd_cli_index",
-        "us_unemp_rate",
-        "us_payrolls_12m_pct",
-        "us_core_cpi_12m_pct",
-        "us_3m_tbill_yield",
-        "us_yield_curve_10y_3m",
-    ):
-        _check(
-            f"macro.non_null_months.{mk}",
-            bmac.get("macro_non_null_months", {}).get(mk, 0),
-            amac.get("macro_non_null_months", {}).get(mk, 0),
-            "higher",
-        )
+    b_gpr = bmac.get("gpr_home_country_non_null_months_by_iso2", {})
+    a_gpr = amac.get("gpr_home_country_non_null_months_by_iso2", {})
+    for iso2 in sorted(set(b_gpr) | set(a_gpr)):
+        _check(f"macro.gpr_months.{iso2}", b_gpr.get(iso2, 0), a_gpr.get(iso2, 0), "higher")
+    b_mn = bmac.get("macro_non_null_months", {})
+    a_mn = amac.get("macro_non_null_months", {})
+    for mk in sorted(set(b_mn) | set(a_mn)):
+        _check(f"macro.non_null_months.{mk}", b_mn.get(mk, 0), a_mn.get(mk, 0), "higher")
+    b_lm = bmac.get("latest_populated_month", {})
+    a_lm = amac.get("latest_populated_month", {})
+    for mk in sorted(set(b_lm) | set(a_lm)):
+        _check_month_str(f"macro.latest_populated_month.{mk}", b_lm.get(mk, ""), a_lm.get(mk, ""))
 
-    # 3. SEC DEI calendar-month spread (lower spread_pp is better)
+    # 3. SEC DEI calendar-month spread (lower spread_pp AND higher min_pct prevent uniform collapse)
     bsp = before_audit["sec_dei_shadow_diagnostics"]["us_q3_h1_calendar_month_spread"]
     asp = after_audit["sec_dei_shadow_diagnostics"]["us_q3_h1_calendar_month_spread"]
-    for col in sorted(set(bsp) & set(asp)):
-        _check(f"us_q3_calendar_spread_pp.{col}", bsp[col]["spread_pp"], asp[col]["spread_pp"], "lower")
+    for col in sorted(set(bsp) | set(asp)):
+        b_ent = bsp.get(col)
+        a_ent = asp.get(col)
+        if b_ent is not None and a_ent is None:
+            _check(f"us_q3_calendar_spread_pp.{col}", b_ent.get("spread_pp"), None, "lower")
+            _check(f"us_q3_calendar_min_pct.{col}", b_ent.get("min_pct"), None, "higher")
+        elif b_ent is not None and a_ent is not None:
+            _check(f"us_q3_calendar_spread_pp.{col}", b_ent.get("spread_pp"), a_ent.get("spread_pp"), "lower")
+            _check(f"us_q3_calendar_min_pct.{col}", b_ent.get("min_pct"), a_ent.get("min_pct"), "higher")
 
-    # 4. Plan §6 completeness per quadrant & 23 open-Q1 families
+    # 4. Plan §6 completeness per quadrant (key unions + all horizons + US/TW splits) & 23 open-Q1_18 families
     bq = before_audit["plan_section6_completeness"]
     aq = after_audit["plan_section6_completeness"]
-    for q in ("Q1", "Q2", "Q3", "Q4"):
-        _check(f"quad.{q}.n_rows_h1", bq[q]["n_rows_h1"], aq[q]["n_rows_h1"], "higher")
-        _check(f"quad.{q}.n_companies_h1", bq[q]["n_companies_h1"], aq[q]["n_companies_h1"], "higher")
-        for col in sorted(set(bq[q]["share_h1"]) & set(aq[q]["share_h1"])):
-            _check(f"quad.{q}.share_h1.{col}", bq[q]["share_h1"][col], aq[q]["share_h1"][col], "higher")
-            _check(f"quad.{q}.share_all_horizons.{col}", bq[q]["share_all_horizons"][col], aq[q]["share_all_horizons"][col], "higher")
+    for q in sorted(set(bq) | set(aq)):
+        bq_ent = bq.get(q)
+        aq_ent = aq.get(q)
+        if bq_ent is not None and aq_ent is None:
+            _check(f"quad.{q}.n_rows_h1", bq_ent.get("n_rows_h1"), None, "higher")
+            continue
+        if bq_ent is None:
+            continue
+        _check(f"quad.{q}.n_rows_h1", bq_ent.get("n_rows_h1"), aq_ent.get("n_rows_h1"), "higher")
+        _check(f"quad.{q}.n_rows_all_horizons", bq_ent.get("n_rows_all_horizons"), aq_ent.get("n_rows_all_horizons"), "higher")
+        _check(f"quad.{q}.n_companies_h1", bq_ent.get("n_companies_h1"), aq_ent.get("n_companies_h1"), "higher")
+        _check(f"quad.{q}.n_companies_all_horizons", bq_ent.get("n_companies_all_horizons"), aq_ent.get("n_companies_all_horizons"), "higher")
+        for sh_key in ("share_h1", "share_all_horizons", "share_h1_us", "share_h1_tw"):
+            b_map = bq_ent.get(sh_key)
+            a_map = aq_ent.get(sh_key)
+            if b_map is not None and a_map is None:
+                _check(f"quad.{q}.{sh_key}.__present__", 1, None, "higher")
+                continue
+            if b_map is None or a_map is None:
+                continue
+            for col in sorted(set(b_map) | set(a_map)):
+                _check(f"quad.{q}.{sh_key}.{col}", b_map.get(col), a_map.get(col), "higher")
 
     bfam = before_audit["open_q1_h1_23_families"]
     afam = after_audit["open_q1_h1_23_families"]
-    for fid in sorted(set(bfam) & set(afam)):
-        _check(f"q1_family.{fid}.n_companies_h1", bfam[fid]["n_companies_h1"], afam[fid]["n_companies_h1"], "higher")
-        _check(f"q1_family.{fid}.n_eff_h1_3a", bfam[fid]["n_eff_h1_3a"], afam[fid]["n_eff_h1_3a"], "higher")
+    for fid in sorted(set(bfam) | set(afam)):
+        b_fe = bfam.get(fid)
+        a_fe = afam.get(fid)
+        if b_fe is not None and a_fe is None:
+            _check(f"q1_family.{fid}.n_companies_h1", b_fe.get("n_companies_h1"), None, "higher")
+            continue
+        if b_fe is None:
+            continue
+        _check(f"q1_family.{fid}.n_companies_h1", b_fe.get("n_companies_h1"), a_fe.get("n_companies_h1"), "higher")
+        _check(f"q1_family.{fid}.n_eff_h1_3a", b_fe.get("n_eff_h1_3a"), a_fe.get("n_eff_h1_3a"), "higher")
+        _check(f"q1_family.{fid}.frame_effective_n_h1_3a", b_fe.get("frame_effective_n_h1_3a"), a_fe.get("frame_effective_n_h1_3a"), "higher")
     _check("q1_families_ge_30_count", before_audit.get("families_ge_30_count"), after_audit.get("families_ge_30_count"), "higher")
 
     return {
@@ -1545,6 +1774,9 @@ def sync_free_uncapped_macro_sources(paths, *, dry_run=False):
     results = {"dry_run": False, "requests_sent": 0, "bls_direct": {}, "oecd_cli": {}, "head_checks": []}
 
     # 1. BLS Public API v1 direct fetch (validated to temp path before placing!)
+    bls_quota_err = check_daily_request_limit_available(reg["bls"], idx_path)
+    if bls_quota_err:
+        raise RuntimeError(f"Refused BLS API v1 sync: {bls_quota_err}")
     bls_dst = s4m / "bls_direct_2017_2026.json"
     bls_tmp = s4m / ".tmp_bls_direct_2017_2026.json"
     old_bls_sha = sha256_file(bls_dst) if bls_dst.is_file() else ""
@@ -1590,6 +1822,9 @@ def sync_free_uncapped_macro_sources(paths, *, dry_run=False):
     }
 
     # 2. Expanded OECD SDMX DF_CLI fetch (validated to temp path before replacing!)
+    oecd_quota_err = check_daily_request_limit_available(reg["oecd_sdmx"], idx_path)
+    if oecd_quota_err:
+        raise RuntimeError(f"Refused OECD SDMX sync: {oecd_quota_err}")
     import time
     time.sleep(max(2.0, float(reg["oecd_sdmx"]["min_pause_seconds"])))
     oecd_dst = paths["raw_dir"] / oecd_spec["rel_subpath"]
@@ -1633,6 +1868,8 @@ def sync_free_uncapped_macro_sources(paths, *, dry_run=False):
     # 3. Polite HEAD freshness probes on free uncapped macro/academic URLs
     last_req_ts = 0.0
     for sp in head_specs:
+        if check_daily_request_limit_available(reg[sp["source_id"]], idx_path):
+            continue
         pause_s = float(reg[sp["source_id"]]["min_pause_seconds"])
         wait_s = compute_wait_seconds_reusing_fetch_pages(fetch_pages_mod, time.monotonic(), last_req_ts, pause_s)
         if wait_s > 0:
@@ -1669,8 +1906,33 @@ def sync_free_uncapped_macro_sources(paths, *, dry_run=False):
     return results
 
 
+def _prove_us3m_cmt_months_preserved(macro_path):
+    """Exact row/month predicate proof verifying US macro_monthly_panel retains 100% of 1981-09..2026-11 (543 months) 3M CMT history and zero pre-1981-09 discount-basis rows."""
+    if not Path(macro_path).is_file():
+        return False
+    expected_months = {f"{y:04d}-{m:02d}" for y in range(1981, 2027) for m in range(1, 13) if "1981-09" <= f"{y:04d}-{m:02d}" <= "2026-11"}
+    found_3m = set()
+    found_yc = set()
+    pre_cutoff_3m = 0
+    with open(macro_path, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r.get("economy_iso2") != "US":
+                continue
+            ym = r.get("month", "")
+            v3m = (r.get("us_3m_tbill_yield") or "").strip()
+            vyc = (r.get("us_yield_curve_10y_3m") or "").strip()
+            if v3m:
+                if ym < "1981-09":
+                    pre_cutoff_3m += 1
+                else:
+                    found_3m.add(ym)
+            if vyc and ym >= "1981-09":
+                found_yc.add(ym)
+    return pre_cutoff_3m == 0 and expected_months.issubset(found_3m) and expected_months.issubset(found_yc)
+
+
 def main(argv=None):
-    """CLI entrypoint for contract auditing, SHA-256 backups, baseline reconstruction, free remote sync, and 3-way pipeline comparison."""
+    """CLI entrypoint for fail-closed contract auditing, SHA-256 backups, baseline reconstruction, free remote sync, and 3-way pipeline comparison."""
     parser = argparse.ArgumentParser(description="Source-to-measure contract, bounded backup, baseline reconstruction, free macro sync, and before/after quality verifier.")
     parser.add_argument("--audit-contract", action="store_true", help="Verify measure-to-source contract bijection and registry/terms rules.")
     parser.add_argument("--audit-all", action="store_true", help="Run full contract + live aligned integrity/completeness audit.")
@@ -1679,17 +1941,21 @@ def main(argv=None):
     parser.add_argument("--sync-free-remote", action="store_true", help="Fetch BLS API v1 direct + expanded OECD CLI CSV + polite HEAD freshness probes.")
     parser.add_argument("--dry-run", action="store_true", help="Print planned --sync-free-remote actions without sending network requests.")
     parser.add_argument("--compare-backups", nargs="+", metavar="BACKUP_DIR", help="Compare one or two backup dirs (e.g. baseline_32226b4 pre_sync) against current processed/aligned_base.")
+    parser.add_argument("--documented-fixes-json", default="", help="Optional JSON file mapping proven metric keys to row-verified artifact rationales.")
     parser.add_argument("--write-report", default="", help="Optional JSON output path to write combined audit/comparison report.")
     args = parser.parse_args(argv)
 
     repo_root = find_repo_root(Path(__file__).resolve())
     paths = build_project_paths(repo_root)
     report = {}
+    exit_code = 0
 
     if args.audit_contract or args.audit_all:
         contract = audit_measure_to_source_contract(paths, check_disk_files=True)
         report["source_mapping_contract"] = contract
         print(f"contract_ok\t{contract['contract_ok']}\tmapped={contract['mapped_measure_columns']}\tunmapped={len(contract['unmapped_cols'])}\treg_err={len(contract['registry_violations'])}\tmissing_raw={len(contract['missing_raw_paths'])}")
+        if not contract["contract_ok"]:
+            exit_code = 1
 
     if args.create_backup:
         bres = create_bounded_data_backup(paths, args.create_backup)
@@ -1701,6 +1967,8 @@ def main(argv=None):
         rres = reconstruct_baseline_from_git(repo_root, csha, bname)
         report["reconstructed_baseline"] = rres
         print(f"reconstructed_baseline\tcommit={csha}\tall_sha256_match={rres['all_sha256_match']}")
+        if not rres.get("all_sha256_match", False):
+            exit_code = 1
 
     if args.sync_free_remote:
         sres = sync_free_uncapped_macro_sources(paths, dry_run=bool(args.dry_run))
@@ -1713,17 +1981,35 @@ def main(argv=None):
         saf = current_audit["safety_invariants"]
         print(
             f"current_audit\tlocked={saf['locked_test_rows_total']}\tlookahead={saf['lookahead_violations_total']}"
-            f"\tmask_viol={saf['tier1_mask_violations_total']}\tmacro_mismatch={saf['macro_schema_mismatch_count']}"
+            f"\tsec_pit_lag={saf['sec_optionb_filing_lag_violations']}"
+            f"\tmask_viol={saf['tier1_mask_violations_total']}\tmask_contract={saf['tier1_mask_contract_violations']}"
+            f"\tmacro_mismatch={saf['macro_schema_mismatch_count']}"
             f"\txm_imf={current_audit['macro_coverage_and_freshness']['xm_imf_populated_indicators']}"
             f"\toecd_cos={current_audit['macro_coverage_and_freshness']['oecd_cli_economies_with_data_count']}"
             f"\tfam_ge30={current_audit['families_ge_30_count']}"
         )
+        if (
+            saf["locked_test_rows_total"] > 0
+            or saf["lookahead_violations_total"] > 0
+            or saf["sec_optionb_filing_lag_violations"] > 0
+            or saf["tier1_mask_violations_total"] > 0
+            or saf["tier1_mask_contract_violations"] > 0
+            or (saf["macro_schema_mismatch_count"] or 0) > 0
+        ):
+            exit_code = 1
 
     if args.compare_backups:
         cur = report.get("current_audit") or audit_raw_to_aligned_data_integrity(paths)
         report["current_audit"] = cur
         comp_out = {}
         proc_dir = paths["processed_dir"]
+        ext_doc_fixes = {}
+        if args.documented_fixes_json:
+            dfp = Path(args.documented_fixes_json)
+            if not dfp.is_absolute():
+                dfp = repo_root / dfp
+            ext_doc_fixes = dict(json.loads(dfp.read_text(encoding="utf-8")))
+        cmt_preserved = _prove_us3m_cmt_months_preserved(proc_dir / "aligned_base" / "macro_monthly_panel.tsv")
         for bspec in args.compare_backups:
             bp = Path(bspec)
             if not bp.is_absolute():
@@ -1735,42 +2021,28 @@ def main(argv=None):
                 else:
                     bp = paths["pipeline_data_dir"] / bspec
             adir_b = bp / "aligned_base" if (bp / "aligned_base").is_dir() else bp
+            if not adir_b.is_dir() or not (adir_b / "aligned_tier2_train.tsv").is_file():
+                raise FileNotFoundError(
+                    f"Backup aligned_base directory not found for --compare-backups {bspec!r}: {adir_b}"
+                )
             rr_b = bp / "run_records" / "align-entries_run_record.json"
             baud = audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir_b, run_record_path=rr_b)
-            # Only attribute macro non-null month drops for the 3M basis-splice fix when 100% of 1981-09..2026-11 CMT history (>= 543 months) is preserved.
             b_mn = baud.get("macro_coverage_and_freshness", {}).get("macro_non_null_months", {})
             c_mn = cur.get("macro_coverage_and_freshness", {}).get("macro_non_null_months", {})
-            doc_fixes = {}
+            doc_fixes = dict(ext_doc_fixes)
             for mk in ("us_3m_tbill_yield", "us_yield_curve_10y_3m"):
-                if (b_mn.get(mk, 0) > 543) and (c_mn.get(mk, 0) >= 543):
+                if cmt_preserved and (b_mn.get(mk, 0) > 543) and (c_mn.get(mk, 0) == 543):
                     doc_fixes[f"macro.non_null_months.{mk}"] = (
-                        "CODE-MACRO-US3M-BASIS-SPLICE: removal of pre-1981-09 secondary-market discount-basis "
-                        "RIFSGFSM03_N.M rows erroneously spliced onto 3M CMT RIFLGFCM03_N.M; 100% of "
-                        "1981-09..2026-11 CMT history (543 months) and 1999-2026 study quadrants Q1-Q4 preserved."
+                        "CODE-MACRO-US3M-BASIS-SPLICE: exact month-set proof confirmed 100% of 1981-09..2026-11 "
+                        "(543 months) CMT RIFLGFCM03_N.M rows preserved and zero pre-1981-09 discount-basis rows retained."
                     )
-            if (
-                baud.get("sec_dei_shadow_diagnostics", {}).get("sec_shares_filed_date_populated_rows", 0) == 0
-                and cur.get("sec_dei_shadow_diagnostics", {}).get("sec_shares_filed_date_populated_rows", 0) > 0
-            ):
-                b_q1_comp = baud.get("plan_section6_completeness", {}).get("Q1", {})
-                c_q1_comp = cur.get("plan_section6_completeness", {}).get("Q1", {})
-                for sh_key in ("share_h1", "share_all_horizons"):
-                    b_map = b_q1_comp.get(sh_key, {})
-                    c_map = c_q1_comp.get(sh_key, {})
-                    for col in ("real_2025_usd_mcap_fx", "book_to_market", "earnings_yield", "fcf_yield"):
-                        b_q1 = b_map.get(col)
-                        c_q1 = c_map.get(col)
-                        if b_q1 is not None and c_q1 is not None and 0.0 < (b_q1 - c_q1) <= 0.00025:
-                            doc_fixes[f"quad.Q1.{sh_key}.{col}"] = (
-                                "OPTION-A-FIX1-PIT-SHARES-LOOKAHEAD: removal of future-filed comparative 6-K/20-F "
-                                "share restatements leaked backwards before shares_filed_date (4 verified Q1 months "
-                                "2013-11..2014-02; 0 regressions in Q2/Q3/Q4 and us_q3_calendar_spread_pp)."
-                            )
             cmp_res = compare_data_quality_metrics(baud, cur, documented_bug_artifact_fixes=doc_fixes or None)
             comp_out[bp.name] = {
                 "before_audit": baud,
                 "comparison": cmp_res,
             }
+            if not cmp_res["all_valid_metrics_better_or_equal"]:
+                exit_code = 1
             print(
                 f"compare[{bp.name} -> current]\tall_better_or_equal={cmp_res['all_valid_metrics_better_or_equal']}"
                 f"\timproved={cmp_res['summary_counts']['IMPROVED']}\tequal={cmp_res['summary_counts']['EQUAL']}"
@@ -1787,7 +2059,7 @@ def main(argv=None):
         rp.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(f"wrote_report\t{rp}")
 
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":

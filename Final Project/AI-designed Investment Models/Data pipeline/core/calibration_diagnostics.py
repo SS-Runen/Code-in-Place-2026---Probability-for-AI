@@ -25,6 +25,7 @@ from core.scoring import (
     compute_realized_stratum_ipw_weights,
 )
 from core.streams import derive_stream_seed_int
+from stages.stage3_align import add_months
 from stages.stage3_evaluate import (
     CANDIDATE_SPEC_BY_ID,
     build_company_split_folds,
@@ -101,8 +102,7 @@ def _require_scientific_stack():
         from sklearn.neural_network import MLPRegressor
     except ImportError as exc:
         raise RuntimeError(
-            "calibration_diagnostics requires Python 3.14.X with numpy, scipy, and scikit-learn "
-            "(run via ~/Downloads/python_venv/.venv-3.14/bin/python -I -B)"
+            "calibration_diagnostics requires Python 3.14.X with numpy, scipy, and scikit-learn installed"
         ) from exc
     return np, sp_stats, sp_opt, MLPRegressor
 
@@ -377,8 +377,13 @@ def run_anchor_option1_verification(t2_rows, tw_entries_map, entity_master_rows,
         sell_e = tw_entries_map.get((r["entity_id"], r["sell_month"]))
         if not buy_e or not sell_e:
             continue
-        has_mi = (buy_e["month"] >= "2004-02" and buy_e["month"] not in ("2009-01", "2025-01"))
-        if not has_mi or not buy_e["raw_close"] or not buy_e["raw_vwap"]:
+        has_mi = (
+            buy_e["month"] >= "2004-02"
+            and bool(buy_e["raw_close"])
+            and bool(buy_e["raw_vwap"])
+            and float(buy_e["raw_close"]) != float(buy_e["raw_vwap"])
+        )
+        if not has_mi:
             continue
         rc = float(buy_e["raw_close"])
         rv = float(buy_e["raw_vwap"])
@@ -592,13 +597,58 @@ def _predict_ols_vector(X_arr, mu_x, sd_x, beta):
     return A @ beta
 
 
+def _build_inner_cal_mask(split_name, tr_idxs, eids, rows_sub=None, w_tr=None):
+    """Builds leak-free inner 80/20 calibration split inside `tr_idxs`: purged chronological tail block for time-block CV, company-grouped for company-split CV. Pure function."""
+    np, _, _, _ = _require_scientific_stack()
+    n_tr = int(len(tr_idxs))
+    if str(split_name) == "purged_time_block":
+        if rows_sub is not None and n_tr >= 5:
+            b_arr = [str(rows_sub[int(i)].get("buy_month") or rows_sub[int(i)].get("month") or "") for i in tr_idxs]
+            s_arr = [str(rows_sub[int(i)].get("sell_month") or rows_sub[int(i)].get("buy_month") or rows_sub[int(i)].get("month") or "") for i in tr_idxs]
+            uniq_m = sorted({bm for bm in b_arr if bm})
+            if len(uniq_m) >= 5:
+                for frac_div in (5, 4, 3):
+                    k_val_m = max(1, len(uniq_m) // frac_div)
+                    cutoff_m = uniq_m[-k_val_m]
+                    inner_val = np.array([bm >= cutoff_m for bm in b_arr], dtype=bool)
+                    inner_tr = np.array([sm < cutoff_m for sm in s_arr], dtype=bool)
+                    pos_ok = True if w_tr is None else (int(np.sum(w_tr[inner_tr] > 0.0)) >= 5)
+                    if int(np.sum(inner_val)) >= 10 and int(np.sum(inner_tr)) >= 20 and pos_ok:
+                        return inner_tr, inner_val
+            if len(uniq_m) < 2:
+                raise ValueError(f"Cannot construct purged chronological inner calibration split from {len(uniq_m)} unique months")
+            k_val_m = max(1, len(uniq_m) // 5)
+            cutoff_m = uniq_m[-k_val_m]
+            inner_val = np.array([bm >= cutoff_m for bm in b_arr], dtype=bool)
+            inner_tr = np.array([sm < cutoff_m for sm in s_arr], dtype=bool)
+            if not np.any(inner_tr):
+                inner_tr = np.array([bm < cutoff_m for bm in b_arr], dtype=bool)
+            return inner_tr, inner_val
+        raise ValueError("purged_time_block requires rows_sub with at least 2 distinct calendar months for inner calibration split")
+
+    tr_cos = sorted({eids[int(i)] for i in tr_idxs})
+    inner_val_cos = {c for idx_c, c in enumerate(tr_cos) if (idx_c % 5) == 0}
+    inner_val_mask = np.array([eids[int(i)] in inner_val_cos for i in tr_idxs], dtype=bool)
+    pos_tr_ok = True if w_tr is None else (int(np.sum(w_tr[~inner_val_mask] > 0.0)) >= 5)
+    if int(np.sum(inner_val_mask)) < 20 or int(np.sum(~inner_val_mask)) < 40 or not pos_tr_ok:
+        inner_val_mask = (np.arange(n_tr) % 5) == 0
+    return ~inner_val_mask, inner_val_mask
+
+
 def _fit_student_t_residuals_clamped(residuals):
-    """Fits MLE Student-t parameters (df, loc, scale) strictly on training residuals with bounded [2.05, 200.0] df guard. Pure function."""
+    """Fits MLE Student-t parameters (df, loc, scale) strictly on finite training residuals with bounded [2.05, 200.0] df guard. Pure function."""
     np, sp_stats, _, _ = _require_scientific_stack()
     r = np.asarray(residuals, dtype=np.float64)
+    r = r[np.isfinite(r)]
+    if r.size < 3:
+        loc_f = float(np.mean(r)) if r.size > 0 else 0.0
+        sc_f = max(1e-4, float(np.std(r)) if r.size > 0 else 1e-4)
+        return 6.0, loc_f, sc_f
+    if float(np.std(r)) < 1e-12:
+        return 200.0, float(np.mean(r)), 1e-4
     df, loc, scale = sp_stats.t.fit(r)
-    df_c = min(200.0, max(2.05, float(df)))
-    loc_c = float(loc) if math.isfinite(loc) else 0.0
+    df_c = min(200.0, max(2.05, float(df))) if math.isfinite(df) else 6.0
+    loc_c = float(loc) if math.isfinite(loc) else float(np.mean(r))
     scale_c = max(1e-4, float(scale) if math.isfinite(scale) else float(np.std(r)))
     return df_c, loc_c, scale_c
 
@@ -1124,10 +1174,15 @@ def _fit_and_score_w_family(w_tr, w_te, dist_id):
         zt_tr = np.log(w_tr + c_shift)
         mu_s = float(np.mean(zt_tr))
         sd_s = max(math.sqrt(max(float(np.mean((zt_tr - mu_s) ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+        ln_c = math.log(c_shift)
+        cdf_c = float(sp_stats.norm.cdf(ln_c, loc=mu_s, scale=sd_s))
+        sf_c = max(1e-15, float(sp_stats.norm.sf(ln_c, loc=mu_s, scale=sd_s)))
+        log_sf_c = math.log(sf_c)
         zt_te = np.log(w_te + c_shift)
-        ll_all = (-zt_te + sp_stats.norm.logpdf(zt_te, loc=mu_s, scale=sd_s)) / LN10
+        ll_all = (-zt_te + sp_stats.norm.logpdf(zt_te, loc=mu_s, scale=sd_s) - log_sf_c) / LN10
         if np.any(pos_te):
-            pit_pos = sp_stats.norm.cdf(np.log(w_pos_te + c_shift), loc=mu_s, scale=sd_s)
+            raw_cdf = sp_stats.norm.cdf(np.log(w_pos_te + c_shift), loc=mu_s, scale=sd_s)
+            pit_pos = np.clip((raw_cdf - cdf_c) / sf_c, 0.0, 1.0)
         return ll_all, pit_pos, None
 
     if dist_id == "half_normal":
@@ -1247,7 +1302,7 @@ def run_simulated_null_calibration_check(*, master_seed="20261211", n_worlds=100
             entity_ids.append(cid)
             eco_ids.append("SIM_US")
             month_keys.append(ym)
-            rows_meta.append({"buy_month": ym, "sell_month": ym, "month": ym})
+            rows_meta.append({"buy_month": ym, "sell_month": add_months(ym, 1), "month": ym})
 
     uniq_cos = sorted(set(entity_ids))
     co_to_idx = {c: i for i, c in enumerate(uniq_cos)}
@@ -1362,12 +1417,7 @@ def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp
             te_s05 = is_s05[te]
             pos_te = w_te > 0.0
 
-            tr_cos = sorted({eids[int(i)] for i in tr_idxs})
-            inner_val_cos = {c for idx_c, c in enumerate(tr_cos) if (idx_c % 5) == 0}
-            inner_val_mask = np.array([eids[int(i)] in inner_val_cos for i in tr_idxs], dtype=bool)
-            if int(np.sum(inner_val_mask)) < 20 or int(np.sum(~inner_val_mask)) < 40:
-                inner_val_mask = (np.arange(len(tr_idxs)) % 5) == 0
-            inner_tr_mask = ~inner_val_mask
+            inner_tr_mask, inner_val_mask = _build_inner_cal_mask(split_name, tr_idxs, eids, rows_sub=sub, w_tr=w_tr)
 
             mu_x = X_tr_raw.mean(axis=0)
             sd_x = np.where(X_tr_raw.std(axis=0) < 1e-12, 1.0, X_tr_raw.std(axis=0))
@@ -1383,6 +1433,7 @@ def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp
                     pm_te = _predict_ols_vector(X_in_te, mod["mu_x"], mod["sd_x"], mod["beta_m"])
                     pz_te = _predict_ols_vector(X_in_te, mod["mu_x"], mod["sd_x"], mod["beta_z"])
                     res_cal = m_tr - pm_tr
+                    loc_n = 0.0
                     sd_m = math.sqrt(float(mod["var_m"]))
                     sd_z = math.sqrt(float(mod["var_z"]))
                     p0 = float(mod["p0_hat"])
@@ -1410,7 +1461,8 @@ def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp
                     mlp_m.fit(Z_fit, m_fit)
                     mlp_z.fit(Z_fit[pos_fit], np.log(w_fit[pos_fit]))
                     res_cal = m_res - mlp_m.predict(Z_res)
-                    sd_m = max(math.sqrt(max(float(np.mean(res_cal ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+                    loc_n = float(np.mean(res_cal)) if cal_mode == "val" else 0.0
+                    sd_m = max(math.sqrt(max(float(np.mean((res_cal - loc_n) ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
                     if int(np.sum(pos_res)) >= 2:
                         z_cal = np.log(w_res[pos_res]) - mlp_z.predict(Z_res[pos_res])
                     else:
@@ -1420,10 +1472,12 @@ def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp
                     pz_te = mlp_z.predict(Z_te)
 
                 if m_dist == "normal":
-                    ll_m = sp_stats.norm.logpdf(m_te, loc=pm_te, scale=sd_m) / LN10
-                    pit_m = sp_stats.norm.cdf(m_te, loc=pm_te, scale=sd_m)
+                    pred_m_eff = pm_te + loc_n
+                    ll_m = sp_stats.norm.logpdf(m_te, loc=pred_m_eff, scale=sd_m) / LN10
+                    pit_m = sp_stats.norm.cdf(m_te, loc=pred_m_eff, scale=sd_m)
                 else:
                     df_t, loc_t, sc_t = _fit_student_t_residuals_clamped(res_cal)
+                    pred_m_eff = pm_te + loc_t
                     ll_m = sp_stats.t.logpdf(m_te - pm_te, df=df_t, loc=loc_t, scale=sc_t) / LN10
                     pit_m = sp_stats.t.cdf(m_te - pm_te, df=df_t, loc=loc_t, scale=sc_t)
 
@@ -1432,7 +1486,7 @@ def _run_intra_training_mlp_scope(scope_rows, entity_master_rows, em_161, *, mlp
                     z_obs = np.log(w_te[pos_te])
                     ll_w[pos_te] = math.log10(1.0 - p0) + (-z_obs + sp_stats.norm.logpdf(z_obs, loc=pz_te[pos_te], scale=sd_z)) / LN10
                 ll_j = ll_m + ll_w
-                fold_preds[mid].append({"te_idxs": te_idxs, "joint_log10": ll_j, "m_log10": ll_m, "w_log10": ll_w, "pred_m": pm_te, "act_m": m_te})
+                fold_preds[mid].append({"te_idxs": te_idxs, "joint_log10": ll_j, "m_log10": ll_m, "w_log10": ll_w, "pred_m": pred_m_eff, "act_m": m_te})
                 pits_all[mid].append(pit_m)
                 if np.any(te_s05):
                     pits_s05[mid].append(pit_m[te_s05])
@@ -1592,13 +1646,8 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
             X_te_raw, m_te, w_te = X_mlp[te], m_tw[te], w_tw[te]
             te_s05 = is_s05[te]
 
-            # Inner 80/20 company-grouped split strictly inside tr for calibrated MLP sigma
-            tr_cos = sorted({eids_tw[int(i)] for i in tr_idxs})
-            inner_val_cos = {c for idx_c, c in enumerate(tr_cos) if (idx_c % 5) == 0}
-            inner_val_mask = np.array([eids_tw[int(i)] in inner_val_cos for i in tr_idxs], dtype=bool)
-            if int(np.sum(inner_val_mask)) < 20 or int(np.sum(~inner_val_mask)) < 40:
-                inner_val_mask = (np.arange(len(tr_idxs)) % 5) == 0
-            inner_tr_mask = ~inner_val_mask
+            # Inner 80/20 leak-free split inside tr for calibrated MLP sigma
+            inner_tr_mask, inner_val_mask = _build_inner_cal_mask(split_name, tr_idxs, eids_tw, rows_sub=sub_tw, w_tr=w_tr)
 
             # Standardize features strictly inside tr
             mu_x = X_tr_raw.mean(axis=0)
@@ -1682,9 +1731,15 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
             )
             mlp_m_in.fit(Z_itr, m_itr)
             mlp_z_in.fit(Z_itr[pos_itr], np.log(w_itr[pos_itr]))
-            sd_m_val = max(math.sqrt(max(float(np.mean((m_ival - mlp_m_in.predict(Z_ival)) ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
-            sd_z_val = max(math.sqrt(max(float(np.mean((np.log(w_ival[pos_ival]) - mlp_z_in.predict(Z_ival[pos_ival])) ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
-            pm_te_v = mlp_m_in.predict(Z_te)
+            res_m_val_tw = m_ival - mlp_m_in.predict(Z_ival)
+            loc_m_val = float(np.mean(res_m_val_tw))
+            sd_m_val = max(math.sqrt(max(float(np.mean((res_m_val_tw - loc_m_val) ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+            if int(np.sum(pos_ival)) >= 2:
+                z_cal_val = np.log(w_ival[pos_ival]) - mlp_z_in.predict(Z_ival[pos_ival])
+            else:
+                z_cal_val = np.log(w_itr[pos_itr]) - mlp_z_in.predict(Z_itr[pos_itr])
+            sd_z_val = max(math.sqrt(max(float(np.mean(z_cal_val ** 2)), DEFAULT_VAR_FLOOR)), 1e-6)
+            pm_te_v = mlp_m_in.predict(Z_te) + loc_m_val
             pz_te_v = mlp_z_in.predict(Z_te)
             ll_m_v = sp_stats.norm.logpdf(m_te, loc=pm_te_v, scale=sd_m_val) / LN10
             pit_m_v = sp_stats.norm.cdf(m_te, loc=pm_te_v, scale=sd_m_val)
@@ -1771,7 +1826,7 @@ def run_s05_weight_and_small_mlp_diagnostic(t2_rows, entity_master_rows, *, mast
         "dependent_tasks_deferred_until_post_point3": [
             "Stage 5+ predictive neural-network / nonlinear architecture selection and hyperparameter bounds",
             "Stage 5+ scale-coupled (m | w) and Hurdle-LogStudent-t(w) joint predictive model comparisons",
-            "Formal lock of S05=161 vs S05=211 in gate1_parameters pending student confirmation after non-lookahead clarification",
+            "Settled Decision 3a: S05=161 feasible post-2004 TW pool formally locked in gate1_parameters_v3.json",
         ],
     }
 

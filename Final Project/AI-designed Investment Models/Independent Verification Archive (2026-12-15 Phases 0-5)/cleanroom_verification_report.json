@@ -1,0 +1,293 @@
+{
+  "checks": {
+    "cleanroom_3tier_deflation_and_causal_base2025": {
+      "cn_1980_pre12_leaks": 0,
+      "imf_2026_12_leaks": 0,
+      "ok": true,
+      "tw_2024_12_deflator": 1.017
+    },
+    "cleanroom_anomaly_escalation_detector": {
+      "home_leak_files": [],
+      "ok": true,
+      "primary_key_diff": {
+        "ok": true,
+        "strict_equal_mode": false,
+        "tables": {
+          "aligned_tier1_train.tsv": {
+            "added_cols": [],
+            "added_pk_count": 0,
+            "after_dup_pks": 0,
+            "after_rows": 35138,
+            "before_dup_pks": 0,
+            "before_rows": 35138,
+            "changed_col_count": 112,
+            "changed_row_count": 31725,
+            "dropped_pk_count": 0,
+            "ok": true,
+            "removed_cols": [],
+            "top_changed_cols": {
+              "accruals_to_assets": 568,
+              "asset_turnover": 527,
+              "book_to_market": 1241,
+              "debt_ex_op_lease_to_assets_ex_rou": 1244,
+              "deflation_method_flag": 28138,
+              "earnings_yield": 3609,
+              "ebitda_margin": 616,
+              "fcf_yield": 592,
+              "macro_input_period_end": 2116,
+              "mcap_deflation_method_flag": 27659,
+              "net_debt_to_assets": 831,
+              "real_2025_usd_dollar_volume": 27825,
+              "real_2025_usd_mcap_fx": 27678,
+              "share_issuance_12m": 2951,
+              "trailing_12m_div_yield": 2490
+            },
+            "unexpected_added_cols": [],
+            "unexpected_changed_cols": []
+          },
+          "aligned_tier2_train.tsv": {
+            "added_cols": [
+              "fund_filed_date"
+            ],
+            "added_pk_count": 0,
+            "after_dup_pks": 0,
+            "after_rows": 140552,
+            "before_dup_pks": 0,
+            "before_rows": 140552,
+            "changed_col_count": 106,
+            "changed_row_count": 132312,
+            "dropped_pk_count": 0,
+            "ok": true,
+            "removed_cols": [],
+            "top_changed_cols": {
+              "accruals_to_assets": 12172,
+              "asset_turnover": 11920,
+              "book_to_market": 16216,
+              "earnings_yield": 25644,
+              "fund_input_period_end": 13432,
+              "m_direction": 14394,
+              "real_2025_usd_dollar_volume": 111300,
+              "real_2025_usd_mcap_fx": 111952,
+              "real_2025_usd_public_float": 11908,
+              "revenue_growth_12m": 11612,
+              "roa": 12112,
+              "roe": 12844,
+              "share_issuance_12m": 12960,
+              "y_high": 14394,
+              "y_low": 14394
+            },
+            "unexpected_added_cols": [],
+            "unexpected_changed_cols": []
+          },
+          "entries_monthly.tsv": {
+            "added_cols": [],
+            "added_pk_count": 0,
+            "after_dup_pks": 0,
+            "after_rows": 35138,
+            "before_dup_pks": 0,
+            "before_rows": 35138,
+            "changed_col_count": 15,
+            "changed_row_count": 11215,
+            "dropped_pk_count": 0,
+            "ok": true,
+            "removed_cols": [],
+            "top_changed_cols": {
+              "adj_anchor_prior_close": 10690,
+              "adj_close": 10695,
+              "adj_high": 10695,
+              "adj_low": 10695,
+              "anchor_basis": 1,
+              "cum_split_factor_to_latest": 10695,
+              "dividend_amount": 212,
+              "entry_hl_status": 224,
+              "has_split_in_month": 44,
+              "home_economy_iso2": 315,
+              "implied_shares_fmsrfk": 23,
+              "intra_month_split_hl_contaminated": 224,
+              "split_effective_date": 38,
+              "split_factor_in_month": 246,
+              "twse_combined_rights_cash_event": 162
+            },
+            "unexpected_added_cols": [],
+            "unexpected_changed_cols": []
+          },
+          "macro_monthly_panel.tsv": {
+            "added_cols": [],
+            "added_pk_count": 1942,
+            "after_dup_pks": 0,
+            "after_rows": 21362,
+            "before_dup_pks": 0,
+            "before_rows": 19420,
+            "changed_col_count": 5,
+            "changed_row_count": 953,
+            "dropped_pk_count": 0,
+            "ok": true,
+            "removed_cols": [],
+            "top_changed_cols": {
+              "deflation_method_flag": 768,
+              "deflation_tier": 13,
+              "deflator_to_2025_local_factor": 768,
+              "imf_annual_period_end": 220,
+              "imf_cpi_period_end": 220
+            },
+            "unexpected_added_cols": [],
+            "unexpected_changed_cols": []
+          },
+          "sec_fundamentals_train.tsv": {
+            "added_cols": [
+              "buybacks_currency",
+              "public_float_currency"
+            ],
+            "added_pk_count": 0,
+            "after_dup_pks": 0,
+            "after_rows": 4316,
+            "before_dup_pks": 0,
+            "before_rows": 4316,
+            "changed_col_count": 56,
+            "changed_row_count": 1410,
+            "dropped_pk_count": 0,
+            "ok": true,
+            "removed_cols": [],
+            "top_changed_cols": {
+              "accruals_to_assets": 120,
+              "asset_turnover": 161,
+              "debt_ex_op_lease": 539,
+              "debt_ex_op_lease_to_assets_ex_rou": 539,
+              "ebitda_margin": 230,
+              "eps_diluted": 99,
+              "fcf_12m": 93,
+              "fcf_to_assets": 93,
+              "interest_coverage": 137,
+              "net_debt_to_assets": 376,
+              "operating_margin": 215,
+              "revenue": 149,
+              "revenue_growth_12m": 165,
+              "share_issuance_12m": 117,
+              "xbrl_revenue_tag_used": 224
+            },
+            "unexpected_added_cols": [],
+            "unexpected_changed_cols": []
+          }
+        }
+      },
+      "protected_backup_mismatches": [],
+      "protected_backups_checked": 86,
+      "sentinel_or_nan_hits": 0
+    },
+    "cleanroom_locked_test_disjointness": {
+      "locked_entities_in_master": 2337,
+      "ok": true,
+      "table_hits": {
+        "processed/aligned_base/aligned_tier1_train.tsv": 0,
+        "processed/aligned_base/aligned_tier2_train.tsv": 0,
+        "processed/aligned_base/sec_fundamentals_train.tsv": 0,
+        "processed/entries_monthly.tsv": 0
+      },
+      "train_av_locked_hits": 0,
+      "train_splits_locked_hits": 0,
+      "train_tw_locked_hits": 0
+    },
+    "cleanroom_macro_annual_and_quarterly_lookback": {
+      "forbidden_wg_cols_present": [],
+      "ok": true,
+      "us_pre1981_09_discount_splice_rows": 0,
+      "xm_imf_populated_indicators": 12
+    },
+    "cleanroom_macro_oecd_cli_honest_availability_and_no_ea19_url": {
+      "active_ea19_url_found": false,
+      "csv_li_economies": 12,
+      "g4e_proxy_found": false,
+      "ok": true,
+      "panel_oecd_economies": 11,
+      "xm_ch_il_nonnull": 0
+    },
+    "cleanroom_scipy_statistical_oracles": {
+      "exact_bh_k": 3,
+      "exact_by_k": 2,
+      "h1_purge_bypass_removed": true,
+      "hurdle_lognorm_total_prob": 1.0,
+      "ok": true,
+      "quadrature_total_var_positive": true,
+      "student_t_integral": 1.0
+    },
+    "cleanroom_sec_companyfacts_pit_and_derived_ratios": {
+      "cf_buckets_checked": 1634,
+      "derived_roa_mismatch": 0,
+      "f6_adr_ciks_detected": 3,
+      "ok": true
+    },
+    "cleanroom_sec_country_mapping": {
+      "bm_h1_rows": 271,
+      "bm_ky_domestic_fabricated_rows": 0,
+      "bm_ky_global_macro_populated_rows": 282,
+      "ky_h1_rows": 44,
+      "macro_panel_economies": 22,
+      "ok": true,
+      "t1_missing_macro_rows": 0,
+      "t2_missing_macro_rows": 0
+    },
+    "cleanroom_sec_currency_columns": {
+      "missing_concept_currency_rows": 0,
+      "ok": true
+    },
+    "cleanroom_sec_debt_and_lease_invariants": {
+      "lt_debt_gt_liab_rows": 0,
+      "neg_debt_ex_op_lease_rows": 0,
+      "ok": true,
+      "st_debt_gt_liab_curr_rows": 0,
+      "tot_debt_gt_liab_rows": 0
+    },
+    "cleanroom_sec_pit_and_filed_date": {
+      "missing_filed_date_when_populated": 0,
+      "ok": true,
+      "pit_violations": 0,
+      "t2_us_h1_rows": 7342
+    },
+    "cleanroom_sec_shares_and_issuance": {
+      "negative_share_rows": 0,
+      "ok": true
+    },
+    "cleanroom_sec_ttm_duration_purity": {
+      "invalid_duration_ratio_rows": 0,
+      "ok": true
+    },
+    "cleanroom_tier1_mask_complete": {
+      "count_2018_fund_gt_cutoff": 28,
+      "count_2022_fund_gt_cutoff": 37,
+      "eval_applies_tier1_mask": true,
+      "mask_flag_mismatches": 0,
+      "ok": true,
+      "unmasked_stage4_firm": [],
+      "unmasked_stage4_macro": []
+    },
+    "cleanroom_tw_cap_reductions_resolved": {
+      "ok": true,
+      "raw_twtauu_symbols_total": 268,
+      "raw_twtb8u_symbols_total": 10
+    },
+    "cleanroom_tw_qxi_separation": {
+      "ok": true,
+      "qxi_events_marked": 374
+    },
+    "cleanroom_tw_targets_and_splits": {
+      "low_turnover_implied_shares_leaks": 0,
+      "neg_vwap_residual": 0,
+      "ok": true,
+      "ok_status_with_split_contam_leaks": 0,
+      "split_months_seen": 568,
+      "tw_entries_checked": 27796,
+      "unresolved_t2_span_leaks": 0
+    },
+    "cleanroom_tw_zero_twt49u_bvps_eps": {
+      "bwibbu_matched_ey": 19854,
+      "nonnull_btm_without_bwibbu": 0,
+      "nonnull_ey_without_bwibbu_or_neg_pe": 0,
+      "ok": true,
+      "tw_t2_checked": 27796
+    }
+  },
+  "cleanroom_overall_all_checks_clean": true,
+  "generated_at_utc": "2026-12-15T17:09:14Z",
+  "schema_version": "cleanroom_phases0_5_v1",
+  "zero_pipeline_imports": true
+}

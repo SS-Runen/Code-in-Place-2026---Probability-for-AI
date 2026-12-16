@@ -127,7 +127,9 @@ def compute_binary_smd(group_a_flags, group_b_flags):
     p_b = sum(1.0 for x in group_b_flags if x) / len(group_b_flags)
     denom = math.sqrt(0.5 * (p_a * (1.0 - p_a) + p_b * (1.0 - p_b)))
     if denom <= 0.0:
-        return 0.0
+        if p_a == p_b:
+            return 0.0
+        return math.copysign(math.inf, p_a - p_b)
     return (p_a - p_b) / denom
 
 
@@ -160,7 +162,7 @@ def compute_frame_balance_table(entities, *, very_complete_flag_field="is_very_c
                 "attribute": name,
                 "very_complete_share": round(vc_share, 4),
                 "full_frame_share": round(all_share, 4),
-                "smd": round(smd, 4),
+                "smd": round(smd, 4) if math.isfinite(smd) else smd,
                 "imbalanced_smd_gt_0_1": "yes" if abs(smd) > 0.1 else "no",
             }
         )

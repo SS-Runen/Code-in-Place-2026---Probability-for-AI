@@ -109,20 +109,24 @@ def convert_amount_to_common_unit(
     if scale not in SCALE_FACTORS:
         raise UnitValidationError(f"Unsupported scale: {scale!r}")
     base_amount = float(value_as_published) * SCALE_FACTORS[scale]
+    if not math.isfinite(base_amount):
+        raise UnitValidationError(f"Non-finite amount value: {value_as_published!r}")
     if chain == "1":
         if period_fx_to_common is None or common_deflator_period is None or common_deflator_base is None:
             raise UnitValidationError("Option 1 requires period_fx_to_common, common_deflator_period, and common_deflator_base")
-        if period_fx_to_common <= 0 or common_deflator_period <= 0 or common_deflator_base <= 0:
-            raise UnitValidationError("FX and deflator values must be strictly positive")
-        nominal_common = base_amount * float(period_fx_to_common)
-        return nominal_common * (float(common_deflator_base) / float(common_deflator_period))
+        fx_v, dp_v, db_v = float(period_fx_to_common), float(common_deflator_period), float(common_deflator_base)
+        if not (math.isfinite(fx_v) and math.isfinite(dp_v) and math.isfinite(db_v)) or fx_v <= 0 or dp_v <= 0 or db_v <= 0:
+            raise UnitValidationError("FX and deflator values must be finite and strictly positive")
+        nominal_common = base_amount * fx_v
+        return nominal_common * (db_v / dp_v)
     if chain in ("2a", "2b"):
         if home_deflator_period is None or home_deflator_base is None or base_year_fx_or_ppp_to_common is None:
             raise UnitValidationError(f"Option {chain} requires home_deflator_period, home_deflator_base, and base_year_fx_or_ppp_to_common")
-        if home_deflator_period <= 0 or home_deflator_base <= 0 or base_year_fx_or_ppp_to_common <= 0:
-            raise UnitValidationError("Deflator and FX/PPP values must be strictly positive")
-        real_local = base_amount * (float(home_deflator_base) / float(home_deflator_period))
-        return real_local * float(base_year_fx_or_ppp_to_common)
+        hdp_v, hdb_v, bfx_v = float(home_deflator_period), float(home_deflator_base), float(base_year_fx_or_ppp_to_common)
+        if not (math.isfinite(hdp_v) and math.isfinite(hdb_v) and math.isfinite(bfx_v)) or hdp_v <= 0 or hdb_v <= 0 or bfx_v <= 0:
+            raise UnitValidationError("Deflator and FX/PPP values must be finite and strictly positive")
+        real_local = base_amount * (hdb_v / hdp_v)
+        return real_local * bfx_v
     raise UnitValidationError(f"Invalid or forbidden conversion chain {chain!r}; only '1', '2a', and '2b' are valid")
 
 
@@ -132,7 +136,7 @@ def compute_adr_market_cap(adr_price, adr_ratio_r, total_ordinary_shares, prior_
     Returns dict(ordinary_share_price, market_cap, status_flag, incalculable_reason, ratio_jump_flagged).
     Missing/invalid `adr_ratio_r` yields NaN with `incalculable_reason='missing_adr_ratio'`. Pure function.
     """
-    if adr_ratio_r is None or (isinstance(adr_ratio_r, float) and math.isnan(adr_ratio_r)) or float(adr_ratio_r) <= 0.0:
+    if adr_ratio_r is None or not math.isfinite(float(adr_ratio_r)) or float(adr_ratio_r) <= 0.0:
         return {
             "ordinary_share_price": math.nan,
             "market_cap": math.nan,
@@ -140,7 +144,14 @@ def compute_adr_market_cap(adr_price, adr_ratio_r, total_ordinary_shares, prior_
             "incalculable_reason": "missing_adr_ratio",
             "ratio_jump_flagged": False,
         }
-    if adr_price is None or total_ordinary_shares is None or float(adr_price) < 0.0 or float(total_ordinary_shares) < 0.0:
+    if (
+        adr_price is None
+        or total_ordinary_shares is None
+        or not math.isfinite(float(adr_price))
+        or not math.isfinite(float(total_ordinary_shares))
+        or float(adr_price) < 0.0
+        or float(total_ordinary_shares) < 0.0
+    ):
         return {
             "ordinary_share_price": math.nan,
             "market_cap": math.nan,
@@ -152,7 +163,7 @@ def compute_adr_market_cap(adr_price, adr_ratio_r, total_ordinary_shares, prior_
     ord_price = float(adr_price) / r
     mcap = ord_price * float(total_ordinary_shares)
     jump_flagged = False
-    if prior_implied_ratio is not None and float(prior_implied_ratio) > 0.0:
+    if prior_implied_ratio is not None and math.isfinite(float(prior_implied_ratio)) and float(prior_implied_ratio) > 0.0:
         rel = max(r / float(prior_implied_ratio), float(prior_implied_ratio) / r)
         jump_flagged = rel > 5.0
     return {
@@ -175,8 +186,8 @@ def compute_split_invariant_market_cap(share_class_entries):
             raise UnitValidationError(f"Entry {idx} uses split-adjusted price for market_cap; only raw_unadjusted_close is permitted")
         raw_close = float(entry["raw_unadjusted_close"])
         shares = float(entry["shares_outstanding"])
-        if raw_close < 0.0 or shares < 0.0:
-            raise UnitValidationError(f"Negative price or shares at entry {idx}")
+        if not (math.isfinite(raw_close) and math.isfinite(shares)) or raw_close < 0.0 or shares < 0.0:
+            raise UnitValidationError(f"Non-finite or negative price/shares at entry {idx}")
         total += raw_close * shares
     return total
 
@@ -184,7 +195,7 @@ def compute_split_invariant_market_cap(share_class_entries):
 def compute_log_envelope_target(adj_high, adj_low, adj_anchor):
     """Computes split-invariant paired log-envelope target ratios (log(adj_high/adj_anchor), log(adj_low/adj_anchor)). Pure function."""
     h, lo, a = float(adj_high), float(adj_low), float(adj_anchor)
-    if h <= 0.0 or lo <= 0.0 or a <= 0.0 or lo > h:
+    if not (math.isfinite(h) and math.isfinite(lo) and math.isfinite(a)) or h <= 0.0 or lo <= 0.0 or a <= 0.0 or lo > h:
         raise UnitValidationError(f"Invalid positive envelope prices: low={lo}, high={h}, anchor={a}")
     return math.log(h / a), math.log(lo / a)
 
@@ -194,9 +205,12 @@ def detect_scale_jump_indices(values, jump_factors=(1_000.0, 1_000_000.0), rel_t
     flagged = []
     for i in range(1, len(values)):
         prev_v, cur_v = values[i - 1], values[i]
-        if prev_v is None or cur_v is None or prev_v <= 0.0 or cur_v <= 0.0:
+        if prev_v is None or cur_v is None:
             continue
-        ratio = max(cur_v / prev_v, prev_v / cur_v)
+        pf, cf = float(prev_v), float(cur_v)
+        if not (math.isfinite(pf) and math.isfinite(cf)) or pf <= 0.0 or cf <= 0.0:
+            continue
+        ratio = max(cf / pf, pf / cf)
         for factor in jump_factors:
             if abs(ratio - factor) / factor <= rel_tol:
                 flagged.append(i)

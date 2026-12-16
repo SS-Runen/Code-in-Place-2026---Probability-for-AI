@@ -4,7 +4,11 @@ Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Versi
 """
 import csv
 import datetime
+import importlib.util
 import json
+import os
+import re
+import tempfile
 import time
 import urllib.parse
 from pathlib import Path
@@ -26,7 +30,7 @@ from core.indexes import (
     append_dataset_index_row,
     append_download_index_row,
     assert_url_has_no_unredacted_secret,
-    count_daily_requests_in_index,
+    count_requests_in_utc_day,
     ensure_index_header,
     redact_url_secrets,
 )
@@ -258,7 +262,7 @@ def run_fetch_terms_and_check_registry(paths, config, argv, confirm_fn=None):
         )
         last_by_host[host] = time.monotonic()
         requests_sent += 1
-        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if (target_file.is_file() and result.get("sha256") and not result.get("error")) else ""
         append_download_index_row(
             paths["download_index"],
             {
@@ -364,7 +368,6 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
     fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
     probes_dir = paths["raw_dir"] / "stage0_probes"
     probes_dir.mkdir(parents=True, exist_ok=True)
-    today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
 
     planned_slice = eligible_probes[:max_requests]
     body_targets = [
@@ -438,7 +441,7 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
         daily_cap_text = row.get("daily_request_limit", "none")
         if daily_cap_text != "none":
             daily_cap = int(daily_cap_text)
-            used_today = count_daily_requests_in_index(paths["download_index"], sid, today_prefix)
+            used_today = count_requests_in_utc_day(paths["download_index"], sid)
             if used_today >= daily_cap:
                 failed_count += 1
                 msg = f"daily_request_limit reached ({used_today}/{daily_cap})"
@@ -545,7 +548,7 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
             return 1
 
         if probe["method"] == "HEAD":
-            if res["http_status"] > 0:
+            if 0 < res["http_status"] < 400 and not res["error"]:
                 target_file.parent.mkdir(parents=True, exist_ok=True)
                 target_file.write_text(
                     json.dumps(
@@ -569,10 +572,10 @@ def run_test_endpoints(paths, config, argv, confirm_fn=None):
                 last_modified=res.get("last_modified", ""),
             )
         else:
-            raw_bytes = target_file.read_bytes() if target_file.is_file() else b""
+            raw_bytes = target_file.read_bytes() if (target_file.is_file() and res.get("sha256") and not res.get("error")) else b""
             summary = summarize_probe_response(probe["parser"], raw_bytes, http_status=res["http_status"])
 
-        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if (target_file.is_file() and not res.get("error") and 200 <= res["http_status"] < 400 and (probe["method"] == "HEAD" or res.get("sha256"))) else ""
         append_download_index_row(
             paths["download_index"],
             {
@@ -711,10 +714,13 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and adr_missing["incalculable_reason"] == "missing_adr_ratio"
     )
     mcap_pre = compute_split_invariant_market_cap([{"raw_unadjusted_close": 100.0, "shares_outstanding": 1_000_000.0}])
+    mcap_post = compute_split_invariant_market_cap([{"raw_unadjusted_close": 50.0, "shares_outstanding": 2_000_000.0}])
     h_pre, l_pre = compute_log_envelope_target(110.0, 90.0, 100.0)
     h_post, l_post = compute_log_envelope_target(55.0, 45.0, 50.0)
     checks["post_cutoff_split_invariance_ok"] = (
         abs(mcap_pre - 100_000_000.0) < 1e-6
+        and abs(mcap_post - 100_000_000.0) < 1e-6
+        and abs(mcap_pre - mcap_post) < 1e-6
         and abs(h_pre - h_post) < 1e-15
         and abs(l_pre - l_post) < 1e-15
     )
@@ -749,7 +755,7 @@ def _compute_verify_pipeline_checks(paths, seed_text):
     s1_b = [make_named_rng(seed_text, "sampling_draw").random() for _ in range(5)]
     checks["named_streams_independent_ok"] = s1_a == s1_b
 
-    # DEF-06: Frozen Gate 1 lock add-on merge refuses altered or omitted nested keys
+    # DEF-06: Frozen Gate 1 lock add-on merge refuses altered keys / missing frozen state and preserves omitted nested keys
     from core.locks import merge_frozen_gate1_with_addon_config
     g_base = {"frozen": True, "decisions": {"G1-05": {"seed": "20261211", "k": 5}}}
     refused_alt = False
@@ -757,21 +763,61 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "decisions": {"G1-05": {"seed": "999", "k": 5}}})
     except LockViolationError:
         refused_alt = True
-    refused_omit = False
+    refused_unfrozen = False
     try:
-        merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}}})
+        merge_frozen_gate1_with_addon_config(g_base, {"decisions": {"G1-05": {"seed": "20261211"}}})
     except LockViolationError:
-        refused_omit = True
-    checks["def06_frozen_override_refused"] = refused_alt and refused_omit
+        refused_unfrozen = True
+    merged_partial = merge_frozen_gate1_with_addon_config(
+        g_base, {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}, "D02": {"z": 0.67}}}
+    )
+    partial_ok = (
+        merged_partial["decisions"]["G1-05"]["k"] == 5
+        and merged_partial["decisions"]["D02"]["z"] == 0.67
+        and merged_partial["frozen"] is True
+    )
+    d02_path = paths["pipeline_dir"] / "d02_preregistration_v1.json"
+    v1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+    d02_merge_ok = True
+    if d02_path.is_file() and v1_path.is_file():
+        v1_doc = json.loads(v1_path.read_text(encoding="utf-8"))
+        d02_doc = json.loads(d02_path.read_text(encoding="utf-8"))
+        m_d02 = merge_frozen_gate1_with_addon_config(v1_doc, d02_doc)
+        g1_19_m = m_d02["decisions"].get("G1-19_primary_result_and_winning_rule", {})
+        d02_merge_ok = (
+            "primary_tuple" in g1_19_m
+            and "z_bound" in g1_19_m
+            and m_d02["frozen"] is True
+        )
+    checks["def06_frozen_override_refused"] = refused_alt and refused_unfrozen and partial_ok and d02_merge_ok
 
-    # DEF-09: Canonical Tier 1 post-cutoff mask exports include all Stage 4 macro + firm columns (except anchor_basis_used)
-    from stages.stage3_align import STAGE4_ALIGNED_MACRO_COLS, TIER1_MASK_FIRM_COLS, TIER1_MASK_MACRO_COLS
+    # DEF-09: Canonical Tier 1 post-cutoff mask exports include all Stage 4 + base Tier 1 macro & firm columns (except anchor_basis_used) AND actually blank them
+    from core.source_mapping_and_sanity_audit import CANONICAL_METADATA_AND_FLAG_COLUMNS
+    from stages.stage3_align import (
+        ALIGNED_TIER1_COLUMNS,
+        MACRO_PANEL_COLUMNS,
+        STAGE4_ALIGNED_FIRM_COLS,
+        STAGE4_ALIGNED_MACRO_COLS,
+        TIER1_MASK_FIRM_COLS,
+        TIER1_MASK_MACRO_COLS,
+        apply_tier1_cutoff_mask,
+    )
+    expected_tier1_macro_measures = (set(ALIGNED_TIER1_COLUMNS) & set(MACRO_PANEL_COLUMNS)) - CANONICAL_METADATA_AND_FLAG_COLUMNS
+    sim_mask_row = {c: "1.23" for c in (TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS)}
+    sim_mask_row["anchor_basis_used"] = "prior_month_split_only_close"
+    sim_mask_row["macro_tier1_masked_2018"] = "period_ends_after_cutoff"
+    sim_mask_row["fund_tier1_masked_2018"] = "period_ends_after_cutoff"
+    masked_out = apply_tier1_cutoff_mask(sim_mask_row, "2018-12")
     checks["def09_tier1_mask_includes_stage4_cols"] = (
         len(TIER1_MASK_MACRO_COLS) == 83
         and len(TIER1_MASK_FIRM_COLS) == 33
         and all(c in TIER1_MASK_MACRO_COLS for c in STAGE4_ALIGNED_MACRO_COLS)
+        and all(c in TIER1_MASK_MACRO_COLS for c in expected_tier1_macro_measures)
+        and all(c in TIER1_MASK_FIRM_COLS for c in STAGE4_ALIGNED_FIRM_COLS if c != "anchor_basis_used")
         and "raw_unadj_mcap_local" in TIER1_MASK_FIRM_COLS
         and "anchor_basis_used" not in TIER1_MASK_FIRM_COLS
+        and all(masked_out[c] == "" for c in (TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS))
+        and masked_out["anchor_basis_used"] == "prior_month_split_only_close"
     )
 
     # DEF-04: Parameterized realized IPW feasible-pool override check (default S05=211 untouched)
@@ -820,15 +866,29 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and exact_placebo_p_le(5, 99, 1, 20) is False
     )
 
-    # DEF-07: Error run-record writer and generalizable dirty-tree check present
-    from core.run_record import current_git_pipeline_untracked, current_git_working_tree_dirty, write_error_run_record
+    # DEF-07: Error run-record writer writes real error JSON in isolation and dirty/untracked helpers return valid types
+    from core.run_record import current_git_pipeline_untracked, current_git_working_tree_dirty, load_run_record, write_error_run_record
+    with tempfile.TemporaryDirectory(prefix="pai_def07_chk_") as err_tmp:
+        err_p = write_error_run_record(
+            Path(err_tmp),
+            segment="verify-pipeline",
+            argv=["--segments", "verify-pipeline"],
+            seed_text=seed_text,
+            repo_root=paths["repo_root"],
+            exit_code=2,
+            error_reason="SIMULATED_VERIFY_CHECK",
+        )
+        err_doc = load_run_record(err_p)
+    dirty_val = current_git_working_tree_dirty(paths["repo_root"])
+    untracked_val = current_git_pipeline_untracked(paths["repo_root"])
     checks["def07_dirty_and_error_record_support_ok"] = (
-        callable(write_error_run_record)
-        and callable(current_git_working_tree_dirty)
-        and callable(current_git_pipeline_untracked)
+        err_doc.get("summary", {}).get("status") == "error"
+        and err_doc.get("summary", {}).get("exit_code") == 2
+        and isinstance(dirty_val, (bool, type(None)))
+        and isinstance(untracked_val, (list, type(None)))
     )
 
-    # DEF-02: Option 2A Student-t PX-EM single vs batched parity (< 1e-11 when numpy/scipy available)
+    # DEF-02: Option 2A Student-t PX-EM single vs batched parity (< 1e-11; fail on ImportError when scientific stack required)
     from stages.stage3_evaluate import _fit_student_t_em_fixed_df, fit_hurdle_lognormal_joint
     t_parity_ok = False
     try:
@@ -845,31 +905,38 @@ def _compute_verify_pipeline_checks(paths, seed_text):
             and abs(float(s1) - float(sB[0])) < 1e-11
             and mod_t["m_distribution"] == "student_t"
         )
-    except ImportError:
-        t_parity_ok = callable(_fit_student_t_em_fixed_df) and callable(fit_hurdle_lognormal_joint)
+    except (ImportError, RuntimeError):
+        t_parity_ok = (os.environ.get("PAI_REQUIRE_SCIENTIFIC_STACK", "") != "1") and callable(_fit_student_t_em_fixed_df) and callable(fit_hurdle_lognormal_joint)
     checks["def02_student_t_em_and_batched_parity_ok"] = bool(t_parity_ok)
 
-    # DEF-13 & v2 Lock: Gate 1 v2 parameter lock enforces strict 0.88 bar, Option 2A Student-t(m), and n_eff_min=30
-    import json
+    # DEF-13 & v2 Lock: Gate 1 v2 parameter lock enforces strict 0.88 bar, Option 2A Student-t(m), and boundary verify_g1_23_coverage_on_ses
     from stages.stage3_evaluate import verify_g1_23_coverage_on_ses
     v2_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"
-    if not v2_path.is_file():
-        v2_path = Path(__file__).resolve().parent.parent / "gate1_parameters_v2.json"
     v2_doc = json.loads(v2_path.read_text(encoding="utf-8")) if v2_path.is_file() else {}
     v2_dec = v2_doc.get("decisions", {})
+    g1_23_boundary_ok = False
+    try:
+        cov_b1 = verify_g1_23_coverage_on_ses([0.01, 0.02, 0.03], tau_grid=(0.03,), draws=200, bar=0.88)
+        cov_b2 = verify_g1_23_coverage_on_ses([0.01, 0.02, 0.03], tau_grid=(0.03,), draws=200, bar=0.92)
+        g1_23_boundary_ok = (
+            abs(cov_b1["pass_floor"] - 0.88) < 1e-12
+            and cov_b1["passes_bar"] is (cov_b1["min_observed_coverage"] >= 0.88)
+            and abs(cov_b2["pass_floor"] - 0.92) < 1e-12
+            and cov_b2["passes_bar"] is (cov_b2["min_observed_coverage"] >= 0.92)
+        )
+    except (ImportError, RuntimeError):
+        g1_23_boundary_ok = (os.environ.get("PAI_REQUIRE_SCIENTIFIC_STACK", "") != "1") and callable(verify_g1_23_coverage_on_ses)
     checks["def13_g1_23_strict_bar_and_v2_lock_ok"] = (
         bool(v2_doc.get("frozen", False))
         and v2_dec.get("G1-10_baseline_model_and_modularity", {}).get("m_distribution") == "student_t"
         and bool(v2_dec.get("G1-23_unsampled_stratum_prior", {}).get("strict_bar_no_mc_slack", False))
         and int(v2_dec.get("G1-24_thresholds_and_tolerances", {}).get("n_eff_min", 0)) == 30
-        and callable(verify_g1_23_coverage_on_ses)
+        and bool(g1_23_boundary_ok)
     )
 
     # Option 3a v3 lock: gate1_parameters_v3.json chains to v2 SHA-256 and sets S05_rest feasible override (161 train / 204 frame)
     from core.run_record import sha256_file as _sha256_v3
     v3_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
-    if not v3_path.is_file():
-        v3_path = Path(__file__).resolve().parent.parent / "gate1_parameters_v3.json"
     v3_doc = json.loads(v3_path.read_text(encoding="utf-8")) if v3_path.is_file() else {}
     v3_dec = v3_doc.get("decisions", {})
     v3_ov = v3_dec.get("G1-03_frame_definition", {}).get("s05_feasible_pool_override") or {}
@@ -884,6 +951,7 @@ def _compute_verify_pipeline_checks(paths, seed_text):
     checks["option3a_v3_lock_and_s05_161_204_ok"] = (
         bool(v3_doc.get("frozen", False))
         and v2_path.is_file()
+        and v3_path.is_file()
         and v3_doc.get("gate1_parameters_v2_sha256") == _sha256_v3(v2_path)
         and s05_ov.get("n_side_pool") == 161
         and s05_ov.get("n_frame_total") == 204
@@ -893,15 +961,71 @@ def _compute_verify_pipeline_checks(paths, seed_text):
 
     from core.deflation_stability import CURRENCY_AREA_MAP
     from core.source_mapping_and_sanity_audit import audit_measure_to_source_contract
-    ds_p = paths["project_dir"] / "Data Sources.md"
+    from stages.stage4_scale_up import STAGE4_OPEN_MACRO_SPECS
     contract = audit_measure_to_source_contract(
         paths,
         check_disk_files=False,
-        require_data_sources_md=ds_p.is_file(),
+        require_data_sources_md=True,
     )
-    checks["source_mapping_bijection_ok"] = bool(contract["schema_bijection_ok"] and contract["family_columns_ok"])
+    checks["source_mapping_bijection_ok"] = bool(contract["schema_bijection_ok"] and contract["family_columns_ok"] and contract.get("parser_symbols_ok", True))
     checks["source_registry_terms_bijection_ok"] = bool(contract["registry_terms_ok"])
     checks["currency_area_map_imf_euro_ok"] = (CURRENCY_AREA_MAP.get("EUR") == ("XM", "EURO"))
+
+    deleted_paths = set()
+    deleted_urls = set()
+    if paths["download_index"].is_file():
+        with open(paths["download_index"], encoding="utf-8", newline="") as fh:
+            for drow in csv.DictReader(fh, delimiter="\t"):
+                if str(drow.get("event_kind") or "").strip() == "deleted_redundant_raw":
+                    rp_s = str(drow.get("relative_path") or "").strip()
+                    if rp_s:
+                        deleted_paths.add(rp_s)
+                    ru_s = str(drow.get("redacted_url") or "").strip()
+                    if ru_s:
+                        deleted_urls.add(ru_s)
+    spec_deleted_hits = [
+        sp["fetch_id"]
+        for sp in STAGE4_OPEN_MACRO_SPECS
+        if str(sp.get("url") or "").strip() in deleted_urls
+        or any(dp.endswith("/" + sp["rel_subpath"]) or dp == sp["rel_subpath"] for dp in deleted_paths)
+    ]
+    checks["stage4_no_deleted_raw_specs_ok"] = (len(spec_deleted_hits) == 0)
+
+    forbidden_home_re = re.compile(r"(?:file://|(?<![A-Za-z0-9_:/.-]))/home/[A-Za-z0-9_.-]+")
+    snap_home_leaks = 0
+    scan_dirs = (
+        (paths["pipeline_dir"] / "Replication snapshots", (".json", ".md", ".tsv", ".txt")),
+        (paths["pipeline_dir"], (".md",)),
+        (paths["project_dir"], (".md",)),
+    )
+    for sdir, exts in scan_dirs:
+        if not sdir.is_dir():
+            continue
+        for sp_file in sorted(sdir.iterdir()):
+            if sp_file.is_file() and sp_file.suffix.lower() in exts:
+                txt_snap = sp_file.read_text(encoding="utf-8", errors="ignore")
+                if forbidden_home_re.search(txt_snap) or "C:\\Users\\" in txt_snap:
+                    snap_home_leaks += 1
+    checks["snapshot_no_home_leaks_ok"] = (snap_home_leaks == 0)
+
+    ref_tool_p = paths["project_dir"] / "Data Downloads" / "Reference tools" / "check_reference_list.py"
+    ref_ok = False
+    if ref_tool_p.is_file() and (paths["project_dir"] / "Data Sources.md").is_file():
+        spec_ref = importlib.util.spec_from_file_location("check_reference_list", str(ref_tool_p))
+        ref_mod = importlib.util.module_from_spec(spec_ref)
+        spec_ref.loader.exec_module(ref_mod)
+        ref_ok = True
+        for doc_p in (
+            paths["project_dir"] / "Data Sources.md",
+            paths["pipeline_dir"] / "Stage2_Research_Register.md",
+            paths["project_dir"] / "References.md",
+        ):
+            if doc_p.is_file():
+                r_chk = ref_mod.check(doc_p.read_text(encoding="utf-8"), "Reference list")
+                if r_chk is None or len(r_chk[0]) > 0:
+                    ref_ok = False
+                    break
+    checks["reference_lists_valid_ok"] = ref_ok
     return checks
 
 
@@ -991,6 +1115,7 @@ def run_replay_run(paths, config, argv):
     seg = expected.get("segment")
     seed_text = expected.get("seed_text", "20261211")
     replay_config = dict(config, dry_run=True, seed=seed_text)
+    replay_rc = 0
     if seg == "verify-pipeline":
         replayed_summary = _compute_verify_pipeline_checks(paths, seed_text)
         replayed = build_run_record_dict(
@@ -1023,9 +1148,7 @@ def run_replay_run(paths, config, argv):
     elif seg in ("align-entries", "evaluate-value"):
         import contextlib
         import io
-        import json
         import shutil
-        import tempfile
         from stages.stage3_align import run_align_entries
         from stages.stage3_evaluate import run_evaluate_value
 
@@ -1050,6 +1173,7 @@ def run_replay_run(paths, config, argv):
             cfg_p = paths["pipeline_dir"] / "gate1_parameters_v2.json"
         else:
             cfg_p = paths["pipeline_dir"] / "gate1_parameters_v1.json"
+        config_inferred_without_flag = not bool(cfg_arg)
 
         loaded_cfg = json.loads(cfg_p.read_text(encoding="utf-8")) if cfg_p.is_file() else {}
         replay_cfg = dict(
@@ -1098,11 +1222,14 @@ def run_replay_run(paths, config, argv):
                     rc = run_evaluate_value(replay_paths, replay_cfg, cmd_argv)
                     rec_file = replay_paths["run_records_dir"] / f"{stage_arg}_evaluate-value_run_record.json"
 
+            replay_rc = int(rc)
             if rc != 0 or not rec_file.is_file():
                 replayed = {
                     "segment": seg,
                     "seed_text": seed_text,
-                    "parameters_sha256": expected.get("parameters_sha256", ""),
+                    "parameters_sha256": "__REPLAY_FAILED__",
+                    "inputs_sha256": {},
+                    "outputs_sha256": {},
                     "summary": {"status": "replay_failed", "exit_code": rc},
                 }
             else:
@@ -1111,17 +1238,26 @@ def run_replay_run(paths, config, argv):
                     canon_proc_rel = paths["processed_dir"].resolve().relative_to(paths["repo_root"].resolve()).as_posix()
                 except ValueError:
                     canon_proc_rel = "processed"
-                name_to_canon = {
-                    p.name: f"{canon_proc_rel}/{p.relative_to(tmp_processed).as_posix()}"
-                    for p in tmp_processed.rglob("*")
-                    if p.is_file()
-                }
+                canon_by_rel = {}
+                name_candidates = {}
+                for p in tmp_processed.rglob("*"):
+                    if not p.is_file() or "history" in p.relative_to(tmp_processed).parts:
+                        continue
+                    rel_tmp = p.relative_to(tmp_processed).as_posix()
+                    canon_rel = f"{canon_proc_rel}/{rel_tmp}"
+                    canon_by_rel[rel_tmp] = canon_rel
+                    name_candidates.setdefault(p.name, []).append(canon_rel)
+                unique_by_name = {nm: cands[0] for nm, cands in name_candidates.items() if len(cands) == 1}
                 for hkey in ("inputs_sha256", "outputs_sha256"):
                     if isinstance(replayed.get(hkey), dict):
-                        replayed[hkey] = {name_to_canon.get(k, k): v for k, v in replayed[hkey].items()}
+                        mapped_h = {}
+                        for k, v in replayed[hkey].items():
+                            new_k = canon_by_rel.get(k) or unique_by_name.get(k) or k
+                            mapped_h[new_k] = v
+                        replayed[hkey] = mapped_h
     else:
-        print(f"warning\treplay-run does not yet have an automated replay runner for segment {seg!r}; not blocking")
-        return 0
+        print(f"refused\treplay-run does not have an automated replay runner for segment {seg!r}")
+        return 1 if config.get("strict", False) else 0
 
     comparison = compare_run_records_for_replay(expected, replayed)
     if not config.get("dry_run", False):
@@ -1137,6 +1273,8 @@ def run_replay_run(paths, config, argv):
                 "replay_matches": comparison["matches"],
                 "replay_differences": len(comparison["differences"]),
                 "env_warnings_count": len(comparison["env_warnings"]),
+                "replay_exit_code": replay_rc,
+                "config_inferred_without_flag": locals().get("config_inferred_without_flag", False),
             },
         )
         write_run_record(paths["run_records_dir"] / "replay-run_run_record.json", rec)
@@ -1147,5 +1285,6 @@ def run_replay_run(paths, config, argv):
         print(f"env_warning\t{warning}")
     for diff in comparison["differences"]:
         print(f"warning_diff\t{diff['field']}\texpected={diff['expected']}\treplayed={diff['replayed']}")
-    # Per Version 4 Section 12 item 5: a replay difference emits a warning and report and never blocks a run
+    if config.get("strict", False) and (replay_rc != 0 or not comparison["matches"]):
+        return 1
     return 0

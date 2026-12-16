@@ -1,7 +1,7 @@
 ---
 trigger: glob
 globs: "Final Project/AI-designed Investment Models/**"
-description: "Statistical integrity, lock immutability, deterministic numeric verification, and PAI 2026 governance gates for Final Project/AI-designed Investment Models."
+description: "Statistical integrity, strict PIT/provider-doc parsing, lock immutability, fail-closed verification, doc-sync, and PAI 2026 governance gates for Final Project/AI-designed Investment Models."
 ---
 Read and strictly enforce the canonical project governance contract for every task inside `Final Project/AI-designed Investment Models/`:
 

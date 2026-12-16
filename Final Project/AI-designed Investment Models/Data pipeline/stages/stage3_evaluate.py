@@ -188,8 +188,7 @@ def _require_numpy_scipy():
         from scipy import stats as sp_stats
     except ImportError as exc:
         raise RuntimeError(
-            "evaluate-value requires Python 3.14.X with numpy and scipy installed "
-            "(run via ~/Downloads/python_venv/.venv-3.14/bin/python -I -B)"
+            "evaluate-value requires Python 3.14.X with numpy and scipy installed"
         ) from exc
     return np, sp_stats
 
@@ -251,7 +250,7 @@ def _fit_student_t_em_fixed_df(
     tol=DEFAULT_STUDENT_T_EM_TOL,
 ):
     """Vectorized PX-EM solver for weighted Student-t linear regression at fixed `df`, supporting both 2D `(n, k)` single matrices and 3D `(B, n, k)` placebo batches identically. Pure function."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     batched = (A_tr.ndim == 3)
     nu = float(df)
     if reg is None:
@@ -298,7 +297,7 @@ def _fit_student_t_em_fixed_df(
 
 def _student_t_log10_pdf(residuals, df, scale_sq):
     """Exact log10 PDF of Student-t(df, loc=0, scale=sqrt(scale_sq)) on arrays or batched arrays. Pure function."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     nu = float(df)
     c_const = math.lgamma(0.5 * (nu + 1.0)) - math.lgamma(0.5 * nu) - 0.5 * math.log(nu * math.pi)
     log_nat = c_const - 0.5 * np.log(scale_sq) - 0.5 * (nu + 1.0) * np.log1p((residuals * residuals) / (nu * scale_sq))
@@ -326,7 +325,7 @@ def fit_hurdle_lognormal_joint(
     """
     if m_distribution not in ("normal", "student_t"):
         raise ValueError(f"Unsupported m_distribution={m_distribution!r}; expected 'normal' or 'student_t'")
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     m_arr = np.asarray(m_tr, dtype=np.float64)
     w_arr = np.asarray(w_tr, dtype=np.float64)
     n = int(m_arr.shape[0])
@@ -404,7 +403,7 @@ def score_hurdle_lognormal_joint(model, X_te, m_te, w_te):
 
     Strictly supported on w >= 0: zero density leaks to w < 0, and w == 0 receives exact finite log10(p0_hat). Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     m_arr = np.asarray(m_te, dtype=np.float64)
     w_arr = np.asarray(w_te, dtype=np.float64)
     n = int(m_arr.shape[0])
@@ -451,7 +450,7 @@ def score_hurdle_lognormal_joint(model, X_te, m_te, w_te):
 
 def build_company_split_folds(rows):
     """Builds 5-fold company-split CV train/test index masks strictly from frozen `train_cv_fold` assignments. Pure function."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     folds_arr = np.array([int(r["train_cv_fold"]) for r in rows], dtype=np.int64)
     uniq_folds = sorted(set(int(f) for f in folds_arr))
     out = []
@@ -468,7 +467,7 @@ def build_purged_time_block_folds(rows, *, tier="tier1", horizon_months=1, n_blo
 
     For Tier 2 horizon h >= 1, purges any training pair whose [buy_month, sell_month] interval overlaps the held-out block's [min_buy, max_sell] window so multi-month horizons have zero overlap leakage across block boundaries. Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     m_key = "month" if tier == "tier1" else "buy_month"
     s_key = "month" if tier == "tier1" else "sell_month"
     buy_ints = np.array([_month_to_int(r[m_key]) for r in rows], dtype=np.int64)
@@ -492,8 +491,8 @@ def build_purged_time_block_folds(rows, *, tier="tier1", horizon_months=1, n_blo
             continue
         te_min_buy = int(np.min(buy_ints[te_mask]))
         te_max_sell = int(np.max(sell_ints[te_mask]))
-        # Strictly purge any training interval [buy, sell] intersecting [te_min_buy, te_max_sell]
-        if tier == "tier1" or int(horizon_months) <= 1:
+        # Strictly purge any training interval [buy, sell] intersecting [te_min_buy, te_max_sell] (including Tier-2 h=1 boundary endpoints)
+        if tier == "tier1":
             tr_mask = ~te_mask
         else:
             tr_mask = (sell_ints < te_min_buy) | (buy_ints > te_max_sell)
@@ -517,7 +516,7 @@ def evaluate_cv_model_pair(
 
     Returns IPW per-company mean Scores, marginal m/w Scores, paired gain, company-clustered IPW paired SE, across-fold/block SE, fold IPW scores, fold Student-t dfs (if enabled), Kish n_eff, and plain MAE/RMSE in log-return percentage points (G1-19). Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     n = len(entity_ids)
     X_empty = np.zeros((n, 0), dtype=np.float64)
     X_c = np.asarray(X_cand, dtype=np.float64)
@@ -659,7 +658,7 @@ def evaluate_cv_gain_batched_placebos(
     """
     if m_distribution not in ("normal", "student_t"):
         raise ValueError(f"Unsupported m_distribution={m_distribution!r}")
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     B, N, p = X_batch.shape
     comp_sum = np.zeros((B, n_companies), dtype=np.float64)
     comp_cnt = np.zeros(n_companies, dtype=np.float64)
@@ -770,7 +769,7 @@ def extract_family_dataset(rows, columns, *, log_columns=(), level="company", fo
     Also returns a binary missingness indicator across ALL rows for the Plan Section 7.2 missingness-flag-only diagnostic.
     Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     m_key = "month" if tier == "tier1" else "buy_month"
     n_all = len(rows)
     p = len(columns)
@@ -816,10 +815,10 @@ def extract_family_dataset(rows, columns, *, log_columns=(), level="company", fo
             for m_str, idxs in by_month.items():
                 k = len(idxs)
                 for j in range(p):
-                    col_vals = [(X[li, j], li) for li in idxs]
-                    col_vals.sort(key=lambda t: (t[0], t[1]))
-                    for rank_0, (_, li) in enumerate(col_vals):
-                        X_alt[li, j] = (rank_0 + 0.5) / k
+                    col_vals = [float(X[li, j]) for li in idxs]
+                    ranks = sp_stats.rankdata(col_vals, method="average")
+                    for pos_r, li in enumerate(idxs):
+                        X_alt[li, j] = (float(ranks[pos_r]) - 0.5) / k
             return keep_idx, X_alt, miss_indicator
         else:
             # Economy-level 12-month change per home economy
@@ -846,7 +845,7 @@ def extract_family_dataset(rows, columns, *, log_columns=(), level="company", fo
 
 def build_company_monthly_mean_matrix(rows, keep_idx, X_raw, *, tier="tier1"):
     """Computes the cross-sectional monthly mean of a company-level family over open training rows (Plan Section 7.2 counter-audit safeguard) so the common-to-all market component can be tested separately as an economy-level series. Pure function."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     m_key = "month" if tier == "tier1" else "buy_month"
     by_month = {}
     for local_i, global_i in enumerate(keep_idx):
@@ -860,7 +859,7 @@ def build_company_monthly_mean_matrix(rows, keep_idx, X_raw, *, tier="tier1"):
 
 def fit_economy_ar1_params(X, eco_ids, month_keys):
     """Estimates per-economy lag-1 autocorrelation rho_j in [-0.99, 0.99] and innovation covariance Sigma_eps for stationary multivariate AR(1) placebo generation. Pure function."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     p = int(X.shape[1])
     eco_series = {}
     for idx in range(len(eco_ids)):
@@ -930,7 +929,7 @@ def fit_economy_ar1_params(X, eco_ids, month_keys):
 
 def generate_economy_ar1_placebo_chunk(ar1_params, eco_ids, month_keys, rng, n_copies):
     """Generates `n_copies` SIMULATED persistence- and covariance-matched multivariate AR(1) economy-level placebo copies matching exact observed (economy, month) positions. Pure given rng state."""
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     N = len(eco_ids)
     first_eco = next(iter(ar1_params.values()))
     p = int(first_eco["mu"].shape[0])
@@ -1002,7 +1001,7 @@ def generate_company_reassignment_placebo_chunk(X, entity_ids, strata_ids, month
 
     Uses a compact O(n_companies * n_months) integer gather table so each placebo copy is constructed via vectorized numpy indexing (bounded memory, preserving each company's internal temporal autocorrelation while breaking company-specific links to returns; Plan Section 0.3). Pure given rng state.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     N, p = X.shape
     uniq_cos = sorted(set(entity_ids))
     uniq_mos = sorted(set(month_keys))
@@ -1107,7 +1106,7 @@ def run_two_step_placebo_test(
     Returns exact `(exceedances_b, n_copies_used, placebo_centre, noise_floor_95, placebo_sd, exact_p_float, ar1_diagnostics)`.
     Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     N, p = X.shape
     uniq_cos = sorted(set(entity_ids))
     co_to_idx = {c: i for i, c in enumerate(uniq_cos)}
@@ -1251,28 +1250,10 @@ def classify_family_across_strata(vc_verdict, frame_verdict, stratum_results):
     return "Unknown"
 
 
-def compute_adaptive_grid_bayes_pooling(stratum_records, *, delta_min=0.0043, scale_mult=5.0, grid_points=200):
-    """Performs deterministic 1D trapezoid Grid-Bayes hierarchical pooling on placebo-subtracted stratum excess gains (Version 4 Section 7.3 & locked G1-23 Option 2).
-
-    Each item in `stratum_records` carries `{"stratum_id", "theta_hat", "se"}`.
-    Uses adaptive HalfNormal prior scale = `scale_mult * max(median(s_h), tau_hat_DL)` and computes:
-      - DerSimonian-Laird `tau_hat_dl`
-      - Pooled posterior mean `mu_hat` and posterior predictive quantiles `[q05, q25, q50, q75, q95]` for an unsampled stratum
-      - Posterior probability `prob_worth_collecting = P(theta_new > delta_min)`
-      - Empirical-Bayes shrunk estimate per sampled stratum
-      - Leave-one-stratum-out transfer checks (when H >= 3)
-    Pure function.
-    """
+def _fit_grid_bayes_posterior(y, s, *, scale_mult=5.0, grid_points=200):
+    """Fits 1D trapezoid HalfNormal Grid-Bayes hierarchical normal posterior for theta_new and tau. Pure function."""
     np, sp_stats = _require_numpy_scipy()
-    H = len(stratum_records)
-    if H < 2:
-        return {
-            "status": "insufficient_strata_for_pooling",
-            "n_strata": H,
-            "note": "Need >= 2 strata with valid excess-gain SEs for hierarchical pooling (need >= 3 for leave-one-out transfer).",
-        }
-    y = np.array([float(r["theta_hat"]) for r in stratum_records], dtype=np.float64)
-    s = np.array([max(1e-8, float(r["se"])) for r in stratum_records], dtype=np.float64)
+    H = int(y.shape[0])
     s2 = s * s
     w0 = 1.0 / s2
     sum_w0 = float(np.sum(w0))
@@ -1293,42 +1274,90 @@ def compute_adaptive_grid_bayes_pooling(stratum_records, *, delta_min=0.0043, sc
     w_gh = 1.0 / var_gh
     sum_w = np.sum(w_gh, axis=1)
     m_hat_g = np.sum(w_gh * y[None, :], axis=1) / sum_w
+    var_mu_g = 1.0 / sum_w
     rss_g = np.sum(w_gh * ((y[None, :] - m_hat_g[:, None]) ** 2), axis=1)
     log_det_g = -0.5 * (np.sum(np.log(var_gh), axis=1) + np.log(sum_w))
     log_post = log_prior + log_det_g - 0.5 * rss_g
     log_post -= float(np.max(log_post))
     post_w = np.exp(log_post)
     post_w /= float(np.sum(post_w))
+    return {
+        "tau_hat_dl": tau_hat_dl,
+        "prior_scale": prior_scale,
+        "tau_grid": tau_grid,
+        "m_hat_g": m_hat_g,
+        "var_mu_g": var_mu_g,
+        "post_w": post_w,
+        "post_mean_mu": float(np.sum(post_w * m_hat_g)),
+        "post_mean_tau": float(np.sum(post_w * tau_grid)),
+    }
 
-    pred_sd_g = np.sqrt((tau_grid ** 2) + 1.0 / sum_w)
-    post_mean_mu = float(np.sum(post_w * m_hat_g))
-    post_mean_tau = float(np.sum(post_w * tau_grid))
 
-    def _mixture_cdf(x_val):
-        return float(np.sum(post_w * sp_stats.norm.cdf((x_val - m_hat_g) / pred_sd_g)))
+def _grid_mixture_cdf_and_quantiles(m_hat_g, total_sd_g, post_w, *, probs=(0.05, 0.25, 0.50, 0.75, 0.95), x_eval=None):
+    """Evaluates Gaussian mixture CDF at `x_eval` and bisects predictive quantiles `probs`. Pure function."""
+    np, sp_stats = _require_numpy_scipy()
+    post_mean = float(np.sum(post_w * m_hat_g))
 
-    def _mixture_quantile(q_target):
-        span = max(0.05, 8.0 * float(np.max(pred_sd_g)))
-        lo = post_mean_mu - span
-        hi = post_mean_mu + span
-        while _mixture_cdf(lo) > q_target:
+    def _cdf(x_val):
+        return float(np.sum(post_w * sp_stats.norm.cdf((x_val - m_hat_g) / total_sd_g)))
+
+    span = max(0.05, 8.0 * float(np.max(total_sd_g)))
+    qs = {}
+    for q_target in probs:
+        lo = post_mean - span
+        hi = post_mean + span
+        while _cdf(lo) > q_target:
             lo -= span
-        while _mixture_cdf(hi) < q_target:
+        while _cdf(hi) < q_target:
             hi += span
         for _ in range(60):
             mid = 0.5 * (lo + hi)
-            if _mixture_cdf(mid) < q_target:
+            if _cdf(mid) < q_target:
                 lo = mid
             else:
                 hi = mid
-        return 0.5 * (lo + hi)
+        qs[float(q_target)] = 0.5 * (lo + hi)
+    eval_cdf = _cdf(float(x_eval)) if x_eval is not None else None
+    return eval_cdf, qs, _cdf
 
-    q05 = _mixture_quantile(0.05)
-    q25 = _mixture_quantile(0.25)
-    q50 = _mixture_quantile(0.50)
-    q75 = _mixture_quantile(0.75)
-    q95 = _mixture_quantile(0.95)
-    prob_worth = (1.0 - _mixture_cdf(float(delta_min))) if delta_min is not None else None
+
+def compute_adaptive_grid_bayes_pooling(stratum_records, *, delta_min=0.0043, scale_mult=5.0, grid_points=200):
+    """Performs deterministic 1D trapezoid Grid-Bayes hierarchical pooling on placebo-subtracted stratum excess gains (Version 4 Section 7.3 & locked G1-23 Option 2).
+
+    Each item in `stratum_records` carries `{"stratum_id", "theta_hat", "se"}`.
+    Uses adaptive HalfNormal prior scale = `scale_mult * max(median(s_h), tau_hat_DL)` and computes:
+      - DerSimonian-Laird `tau_hat_dl`
+      - Pooled posterior mean `mu_hat` and posterior predictive quantiles `[q05, q25, q50, q75, q95]` for an unsampled stratum
+      - Posterior probability `prob_worth_collecting = P(theta_new > delta_min)`
+      - Empirical-Bayes shrunk estimate per sampled stratum
+      - Leave-one-stratum-out transfer checks (when H >= 3) via exact quadrature predictive convolution `tau^2 + var_mu + s_hold^2`
+    Pure function.
+    """
+    np, _ = _require_numpy_scipy()
+    H = len(stratum_records)
+    if H < 2:
+        return {
+            "status": "insufficient_strata_for_pooling",
+            "n_strata": H,
+            "note": "Need >= 2 strata with valid excess-gain SEs for hierarchical pooling (need >= 3 for leave-one-out transfer).",
+        }
+    y = np.array([float(r["theta_hat"]) for r in stratum_records], dtype=np.float64)
+    s = np.array([max(1e-8, float(r["se"])) for r in stratum_records], dtype=np.float64)
+    s2 = s * s
+    post = _fit_grid_bayes_posterior(y, s, scale_mult=scale_mult, grid_points=grid_points)
+    tau_hat_dl = post["tau_hat_dl"]
+    prior_scale = post["prior_scale"]
+    tau_grid = post["tau_grid"]
+    m_hat_g = post["m_hat_g"]
+    var_mu_g = post["var_mu_g"]
+    post_w = post["post_w"]
+    post_mean_mu = post["post_mean_mu"]
+    post_mean_tau = post["post_mean_tau"]
+
+    pred_sd_g = np.sqrt((tau_grid ** 2) + var_mu_g)
+    _, qs, cdf_fn = _grid_mixture_cdf_and_quantiles(m_hat_g, pred_sd_g, post_w)
+    q05, q25, q50, q75, q95 = qs[0.05], qs[0.25], qs[0.50], qs[0.75], qs[0.95]
+    prob_worth = (1.0 - cdf_fn(float(delta_min))) if delta_min is not None else None
 
     # Shrunk posterior mean per sampled stratum integrated over tau posterior
     shrunk_per_stratum = []
@@ -1342,25 +1371,46 @@ def compute_adaptive_grid_bayes_pooling(stratum_records, *, delta_min=0.0043, sc
             "pooled_theta_hat": float(np.sum(post_w * shrunk_g)),
         })
 
-    # Leave-one-stratum-out transfer test (Plan Section 7.3 item 4)
+    # Leave-one-stratum-out transfer test (Plan Section 7.3 item 4) via exact predictive quadrature variance (tau_g^2 + var_mu_g + se_hold^2)
     loo_checks = []
     if H >= 3:
         for hold_i in range(H):
             sub_recs = [r for idx_r, r in enumerate(stratum_records) if idx_r != hold_i]
-            sub_pool = compute_adaptive_grid_bayes_pooling(
-                sub_recs, delta_min=delta_min, scale_mult=scale_mult, grid_points=100
-            )
+            sub_y = np.array([float(r["theta_hat"]) for r in sub_recs], dtype=np.float64)
+            sub_s = np.array([max(1e-8, float(r["se"])) for r in sub_recs], dtype=np.float64)
+            sub_post = _fit_grid_bayes_posterior(sub_y, sub_s, scale_mult=scale_mult, grid_points=100)
             held = stratum_records[hold_i]
-            # Predictive interval for observed noisy estimate y_hold widens by + s_hold^2
-            held_sd = math.sqrt(sub_pool["post_mean_tau"] ** 2 + float(held["se"]) ** 2)
-            in_90 = (sub_pool["unsampled_q05"] - Z_90PCT_TWO_SIDED * float(held["se"])) <= float(held["theta_hat"]) <= (sub_pool["unsampled_q95"] + Z_90PCT_TWO_SIDED * float(held["se"]))
+            s_hold = max(1e-8, float(held["se"]))
+            y_hold = float(held["theta_hat"])
+            latent_sd_g = np.sqrt((sub_post["tau_grid"] ** 2) + sub_post["var_mu_g"])
+            _, lat_qs, _ = _grid_mixture_cdf_and_quantiles(sub_post["m_hat_g"], latent_sd_g, sub_post["post_w"], probs=(0.05, 0.50, 0.95))
+            obs_sd_g = np.sqrt((sub_post["tau_grid"] ** 2) + sub_post["var_mu_g"] + (s_hold ** 2))
+            loo_obs_cdf, obs_qs, _ = _grid_mixture_cdf_and_quantiles(
+                sub_post["m_hat_g"], obs_sd_g, sub_post["post_w"], probs=(0.05, 0.95), x_eval=y_hold
+            )
+            held_var = float(
+                np.sum(
+                    sub_post["post_w"]
+                    * (
+                        (sub_post["tau_grid"] ** 2)
+                        + sub_post["var_mu_g"]
+                        + (s_hold ** 2)
+                        + ((sub_post["m_hat_g"] - sub_post["post_mean_mu"]) ** 2)
+                    )
+                )
+            )
+            held_sd = math.sqrt(max(0.0, held_var))
+            in_90 = (obs_qs[0.05] <= y_hold <= obs_qs[0.95]) and (0.05 <= loo_obs_cdf <= 0.95)
             loo_checks.append({
                 "held_out_stratum": held["stratum_id"],
-                "observed_theta_hat": float(held["theta_hat"]),
+                "observed_theta_hat": y_hold,
                 "observed_se": float(held["se"]),
-                "loo_pred_q50": sub_pool["unsampled_q50"],
-                "loo_pred_q05": sub_pool["unsampled_q05"],
-                "loo_pred_q95": sub_pool["unsampled_q95"],
+                "loo_pred_q50": lat_qs[0.50],
+                "loo_pred_q05": lat_qs[0.05],
+                "loo_pred_q95": lat_qs[0.95],
+                "loo_obs_pred_q05": obs_qs[0.05],
+                "loo_obs_pred_q95": obs_qs[0.95],
+                "loo_obs_cdf": loo_obs_cdf,
                 "inside_predictive_90_with_obs_se": bool(in_90),
                 "approx_total_sd": held_sd,
             })
@@ -1588,7 +1638,7 @@ def run_section75_candidate_ladder(
 
     Returns both the `cheapest_within_50pct_bound_ladder` winner (G1-19 winner rule) and `strictly_highest_ipw_score` diagnostic, plus fixed 12-decimal cross-verification against `rows_equal_to_best.py`. Pure function.
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     elig = sorted(eligible_family_ids)
     if not elig:
         return {"status": "no_eligible_families", "n_sets_evaluated": 0}
@@ -1778,7 +1828,7 @@ def evaluate_family_battery(
       7. Section 7.5 greedy forward + drop-one set selection (`<= 200` sets) verified against `rows_equal_to_best.py`.
     Pure function (aside from reading `rows_equal_to_best.py` if `repo_root` is provided).
     """
-    np, _ = _require_numpy_scipy()
+    np, sp_stats = _require_numpy_scipy()
     if not rows:
         raise ValueError("No open training rows supplied to evaluate_family_battery")
 
@@ -1896,14 +1946,23 @@ def evaluate_family_battery(
                 spreads.append(tb_res["se_fold_block"])
         se_eff = max(spreads) if spreads else 1e-6
 
-        # Decade temporal stability diagnostic (2000s vs 2010s_pre_covid, Plan Sec 7.2)
+        # Decade temporal stability diagnostic (2000s, 2010s_pre_covid, and 2019_2022 when cutoff >= 2022-12, Plan Sec 7.2)
+        decade_specs = [("2000s", "2000-01", "2009-12"), ("2010s_pre_covid", "2010-01", "2018-12")]
+        if str(cutoff_month) >= "2022-12":
+            decade_specs.append(("2019_2022", "2019-01", "2022-12"))
+        use_purged_folds = (eff_level == "economy") or (deciding_mode == "time_block")
+        eff_h = 1 if tier == "tier1" else horizon_months
         decade_gains = {}
         if form_mode == "primary" and subset_rows is None and not use_monthly_mean:
-            for dec_lbl, lo_m, hi_m in (("2000s", "2000-01", "2009-12"), ("2010s_pre_covid", "2010-01", "2018-12")):
+            for dec_lbl, lo_m, hi_m in decade_specs:
                 d_idxs = [i for i, ms in enumerate(m_strs) if lo_m <= ms <= hi_m]
                 if len(d_idxs) >= 20 and len({e_ids[i] for i in d_idxs}) >= 3:
                     d_sub = [sub[i] for i in d_idxs]
-                    d_folds = build_company_split_folds(d_sub)
+                    d_folds = build_purged_time_block_folds(d_sub, tier=tier, horizon_months=eff_h) if use_purged_folds else build_company_split_folds(d_sub)
+                    if not d_folds and not use_purged_folds:
+                        d_folds = []
+                    elif not d_folds and eff_level != "economy":
+                        d_folds = build_company_split_folds(d_sub)
                     if d_folds:
                         d_dp = compute_realized_stratum_ipw_weights(
                             sorted({e_ids[i] for i in d_idxs}),
@@ -1927,7 +1986,9 @@ def evaluate_family_battery(
                 all_m = np.array([float(r["m_direction"]) for r in src_rows], dtype=np.float64)
                 all_w = np.array([float(r["w_gap"]) for r in src_rows], dtype=np.float64)
                 all_e = [r["entity_id"] for r in src_rows]
-                all_folds = build_company_split_folds(src_rows)
+                all_folds = build_purged_time_block_folds(src_rows, tier=tier, horizon_months=eff_h) if use_purged_folds else build_company_split_folds(src_rows)
+                if not all_folds and eff_level != "economy":
+                    all_folds = build_company_split_folds(src_rows)
                 if all_folds:
                     try:
                         m_ev = evaluate_cv_model_pair(miss_ind, all_m, all_w, all_e, all_folds, draw_prob_map, m_distribution=m_distribution)
@@ -2151,6 +2212,7 @@ def evaluate_family_battery(
             "verdict_bh_primary": v_bh["verdict"] if formal_verdict_allowed else f"DESCRIPTIVE_ONLY ({v_bh['verdict']})",
             "verdict_by_diagnostic": v_by["verdict"] if formal_verdict_allowed else f"DESCRIPTIVE_ONLY ({v_by['verdict']})",
             "bh_by_disagree": v_bh["verdict"] != v_by["verdict"],
+            "vc_verdict": vc_verdict,
             "family_class_section74": fam_class,
             "form_dependent": form_dependent,
             "alternate_form_verdict": alt_verdict_label,
@@ -2250,16 +2312,21 @@ def evaluate_family_battery(
 
 
 def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month="2018-12", horizon_months=1):
-    """Streams an aligned_base TSV strictly keeping open training rows for `(tier, cutoff_month, horizon_months)`, masking Tier 1 post-cutoff inputs per G1-13, and reporting exact G1-12 delisting shares. Pure given file."""
+    """Streams an aligned_base TSV strictly keeping open training rows for `(tier, cutoff_month, horizon_months)`, raising ValueError on unknown tier/cutoff, masking Tier 1 post-cutoff inputs per G1-13 while preserving remaining unmasked `input_period_end` for lock validation, and reporting exact G1-12 delisting shares. Pure given file."""
+    if tier not in ("tier1", "tier2"):
+        raise ValueError(f"Unsupported tier: {tier!r}; must be 'tier1' or 'tier2'")
+    cm = str(cutoff_month)
+    if cm not in ("2018-12", "2022-12"):
+        raise ValueError(f"Unsupported cutoff_month: {cutoff_month!r}; must be '2018-12' or '2022-12'")
     is_t1 = (tier == "tier1")
-    role_col = "cutoff_2018_role" if (is_t1 and cutoff_month == "2018-12") else (
+    role_col = "cutoff_2018_role" if (is_t1 and cm == "2018-12") else (
         "cutoff_2022_role" if is_t1 else (
-            "cutoff_2018_pair_role" if cutoff_month == "2018-12" else "cutoff_2022_pair_role"
+            "cutoff_2018_pair_role" if cm == "2018-12" else "cutoff_2022_pair_role"
         )
     )
     ok_role = "in_cutoff_train_months" if is_t1 else "in_cutoff_train_pair"
-    macro_mask_col = "macro_tier1_masked_2018" if cutoff_month == "2018-12" else "macro_tier1_masked_2022"
-    fund_mask_col = "fund_tier1_masked_2018" if cutoff_month == "2018-12" else "fund_tier1_masked_2022"
+    macro_mask_col = "macro_tier1_masked_2018" if cm == "2018-12" else "macro_tier1_masked_2022"
+    fund_mask_col = "fund_tier1_masked_2018" if cm == "2018-12" else "fund_tier1_masked_2022"
 
     rows = []
     status_counts = {}
@@ -2283,10 +2350,15 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
                 f_end = row.get("fund_input_period_end", "")
                 row["input_period_end"] = max([x for x in (m_end, f_end) if x], default="")
             else:
-                row = apply_tier1_cutoff_mask(row, cutoff_month)
-                if row.get(macro_mask_col) == "period_ends_after_cutoff" or row.get(fund_mask_col) == "period_ends_after_cutoff":
-                    row["status_flag"] = "period_ends_after_cutoff"
-                row["input_period_end"] = ""
+                row = apply_tier1_cutoff_mask(row, cm)
+                m_masked = (row.get(macro_mask_col) == "period_ends_after_cutoff")
+                f_masked = (row.get(fund_mask_col) == "period_ends_after_cutoff")
+                row["macro_status_flag"] = "period_ends_after_cutoff" if m_masked else "unmasked"
+                row["fund_status_flag"] = "period_ends_after_cutoff" if f_masked else "unmasked"
+                unmasked_m_end = "" if m_masked else row.get("macro_input_period_end", "")
+                unmasked_f_end = "" if f_masked else row.get("fund_input_period_end", "")
+                row["input_period_end"] = max([x for x in (unmasked_m_end, unmasked_f_end) if x], default="")
+                row["status_flag"] = "period_ends_after_cutoff" if not row["input_period_end"] else "partial_unmasked_active"
             rows.append(row)
 
     total_in_scope = sum(status_counts.values())
@@ -2318,7 +2390,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
         expected_g1_sha = g1_ref_sha
     else:
-        if cfg_file_raw and Path(cfg_file_raw).is_file():
+        if cfg_file_raw and Path(cfg_file_raw).is_file() and Path(cfg_file_raw).name in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
             base_g1_path = Path(cfg_file_raw)
         elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
@@ -2335,6 +2407,16 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         actual_sha = sha256_file(base_g1_path)
         if actual_sha != expected_g1_sha:
             print(f"refused\t{base_g1_path.name} SHA-256 mismatch: expected {expected_g1_sha}, got {actual_sha}")
+            return 2
+        g1_doc = json.loads(base_g1_path.read_text(encoding="utf-8"))
+        try:
+            eff_config = merge_frozen_gate1_with_addon_config(g1_doc, config)
+        except LockViolationError as exc:
+            print(f"refused\t{exc}")
+            return 2
+    elif config.get("decisions") or config.get("frozen"):
+        if not base_g1_path.is_file():
+            print(f"refused\tMissing canonical frozen Gate 1 lock file: {base_g1_path.name}")
             return 2
         g1_doc = json.loads(base_g1_path.read_text(encoding="utf-8"))
         try:
@@ -2551,6 +2633,32 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
                 vt["verdict_bh_primary"] = v_bh["verdict"] if formal_ok else f"DESCRIPTIVE_ONLY ({v_bh['verdict']})"
                 vt["verdict_by_diagnostic"] = v_by["verdict"] if formal_ok else f"DESCRIPTIVE_ONLY ({v_by['verdict']})"
                 vt["bh_by_disagree"] = v_bh["verdict"] != v_by["verdict"]
+                vt["family_class_section74"] = classify_family_across_strata(
+                    vt.get("vc_verdict", "not_evaluated"),
+                    v_bh["verdict"],
+                    vt.get("stratum_verdicts", []),
+                )
+                alt_r = res.get("alternate_form_details", {}).get(fid, {})
+                if alt_r.get("status") == "ok":
+                    alt_passes_p = exact_placebo_p_le(
+                        alt_r["placebo"]["exceedances_b"],
+                        alt_r["placebo"]["n_copies_used"],
+                        1,
+                        10 * max(1, len(unified_exceed)),
+                    )
+                    v_alt = assign_four_state_verdict(
+                        alt_r["gain_deciding_ipw"],
+                        alt_r["placebo"]["placebo_centre"],
+                        alt_r["placebo"]["noise_floor_95"],
+                        alt_r["se_effective"],
+                        delta_min,
+                        passes_fdr=alt_passes_p,
+                    )
+                    alt_raw_verdict = v_alt["verdict"]
+                    vt["form_dependent"] = (alt_raw_verdict != v_bh["verdict"])
+                    vt["alternate_form_verdict"] = (
+                        "Exploratory signal (unadjusted)" if alt_raw_verdict == "Gain shown" else alt_raw_verdict
+                    )
             verdict_rows_tsv.append({
                 "cell_key": cell_key,
                 "cutoff_month": cutoff_month,
@@ -2589,7 +2697,11 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
                     if sr.get("se_effective") and math.isfinite(sr["se_effective"]) and sr["se_effective"] > 0:
                         stratum_se_lists.setdefault(sr["stratum_id"], []).append(float(sr["se_effective"]))
             if len(stratum_se_lists) >= 3:
-                s_vec = [sorted(v)[len(v) // 2] for _, v in sorted(stratum_se_lists.items())]
+                s_vec = []
+                for _, v in sorted(stratum_se_lists.items()):
+                    sv = sorted(v)
+                    mid = len(sv) // 2
+                    s_vec.append(sv[mid] if (len(sv) % 2 == 1) else 0.5 * (sv[mid - 1] + sv[mid]))
                 real_se_checks[ckey] = verify_g1_23_coverage_on_ses(
                     s_vec, draws=g1_23_draws, bar=g1_23_bar, master_seed=master_seed, stream_name=f"g1_23_real_se|{ckey}"
                 )
@@ -2611,7 +2723,8 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(full_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if actions.get(report_path) in ("write", "overwrite"):
+        report_path.write_text(json.dumps(full_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     verdict_cols = [
         "cell_key", "cutoff_month", "tier", "horizon_months", "family_id", "level",
         "n_companies", "n_rows", "deciding_validation_mode", "gain_deciding_ipw",
@@ -2620,30 +2733,31 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         "bh_by_disagree", "family_class_section74", "form_dependent", "formal_verdict_allowed",
         "n_eff_kish", "frame_establishment_status",
     ]
-    with open(verdict_tsv_path, "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=verdict_cols, delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        for vr in verdict_rows_tsv:
-            w.writerow(vr)
+    if actions.get(verdict_tsv_path) in ("write", "overwrite"):
+        with open(verdict_tsv_path, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=verdict_cols, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            for vr in verdict_rows_tsv:
+                w.writerow(vr)
 
-    today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    try:
-        rel_verdict_path = str(verdict_tsv_path.relative_to(paths["repo_root"]))
-    except ValueError:
-        rel_verdict_path = verdict_tsv_path.relative_to(paths["processed_dir"]).as_posix()
-    append_dataset_index_row(
-        paths["dataset_index"],
-        {
-            "dataset_id": f"{stage_tag}_evaluate_value_verdicts",
-            "stage": f"{stage_tag} (evaluate-value)",
-            "relative_path": rel_verdict_path,
-            "row_count": str(len(verdict_rows_tsv)),
-            "sha256": sha256_file(verdict_tsv_path),
-            "fetch_date": today,
-            "keeping_class": "keep",
-            "notes": f"Open training-side ({cutoff_month}) evaluate-value verdicts (BH 10% primary + BY 10% diagnostic, {m_dist}(m)+Hurdle-LogNormal(w), zero locked test)",
-        },
-    )
+        today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+        try:
+            rel_verdict_path = str(verdict_tsv_path.relative_to(paths["repo_root"]))
+        except ValueError:
+            rel_verdict_path = verdict_tsv_path.relative_to(paths["processed_dir"]).as_posix()
+        append_dataset_index_row(
+            paths["dataset_index"],
+            {
+                "dataset_id": f"{stage_tag}_evaluate_value_verdicts",
+                "stage": f"{stage_tag} (evaluate-value)",
+                "relative_path": rel_verdict_path,
+                "row_count": str(len(verdict_rows_tsv)),
+                "sha256": sha256_file(verdict_tsv_path),
+                "fetch_date": today,
+                "keeping_class": "keep",
+                "notes": f"Open training-side ({cutoff_month}) evaluate-value verdicts (BH 10% primary + BY 10% diagnostic, {m_dist}(m)+Hurdle-LogNormal(w), zero locked test)",
+            },
+        )
 
     summary_safe = {
         "segment": "evaluate-value",

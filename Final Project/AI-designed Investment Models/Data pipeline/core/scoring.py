@@ -23,7 +23,7 @@ def compute_midpoint_and_gap_target(adj_high, adj_low, adj_anchor):
     from scale-, currency-, and split-invariant high-low amplitude (w >= 0). Pure function.
     """
     h, lo, a = float(adj_high), float(adj_low), float(adj_anchor)
-    if h <= 0.0 or lo <= 0.0 or a <= 0.0 or lo > h:
+    if not (math.isfinite(h) and math.isfinite(lo) and math.isfinite(a)) or h <= 0.0 or lo <= 0.0 or a <= 0.0 or lo > h:
         raise ValueError(f"Invalid positive envelope prices: low={lo}, high={h}, anchor={a}")
     y_high = math.log(h / a)
     y_low = math.log(lo / a)
@@ -42,8 +42,8 @@ def compute_midpoint_and_gap_target(adj_high, adj_low, adj_anchor):
 def invert_midpoint_and_gap_target(m_direction, w_gap):
     """Recovers (y_high, y_low) = (m + 0.5*w, m - 0.5*w) from (m_direction, w_gap). Pure function."""
     m, w = float(m_direction), float(w_gap)
-    if w < -1e-12:
-        raise ValueError(f"w_gap must be non-negative, got {w!r}")
+    if not (math.isfinite(m) and math.isfinite(w)) or w < -1e-12:
+        raise ValueError(f"Invalid finite (m_direction, w_gap) inputs: m={m!r}, w={w!r}")
     w_clamped = max(0.0, w)
     return m + 0.5 * w_clamped, m - 0.5 * w_clamped
 
@@ -98,11 +98,18 @@ def compute_realized_stratum_ipw_weights(
     draw_prob_by_company = {}
     ipw_weight_by_company = {}
     stratum_details = {}
-    overrides = feasible_pool_overrides if isinstance(feasible_pool_overrides, dict) else {}
     effective_side_counts = dict(stratum_side_counts)
     effective_frame_counts = dict(stratum_frame_counts)
-    for sid, ov in overrides.items():
-        if sid in effective_side_counts and isinstance(ov, dict):
+    overrides = {}
+    if feasible_pool_overrides is not None:
+        if not isinstance(feasible_pool_overrides, dict):
+            raise ValueError(f"feasible_pool_overrides must be a dict, got {type(feasible_pool_overrides).__name__}")
+        for sid, ov in feasible_pool_overrides.items():
+            if sid not in effective_side_counts:
+                raise ValueError(f"Unknown stratum_id in feasible_pool_overrides: {sid!r}")
+            if not isinstance(ov, dict):
+                raise ValueError(f"Override entry for {sid!r} must be a dict, got {type(ov).__name__}")
+            overrides[sid] = ov
             if "n_side_pool" in ov:
                 effective_side_counts[sid] = int(ov["n_side_pool"])
             if "n_frame_total" in ov:
@@ -175,9 +182,12 @@ def compute_ipw_company_mean_score(entry_log10_scores_by_company, draw_prob_by_c
         if not scores:
             continue
         p = float(draw_prob_by_company[cid])
-        if p <= 0.0 or p > 1.0:
+        if not math.isfinite(p) or p <= 0.0 or p > 1.0:
             raise ValueError(f"Invalid draw probability {p!r} for company {cid!r}")
-        company_means[cid] = math.fsum(float(x) for x in scores) / len(scores)
+        s_vals = [float(x) for x in scores]
+        if not all(math.isfinite(x) for x in s_vals):
+            raise ValueError(f"Non-finite log10 score for company {cid!r}")
+        company_means[cid] = math.fsum(s_vals) / len(s_vals)
         weights[cid] = 1.0 / p
     if not company_means:
         raise ValueError("No scored companies provided")
@@ -221,7 +231,12 @@ def compute_paired_score_difference_se(company_means_candidate, company_means_be
     if n < 2:
         raise ValueError(f"Need at least 2 common companies for paired SE, got {n}")
     diffs = [float(company_means_candidate[c]) - float(company_means_best[c]) for c in common]
-    weights = [1.0 / float(draw_prob_by_company[c]) for c in common]
+    if not all(math.isfinite(d) for d in diffs):
+        raise ValueError("Non-finite company mean score in compute_paired_score_difference_se")
+    probs = [float(draw_prob_by_company[c]) for c in common]
+    if not all(math.isfinite(p) and 0.0 < p <= 1.0 for p in probs):
+        raise ValueError("Invalid draw probability in compute_paired_score_difference_se")
+    weights = [1.0 / p for p in probs]
     w_sum = math.fsum(weights)
     d_hat = math.fsum(w * d for w, d in zip(weights, diffs)) / w_sum
     var_hat = (n / (n - 1.0)) * math.fsum(((w / w_sum) ** 2) * ((d - d_hat) ** 2) for w, d in zip(weights, diffs))
@@ -232,6 +247,8 @@ def compute_paired_time_block_se(fold_scores_candidate, fold_scores_best):
     """Computes across-fold paired standard error across >= 2 time blocks: sqrt((1 / (K * (K - 1))) * sum((d_k - d_bar)^2)). Pure function."""
     cand_f = [float(x) for x in fold_scores_candidate]
     best_f = [float(x) for x in fold_scores_best]
+    if not (all(math.isfinite(x) for x in cand_f) and all(math.isfinite(x) for x in best_f)):
+        raise ValueError("Non-finite fold score in compute_paired_time_block_se")
     if len(cand_f) != len(best_f):
         raise ValueError(f"fold_scores length mismatch: {len(cand_f)} vs {len(best_f)}")
     k = len(cand_f)
@@ -293,20 +310,35 @@ def select_winner_cheapest_within_50pct_bound(
                 f"(shared={len(cset & ref_company_set)}, cand0_only={len(ref_company_set - cset)}, cand{idx}_only={len(cset - ref_company_set)})"
             )
 
+    z_bound_f = float(z_bound)
+    if not math.isfinite(z_bound_f) or z_bound_f < 0.0:
+        raise ValueError(f"Invalid z_bound: {z_bound!r}")
     ref_company_ids = sorted(ref_company_set)
-    ref_weights = [1.0 / float(draw_prob_by_company[c]) for c in ref_company_ids]
+    ref_probs = [float(draw_prob_by_company[c]) for c in ref_company_ids]
+    if not all(math.isfinite(p) and 0.0 < p <= 1.0 for p in ref_probs):
+        raise ValueError("Invalid draw probability in select_winner_cheapest_within_50pct_bound")
+    ref_weights = [1.0 / p for p in ref_probs]
     ref_w_sum = math.fsum(ref_weights)
     scored = []
     for rec in candidate_records:
         cmeans = rec["company_means"]
-        ipw_score = math.fsum(w * float(cmeans[c]) for c, w in zip(ref_company_ids, ref_weights)) / ref_w_sum
+        cost_f = float(rec["cost_rank"])
+        if not math.isfinite(cost_f):
+            raise ValueError(f"Non-finite cost_rank for {rec.get('model_id')!r}")
+        c_vals = [float(cmeans[c]) for c in ref_company_ids]
+        if not all(math.isfinite(v) for v in c_vals):
+            raise ValueError(f"Non-finite company mean score for {rec.get('model_id')!r}")
+        fold_sc = [float(x) for x in rec.get("fold_ipw_scores", [])]
+        if not all(math.isfinite(x) for x in fold_sc):
+            raise ValueError(f"Non-finite fold_ipw_scores for {rec.get('model_id')!r}")
+        ipw_score = math.fsum(w * v for w, v in zip(ref_weights, c_vals)) / ref_w_sum
         scored.append({
             "model_id": str(rec["model_id"]),
-            "cost_rank": float(rec["cost_rank"]),
+            "cost_rank": cost_f,
             "n_families": int(rec.get("n_families", 0)),
             "ipw_score": ipw_score,
             "company_means": cmeans,
-            "fold_ipw_scores": list(rec.get("fold_ipw_scores", [])),
+            "fold_ipw_scores": fold_sc,
         })
 
     # Step 1: Strictly highest mean log10 likelihood Score (diagnostic only; Plan line 521 tie order: lowest cost -> fewest families -> alphabetical A..Z)
@@ -324,7 +356,15 @@ def select_winner_cheapest_within_50pct_bound(
             )
             d_hat, se_co = pair["paired_diff"], pair["paired_se"]
             se_tb = None
-            if use_time_block_se_floor and len(rec["fold_ipw_scores"]) >= 2 and len(best["fold_ipw_scores"]) == len(rec["fold_ipw_scores"]):
+            if use_time_block_se_floor:
+                if len(rec["fold_ipw_scores"]) < 2 or len(best["fold_ipw_scores"]) < 2:
+                    raise ValueError(
+                        f"use_time_block_se_floor=True requires >= 2 fold_ipw_scores for {rec['model_id']!r} and {best['model_id']!r}"
+                    )
+                if len(best["fold_ipw_scores"]) != len(rec["fold_ipw_scores"]):
+                    raise ValueError(
+                        f"use_time_block_se_floor=True fold_ipw_scores length mismatch for {rec['model_id']!r} ({len(rec['fold_ipw_scores'])}) vs {best['model_id']!r} ({len(best['fold_ipw_scores'])})"
+                    )
                 se_tb = compute_paired_time_block_se(rec["fold_ipw_scores"], best["fold_ipw_scores"])["paired_se_time_block"]
                 se_hat = max(se_co, se_tb)
             else:
@@ -449,6 +489,8 @@ def compute_log_return_mae_rmse_pct(predicted_values, actual_values):
     acts = [float(x) for x in actual_values]
     if len(preds) != len(acts) or not preds:
         raise ValueError("predicted_values and actual_values must be equal non-empty sequences")
+    if not (all(math.isfinite(p) for p in preds) and all(math.isfinite(a) for a in acts)):
+        raise ValueError("Non-finite prediction or actual value in compute_log_return_mae_rmse_pct")
     abs_errs = [abs(p - a) * 100.0 for p, a in zip(preds, acts)]
     sq_errs = [((p - a) * 100.0) ** 2 for p, a in zip(preds, acts)]
     return {

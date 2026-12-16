@@ -226,6 +226,8 @@ def fetch_url_bounded(
         req_headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(fetch_pages_module.RedirectsLimited)
     request = urllib.request.Request(url, data=body_bytes, headers=req_headers, method=method_upper)
+    out_path = Path(output_path)
+    tmp_path = out_path.parent / f".tmp_{out_path.name}" if method_upper != "HEAD" else None
     try:
         try:
             response = opener.open(request, timeout=timeout_seconds)
@@ -237,6 +239,7 @@ def fetch_url_bounded(
             content_type = str(response.headers.get("Content-Type") or "")
             content_length_hdr = str(response.headers.get("Content-Length") or "")
             last_modified = str(response.headers.get("Last-Modified") or "")
+            http_err_msg = f"HTTP {status}" if status >= 400 else (f"HTTP {status} non-200 status" if status != 200 else "")
             if method_upper == "HEAD":
                 return {
                     "redacted_url": redacted_url,
@@ -250,19 +253,36 @@ def fetch_url_bounded(
                     "truncated": False,
                     "allowance_exhausted": "HTTP 429 Too Many Requests" if status == 429 else "",
                     "host_refusal": f"HTTP {status} host refusal" if status in (401, 403) else "",
-                    "error": f"HTTP {status}" if status >= 400 else "",
+                    "error": http_err_msg,
                 }
             streamed = stream_response_to_file_bounded(
                 response,
-                output_path,
+                tmp_path,
                 max_bytes=max_bytes,
                 chunk_size=getattr(fetch_pages_module, "PIECE_IN_BYTES", CHUNK_SIZE_BYTES),
                 refuse_on_exceed=refuse_on_exceed,
             )
             allowance_msg = detect_exhausted_allowance(status, streamed["prefix_bytes"])
             refusal_msg = detect_host_refusal_or_bot_gate(status, streamed["prefix_bytes"])
-            if allowance_msg and Path(output_path).exists():
-                Path(output_path).unlink()
+            combined_error = allowance_msg or refusal_msg or http_err_msg
+            if combined_error:
+                tmp_path.unlink(missing_ok=True)
+                return {
+                    "redacted_url": redacted_url,
+                    "final_redacted_url": final_url_redacted,
+                    "http_status": status,
+                    "content_type": content_type,
+                    "content_length_header": content_length_hdr,
+                    "last_modified": last_modified,
+                    "bytes": 0,
+                    "sha256": "",
+                    "truncated": streamed["truncated"],
+                    "allowance_exhausted": allowance_msg,
+                    "host_refusal": refusal_msg,
+                    "error": combined_error,
+                }
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path.replace(out_path)
             return {
                 "redacted_url": redacted_url,
                 "final_redacted_url": final_url_redacted,
@@ -273,11 +293,13 @@ def fetch_url_bounded(
                 "bytes": streamed["bytes_written"],
                 "sha256": streamed["sha256"],
                 "truncated": streamed["truncated"],
-                "allowance_exhausted": allowance_msg,
-                "host_refusal": refusal_msg,
-                "error": allowance_msg or refusal_msg,
+                "allowance_exhausted": "",
+                "host_refusal": "",
+                "error": "",
             }
     except (urllib.error.URLError, OSError, ValueError) as exc:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
         return {
             "redacted_url": redacted_url,
             "final_redacted_url": "",

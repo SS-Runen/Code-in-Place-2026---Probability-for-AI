@@ -23,7 +23,7 @@ from core.fetch_guard import (
 from core.indexes import (
     append_dataset_index_row,
     append_download_index_row,
-    count_daily_requests_in_index,
+    count_requests_in_utc_day,
 )
 from core.registry import check_data_fetch_allowed, load_source_registry
 from core.retention import decide_batch_overwrite_action
@@ -571,7 +571,6 @@ def _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=None):
     overwrite_mode = str(config.get("overwrite_mode", "confirm"))
     min_free_gb = float(config.get("min_free_disk_gb", DEFAULT_MIN_FREE_DISK_GB))
     fetch_pages_mod = load_fetch_pages_module(paths["fetch_pages_script"])
-    today_prefix = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
 
     targets = [paths["raw_dir"] / spec["rel_subpath"] for spec in STAGE1_FETCH_SPECS]
     batch_actions = decide_batch_overwrite_action(
@@ -599,7 +598,7 @@ def _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=None):
         daily_cap_text = row.get("daily_request_limit", "none")
         if daily_cap_text != "none":
             daily_cap = int(daily_cap_text)
-            used_today = count_daily_requests_in_index(paths["download_index"], sid, today_prefix)
+            used_today = count_requests_in_utc_day(paths["download_index"], sid)
             if used_today >= daily_cap:
                 raise RuntimeError(f"{sid}: daily_request_limit reached ({used_today}/{daily_cap})")
 
@@ -645,7 +644,7 @@ def _fetch_stage1_raw_inputs(paths, config, registry, confirm_fn=None):
                 target_file.unlink()
             raise ConnectionError(f"offline_dns_failure on {spec['fetch_id']}: {res['error']}")
 
-        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+        rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if (target_file.is_file() and res.get("sha256") and not res.get("error")) else ""
         append_download_index_row(
             paths["download_index"],
             {

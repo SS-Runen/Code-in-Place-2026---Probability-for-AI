@@ -30,7 +30,7 @@ from core.locks import (
     append_opening_ledger_row,
     assert_not_frozen_overwrite,
 )
-from core.registry import check_data_fetch_allowed, load_source_registry
+from core.registry import check_daily_request_limit_available, check_data_fetch_allowed, load_source_registry
 from core.run_record import build_run_record_dict, sha256_file, write_run_record
 from core.streams import canonical_sort_records, make_named_rng
 from core.units import format_safe_aggregate_summary
@@ -39,6 +39,7 @@ from stages.stage3_lock_and_fetch import (
     _extract_row_symbols,
     count_locked_test_files_on_disk,
     detect_us_splits_needed_from_monthly_adjusted,
+    find_cross_side_symbol_collisions,
     find_reused_primary_symbols,
     resolve_adaptive_splits_from_monthly_file,
     run_fetch_batch_1,
@@ -53,28 +54,12 @@ BWIBBU_START_MONTH = "2005-09"
 STAGE4_OPEN_MACRO_SPECS = (
     # --- 1. Federal Reserve Board Direct DDP Full Releases & Yield Curves (Closeness Rank 1, Public Domain) ---
     {
-        "fetch_id": "fed_ddp_cp_zip",
-        "source_id": "fed_board_ddp",
-        "family": "credit_spreads",
-        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CP&filetype=zip",
-        "rel_subpath": "stage4_macro/fed_ddp_CP.zip",
-        "description": "Fed Board direct Commercial Paper rates & outstandings full DDP zip (public domain)",
-    },
-    {
         "fetch_id": "fed_ddp_g17_zip",
         "source_id": "fed_board_ddp",
         "family": "output_labour",
         "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=G17&filetype=zip",
         "rel_subpath": "stage4_macro/fed_ddp_G17.zip",
         "description": "Fed Board direct G.17 Industrial Production & Capacity Utilization full DDP zip (fixes 0-byte Stage 2 file)",
-    },
-    {
-        "fetch_id": "fed_ddp_h10_zip",
-        "source_id": "fed_board_ddp",
-        "family": "housing_trade_money_fx",
-        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip",
-        "rel_subpath": "stage4_macro/fed_ddp_H10.zip",
-        "description": "Fed Board direct H.10 Foreign Exchange Rates full DDP zip (incl. TWD/USD)",
     },
     {
         "fetch_id": "fed_ddp_sloos_zip",
@@ -133,14 +118,6 @@ STAGE4_OPEN_MACRO_SPECS = (
         "description": "Fed Board direct H.4.1 Factors Affecting Reserve Balances (Fed total assets)",
     },
     {
-        "fetch_id": "fed_feds_2006_28_yc",
-        "source_id": "fed_board_ddp",
-        "family": "long_rates_yield_curve",
-        "url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv",
-        "rel_subpath": "stage4_macro/fed_feds200628_nominal_yc.csv",
-        "description": "Fed Board Gurkaynak-Sack-Wright nominal zero-coupon Treasury yield curve CSV (public domain)",
-    },
-    {
         "fetch_id": "fed_feds_2008_05_tips",
         "source_id": "fed_board_ddp",
         "family": "inflation",
@@ -174,22 +151,6 @@ STAGE4_OPEN_MACRO_SPECS = (
         "description": "Taiwan CBC 5.Monetary Aggregates M1A/M1B/M2 monthly averages (OGDL v1.0)",
     },
     {
-        "fetch_id": "cbc_EG31M01en",
-        "source_id": "cbc_taiwan",
-        "family": "policy_short_rates",
-        "url": "https://cpx.cbc.gov.tw/API/DataAPI/Get?FileName=EG31M01en",
-        "rel_subpath": "stage4_macro/cbc_EG31M01en.json",
-        "description": "Taiwan CBC 29.Interest Rates -B.Rates of Banks (monthly, OGDL v1.0)",
-    },
-    {
-        "fetch_id": "cbc_EG37M01en",
-        "source_id": "cbc_taiwan",
-        "family": "policy_short_rates",
-        "url": "https://cpx.cbc.gov.tw/API/DataAPI/Get?FileName=EG37M01en",
-        "rel_subpath": "stage4_macro/cbc_EG37M01en.json",
-        "description": "Taiwan CBC 29.Interest Rates -E.Interbank Call Loan Rates (monthly, OGDL v1.0)",
-    },
-    {
         "fetch_id": "cbc_EG41M01en",
         "source_id": "cbc_taiwan",
         "family": "credit_spreads",
@@ -205,22 +166,14 @@ STAGE4_OPEN_MACRO_SPECS = (
         "rel_subpath": "stage4_macro/cbc_EG43M01en.json",
         "description": "Taiwan CBC 29.Interest Rates -G.Capital Market / 10Y Taiwan Gov Bond Yields (monthly, OGDL v1.0)",
     },
-    {
-        "fetch_id": "cbc_BP01M01en",
-        "source_id": "cbc_taiwan",
-        "family": "housing_trade_money_fx",
-        "url": "https://cpx.cbc.gov.tw/API/DataAPI/Get?FileName=BP01M01en",
-        "rel_subpath": "stage4_macro/cbc_BP01M01en.json",
-        "description": "Taiwan CBC Monthly Exchange Rates USD/TWD & majors (OGDL v1.0)",
-    },
     # --- 3. Direct OECD SDMX Fixed Key (Closeness Rank 1) ---
     {
         "fetch_id": "oecd_stes_cli_fixed",
         "source_id": "oecd_sdmx",
         "family": "output_labour",
-        "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+CAN+JPN+GBR+KOR+DEU+EA19+AUS+CHE+CHN+MEX+BRA+IND+ZAF+ISR.M.LI...AA...H?format=csvfile",
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+CAN+JPN+GBR+KOR+DEU+EA20+AUS+CHE+CHN+MEX+BRA+IND+ZAF+ISR.M.LI...AA...H?format=csvfile",
         "rel_subpath": "stage4_macro/oecd_stes_cli_multi.csv",
-        "description": "OECD direct SDMX Composite Leading Indicators (fixed 9-dim key, all covered CURRENCY_AREA_MAP economies)",
+        "description": "OECD direct SDMX Composite Leading Indicators (fixed 9-dim key, EA20 requested for future XM updates; note OECD DSD_STES@DF_CLI,4.1 currently publishes zero MEASURE=LI rows for EA19/EA20/CHE/ISR, leaving XM/CH/IL honestly null without G4E or BCICP substitution)",
     },
     # --- 4. IMF DataMapper v1 (TWN + USA Verified Live) & IMF/PCPS Global Monthly Commodities ---
     {
@@ -586,17 +539,17 @@ def parse_twse_mi_index_payload(payload):
     tables = payload.get("tables") or []
     stock_tbl = None
     taiex_close = None
-    taiex_header_mismatch = False
+    saw_index_tbl = False
     for t in tables:
         flds = [str(f).strip() for f in (t.get("fields") or [])]
-        if "證券代號" in flds and "收盤價" in flds:
+        if stock_tbl is None and "證券代號" in flds and "收盤價" in flds:
             stock_tbl = t
         elif any("指數" in f for f in flds) and taiex_close is None:
+            saw_index_tbl = True
             t_idx = {name: i for i, name in enumerate(flds)}
             name_i = t_idx.get("指數")
             close_idx_i = t_idx.get("收盤指數")
             if name_i is None or close_idx_i is None:
-                taiex_header_mismatch = True
                 continue
             for row in t.get("data") or []:
                 if isinstance(row, list) and len(row) > max(name_i, close_idx_i) and "發行量加權股價指數" in str(row[name_i]):
@@ -604,6 +557,7 @@ def parse_twse_mi_index_payload(payload):
                     if v is not None and v > 0.0:
                         taiex_close = v
                         break
+    taiex_header_mismatch = bool(saw_index_tbl and taiex_close is None)
     if stock_tbl is None:
         return {}, {
             "trade_date": str(payload.get("date") or ""),
@@ -821,6 +775,11 @@ def plan_stage4_us_train_expansion(
 ):
     """Builds a deterministic Stage 4 US training expansion plan along frozen `stratum_draw_rank` (`side == 'train_company'`), enforcing the fail-closed reused-symbol guard, optional multi-stratum `<sid>:<count>` targets, and `>= min_exploration_share` non-VC exploration floor (`DEF-24`). Pure function."""
     reused_syms = find_reused_primary_symbols(entity_master_rows)
+    cross_side_syms = find_cross_side_symbol_collisions(entity_master_rows)
+    em_syms_by_eid = {
+        str(em_r.get("entity_id") or "").strip(): _extract_row_symbols(em_r)
+        for em_r in entity_master_rows
+    }
     fetched_set = {str(s or "").strip().upper() for s in fetched_us_syms}
     valid_us_strata = set()
     by_stratum = {}
@@ -828,8 +787,10 @@ def plan_stage4_us_train_expansion(
         if r.get("jurisdiction_exchange") != "US" or r.get("side") != "train_company":
             continue
         valid_us_strata.add(r["sampling_stratum_id"])
+        eid_r = str(r.get("entity_id") or "").strip()
+        row_syms = _extract_row_symbols(r) | em_syms_by_eid.get(eid_r, set())
         sym_up = str(r.get("primary_symbol") or "").strip().upper()
-        if not sym_up or ("US", sym_up) in reused_syms or sym_up in fetched_set:
+        if not sym_up or ("US", sym_up) in reused_syms or any(("US", s) in cross_side_syms for s in row_syms) or sym_up in fetched_set:
             continue
         by_stratum.setdefault(r["sampling_stratum_id"], []).append(r)
 
@@ -849,10 +810,13 @@ def plan_stage4_us_train_expansion(
             exp_rows.append(dict(r, expansion_role="us_exploration"))
 
     rem_slots = max(0, max_total - len(exp_rows))
-    s00_cap = min(max(0, int(s00_target_add)), rem_slots)
-    if exp_rows and float(min_exploration_share) > 0.0:
-        max_total_by_floor = int(math.floor((len(exp_rows) / float(min_exploration_share)) + 1e-12))
-        s00_cap = min(s00_cap, max(0, max_total_by_floor - len(exp_rows)))
+    if float(min_exploration_share) > 0.0 and int(exploration_target_add) > 0 and not exp_rows:
+        s00_cap = 0
+    else:
+        s00_cap = min(max(0, int(s00_target_add)), rem_slots)
+        if exp_rows and float(min_exploration_share) > 0.0:
+            max_total_by_floor = int(math.floor((len(exp_rows) / float(min_exploration_share)) + 1e-12))
+            s00_cap = min(s00_cap, max(0, max_total_by_floor - len(exp_rows)))
     s00_rows = [
         dict(r, expansion_role="us_s00_vc")
         for r in by_stratum.get("S00_very_complete", [])[:s00_cap]
@@ -892,9 +856,12 @@ def run_draw_samples_stage4(paths, config, argv, confirm_fn=None):
         print("refused\tMissing frozen entity_master_v1.tsv")
         return 2
 
-    if nested_test_path.is_file() and test_sample_path.is_file():
+    if nested_test_path.is_file() or test_sample_path.is_file():
         if config.get("overwrite", False):
-            assert_not_frozen_overwrite(nested_test_path)
+            if nested_test_path.is_file():
+                assert_not_frozen_overwrite(nested_test_path)
+            if test_sample_path.is_file():
+                assert_not_frozen_overwrite(test_sample_path)
         print(format_safe_aggregate_summary({
             "segment": "draw-samples",
             "stage": "stage4",
@@ -1034,7 +1001,7 @@ def plan_stage4_tw_locked_test_bookkeeping(
         if r.get("jurisdiction_exchange") != "TW":
             continue
         eid = str(r.get("entity_id") or "").strip()
-        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "") != "locked_test_company":
             raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 test_sample_rows!")
         try:
             prio = int(r.get("test_sample_priority_rank") or 999999)
@@ -1048,7 +1015,7 @@ def plan_stage4_tw_locked_test_bookkeeping(
         if r.get("jurisdiction_exchange") != "TW":
             continue
         eid = str(r.get("entity_id") or "").strip()
-        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "") != "locked_test_company":
             raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 nested_test_rows!")
         sym = str(r.get("primary_symbol") or "").strip().upper()
         if not sym:
@@ -1100,6 +1067,11 @@ def plan_stage4_us_locked_test_bookkeeping(
 ):
     """Plans deterministic Alpha Vantage sealed locked-test bookkeeping strictly along `stage4_test_side_sample_v1` `test_sample_priority_rank` (`side == 'locked_test_company'`), enforcing the reused-symbol guard and already-fetched filter. Pure function."""
     reused_syms = find_reused_primary_symbols(entity_master_rows)
+    cross_side_syms = find_cross_side_symbol_collisions(entity_master_rows)
+    em_syms_by_eid = {
+        str(em_r.get("entity_id") or "").strip(): _extract_row_symbols(em_r)
+        for em_r in entity_master_rows
+    }
     side_by_id = {str(r.get("entity_id", "")).strip(): str(r.get("side", "")).strip() for r in entity_master_rows}
     fetched_set = {str(s or "").strip().upper() for s in fetched_sealed_us_syms}
     candidates = []
@@ -1107,10 +1079,11 @@ def plan_stage4_us_locked_test_bookkeeping(
         if r.get("jurisdiction_exchange") != "US":
             continue
         eid = str(r.get("entity_id") or "").strip()
-        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "locked_test_company") != "locked_test_company":
+        if str(r.get("side") or "").strip() != "locked_test_company" or side_by_id.get(eid, "") != "locked_test_company":
             raise LockViolationError(f"Non-test entity {eid} leaked into Stage 4 US test_sample_rows!")
+        row_syms = _extract_row_symbols(r) | em_syms_by_eid.get(eid, set())
         sym = str(r.get("primary_symbol") or "").strip().upper()
-        if not sym or ("US", sym) in reused_syms or sym in fetched_set:
+        if not sym or ("US", sym) in reused_syms or any(("US", s) in cross_side_syms for s in row_syms) or sym in fetched_set:
             continue
         try:
             prio = int(r.get("test_sample_priority_rank") or 999999)
@@ -1687,18 +1660,29 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     if max_runtime_sec > 3_540:
         max_runtime_sec = 3_540  # Never exceed 59 minutes (strictly under student's 60-minute cap!)
 
+    source_filter = set(config.get("sources") or [])
     skip_limited = bool(config.get("skip_limited_apis", False)) or (
-        bool(config.get("sources")) and "alpha_vantage" not in set(config.get("sources") or [])
+        bool(source_filter) and "alpha_vantage" not in source_filter
     )
+    do_tw_scale4 = (not source_filter) or ("twse_taiwan" in source_filter)
+    g2_us = config.get("decisions", {}).get("G2-06_us_train_expansion", {})
+    cfg_max_us = (
+        config.get("max_us_companies")
+        if (config.get("_max_us_companies_explicit", True) and config.get("max_us_companies") is not None)
+        else g2_us.get("max_us_companies")
+    )
+    cfg_exp_add = config.get("exploration_target_add") or g2_us.get("exploration_target_add")
+    cfg_s00_add = config.get("s00_target_add") or g2_us.get("s00_target_add")
     exp_sid = str(
         config.get("us_exploration_stratum")
-        or config.get("decisions", {}).get("G2-06_us_train_expansion", {}).get("exploration_stratum_id", "")
+        or g2_us.get("exploration_stratum_id", "")
     ).strip()
     adaptive_splits = bool(config.get("adaptive_splits", False))
 
     if config.get("dry_run", False):
         av_used_now = count_requests_in_utc_day(paths["download_index"], "alpha_vantage", url_substring="/query?")
         av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
+        planned_macro_specs = [sp for sp in STAGE4_OPEN_MACRO_SPECS if (not source_filter or sp["source_id"] in source_filter)]
         preview_plan = None
         if (not skip_limited) and exp_sid:
             if exp_sid == "S00_very_complete":
@@ -1712,15 +1696,18 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 with open(nested_train_path, encoding="utf-8", newline="") as fh:
                     nested_train_rows = list(csv.DictReader(fh, delimiter="\t"))
                 fetched_us_syms = _scan_fetched_us_symbols(paths["raw_dir"] / "stage3_prices" / "av_us")
+                cap_preview = int(cfg_max_us) if cfg_max_us is not None else (18 if adaptive_splits else (AV_DAILY_SAFE_CAP // 2))
+                exp_preview = int(cfg_exp_add) if cfg_exp_add is not None else (4 if adaptive_splits else 3)
+                s00_preview = int(cfg_s00_add) if cfg_s00_add is not None else (14 if adaptive_splits else 9)
                 try:
                     preview_plan = plan_stage4_us_train_expansion(
                         nested_train_rows,
                         entity_master_rows,
                         fetched_us_syms,
-                        s00_target_add=14 if adaptive_splits else 9,
+                        s00_target_add=s00_preview,
                         exploration_stratum_id=exp_sid,
-                        exploration_target_add=4 if adaptive_splits else 3,
-                        max_us_companies=18 if adaptive_splits else (AV_DAILY_SAFE_CAP // 2),
+                        exploration_target_add=exp_preview,
+                        max_us_companies=cap_preview,
                     )
                 except ValueError as exc:
                     print(f"refused\t{exc}")
@@ -1729,11 +1716,11 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         print("segment\tscale-up-fetch\tmode\tdry-run")
         print(f"config_status\t{'valid_frozen_gate2' if not err else err}")
         print(f"max_runtime_seconds\t{max_runtime_sec}")
-        print(f"planned_open_macro_and_academic_datasets\t{len(STAGE4_OPEN_MACRO_SPECS)}")
-        print(f"planned_twse_mi_index_months\t{len(enumerate_months_inclusive(MI_INDEX_START_MONTH, WINDOW_END_MONTH))}")
-        print(f"planned_twse_bwibbu_months\t{len(enumerate_months_inclusive(BWIBBU_START_MONTH, WINDOW_END_MONTH))}")
+        print(f"planned_open_macro_and_academic_datasets\t{len(planned_macro_specs)}")
+        print(f"planned_twse_mi_index_months\t{len(enumerate_months_inclusive(MI_INDEX_START_MONTH, WINDOW_END_MONTH)) if do_tw_scale4 else 0}")
+        print(f"planned_twse_bwibbu_months\t{len(enumerate_months_inclusive(BWIBBU_START_MONTH, WINDOW_END_MONTH)) if do_tw_scale4 else 0}")
         w1_mode = "wave1_only" if config.get("wave1_only") else "wave1_plus_wave2_round_robin"
-        print(f"planned_twse_fmsrfk_expansion\tS03+S05 pre-2019 >=30 fill (S05 buffer +4), mode={w1_mode}")
+        print(f"planned_twse_fmsrfk_expansion\t{'disabled_by_source_filter' if not do_tw_scale4 else f'S03+S05 pre-2019 >=30 fill (S05 buffer +4), mode={w1_mode}'}")
         print(f"skip_limited_apis\t{skip_limited}")
         if preview_plan is not None:
             n_s00_preview = sum(1 for r in preview_plan if r.get("expansion_role") == "us_s00_vc")
@@ -1787,14 +1774,14 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             print(f"refused\tSource {sid} missing from Source registry.tsv")
             return 2
         if sid == "dbnomics":
-            ref_db = check_data_fetch_allowed(registry["dbnomics"], will_write_raw_to_disk=False)
             origin_sid = spec.get("origin_source_id", "")
-            if ref_db or origin_sid not in registry:
-                print(f"refused\tDBnomics spec {spec['fetch_id']} missing valid origin_source_id={origin_sid!r}: {'; '.join(ref_db)}")
+            origin_row = registry.get(origin_sid)
+            if origin_sid not in registry:
+                print(f"refused\tDBnomics spec {spec['fetch_id']} missing valid origin_source_id={origin_sid!r}")
                 return 2
-            ref_orig = check_data_fetch_allowed(registry[origin_sid], will_write_raw_to_disk=True)
-            if ref_orig:
-                print(f"refused\tOrigin source {origin_sid} for {spec['fetch_id']} not permitted: {'; '.join(ref_orig)}")
+            ref_db = check_data_fetch_allowed(registry["dbnomics"], will_write_raw_to_disk=True, origin_row=origin_row)
+            if ref_db:
+                print(f"refused\tDBnomics/origin check for {spec['fetch_id']} failed: {'; '.join(ref_db)}")
                 return 2
         else:
             refusals = check_data_fetch_allowed(registry[sid], will_write_raw_to_disk=True)
@@ -1820,6 +1807,9 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 time.sleep(wait)
 
     def _fetch_logged(source_id, url, dest_path, note, min_pause):
+        quota_err = check_daily_request_limit_available(registry.get(source_id), paths["download_index"])
+        if quota_err:
+            raise RuntimeError(f"Refused {source_id}: {quota_err}")
         host_key = source_id
         _pace(host_key, min_pause)
         res = fetch_url_bounded(
@@ -1829,6 +1819,9 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             min_free_disk_gb=min_disk_gb,
             fetch_pages_module=fp_mod,
         )
+        err_msg = str(res.get("error") or "")
+        if res.get("http_status") == 0 and ("Temporary failure in name resolution" in err_msg or "gaierror" in err_msg):
+            raise ConnectionError(f"offline_dns_failure:{source_id}:{err_msg}")
         last_host_ts[host_key] = time.monotonic()
         append_download_index_row(
             paths["download_index"],
@@ -1839,10 +1832,10 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 "http_status": str(res["http_status"]),
                 "bytes": str(res["bytes"]),
                 "sha256": res["sha256"],
-                "relative_path": str(dest_path.relative_to(paths["repo_root"])),
+                "relative_path": str(dest_path.relative_to(paths["repo_root"])) if Path(dest_path).is_file() and res.get("http_status") == 200 and not err_msg else "",
                 "event_kind": "fetch",
                 "replaces_sha256": "",
-                "notes": note,
+                "notes": note if not err_msg else f"{note} [ERROR:{err_msg}]",
             },
         )
         return res
@@ -1879,12 +1872,15 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
         "av_companies_newly_fetched": 0,
         "av_note": "",
         "hf_data_library_requests_sent": 0,
+        "offline_dns_failure": False,
         "stopped_by_wall_clock_budget": False,
         "requests_sent": 0,
     }
 
     # --- PHASE 1: Free Primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, Academic Datasets (~1-2 min) ---
     for spec in STAGE4_OPEN_MACRO_SPECS:
+        if source_filter and spec["source_id"] not in source_filter:
+            continue
         if time.monotonic() >= deadline - 10.0:
             stats["stopped_by_wall_clock_budget"] = True
             break
@@ -1903,6 +1899,11 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 stats["macro_and_academic_failed"] += 1
                 stats["macro_failed_ids"].append(spec["fetch_id"])
                 dest.unlink(missing_ok=True)
+        except ConnectionError as exc:
+            stats["offline_dns_failure"] = True
+            stats["macro_and_academic_failed"] += 1
+            stats["macro_failed_ids"].append(f"{spec['fetch_id']}:offline")
+            break
         except (OSError, ValueError, RuntimeError) as exc:
             stats["macro_and_academic_failed"] += 1
             stats["macro_failed_ids"].append(f"{spec['fetch_id']}:{type(exc).__name__}")
@@ -1914,103 +1915,121 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     mi_months = enumerate_months_inclusive(MI_INDEX_START_MONTH, WINDOW_END_MONTH)
     discovered_month_end_dates = {}
 
-    for ym in mi_months:
-        if time.monotonic() >= deadline - 15.0:
-            stats["stopped_by_wall_clock_budget"] = True
-            break
-        out_p = mi_index_dir / f"mi_index_{ym.replace('-', '')}.json"
-        if out_p.is_file() and out_p.stat().st_size > 1000:
-            stats["mi_index_months_retained"] += 1
-            try:
-                cached_doc = json.loads(out_p.read_text(encoding="utf-8", errors="replace"))
-                dt_c = str(cached_doc.get("date") or "").strip()
-                if len(dt_c) == 8 and dt_c.isdigit():
-                    discovered_month_end_dates[ym] = dt_c
-            except (OSError, ValueError, RuntimeError):
-                pass
-            continue
-        found_ok = False
-        for cand_dt in month_end_weekday_candidates(ym, max_candidates=10):
+    if do_tw_scale4 and not stats["offline_dns_failure"]:
+        for ym in mi_months:
             if time.monotonic() >= deadline - 15.0:
                 stats["stopped_by_wall_clock_budget"] = True
                 break
-            url = f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={cand_dt}&type=ALLBUT0999&response=json"
-            tmp_p = mi_index_dir / f"_tmp_mi_{cand_dt}.json"
-            try:
-                res = _fetch_logged("twse_taiwan", url, tmp_p, f"Stage 4 TWSE MI_INDEX month-end close panel {ym} (date={cand_dt})", tw_pause)
-                stats["requests_sent"] += 1
-                stats["mi_index_http_requests"] += 1
-                if res["http_status"] == 200 and tmp_p.is_file():
-                    doc = json.loads(tmp_p.read_text(encoding="utf-8", errors="replace"))
-                    stocks, _ = parse_twse_mi_index_payload(doc)
-                    if len(stocks) > 0:
-                        tmp_p.replace(out_p)
-                        discovered_month_end_dates[ym] = cand_dt
-                        stats["mi_index_months_fetched"] += 1
-                        found_ok = True
-                        break
-            except (OSError, ValueError, RuntimeError):
-                pass
-            finally:
-                tmp_p.unlink(missing_ok=True)
-        if not found_ok and not stats["stopped_by_wall_clock_budget"]:
-            stats["mi_index_months_failed"] += 1
+            out_p = mi_index_dir / f"mi_index_{ym.replace('-', '')}.json"
+            if out_p.is_file() and out_p.stat().st_size > 1000:
+                stats["mi_index_months_retained"] += 1
+                try:
+                    cached_doc = json.loads(out_p.read_text(encoding="utf-8", errors="replace"))
+                    dt_c = str(cached_doc.get("date") or "").strip()
+                    if len(dt_c) == 8 and dt_c.isdigit():
+                        discovered_month_end_dates[ym] = dt_c
+                except (OSError, ValueError, RuntimeError):
+                    pass
+                continue
+            found_ok = False
+            for cand_dt in month_end_weekday_candidates(ym, max_candidates=10):
+                if time.monotonic() >= deadline - 15.0:
+                    stats["stopped_by_wall_clock_budget"] = True
+                    break
+                url = f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={cand_dt}&type=ALLBUT0999&response=json"
+                tmp_p = mi_index_dir / f"_tmp_mi_{cand_dt}.json"
+                try:
+                    res = _fetch_logged("twse_taiwan", url, tmp_p, f"Stage 4 TWSE MI_INDEX month-end close panel {ym} (date={cand_dt})", tw_pause)
+                    stats["requests_sent"] += 1
+                    stats["mi_index_http_requests"] += 1
+                    if res["http_status"] == 200 and tmp_p.is_file():
+                        doc = json.loads(tmp_p.read_text(encoding="utf-8", errors="replace"))
+                        stocks, _ = parse_twse_mi_index_payload(doc)
+                        if len(stocks) > 0:
+                            tmp_p.replace(out_p)
+                            discovered_month_end_dates[ym] = cand_dt
+                            stats["mi_index_months_fetched"] += 1
+                            found_ok = True
+                            break
+                except ConnectionError:
+                    stats["offline_dns_failure"] = True
+                    break
+                except (OSError, ValueError, RuntimeError):
+                    pass
+                finally:
+                    tmp_p.unlink(missing_ok=True)
+            if stats["offline_dns_failure"]:
+                break
+            if not found_ok and not stats["stopped_by_wall_clock_budget"]:
+                stats["mi_index_months_failed"] += 1
 
     # --- PHASE 3: TWSE BWIBBU_d Full-Market Monthly Valuation Panel (2005-09..2026-11), reusing exact MI_INDEX dates ---
     bwibbu_months = enumerate_months_inclusive(BWIBBU_START_MONTH, WINDOW_END_MONTH)
-    for ym in bwibbu_months:
-        if time.monotonic() >= deadline - 15.0:
-            stats["stopped_by_wall_clock_budget"] = True
-            break
-        out_p = bwibbu_dir / f"bwibbu_{ym.replace('-', '')}.json"
-        if out_p.is_file() and out_p.stat().st_size > 500:
-            stats["bwibbu_months_retained"] += 1
-            continue
-        cands = []
-        if ym in discovered_month_end_dates:
-            cands.append(discovered_month_end_dates[ym])
-        for c in month_end_weekday_candidates(ym, max_candidates=10):
-            if c not in cands:
-                cands.append(c)
-        found_ok = False
-        for cand_dt in cands:
+    if do_tw_scale4 and not stats["offline_dns_failure"]:
+        for ym in bwibbu_months:
             if time.monotonic() >= deadline - 15.0:
                 stats["stopped_by_wall_clock_budget"] = True
                 break
-            url = f"https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date={cand_dt}&selectType=ALL"
-            tmp_p = bwibbu_dir / f"_tmp_bwibbu_{cand_dt}.json"
-            try:
-                res = _fetch_logged("twse_taiwan", url, tmp_p, f"Stage 4 TWSE BWIBBU_d valuation panel {ym} (date={cand_dt})", tw_pause)
-                stats["requests_sent"] += 1
-                stats["bwibbu_http_requests"] += 1
-                if res["http_status"] == 200 and tmp_p.is_file():
-                    doc = json.loads(tmp_p.read_text(encoding="utf-8", errors="replace"))
-                    if doc.get("stat") == "OK" and len(doc.get("data") or []) > 0:
-                        tmp_p.replace(out_p)
-                        stats["bwibbu_months_fetched"] += 1
-                        found_ok = True
-                        break
-            except (OSError, ValueError, RuntimeError):
-                pass
-            finally:
-                tmp_p.unlink(missing_ok=True)
-        if not found_ok and not stats["stopped_by_wall_clock_budget"]:
-            stats["bwibbu_months_failed"] += 1
+            out_p = bwibbu_dir / f"bwibbu_{ym.replace('-', '')}.json"
+            if out_p.is_file() and out_p.stat().st_size > 500:
+                stats["bwibbu_months_retained"] += 1
+                continue
+            cands = []
+            if ym in discovered_month_end_dates:
+                cands.append(discovered_month_end_dates[ym])
+            for c in month_end_weekday_candidates(ym, max_candidates=10):
+                if c not in cands:
+                    cands.append(c)
+            found_ok = False
+            for cand_dt in cands:
+                if time.monotonic() >= deadline - 15.0:
+                    stats["stopped_by_wall_clock_budget"] = True
+                    break
+                url = f"https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date={cand_dt}&selectType=ALL"
+                tmp_p = bwibbu_dir / f"_tmp_bwibbu_{cand_dt}.json"
+                try:
+                    res = _fetch_logged("twse_taiwan", url, tmp_p, f"Stage 4 TWSE BWIBBU_d valuation panel {ym} (date={cand_dt})", tw_pause)
+                    stats["requests_sent"] += 1
+                    stats["bwibbu_http_requests"] += 1
+                    if res["http_status"] == 200 and tmp_p.is_file():
+                        doc = json.loads(tmp_p.read_text(encoding="utf-8", errors="replace"))
+                        if doc.get("stat") == "OK" and len(doc.get("data") or []) > 0:
+                            tmp_p.replace(out_p)
+                            stats["bwibbu_months_fetched"] += 1
+                            found_ok = True
+                            break
+                except ConnectionError:
+                    stats["offline_dns_failure"] = True
+                    break
+                except (OSError, ValueError, RuntimeError):
+                    pass
+                finally:
+                    tmp_p.unlink(missing_ok=True)
+            if stats["offline_dns_failure"]:
+                break
+            if not found_ok and not stats["stopped_by_wall_clock_budget"]:
+                stats["bwibbu_months_failed"] += 1
 
     # --- PHASE 4: Free Uncapped TWSE FMSRFK Training-Side Expansion (strictly side=='train_company') ---
     fetched_tw_syms = {p.stem.split("_")[0].strip().upper() for p in tw_fms_dir.glob("*.json")}
     g2_tw = config["decisions"].get("G2-05_twse_train_fmsrfk_expansion", {})
-    expansion_queue = plan_stage4_tw_train_expansion(
-        nested_train_rows,
-        fetched_tw_syms,
-        target_pre19_per_stratum=30,
-        delisted_pre19_buffer=4,
-        target_total_per_stratum=int(g2_tw.get("target_total_per_stratum", 80)),
-        wave1_only=bool(config.get("wave1_only", False)),
+    expansion_queue = (
+        plan_stage4_tw_train_expansion(
+            nested_train_rows,
+            fetched_tw_syms,
+            target_pre19_per_stratum=30,
+            delisted_pre19_buffer=4,
+            target_total_per_stratum=int(g2_tw.get("target_total_per_stratum", 80)),
+            wave1_only=bool(config.get("wave1_only", False)),
+        )
+        if (do_tw_scale4 and not stats["offline_dns_failure"])
+        else []
     )
     tw_start_floor = int(config.get("tw_start_year", 2004))
 
     for ent in expansion_queue:
+        if stats["offline_dns_failure"]:
+            break
         if time.monotonic() >= deadline - 20.0:
             stats["stopped_by_wall_clock_budget"] = True
             break
@@ -2043,7 +2062,7 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 res = _fetch_logged("twse_taiwan", url, dest, f"Stage 4 TWSE train {ent['entity_id']} FMSRFK {yr}", tw_pause)
                 stats["requests_sent"] += 1
                 stats["tw_fmsrfk_http_requests"] += 1
-                if res["http_status"] == 200:
+                if res["http_status"] == 200 and dest.is_file():
                     doc = json.loads(dest.read_text(encoding="utf-8", errors="replace"))
                     if doc.get("stat") == "OK":
                         stats["tw_fmsrfk_files_fetched"] += 1
@@ -2053,6 +2072,10 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
                 else:
                     stats["tw_fmsrfk_errors"] += 1
                     dest.unlink(missing_ok=True)
+            except ConnectionError:
+                stats["offline_dns_failure"] = True
+                stats["tw_fmsrfk_errors"] += 1
+                break
             except (OSError, ValueError, RuntimeError):
                 stats["tw_fmsrfk_errors"] += 1
                 dest.unlink(missing_ok=True)
@@ -2070,21 +2093,26 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
     av_rem = max(0, AV_DAILY_SAFE_CAP - av_used_now)
     if skip_limited:
         stats["av_note"] = "Skipped limited API calls (--skip-limited-apis / source filter): 0 Alpha Vantage requests sent."
+    elif stats["offline_dns_failure"]:
+        stats["av_note"] = "Skipped Phase 5 Alpha Vantage due to offline DNS failure in earlier phase."
     elif av_rem < 2:
         stats["av_note"] = f"Daily free Alpha Vantage guard already reached ({av_used_now}/{AV_DAILY_SAFE_CAP} in UTC-day window); 0 AV requests sent to stay compliant with 25/day limit."
     elif time.monotonic() < deadline - 30.0:
-        max_us_today = min(av_rem, 18) if adaptive_splits else (av_rem // 2)
+        default_cap = min(av_rem, 18) if adaptive_splits else (av_rem // 2)
+        max_us_today = min(av_rem, int(cfg_max_us)) if cfg_max_us is not None else default_cap
         if not exp_sid:
             stats["av_note"] = "Refused blind US Batch-1 fallback (DEF-24): specify --us-exploration-stratum to authorize Step 6b Alpha Vantage calls."
         else:
             fetched_us_syms = _scan_fetched_us_symbols(av_us_dir)
+            exp_target = int(cfg_exp_add) if cfg_exp_add is not None else min(4 if adaptive_splits else 3, max_us_today)
+            s00_target = int(cfg_s00_add) if cfg_s00_add is not None else (14 if adaptive_splits else max(0, min(9, max_us_today - exp_target)))
             us_plan = plan_stage4_us_train_expansion(
                 nested_train_rows,
                 entity_master_rows,
                 fetched_us_syms,
-                s00_target_add=14 if adaptive_splits else max(0, min(9, max_us_today - 3)),
+                s00_target_add=s00_target,
                 exploration_stratum_id=exp_sid,
-                exploration_target_add=min(4 if adaptive_splits else 3, max_us_today),
+                exploration_target_add=exp_target,
                 max_us_companies=max_us_today,
             )
             g1_path = paths["pipeline_dir"] / (

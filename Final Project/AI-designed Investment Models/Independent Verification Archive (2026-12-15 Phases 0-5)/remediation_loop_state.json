@@ -1,0 +1,1048 @@
+{
+  "schema_version": "phases0_5_remediation_loop_state_v1",
+  "created_at": "2026-12-15T20:50:00+08:00",
+  "baseline_git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
+  "baseline_snapshot_dir": "scratch/phases0_5_verify/before_7aac4e0",
+  "authorized_decisions": {
+    "D1": "D1-A",
+    "D2": "D2-A",
+    "D3": "D3-A",
+    "D4": "resolved_967087c_7aac4e0"
+  },
+  "defects": [
+    {
+      "defect_id": "HELPER-PASS1-CTRL-AND-DOCS",
+      "phase": "0.5",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Agent_Governance_and_Quality_Gates.md",
+        ".claude/rules/ai_investment_models_governance.md",
+        ".agents/rules/ai_investment_models_governance.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Verified_API_Endpoints_and_Docs.md",
+        "Final Project/AI-designed Investment Models/Data Sources.md"
+      ],
+      "required_unit_tests": [],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "check_reference_list_data_sources",
+        "privacy_path_leak_scan"
+      ],
+      "status": "verified_done",
+      "notes": "Upfront preemptive governance + provider doc safety fixes before Phase 1."
+    },
+    {
+      "defect_id": "CODE-AUDIT-RESERVOIR-AND-LOCKED-DEADCODE",
+      "phase": "1",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
+      ],
+      "required_unit_tests": [
+        "test_auditor_reservoir_and_zero_trust_locked_test_guards"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_forged_locked_test_in_sec_and_aligned"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_locked_test_disjointness"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-AUDIT-QUADRANT-MISLABEL-AND-Q1-LEAK",
+      "phase": "1",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
+      ],
+      "required_unit_tests": [
+        "test_auditor_train_slice_labels_strict_q1_and_relative_paths"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_home_path_leak_blocked"
+      ],
+      "required_cleanroom_checks": [
+        "privacy_path_leak_scan"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-AUDIT-COMPARE-BLINDSPOTS-AND-ALLOWLISTS",
+      "phase": "1",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
+      ],
+      "required_unit_tests": [
+        "test_auditor_contract_reverse_bijection_and_compare_unions"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_dropped_h60_and_simpson_us_collapse_detected"
+      ],
+      "required_cleanroom_checks": [
+        "audit_all_exit_zero"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-AUDIT-BROKEN-RESERVOIR-AND-SAFETY-OMISSIONS",
+      "phase": "1",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py"
+      ],
+      "required_unit_tests": [
+        "test_auditor_reservoir_and_zero_trust_locked_test_guards",
+        "test_auditor_contract_reverse_bijection_and_compare_unions"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_forged_locked_test_in_sec_and_aligned"
+      ],
+      "required_cleanroom_checks": [
+        "audit_all_exit_zero"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-GATES-SILENT-EXIT0-AND-REPLAY-FAKE",
+      "phase": "1",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage0.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/catalog.py"
+      ],
+      "required_unit_tests": [
+        "test_def15_replay_run_isolated_align_entries_and_evaluate_value",
+        "test_verify_pipeline_fail_closed_and_catalog_docstrings"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_replay_crash_and_auditor_failure_exit_nonzero"
+      ],
+      "required_cleanroom_checks": [
+        "verify_pipeline_pass",
+        "replay_run_strict_pass",
+        "build_catalog_check"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-VERIFY-ADAPTIVE-SPLITS-CRASH",
+      "phase": "1",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py"
+      ],
+      "required_unit_tests": [
+        "test_verify_reproducible_claims_adaptive_splits_and_recycled_syms"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_verify_claims_diff_exits_nonzero"
+      ],
+      "required_cleanroom_checks": [
+        "verify_reproducible_claims_pass"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-LOCKS-AND-REGISTRY-BYPASSES",
+      "phase": "1",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/locks.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/registry.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv"
+      ],
+      "required_unit_tests": [
+        "test_locks_top_level_protection_and_registry_rate_limits",
+        "test_real_source_registry_loads_and_blocks_unverified_fetches"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_top_level_gate1_override_refused"
+      ],
+      "required_cleanroom_checks": [
+        "audit_all_exit_zero"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-LOCK-CROSS-SIDE-ALL-SYMBOLS-MISMATCH",
+      "phase": "1",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_lock_and_fetch.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage4_scale_up.py"
+      ],
+      "required_unit_tests": [
+        "test_stage4_all_symbols_collision_fail_closed_bookkeeping_and_draw_or_guard"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_single_existing_stage4_frozen_file_refused"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_locked_test_disjointness"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-REFTTOOL-CHECKER-BUGS",
+      "phase": "1",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/check_reference_list.py",
+        "Final Project/AI-designed Investment Models/Data Downloads/Reference tools/test_check_reference_list.py"
+      ],
+      "required_unit_tests": [
+        "test_check_reference_list_suite"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "check_reference_list_all_zero"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-TIER1-MASK-AND-CUTOFF-BYPASS",
+      "phase": "1",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_def09_tier1_mask_covers_all_stage4_columns",
+        "test_tier1_unknown_cutoff_raises_value_error"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_unmasked_post_cutoff_tier1_refused"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_tier1_mask_complete"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-TW-TWT49U-FUTURE-LEAK",
+      "phase": "2",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_tw_twt49u_bvps_eps_future_leak_removed"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_twt49u_future_bvps_eps_rejected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_tw_zero_twt49u_bvps_eps"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-TW-CAP-REDUCTION-UNADJUSTED",
+      "phase": "2",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_lock_and_fetch.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage4_scale_up.py"
+      ],
+      "required_unit_tests": [
+        "test_tw_twtauu_twtb8u_cap_reduction_and_unresolved_split_mask"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_unadjusted_tw_cap_reduction_flagged"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_tw_cap_reductions_resolved"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-TW-TWT49U-COMBINED-QXI-CORRUPTION",
+      "phase": "2",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_tw_twt49u_combined_qxi_cash_stock_separation"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_tw_qxi_separation"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-TW-INTRAMONTH-SPLIT-THRESHOLD-AND-VWAP",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_tw_intramonth_split_threshold_vwap_anchor_and_low_turnover"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_tw_targets_and_splits"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-XBRL-PRIORITY-BEFORE-FILED-LEAK",
+      "phase": "2",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_xbrl_earliest_filed_before_priority_idx"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_priority_before_filed_date_detected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_pit_and_filed_date"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-OPTIONB-FILING-LAG-LOOKAHEAD",
+      "phase": "2",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_optionb_strict_pit_filed_date_all_selectors"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_optionb_post_buy_filed_date_rejected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_pit_and_filed_date"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-ASC842-LEASE-DOUBLE-SUBTRACT-AND-DEBT-DOUBLE-COUNT",
+      "phase": "2",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage1.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_asc842_no_double_lease_subtract_and_no_debt_double_count"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_tot_debt_gt_liabilities_detected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_debt_and_lease_invariants"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-CROSS-CURRENCY-PF-AND-BUYBACKS",
+      "phase": "2",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_fpi_cross_currency_public_float_and_buybacks"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_currency_columns"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-TTM-ROW-LEVEL-3M-LEAK",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_ttm_no_3m_flow_fallback"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_ttm_duration_purity"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-SHARE-ISSUANCE-UNADJ-AND-SELFCOMP",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_share_issuance_split_adjusted_and_no_self_compare"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_shares_and_issuance"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-CAPEX-DA-SIGN",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_capex_abs_and_negative_da_guard"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_anomaly_escalation_detector"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-COUNTRY-MAP-DEFAULTS",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_edgar_country_map_codes_and_word_boundaries"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_country_mapping"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-ADR-RATIO-DEAD-CODE",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/units.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_adr_ratio_wired_and_missing_flag"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "audit_all_exit_zero"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-DEFL-CAUSAL-BASE2025-BIAS",
+      "phase": "2",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/deflation_stability.py"
+      ],
+      "required_unit_tests": [
+        "test_fix5_bls_cpi_splice_and_causal_imf_deflation_tier_flag",
+        "test_deflation_causal_base2025_tw_100_and_tier1_causal"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_tier1_h2_2027_weo_leak_detected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_3tier_deflation_and_causal_base2025"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-DEFL-CHAIN-AND-GUARD-BUGS",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/deflation_stability.py"
+      ],
+      "required_unit_tests": [
+        "test_deflation_chain_finite_and_causal_audit_benchmark"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_3tier_deflation_and_causal_base2025"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-MACRO-IMF-ANNUAL-WIPEOUT-AND-CLAMP",
+      "phase": "2",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_macro_imf_annual_lookback_and_unclamped_2026_12"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_macro_annual_and_quarterly_lookback"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-MACRO-OECD-EA19-MISSING-XM",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage4_scale_up.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/stage4_parsers.py"
+      ],
+      "required_unit_tests": [
+        "test_oecd_ea20_to_xm_mapping"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_macro_oecd_cli_honest_availability_and_no_ea19_url"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-STAGE4-DAY2-SOURCES-AND-REDOWNLOAD",
+      "phase": "2",
+      "severity": "CRITICAL",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage4_scale_up.py"
+      ],
+      "required_unit_tests": [
+        "test_stage4_day2_sources_alpha_vantage_isolation_and_no_deleted_specs"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_deleted_macro_spec_in_stage4_rejected"
+      ],
+      "required_cleanroom_checks": [
+        "verify_pipeline_pass"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-FETCH-ERROR-BODY-RESIDUALS-AND-QUOTA-INDEX",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/fetch_guard.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/indexes.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage0.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage1.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_lock_and_fetch.py"
+      ],
+      "required_unit_tests": [
+        "test_fetch_guard_atomic_no_error_html_and_utc_quota_excludes_deleted_raw",
+        "test_detect_us_splits_terminal_bar"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-RETENTION-AND-CLI-HYGIENE",
+      "phase": "2",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/run_data_pipeline.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_partial_retain_no_overwrite_and_cli_explicit_default_precedence"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-PURGED-TB-H1-UNPURGED",
+      "phase": "3",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_eval_purged_tb_h1_boundary_rows_purged"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_unpurged_h1_boundary_row_detected"
+      ],
+      "required_cleanroom_checks": [
+        "cleanroom_scipy_statistical_oracles"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-UNIFIED-BH-STALE-VERDICTS",
+      "phase": "3",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_eval_unified_bh_updates_section74_and_form_dependent"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_scipy_statistical_oracles"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-GRID-BAYES-LOO-VARIANCE",
+      "phase": "3",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_eval_grid_bayes_loo_quadrature_coverage_nominal"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_scipy_statistical_oracles"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-ALTERNATE-RANK-TIE-BIAS",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_eval_alternate_rank_midrank_permutation_invariance"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-EVAL-DECADE-AND-MISS-ECONOMY-FOLD",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py"
+      ],
+      "required_unit_tests": [
+        "test_eval_economy_decade_and_missingness_use_purged_tb_and_2019_2022"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-STRAT-BINARY-SMD-DISJOINT-ZERO",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/stratification.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/precollection_and_ablation_diagnostics.py"
+      ],
+      "required_unit_tests": [
+        "test_binary_smd_disjoint_groups_nonzero_imbalanced"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SCORING-TB-SE-SILENT-FALLBACK-AND-NAN",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/scoring.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/units.py"
+      ],
+      "required_unit_tests": [
+        "test_scoring_time_block_se_fail_closed_and_nan_guards"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-DIAG-ADAPTIVE-SPLIT-RATE-BIAS",
+      "phase": "3",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/precollection_and_ablation_diagnostics.py"
+      ],
+      "required_unit_tests": [
+        "test_diag_adaptive_split_rate_unbiased_and_ifrs_recycled_safe"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "diagnostics_refresh_ok"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-DIAG-SENSITIVITY-AND-ALLOC-BUGS",
+      "phase": "3",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/precollection_and_ablation_diagnostics.py"
+      ],
+      "required_unit_tests": [
+        "test_diag_best_changed_even_median_10kt_unified_shares_and_floor_cap"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "diagnostics_refresh_ok"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-DIAG-CALIBRATION-AND-ABLATION-DEFECTS",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/calibration_diagnostics.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/core/precollection_and_ablation_diagnostics.py"
+      ],
+      "required_unit_tests": [
+        "test_calib_shifted_lognorm_norm_loc_t_sell_month_and_timeblocked_inner_mlp",
+        "test_diag_spearman_and_vif_collinearity"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "diagnostics_refresh_ok"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-TEST-SUITE-TAUTOLOGIES-AND-SKIPS",
+      "phase": "3",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
+      ],
+      "required_unit_tests": [
+        "test_units_fx_adr_splits_and_no_individual_price_stdout",
+        "test_def02_student_t_mle_and_hurdle_integral_oracles",
+        "test_def11_direct_paired_time_block_se_oracle",
+        "test_def13_g1_23_strict_bar_no_mc_slack",
+        "test_welch_goyal_forbidden_columns_mutation_invariant",
+        "test_e2e_synthetic_stage1_stage2_stage3_stage4_segments"
+      ],
+      "required_mutation_tests": [
+        "test_mutation_suite_all_pass_with_require_scientific_stack"
+      ],
+      "required_cleanroom_checks": [
+        "unittest_require_scientific_stack_zero_skips"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-SEC-COMPARATIVE-COLUMN-VINTAGE-POISON",
+      "phase": "4",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_comparative_column_future_concept_not_poisoning_bucket_filed_date"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_companyfacts_pit_and_derived_ratios"
+      ],
+      "status": "verified_done",
+      "notes": "Bucket filed_date = max(fd_pool) dragged 563/4314 SEC rows +1y..+3y from comparative columns on later filings, fixed via orig_filed_date cutoff + s_rank/mc[5] fixes."
+    },
+    {
+      "defect_id": "CODE-SEC-PRE-ASC606-GOODS-REVENUE-GAP",
+      "phase": "4",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_pre_asc606_goods_revenue_tag_and_dual_guard"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_companyfacts_pit_and_derived_ratios"
+      ],
+      "status": "verified_done",
+      "notes": "391 genuine pre-ASC-606 10-K/10-Q filings across 10 US companies used sole us-gaap:SalesRevenueGoodsNet before 2018-01; recovered with fail-closed dual Goods+Services partial-line guard."
+    },
+    {
+      "defect_id": "CODE-CLEANROOM-WHITELIST-AND-ZIP-BLINDSPOT",
+      "phase": "4",
+      "severity": "CRITICAL",
+      "files": [
+        "scratch/phases0_5_verify/independent_phases0_5_verifier.py"
+      ],
+      "required_unit_tests": [
+        "test_cleanroom_primary_key_diff_catches_entries_and_row_drops"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_overall_all_checks_clean"
+      ],
+      "status": "verified_done"
+    },
+    {
+      "defect_id": "CODE-MACRO-BM-KY-BLACKOUT",
+      "phase": "4",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_bm_ky_global_macro_populated_without_us_domestic_fabrication"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_country_mapping"
+      ],
+      "status": "verified_done",
+      "notes": "Caught at Blind Review Gate #2: macro_monthly_panel omitted BM/KY causing 100% macro blackout on 315 Tier-1 / 1,260 Tier-2 rows."
+    },
+    {
+      "defect_id": "CODE-TW-UNRESOLVED-SPLIT-MULTIHORIZON",
+      "phase": "4",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_tw_unresolved_split_and_vwap_buy_anchor_excluded_across_multihorizon"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_tw_targets_and_splits"
+      ],
+      "status": "verified_done",
+      "notes": "Caught at Blind Review Gate #2: 6 unresolved_split months across 5 TW entities were crossed by 446 observed_full_month h=12/36/60 Tier-2 pairs."
+    },
+    {
+      "defect_id": "CODE-SEC-DEBT-EXCEEDS-LIABILITIES",
+      "phase": "4",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_mutation_tot_debt_gt_liabilities_detected"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_debt_and_lease_invariants"
+      ],
+      "status": "verified_done",
+      "notes": "Caught at Blind Review Gate #2 & corroborated on disk: 7 raw rows triggered ltd/std/tot_debt > liabilities or st_debt > liab_current (3 active in net_debt_to_assets / debt_to_assets); enforce 3-part fail-closed accounting guard."
+    },
+    {
+      "defect_id": "CODE-SEC-SHROW-PIT-AND-REV-TTM-GROWTH",
+      "phase": "4",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_align.py"
+      ],
+      "required_unit_tests": [
+        "test_sec_sh_row_strict_pit_no_fallback_to_f_row"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "cleanroom_sec_pit_and_filed_date"
+      ],
+      "status": "verified_done",
+      "notes": "Caught at Blind Review Gate #2: latent f_shares None -> f_row PIT bypass via _UNSET sentinel fix, plus 12m TTM fallback for quarterly revenue_growth_12m."
+    },
+    {
+      "defect_id": "CODE-DIAG-CAL-CLAIMS-STAGE0-HYGIENE",
+      "phase": "4",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/calibration_diagnostics.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage3_evaluate.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/verify_reproducible_claims.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/stages/stage0.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
+      ],
+      "required_unit_tests": [
+        "test_calibration_inner_cal_mask_never_splits_same_month",
+        "test_fetch_guard_atomic_no_error_html_and_utc_quota_excludes_deleted_raw",
+        "test_mutation_deleted_macro_spec_in_stage4_rejected"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "verify_pipeline_pass"
+      ],
+      "status": "verified_done",
+      "notes": "Remove stale MI_INDEX exclusions, enforce calendar-month inner cal split, fix build_opener HTTP test mock, isolate verify-pipeline mutation test, expand stage0 /home/ scan, fix adaptive_verified_zero_split count."
+    },
+    {
+      "defect_id": "CODE-AUDIT-MISSING-BACKUP-FAILOPEN",
+      "phase": "4",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/core/source_mapping_and_sanity_audit.py",
+        "Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py"
+      ],
+      "required_unit_tests": [
+        "test_mutation_compare_missing_backup_dir_fails_closed"
+      ],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [],
+      "status": "verified_done",
+      "notes": "Fail closed with FileNotFoundError when --compare-backups target lacks aligned_tier2_train.tsv instead of silently auditing 0 rows."
+    },
+    {
+      "defect_id": "DOC-SYNC-GROUP-D-10-FILES",
+      "phase": "5",
+      "severity": "MEDIUM",
+      "files": [
+        "Final Project/AI-designed Investment Models/Data pipeline/Replication snapshots/run_records_digest.json",
+        "Final Project/AI-designed Investment Models/Data pipeline/Replication snapshots/REPLICATION_README.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Defect_Audit_and_Verification_Register.md",
+        "Final Project/AI-designed Investment Models/Data collection plan/Data collection plan, fourth version, proposed 2026-12-10.md",
+        "Final Project/AI-designed Investment Models/Data collection plan/README.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Stage4_OptionE1_Mitigation_and_Status_Tracker.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Stage2_Research_Register.md",
+        "Final Project/AI-designed Investment Models/Data Sources.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv",
+        "Final Project/AI-designed Investment Models/Data pipeline/Verified_API_Endpoints_and_Docs.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/G1_19_and_G1_21_Methodology_and_Assumption_Audit.md",
+        "Final Project/AI-designed Investment Models/Data pipeline/Audit_098ce9c_Revalidation_and_Mitigation_Plan.md",
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md",
+        "Final Project/AI-designed Investment Models/Log of analysis and data processing decisions, begun 2026-12-07.md"
+      ],
+      "required_unit_tests": [],
+      "required_mutation_tests": [
+        "test_mutation_l88_or_home_path_leak_blocked"
+      ],
+      "required_cleanroom_checks": [
+        "check_reference_list_all_zero",
+        "privacy_path_leak_scan",
+        "build_catalog_check"
+      ],
+      "status": "verified_done",
+      "verified_phase": "5"
+    },
+    {
+      "defect_id": "HELPER-PASS2-CTRL-AND-DOCS",
+      "phase": "5",
+      "severity": "HIGH",
+      "files": [
+        "Final Project/AI-designed Investment Models/Agent_Governance_and_Quality_Gates.md",
+        ".claude/rules/ai_investment_models_governance.md",
+        ".agents/rules/ai_investment_models_governance.md"
+      ],
+      "required_unit_tests": [],
+      "required_mutation_tests": [],
+      "required_cleanroom_checks": [
+        "check_helper_files_6_agreeing_6",
+        "privacy_path_leak_scan",
+        "verify_pipeline_pass"
+      ],
+      "status": "verified_done",
+      "notes": "Post-verification re-audit & final sync of agent-control + doc helpers after Phase 4 & Blind Review #2.",
+      "verified_phase": "5"
+    }
+  ],
+  "starting_plan_contract": {
+    "source_user_mandates": [
+      "Apply all fixes provably necessary or corroborated by observable objects.",
+      "Adapt fix plans when new empirical data or test discoveries revise root causes.",
+      "Execute fixes in optimal chronological order (Phases 0 -> 5), verify each fix and guard against regressions.",
+      "At verified checkpoints (after test batteries finish and defect statuses or root causes change) AND after final verification, synchronize helper files (agent-control rules, governance, plan, data source/API docs, defect register, tracking state).",
+      "After all fixes pass, evaluate whether additional comprehensive regression/bug checks are warranted.",
+      "Commit all fix and verification artifacts locally (NO git push), then delete only verified one-time/redundant files while strictly protecting non-recoverable/scarce data (Alpha Vantage, TWSE corporate actions, 86/86 protected backups, frozen locks), verify post-delete invariance, and commit the deletion locally (NO git push)."
+    ],
+    "intact_phase_sequence": [
+      "Phase 0 & 0.5: Baseline snapshot before_7aac4e0 + Pass-1 helper/governance sync",
+      "Phase 1 + Gate #1: Auditor, gate, lock, Tier-1 mask, cross-side all_symbols, ref-tool fixes + Blind Review #1",
+      "Phase 2 + Checkpoint Sync: TWSE corporate actions/valuations, SEC PIT/ASC842/currency/TTM/country/ADR, causal deflation/macro/OECD, Stage 4/fetch/CLI hygiene + live checkpoint doc sync",
+      "Phase 3 + Checkpoint Sync: Statistical evaluation (purged TB, BH/BY post-pass, grid Bayes LOO, mid-rank, economy fold), scoring/stratification/units, diagnostics/ablation/MLP, fail-closed test oracles + live checkpoint doc sync",
+      "Phase 4: Canonical gate1_parameters_v3.json rebuild, replay-run --strict, diagnostics/claims/sanity 3-way audit, zero-import clean-room verifier, Blind Review #2, extra checks evaluation",
+      "Phase 5: Final Pass-2 helper/doc sync + 14 Group-D files + local Commit #1 + safe cleanup + post-delete invariance verification + local Commit #2 (no push)"
+    ]
+  },
+  "checkpoint_history": [
+    {
+      "checkpoint": "phase1_complete_plus_blind_review_1",
+      "timestamp": "2026-12-15T21:40:00+08:00",
+      "counts": {
+        "unit_tests": "119/119 OK (0 skips)",
+        "ref_tests": "19-25/25 OK",
+        "verify_pipeline": "29/29 PASS",
+        "build_catalog": "127/127 OK"
+      },
+      "defects_verified_clean": 10
+    },
+    {
+      "checkpoint": "phase2_complete_checkpoint_sync",
+      "timestamp": "2026-12-15T22:35:00+08:00",
+      "counts": {
+        "twse_corp_action_fetches": "265/265 OK (0 err, 0 AV)",
+        "unit_tests": "148/148 OK (0 skips, 37.721s)",
+        "verify_pipeline": "29/29 PASS",
+        "build_catalog": "127/127 OK",
+        "pycache_count": 0
+      },
+      "defects_verified_clean": 20,
+      "revised_root_causes": [
+        "OECD DSD_STES@DF_CLI,4.1 is the sole CLI dataflow and returns HTTP 404 / zero MEASURE=LI rows for EA19, EA20, CHE, ISR (only BCICP/CCICP exist); UK-bearing G4E rejected to avoid currency conflation, leaving XM/CH/IL honestly null.",
+        "SEC Reg S-K Item 10(f) dei:EntityPublicFloat is measured at Q2-end (~8-9m before 10-K filing), requiring max_stale_months=24 alongside strict PIT filed_date <= buy_month-31 to avoid Jan-Feb blackouts without look-ahead.",
+        "TWTAUU detail key format in live TWSE JSON is 'code  ,YYYYMMDD' and TWT49UDetail 'C. (\u6709\u511f) \u73fe\u91d1\u589e\u8cc7' is numeric shares/amount rather than '\u6709'/'\u7121'.",
+        "Alpha Vantage 'Information'/'Note' quota/API notices are atomically discarded without writing stub *_splits.json, whereas 'Error Message' keeps adaptive_provider_error_or_notice_skip_splits -> 'provider_no_data'.",
+        "run_data_pipeline.py tracks _max_us_companies_explicit so fetch-batch-1 default max_us_companies=9 does not throttle Stage 4 scale-up-fetch (12 / 18)."
+      ]
+    },
+    {
+      "checkpoint": "phase3_complete_checkpoint_sync",
+      "timestamp": "2026-12-15T23:07:26+08:00",
+      "counts": {
+        "unit_tests": "165/165 OK (0 skips, 131.745s)",
+        "verify_pipeline": "29/29 PASS",
+        "build_catalog": "127/127 OK",
+        "pycache_count": 0
+      },
+      "defects_verified_clean": 41,
+      "cumulative_clean_including_phase05_helpers": 42,
+      "total_tracked_defects": 45,
+      "revised_root_causes": [
+        "Synthetic E2E positive-control fixture must assign per-company AR(1) volatility regimes so cross-company reassignment destroys within-company lag1_w_gap persistence without lowering production DEFAULT_N1_PLACEBO/DEFAULT_MIN_N_TOTAL_PLACEBO.",
+        "count_us8_sec_aligned_families_in_window gates self-derived shares_payouts on >= 6m spanned observations or buybacks_cash+shares while excluding short-period 10-KT filings from annual core, preserving sparse single-BS-plus-DEI parity (== 1) while enforcing schema completeness.",
+        "_build_inner_cal_mask aligns MLP validation early-stopping strictly with outer CV mode (purged chronological tail for purged_time_block; company-grouped tail for company_split), shifted_lognormal renormalizes on [0, inf) via logsf(ln(c_shift)), and Normal/Student-t validation fits preserve location parity."
+      ]
+    },
+    {
+      "checkpoint": "phase4_complete_plus_blind_review_2_followup_pass",
+      "timestamp": "2026-12-16T01:21:25+08:00",
+      "counts": {
+        "align_entries_macro_panel_rows": 21362,
+        "sec_debt_exceeds_liabilities_blocked": 3,
+        "verify_pipeline": "29/29 PASS (2026-12-16 01:05:41 +0800)",
+        "replay_run_strict": "0 differences",
+        "source_mapping_contract": "180/180 mapped, 0 unmapped",
+        "before_7aac4e0_comparison": "66 IMPROVED, 437 EQUAL, 545 REGRESSION (0 global macro regressions; all 545 attributable to documented bug-artifact removals)",
+        "calibration_diagnostics": "exit 0 (Anchor Option 1 True var_ratio=0.3672, Student-t=+0.48292, scale_t=+0.94320, ranking_changed=False)",
+        "precollection_diagnostics": "exit 0 (Q1_18 168 cos n_eff=54.61, stage3_us_sec_covered_scope=13 < 15 honest)",
+        "verify_reproducible_claims": "exit 0 (snapshot_replay_match=yes, us_adaptive_splits_skipped=7)",
+        "cleanroom_verifier": "18/18 PASS (0 /home/ leaks, 86/86 protected backups intact)",
+        "unit_tests": "174/174 OK (148.584s, 0 skips)",
+        "blind_review_gate2_followup": "6/6 PASS (bfaa1040-1e79-4704-8464-b07774732bc3)",
+        "pycache_count": 0
+      },
+      "defects_verified_clean": 51
+    }
+  ],
+  "current_phase": "phase_5_pass2_docs_archive_and_cleanup"
+}

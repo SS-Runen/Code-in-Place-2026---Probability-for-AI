@@ -14,6 +14,7 @@ import io
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 specification = importlib.util.spec_from_file_location("check_reference_list", Path(__file__).resolve().with_name("check_reference_list.py"))
@@ -90,13 +91,9 @@ class GoodFile(unittest.TestCase):
             self.assertIn("findings_of\tentry_is_cited\t1\n", output.getvalue())
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(tool.main([str(path), "--list-heading", "Bibliography"]), 2)
-            kept = tool.MOST_BYTES_READ
-            tool.MOST_BYTES_READ = 10
-            try:
+            with unittest.mock.patch.object(tool, "MOST_BYTES_READ", 10):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(tool.main([str(path)]), 2)
-            finally:
-                tool.MOST_BYTES_READ = kept
 
 
 class EachCriterion(unittest.TestCase):
@@ -150,25 +147,70 @@ class EachCriterion(unittest.TestCase):
         self.assertIn("identifier_form", criteria_of(GOOD.replace("*Paper*. arXiv. https://doi.org/10.48550/arXiv.2201.01234", "*Paper*. arXiv. doi:10.48550/arXiv.2201.01234")))
         for wrong in ("10.48550/arXiv.2201.1234", "10.48550/arXiv.2213.01234", "10.48550/arXiv.1412.01234", "1234/abc"):
             self.assertEqual(tool.findings_of_identifiers("https://doi.org/" + wrong) != [], True, msg=wrong)
-        for right in ("10.48550/arXiv.2201.01234", "10.48550/arXiv.1412.1234", "10.5281/zenodo.123", "10.1002/(SICI)1097-4571(199205)43:4<284::AID-ASI3>3.0.CO;2-0"[:22]):
+        for right in ("10.48550/arXiv.2201.01234", "10.48550/arXiv.1412.1234", "10.5281/zenodo.123", "10.1002/(SICI)1097-4571(199205)43:4<284::AID-ASI3>3.0.CO;2-0"):
             self.assertEqual(tool.findings_of_identifiers("https://doi.org/" + right), [], msg=right)
         self.assertEqual(tool.findings_of_identifiers("https://example.org/page"), [])
 
     def test_retrieval_date_form(self):
         self.assertEqual(criteria_of(GOOD.replace("Retrieved December 7, 2026, from https://example.org/g1", "Retrieved from https://example.org/g1")), ["retrieval_date_form"])
         self.assertEqual(criteria_of(GOOD.replace("Retrieved December 7, 2026, from https://example.org/g2", "Retrieved 7 December 2026, from https://example.org/g2")), ["retrieval_date_form"])
+        self.assertEqual(criteria_of(GOOD.replace("Retrieved December 7, 2026, from https://example.org/g1", "Retrieved February 30, 2026, from https://example.org/g1")), ["retrieval_date_form"])
 
     def test_line_of_the_list_that_is_no_entry(self):
         self.assertEqual(criteria_of(GOOD.replace("- Aa, B. (2020). *Title one*.", "- Aa, B. 2020. *Title one*.")), ["citation_resolves", "entry_form"])
         self.assertEqual(criteria_of(GOOD.replace("- The Team. (2023).", "The Team. (2023).")), ["citation_resolves", "entry_form"])
+        self.assertEqual(criteria_of(GOOD.replace("(2021b, May 3)", "(2021b, February 31)")), ["citation_resolves", "entry_form"])
+        self.assertEqual(criteria_of(GOOD.replace("(2021b, May 3)", "(2021b, Foo 3)")), ["citation_resolves", "entry_form"])
 
     def test_citation_without_link(self):
         self.assertEqual(criteria_of(GOOD.replace("The text cites", "As was shown (Aa, 2020), and (see Group Name, n.d.-a, para. 2), the text cites")), ["citation_without_link"])
 
+    def test_hardened_check_reference_list_bugs(self):
+        # 1. Addressless entry cited with a URL triggers citation_links_to_its_entry
+        no_addr_doc = GOOD.replace("- Group Name. (2019). *Dated page*. https://example.org/g3", "- Group Name. (2019). *Print-only report*. Publisher.")
+        self.assertIn("citation_links_to_its_entry", criteria_of(no_addr_doc))
+
+        # 2. Balanced parens in citation & entry addresses (e.g. Wikipedia/SICI DOIs)
+        paren_doc = (
+            "Cite [Wiki Team, 2020](https://en.wikipedia.org/wiki/Foo_(bar)).\n\n"
+            "## Reference list\n\n"
+            "- Wiki Team. (2020). *Foo (bar)*. Wiki. https://en.wikipedia.org/wiki/Foo_(bar)\n"
+        )
+        found, counts, addrs = findings_of(paren_doc)
+        self.assertEqual(found, [])
+        self.assertEqual(counts["link_citations_read"], 1)
+        self.assertIn("https://en.wikipedia.org/wiki/Foo_(bar)", addrs)
+
+        # 3. Non-adjacent same_author_and_date & Unicode NFKD order & Unicode/multi plain citations without Section/month false positives
+        multi_doc = (
+            "Clean prose (Section 6, 2020) and (May, 2020), vs unlinked (Ávila, 2020; Østergaard, 2021).\n"
+            "Cite [Ávila, 2020](https://example.org/av) and [Østergaard, 2021](https://example.org/os).\n\n"
+            "## Reference list\n\n"
+            "- Ávila, J. (2020). *First*. https://example.org/av\n"
+            "- Østergaard, K. (2021). *Mid*. https://example.org/os\n"
+            "- Ávila, J. (2020). *Dup out of order*. https://example.org/av2\n"
+        )
+        crit = criteria_of(multi_doc)
+        self.assertIn("citation_without_link", crit)
+        self.assertIn("same_author_and_date", crit)
+        self.assertIn("order", crit)
+        self.assertLess(tool.author_sort_text("Ávila, J."), tool.author_sort_text("Østergaard, K."))
+        self.assertLess(tool.author_sort_text("Østergaard, M."), tool.author_sort_text("Sørensen, K."))
+        self.assertEqual(tool.author_sort_text("Østergaard, M."), "ostergaard, m")
+        self.assertEqual(tool.author_sort_text("Sørensen, K."), "sorensen, k")
+
 
 class SmallFunctions(unittest.TestCase):
     def test_count_of_authors(self):
-        for authors, count in (("Aa, B.", 1), ("Bb, C., & Cc, D.", 2), ("Dd, E., Ee, F., & Ff, G.", 3), ("Group Name.", 1), ("Center for X & Scale Y.", 2), ("Aa, B. C., Dd, E.-F., Some Group, . . . Zz, Y.", 3)):
+        for authors, count in (
+            ("Aa, B.", 1),
+            ("Bb, C., & Cc, D.", 2),
+            ("Dd, E., Ee, F., & Ff, G.", 3),
+            ("Group Name.", 1),
+            ("Center for X & Scale Y.", 2),
+            ("AT & T, & Doe, J.", 2),
+            ("Aa, B. C., Dd, E.-F., Some Group, . . . Zz, Y.", 4),
+        ):
             self.assertEqual(tool.count_of_authors(authors), count, msg=authors)
 
     def test_sort_texts(self):
@@ -182,6 +224,8 @@ class SmallFunctions(unittest.TestCase):
 
     def test_without_code_and_list_section(self):
         self.assertEqual(tool.without_code(["a `b` c", "```", "x", "```", "d"]), ["a  c", "", "", "", "d"])
+        self.assertEqual(tool.without_code(["~~~python", "[Fake, 2020](https://x)", "~~~", "````", "```", "````", "``in `tick` line1\nline2``", "end"]), ["", "", "", "", "", "", "\n", "end"])
+        self.assertEqual(tool.without_code(["before ``a `b` c`` after", "multi ``line1", "line2`` end"]), ["before  after", "multi ", " end"])
         self.assertEqual(tool.list_section(["# A", "## Reference list", "- x", "### Sub", "- y", "## Next", "z"], "reference LIST"), (2, 5))
         self.assertIsNone(tool.list_section(["# A"], "Reference list"))
 

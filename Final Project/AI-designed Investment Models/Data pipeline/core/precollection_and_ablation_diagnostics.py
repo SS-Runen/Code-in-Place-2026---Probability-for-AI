@@ -25,6 +25,7 @@ from core.calibration_diagnostics import (
     MAX_MLP_HIDDEN,
     MAX_MLP_ITER,
     _aggregate_cv_model_scores,
+    _build_inner_cal_mask,
     _fit_ols_vector,
     _fit_scale_coupled_student_t_on_train,
     _fit_student_t_residuals_clamped,
@@ -561,14 +562,34 @@ def compute_plan53_empirical_bayes_sh_allocation(
         us_uni = math.fsum(v for k, v in sh_uni_map.items() if "|exchange_group=TW|" not in k)
         max_abs_shift = max(abs(sh_eb_map[s] - sh_uni_map[s]) for s in pool_counts_by_stratum) if pool_counts_by_stratum else 0.0
 
-        # Plan §5.3 constrained floor-30 budget allocation over feasible strata
-        budget_eff = float(max(0, int(total_budget)))
+        # Plan §5.3 constrained floor-30 budget allocation over feasible strata (waterfilling capped at stratum pool N_h)
+        max_pool_total = float(sum(active_pool.values()))
+        budget_eff = min(float(max(0, int(total_budget))), max_pool_total) if max_pool_total > 0.0 else 0.0
         if budget_eff >= float(min_budget_all_floor) and min_budget_all_floor > 0:
+            floor_alloc = {sid: float(floor_by_sid.get(sid, 0)) for sid in sorted(pool_counts_by_stratum)}
             rem_b = budget_eff - float(min_budget_all_floor)
-            floor_alloc = {sid: float(floor_by_sid.get(sid, 0)) + rem_b * sh_eb_map[sid] for sid in sorted(pool_counts_by_stratum)}
+            while rem_b > 1e-9:
+                uncapped = [sid for sid in sorted(active_pool) if floor_alloc[sid] + 1e-12 < float(active_pool[sid])]
+                if not uncapped:
+                    break
+                w_sum = math.fsum(sh_eb_map[sid] for sid in uncapped)
+                if w_sum <= 0.0:
+                    deltas = {sid: rem_b / len(uncapped) for sid in uncapped}
+                else:
+                    deltas = {sid: rem_b * (sh_eb_map[sid] / w_sum) for sid in uncapped}
+                overflow = 0.0
+                for sid in uncapped:
+                    cap_s = float(active_pool[sid])
+                    proposed = floor_alloc[sid] + deltas[sid]
+                    if proposed >= cap_s:
+                        overflow += proposed - cap_s
+                        floor_alloc[sid] = cap_s
+                    else:
+                        floor_alloc[sid] = proposed
+                rem_b = overflow
         else:
             f_scale = (budget_eff / float(min_budget_all_floor)) if min_budget_all_floor > 0 else 0.0
-            floor_alloc = {sid: float(floor_by_sid.get(sid, 0)) * f_scale for sid in sorted(pool_counts_by_stratum)}
+            floor_alloc = {sid: min(float(active_pool.get(sid, 0)), float(floor_by_sid.get(sid, 0)) * f_scale) for sid in sorted(pool_counts_by_stratum)}
         tot_floor_alloc = math.fsum(floor_alloc.values()) or 1.0
         us_floor = math.fsum(v for k, v in floor_alloc.items() if "|exchange_group=TW|" not in k) / tot_floor_alloc
 
@@ -580,10 +601,12 @@ def compute_plan53_empirical_bayes_sh_allocation(
             "max_abs_stratum_share_shift": round(max_abs_shift, 6),
             "floor30_constrained_allocation": {
                 "total_budget": int(total_budget),
+                "effective_capped_budget": round(budget_eff, 4),
                 "min_stratum_floor": int(min_stratum_floor),
                 "min_budget_for_all_strata_floor": min_budget_all_floor,
                 "budget_meets_all_floors": budget_eff >= float(min_budget_all_floor),
                 "n_strata_meeting_floor30": sum(1 for sid, v in floor_alloc.items() if v + 1e-9 >= float(min_stratum_floor)),
+                "n_strata_capped_at_pool": sum(1 for sid, nh in active_pool.items() if floor_alloc.get(sid, 0.0) + 1e-9 >= float(nh)),
                 "us_target_share_floor30": round(us_floor, 6),
                 "tw_target_share_floor30": round(1.0 - us_floor, 6),
             },
@@ -984,13 +1007,18 @@ def run_stratum_targeting_and_balance_audit(ctx):
             p_frm = sum(frm_f) / len(frm_f)
             smd_unw = compute_binary_smd(obs_f, frm_f)
             denom_ipw = math.sqrt(0.5 * (p_ipw * (1.0 - p_ipw) + p_frm * (1.0 - p_frm)))
-            smd_ipw = ((p_ipw - p_frm) / denom_ipw) if denom_ipw > 0.0 else 0.0
+            if denom_ipw > 0.0:
+                smd_ipw = (p_ipw - p_frm) / denom_ipw
+            elif p_ipw == p_frm:
+                smd_ipw = 0.0
+            else:
+                smd_ipw = math.copysign(math.inf, p_ipw - p_frm)
             q1_vs_frame_smd[attr] = {
                 "open_q1_unweighted_share": round(p_unw, 4),
                 "open_q1_ipw_3a_share": round(p_ipw, 4),
                 "feasible_frame_3a_share": round(p_frm, 4),
-                "smd_unweighted": round(smd_unw, 4),
-                "smd_ipw_3a": round(smd_ipw, 4),
+                "smd_unweighted": round(smd_unw, 4) if math.isfinite(smd_unw) else smd_unw,
+                "smd_ipw_3a": round(smd_ipw, 4) if math.isfinite(smd_ipw) else smd_ipw,
                 "imbalanced_unweighted_gt_0_1": abs(smd_unw) > 0.1,
                 "imbalanced_ipw_gt_0_1": abs(smd_ipw) > 0.1,
             }
@@ -1084,14 +1112,60 @@ if _MISSING_US8_ALIGNED_COLS:
     raise ValueError(f"US8_SEC_ALIGNED_FAMILIES schema drift vs ALIGNED_TIER2_COLUMNS: {_MISSING_US8_ALIGNED_COLS}")
 
 
+_XBRL_SPLIT_TAG_TOKENS = (
+    "StockSplit",
+    "ReverseStockSplit",
+    "ShareSplit",
+    "SplitOfShares",
+    "SubdivisionOfShares",
+    "ConsolidationOfShares",
+)
+
+
+def _has_xbrl_split_hint(cdoc):
+    """Detects XBRL stock-split tags across us-gaap, ifrs-full, and any taxonomy map present in `companyfacts` JSON. Pure function."""
+    facts = (cdoc or {}).get("facts") or {}
+    if not isinstance(facts, dict):
+        return False
+    seen = set()
+    for tax in ("us-gaap", "ifrs-full"):
+        tmap = facts.get(tax)
+        seen.add(tax)
+        if isinstance(tmap, dict):
+            if any(any(tok in str(tag) for tok in _XBRL_SPLIT_TAG_TOKENS) for tag in tmap):
+                return True
+    for tax, tmap in facts.items():
+        if tax in seen or not isinstance(tmap, dict):
+            continue
+        if any(any(tok in str(tag) for tok in _XBRL_SPLIT_TAG_TOKENS) for tag in tmap):
+            return True
+    return False
+
+
+def _exact_median(vals):
+    """Returns exact arithmetic median handling even and odd sample counts cleanly. Pure function."""
+    s = sorted(float(x) for x in vals)
+    if not s:
+        return 0.0
+    m = len(s) // 2
+    if len(s) % 2 == 1:
+        return s[m]
+    return 0.5 * (s[m - 1] + s[m])
+
+
 def count_us8_sec_aligned_families_in_window(sub_recs):
-    """Evaluates how many of the 8 canonical aligned SEC feature families (`US8_SEC_ALIGNED_FAMILIES`) are genuinely computable from an entity's in-window `sec_fundamentals` records without raw-only OR fallbacks. Pure function."""
+    """Evaluates how many of the 8 canonical aligned SEC feature families (`US8_SEC_ALIGNED_FAMILIES`) are genuinely computable from an entity's in-window `sec_fundamentals` records without short-period `10-KT` false positives or ununified share mismatches. Pure function."""
     core_recs = [
         r for r in (sub_recs or ())
         if r.get("record_kind") == "core_statement"
         or (not r.get("record_kind") and any(r.get(c) not in (None, "") for c in ("assets", "equity", "revenue", "net_income")))
     ]
-    ann_core = [r for r in core_recs if r.get("form") in SEC_ANNUAL_FORMS]
+    ann_core = [
+        r for r in core_recs
+        if r.get("form") in SEC_ANNUAL_FORMS
+        and r.get("flow_duration_basis", "12m_annual") in ("", "12m_annual")
+        and r.get("form_bucket", "annual") in ("", "annual")
+    ]
     sh_recs = []
     for r in (sub_recs or ()):
         if "sec_xbrl_shares_scale_anomaly" in str(r.get("incalculable_reason") or ""):
@@ -1119,15 +1193,27 @@ def count_us8_sec_aligned_families_in_window(sub_recs):
         1 for r in core_recs
         if any(r.get(c) not in (None, "") for c in ("roa", "roe", "operating_margin", "gross_profitability"))
     )
+    sh_months = []
+    for r in sh_recs:
+        pe_m = str(r.get("period_end_month") or r.get("period_end") or "").strip()[:7]
+        if len(pe_m) == 7 and pe_m[4] == "-" and pe_m[:4].isdigit() and pe_m[5:7].isdigit():
+            sh_months.append(int(pe_m[:4]) * 12 + (int(pe_m[5:7]) - 1))
+    has_two_unified_shares = (
+        (len(sh_months) >= 2 and (max(sh_months) - min(sh_months)) >= 6)
+        or (len(sh_recs) >= 2 and len(sh_months) < 2)
+    )
     checks = {
         "profitability": prof_n >= 1,
         "cash_flow": (
             any(r.get("fcf_to_assets") not in (None, "") or r.get("accruals_to_assets") not in (None, "") for r in core_recs)
-            or any(
-                r.get("operating_cash_flow") not in (None, "")
-                and r.get("capex") not in (None, "")
-                and "currency_mismatch_in_ratio" not in str(r.get("incalculable_reason") or "")
-                for r in ann_core
+            or (
+                len(sh_recs) >= 1
+                and any(
+                    r.get("operating_cash_flow") not in (None, "")
+                    and r.get("capex") not in (None, "")
+                    and "currency_mismatch_in_ratio" not in str(r.get("incalculable_reason") or "")
+                    for r in ann_core
+                )
             )
         ),
         "leverage_liquidity": any(
@@ -1140,8 +1226,8 @@ def count_us8_sec_aligned_families_in_window(sub_recs):
         ),
         "shares_payouts": (
             any(r.get("share_issuance_12m") not in (None, "") for r in (sub_recs or ()))
-            or any(r.get("buybacks_cash") not in (None, "") for r in ann_core)
-            or len(sh_recs) >= 2
+            or (len(sh_recs) >= 1 and any(r.get("buybacks_cash") not in (None, "") for r in ann_core))
+            or has_two_unified_shares
         ),
         "valuation_book": has_pos_eq and len(sh_recs) >= 1,
         "efficiency": any(r.get("asset_turnover") not in (None, "") for r in core_recs),
@@ -1390,10 +1476,10 @@ def evaluate_multiquadrant_guardrailed_targeting(
             q: {
                 "n_us_h1_rows": q_us_rows[q],
                 "median_family_row_nonmissing_pct": round(
-                    sorted(
+                    _exact_median([
                         round(100.0 * q_us_fam_hits[q][fam] / max(1, q_us_rows[q]), 2)
                         for fam, _ in US8_SEC_ALIGNED_FAMILIES
-                    )[len(US8_SEC_ALIGNED_FAMILIES) // 2],
+                    ]),
                     2,
                 ),
                 "families": {
@@ -1478,8 +1564,7 @@ def evaluate_multiquadrant_guardrailed_targeting(
         if cf_zip is not None and fn and fn in cf_names:
             try:
                 cdoc = json.loads(cf_zip.read(fn))
-                gaap = (cdoc.get("facts") or {}).get("us-gaap") or {}
-                has_split_tag = any("StockSplit" in tag or "ReverseStockSplit" in tag for tag in gaap)
+                has_split_tag = _has_xbrl_split_hint(cdoc)
                 recs, _ = parse_sec_companyfacts_for_entity(eid, cik_raw.zfill(10), cdoc)
                 jx_r = str(row.get("jurisdiction_exchange") or "US").strip().upper()
                 floor_ym = "2004-02" if jx_r == "TW" else "2000-02"
@@ -1508,43 +1593,74 @@ def evaluate_multiquadrant_guardrailed_targeting(
         return fams_by_q, iso2
 
     try:
-        # Empirical split rate and XBRL StockSplit hint confusion matrix strictly from open train_company files (zero locked_test access)
+        # Empirical split rate and XBRL split hint confusion matrix strictly from non-recycled open train_company files (zero locked_test access, unbiased across adaptively skipped SPLITS)
         av_dir = raw / "stage3_prices" / "av_us"
-        train_us_syms = sorted(
-            {
-                str(r.get("primary_symbol") or "").strip().upper()
-                for r in em_full
-                if r.get("side") == "train_company" and r.get("jurisdiction_exchange") == "US" and r.get("primary_symbol")
-            }
-        )
-        sym_to_em_us = {
-            str(r.get("primary_symbol") or "").strip().upper(): r
-            for r in em_full
-            if r.get("side") == "train_company" and r.get("jurisdiction_exchange") == "US" and r.get("primary_symbol")
-        }
-        sp_tp = sp_fp = sp_tn = sp_fn = n_tr_sp_checked = n_tr_has_splits = 0
-        for sym_u in train_us_syms:
-            sp_p = av_dir / f"{sym_u}_splits.json"
-            if not sp_p.is_file():
+        reused = find_reused_primary_symbols(em_full)
+        train_us_rows = []
+        seen_eids_split = set()
+        for r in em_full:
+            if r.get("side") != "train_company" or r.get("jurisdiction_exchange") != "US":
                 continue
-            try:
-                sp_doc = json.loads(sp_p.read_text(encoding="utf-8"))
-                has_actual_split = bool(sp_doc.get("data"))
-            except (OSError, ValueError):
+            sym_u = str(r.get("primary_symbol") or "").strip().upper()
+            if not sym_u or ("US", sym_u) in reused:
+                continue
+            eid_u = r["entity_id"]
+            if eid_u not in seen_eids_split:
+                seen_eids_split.add(eid_u)
+                train_us_rows.append((sym_u, r))
+        train_us_rows.sort(key=lambda kv: (kv[0], kv[1]["entity_id"]))
+        n_excl_recycled = sum(
+            1
+            for r in em_full
+            if r.get("side") == "train_company"
+            and r.get("jurisdiction_exchange") == "US"
+            and str(r.get("primary_symbol") or "").strip().upper()
+            and ("US", str(r.get("primary_symbol") or "").strip().upper()) in reused
+        )
+        sp_tp = sp_fp = sp_tn = sp_fn = n_tr_sp_checked = n_tr_has_splits = n_adaptively_inferred = 0
+        for sym_u, em_r in train_us_rows:
+            sp_p = av_dir / f"{sym_u}_splits.json"
+            ma_p = av_dir / f"{sym_u}_monthly_adj.json"
+            has_actual_split = None
+            if sp_p.is_file():
+                try:
+                    sp_doc = json.loads(sp_p.read_text(encoding="utf-8"))
+                    if isinstance(sp_doc.get("data"), list):
+                        has_actual_split = bool(sp_doc["data"])
+                except (OSError, ValueError):
+                    has_actual_split = None
+            if has_actual_split is None and ma_p.is_file():
+                try:
+                    ma_doc = json.loads(ma_p.read_text(encoding="utf-8"))
+                    ts_ma = ma_doc.get("Monthly Adjusted Time Series") or {}
+                    if isinstance(ts_ma, dict) and ts_ma:
+                        has_actual_split = False
+                        for bar in ts_ma.values():
+                            if isinstance(bar, dict):
+                                sc_raw = bar.get("8. split coefficient")
+                                if sc_raw not in (None, ""):
+                                    try:
+                                        if abs(float(sc_raw) - 1.0) > 1e-6:
+                                            has_actual_split = True
+                                            break
+                                    except (TypeError, ValueError):
+                                        pass
+                        n_adaptively_inferred += 1
+                except (OSError, ValueError):
+                    has_actual_split = None
+            if has_actual_split is None:
                 continue
             n_tr_sp_checked += 1
             if has_actual_split:
                 n_tr_has_splits += 1
-            em_r = sym_to_em_us.get(sym_u)
             hint_pred = False
-            if em_r and cf_zip is not None:
+            if cf_zip is not None:
                 cik_r = str(em_r.get("sec_cik") or "").strip()
                 fn_c = f"CIK{cik_r.zfill(10)}.json" if cik_r.isdigit() else ""
                 if fn_c in cf_names:
                     try:
                         cd = json.loads(cf_zip.read(fn_c))
-                        gaap_d = (cd.get("facts") or {}).get("us-gaap") or {}
-                        hint_pred = any("StockSplit" in tag or "ReverseStockSplit" in tag for tag in gaap_d)
+                        hint_pred = _has_xbrl_split_hint(cd)
                     except (OSError, ValueError):
                         hint_pred = False
             if hint_pred and has_actual_split:
@@ -1570,6 +1686,8 @@ def evaluate_multiquadrant_guardrailed_targeting(
         empirical_split_quota_model = {
             "n_open_us_train_split_checked": n_tr_sp_checked,
             "n_with_observed_splits": n_tr_has_splits,
+            "n_adaptively_inferred_without_splits_file": n_adaptively_inferred,
+            "n_excluded_recycled_symbols": n_excl_recycled,
             "empirical_split_rate": round(emp_split_rate, 4),
             "wilson_95pct_ci": wilson_ci,
             "xbrl_stock_split_hint_confusion": {
@@ -1628,7 +1746,6 @@ def evaluate_multiquadrant_guardrailed_targeting(
             day2_meta["top24_non_s00_prefixes"] = sorted(day2_non_s00_set)
 
         # Group ALL unfetched US train candidates by stratum using exact Stage 4 sort order
-        reused = find_reused_primary_symbols(em_full)
         by_stratum_unfetched = {}
         sid_by_prefix = {}
         for r in nested_rows:
@@ -2206,9 +2323,67 @@ def _compute_quantiles_p01_p50_p99(vals):
     return float(q1), float(q50), float(q99)
 
 
-def run_feature_redundancy_and_missingness_audit(ctx):
-    """Suite C (Audit §6 Check 5, strictly non-peeking on Q1 h=1): computes p01/p50/p99 feature coverage, identifies collinear pairs (|r| >= 0.90), tests Plan §7.2 binary missingness indicators, and checks primary-vs-alternate form stability on the two already-benchmarked families. Pure given context."""
+def _compute_group_vif_audit(rows, group_specs, *, min_complete=100):
+    """Computes Variance Inflation Factors (VIF = 1 / (1 - R^2)) across multi-column feature groups and global complete-case macro panels to catch multi-way collinearity beyond pairwise |r|. Pure function."""
     np, _, _, _ = _require_scientific_stack()
+    out = []
+    for gid, cols in group_specs:
+        c_list = list(dict.fromkeys(str(c) for c in cols))
+        if len(c_list) < 2:
+            continue
+        mat_rows = []
+        for r in rows:
+            vals = [_parse_float_opt(r.get(c)) for c in c_list]
+            if all(v is not None for v in vals):
+                mat_rows.append(vals)
+        if len(mat_rows) < int(min_complete):
+            continue
+        X = np.asarray(mat_rows, dtype=np.float64)
+        means = np.mean(X, axis=0)
+        sds = np.std(X, axis=0)
+        keep_mask = sds > 1e-12
+        active_cols = [c for c, ok in zip(c_list, keep_mask) if ok]
+        if len(active_cols) < 2:
+            continue
+        Z = (X[:, keep_mask] - means[keep_mask][None, :]) / sds[keep_mask][None, :]
+        p_act = Z.shape[1]
+        vifs = {}
+        max_vif = 0.0
+        exact_cols = []
+        for j in range(p_act):
+            y_j = Z[:, j]
+            X_oth = np.delete(Z, j, axis=1)
+            A_oth = np.column_stack([np.ones(Z.shape[0], dtype=np.float64), X_oth])
+            coef, _, _, _ = np.linalg.lstsq(A_oth, y_j, rcond=None)
+            res_j = y_j - (A_oth @ coef)
+            tss_j = float(np.sum((y_j - float(np.mean(y_j))) ** 2))
+            rss_j = float(np.sum(res_j * res_j))
+            one_minus_r2 = (rss_j / tss_j) if tss_j > 1e-18 else 0.0
+            if one_minus_r2 <= 1e-12:
+                vif_j = 1e12
+                exact_cols.append(active_cols[j])
+            else:
+                vif_j = 1.0 / one_minus_r2
+            vifs[active_cols[j]] = round(vif_j, 4)
+            if vif_j > max_vif:
+                max_vif = vif_j
+        out.append({
+            "group_id": gid,
+            "n_complete_rows": int(Z.shape[0]),
+            "columns": active_cols,
+            "vif_by_column": vifs,
+            "max_vif": round(max_vif, 4),
+            "has_vif_ge_5": max_vif >= 5.0,
+            "has_vif_ge_10": max_vif >= 10.0,
+            "exact_collinear_columns": exact_cols,
+        })
+    out.sort(key=lambda d: (-d["max_vif"], d["group_id"]))
+    return out
+
+
+def run_feature_redundancy_and_missingness_audit(ctx, *, min_corr_overlap=100):
+    """Suite C (Audit §6 Check 5, strictly non-peeking on Q1 h=1): computes p01/p50/p99 feature coverage, identifies collinear pairs under BOTH Pearson and Spearman (|r| >= 0.90) plus multi-way VIF diagnostics, tests Plan §7.2 binary missingness indicators, and checks primary-vs-alternate form stability on the two already-benchmarked families. Pure given context."""
+    np, sp_stats, _, _ = _require_scientific_stack()
     rows = ctx["t2_h1_rows"]
     em_rows = ctx["entity_master_rows"]
     em_161 = _build_em_161_pool(em_rows)
@@ -2258,17 +2433,18 @@ def run_feature_redundancy_and_missingness_audit(ctx):
             col_names.append(c)
             col_vecs.append(arr)
 
-    # Pairwise Pearson correlations (strictly non-peeking, n_overlap >= 100)
+    # Pairwise Pearson and Spearman correlations plus multi-way VIF collinearity (strictly non-peeking, n_overlap >= min_corr_overlap)
     M = np.column_stack(col_vecs) if col_vecs else np.zeros((n_rows, 0), dtype=np.float64)
     k_cols = len(col_names)
     high_corr_pairs = []
+    high_spearman_pairs = []
     for i in range(k_cols):
         vi = M[:, i]
         fi = np.isfinite(vi)
         for j in range(i + 1, k_cols):
             both = fi & np.isfinite(M[:, j])
             n_b = int(np.sum(both))
-            if n_b < 100:
+            if n_b < int(min_corr_overlap):
                 continue
             xi = vi[both]
             xj = M[both, j]
@@ -2277,15 +2453,44 @@ def run_feature_redundancy_and_missingness_audit(ctx):
             if sdi < 1e-12 or sdj < 1e-12:
                 continue
             r_val = float(np.corrcoef(xi, xj)[0, 1])
+            rho_val = float(sp_stats.spearmanr(xi, xj).statistic)
             if math.isfinite(r_val) and abs(r_val) >= 0.90:
                 high_corr_pairs.append({
                     "col_a": col_names[i],
                     "col_b": col_names[j],
                     "n_overlap": n_b,
                     "pearson_r": r_val,
+                    "spearman_r": rho_val if math.isfinite(rho_val) else None,
                     "abs_r": abs(r_val),
                 })
+            if math.isfinite(rho_val) and abs(rho_val) >= 0.90:
+                high_spearman_pairs.append({
+                    "col_a": col_names[i],
+                    "col_b": col_names[j],
+                    "n_overlap": n_b,
+                    "spearman_r": rho_val,
+                    "pearson_r": r_val if math.isfinite(r_val) else None,
+                    "abs_spearman_r": abs(rho_val),
+                })
     high_corr_pairs.sort(key=lambda d: (-d["abs_r"], d["col_a"], d["col_b"]))
+    high_spearman_pairs.sort(key=lambda d: (-d["abs_spearman_r"], d["col_a"], d["col_b"]))
+
+    vif_groups = []
+    for spec in CANDIDATE_FAMILY_SPECS:
+        if len(spec["columns"]) >= 2:
+            vif_groups.append((f"stage3|{spec['family_id']}", spec["columns"]))
+    for fid_s4, cols_s4, _ in STAGE4_FEATURE_GROUP_SPECS:
+        if len(cols_s4) >= 2:
+            vif_groups.append((f"stage4|{fid_s4}", cols_s4))
+    global_macro_vif_cols = tuple(
+        c for _, cols_s4, lvl_s4 in STAGE4_FEATURE_GROUP_SPECS
+        if lvl_s4 == "economy"
+        for c in cols_s4
+        if c not in ("oecd_cli_index", "tw_fx_deposits_12m_pct", "us_treasury_deficit_outlay_pct")
+    )
+    if len(global_macro_vif_cols) >= 2:
+        vif_groups.append(("stage4_global_macro_overlap", global_macro_vif_cols))
+    collinearity_vif_audit = _compute_group_vif_audit(rows, vif_groups, min_complete=int(min_corr_overlap))
 
     # Plan Section 7.2 binary missingness-indicator diagnostic under Option 2A & 3a vs 3b
     eids = [r["entity_id"] for r in rows]
@@ -2331,6 +2536,8 @@ def run_feature_redundancy_and_missingness_audit(ctx):
         rec_f = {"family_id": fid, "forms": {}}
         for f_mode in ("primary", "alternate"):
             k_idx, X_f, _ = extract_family_dataset(rows, cols, level=lvl, form_mode=f_mode, tier="tier2")
+            if len(k_idx) < 20:
+                continue
             sub = [rows[i] for i in k_idx]
             sub_eids = [r["entity_id"] for r in sub]
             sub_m = np.array([float(r["m_direction"]) for r in sub], dtype=np.float64)
@@ -2358,6 +2565,8 @@ def run_feature_redundancy_and_missingness_audit(ctx):
         "n_numeric_features_profiled": len(col_profiles),
         "feature_profiles": col_profiles,
         "collinear_pairs_abs_r_ge_090": high_corr_pairs,
+        "collinear_pairs_abs_spearman_ge_090": high_spearman_pairs,
+        "collinearity_vif_audit": collinearity_vif_audit,
         "missingness_mechanism_option2a": missingness_results,
         "benchmarked_form_stability_option2a": form_stability,
     }
@@ -2604,14 +2813,9 @@ def _evaluate_ablation_scope(scope_rows, entity_master_rows, em_161, *, master_s
             pits_m["M3_pred_heterosk_hurdle_log_t"].setdefault("arr", []).append(pit_m1a)
             pits_w["M3_pred_heterosk_hurdle_log_t"].append(pit_w_t)
 
-            # 6. M2a / M2b / M2c (5-seed regularized MLP(8, alpha=1.0) runs strictly inside inner 80/20 company split of tr)
+            # 6. M2a / M2b / M2c (5-seed regularized MLP(8, alpha=1.0) runs strictly inside leak-free inner 80/20 split of tr)
             if run_mlps:
-                tr_cos = sorted({eids[int(i)] for i in tr_idxs})
-                val_cos = {c for idx_c, c in enumerate(tr_cos) if (idx_c % 5) == 0}
-                inner_val = np.array([eids[int(i)] in val_cos for i in tr_idxs], dtype=bool)
-                if int(np.sum(inner_val)) < 20 or int(np.sum(~inner_val)) < 40:
-                    inner_val = (np.arange(len(tr_idxs)) % 5) == 0
-                inner_tr = ~inner_val
+                inner_tr, inner_val = _build_inner_cal_mask(split_name, tr_idxs, eids, rows_sub=sub, w_tr=w_tr)
                 Z_itr, m_itr, w_itr = Z_tr[inner_tr], m_tr[inner_tr], w_tr[inner_tr]
                 Z_ival, m_ival, w_ival = Z_tr[inner_val], m_tr[inner_val], w_tr[inner_val]
                 pos_itr, pos_ival = w_itr > 0.0, w_ival > 0.0
@@ -2670,7 +2874,7 @@ def _evaluate_ablation_scope(scope_rows, entity_master_rows, em_161, *, master_s
                     df_2c, loc_2c, sc_2c = _fit_student_t_residuals_clamped(res_m_val)
                     ll_m2c = sp_stats.t.logpdf(m_te - pm_te_mlp, df=df_2c, loc=loc_2c, scale=sc_2c) / LN10
                     pit_m2c = sp_stats.t.cdf(m_te - pm_te_mlp, df=df_2c, loc=loc_2c, scale=sc_2c)
-                    frec_2c = {"te_idxs": te_idxs, "joint_log10": ll_m2c + ll_w_mlp, "m_log10": ll_m2c, "w_log10": ll_w_mlp, "pred_m": pm_te_mlp, "act_m": m_te}
+                    frec_2c = {"te_idxs": te_idxs, "joint_log10": ll_m2c + ll_w_mlp, "m_log10": ll_m2c, "w_log10": ll_w_mlp, "pred_m": pm_te_mlp + loc_2c, "act_m": m_te}
                     mlp_seed_folds["M2c_full_mlp8_homosk"][sd_i].append(frec_2c)
                     if sd_i == 0:
                         fold_preds["M2c_full_mlp8_homosk"].append(frec_2c)
@@ -2943,7 +3147,9 @@ def _run_multihorizon_stability_audit(ctx, em_161):
                 "winner_3a": sel_h_3a["winner_model_id"],
                 "winner_3b": sel_h_3b["winner_model_id"],
                 "strictly_highest_3a": sel_h_3a["diagnostic_strictly_highest_model_id"],
+                "strictly_highest_3b": sel_h_3b["diagnostic_strictly_highest_model_id"],
                 "winner_changed_3a_vs_3b": sel_h_3a["winner_model_id"] != sel_h_3b["winner_model_id"],
+                "best_changed_3a_vs_3b": sel_h_3a["diagnostic_strictly_highest_model_id"] != sel_h_3b["diagnostic_strictly_highest_model_id"],
             }
         out[scope_name] = by_h
     return out
@@ -2988,7 +3194,7 @@ def summarize_option3a_vs_3b_sensitivity(suite_a, suite_c, suite_d):
                     "winner_3a": h_out["winner_3a"],
                     "winner_3b": h_out["winner_3b"],
                     "winner_changed": h_out["winner_changed_3a_vs_3b"],
-                    "best_changed": False,
+                    "best_changed": bool(h_out.get("best_changed_3a_vs_3b", h_out["strictly_highest_3a"] != h_out.get("strictly_highest_3b", h_out["strictly_highest_3a"]))),
                 })
     k3a = suite_a["kish_n_eff_baseline"]["option3a_train_161"]["n_eff_kish"]
     k3b = suite_a["kish_n_eff_baseline"]["option3b_train_211_sensitivity"]["n_eff_kish"]

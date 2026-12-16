@@ -16,25 +16,40 @@ EXCLUDED_REL_DIRS = frozenset({
 
 CATALOG_ROW_PATTERN = re.compile(r"^\|\s*`(Final Project/AI-designed Investment Models/[^`]+)`\s*\|\s*(.*?)\s*\|$", re.M)
 MAX_PY_BYTES_FOR_DOCSTRING = 2_000_000
+LEGACY_DOCSTRING_EXEMPT_FILES = frozenset({
+    "Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_2a_precision_of_the_noise_floor.py",
+    "Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_2b_placebo_and_verdict_rules.py",
+    "Final Project/AI-designed Investment Models/Data collection plan/Checks of the numbers in the plan/plan_check_3_formulas_recomputed.py",
+})
 
 
-def first_docstring_line(py_path):
-    """Extracts the first non-empty line of a Python module docstring via AST (never imports or executes the module); returns '' if absent."""
+def inspect_python_docstring(py_path):
+    """Inspects a Python file's size, UTF-8 decoding, AST syntax, and module docstring without importing/executing it. Returns `(first_line, error_tag)`. Pure given file."""
     path = Path(py_path)
     if path.stat().st_size > MAX_PY_BYTES_FOR_DOCSTRING:
-        return ""
+        return "", f"oversize_py:{path.stat().st_size}>{MAX_PY_BYTES_FOR_DOCSTRING}"
     try:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-    except (SyntaxError, UnicodeDecodeError):
-        return ""
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        return "", f"unicode_error:{exc}"
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as exc:
+        return "", f"syntax_error:line_{exc.lineno}:{exc.msg}"
     doc = ast.get_docstring(tree)
     if not doc:
-        return ""
+        return "", "missing_docstring"
     for line in doc.splitlines():
         stripped = line.strip()
         if stripped:
-            return stripped
-    return ""
+            return stripped, ""
+    return "", "missing_docstring"
+
+
+def first_docstring_line(py_path):
+    """Extracts the first non-empty line of a Python module docstring via AST (never imports or executes the module); returns '' if absent or invalid."""
+    doc_line, _err = inspect_python_docstring(py_path)
+    return doc_line
 
 
 def collect_catalogable_files(repo_root):
@@ -102,10 +117,15 @@ def check_catalog_bijection(repo_root, catalog_path=None):
     missing_from_disk = sorted(cat_files - disk_files)
 
     docstring_mismatches = []
+    docstring_errors = []
     for rel in sorted(disk_files & cat_files):
         if rel.endswith(".py"):
-            expected_line = first_docstring_line(root / rel)
-            if expected_line:
+            expected_line, inspect_err = inspect_python_docstring(root / rel)
+            if inspect_err:
+                if inspect_err == "missing_docstring" and rel in LEGACY_DOCSTRING_EXEMPT_FILES:
+                    continue
+                docstring_errors.append({"path": rel, "error": inspect_err})
+            elif expected_line:
                 norm_expected = _normalize_for_docstring_compare(expected_line)
                 norm_actual = _normalize_for_docstring_compare(entries[rel])
                 if not norm_actual.startswith(norm_expected):
@@ -116,6 +136,7 @@ def check_catalog_bijection(repo_root, catalog_path=None):
         and not missing_from_disk
         and not duplicates
         and not docstring_mismatches
+        and not docstring_errors
     )
     return {
         "ok": ok,
@@ -125,6 +146,7 @@ def check_catalog_bijection(repo_root, catalog_path=None):
         "missing_from_disk": missing_from_disk,
         "duplicates": duplicates,
         "docstring_mismatches": docstring_mismatches,
+        "docstring_errors": docstring_errors,
     }
 
 

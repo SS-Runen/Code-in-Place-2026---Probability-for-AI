@@ -63,7 +63,7 @@ def load_bis_monthly_cpi_index(bis_cpi_zip_path, area_codes, *, return_audit=Fal
                         raw = row.get(col, "").strip()
                         if raw:
                             val = float(raw)
-                            if val > 0.0:
+                            if math.isfinite(val) and val > 0.0:
                                 series[col] = val
                     if result[ref]:
                         audit["duplicate_area_rows"] += 1
@@ -100,7 +100,7 @@ def load_bis_monthly_fx_per_usd(bis_xru_zip_path, area_codes, *, return_audit=Fa
                         raw = row.get(col, "").strip()
                         if raw:
                             val = float(raw)
-                            if val > 0.0:
+                            if math.isfinite(val) and val > 0.0:
                                 series[col] = val
                     if result[ref]:
                         audit["duplicate_area_rows"] += 1
@@ -136,7 +136,12 @@ def load_imf_datamapper_annual(json_path, indicator_code, iso3_codes, *, return_
         parsed = {}
         for yr_str, val in raw_map.items():
             if str(yr_str).isdigit() and val is not None:
-                parsed[int(yr_str)] = float(val)
+                try:
+                    fv = float(val)
+                except (TypeError, ValueError):
+                    continue
+                if math.isfinite(fv):
+                    parsed[int(yr_str)] = fv
         result[iso3] = parsed
     matched = sum(1 for v in result.values() if v)
     audit = {
@@ -184,16 +189,33 @@ def load_dbnomics_series_map(json_path, *, expected_series_code=None, return_aud
 
 
 def build_annual_cpi_index_from_pct_change(pct_change_by_year, base_year=2025):
-    """Chains annual CPI percent changes (IMF WEO PCPIPCH) into an annual price level index normalized to 100.0 at base_year. Pure function."""
+    """Chains annual CPI percent changes (IMF WEO PCPIPCH) into an annual price level index normalized to 100.0 at base_year. Rejects non-finite or <=-100% rates and chains only contiguous years reaching `base_year`. Pure function."""
     if not pct_change_by_year:
         return {}
-    years = sorted(pct_change_by_year)
-    raw_idx = {years[0] - 1: 100.0}
+    clean = {}
+    for yr_k, raw_v in pct_change_by_year.items():
+        try:
+            yr_i = int(yr_k)
+            pct_v = float(raw_v)
+        except (TypeError, ValueError):
+            return {}
+        if not math.isfinite(pct_v) or pct_v <= -100.0:
+            return {}
+        clean[yr_i] = pct_v
+    if base_year not in clean:
+        return {}
+    start_y = base_year
+    while (start_y - 1) in clean:
+        start_y -= 1
+    end_y = base_year
+    while (end_y + 1) in clean:
+        end_y += 1
+    raw_idx = {start_y - 1: 100.0}
     cur = 100.0
-    for yr in years:
-        if yr - 1 not in raw_idx:
-            break
-        cur = cur * (1.0 + pct_change_by_year[yr] / 100.0)
+    for yr in range(start_y, end_y + 1):
+        cur = cur * (1.0 + clean[yr] / 100.0)
+        if not math.isfinite(cur) or cur <= 0.0:
+            return {}
         raw_idx[yr] = cur
     if base_year not in raw_idx or raw_idx[base_year] <= 0.0:
         return {}
@@ -366,23 +388,47 @@ def compute_tiered_real_2025_usd(
     if imf_method_suffix not in ("loglin", "causal"):
         raise ValueError(f"Unsupported imf_method_suffix: {imf_method_suffix!r}")
 
-    amt = float(nominal_local_amount)
+    try:
+        amt = float(nominal_local_amount)
+    except (TypeError, ValueError):
+        return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "non_finite_input", "status_flag": "incalculable"}
     if not math.isfinite(amt):
         return {"value_2025_usd": math.nan, "deflation_tier": "missing", "deflation_method_flag": "non_finite_input", "status_flag": "incalculable"}
 
+    def _pos_finite(v):
+        if v is None:
+            return None
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            return None
+        return fv if (math.isfinite(fv) and fv > 0.0) else None
+
+    us_dm = _pos_finite(us_deflator_monthly)
+    us_db = _pos_finite(us_deflator_base_2025)
+    us_im = _pos_finite(us_imf_cpi_monthly_interp)
+    us_ib = _pos_finite(us_imf_cpi_base_2025)
+    loc_m = _pos_finite(local_cpi_monthly)
+    loc_b = _pos_finite(local_cpi_base_2025)
+    imf_m = _pos_finite(imf_cpi_monthly_interp)
+    imf_b = _pos_finite(imf_cpi_base_2025)
+    fx25 = _pos_finite(fixed_2025_fx_per_usd)
+    ppp25 = _pos_finite(fixed_2025_ppp_per_usd)
+    pfx = _pos_finite(period_fx_per_usd)
+
     if currency == "USD":
-        if us_deflator_monthly and us_deflator_base_2025 and us_deflator_monthly > 0.0 and us_deflator_base_2025 > 0.0:
+        if us_dm is not None and us_db is not None:
             return {
-                "value_2025_usd": amt * (float(us_deflator_base_2025) / float(us_deflator_monthly)),
+                "value_2025_usd": amt * (us_db / us_dm),
                 "deflation_tier": "tier0_usd_native",
                 "deflation_method_flag": "usd_direct_deflator_2025",
                 "status_flag": "ok",
             }
-        u_imf_m = us_imf_cpi_monthly_interp if (us_imf_cpi_monthly_interp and us_imf_cpi_base_2025) else imf_cpi_monthly_interp
-        u_imf_b = us_imf_cpi_base_2025 if (us_imf_cpi_monthly_interp and us_imf_cpi_base_2025) else imf_cpi_base_2025
-        if u_imf_m and u_imf_b and u_imf_m > 0.0 and u_imf_b > 0.0:
+        u_imf_m = us_im if (us_im is not None and us_ib is not None) else imf_m
+        u_imf_b = us_ib if (us_im is not None and us_ib is not None) else imf_b
+        if u_imf_m is not None and u_imf_b is not None:
             return {
-                "value_2025_usd": amt * (float(u_imf_b) / float(u_imf_m)),
+                "value_2025_usd": amt * (u_imf_b / u_imf_m),
                 "deflation_tier": "tier2_imf_cpi_interp",
                 "deflation_method_flag": f"usd_imf_weo_cpi_{imf_method_suffix}_2025",
                 "status_flag": "ok",
@@ -395,20 +441,20 @@ def compute_tiered_real_2025_usd(
     anchor_divisor = None
     anchor_label = ""
     if target_quantity_class == "tradable_financial_level":
-        if fixed_2025_fx_per_usd and fixed_2025_fx_per_usd > 0.0:
-            anchor_divisor = float(fixed_2025_fx_per_usd)
+        if fx25 is not None:
+            anchor_divisor = fx25
             anchor_label = "fixed_2025_market_fx"
     else:
-        if fixed_2025_ppp_per_usd and fixed_2025_ppp_per_usd > 0.0:
-            anchor_divisor = float(fixed_2025_ppp_per_usd)
+        if ppp25 is not None:
+            anchor_divisor = ppp25
             anchor_label = "fixed_2025_imf_ppp"
-        elif fixed_2025_fx_per_usd and fixed_2025_fx_per_usd > 0.0:
-            anchor_divisor = float(fixed_2025_fx_per_usd)
+        elif fx25 is not None:
+            anchor_divisor = fx25
             anchor_label = "fixed_2025_market_fx_ppp_fallback"
 
     # Tier 1: Local monthly BIS WS_LONG_CPI -> fixed 2025 anchor
-    if local_cpi_monthly and local_cpi_base_2025 and anchor_divisor and local_cpi_monthly > 0.0 and local_cpi_base_2025 > 0.0:
-        real_local_2025 = amt * (float(local_cpi_base_2025) / float(local_cpi_monthly))
+    if loc_m is not None and loc_b is not None and anchor_divisor is not None:
+        real_local_2025 = amt * (loc_b / loc_m)
         return {
             "value_2025_usd": real_local_2025 / anchor_divisor,
             "deflation_tier": "tier1_bis_local_cpi",
@@ -417,8 +463,8 @@ def compute_tiered_real_2025_usd(
         }
 
     # Tier 2: IMF WEO PCPIPCH monthly chain -> fixed 2025 anchor (covers TWD where BIS CPI is absent)
-    if imf_cpi_monthly_interp and imf_cpi_base_2025 and anchor_divisor and imf_cpi_monthly_interp > 0.0 and imf_cpi_base_2025 > 0.0:
-        real_local_2025 = amt * (float(imf_cpi_base_2025) / float(imf_cpi_monthly_interp))
+    if imf_m is not None and imf_b is not None and anchor_divisor is not None:
+        real_local_2025 = amt * (imf_b / imf_m)
         return {
             "value_2025_usd": real_local_2025 / anchor_divisor,
             "deflation_tier": "tier2_imf_cpi_interp",
@@ -427,18 +473,18 @@ def compute_tiered_real_2025_usd(
         }
 
     # Tier 3: Fallback period market FX -> nominal USD -> US deflator
-    if period_fx_per_usd and us_deflator_monthly and us_deflator_base_2025 and period_fx_per_usd > 0.0 and us_deflator_monthly > 0.0 and us_deflator_base_2025 > 0.0:
-        nominal_usd = amt / float(period_fx_per_usd)
+    if pfx is not None and us_dm is not None and us_db is not None:
+        nominal_usd = amt / pfx
         return {
-            "value_2025_usd": nominal_usd * (float(us_deflator_base_2025) / float(us_deflator_monthly)),
+            "value_2025_usd": nominal_usd * (us_db / us_dm),
             "deflation_tier": "tier3_fx_then_us_deflator",
             "deflation_method_flag": "period_market_fx_then_us_deflator",
             "status_flag": "ok",
         }
-    if period_fx_per_usd and us_imf_cpi_monthly_interp and us_imf_cpi_base_2025 and period_fx_per_usd > 0.0 and us_imf_cpi_monthly_interp > 0.0 and us_imf_cpi_base_2025 > 0.0:
-        nominal_usd = amt / float(period_fx_per_usd)
+    if pfx is not None and us_im is not None and us_ib is not None:
+        nominal_usd = amt / pfx
         return {
-            "value_2025_usd": nominal_usd * (float(us_imf_cpi_base_2025) / float(us_imf_cpi_monthly_interp)),
+            "value_2025_usd": nominal_usd * (us_ib / us_im),
             "deflation_tier": "tier3_fx_then_us_imf_deflator",
             "deflation_method_flag": "period_market_fx_then_us_imf_deflator",
             "status_flag": "ok",
@@ -618,6 +664,7 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
         c_imf_ppp = {yr: val for yr, val in imf_ppp.get(iso3, {}).items() if yr <= max_yr}
         imf_ann_idx = build_annual_cpi_index_from_pct_change(c_imf_pcp, base_year=base_year)
         imf_mon_interp = expand_annual_index_to_monthly_log_linear(imf_ann_idx, start_ym=start_ym, end_ym=end_ym, max_year=max_yr)
+        imf_mon_causal = expand_annual_index_to_monthly_causal(imf_ann_idx, start_ym=start_ym, end_ym=end_ym, max_year=max_yr)
 
         # Coverage flags
         has_bis_cpi = len([m for m in c_cpi if start_ym <= m <= end_ym]) >= 240
@@ -653,14 +700,16 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             m1_pce_log = {}
             # Method 2a / 2b (Tier 1 BIS CPI or Tier 2 IMF log-linear CPI -> Fixed 2025 FX or PPP)
             m2ab_log = {}
-            # Also test Tier 2 IMF log-linear CPI explicitly AGAINST BIS monthly CPI to measure interpolation error!
+            # Also test Tier 2 IMF log-linear AND causal CPI explicitly AGAINST BIS monthly CPI!
             m2_imf_vs_bis_log = {}
+            m2_imf_causal_vs_bis_log = {}
             # Method 2c: Annual Time-Varying IMF PPPEX (stepped by year) -> US BEA PCE
             m2c_ppp_step_log = {}
             # Method 2c-smooth: Log-linearly interpolated IMF PPPEX -> US BEA PCE
             imf_ppp_interp = expand_annual_index_to_monthly_log_linear(c_imf_ppp, start_ym=start_ym, end_ym=end_ym, max_year=max_yr)
             m2c_ppp_smooth_log = {}
 
+            imf_causal_base = imf_ann_idx.get(base_year)
             for m in sorted(ref_cpi):
                 if not (start_ym <= m <= end_ym):
                     continue
@@ -681,6 +730,9 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
                     if imf_base:
                         val_imf = nom_local * (imf_base / imf_mon_interp[m]) / fx_2025
                         m2_imf_vs_bis_log[m] = math.log(val_imf)
+                if has_bis_cpi and m in imf_mon_causal and imf_causal_base and imf_mon_causal[m] > 0.0 and fx_2025 and fx_2025 > 0.0:
+                    val_imf_c = nom_local * (imf_causal_base / imf_mon_causal[m]) / fx_2025
+                    m2_imf_causal_vs_bis_log[m] = math.log(val_imf_c)
                 if yr in c_imf_ppp and m in bea_pce and c_imf_ppp[yr] > 0.0:
                     val_2c = (nom_local / c_imf_ppp[yr]) * (bea_pce_base_2025 / bea_pce[m])
                     m2c_ppp_step_log[m] = math.log(val_2c)
@@ -695,11 +747,13 @@ def run_full_g1_21_empirical_audit(stage2_raw_dir, start_ym="2000-01", end_ym="2
             m2ab_metrics["note"] = (
                 "Computed directly by deflating the constant-real-value benchmark with local CPI and dividing by fixed 2025 anchor. "
                 "Measures ZERO added Real Exchange Rate (RER) drift relative to local CPI; does NOT measure true local-CPI basket/substitution error "
-                "(e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is inferred from 16 BIS+IMF currencies."
+                "(e.g., 9.12% US CPI-U vs BEA PCE cumulative divergence over 2000-2025). For TWD (no BIS CPI), Tier-2 IMF CPI error is populated dynamically below."
             )
             rec["methods"]["method2ab_local_cpi_fixed_2025_anchor"] = m2ab_metrics
             if m2_imf_vs_bis_log:
                 rec["methods"]["tier2_imf_cpi_loglin_error_vs_bis"] = compute_log_series_distortion_metrics(m2_imf_vs_bis_log)
+            if m2_imf_causal_vs_bis_log:
+                rec["methods"]["tier2_imf_cpi_causal_error_vs_bis"] = compute_log_series_distortion_metrics(m2_imf_causal_vs_bis_log)
             if m2c_ppp_step_log:
                 rec["methods"]["method2c_annual_imf_pppex_step_us_pce"] = compute_log_series_distortion_metrics(m2c_ppp_step_log)
             if m2c_ppp_smooth_log:

@@ -11,6 +11,7 @@ import datetime
 import io
 import json
 import math
+import os
 import shutil
 import sys
 import tempfile
@@ -157,6 +158,15 @@ try:
     HAS_NUMPY_SCIPY = True
 except ImportError:
     HAS_NUMPY_SCIPY = False
+
+
+def setUpModule():
+    """Fails closed when PAI_REQUIRE_SCIENTIFIC_STACK=1 and numpy/scipy/sklearn are unavailable, preventing silent skips."""
+    if os.environ.get("PAI_REQUIRE_SCIENTIFIC_STACK") == "1":
+        import importlib.util
+        missing = [pkg for pkg in ("numpy", "scipy", "sklearn") if importlib.util.find_spec(pkg) is None]
+        if missing or not HAS_NUMPY_SCIPY:
+            raise RuntimeError(f"PAI_REQUIRE_SCIENTIFIC_STACK=1 requires numpy/scipy/sklearn; missing={missing}")
 from stages.stage3_lock_and_fetch import (
     build_calendar_master_rows,
     build_cutoff_safe_model_stratum_id,
@@ -639,13 +649,22 @@ class TestUnitsStreamsAndCatalog(unittest.TestCase):
         self.assertTrue(math.isnan(adr_miss["market_cap"]))
         self.assertEqual(adr_miss["incalculable_reason"], "missing_adr_ratio")
 
-        # Post-cutoff 2-for-1 split invariance
+        # Post-cutoff 2-for-1 split invariance (genuine price halved + shares doubled) & NaN/Inf refusal
         mcap_before = compute_split_invariant_market_cap([{"raw_unadjusted_close": 80.0, "shares_outstanding": 500_000.0}])
-        mcap_after = compute_split_invariant_market_cap([{"raw_unadjusted_close": 80.0, "shares_outstanding": 500_000.0}])
-        self.assertEqual(mcap_before, mcap_after)
+        mcap_after = compute_split_invariant_market_cap([{"raw_unadjusted_close": 40.0, "shares_outstanding": 1_000_000.0}])
+        self.assertAlmostEqual(mcap_before, 40_000_000.0, places=9)
+        self.assertAlmostEqual(mcap_before, mcap_after, places=9)
         self.assertEqual(compute_log_envelope_target(120.0, 96.0, 100.0), compute_log_envelope_target(60.0, 48.0, 50.0))
         with self.assertRaises(UnitValidationError):
             compute_split_invariant_market_cap([{"adj_close": 40.0, "shares_outstanding": 500_000.0}])
+        with self.assertRaises(UnitValidationError):
+            compute_split_invariant_market_cap([{"raw_unadjusted_close": float("nan"), "shares_outstanding": 100.0}])
+        with self.assertRaises(UnitValidationError):
+            convert_amount_to_common_unit(float("inf"), scale="units", chain="1", period_fx_to_common=1.0, common_deflator_period=100.0, common_deflator_base=100.0)
+        with self.assertRaises(UnitValidationError):
+            compute_log_envelope_target(float("inf"), 90.0, 100.0)
+        self.assertEqual(compute_adr_market_cap(float("nan"), 10.0, 100.0)["incalculable_reason"], "invalid_price_or_shares")
+        self.assertEqual(detect_scale_jump_indices([10.0, float("nan"), 11.0, 11_000.0]), [3])
 
         # No individual price values printed on stdout (Section 18 item 8)
         self.assertIn("company_count\t100", format_safe_aggregate_summary({"company_count": 100, "median_score": 0.012}))
@@ -720,6 +739,12 @@ class TestUnitsStreamsAndCatalog(unittest.TestCase):
             fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             fake_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             fake_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+                (fake_paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
+            (fake_paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
+            ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
+            (fake_paths["project_dir"] / ref_rel).parent.mkdir(parents=True, exist_ok=True)
+            (fake_paths["project_dir"] / ref_rel).write_bytes((real_paths["project_dir"] / ref_rel).read_bytes())
 
             c1, out1, err1 = _run_cli(["--segments", "init-workspace"], repo_root=fake_root)
             self.assertEqual(c1, 0, msg=err1)
@@ -1260,9 +1285,9 @@ class TestGate1ScoringDeflationAndStage3Locks(unittest.TestCase):
         self.assertEqual(len(frows), 1)
         self.assertEqual(frows[0]["xbrl_revenue_tag_used"], "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")
         self.assertEqual(frows[0]["assets_ex_rou"], "900.00")
-        self.assertEqual(frows[0]["debt_ex_op_lease"], "210.00")
+        self.assertEqual(frows[0]["debt_ex_op_lease"], "300.00")
         self.assertAlmostEqual(float(frows[0]["debt_to_assets"]), 0.30, places=6)
-        self.assertAlmostEqual(float(frows[0]["debt_ex_op_lease_to_assets_ex_rou"]), 210.0 / 900.0, places=6)
+        self.assertAlmostEqual(float(frows[0]["debt_ex_op_lease_to_assets_ex_rou"]), 300.0 / 900.0, places=6)
         self.assertEqual(add_months("2018-12", 60), "2023-12")
 
     def test_run_record_tracks_untracked_pipeline_code_and_code_sha256(self):
@@ -1928,9 +1953,8 @@ class TestCalibrationDiagnostics(unittest.TestCase):
             with self.assertRaises(LockViolationError):
                 load_open_q1_tier2_h1_and_tw_entries(d)
 
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy/sklearn")
     def test_calibration_metrics_classifications_simulated(self):
-        if not self._has_scientific_stack():
-            self.skipTest("numpy/scipy/sklearn unavailable in sandbox interpreter")
         import numpy as np
         from core.calibration_diagnostics import compute_calibration_metrics
 
@@ -1955,9 +1979,8 @@ class TestCalibrationDiagnostics(unittest.TestCase):
         r_under = compute_calibration_metrics(u_under)
         self.assertEqual(r_under["calibration_verdict"], "underconfident")
 
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy/sklearn")
     def test_heavy_tailed_m_and_scale_coupled_mw_simulated(self):
-        if not self._has_scientific_stack():
-            self.skipTest("numpy/scipy/sklearn unavailable in sandbox interpreter")
         import numpy as np
         from scipy import stats as sp_stats
         from core.calibration_diagnostics import (
@@ -2202,14 +2225,27 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         with self.assertRaises(LockViolationError):
             merge_frozen_gate1_with_addon_config(
                 base_lock,
-                {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}}},
+                {"decisions": {"G1-05": {"seed": "20261211", "k": 5}}},
             )
         merged = merge_frozen_gate1_with_addon_config(
             base_lock,
-            {"frozen": True, "decisions": base_lock["decisions"], "d02_preregistration": {"cutoff_month": "2018-12"}},
+            {"frozen": True, "decisions": {"G1-05": {"seed": "20261211"}}, "d02_preregistration": {"cutoff_month": "2018-12"}},
         )
+        self.assertEqual(merged["decisions"]["G1-05"]["k"], 5)
         self.assertEqual(merged["decisions"]["G1-24"]["n_eff_min"], 30)
         self.assertEqual(merged["d02_preregistration"]["cutoff_month"], "2018-12")
+
+        v1_doc = json.loads((PIPELINE_DIR / "gate1_parameters_v1.json").read_text(encoding="utf-8"))
+        d02_doc = json.loads((PIPELINE_DIR / "d02_preregistration_v1.json").read_text(encoding="utf-8"))
+        m_v1_d02 = merge_frozen_gate1_with_addon_config(v1_doc, d02_doc)
+        g19_merged = m_v1_d02["decisions"]["G1-19_primary_result_and_winning_rule"]
+        self.assertIn("primary_tuple", g19_merged)
+        self.assertEqual(g19_merged["winner_selection_rule"], v1_doc["decisions"]["G1-19_primary_result_and_winning_rule"]["winner_selection_rule"])
+        self.assertAlmostEqual(g19_merged["z_bound"], d02_doc["decisions"]["G1-19_primary_result_and_winning_rule"]["z_bound"], places=12)
+        self.assertTrue(m_v1_d02["frozen"])
+        v3_doc = json.loads((PIPELINE_DIR / "gate1_parameters_v3.json").read_text(encoding="utf-8"))
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(v3_doc, d02_doc)
 
         real_v2 = (PIPELINE_DIR / "gate1_parameters_v2.json").read_text(encoding="utf-8")
         v2_doc = json.loads(real_v2)
@@ -2470,6 +2506,13 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         self.assertEqual(cov["pass_floor"], 0.88)
         self.assertLess(cov["pass_floor_diagnostic_with_mc_slack"], 0.88)
         self.assertEqual(cov["passes_bar"], cov["min_observed_coverage"] >= 0.88)
+        # Strict bar boundary check: when min_observed_coverage falls in [bar - 3*SE_MC, bar), passes_bar MUST be False (zero MC slack)
+        min_obs = float(cov["min_observed_coverage"])
+        strict_bar = min(0.999, min_obs + 0.005)
+        cov_strict = verify_g1_23_coverage_on_ses([0.01, 0.02, 0.03], draws=300, bar=strict_bar)
+        self.assertLess(cov_strict["pass_floor_diagnostic_with_mc_slack"], cov_strict["min_observed_coverage"])
+        self.assertLess(cov_strict["min_observed_coverage"], strict_bar)
+        self.assertFalse(cov_strict["passes_bar"])
 
     @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
     def test_def15_replay_run_isolated_align_entries_and_evaluate_value(self):
@@ -2601,11 +2644,14 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 26)
+        self.assertEqual(len(checks), 29)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         self.assertTrue(checks.get("source_mapping_bijection_ok"))
         self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
         self.assertTrue(checks.get("currency_area_map_imf_euro_ok"))
+        self.assertTrue(checks.get("stage4_no_deleted_raw_specs_ok"))
+        self.assertTrue(checks.get("snapshot_no_home_leaks_ok"))
+        self.assertTrue(checks.get("reference_lists_valid_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")
@@ -4577,6 +4623,7 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
                     "EntityPublicFloat": {
                         "units": {
                             "USD": [
+                                {"form": "10-K", "end": "2020-06-30", "filed": "2021-02-20", "fy": 2020, "fp": "FY", "val": 800.0},
                                 {"form": "10-K", "end": "2021-06-30", "filed": "2022-02-20", "fy": 2021, "fp": "FY", "val": 900.0},
                                 {"form": "10-K", "end": "2022-06-30", "filed": "2023-02-20", "fy": 2022, "fp": "FY", "val": 1100.0},
                             ]
@@ -4691,6 +4738,7 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
                     "PaymentsForRepurchaseOfCommonStock": {
                         "units": {
                             "USD": [
+                                {"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-02-15", "fy": 2020, "fp": "FY", "val": 12.0},
                                 {"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-02-15", "fy": 2021, "fp": "FY", "val": 18.0},
                             ]
                         }
@@ -4776,13 +4824,13 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
         # Across ALL 12 calendar months of 2022 (excluding anomaly month 2022-08/09/10 for mcap),
         # 5 independent tracks keep statement ratios, annual yields, AND public_float populated year-round!
         defl_ctx = {
-            "bis_cpi_by_iso2": {"US": {f"{yr}-{m:02d}": 100.0 for yr in (2021, 2022) for m in range(1, 13)}},
+            "bis_cpi_by_iso2": {"US": {f"{yr}-{m:02d}": 100.0 for yr in (2020, 2021, 2022) for m in range(1, 13)}},
             "bis_cpi_base_2025": {"US": 100.0},
             "imf_cpi_monthly": {},
             "imf_cpi_base_2025": {},
             "fixed_2025_fx": {"US": 1.0},
             "fixed_2025_ppp": {"US": 1.0},
-            "bis_fx_by_iso2": {"US": {f"{yr}-{m:02d}": 1.0 for yr in (2021, 2022) for m in range(1, 13)}},
+            "bis_fx_by_iso2": {"US": {f"{yr}-{m:02d}": 1.0 for yr in (2020, 2021, 2022) for m in range(1, 13)}},
             "us_cpi_base_2025": 100.0,
         }
         for m in range(1, 13):
@@ -4795,15 +4843,23 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
             for tr in (f_st, f_an, f_sh, f_pf, f_ev):
                 if tr:
                     self.assertLessEqual(tr["period_end_month"], ym)
+            sh_iss_adj_val = float(f_sh["share_issuance_12m"]) if (f_sh and f_sh.get("share_issuance_12m")) else None
             fm = _compute_firm_metrics_at_month(
                 jx="US", currency="USD", home_iso2="US", month=ym,
                 er={"raw_close": 10.0, "volume": 10.0, "trade_value_local": 100.0, "anchor_basis": "prior_month_split_only_close"},
                 f_row=f_st, f_ann=f_an, defl_ctx=defl_ctx,
                 f_shares=f_sh, f_pub_float=f_pf, f_exp_vol=f_ev,
+                share_issuance_12m_adj=sh_iss_adj_val,
             )
             self.assertNotEqual(fm["roa"], "", msg=f"roa missing at {ym}")
             self.assertNotEqual(fm["operating_margin"], "", msg=f"operating_margin missing at {ym}")
             self.assertNotEqual(fm["real_2025_usd_public_float"], "", msg=f"public_float missing at {ym}")
+            if ym == "2022-01":
+                self.assertEqual(f_pf["filed_date"], "2021-02-20")
+                self.assertAlmostEqual(float(f_pf["public_float"]), 800.0, places=4)
+            elif ym == "2022-02":
+                self.assertEqual(f_pf["filed_date"], "2022-02-20")
+                self.assertAlmostEqual(float(f_pf["public_float"]), 900.0, places=4)
             if ym in ("2022-08", "2022-09", "2022-10"):
                 # DEF-21 fail-closed anomaly on cover-page share row MUST block fallback to older unflagged row AND whole-entity market-cap yields!
                 self.assertEqual(fm["mcap_incalculable_reason"], "sec_xbrl_shares_scale_anomaly")
@@ -4817,8 +4873,10 @@ class TestParserAndSecAlignmentHardening(unittest.TestCase):
                 self.assertNotEqual(fm["fcf_yield"], "", msg=f"fcf_yield missing at {ym}")
                 self.assertNotEqual(fm["buyback_yield"], "", msg=f"buyback_yield missing at {ym}")
                 if ym == "2022-06":
-                    # Whole-entity TTM net income (86.0) / raw_mcap (10.0 * 108.0), NOT stale annual EPS/P
-                    self.assertAlmostEqual(float(fm["earnings_yield"]), 86.0 / (10.0 * 108.0), places=5)
+                    # D1-A strict PIT (filed_date <= 2022-06-30): Q2 2022-06-30 (filed 2022-08-01) is NOT yet public,
+                    # so earnings_yield uses causally filed FY2021 net income (72.0) / (10.0 * 108.0), NOT stale annual EPS/P or future Aug-01 TTM!
+                    self.assertLessEqual(f_st["filed_date"], "2022-06-30")
+                    self.assertAlmostEqual(float(fm["earnings_yield"]), 72.0 / (10.0 * 108.0), places=5)
 
     def test_tag_enforced_parsers_reject_positional_fallback_simulated(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -5376,6 +5434,7 @@ class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
             **bad_db["us_pce_12m_pct"],
             "primary_source_ids": ("dbnomics",),
             "fallback_source_ids": (),
+            "origin_source_ids": (),
         }
         res_db = audit_measure_to_source_contract(paths, check_disk_files=False, measure_source_map=bad_db)
         self.assertFalse(res_db["registry_terms_ok"])
@@ -5562,12 +5621,14 @@ class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
     def test_compare_data_quality_metrics_catches_regression_and_accepts_documented_artifact_fix(self):
         from core.source_mapping_and_sanity_audit import compare_data_quality_metrics
 
-        def _make_audit(*, roa_q1=0.60, pf_q3=0.50, spread_roa=20.0, xm_imf=8, locked=0, us3m_m=971, yc_m=884):
+        def _make_audit(*, roa_q1=0.60, pf_q3=0.50, spread_roa=20.0, min_roa=40.0, xm_imf=8, locked=0, us3m_m=971, yc_m=884):
             return {
                 "safety_invariants": {
                     "locked_test_rows_total": locked,
                     "lookahead_violations_total": 0,
+                    "sec_optionb_filing_lag_violations": 0,
                     "tier1_mask_violations_total": 0,
+                    "tier1_mask_contract_violations": 0,
                     "macro_schema_mismatch_count": 0,
                 },
                 "macro_coverage_and_freshness": {
@@ -5582,50 +5643,56 @@ class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
                         "us_3m_tbill_yield": us3m_m,
                         "us_yield_curve_10y_3m": yc_m,
                     },
+                    "latest_populated_month": {"us_unemp_rate": "2026-11"},
                 },
                 "sec_dei_shadow_diagnostics": {
-                    "us_q3_h1_calendar_month_spread": {"roa": {"spread_pp": spread_roa}},
+                    "us_q3_h1_calendar_month_spread": {"roa": {"spread_pp": spread_roa, "min_pct": min_roa}},
                 },
                 "plan_section6_completeness": {
                     q: {
                         "n_rows_h1": 100,
+                        "n_rows_all_horizons": 300,
                         "n_companies_h1": 10,
-                        "share_h1": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3" else 0.2},
-                        "share_all_horizons": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3" else 0.2},
+                        "n_companies_all_horizons": 10,
+                        "share_h1": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3_18" else 0.2},
+                        "share_all_horizons": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3_18" else 0.2},
+                        "share_h1_us": {"roa": roa_q1, "real_2025_usd_public_float": pf_q3 if q == "Q3_18" else 0.2},
+                        "share_h1_tw": {"roa": roa_q1, "real_2025_usd_public_float": 0.0},
                     }
-                    for q in ("Q1", "Q2", "Q3", "Q4")
+                    for q in ("Q1_18", "Q1_22", "Q3_18", "Q3_22")
                 },
-                "open_q1_h1_23_families": {"profitability": {"n_companies_h1": 25, "n_eff_h1_3a": 12.0}},
+                "open_q1_h1_23_families": {"profitability": {"n_companies_h1": 25, "n_eff_h1_3a": 12.0, "frame_effective_n_h1_3a": 14.0}},
                 "families_ge_30_count": 10,
             }
 
-        before = _make_audit(roa_q1=0.60, pf_q3=0.50, spread_roa=70.0, xm_imf=0)
-        after_good = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, xm_imf=8)
+        before = _make_audit(roa_q1=0.60, pf_q3=0.50, spread_roa=70.0, min_roa=15.0, xm_imf=0)
+        after_good = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, min_roa=70.0, xm_imf=8)
         res_good = compare_data_quality_metrics(before, after_good)
         self.assertTrue(res_good["all_valid_metrics_better_or_equal"])
         self.assertEqual(res_good["regressions"], [])
 
-        after_reg = _make_audit(roa_q1=0.55, pf_q3=0.65, spread_roa=10.0, xm_imf=8)
+        after_reg = _make_audit(roa_q1=0.55, pf_q3=0.65, spread_roa=10.0, min_roa=70.0, xm_imf=8)
         res_reg = compare_data_quality_metrics(before, after_reg)
         self.assertFalse(res_reg["all_valid_metrics_better_or_equal"])
-        self.assertTrue(any(r["metric"] == "quad.Q1.share_h1.roa" for r in res_reg["regressions"]))
+        self.assertTrue(any(r["metric"] == "quad.Q1_18.share_h1.roa" for r in res_reg["regressions"]))
 
-        after_art = _make_audit(roa_q1=0.80, pf_q3=0.40, spread_roa=10.0, xm_imf=8)
+        after_art = _make_audit(roa_q1=0.80, pf_q3=0.40, spread_roa=10.0, min_roa=70.0, xm_imf=8)
         res_art_unflagged = compare_data_quality_metrics(before, after_art)
         self.assertFalse(res_art_unflagged["all_valid_metrics_better_or_equal"])
         res_art_flagged = compare_data_quality_metrics(
             before,
             after_art,
             documented_bug_artifact_fixes={
-                "quad.Q3.share_h1.real_2025_usd_public_float": "DEI bug-artifact fix",
-                "quad.Q3.share_all_horizons.real_2025_usd_public_float": "DEI bug-artifact fix",
+                "quad.Q3_18.share_h1.real_2025_usd_public_float": "DEI bug-artifact fix",
+                "quad.Q3_18.share_all_horizons.real_2025_usd_public_float": "DEI bug-artifact fix",
+                "quad.Q3_18.share_h1_us.real_2025_usd_public_float": "DEI bug-artifact fix",
             },
         )
         self.assertTrue(res_art_flagged["all_valid_metrics_better_or_equal"])
-        self.assertEqual(res_art_flagged["summary_counts"]["DOCUMENTED_BUG_ARTIFACT_CORRECTION"], 2)
+        self.assertEqual(res_art_flagged["summary_counts"]["DOCUMENTED_BUG_ARTIFACT_CORRECTION"], 3)
 
-        # All 6 macro_non_null_months keys checked: dropping us_3m_tbill_yield fails unless explicitly documented
-        after_3m = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, xm_imf=8, us3m_m=543, yc_m=543)
+        # All macro_non_null_months keys checked: dropping us_3m_tbill_yield fails unless explicitly documented
+        after_3m = _make_audit(roa_q1=0.80, pf_q3=0.65, spread_roa=10.0, min_roa=70.0, xm_imf=8, us3m_m=543, yc_m=543)
         res_3m_unflagged = compare_data_quality_metrics(before, after_3m)
         self.assertFalse(res_3m_unflagged["all_valid_metrics_better_or_equal"])
         self.assertIn("macro.non_null_months.us_3m_tbill_yield", {r["metric"] for r in res_3m_unflagged["regressions"]})
@@ -5702,7 +5769,7 @@ class TestSourceContractMacroAndAllocationFixes(unittest.TestCase):
             self.assertEqual(ok_aud["safety_invariants"]["lookahead_violations_total"], 0)
             self.assertEqual(ok_aud["safety_invariants"]["tier1_mask_violations_total"], 0)
             self.assertEqual(ok_aud["safety_invariants"]["tier1_cutoff_masked_rows_2018"], 1)
-            q1_s = ok_aud["plan_section6_completeness"]["Q1"]["share_h1"]
+            q1_s = ok_aud["plan_section6_completeness"]["Q1_18"]["share_h1"]
             self.assertNotIn("us_3m_tbill_yield", q1_s)
             self.assertIn("us_yield_curve_10y_3m", q1_s)
             self.assertIn("us_10y_cmt_yield", q1_s)
@@ -6127,10 +6194,10 @@ class TestOptionARegressionFixes(unittest.TestCase):
         self.assertEqual(kt_recs[0]["period_start"], "2023-01-01")
         self.assertEqual(kt_recs[0]["flow_duration_basis"], "3m_only_no_ttm")
         self.assertAlmostEqual(float(kt_recs[0]["assets"]), 500.0, places=4)
-        self.assertAlmostEqual(float(kt_recs[0]["operating_margin"]), 0.2, places=6)
+        self.assertEqual(kt_recs[0]["operating_margin"], "")
 
         # #10d-1 _select_latest_annual_fundamental ignores short-period 10-KT transition row and picks prior 12m 10-K
-        f_10k_12m = {"period_end": "2022-03-31", "period_end_month": "2022-03", "period_start": "2021-04-01", "form": "10-K", "flow_duration_basis": "12m_annual", "net_income": "120.0", "operating_margin": "0.15"}
+        f_10k_12m = {"period_end": "2022-03-31", "period_end_month": "2022-03", "period_start": "2021-04-01", "filed_date": "2022-06-15", "form": "10-K", "flow_duration_basis": "12m_annual", "net_income": "120.0", "operating_margin": "0.15"}
         pick_ann = _select_latest_annual_fundamental([f_10k_12m, kt_recs[0]], "2023-07", mode="tier2_option_b")
         self.assertIsNotNone(pick_ann)
         self.assertEqual(pick_ann["form"], "10-K")
@@ -6250,6 +6317,2843 @@ class TestOptionARegressionFixes(unittest.TestCase):
         self.assertEqual(fl["min_budget_for_all_strata_floor"], 60)
         self.assertTrue(fl["budget_meets_all_floors"])
         self.assertEqual(fl["n_strata_meeting_floor30"], 2)
+
+
+class TestPhase1AuditLocksAndGates(unittest.TestCase):
+    """SIMULATED and MADE-UP unit tests for Phase 1 auditor, lock, registry, catalog, Stage 0 replay, Stage 3/4 guards, and Tier 1 masking."""
+
+    def test_auditor_reservoir_and_zero_trust_locked_test_guards(self):
+        from core.source_mapping_and_sanity_audit import (
+            _append_bounded_quantile,
+            audit_raw_to_aligned_data_integrity,
+        )
+        from stages.stage3_align import (
+            ALIGNED_TIER1_COLUMNS,
+            ALIGNED_TIER2_COLUMNS,
+            ENTRIES_MONTHLY_COLUMNS,
+            MACRO_PANEL_COLUMNS,
+            SEC_FUNDAMENTALS_COLUMNS,
+        )
+
+        # 1. Reservoir sample over 200,000 monotonically increasing floats must represent tail too (not stuck at idx 0)
+        samples = []
+        for idx in range(1, 200_001):
+            _append_bounded_quantile(samples, float(idx) / 200_000.0, idx, max_len=1_000)
+        s_sorted = sorted(samples)
+        q99 = s_sorted[int(0.99 * (len(s_sorted) - 1))]
+        q01 = s_sorted[int(0.01 * (len(s_sorted) - 1))]
+        self.assertGreater(q99, 0.96)
+        self.assertLess(q01, 0.04)
+
+        # 2. Forged train row matching entity_master_v1.tsv locked_test_company MUST trigger LockViolationError + Option-B lag check
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            locks_dir = paths["processed_dir"] / "locks"
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            with open(locks_dir / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["entity_id", "sampling_stratum_id", "side"], delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"entity_id": "SIM_TR_01", "sampling_stratum_id": "S00_very_complete", "side": "train_company"})
+                w.writerow({"entity_id": "SIM_LK_01", "sampling_stratum_id": "S00_very_complete", "side": "locked_test_company"})
+
+            adir = td / "isolated_aligned"
+            adir.mkdir()
+            # Intentionally create an invalid entries_monthly in live paths["processed_dir"] to prove adir does NOT fall back to it
+            (paths["processed_dir"] / "entries_monthly.tsv").write_text("entity_id\tside\nSIM_LK_01\tlocked_test_company\n", encoding="utf-8")
+
+            for fn, cols in (
+                ("entries_monthly.tsv", ENTRIES_MONTHLY_COLUMNS),
+                ("macro_monthly_panel.tsv", MACRO_PANEL_COLUMNS),
+                ("sec_fundamentals_train.tsv", SEC_FUNDAMENTALS_COLUMNS),
+                ("aligned_tier1_train.tsv", ALIGNED_TIER1_COLUMNS),
+            ):
+                (adir / fn).write_text("\t".join(cols) + "\n", encoding="utf-8")
+
+            with open(adir / "sec_fundamentals_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(SEC_FUNDAMENTALS_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in SEC_FUNDAMENTALS_COLUMNS}
+                row.update({"entity_id": "SIM_TR_01", "period_end": "2018-12-31", "filed_date": "2019-03-01", "assets": "100.0"})
+                w.writerow(row)
+            with open(adir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row2 = {c: "" for c in ALIGNED_TIER2_COLUMNS}
+                row2.update({
+                    "entity_id": "SIM_TR_01",
+                    "jurisdiction_exchange": "US",
+                    "side": "train_company",
+                    "buy_month": "2018-12",
+                    "horizon_months": "1",
+                    "sell_month": "2019-01",
+                    "target_status": "observed_full_month",
+                    "fund_input_period_end": "2018-12",
+                    "roa": "0.10",
+                })
+                w.writerow(row2)
+            # Isolated adir MUST ignore live paths["processed_dir"]/entries_monthly.tsv AND detect SEC Option-B filing-lag violation
+            aud = audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+            self.assertGreaterEqual(aud["safety_invariants"]["sec_optionb_filing_lag_violations"], 1)
+
+            # Adding forged side='train_company' row for SIM_LK_01 in sec_fundamentals_train.tsv MUST raise LockViolationError
+            with open(adir / "sec_fundamentals_train.tsv", "a", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(SEC_FUNDAMENTALS_COLUMNS), delimiter="\t", lineterminator="\n")
+                row_fk = {c: "" for c in SEC_FUNDAMENTALS_COLUMNS}
+                row_fk.update({"entity_id": "SIM_LK_01", "period_end": "2018-12-31", "filed_date": "2019-03-01", "assets": "50.0"})
+                w.writerow(row_fk)
+            with self.assertRaises(LockViolationError):
+                audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+
+    def test_auditor_train_slice_labels_strict_q1_and_relative_paths(self):
+        from core.source_mapping_and_sanity_audit import audit_raw_to_aligned_data_integrity
+        from stages.stage3_align import (
+            ALIGNED_TIER1_COLUMNS,
+            ALIGNED_TIER2_COLUMNS,
+            ENTRIES_MONTHLY_COLUMNS,
+            MACRO_PANEL_COLUMNS,
+            SEC_FUNDAMENTALS_COLUMNS,
+        )
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            adir = paths["processed_dir"] / "aligned_base"
+            adir.mkdir(parents=True)
+            for fn, cols in (
+                ("entries_monthly.tsv", ENTRIES_MONTHLY_COLUMNS),
+                ("macro_monthly_panel.tsv", MACRO_PANEL_COLUMNS),
+                ("sec_fundamentals_train.tsv", SEC_FUNDAMENTALS_COLUMNS),
+                ("aligned_tier1_train.tsv", ALIGNED_TIER1_COLUMNS),
+            ):
+                (adir / fn).write_text("\t".join(cols) + "\n", encoding="utf-8")
+            with open(adir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in ALIGNED_TIER2_COLUMNS}
+                # Crossing pair: buy_month=2018-12, sell_month=2019-01 MUST NOT count in Q1_18 open_q1_h1_23_families
+                row.update({
+                    "entity_id": "SIM_CROSS",
+                    "jurisdiction_exchange": "TW",
+                    "side": "train_company",
+                    "sampling_stratum_id": "S01_a",
+                    "buy_month": "2018-12",
+                    "horizon_months": "1",
+                    "sell_month": "2019-01",
+                    "target_status": "observed_full_month",
+                    "operating_margin": "0.1",
+                    "roa": "0.05",
+                    "book_to_market": "0.8",
+                    "earnings_yield": "0.06",
+                    "fcf_yield": "0.04",
+                    "buyback_yield": "0.0",
+                })
+                w.writerow(row)
+            aud = audit_raw_to_aligned_data_integrity(paths)
+            self.assertEqual(set(aud["plan_section6_completeness"].keys()), {"Q1_18", "Q1_22", "Q3_18", "Q3_22"})
+            self.assertEqual(aud["open_q1_h1_23_families"]["profitability"]["n_companies_h1"], 0)
+            self.assertNotIn("/home/", aud["aligned_dir"])
+
+    def test_auditor_contract_reverse_bijection_and_compare_unions(self):
+        from core.source_mapping_and_sanity_audit import (
+            CANONICAL_MEASURE_SOURCE_MAP,
+            audit_measure_to_source_contract,
+            compare_data_quality_metrics,
+        )
+
+        paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        dead_map = dict(CANONICAL_MEASURE_SOURCE_MAP)
+        dead_map["ghost_unused_column"] = {
+            **dead_map["roa"],
+            "parser_symbol": "stages.stage3_align.nonexistent_symbol_xyz",
+        }
+        res_dead = audit_measure_to_source_contract(paths, check_disk_files=False, measure_source_map=dead_map)
+        self.assertFalse(res_dead["schema_bijection_ok"])
+        self.assertIn("ghost_unused_column", res_dead["dead_mapping_cols"])
+        self.assertFalse(res_dead["parser_symbols_ok"])
+        self.assertTrue(any("nonexistent_symbol_xyz" in s for s in res_dead["missing_parser_symbols"]))
+
+        # Union check catches dropped keys and US Simpson collapse when TW improves
+        b = {
+            "safety_invariants": {"locked_test_rows_total": 0, "lookahead_violations_total": 0, "sec_optionb_filing_lag_violations": 0, "tier1_mask_violations_total": 0, "tier1_mask_contract_violations": 0, "macro_schema_mismatch_count": 0},
+            "macro_coverage_and_freshness": {"xm_imf_populated_indicators": 8, "oecd_cli_economies_with_data_count": 10, "gpr_home_country_non_null_months_by_iso2": {"DE": 50}, "macro_non_null_months": {"us_unemp_rate": 300}, "latest_populated_month": {"us_unemp_rate": "2026-11"}},
+            "sec_dei_shadow_diagnostics": {"us_q3_h1_calendar_month_spread": {"roa": {"spread_pp": 20.0, "min_pct": 50.0}}},
+            "plan_section6_completeness": {"Q1_18": {"n_rows_h1": 100, "n_rows_all_horizons": 200, "n_companies_h1": 10, "n_companies_all_horizons": 10, "share_h1": {"roa": 0.5}, "share_all_horizons": {"roa": 0.5}, "share_h1_us": {"roa": 0.8}, "share_h1_tw": {"roa": 0.2}}},
+            "open_q1_h1_23_families": {"profitability": {"n_companies_h1": 20, "n_eff_h1_3a": 10.0, "frame_effective_n_h1_3a": 12.0}},
+            "families_ge_30_count": 5,
+        }
+        a_simpson = json.loads(json.dumps(b))
+        a_simpson["plan_section6_completeness"]["Q1_18"]["share_h1"]["roa"] = 0.6
+        a_simpson["plan_section6_completeness"]["Q1_18"]["share_h1_us"]["roa"] = 0.7
+        a_simpson["plan_section6_completeness"]["Q1_18"]["share_h1_tw"]["roa"] = 0.5
+        a_simpson["macro_coverage_and_freshness"]["latest_populated_month"]["us_unemp_rate"] = "2026-10"
+        res_u = compare_data_quality_metrics(b, a_simpson)
+        self.assertFalse(res_u["all_valid_metrics_better_or_equal"])
+        reg_metrics = {r["metric"] for r in res_u["regressions"]}
+        self.assertIn("quad.Q1_18.share_h1_us.roa", reg_metrics)
+        self.assertIn("macro.latest_populated_month.us_unemp_rate", reg_metrics)
+
+    def test_locks_top_level_protection_and_registry_rate_limits(self):
+        from core.indexes import DOWNLOAD_INDEX_COLUMNS
+        from core.locks import merge_frozen_gate1_with_addon_config
+        from core.registry import check_daily_request_limit_available
+
+        g_base = {"frozen": True, "custom_lock_tag": "L1", "decisions": {"a": 1, "sub": {"x": 10, "y": 20}}}
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "decisions": {"a": 1}})
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "custom_lock_tag": "BAD", "decisions": {"a": 1}})
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, {"frozen": False, "custom_lock_tag": "L1", "decisions": {"a": 1}})
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, {"custom_lock_tag": "L1", "decisions": {"a": 1}})
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "custom_lock_tag": "L1", "decisions": ["bad"]})
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config(g_base, ["bad"])
+        m_sub = merge_frozen_gate1_with_addon_config(g_base, {"frozen": True, "custom_lock_tag": "L1", "decisions": {"sub": {"x": 10, "z": 30}}})
+        self.assertEqual(m_sub["decisions"]["sub"], {"x": 10, "y": 20, "z": 30})
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request([], feature_columns=[], tier="tier3")
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "E1", "side": "train_company", "month": "2018-06", "sell_month": "2018-05"}],
+                feature_columns=[],
+                tier="tier2",
+            )
+
+        real_reg = load_source_registry(build_project_paths(find_repo_root(PIPELINE_DIR))["source_registry"])
+        db_no_orig = check_data_fetch_allowed(real_reg["dbnomics"], will_write_raw_to_disk=True, origin_row=None)
+        self.assertTrue(db_no_orig)
+        self.assertEqual(check_data_fetch_allowed(real_reg["dbnomics"], will_write_raw_to_disk=True, origin_row=real_reg["bea"]), [])
+        self.assertTrue(check_data_fetch_allowed(real_reg["dbnomics"], will_write_raw_to_disk=True, origin_row=real_reg["fred"]))
+        bad_openfigi = dict(real_reg["openfigi"], min_pause_seconds="1.0")
+        self.assertTrue(validate_registry_row(bad_openfigi))
+        bad_nan = dict(real_reg["bea"], min_pause_seconds="nan")
+        self.assertTrue(validate_registry_row(bad_nan))
+        with tempfile.TemporaryDirectory() as td_q:
+            idx_q = Path(td_q) / "Download index.tsv"
+            with open(idx_q, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=DOWNLOAD_INDEX_COLUMNS, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                for i in range(25):
+                    w.writerow({"source_id": "bls", "redacted_url": f"https://api.bls.gov/{i}", "requested_at": "2026-12-15 10:00:00 +0000", "http_status": "200", "bytes": "10", "sha256": "x", "relative_path": "r", "event_kind": "fetch", "replaces_sha256": "", "notes": ""})
+            now_dt = datetime.datetime(2026, 12, 15, 12, 0, tzinfo=datetime.timezone.utc)
+            self.assertTrue(check_daily_request_limit_available(real_reg["bls"], idx_q, now_utc=now_dt))
+            self.assertEqual(check_daily_request_limit_available(real_reg["bea"], idx_q, now_utc=now_dt), "")
+
+    def test_verify_pipeline_fail_closed_and_catalog_docstrings(self):
+        from core.catalog import first_docstring_line, inspect_python_docstring
+        from stages.stage0 import _compute_verify_pipeline_checks
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        with tempfile.TemporaryDirectory() as td_str:
+            fake_root = Path(td_str)
+            (fake_root / ".git").mkdir()
+            f_paths = build_project_paths(fake_root)
+            f_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            f_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            f_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            f_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            # Deliberately omit Data Sources.md & gate1_parameters_v2/v3 -> MUST fail closed (no __file__ fallback)
+            chk = _compute_verify_pipeline_checks(f_paths, "20261211")
+            self.assertFalse(chk["def13_g1_23_strict_bar_and_v2_lock_ok"])
+            self.assertFalse(chk["option3a_v3_lock_and_s05_161_204_ok"])
+            self.assertFalse(chk["source_registry_terms_bijection_ok"])
+            self.assertFalse(chk["reference_lists_valid_ok"])
+
+            bad_py = fake_root / "bad_syntax.py"
+            bad_py.write_text("def oops(:\n    pass\n", encoding="utf-8")
+            doc_l, err_s = inspect_python_docstring(bad_py)
+            self.assertEqual(doc_l, "")
+            self.assertTrue(err_s.startswith("syntax_error:"))
+            self.assertEqual(first_docstring_line(bad_py), "")
+
+    def test_verify_reproducible_claims_adaptive_splits_and_recycled_syms(self):
+        from core.indexes import DOWNLOAD_INDEX_COLUMNS
+        import verify_reproducible_claims as vrc
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            locks_d = paths["processed_dir"] / "locks"
+            locks_d.mkdir(parents=True)
+            em_cols = ["entity_id", "jurisdiction_exchange", "primary_symbol", "all_symbols", "side", "sampling_stratum_id", "active_or_delisted"]
+            with open(locks_d / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=em_cols, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"entity_id": "US_OK", "jurisdiction_exchange": "US", "primary_symbol": "SIMOK", "all_symbols": "SIMOK", "side": "train_company", "sampling_stratum_id": "S00", "active_or_delisted": "active"})
+                w.writerow({"entity_id": "TW_OK", "jurisdiction_exchange": "TW", "primary_symbol": "9999", "all_symbols": "9999", "side": "train_company", "sampling_stratum_id": "S01", "active_or_delisted": "active"})
+            b1_cols = ["entity_id", "jurisdiction_exchange", "primary_symbol", "side", "sampling_stratum_id"]
+            with open(paths["processed_dir"] / "stage3_batch1_train_sample.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=b1_cols, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"entity_id": "US_OK", "jurisdiction_exchange": "US", "primary_symbol": "SIMOK", "side": "train_company", "sampling_stratum_id": "S00"})
+                w.writerow({"entity_id": "TW_OK", "jurisdiction_exchange": "TW", "primary_symbol": "9999", "side": "train_company", "sampling_stratum_id": "S01"})
+
+            raw_s3 = paths["raw_dir"] / "stage3_prices"
+            (raw_s3 / "twse_twt49u").mkdir(parents=True)
+            (raw_s3 / "twse_fmsrfk").mkdir(parents=True)
+            (raw_s3 / "av_us").mkdir(parents=True)
+            # Write ONLY SIMOK_monthly_adj.json without SIMOK_splits.json (adaptive-splits skip!)
+            (raw_s3 / "av_us" / "SIMOK_monthly_adj.json").write_text(json.dumps({"Monthly Adjusted Time Series": {"2024-01-31": {"2. high": "10", "3. low": "9"}}}), encoding="utf-8")
+            with open(paths["download_index"], "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=DOWNLOAD_INDEX_COLUMNS, delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                w.writerow({"source_id": "alpha_vantage", "redacted_url": "https://api.example/query?function=TIME_SERIES_MONTHLY_ADJUSTED&symbol=SIMOK", "requested_at": "2026-12-15 23:30:00 +0800", "http_status": "200", "bytes": "10", "sha256": "a", "relative_path": "r", "event_kind": "stage4_scale_up_fetch", "replaces_sha256": "", "notes": "SIMULATED"})
+                w.writerow({"source_id": "alpha_vantage", "redacted_url": "https://api.example/query?x=1", "requested_at": "2026-12-15 23:30:00 +0800", "http_status": "0", "bytes": "0", "sha256": "b", "relative_path": "r2", "event_kind": "deleted_redundant_raw", "replaces_sha256": "", "notes": "deleted"})
+            res = vrc.audit_stage3_checkpoint2_fetches(paths)
+            self.assertEqual(res["us_adaptive_splits_skipped_count"], 1)
+            self.assertEqual(res["download_index_stage4_requests"], 1)
+            self.assertEqual(res["alpha_vantage_query_calls_by_date"], {"2026-12-15": 1})
+
+    def test_stage4_all_symbols_collision_fail_closed_bookkeeping_and_draw_or_guard(self):
+        from stages.stage3_lock_and_fetch import find_cross_side_symbol_collisions
+        from stages.stage4_scale_up import (
+            plan_stage4_tw_locked_test_bookkeeping,
+            plan_stage4_us_locked_test_bookkeeping,
+            plan_stage4_us_train_expansion,
+            run_draw_samples_stage4,
+        )
+
+        em_rows = [
+            {"entity_id": "US_T", "jurisdiction_exchange": "US", "primary_symbol": "CUR1", "all_symbols": "CUR1|OLDX", "side": "train_company"},
+            {"entity_id": "US_T2", "jurisdiction_exchange": "US", "primary_symbol": "CUR2", "all_symbols": "CUR2", "side": "train_company"},
+            {"entity_id": "US_L", "jurisdiction_exchange": "US", "primary_symbol": "OLDX", "all_symbols": "OLDX", "side": "locked_test_company"},
+        ]
+        col = find_cross_side_symbol_collisions(em_rows)
+        self.assertIn(("US", "OLDX"), col)
+
+        # Derived rows intentionally OMIT 'all_symbols': planner MUST still join entity_master_rows 'all_symbols'
+        derived_nested = [
+            {"entity_id": "US_T", "jurisdiction_exchange": "US", "primary_symbol": "CUR1", "side": "train_company", "sampling_stratum_id": "S00_very_complete", "stratum_draw_rank": "1"},
+            {"entity_id": "US_T2", "jurisdiction_exchange": "US", "primary_symbol": "CUR2", "side": "train_company", "sampling_stratum_id": "S00_very_complete", "stratum_draw_rank": "2"},
+        ]
+        exp_plan = plan_stage4_us_train_expansion(
+            derived_nested, em_rows, [], s00_target_add=2, exploration_target_add=0, max_us_companies=2, min_exploration_share=0.0
+        )
+        self.assertEqual([r["entity_id"] for r in exp_plan], ["US_T2"])
+
+        with self.assertRaises(LockViolationError):
+            plan_stage4_tw_locked_test_bookkeeping(
+                [{"entity_id": "UNKNOWN_TW", "jurisdiction_exchange": "TW", "side": "locked_test_company", "primary_symbol": "9999"}],
+                [],
+                em_rows,
+            )
+        with self.assertRaises(LockViolationError):
+            plan_stage4_us_locked_test_bookkeeping(
+                [{"entity_id": "UNKNOWN_US", "jurisdiction_exchange": "US", "side": "locked_test_company", "primary_symbol": "ZZZZ"}],
+                em_rows,
+                [],
+            )
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            locks_d = paths["processed_dir"] / "locks"
+            locks_d.mkdir(parents=True)
+            (locks_d / "entity_master_v1.tsv").write_text("entity_id\n", encoding="utf-8")
+            (locks_d / "stage4_nested_draw_order_test_v1.tsv").write_text("frozen\n", encoding="utf-8")
+            cfg = {"frozen": True, "overwrite": True, "decisions": {"G2-01_stage4_scope_and_constraints": True}}
+            with self.assertRaises(LockViolationError):
+                run_draw_samples_stage4(paths, cfg, [])
+
+    def test_tier1_unknown_cutoff_raises_value_error(self):
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, apply_tier1_cutoff_mask
+        from stages.stage3_evaluate import _load_open_q1_rows_from_aligned_tsv
+
+        with self.assertRaises(ValueError):
+            apply_tier1_cutoff_mask({"month": "2018-06"}, "2020-06")
+        with tempfile.TemporaryDirectory() as td_str:
+            t1_p = Path(td_str) / "t1.tsv"
+            with open(t1_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in ALIGNED_TIER1_COLUMNS}
+                row.update({
+                    "entity_id": "E1",
+                    "side": "train_company",
+                    "month": "2018-11",
+                    "cutoff_2018_role": "in_cutoff_train_months",
+                    "target_status": "observed_full_month",
+                    "macro_input_period_end": "2018-10",
+                    "fund_input_period_end": "2019-02-28",
+                    "macro_tier1_masked_2018": "no",
+                    "fund_tier1_masked_2018": "period_ends_after_cutoff",
+                })
+                w.writerow(row)
+            with self.assertRaises(ValueError):
+                _load_open_q1_rows_from_aligned_tsv(t1_p, tier="tier1", cutoff_month="2020-06")
+            rows, _ = _load_open_q1_rows_from_aligned_tsv(t1_p, tier="tier1", cutoff_month="2018-12")
+            self.assertEqual(rows[0]["input_period_end"], "2018-10")
+
+    def test_def09_tier1_mask_covers_all_stage4_columns(self):
+        from core.source_mapping_and_sanity_audit import CANONICAL_METADATA_AND_FLAG_COLUMNS
+        from stages.stage3_align import (
+            ALIGNED_TIER1_COLUMNS,
+            MACRO_PANEL_COLUMNS,
+            STAGE4_ALIGNED_FIRM_COLS,
+            STAGE4_ALIGNED_MACRO_COLS,
+            TIER1_MASK_FIRM_COLS,
+            TIER1_MASK_MACRO_COLS,
+            apply_tier1_cutoff_mask,
+        )
+
+        self.assertTrue(set(STAGE4_ALIGNED_MACRO_COLS).issubset(TIER1_MASK_MACRO_COLS))
+        self.assertTrue(((set(ALIGNED_TIER1_COLUMNS) & set(MACRO_PANEL_COLUMNS)) - CANONICAL_METADATA_AND_FLAG_COLUMNS).issubset(TIER1_MASK_MACRO_COLS))
+        self.assertTrue((set(STAGE4_ALIGNED_FIRM_COLS) - {"anchor_basis_used"}).issubset(TIER1_MASK_FIRM_COLS))
+        self.assertNotIn("anchor_basis_used", TIER1_MASK_FIRM_COLS)
+        row = {c: "9.99" for c in (TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS)}
+        row["anchor_basis_used"] = "prior_month_split_only_close"
+        row["macro_tier1_masked_2022"] = "period_ends_after_cutoff"
+        row["fund_tier1_masked_2022"] = "period_ends_after_cutoff"
+        masked = apply_tier1_cutoff_mask(row, "2022-12")
+        self.assertTrue(all(masked[c] == "" for c in (TIER1_MASK_MACRO_COLS + TIER1_MASK_FIRM_COLS)))
+        self.assertEqual(masked["anchor_basis_used"], "prior_month_split_only_close")
+
+
+class TestPhase2RemediationFixes(unittest.TestCase):
+    """Comprehensive Phase-2 unit tests covering TW corporate actions, SEC fundamentals, deflation, macro, and Stage 4/fetch guards."""
+
+    def test_tw_twt49u_bvps_eps_future_leak_removed(self):
+        from stages.stage3_align import _compute_firm_metrics_at_month
+
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"TW": {"2024-05": 100.0, "2024-06": 100.0}, "US": {"2024-05": 100.0, "2024-06": 100.0}},
+            "bis_cpi_base_2025": {"TW": 100.0, "US": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"TW": 32.0, "US": 1.0},
+            "fixed_2025_ppp": {"TW": 15.0, "US": 1.0},
+            "bis_fx_by_iso2": {"TW": {"2024-05": 32.0, "2024-06": 32.0}},
+            "us_cpi_base_2025": 100.0,
+        }
+        er = {"raw_close": 50.0, "implied_shares_fmsrfk": 1000.0, "volume": 100.0}
+        # Negative-P/E month where BWIBBU_d leaves earnings_yield None; legacy TWT49U BVPS/EPS list MUST NEVER backfill!
+        fm = _compute_firm_metrics_at_month(
+            jx="TW",
+            currency="TWD",
+            home_iso2="TW",
+            month="2024-06",
+            er=er,
+            f_row=None,
+            f_ann=None,
+            defl_ctx=defl_ctx,
+            bwibbu_rec={"book_to_market": 0.4, "earnings_yield": None, "div_yield_pct": 3.0},
+            twt_bvps_eps_list=[("2024-06", 20.0, 4.0)],
+            causal_deflation=True,
+        )
+        self.assertEqual(fm["earnings_yield"], "")
+        self.assertEqual(fm["book_to_market"], "0.400000")
+        fm_no_bwi = _compute_firm_metrics_at_month(
+            jx="TW",
+            currency="TWD",
+            home_iso2="TW",
+            month="2024-06",
+            er=er,
+            f_row=None,
+            f_ann=None,
+            defl_ctx=defl_ctx,
+            bwibbu_rec=None,
+            twt_bvps_eps_list=[("2024-06", 20.0, 4.0)],
+            causal_deflation=True,
+        )
+        self.assertEqual(fm_no_bwi["book_to_market"], "")
+        self.assertEqual(fm_no_bwi["earnings_yield"], "")
+
+    def test_tw_twtauu_twtb8u_cap_reduction_and_unresolved_split_mask(self):
+        from stages.stage3_align import (
+            compute_split_only_adjusted_tw_entries,
+            parse_twse_twtauu_detail_payloads,
+            parse_twse_twtauu_events,
+            parse_twse_twtb8u_events,
+        )
+
+        # TWTAUU + TWTAVUDetail: cash capital reduction with 500 new shares per 1000 + 5.0 NT cash refund -> sf=0.5 (pure share consolidation!)
+        det_tau = parse_twse_twtauu_detail_payloads({
+            ("9991", "20240718"): {
+                "stat": "ok",
+                "fields": ["股票代號：", "股票名稱：", "停止買賣日期：", "每壹仟股換發新股票：", "每股退還股款：", "原股每股配發現金股利：", "減資並(有償)現金增資：", "每股認購金額："],
+                "data": [["9991", "SIM9991", "113/07/18", "500.0股", "5.0元", "0", "無", "0"]],
+            }
+        })
+        self.assertAlmostEqual(det_tau[("9991", "20240718")]["new_per_1000"], 500.0, places=6)
+        self.assertAlmostEqual(det_tau[("9991", "20240718")]["cash_refund_per_share"], 5.0, places=6)
+        tau_events = parse_twse_twtauu_events(
+            [{
+                "stat": "OK",
+                "fields": ["恢復買賣日期", "股票代號", "名稱", "停止買賣前收盤價格", "恢復買賣參考價", "漲停價格", "跌停價格", "開盤競價基準", "除權參考價", "減資原因", "詳細資料"],
+                "data": [
+                    ["113/07/29", "9991", "SIM9991", "20.0", "35.0", "38.5", "31.5", "35.0", "0", "退還股款", "9991  ,20240718"],
+                    ["113/09/02", "9994", "SIM9994", "10.0", "20.0", "22.0", "18.0", "20.0", "0", "彌補虧損", "9994  ,20240820"],
+                    ["113/10/01", "9995", "SIM9995", "20.0", "30.0", "33.0", "27.0", "30.0", "0", "退還股款", "9995  ,20240920"],
+                ],
+            }],
+            detail_by_key=det_tau,
+        )
+        # Verify cash refund NOT baked into sf (20/35 = 0.571 != 0.50)
+        self.assertAlmostEqual(tau_events["9991"][0][1], 0.5, places=6)
+        # Verify pure 彌補虧損 fallback uses sc/rr = 10/20 = 0.50
+        self.assertAlmostEqual(tau_events["9994"][0][1], 0.5, places=6)
+        # Verify missing detail on cash refund fails closed (sf=None, 減資未解)
+        self.assertIsNone(tau_events["9995"][0][1])
+        self.assertEqual(tau_events["9995"][0][3], "減資未解")
+
+        # TWTB8U par-value change 10->1: stop_close/resume_ref = 100.0/10.0 = 10.0
+        tb8_events = parse_twse_twtb8u_events([{
+            "stat": "OK",
+            "fields": ["恢復買賣日期", "股票代號", "名稱", "停止買賣前收盤價格", "恢復買賣參考價"],
+            "data": [["113/08/01", "9991", "SIM9991", "100.0", "10.0"]],
+        }])
+        self.assertAlmostEqual(tb8_events["9991"][0][1], 10.0, places=6)
+
+        # End-to-end TW entries: resolved June/July capital reduction adjusts pre-event 20.0 / 0.5 = 40.0 cleanly;
+        # unresolved pre-2011 jump (price 10 -> 20, implied shares 1000 -> 500) flags unresolved_split!
+        fms = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["95", "01", "10.0", "9.0", "10.0", "1000", "100", "10.0"],
+                ["95", "02", "20.0", "19.0", "20.0", "1000", "50", "10.0"],
+            ],
+        }]
+        rows, _ = compute_split_only_adjusted_tw_entries(fms, [])
+        r_feb = next(r for r in rows if r["month"] == "2006-02")
+        self.assertEqual(r_feb["entry_hl_status"], "unresolved_split")
+        self.assertEqual(r_feb["intra_month_split_hl_contaminated"], "yes")
+
+        fms_tau = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["113", "06", "20.0", "18.0", "20.0", "2000", "100", "5.0"],
+                ["113", "07", "36.0", "34.0", "35.0", "1750", "50", "5.0"],
+            ],
+        }]
+        rows_tau, _ = compute_split_only_adjusted_tw_entries(fms_tau, tau_events["9991"], mi_close_by_month={"2024-06": 20.0, "2024-07": 35.0})
+        r_jun = next(r for r in rows_tau if r["month"] == "2024-06")
+        self.assertAlmostEqual(float(r_jun["adj_close"]), 40.0, places=6)
+
+    def test_tw_twt49u_combined_qxi_cash_stock_separation(self):
+        from stages.stage3_align import (
+            compute_split_only_adjusted_tw_entries,
+            parse_twse_twt49u_detail_payloads,
+            parse_twse_twt49u_events,
+        )
+
+        det_49 = parse_twse_twt49u_detail_payloads({
+            ("9993", "20240715"): {
+                "stat": "ok",
+                "fields": ["股票代號", "股票名稱", "(每股配發現金股利)除息", "(增資配股) 除權", "A. 按普通股股東持股比例每千股無償配股", "B. 員工紅利轉增資", "C. (有償) 現金增資", "每股認購金額"],
+                "data": [["9993", "SIM9993", "2.0元", "1.0元", "100.0股", "0", "無", "0"]],
+            },
+            ("9996", "20240715"): {
+                "stat": "ok",
+                "fields": ["股票代號", "股票名稱", "(每股配發現金股利)除息", "(增資配股) 除權", "A. 按普通股股東持股比例每千股無償配股", "B. 員工紅利轉增資", "C. (有償) 現金增資", "每股認購金額", "a. 公開承銷", "b. 員工認購", " c. 原股東認購", "按股東持股比例每千股認購"],
+                "data": [["9996", "SIM9996", "2.0元", "1.0元", "100.0股", "0", "30,000,000 股", "10.0元", "0", "0", "50", "50.0股"]],
+            },
+        })
+        t49 = parse_twse_twt49u_events(
+            [{
+                "stat": "OK",
+                "fields": ["資料日期", "股票代號", "名稱", "除權息前收盤價", "除權息參考價", "權值+息值", "權/息", "詳細資料"],
+                "data": [
+                    ["113年07月15日", "9993", "SIM9993", "112.0", "100.0", "12.0", "權息", "TWT49UDetail?STK_NO=9993&T1=20240715"],
+                    ["113年07月15日", "9996", "SIM9996", "112.0", "95.0", "17.0", "權息", "TWT49UDetail?STK_NO=9996&T1=20240715"],
+                    ["113年07月15日", "9997", "SIM9997", "112.0", "100.0", "12.0", "權息", "TWT49UDetail?STK_NO=9997&T1=20240715"],
+                ],
+            }],
+            detail_by_key=det_49,
+        )
+        self.assertEqual(len(t49["9993"]), 1)
+        self.assertAlmostEqual(t49["9993"][0][1], 1.1, places=6)
+        self.assertAlmostEqual(t49["9993"][0][2], 2.0, places=6)
+        # Paid rights > 0 with separable TWT49UDetail cash_div uses exact (pb - cash_div) / pr (NOT pb / pr!); missing detail fails closed!
+        self.assertAlmostEqual(t49["9996"][0][1], (112.0 - 2.0) / 95.0, places=6)
+        self.assertAlmostEqual(t49["9996"][0][2], 2.0, places=6)
+        self.assertIsNone(t49["9997"][0][1])
+        self.assertIsNone(t49["9997"][0][2])
+
+        fms = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [["113", "07", "102.0", "98.0", "100.0", "10000", "100", "2.0"]],
+        }]
+        rows_unres, _ = compute_split_only_adjusted_tw_entries(fms, t49["9997"])
+        self.assertEqual(rows_unres[0]["entry_hl_status"], "unresolved_combined_qxi")
+        self.assertEqual(rows_unres[0]["intra_month_split_hl_contaminated"], "yes")
+        self.assertIsNone(rows_unres[0]["dividend_amount"])
+
+    def test_tw_intramonth_split_threshold_vwap_anchor_and_low_turnover(self):
+        from stages.stage3_align import compute_split_only_adjusted_tw_entries
+        from stages.stage4_scale_up import parse_twse_mi_index_payload
+
+        fms = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["113", "06", "51.0", "49.0", "50.0", "5000", "100", "0.05"],
+                ["113", "07", "51.0", "49.0", "50.0", "5000", "100", "1.00"],
+                ["113", "08", "52.0", "48.0", "50.0", "5000", "100", "1.00"],
+            ],
+        }]
+        # Tiny 1.0001 split mid-month in July (without MI_INDEX in July -> VWAP anchor) + low turnover (0.05%) in June
+        twt_events = [("2024-07-15", 1.0001, 0.0, "權", "no")]
+        rows, _ = compute_split_only_adjusted_tw_entries(
+            fms, twt_events, mi_close_by_month={"2024-06": 50.0, "2024-08": 50.0}
+        )
+        by_m = {r["month"]: r for r in rows}
+        self.assertIsNone(by_m["2024-06"]["implied_shares_fmsrfk"])
+        self.assertEqual(by_m["2024-07"]["intra_month_split_hl_contaminated"], "yes")
+        self.assertEqual(by_m["2024-08"]["anchor_basis"], "prior_month_twse_split_vwap_contaminated")
+        self.assertEqual(by_m["2024-08"]["intra_month_split_hl_contaminated"], "yes")
+
+        # parse_twse_mi_index_payload: second stock-like table must NOT overwrite first, and TAIEX header mismatch is non-sticky
+        payload = {
+            "stat": "OK",
+            "date": "20240830",
+            "tables": [
+                {"title": "價格指數(臺灣證券交易所)", "fields": ["指數", "收盤指數"], "data": [["其他指數", "100.0"]]},
+                {"title": "價格指數", "fields": ["指數", "收盤指數"], "data": [["發行量加權股價指數", "22,268.09"]]},
+                {"title": "每日收盤行情(全部(不含權證、牛熊證、可展延牛熊證))", "fields": ["證券代號", "收盤價"], "data": [["2330", "944.00"]]},
+                {"title": "每日收盤行情(延伸表)", "fields": ["證券代號", "收盤價"], "data": [["2330", "111.11"]]},
+            ],
+        }
+        stocks_mi, meta_mi = parse_twse_mi_index_payload(payload)
+        self.assertAlmostEqual(stocks_mi["2330"]["close"], 944.0, places=4)
+        self.assertAlmostEqual(meta_mi["taiex_close"], 22268.09, places=4)
+        self.assertFalse(meta_mi["taiex_header_mismatch"])
+
+    def test_sec_xbrl_earliest_filed_before_priority_idx(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        # Higher priority Revenues tag filed LATER (2023-03-01, comparative restatement) vs SalesRevenueNet filed EARLIER (2022-03-01)
+        cf_doc = {
+            "facts": {
+                "us-gaap": {
+                    "Revenues": {
+                        "units": {"USD": [{"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2023-03-01", "fy": 2022, "fp": "FY", "val": 999.0}]}
+                    },
+                    "SalesRevenueNet": {
+                        "units": {"USD": [{"form": "10-K", "start": "2021-01-01", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 480.0}]}
+                    },
+                    "Assets": {
+                        "units": {"USD": [{"form": "10-K", "end": "2021-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 1000.0}]}
+                    },
+                }
+            }
+        }
+        rows, _, audit = parse_sec_companyfacts_for_entity("SIM_PIT", "0000123456", cf_doc, return_audit=True)
+        r21 = next(r for r in rows if r["period_end"] == "2021-12-31" and r["form"] == "10-K")
+        self.assertAlmostEqual(float(r21["revenue"]), 480.0, places=4)
+        self.assertEqual(r21["filed_date"], "2022-03-01")
+
+    def test_sec_optionb_strict_pit_filed_date_all_selectors(self):
+        from stages.stage3_align import (
+            _select_latest_annual_fundamental,
+            _select_latest_expected_vol_fundamental,
+            _select_latest_fundamental,
+            _select_latest_public_float_fundamental,
+            _select_latest_shares_fundamental,
+            _select_latest_statement_fundamental,
+        )
+
+        # Period ends Dec 2024 / Q2 2024, but filed Feb 2025 -> MUST be invisible in Jan 2025 under tier2_option_b!
+        rows = [
+            {"period_end": "2023-06-30", "period_end_month": "2023-06", "period_start": "2023-06-30", "filed_date": "2024-02-20", "form": "10-K", "record_kind": "dei_public_float", "flow_duration_basis": "none_instant", "public_float": "800"},
+            {"period_end": "2023-12-31", "period_end_month": "2023-12", "period_start": "2023-01-01", "filed_date": "2024-02-20", "form": "10-K", "record_kind": "core_statement", "flow_duration_basis": "12m_annual", "assets": "100", "net_income": "20", "operating_margin": "0.15", "shares_outstanding": "50", "expected_vol": "0.25"},
+            {"period_end": "2024-06-30", "period_end_month": "2024-06", "period_start": "2024-06-30", "filed_date": "2025-02-20", "form": "10-K", "record_kind": "dei_public_float", "flow_duration_basis": "none_instant", "public_float": "950"},
+            {"period_end": "2024-12-31", "period_end_month": "2024-12", "period_start": "2024-01-01", "filed_date": "2025-02-20", "form": "10-K", "record_kind": "core_statement", "flow_duration_basis": "12m_annual", "assets": "200", "net_income": "40", "operating_margin": "0.20", "shares_outstanding": "60", "expected_vol": "0.35"},
+        ]
+        for sel in (
+            _select_latest_fundamental,
+            _select_latest_statement_fundamental,
+            _select_latest_annual_fundamental,
+            _select_latest_shares_fundamental,
+            _select_latest_public_float_fundamental,
+            _select_latest_expected_vol_fundamental,
+        ):
+            r_jan = sel(rows, "2025-01", mode="tier2_option_b")
+            self.assertIsNotNone(r_jan)
+            self.assertLessEqual(r_jan["filed_date"], "2025-01-31")
+            self.assertEqual(r_jan["filed_date"], "2024-02-20")
+            r_feb = sel(rows, "2025-02", mode="tier2_option_b")
+            self.assertEqual(r_feb["filed_date"], "2025-02-20")
+
+        # Shares selector has NO non-PIT fallback when only future-filed rows exist
+        unfiled_only = [
+            {"period_end": "2024-12-31", "period_end_month": "2024-12", "period_start": "2024-12-31", "filed_date": "2025-02-20", "form": "10-K", "record_kind": "dei_shares_cover", "flow_duration_basis": "none_instant", "shares_outstanding": "60"}
+        ]
+        self.assertIsNone(_select_latest_shares_fundamental(unfiled_only, "2025-01", mode="tier2_option_b"))
+
+    def test_sec_asc842_no_double_lease_subtract_and_no_debt_double_count(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        cf_us = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "OperatingLeaseRightOfUseAsset": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 100.0}]}},
+                    "OperatingLeaseLiability": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 90.0}]}},
+                    "LongTermDebt": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 400.0}]}},
+                    "LongTermDebtCurrent": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 100.0}]}},
+                }
+            }
+        }
+        rows_us, _, _ = parse_sec_companyfacts_for_entity("SIM_ASC_US", "0000100011", cf_us, return_audit=True)
+        r = rows_us[0]
+        # LongTermDebt excludes operating leases (stays 400) AND already includes LongTermDebtCurrent (tot_debt=400, NOT 500!)
+        self.assertEqual(r["debt_ex_op_lease"], "400.00")
+        self.assertAlmostEqual(float(r["debt_to_assets"]), 0.4, places=6)
+
+        # Combined lease-inclusive tag subtracts operating lease, while LongTermDebtNoncurrent adds Current portion
+        cf_comb = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "OperatingLeaseLiability": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 90.0}]}},
+                    "LongTermDebtAndCapitalLeaseObligations": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 390.0}]}},
+                    "DebtCurrent": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 50.0}]}},
+                }
+            }
+        }
+        rows_comb, _, _ = parse_sec_companyfacts_for_entity("SIM_ASC_C", "0000100012", cf_comb, return_audit=True)
+        self.assertEqual(rows_comb[0]["debt_ex_op_lease"], "300.00")
+        self.assertAlmostEqual(float(rows_comb[0]["debt_to_assets"]), 0.39, places=6)
+
+        # IFRS Borrowings already includes CurrentPortionOfLongtermBorrowings
+        cf_ifrs = {
+            "facts": {
+                "ifrs-full": {
+                    "Assets": {"units": {"EUR": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-15", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "Borrowings": {"units": {"EUR": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-15", "fy": 2024, "fp": "FY", "val": 500.0}]}},
+                    "CurrentPortionOfLongtermBorrowings": {"units": {"EUR": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-15", "fy": 2024, "fp": "FY", "val": 100.0}]}},
+                }
+            }
+        }
+        rows_ifrs, _, _ = parse_sec_companyfacts_for_entity("SIM_IFRS", "0000100013", cf_ifrs, return_audit=True)
+        self.assertAlmostEqual(float(rows_ifrs[0]["debt_to_assets"]), 0.5, places=6)
+
+    def test_sec_fpi_cross_currency_public_float_and_buybacks(self):
+        from stages.stage3_align import _compute_firm_metrics_at_month, parse_sec_companyfacts_for_entity
+
+        cf_fpi = {
+            "facts": {
+                "ifrs-full": {
+                    "Assets": {"units": {"JPY": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 100000.0}]}},
+                    "Equity": {"units": {"JPY": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 50000.0}]}},
+                    "Revenue": {"units": {"JPY": [{"form": "20-F", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 40000.0}]}},
+                },
+                "us-gaap": {
+                    "PaymentsForRepurchaseOfCommonStock": {"units": {"JPY": [{"form": "20-F", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 1500.0}]}},
+                },
+                "dei": {
+                    "EntityPublicFloat": {"units": {"USD": [{"form": "20-F", "end": "2024-06-30", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 250.0}]}},
+                    "EntityCommonStockSharesOutstanding": {"units": {"shares": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-03-20", "fy": 2024, "fp": "FY", "val": 100.0}]}},
+                },
+            }
+        }
+        rows, _, _ = parse_sec_companyfacts_for_entity("SIM_FPI_CC", "0000100021", cf_fpi, return_audit=True)
+        pf_r = next(r for r in rows if r["public_float"])
+        self.assertEqual(pf_r["public_float_currency"], "USD")
+        stmt_r = next(r for r in rows if r["buybacks_cash"])
+        self.assertEqual(stmt_r["buybacks_currency"], "JPY")
+        self.assertEqual(stmt_r["currency"], "JPY")
+
+        jp_2024 = {f"2024-{m:02d}": 150.0 for m in range(1, 13)}
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {f"2024-{m:02d}": 100.0 for m in range(1, 13)} | {"2025-04": 100.0}, "JP": jp_2024 | {"2025-04": 100.0}},
+            "bis_cpi_base_2025": {"US": 100.0, "JP": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0, "JP": 150.0},
+            "fixed_2025_ppp": {"US": 1.0, "JP": 100.0},
+            "bis_fx_by_iso2": {"US": {f"2024-{m:02d}": 1.0 for m in range(1, 13)} | {"2025-04": 1.0}, "JP": jp_2024 | {"2025-04": 150.0}},
+            "us_cpi_base_2025": 100.0,
+        }
+        fm = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="JP",
+            month="2025-04",
+            er={"raw_close": 10.0, "volume": 10.0, "trade_value_local": 100.0},
+            f_row=stmt_r,
+            f_ann=stmt_r,
+            defl_ctx=defl_ctx,
+            f_shares=stmt_r,
+            f_pub_float=pf_r,
+            causal_deflation=True,
+        )
+        # USD public float deflates by US CPI (=250.0, NOT JPY FX/150!), JPY buybacks convert JPY->USD (1500/150=10 -> buyback_yield=10/1000=0.01)
+        self.assertAlmostEqual(float(fm["real_2025_usd_public_float"]), 250.0, places=2)
+        self.assertAlmostEqual(float(fm["buyback_yield"]), 0.01, places=6)
+
+    def test_sec_ttm_no_3m_flow_fallback(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        # Standalone Q1 with ONLY 3m flows (no 12m_ttm possible) MUST NOT emit 3m margins into operating_margin / ebitda_margin / interest_coverage!
+        cf_3m = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-Q", "end": "2024-03-31", "filed": "2024-05-01", "fy": 2024, "fp": "Q1", "val": 1000.0}]}},
+                    "Revenues": {"units": {"USD": [{"form": "10-Q", "start": "2024-01-01", "end": "2024-03-31", "filed": "2024-05-01", "fy": 2024, "fp": "Q1", "val": 100.0}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"form": "10-Q", "start": "2024-01-01", "end": "2024-03-31", "filed": "2024-05-01", "fy": 2024, "fp": "Q1", "val": 25.0}]}},
+                    "InterestExpense": {"units": {"USD": [{"form": "10-Q", "start": "2024-01-01", "end": "2024-03-31", "filed": "2024-05-01", "fy": 2024, "fp": "Q1", "val": 5.0}]}},
+                    "DepreciationDepletionAndAmortization": {"units": {"USD": [{"form": "10-Q", "start": "2024-01-01", "end": "2024-03-31", "filed": "2024-05-01", "fy": 2024, "fp": "Q1", "val": 10.0}]}},
+                }
+            }
+        }
+        rows, _, _ = parse_sec_companyfacts_for_entity("SIM_3M", "0000100031", cf_3m, return_audit=True)
+        q1 = rows[0]
+        self.assertEqual(q1["flow_duration_basis"], "3m_only_no_ttm")
+        self.assertEqual(q1["operating_margin"], "")
+        self.assertEqual(q1["ebitda_margin"], "")
+        self.assertEqual(q1["interest_coverage"], "")
+
+    def test_sec_share_issuance_split_adjusted_and_no_self_compare(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        # 2-for-1 split on 2024-07-01: pre-split Dec 2023 shares = 100, post-split Dec 2024 shares = 200 -> true issuance = log(200 / (100*2)) = 0.0!
+        cf_sh = {
+            "facts": {
+                "us-gaap": {
+                    "CommonStockSharesOutstanding": {
+                        "units": {
+                            "shares": [
+                                {"form": "10-K", "end": "2023-12-31", "filed": "2024-02-15", "fy": 2023, "fp": "FY", "val": 100.0},
+                                {"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 200.0},
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+        rows, _, _ = parse_sec_companyfacts_for_entity(
+            "SIM_SH_SPL",
+            "0000100041",
+            cf_sh,
+            us_split_events=[("2024-07-01", 2.0)],
+            return_audit=True,
+        )
+        r23 = next(r for r in rows if r["period_end"] == "2023-12-31")
+        r24 = next(r for r in rows if r["period_end"] == "2024-12-31")
+        # Earliest row has no prior 12m row (never self-compares to 0.0!), and FY24 has split-adjusted 0.0 issuance!
+        self.assertEqual(r23["share_issuance_12m"], "")
+        self.assertAlmostEqual(float(r24["share_issuance_12m"]), 0.0, places=6)
+
+    def test_sec_capex_abs_and_negative_da_guard(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        cf_neg_da = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "Revenues": {"units": {"USD": [{"form": "10-K", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 500.0}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"form": "10-K", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 100.0}]}},
+                    "DepreciationDepletionAndAmortization": {"units": {"USD": [{"form": "10-K", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": -20.0}]}},
+                    "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [{"form": "10-K", "start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": -50.0}]}},
+                }
+            }
+        }
+        rows, _, _ = parse_sec_companyfacts_for_entity("SIM_CAPEX", "0000100051", cf_neg_da, return_audit=True)
+        r = rows[0]
+        self.assertAlmostEqual(float(r["capex_to_assets"]), 0.05, places=6)
+        self.assertEqual(r["ebitda_margin"], "")
+        self.assertIn("negative_da", r["incalculable_reason"])
+
+    def test_sec_edgar_country_map_codes_and_word_boundaries(self):
+        from stages.stage3_align import extract_historical_sec_filer_statuses_from_zip, map_sec_business_country_to_iso2
+
+        self.assertEqual(map_sec_business_country_to_iso2("E9", "CAYMAN ISLANDS"), "KY")
+        self.assertEqual(map_sec_business_country_to_iso2("D0", "BERMUDA"), "BM")
+        self.assertEqual(map_sec_business_country_to_iso2("M0", "JAPAN"), "JP")
+        self.assertEqual(map_sec_business_country_to_iso2("IN", "Indiana"), "US")
+        self.assertEqual(map_sec_business_country_to_iso2("NM", "New Mexico"), "US")
+        self.assertEqual(map_sec_business_country_to_iso2("", "Indiana"), "UNKNOWN")
+        self.assertEqual(map_sec_business_country_to_iso2("ZZ", "Uncharted"), "UNKNOWN")
+
+        with tempfile.TemporaryDirectory() as td_str:
+            zp = Path(td_str) / "submissions.zip"
+            sub_doc = {
+                "cik": "0000100061",
+                "sic": "2834",
+                "addresses": {"business": {"stateOrCountry": "E9", "stateOrCountryDescription": "CAYMAN ISLANDS"}},
+                "stateOfIncorporation": "E9",
+                "filings": {
+                    "recent": {
+                        "form": ["F-6", "20-F"],
+                        "filingDate": ["2020-05-01", "2024-04-01"],
+                        "reportDate": ["", "2023-12-31"],
+                        "primaryDocument": ["f6.htm", "f20.htm"],
+                    }
+                },
+            }
+            with zipfile.ZipFile(zp, "w") as zf:
+                zf.writestr("CIK0000100061.json", json.dumps(sub_doc))
+            meta = extract_historical_sec_filer_statuses_from_zip(zp, {"0000100061"})
+            self.assertTrue(meta["0000100061"]["has_f6_adr"])
+            self.assertEqual(meta["0000100061"]["business_country_code"], "E9")
+
+    def test_sec_adr_ratio_wired_and_missing_flag(self):
+        from stages.stage3_align import _compute_firm_metrics_at_month
+
+        defl_ctx = {
+            "bis_cpi_by_iso2": {"US": {"2025-06": 100.0}, "GB": {"2025-06": 100.0}},
+            "bis_cpi_base_2025": {"US": 100.0, "GB": 100.0},
+            "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {},
+            "fixed_2025_fx": {"US": 1.0, "GB": 0.8},
+            "fixed_2025_ppp": {"US": 1.0, "GB": 0.8},
+            "bis_fx_by_iso2": {"US": {"2025-06": 1.0}, "GB": {"2025-06": 0.8}},
+            "us_cpi_base_2025": 100.0,
+        }
+        sh_row = {"shares_outstanding": "1000.0", "incalculable_reason": ""}
+        # Missing ADR ratio MUST fail closed with missing_adr_ratio!
+        fm_miss = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="GB",
+            month="2025-06",
+            er={"raw_close": 20.0, "volume": 10.0, "trade_value_local": 200.0},
+            f_row=None,
+            f_ann=None,
+            defl_ctx=defl_ctx,
+            f_shares=sh_row,
+            causal_deflation=True,
+            is_adr=True,
+            adr_ratio_r=None,
+        )
+        self.assertEqual(fm_miss["real_2025_usd_mcap_fx"], "")
+        self.assertIn("missing_adr_ratio", fm_miss["mcap_incalculable_reason"])
+
+        # Explicit ADR ratio (2 ordinary shares per ADR -> 1000/2 = 500 ADRs * 20 = 10,000 USD mcap)
+        fm_ok = _compute_firm_metrics_at_month(
+            jx="US",
+            currency="USD",
+            home_iso2="GB",
+            month="2025-06",
+            er={"raw_close": 20.0, "volume": 10.0, "trade_value_local": 200.0},
+            f_row=None,
+            f_ann=None,
+            defl_ctx=defl_ctx,
+            f_shares=sh_row,
+            causal_deflation=True,
+            is_adr=True,
+            adr_ratio_r=2.0,
+        )
+        self.assertAlmostEqual(float(fm_ok["real_2025_usd_mcap_fx"]), 10000.0, places=2)
+
+    def test_fix5_bls_cpi_splice_and_causal_imf_deflation_tier_flag(self):
+        from core.deflation_stability import build_annual_cpi_index_from_pct_change, compute_tiered_real_2025_usd, expand_annual_index_to_monthly_causal
+
+        ann = build_annual_cpi_index_from_pct_change({2024: 2.0, 2025: 3.0, 2026: 4.0, 2027: 50.0}, base_year=2025)
+        self.assertAlmostEqual(ann[2025], 100.0, places=6)
+        imf_c = expand_annual_index_to_monthly_causal(ann, start_ym="2024-01", end_ym="2026-11")
+        dm = compute_tiered_real_2025_usd(
+            100.0,
+            currency="TWD",
+            month="2025-06",
+            target_quantity_class="tradable_financial_level",
+            imf_cpi_monthly_interp=imf_c["2025-06"],
+            imf_cpi_base_2025=ann[2025],
+            fixed_2025_fx_per_usd=32.0,
+            imf_method_suffix="causal",
+        )
+        self.assertEqual(dm["deflation_tier"], "tier2_imf_cpi_interp")
+        self.assertIn("causal", dm["deflation_method_flag"])
+        self.assertAlmostEqual(dm["value_2025_usd"], 100.0 * (ann[2025] / imf_c["2025-06"]) / 32.0, places=6)
+
+    def test_deflation_causal_base2025_tw_100_and_tier1_causal(self):
+        from stages.stage3_align import _deflate_local_amount_2025_usd
+
+        # Changing 2027 future forecast MUST NOT alter imf_cpi_base_2025_causal=100.0 or Tier-1 2025 values
+        defl_ctx = {
+            "bis_cpi_by_iso2": {},
+            "bis_cpi_base_2025": {},
+            "imf_cpi_monthly": {"TW": {"2025-06": 100.0}},
+            "imf_cpi_base_2025": {"TW": 100.0},
+            "imf_cpi_monthly_causal": {"TW": {"2025-06": 100.0}},
+            "imf_cpi_base_2025_causal": {"TW": 100.0},
+            "fixed_2025_fx": {"TW": 30.0},
+            "fixed_2025_ppp": {"TW": 15.0},
+            "bis_fx_by_iso2": {},
+            "us_cpi_base_2025": 100.0,
+        }
+        val, tier, flag, _ = _deflate_local_amount_2025_usd(
+            300.0, currency="TWD", home_iso2="TW", month="2025-06", defl_ctx=defl_ctx, causal_deflation=True
+        )
+        self.assertEqual(tier, "tier2_imf_cpi_interp")
+        self.assertIn("causal", flag)
+        self.assertAlmostEqual(val, 10.0, places=6)
+
+        # Also verify real pipeline build_stage2_macro_monthly_panel TW base == 100.0 if local raw files exist
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        s2_real = real_paths["raw_dir"] / "stage2_measures"
+        if (s2_real / "imf_weo_PCPIPCH.json").is_file():
+            from stages.stage3_align import build_stage2_macro_monthly_panel
+            cal_ms = [f"{yr}-{m:02d}" for yr in range(2020, 2027) for m in range(1, 13) if f"{yr}-{m:02d}" <= "2026-11"]
+            _, _, rctx = build_stage2_macro_monthly_panel(s2_real, cal_ms)
+            self.assertAlmostEqual(rctx["imf_cpi_base_2025_causal"]["TW"], 100.0, places=6)
+            self.assertNotAlmostEqual(rctx["imf_cpi_base_2025"]["TW"], 100.0, places=3)
+
+    def test_deflation_chain_finite_and_causal_audit_benchmark(self):
+        from core.deflation_stability import build_annual_cpi_index_from_pct_change, compute_tiered_real_2025_usd, run_full_g1_21_empirical_audit
+
+        # Fail closed on <= -100% / non-finite / year gap around base_year
+        self.assertEqual(build_annual_cpi_index_from_pct_change({2024: 2.0, 2025: -100.0}, base_year=2025), {})
+        self.assertEqual(build_annual_cpi_index_from_pct_change({2024: float("nan"), 2025: 2.0}, base_year=2025), {})
+        gapped = build_annual_cpi_index_from_pct_change({2020: 1.0, 2024: 2.0, 2025: 3.0}, base_year=2025)
+        self.assertNotIn(2020, gapped)
+        self.assertIn(2024, gapped)
+
+        bad_nan = compute_tiered_real_2025_usd(float("nan"), currency="USD", month="2025-06", target_quantity_class="tradable_financial_level")
+        self.assertEqual(bad_nan["status_flag"], "incalculable")
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        s2_dir = real_paths["raw_dir"] / "stage2_measures"
+        if (s2_dir / "bis_WS_LONG_CPI_csv_col.zip").is_file() and (s2_dir / "imf_weo_PCPIPCH.json").is_file():
+            aud = run_full_g1_21_empirical_audit(s2_dir)
+            aud_methods = aud["currency_audit"]["AUD"]["methods"]
+            self.assertIn("tier2_imf_cpi_causal_error_vs_bis", aud_methods)
+            self.assertNotIn("16 BIS+IMF", aud_methods["method2ab_local_cpi_fixed_2025_anchor"]["note"])
+
+    def test_macro_imf_annual_lookback_and_unclamped_2026_12(self):
+        from stages.stage3_align import MACRO_PANEL_COLUMNS, _select_macro_row_option_b
+
+        base_empty = {c: "" for c in MACRO_PANEL_COLUMNS}
+        # In 2026-06, base_ann_yr = 2025; 2025 has WEO GDP growth ("3.1") but lacks GDD priv_debt (stopped at 2024-12)!
+        r24 = dict(base_empty, economy_iso2="US", month="2024-12", imf_annual_period_end="2024-12", imf_real_gdp_growth="2.8", imf_priv_debt_gdp="145.0")
+        r25 = dict(base_empty, economy_iso2="US", month="2025-12", imf_annual_period_end="2025-12", imf_real_gdp_growth="3.1", imf_priv_debt_gdp="")
+        r26 = dict(base_empty, economy_iso2="US", month="2026-06", imf_annual_period_end="2026-12", imf_real_gdp_growth="2.5", imf_priv_debt_gdp="")
+        r26_12 = dict(base_empty, economy_iso2="US", month="2026-11", imf_annual_period_end="2026-12", imf_real_gdp_growth="2.5", imf_priv_debt_gdp="")
+        lk = {("US", "2024-12"): r24, ("US", "2025-12"): r25, ("US", "2026-06"): r26, ("US", "2026-11"): r26_12}
+        sel, _ = _select_macro_row_option_b(lk, "US", "2026-06")
+        self.assertEqual(sel["imf_real_gdp_growth"], "3.1")
+        self.assertEqual(sel["imf_priv_debt_gdp"], "145.0")
+        self.assertEqual(sel["imf_annual_period_end"], "2025-12")
+        # 2026-12 period_end is NOT visible at 2026-11
+        sel11, _ = _select_macro_row_option_b(lk, "US", "2026-11")
+        self.assertEqual(sel11["imf_annual_period_end"], "2025-12")
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        s2_real = real_paths["raw_dir"] / "stage2_measures"
+        if (s2_real / "imf_weo_NGDP_RPCH.json").is_file():
+            from stages.stage3_align import build_stage2_macro_monthly_panel
+            cal_ms = [f"{yr}-{m:02d}" for yr in range(2025, 2027) for m in range(1, 13) if f"{yr}-{m:02d}" <= "2026-11"]
+            _, rlk, _ = build_stage2_macro_monthly_panel(s2_real, cal_ms)
+            if ("US", "2026-11") in rlk and rlk[("US", "2026-11")].get("imf_real_gdp_growth"):
+                self.assertEqual(rlk[("US", "2026-11")]["imf_annual_period_end"], "2026-12")
+
+    def test_oecd_ea20_to_xm_mapping(self):
+        from core.stage4_parsers import load_oecd_cli_multi
+        from stages.stage4_scale_up import STAGE4_OPEN_MACRO_SPECS
+
+        oecd_spec = next(sp for sp in STAGE4_OPEN_MACRO_SPECS if sp["fetch_id"] == "oecd_stes_cli_fixed")
+        self.assertIn("EA20", oecd_spec["url"])
+        self.assertNotIn("EA19", oecd_spec["url"])
+
+        with tempfile.TemporaryDirectory() as td_str:
+            csv_p = Path(td_str) / "oecd.csv"
+            csv_p.write_text(
+                "REF_AREA,FREQ,MEASURE,ADJUSTMENT,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE\n"
+                "EA20,M,LI,AA,IX,2024-01,100.5\n"
+                "EA20,M,LI,AA,IX,2024-02,100.8\n"
+                "EA19,M,LI,AA,IX,2024-02,99.9\n"
+                "EA20,M,BCICP,AA,IX,2024-03,98.0\n",
+                encoding="utf-8",
+            )
+            data, aud = load_oecd_cli_multi(csv_p, return_audit=True)
+            self.assertAlmostEqual(data["XM"]["2024-01"], 100.5, places=4)
+            self.assertAlmostEqual(data["XM"]["2024-02"], 99.9, places=4)
+            self.assertNotIn("2024-03", data["XM"])
+            self.assertEqual(aud["oecd_rejected_tag_rows"], 1)
+
+    def test_stage4_day2_sources_alpha_vantage_isolation_and_no_deleted_specs(self):
+        from stages.stage4_scale_up import STAGE4_OPEN_MACRO_SPECS, plan_stage4_us_train_expansion, run_scale_up_fetch
+
+        fids = {sp["fetch_id"] for sp in STAGE4_OPEN_MACRO_SPECS}
+        self.assertNotIn("cbc_EG37M01en", fids)
+
+        # Empty exp_rows with min_exploration_share > 0 fails closed with s00_cap == 0!
+        nest = [
+            {"entity_id": "E1", "jurisdiction_exchange": "US", "primary_symbol": "S00A", "all_symbols": "S00A", "side": "train_company", "sampling_stratum_id": "S00_very_complete", "stratum_draw_rank": "1"},
+            {"entity_id": "E2", "jurisdiction_exchange": "US", "primary_symbol": "S14A", "all_symbols": "S14A", "side": "train_company", "sampling_stratum_id": "S14_rest", "stratum_draw_rank": "1"},
+        ]
+        # Mark S14A already fetched -> exp_rows is empty -> s00_cap MUST be 0!
+        empty_exp_plan = plan_stage4_us_train_expansion(
+            nest, nest, {"S14A"}, s00_target_add=1, exploration_stratum_id="S14_rest", exploration_target_add=1, max_us_companies=2, min_exploration_share=0.20
+        )
+        self.assertEqual(empty_exp_plan, [])
+
+        # sources=["alpha_vantage"] skips open macro & TWSE fetches cleanly!
+        with tempfile.TemporaryDirectory() as tmp:
+            fp, _, g2_doc = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(Path(tmp), include_batch1=True)
+            cfg_av = {
+                "frozen": True,
+                "decisions": g2_doc["decisions"],
+                "sources": ["alpha_vantage"],
+                "us_exploration_stratum": "S17_sim:1",
+                "max_us_companies": 0,
+                "max_runtime_seconds": 60,
+            }
+            called_urls = []
+            with unittest.mock.patch("stages.stage4_scale_up.fetch_url_bounded", side_effect=lambda u, *a, **kw: called_urls.append(u)), contextlib.redirect_stdout(io.StringIO()):
+                rc = run_scale_up_fetch(fp, cfg_av, ["--segments", "scale-up-fetch", "--sources", "alpha_vantage"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(called_urls, [])
+
+    def test_fetch_guard_atomic_no_error_html_and_utc_quota_excludes_deleted_raw(self):
+        from core.fetch_guard import fetch_url_bounded, load_fetch_pages_module
+        from core.indexes import append_download_index_row, count_requests_in_utc_day
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            out_p = td / "bad.json"
+            idx_p = td / "Download index.tsv"
+            fp_mod = load_fetch_pages_module(BUILD_PATHS_FOR_TEST["fetch_pages_script"])
+
+            class _Http404Resp:
+                status = 404
+                headers = {}
+                def geturl(self):
+                    return "https://example.com/missing"
+                def read(self, n=-1):
+                    return b"<html>404 Not Found</html>"
+                def __enter__(self):
+                    return self
+                def __exit__(self, *a):
+                    return False
+
+            def _raise_http_404(req, timeout=60):
+                import urllib.error
+                raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b"<html>404</html>"))
+
+            class _MockOpener:
+                def open(self, req, timeout=60):
+                    return _raise_http_404(req, timeout=timeout)
+
+            with unittest.mock.patch("urllib.request.build_opener", return_value=_MockOpener()):
+                res = fetch_url_bounded("https://example.com/missing", out_p, fetch_pages_module=fp_mod, min_free_disk_gb=0.0)
+            self.assertEqual(res["http_status"], 404)
+            self.assertEqual(res["error"], "HTTP 404")
+            self.assertFalse(out_p.exists())
+            self.assertEqual(list(td.glob(".tmp_*")), [])
+
+            append_download_index_row(idx_p, {
+                "source_id": "alpha_vantage",
+                "redacted_url": "https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED&symbol=AAA",
+                "http_status": "200",
+                "bytes": "10",
+                "sha256": "a" * 64,
+                "relative_path": "x",
+                "event_kind": "stage3_batch1_fetch",
+                "replaces_sha256": "",
+                "notes": "real",
+            })
+            append_download_index_row(idx_p, {
+                "source_id": "alpha_vantage",
+                "redacted_url": "https://www.alphavantage.co/query?function=SPLITS&symbol=AAA",
+                "http_status": "200",
+                "bytes": "0",
+                "sha256": "",
+                "relative_path": "",
+                "event_kind": "deleted_redundant_raw",
+                "replaces_sha256": "a" * 64,
+                "notes": "cleanup",
+            })
+            self.assertEqual(count_requests_in_utc_day(idx_p, "alpha_vantage", url_substring="/query?"), 1)
+
+    def test_detect_us_splits_terminal_bar(self):
+        from stages.stage3_lock_and_fetch import detect_us_splits_needed_from_monthly_adjusted
+
+        term_split = {
+            "Monthly Adjusted Time Series": {
+                "2026-10-31": {"4. close": "100.0", "5. adjusted close": "100.0", "7. dividend amount": "0.0"},
+                "2026-11-30": {"4. close": "50.0", "5. adjusted close": "100.0", "7. dividend amount": "0.0"},
+            }
+        }
+        need, reason = detect_us_splits_needed_from_monthly_adjusted(term_split)
+        self.assertTrue(need)
+        self.assertEqual(reason, "terminal_bar_adj_close_mismatch")
+
+    def test_partial_retain_no_overwrite_and_cli_explicit_default_precedence(self):
+        from run_data_pipeline import build_arg_parser, load_effective_config
+
+        with tempfile.TemporaryDirectory() as td_str:
+            cfg_p = Path(td_str) / "cfg.json"
+            cfg_p.write_text(json.dumps({"max_tw_companies": 3, "max_us_companies": 4}), encoding="utf-8")
+            raw_no_flag = ["--segments", "verify-pipeline", "--config", str(cfg_p)]
+            args_a = build_arg_parser().parse_args(raw_no_flag)
+            exp_a = set(vars(build_arg_parser(suppress_defaults=True).parse_args(raw_no_flag)).keys())
+            eff_a = load_effective_config(args_a, explicit_cli_dests=exp_a)
+            self.assertEqual(eff_a["max_tw_companies"], 3)
+
+            # Passing default value explicitly on CLI MUST override config 3 -> 12!
+            raw_explicit = ["--segments", "verify-pipeline", "--config", str(cfg_p), "--max-tw-companies", "12"]
+            args_b = build_arg_parser().parse_args(raw_explicit)
+            exp_b = set(vars(build_arg_parser(suppress_defaults=True).parse_args(raw_explicit)).keys())
+            eff_b = load_effective_config(args_b, explicit_cli_dests=exp_b)
+            self.assertEqual(eff_b["max_tw_companies"], 12)
+
+            c_neg, _, err_neg = _run_cli(["--segments", "verify-pipeline", "--max-requests", "-1"])
+            self.assertEqual(c_neg, 2)
+            self.assertIn("must be >= 0", err_neg)
+
+            # Partial-retain hygiene in evaluate-value: existing report_path MUST NOT be overwritten when overwrite=False and verdict_tsv is missing
+            fp, g1_doc, _ = TestStage4bDefectMitigationsDEF19to24("_build_fake_fetch_repo")._build_fake_fetch_repo(Path(td_str) / "repo", include_batch1=False)
+            rep_p = fp["processed_dir"] / "evaluation" / "stage3_value_report.md"
+            rep_p.parent.mkdir(parents=True, exist_ok=True)
+            rep_p.write_text("KEEP_SENTINEL\n", encoding="utf-8")
+            from core.retention import decide_batch_overwrite_action
+            actions = decide_batch_overwrite_action([rep_p, rep_p.parent / "missing.tsv"], overwrite=False, overwrite_mode="confirm", confirm_fn=lambda _: True)
+            self.assertEqual(actions[rep_p], "retain")
+
+
+BUILD_PATHS_FOR_TEST = build_project_paths(find_repo_root(PIPELINE_DIR))
+
+
+class TestPhase3RemediationFixes(unittest.TestCase):
+    """Comprehensive pure-function, independent-SciPy-oracle, and synthetic end-to-end verification tests for Phase 3."""
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_eval_purged_tb_h1_boundary_rows_purged(self):
+        months = [add_months("2015-01", i) for i in range(12)]
+        rows = []
+        for c in range(4):
+            for ym in months:
+                rows.append({
+                    "entity_id": f"SIM_C{c}",
+                    "buy_month": ym,
+                    "sell_month": add_months(ym, 1),
+                    "month": ym,
+                })
+        folds = build_purged_time_block_folds(rows, tier="tier2", horizon_months=1, n_blocks=3)
+        self.assertEqual(len(folds), 3)
+        for fld in folds:
+            tr = fld["train_mask"]
+            te = fld["test_mask"]
+            self.assertFalse(bool(_NP_CHECK.any(tr & te)))
+            te_idxs = _NP_CHECK.flatnonzero(te)
+            tr_idxs = _NP_CHECK.flatnonzero(tr)
+            te_min_buy = min(int(rows[int(i)]["buy_month"][:4]) * 12 + int(rows[int(i)]["buy_month"][5:7]) - 1 for i in te_idxs)
+            te_max_sell = max(int(rows[int(i)]["sell_month"][:4]) * 12 + int(rows[int(i)]["sell_month"][5:7]) - 1 for i in te_idxs)
+            for ti in tr_idxs:
+                b_int = int(rows[int(ti)]["buy_month"][:4]) * 12 + int(rows[int(ti)]["buy_month"][5:7]) - 1
+                s_int = int(rows[int(ti)]["sell_month"][:4]) * 12 + int(rows[int(ti)]["sell_month"][5:7]) - 1
+                self.assertTrue(s_int < te_min_buy or b_int > te_max_sell)
+            # Boundary rows sharing endpoints [te_min_buy, te_max_sell] must be excluded from BOTH masks
+            unassigned = [i for i in range(len(rows)) if not (tr[i] or te[i])]
+            if folds.index(fld) == 1:
+                self.assertGreater(len(unassigned), 0)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_eval_unified_bh_updates_section74_and_form_dependent(self):
+        from core.run_record import sha256_file
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS
+
+        real_v3_p = PIPELINE_DIR / "gate1_parameters_v3.json"
+        v3_text = real_v3_p.read_text(encoding="utf-8")
+        v3_doc = json.loads(v3_text)
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            (tmp_root / ".git").mkdir()
+            (tmp_root / ".gitignore").write_text("Secrets/\n", encoding="utf-8")
+            t_paths = build_project_paths(tmp_root)
+            t_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            t_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            v3_copy = t_paths["pipeline_dir"] / "gate1_parameters_v3.json"
+            v3_copy.parent.mkdir(parents=True, exist_ok=True)
+            v3_copy.write_text(v3_text, encoding="utf-8")
+
+            # Build 40 companies (30 TW in S00, 10 US in S07) plus S05 pool matching gate1_parameters_v3.json s05_feasible_pool_override
+            rng = _NP_CHECK.random.default_rng(20261215)
+            em_rows = []
+            for c_i in range(40):
+                is_us = c_i >= 30
+                em_rows.append({
+                    "entity_id": f"SIM_{'US' if is_us else 'TW'}_{c_i:03d}",
+                    "jurisdiction_exchange": "US" if is_us else "TW",
+                    "exchange_group": "US" if is_us else "TW",
+                    "home_economy_group": "US" if is_us else "TW",
+                    "primary_symbol": f"SYM{c_i:03d}",
+                    "all_symbols": f"SYM{c_i:03d}",
+                    "issuer_name": f"Sim {c_i}",
+                    "sec_cik": "",
+                    "active_or_delisted": "active",
+                    "ipo_date": "2008-01-01",
+                    "delisting_date": "",
+                    "is_very_complete_v1": "no" if is_us else "yes",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sampling_stratum_id": "S07_rest" if is_us else "S00_very_complete",
+                    "side": "train_company",
+                    "train_cv_fold": str((c_i % 5) + 1),
+                })
+            s05_sid = "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+            for s_i in range(264):
+                is_tr = s_i < 211
+                is_pre04 = (s_i < 50) if is_tr else (s_i >= 254)
+                em_rows.append({
+                    "entity_id": f"SIM_S05_{s_i:03d}",
+                    "jurisdiction_exchange": "TW",
+                    "exchange_group": "TW",
+                    "home_economy_group": "TW",
+                    "primary_symbol": f"9S{s_i:02d}",
+                    "all_symbols": f"9S{s_i:02d}",
+                    "issuer_name": f"S05 {s_i}",
+                    "sec_cik": "",
+                    "active_or_delisted": "delisted",
+                    "ipo_date": "1998-01-01",
+                    "delisting_date": "2002-06-01" if is_pre04 else "2019-06-01",
+                    "is_very_complete_v1": "no",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sampling_stratum_id": s05_sid,
+                    "side": "train_company" if is_tr else "locked_test_company",
+                    "train_cv_fold": str((s_i % 5) + 1) if is_tr else "",
+                })
+            locks_dir = t_paths["processed_dir"] / "locks"
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            with open(locks_dir / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for er in em_rows:
+                    wr.writerow(er)
+            with open(locks_dir / "calendar_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=["month", "is_in_window"], delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for m_i in range(36):
+                    wr.writerow({"month": add_months("2015-01", m_i), "is_in_window": "yes"})
+            t_paths["dataset_index"].write_text("dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n", encoding="utf-8")
+            t_paths["download_index"].write_text("source_id\turl\tsha256\n", encoding="utf-8")
+
+            aligned_dir = t_paths["processed_dir"] / "aligned_base"
+            aligned_dir.mkdir(parents=True, exist_ok=True)
+            cpi_m = [float(rng.normal(0.0, 1.0)) for _ in range(36)]
+            debt_m = [float(rng.normal(0.0, 1.0)) for _ in range(36)]
+            with open(aligned_dir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh1, open(
+                aligned_dir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline=""
+            ) as fh2:
+                w1 = csv.DictWriter(fh1, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w2 = csv.DictWriter(fh2, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                w1.writeheader()
+                w2.writeheader()
+                for t_i in range(36):
+                    bm = add_months("2015-01", t_i)
+                    sm = add_months(bm, 1)
+                    for c_i, er in enumerate(em_rows[:40]):
+                        lagw = 0.04 + 0.015 * ((t_i + c_i) % 3)
+                        # Plant a subtle positive effect on m ONLY in tier2 cpi, zero in tier1 debt
+                        m_t2 = 0.018 * cpi_m[t_i] + float(rng.standard_t(5.0) * 0.03)
+                        m_t1 = float(rng.standard_t(5.0) * 0.05)
+                        w_v = max(0.005, 0.02 + 0.6 * lagw + float(abs(rng.normal(0.0, 0.003))))
+                        common = {
+                            "entity_id": er["entity_id"],
+                            "jurisdiction_exchange": er["jurisdiction_exchange"],
+                            "home_economy_iso2": er["jurisdiction_exchange"],
+                            "sampling_stratum_id": er["sampling_stratum_id"],
+                            "side": "train_company",
+                            "train_cv_fold": er["train_cv_fold"],
+                            "target_status": "observed_full_month",
+                            "lag1_w_gap": str(lagw),
+                            "imf_cpi_annual_pct": str(cpi_m[t_i]),
+                            "imf_gov_debt_gdp": str(debt_m[t_i]),
+                            "macro_input_period_end": bm,
+                            "w_gap": str(w_v),
+                        }
+                        r1 = {c: "" for c in ALIGNED_TIER1_COLUMNS}
+                        r1.update(common)
+                        r1.update({"month": bm, "cutoff_2018_role": "in_cutoff_train_months", "m_direction": str(m_t1)})
+                        w1.writerow(r1)
+                        r2 = {c: "" for c in ALIGNED_TIER2_COLUMNS}
+                        r2.update(common)
+                        r2.update({"buy_month": bm, "sell_month": sm, "horizon_months": "1", "cutoff_2018_pair_role": "in_cutoff_train_pair", "m_direction": str(m_t2)})
+                        w2.writerow(r2)
+
+            # Force single-cell inflation verdict = 'Gain shown', while unified_bh flips inflation out of BH rejection to check Section 7.4 + form_dependent sync!
+            cfg_eval = {
+                "frozen": True,
+                "gate1_parameters_v3_sha256": sha256_file(v3_copy),
+                "decisions": v3_doc["decisions"],
+                "d02_preregistration": {
+                    "cutoff_month": "2018-12",
+                    "run_g1_23_real_se_check": False,
+                    "n1_placebo": 19,
+                    "n_total_placebo": 19,
+                    "min_back_to_back_periods": 3,
+                    "primary_tests": [
+                        {"tier": "tier1", "horizon_months": 1, "families": ["gov_debt_gdp", "inflation"]},
+                        {"tier": "tier2", "horizon_months": 1, "families": ["gov_debt_gdp", "inflation"]},
+                    ],
+                },
+            }
+            cfg_p = t_paths["pipeline_dir"] / "eval_unified_cfg.json"
+            cfg_p.write_text(json.dumps(cfg_eval), encoding="utf-8")
+
+            from core import scoring as _sc_mod
+            # Deterministic mock on evaluate_bh_fdr_exact so single-cell (<=2 tests) rejects 'inflation', while unified (>2 tests) rejects NONE
+            orig_bh = _sc_mod.evaluate_bh_fdr_exact
+            def _mock_bh(exc, ncop, *, fdr_level_text="0.10", dependence_mode="bh"):
+                res = orig_bh(exc, ncop, fdr_level_text=fdr_level_text, dependence_mode=dependence_mode)
+                if dependence_mode == "bh":
+                    if len(exc) <= 2 and "inflation" in exc:
+                        res["rejected_test_ids"] = ["inflation"]
+                        res["n_rejected"] = 1
+                    elif len(exc) > 2:
+                        res["rejected_test_ids"] = []
+                        res["n_rejected"] = 0
+                return res
+
+            from stages import stage3_evaluate as _ev_mod
+            with unittest.mock.patch.object(_ev_mod, "evaluate_bh_fdr_exact", side_effect=_mock_bh):
+                c_ok, out_ok, err_ok = _run_cli(
+                    ["--config", str(cfg_p), "--segments", "evaluate-value", "--stage", "stage3", "--overwrite", "--overwrite-mode", "direct"],
+                    repo_root=tmp_root,
+                )
+            self.assertEqual(c_ok, 0, msg=f"out={out_ok}\nerr={err_ok}")
+            rep = json.loads((t_paths["processed_dir"] / "stage3_eval" / "evaluate_value_report.json").read_text(encoding="utf-8"))
+            vt_inf = rep["cells"]["tier2_h1"]["verdict_table"]["inflation"]
+            self.assertNotEqual(vt_inf["verdict_bh_primary"], "Gain shown")
+            expected_cls = classify_family_across_strata(
+                vt_inf.get("vc_verdict", "not_evaluated"),
+                vt_inf["verdict_bh_primary"],
+                vt_inf["stratum_verdicts"],
+            )
+            self.assertEqual(vt_inf["family_class_section74"], expected_cls)
+            alt_v_raw = vt_inf["alternate_form_verdict"]
+            alt_cmp = "Gain shown" if alt_v_raw == "Exploratory signal (unadjusted)" else alt_v_raw
+            self.assertEqual(vt_inf["form_dependent"], (alt_cmp != vt_inf["verdict_bh_primary"]))
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_eval_grid_bayes_loo_quadrature_coverage_nominal(self):
+        rng = _NP_CHECK.random.default_rng(20261215)
+        n_rep = 250
+        s_vec = [0.005, 0.006, 0.007, 0.008, 0.010, 0.012]
+        covered = 0
+        for r_i in range(n_rep):
+            mu_true = 0.02
+            tau_true = 0.015
+            thetas = rng.normal(mu_true, tau_true, size=6)
+            y_obs = thetas + rng.normal(0.0, 1.0, size=6) * _NP_CHECK.array(s_vec)
+            recs = [{"stratum_id": f"S{k}", "theta_hat": float(y_obs[k]), "se": float(s_vec[k])} for k in range(6)]
+            res = compute_adaptive_grid_bayes_pooling(recs, scale_mult=5.0, grid_points=60)
+            self.assertEqual(len(res["leave_one_out_transfer"]), 6)
+            loo0 = res["leave_one_out_transfer"][0]
+            self.assertIn("loo_obs_pred_q05", loo0)
+            self.assertIn("loo_obs_pred_q95", loo0)
+            self.assertIn("loo_obs_cdf", loo0)
+            if loo0["inside_predictive_90_with_obs_se"]:
+                covered += 1
+        emp_cov = covered / float(n_rep)
+        # Nominal 90% quadrature interval (old additive linear SD gives ~98%+)
+        self.assertGreaterEqual(emp_cov, 0.83)
+        self.assertLessEqual(emp_cov, 0.96)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_eval_alternate_rank_midrank_permutation_invariance(self):
+        from stages.stage3_evaluate import extract_family_dataset
+
+        base_vals = [10.0, 10.0, 20.0, 10.0, 30.0]
+        rows_a = [
+            {"id": f"R{i}", "buy_month": "2018-01", "val": str(v)}
+            for i, v in enumerate(base_vals)
+        ]
+        perm = [3, 4, 0, 2, 1]
+        rows_b = [rows_a[p] for p in perm]
+        ka, Xa, _ = extract_family_dataset(rows_a, ("val",), level="company", form_mode="alternate", tier="tier2")
+        kb, Xb, _ = extract_family_dataset(rows_b, ("val",), level="company", form_mode="alternate", tier="tier2")
+        map_a = {rows_a[idx]["id"]: float(Xa[pos, 0]) for pos, idx in enumerate(ka)}
+        map_b = {rows_b[idx]["id"]: float(Xb[pos, 0]) for pos, idx in enumerate(kb)}
+        for rid, va in map_a.items():
+            self.assertAlmostEqual(va, map_b[rid], places=12)
+        # Tied rows {R0, R1, R3} must share exact midrank (2.0 - 0.5) / 5 = 0.30
+        self.assertAlmostEqual(map_a["R0"], 0.30, places=12)
+        self.assertAlmostEqual(map_a["R1"], 0.30, places=12)
+        self.assertAlmostEqual(map_a["R3"], 0.30, places=12)
+        self.assertAlmostEqual(map_a["R2"], 0.70, places=12)
+        self.assertAlmostEqual(map_a["R4"], 0.90, places=12)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_eval_economy_decade_and_missingness_use_purged_tb_and_2019_2022(self):
+        from stages import stage3_evaluate as _ev_mod
+
+        rng = _NP_CHECK.random.default_rng(20261215)
+        em = [
+            {"entity_id": f"E_{i:02d}", "sampling_stratum_id": "S00_very_complete", "side": "train_company", "train_cv_fold": str((i % 5) + 1)}
+            for i in range(12)
+        ]
+        rows = []
+        months_dec = ("2008-06", "2008-07", "2008-08", "2008-09", "2015-01", "2015-02", "2015-03", "2015-04", "2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06")
+        for m_idx, ym in enumerate(months_dec):
+            for i in range(12):
+                miss = (ym in ("2015-01", "2020-01") and i < 6)
+                lagw = 0.04 + 0.03 * ((m_idx + i) % 4)
+                rows.append({
+                    "entity_id": f"E_{i:02d}",
+                    "home_economy_iso2": "US",
+                    "sampling_stratum_id": "S00_very_complete",
+                    "side": "train_company",
+                    "train_cv_fold": str((i % 5) + 1),
+                    "buy_month": ym,
+                    "sell_month": add_months(ym, 1),
+                    "month": ym,
+                    "horizon_months": "1",
+                    "m_direction": str(float(rng.normal(0.0, 0.04))),
+                    "w_gap": str(max(0.01, 0.02 + 0.80 * lagw + float(abs(rng.normal(0.0, 0.004))))),
+                    "lag1_w_gap": str(lagw),
+                    "imf_cpi_annual_pct": "" if miss else str(float(rng.normal(2.0, 0.5))),
+                })
+        calls_tb = []
+        calls_co = []
+        orig_tb = _ev_mod.build_purged_time_block_folds
+        orig_co = _ev_mod.build_company_split_folds
+        with unittest.mock.patch.object(_ev_mod, "build_purged_time_block_folds", side_effect=lambda *a, **kw: (calls_tb.append(len(a[0])), orig_tb(*a, **kw))[1]), unittest.mock.patch.object(
+            _ev_mod, "build_company_split_folds", side_effect=lambda *a, **kw: (calls_co.append(len(a[0])), orig_co(*a, **kw))[1]
+        ):
+            bat22 = evaluate_family_battery(
+                rows,
+                em,
+                tier="tier2",
+                horizon_months=1,
+                cutoff_month="2022-12",
+                primary_family_ids=["inflation"],
+                n1_placebo=19,
+                n_total_override=19,
+                run_section75=False,
+                m_distribution="student_t",
+            )
+        self.assertEqual(bat22["status"], "ok")
+        inf_det = bat22["primary_family_details"]["inflation"]
+        self.assertIn("2019_2022", inf_det["decade_stability"])
+        # Economy-level missingness_flag_only_gain + decade_stability must use purged_time_block rather than falling back to company_split
+        self.assertGreater(len(calls_tb), 2)
+
+    def test_binary_smd_disjoint_groups_nonzero_imbalanced(self):
+        from core.stratification import compute_binary_smd, compute_frame_balance_table
+
+        self.assertEqual(compute_binary_smd([True, True], [False, False]), math.inf)
+        self.assertEqual(compute_binary_smd([False, False], [True, True]), -math.inf)
+        self.assertEqual(compute_binary_smd([True, True], [True, True]), 0.0)
+        sim_ent = [
+            {"entity_id": "US1", "exchange_group": "US", "active_or_delisted": "active", "sec_tagged_reporter": "yes", "listing_era": "2010_on", "domestic_vs_foreign_filer": "domestic", "is_very_complete": True},
+            {"entity_id": "US2", "exchange_group": "US", "active_or_delisted": "active", "sec_tagged_reporter": "yes", "listing_era": "2010_on", "domestic_vs_foreign_filer": "domestic", "is_very_complete": True},
+            {"entity_id": "TW1", "exchange_group": "TW", "active_or_delisted": "active", "sec_tagged_reporter": "no", "listing_era": "2010_on", "domestic_vs_foreign_filer": "domestic", "is_very_complete": False},
+        ]
+        bal = compute_frame_balance_table(sim_ent)
+        us_row = next(r for r in bal if r["attribute"] == "exchange_is_US")
+        self.assertGreater(abs(us_row["smd"]), 0.1)
+        self.assertEqual(us_row["imbalanced_smd_gt_0_1"], "yes")
+
+    def test_scoring_time_block_se_fail_closed_and_nan_guards(self):
+        from core.scoring import compute_paired_time_block_se
+
+        dp = {"C1": 0.5, "C2": 0.5}
+        cands = [
+            {"model_id": "A", "cost_rank": 0, "company_means": {"C1": -0.5, "C2": -0.5}, "fold_ipw_scores": [-0.5]},
+            {"model_id": "B", "cost_rank": 1, "company_means": {"C1": -0.4, "C2": -0.4}, "fold_ipw_scores": [-0.4]},
+        ]
+        with self.assertRaises(ValueError):
+            select_winner_cheapest_within_50pct_bound(cands, dp, use_time_block_se_floor=True)
+        # Unknown stratum override must fail closed
+        with self.assertRaises(ValueError):
+            compute_realized_stratum_ipw_weights(["C1"], [{"entity_id": "C1", "sampling_stratum_id": "S0", "side": "train_company"}], feasible_pool_overrides={"NO_SUCH_STRATUM": {"n_side_pool": 1}})
+        # Non-finite guards across scoring helpers
+        with self.assertRaises(ValueError):
+            compute_midpoint_and_gap_target(float("nan"), 10.0, 10.0)
+        with self.assertRaises(ValueError):
+            invert_midpoint_and_gap_target(float("inf"), 0.1)
+        with self.assertRaises(ValueError):
+            compute_ipw_company_mean_score({"C1": [float("nan")]}, dp)
+        with self.assertRaises(ValueError):
+            compute_paired_score_difference_se({"C1": float("inf"), "C2": 0.0}, {"C1": 0.0, "C2": 0.0}, dp)
+        with self.assertRaises(ValueError):
+            compute_paired_time_block_se([0.1, float("nan")], [0.0, 0.0])
+        with self.assertRaises(ValueError):
+            compute_log_return_mae_rmse_pct([float("nan")], [0.0])
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_diag_adaptive_split_rate_unbiased_and_ifrs_recycled_safe(self):
+        from core.precollection_and_ablation_diagnostics import _has_xbrl_split_hint, evaluate_multiquadrant_guardrailed_targeting
+
+        # IFRS taxonomy split hint check
+        ifrs_doc = {"facts": {"ifrs-full": {"SubdivisionOfShares": {"units": {"shares": []}}}}}
+        self.assertTrue(_has_xbrl_split_hint(ifrs_doc))
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            proc = d / "processed"
+            raw = d / "raw"
+            (proc / "locks").mkdir(parents=True)
+            (proc / "aligned_base").mkdir(parents=True)
+            (raw / "sec_bulk").mkdir(parents=True)
+            av_dir = raw / "stage3_prices" / "av_us"
+            av_dir.mkdir(parents=True)
+
+            em = []
+            nest = []
+            # 8 non-recycled fetched US companies (2 with splits, 1 explicit empty splits, 5 adaptively skipped monthly_adj only) + 2 recycled symbol collisions
+            for i in range(10):
+                is_rec = i >= 8
+                sym = "RECYC" if is_rec else f"U{i:02d}"
+                cik = f"{1000 + i:010d}"
+                em.append({
+                    "entity_id": f"E_US_{i:03d}",
+                    "jurisdiction_exchange": "US",
+                    "exchange_group": "US",
+                    "home_economy_group": "US",
+                    "active_or_delisted": "active",
+                    "listing_era": "2000_2009",
+                    "sec_tagged_reporter": "yes",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sec_size_class": "accelerated",
+                    "is_very_complete_v1": "yes",
+                    "sampling_stratum_id": "S00_very_complete",
+                    "side": "train_company",
+                    "ipo_date": "2005-01-01",
+                    "delisting_date": "",
+                    "primary_symbol": sym,
+                    "all_symbols": sym,
+                    "sec_cik": cik,
+                    "train_cv_fold": "1",
+                })
+                nest.append(dict(em[-1], stratum_draw_rank=i + 1))
+
+            with open(proc / "locks" / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(em[0].keys()), delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for r in em:
+                    wr.writerow(r)
+            with open(proc / "stage3_nested_draw_order_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(nest[0].keys()), delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for r in nest:
+                    wr.writerow(r)
+            (proc / "aligned_base" / "aligned_tier2_train.tsv").write_text(
+                "entity_id\tside\ttarget_status\thorizon_months\tbuy_month\tsell_month\tjurisdiction_exchange\thome_economy_iso2\n",
+                encoding="utf-8",
+            )
+            with zipfile.ZipFile(raw / "sec_bulk" / "companyfacts.zip", "w") as zf:
+                zf.writestr("CIK0000001000.json", json.dumps(ifrs_doc))
+
+            for i in range(8):
+                sym = f"U{i:02d}"
+                (av_dir / f"{sym}_monthly_adj.json").write_text(
+                    json.dumps({"Monthly Adjusted Time Series": {"2018-12-31": {"8. split coefficient": "1.0"}}}),
+                    encoding="utf-8",
+                )
+                if i < 2:
+                    (av_dir / f"{sym}_splits.json").write_text(json.dumps({"data": [{"effective_date": "2015-06-01", "split_factor": "2.0"}]}), encoding="utf-8")
+                elif i == 2:
+                    (av_dir / f"{sym}_splits.json").write_text(json.dumps({"data": []}), encoding="utf-8")
+            (av_dir / "RECYC_splits.json").write_text(json.dumps({"data": [{"effective_date": "2014-01-02"}]}), encoding="utf-8")
+
+            res = evaluate_multiquadrant_guardrailed_targeting(d)
+            sqm = res["empirical_split_quota_model"]
+            self.assertEqual(sqm["n_open_us_train_split_checked"], 8)
+            self.assertEqual(sqm["n_with_observed_splits"], 2)
+            self.assertEqual(sqm["n_adaptively_inferred_without_splits_file"], 5)
+            self.assertEqual(sqm["n_excluded_recycled_symbols"], 2)
+            self.assertAlmostEqual(sqm["empirical_split_rate"], 0.25, places=6)
+            self.assertEqual(sqm["xbrl_stock_split_hint_confusion"]["tp"], 1)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_diag_best_changed_even_median_10kt_unified_shares_and_floor_cap(self):
+        from core.precollection_and_ablation_diagnostics import (
+            _exact_median,
+            compute_plan53_empirical_bayes_sh_allocation,
+            count_us8_sec_aligned_families_in_window,
+            summarize_option3a_vs_3b_sensitivity,
+        )
+
+        # 1. Even-length median fix
+        self.assertAlmostEqual(_exact_median([10.0, 20.0, 40.0, 80.0]), 30.0, places=12)
+        self.assertAlmostEqual(_exact_median([10.0, 20.0, 40.0]), 20.0, places=12)
+
+        # 2. Multihorizon best_changed_3a_vs_3b propagation
+        sa = {"kish_n_eff_baseline": {"option3a_train_161": {"n_eff_kish": 50.0}, "option3b_train_211_sensitivity": {"n_eff_kish": 48.0}}}
+        sc = {"missingness_mechanism_option2a": []}
+        sd = {
+            "h1_scopes": {},
+            "multihorizon_purged_tb_stability": {
+                "tw_only": {
+                    "h12": {
+                        "status": "ok",
+                        "winner_3a": "M0_intercept",
+                        "winner_3b": "M0_intercept",
+                        "strictly_highest_3a": "M1a_pred_heterosk_lagw",
+                        "strictly_highest_3b": "M3_pred_heterosk_hurdle_log_t",
+                        "winner_changed_3a_vs_3b": False,
+                        "best_changed_3a_vs_3b": True,
+                    }
+                }
+            },
+        }
+        se = summarize_option3a_vs_3b_sensitivity(sa, sc, sd)
+        self.assertEqual(se["n_strictly_best_flips_3a_vs_3b"], 1)
+        self.assertTrue(se["comparisons"][0]["best_changed"])
+
+        # 3. Short-period 10-KT + unified/scale-anomalous shares in count_us8_sec_aligned_families_in_window
+        short_10kt = [{
+            "record_kind": "core_statement",
+            "form": "10-KT",
+            "form_bucket": "quarterly",
+            "flow_duration_basis": "ytd_only_no_ttm",
+            "assets": "100.0",
+            "equity": "50.0",
+            "net_income": "10.0",
+            "buybacks_cash": "5.0",
+            "operating_cash_flow": "12.0",
+            "capex": "2.0",
+            "shares_outstanding": "1000.0",
+            "incalculable_reason": "sec_xbrl_shares_scale_anomaly",
+        }]
+        self.assertEqual(count_us8_sec_aligned_families_in_window(short_10kt), 0)
+        # Valid unified 12m-spaced BS + DEI share records unlock shares_payouts, valuation_book, and earnings_yield
+        valid_1y = [
+            {
+                "record_kind": "dei_shares_cover",
+                "form": "10-Q",
+                "period_end": "2016-12-31",
+                "shares_outstanding": "950.0",
+            },
+            {
+                "record_kind": "core_statement",
+                "form": "10-K",
+                "form_bucket": "annual",
+                "flow_duration_basis": "12m_annual",
+                "period_end": "2017-12-31",
+                "assets": "100.0",
+                "equity": "50.0",
+                "net_income": "10.0",
+                "shares_outstanding": "1000.0",
+            },
+        ]
+        self.assertEqual(count_us8_sec_aligned_families_in_window(valid_1y), 3)
+
+        # 4. Plan §5.3 constrained floor30 pool cap waterfilling
+        pool = {"S_SMALL": 5, "S_MED": 35, "S_LARGE": 200}
+        q1_rows = [
+            {"sampling_stratum_id": sid, "entity_id": f"{sid}_{k}", "m_direction": str(0.01 * (k + 1)), "w_gap": str(0.05 + 0.02 * k)}
+            for sid, nh in pool.items()
+            for k in range(min(3, nh))
+        ]
+        alloc = compute_plan53_empirical_bayes_sh_allocation(q1_rows, pool, min_stratum_floor=30, total_budget=230)
+        a1 = alloc["allocation_by_alpha"]["alpha_1"]
+        for top in a1["top5_eb_shares"]:
+            self.assertLessEqual(top["floor30_budget_n"], float(pool[top["stratum_id"]]) + 1e-6)
+        self.assertLessEqual(a1["floor30_constrained_allocation"]["effective_capped_budget"], 230.0 + 1e-6)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_calib_shifted_lognorm_norm_loc_t_sell_month_and_timeblocked_inner_mlp(self):
+        from scipy import integrate as sp_int
+        from core.calibration_diagnostics import _build_inner_cal_mask, _fit_and_score_w_family, run_simulated_null_calibration_check
+
+        rng = _NP_CHECK.random.default_rng(20261215)
+        w_tr = _NP_CHECK.exp(rng.normal(-2.0, 0.5, size=300))
+        w_tr[:15] = 0.0
+        # 1. Truncated shifted_lognormal integrates to 1.0 over [0, +inf)
+        def _pdf_shifted(x):
+            ll, _, _ = _fit_and_score_w_family(w_tr, _NP_CHECK.array([x]), "shifted_lognormal_c0001")
+            return float(10.0 ** ll[0])
+
+        integral, _ = sp_int.quad(_pdf_shifted, 0.0, 200.0, limit=100)
+        self.assertAlmostEqual(integral, 1.0, places=4)
+        _, pit_pos, p0_none = _fit_and_score_w_family(w_tr, _NP_CHECK.array([0.001, 0.2, 1.5]), "shifted_lognormal_c0001")
+        self.assertIsNone(p0_none)
+        self.assertTrue(bool(_NP_CHECK.all((pit_pos >= 0.0) & (pit_pos <= 1.0))))
+
+        # 2. _build_inner_cal_mask chronological purge under purged_time_block vs company split
+        rows_sub = []
+        eids = []
+        for c in range(6):
+            for m in range(20):
+                bm = add_months("2015-01", m)
+                sm = add_months(bm, 1)
+                rows_sub.append({"entity_id": f"E{c}", "buy_month": bm, "sell_month": sm, "month": bm})
+                eids.append(f"E{c}")
+        tr_idxs = _NP_CHECK.arange(len(rows_sub))
+        in_tr_tb, in_val_tb = _build_inner_cal_mask("purged_time_block", tr_idxs, eids, rows_sub=rows_sub)
+        max_tr_sell = max(rows_sub[int(tr_idxs[i])]["sell_month"] for i in _NP_CHECK.flatnonzero(in_tr_tb))
+        min_val_buy = min(rows_sub[int(tr_idxs[i])]["buy_month"] for i in _NP_CHECK.flatnonzero(in_val_tb))
+        self.assertLess(max_tr_sell, min_val_buy)
+        in_tr_co, in_val_co = _build_inner_cal_mask("company_split", tr_idxs, eids, rows_sub=rows_sub)
+        self.assertEqual(set(eids[int(tr_idxs[i])] for i in _NP_CHECK.flatnonzero(in_tr_co)) & set(eids[int(tr_idxs[i])] for i in _NP_CHECK.flatnonzero(in_val_co)), set())
+
+        # 3. Simulated null calibration verifies sell_month = add_months(ym, 1) (purging active!)
+        with unittest.mock.patch("core.calibration_diagnostics.build_purged_time_block_folds", wraps=build_purged_time_block_folds) as m_folds:
+            null_res = run_simulated_null_calibration_check(master_seed="20261211", n_worlds=2, n_placebo=10, n_companies=8, n_months=20)
+            self.assertEqual(null_res["n_worlds"], 2)
+            passed_rows = m_folds.call_args[0][0]
+            self.assertGreater(passed_rows[0]["sell_month"], passed_rows[0]["buy_month"])
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_diag_spearman_and_vif_collinearity(self):
+        from core.precollection_and_ablation_diagnostics import _compute_group_vif_audit, run_feature_redundancy_and_missingness_audit
+
+        rng = _NP_CHECK.random.default_rng(20261215)
+        n = 150
+        x1 = rng.normal(0.0, 1.0, size=n)
+        x2 = rng.normal(0.0, 1.0, size=n)
+        x3 = 0.7 * x1 + 0.7 * x2  # pairwise |r| ~ 0.70, exact VIF = inf (capped 1e12)!
+        x_monotone = _NP_CHECK.exp(3.0 * x1)  # Spearman=1.0, Pearson < 0.85!
+        self.assertLess(abs(float(_NP_CHECK.corrcoef(x1, x_monotone)[0, 1])), 0.85)
+        rows = []
+        em = []
+        for i in range(n):
+            eid = f"E_{i % 15:02d}"
+            if i < 15:
+                em.append({"entity_id": eid, "side": "train_company", "sampling_stratum_id": "S00_very_complete", "delisting_date": ""})
+            rows.append({
+                "entity_id": eid,
+                "jurisdiction_exchange": "US",
+                "train_cv_fold": str((i % 5) + 1),
+                "buy_month": add_months("2010-01", i // 5),
+                "sell_month": add_months("2010-01", (i // 5) + 1),
+                "m_direction": str(float(rng.normal(0.0, 0.05))),
+                "w_gap": str(0.08 + 0.02 * ((i // 5) % 3)),
+                "lag1_w_gap": str(0.06 + 0.02 * ((i // 5) % 3)),
+                "cbpol_rate": str(float(x1[i])),
+                "us_fedfunds_rate": str(float(x_monotone[i])),
+                "col_sum": str(float(x3[i])),
+                "col_b": str(float(x2[i])),
+            })
+        vif_res = _compute_group_vif_audit(rows, [("exact_3way", ("cbpol_rate", "col_b", "col_sum"))], min_complete=50)
+        self.assertTrue(vif_res[0]["has_vif_ge_10"])
+        self.assertGreaterEqual(len(vif_res[0]["exact_collinear_columns"]), 1)
+
+        ctx = {
+            "t2_h1_rows": rows,
+            "entity_master_rows": em,
+            "t2_fieldnames": ["entity_id", "jurisdiction_exchange", "train_cv_fold", "buy_month", "sell_month", "m_direction", "w_gap", "cbpol_rate", "us_fedfunds_rate"],
+        }
+        sc = run_feature_redundancy_and_missingness_audit(ctx)
+        sp_pairs = sc["collinear_pairs_abs_spearman_ge_090"]
+        self.assertTrue(any({p["col_a"], p["col_b"]} == {"cbpol_rate", "us_fedfunds_rate"} for p in sp_pairs))
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_def02_student_t_mle_and_hurdle_integral_oracles(self):
+        from scipy import integrate as sp_int
+        from scipy import optimize as sp_opt
+        from scipy import stats as sp_stats
+        from stages.stage3_evaluate import _fit_student_t_em_fixed_df
+
+        rng = _NP_CHECK.random.default_rng(20261215)
+        n = 120
+        X = rng.normal(0.0, 1.0, size=(n, 2))
+        m = 0.01 + 0.04 * X[:, 0] - 0.02 * X[:, 1] + rng.standard_t(4.0, size=n) * 0.05
+        w = _NP_CHECK.exp(rng.normal(-2.0, 0.5, size=n))
+        w[:8] = 0.0
+
+        # 1. Independent scipy.optimize.minimize oracle for fixed-df Student-t unpenalized MLE
+        A = _NP_CHECK.column_stack([_NP_CHECK.ones(n), X])
+        nu = 4.0
+        beta_em, scale2_em = _fit_student_t_em_fixed_df(A, m, nu, reg=None, var_floor=1e-12)
+        def _t_nll(params):
+            b = params[:3]
+            s = math.exp(params[3])
+            return -float(_NP_CHECK.sum(sp_stats.t.logpdf(m - A @ b, df=nu, loc=0.0, scale=s)))
+        opt = sp_opt.minimize(_t_nll, x0=_NP_CHECK.array([0.0, 0.0, 0.0, math.log(0.05)]), method="BFGS")
+        self.assertTrue(float(_NP_CHECK.max(_NP_CHECK.abs(beta_em - opt.x[:3]))) < 1e-6)
+        self.assertAlmostEqual(math.sqrt(scale2_em), math.exp(float(opt.x[3])), places=6)
+
+        # 2. Independent scipy.integrate.quad integral == 1.0 for m marginal and Hurdle-LogNormal(w >= 0)
+        mod = fit_hurdle_lognormal_joint(X, m, w, m_distribution="student_t", fixed_m_df=nu)
+        x0 = _NP_CHECK.zeros((1, 2))
+        int_m, _ = sp_int.quad(lambda mv: float(10.0 ** score_hurdle_lognormal_joint(mod, x0, _NP_CHECK.array([mv]), _NP_CHECK.array([0.1]))["m_log10"][0]), -10.0, 10.0, limit=120)
+        int_w_pos, _ = sp_int.quad(lambda wv: float(10.0 ** score_hurdle_lognormal_joint(mod, x0, _NP_CHECK.array([0.0]), _NP_CHECK.array([wv]))["w_log10"][0]), 1e-9, 100.0, limit=120)
+        self.assertAlmostEqual(int_m, 1.0, places=4)
+        self.assertAlmostEqual(float(mod["p0_hat"]) + int_w_pos, 1.0, places=4)
+
+    def test_def11_direct_paired_time_block_se_oracle(self):
+        from core.scoring import compute_paired_time_block_se
+
+        f_cand = [-0.10, -0.05, 0.02, -0.08, -0.04]
+        f_best = [-0.12, -0.06, -0.01, -0.09, -0.05]
+        diffs = [a - b for a, b in zip(f_cand, f_best)]
+        k = len(diffs)
+        d_bar = sum(diffs) / k
+        oracle_se = math.sqrt((sum((d - d_bar) ** 2 for d in diffs) / (k - 1)) / k)
+        got = compute_paired_time_block_se(f_cand, f_best)
+        self.assertAlmostEqual(got["paired_diff"], d_bar, places=12)
+        self.assertAlmostEqual(got["paired_se_time_block"], oracle_se, places=12)
+
+        dp = {"C1": 0.5, "C2": 0.5}
+        sel = select_winner_cheapest_within_50pct_bound(
+            [
+                {"model_id": "BEST", "cost_rank": 3, "company_means": {"C1": -0.049, "C2": -0.049}, "fold_ipw_scores": f_best},
+                {"model_id": "CAND", "cost_rank": 1, "company_means": {"C1": -0.050, "C2": -0.050}, "fold_ipw_scores": f_cand},
+            ],
+            dp,
+            use_time_block_se_floor=True,
+        )
+        cand_row = next(r for r in sel["ladder_table"] if r["model_id"] == "CAND")
+        self.assertAlmostEqual(cand_row["paired_se_time_block"], oracle_se, places=12)
+        self.assertAlmostEqual(cand_row["paired_se"], oracle_se, places=12)
+
+    def test_welch_goyal_forbidden_columns_mutation_invariant(self):
+        def _write_wg(path, extra_cols):
+            cols = [("yyyymm", 201501), ("AAA", 0.035), ("BAA", 0.045), ("svar", 0.0021), ("ntis", 0.012)] + extra_cols
+            hdr_cells = "".join(f'<c r="{chr(65 + i)}1" t="inlineStr"><is><t>{k}</t></is></c>' for i, (k, _) in enumerate(cols))
+            val_cells = "".join(f'<c r="{chr(65 + i)}2"><v>{v}</v></c>' for i, (_, v) in enumerate(cols))
+            sxml = f'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1">{hdr_cells}</row><row r="2">{val_cells}</row></sheetData></worksheet>'
+            wb = '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Monthly" sheetId="1" r:id="rId1"/></sheets></workbook>'
+            rels = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'
+            with zipfile.ZipFile(path, "w") as zf:
+                zf.writestr("xl/workbook.xml", wb)
+                zf.writestr("xl/_rels/workbook.xml.rels", rels)
+                zf.writestr("xl/worksheets/sheet1.xml", sxml)
+
+        with tempfile.TemporaryDirectory() as td:
+            p1 = Path(td) / "wg1.xlsx"
+            p2 = Path(td) / "wg2.xlsx"
+            _write_wg(p1, [("lty", 0.025), ("ltr", 0.010), ("corpr", 0.015), ("LTY", 0.999)])
+            _write_wg(p2, [("lty", 99.0), ("ltr", -55.0), ("corpr", 123.0), ("LTY", -99.0)])
+            r1 = load_welch_goyal_monthly(p1)
+            r2 = load_welch_goyal_monthly(p2)
+            self.assertEqual(r1, r2)
+            for forb in WELCH_GOYAL_FORBIDDEN_COLS:
+                self.assertNotIn(forb, r1)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_e2e_synthetic_stage1_stage2_stage3_stage4_segments(self):
+        from core.run_record import sha256_file
+
+        # 1. Stage 1 & Stage 2 pure flow + Stage 3 locks + align-entries -> evaluate-value -> replay-run --strict
+        v3_text = (PIPELINE_DIR / "gate1_parameters_v3.json").read_text(encoding="utf-8")
+        v3_doc = json.loads(v3_text)
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+
+        av_csv = "symbol,name,exchange,assetType,ipoDate,delistingDate,status\nSYM00,Alpha Corp,NYSE,Stock,2005-01-01,,Active\n"
+        st1_rows, _ = parse_alpha_vantage_listings_csv(av_csv, "active")
+        self.assertEqual(normalize_issuer_name_for_exact_match(st1_rows[0]["name"]), "alpha")
+        self.assertEqual(len(parse_period_to_months("2015-Q1")), 3)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            (tmp_root / ".git").mkdir()
+            (tmp_root / ".gitignore").write_text("Secrets/\n", encoding="utf-8")
+            t_paths = build_project_paths(tmp_root)
+            t_paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            t_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            t_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            v3_copy = t_paths["pipeline_dir"] / "gate1_parameters_v3.json"
+            v3_copy.parent.mkdir(parents=True, exist_ok=True)
+            v3_copy.write_text(v3_text, encoding="utf-8")
+
+            # Build Stage 3 master locks (10 US + 2 TW train, 4 locked test)
+            em_rows = []
+            for i in range(12):
+                is_tw = i >= 10
+                em_rows.append({
+                    "entity_id": f"E_{'TW' if is_tw else 'US'}_{i:04d}",
+                    "jurisdiction_exchange": "TW" if is_tw else "US",
+                    "exchange_group": "TW" if is_tw else "US",
+                    "home_economy_group": "TW" if is_tw else "US",
+                    "primary_symbol": f"9{i:03d}" if is_tw else f"U{i:02d}",
+                    "all_symbols": f"9{i:03d}" if is_tw else f"U{i:02d}",
+                    "issuer_name": f"Corp {i}",
+                    "sec_cik": f"{2000 + i:010d}" if not is_tw else "",
+                    "active_or_delisted": "active",
+                    "ipo_date": "2008-01-01",
+                    "delisting_date": "",
+                    "is_very_complete_v1": "yes",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sampling_stratum_id": "S00_very_complete",
+                    "side": "train_company",
+                    "train_cv_fold": str((i % 5) + 1),
+                })
+            for i in range(4):
+                em_rows.append({
+                    "entity_id": f"E_US_{90 + i:04d}",
+                    "jurisdiction_exchange": "US",
+                    "exchange_group": "US",
+                    "home_economy_group": "US",
+                    "primary_symbol": f"TST{i:02d}",
+                    "all_symbols": f"TST{i:02d}",
+                    "issuer_name": f"Test {i}",
+                    "sec_cik": "",
+                    "active_or_delisted": "active",
+                    "ipo_date": "2008-01-01",
+                    "delisting_date": "",
+                    "is_very_complete_v1": "yes",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sampling_stratum_id": "S00_very_complete",
+                    "side": "locked_test_company",
+                    "train_cv_fold": "",
+                })
+            s05_sid = "S05_rest|exchange_group=TW|active_or_delisted=delisted"
+            for s_i in range(264):
+                is_tr = s_i < 211
+                is_pre04 = (s_i < 50) if is_tr else (s_i >= 254)
+                em_rows.append({
+                    "entity_id": f"E_TW_S05_{s_i:03d}",
+                    "jurisdiction_exchange": "TW",
+                    "exchange_group": "TW",
+                    "home_economy_group": "TW",
+                    "primary_symbol": f"9S{s_i:02d}",
+                    "all_symbols": f"9S{s_i:02d}",
+                    "issuer_name": f"S05 {s_i}",
+                    "sec_cik": "",
+                    "active_or_delisted": "delisted",
+                    "ipo_date": "1998-01-01",
+                    "delisting_date": "2002-06-01" if is_pre04 else "2019-06-01",
+                    "is_very_complete_v1": "no",
+                    "domestic_vs_foreign_filer": "domestic",
+                    "sampling_stratum_id": s05_sid,
+                    "side": "train_company" if is_tr else "locked_test_company",
+                    "train_cv_fold": str((s_i % 5) + 1) if is_tr else "",
+                })
+            locks_dir = t_paths["processed_dir"] / "locks"
+            locks_dir.mkdir(parents=True, exist_ok=True)
+            with open(locks_dir / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=list(em_rows[0].keys()), delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for er in em_rows:
+                    wr.writerow(er)
+            with open(locks_dir / "calendar_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                wr = csv.DictWriter(fh, fieldnames=["month", "is_in_window"], delimiter="\t", lineterminator="\n")
+                wr.writeheader()
+                for m_i in range(36):
+                    wr.writerow({"month": add_months("2014-01", m_i), "is_in_window": "yes"})
+
+            # Synthetic US monthly adjusted + splits + TW FMSRFK/TWTAUU + minimal BIS policy rate + IMF WEO
+            us_dir = t_paths["raw_dir"] / "stage3_prices" / "av_us"
+            tw_dir = t_paths["raw_dir"] / "stage3_prices" / "twse_fmsrfk"
+            us_dir.mkdir(parents=True, exist_ok=True)
+            tw_dir.mkdir(parents=True, exist_ok=True)
+            rng = _NP_CHECK.random.default_rng(20261215)
+            months_36 = [add_months("2014-01", k) for k in range(36)]
+            for i in range(10):
+                sym = f"U{i:02d}"
+                ts = {}
+                px = 40.0 + i
+                vol_state = float(rng.normal(0.0, 0.8))
+                for ym in months_36:
+                    px = max(10.0, px * math.exp(float(rng.normal(0.005, 0.05))))
+                    # Company-specific persistent AR(1) volatility regime so lag1_w_gap clears reassignment placebo cleanly
+                    vol_state = 0.88 * vol_state + float(rng.normal(0.0, 0.45))
+                    half_band = min(0.35, max(0.015, 0.06 * math.exp(vol_state)))
+                    ts[f"{ym}-28"] = {
+                        "1. open": f"{px:.4f}",
+                        "2. high": f"{px * (1.0 + half_band):.4f}",
+                        "3. low": f"{px * (1.0 - 0.5 * half_band):.4f}",
+                        "4. close": f"{px:.4f}",
+                        "5. adjusted close": f"{px:.4f}",
+                        "6. volume": "100000",
+                        "7. dividend amount": "0.0000",
+                    }
+                (us_dir / f"{sym}_monthly_adj.json").write_text(json.dumps({"Monthly Adjusted Time Series": ts}), encoding="utf-8")
+                (us_dir / f"{sym}_splits.json").write_text(json.dumps({"symbol": sym, "data": []}), encoding="utf-8")
+            for i in range(10, 12):
+                sym = f"9{i:03d}"
+                vol_state = float(rng.normal(0.0, 0.8))
+                px_tw = 48.0 + (i - 10)
+                for yr in (2014, 2015, 2016):
+                    rows_tw = []
+                    for m in range(1, 13):
+                        px_tw = max(15.0, px_tw * math.exp(float(rng.normal(0.004, 0.04))))
+                        vol_state = 0.88 * vol_state + float(rng.normal(0.0, 0.45))
+                        hb = min(0.35, max(0.015, 0.06 * math.exp(vol_state)))
+                        rows_tw.append([f"{yr}", f"{m}", f"{px_tw * (1.0 + hb):.2f}", f"{px_tw * (1.0 - 0.5 * hb):.2f}", f"{px_tw:.2f}", f"{px_tw:.2f}", "1,000,000"])
+                    (tw_dir / f"{sym}_{yr}.json").write_text(json.dumps({"stat": "OK", "data": rows_tw}), encoding="utf-8")
+            s2_dir = t_paths["raw_dir"] / "stage2_measures"
+            s2_dir.mkdir(parents=True, exist_ok=True)
+            months_full = [add_months("2013-01", k) for k in range(156)]  # 2013-01 .. 2025-12
+            with zipfile.ZipFile(s2_dir / "bis_WS_CBPOL_csv_col.zip", "w") as zf:
+                hdr = "REF_AREA,FREQ," + ",".join(months_full) + "\n"
+                us_r = "US,M," + ",".join(f"{0.25 + 0.05 * k:.2f}" for k in range(156)) + "\n"
+                zf.writestr("bis_WS_CBPOL.csv", hdr + us_r)
+            with zipfile.ZipFile(s2_dir / "bis_WS_LONG_CPI_csv_col.zip", "w") as zf:
+                hdr = "REF_AREA,FREQ,UNIT_MEASURE," + ",".join(months_full) + "\n"
+                us_c = "US,M,628," + ",".join(f"{100.0 + 0.1 * k:.2f}" for k in range(156)) + "\n"
+                tw_c = "TW,M,628," + ",".join(f"{100.0 + 0.08 * k:.2f}" for k in range(156)) + "\n"
+                zf.writestr("bis_WS_LONG_CPI.csv", hdr + us_c + tw_c)
+            with zipfile.ZipFile(s2_dir / "bis_WS_XRU_csv_col.zip", "w") as zf:
+                hdr = "REF_AREA,FREQ,COLLECTION," + ",".join(months_full) + "\n"
+                us_x = "US,M,A," + ",".join("1.0" for _ in range(156)) + "\n"
+                tw_x = "TW,M,A," + ",".join("30.0" for _ in range(156)) + "\n"
+                zf.writestr("bis_WS_XRU.csv", hdr + us_x + tw_x)
+            (s2_dir / "imf_weo_PCPIPCH.json").write_text(
+                json.dumps({"values": {"PCPIPCH": {c: {str(yr): 2.0 for yr in range(2012, 2027)} for c in ("USA", "TWN")}}}),
+                encoding="utf-8",
+            )
+            t_paths["dataset_index"].write_text("dataset_id\tstage\trelative_path\trow_count\tsha256\tfetch_date\tkeeping_class\tnotes\n", encoding="utf-8")
+            t_paths["download_index"].write_text("source_id\turl\tsha256\n", encoding="utf-8")
+
+            c_al, out_al, err_al = _run_cli(["--config", str(v3_copy), "--segments", "align-entries", "--overwrite", "--overwrite-mode", "direct"], repo_root=tmp_root)
+            self.assertEqual(c_al, 0, msg=f"out={out_al}\nerr={err_al}")
+            al_rec = t_paths["run_records_dir"] / "align-entries_run_record.json"
+            c_rep1, out_rep1, err_rep1 = _run_cli(["--segments", "replay-run", "--strict", "--run-record", str(al_rec)], repo_root=tmp_root)
+            self.assertEqual(c_rep1, 0, msg=f"out={out_rep1}\nerr={err_rep1}")
+            self.assertIn("replay_matches\tyes", out_rep1)
+            self.assertIn("replay_differences\t0", out_rep1)
+
+            cfg_eval = {
+                "frozen": True,
+                "gate1_parameters_v3_sha256": sha256_file(v3_copy),
+                "decisions": v3_doc["decisions"],
+                "d02_preregistration": {
+                    "cutoff_month": "2018-12",
+                    "run_g1_23_real_se_check": False,
+                    "n1_placebo": 19,
+                    "n_total_placebo": 19,
+                    "primary_tests": [{"tier": "tier2", "horizon_months": 1, "families": ["policy_short_rates"]}],
+                },
+            }
+            cfg_ep = t_paths["pipeline_dir"] / "eval_e2e.json"
+            cfg_ep.write_text(json.dumps(cfg_eval), encoding="utf-8")
+            from stages import stage3_evaluate as s3e
+            with unittest.mock.patch.multiple(s3e, DEFAULT_N1_PLACEBO=19, DEFAULT_MIN_N_TOTAL_PLACEBO=19):
+                c_ev, out_ev, err_ev = _run_cli(["--config", str(cfg_ep), "--segments", "evaluate-value", "--stage", "stage3", "--overwrite", "--overwrite-mode", "direct"], repo_root=tmp_root)
+                self.assertEqual(c_ev, 0, msg=f"out={out_ev}\nerr={err_ev}")
+                ev_rec = t_paths["run_records_dir"] / "stage3_evaluate-value_run_record.json"
+                c_rep2, out_rep2, err_rep2 = _run_cli(["--segments", "replay-run", "--strict", "--run-record", str(ev_rec)], repo_root=tmp_root)
+                self.assertEqual(c_rep2, 0, msg=f"out={out_rep2}\nerr={err_rep2}")
+                self.assertIn("replay_matches\tyes", out_rep2)
+                self.assertIn("replay_differences\t0", out_rep2)
+
+    def test_sec_comparative_column_future_concept_not_poisoning_bucket_filed_date(self):
+        from stages.stage3_align import _select_latest_annual_fundamental, _select_latest_statement_fundamental
+
+        # 2018-12-31 10-K originally filed 2019-02-20, plus a later comparative column (filed 2020-02-18) for a newly added tag
+        cf_doc = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"end": "2018-12-31", "val": 1000.0, "form": "10-K", "filed": "2019-02-20", "accn": "0001"}]}},
+                    "NetIncomeLoss": {"units": {"USD": [{"start": "2018-01-01", "end": "2018-12-31", "val": 120.0, "form": "10-K", "filed": "2019-02-20", "accn": "0001"}]}},
+                    "Revenues": {"units": {"USD": [{"start": "2018-01-01", "end": "2018-12-31", "val": 500.0, "form": "10-K", "filed": "2019-02-20", "accn": "0001"}]}},
+                    "PaymentsOfDividends": {"units": {"USD": [{"start": "2018-01-01", "end": "2018-12-31", "val": 30.0, "form": "10-K", "filed": "2019-02-20", "accn": "0001"}]}},
+                    "PaymentsForRepurchaseOfCommonStock": {"units": {"USD": [{"start": "2018-01-01", "end": "2018-12-31", "val": 50.0, "form": "10-K", "filed": "2020-02-18", "accn": "0002"}]}},
+                }
+            }
+        }
+        rows, _, aud = parse_sec_companyfacts_for_entity("E_COMP_01", "0000001234", cf_doc, return_audit=True)
+        self.assertGreaterEqual(aud["sec_comparative_future_concept_rejected"], 1)
+        r18 = next(r for r in rows if r["period_end"] == "2018-12-31" and r["form"] == "10-K")
+        self.assertEqual(r18["filed_date"], "2019-02-20")
+        self.assertEqual(r18["buybacks_cash"], "")
+        self.assertAlmostEqual(float(r18["dividends_paid"]), 30.0, places=6)
+        sel_stmt = _select_latest_statement_fundamental(rows, "2019-07", mode="tier2_option_b")
+        sel_ann = _select_latest_annual_fundamental(rows, "2019-07", mode="tier2_option_b")
+        self.assertIsNotNone(sel_stmt)
+        self.assertIsNotNone(sel_ann)
+        self.assertEqual(sel_stmt["filed_date"], "2019-02-20")
+        self.assertEqual(sel_ann["filed_date"], "2019-02-20")
+
+    def test_sec_pre_asc606_goods_revenue_tag_and_dual_guard(self):
+        # 1. Pure goods issuer reporting pre-ASC-606 sole SalesRevenueGoodsNet in 2017 + later comparative ASC 606 tag in 2019
+        cf_pure = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"end": "2017-12-31", "val": 1000.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "NetIncomeLoss": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 80.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 100.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "SalesRevenueGoodsNet": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 500.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 505.0, "form": "10-K", "filed": "2019-02-25", "accn": "0002"}]}},
+                }
+            }
+        }
+        rows_p, _, aud_p = parse_sec_companyfacts_for_entity("E_PRE606_PURE", "0000001235", cf_pure, return_audit=True)
+        r_p = next(r for r in rows_p if r["period_end"] == "2017-12-31" and r["form"] == "10-K")
+        self.assertEqual(r_p["filed_date"], "2018-02-26")
+        self.assertEqual(r_p["xbrl_revenue_tag_used"], "us-gaap:SalesRevenueGoodsNet")
+        self.assertAlmostEqual(float(r_p["operating_margin"]), 0.2, places=6)
+        self.assertEqual(aud_p["sec_dual_partial_revenue_rejected"], 0)
+
+        # 2. Mixed issuer reporting BOTH GoodsNet and ServicesNet without any total tag at original vintage -> fail closed!
+        cf_dual = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"end": "2017-12-31", "val": 1000.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "OperatingIncomeLoss": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 100.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "SalesRevenueGoodsNet": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 300.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                    "SalesRevenueServicesNet": {"units": {"USD": [{"start": "2017-01-01", "end": "2017-12-31", "val": 200.0, "form": "10-K", "filed": "2018-02-26", "accn": "0001"}]}},
+                }
+            }
+        }
+        rows_d, _, aud_d = parse_sec_companyfacts_for_entity("E_PRE606_DUAL", "0000001236", cf_dual, return_audit=True)
+        r_d = next(r for r in rows_d if r["period_end"] == "2017-12-31" and r["form"] == "10-K")
+        self.assertEqual(r_d["revenue"], "")
+        self.assertEqual(r_d["operating_margin"], "")
+        self.assertGreaterEqual(aud_d["sec_dual_partial_revenue_rejected"], 1)
+
+    def test_cleanroom_primary_key_diff_catches_entries_and_row_drops(self):
+        import importlib.util
+
+        spec_tables = (
+            ("entries_monthly.tsv", ("entity_id", "month")),
+            ("macro_monthly_panel.tsv", ("economy_iso2", "month")),
+            ("sec_fundamentals_train.tsv", ("entity_id", "period_end", "form", "record_kind", "flow_duration_basis")),
+            ("aligned_tier1_train.tsv", ("entity_id", "month")),
+            ("aligned_tier2_train.tsv", ("entity_id", "buy_month", "horizon_months")),
+        )
+
+        def _write_cleanroom_fixture(base_dir: Path, entries_rows):
+            (base_dir / "aligned_base").mkdir(parents=True, exist_ok=True)
+            specs = [
+                (base_dir / "entries_monthly.tsv", ["entity_id", "month", "adj_close"], entries_rows),
+                (base_dir / "aligned_base" / "macro_monthly_panel.tsv", ["economy_iso2", "month", "cbpol_rate"], [{"economy_iso2": "US", "month": "2018-01", "cbpol_rate": "1.50"}]),
+                (base_dir / "aligned_base" / "sec_fundamentals_train.tsv", ["entity_id", "period_end", "form", "record_kind", "flow_duration_basis", "assets"], [{"entity_id": "E1", "period_end": "2017-12-31", "form": "10-K", "record_kind": "core_statement", "flow_duration_basis": "12m_annual", "assets": "100.0"}]),
+                (base_dir / "aligned_base" / "aligned_tier1_train.tsv", ["entity_id", "month", "m_direction"], [{"entity_id": "E1", "month": "2018-01", "m_direction": "0.01"}]),
+                (base_dir / "aligned_base" / "aligned_tier2_train.tsv", ["entity_id", "buy_month", "horizon_months", "m_direction"], [{"entity_id": "E1", "buy_month": "2018-01", "horizon_months": "1", "m_direction": "0.01"}]),
+            ]
+            for fp, cols, rows_list in specs:
+                with open(fp, "w", encoding="utf-8", newline="") as fh:
+                    wr = csv.DictWriter(fh, fieldnames=cols, delimiter="\t", lineterminator="\n")
+                    wr.writeheader()
+                    for row in rows_list:
+                        wr.writerow(row)
+
+        def _inline_pk_diff(b_dir: Path, a_dir: Path):
+            dropped_tot, changed_tot = 0, 0
+            for fn, pk_cols in spec_tables:
+                bp = (b_dir / fn) if (b_dir / fn).is_file() else (b_dir / "aligned_base" / fn)
+                ap = (a_dir / fn) if (a_dir / fn).is_file() else (a_dir / "aligned_base" / fn)
+                with open(bp, encoding="utf-8", newline="") as f1:
+                    b_map = {tuple(r[k] for k in pk_cols): r for r in csv.DictReader(f1, delimiter="\t")}
+                with open(ap, encoding="utf-8", newline="") as f2:
+                    a_map = {tuple(r[k] for k in pk_cols): r for r in csv.DictReader(f2, delimiter="\t")}
+                dropped_tot += len(set(b_map) - set(a_map))
+                changed_tot += sum(1 for pk in (set(b_map) & set(a_map)) if b_map[pk] != a_map[pk])
+            return {"ok": dropped_tot == 0 and changed_tot == 0, "dropped": dropped_tot, "changed": changed_tot}
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            base_rows = [
+                {"entity_id": "E1", "month": "2018-01", "adj_close": "10.0"},
+                {"entity_id": "E1", "month": "2018-02", "adj_close": "11.0"},
+            ]
+            mut_rows = [
+                {"entity_id": "E1", "month": "2018-01", "adj_close": "10.0"},
+                {"entity_id": "E1", "month": "2018-02", "adj_close": "99.9"},
+            ]
+            drop_rows = [
+                {"entity_id": "E1", "month": "2018-01", "adj_close": "10.0"},
+            ]
+            _write_cleanroom_fixture(td / "before", base_rows)
+            _write_cleanroom_fixture(td / "same", base_rows)
+            _write_cleanroom_fixture(td / "mutated", mut_rows)
+            _write_cleanroom_fixture(td / "dropped", drop_rows)
+
+            self.assertTrue(_inline_pk_diff(td / "before", td / "same")["ok"])
+            self.assertFalse(_inline_pk_diff(td / "before", td / "mutated")["ok"])
+            self.assertFalse(_inline_pk_diff(td / "before", td / "dropped")["ok"])
+
+            # If a canonical cleanroom module exists in-repo (e.g. during pre-cleanup verification), exercise it cleanly
+            cands = list(PIPELINE_DIR.parent.glob("Independent Verification Archive*/independent_phases0_5_verifier.py"))
+            for vpath in cands[:1]:
+                sp = importlib.util.spec_from_file_location("cleanroom_verifier_tmp", str(vpath))
+                mod = importlib.util.module_from_spec(sp)
+                sp.loader.exec_module(mod)
+                self.assertTrue(mod.compare_aligned_dirs_by_primary_key(td / "before", td / "same", strict_equal_mode=True)["ok"])
+                r_mut = mod.compare_aligned_dirs_by_primary_key(td / "before", td / "mutated", strict_equal_mode=True)
+                self.assertFalse(r_mut["ok"])
+                self.assertEqual(r_mut["tables"]["entries_monthly.tsv"]["changed_row_count"], 1)
+                self.assertIn("adj_close", r_mut["tables"]["entries_monthly.tsv"]["top_changed_cols"])
+                r_drp = mod.compare_aligned_dirs_by_primary_key(td / "before", td / "dropped", strict_equal_mode=True)
+                self.assertFalse(r_drp["ok"])
+                self.assertEqual(r_drp["tables"]["entries_monthly.tsv"]["dropped_pk_count"], 1)
+
+
+class TestPlantedDefectMutationGates(unittest.TestCase):
+    """Fail-closed mutation tests injecting real planted defects and asserting detectors fail non-zero."""
+
+    def test_mutation_forged_locked_test_in_sec_and_aligned(self):
+        from core.source_mapping_and_sanity_audit import audit_raw_to_aligned_data_integrity
+        from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS, ENTRIES_MONTHLY_COLUMNS, MACRO_PANEL_COLUMNS, SEC_FUNDAMENTALS_COLUMNS
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            (paths["processed_dir"] / "locks").mkdir(parents=True)
+            (paths["processed_dir"] / "locks" / "entity_master_v1.tsv").write_text("entity_id\tsampling_stratum_id\tside\nLK_MUT\tS00\tlocked_test_company\n", encoding="utf-8")
+            adir = paths["processed_dir"] / "aligned_base"
+            adir.mkdir(parents=True)
+            for fn, cols in (("entries_monthly.tsv", ENTRIES_MONTHLY_COLUMNS), ("macro_monthly_panel.tsv", MACRO_PANEL_COLUMNS), ("sec_fundamentals_train.tsv", SEC_FUNDAMENTALS_COLUMNS), ("aligned_tier2_train.tsv", ALIGNED_TIER2_COLUMNS)):
+                (adir / fn).write_text("\t".join(cols) + "\n", encoding="utf-8")
+            with open(adir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in ALIGNED_TIER1_COLUMNS}
+                row.update({"entity_id": "LK_MUT", "side": "train_company", "month": "2018-06"})
+                w.writerow(row)
+            with self.assertRaises(LockViolationError):
+                audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+
+    def test_mutation_replay_crash_and_auditor_failure_exit_nonzero(self):
+        from core import source_mapping_and_sanity_audit as audit_mod
+        from stages.stage0 import run_replay_run
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            paths["run_records_dir"].mkdir(parents=True)
+            rec = paths["run_records_dir"] / "align-entries_run_record.json"
+            rec.write_text(json.dumps({
+                "schema_version": "run_record_v2",
+                "segment": "align-entries",
+                "seed_text": "20261211",
+                "command_argv": ["--segments", "align-entries"],
+                "parameters_sha256": "deadbeef" * 8,
+                "inputs_sha256": {},
+                "outputs_sha256": {},
+                "summary": {"status": "ok"},
+            }), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_strict = run_replay_run(paths, {"run_record": str(rec), "dry_run": True, "strict": True}, ["--segments", "replay-run", "--strict"])
+            self.assertEqual(rc_strict, 1)
+
+            paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            paths["source_registry"].write_bytes(build_project_paths(find_repo_root(PIPELINE_DIR))["source_registry"].read_bytes())
+            with unittest.mock.patch.object(audit_mod, "find_repo_root", return_value=td):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_aud = audit_mod.main(["--audit-contract"])
+            self.assertEqual(rc_aud, 1)
+
+    def test_mutation_home_path_leak_blocked(self):
+        from stages.stage0 import _compute_verify_pipeline_checks
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+                (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
+            (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
+            ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
+            (paths["project_dir"] / ref_rel).parent.mkdir(parents=True, exist_ok=True)
+            (paths["project_dir"] / ref_rel).write_bytes((real_paths["project_dir"] / ref_rel).read_bytes())
+            snap_dir = paths["pipeline_dir"] / "Replication snapshots"
+            snap_dir.mkdir(parents=True, exist_ok=True)
+            (snap_dir / "leak_test.json").write_text(json.dumps({"aligned_dir": "/" + "/".join(["home", "alice", "secret", "aligned"])}), encoding="utf-8")
+            chk = _compute_verify_pipeline_checks(paths, "20261211")
+            self.assertFalse(chk["snapshot_no_home_leaks_ok"])
+
+    def test_mutation_dropped_h60_and_simpson_us_collapse_detected(self):
+        from core.source_mapping_and_sanity_audit import compare_data_quality_metrics
+
+        b = {
+            "safety_invariants": {"locked_test_rows_total": 0, "lookahead_violations_total": 0, "sec_optionb_filing_lag_violations": 0, "tier1_mask_violations_total": 0, "tier1_mask_contract_violations": 0, "macro_schema_mismatch_count": 0},
+            "macro_coverage_and_freshness": {"xm_imf_populated_indicators": 8, "oecd_cli_economies_with_data_count": 10, "gpr_home_country_non_null_months_by_iso2": {}, "macro_non_null_months": {}, "latest_populated_month": {}},
+            "sec_dei_shadow_diagnostics": {"us_q3_h1_calendar_month_spread": {"roa": {"spread_pp": 10.0, "min_pct": 60.0}}},
+            "plan_section6_completeness": {"Q1_18": {"n_rows_h1": 100, "n_rows_all_horizons": 400, "n_companies_h1": 10, "n_companies_all_horizons": 10, "share_h1": {"roa": 0.5}, "share_all_horizons": {"roa": 0.5}, "share_h1_us": {"roa": 0.8}, "share_h1_tw": {"roa": 0.2}}},
+            "open_q1_h1_23_families": {},
+            "families_ge_30_count": 0,
+        }
+        a = json.loads(json.dumps(b))
+        a["plan_section6_completeness"]["Q1_18"]["n_rows_all_horizons"] = 100
+        a["plan_section6_completeness"]["Q1_18"]["share_h1"]["roa"] = 0.6
+        a["plan_section6_completeness"]["Q1_18"]["share_h1_us"]["roa"] = 0.5
+        a["plan_section6_completeness"]["Q1_18"]["share_h1_tw"]["roa"] = 0.7
+        res = compare_data_quality_metrics(b, a)
+        self.assertFalse(res["all_valid_metrics_better_or_equal"])
+        reg_m = {r["metric"] for r in res["regressions"]}
+        self.assertIn("quad.Q1_18.n_rows_all_horizons", reg_m)
+        self.assertIn("quad.Q1_18.share_h1_us.roa", reg_m)
+
+    def test_mutation_verify_claims_diff_exits_nonzero(self):
+        import verify_reproducible_claims as vrc
+
+        fake_aud = {
+            "claim_group_1_stage0_and_registry": {"stage0_probes_ok": 1, "stage0_probes_total": 1},
+            "claim_group_2_stage1_and_g1_07": {"n_clean_operating_issuers": 10},
+            "claim_group_3_stage2_and_g1_21_breaks": {"stage2_datasets_ok": 1, "stage2_datasets_total": 1, "g1_21_empirical_audit": {"tier2_imf_vs_bis_16_currency_summary": {}}},
+            "claim_group_4_gate1_lock_and_draw_replay": {"manifest_sha256_all_match": True, "entity_master_replay_diffs": 1, "calendar_master_replay_diffs": 0, "nested_train_replay_diffs": 0, "batch1_train_replay_diffs": 0},
+            "claim_group_5_stage3_checkpoint2_fetches": {"dynamically_verified_locked_test_companies_fetched": 0, "dynamically_verified_unknown_symbols_on_disk": 0, "dynamically_verified_cross_side_collisions_fetched": 0, "tw_total_monthly_rows": 0, "us_total_monthly_rows": 0, "total_fetched_monthly_rows_tw_plus_us": 0, "equal_high_low_months_across_fetched_rows": 0},
+        }
+        with unittest.mock.patch.object(vrc, "run_all_reproducible_audits", return_value=fake_aud):
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = vrc.main([])
+        self.assertEqual(rc, 1)
+
+    def test_mutation_top_level_gate1_override_refused(self):
+        from core.locks import merge_frozen_gate1_with_addon_config
+
+        with self.assertRaises(LockViolationError):
+            merge_frozen_gate1_with_addon_config({"frozen": True, "decisions": {}, "gate1_parameters_v1_sha256": "abc"}, {"frozen": True, "decisions": {}, "gate1_parameters_v1_sha256": "xyz"})
+
+    def test_mutation_single_existing_stage4_frozen_file_refused(self):
+        from stages.stage4_scale_up import run_draw_samples_stage4
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            locks_d = paths["processed_dir"] / "locks"
+            locks_d.mkdir(parents=True)
+            (locks_d / "entity_master_v1.tsv").write_text("entity_id\n", encoding="utf-8")
+            (locks_d / "stage4_test_side_sample_v1.tsv").write_text("frozen\n", encoding="utf-8")
+            with self.assertRaises(LockViolationError):
+                run_draw_samples_stage4(paths, {"frozen": True, "overwrite": True, "decisions": {"G2-01_stage4_scope_and_constraints": True}}, [])
+
+    def test_mutation_unmasked_post_cutoff_tier1_refused(self):
+        from core import source_mapping_and_sanity_audit as audit_mod
+        from stages import stage3_align as s3a
+        from stages.stage3_evaluate import _load_open_q1_rows_from_aligned_tsv, run_evaluate_value
+
+        with self.assertRaises(LockViolationError):
+            validate_open_training_request(
+                [{"entity_id": "E1", "side": "train_company", "month": "2018-06", "input_period_end": "2019-02", "status_flag": "no"}],
+                feature_columns=["roa"],
+                cutoff_month="2018-12",
+                tier="tier1",
+            )
+
+        # F4 planted bypass: fund masked at 2019-02, macro UNMASKED at 2019-06 > 2018-12 MUST be refused
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            t1_p = td / "t1_bypass.tsv"
+            with open(t1_p, "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(s3a.ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in s3a.ALIGNED_TIER1_COLUMNS}
+                row.update({
+                    "entity_id": "E1",
+                    "side": "train_company",
+                    "month": "2018-11",
+                    "cutoff_2018_role": "in_cutoff_train_months",
+                    "target_status": "observed_full_month",
+                    "macro_input_period_end": "2019-06",
+                    "fund_input_period_end": "2019-02",
+                    "macro_tier1_masked_2018": "no",
+                    "fund_tier1_masked_2018": "period_ends_after_cutoff",
+                    "cbpol_rate": "9.99",
+                })
+                w.writerow(row)
+            q1_rows, _ = _load_open_q1_rows_from_aligned_tsv(t1_p, tier="tier1", cutoff_month="2018-12")
+            with self.assertRaises(LockViolationError):
+                validate_open_training_request(q1_rows, feature_columns=["cbpol_rate"], cutoff_month="2018-12", tier="tier1")
+
+            # F3 planted defect: omitting cbpol_rate from TIER1_MASK_MACRO_COLS MUST increase tier1_mask_contract_violations
+            adir = paths["processed_dir"] / "aligned_base"
+            adir.mkdir(parents=True)
+            for fn, cols in (
+                ("entries_monthly.tsv", s3a.ENTRIES_MONTHLY_COLUMNS),
+                ("macro_monthly_panel.tsv", s3a.MACRO_PANEL_COLUMNS),
+                ("sec_fundamentals_train.tsv", s3a.SEC_FUNDAMENTALS_COLUMNS),
+                ("aligned_tier2_train.tsv", s3a.ALIGNED_TIER2_COLUMNS),
+            ):
+                (adir / fn).write_text("\t".join(cols) + "\n", encoding="utf-8")
+            with open(adir / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(s3a.ALIGNED_TIER1_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row2 = dict(row, macro_tier1_masked_2018="period_ends_after_cutoff")
+                w.writerow(row2)
+            patched_tuple = tuple(c for c in s3a.TIER1_MASK_MACRO_COLS if c != "cbpol_rate")
+            with unittest.mock.patch.object(s3a, "TIER1_MASK_MACRO_COLS", patched_tuple), unittest.mock.patch.object(
+                audit_mod, "TIER1_MASK_MACRO_COLS", patched_tuple
+            ):
+                aud_m = audit_mod.audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+            self.assertGreater(aud_m["safety_invariants"]["tier1_mask_contract_violations"], 0)
+
+            # F2 planted bypass: tampered decisions WITHOUT gate1_parameters_v*_sha256 MUST still refuse via canonical Gate 1 merge
+            paths["pipeline_dir"].mkdir(parents=True, exist_ok=True)
+            (paths["pipeline_dir"] / "gate1_parameters_v3.json").write_bytes((PIPELINE_DIR / "gate1_parameters_v3.json").read_bytes())
+            v3_tampered = json.loads((PIPELINE_DIR / "gate1_parameters_v3.json").read_text(encoding="utf-8"))
+            v3_tampered["decisions"]["G1-24_thresholds_and_tolerances"]["n_eff_min"] = 2
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_tamper = run_evaluate_value(paths, v3_tampered, ["--segments", "evaluate-value"])
+            self.assertEqual(rc_tamper, 2)
+
+    def test_mutation_twt49u_future_bvps_eps_rejected(self):
+        from core import source_mapping_and_sanity_audit as audit_mod
+        from stages import stage3_align as s3a
+
+        for cname in ("book_to_market", "earnings_yield"):
+            c = audit_mod.CANONICAL_MEASURE_SOURCE_MAP[cname]
+            self.assertNotIn("stage3_prices/twse_twt49u", c["raw_paths"])
+        src_align = (PIPELINE_DIR / "stages" / "stage3_align.py").read_text(encoding="utf-8")
+        fn_body = src_align[src_align.index("def run_align_entries(") :]
+        self.assertNotIn("_select_twt49u_bvps_eps", fn_body)
+        self.assertIn("BWIBBU_d", s3a._compute_firm_metrics_at_month.__doc__ or "BWIBBU_d")
+
+    def test_mutation_unadjusted_tw_cap_reduction_flagged(self):
+        from stages.stage3_align import compute_split_only_adjusted_tw_entries
+
+        # Unrecorded 1-for-3 capital reduction jump (close 10->30, shares 900->300): MUST fail closed with unresolved_split!
+        fms = [{
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "加權(A/B)平均價", "成交金額(A)", "成交股數(B)", "週轉率(%)"],
+            "data": [
+                ["96", "05", "10.0", "9.0", "10.0", "900", "90", "10.0"],
+                ["96", "06", "31.0", "29.0", "30.0", "900", "30", "10.0"],
+            ],
+        }]
+        rows, _ = compute_split_only_adjusted_tw_entries(fms, [])
+        self.assertEqual(rows[-1]["entry_hl_status"], "unresolved_split")
+        self.assertEqual(rows[-1]["intra_month_split_hl_contaminated"], "yes")
+
+    def test_mutation_priority_before_filed_date_detected(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        cf_restated = {
+            "facts": {
+                "us-gaap": {
+                    "Revenues": {"units": {"USD": [{"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2022-03-01", "fy": 2021, "fp": "FY", "val": 999.0}]}},
+                    "SalesRevenueNet": {"units": {"USD": [{"form": "10-K", "start": "2020-01-01", "end": "2020-12-31", "filed": "2021-03-01", "fy": 2020, "fp": "FY", "val": 250.0}]}},
+                }
+            }
+        }
+        rows, _, aud = parse_sec_companyfacts_for_entity("SIM_MUT_FD", "0000888001", cf_restated, return_audit=True)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["filed_date"], "2021-03-01")
+        self.assertAlmostEqual(float(rows[0]["revenue"]), 250.0, places=4)
+
+    def test_mutation_optionb_post_buy_filed_date_rejected(self):
+        from core import source_mapping_and_sanity_audit as audit_mod
+        from stages import stage3_align as s3a
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            adir = paths["processed_dir"] / "aligned_base"
+            adir.mkdir(parents=True)
+            for fn, cols in (
+                ("entries_monthly.tsv", s3a.ENTRIES_MONTHLY_COLUMNS),
+                ("macro_monthly_panel.tsv", s3a.MACRO_PANEL_COLUMNS),
+                ("sec_fundamentals_train.tsv", s3a.SEC_FUNDAMENTALS_COLUMNS),
+                ("aligned_tier1_train.tsv", s3a.ALIGNED_TIER1_COLUMNS),
+            ):
+                (adir / fn).write_text("\t".join(cols) + "\n", encoding="utf-8")
+            with open(adir / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(s3a.ALIGNED_TIER2_COLUMNS), delimiter="\t", lineterminator="\n")
+                w.writeheader()
+                row = {c: "" for c in s3a.ALIGNED_TIER2_COLUMNS}
+                row.update({
+                    "entity_id": "SIM_LAG",
+                    "jurisdiction_exchange": "US",
+                    "side": "train_company",
+                    "buy_month": "2024-01",
+                    "sell_month": "2024-02",
+                    "horizon_months": "1",
+                    "target_status": "observed_full_month",
+                    "fund_input_period_end": "2023-12-31",
+                    "fund_filed_date": "2024-02-20",
+                    "roa": "0.10",
+                })
+                w.writerow(row)
+            aud = audit_mod.audit_raw_to_aligned_data_integrity(paths, aligned_dir=adir)
+            self.assertGreater(aud["safety_invariants"]["sec_optionb_filing_lag_violations"], 0)
+
+    def test_mutation_tot_debt_gt_liabilities_detected(self):
+        from stages.stage3_align import parse_sec_companyfacts_for_entity
+
+        # 1. LongTermDebt (includes current) + LongTermDebtCurrent -> must NOT double-count (net_debt_to_assets proves tot_debt == 400)
+        cf_dedup = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "Liabilities": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 450.0}]}},
+                    "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 50.0}]}},
+                    "LongTermDebt": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 400.0}]}},
+                    "LongTermDebtCurrent": {"units": {"USD": [{"form": "10-K", "end": "2024-12-31", "filed": "2025-02-15", "fy": 2024, "fp": "FY", "val": 120.0}]}},
+                }
+            }
+        }
+        rows1, _, aud1 = parse_sec_companyfacts_for_entity("SIM_DEBT_1", "0000888002", cf_dedup, return_audit=True)
+        self.assertAlmostEqual(float(rows1[0]["net_debt_to_assets"]), (400.0 - 50.0) / 1000.0, places=5)
+        self.assertEqual(aud1["sec_debt_exceeds_liabilities_blocked"], 0)
+
+        # 2. LongTermDebtNoncurrent + ShortTermBorrowings (> Liabilities & > LiabilitiesCurrent) -> nulls net_debt_to_assets while keeping valid debt_to_assets
+        cf_st_over = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 6600.0}]}},
+                    "Liabilities": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 5250.0}]}},
+                    "LiabilitiesCurrent": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 2020.0}]}},
+                    "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 1000.0}]}},
+                    "LongTermDebtNoncurrent": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 3225.0}]}},
+                    "ShortTermBorrowings": {"units": {"USD": [{"form": "20-F", "end": "2024-12-31", "filed": "2025-05-12", "fy": 2024, "fp": "FY", "val": 5178.0}]}},
+                }
+            }
+        }
+        rows2, _, aud2 = parse_sec_companyfacts_for_entity("SIM_DEBT_2", "0000888003", cf_st_over, return_audit=True)
+        self.assertGreater(aud2["sec_debt_exceeds_liabilities_blocked"], 0)
+        self.assertEqual(rows2[0]["net_debt_to_assets"], "")
+        self.assertIn("sec_st_debt_exceeds_current_liabilities", rows2[0]["incalculable_reason"])
+        self.assertAlmostEqual(float(rows2[0]["debt_to_assets"]), 3225.0 / 6600.0, places=5)
+
+        # 3. LongTermDebt > Liabilities -> nulls BOTH debt_to_assets, debt_ex_op_lease_to_assets_ex_rou, and net_debt_to_assets
+        cf_lt_over = {
+            "facts": {
+                "us-gaap": {
+                    "Assets": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "val": 14000.0}]}},
+                    "Liabilities": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "val": 5300.0}]}},
+                    "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "val": 5000.0}]}},
+                    "LongTermDebt": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "val": 5750.0}]}},
+                    "AssetsCurrent": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "val": 7000.0}]}},
+                    "NetIncomeLoss": {"units": {"USD": [{"form": "6-K", "end": "2025-06-30", "filed": "2025-12-15", "fy": 2025, "fp": "Q2", "start": "2025-01-01", "val": 400.0}]}},
+                }
+            }
+        }
+        rows3, _, aud3 = parse_sec_companyfacts_for_entity("SIM_DEBT_3", "0000888004", cf_lt_over, return_audit=True)
+        self.assertGreater(aud3["sec_debt_exceeds_liabilities_blocked"], 0)
+        self.assertEqual(rows3[0]["debt_to_assets"], "")
+        self.assertEqual(rows3[0]["debt_ex_op_lease_to_assets_ex_rou"], "")
+        self.assertEqual(rows3[0]["net_debt_to_assets"], "")
+        self.assertIn("sec_lt_debt_exceeds_liabilities", rows3[0]["incalculable_reason"])
+
+    def test_mutation_tier1_h2_2027_weo_leak_detected(self):
+        from core.deflation_stability import build_annual_cpi_index_from_pct_change, expand_annual_index_to_monthly_causal
+        from stages.stage3_align import _deflate_local_amount_2025_usd
+
+        ann = build_annual_cpi_index_from_pct_change({2024: 2.0, 2025: 0.0, 2026: 2.0, 2027: 500.0}, base_year=2025)
+        self.assertAlmostEqual(ann[2025], 100.0, places=6)
+        causal_m = expand_annual_index_to_monthly_causal(ann, start_ym="2024-01", end_ym="2026-11")
+        ctx_bad = {
+            "bis_cpi_by_iso2": {},
+            "bis_cpi_base_2025": {},
+            "imf_cpi_monthly": {"TW": causal_m},
+            "imf_cpi_base_2025": {"TW": 999.0},
+            "imf_cpi_monthly_causal": {"TW": causal_m},
+            "imf_cpi_base_2025_causal": {"TW": ann[2025]},
+            "fixed_2025_fx": {"TW": 32.0},
+            "fixed_2025_ppp": {"TW": 15.0},
+            "bis_fx_by_iso2": {},
+            "us_cpi_base_2025": 100.0,
+        }
+        # Tier-1 causal_deflation=True MUST use causal base (100.0), ignoring contaminated 999.0!
+        val_causal, _, flag_c, _ = _deflate_local_amount_2025_usd(320.0, currency="TWD", home_iso2="TW", month="2025-06", defl_ctx=ctx_bad, causal_deflation=True)
+        val_leaked, _, _, _ = _deflate_local_amount_2025_usd(320.0, currency="TWD", home_iso2="TW", month="2025-06", defl_ctx=ctx_bad, causal_deflation=False)
+        self.assertIn("causal", flag_c)
+        self.assertAlmostEqual(val_causal, 10.0, places=4)
+        self.assertNotAlmostEqual(val_leaked, 10.0, places=2)
+
+    def test_mutation_deleted_macro_spec_in_stage4_rejected(self):
+        from stages import stage4_scale_up as s4u
+        from stages.stage0 import run_verify_pipeline
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        idx_rows = []
+        with open(real_paths["download_index"], encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if str(r.get("event_kind") or "").startswith("deleted_"):
+                    idx_rows.append(r)
+        self.assertGreater(len(idx_rows), 0)
+        deleted_sp = {
+            "fetch_id": "planted_deleted_spec",
+            "source_id": "cbc_taiwan",
+            "url": idx_rows[0]["redacted_url"],
+            "rel_subpath": "stage4_macro/planted_deleted_spec.json",
+        }
+        mutated = tuple(s4u.STAGE4_OPEN_MACRO_SPECS) + (deleted_sp,)
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            paths["download_index"].parent.mkdir(parents=True, exist_ok=True)
+            paths["download_index"].write_bytes(real_paths["download_index"].read_bytes())
+            paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+                (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
+            (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
+            ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
+            (paths["project_dir"] / ref_rel).parent.mkdir(parents=True, exist_ok=True)
+            (paths["project_dir"] / ref_rel).write_bytes((real_paths["project_dir"] / ref_rel).read_bytes())
+            buf = io.StringIO()
+            with unittest.mock.patch.object(s4u, "STAGE4_OPEN_MACRO_SPECS", mutated):
+                with contextlib.redirect_stdout(buf):
+                    c_rc = run_verify_pipeline(paths, {"dry_run": False, "seed": "20261211"}, ["--segments", "verify-pipeline"])
+            out_v = buf.getvalue()
+        self.assertNotEqual(c_rc, 0)
+        self.assertIn("check\tstage4_no_deleted_raw_specs_ok\tFalse", out_v)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_mutation_unpurged_h1_boundary_row_detected(self):
+        months = [add_months("2016-01", i) for i in range(9)]
+        rows = [{"entity_id": f"E{c}", "buy_month": ym, "sell_month": add_months(ym, 1)} for c in range(2) for ym in months]
+        folds = build_purged_time_block_folds(rows, tier="tier2", horizon_months=1, n_blocks=3)
+        fld1 = folds[1]
+        # Plant an unpurged boundary row whose sell_month == te_min_buy into train_mask -> detector must catch overlap!
+        te_idxs = _NP_CHECK.flatnonzero(fld1["test_mask"])
+        te_min_buy = min(rows[int(i)]["buy_month"] for i in te_idxs)
+        leaked_tr = fld1["train_mask"].copy()
+        for i, r in enumerate(rows):
+            if r["sell_month"] == te_min_buy:
+                leaked_tr[i] = True
+        def _has_boundary_overlap(tr_m, te_m):
+            tmin = min(rows[int(i)]["buy_month"] for i in _NP_CHECK.flatnonzero(te_m))
+            tmax = max(rows[int(i)]["sell_month"] for i in _NP_CHECK.flatnonzero(te_m))
+            return any(not (rows[int(i)]["sell_month"] < tmin or rows[int(i)]["buy_month"] > tmax) for i in _NP_CHECK.flatnonzero(tr_m))
+        self.assertFalse(_has_boundary_overlap(fld1["train_mask"], fld1["test_mask"]))
+        self.assertTrue(_has_boundary_overlap(leaked_tr, fld1["test_mask"]))
+
+    def test_mutation_suite_all_pass_with_require_scientific_stack(self):
+        self.assertTrue(HAS_NUMPY_SCIPY)
+        with unittest.mock.patch.dict(os.environ, {"PAI_REQUIRE_SCIENTIFIC_STACK": "1"}):
+            setUpModule()
+            with unittest.mock.patch(f"{__name__}.HAS_NUMPY_SCIPY", False):
+                with self.assertRaises(RuntimeError):
+                    setUpModule()
+
+    def test_bm_ky_global_macro_populated_without_us_domestic_fabrication(self):
+        from stages.stage3_align import EXTRA_HOME_ECONOMY_META, _select_macro_row_option_b, build_stage2_macro_monthly_panel
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        self.assertEqual(EXTRA_HOME_ECONOMY_META["BM"], ("BMU", "BMD"))
+        self.assertEqual(EXTRA_HOME_ECONOMY_META["KY"], ("CYM", "KYD"))
+        panel_rows, macro_lookup, _ = build_stage2_macro_monthly_panel(
+            real_paths["raw_dir"] / "stage2_measures",
+            ["2020-06"],
+            base_year=2025,
+            stage4_macro_dir=real_paths["raw_dir"] / "stage4_macro",
+            stage4_academic_dir=real_paths["raw_dir"] / "stage4_academic",
+        )
+        self.assertEqual(len(panel_rows), 22)
+        for iso in ("BM", "KY"):
+            row = macro_lookup[(iso, "2020-06")]
+            self.assertNotEqual(row["shiller_cape"], "")
+            self.assertNotEqual(row["wg_baa_aaa_spread"], "")
+            self.assertNotEqual(row["ecb_ciss_monthly"], "")
+            self.assertNotEqual(row["epu_global_index"], "")
+            self.assertEqual(row["us_10y_cmt_yield"], "")
+            self.assertEqual(row["us_fedfunds_rate"], "")
+            self.assertEqual(row["cbpol_rate"], "")
+            self.assertEqual(row["imf_gov_debt_gdp"], "")
+            if iso == "BM":
+                self.assertEqual(row["deflation_tier"], "missing")
+            else:
+                self.assertNotEqual(row["bis_fx_per_usd"], "")
+                self.assertEqual(row["deflation_tier"], "tier3_fx_then_us_deflator")
+            opt_b, mb_end = _select_macro_row_option_b(macro_lookup, iso, "2020-06")
+            self.assertIsNotNone(opt_b)
+            self.assertEqual(mb_end, "2020-06")
+
+    def test_tw_unresolved_split_and_vwap_buy_anchor_excluded_across_multihorizon(self):
+        from stages.stage3_align import compute_split_only_adjusted_tw_entries
+
+        # Two consecutive VWAP-only months where 2006-05 has an unrecorded ~2.2x jump (2006-06 must also flag VWAP anchor contamination)
+        fms_payload = {
+            "stat": "OK",
+            "fields": ["年度", "月份", "最高價", "最低價", "平均價", "成交金額", "成交股數", "週轉率"],
+            "data": [
+                ["95", "04", "11.0", "9.0", "10.0", "1000000", "100000", "10.0"],
+                ["95", "05", "24.0", "20.0", "22.0", "2200000", "100000", "20.0"],
+                ["95", "06", "23.0", "21.0", "22.0", "2200000", "100000", "20.0"],
+            ],
+        }
+        rows, _ = compute_split_only_adjusted_tw_entries([fms_payload], [], mi_close_by_month={"2006-04": 10.0})
+        by_m = {r["month"]: r for r in rows}
+        self.assertEqual(by_m["2006-05"]["entry_hl_status"], "unresolved_split")
+        self.assertFalse(by_m["2006-05"]["close_is_mi_index"])
+        self.assertEqual(by_m["2006-06"]["entry_hl_status"], "prior_anchor_split_vwap_contaminated")
+
+    def test_sec_sh_row_strict_pit_no_fallback_to_f_row(self):
+        from stages.stage3_align import _compute_firm_metrics_at_month
+
+        f_row = {
+            "period_end": "2024-12-31",
+            "period_end_month": "2024-12",
+            "filed_date": "2025-02-10",
+            "shares_filed_date": "2025-03-20",
+            "currency": "USD",
+            "assets": "1000.00",
+            "equity": "500.00",
+            "net_income": "100.00",
+            "net_income_12m": "100.00",
+            "shares_outstanding": "10.00",
+            "flow_duration_basis": "12m_annual",
+        }
+        er = {"raw_close": 20.0, "adj_close": 20.0, "trade_value_local": 1000.0, "monthly_turnover_pct": None}
+        defl = {
+            "bis_cpi_by_iso2": {}, "bis_cpi_base_2025": {}, "imf_cpi_monthly": {},
+            "imf_cpi_base_2025": {}, "imf_cpi_monthly_causal": {}, "imf_cpi_base_2025_causal": {},
+            "bis_fx_by_iso2": {}, "fixed_2025_fx": {"US": 1.0}, "fixed_2025_ppp": {"US": 1.0},
+            "us_cpi_base_2025": 100.0,
+        }
+        fm_none = _compute_firm_metrics_at_month(
+            jx="US", currency="USD", home_iso2="US", month="2025-02", er=er,
+            f_row=f_row, f_ann=f_row, defl_ctx=defl, f_shares=None, f_pub_float=None,
+        )
+        self.assertEqual(fm_none["real_2025_usd_mcap_fx"], "")
+        self.assertEqual(fm_none["book_to_market"], "")
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_calibration_inner_cal_mask_never_splits_same_month(self):
+        from core.calibration_diagnostics import _build_inner_cal_mask
+
+        rows_3m = [
+            {"entity_id": f"E{c}", "buy_month": bm, "sell_month": add_months(bm, 1)}
+            for bm in ("2015-01", "2015-02", "2015-03")
+            for c in range(5)
+        ]
+        tr_idxs = _NP_CHECK.arange(len(rows_3m))
+        eids = [r["entity_id"] for r in rows_3m]
+        itr, ival = _build_inner_cal_mask("purged_time_block", tr_idxs, eids, rows_sub=rows_3m)
+        tr_bms = {rows_3m[i]["buy_month"] for i in _NP_CHECK.flatnonzero(itr)}
+        val_bms = {rows_3m[i]["buy_month"] for i in _NP_CHECK.flatnonzero(ival)}
+        self.assertTrue(tr_bms)
+        self.assertTrue(val_bms)
+        self.assertEqual(tr_bms & val_bms, set())
+
+        rows_1m = [{"entity_id": f"E{c}", "buy_month": "2015-01", "sell_month": "2015-02"} for c in range(4)]
+        with self.assertRaises(ValueError):
+            _build_inner_cal_mask("purged_time_block", _NP_CHECK.arange(4), [r["entity_id"] for r in rows_1m], rows_sub=rows_1m)
+
+    def test_mutation_l88_or_home_path_leak_blocked(self):
+        from stages.stage0 import _compute_verify_pipeline_checks
+
+        g1_p = PIPELINE_DIR / "G1_19_and_G1_21_Methodology_and_Assumption_Audit.md"
+        g1_txt = g1_p.read_text(encoding="utf-8")
+        self.assertNotRegex(g1_txt, r"TSMC|\bTSM\b|Taiwan Semi")
+
+        real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
+            paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+                (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
+            (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
+            ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
+            (paths["project_dir"] / ref_rel).parent.mkdir(parents=True, exist_ok=True)
+            (paths["project_dir"] / ref_rel).write_bytes((real_paths["project_dir"] / ref_rel).read_bytes())
+            chk_clean = _compute_verify_pipeline_checks(paths, "20261211")
+            self.assertTrue(chk_clean["snapshot_no_home_leaks_ok"])
+            (paths["pipeline_dir"] / "leaked_doc.md").write_text(
+                "Link [reg](file://" + "/" + "/".join(["home", "bob", "work", "file.md"]) + ")\n",
+                encoding="utf-8",
+            )
+            chk_dirty = _compute_verify_pipeline_checks(paths, "20261211")
+            self.assertFalse(chk_dirty["snapshot_no_home_leaks_ok"])
+
+    def test_mutation_compare_missing_backup_dir_fails_closed(self):
+        from core import source_mapping_and_sanity_audit as audit_mod
+
+        with tempfile.TemporaryDirectory() as td_str:
+            td = Path(td_str)
+            (td / ".git").mkdir()
+            paths = build_project_paths(td)
+            real_paths = build_project_paths(find_repo_root(PIPELINE_DIR))
+            paths["source_registry"].parent.mkdir(parents=True, exist_ok=True)
+            paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
+            with unittest.mock.patch.object(audit_mod, "find_repo_root", return_value=td):
+                with self.assertRaises(FileNotFoundError):
+                    audit_mod.main(["--compare-backups", "nonexistent_backup_xyz"])
 
 
 if __name__ == "__main__":

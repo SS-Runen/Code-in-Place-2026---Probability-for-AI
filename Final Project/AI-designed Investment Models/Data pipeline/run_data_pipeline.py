@@ -66,47 +66,53 @@ def parse_csv_arg(value):
     return items or None
 
 
-def build_arg_parser():
+def build_arg_parser(*, suppress_defaults=False):
     """Constructs the argument parser covering every Section 13.2 CLI argument."""
     parser = argparse.ArgumentParser(
         description="Centralized 16-segment data collection and verification pipeline (Version 4, retain-by-default)."
     )
-    parser.add_argument("--config", default="", help="Optional JSON config file holding CLI arguments and gate choices.")
-    parser.add_argument("--segments", default="", help=f"Comma-separated segment(s) from: {', '.join(ALL_SEGMENTS)}")
-    parser.add_argument("--sources", default="", help="Optional comma-separated source_id filter.")
-    parser.add_argument("--measures", default="", help="Optional comma-separated measure family filter.")
-    parser.add_argument("--jurisdictions", default="", help="Optional comma-separated jurisdiction filter.")
-    parser.add_argument("--entities", default="", help="Optional comma-separated entity filter.")
-    parser.add_argument("--start-month", default=WINDOW_START_MONTH, help="Window start YYYY-MM (>= 1946-01).")
-    parser.add_argument("--end-month", default=WINDOW_END_MONTH, help="Window end YYYY-MM (<= 2026-11).")
-    parser.add_argument("--frequency", default="monthly", help="Target frequency (default: monthly).")
-    parser.add_argument("--max-requests", type=int, default=25, help="Maximum requests per run.")
-    parser.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES_PER_RESPONSE, help="Maximum bytes per response.")
-    parser.add_argument("--min-free-disk-gb", type=float, default=DEFAULT_MIN_FREE_DISK_GB, help="Minimum free disk space in GiB.")
-    parser.add_argument("--seed", default="20261211", help="Master deterministic seed text.")
-    parser.add_argument("--stage", default="", help="Stage disambiguator (e.g., stage3 vs stage5 for evaluate-value).")
-    parser.add_argument("--run-record", default="", help="Path to a run-record JSON file for replay-run.")
-    parser.add_argument("--check", action="store_true", help="Check mode for build-catalog (fails on any bijection mismatch).")
-    parser.add_argument("--dry-run", action="store_true", help="Print request/action plan and fetch or write nothing.")
-    parser.add_argument("--overwrite", action="store_true", help="Allow overwriting existing non-frozen outputs (off by default).")
-    parser.add_argument("--overwrite-mode", choices=("confirm", "direct"), default="confirm", help="PRE-2 overwrite mode (default: interactive 'yes' confirmation).")
-    parser.add_argument("--delete-raw-after-processing", action="store_true", help="Delete read-once raw files only after processed checks pass (off by default).")
-    parser.add_argument("--max-tw-companies", type=int, default=12, help="Bounded Stage 3 TWSE training companies to fetch per invocation (retain-by-default).")
-    parser.add_argument("--max-us-companies", type=int, default=9, help="Bounded Stage 3 free Alpha Vantage US training companies per invocation (guarded <=24 calls/day).")
-    parser.add_argument("--tw-start-year", type=int, default=2004, help="Earliest TWSE FMSRFK year floor for Stage 3/4 fetches (default: 2004).")
-    parser.add_argument("--max-runtime-seconds", type=int, default=2880, help="Hard wall-clock runtime budget in seconds for Stage 4 scale-up-fetch (default: 2880 = 48 min, capped < 60 min).")
-    parser.add_argument("--wave1-only", action="store_true", help="Stage 4 scale-up-fetch: run TWSE Wave-1 pre-2019 n_min fill only (skip Wave 2).")
-    parser.add_argument("--skip-limited-apis", action="store_true", help="Stage 4 scale-up-fetch: skip rate-limited APIs (e.g. Alpha Vantage); run free uncapped sources only.")
-    parser.add_argument("--us-exploration-stratum", default="", help="Optional Stage 4 US exploration stratum ID (or '<sid1>:<n1>,<sid2>:<n2>') for plan_stage4_us_train_expansion().")
-    parser.add_argument("--adaptive-splits", action="store_true", help="Enable fail-closed adaptive SPLITS detection from monthly_adj to avoid redundant zero-split AV calls.")
-    parser.add_argument("--locked-test-bookkeeping", action="store_true", help="Stage 4 scale-up-fetch: run sealed locked_test_company price bookkeeping into raw/stage4_locked_test_prices/ (zero alignment or test evaluation).")
-    parser.add_argument("--tw-test-mode", choices=("tw_test_a", "tw_test_b"), default="tw_test_a", help="TWSE locked-test bookkeeping mode: tw_test_a (all 263 feasible TW locked-test cos, prioritizing 223 TW-Test-B first) or tw_test_b (223 TW-Test-B sample only).")
-    parser.add_argument("--us-locked-test-limit", type=int, default=12, help="Max US locked_test_company entities to fetch from free Alpha Vantage daily budget per locked-test-bookkeeping run (0 to skip).")
+    if suppress_defaults:
+        parser.set_defaults()
+    def _d(val):
+        return argparse.SUPPRESS if suppress_defaults else val
+
+    parser.add_argument("--config", default=_d(""), help="Optional JSON config file holding CLI arguments and gate choices.")
+    parser.add_argument("--segments", default=_d(""), help=f"Comma-separated segment(s) from: {', '.join(ALL_SEGMENTS)}")
+    parser.add_argument("--sources", default=_d(""), help="Optional comma-separated source_id filter.")
+    parser.add_argument("--measures", default=_d(""), help="Optional comma-separated measure family filter.")
+    parser.add_argument("--jurisdictions", default=_d(""), help="Optional comma-separated jurisdiction filter.")
+    parser.add_argument("--entities", default=_d(""), help="Optional comma-separated entity filter.")
+    parser.add_argument("--start-month", default=_d(WINDOW_START_MONTH), help="Window start YYYY-MM (>= 1946-01).")
+    parser.add_argument("--end-month", default=_d(WINDOW_END_MONTH), help="Window end YYYY-MM (<= 2026-11).")
+    parser.add_argument("--frequency", default=_d("monthly"), help="Target frequency (default: monthly).")
+    parser.add_argument("--max-requests", type=int, default=_d(25), help="Maximum requests per run.")
+    parser.add_argument("--max-bytes", type=int, default=_d(DEFAULT_MAX_BYTES_PER_RESPONSE), help="Maximum bytes per response.")
+    parser.add_argument("--min-free-disk-gb", type=float, default=_d(DEFAULT_MIN_FREE_DISK_GB), help="Minimum free disk space in GiB.")
+    parser.add_argument("--seed", default=_d("20261211"), help="Master deterministic seed text.")
+    parser.add_argument("--stage", default=_d(""), help="Stage disambiguator (e.g., stage3 vs stage5 for evaluate-value).")
+    parser.add_argument("--run-record", default=_d(""), help="Path to a run-record JSON file for replay-run.")
+    parser.add_argument("--check", action="store_true", default=_d(False), help="Check mode for build-catalog (fails on any bijection mismatch).")
+    parser.add_argument("--strict", action="store_true", default=_d(False), help="Fail-closed strict mode for replay-run (exits non-zero on any replay difference or crash).")
+    parser.add_argument("--dry-run", action="store_true", default=_d(False), help="Print request/action plan and fetch or write nothing.")
+    parser.add_argument("--overwrite", action="store_true", default=_d(False), help="Allow overwriting existing non-frozen outputs (off by default).")
+    parser.add_argument("--overwrite-mode", choices=("confirm", "direct"), default=_d("confirm"), help="PRE-2 overwrite mode (default: interactive 'yes' confirmation).")
+    parser.add_argument("--delete-raw-after-processing", action="store_true", default=_d(False), help="Delete read-once raw files only after processed checks pass (off by default).")
+    parser.add_argument("--max-tw-companies", type=int, default=_d(12), help="Bounded Stage 3 TWSE training companies to fetch per invocation (retain-by-default).")
+    parser.add_argument("--max-us-companies", type=int, default=_d(9), help="Bounded Stage 3 free Alpha Vantage US training companies per invocation (guarded <=24 calls/day).")
+    parser.add_argument("--tw-start-year", type=int, default=_d(2004), help="Earliest TWSE FMSRFK year floor for Stage 3/4 fetches (default: 2004).")
+    parser.add_argument("--max-runtime-seconds", type=int, default=_d(2880), help="Hard wall-clock runtime budget in seconds for Stage 4 scale-up-fetch (default: 2880 = 48 min, capped < 60 min).")
+    parser.add_argument("--wave1-only", action="store_true", default=_d(False), help="Stage 4 scale-up-fetch: run TWSE Wave-1 pre-2019 n_min fill only (skip Wave 2).")
+    parser.add_argument("--skip-limited-apis", action="store_true", default=_d(False), help="Stage 4 scale-up-fetch: skip rate-limited APIs (e.g. Alpha Vantage); run free uncapped sources only.")
+    parser.add_argument("--us-exploration-stratum", default=_d(""), help="Optional Stage 4 US exploration stratum ID (or '<sid1>:<n1>,<sid2>:<n2>') for plan_stage4_us_train_expansion().")
+    parser.add_argument("--adaptive-splits", action="store_true", default=_d(False), help="Enable fail-closed adaptive SPLITS detection from monthly_adj to avoid redundant zero-split AV calls.")
+    parser.add_argument("--locked-test-bookkeeping", action="store_true", default=_d(False), help="Stage 4 scale-up-fetch: run sealed locked_test_company price bookkeeping into raw/stage4_locked_test_prices/ (zero alignment or test evaluation).")
+    parser.add_argument("--tw-test-mode", choices=("tw_test_a", "tw_test_b"), default=_d("tw_test_a"), help="TWSE locked-test bookkeeping mode: tw_test_a (all 263 feasible TW locked-test cos, prioritizing 223 TW-Test-B first) or tw_test_b (223 TW-Test-B sample only).")
+    parser.add_argument("--us-locked-test-limit", type=int, default=_d(12), help="Max US locked_test_company entities to fetch from free Alpha Vantage daily budget per locked-test-bookkeeping run (0 to skip).")
     return parser
 
 
-def load_effective_config(args):
-    """Merges optional JSON --config with explicit CLI flags and validates the fixed 1946-01..2026-11 window."""
+def load_effective_config(args, *, explicit_cli_dests=None):
+    """Merges optional JSON --config with explicit CLI flags (explicit CLI flags take precedence even when equal to defaults) and validates the fixed 1946-01..2026-11 window."""
     cfg = {}
     if args.config:
         cfg_path = Path(args.config)
@@ -119,7 +125,12 @@ def load_effective_config(args):
             raise ValueError("JSON config must be an object")
         cfg.update(loaded)
 
-    def pick(key, cli_val, default_val):
+    def pick(key, cli_val, default_val, *, cli_attr=None):
+        attr_name = cli_attr or key
+        if explicit_cli_dests is not None:
+            if attr_name in explicit_cli_dests:
+                return cli_val
+            return cfg[key] if key in cfg else cli_val
         if cli_val != default_val or key not in cfg:
             return cli_val
         return cfg[key]
@@ -140,6 +151,7 @@ def load_effective_config(args):
         "stage": str(pick("stage", args.stage, "")),
         "run_record": str(pick("run_record", args.run_record, "")),
         "check": bool(args.check or cfg.get("check", False)),
+        "strict": bool(args.strict or cfg.get("strict", False)),
         "dry_run": bool(args.dry_run or cfg.get("dry_run", False)),
         "overwrite": bool(args.overwrite or cfg.get("overwrite", False)),
         "overwrite_mode": str(pick("overwrite_mode", args.overwrite_mode, "confirm")),
@@ -159,15 +171,23 @@ def load_effective_config(args):
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
         "d02_preregistration": cfg.get("d02_preregistration"),
-        "gate1_parameters_v1_sha256": str(cfg.get("gate1_parameters_v1_sha256", "")),
-        "gate1_parameters_v2_sha256": str(cfg.get("gate1_parameters_v2_sha256", "")),
-        "gate1_parameters_v3_sha256": str(cfg.get("gate1_parameters_v3_sha256", "")),
+        **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256") if k in cfg}),
         "_config_file": str(Path(args.config).resolve()) if args.config else "",
+        "_max_us_companies_explicit": ("max_us_companies" in (explicit_cli_dests or ())) or ("max_us_companies" in cfg),
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
-    if effective["max_requests"] < 0:
-        raise ValueError("max_requests must be >= 0")
+    for non_neg_key in (
+        "max_requests",
+        "max_tw_companies",
+        "max_us_companies",
+        "max_runtime_seconds",
+        "us_locked_test_limit",
+    ):
+        if effective[non_neg_key] < 0:
+            raise ValueError(f"{non_neg_key} must be >= 0")
+    if effective["tw_start_year"] < 1946:
+        raise ValueError("tw_start_year must be >= 1946")
     if effective["max_bytes"] <= 0:
         raise ValueError("max_bytes must be > 0")
     if effective["min_free_disk_gb"] < 0.0:
@@ -222,8 +242,9 @@ def main(argv=None, repo_root=None, confirm_fn=None):
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_arg_parser()
     args = parser.parse_args(raw_argv)
+    explicit_cli_dests = set(vars(build_arg_parser(suppress_defaults=True).parse_args(raw_argv)).keys())
     try:
-        config = load_effective_config(args)
+        config = load_effective_config(args, explicit_cli_dests=explicit_cli_dests)
     except (ValueError, FileNotFoundError) as exc:
         print(f"refused\t{exc}", file=sys.stderr)
         return 2

@@ -50,11 +50,13 @@ from core.stage4_parsers import (
     select_single_zip_member,
 )
 from core.streams import canonical_sort_records
-from core.units import format_safe_aggregate_summary
+from core.units import compute_adr_market_cap, format_safe_aggregate_summary
 from stages.stage1 import DOMESTIC_ANNUAL_FORMS, FOREIGN_ANNUAL_FORMS, SEC_ANCHOR_CONCEPTS
 from stages.stage3_lock_and_fetch import (
     _check_gate1_config_present,
+    _extract_row_symbols,
     count_locked_test_files_on_disk,
+    find_cross_side_symbol_collisions,
     find_reused_primary_symbols,
 )
 from stages.stage4_scale_up import parse_twse_bwibbu_payload, parse_twse_mi_index_payload
@@ -357,6 +359,8 @@ SEC_FUNDAMENTALS_COLUMNS = (
     "filed_date",
     "shares_filed_date",
     "currency",
+    "public_float_currency",
+    "buybacks_currency",
     "xbrl_revenue_tag_used",
     "asc842_adopted_fy",
     "assets",
@@ -548,9 +552,12 @@ TIER1_MASK_FIRM_COLS = BASE_TIER1_MASK_FIRM_COLS + tuple(
 
 
 def apply_tier1_cutoff_mask(row, cutoff_month):
-    """Applies G1-13 Tier 1 post-cutoff masking for `cutoff_month` (`2018-12` or `2022-12`), blanking all `TIER1_MASK_MACRO_COLS` and `TIER1_MASK_FIRM_COLS` on flagged `'period_ends_after_cutoff'` rows while preserving the row and independent cutoff masks. Pure function."""
+    """Applies G1-13 Tier 1 post-cutoff masking for `cutoff_month` (`2018-12` or `2022-12`), raising ValueError on any unknown cutoff and blanking all `TIER1_MASK_MACRO_COLS` and `TIER1_MASK_FIRM_COLS` on flagged `'period_ends_after_cutoff'` rows while preserving independent cutoff masks. Pure function."""
+    cm = str(cutoff_month)
+    if cm not in (CUTOFF_2018, CUTOFF_2022):
+        raise ValueError(f"Unsupported cutoff_month: {cutoff_month!r}; must be {CUTOFF_2018!r} or {CUTOFF_2022!r}")
     out = dict(row)
-    suffix = "2018" if str(cutoff_month) == CUTOFF_2018 else "2022"
+    suffix = "2018" if cm == CUTOFF_2018 else "2022"
     if out.get(f"macro_tier1_masked_{suffix}") == "period_ends_after_cutoff":
         for col in TIER1_MASK_MACRO_COLS:
             if col in out:
@@ -684,6 +691,7 @@ ALIGNED_TIER2_COLUMNS = (
     "deflation_tier",
     "deflation_method_flag",
     "fund_input_period_end",
+    "fund_filed_date",
     "fund_missing_reason",
     "real_2025_usd_mcap_fx",
     "mcap_incalculable_reason",
@@ -905,34 +913,214 @@ def compute_split_only_adjusted_us_entries(monthly_adj_payload, splits_payload, 
     return rows, {"dropped_out_of_window": dropped_out_of_window, "split_events_count": len(split_events)}
 
 
-def parse_twse_twt49u_events(twt49u_payloads):
-    """Parses TWSE TWT49U JSON payloads by header name (handling both 17-col 2003-2008 and 15-col 2009-2026 schemas).
+_TW_LEADING_NUM_RE = re.compile(r"^\s*([+-]?\d[\d,]*(?:\.\d+)?)")
 
-    Returns dict `{stock_code: [(eff_date_iso, split_factor, cash_div, kind_label, combined_flag), ...]}` sorted by date.
-    Pure function.
+
+def _parse_tw_leading_number(raw):
+    """Extracts the leading finite float from TWSE detail cells that carry trailing Chinese units (e.g. '900.00000000 股', '1 元／股'). Pure function."""
+    txt = str(raw if raw is not None else "").strip()
+    m = _TW_LEADING_NUM_RE.match(txt)
+    return _parse_float_clean(m.group(1)) if m else None
+
+
+def parse_twse_twtauu_detail_payloads(detail_payloads):
+    """Parses TWSE `TWTAVUDetail` JSON payloads strictly by header name into `{(stk_no, file_date): dict}`.
+
+    Extracts split-only new shares per 1,000 old shares (`每壹仟股換發新股票：`), separate cash refund (`每股退還股款：`), separate cash dividend (`原股每股配發現金股利：`), and paid rights (`減資並(有償)現金增資：`). Pure function.
+    """
+    out = {}
+    items = detail_payloads.items() if isinstance(detail_payloads, dict) else detail_payloads
+    for key, payload in items or ():
+        if not isinstance(payload, dict) or str(payload.get("stat") or "").strip().upper() != "OK":
+            continue
+        fields = [str(f).strip().rstrip("：:") for f in (payload.get("fields") or [])]
+        rows = payload.get("data") or []
+        if not fields or not rows or not isinstance(rows[0], list):
+            continue
+        row = rows[0]
+        f_idx = {name: i for i, name in enumerate(fields)}
+        def _find(sub):
+            for fname, i in f_idx.items():
+                if sub in fname and i < len(row):
+                    return row[i]
+            return None
+        new_1000 = _parse_tw_leading_number(_find("每壹仟股換發新股票"))
+        cash_ref = _parse_tw_leading_number(_find("每股退還股款"))
+        cash_div = _parse_tw_leading_number(_find("原股每股配發現金股利"))
+        paid_sh = _parse_tw_leading_number(_find("現金增資"))
+        if new_1000 is None:
+            continue
+        stk, fdate = str(key[0]).strip().upper(), str(key[1]).strip()
+        out[(stk, fdate)] = {
+            "new_per_1000": new_1000,
+            "cash_refund_per_share": cash_ref if cash_ref is not None else 0.0,
+            "cash_div_per_share": cash_div if cash_div is not None else 0.0,
+            "paid_rights_shares": paid_sh if paid_sh is not None else 0.0,
+        }
+    return out
+
+
+def parse_twse_twt49u_detail_payloads(detail_payloads):
+    """Parses TWSE `TWT49UDetail` JSON payloads (normalizing lowercase `stat='ok'`) strictly by header name into `{(stk_no, t1_compact): dict}`.
+
+    Separates exact `cash_div` (`(每股配發現金股利)除息`) and stock dividend per 1,000 shares (`A. 按普通股股東持股比例每千股無償配股`). Pure function.
+    """
+    out = {}
+    items = detail_payloads.items() if isinstance(detail_payloads, dict) else detail_payloads
+    for key, payload in items or ():
+        if not isinstance(payload, dict) or str(payload.get("stat") or "").strip().upper() != "OK":
+            continue
+        fields = [str(f).strip() for f in (payload.get("fields") or [])]
+        rows = payload.get("data") or []
+        if not fields or not rows or not isinstance(rows[0], list):
+            continue
+        row = rows[0]
+        def _find(sub):
+            for i, fname in enumerate(fields):
+                if sub in fname and i < len(row):
+                    return row[i]
+            return None
+        cdiv = _parse_tw_leading_number(_find("每股配發現金股利"))
+        stk_1000 = _parse_tw_leading_number(_find("無償配股"))
+        emp_1000 = _parse_tw_leading_number(_find("員工紅利轉增資"))
+        paid_sh = _parse_tw_leading_number(_find("有償"))
+        if cdiv is None or stk_1000 is None:
+            continue
+        stk, t1 = str(key[0]).strip().upper(), str(key[1]).strip()
+        out[(stk, t1)] = {
+            "cash_div": cdiv,
+            "stock_div_per_1000": stk_1000,
+            "emp_bonus_shares": emp_1000 if emp_1000 is not None else 0.0,
+            "paid_rights_shares": paid_sh if paid_sh is not None else 0.0,
+        }
+    return out
+
+
+def parse_twse_twtauu_events(twtauu_payloads, detail_by_key=None):
+    """Parses TWSE `TWTAUU` capital reduction payloads strictly by header name (`恢復買賣日期`, `股票代號`, `減資原因`, `詳細資料`).
+
+    Preserves the S-12 split-only contract by computing share-consolidation `sf = new_per_1000 / 1000.0` from `TWTAVUDetail` (or `stop_close / resume_ref` ONLY for pure `'彌補虧損'` without cash refund), NEVER baking cash refunds into split factors. Unresolvable rows emit `sf=None` to fail closed. Pure function.
     """
     events_by_code = {}
+    det_map = detail_by_key or {}
+    seen = set()
+    for payload in twtauu_payloads or ():
+        if not isinstance(payload, dict) or str(payload.get("stat") or "").strip().upper() != "OK":
+            continue
+        fields = [str(name).strip() for name in (payload.get("fields") or [])]
+        idx = {name: i for i, name in enumerate(fields)}
+        if "恢復買賣日期" not in idx or "股票代號" not in idx:
+            continue
+        det_i = idx.get("詳細資料")
+        cause_i = idx.get("減資原因")
+        sc_i = idx.get("停止買賣前收盤價格")
+        rr_i = idx.get("恢復買賣參考價")
+        for row in payload.get("data") or []:
+            if not isinstance(row, list) or len(row) <= max(idx["恢復買賣日期"], idx["股票代號"]):
+                continue
+            code = str(row[idx["股票代號"]]).strip().upper()
+            eff_iso = parse_roc_date_to_iso(row[idx["恢復買賣日期"]])
+            if not code or not eff_iso:
+                continue
+            cause = str(row[cause_i]).strip() if (cause_i is not None and cause_i < len(row)) else ""
+            sc = _parse_float_clean(row[sc_i]) if (sc_i is not None and sc_i < len(row)) else None
+            rr = _parse_float_clean(row[rr_i]) if (rr_i is not None and rr_i < len(row)) else None
+            fdate = ""
+            if det_i is not None and det_i < len(row):
+                dparts = [x.strip() for x in str(row[det_i] or "").split(",") if x.strip()]
+                if len(dparts) >= 2 and dparts[1].isdigit():
+                    fdate = dparts[1]
+            det = det_map.get((code, fdate)) if fdate else None
+            sf = None
+            cash_div = 0.0
+            kind = f"減資({cause})" if cause else "減資"
+            if det and det.get("new_per_1000") and det["new_per_1000"] > 0.0 and (det.get("paid_rights_shares") or 0.0) <= 0.0:
+                sf = det["new_per_1000"] / 1000.0
+                cash_div = det.get("cash_div_per_share") or 0.0
+            elif cause == "彌補虧損" and sc and rr and sc > 0.0 and rr > 0.0:
+                sf = sc / rr
+            else:
+                sf = None
+                cash_div = None
+                kind = "減資未解"
+            dkey = (code, eff_iso, kind)
+            if dkey in seen:
+                continue
+            seen.add(dkey)
+            events_by_code.setdefault(code, []).append((eff_iso, sf, cash_div, kind, "no"))
+    for code in events_by_code:
+        events_by_code[code].sort(key=lambda x: x[0])
+    return events_by_code
+
+
+def parse_twse_twtb8u_events(twtb8u_payloads):
+    """Parses TWSE `TWTB8U` par-value change payloads strictly by header name into `{code: [(eff_iso, old_par/new_par, 0.0, '面額變更', 'no')]}`. Pure function."""
+    events_by_code = {}
+    seen = set()
+    for payload in twtb8u_payloads or ():
+        if not isinstance(payload, dict) or str(payload.get("stat") or "").strip().upper() != "OK":
+            continue
+        fields = [str(name).strip() for name in (payload.get("fields") or [])]
+        idx = {name: i for i, name in enumerate(fields)}
+        if "恢復買賣日期" not in idx or "股票代號" not in idx:
+            continue
+        sc_i = idx.get("停止買賣前收盤價格")
+        rr_i = idx.get("恢復買賣參考價")
+        for row in payload.get("data") or []:
+            if not isinstance(row, list) or len(row) <= max(idx["恢復買賣日期"], idx["股票代號"]):
+                continue
+            code = str(row[idx["股票代號"]]).strip().upper()
+            eff_iso = parse_roc_date_to_iso(row[idx["恢復買賣日期"]])
+            sc = _parse_float_clean(row[sc_i]) if (sc_i is not None and sc_i < len(row)) else None
+            rr = _parse_float_clean(row[rr_i]) if (rr_i is not None and rr_i < len(row)) else None
+            if not code or not eff_iso:
+                continue
+            sf = (sc / rr) if (sc and rr and sc > 0.0 and rr > 0.0) else None
+            dkey = (code, eff_iso, "面額變更")
+            if dkey in seen:
+                continue
+            seen.add(dkey)
+            events_by_code.setdefault(code, []).append((eff_iso, sf, 0.0 if sf is not None else None, "面額變更", "no"))
+    for code in events_by_code:
+        events_by_code[code].sort(key=lambda x: x[0])
+    return events_by_code
+
+
+def parse_twse_twt49u_events(twt49u_payloads, detail_by_key=None):
+    """Parses TWSE TWT49U JSON payloads by header name (2003-2008 17-col Schema-0 + 2009-2026 15-col paired with `TWT49UDetail` breakdown).
+
+    For 2009+ combined `'權息'` events lacking verified `TWT49UDetail`, emits `(eff_date_iso, None, None, '權息', 'yes')` so alignment NEVER corrupts split ratios with `pb / pr` or `cash_div = tot`. Pure function.
+    """
+    events_by_code = {}
+    det_map = detail_by_key or {}
     seen = set()
     for payload in twt49u_payloads:
-        if not isinstance(payload, dict) or payload.get("stat") != "OK":
+        if not isinstance(payload, dict) or str(payload.get("stat") or "").strip().upper() != "OK":
             continue
         fields = payload.get("fields") or []
         idx = {str(name).strip(): i for i, name in enumerate(fields)}
         if "資料日期" not in idx or "股票代號" not in idx or "權/息" not in idx:
             continue
+        det_i = idx.get("詳細資料")
         for row in payload.get("data") or []:
             if not isinstance(row, list) or len(row) <= idx["權/息"]:
                 continue
-            code = str(row[idx["股票代號"]]).strip()
+            code = str(row[idx["股票代號"]]).strip().upper()
             eff_iso = parse_roc_date_to_iso(row[idx["資料日期"]])
             if not code or not eff_iso:
                 continue
             kind = str(row[idx["權/息"]]).strip()
             pb = _parse_float_clean(row[idx["除權息前收盤價"]]) if "除權息前收盤價" in idx else None
             pr = _parse_float_clean(row[idx["除權息參考價"]]) if "除權息參考價" in idx else None
-            pxd = _parse_float_clean(row[idx["減除股利參考價"]]) if "減除股利參考價" in idx else None
             dv = _parse_float_clean(row[idx["息值"]]) if "息值" in idx else None
             tot = _parse_float_clean(row[idx["權值+息值"]]) if "權值+息值" in idx else None
+            t1_compact = ""
+            if det_i is not None and det_i < len(row):
+                dparts = [x.strip() for x in str(row[det_i] or "").split(",") if x.strip()]
+                if len(dparts) >= 2 and dparts[1].isdigit():
+                    t1_compact = dparts[1]
+            if not t1_compact:
+                t1_compact = eff_iso.replace("-", "")
 
             sf = 1.0
             cash_div = 0.0
@@ -944,18 +1132,30 @@ def parse_twse_twt49u_events(twt49u_payloads):
                 if pb and pr and pr > 0.0:
                     sf = pb / pr
             elif kind == "權息":
+                combined_flag = "yes"
                 if dv is not None and pb and pr and pr > 0.0 and (pb - dv) > 0.0:
                     # 2003-2008 schema explicitly separates cash dividend (息值): pure rights factor = (pb - dv) / pr
                     sf = (pb - dv) / pr
                     cash_div = dv
-                elif pb and pr and pr > 0.0:
-                    # 2009+ schema combines stock+cash dividends in summary row: use ex_div_ref/pr when strictly separable, else pb/pr with explicit flag
-                    if pxd and pxd > pr:
-                        sf = pxd / pr
+                else:
+                    det = det_map.get((code, t1_compact))
+                    if det and det.get("cash_div") is not None and det.get("stock_div_per_1000") is not None:
+                        cdiv = det["cash_div"]
+                        stk_1000 = det["stock_div_per_1000"]
+                        paid_sh = det.get("paid_rights_shares") or 0.0
+                        if paid_sh <= 0.0:
+                            cash_div = cdiv
+                            sf = 1.0 + stk_1000 / 1000.0
+                        elif pb and pr and pr > 0.0 and (pb - cdiv) > 0.0:
+                            cash_div = cdiv
+                            sf = (pb - cdiv) / pr
+                        else:
+                            sf = None
+                            cash_div = None
                     else:
-                        sf = pb / pr
-                    combined_flag = "yes"
-                    cash_div = tot or 0.0
+                        # Fail closed: never substitute pb/pr or tot on unseparable 2009+ 權息 events
+                        sf = None
+                        cash_div = None
             dedup_key = (code, eff_iso, kind)
             if dedup_key in seen:
                 continue
@@ -1065,14 +1265,20 @@ def compute_split_only_adjusted_tw_entries(
             if hi is None or lo is None or vwap is None or hi <= 0 or lo <= 0 or vwap <= 0:
                 skipped_invalid_rows += 1
                 continue
-            implied_sh = (vol / (turn / 100.0)) if (vol is not None and vol > 0.0 and turn is not None and turn > 0.0) else None
+            implied_sh = (vol / (turn / 100.0)) if (vol is not None and vol > 0.0 and turn is not None and turn > 0.05) else None
             by_month[ym] = (hi, lo, vwap, vol, tval, turn, implied_sh)
 
-    split_events = [(eff, sf, div, kind, comb) for eff, sf, div, kind, comb in (twt_events_for_code or []) if sf > 0.0]
+    all_events = list(twt_events_for_code or [])
+    split_events = [(eff, sf, div, kind, comb) for eff, sf, div, kind, comb in all_events if sf is not None and sf > 0.0]
+    unresolved_qxi_yms = {eff[:7] for eff, sf, _d, kind, _c in all_events if sf is None and kind == "權息"}
+    unresolved_split_yms = {eff[:7] for eff, sf, _d, kind, _c in all_events if sf is None and kind != "權息"}
 
     rows = []
     prev_adj_close = None
+    prev_raw_close = None
+    prev_implied_sh = None
     prev_close_was_mi = False
+    prev_split_vwap_contam = False
     prev_month = None
     mi_close_count = 0
     vwap_fallback_count = 0
@@ -1089,22 +1295,25 @@ def compute_split_only_adjusted_tw_entries(
 
         cum_sf = 1.0
         sf_in_month = 1.0
-        div_amt = 0.0
+        div_amt = None if ym in unresolved_qxi_yms else 0.0
         eff_dates = []
         intra_split = False
-        combined_flag = False
+        combined_flag = ym in unresolved_qxi_yms
         for eff, sf, div, kind, comb in split_events:
             eff_ym = eff[:7]
             if eff_ym > ym:
                 cum_sf *= sf
             elif eff_ym == ym:
-                div_amt += div
+                if div_amt is not None and div is not None:
+                    div_amt += div
+                elif div is None:
+                    div_amt = None
+                if comb == "yes":
+                    combined_flag = True
                 if abs(sf - 1.0) > 1e-6:
                     sf_in_month *= sf
                     eff_dates.append(eff)
-                    if comb == "yes":
-                        combined_flag = True
-                    if is_intra_month_split_date(eff, market="TW") and abs(sf - 1.0) > 0.05:
+                    if is_intra_month_split_date(eff, market="TW"):
                         intra_split = True
 
         adj_high = raw_high / cum_sf
@@ -1117,18 +1326,43 @@ def compute_split_only_adjusted_tw_entries(
         if len(delisting_date) >= 10 and delisting_date[:7] == ym and int(delisting_date[8:10]) < 26:
             is_partial = True
 
-        if intra_split:
+        has_prior = prev_month is not None and add_months(prev_month, 1) == ym
+        unrecorded_jump = False
+        if has_prior and abs(sf_in_month - 1.0) <= 1e-6 and ym not in unresolved_split_yms:
+            if prev_raw_close and prev_raw_close > 0.0 and raw_close > 0.0 and prev_implied_sh and implied_sh and prev_implied_sh > 0.0 and implied_sh > 0.0:
+                p_ret = raw_close / prev_raw_close
+                s_ret = implied_sh / prev_implied_sh
+                if (p_ret >= 1.8 or p_ret <= 0.55) and (0.65 <= (p_ret * s_ret) <= 1.55):
+                    unrecorded_jump = True
+
+        prior_anchor_vwap_split = bool(has_prior and prev_split_vwap_contam)
+
+        if ym in unresolved_qxi_yms:
+            hl_status = "unresolved_combined_qxi"
+            intra_contam = True
+        elif ym in unresolved_split_yms or unrecorded_jump:
+            hl_status = "unresolved_split"
+            intra_contam = True
+        elif intra_split:
             hl_status = "intra_month_split_unadjusted_hl"
+            intra_contam = True
+        elif prior_anchor_vwap_split:
+            hl_status = "prior_anchor_split_vwap_contaminated"
+            intra_contam = True
         elif is_partial:
             hl_status = "partial_month_ipo_or_delisting"
+            intra_contam = False
         elif adj_low > adj_high:
             hl_status = "invalid_low_gt_high"
+            intra_contam = False
         else:
             hl_status = "ok_full_month"
+            intra_contam = False
 
-        has_prior = prev_month is not None and add_months(prev_month, 1) == ym
         anchor_prior = prev_adj_close if has_prior else None
-        if has_prior and prev_close_was_mi:
+        if prior_anchor_vwap_split:
+            anchor_basis = "prior_month_twse_split_vwap_contaminated"
+        elif has_prior and prev_close_was_mi:
             anchor_basis = "prior_month_split_only_close"
         elif has_prior:
             anchor_basis = "prior_month_twse_split_only_vwap"
@@ -1156,14 +1390,17 @@ def compute_split_only_adjusted_tw_entries(
             "adj_close": adj_close,
             "adj_anchor_prior_close": anchor_prior,
             "anchor_basis": anchor_basis,
-            "has_split_in_month": "yes" if eff_dates else "no",
+            "has_split_in_month": "yes" if (eff_dates or ym in unresolved_split_yms or unrecorded_jump) else "no",
             "split_effective_date": ";".join(eff_dates),
-            "intra_month_split_hl_contaminated": "yes" if intra_split else "no",
+            "intra_month_split_hl_contaminated": "yes" if intra_contam else "no",
             "twse_combined_rights_cash_event": "yes" if combined_flag else "no",
             "entry_hl_status": hl_status,
         })
         prev_adj_close = adj_close
+        prev_raw_close = raw_close
+        prev_implied_sh = implied_sh
         prev_close_was_mi = has_mi
+        prev_split_vwap_contam = (not has_mi) and ((abs(sf_in_month - 1.0) > 1e-6) or unrecorded_jump or (ym in unresolved_split_yms) or (ym in unresolved_qxi_yms))
         prev_month = ym
 
     return rows, {
@@ -1243,6 +1480,7 @@ def extract_historical_sec_filer_statuses_from_zip(submissions_zip_path, target_
                 "state_of_inc": str(doc.get("stateOfIncorporation") or "").strip(),
                 "sic": str(doc.get("sic") or "").strip(),
                 "form_8k_months": form_8k_months,
+                "has_f6_adr": any(str(frm or "").strip().upper().startswith("F-6") for frm, _ in pairs),
             }
     return results
 
@@ -1506,6 +1744,9 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         "sec_ttm_computed_rows": 0,
         "sec_ttm_missing_prior_rows": 0,
         "sec_currency_mismatch_blocked": 0,
+        "sec_comparative_future_concept_rejected": 0,
+        "sec_dual_partial_revenue_rejected": 0,
+        "sec_debt_exceeds_liabilities_blocked": 0,
     }
     facts = cf_doc.get("facts", {})
     if not isinstance(facts, dict):
@@ -1513,6 +1754,10 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
 
     # Exclude generic `dividends_or_payouts` aggregator and remove Assets==Liabilities fallback (`LiabilitiesAndStockholdersEquity`) from alignment
     concept_map = {k: v for k, v in dict(SEC_ANCHOR_CONCEPTS).items() if k != "dividends_or_payouts"}
+    concept_map["revenue"] = tuple(concept_map["revenue"]) + (
+        ("us-gaap", "SalesRevenueGoodsNet"),
+        ("us-gaap", "SalesRevenueServicesNet"),
+    )
     concept_map["liabilities"] = (("us-gaap", "Liabilities"), ("ifrs-full", "Liabilities"))
     concept_map["shares_outstanding"] = tuple(concept_map["shares_outstanding"]) + (
         ("ifrs-full", "WeightedAverageShares"),
@@ -1648,21 +1893,22 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                         "values_ytd_by_cur_dur": {},
                         "inst_obs_by_cur": {},
                         "currencies": {},
+                        "rev_obs_meta": [],
                         "meta_cands": [],
                     })
                     filed_key = filed_dt if len(filed_dt) >= 10 else "9999-99-99"
                     accn_key = str(obs.get("accn") or "").strip() or "~"
                     full_tag = f"{tax}:{tag}"
                     zero_rev_pen = 1 if (cname == "revenue" and val == 0.0) else 0
-                    rank = (zero_rev_pen, priority_idx, unit_pref, mon_cur, filed_key, is_amend, accn_key, start_dt, full_tag, val)
+                    rank = (zero_rev_pen, filed_key, is_amend, priority_idx, unit_pref, mon_cur, accn_key, start_dt, full_tag, val)
                     bucket["meta_cands"].append(
                         (
                             0 if cname in SEC_CORE_STATEMENT_COLS else 1,
+                            filed_key,
+                            is_amend,
                             priority_idx,
                             unit_pref,
                             mon_cur,
-                            filed_key,
-                            is_amend,
                             accn_key,
                             form,
                             str(fy or ""),
@@ -1671,6 +1917,9 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                     )
 
                     if is_flow:
+                        if cname == "revenue":
+                            rev_db = "annual" if fb == "annual" else ("3m" if 60 <= span_days <= 120 else ("6m" if span_days <= 220 else "9m"))
+                            bucket["rev_obs_meta"].append((mon_cur, full_tag, filed_dt, rev_db))
                         if fb == "annual":
                             cur_map = bucket["values_annual_by_cur"].setdefault(cname, {})
                             cur = cur_map.get(mon_cur)
@@ -1706,7 +1955,7 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                                 bucket.setdefault("shares_candidates", []).append(
                                     (priority_idx, dur_pref, filed_key, accn_key, sp_sort, full_tag, val)
                                 )
-                            s_rank = (priority_idx, dur_pref, filed_key, is_amend, accn_key, sp_sort, full_tag, val)
+                            s_rank = (filed_key, is_amend, priority_idx, dur_pref, accn_key, sp_sort, full_tag, val)
                             i_map = bucket["inst_obs_by_cur"].setdefault(cname, {})
                             cur_i = i_map.get(mon_cur)
                             if cur_i is None or s_rank < cur_i[0]:
@@ -1778,17 +2027,79 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         selected_mon_curs = []
         flow_starts = []
         if b.get("meta_cands"):
-            cur_meta = [mc for mc in b["meta_cands"] if bucket_cur and mc[3] == bucket_cur] or b["meta_cands"]
+            cur_meta = [mc for mc in b["meta_cands"] if bucket_cur and mc[5] == bucket_cur] or b["meta_cands"]
             best_meta = min(cur_meta)
             b["form"] = best_meta[7]
             b["fy"] = best_meta[8]
             b["fp"] = best_meta[9] or ("FY" if fb == "annual" else "")
 
+        # Determine original bucket filing vintage before committing concepts so comparative future columns (filed +1..+3y later) never poison b["filed_date"] or leak into earlier rows
+        inst_picks = {}
         for cname, by_cur in b["inst_obs_by_cur"].items():
             rec_i = _pick_cur_entry(by_cur)
-            if rec_i is None:
-                continue
+            if rec_i is not None:
+                inst_picks[cname] = rec_i
+        ann_picks = {}
+        m3_picks = {}
+        ytd_picks = {}
+        if fb == "annual":
+            for cname, by_cur in b["values_annual_by_cur"].items():
+                rec_a = _pick_cur_entry(by_cur)
+                if rec_a is not None:
+                    ann_picks[cname] = rec_a
+        else:
+            for cname, by_cur in b["values_3m_by_cur"].items():
+                rec_3 = _pick_cur_entry(by_cur)
+                if rec_3 is not None:
+                    m3_picks[cname] = rec_3
+            for cname, by_cur_dur in b["values_ytd_by_cur_dur"].items():
+                dur_map = _pick_cur_entry(by_cur_dur)
+                if dur_map:
+                    ytd_picks[cname] = dur_map
+
+        picked_stmt_fds = []
+        for cname, rec_i in inst_picks.items():
+            if cname != "shares_outstanding" and len(rec_i[5]) >= 10:
+                picked_stmt_fds.append((cname, rec_i[5]))
+        for cname, rec_a in ann_picks.items():
+            if len(rec_a[4]) >= 10:
+                picked_stmt_fds.append((cname, rec_a[4]))
+        for cname, rec_3 in m3_picks.items():
+            if len(rec_3[4]) >= 10:
+                picked_stmt_fds.append((cname, rec_3[4]))
+        for cname, dur_map in ytd_picks.items():
+            for rec_y in dur_map.values():
+                if len(rec_y[5]) >= 10:
+                    picked_stmt_fds.append((cname, rec_y[5]))
+        orig_core_fds = [fdt for cn, fdt in picked_stmt_fds if cn in SEC_CORE_STATEMENT_COLS]
+        orig_stmt_fds = [fdt for _cn, fdt in picked_stmt_fds]
+        orig_filed_date = min(orig_core_fds) if orig_core_fds else (min(orig_stmt_fds) if orig_stmt_fds else "")
+
+        # Fail-closed partial-revenue guard: if both SalesRevenueGoodsNet and SalesRevenueServicesNet exist for a vintage/currency/duration without any total revenue tag, reject partial sub-line revenue
+        total_rev_tags = {
+            "us-gaap:Revenues",
+            "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "us-gaap:SalesRevenueNet",
+            "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "ifrs-full:Revenue",
+        }
+        partial_rev_tags = {"us-gaap:SalesRevenueGoodsNet", "us-gaap:SalesRevenueServicesNet"}
+
+        def _is_dual_partial_rev_blocked(mon_cur_v: str, full_tag_v: str, rev_db_v: str) -> bool:
+            if full_tag_v not in partial_rev_tags:
+                return False
+            tags_at_vintage = {
+                ft
+                for mc_v, ft, fdt_v, db_v in b.get("rev_obs_meta", ())
+                if mc_v == mon_cur_v and db_v == rev_db_v and not (orig_filed_date and len(fdt_v) >= 10 and fdt_v > orig_filed_date)
+            }
+            return partial_rev_tags.issubset(tags_at_vintage) and not bool(total_rev_tags & tags_at_vintage)
+
+        for cname, rec_i in inst_picks.items():
             _r, pri, val, _st, _en, fdt, full_tag, mon_cur, _fp = rec_i
+            if cname != "shares_outstanding" and orig_filed_date and len(fdt) >= 10 and fdt > orig_filed_date:
+                audit["sec_comparative_future_concept_rejected"] += 1
+                continue
             b["values"][cname] = val
             b["priorities"][cname] = pri
             b["tags"][cname] = full_tag
@@ -1801,14 +2112,17 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 selected_mon_curs.append(mon_cur)
 
         if fb == "annual":
-            for cname, by_cur in b["values_annual_by_cur"].items():
-                rec_a = _pick_cur_entry(by_cur)
-                if rec_a is None:
+            for cname, rec_a in ann_picks.items():
+                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_a
+                if orig_filed_date and len(fdt) >= 10 and fdt > orig_filed_date:
+                    audit["sec_comparative_future_concept_rejected"] += 1
+                    continue
+                if cname == "revenue" and _is_dual_partial_rev_blocked(mon_cur, full_tag, "annual"):
+                    audit["sec_dual_partial_revenue_rejected"] += 1
                     continue
                 b["values_annual"][cname] = rec_a
-                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_a
                 b["values"][cname] = val
-                b["priorities"][cname] = rank[1]
+                b["priorities"][cname] = rank[3]
                 b["tags"][cname] = full_tag
                 if st:
                     flow_starts.append(st)
@@ -1825,14 +2139,17 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             else:
                 b["period_start"] = end_dt
         else:
-            for cname, by_cur in b["values_3m_by_cur"].items():
-                rec_3 = _pick_cur_entry(by_cur)
-                if rec_3 is None:
+            for cname, rec_3 in m3_picks.items():
+                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_3
+                if orig_filed_date and len(fdt) >= 10 and fdt > orig_filed_date:
+                    audit["sec_comparative_future_concept_rejected"] += 1
+                    continue
+                if cname == "revenue" and _is_dual_partial_rev_blocked(mon_cur, full_tag, "3m"):
+                    audit["sec_dual_partial_revenue_rejected"] += 1
                     continue
                 b["values_3m"][cname] = rec_3
-                rank, val, st, _en, fdt, full_tag, mon_cur, _fp = rec_3
                 b["values"][cname] = val
-                b["priorities"][cname] = rank[1]
+                b["priorities"][cname] = rank[3]
                 b["tags"][cname] = full_tag
                 if st:
                     flow_starts.append(st)
@@ -1842,13 +2159,20 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 if mon_cur:
                     b["currencies"][cname] = mon_cur
                     selected_mon_curs.append(mon_cur)
-            for cname, by_cur_dur in b["values_ytd_by_cur_dur"].items():
-                dur_map = _pick_cur_entry(by_cur_dur)
-                if not dur_map:
+            for cname, dur_map in ytd_picks.items():
+                kept_dur = {}
+                for db_k, rec_y in dur_map.items():
+                    if orig_filed_date and len(rec_y[5]) >= 10 and rec_y[5] > orig_filed_date:
+                        audit["sec_comparative_future_concept_rejected"] += 1
+                    elif cname == "revenue" and _is_dual_partial_rev_blocked(rec_y[7], rec_y[6], db_k):
+                        audit["sec_dual_partial_revenue_rejected"] += 1
+                    else:
+                        kept_dur[db_k] = rec_y
+                if not kept_dur:
                     continue
-                b["values_ytd_by_dur"][cname] = dict(dur_map)
-                best_db = min(dur_map, key=lambda d: (ytd_order[d], dur_map[d][1]))
-                rec_y = dur_map[best_db]
+                b["values_ytd_by_dur"][cname] = kept_dur
+                best_db = min(kept_dur, key=lambda d: (ytd_order[d], kept_dur[d][1]))
+                rec_y = kept_dur[best_db]
                 b["values_ytd"][cname] = rec_y
                 if cname not in b["values_3m"]:
                     if len(rec_y[5]) >= 10:
@@ -1863,9 +2187,9 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 ytd_starts = [y[3] for yd in b["values_ytd_by_dur"].values() for y in yd.values() if y[3]]
                 b["period_start"] = min(ytd_starts) if ytd_starts else end_dt
 
-        # Point-in-time vintage preservation: statement filed_date excludes standalone cover-page shares when statement facts exist
+        # Point-in-time vintage preservation: bucket filed_date = max(winning concept filed_dates), excluding DEI shares cover when core statement facts exist
         fd_pool = valid_stmt_filed_dates or valid_any_filed_dates
-        b["filed_date"] = min(fd_pool) if fd_pool else ""
+        b["filed_date"] = max(fd_pool) if fd_pool else ""
         if bucket_cur:
             b["currency"] = bucket_cur
         else:
@@ -1916,6 +2240,18 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         return cands[0][4]
 
     out_rows = []
+    sh_hist_rows = []
+    rev_12m_by_ym = {}
+    _LT_TAGS_INCL_CURRENT = frozenset({
+        "us-gaap:LongTermDebt",
+        "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+        "ifrs-full:Borrowings",
+    })
+    _ST_CURRENT_PORTION_TAGS = frozenset({
+        "us-gaap:LongTermDebtCurrent",
+        "us-gaap:DebtCurrent",
+        "ifrs-full:CurrentPortionOfLongtermBorrowings",
+    })
     for (end_dt, fb), b in sorted_items:
         v = b["values"]
         b_curs = b["currencies"]
@@ -1941,12 +2277,31 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         op_lease = v.get("op_lease_total")
         if op_lease is None and op_lease_pair_ok and (v.get("op_lease_curr") is not None or v.get("op_lease_noncurr") is not None):
             op_lease = (v.get("op_lease_curr") or 0.0) + (v.get("op_lease_noncurr") or 0.0)
+        liab = v.get("liabilities")
         lt_debt = v.get("long_term_debt")
-        if lt_debt is not None and op_lease is not None:
-            lease_src = "op_lease_total" if v.get("op_lease_total") is not None else ("op_lease_noncurr" if v.get("op_lease_noncurr") is not None else "op_lease_curr")
-            debt_ex_lease = max(0.0, lt_debt - op_lease) if _same_cur("long_term_debt", lease_src) else None
+        lt_tag = b["tags"].get("long_term_debt", "")
+        lt_debt_valid = True
+        if lt_debt is not None and liab is not None and liab > 0.0 and lt_debt > liab * 1.001 and _same_cur("long_term_debt", "liabilities"):
+            lt_debt_valid = False
+            debt_ex_lease = None
+            incalc.append("sec_lt_debt_exceeds_liabilities")
+            audit["sec_debt_exceeds_liabilities_blocked"] += 1
+        elif lt_debt is not None:
+            if lt_tag == "ifrs-full:NoncurrentFinancialLiabilities":
+                op_l_sub = v.get("op_lease_noncurr")
+                lease_src = "op_lease_noncurr"
+            elif lt_tag in ("ifrs-full:Borrowings", "us-gaap:LongTermDebtAndCapitalLeaseObligations"):
+                op_l_sub = op_lease
+                lease_src = "op_lease_total" if v.get("op_lease_total") is not None else ("op_lease_noncurr" if v.get("op_lease_noncurr") is not None else "op_lease_curr")
+            else:
+                op_l_sub = None
+                lease_src = ""
+            if op_l_sub is not None:
+                debt_ex_lease = max(0.0, lt_debt - op_l_sub) if _same_cur("long_term_debt", lease_src) else None
+            else:
+                debt_ex_lease = lt_debt
         else:
-            debt_ex_lease = lt_debt
+            debt_ex_lease = None
         rev = v.get("revenue")
         op_inc = v.get("operating_income")
         net_inc = v.get("net_income")
@@ -1965,9 +2320,23 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         ac = v.get("assets_current")
         lc = v.get("liab_current")
         st_debt = v.get("short_term_debt")
-        if lt_debt is not None and st_debt is not None:
-            tot_debt = (lt_debt + st_debt) if _same_cur("long_term_debt", "short_term_debt") else None
-            tot_debt_key = "long_term_debt"
+        st_tag = b["tags"].get("short_term_debt", "")
+        absorbed_st_debt = (lt_debt is not None and st_debt is not None and lt_tag in _LT_TAGS_INCL_CURRENT and st_tag in _ST_CURRENT_PORTION_TAGS)
+        if not lt_debt_valid:
+            tot_debt = None
+            tot_debt_key = None
+        elif st_debt is not None and not absorbed_st_debt and lc is not None and lc > 0.0 and st_debt > lc * 1.001 and _same_cur("short_term_debt", "liab_current"):
+            tot_debt = None
+            tot_debt_key = None
+            incalc.append("sec_st_debt_exceeds_current_liabilities")
+            audit["sec_debt_exceeds_liabilities_blocked"] += 1
+        elif lt_debt is not None and st_debt is not None:
+            if absorbed_st_debt:
+                tot_debt = lt_debt
+                tot_debt_key = "long_term_debt"
+            else:
+                tot_debt = (lt_debt + st_debt) if _same_cur("long_term_debt", "short_term_debt") else None
+                tot_debt_key = "long_term_debt"
         elif lt_debt is not None:
             tot_debt = lt_debt
             tot_debt_key = "long_term_debt"
@@ -1977,6 +2346,11 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
         else:
             tot_debt = None
             tot_debt_key = None
+        if tot_debt is not None and liab is not None and liab > 0.0 and tot_debt > liab * 1.001 and _same_cur(tot_debt_key, "liabilities"):
+            tot_debt = None
+            tot_debt_key = None
+            incalc.append("sec_tot_debt_exceeds_liabilities")
+            audit["sec_debt_exceeds_liabilities_blocked"] += 1
         net_debt = (tot_debt - cash) if (tot_debt is not None and cash is not None and _same_cur(tot_debt_key, "cash")) else None
 
         # Exact 12-month flows for ALL flow-to-stock ratios (12m annual on 10-K/20-F; exact GAAP TTM on 10-Q/6-K)
@@ -2013,33 +2387,31 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
 
         fcf_12m = (ocf_12m - abs(capex_12m)) if (ocf_12m is not None and capex_12m is not None and _same_cur("operating_cash_flow", "capex")) else None
 
-        # Exact same-duration, same-currency flow-to-flow margins (12m TTM first on quarterly so flow margins match 12m stock denominators, #10a)
-        if fb == "quarterly" and rev_12m is not None and op_inc_12m is not None and _same_cur("operating_income", "revenue"):
-            if rev_12m > 0.0:
-                op_margin = op_inc_12m / rev_12m
-            else:
-                op_margin = None
-                incalc.append("zero_or_neg_revenue")
-        elif rev is not None and op_inc is not None and _same_cur("operating_income", "revenue"):
-            if rev > 0.0:
-                op_margin = op_inc / rev
+        # Strict 12m-basis margins & interest coverage: NEVER fall back to 3m flows on quarterly buckets!
+        rev_m = rev_12m if fb == "quarterly" else rev
+        op_m = op_inc_12m if fb == "quarterly" else op_inc
+        da_m = da_12m if fb == "quarterly" else da
+        int_m = int_exp_12m if fb == "quarterly" else int_exp
+
+        if rev_m is not None and op_m is not None and _same_cur("operating_income", "revenue"):
+            if rev_m > 0.0:
+                op_margin = op_m / rev_m
             else:
                 op_margin = None
                 incalc.append("zero_or_neg_revenue")
         else:
             op_margin = None
 
-        if fb == "quarterly" and rev_12m is not None and rev_12m > 0.0 and op_inc_12m is not None and da_12m is not None and _same_cur("operating_income", "da", "revenue"):
-            ebitda_margin = (op_inc_12m + da_12m) / rev_12m
-        elif rev is not None and rev > 0.0 and op_inc is not None and da is not None and _same_cur("operating_income", "da", "revenue"):
-            ebitda_margin = (op_inc + da) / rev
+        if da_m is not None and da_m < 0.0:
+            ebitda_margin = None
+            incalc.append("negative_da")
+        elif rev_m is not None and rev_m > 0.0 and op_m is not None and da_m is not None and _same_cur("operating_income", "da", "revenue"):
+            ebitda_margin = (op_m + da_m) / rev_m
         else:
             ebitda_margin = None
 
-        if fb == "quarterly" and op_inc_12m is not None and int_exp_12m is not None and abs(int_exp_12m) > 0.0 and _same_cur("operating_income", "interest_expense"):
-            int_cov = op_inc_12m / abs(int_exp_12m)
-        elif op_inc is not None and int_exp is not None and abs(int_exp) > 0.0 and _same_cur("operating_income", "interest_expense"):
-            int_cov = op_inc / abs(int_exp)
+        if op_m is not None and int_m is not None and abs(int_m) > 0.0 and _same_cur("operating_income", "interest_expense"):
+            int_cov = op_m / abs(int_m)
         else:
             int_cov = None
 
@@ -2048,8 +2420,8 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
 
         if assets is not None and assets > 0.0:
             roa = (net_inc_12m / assets) if (net_inc_12m is not None and _same_cur("net_income", "assets")) else None
-            d2a = (lt_debt / assets) if (lt_debt is not None and _same_cur("long_term_debt", "assets")) else None
-            c2a = (capex_12m / assets) if (capex_12m is not None and _same_cur("capex", "assets")) else None
+            d2a = (lt_debt / assets) if (lt_debt_valid and lt_debt is not None and _same_cur("long_term_debt", "assets")) else None
+            c2a = (abs(capex_12m) / assets) if (capex_12m is not None and _same_cur("capex", "assets")) else None
             gp_key = "gross_profit" if b_curs.get("gross_profit") else "revenue"
             gp_a = (gp_12m / assets) if (gp_12m is not None and _same_cur(gp_key, "assets")) else None
             cash_a = (cash / assets) if (cash is not None and _same_cur("cash", "assets")) else None
@@ -2067,6 +2439,18 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             d2a_ex_lease = debt_ex_lease / assets_ex_rou
         else:
             d2a_ex_lease = None
+
+        n_core_present = sum(1 for col in SEC_CORE_STATEMENT_COLS if v.get(col) is not None)
+        if assets is not None or n_core_present >= 2:
+            rec_kind = "core_statement"
+        elif n_core_present >= 1:
+            rec_kind = "single_core_fragment"
+        elif sh is not None or b.get("shares_scale_anomaly"):
+            rec_kind = "dei_shares_cover"
+        elif v.get("public_float") is not None:
+            rec_kind = "dei_public_float"
+        else:
+            rec_kind = "footnote_only"
 
         prev_bs = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=False, required_concept="assets")
         prev_fl = _find_prior_12m_bucket(end_dt[:7], fb, b["fp"], require_same_flow=True, required_concept="revenue")
@@ -2094,23 +2478,62 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
                 rev_g12 = None
                 incalc.append("currency_mismatch_in_ratio")
                 audit["sec_currency_mismatch_blocked"] += 1
+        elif fb == "quarterly" and rev_12m is not None:
+            target_r12_ym = add_months(end_dt[:7], -12)
+            r12_cands = []
+            for (p_ym, p_fb), (p_val_12, p_cur_12) in rev_12m_by_ym.items():
+                if p_val_12 is None or p_val_12 <= 0.0:
+                    continue
+                dist_12 = abs(_ym_index(p_ym) - _ym_index(target_r12_ym))
+                if dist_12 <= 1:
+                    r12_cands.append((0 if p_fb == fb else 1, dist_12, p_ym, p_val_12, p_cur_12))
+            if r12_cands:
+                r12_cands.sort()
+                _, _, _, prev_r12_val, prev_r12_cur = r12_cands[0]
+                if not cur_rc or not prev_r12_cur or cur_rc == prev_r12_cur:
+                    rev_g12 = (rev_12m / prev_r12_val) - 1.0
+                else:
+                    rev_g12 = None
+                    incalc.append("currency_mismatch_in_ratio")
+                    audit["sec_currency_mismatch_blocked"] += 1
+            else:
+                rev_g12 = None
         else:
             rev_g12 = None
+        if rev_12m is not None:
+            rev_12m_by_ym[(end_dt[:7], fb)] = (rev_12m, cur_rc)
 
-        prev_sh = prev_sh_b["values"].get("shares_outstanding") if prev_sh_b else None
-        sh_iss12 = math.log(sh / prev_sh) if (sh is not None and prev_sh is not None and sh > 0.0 and prev_sh > 0.0) else None
-
-        n_core_present = sum(1 for col in SEC_CORE_STATEMENT_COLS if v.get(col) is not None)
-        if assets is not None or n_core_present >= 2:
-            rec_kind = "core_statement"
-        elif n_core_present >= 1:
-            rec_kind = "single_core_fragment"
-        elif sh is not None or b.get("shares_scale_anomaly"):
-            rec_kind = "dei_shares_cover"
-        elif v.get("public_float") is not None:
-            rec_kind = "dei_public_float"
-        else:
-            rec_kind = "footnote_only"
+        cur_sh_rec = None
+        if sh is not None and sh > 0.0:
+            cur_sh_rec = {
+                "period_end": end_dt,
+                "filed_date": b["filed_date"],
+                "shares_filed_date": b.get("shares_filed_date", ""),
+                "shares_outstanding": sh,
+                "record_kind": rec_kind,
+            }
+        prev_sh = prev_sh_b["values"].get("shares_outstanding") if (prev_sh_b and prev_sh_b is not b) else None
+        sh_iss12 = None
+        if cur_sh_rec is not None and prev_sh is not None and prev_sh > 0.0:
+            gap_m = _ym_index(end_dt[:7]) - _ym_index(prev_sh_b["period_end"][:7])
+            if 6 <= gap_m <= 18:
+                prev_sh_rec = {
+                    "period_end": prev_sh_b["period_end"],
+                    "filed_date": prev_sh_b["filed_date"],
+                    "shares_filed_date": prev_sh_b.get("shares_filed_date", ""),
+                    "shares_outstanding": prev_sh,
+                    "record_kind": (
+                        "core_statement"
+                        if (prev_sh_b["values"].get("assets") is not None or sum(1 for c in SEC_CORE_STATEMENT_COLS if prev_sh_b["values"].get(c) is not None) >= 2)
+                        else ("single_core_fragment" if any(prev_sh_b["values"].get(c) is not None for c in SEC_CORE_STATEMENT_COLS) else "dei_shares_cover")
+                    ),
+                }
+                cur_sh_adj, _ = _causal_split_adjusted_shares_at_month(cur_sh_rec, end_dt[:7], sh_hist_rows, us_split_events or ())
+                prev_sh_adj, _ = _causal_split_adjusted_shares_at_month(prev_sh_rec, end_dt[:7], sh_hist_rows, us_split_events or ())
+                if cur_sh_adj and prev_sh_adj and cur_sh_adj > 0.0 and prev_sh_adj > 0.0:
+                    sh_iss12 = math.log(cur_sh_adj / prev_sh_adj)
+        if cur_sh_rec is not None:
+            sh_hist_rows.append(cur_sh_rec)
 
         if fb == "annual" and b["values_annual"]:
             dur_basis = "12m_annual"
@@ -2139,6 +2562,8 @@ def parse_sec_companyfacts_for_entity(entity_id, cik10, cf_doc, fiscal_year_end_
             "filed_date": b["filed_date"],
             "shares_filed_date": b.get("shares_filed_date", ""),
             "currency": b["currency"] or "USD",
+            "public_float_currency": b_curs.get("public_float", ""),
+            "buybacks_currency": b_curs.get("buybacks_cash", ""),
             "xbrl_revenue_tag_used": b["tags"].get("revenue", ""),
             "asc842_adopted_fy": str(asc842_first_fy),
             "assets": _fmt_float(assets, 2),
@@ -2430,6 +2855,12 @@ def _yoy_pct(series_map, ym):
     return None
 
 
+EXTRA_HOME_ECONOMY_META = {
+    "BM": ("BMU", "BMD"),
+    "KY": ("CYM", "KYD"),
+}
+
+
 def build_stage2_macro_monthly_panel(
     stage2_raw_dir,
     calendar_months,
@@ -2437,8 +2868,9 @@ def build_stage2_macro_monthly_panel(
     base_year=2025,
     stage4_macro_dir=None,
     stage4_academic_dir=None,
+    extra_iso2_meta=None,
 ):
-    """Builds canonical home-economy macro panel across key economies (`US`, `TW`, `GB`, `JP`, `CN`, `HK`, `KR`, `CA`, `XM`, `AU`, `CH`) with exact validity periods, M2-only money supply, BIS TC_ADJUST='A' credit, G1-21 3-tier deflator factors, and optional Stage 4 primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, BLS, and academic datasets. Pure given files."""
+    """Builds canonical home-economy macro panel across key economies (`US`, `TW`, `GB`, `JP`, `CN`, `HK`, `KR`, `CA`, `XM`, `AU`, `CH`, plus foreign SEC filer domiciles `BM`, `KY`) with exact validity periods, M2-only money supply, BIS TC_ADJUST='A' credit, G1-21 3-tier deflator factors, and optional Stage 4 primary Fed Board, Taiwan CBC, OECD, IMF/PCPS, Treasury, ECB, BLS, and academic datasets without fabricating unavailable domestic indicators. Pure given files."""
     s2 = Path(stage2_raw_dir)
     s4m = Path(stage4_macro_dir) if stage4_macro_dir else None
     s4a = Path(stage4_academic_dir) if stage4_academic_dir else None
@@ -2447,6 +2879,12 @@ def build_stage2_macro_monthly_panel(
     for cur, (iso2, iso3) in sorted(CURRENCY_AREA_MAP.items()):
         if iso2 not in iso2_to_meta:
             iso2_to_meta[iso2] = (iso3, cur)
+    for iso2, meta in EXTRA_HOME_ECONOMY_META.items():
+        if iso2 not in iso2_to_meta:
+            iso2_to_meta[iso2] = meta
+    for iso2, meta in (extra_iso2_meta or {}).items():
+        if iso2 and iso2 != "UNKNOWN" and iso2 not in iso2_to_meta:
+            iso2_to_meta[iso2] = meta
     iso2_list = sorted(iso2_to_meta)
     iso3_list = sorted({v[0] for v in iso2_to_meta.values()})
 
@@ -2749,7 +3187,7 @@ def build_stage2_macro_monthly_panel(
         imf_cpi_monthly[iso2] = mon_idx
         imf_cpi_base_2025[iso2] = annual_average_from_monthly(mon_idx, base_year) if mon_idx else None
         imf_cpi_monthly_causal[iso2] = mon_idx_cau
-        imf_cpi_base_2025_causal[iso2] = annual_average_from_monthly(mon_idx_cau, base_year) if mon_idx_cau else None
+        imf_cpi_base_2025_causal[iso2] = ann_idx.get(base_year) if mon_idx_cau else None
         bis_cpi_base_2025[iso2] = annual_average_from_monthly(bis_cpi.get(iso2, {}), base_year)
         fixed_2025_fx[iso2] = 1.0 if cur == "USD" else annual_average_from_monthly(bis_fx.get(iso2, {}), base_year)
         fixed_2025_ppp[iso2] = 1.0 if cur == "USD" else imf_ppp.get(iso3, {}).get(base_year)
@@ -2888,8 +3326,6 @@ def build_stage2_macro_monthly_panel(
                 )
             )
             imf_end = f"{yr:04d}-12" if has_any_imf else ""
-            if imf_end > WINDOW_END_MONTH:
-                imf_end = WINDOW_END_MONTH
 
             gdppc_now = imf_gdppc_ser.get(yr)
             gdppc_prev = imf_gdppc_ser.get(yr - 1)
@@ -2914,22 +3350,23 @@ def build_stage2_macro_monthly_panel(
                 target_quantity_class="tradable_financial_level",
                 local_cpi_monthly=cpi_now,
                 local_cpi_base_2025=bis_cpi_base_2025.get(iso2),
-                imf_cpi_monthly_interp=imf_cpi_monthly[iso2].get(ym),
-                imf_cpi_base_2025=imf_cpi_base_2025.get(iso2),
+                imf_cpi_monthly_interp=imf_cpi_monthly_causal[iso2].get(ym),
+                imf_cpi_base_2025=imf_cpi_base_2025_causal.get(iso2),
                 fixed_2025_fx_per_usd=fixed_2025_fx.get(iso2),
                 fixed_2025_ppp_per_usd=fixed_2025_ppp.get(iso2),
                 period_fx_per_usd=fx_ser.get(ym),
                 us_deflator_monthly=bis_cpi.get("US", {}).get(ym),
                 us_deflator_base_2025=us_cpi_base_2025,
-                us_imf_cpi_monthly_interp=imf_cpi_monthly.get("US", {}).get(ym),
-                us_imf_cpi_base_2025=imf_cpi_base_2025.get("US"),
+                us_imf_cpi_monthly_interp=imf_cpi_monthly_causal.get("US", {}).get(ym),
+                us_imf_cpi_base_2025=imf_cpi_base_2025_causal.get("US"),
+                imf_method_suffix="causal",
             )
             if cur == "USD" and bis_cpi.get("US", {}).get(ym) and us_cpi_base_2025:
                 defl_factor = us_cpi_base_2025 / bis_cpi["US"][ym]
             elif cpi_now and bis_cpi_base_2025.get(iso2):
                 defl_factor = bis_cpi_base_2025[iso2] / cpi_now
-            elif imf_cpi_monthly[iso2].get(ym) and imf_cpi_base_2025.get(iso2):
-                defl_factor = imf_cpi_base_2025[iso2] / imf_cpi_monthly[iso2][ym]
+            elif imf_cpi_monthly_causal[iso2].get(ym) and imf_cpi_base_2025_causal.get(iso2):
+                defl_factor = imf_cpi_base_2025_causal[iso2] / imf_cpi_monthly_causal[iso2][ym]
             else:
                 defl_factor = None
 
@@ -3126,10 +3563,9 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
             out[col] = ""
     out["us_fed_q_period_end"] = max(fed_ends) if fed_ends else ""
 
-    # Annual IMF series: strictly last completed year ending <= buy_month (Dec of yr if mo==12 else Dec of yr-1)
-    ann_end_ym = f"{yr:04d}-12" if mo == 12 else f"{yr - 1:04d}-12"
-    a_row = macro_lookup.get((iso2, ann_end_ym))
-    imf_ann_cols = (
+    # Annual IMF series: independent per-column completed-year lookback (strictly <= buy_month) so lagging GDD debt series are not wiped out by newer WEO years
+    base_ann_yr = yr if mo == 12 else (yr - 1)
+    imf_val_cols = (
         "imf_cpi_annual_pct",
         "imf_gov_debt_gdp",
         "imf_real_gdp_growth",
@@ -3143,14 +3579,32 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
         "imf_priv_debt_gdp",
         "imf_hh_debt_gdp",
         "imf_nfc_debt_gdp",
-        "imf_annual_period_end",
     )
-    if a_row and a_row.get("imf_annual_period_end") and a_row["imf_annual_period_end"] <= buy_month:
-        for col in imf_ann_cols:
-            out[col] = a_row.get(col, "")
-    else:
-        for col in imf_ann_cols:
+
+    def _latest_ann_row(val_col, max_yr_back=4):
+        for k in range(max_yr_back):
+            cand_ym = f"{base_ann_yr - k:04d}-12"
+            r_cand = macro_lookup.get((iso2, cand_ym))
+            if (
+                r_cand
+                and str(r_cand.get(val_col) or "") != ""
+                and r_cand.get("imf_annual_period_end")
+                and r_cand["imf_annual_period_end"] <= buy_month
+            ):
+                return r_cand
+        return None
+
+    ann_ends = []
+    for col in imf_val_cols:
+        r_a = _latest_ann_row(col)
+        if r_a:
+            out[col] = r_a[col]
+            ann_ends.append(r_a["imf_annual_period_end"])
+        else:
             out[col] = ""
+    out["imf_annual_period_end"] = max(ann_ends) if ann_ends else ""
+    r_icpi = _latest_ann_row("imf_cpi_annual_pct")
+    out["imf_cpi_period_end"] = r_icpi["imf_cpi_period_end"] if (r_icpi and r_icpi.get("imf_cpi_period_end") and r_icpi["imf_cpi_period_end"] <= buy_month) else ""
 
     if out.get("deflation_tier") == "tier2_imf_cpi_interp" and "_loglin" in str(out.get("deflation_method_flag") or ""):
         out["deflation_method_flag"] = str(out["deflation_method_flag"]).replace("_loglin", "_causal")
@@ -3158,10 +3612,10 @@ def _select_macro_row_option_b(macro_lookup, iso2, buy_month):
     return out, buy_month
 
 
-def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
+def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode, max_stale_months=18):
     """Selects fundamental record for `target_month`:
-      - mode='tier1_covering': latest interval covering `target_month` (period_start[:7] <= target_month <= period_end[:7]), falling back to latest ended <= target_month within 18 months.
-      - mode='tier2_option_b': strictly latest interval with `period_end[:7] <= target_month` (within 18 months staleness window so stale decades-old filings never attach silently).
+      - mode='tier1_covering': latest interval covering `target_month` (period_start[:7] <= target_month <= period_end[:7]), falling back to latest ended <= target_month within `max_stale_months`.
+      - mode='tier2_option_b': strictly latest causally filed interval with `period_end[:7] <= target_month` (within `max_stale_months` staleness window) AND `filed_date <= target_month-31` (D1-A zero filing-lag look-ahead).
     Pure function.
     """
     if not fund_rows_sorted:
@@ -3173,15 +3627,21 @@ def _select_latest_fundamental(fund_rows_sorted, target_month, *, mode):
         ]
         if covering:
             # Prefer flow-bearing covering interval (quarterly before annual, never letting instant-only comparative BS/DEI beat a full statement), then earliest covering end
-            covering.sort(key=lambda f: (f.get("flow_duration_basis") == "none_instant", f["form"] in SEC_ANNUAL_FORMS, f["period_end"]), reverse=False)
+            covering.sort(key=lambda f: (f.get("flow_duration_basis") == "none_instant", f["form"] in SEC_ANNUAL_FORMS, f["period_end"], str(f.get("filed_date") or "")), reverse=False)
             return covering[0]
+    month_cap = f"{target_month}-31"
     eligible = [
         f for f in fund_rows_sorted
-        if f["period_end_month"] <= target_month and add_months(f["period_end_month"], 18) >= target_month
+        if f["period_end_month"] <= target_month
+        and add_months(f["period_end_month"], int(max_stale_months)) >= target_month
+        and (
+            mode != "tier2_option_b"
+            or (len(str(f.get("filed_date") or "")) >= 10 and str(f["filed_date"]) <= month_cap)
+        )
     ]
     if not eligible:
         return None
-    eligible.sort(key=lambda f: (f["period_end"], f.get("flow_duration_basis") != "none_instant", f["form"] in SEC_ANNUAL_FORMS))
+    eligible.sort(key=lambda f: (f["period_end"], f.get("flow_duration_basis") != "none_instant", f["form"] in SEC_ANNUAL_FORMS, str(f.get("filed_date") or "")))
     return eligible[-1]
 
 
@@ -3224,7 +3684,7 @@ def _share_filed_date(f):
 
 
 def _select_latest_shares_fundamental(fund_rows_sorted, target_month, *, mode):
-    """Selects latest causally available share-count observation (cover-page DEI or BS/wavg shares), preferring point-in-time `shares_filed_date <= target_month-31` under Option B so future retroactive split restatements cannot leak backwards, while strictly preserving `sec_xbrl_shares_scale_anomaly` fail-closed flags (`DEF-21`). Pure function."""
+    """Selects latest causally available share-count observation (cover-page DEI or BS/wavg shares), strictly enforcing `shares_filed_date <= target_month-31` under Option B (`D1-A`, zero non-PIT fallback), while preserving `sec_xbrl_shares_scale_anomaly` fail-closed flags (`DEF-21`). Pure function."""
     sh_rows = [
         f for f in (fund_rows_sorted or [])
         if f.get("shares_outstanding") or ("sec_xbrl_shares_scale_anomaly" in str(f.get("incalculable_reason") or ""))
@@ -3238,27 +3698,28 @@ def _select_latest_shares_fundamental(fund_rows_sorted, target_month, *, mode):
             and f["period_end_month"] <= target_month
             and add_months(f["period_end_month"], 18) >= target_month
         ]
-        if pit_sh:
-            pit_sh.sort(
-                key=lambda f: (
-                    f["period_end"],
-                    "sec_xbrl_shares_scale_anomaly" not in str(f.get("incalculable_reason") or ""),
-                    f.get("flow_duration_basis") != "none_instant",
-                    f.get("form") in SEC_ANNUAL_FORMS,
-                    _share_filed_date(f),
-                )
+        if not pit_sh:
+            return None
+        pit_sh.sort(
+            key=lambda f: (
+                f["period_end"],
+                "sec_xbrl_shares_scale_anomaly" not in str(f.get("incalculable_reason") or ""),
+                f.get("flow_duration_basis") != "none_instant",
+                f.get("form") in SEC_ANNUAL_FORMS,
+                _share_filed_date(f),
             )
-            return pit_sh[-1]
+        )
+        return pit_sh[-1]
     return _select_latest_fundamental(sh_rows, target_month, mode=mode)
 
 
 def _select_latest_public_float_fundamental(fund_rows_sorted, target_month, *, mode):
-    """Selects latest annual (`10-K`/`20-F`/`40-F`) `EntityPublicFloat` observation within the 18m staleness window. Pure function."""
+    """Selects latest annual (`10-K`/`20-F`/`40-F`) `EntityPublicFloat` observation within a 24m Q2-measurement staleness window (Item 10(f) measures float at Q2-end ~8-9m before 10-K filing; still strictly requires `filed_date <= target_month-31` under D1-A). Pure function."""
     pf_rows = [
         f for f in (fund_rows_sorted or [])
         if f.get("form") in SEC_ANNUAL_FORMS and f.get("public_float")
     ]
-    return _select_latest_fundamental(pf_rows, target_month, mode=mode)
+    return _select_latest_fundamental(pf_rows, target_month, mode=mode, max_stale_months=24)
 
 
 def _select_latest_expected_vol_fundamental(fund_rows_sorted, target_month, *, mode):
@@ -3423,6 +3884,9 @@ def _causal_split_adjusted_shares_at_month(sh_row, month, fund_rows_sorted, us_s
     return sh * mult, adjusted
 
 
+_UNSET = object()
+
+
 def _compute_firm_metrics_at_month(
     *,
     jx,
@@ -3439,13 +3903,15 @@ def _compute_firm_metrics_at_month(
     share_issuance_12m_adj=None,
     sic_code="",
     form_8k_months=None,
-    f_shares=None,
-    f_pub_float=None,
+    f_shares=_UNSET,
+    f_pub_float=_UNSET,
     f_exp_vol=None,
     shares_at_month_override=None,
     causal_deflation=False,
+    is_adr=False,
+    adr_ratio_r=None,
 ):
-    """Computes unified cross-market firm valuation, size, liquidity, and quality metrics at `month` cleanly across independent statement (`f_row`), annual flow (`f_ann`), share count (`f_shares`), public float (`f_pub_float`), and expected volatility (`f_exp_vol`) tracks for both Tier 1 and Tier 2 Option B. Uses whole-entity split-invariant earnings/FCF yields with BIS FX conversion when statement and price currencies differ, 12m-consistent flow margins (`#10a`), and period-end deflation for public float (`#8`). Pure function."""
+    """Computes unified cross-market firm valuation, size, liquidity, and quality metrics at `month` cleanly across independent statement (`f_row`), annual flow (`f_ann`), share count (`f_shares`), public float (`f_pub_float`), and expected volatility (`f_exp_vol`) tracks for both Tier 1 and Tier 2 Option B. Uses strict F-6 ADR market-cap validation via `compute_adr_market_cap`, whole-entity split-invariant earnings/FCF yields with BIS FX conversion, strict per-concept currencies, 12m-consistent flow margins (`#10a`), period-end deflation for public float (`#8`), and strictly BWIBBU_d-only TW valuations (zero TWT49U BVPS/EPS fallback). Pure function."""
     raw_mcap = None
     real_mcap_2025 = None
     mcap_tier = ""
@@ -3466,8 +3932,8 @@ def _compute_firm_metrics_at_month(
         if tok and tok not in mcap_reasons:
             mcap_reasons.append(tok)
 
-    sh_row = f_shares if f_shares is not None else f_row
-    pf_row = f_pub_float if f_pub_float is not None else f_ann
+    sh_row = f_row if f_shares is _UNSET else f_shares
+    pf_row = f_ann if f_pub_float is _UNSET else f_pub_float
 
     if er.get("trade_value_local") is not None and er["trade_value_local"] >= 0.0:
         real_dvol_2025, _, _, _ = _deflate_local_amount_2025_usd(
@@ -3488,20 +3954,28 @@ def _compute_firm_metrics_at_month(
         )
         if sh_row and sh is not None:
             if sh > 0.0:
-                raw_mcap = er["raw_close"] * sh
-                real_mcap_2025, mcap_tier, mcap_flag, defl_reason = _deflate_local_amount_2025_usd(
-                    raw_mcap,
-                    currency=currency,
-                    home_iso2=home_iso2,
-                    month=month,
-                    defl_ctx=defl_ctx,
-                    causal_deflation=causal_deflation,
-                )
-                if defl_reason:
-                    _add_mcap_reason(defl_reason)
-                if monthly_turn is None and er.get("volume") is not None and er["volume"] >= 0.0:
-                    monthly_turn = 100.0 * er["volume"] / sh
-                if f_row and f_row.get("equity") and raw_mcap > 0.0:
+                if is_adr:
+                    adr_res = compute_adr_market_cap(er["raw_close"], adr_ratio_r, sh)
+                    if adr_res["status_flag"] != "ok" or not math.isfinite(adr_res["market_cap"]):
+                        _add_mcap_reason(adr_res["incalculable_reason"] or "missing_adr_ratio")
+                    else:
+                        raw_mcap = adr_res["market_cap"]
+                else:
+                    raw_mcap = er["raw_close"] * sh
+                if raw_mcap is not None and raw_mcap > 0.0:
+                    real_mcap_2025, mcap_tier, mcap_flag, defl_reason = _deflate_local_amount_2025_usd(
+                        raw_mcap,
+                        currency=currency,
+                        home_iso2=home_iso2,
+                        month=month,
+                        defl_ctx=defl_ctx,
+                        causal_deflation=causal_deflation,
+                    )
+                    if defl_reason:
+                        _add_mcap_reason(defl_reason)
+                    if monthly_turn is None and (not is_adr) and er.get("volume") is not None and er["volume"] >= 0.0:
+                        monthly_turn = 100.0 * er["volume"] / sh
+                if f_row and f_row.get("equity") and raw_mcap and raw_mcap > 0.0:
                     eq_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
                         float(f_row["equity"]),
                         f_row.get("currency") or currency,
@@ -3573,9 +4047,10 @@ def _compute_firm_metrics_at_month(
             if f_ann:
                 bb_v = _parse_float_clean(f_ann.get("buybacks_cash"))
                 if bb_v is not None:
+                    bb_cur = f_ann.get("buybacks_currency") or f_ann.get("currency") or currency
                     bb_conv, _, fx_err = _convert_stmt_amount_to_price_currency(
                         bb_v,
-                        f_ann.get("currency") or currency,
+                        bb_cur,
                         currency,
                         f_ann.get("period_end_month") or "",
                         month,
@@ -3593,10 +4068,12 @@ def _compute_firm_metrics_at_month(
             pf_v = _parse_float_clean(pf_row.get("public_float"))
             if pf_v is not None and pf_v > 0.0:
                 pf_month = pf_row.get("period_end_month") or month
+                pf_cur = pf_row.get("public_float_currency") or pf_row.get("currency") or currency
+                pf_home_iso2 = CURRENCY_AREA_MAP.get(pf_cur, (home_iso2, ""))[0] if pf_cur else home_iso2
                 real_pub_float_2025, _, _, _ = _deflate_local_amount_2025_usd(
                     pf_v,
-                    currency=pf_row.get("currency") or currency,
-                    home_iso2=home_iso2,
+                    currency=pf_cur,
+                    home_iso2=pf_home_iso2,
                     month=pf_month,
                     defl_ctx=defl_ctx,
                     causal_deflation=causal_deflation,
@@ -3609,7 +4086,7 @@ def _compute_firm_metrics_at_month(
         )
         exp_vol = _parse_float_clean(ev_raw)
     else:
-        # Taiwan: FMSRFK empirical implied shares -> monthly market cap + BWIBBU_d primary (TWT49U fallback) valuation ratios
+        # Taiwan: FMSRFK empirical implied shares -> monthly market cap + strictly PIT BWIBBU_d valuation ratios (ZERO TWT49U BVPS/EPS leakage!)
         sh_imp = er.get("implied_shares_fmsrfk")
         if sh_imp is not None and sh_imp > 0.0:
             raw_mcap = er["raw_close"] * sh_imp
@@ -3629,17 +4106,11 @@ def _compute_firm_metrics_at_month(
             b2m = bwibbu_rec.get("book_to_market")
             earnings_yield = bwibbu_rec.get("earnings_yield")
             twse_dy_pct = bwibbu_rec.get("div_yield_pct")
-        if b2m is None or earnings_yield is None:
-            bv_fb, eps_fb = _select_twt49u_bvps_eps(twt_bvps_eps_list, month)
-            if b2m is None and bv_fb is not None and bv_fb > 0.0 and er["raw_close"] > 0.0:
-                b2m = bv_fb / er["raw_close"]
-            if earnings_yield is None and eps_fb is not None and er["raw_close"] > 0.0:
-                earnings_yield = eps_fb / er["raw_close"]
 
     mcap_incalc = ";".join(mcap_reasons)
 
     sh_iss_final = share_issuance_12m_adj
-    if sh_iss_final is None and sh_row:
+    if sh_iss_final is None and jx != "US" and sh_row:
         sh_iss_final = _parse_float_clean(sh_row.get("share_issuance_12m"))
     cnt_8k = _count_trailing_12m_8k(form_8k_months, month) if jx == "US" else None
 
@@ -3658,9 +4129,7 @@ def _compute_firm_metrics_at_month(
         val_ann = f_ann.get(col, "") if f_ann else ""
         if is_12m_stmt and val_stmt != "":
             return val_stmt
-        if val_ann != "":
-            return val_ann
-        return val_stmt
+        return val_ann
 
     return {
         "raw_unadj_mcap_local": _fmt_float(raw_mcap, 2),
@@ -3784,6 +4253,41 @@ US_STATE_CODES = frozenset({
     "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH",
     "OK", "OR", "PA", "PR", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "VI", "GU",
 })
+SEC_FOREIGN_COUNTRY_CODES = {
+    "A0": "CA", "A1": "CA", "A2": "CA", "A3": "CA", "A4": "CA", "A5": "CA",
+    "A6": "CA", "A7": "CA", "A8": "CA", "A9": "CA", "B0": "CA",
+    "Z4": "CA",
+    "E9": "KY",
+    "D0": "BM",
+    "D8": "VG",
+    "C9": "XM", "L2": "XM", "I0": "XM", "2M": "XM", "P7": "XM", "O1": "XM",
+    "B2": "XM", "H5": "XM", "M7": "XM", "Q9": "XM", "R8": "XM", "T0": "XM",
+    "L3": "IL",
+    "K3": "HK",
+    "F4": "CN",
+    "X0": "GB",
+    "M0": "JP",
+    "M5": "KR",
+    "F5": "TW",
+    "C3": "AU",
+    "V8": "CH",
+    "U0": "SG",
+    "D5": "BR",
+    "O5": "MX",
+    "K7": "IN",
+    "T3": "ZA",
+    "F3": "CL",
+    "C1": "AR",
+    "N8": "MY",
+    "R2": "NO",
+    "V7": "SE",
+    "G7": "DK",
+    "H9": "FI",
+    "Q2": "NZ",
+    "Y9": "JE",
+    "Y7": "GG",
+}
+US_STATE_WORD_RE_LIST = ("new mexico",)
 EURO_AREA_NAMES = frozenset({
     "austria", "belgium", "croatia", "cyprus", "estonia", "finland", "france", "germany", "greece",
     "ireland", "italy", "latvia", "lithuania", "luxembourg", "malta", "netherlands", "portugal",
@@ -3798,8 +4302,8 @@ COUNTRY_DESC_TO_ISO2 = {
     "scotland": "GB",
     "wales": "GB",
     "japan": "JP",
-    "korea": "KR",
     "south korea": "KR",
+    "korea": "KR",
     "taiwan": "TW",
     "israel": "IL",
     "brazil": "BR",
@@ -3812,39 +4316,52 @@ COUNTRY_DESC_TO_ISO2 = {
     "malaysia": "MY",
     "south africa": "ZA",
     "argentina": "AR",
+    "cayman": "KY",
+    "bermuda": "BM",
+    "norway": "NO",
+    "sweden": "SE",
+    "denmark": "DK",
+    "new zealand": "NZ",
 }
 
 
 def map_sec_business_country_to_iso2(business_country_code="", business_country_desc=""):
-    """Maps SEC EDGAR business `stateOrCountry` / `stateOrCountryDescription` to canonical BIS/macro ISO2 code (e.g., Ontario, Canada -> CA; Ireland/Belgium -> XM; Israel -> IL; Hong Kong -> HK; US states -> US). Pure function."""
+    """Maps SEC EDGAR business `stateOrCountry` / `stateOrCountryDescription` to canonical ISO2 code using official EDGAR foreign code table, whole-word description boundaries, and fail-closed `'UNKNOWN'` fallback. Pure function."""
     code = str(business_country_code or "").strip().upper()
     desc = str(business_country_desc or "").strip().lower()
-    if code in US_STATE_CODES and (not desc or desc == code.lower()):
+    if code in US_STATE_CODES and (not desc or desc == code.lower() or any(re.search(rf"\b{re.escape(uw)}\b", desc) for uw in US_STATE_WORD_RE_LIST)):
         return "US"
+    if code in SEC_FOREIGN_COUNTRY_CODES:
+        return SEC_FOREIGN_COUNTRY_CODES[code]
     if desc:
-        if any(ea in desc for ea in EURO_AREA_NAMES):
+        for uw in US_STATE_WORD_RE_LIST:
+            if re.search(rf"\b{re.escape(uw)}\b", desc):
+                return "US"
+        if any(re.search(rf"\b{re.escape(ea)}\b", desc) for ea in EURO_AREA_NAMES):
             return "XM"
         for kw, iso2 in COUNTRY_DESC_TO_ISO2.items():
-            if kw in desc:
+            if re.search(rf"\b{re.escape(kw)}\b", desc):
                 return iso2
     if code in US_STATE_CODES:
         return "US"
-    return "US"
+    return "UNKNOWN"
 
 
 def _map_home_economy_iso2(entity_row, sec_meta=None):
-    """Maps an entity_master row to its canonical 2-letter home economy ISO2 code per G1-21 home-economy mapping (using SEC business HQ country for US-listed Foreign Private Issuers). Pure function."""
+    """Maps an entity_master row to its canonical 2-letter home economy ISO2 code per G1-21 home-economy mapping (using SEC business HQ country and stateOfIncorporation only when business country is absent). Pure function."""
     jx = str(entity_row.get("jurisdiction_exchange") or "").strip().upper()
     if jx == "TW":
         return "TW"
     if sec_meta:
-        mapped = map_sec_business_country_to_iso2(
-            sec_meta.get("business_country_code", ""),
-            sec_meta.get("business_country_desc", ""),
-        )
-        if mapped:
+        bcc = str(sec_meta.get("business_country_code") or "").strip()
+        bcd = str(sec_meta.get("business_country_desc") or "").strip()
+        mapped = map_sec_business_country_to_iso2(bcc, bcd)
+        if mapped != "UNKNOWN":
             return mapped
-    return "US"
+        if (not bcc and not bcd) and sec_meta.get("state_of_inc"):
+            return map_sec_business_country_to_iso2(sec_meta.get("state_of_inc", ""), "")
+        return "UNKNOWN"
+    return "UNKNOWN"
 
 
 def run_align_entries(paths, config, argv, confirm_fn=None):
@@ -3916,12 +4433,15 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         )
 
     reused_syms = find_reused_primary_symbols(entity_master_rows)
+    cross_side_syms = find_cross_side_symbol_collisions(entity_master_rows)
 
     # Identify strictly train_company entities that have raw price files on disk
     train_by_tw_sym = {
         r["primary_symbol"].strip().upper(): r
         for r in entity_master_rows
-        if r.get("jurisdiction_exchange") == "TW" and r.get("side") == "train_company"
+        if r.get("jurisdiction_exchange") == "TW"
+        and r.get("side") == "train_company"
+        and not any(("TW", s) in cross_side_syms for s in _extract_row_symbols(r))
     }
     train_by_us_sym = {
         r["primary_symbol"].strip().upper(): r
@@ -3929,6 +4449,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         if r.get("jurisdiction_exchange") == "US"
         and r.get("side") == "train_company"
         and ("US", r["primary_symbol"].strip().upper()) not in reused_syms
+        and not any(("US", s) in cross_side_syms for s in _extract_row_symbols(r))
     }
 
     fetched_tw_syms = sorted({p.stem.split("_")[0].strip().upper() for p in tw_fms_dir.glob("*.json")}) if tw_fms_dir.is_dir() else []
@@ -3955,20 +4476,72 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         stage4_academic_dir=paths["raw_dir"] / "stage4_academic",
     )
 
-    # 2. Load TWSE TWT49U ex-rights/splits + BVPS/EPS and Stage 4 MI_INDEX / BWIBBU_d strictly for train_company symbols ONLY
+    # 2. Load TWSE TWT49U + TWTAUU + TWTB8U + open-train detail JSONs + Stage 4 MI_INDEX / BWIBBU_d strictly for train_company symbols ONLY (ZERO TWT49U BVPS/EPS!)
+    tw_tauu_dir = raw_stage3 / "twse_twtauu"
+    tw_tb8_dir = raw_stage3 / "twse_twtb8u"
+    tw_tauu_det_dir = raw_stage3 / "twse_twtauu_detail"
+    tw_twt49u_det_dir = raw_stage3 / "twse_twt49u_detail"
     twt_payloads = []
     twt49u_json_parse_errors = 0
     if tw_twt_dir.is_dir():
         for p in sorted(tw_twt_dir.glob("twt49u_*.json")):
             try:
                 doc = json.loads(p.read_text(encoding="utf-8"))
-                if doc.get("stat") == "OK":
+                if str(doc.get("stat") or "").strip().upper() == "OK":
                     twt_payloads.append(doc)
             except Exception:
                 twt49u_json_parse_errors += 1
                 continue
-    twt_events_by_code = parse_twse_twt49u_events(twt_payloads)
-    twt_bvps_eps_by_code = parse_twse_twt49u_bvps_eps(twt_payloads)
+
+    tauu_det_raw = {}
+    if tw_tauu_det_dir.is_dir():
+        for p in sorted(tw_tauu_det_dir.glob("*.json")):
+            parts = p.stem.split("_", 1)
+            if len(parts) == 2:
+                try:
+                    tauu_det_raw[(parts[0].upper(), parts[1])] = json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+    tauu_det_parsed = parse_twse_twtauu_detail_payloads(tauu_det_raw)
+
+    twt49u_det_raw = {}
+    if tw_twt49u_det_dir.is_dir():
+        for p in sorted(tw_twt49u_det_dir.glob("*.json")):
+            parts = p.stem.split("_", 1)
+            if len(parts) == 2:
+                try:
+                    twt49u_det_raw[(parts[0].upper(), parts[1])] = json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+    twt49u_det_parsed = parse_twse_twt49u_detail_payloads(twt49u_det_raw)
+
+    tauu_payloads = []
+    if tw_tauu_dir.is_dir():
+        for p in sorted(tw_tauu_dir.glob("twtauu_*.json")):
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+                if str(doc.get("stat") or "").strip().upper() == "OK":
+                    tauu_payloads.append(doc)
+            except Exception:
+                continue
+
+    twtb8u_payloads = []
+    if tw_tb8_dir.is_dir():
+        for p in sorted(tw_tb8_dir.glob("twtb8u_*.json")):
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+                if str(doc.get("stat") or "").strip().upper() == "OK":
+                    twtb8u_payloads.append(doc)
+            except Exception:
+                continue
+
+    twt_events_by_code = parse_twse_twt49u_events(twt_payloads, detail_by_key=twt49u_det_parsed)
+    for m_ev_map in (parse_twse_twtauu_events(tauu_payloads, detail_by_key=tauu_det_parsed), parse_twse_twtb8u_events(twtb8u_payloads)):
+        for c_ev, evs_l in m_ev_map.items():
+            twt_events_by_code.setdefault(c_ev, []).extend(evs_l)
+    for c_ev in twt_events_by_code:
+        twt_events_by_code[c_ev].sort(key=lambda x: x[0])
+
     mi_close_by_sym, bwibbu_by_sym, mi_months_loaded, bwibbu_months_loaded, tw_panel_audit = _load_stage4_tw_train_panels(
         paths["raw_dir"] / "stage4_tw_mi_index",
         paths["raw_dir"] / "stage4_tw_valuations",
@@ -4007,6 +4580,9 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "sec_ttm_computed_rows": 0,
         "sec_ttm_missing_prior_rows": 0,
         "sec_currency_mismatch_blocked": 0,
+        "sec_comparative_future_concept_rejected": 0,
+        "sec_dual_partial_revenue_rejected": 0,
+        "sec_debt_exceeds_liabilities_blocked": 0,
         "sec_causal_split_share_adjustments": 0,
     }
     if target_ciks and sec_cf_zip.is_file():
@@ -4051,6 +4627,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "tw_bwibbu_months_loaded": bwibbu_months_loaded,
         "tw_anchor_close_rows": 0,
         "tw_anchor_vwap_fallback_rows": 0,
+        "tw_bwi_neg_pe_preserved_blank_count": 0,
         "tw_fmsrfk_neg_vwap_repaired": 0,
         "tw_fmsrfk_neg_turnover_nulled": 0,
         "us_sec_shares_scale_anomalies_flagged": sum(
@@ -4146,9 +4723,9 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         adopted_fy = asc842_fy_by_entity.get(eid, "")
         ent_funds = fund_by_entity.get(eid, [])
         ent_bwibbu = bwibbu_by_sym.get(sym_up, {})
-        ent_twt_bvps = twt_bvps_eps_by_code.get(sym_up, [])
         sic_code = sec_meta.get("sic", "")
         form_8k_months = sec_meta.get("form_8k_months", [])
+        is_adr_f6 = bool(sec_meta.get("has_f6_adr", False))
 
         # Index entity's monthly rows for Tier 2 horizon lookup, split-invariant dividend yield & 12m share issuance
         ent_by_month = {}
@@ -4159,14 +4736,18 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         prev_ym = None
         for er in raw_entries:
             ym = er["month"]
-            adj_div_by_month[ym] = (er["dividend_amount"] / er["cum_split_factor_to_latest"]) if er["cum_split_factor_to_latest"] > 0 else 0.0
+            if jx == "TW" and ym in ent_bwibbu and ent_bwibbu[ym].get("earnings_yield") is None:
+                stats["tw_bwi_neg_pe_preserved_blank_count"] += 1
+            if er["dividend_amount"] is not None and er["cum_split_factor_to_latest"] > 0:
+                adj_div_by_month[ym] = er["dividend_amount"] / er["cum_split_factor_to_latest"]
+            else:
+                adj_div_by_month[ym] = None
             if jx == "TW" and er.get("implied_shares_fmsrfk") and er["implied_shares_fmsrfk"] > 0.0:
                 adj_shares_by_month[ym] = er["implied_shares_fmsrfk"] * er["cum_split_factor_to_latest"]
             ym_start_12 = add_months(ym, -11)
-            if ym_start_12 in adj_div_by_month and er["adj_close"] and er["adj_close"] > 0.0:
-                div_sum_12 = math.fsum(
-                    adj_div_by_month.get(add_months(ym, -k), 0.0) for k in range(12)
-                )
+            win_divs = [adj_div_by_month.get(add_months(ym, -k), 0.0) for k in range(12)]
+            if ym_start_12 in adj_div_by_month and er["adj_close"] and er["adj_close"] > 0.0 and all(dv is not None for dv in win_divs):
+                div_sum_12 = math.fsum(win_divs)
                 ttm_div_yield = div_sum_12 / er["adj_close"]
             else:
                 ttm_div_yield = None
@@ -4320,9 +4901,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 sh_now_adj, _ = _causal_split_adjusted_shares_at_month(f_shares, ym, ent_funds, ent_us_splits)
                 t1_sh_override = sh_now_adj
                 f_p12 = _select_latest_shares_fundamental(ent_funds, ym_m12, mode="tier1_covering")
-                sh_p12_adj, _ = _causal_split_adjusted_shares_at_month(f_p12, ym, ent_funds, ent_us_splits)
-                if sh_now_adj and sh_p12_adj and sh_now_adj > 0.0 and sh_p12_adj > 0.0:
-                    sh_iss_adj = math.log(sh_now_adj / sh_p12_adj)
+                if f_p12 is not None and f_p12 is not f_shares:
+                    gap_t1_m = _ym_index(f_shares["period_end"][:7]) - _ym_index(f_p12["period_end"][:7])
+                    if 6 <= gap_t1_m <= 18:
+                        sh_p12_adj, _ = _causal_split_adjusted_shares_at_month(f_p12, ym, ent_funds, ent_us_splits)
+                        if sh_now_adj and sh_p12_adj and sh_now_adj > 0.0 and sh_p12_adj > 0.0:
+                            sh_iss_adj = math.log(sh_now_adj / sh_p12_adj)
 
             firm_t1 = _compute_firm_metrics_at_month(
                 jx=jx,
@@ -4334,7 +4918,6 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_ann=f_ann_stmt,
                 defl_ctx=defl_ctx,
                 bwibbu_rec=ent_bwibbu.get(ym),
-                twt_bvps_eps_list=ent_twt_bvps,
                 ttm_div_yield=ttm_div_yield,
                 share_issuance_12m_adj=sh_iss_adj,
                 sic_code=sic_code,
@@ -4343,6 +4926,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_pub_float=f_pub_float,
                 f_exp_vol=f_exp_vol,
                 shares_at_month_override=t1_sh_override,
+                causal_deflation=True,
+                is_adr=is_adr_f6,
             )
             t1_incalc_tokens = {
                 tok.strip()
@@ -4452,6 +5037,13 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 if r and r.get("period_end_month")
             ]
             f_b_end = max(track_ends_t2) if track_ends_t2 else ""
+            track_filed_t2 = []
+            for tr_k, tr_r in (("stmt", f_stmt_b), ("ann", f_ann_b), ("sh", f_shares_b), ("pf", f_pub_float_b), ("ev", f_exp_vol_b)):
+                if tr_r:
+                    fd_t = _share_filed_date(tr_r) if tr_k == "sh" else str(tr_r.get("filed_date") or "").strip()
+                    if len(fd_t) >= 10:
+                        track_filed_t2.append(fd_t)
+            f_b_filed = max(track_filed_t2) if track_filed_t2 else ""
             f_b_miss = "" if track_ends_t2 else ("not_reported" if jx == "US" else ("twse_bwibbu_and_fmsrfk_derived" if (buy_ym in ent_bwibbu or buy_er.get("implied_shares_fmsrfk")) else "twse_historical_fundamentals_unavailable"))
 
             b_sh_iss_adj = None
@@ -4468,9 +5060,12 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 if t2_sp_adj:
                     stats["sec_parse_audit"]["sec_causal_split_share_adjustments"] += 1
                 f_p12 = _select_latest_shares_fundamental(ent_funds, buy_m12, mode="tier2_option_b")
-                sh_p12_adj_b, _ = _causal_split_adjusted_shares_at_month(f_p12, buy_ym, ent_funds, ent_us_splits)
-                if sh_now_adj_b and sh_p12_adj_b and sh_now_adj_b > 0.0 and sh_p12_adj_b > 0.0:
-                    b_sh_iss_adj = math.log(sh_now_adj_b / sh_p12_adj_b)
+                if f_p12 is not None and f_p12 is not f_shares_b:
+                    gap_t2_m = _ym_index(f_shares_b["period_end"][:7]) - _ym_index(f_p12["period_end"][:7])
+                    if 6 <= gap_t2_m <= 18:
+                        sh_p12_adj_b, _ = _causal_split_adjusted_shares_at_month(f_p12, buy_ym, ent_funds, ent_us_splits)
+                        if sh_now_adj_b and sh_p12_adj_b and sh_now_adj_b > 0.0 and sh_p12_adj_b > 0.0:
+                            b_sh_iss_adj = math.log(sh_now_adj_b / sh_p12_adj_b)
 
             firm_t2 = _compute_firm_metrics_at_month(
                 jx=jx,
@@ -4482,7 +5077,6 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_ann=f_ann_b,
                 defl_ctx=defl_ctx,
                 bwibbu_rec=ent_bwibbu.get(buy_ym),
-                twt_bvps_eps_list=ent_twt_bvps,
                 ttm_div_yield=buy_ctx["ttm_div_yield"],
                 share_issuance_12m_adj=b_sh_iss_adj,
                 sic_code=sic_code,
@@ -4492,6 +5086,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 f_exp_vol=f_exp_vol_b,
                 shares_at_month_override=t2_sh_override,
                 causal_deflation=True,
+                is_adr=is_adr_f6,
             )
             t2_incalc_tokens = {
                 tok.strip()
@@ -4500,6 +5095,11 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                 for tok in str(part["incalculable_reason"]).split(";")
                 if tok.strip()
             }
+
+            unresolved_break_months = sorted(
+                m for m, ctx in ent_by_month.items()
+                if ctx["er"]["entry_hl_status"] in ("unresolved_split", "unresolved_combined_qxi")
+            )
 
             for h in TIER2_HORIZONS_LOCKED:
                 sell_ym = add_months(buy_ym, h)
@@ -4514,6 +5114,10 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     t2_status = "target_delisted_during_hold"
                 elif sell_ym not in ent_by_month:
                     t2_status = "target_delisted_during_hold" if (ent.get("active_or_delisted") == "delisted" and sell_ym > max(ent_by_month)) else "target_price_source_unavailable"
+                elif jx == "TW" and buy_er["entry_hl_status"] in ("unresolved_split", "unresolved_combined_qxi", "intra_month_split_unadjusted_hl") and not buy_er.get("close_is_mi_index", True):
+                    t2_status = "target_buy_anchor_split_vwap_contaminated"
+                elif jx == "TW" and any(buy_ym < um <= sell_ym for um in unresolved_break_months):
+                    t2_status = "target_spans_unresolved_split_break"
                 else:
                     sell_er = ent_by_month[sell_ym]["er"]
                     if sell_er["entry_hl_status"] == "intra_month_split_unadjusted_hl":
@@ -4578,6 +5182,7 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
                     "deflation_tier": m_opt_b["deflation_tier"] if m_opt_b else "missing",
                     "deflation_method_flag": m_opt_b["deflation_method_flag"] if m_opt_b else "missing",
                     "fund_input_period_end": f_b_end,
+                    "fund_filed_date": f_b_filed,
                     "fund_missing_reason": f_b_miss,
                     "real_2025_usd_mcap_fx": firm_t2["real_2025_usd_mcap_fx"],
                     "mcap_incalculable_reason": firm_t2["mcap_incalculable_reason"],
@@ -4606,6 +5211,14 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
             raw_input_paths.extend(p for p in raw_sub.rglob("*") if p.is_file())
     if tw_twt_dir.is_dir():
         raw_input_paths.extend(p for p in tw_twt_dir.glob("twt49u_*.json") if p.is_file())
+    if tw_tauu_dir.is_dir():
+        raw_input_paths.extend(p for p in tw_tauu_dir.glob("twtauu_*.json") if p.is_file())
+    if tw_tb8_dir.is_dir():
+        raw_input_paths.extend(p for p in tw_tb8_dir.glob("twtb8u_*.json") if p.is_file())
+    if tw_tauu_det_dir.is_dir():
+        raw_input_paths.extend(p for p in tw_tauu_det_dir.glob("*.json") if p.is_file() and p.stem.split("_", 1)[0].upper() in fetched_tw_syms)
+    if tw_twt49u_det_dir.is_dir():
+        raw_input_paths.extend(p for p in tw_twt49u_det_dir.glob("*.json") if p.is_file() and p.stem.split("_", 1)[0].upper() in fetched_tw_syms)
     mi_dir = paths["raw_dir"] / "stage4_tw_mi_index"
     if mi_dir.is_dir():
         raw_input_paths.extend(p for p in mi_dir.glob("mi_index_*.json") if p.is_file())
@@ -4638,23 +5251,26 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     _write_tsv(input_manifest_path, ("relative_path", "bytes", "sha256"), manifest_rows)
     stats["input_manifest_file_count"] = len(manifest_rows)
 
-    # Write canonical outputs (git-ignored under processed/)
-    _write_tsv(entries_path, ENTRIES_MONTHLY_COLUMNS, entries_out)
-    _write_tsv(macro_path, MACRO_PANEL_COLUMNS, macro_rows)
-    _write_tsv(fund_path, SEC_FUNDAMENTALS_COLUMNS, sec_fund_rows_all)
-    _write_tsv(tier1_path, ALIGNED_TIER1_COLUMNS, tier1_out)
-    _write_tsv(tier2_path, ALIGNED_TIER2_COLUMNS, tier2_out)
-    summary_path.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Write canonical outputs honoring partial-retain safety (never overwrite any target marked 'retain'!)
+    out_specs = (
+        ("entries_monthly_train", entries_path, ENTRIES_MONTHLY_COLUMNS, entries_out, len(entries_out), "keep-private", "Split-only adjusted monthly price entries for fetched training companies (zero locked test; <=2026-11)"),
+        ("macro_monthly_panel", macro_path, MACRO_PANEL_COLUMNS, macro_rows, len(macro_rows), "keep", "Home-economy macro panel with M2-only, BIS TC_ADJUST=A credit, and G1-21 3-tier causal deflation flags"),
+        ("sec_fundamentals_train", fund_path, SEC_FUNDAMENTALS_COLUMNS, sec_fund_rows_all, len(sec_fund_rows_all), "keep", "Streamed SEC XBRL fundamentals with ASC 606 tag tracking and ASC 842 adoption/lease-stripped ratios"),
+        ("aligned_tier1_train", tier1_path, ALIGNED_TIER1_COLUMNS, tier1_out, len(tier1_out), "keep-private", "Canonical Tier 1 same-month aligned training table (zero imputation, cutoff mask flags)"),
+        ("aligned_tier2_train", tier2_path, ALIGNED_TIER2_COLUMNS, tier2_out, len(tier2_out), "keep-private", "Canonical Tier 2 buy-sell (h in 1,12,36,60) Option B aligned training table (zero imputation)"),
+    )
+    for _did, pth, cols, rows_list, _nrows, _kcls, _note in out_specs:
+        if actions.get(pth) in ("write", "overwrite"):
+            _write_tsv(pth, cols, rows_list)
+    if actions.get(summary_path) in ("write", "overwrite"):
+        summary_path.write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     today = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    for did, pth, nrows, kcls, note in (
-        ("entries_monthly_train", entries_path, len(entries_out), "keep-private", "Split-only adjusted monthly price entries for fetched training companies (zero locked test; <=2026-11)"),
-        ("macro_monthly_panel", macro_path, len(macro_rows), "keep", "Home-economy macro panel with M2-only, BIS TC_ADJUST=A credit, and G1-21 3-tier deflation flags"),
-        ("sec_fundamentals_train", fund_path, len(sec_fund_rows_all), "keep", "Streamed SEC XBRL fundamentals with ASC 606 tag tracking and ASC 842 adoption/lease-stripped ratios"),
-        ("aligned_tier1_train", tier1_path, len(tier1_out), "keep-private", "Canonical Tier 1 same-month aligned training table (zero imputation, cutoff mask flags)"),
-        ("aligned_tier2_train", tier2_path, len(tier2_out), "keep-private", "Canonical Tier 2 buy-sell (h in 1,12,36,60) Option B aligned training table (zero imputation)"),
-        ("align_entries_input_manifest", input_manifest_path, len(manifest_rows), "keep", "Complete sorted SHA-256 manifest of every raw price, macro, academic, TWSE, and SEC input file read by align-entries"),
+    for did, pth, _cols, _rows_list, nrows, kcls, note in out_specs + (
+        ("align_entries_input_manifest", input_manifest_path, None, None, len(manifest_rows), "keep", "Complete sorted SHA-256 manifest of every raw price, macro, academic, TWSE, and SEC input file read by align-entries"),
     ):
+        if actions.get(pth) not in ("write", "overwrite"):
+            continue
         try:
             rel_out = str(pth.relative_to(paths["repo_root"]))
         except ValueError:
@@ -4710,10 +5326,14 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
         "tw_bwibbu_months_loaded": stats["tw_bwibbu_months_loaded"],
         "tw_anchor_close_rows": stats["tw_anchor_close_rows"],
         "tw_anchor_vwap_fallback_rows": stats["tw_anchor_vwap_fallback_rows"],
+        "tw_bwi_neg_pe_preserved_blank_count": stats["tw_bwi_neg_pe_preserved_blank_count"],
         "tw_fmsrfk_neg_vwap_repaired": stats["tw_fmsrfk_neg_vwap_repaired"],
         "tw_fmsrfk_neg_turnover_nulled": stats["tw_fmsrfk_neg_turnover_nulled"],
         "us_sec_shares_scale_anomalies_flagged": stats["us_sec_shares_scale_anomalies_flagged"],
         "sec_annual_non_fy_flow_rejected": stats["sec_parse_audit"]["sec_annual_non_fy_flow_rejected"],
+        "sec_comparative_future_concept_rejected": stats["sec_parse_audit"]["sec_comparative_future_concept_rejected"],
+        "sec_dual_partial_revenue_rejected": stats["sec_parse_audit"]["sec_dual_partial_revenue_rejected"],
+        "sec_debt_exceeds_liabilities_blocked": stats["sec_parse_audit"]["sec_debt_exceeds_liabilities_blocked"],
         "sec_ttm_computed_rows": stats["sec_parse_audit"]["sec_ttm_computed_rows"],
         "macro_schema_mismatch_count": stats["parser_schema_audit"]["macro_schema_mismatch_count"],
         "tw_mi_taiex_header_mismatches": stats["parser_schema_audit"]["tw_mi_taiex_header_mismatches"],

@@ -21,7 +21,7 @@ from core.fetch_guard import (
 )
 from core.indexes import append_dataset_index_row, append_download_index_row
 from core.locks import WINDOW_END_MONTH, WINDOW_START_MONTH
-from core.registry import check_data_fetch_allowed, load_source_registry
+from core.registry import check_daily_request_limit_available, check_data_fetch_allowed, load_source_registry
 from core.retention import decide_batch_overwrite_action
 from core.run_record import build_run_record_dict, sha256_file, write_run_record
 from core.units import validate_unit_record
@@ -308,6 +308,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bea_rdpi_monthly",
         "source_id": "dbnomics",
+        "origin_source_id": "bea",
         "family": "income_consumption_profit_share",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T20600/A067RX-M?observations=1",
@@ -320,6 +321,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bea_corp_profits_q",
         "source_id": "dbnomics",
+        "origin_source_id": "bea",
         "family": "income_consumption_profit_share",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T11200/A051RC-Q?observations=1",
@@ -332,6 +334,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bls_cpiu_full",
         "source_id": "dbnomics",
+        "origin_source_id": "bls",
         "family": "inflation",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BLS/cu/CUSR0000SA0?observations=1",
@@ -344,6 +347,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bls_cpiu_nsa",
         "source_id": "dbnomics",
+        "origin_source_id": "bls",
         "family": "inflation",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BLS/cu/CUUR0000SA0?observations=1",
@@ -356,6 +360,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bea_pce_price",
         "source_id": "dbnomics",
+        "origin_source_id": "bea",
         "family": "inflation",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T20804/DPCERG-M?observations=1",
@@ -368,6 +373,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bea_gdp_deflator",
         "source_id": "dbnomics",
+        "origin_source_id": "bea",
         "family": "inflation",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T10109/A191RD-Q?observations=1",
@@ -380,6 +386,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_bls_unemp_full",
         "source_id": "dbnomics",
+        "origin_source_id": "bls",
         "family": "output_labour",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/BLS/ln/LNS14000000?observations=1",
@@ -392,6 +399,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_fed_cp_spread",
         "source_id": "dbnomics",
+        "origin_source_id": "fed_board_ddp",
         "family": "credit_spreads",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/FED/H15/RIFLGFCM03_N.M?observations=1",
@@ -404,6 +412,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_fed_g17_ip",
         "source_id": "dbnomics",
+        "origin_source_id": "fed_board_ddp",
         "family": "output_labour",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/FED/G17_IP_MAJOR_INDUSTRY_GROUPS/IP.B50001.S?observations=1",
@@ -416,6 +425,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_fed_h15_10y_cmt",
         "source_id": "dbnomics",
+        "origin_source_id": "fed_board_ddp",
         "family": "long_rates_yield_curve",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/FED/H15/RIFLGFCY10_N.M?observations=1",
@@ -428,6 +438,7 @@ STAGE2_FETCH_SPECS = (
     {
         "fetch_id": "dbnomics_oecd_cli_usa",
         "source_id": "dbnomics",
+        "origin_source_id": "oecd_sdmx",
         "family": "output_labour",
         "closeness_rank": 2,
         "url": "https://api.db.nomics.world/v22/series/OECD/MEI_CLI/LOLITOAA.USA.M?observations=1",
@@ -722,7 +733,12 @@ def run_census_measures(paths, config, argv, confirm_fn=None):
         sid = spec["source_id"]
         if filter_sources is not None and sid not in filter_sources:
             continue
-        reasons = check_data_fetch_allowed(registry[sid], will_write_raw_to_disk=False)
+        if sid == "dbnomics":
+            origin_sid = spec.get("origin_source_id", "")
+            origin_row = registry.get(origin_sid)
+            reasons = check_data_fetch_allowed(registry[sid], will_write_raw_to_disk=True, origin_row=origin_row)
+        else:
+            reasons = check_data_fetch_allowed(registry[sid], will_write_raw_to_disk=True)
         if reasons:
             blocked.append((spec["fetch_id"], "; ".join(reasons)))
         else:
@@ -773,6 +789,10 @@ def run_census_measures(paths, config, argv, confirm_fn=None):
             nbytes = target_file.stat().st_size
             mode_lbl = "retained"
         else:
+            quota_err = check_daily_request_limit_available(row, paths["download_index"])
+            if quota_err:
+                print(f"stopped\tdaily_quota_limit\t{fid}\t{quota_err}")
+                return 1
             host = (urllib.parse.urlsplit(spec["url"]).hostname or "").lower()
             wait_s = compute_wait_seconds_reusing_fetch_pages(
                 fetch_pages_mod,
@@ -798,7 +818,7 @@ def run_census_measures(paths, config, argv, confirm_fn=None):
                     target_file.unlink()
                 print(f"stopped\toffline_dns_failure\t{fid}\t{res['error']}")
                 return 1
-            rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if target_file.is_file() else ""
+            rel_path = target_file.relative_to(paths["repo_root"]).as_posix() if (target_file.is_file() and res.get("sha256") and not res.get("error")) else ""
             append_download_index_row(
                 paths["download_index"],
                 {

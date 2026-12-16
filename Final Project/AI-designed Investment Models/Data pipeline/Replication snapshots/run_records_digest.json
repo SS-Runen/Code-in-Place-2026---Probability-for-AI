@@ -3,47 +3,47 @@
   "run_records_on_disk": {
     "align-entries_run_record.json": {
       "command_argv": [
-        "--segments",
-        "align-entries",
         "--config",
         "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v3.json",
+        "--segments",
+        "align-entries",
         "--overwrite",
         "--overwrite-mode",
         "direct"
       ],
-      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
+      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "322e86b96401cb3a1828ad1c70be7a1842a99cc38731bcb7771723e117ea4aa6",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "fefd9f80d0c2e675033ef48379d48fe53417e60bf17a27f6a47ffdddf3e6d27f",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/calendar_master_v1.tsv": "7588113bfa36a395e7578896461d066d72183284d5f0bd9678fc332c0f180c8b",
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/locks/entity_master_v1.tsv": "a39dad4e990f8aea3da5ff938a298e2132d74d6f79a949cda1290d6a4af6cd5c"
       },
       "outputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "322e86b96401cb3a1828ad1c70be7a1842a99cc38731bcb7771723e117ea4aa6",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "d68d573736a4e0eff2f6bfe559d8a5ea4b588a734cc9f8982ebcb98df70507f3",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier1_train.tsv": "fe37d4b52db4651c410be0853f04221e50fb0f60d717af919052a7d7d6b909b0",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier2_train.tsv": "4259068aa9e8487a76140bc159ef45d6d214c861ecf88708e687abbddfa21ed9",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/macro_monthly_panel.tsv": "2fa6b6e228598f34ad91cc9233edda9ba439d4bc5ed224d4f5e5e59af16c4026",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/sec_fundamentals_train.tsv": "517fb249da7b91046a2147246add7366632a4b53ae4677c4ea29ccadbcc59235",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/entries_monthly.tsv": "4cf1e9407994f01bb6e17af341f6758a0e1de0278913742b6391d6c4202a5c10"
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_input_manifest.tsv": "fefd9f80d0c2e675033ef48379d48fe53417e60bf17a27f6a47ffdddf3e6d27f",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/align_entries_summary.json": "e413d57dbd15aa041b9d9626dd4d12992e534cfcc4f8ed807c93838038c105bc",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier1_train.tsv": "0abcd370374459260abd09f974c74cf31a83c7ac91eb31fd3b7b148ef5c44988",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/aligned_tier2_train.tsv": "d4af135ad2517341cd59f667a501deda4a05f9e0bce0a03cc1ee969b6a139c80",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/macro_monthly_panel.tsv": "6cb55d1e08d5c12fb3da4f604c0d3d18242ecd7c1142c57986e8aa54023ab4ae",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/aligned_base/sec_fundamentals_train.tsv": "e1cce788b57a41f7e8f131962d32c31f2cdf81400ee8d46645b5717c5dcdac95",
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/entries_monthly.tsv": "1334858265a351d69ec8c18a5c75b54d579025094a29ce443348fe0638740ffc"
       },
       "parameters_sha256": "781a16e25a223d818ff2a9724d22a23f37048cb49a1146e15b30b5aa413583b4",
-      "pipeline_code_sha256": "b08d4347da2a77be743febbf0de466d38d5332b84168e8b57baa848c09209603",
+      "pipeline_code_sha256": "57c3f20260607bd6329a5995aea8a39496323abb4da4d17f01e5afe654646111",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:16:24 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 01:05:08 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "align-entries",
       "summary": {
         "dropped_out_of_window_rows": 30,
         "entries_monthly_total": 35138,
-        "input_manifest_file_count": 3190,
-        "intra_month_split_hl_flagged": 350,
+        "input_manifest_file_count": 3454,
+        "intra_month_split_hl_flagged": 574,
         "locked_test_companies_aligned": 0,
         "parser_schema_audit": {
           "bls_direct_vs_dbnomics_overlap": {
@@ -85,39 +85,46 @@
         "s9_filer_status_diff_2018": 0,
         "s9_filer_status_diff_2022": 0,
         "sec_parse_audit": {
-          "sec_annual_non_fy_flow_rejected": 5467,
-          "sec_annual_short_wavg_shares_rejected": 110,
+          "sec_annual_non_fy_flow_rejected": 5538,
+          "sec_annual_short_wavg_shares_rejected": 107,
           "sec_causal_split_share_adjustments": 30,
-          "sec_currency_mismatch_blocked": 2,
+          "sec_comparative_future_concept_rejected": 1290,
+          "sec_currency_mismatch_blocked": 0,
+          "sec_debt_exceeds_liabilities_blocked": 3,
+          "sec_dual_partial_revenue_rejected": 0,
           "sec_flow_missing_start_rejected": 46,
-          "sec_quarterly_invalid_span_rejected": 172,
-          "sec_ttm_computed_rows": 1250,
-          "sec_ttm_missing_prior_rows": 114
+          "sec_quarterly_invalid_span_rejected": 173,
+          "sec_ttm_computed_rows": 1239,
+          "sec_ttm_missing_prior_rows": 117
         },
         "tier1_by_target_status": {
-          "observed_full_month": 34560,
-          "target_intra_month_split_unadjusted_hl": 350,
+          "observed_full_month": 34336,
+          "target_intra_month_split_unadjusted_hl": 567,
+          "target_invalid_price_envelope": 7,
           "target_missing_prior_month_anchor": 143,
           "target_partial_month_excluded": 85
         },
-        "tier1_observed_full_month": 34560,
+        "tier1_observed_full_month": 34336,
         "tier1_rows_total": 35138,
         "tier2_by_target_status": {
-          "observed_full_month": 118529,
+          "observed_full_month": 117424,
           "target_delisted_during_hold": 3384,
-          "target_intra_month_split_unadjusted_hl": 1060,
+          "target_intra_month_split_unadjusted_hl": 1724,
+          "target_invalid_price_envelope": 4,
           "target_partial_month_excluded": 29,
           "target_price_source_unavailable": 300,
-          "target_sell_month_beyond_window": 17250
+          "target_sell_month_beyond_window": 17250,
+          "target_spans_unresolved_split_break": 437
         },
-        "tier2_observed_full_month": 118529,
+        "tier2_observed_full_month": 117424,
         "tier2_rows_total": 140552,
         "train_companies_aligned": 213,
         "tw_anchor_close_rows": 27467,
         "tw_anchor_vwap_fallback_rows": 329,
+        "tw_bwi_neg_pe_preserved_blank_count": 5747,
         "tw_bwibbu_months_loaded": 255,
         "tw_companies_aligned": 177,
-        "tw_ex_events": 1890,
+        "tw_ex_events": 1928,
         "tw_fmsrfk_neg_turnover_nulled": 378,
         "tw_fmsrfk_neg_vwap_repaired": 378,
         "tw_fmsrfk_rows_skipped": 5,
@@ -132,31 +139,30 @@
     "build-catalog_run_record.json": {
       "command_argv": [
         "--segments",
-        "verify-pipeline,build-catalog",
-        "--check"
+        "build-catalog"
       ],
-      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
+      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "3cc480b104de2d5c92a35ca7ff63d2f0283741a2696fdd91f7bc2135018a3d1b"
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "57efd32609ce1754a717cf210c2da986f40e15f91398052284f48ae6a0d0ba2a"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
-      "pipeline_code_sha256": "b08d4347da2a77be743febbf0de466d38d5332b84168e8b57baa848c09209603",
+      "pipeline_code_sha256": "57c3f20260607bd6329a5995aea8a39496323abb4da4d17f01e5afe654646111",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:19:31 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 07:53:04 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "build-catalog",
       "summary": {
         "catalog_check_ok": true,
-        "catalog_files": 127,
-        "disk_files": 127,
+        "catalog_files": 132,
+        "disk_files": 132,
         "docstring_mismatches": 0,
         "duplicates": 0,
         "missing_from_catalog": 0,
@@ -386,29 +392,32 @@
         "--segments",
         "replay-run",
         "--run-record",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json"
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json",
+        "--strict"
       ],
-      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
+      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json": "e727a58eeb98cafd927cbd268d32f4385e7a076e7af07cfadc7a1e3a97273929"
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json": "0f695f5b181a5288656d3f3506f9e8d28e02dab08c8d7c18d7d7c942c12895a0"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
-      "pipeline_code_sha256": "b08d4347da2a77be743febbf0de466d38d5332b84168e8b57baa848c09209603",
+      "pipeline_code_sha256": "57c3f20260607bd6329a5995aea8a39496323abb4da4d17f01e5afe654646111",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:22:44 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 01:06:54 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "replay-run",
       "summary": {
+        "config_inferred_without_flag": false,
         "env_warnings_count": 0,
         "replay_differences": 0,
+        "replay_exit_code": 0,
         "replay_matches": true,
         "replayed_segment": "align-entries"
       }
@@ -676,25 +685,24 @@
     "verify-pipeline_run_record.json": {
       "command_argv": [
         "--segments",
-        "verify-pipeline,build-catalog",
-        "--check"
+        "verify-pipeline"
       ],
-      "git_commit": "9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d",
+      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
         "Final Project/AI-designed Investment Models/Data Downloads/Download tools/fetch_pages.py": "568de93c8dbcb9f7e66f29c3b15e28c57ec1b17de0dc9927bbf9d26e553b4061",
-        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv": "646418028ddea91669b9f6747a0205d09ffecdf7a2c9c8c0261129bf5acc4efb"
+        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv": "6139def1be878de5a4fe912a0c1a8b90fb406c06ec57f9ba4c609bc7312441bc"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
-      "pipeline_code_sha256": "b08d4347da2a77be743febbf0de466d38d5332b84168e8b57baa848c09209603",
+      "pipeline_code_sha256": "57c3f20260607bd6329a5995aea8a39496323abb4da4d17f01e5afe654646111",
       "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-15 18:19:30 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 01:05:41 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "verify-pipeline",
@@ -719,10 +727,13 @@
         "no_keep_forbids_disk_save": true,
         "option3a_v3_lock_and_s05_161_204_ok": true,
         "post_cutoff_split_invariance_ok": true,
+        "reference_lists_valid_ok": true,
         "registry_valid_count": 38,
         "reuses_fetch_pages_pacing": true,
+        "snapshot_no_home_leaks_ok": true,
         "source_mapping_bijection_ok": true,
         "source_registry_terms_bijection_ok": true,
+        "stage4_no_deleted_raw_specs_ok": true,
         "tiingo_fallback_blocked": true,
         "url_key_redaction_ok": true
       }

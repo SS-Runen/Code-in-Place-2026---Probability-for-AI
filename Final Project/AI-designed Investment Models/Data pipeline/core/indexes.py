@@ -194,7 +194,7 @@ def count_requests_in_utc_day(
             if (row.get("source_id") or "").strip() != source_id:
                 continue
             event_kind = (row.get("event_kind") or "").strip()
-            if event_kind == "deleted_after_processing":
+            if event_kind.startswith("deleted_"):
                 continue
             if substr and substr not in str(row.get("redacted_url") or ""):
                 continue
@@ -218,7 +218,7 @@ def count_daily_requests_in_index(index_path, source_id, utc_or_local_date_prefi
             if (row.get("source_id") or "").strip() != source_id:
                 continue
             event_kind = (row.get("event_kind") or "").strip()
-            if event_kind == "deleted_after_processing":
+            if event_kind.startswith("deleted_"):
                 continue
             if (row.get("requested_at") or "").strip().startswith(utc_or_local_date_prefix):
                 count += 1

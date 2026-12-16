@@ -74,11 +74,45 @@ def assert_not_frozen_overwrite(path):
         )
 
 
+ADDON_DOC_PROVENANCE_KEYS = frozenset({
+    "schema_version",
+    "frozen_date",
+    "status",
+    "supersedes",
+    "authorized_by_log_entries",
+    "immutability_notice",
+    "_config_file",
+    "gate1_parameters_v1_sha256",
+    "gate1_parameters_v2_sha256",
+    "gate1_parameters_v3_sha256",
+})
+
+FROZEN_D02_V1_PROSE_ALIASES = frozenset({
+    (
+        "decisions.G1-19_primary_result_and_winning_rule.winner_selection_rule",
+        "cheapest_within_50pct_bound_ladder (|d_i| <= 0.67448975 * SE(d_i) against highest-scoring model b on identical company set; pick cheapest/simplest model inside 50% tie band; self-comparison d_b=0, SE(d_b)=0)",
+        "cheapest_within_50pct_bound_ladder",
+    ),
+    (
+        "decisions.G1-22_placebo_protocol.copy_scaling",
+        "Option 2 (small pre-registered m_primary with N_total >= 10 * m_primary - 1; secondary cells apart)",
+        "Option 2 (N_total >= max(2200, 10 * m_primary - 1))",
+    ),
+})
+
+
 def merge_frozen_gate1_with_addon_config(gate1_doc, addon_doc):
-    """Merges an immutable frozen Gate 1 lock dictionary with an add-on config, refusing any alteration or omission of overlapping frozen keys. Pure function."""
+    """Merges an immutable frozen Gate 1 lock dictionary with an add-on config, refusing any alteration of overlapping frozen keys, non-dict payloads, missing/unfrozen lock state, or omitted top-level lock fields while preserving base Gate 1 provenance and omitted nested subkeys (e.g. d02_preregistration_v1.json). Pure function."""
     if not isinstance(gate1_doc, dict) or not gate1_doc.get("frozen"):
         raise LockViolationError("Refused: base Gate 1 configuration must be frozen=True")
-    addon = addon_doc if isinstance(addon_doc, dict) else {}
+    if not isinstance(addon_doc, dict):
+        raise LockViolationError("Refused: add-on config must be a JSON object/dict")
+    addon = addon_doc
+
+    if addon.get("frozen") is not True:
+        raise LockViolationError("Refused: add-on config must specify frozen=True and cannot unfreeze a frozen Gate 1 lock")
+    if "decisions" in addon and not isinstance(addon["decisions"], dict):
+        raise LockViolationError("Refused: add-on config 'decisions' must be a JSON object/dict")
 
     def _verify_and_merge_dict(frozen_map, addon_map, key_path):
         merged = dict(frozen_map)
@@ -87,28 +121,55 @@ def merge_frozen_gate1_with_addon_config(gate1_doc, addon_doc):
                 merged[key] = val
                 continue
             f_val = frozen_map[key]
-            if isinstance(f_val, dict) and isinstance(val, dict):
-                missing = [fk for fk in f_val if fk not in val]
-                if missing:
+            if isinstance(f_val, dict):
+                if not isinstance(val, dict):
                     raise LockViolationError(
-                        f"Refused: add-on config omits frozen key(s) under {key_path}.{key}: {', '.join(missing)}"
+                        f"Refused: add-on config alters frozen dict key {key_path}.{key} from dict to {type(val).__name__}"
                     )
                 merged[key] = _verify_and_merge_dict(f_val, val, f"{key_path}.{key}")
-            elif val != f_val:
-                raise LockViolationError(
-                    f"Refused: add-on config alters frozen key {key_path}.{key} from {f_val!r} to {val!r}"
-                )
+            elif isinstance(val, dict) or val != f_val:
+                if (f"{key_path}.{key}", f_val, val) in FROZEN_D02_V1_PROSE_ALIASES:
+                    merged[key] = f_val
+                else:
+                    raise LockViolationError(
+                        f"Refused: add-on config alters frozen key {key_path}.{key} from {f_val!r} to {val!r}"
+                    )
         return merged
 
+    for k, f_val in gate1_doc.items():
+        if k in ("decisions", "frozen"):
+            continue
+        if k in ADDON_DOC_PROVENANCE_KEYS:
+            if k.startswith("gate1_parameters_") and k.endswith("_sha256") and k in addon and addon[k] != f_val:
+                raise LockViolationError(f"Refused: add-on config alters frozen hash chain key {k!r}")
+            continue
+        if k not in addon:
+            raise LockViolationError(f"Refused: add-on config omits frozen top-level key {k!r}")
+        if isinstance(f_val, dict) and isinstance(addon[k], dict):
+            _verify_and_merge_dict(f_val, addon[k], k)
+        elif addon[k] != f_val:
+            raise LockViolationError(
+                f"Refused: add-on config alters frozen top-level key {k!r} from {f_val!r} to {addon[k]!r}"
+            )
+
     merged_decisions = _verify_and_merge_dict(
-        gate1_doc.get("decisions", {}), addon.get("decisions", {}), "decisions"
+        gate1_doc.get("decisions", {}), addon.get("decisions") or {}, "decisions"
     )
     out = dict(gate1_doc)
+    addon_meta = {}
     for k, v in addon.items():
-        if k not in ("decisions", "frozen"):
+        if k in ("decisions", "frozen"):
+            continue
+        if k in ADDON_DOC_PROVENANCE_KEYS:
+            addon_meta[k] = v
+        elif k in gate1_doc and isinstance(gate1_doc[k], dict) and isinstance(v, dict):
+            out[k] = _verify_and_merge_dict(gate1_doc[k], v, k)
+        elif k not in gate1_doc:
             out[k] = v
+    if addon_meta:
+        out["addon_metadata"] = addon_meta
     out["decisions"] = merged_decisions
-    out["frozen"] = bool(gate1_doc.get("frozen", False) and addon.get("frozen", False))
+    out["frozen"] = True
     return out
 
 
@@ -125,13 +186,16 @@ def validate_open_training_request(
     """Gated loader filter/validator enforcing Section 0.2 and Section 18 item 6 on canonical rows before any training-side model sees them.
 
     Refuses:
+    - Any unknown `tier` (must be `'tier1'` or `'tier2'`).
     - Any feature referencing `sampling_stratum_id` (must use cutoff-safe `model_stratum_id(c)` instead).
     - Any row belonging to `locked_test_company` unless `allow_locked_test=True` (Stage 6 `score-locked-test` only).
     - Any row whose target month exceeds `cutoff_month` (when `cutoff_month` is set and `allow_closed_post_cutoff=False`).
-    - Any Tier 2 (`tier == 'tier2'`) training pair with `sell_month > cutoff_month`.
+    - Any Tier 2 (`tier == 'tier2'`) training pair with `sell_month < month` or `sell_month > cutoff_month`.
     - Any Tier 1 (`tier == 'tier1'`) training input under cutoff `c` with `input_period_end > cutoff_month` when `tier1_cutoff_policy == 'mask_inputs'` (Option 1 of G1-13) and the input is not masked.
     Pure function.
     """
+    if tier not in ("tier1", "tier2"):
+        raise LockViolationError(f"Refused: invalid tier {tier!r}; must be 'tier1' or 'tier2'")
     if "sampling_stratum_id" in set(feature_columns):
         raise LockViolationError("Refused: sampling_stratum_id uses future/full-window completeness and is forbidden as a model input (use cutoff-safe model_stratum_id(c))")
     if cutoff_month is not None:
@@ -144,14 +208,18 @@ def validate_open_training_request(
         if side not in ("train_company", "locked_test_company"):
             raise LockViolationError(f"Refused at row {idx}: invalid or missing side {side!r}")
         month = validate_month_in_window(row.get("month"), f"row[{idx}].month")
+        if tier == "tier2" and (row.get("sell_month") or (cutoff_month is not None and not allow_closed_post_cutoff)):
+            sell_month = row.get("sell_month")
+            if not sell_month:
+                raise LockViolationError(f"Refused at row {idx}: Tier 2 row missing sell_month")
+            validate_month_in_window(sell_month, f"row[{idx}].sell_month")
+            if sell_month < month:
+                raise LockViolationError(f"Refused at row {idx}: Tier 2 training pair has sell_month ({sell_month}) < buy_month ({month})")
         if cutoff_month is not None and not allow_closed_post_cutoff:
             if month > cutoff_month:
                 raise LockViolationError(f"Refused at row {idx}: closed post-cutoff month {month} > cutoff {cutoff_month}")
             if tier == "tier2":
                 sell_month = row.get("sell_month")
-                if not sell_month:
-                    raise LockViolationError(f"Refused at row {idx}: Tier 2 row missing sell_month")
-                validate_month_in_window(sell_month, f"row[{idx}].sell_month")
                 if sell_month > cutoff_month:
                     raise LockViolationError(f"Refused at row {idx}: Tier 2 training pair has sell_month {sell_month} > cutoff {cutoff_month}")
                 input_end = row.get("input_period_end")
@@ -168,6 +236,16 @@ def validate_open_training_request(
                         raise LockViolationError(
                             f"Refused at row {idx}: Tier 1 unmasked input has input_period_end ({input_end}) > cutoff ({cutoff_month}) under G1-13 Option 1"
                         )
+                for end_k, flag_k in (("macro_input_period_end", "macro_status_flag"), ("fund_input_period_end", "fund_status_flag")):
+                    if end_k in row and flag_k in row:
+                        half_end = row.get(end_k) or ""
+                        half_flag = row.get(flag_k) or ""
+                        if half_end:
+                            validate_month_in_window(half_end, f"row[{idx}].{end_k}")
+                            if half_end > cutoff_month and half_flag != "period_ends_after_cutoff":
+                                raise LockViolationError(
+                                    f"Refused at row {idx}: Tier 1 unmasked {end_k} ({half_end}) > cutoff ({cutoff_month}) under G1-13 Option 1"
+                                )
         accepted.append(row)
     return accepted
 

@@ -2,6 +2,10 @@
 
 Written by the AI (Claude Fable 5.2, main conversation) on 2026-12-07. This folder holds the plan for the data collection of the project in `Final Project/AI-designed Investment Models/` and the programs that produced numbers the plan cites. It holds no data of any provider: the programs use simulated or made-up numbers only.
 
+## State on 2026-12-16
+
+- Completed comprehensive Phases 0–4 remediation, canonical table rebuild (`gate1_parameters_v3.json`, `34,336`/`117,424` observed Tier-1/Tier-2 rows, `4,316` SEC rows, `21,362` macro rows across `22` economies, `3,454` manifest inputs), zero-import clean-room verification (`18/18` checks clean), Blind Review Gate #2 (`6/6` follow-up PASS), and Pass-2 governance/documentation synchronization (`174/174` `unittest` OK with `PAI_REQUIRE_SCIENTIFIC_STACK=1`, `0` skips; `29/29` `verify-pipeline` PASS; `0`-diff `replay-run --strict`; `180/180` source-to-measure bijection; `0` `/home/` leaks; `stage3_us_sec_covered_scope = 13 < 15` honestly recorded without relaxing floors or mixing `3m` into `12m` TTM; `86/86` protected backups intact), recorded in Section 20.6 of `Data collection plan, fourth version, proposed 2026-12-10.md` and Section 7 of `Data pipeline/Defect_Audit_and_Verification_Register.md`.
+
 ## State on 2026-12-14
 
 - At the student's explicit instruction on 2026-12-14, `Data collection plan, fourth version, proposed 2026-12-10.md` was brought up to date in place with Group A (`PRE-1`–`PRE-5`) confirmations, frozen Gate 1 decisions (`Data pipeline/gate1_parameters_v1.json`), verified audit errata (`n_eff,corr` vs. `n_eff,Kish`, 61-month example clarification, `12`-item `0.90^12 = 28.2%`, `150/750 = 20.0%` vs `150/730 = 20.5%`, 1,000-world caveat on line 213, 16-currency `G1-21` Tier-2 distribution), Stage 3 real-data split/intra-month H/L and `13`-reused-US-ticker guards, and a new Section 20 governance & open-decisions index (`D-01`–`D-07`, `D-09`, `D-10`). The original untouched approved baseline text (SHA-256 `b014716a22c71dca...`) remains permanently preserved in git commit `3d476af`.

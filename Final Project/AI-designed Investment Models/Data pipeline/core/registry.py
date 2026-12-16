@@ -3,6 +3,7 @@
 Written on 2026-12-11 (Gemini 4 Neon in Antigravity) implementing approved Version 4 Sections 0.5, 1.1, and 13.3.
 """
 import csv
+import math
 from pathlib import Path
 
 MAX_REGISTRY_ROWS = 5_000
@@ -50,6 +51,11 @@ class RegistryError(ValueError):
     """Raised when a Source registry.tsv row is invalid or a fetch violates registry rules."""
 
 
+SOURCE_MIN_PAUSE_FLOORS = {
+    "openfigi": 2.4,
+}
+
+
 def validate_registry_row(row):
     """Validates one Source registry.tsv dictionary row and returns a list of violation strings (empty if valid). Pure function."""
     errors = []
@@ -71,8 +77,10 @@ def validate_registry_row(row):
         errors.append(f"{sid}: invalid status {status!r}")
     try:
         pause = float((row.get("min_pause_seconds") or "").strip())
-        if pause < 0.0:
-            errors.append(f"{sid}: min_pause_seconds must be >= 0")
+        if not math.isfinite(pause) or pause < 0.0:
+            errors.append(f"{sid}: min_pause_seconds must be a finite float >= 0")
+        elif sid in SOURCE_MIN_PAUSE_FLOORS and pause < SOURCE_MIN_PAUSE_FLOORS[sid]:
+            errors.append(f"{sid}: min_pause_seconds {pause} < required provider floor {SOURCE_MIN_PAUSE_FLOORS[sid]}")
     except ValueError:
         errors.append(f"{sid}: min_pause_seconds is not a valid float")
     limit_text = (row.get("daily_request_limit") or "").strip()
@@ -89,9 +97,11 @@ def validate_registry_row(row):
     return errors
 
 
-def check_data_fetch_allowed(row, will_write_raw_to_disk=True):
-    """Checks whether a data/listing/price fetch is permitted for a registry row. Returns list of refusal reasons (empty if allowed). Pure function."""
+def check_data_fetch_allowed(row, will_write_raw_to_disk=True, origin_row=None):
+    """Checks whether a data/listing/price fetch is permitted for a registry row (validating paired origin_row whenever allowed_save_raw == 'yes_if_origin_permits'). Returns list of refusal reasons (empty if allowed). Pure function."""
     reasons = []
+    if row is None:
+        return ["<missing>: registry row is None"]
     sid = (row.get("source_id") or "").strip() or "<unknown>"
     status = (row.get("status") or "").strip()
     if status in ("fallback_no_requests", "excluded_by_terms", "blocked_awaiting_student"):
@@ -102,9 +112,38 @@ def check_data_fetch_allowed(row, will_write_raw_to_disk=True):
         reasons.append(f"{sid}: student confirmation of terms is missing (student_confirmed != 'yes')")
     if will_write_raw_to_disk and (row.get("keeping_class") or "").strip() == "no-keep":
         reasons.append(f"{sid}: keeping_class='no-keep' forbids writing raw files to disk")
-    if will_write_raw_to_disk and (row.get("allowed_save_raw") or "").strip() not in ("yes", "yes_private"):
-        reasons.append(f"{sid}: terms do not record allowed_save_raw in ('yes', 'yes_private')")
+    raw_allowed = (row.get("allowed_save_raw") or "").strip()
+    if will_write_raw_to_disk:
+        if raw_allowed == "yes_if_origin_permits":
+            if origin_row is None:
+                reasons.append(f"{sid}: allowed_save_raw='yes_if_origin_permits' requires explicit verified origin_row")
+            else:
+                reasons.extend(check_data_fetch_allowed(origin_row, will_write_raw_to_disk=True))
+        elif raw_allowed not in ("yes", "yes_private"):
+            reasons.append(f"{sid}: terms do not record allowed_save_raw in ('yes', 'yes_private', 'yes_if_origin_permits')")
     return reasons
+
+
+def check_daily_request_limit_available(row, index_path, *, url_substring="", pending_requests=1, now_utc=None):
+    """Checks `daily_request_limit` on a registry row against `Download index.tsv` UTC-day request counts. Returns refusal string if quota would be exceeded, else empty string. Pure given index state."""
+    if row is None:
+        return "missing registry row for daily quota check"
+    sid = (row.get("source_id") or "").strip() or "<unknown>"
+    limit_text = (row.get("daily_request_limit") or "").strip()
+    if not limit_text or limit_text == "none":
+        return ""
+    try:
+        cap = int(limit_text)
+    except ValueError:
+        return f"{sid}: invalid daily_request_limit {limit_text!r}"
+    if cap <= 0:
+        return f"{sid}: daily_request_limit must be > 0, got {cap}"
+    from core.indexes import count_requests_in_utc_day
+
+    used = count_requests_in_utc_day(index_path, sid, now_utc=now_utc, url_substring=url_substring)
+    if used + int(pending_requests) > cap:
+        return f"{sid}: UTC-day request limit reached ({used}/{cap} used, pending={pending_requests})"
+    return ""
 
 
 def load_source_registry(path):
