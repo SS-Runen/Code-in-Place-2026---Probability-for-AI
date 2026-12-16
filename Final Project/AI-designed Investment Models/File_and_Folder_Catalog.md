@@ -8,6 +8,7 @@ Repository-relative index of all reusable, non-temporary files and folders under
 - Git-ignored local raw and processed pipeline data under `Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/raw/` and `processed/` (indexed via tracked `Download index.tsv` and `Dataset index.tsv` listed below).
 - `Independent Verification Archive (2026-12-15)/` (`20` sanitized independent verification scripts, extracted inline terminal checks, Layer 4 blind adversarial report, result JSONs, and earlier audit scripts/baselines) — archived in Git history at commit `9ac42aa` (`9ac42aa8a4c8aedbe62a291ac3e7bea16a99b18d`) and removed from the working tree on `2026-12-15` to reduce disk space (`git show 9ac42aa:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15)/README.md"`).
 - `Independent Verification Archive (2026-12-15 Option A)/` (`4` sanitized files: `README.md`, `independent_option_a_verifier.py`, `independent_option_a_results.json`, `pre_option_a_audit.json`) — archived in Git history at commit `967087c` (`967087c5fe7d78bf65e7d4a7936b45cbe34a2d3b`) and removed from the working tree on `2026-12-15` to reduce disk space (`git show 967087c:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Option A)/README.md"`).
+- `Independent Verification Archive (2026-12-15 Phases 0-5)/` (`5` sanitized files: `README.md`, `check_remediation_gate.py`, `cleanroom_verification_report.json`, `independent_phases0_5_verifier.py`, `remediation_loop_state.json`) — archived in Git history at commit `7a52eab` (`7a52eab55169ec44b9395f8dcab42685dabda683`) and removed from the working tree on `2026-12-16` to reduce disk space (`git show 7a52eab:"Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/README.md"`).
 
 ## Top-level project files and records
 
@@ -187,13 +188,3 @@ Repository-relative index of all reusable, non-temporary files and folders under
 | `Final Project/AI-designed Investment Models/Data pipeline/stages/gated_stages.py` | Gate-enforced stage stubs for Stages 1 through 6 refusing execution until prerequisite gates, verified terms, and locked manifests exist. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/__init__.py` | Unit test package using SIMULATED and MADE-UP fixtures for Data pipeline/. |
 | `Final Project/AI-designed Investment Models/Data pipeline/tests/test_data_pipeline.py` | Comprehensive stdlib unit tests on SIMULATED and MADE-UP fixtures verifying Stage 0 Data pipeline/ modules and every planted fault in Version 4 Section 18. |
-
-## Independent Verification Archive (2026-12-15 Phases 0-5)
-
-| Path (repository-relative) | Role / Description |
-| :- | :- |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/README.md` | Archival manifest, frozen baseline checksums, and portable verification notes for the Phases 0–5 verification archive. |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/check_remediation_gate.py` | Deterministic gate checker for Phases 0-5 remediation loop state. |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/cleanroom_verification_report.json` | Machine-written Phases 0–5 zero-import clean-room verification report (`18/18` checks clean, `86/86` protected backups matched). |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/independent_phases0_5_verifier.py` | Zero-import clean-room independent verifier for Phases 0-5 remediation. |
-| `Final Project/AI-designed Investment Models/Independent Verification Archive (2026-12-15 Phases 0-5)/remediation_loop_state.json` | Sanitized Phase 0.5–5 remediation state ledger (`53/53` verified_done). |

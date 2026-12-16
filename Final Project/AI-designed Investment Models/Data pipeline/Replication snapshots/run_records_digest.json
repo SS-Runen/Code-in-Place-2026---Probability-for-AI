@@ -141,12 +141,12 @@
         "--segments",
         "build-catalog"
       ],
-      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
+      "git_commit": "7a52eab55169ec44b9395f8dcab42685dabda683",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "57efd32609ce1754a717cf210c2da986f40e15f91398052284f48ae6a0d0ba2a"
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "16c21ff32217c7489869202dc3b699940a13c6aa9bb4b1d5808665e9259705be"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
@@ -155,14 +155,14 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-16 07:53:04 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 08:07:05 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "build-catalog",
       "summary": {
         "catalog_check_ok": true,
-        "catalog_files": 132,
-        "disk_files": 132,
+        "catalog_files": 127,
+        "disk_files": 127,
         "docstring_mismatches": 0,
         "duplicates": 0,
         "missing_from_catalog": 0,
@@ -391,11 +391,11 @@
       "command_argv": [
         "--segments",
         "replay-run",
+        "--strict",
         "--run-record",
-        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json",
-        "--strict"
+        "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/align-entries_run_record.json"
       ],
-      "git_commit": "7aac4e0842dd101e8581637e6415ec6418fd351b",
+      "git_commit": "7a52eab55169ec44b9395f8dcab42685dabda683",
       "git_tracked_working_tree_dirty": true,
       "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
@@ -409,13 +409,13 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-16 01:06:54 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 08:14:07 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "replay-run",
       "summary": {
         "config_inferred_without_flag": false,
-        "env_warnings_count": 0,
+        "env_warnings_count": 1,
         "replay_differences": 0,
         "replay_exit_code": 0,
         "replay_matches": true,
@@ -693,7 +693,7 @@
       "git_working_tree_dirty": true,
       "inputs_sha256": {
         "Final Project/AI-designed Investment Models/Data Downloads/Download tools/fetch_pages.py": "568de93c8dbcb9f7e66f29c3b15e28c57ec1b17de0dc9927bbf9d26e553b4061",
-        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv": "6139def1be878de5a4fe912a0c1a8b90fb406c06ec57f9ba4c609bc7312441bc"
+        "Final Project/AI-designed Investment Models/Data pipeline/Source registry.tsv": "03450ac27221bf9b087039ae4c33c898428627354f980136535ee327ade1f0bd"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
@@ -702,7 +702,7 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-16 01:05:41 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-16 08:03:05 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "verify-pipeline",
