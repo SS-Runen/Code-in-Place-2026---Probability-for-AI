@@ -739,7 +739,7 @@ class TestUnitsStreamsAndCatalog(unittest.TestCase):
             fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             fake_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             fake_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
-            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json"):
                 (fake_paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
             (fake_paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
             ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
@@ -2644,8 +2644,9 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 31)
+        self.assertEqual(len(checks), 32)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
+        self.assertTrue(checks.get("gate1_v4_tightened_thresholds_lock_ok"))
         self.assertTrue(checks.get("source_mapping_bijection_ok"))
         self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
         self.assertTrue(checks.get("currency_area_map_imf_euro_ok"))
@@ -9156,7 +9157,7 @@ class TestPlantedDefectMutationGates(unittest.TestCase):
             paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
-            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json"):
                 (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
             (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
             ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
@@ -9489,7 +9490,7 @@ class TestPlantedDefectMutationGates(unittest.TestCase):
             paths["download_index"].write_bytes(real_paths["download_index"].read_bytes())
             paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
-            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json"):
                 (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
             (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
             ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
@@ -9651,7 +9652,7 @@ class TestPlantedDefectMutationGates(unittest.TestCase):
             paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
-            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json"):
                 (paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
             (paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
             ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
@@ -10079,6 +10080,564 @@ class TestStage5AnalyzeGaps(unittest.TestCase):
             self.assertEqual(rc_rp, 0, msg=out_rp.getvalue())
             self.assertIn("replay_matches\tyes", out_rp.getvalue())
             self.assertIn("replay_differences\t0", out_rp.getvalue())
+
+
+class TestStage5HazardMitigationDiagnostics(unittest.TestCase):
+    """Tests pure transforms, ledger/quadrant anti-leakage locks, macro cutoff filtering, and piecewise centering on SIMULATED fixtures."""
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_hazard3_transforms_monotonic_and_no_saturation(self):
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.stage5_hazard_mitigation_diagnostics import apply_hazard3_transform
+
+        vals = np.array(
+            [
+                -2919.0, -500.0, -72.19, 0.0,
+                0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11,
+                0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.25, 10.0, 500.0, 1000.0,
+            ],
+            dtype=np.float64,
+        )
+        rows = [{"month": f"2018-{((i % 12) + 1):02d}"} for i in range(len(vals))]
+
+        sig_res = apply_hazard3_transform("robust_sigmoid", vals, vals, rows, rows, np, sp_stats)
+        self.assertEqual(sig_res["status"], "ok")
+        self.assertGreaterEqual(sig_res["test_exact_boundary_ties"], 2)
+        self.assertLess(sig_res["test_distinct_ratio"], 1.0)
+
+        for tname in ("robust_softsign", "robust_arctan", "raw_softsign", "raw_arctan", "raw_asinh", "yeo_johnson_softsign"):
+            res = apply_hazard3_transform(tname, vals, vals, rows, rows, np, sp_stats)
+            self.assertEqual(res["status"], "ok", msg=f"{tname} failed: {res}")
+            self.assertAlmostEqual(res["test_spearman_rho_vs_raw"], 1.0, places=12, msg=tname)
+            self.assertEqual(res["test_exact_boundary_ties"], 0, msg=tname)
+            self.assertAlmostEqual(res["test_distinct_ratio"], 1.0, places=12, msg=tname)
+
+    def test_opening_ledger_and_quadrant_gate_refuses_closed_or_locked_test(self):
+        import tempfile
+        from core.locks import LockViolationError
+        from core.stage5_hazard_mitigation_diagnostics import (
+            inspect_authorized_open_quadrants,
+            parse_score_quadrants_arg,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            ledger = Path(td) / "opening_ledger.tsv"
+            ledger.write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            info = inspect_authorized_open_quadrants(ledger)
+            self.assertEqual(info["authorized_open"], ["Q1_18"])
+            self.assertEqual(info["closed_open"], ["Q3_18", "Q1_22", "Q3_22"])
+            self.assertEqual(parse_score_quadrants_arg("authorized", info["authorized_open"]), ["Q1_18"])
+            for blocked in ("Q1_22", "Q3_18", "Q3_22", "Q2_18", "Q4_18", "Q2_22", "Q4_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {blocked}"):
+                    parse_score_quadrants_arg(blocked, info["authorized_open"])
+
+            with open(ledger, "a", encoding="utf-8") as fh:
+                fh.write("2026-12-17 09:00:00 +0800\tSIMULATED\tWINDOW_OPENED_Q1_22\tv1\tQ1_22_2019_2022\t255\tStudent opened Q1_22\n")
+            info2 = inspect_authorized_open_quadrants(ledger)
+            self.assertEqual(info2["authorized_open"], ["Q1_18", "Q1_22"])
+            self.assertEqual(parse_score_quadrants_arg("authorized", info2["authorized_open"]), ["Q1_18", "Q1_22"])
+            with self.assertRaises(LockViolationError):
+                parse_score_quadrants_arg("Q2_22", info2["authorized_open"])
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_piecewise_centered_earnings_yield_and_macro_cutoff(self):
+        import tempfile
+        import numpy as np
+        from core.stage5_hazard_mitigation_diagnostics import (
+            _robust_center_scale,
+            build_precutoff_macro_economy_stats,
+        )
+
+        # Verify piecewise centering gives exact 0 correlation with is_TW on SIMULATED TW+US data
+        sim_ey = [0.04, 0.08, 0.12, None, None, 0.03, 0.09, -0.02, -0.15, -0.40]
+        sim_tw = [1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        neg_vals = np.array([x for x in sim_ey if x is not None and x <= 0.0], dtype=np.float64)
+        n_med, n_scale = _robust_center_scale(neg_vals, np)
+        n_soft = ((neg_vals - n_med) / n_scale) / (1.0 + np.abs((neg_vals - n_med) / n_scale))
+        n_mu = float(np.mean(n_soft))
+        neg_exc = np.array(
+            [
+                (((x - n_med) / n_scale) / (1.0 + abs((x - n_med) / n_scale)) - n_mu)
+                if (x is not None and x <= 0.0)
+                else 0.0
+                for x in sim_ey
+            ],
+            dtype=np.float64,
+        )
+        r_exc_tw = float(np.corrcoef(neg_exc, np.array(sim_tw, dtype=np.float64))[0, 1])
+        self.assertLess(abs(r_exc_tw), 1e-12)
+
+        # Verify pre-cutoff macro baseline excludes > 2018-12 rows
+        with tempfile.TemporaryDirectory() as td:
+            mp = Path(td) / "macro_monthly_panel.tsv"
+            mp.write_text(
+                "economy_iso2\tmonth\timf_gov_debt_gdp\n"
+                "TW\t2017-12\t34.0\n"
+                "TW\t2018-12\t36.0\n"
+                "TW\t2019-06\t999.0\n"
+                "XM\t2018-06\t85.0\n"
+                "XM\t2018-12\t87.0\n",
+                encoding="utf-8",
+            )
+            st = build_precutoff_macro_economy_stats(mp, cutoff_month="2018-12", columns=("imf_gov_debt_gdp",))
+            self.assertAlmostEqual(st["TW"]["imf_gov_debt_gdp"]["mean"], 35.0, places=12)
+            self.assertAlmostEqual(st["TW"]["imf_gov_debt_gdp"]["sd"], 1.0, places=12)
+            self.assertEqual(st["TW"]["imf_gov_debt_gdp"]["n_months"], 2)
+            self.assertAlmostEqual(st["XM"]["imf_gov_debt_gdp"]["mean"], 86.0, places=12)
+
+
+class TestStage5CrossHazardInteractionDiagnostics(unittest.TestCase):
+    """Tests within-economy singularity, stealth quadratic exchange leakage, H2xH3 orthogonality, purged macro stats, leverage/tail metrics, and quadrant locks on SIMULATED fixtures."""
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_within_economy_singularity_and_stealth_sd_ratio_leakage_detected(self):
+        import numpy as np
+        from core.stage5_cross_hazard_interaction_diagnostics import (
+            compute_exchange_leakage_probes,
+            compute_matrix_collinearity_diagnostics,
+        )
+
+        rng = np.random.default_rng(20261217)
+        n_eco = 80
+        sr_tw = rng.normal(0.0, 0.5, n_eco)
+        y10_tw = rng.normal(0.0, 2.5, n_eco)
+        yc_tw = y10_tw - sr_tw
+        sr_us = rng.normal(0.0, 3.0, n_eco)
+        y10_us = rng.normal(0.0, 1.0, n_eco)
+        yc_us = y10_us - sr_us
+
+        def _z(a):
+            return (a - np.mean(a)) / np.std(a)
+
+        X3_tw = np.column_stack([_z(sr_tw), _z(y10_tw), _z(yc_tw)])
+        X3_us = np.column_stack([_z(sr_us), _z(y10_us), _z(yc_us)])
+        X3 = np.vstack([X3_tw, X3_us])
+        X2 = X3[:, 1:]
+        is_tw = np.array([1.0] * n_eco + [0.0] * n_eco, dtype=np.float64)
+
+        perm = rng.permutation(2 * n_eco)
+        tr_idx = perm[:n_eco]
+        te_idx = perm[n_eco:]
+
+        c3 = compute_matrix_collinearity_diagnostics(X3[tr_idx], is_tw[tr_idx], np)
+        c2 = compute_matrix_collinearity_diagnostics(X2[tr_idx], is_tw[tr_idx], np)
+        self.assertLess(c3["cond_pooled"], 100.0)
+        self.assertGreater(c3["cond_within_tw"], 1e8)
+        self.assertGreater(c3["cond_within_us"], 1e8)
+        self.assertLess(c2["cond_within_tw"], 50.0)
+        self.assertLess(c2["cond_within_us"], 50.0)
+
+        p3 = compute_exchange_leakage_probes(X3[tr_idx], is_tw[tr_idx], X3[te_idx], is_tw[te_idx], np)
+        p2 = compute_exchange_leakage_probes(X2[tr_idx], is_tw[tr_idx], X2[te_idx], is_tw[te_idx], np)
+        self.assertLess(abs(p3["max_abs_r_col_is_tw"]), 0.25)
+        self.assertLess(p3["r2_is_tw_linear"], 0.15)
+        self.assertGreater(p3["r2_is_tw_quadratic"], 0.15)
+        self.assertLess(p2["r2_is_tw_quadratic"], p3["r2_is_tw_quadratic"] - 0.10)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_h2_piecewise_centered_zero_tw_corr_across_all_h3_transforms(self):
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.stage5_cross_hazard_interaction_diagnostics import (
+            COV_COLS,
+            INTERACTION_H3_TRANSFORMS,
+            build_h2_earnings_yield_fold_features,
+        )
+
+        # SIMULATED TW (positive or missing ey) + US (positive and negative ey) across shared months
+        rows = []
+        ey_list = []
+        tw_list = []
+        for m_i in range(1, 13):
+            ym = f"2018-{m_i:02d}"
+            for k in range(2):
+                rows.append({"month": ym, "jurisdiction_exchange": "TW"})
+                ey_list.append(0.03 + 0.01 * k + 0.002 * m_i)
+                tw_list.append(1.0)
+                rows.append({"month": ym, "jurisdiction_exchange": "TW"})
+                ey_list.append(float("nan"))
+                tw_list.append(1.0)
+                rows.append({"month": ym, "jurisdiction_exchange": "US"})
+                ey_list.append(0.04 + 0.015 * k + 0.001 * m_i)
+                tw_list.append(0.0)
+                rows.append({"month": ym, "jurisdiction_exchange": "US"})
+                ey_list.append(-0.02 - 0.08 * k - 0.01 * m_i)
+                tw_list.append(0.0)
+
+        n = len(rows)
+        ey_arr = np.array(ey_list, dtype=np.float64)
+        tw_arr = np.array(tw_list, dtype=np.float64)
+        cov_arrays = {c: np.full(n, 0.1, dtype=np.float64) for c in COV_COLS}
+        cov_arrays["real_2025_usd_mcap_fx"] = np.full(n, 1e9, dtype=np.float64)
+
+        tr_idxs = np.arange(0, 72, dtype=np.int64)
+        te_idxs = np.arange(72, n, dtype=np.int64)
+
+        for t3 in INTERACTION_H3_TRANSFORMS:
+            res = build_h2_earnings_yield_fold_features(
+                "piecewise_centered", t3, tr_idxs, te_idxs, ey_arr, tw_arr, cov_arrays, rows, np, sp_stats
+            )
+            self.assertEqual(res["status"], "ok", msg=f"{t3} failed: {res}")
+            self.assertLess(abs(res["r_neg_excess_is_tw_tr"]), 1e-12, msg=t3)
+            r_pos_nonpos = float(np.corrcoef(res["X_tr"][:, 0], res["X_tr"][:, 1])[0, 1])
+            self.assertLess(abs(r_pos_nonpos), 1e-12, msg=t3)
+
+        naive = build_h2_earnings_yield_fold_features(
+            "naive_tw_flag_imp0", "robust_softsign", tr_idxs, te_idxs, ey_arr, tw_arr, cov_arrays, rows, np, sp_stats
+        )
+        self.assertEqual(naive["status"], "ok")
+        r_nv = float(np.corrcoef(naive["X_tr"][:, 1], tw_arr[tr_idxs])[0, 1])
+        self.assertGreater(r_nv, 0.30)
+
+    def test_purged_macro_stats_exclude_held_out_time_block(self):
+        import tempfile
+        from core.stage5_cross_hazard_interaction_diagnostics import (
+            compute_purged_macro_stats,
+            load_precutoff_macro_series_by_economy,
+        )
+        from stages.stage3_evaluate import _month_to_int
+
+        with tempfile.TemporaryDirectory() as td:
+            mp = Path(td) / "macro_monthly_panel.tsv"
+            mp.write_text(
+                "economy_iso2\tmonth\timf_gov_debt_gdp\n"
+                "TW\t2016-01\t30.0\n"
+                "TW\t2017-01\t32.0\n"
+                "TW\t2018-06\t999.0\n"
+                "TW\t2018-12\t999.0\n"
+                "TW\t2019-06\t8888.0\n",
+                encoding="utf-8",
+            )
+            series = load_precutoff_macro_series_by_economy(mp, cutoff_month="2018-12", columns=("imf_gov_debt_gdp",))
+            st_range = compute_purged_macro_stats(
+                series,
+                exclude_min_int=_month_to_int("2018-01"),
+                exclude_max_int=_month_to_int("2018-12"),
+            )
+            self.assertEqual(st_range["TW"]["imf_gov_debt_gdp"]["n_months"], 2)
+            self.assertAlmostEqual(st_range["TW"]["imf_gov_debt_gdp"]["mean"], 31.0, places=12)
+            self.assertAlmostEqual(st_range["TW"]["imf_gov_debt_gdp"]["sd"], 1.0, places=12)
+
+            st_set = compute_purged_macro_stats(
+                series,
+                exclude_month_ints={_month_to_int("2018-06"), _month_to_int("2018-12")},
+            )
+            self.assertEqual(st_set["TW"]["imf_gov_debt_gdp"]["n_months"], 2)
+            self.assertAlmostEqual(st_set["TW"]["imf_gov_debt_gdp"]["mean"], 31.0, places=12)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_leverage_and_tail_distinction_metrics(self):
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.stage5_cross_hazard_interaction_diagnostics import compute_outlier_preservation_metrics
+        from core.stage5_hazard_mitigation_diagnostics import apply_hazard3_transform
+
+        vals = []
+        rows = []
+        for m_i in range(1, 13):
+            ym = f"2018-{m_i:02d}"
+            base = 0.05 * m_i
+            for k in range(10):
+                vals.append(base + 0.002 * k)
+                rows.append({"month": ym})
+        # Inject distinct heavy upper extremes on final month (strictly above train p99)
+        vals[-4:] = [10.0, 50.0, 200.0, 5000.0]
+        v_arr = np.array(vals, dtype=np.float64)
+
+        # Test metrics across raw, winsor, smoothers, and rank on SIMULATED fixture
+        v_tr_sim = v_arr.copy()
+        v_te_sim = v_arr.copy()
+        t_raw = apply_hazard3_transform("raw_z", v_tr_sim, v_te_sim, rows, rows, np, sp_stats)
+        m_raw = compute_outlier_preservation_metrics(v_tr_sim, v_te_sim, t_raw["pre_tr"], t_raw["pre_te"], rows, rows, np, sp_stats)
+        t_win = apply_hazard3_transform("winsor_p01_p99", v_tr_sim, v_te_sim, rows, rows, np, sp_stats)
+        m_win = compute_outlier_preservation_metrics(v_tr_sim, v_te_sim, t_win["pre_tr"], t_win["pre_te"], rows, rows, np, sp_stats)
+        t_rnk = apply_hazard3_transform("within_month_rank", v_tr_sim, v_te_sim, rows, rows, np, sp_stats)
+        m_rnk = compute_outlier_preservation_metrics(v_tr_sim, v_te_sim, t_rnk["pre_tr"], t_rnk["pre_te"], rows, rows, np, sp_stats)
+
+        self.assertGreater(m_raw["max_leverage_share_te"], 0.80)
+        self.assertGreater(t_win["test_exact_boundary_ties"], 0)
+        self.assertLess(m_win["tail_distinct_ratio_outside_p01_p99"], 1.0)
+        self.assertLess(abs(m_rnk["cross_time_median_spearman"]), 0.30)
+
+        for sm in ("robust_softsign", "robust_arctan", "robust_asinh", "yeo_johnson_softsign"):
+            t_sm = apply_hazard3_transform(sm, v_tr_sim, v_te_sim, rows, rows, np, sp_stats)
+            m_sm = compute_outlier_preservation_metrics(v_tr_sim, v_te_sim, t_sm["pre_tr"], t_sm["pre_te"], rows, rows, np, sp_stats)
+            self.assertEqual(t_sm["test_exact_boundary_ties"], 0, msg=sm)
+            self.assertAlmostEqual(t_sm["test_spearman_rho_vs_raw"], 1.0, places=12, msg=sm)
+            self.assertAlmostEqual(m_sm["tail_distinct_ratio_outside_p01_p99"], 1.0, places=12, msg=sm)
+            self.assertGreater(m_sm["cross_time_median_spearman"], 0.90, msg=sm)
+            if sm == "robust_asinh":
+                # Logarithmic tail is unbounded (log-scale growth vs bounded (-1, 1)), though >2x tighter than raw linear
+                self.assertLess(m_sm["max_leverage_share_te"], m_raw["max_leverage_share_te"] * 0.50, msg=sm)
+            else:
+                self.assertLess(m_sm["max_leverage_share_te"], 0.15, msg=sm)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_cross_hazard_cli_refuses_closed_and_locked_test_quadrants(self):
+        import tempfile
+        from core.locks import LockViolationError
+        from core.stage5_cross_hazard_interaction_diagnostics import (
+            run_stage5_cross_hazard_interaction_diagnostics,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td) / "data"
+            pipe_dir = Path(td) / "pipe"
+            (data_dir / "processed" / "locks").mkdir(parents=True)
+            pipe_dir.mkdir(parents=True)
+            (data_dir / "processed" / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            for bad_q in ("Q2_18", "Q4_18", "Q3_18", "Q1_22", "Q3_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {bad_q}"):
+                    run_stage5_cross_hazard_interaction_diagnostics(
+                        data_dir=data_dir,
+                        pipeline_dir=pipe_dir,
+                        score_quadrants_arg=bad_q,
+                    )
+
+
+class TestStage5MitigationSelectionAndWindowDiagnostics(unittest.TestCase):
+    """Tests extended H3 transforms, causal/purged macro baseline windows, inner-CV ridge regularization, no-is_TW Hazard #5 scale adaptation, and quadrant locks on SIMULATED fixtures."""
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_extended_h3_transforms_monotonic_zero_ties_and_cross_time_preserved(self):
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.stage5_mitigation_selection_and_window_diagnostics import (
+            apply_extended_hazard3_transform,
+        )
+
+        rng = np.random.default_rng(20261217)
+        tr_vals = []
+        tr_rows = []
+        for m_i in range(1, 11):
+            ym = f"2015-{m_i:02d}"
+            base = 0.6 * m_i
+            vals = base + rng.normal(0.0, 0.4, 25)
+            for v in vals:
+                tr_vals.append(float(v))
+                tr_rows.append({"buy_month": ym, "entity_id": f"SIM_{m_i}"})
+        # Inject realistic heavy training outliers
+        tr_vals[5] = -35.0
+        tr_vals[12] = 65.0
+
+        te_vals = []
+        te_rows = []
+        for m_i in range(1, 11):
+            ym = f"2016-{m_i:02d}"
+            base = 0.6 * m_i
+            vals = base + rng.normal(0.0, 0.4, 20)
+            for v in vals:
+                te_vals.append(float(v))
+                te_rows.append({"buy_month": ym, "entity_id": f"SIM_TE_{m_i}"})
+        # Inject distinct unseen test extremes well outside training [min, max]
+        te_vals[0] = -80.0
+        te_vals[1] = 90.0
+        te_vals[2] = 180.0
+        te_vals[3] = 420.0
+
+        tr_a = np.array(tr_vals, dtype=np.float64)
+        te_a = np.array(te_vals, dtype=np.float64)
+
+        for t_name in (
+            "robust_softsign_c3",
+            "robust_arctan_c3",
+            "robust_tanh_c3",
+            "signed_log1p",
+            "train_ecdf_probit",
+        ):
+            res = apply_extended_hazard3_transform(t_name, tr_a, te_a, tr_rows, te_rows, np, sp_stats)
+            self.assertEqual(res["status"], "ok")
+            self.assertTrue(np.all(np.isfinite(res["X_tr"])))
+            self.assertTrue(np.all(np.isfinite(res["X_te"])))
+            self.assertGreater(res["test_spearman_rho_vs_raw"], 0.999)
+            self.assertGreaterEqual(res["cross_time_median_spearman"], 0.95)
+            if t_name != "robust_tanh_c3":
+                self.assertEqual(res["test_exact_boundary_ties"], 0)
+                self.assertEqual(res["tail_distinct_ratio_outside_p01_p99"], 1.0)
+                self.assertGreaterEqual(res["test_distinct_ratio"], 0.99)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_windowed_macro_transform_causal_no_future_leak_and_matched_start(self):
+        import numpy as np
+        from core.stage5_mitigation_selection_and_window_diagnostics import (
+            compute_windowed_macro_transform,
+        )
+        from stages.stage3_evaluate import _month_to_int
+
+        tw_pairs = []
+        us_pairs = []
+        for yr in range(1980, 2016):
+            for mo in range(1, 13):
+                ym = f"{yr:04d}-{mo:02d}"
+                m_int = _month_to_int(ym)
+                us_v = 8.0 - 0.015 * ((yr - 1980) * 12 + mo) + 0.1 * ((mo % 4) - 1.5)
+                us_pairs.append((m_int, us_v))
+                if yr >= 2000:
+                    tw_v = 2.0 + 0.01 * ((yr - 2000) * 12 + mo) + 0.08 * ((mo % 3) - 1.0)
+                    tw_pairs.append((m_int, tw_v))
+
+        base_series = {
+            "TW": {"home_10y_yield": list(tw_pairs)},
+            "US": {"home_10y_yield": list(us_pairs)},
+        }
+        mut_future = {
+            "TW": {"home_10y_yield": [(m, v + 999.0 if m > _month_to_int("2010-06") else v) for m, v in tw_pairs]},
+            "US": {"home_10y_yield": [(m, v + 999.0 if m > _month_to_int("2010-06") else v) for m, v in us_pairs]},
+        }
+        mut_purged = {
+            "TW": {"home_10y_yield": [(m, v + 500.0 if _month_to_int("2011-01") <= m <= _month_to_int("2012-12") else v) for m, v in tw_pairs]},
+            "US": {"home_10y_yield": [(m, v + 500.0 if _month_to_int("2011-01") <= m <= _month_to_int("2012-12") else v) for m, v in us_pairs]},
+        }
+
+        probe_rows = [
+            {"home_economy_iso2": "TW", "buy_month": "2010-06", "home_10y_yield": str(dict(tw_pairs)[_month_to_int("2010-06")])},
+            {"home_economy_iso2": "US", "buy_month": "2010-06", "home_10y_yield": str(dict(us_pairs)[_month_to_int("2010-06")])},
+        ]
+        early_row = [
+            {"home_economy_iso2": "TW", "buy_month": "2000-03", "home_10y_yield": str(dict(tw_pairs)[_month_to_int("2000-03")])},
+        ]
+
+        # Causal windows: mutating future > 2010-06 has zero effect on 2010-06; <12 months marks valid=False
+        for c_rule in ("W7_rolling_10y_causal", "W8_rolling_15y_causal", "W9_expanding_causal"):
+            z1, _, v1, _, _ = compute_windowed_macro_transform(base_series, c_rule, ("home_10y_yield",), probe_rows, [], np=np)
+            z2, _, v2, _, _ = compute_windowed_macro_transform(mut_future, c_rule, ("home_10y_yield",), probe_rows, [], np=np)
+            self.assertTrue(np.all(v1) and np.all(v2))
+            self.assertEqual(float(np.max(np.abs(z1 - z2))), 0.0)
+            z_e, _, v_e, _, _ = compute_windowed_macro_transform(base_series, c_rule, ("home_10y_yield",), early_row, [], np=np, min_causal_obs=12)
+            self.assertFalse(bool(v_e[0]))
+            self.assertTrue(math.isnan(float(z_e[0, 0])))
+
+        # Fixed purged windows & matched TW/US start (W6 starts US at 2000-01 instead of 1980-01)
+        ex_lo, ex_hi = _month_to_int("2011-01"), _month_to_int("2012-12")
+        for f_rule in ("W0_full_pre_cutoff", "W1_50y_1969", "W6_per_col_matched_tw_us_start"):
+            z_b, _, _, _, meta = compute_windowed_macro_transform(
+                base_series, f_rule, ("home_10y_yield",), probe_rows, [],
+                exclude_min_int=ex_lo, exclude_max_int=ex_hi, np=np,
+            )
+            z_m, _, _, _, _ = compute_windowed_macro_transform(
+                mut_purged, f_rule, ("home_10y_yield",), probe_rows, [],
+                exclude_min_int=ex_lo, exclude_max_int=ex_hi, np=np,
+            )
+            self.assertEqual(float(np.max(np.abs(z_b - z_m))), 0.0)
+            if f_rule == "W6_per_col_matched_tw_us_start":
+                self.assertEqual(meta["matched_starts"]["home_10y_yield"], _month_to_int("2000-01"))
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_inner_cv_ridge_selector_rescues_collinear_overfit(self):
+        import numpy as np
+        from core.stage5_mitigation_selection_and_window_diagnostics import (
+            select_inner_cv_ridge_lambda,
+        )
+        from stages.stage3_evaluate import fit_hurdle_lognormal_joint, score_hurdle_lognormal_joint
+
+        rng = np.random.default_rng(20261217)
+        n_tr = 150
+        n_te = 150
+        p = 10
+
+        def _make_block(n_rows, eid_offset):
+            rows = []
+            z0 = rng.normal(0.0, 1.0, n_rows)
+            # Near-collinear columns with tiny noise so OLS/lam=1e-4 blows up on test
+            X = z0[:, None] + rng.normal(0.0, 0.02, (n_rows, p))
+            m = 0.01 * z0 + rng.normal(0.0, 0.08, n_rows)
+            w = np.exp(-2.0 + 0.02 * z0 + rng.normal(0.0, 0.25, n_rows))
+            for i in range(n_rows):
+                yr = 2005 + (i // 12)
+                mo = 1 + (i % 12)
+                rows.append({
+                    "entity_id": f"SIM_{eid_offset + (i % 15):03d}",
+                    "buy_month": f"{yr:04d}-{mo:02d}",
+                    "sell_month": f"{yr:04d}-{mo:02d}",
+                })
+            return X, m, w, rows
+
+        X_tr, m_tr, w_tr, tr_rows = _make_block(n_tr, 0)
+        X_te, m_te, w_te, _ = _make_block(n_te, 100)
+
+        for cv_kind in ("cs", "tb"):
+            best_lam, diag = select_inner_cv_ridge_lambda(X_tr, m_tr, w_tr, tr_rows, cv_kind, 1, np=np)
+            self.assertEqual(diag["status"], "ok")
+            self.assertGreaterEqual(best_lam, 10.0)
+            mod_reg = fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, ridge_lambda=best_lam, m_distribution="student_t")
+            mod_unreg = fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, ridge_lambda=1e-4, m_distribution="student_t")
+            sc_reg = float(np.mean(score_hurdle_lognormal_joint(mod_reg, X_te, m_te, w_te)["joint_log10"]))
+            sc_unreg = float(np.mean(score_hurdle_lognormal_joint(mod_unreg, X_te, m_te, w_te)["joint_log10"]))
+            self.assertGreater(sc_reg, sc_unreg)
+
+    @unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy/scipy")
+    def test_heteroscedastic_scale_diagnostic_no_is_tw_improves_coverage_and_score(self):
+        import numpy as np
+        from scipy import stats as sp_stats
+        from core.calibration_diagnostics import compute_calibration_metrics
+        from core.stage5_mitigation_selection_and_window_diagnostics import (
+            fit_and_score_heteroscedastic_scale_diagnostic,
+        )
+
+        rng = np.random.default_rng(20261217)
+
+        def _make_regimes(n_per):
+            regime = np.array([0] * n_per + [1] * n_per, dtype=np.int64)
+            s0 = np.where(regime == 0, -1.2, 1.2) + rng.normal(0.0, 0.15, 2 * n_per)
+            s1 = rng.normal(0.0, 1.0, 2 * n_per)
+            S = np.column_stack([s0, s1])
+            X = rng.normal(0.0, 1.0, (2 * n_per, 2))
+            sig_m = np.where(regime == 0, 0.04, 0.18)
+            sig_z = np.where(regime == 0, 0.18, 0.55)
+            m = 0.02 * X[:, 0] + sig_m * rng.normal(0.0, 1.0, 2 * n_per)
+            w = np.exp(-1.9 + 0.1 * X[:, 1] + sig_z * rng.normal(0.0, 1.0, 2 * n_per))
+            return X, S, m, w, regime
+
+        X_tr, S_tr, m_tr, w_tr, _ = _make_regimes(200)
+        X_te, S_te, m_te, w_te, reg_te = _make_regimes(200)
+
+        out = fit_and_score_heteroscedastic_scale_diagnostic(
+            X_tr, S_tr, m_tr, w_tr, X_te, S_te, m_te, w_te,
+            ridge_lambda=10.0, fixed_m_df=12.0, np=np, sp_stats=sp_stats,
+        )
+        self.assertGreater(float(np.mean(out["het_joint_log10"])), float(np.mean(out["homo_joint_log10"])) + 0.05)
+
+        lo_m = reg_te == 0
+        hi_m = reg_te == 1
+        ho_lo = compute_calibration_metrics(out["pit_m_homo"][lo_m])["coverages"]["95pct"]["empirical"]
+        ho_hi = compute_calibration_metrics(out["pit_m_homo"][hi_m])["coverages"]["95pct"]["empirical"]
+        he_lo = compute_calibration_metrics(out["pit_m_het"][lo_m])["coverages"]["95pct"]["empirical"]
+        he_hi = compute_calibration_metrics(out["pit_m_het"][hi_m])["coverages"]["95pct"]["empirical"]
+        self.assertLess(abs(he_lo - he_hi), abs(ho_lo - ho_hi))
+
+    def test_cli_refuses_closed_and_locked_test_quadrants(self):
+        import tempfile
+        from core.locks import LockViolationError
+        from core.stage5_mitigation_selection_and_window_diagnostics import (
+            run_stage5_mitigation_selection_and_window_diagnostics,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td) / "data"
+            pipe_dir = Path(td) / "pipe"
+            (data_dir / "processed" / "locks").mkdir(parents=True)
+            pipe_dir.mkdir(parents=True)
+            (data_dir / "processed" / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            for bad_q in ("Q2_18", "Q4_18", "Q3_18", "Q1_22", "Q3_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {bad_q}"):
+                    run_stage5_mitigation_selection_and_window_diagnostics(
+                        data_dir=data_dir,
+                        pipeline_dir=pipe_dir,
+                        score_quadrants_arg=bad_q,
+                    )
 
 
 if __name__ == "__main__":

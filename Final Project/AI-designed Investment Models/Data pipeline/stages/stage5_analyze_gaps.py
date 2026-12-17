@@ -1863,20 +1863,28 @@ def execute_analyze_gaps_core(
 
 
 def _resolve_gate1_config_for_stage5(paths, config):
-    """Resolves and verifies frozen Gate 1 config chain (`gate1_parameters_v3.json` default). Pure given files on disk."""
+    """Resolves and verifies frozen Gate 1 config chain (`gate1_parameters_v4.json` default). Pure given files on disk."""
     eff_config = dict(config)
     status_str = str(config.get("status") or "").strip()
     cfg_file_raw = str(config.get("_config_file") or "").strip()
+    g4_ref_sha = str(config.get("gate1_parameters_v4_sha256") or "").strip()
     g3_ref_sha = str(config.get("gate1_parameters_v3_sha256") or "").strip()
     g2_ref_sha = str(config.get("gate1_parameters_v2_sha256") or "").strip()
     g1_ref_sha = str(config.get("gate1_parameters_v1_sha256") or "").strip()
 
-    # Case 1: config itself is a frozen Gate 1 lock file (v1/v2/v3), not an external addon
+    # Case 1: config itself is a frozen Gate 1 lock file (v1/v2/v3/v4), not an external addon
     if status_str.startswith("FROZEN_IMMUTABLE_GATE1_PARAMETERS") or (
-        cfg_file_raw and Path(cfg_file_raw).name in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json")
+        cfg_file_raw and Path(cfg_file_raw).name in (
+            "gate1_parameters_v1.json",
+            "gate1_parameters_v2.json",
+            "gate1_parameters_v3.json",
+            "gate1_parameters_v4.json",
+        )
     ):
         if cfg_file_raw and Path(cfg_file_raw).is_file():
             base_g1_path = Path(cfg_file_raw)
+        elif "V4" in status_str:
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
         elif "V3" in status_str:
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif "V2" in status_str:
@@ -1893,7 +1901,10 @@ def _resolve_gate1_config_for_stage5(paths, config):
                 eff_config[rt_k] = config[rt_k]
         return eff_config, base_g1_path, _check_gate1_config_present(eff_config)
 
-    if g3_ref_sha:
+    if g4_ref_sha:
+        base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+        expected_g1_sha = g4_ref_sha
+    elif g3_ref_sha:
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         expected_g1_sha = g3_ref_sha
     elif g2_ref_sha:
@@ -1903,7 +1914,9 @@ def _resolve_gate1_config_for_stage5(paths, config):
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
         expected_g1_sha = g1_ref_sha
     else:
-        if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
+        if (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file():
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+        elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v2.json"

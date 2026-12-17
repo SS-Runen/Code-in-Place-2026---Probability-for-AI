@@ -172,7 +172,7 @@ def load_effective_config(args, *, explicit_cli_dests=None):
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
         "d02_preregistration": cfg.get("d02_preregistration"),
-        **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256") if k in cfg}),
+        **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256", "gate1_parameters_v4_sha256") if k in cfg}),
         "_config_file": str(Path(args.config).resolve()) if args.config else "",
         "_max_us_companies_explicit": ("max_us_companies" in (explicit_cli_dests or ())) or ("max_us_companies" in cfg),
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),

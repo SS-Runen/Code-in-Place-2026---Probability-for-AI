@@ -5293,6 +5293,8 @@ def run_align_entries(paths, config, argv, confirm_fn=None):
     cfg_override = str(config.get("_config_file") or "").strip()
     if cfg_override and Path(cfg_override).is_file():
         g1_param_path = Path(cfg_override)
+    elif (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file():
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
     elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
         g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
     elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():

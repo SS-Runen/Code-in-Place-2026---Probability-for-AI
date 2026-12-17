@@ -4,6 +4,7 @@ Written on 2026-12-14 (Gemini 4 Neon in Antigravity) implementing approved Versi
 """
 import csv
 import datetime
+from fractions import Fraction
 import importlib.util
 import json
 import math
@@ -1803,8 +1804,10 @@ def evaluate_family_battery(
     n_total_override=None,
     delta_min_pct_of_pos_control=0.10,
     delta_min_fallback=0.0043,
+    delta_min_floor=0.0,
     min_back_to_back_periods=3,
     fdr_level_text="0.10",
+    by_fdr_level_text=None,
     run_section75=True,
     repo_root=None,
     m_distribution="normal",
@@ -1858,7 +1861,10 @@ def evaluate_family_battery(
 
     fam_ids = list(primary_family_ids) if primary_family_ids is not None else [s["family_id"] for s in CANDIDATE_FAMILY_SPECS]
     m_primary = len(fam_ids)
-    n_total_placebo = int(n_total_override) if n_total_override is not None else max(DEFAULT_MIN_N_TOTAL_PLACEBO, 10 * m_primary - 1)
+    q_bh_frac = Fraction(str(fdr_level_text))
+    by_fdr_eff = str(by_fdr_level_text) if by_fdr_level_text is not None else str(fdr_level_text)
+    fdr_copy_mult = max(1, math.ceil(Fraction(1) / q_bh_frac))
+    n_total_placebo = int(n_total_override) if n_total_override is not None else max(DEFAULT_MIN_N_TOTAL_PLACEBO, fdr_copy_mult * m_primary - 1)
 
     def _evaluate_one_spec(spec, form_mode="primary", use_monthly_mean=False, subset_rows=None, stream_suffix=""):
         src_rows = rows if subset_rows is None else subset_rows
@@ -2046,13 +2052,24 @@ def evaluate_family_battery(
             "reason": "Positive control (lag1_w_gap) failed to clear its 95th-percentile placebo noise floor on Tier 1 or Tier 2 h=1 (Plan Section 7.2 mandatory halt).",
         }
 
-    # Compute dynamic G1-24 delta_min = 10% of positive control excess gain (fallback 0.0043 if non-positive on long horizon)
+    # Compute dynamic G1-24 delta_min = max(delta_min_floor, pct * positive control excess gain)
+    d_floor = float(delta_min_floor)
+    pct_int = int(round(delta_min_pct_of_pos_control * 100))
     if pos_res.get("status") == "ok" and pos_res["excess_gain"] > 0.0:
-        delta_min = float(delta_min_pct_of_pos_control) * float(pos_res["excess_gain"])
-        delta_min_source = f"{int(round(delta_min_pct_of_pos_control * 100))}pct_of_positive_control_excess_gain"
+        pct_val = float(delta_min_pct_of_pos_control) * float(pos_res["excess_gain"])
+        delta_min = max(d_floor, pct_val)
+        delta_min_source = (
+            f"max_of_{d_floor:.4g}_and_{pct_int}pct_of_positive_control_excess_gain"
+            if d_floor > 0.0
+            else f"{pct_int}pct_of_positive_control_excess_gain"
+        )
     else:
-        delta_min = float(delta_min_fallback)
-        delta_min_source = "fallback_reference_0.0043"
+        delta_min = max(d_floor, float(delta_min_fallback))
+        delta_min_source = (
+            f"max_of_{d_floor:.4g}_and_fallback_reference_{float(delta_min_fallback):.4g}"
+            if d_floor > 0.0
+            else "fallback_reference_0.0043"
+        )
 
     # 2. NEGATIVE CONTROLS (warning sign ONLY, never a placebo)
     neg_results = {}
@@ -2079,13 +2096,13 @@ def evaluate_family_battery(
         if spec["level"] == "company":
             monthly_mean_results[fid] = _evaluate_one_spec(spec, form_mode="primary", use_monthly_mean=True, stream_suffix="co_monthly_mean")
 
-    # 4. EXACT RATIONAL BH (PRIMARY) & BY (DIAGNOSTIC) AT 10% FDR (LOCKED D-03!)
+    # 4. EXACT RATIONAL BH (PRIMARY) & BY (DIAGNOSTIC) AT LOCKED FDR (LOCKED D-03 / D6!)
     if exceedances_primary:
         bh_primary = evaluate_bh_fdr_exact(
             exceedances_primary, n_copies_primary, fdr_level_text=fdr_level_text, dependence_mode="bh"
         )
         by_diagnostic = evaluate_bh_fdr_exact(
-            exceedances_primary, n_copies_primary, fdr_level_text=fdr_level_text, dependence_mode="by"
+            exceedances_primary, n_copies_primary, fdr_level_text=by_fdr_eff, dependence_mode="by"
         )
         bh_rej_set = set(bh_primary["rejected_test_ids"])
         by_rej_set = set(by_diagnostic["rejected_test_ids"])
@@ -2133,7 +2150,7 @@ def evaluate_family_battery(
                 alt_r["placebo"]["exceedances_b"],
                 alt_r["placebo"]["n_copies_used"],
                 1,
-                10 * max(1, len(exceedances_primary)),
+                fdr_copy_mult * max(1, len(exceedances_primary)),
             )
             v_alt = assign_four_state_verdict(
                 alt_r["gain_deciding_ipw"],
@@ -2274,6 +2291,8 @@ def evaluate_family_battery(
         if m_distribution == "student_t"
         else "Gaussian(m) + Hurdle-LogNormal(w) [D-05 Option A, natural log ln]"
     )
+    bh_pct_lbl = int(round(float(Fraction(str(fdr_level_text)) * 100)))
+    by_pct_lbl = int(round(float(Fraction(by_fdr_eff) * 100)))
     return {
         "status": "ok",
         "tier": tier,
@@ -2281,7 +2300,7 @@ def evaluate_family_battery(
         "cutoff_month": cutoff_month,
         "m_distribution": m_distribution,
         "model_story": model_story_label,
-        "primary_fdr_rule": "BH_10pct_exact_Fraction [D-03 primary]; BY_10pct_exact_Fraction [D-03 diagnostic]",
+        "primary_fdr_rule": f"BH_{bh_pct_lbl}pct_exact_Fraction [D-03 primary]; BY_{by_pct_lbl}pct_exact_Fraction [D-03 diagnostic]",
         "winner_selection_rule": "cheapest_within_50pct_bound_ladder (z=0.67448975) [D-04 / G1-19]",
         "m_primary": m_primary,
         "primary_family_ids": fam_ids,
@@ -2376,11 +2395,28 @@ def _load_open_q1_rows_from_aligned_tsv(tsv_path, *, tier="tier1", cutoff_month=
 def run_evaluate_value(paths, config, argv, confirm_fn=None):
     """Stage 3 / Stage 5 `evaluate-value` CLI handler: enforces frozen Gate 1 config, D-02 `m_primary` pre-registration lock, retain-by-default, gated open-training access, and zero individual price printing."""
     eff_config = dict(config)
+    g4_ref_sha = str(config.get("gate1_parameters_v4_sha256") or "").strip()
     g3_ref_sha = str(config.get("gate1_parameters_v3_sha256") or "").strip()
     g2_ref_sha = str(config.get("gate1_parameters_v2_sha256") or "").strip()
     g1_ref_sha = str(config.get("gate1_parameters_v1_sha256") or "").strip()
     cfg_file_raw = str(config.get("_config_file") or "").strip()
-    if g3_ref_sha:
+    direct_lock_file = (
+        cfg_file_raw
+        and Path(cfg_file_raw).is_file()
+        and Path(cfg_file_raw).name in (
+            "gate1_parameters_v1.json",
+            "gate1_parameters_v2.json",
+            "gate1_parameters_v3.json",
+            "gate1_parameters_v4.json",
+        )
+    )
+    if direct_lock_file:
+        base_g1_path = Path(cfg_file_raw)
+        expected_g1_sha = ""
+    elif g4_ref_sha:
+        base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+        expected_g1_sha = g4_ref_sha
+    elif g3_ref_sha:
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         expected_g1_sha = g3_ref_sha
     elif g2_ref_sha:
@@ -2390,8 +2426,8 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v1.json"
         expected_g1_sha = g1_ref_sha
     else:
-        if cfg_file_raw and Path(cfg_file_raw).is_file() and Path(cfg_file_raw).name in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json"):
-            base_g1_path = Path(cfg_file_raw)
+        if (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file():
+            base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
             base_g1_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():
@@ -2521,11 +2557,16 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
     k_max = int(g1_22.get("k_max", DEFAULT_K_MAX))
     min_b2b = int(g1_24.get("min_back_to_back_periods", 3))
     fdr_text = f"{float(g1_24.get('bh_fdr', 0.10)):.2f}"
+    by_fdr_text = f"{float(g1_24.get('by_fdr_diagnostic', g1_24.get('bh_fdr', 0.10))):.2f}"
+    delta_min_pct = float(g1_24.get("delta_min_pct_of_pos_control", 0.10))
+    delta_min_fallback_val = float(g1_24.get("delta_min_fallback", 0.0043))
+    delta_min_floor_val = float(g1_24.get("delta_min_floor", 0.0))
+    fdr_copy_mult = max(1, math.ceil(Fraction(1) / Fraction(fdr_text)))
 
     # Group pre-registered tests by (tier, horizon)
     cells_requested = pre_reg["primary_tests"]
     m_primary_total = sum(len(cell["families"]) for cell in cells_requested)
-    n_total_target = max(DEFAULT_MIN_N_TOTAL_PLACEBO, 10 * m_primary_total - 1)
+    n_total_target = max(DEFAULT_MIN_N_TOTAL_PLACEBO, fdr_copy_mult * m_primary_total - 1)
 
     cell_reports = {}
     verdict_rows_tsv = []
@@ -2556,8 +2597,12 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
             n1_placebo=DEFAULT_N1_PLACEBO,
             k_max=k_max,
             n_total_override=n_total_target,
+            delta_min_pct_of_pos_control=delta_min_pct,
+            delta_min_fallback=delta_min_fallback_val,
+            delta_min_floor=delta_min_floor_val,
             min_back_to_back_periods=min_b2b,
             fdr_level_text=fdr_text,
+            by_fdr_level_text=by_fdr_text,
             run_section75=True,
             repo_root=paths["repo_root"],
             m_distribution=m_dist,
@@ -2590,7 +2635,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
         else None
     )
     unified_by = (
-        evaluate_bh_fdr_exact(unified_exceed, unified_ncopies, fdr_level_text=fdr_text, dependence_mode="by")
+        evaluate_bh_fdr_exact(unified_exceed, unified_ncopies, fdr_level_text=by_fdr_text, dependence_mode="by")
         if unified_exceed
         else None
     )
@@ -2644,7 +2689,7 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
                         alt_r["placebo"]["exceedances_b"],
                         alt_r["placebo"]["n_copies_used"],
                         1,
-                        10 * max(1, len(unified_exceed)),
+                        fdr_copy_mult * max(1, len(unified_exceed)),
                     )
                     v_alt = assign_four_state_verdict(
                         alt_r["gain_deciding_ipw"],
@@ -2755,7 +2800,12 @@ def run_evaluate_value(paths, config, argv, confirm_fn=None):
                 "sha256": sha256_file(verdict_tsv_path),
                 "fetch_date": today,
                 "keeping_class": "keep",
-                "notes": f"Open training-side ({cutoff_month}) evaluate-value verdicts (BH 10% primary + BY 10% diagnostic, {m_dist}(m)+Hurdle-LogNormal(w), zero locked test)",
+                "notes": (
+                    f"Open training-side ({cutoff_month}) evaluate-value verdicts "
+                    f"(BH {int(round(float(Fraction(fdr_text) * 100)))}% primary + "
+                    f"BY {int(round(float(Fraction(by_fdr_text) * 100)))}% diagnostic, "
+                    f"{m_dist}(m)+Hurdle-LogNormal(w), zero locked test)"
+                ),
             },
         )
 

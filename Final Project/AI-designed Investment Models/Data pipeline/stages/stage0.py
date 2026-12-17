@@ -1378,6 +1378,31 @@ def _compute_verify_pipeline_checks(paths, seed_text):
             s5_guard_ok = True
 
     checks["stage5_analyze_gaps_contract_ok"] = bool(s5_specs_ok and s5_cli_ok and s5_guard_ok)
+
+    # Check #32: Gate 1 v4 tightened threshold lock (bh_fdr=0.05, by_fdr_diagnostic=0.05, delta_min_floor=0.003, chained SHA-256 to v3)
+    v4_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+    v4_doc = json.loads(v4_path.read_text(encoding="utf-8")) if v4_path.is_file() else {}
+    v4_dec = v4_doc.get("decisions", {})
+    v4_g24 = v4_dec.get("G1-24_thresholds_and_tolerances", {})
+    v4_g10 = v4_dec.get("G1-10_baseline_model_and_modularity", {})
+    v4_ov = v4_dec.get("G1-03_frame_definition", {}).get("s05_feasible_pool_override") or {}
+    v4_s05 = v4_ov.get(s05_sid, {}) if isinstance(v4_ov, dict) else {}
+    ledger_p = paths["processed_dir"] / "locks" / "opening_ledger.tsv"
+    v4_ledger_ok = (not ledger_p.is_file()) or ("LOCK_CREATED_GATE1_V4" in ledger_p.read_text(encoding="utf-8"))
+    checks["gate1_v4_tightened_thresholds_lock_ok"] = (
+        bool(v4_doc.get("frozen", False))
+        and v3_path.is_file()
+        and v4_path.is_file()
+        and v4_doc.get("gate1_parameters_v3_sha256") == _sha256_v3(v3_path)
+        and abs(float(v4_g24.get("bh_fdr", -1.0)) - 0.05) < 1e-12
+        and abs(float(v4_g24.get("by_fdr_diagnostic", -1.0)) - 0.05) < 1e-12
+        and abs(float(v4_g24.get("delta_min_floor", -1.0)) - 0.003) < 1e-12
+        and v4_g24.get("delta_min_rule") == "max_of_0.003_and_10pct_of_positive_control_excess_gain"
+        and v4_g10.get("m_distribution") == "student_t"
+        and v4_s05.get("n_side_pool") == 161
+        and v4_s05.get("n_frame_total") == 204
+        and bool(v4_ledger_ok)
+    )
     return checks
 
 
@@ -1520,6 +1545,8 @@ def run_replay_run(paths, config, argv):
 
         if cfg_arg:
             cfg_p = Path(cfg_arg) if Path(cfg_arg).is_absolute() else (paths["repo_root"] / cfg_arg)
+        elif (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file():
+            cfg_p = paths["pipeline_dir"] / "gate1_parameters_v4.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
             cfg_p = paths["pipeline_dir"] / "gate1_parameters_v3.json"
         elif (paths["pipeline_dir"] / "gate1_parameters_v2.json").is_file():

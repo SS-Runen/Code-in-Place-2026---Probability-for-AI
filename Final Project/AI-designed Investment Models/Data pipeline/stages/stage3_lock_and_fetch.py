@@ -1369,6 +1369,8 @@ def run_fetch_batch_1(paths, config, argv, confirm_fn=None):
     cfg_file_p = Path(cfg_file_raw) if cfg_file_raw else None
     if cfg_file_p is not None and cfg_file_p.is_file() and cfg_file_p.name.startswith("gate1_parameters_"):
         g1_param_path = cfg_file_p
+    elif (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file():
+        g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
     elif (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file():
         g1_param_path = paths["pipeline_dir"] / "gate1_parameters_v3.json"
     else:

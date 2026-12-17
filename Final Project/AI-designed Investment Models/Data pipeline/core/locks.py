@@ -85,6 +85,7 @@ ADDON_DOC_PROVENANCE_KEYS = frozenset({
     "gate1_parameters_v1_sha256",
     "gate1_parameters_v2_sha256",
     "gate1_parameters_v3_sha256",
+    "gate1_parameters_v4_sha256",
 })
 
 FROZEN_D02_V1_PROSE_ALIASES = frozenset({

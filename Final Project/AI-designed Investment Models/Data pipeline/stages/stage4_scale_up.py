@@ -2286,9 +2286,13 @@ def run_scale_up_fetch(paths, config, argv, confirm_fn=None):
             max_us_companies=max_us_today,
         )
         g1_path = paths["pipeline_dir"] / (
-            "gate1_parameters_v3.json"
-            if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file()
-            else "gate1_parameters_v1.json"
+            "gate1_parameters_v4.json"
+            if (paths["pipeline_dir"] / "gate1_parameters_v4.json").is_file()
+            else (
+                "gate1_parameters_v3.json"
+                if (paths["pipeline_dir"] / "gate1_parameters_v3.json").is_file()
+                else "gate1_parameters_v1.json"
+            )
         )
         if g1_path.is_file() and us_plan:
             g1_doc = json.loads(g1_path.read_text(encoding="utf-8"))
