@@ -10640,5 +10640,464 @@ class TestStage5MitigationSelectionAndWindowDiagnostics(unittest.TestCase):
                     )
 
 
+class TestGate1V4AndStage5LockedMitigationDiagnostics(unittest.TestCase):
+    """Tests frozen gate1_parameters_v4.json, v4 5%/0.003 battery rules, 24-family D1+H6-Split spec, and Suite 8 lock guards on SIMULATED fixtures."""
+
+    def test_gate1_v4_lock_chain_and_ledger(self):
+        """Verifies gate1_parameters_v4.json freezes tightened 5%/0.003 rules and chains immutably to v3 and opening_ledger.tsv Row 8."""
+        import hashlib
+
+        v3_path = PIPELINE_DIR / "gate1_parameters_v3.json"
+        v4_path = PIPELINE_DIR / "gate1_parameters_v4.json"
+        self.assertTrue(v3_path.is_file())
+        self.assertTrue(v4_path.is_file())
+        v3_sha = hashlib.sha256(v3_path.read_bytes()).hexdigest()
+        v4_doc = json.loads(v4_path.read_text(encoding="utf-8"))
+        self.assertTrue(v4_doc["frozen"])
+        self.assertEqual(v4_doc["schema_version"], "4.0")
+        self.assertEqual(v4_doc["gate1_parameters_v3_sha256"], v3_sha)
+        g24 = v4_doc["decisions"]["G1-24_thresholds_and_tolerances"]
+        self.assertAlmostEqual(float(g24["bh_fdr"]), 0.05, places=12)
+        self.assertAlmostEqual(float(g24["by_fdr_diagnostic"]), 0.05, places=12)
+        self.assertAlmostEqual(float(g24["delta_min_floor"]), 0.003, places=12)
+        self.assertAlmostEqual(float(g24["delta_min_pct_of_pos_control"]), 0.10, places=12)
+        self.assertEqual(g24["delta_min_rule"], "max_of_0.003_and_10pct_of_positive_control_excess_gain")
+        snap_ledger = PIPELINE_DIR / "Replication snapshots" / "opening_ledger.tsv"
+        self.assertIn("LOCK_CREATED_GATE1_V4", snap_ledger.read_text(encoding="utf-8"))
+        live_ledger = PIPELINE_DIR.parent / "Data Downloads" / "Pipeline data" / "processed" / "locks" / "opening_ledger.tsv"
+        if live_ledger.is_file():
+            self.assertIn("LOCK_CREATED_GATE1_V4", live_ledger.read_text(encoding="utf-8"))
+
+    def test_evaluate_family_battery_v4_tightened_5pct_and_003_floor(self):
+        """Verifies evaluate_family_battery enforces 5% BH/BY FDR and max(0.003, 10% positive-control excess gain) under v4 on SIMULATED data."""
+        if _NP_CHECK is None:
+            self.fail("SciPy/NumPy required under PAI_REQUIRE_SCIENTIFIC_STACK=1")
+        rng = _NP_CHECK.random.default_rng(20261217)
+        strata_names = ["S00_very_complete", "S04_rest", "S05_rest"]
+        n_cos = 36
+        n_mos = 48
+        months = [f"{2015 + (m // 12):04d}-{(m % 12) + 1:02d}" for m in range(n_mos)]
+        entity_master = []
+        for c in range(n_cos):
+            entity_master.append({
+                "entity_id": f"SIM_V4_E{c:03d}",
+                "sampling_stratum_id": strata_names[c % 3],
+                "side": "train_company",
+                "train_cv_fold": str(c % 5),
+            })
+        sim_rows = []
+        for c in range(n_cos):
+            sid = strata_names[c % 3]
+            eco = "US" if c % 3 == 0 else "TW"
+            prev_w = 0.15
+            for t, ym in enumerate(months):
+                co_sig = float(rng.standard_normal())
+                co_null = float(rng.standard_normal())
+                m_val = 0.003 + 0.030 * co_sig + 0.08 * float(rng.standard_normal())
+                # Moderate lag1 persistence yields positive_control_excess_gain inside (0.003, 0.025) so v4 clamps to 0.003 while v3 < 0.003
+                log_w = -1.9 + 0.25 * (math.log(prev_w) + 1.9) + 0.10 * co_sig + 0.35 * float(rng.standard_normal())
+                w_val = math.exp(log_w)
+                sim_rows.append({
+                    "entity_id": f"SIM_V4_E{c:03d}",
+                    "side": "train_company",
+                    "train_cv_fold": str(c % 5),
+                    "sampling_stratum_id": sid,
+                    "home_economy_iso2": eco,
+                    "month": ym,
+                    "target_status": "observed_full_month",
+                    "m_direction": f"{m_val:.8f}",
+                    "w_gap": f"{w_val:.8f}",
+                    "lag1_w_gap": f"{prev_w:.8f}",
+                    "imf_real_gdp_growth": f"{float(rng.standard_normal()):.6f}",
+                    "us_unemp_rate": "",
+                    "us_ip_12m_pct": "",
+                    "capex_to_assets": f"{co_sig:.6f}",
+                    "trailing_12m_div_yield": f"{co_null:.6f}",
+                    "input_period_end": "",
+                    "status_flag": "",
+                })
+                prev_w = w_val
+
+        common_kw = dict(
+            tier="tier1",
+            horizon_months=1,
+            cutoff_month="2018-12",
+            primary_family_ids=["investment", "shares_payouts"],
+            master_seed="20261217",
+            n1_placebo=30,
+            k_max=3,
+            n_total_override=60,
+            run_section75=False,
+            repo_root=find_repo_root(PIPELINE_DIR),
+        )
+        res_v3 = evaluate_family_battery(
+            sim_rows,
+            entity_master,
+            fdr_level_text="0.10",
+            by_fdr_level_text="0.10",
+            delta_min_pct_of_pos_control=0.10,
+            delta_min_floor=0.0,
+            **common_kw,
+        )
+        res_v4 = evaluate_family_battery(
+            sim_rows,
+            entity_master,
+            fdr_level_text="0.05",
+            by_fdr_level_text="0.05",
+            delta_min_pct_of_pos_control=0.10,
+            delta_min_floor=0.003,
+            **common_kw,
+        )
+        self.assertEqual(res_v3["status"], "ok")
+        self.assertEqual(res_v4["status"], "ok")
+        self.assertTrue(res_v4["positive_control_passed"])
+        pos_ex = float(res_v4["positive_control"]["excess_gain"])
+        self.assertGreater(pos_ex, 0.0)
+        self.assertLess(0.10 * pos_ex, 0.003)
+        self.assertAlmostEqual(float(res_v3["delta_min"]), 0.10 * pos_ex, places=12)
+        self.assertAlmostEqual(float(res_v4["delta_min"]), 0.003, places=12)
+        self.assertEqual(res_v4["delta_min_source"], "max_of_0.003_and_10pct_of_positive_control_excess_gain")
+        self.assertIn("BH_5pct_exact_Fraction", res_v4["primary_fdr_rule"])
+        self.assertIn("BY_5pct_exact_Fraction", res_v4["primary_fdr_rule"])
+
+    def test_canonical_24_family_specs_h6_split_d1_d2(self):
+        """Verifies D1 Option A + H6-Split + D2 pair1_10y_curve produces an exact 16-confirmatory + 8-exploratory 24-family partition."""
+        from core.stage5_locked_mitigation_and_macro_diagnostics import build_canonical_24_family_specs
+        from stages.stage3_align import ALIGNED_TIER2_COLUMNS
+
+        specs = build_canonical_24_family_specs()
+        self.assertEqual(len(specs), 24)
+        self.assertEqual(len({s["family_id"] for s in specs}), 24)
+        by_id = {s["family_id"]: s for s in specs}
+        self.assertNotIn("oecd_ecb_stress_stage4", by_id)
+        self.assertEqual(by_id["ecb_ciss_stress_stage4"]["d1_partition"], "confirmatory_m_primary")
+        self.assertTrue(by_id["ecb_ciss_stress_stage4"]["q1_18_meets_n_min_30"])
+        self.assertEqual(by_id["oecd_cli_stage4"]["d1_partition"], "exploratory_n_lt_30")
+        self.assertFalse(by_id["oecd_cli_stage4"]["q1_18_meets_n_min_30"])
+        self.assertEqual(tuple(by_id["home_yield_curve_stage4"]["columns"]), ("home_10y_yield", "home_yield_curve"))
+        self.assertEqual(tuple(by_id["home_yield_curve_stage4"]["sensitivity_columns"]), ("home_short_rate",))
+        conf = [s for s in specs if s["d1_partition"] == "confirmatory_m_primary"]
+        exp = [s for s in specs if s["d1_partition"] == "exploratory_n_lt_30"]
+        self.assertEqual(len(conf), 16)
+        self.assertEqual(len(exp), 8)
+        t2_set = set(ALIGNED_TIER2_COLUMNS)
+        for sp in specs:
+            self.assertTrue(set(sp["columns"]).issubset(t2_set))
+
+    def test_suite8_macro_policy_and_quadrant_seal_refusal(self):
+        """Verifies SIMULATED macro smoothing bounds and fail-closed LockViolationError on closed/sealed quadrants in Suite 8 runner."""
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.locks import LockViolationError
+        from core.stage5_locked_mitigation_and_macro_diagnostics import (
+            _apply_macro_policy_matrix,
+            run_stage5_locked_mitigation_and_macro_diagnostics,
+        )
+
+        np_m, sp_stats, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(77)
+        X_tr = rng.normal(0.0, 1.0, (60, 3))
+        X_te = rng.normal(0.0, 1.0, (20, 3))
+        X_te[0, 0] = 25.0
+        cols = ("imf_gov_debt_gdp", "gpr_home_country_index", "home_cb_balance_sheet_12m_pct")
+        rows_tr = [{"entity_id": "SIM_A", "month": "2010-01"} for _ in range(60)]
+        rows_te = [{"entity_id": "SIM_A", "month": "2011-01"} for _ in range(20)]
+
+        none_tr, none_te = _apply_macro_policy_matrix(X_tr, X_te, cols, "macro_none", rows_tr, rows_te, np_m, sp_stats)
+        np_m.testing.assert_allclose(none_tr, X_tr)
+        self.assertGreater(float(none_te[0, 0]), 20.0)
+
+        h_tr, h_te = _apply_macro_policy_matrix(X_tr, X_te, cols, "macro_heavy_only_softsign", rows_tr, rows_te, np_m, sp_stats)
+        self.assertIsNotNone(h_tr)
+        self.assertGreater(float(h_te[0, 0]), 20.0)
+
+        all_tr, all_te = _apply_macro_policy_matrix(X_tr, X_te, cols, "macro_all_softsign", rows_tr, rows_te, np_m, sp_stats)
+        self.assertIsNotNone(all_tr)
+        self.assertLess(float(np_m.max(np_m.abs(all_te))), 5.0)
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td) / "data"
+            pipe_dir = Path(td) / "pipe"
+            (data_dir / "processed" / "locks").mkdir(parents=True)
+            pipe_dir.mkdir(parents=True)
+            (data_dir / "processed" / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            for bad_q in ("Q2_18", "Q4_18", "Q3_18", "Q1_22", "Q3_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {bad_q}"):
+                    run_stage5_locked_mitigation_and_macro_diagnostics(
+                        data_dir=data_dir,
+                        pipeline_dir=pipe_dir,
+                        score_quadrants_arg=bad_q,
+                    )
+
+
+class TestStage5SelectiveSmoothingAndH2ConfidenceDiagnostics(unittest.TestCase):
+    """Unit tests on SIMULATED fixtures for Suite 9 selective smoothing, fast PIT/MAE parity, inner-ridge cache parity, 4-method confidence audit, and lock enforcement."""
+
+    def test_accuracy_and_fast_pit_calibration_parity_and_pit_w_shapes(self):
+        from core.calibration_diagnostics import _require_scientific_stack, compute_calibration_metrics
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import (
+            compute_fast_pit_coverages_50_90_95,
+            compute_ipw_accuracy_and_calibration,
+        )
+
+        np_m, sp_stats, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(901)
+        n_cos = 12
+        rows_per = 5
+        n_rows = n_cos * rows_per
+        eids = [f"SIM_S9_E{i // rows_per:02d}" for i in range(n_rows)]
+        dp = {f"SIM_S9_E{c:02d}": 0.25 for c in range(n_cos)}
+
+        m_te = rng.normal(0.01, 0.08, n_rows)
+        pred_m = rng.normal(0.0, 0.03, n_rows)
+        w_te = np_m.abs(rng.normal(0.14, 0.05, n_rows)) + 0.01
+        w_te[0] = 0.0
+        w_te[7] = 0.0
+        pos_mask = w_te > 0.0
+        pred_w_med = np_m.abs(rng.normal(0.13, 0.03, n_rows)) + 0.01
+        pred_w_mean = pred_w_med * 1.04
+        is_tw = np_m.array([1.0 if ((i // rows_per) % 2 == 0) else 0.0 for i in range(n_rows)], dtype=np_m.float64)
+        pit_m = sp_stats.t.cdf((m_te - pred_m) / 0.075, df=6.0)
+        pit_w_full = sp_stats.norm.cdf((np_m.log(np_m.maximum(w_te, 1e-6)) - np_m.log(pred_w_med)) / 0.45)
+        pit_w_pos = pit_w_full[pos_mask]
+
+        # 1. Parity with calibration_diagnostics.compute_calibration_metrics & scoring.compute_log_return_mae_rmse_pct
+        cal_m_ref = compute_calibration_metrics(pit_m)
+        cal_w_ref = compute_calibration_metrics(pit_w_pos)
+        fast_d = compute_fast_pit_coverages_50_90_95(pit_m, is_tw, pit_w_pos, is_tw[pos_mask], np_m)
+        self.assertAlmostEqual(fast_d["m50_all"], cal_m_ref["coverages"]["50pct"]["empirical"], places=12)
+        self.assertAlmostEqual(fast_d["m90_all"], cal_m_ref["coverages"]["90pct"]["empirical"], places=12)
+        self.assertAlmostEqual(fast_d["m95_all"], cal_m_ref["coverages"]["95pct"]["empirical"], places=12)
+        self.assertAlmostEqual(fast_d["w95_all"], cal_w_ref["coverages"]["95pct"]["empirical"], places=12)
+
+        mae_m_ref = compute_log_return_mae_rmse_pct(pred_m, m_te)
+        mae_w_med_ref = compute_log_return_mae_rmse_pct(pred_w_med, w_te)
+        mae_w_mean_ref = compute_log_return_mae_rmse_pct(pred_w_mean, w_te)
+
+        acc_pos = compute_ipw_accuracy_and_calibration(
+            eids_te=eids, m_te=m_te, w_te=w_te, pred_m=pred_m, pred_w_med=pred_w_med,
+            pred_w_mean=pred_w_mean, pit_m=pit_m, pit_w=pit_w_pos, is_tw_te=is_tw,
+            pos_te_mask=pos_mask, dp=dp, np=np_m,
+        )
+        acc_full = compute_ipw_accuracy_and_calibration(
+            eids_te=eids, m_te=m_te, w_te=w_te, pred_m=pred_m, pred_w_med=pred_w_med,
+            pred_w_mean=pred_w_mean, pit_m=pit_m, pit_w=pit_w_full, is_tw_te=is_tw,
+            pos_te_mask=pos_mask, dp=dp, np=np_m,
+        )
+        for k in ("m_mae_pp", "m_rmse_pp", "w_mae_pp", "w_rmse_pp", "m50_all", "m90_all", "m95_all", "w95_all", "cal_err_95"):
+            self.assertAlmostEqual(acc_pos[k], acc_full[k], places=12)
+        self.assertAlmostEqual(acc_pos["m_mae_pp"], mae_m_ref["mae_log_return_pct_pts"], places=10)
+        self.assertAlmostEqual(acc_pos["m_rmse_pp"], mae_m_ref["rmse_log_return_pct_pts"], places=10)
+        self.assertAlmostEqual(acc_pos["w_mae_pp"], mae_w_med_ref["mae_log_return_pct_pts"], places=10)
+        self.assertAlmostEqual(acc_pos["w_rmse_pp"], mae_w_mean_ref["rmse_log_return_pct_pts"], places=10)
+
+        with self.assertRaises(ValueError):
+            compute_ipw_accuracy_and_calibration(
+                eids_te=eids, m_te=m_te, w_te=w_te, pred_m=pred_m, pred_w_med=pred_w_med,
+                pred_w_mean=pred_w_mean, pit_m=pit_m, pit_w=pit_w_pos[:-1], is_tw_te=is_tw,
+                pos_te_mask=pos_mask, dp=dp, np=np_m,
+            )
+
+    def test_paired_comparison_with_confidence_oracle_and_degenerate(self):
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import compute_paired_comparison_with_confidence
+
+        _, sp_stats, _, _ = _require_scientific_stack()
+        dp = {f"SIM_C{i:02d}": (0.2 if i < 6 else 0.5) for i in range(12)}
+        co_a = {f"SIM_C{i:02d}": 0.02 + 0.002 * (i % 4) for i in range(12)}
+        co_b = {f"SIM_C{i:02d}": 0.005 - 0.001 * (i % 3) for i in range(12)}
+        folds_a = [0.021, 0.019, 0.025, 0.022, 0.018]
+        folds_b = [0.004, 0.007, 0.002, 0.006, 0.005]
+
+        res = compute_paired_comparison_with_confidence(co_a, co_b, folds_a, folds_b, dp)
+        expected_se_eff = max(res["se_company"], res["se_time_block"])
+        self.assertAlmostEqual(res["se_eff"], expected_se_eff, places=12)
+        self.assertAlmostEqual(res["z_stat"], res["delta_ipw"] / expected_se_eff, places=12)
+        self.assertAlmostEqual(res["one_sided_conf_gt0"], float(sp_stats.norm.cdf(res["z_stat"])), places=12)
+        self.assertAlmostEqual(res["two_sided_p"], float(2.0 * sp_stats.norm.sf(abs(res["z_stat"]))), places=12)
+        self.assertAlmostEqual(res["ci95_low"], res["delta_ipw"] - 1.959963984540054 * expected_se_eff, places=12)
+        self.assertAlmostEqual(res["ci95_high"], res["delta_ipw"] + 1.959963984540054 * expected_se_eff, places=12)
+        self.assertEqual(res["tb_fold_wins"], 5)
+        self.assertEqual(res["tb_n_folds"], 5)
+
+        same = compute_paired_comparison_with_confidence(co_a, co_a, folds_a, folds_a, dp)
+        self.assertEqual(same["delta_ipw"], 0.0)
+        self.assertEqual(same["z_stat"], 0.0)
+        self.assertAlmostEqual(same["one_sided_conf_gt0"], 0.5, places=12)
+        self.assertAlmostEqual(same["two_sided_p"], 1.0, places=12)
+        self.assertTrue(same["inside_50pct_band"])
+
+    def test_unsupervised_tail_gate_zero_y_peeking_and_thresholds(self):
+        import inspect
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import evaluate_unsupervised_tail_gate
+
+        sig = inspect.signature(evaluate_unsupervised_tail_gate)
+        self.assertEqual(list(sig.parameters.keys())[0], "z_tr")
+        for y_tok in ("m_tr", "w_tr", "y_tr", "m_te", "w_te"):
+            self.assertNotIn(y_tok, sig.parameters)
+
+        np_m, _, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(1234)
+        z_calm = np_m.clip(rng.normal(0.0, 1.0, 500), -2.8, 2.8)
+        out_calm = evaluate_unsupervised_tail_gate(z_calm, np=np_m)
+        self.assertFalse(out_calm["trigger_smooth"])
+        self.assertLessEqual(out_calm["max_abs_z"], 4.5)
+
+        z_spike = np_m.concatenate([z_calm, np_m.array([6.5])])
+        out_spike = evaluate_unsupervised_tail_gate(z_spike, np=np_m)
+        self.assertTrue(out_spike["trigger_smooth"])
+        self.assertGreater(out_spike["max_abs_z"], 4.5)
+
+    def test_inner_ridge_cache_exact_parity_cs_and_tb(self):
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.stage5_mitigation_selection_and_window_diagnostics import select_inner_cv_ridge_lambda
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import (
+            precompute_inner_ridge_target_cache,
+            select_inner_cv_ridge_lambda_from_cache,
+        )
+
+        np_m, _, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(4242)
+        rows = []
+        months = [f"201{yr}-{mo:02d}" for yr in range(1, 5) for mo in range(1, 13)]
+        for i in range(96):
+            mo = months[i % len(months)]
+            yr, m_num = map(int, mo.split("-"))
+            s_mo = f"{yr + (m_num // 12):04d}-{(m_num % 12) + 1:02d}"
+            rows.append({
+                "entity_id": f"SIM_IR_{i % 12:02d}",
+                "month": mo,
+                "sell_month": s_mo,
+            })
+        m_tr = rng.normal(0.0, 0.08, 96)
+        w_tr = np_m.abs(rng.normal(0.15, 0.05, 96)) + 0.01
+
+        for cv_kind, h_m in (("cs", 1), ("tb", 1), ("tb", 12)):
+            cache = precompute_inner_ridge_target_cache(m_tr, w_tr, rows, cv_kind, h_m, np=np_m)
+            for p in (2, 5):
+                X_tr = rng.normal(0.0, 1.0, (96, p))
+                lam_ref, info_ref = select_inner_cv_ridge_lambda(X_tr, m_tr, w_tr, rows, cv_kind, h_m, np=np_m)
+                lam_cat, info_cat = select_inner_cv_ridge_lambda_from_cache(X_tr, cache, np=np_m)
+                self.assertEqual(lam_cat, lam_ref)
+                self.assertEqual(info_cat.get("status"), info_ref.get("status"))
+                if "best_score" in info_ref:
+                    self.assertAlmostEqual(info_cat["best_score"], info_ref["best_score"], places=12)
+
+    def test_4method_selection_audit_safety_parsimony_confidence_minimax(self):
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import run_4method_selection_audit
+
+        dp = {f"SIM_M{i:02d}": 0.25 for i in range(10)}
+        recs = [
+            {
+                "model_id": "SIM_BASE_LOW",
+                "cost_rank": 1,
+                "n_families": 9,
+                "mean_dec3": 0.005,
+                "dec_by_view": {"tier1": 0.005, "h1": 0.005, "h12": 0.005},
+                "mean_cal_err_95": 0.015,
+                "tb_r2l": -0.10,
+                "company_means": {f"SIM_M{i:02d}": 0.005 for i in range(10)},
+                "fold_ipw_scores": [0.004, 0.006, 0.005, 0.004, 0.006],
+            },
+            {
+                "model_id": "SIM_LEAK_HIGH",
+                "cost_rank": 2,
+                "n_families": 9,
+                "mean_dec3": 0.040,
+                "dec_by_view": {"tier1": 0.045, "h1": 0.040, "h12": 0.035},
+                "mean_cal_err_95": 0.015,
+                "tb_r2l": 0.15,
+                "company_means": {f"SIM_M{i:02d}": 0.040 for i in range(10)},
+                "fold_ipw_scores": [0.039, 0.041, 0.040, 0.039, 0.041],
+            },
+            {
+                "model_id": "SIM_MID_NOISY",
+                "cost_rank": 2,
+                "n_families": 9,
+                "mean_dec3": 0.007,
+                "dec_by_view": {"tier1": 0.012, "h1": 0.010, "h12": -0.001},
+                "mean_cal_err_95": 0.015,
+                "tb_r2l": -0.12,
+                "company_means": {f"SIM_M{i:02d}": 0.007 + (0.04 if i % 2 == 0 else -0.04) for i in range(10)},
+                "fold_ipw_scores": [0.025, -0.015, 0.020, -0.010, 0.015],
+            },
+            {
+                "model_id": "SIM_STRONG_SAFE",
+                "cost_rank": 3,
+                "n_families": 9,
+                "mean_dec3": 0.030,
+                "dec_by_view": {"tier1": 0.030, "h1": 0.031, "h12": 0.029},
+                "mean_cal_err_95": 0.012,
+                "tb_r2l": -0.15,
+                "company_means": {f"SIM_M{i:02d}": 0.030 + 0.0005 * (i % 2) for i in range(10)},
+                "fold_ipw_scores": [0.029, 0.031, 0.030, 0.030, 0.030],
+            },
+        ]
+        audit = run_4method_selection_audit(recs, dp, safe_filter=lambda r: r["tb_r2l"] <= 0.0)
+        self.assertEqual(audit["M1_plain_argmax_winner"], "SIM_LEAK_HIGH")
+        self.assertNotEqual(audit["M3_safety_gated_strictly_highest"], "SIM_LEAK_HIGH")
+        self.assertEqual(audit["M3_safety_gated_strictly_highest"], "SIM_STRONG_SAFE")
+        self.assertEqual(audit["M4_confidence_gated_winners"]["conf_95pct"], "SIM_STRONG_SAFE")
+        self.assertEqual(audit["M4_minimax_regret_safe_winner"], "SIM_STRONG_SAFE")
+
+        noisy_audit = run_4method_selection_audit([recs[0], recs[2]], dp, safe_filter=lambda r: r["tb_r2l"] <= 0.0)
+        self.assertEqual(noisy_audit["M1_plain_argmax_winner"], "SIM_MID_NOISY")
+        self.assertEqual(noisy_audit["M4_confidence_gated_winners"]["conf_75pct"], "SIM_BASE_LOW")
+        self.assertEqual(noisy_audit["M4_confidence_gated_winners"]["conf_95pct"], "SIM_BASE_LOW")
+
+    def test_het_prediction_keys_and_quadrant_seal_refusal(self):
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.locks import LockViolationError
+        from core.stage5_mitigation_selection_and_window_diagnostics import fit_and_score_heteroscedastic_scale_diagnostic
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import (
+            run_stage5_selective_smoothing_and_h2_confidence_diagnostics,
+        )
+
+        np_m, sp_stats, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(2026)
+        n_tr, n_te = 80, 30
+        X_tr = rng.normal(0.0, 1.0, (n_tr, 3))
+        S_tr = rng.normal(0.0, 1.0, (n_tr, 4))
+        m_tr = 0.02 * X_tr[:, 0] + rng.normal(0.0, 0.06, n_tr)
+        w_tr = np_m.abs(0.14 + 0.03 * S_tr[:, 0] + rng.normal(0.0, 0.03, n_tr)) + 0.01
+        X_te = rng.normal(0.0, 1.0, (n_te, 3))
+        S_te = rng.normal(0.0, 1.0, (n_te, 4))
+        m_te = 0.02 * X_te[:, 0] + rng.normal(0.0, 0.06, n_te)
+        w_te = np_m.abs(0.14 + 0.03 * S_te[:, 0] + rng.normal(0.0, 0.03, n_te)) + 0.01
+
+        hs = fit_and_score_heteroscedastic_scale_diagnostic(
+            X_tr, S_tr, m_tr, w_tr, X_te, S_te, m_te, w_te,
+            ridge_lambda=10.0, fixed_m_df=8.0, np=np_m, sp_stats=sp_stats,
+        )
+        for key in ("pred_m", "pred_z_te", "pred_w_med", "pred_w_mean_homo", "pred_w_mean_het", "p0_hat"):
+            self.assertIn(key, hs)
+        self.assertEqual(tuple(hs["pred_m"].shape), (n_te,))
+        self.assertEqual(tuple(hs["pred_w_med"].shape), (n_te,))
+        np_m.testing.assert_allclose(hs["pred_w_med"], np_m.exp(hs["pred_z_te"]))
+        self.assertTrue(all(np_m.all(np_m.isfinite(hs[k])) for k in ("pred_m", "pred_z_te", "pred_w_med", "pred_w_mean_homo", "pred_w_mean_het")))
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td) / "data"
+            pipe_dir = Path(td) / "pipe"
+            (data_dir / "processed" / "locks").mkdir(parents=True)
+            pipe_dir.mkdir(parents=True)
+            (data_dir / "processed" / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            for bad_q in ("Q2_18", "Q4_18", "Q3_18", "Q1_22", "Q3_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {bad_q}"):
+                    run_stage5_selective_smoothing_and_h2_confidence_diagnostics(
+                        data_dir=data_dir,
+                        pipeline_dir=pipe_dir,
+                        score_quadrants_arg=bad_q,
+                    )
+
+
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]])

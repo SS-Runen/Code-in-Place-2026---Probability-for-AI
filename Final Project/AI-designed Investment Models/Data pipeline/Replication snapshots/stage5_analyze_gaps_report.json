@@ -3,81 +3,81 @@
     "adhoc_open_q1_hazard_stress_test": {
       "exchange_confounding_macro_test": {
         "gpr_home_country_index": {
-          "delta_macro_net_of_exchange": 0.0001442533652224135,
+          "delta_macro_net_of_exchange": 0.00014425336522241525,
           "is_tw_only": {
-            "joint_gain": 0.004145565096068192,
-            "m_gain": -8.034380684979288e-05,
-            "w_gain": 0.004225908902917987
+            "joint_gain": 0.0041455650960682084,
+            "m_gain": -8.03438068497931e-05,
+            "w_gain": 0.004225908902918003
           },
           "is_tw_plus_within_economy_z": {
-            "joint_gain": 0.0042898184612906055,
-            "m_gain": 3.158335795922142e-05,
-            "w_gain": 0.004258235103331387
+            "joint_gain": 0.004289818461290624,
+            "m_gain": 3.158335795922122e-05,
+            "w_gain": 0.0042582351033314024
           },
           "n_test": 7285,
           "n_train": 12656,
           "raw_level_only": {
-            "joint_gain": 0.003240651702275433,
-            "m_gain": -8.281898431949847e-05,
-            "w_gain": 0.003323470686594933
+            "joint_gain": 0.003240651702275449,
+            "m_gain": -8.281898431949868e-05,
+            "w_gain": 0.0033234706865949495
           },
           "status": "ok",
           "within_economy_z_only": {
-            "joint_gain": 0.00014816167658175645,
-            "m_gain": 0.00011169140866410345,
-            "w_gain": 3.647026791765153e-05
+            "joint_gain": 0.00014816167658177282,
+            "m_gain": 0.00011169140866410326,
+            "w_gain": 3.647026791766778e-05
           }
         },
         "imf_current_account_gdp": {
-          "delta_macro_net_of_exchange": 0.01010545794585479,
+          "delta_macro_net_of_exchange": 0.010105457945854792,
           "is_tw_only": {
-            "joint_gain": 0.0045571780681779115,
-            "m_gain": -9.163967563725874e-05,
+            "joint_gain": 0.004557178068177912,
+            "m_gain": -9.163967563725846e-05,
             "w_gain": 0.004648817743815172
           },
           "is_tw_plus_within_economy_z": {
-            "joint_gain": 0.014662636014032702,
-            "m_gain": 0.00036739303405963346,
+            "joint_gain": 0.014662636014032704,
+            "m_gain": 0.00036739303405963373,
             "w_gain": 0.014295242979973071
           },
           "n_test": 7285,
           "n_train": 12889,
           "raw_level_only": {
-            "joint_gain": 0.012124597979308387,
-            "m_gain": 4.971408060322895e-05,
+            "joint_gain": 0.012124597979308385,
+            "m_gain": 4.971408060322922e-05,
             "w_gain": 0.01207488389870516
           },
           "status": "ok",
           "within_economy_z_only": {
-            "joint_gain": 0.010234917405961823,
-            "m_gain": 0.00045960551759794717,
+            "joint_gain": 0.010234917405961825,
+            "m_gain": 0.0004596055175979474,
             "w_gain": 0.009775311888363877
           }
         },
         "imf_gov_debt_gdp": {
           "delta_macro_net_of_exchange": 0.010440216365733366,
           "is_tw_only": {
-            "joint_gain": 0.003415944998622199,
-            "m_gain": -0.00010104516905849642,
-            "w_gain": 0.0035169901676806955
+            "joint_gain": 0.003415944998622218,
+            "m_gain": -0.00010104516905849635,
+            "w_gain": 0.0035169901676807137
           },
           "is_tw_plus_within_economy_z": {
-            "joint_gain": 0.013856161364355565,
-            "m_gain": -0.00011482990079565001,
-            "w_gain": 0.013970991265151216
+            "joint_gain": 0.013856161364355584,
+            "m_gain": -0.00011482990079564995,
+            "w_gain": 0.013970991265151235
           },
           "n_test": 7232,
           "n_train": 12658,
           "raw_level_only": {
-            "joint_gain": 0.0009335857244013346,
-            "m_gain": -0.00011816433158314458,
-            "w_gain": 0.0010517500559844809
+            "joint_gain": 0.0009335857244013546,
+            "m_gain": -0.00011816433158314452,
+            "w_gain": 0.0010517500559844995
           },
           "status": "ok",
           "within_economy_z_only": {
-            "joint_gain": 0.010084005566084667,
-            "m_gain": -1.1305058276132783e-05,
-            "w_gain": 0.0100953106243608
+            "joint_gain": 0.010084005566084688,
+            "m_gain": -1.130505827613272e-05,
+            "w_gain": 0.01009531062436082
           }
         }
       },
@@ -152,8 +152,8 @@
           "n_test": 6607,
           "n_train": 11993,
           "raw_level": {
-            "joint_gain": 0.0013876115008503974,
-            "m_gain": 9.299804677645035e-05,
+            "joint_gain": 0.0013876115008503978,
+            "m_gain": 9.299804677645041e-05,
             "w_gain": 0.0012946134540739484
           },
           "status": "ok",
@@ -161,12 +161,12 @@
           "train_p99": 0.1329572,
           "train_winsor_p01_p99": {
             "joint_gain": 0.014450996709018742,
-            "m_gain": 8.44688330311455e-05,
+            "m_gain": 8.446883303114556e-05,
             "w_gain": 0.014366527875987595
           },
           "within_month_rank": {
             "joint_gain": 0.018413768787365718,
-            "m_gain": 8.290927973090051e-05,
+            "m_gain": 8.290927973090058e-05,
             "w_gain": 0.018330859507634814
           }
         }
@@ -3230,52 +3230,52 @@
           "gov_debt_gdp_primary": {
             "n_companies": 137,
             "n_rows": 15743,
-            "se_company_ipw": 0.004588700455578345,
-            "se_fold_block": 0.016376671020817156,
+            "se_company_ipw": 0.004588700455578347,
+            "se_fold_block": 0.016376671020817236,
             "status": "ok",
             "tb_gain_ipw": 0.006682648889222542,
             "tb_gain_m_ipw": -0.00013810844356321184,
-            "tb_gain_w_ipw": 0.0068207573327858095
+            "tb_gain_w_ipw": 0.006820757332785865
           },
           "inflation_primary": {
             "n_companies": 137,
             "n_rows": 15743,
-            "se_company_ipw": 0.0013935482429164234,
-            "se_fold_block": 0.0033670427629163718,
+            "se_company_ipw": 0.0013935482429164197,
+            "se_fold_block": 0.0033670427629163163,
             "status": "ok",
             "tb_gain_ipw": -0.004902979343677449,
             "tb_gain_m_ipw": 0.0006768296447656752,
-            "tb_gain_w_ipw": -0.0055798089884431246
+            "tb_gain_w_ipw": -0.005579808988443069
           },
           "positive_control_past_range": {
             "n_companies": 135,
             "n_rows": 15037,
-            "se_company_ipw": 0.005712385667529629,
-            "se_fold_block": 0.006889387019428429,
+            "se_company_ipw": 0.0057123856675296205,
+            "se_fold_block": 0.006889387019428428,
             "status": "ok",
-            "tb_gain_ipw": 0.05213083783370509,
+            "tb_gain_ipw": 0.05213083783370498,
             "tb_gain_m_ipw": -0.0004291225949495381,
-            "tb_gain_w_ipw": 0.05255996042865474
+            "tb_gain_w_ipw": 0.05255996042865457
           },
           "shares_payouts_alt_rank": {
             "n_companies": 130,
             "n_rows": 14323,
-            "se_company_ipw": 0.004232170088493191,
-            "se_fold_block": 0.0033191145481980865,
+            "se_company_ipw": 0.004232170088493182,
+            "se_fold_block": 0.0033191145481980444,
             "status": "ok",
-            "tb_gain_ipw": 0.0206987094038672,
+            "tb_gain_ipw": 0.020698709403867088,
             "tb_gain_m_ipw": 0.00018391639929815629,
-            "tb_gain_w_ipw": 0.020514793004569043
+            "tb_gain_w_ipw": 0.020514793004568932
           },
           "shares_payouts_primary": {
             "n_companies": 130,
             "n_rows": 14323,
-            "se_company_ipw": 0.00276780130339436,
-            "se_fold_block": 0.0058991298437675145,
+            "se_company_ipw": 0.002767801303394353,
+            "se_fold_block": 0.005899129843767454,
             "status": "ok",
-            "tb_gain_ipw": 0.010852135898560933,
+            "tb_gain_ipw": 0.010852135898560822,
             "tb_gain_m_ipw": 0.00014784143382107207,
-            "tb_gain_w_ipw": 0.010704294464739916
+            "tb_gain_w_ipw": 0.010704294464739805
           }
         },
         "m_mae_pct_pts": 5.529274130690085,
@@ -3816,7 +3816,7 @@
     "leave_one_stratum_out_transfer": {
       "direct_model_transfer_option2a": [
         {
-          "baseline_joint_score": 0.8110542691708452,
+          "baseline_joint_score": 0.8110542691708449,
           "baseline_m_calibration_verdict": "overconfident",
           "baseline_m_cov50": 0.46948468297316553,
           "baseline_m_cov90": 0.8753265257658513,
@@ -3830,15 +3830,15 @@
           "out_of_stratum_predictor_gains": {
             "lag1_w_gap": {
               "n_test_rows": 4145,
-              "out_of_stratum_joint_gain": 0.07688169040436654,
+              "out_of_stratum_joint_gain": 0.07688169040436674,
               "out_of_stratum_m_gain": 0.00022259634136164908,
-              "out_of_stratum_w_gain": 0.07665909406300489
+              "out_of_stratum_w_gain": 0.07665909406300508
             },
             "shares_payouts_alt_rank": {
               "n_test_rows": 3921,
-              "out_of_stratum_joint_gain": 0.014165679397965375,
+              "out_of_stratum_joint_gain": 0.014165679397965576,
               "out_of_stratum_m_gain": -0.000366033538845808,
-              "out_of_stratum_w_gain": 0.014531712936811183
+              "out_of_stratum_w_gain": 0.014531712936811382
             }
           },
           "predicted_zero_w_p0": 0.0002858231707317073
@@ -3858,15 +3858,15 @@
           "out_of_stratum_predictor_gains": {
             "lag1_w_gap": {
               "n_test_rows": 5302,
-              "out_of_stratum_joint_gain": 0.053132353784045655,
-              "out_of_stratum_m_gain": -0.00024072669469175676,
-              "out_of_stratum_w_gain": 0.053373080478737414
+              "out_of_stratum_joint_gain": 0.053132353784045676,
+              "out_of_stratum_m_gain": -0.00024072669469175624,
+              "out_of_stratum_w_gain": 0.05337308047873743
             },
             "shares_payouts_alt_rank": {
               "n_test_rows": 5207,
-              "out_of_stratum_joint_gain": 0.023613600990053475,
+              "out_of_stratum_joint_gain": 0.023613600990053468,
               "out_of_stratum_m_gain": 4.87139478503775e-05,
-              "out_of_stratum_w_gain": 0.023564887042203102
+              "out_of_stratum_w_gain": 0.023564887042203088
             }
           },
           "predicted_zero_w_p0": 0.00024315687091843824
@@ -3886,14 +3886,14 @@
           "out_of_stratum_predictor_gains": {
             "lag1_w_gap": {
               "n_test_rows": 1682,
-              "out_of_stratum_joint_gain": 0.04503456840731293,
-              "out_of_stratum_m_gain": -0.0003464703976422035,
-              "out_of_stratum_w_gain": 0.04538103880495513
+              "out_of_stratum_joint_gain": 0.04503456840731304,
+              "out_of_stratum_m_gain": -0.00034647039764217237,
+              "out_of_stratum_w_gain": 0.04538103880495521
             },
             "shares_payouts_alt_rank": {
               "n_test_rows": 1462,
-              "out_of_stratum_joint_gain": 0.014778847491886784,
-              "out_of_stratum_m_gain": 0.00027108177196706314,
+              "out_of_stratum_joint_gain": 0.014778847491886788,
+              "out_of_stratum_m_gain": 0.00027108177196706406,
               "out_of_stratum_w_gain": 0.014507765719919718
             }
           },
@@ -3915,7 +3915,7 @@
             "lag1_w_gap": {
               "n_test_rows": 5759,
               "out_of_stratum_joint_gain": 0.06053688397519113,
-              "out_of_stratum_m_gain": 2.1895340190725917e-05,
+              "out_of_stratum_m_gain": 2.1895340190725937e-05,
               "out_of_stratum_w_gain": 0.060514988635000405
             },
             "shares_payouts_alt_rank": {
@@ -3928,7 +3928,7 @@
           "predicted_zero_w_p0": 0.00010712755320668476
         },
         {
-          "baseline_joint_score": 0.7605603458340394,
+          "baseline_joint_score": 0.7605603458340395,
           "baseline_m_calibration_verdict": "overconfident",
           "baseline_m_cov50": 0.42676458588331295,
           "baseline_m_cov90": 0.8523051815585475,
@@ -3942,15 +3942,15 @@
           "out_of_stratum_predictor_gains": {
             "lag1_w_gap": {
               "n_test_rows": 2294,
-              "out_of_stratum_joint_gain": 0.040359316980644946,
-              "out_of_stratum_m_gain": 0.00038434135125594275,
-              "out_of_stratum_w_gain": 0.039974975629389
+              "out_of_stratum_joint_gain": 0.040359316980644884,
+              "out_of_stratum_m_gain": 0.00038434135125594296,
+              "out_of_stratum_w_gain": 0.03997497562938894
             },
             "shares_payouts_alt_rank": {
               "n_test_rows": 2073,
-              "out_of_stratum_joint_gain": 0.0004172515834669469,
-              "out_of_stratum_m_gain": 0.0002527788788005197,
-              "out_of_stratum_w_gain": 0.00016447270466642388
+              "out_of_stratum_joint_gain": 0.0004172515834669821,
+              "out_of_stratum_m_gain": 0.0002527788788005196,
+              "out_of_stratum_w_gain": 0.00016447270466646158
             }
           },
           "predicted_zero_w_p0": 0.00025708409506398536
@@ -4288,8 +4288,8 @@
               "gov_debt_gdp_primary": {
                 "n_companies": 153,
                 "n_rows": 12830,
-                "se_company_ipw": 0.013731372439816876,
-                "se_fold_block": 0.006351725993477159,
+                "se_company_ipw": 0.013731372439816878,
+                "se_fold_block": 0.006351725993477174,
                 "status": "ok",
                 "tb_gain_ipw": 0.0009696255380171603,
                 "tb_gain_m_ipw": -0.00023999114228001606,
@@ -4298,8 +4298,8 @@
               "inflation_primary": {
                 "n_companies": 153,
                 "n_rows": 12830,
-                "se_company_ipw": 0.0005710189282221042,
-                "se_fold_block": 0.0031625917850394668,
+                "se_company_ipw": 0.000571018928222102,
+                "se_fold_block": 0.0031625917850394494,
                 "status": "ok",
                 "tb_gain_ipw": -0.003168098114371909,
                 "tb_gain_m_ipw": -0.0016255252673507137,
@@ -4318,8 +4318,8 @@
               "shares_payouts_alt_rank": {
                 "n_companies": 148,
                 "n_rows": 12382,
-                "se_company_ipw": 0.010884122286507116,
-                "se_fold_block": 0.005815695333699868,
+                "se_company_ipw": 0.010884122286507118,
+                "se_fold_block": 0.00581569533369988,
                 "status": "ok",
                 "tb_gain_ipw": 0.02088828203526083,
                 "tb_gain_m_ipw": -0.00015853297068735284,
@@ -4328,8 +4328,8 @@
               "shares_payouts_primary": {
                 "n_companies": 148,
                 "n_rows": 12382,
-                "se_company_ipw": 0.020219766371145222,
-                "se_fold_block": 0.023445298548839748,
+                "se_company_ipw": 0.020219766371145226,
+                "se_fold_block": 0.023445298548839755,
                 "status": "ok",
                 "tb_gain_ipw": -0.00980404094132159,
                 "tb_gain_m_ipw": -9.54735505900306e-05,
