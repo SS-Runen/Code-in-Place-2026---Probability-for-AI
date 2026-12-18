@@ -203,20 +203,12 @@
         "verify-pipeline,build-catalog",
         "--check"
       ],
-      "git_commit": "aaaf8b4f1ea068d2e2c3c7668a56faba52dcfec7",
+      "git_commit": "8fca36e5cf57dfd8733ee66f41e38f5d33e551a8",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_cross_hazard_interaction_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_hazard_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_locked_mitigation_and_macro_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_mitigation_selection_and_window_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_nonlinear_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_selective_smoothing_and_h2_confidence_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v4.json"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
-        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "adf9221d15a3c6c31d59060a5eac7e242594bf3a72abd77f1fd51ab96b8a6119"
+        "Final Project/AI-designed Investment Models/File_and_Folder_Catalog.md": "58714c1f112bc27797631cb953e3f4e07669efb8504345f884894a3596756964"
       },
       "outputs_sha256": {},
       "parameters_sha256": "",
@@ -225,14 +217,14 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.10.12",
-      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:48:47 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:52:49 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "build-catalog",
       "summary": {
         "catalog_check_ok": true,
-        "catalog_files": 138,
-        "disk_files": 138,
+        "catalog_files": 137,
+        "disk_files": 137,
         "docstring_mismatches": 0,
         "duplicates": 0,
         "missing_from_catalog": 0,
@@ -465,17 +457,9 @@
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/analyze-gaps_run_record.json",
         "--strict"
       ],
-      "git_commit": "aaaf8b4f1ea068d2e2c3c7668a56faba52dcfec7",
+      "git_commit": "8fca36e5cf57dfd8733ee66f41e38f5d33e551a8",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_cross_hazard_interaction_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_hazard_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_locked_mitigation_and_macro_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_mitigation_selection_and_window_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_nonlinear_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_selective_smoothing_and_h2_confidence_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v4.json"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
         "Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/run_records/analyze-gaps_run_record.json": "2488f1713e9f6d05f609d3603e063a337efdab6abda513fccc2399ec3b1ea33b"
@@ -487,7 +471,7 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.14.10",
-      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:45:11 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:56:10 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "replay-run",
@@ -820,17 +804,9 @@
         "verify-pipeline,build-catalog",
         "--check"
       ],
-      "git_commit": "aaaf8b4f1ea068d2e2c3c7668a56faba52dcfec7",
+      "git_commit": "8fca36e5cf57dfd8733ee66f41e38f5d33e551a8",
       "git_tracked_working_tree_dirty": true,
-      "git_untracked_pipeline_code": [
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_cross_hazard_interaction_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_hazard_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_locked_mitigation_and_macro_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_mitigation_selection_and_window_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_nonlinear_mitigation_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/core/stage5_selective_smoothing_and_h2_confidence_diagnostics.py",
-        "Final Project/AI-designed Investment Models/Data pipeline/gate1_parameters_v4.json"
-      ],
+      "git_untracked_pipeline_code": [],
       "git_working_tree_dirty": true,
       "inputs_sha256": {
         "Final Project/AI-designed Investment Models/Data Downloads/Download tools/fetch_pages.py": "568de93c8dbcb9f7e66f29c3b15e28c57ec1b17de0dc9927bbf9d26e553b4061",
@@ -843,7 +819,7 @@
       "python_dont_write_bytecode": true,
       "python_isolated": true,
       "python_version": "3.10.12",
-      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:48:47 +0800",
+      "recorded_at_clock_excluded_from_replay": "2026-12-18 13:52:48 +0800",
       "schema_version": "run_record_v2",
       "seed_text": "20261211",
       "segment": "verify-pipeline",
