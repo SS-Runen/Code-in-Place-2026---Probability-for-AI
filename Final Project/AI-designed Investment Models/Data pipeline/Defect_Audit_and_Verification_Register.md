@@ -2,6 +2,8 @@
 
 **Generated:** `2026-12-15` · **Pipeline Runtime:** Python `3.14.10 -I -B` (Linux `x86_64`) · **Master Seed:** `20261211` · **Active Gate 1 Config:** `gate1_parameters_v3.json` (`Option 3a`, `213` open training companies = `177` TW + `36` US; `0` `locked_test_company` rows read or aligned; `0` Alpha Vantage / `hf_data_library` requests used).
 
+> **Stage 4 Closure & Active Stage 5 Pointer (`2026-12-18`):** Stage 4 formally **CLOSED** at commit `f12cd60` (`Entry 250`, `opening_ledger.tsv` row `7`: `213` open training + `263` TW / `15` complete US sealed locked-test entities, `116/116` protected Tier-1 backups intact, superseded `processed/av_next_window_plan_v1.json` removed), and active Gate 1 lock updated to **`gate1_parameters_v4.json`** (`opening_ledger.tsv` row `8`). Current Stage 5 readiness diagnostics, locked preprocessing rules (`Entries 252–273`), and diagnostic-code disclosures (`C1–C9`, `M1–M5`, `R1–R4`) live in [Stage5_Analyze_Gaps_and_Readiness_Report.md](Stage5_Analyze_Gaps_and_Readiness_Report.md).
+
 ---
 
 ## 1. Executive Verification Summary

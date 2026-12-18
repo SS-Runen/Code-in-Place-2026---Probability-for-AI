@@ -11098,6 +11098,380 @@ class TestStage5SelectiveSmoothingAndH2ConfidenceDiagnostics(unittest.TestCase):
                         score_quadrants_arg=bad_q,
                     )
 
+    def test_suite9c_coupled_pair_smoothing_audit_common_companies_and_contract(self):
+        """Verifies Suite 9C coupled-pair helper intersects common companies across tier1/h1/h12 cleanly with zero KeyError or private-ID leak on SIMULATED data."""
+        from core.calibration_diagnostics import _require_scientific_stack, assert_no_private_identifiers
+        from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import _evaluate_coupled_pair_family_3v
+        from stages.stage3_evaluate import _month_to_int
+
+        np_m, sp_stats, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(903)
+
+        def _ym_add(base_ym, offset):
+            y, m = (int(x) for x in base_ym.split("-"))
+            tot = y * 12 + (m - 1) + offset
+            return f"{tot // 12:04d}-{(tot % 12) + 1:02d}"
+
+        all_macros_months = [_ym_add("2004-01", k) for k in range(180)]
+        epu_vals = {ym: float(100.0 + 18.0 * rng.standard_normal() + (95.0 if k % 41 == 0 else 0.0)) for k, ym in enumerate(all_macros_months)}
+        gpr_tw = {ym: float(0.05 + 0.02 * abs(rng.standard_normal())) for ym in all_macros_months}
+        gpr_us = {ym: float(2.0 + 0.6 * abs(rng.standard_normal())) for ym in all_macros_months}
+
+        macro_series = {
+            "TW": {"gpr_home_country_index": [(_month_to_int(ym), gpr_tw[ym]) for ym in all_macros_months]},
+            "US": {"gpr_home_country_index": [(_month_to_int(ym), gpr_us[ym]) for ym in all_macros_months]},
+        }
+        global_series = {
+            "epu_global_index": [(_month_to_int(ym), epu_vals[ym]) for ym in all_macros_months],
+        }
+
+        common_cos = [f"SIM_9C_E{c:02d}" for c in range(10)]
+        extra_co = "SIM_9C_EXTRA_T1"
+        entity_master = []
+        for idx, cid in enumerate(common_cos + [extra_co]):
+            is_tw = idx % 2 == 1
+            entity_master.append({
+                "entity_id": cid,
+                "side": "train_company",
+                "jurisdiction_exchange": ("TW" if is_tw else "US"),
+                "home_economy_iso2": ("TW" if is_tw else "US"),
+                "sampling_stratum_id": ("S02_rest|TW|active|2000_2009" if is_tw else "S00_very_complete"),
+            })
+        for p_idx in range(20):
+            entity_master.append({
+                "entity_id": f"SIM_9C_POOL_{p_idx:02d}",
+                "side": "train_company",
+                "jurisdiction_exchange": ("TW" if p_idx % 2 == 1 else "US"),
+                "home_economy_iso2": ("TW" if p_idx % 2 == 1 else "US"),
+                "sampling_stratum_id": ("S02_rest|TW|active|2000_2009" if p_idx % 2 == 1 else "S00_very_complete"),
+            })
+
+        def _make_rows(cos_list, *, tier, horizon_m, n_months):
+            rows_out = []
+            for idx, cid in enumerate(cos_list):
+                is_tw = idx % 2 == 1
+                sid = "S02_rest|TW|active|2000_2009" if is_tw else "S00_very_complete"
+                eco = "TW" if is_tw else "US"
+                prev_w = 0.16
+                for t in range(n_months):
+                    bm = _ym_add("2009-01", t)
+                    sm = _ym_add(bm, horizon_m)
+                    epu_v = epu_vals[bm]
+                    gpr_v = gpr_tw[bm] if is_tw else gpr_us[bm]
+                    m_val = 0.002 - 0.005 * ((epu_v - 100.0) / 30.0) + 0.06 * float(rng.standard_normal())
+                    w_val = max(0.02, 0.15 + 0.02 * (0.0 if is_tw else 1.0) + 0.03 * float(rng.standard_normal()))
+                    r = {
+                        "entity_id": cid,
+                        "side": "train_company",
+                        "train_cv_fold": str(idx % 5),
+                        "sampling_stratum_id": sid,
+                        "jurisdiction_exchange": eco,
+                        "home_economy_iso2": eco,
+                        "target_status": "observed_full_month",
+                        "m_direction": f"{m_val:.8f}",
+                        "w_gap": f"{w_val:.8f}",
+                        "lag1_w_gap": f"{prev_w:.8f}",
+                        "real_2025_usd_mcap_fx": f"{1e9 if is_tw else 4e9:.2f}",
+                        "epu_global_index": f"{epu_v:.6f}",
+                        "gpr_home_country_index": f"{gpr_v:.6f}",
+                    }
+                    if tier == "tier1":
+                        r["month"] = bm
+                    else:
+                        r["buy_month"] = bm
+                        r["sell_month"] = sm
+                    rows_out.append(r)
+                    prev_w = w_val
+            return rows_out
+
+        views_by_key = {
+            "tier1": _make_rows(common_cos + [extra_co], tier="tier1", horizon_m=0, n_months=60),
+            "h1": _make_rows(common_cos, tier="tier2", horizon_m=1, n_months=60),
+            "h12": _make_rows(common_cos, tier="tier2", horizon_m=12, n_months=60),
+        }
+
+        res = _evaluate_coupled_pair_family_3v(
+            family_id="uncertainty_epu_gpr_stage4",
+            d1_partition="confirmatory_m_primary",
+            within_cols=("gpr_home_country_index",),
+            global_cols=("epu_global_index",),
+            views_by_key=views_by_key,
+            entity_master_rows=entity_master,
+            feasible_pool_overrides=None,
+            macro_series=macro_series,
+            global_series=global_series,
+            cutoff_month="2018-12",
+            np=np_m,
+            sp_stats=sp_stats,
+        )
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["n_common_3v_companies"], len(common_cos))
+        expected_cfgs = {
+            "both_unsmoothed",
+            "only_epu_global_index_smoothed",
+            "only_gpr_home_country_index_smoothed",
+            "both_smoothed",
+        }
+        self.assertEqual(set(res["configs"].keys()), expected_cfgs)
+        for cname in expected_cfgs:
+            cfg = res["configs"][cname]
+            self.assertEqual(cfg["n_common_3v_companies"], len(common_cos))
+            self.assertTrue(math.isfinite(cfg["dec3_het_feature"]))
+            self.assertTrue(math.isfinite(cfg["mean_m_mae_pp"]))
+            self.assertTrue(math.isfinite(cfg["mean_w_mae_pp"]))
+            self.assertTrue(math.isfinite(cfg["mean_cal_err_95"]))
+            self.assertEqual(cfg["vs_both_unsmoothed"]["n_common_companies"], len(common_cos))
+        self.assertEqual(res["configs"]["both_unsmoothed"]["vs_both_unsmoothed"]["delta_ipw"], 0.0)
+        assert_no_private_identifiers(res)
+
+
+class TestStage5NonlinearMitigationDiagnostics(unittest.TestCase):
+    """Synthetic verification of Suite 10 exact Option 2A likelihood parity, pw_lin_iso linear-skip invariance, is_TW classifiers, and lock enforcement."""
+
+    def test_score_option2a_predictions_both_scales_exact_parity_with_ridge_diagnostic(self):
+        """Verifies score_option2a_predictions_both_scales matches fit_and_score_heteroscedastic_scale_diagnostic bit-for-bit (< 1e-11)."""
+        from core.calibration_diagnostics import _require_scientific_stack
+        from core.stage5_mitigation_selection_and_window_diagnostics import fit_and_score_heteroscedastic_scale_diagnostic
+        from core.stage5_nonlinear_mitigation_diagnostics import score_option2a_predictions_both_scales
+        from stages.stage3_evaluate import fit_hurdle_lognormal_joint, score_hurdle_lognormal_joint
+
+        np_m, sp_stats, _, _ = _require_scientific_stack()
+        rng = np_m.random.default_rng(1001)
+        n_tr, n_te = 160, 50
+        X_tr = rng.standard_normal((n_tr, 4))
+        X_te = rng.standard_normal((n_te, 4))
+        S_tr = rng.standard_normal((n_tr, 4))
+        S_te = rng.standard_normal((n_te, 4))
+        m_tr = 0.005 + 0.02 * X_tr[:, 0] + (0.04 + 0.02 * np_m.abs(S_tr[:, 0])) * rng.standard_t(6.0, size=n_tr)
+        m_te = 0.005 + 0.02 * X_te[:, 0] + (0.04 + 0.02 * np_m.abs(S_te[:, 0])) * rng.standard_t(6.0, size=n_te)
+        w_tr = np_m.exp(-1.9 + 0.1 * X_tr[:, 1] + 0.25 * rng.standard_normal(n_tr))
+        w_te = np_m.exp(-1.9 + 0.1 * X_te[:, 1] + 0.25 * rng.standard_normal(n_te))
+        w_tr[:8] = 0.0
+        w_te[:3] = 0.0
+
+        ref = fit_and_score_heteroscedastic_scale_diagnostic(
+            X_tr, S_tr, m_tr, w_tr, X_te, S_te, m_te, w_te, ridge_lambda=10.0, fixed_m_df=6.0, np=np_m, sp_stats=sp_stats,
+        )
+        mod_h = fit_hurdle_lognormal_joint(X_tr, m_tr, w_tr, ridge_lambda=10.0, m_distribution="student_t", fixed_m_df=6.0)
+        sc_tr = score_hurdle_lognormal_joint(mod_h, X_tr, m_tr, w_tr)
+        pos_tr = w_tr > 0.0
+        r_m_cal = m_tr - sc_tr["pred_m"]
+        r_z_cal_pos = np_m.log(w_tr[pos_tr]) - np_m.log(sc_tr["pred_w_median"][pos_tr])
+
+        got_exact = score_option2a_predictions_both_scales(
+            r_m_cal, r_z_cal_pos, S_tr, pos_tr, w_tr,
+            ref["pred_m"], ref["pred_z_te"], S_te, m_te, w_te,
+            fixed_m_df=6.0, var_m_homo_override=mod_h["var_m"], var_z_homo_override=mod_h["var_z"],
+            np=np_m, sp_stats=sp_stats,
+        )
+        for key in ("homo_joint_log10", "het_joint_log10", "pit_m_homo", "pit_m_het", "pit_w_homo", "pit_w_het", "pred_w_mean_het"):
+            np_m.testing.assert_allclose(got_exact[key], ref[key], rtol=1e-11, atol=1e-11)
+
+        got_em = score_option2a_predictions_both_scales(
+            r_m_cal, r_z_cal_pos, S_tr, pos_tr, w_tr,
+            ref["pred_m"], ref["pred_z_te"], S_te, m_te, w_te,
+            fixed_m_df=6.0, np=np_m, sp_stats=sp_stats,
+        )
+        np_m.testing.assert_allclose(got_em["het_joint_log10"], ref["het_joint_log10"], rtol=1e-7, atol=1e-7)
+
+    def test_pw_lin_iso_strict_linear_skip_invariant_across_all_nonlinear_models(self):
+        """Proves holding X_sym fixed and varying ne across (-2,-1,0,1,2) gives exact linear pred_m and pred_z (2nd diff < 1e-10) for spline_ridge, hgb, and mlp under pw_lin_iso."""
+        from core.stage5_nonlinear_mitigation_diagnostics import _require_nonlinear_stack, fit_predict_nonlinear_option2a_fold
+
+        sk = _require_nonlinear_stack()
+        np_m = sk["np"]
+        rng = np_m.random.default_rng(1002)
+        n_tr = 180
+        X_sym_tr = rng.standard_normal((n_tr, 3))
+        X_sym_tr[:, 1] = (rng.random(n_tr) < 0.3).astype(np_m.float64)
+        ne_tr = np_m.where(X_sym_tr[:, 1] > 0.5, rng.standard_normal(n_tr) - 0.5, 0.0)
+        S_tr = rng.standard_normal((n_tr, 4))
+        m_tr = 0.01 * np_m.tanh(X_sym_tr[:, 0]) + 0.03 * ne_tr + 0.04 * rng.standard_normal(n_tr)
+        w_tr = np_m.exp(-1.8 + 0.08 * X_sym_tr[:, 0] + 0.06 * ne_tr + 0.2 * rng.standard_normal(n_tr))
+        tr_rows = [
+            {
+                "entity_id": f"SIM_L_{i % 15:02d}",
+                "month": f"{2008 + (i // 12):04d}-{(i % 12) + 1:02d}",
+                "sell_month": f"{2008 + ((i + 1) // 12):04d}-{((i + 1) % 12) + 1:02d}",
+            }
+            for i in range(n_tr)
+        ]
+
+        # Test grid: 5 identical rows of X_sym_te, differing ONLY in ne_te = [-2, -1, 0, 1, 2]
+        x_fixed = np_m.array([0.4, 1.0, -0.7], dtype=np_m.float64)
+        X_sym_te = np_m.tile(x_fixed, (5, 1))
+        ne_te = np_m.array([-2.0, -1.0, 0.0, 1.0, 2.0], dtype=np_m.float64)
+        S_te = np_m.zeros((5, 4), dtype=np_m.float64)
+        m_te = np_m.zeros(5, dtype=np_m.float64)
+        w_te = np_m.full(5, 0.16, dtype=np_m.float64)
+
+        for mk in ("spline_ridge", "hgb", "mlp"):
+            res = fit_predict_nonlinear_option2a_fold(
+                mk, "pw_lin_iso", X_sym_tr, X_sym_te, ne_tr, ne_te, S_tr, S_te,
+                m_tr, w_tr, m_te, w_te, tr_rows=tr_rows, sp_name="cs", horizon_months=1, fixed_m_df=8.0, sk=sk,
+            )
+            self.assertEqual(res["status"], "ok", msg=f"{mk} failed: {res}")
+            hs = res["hs"]
+            d2_m = np_m.max(np_m.abs(np_m.diff(hs["pred_m"], 2)))
+            d2_z = np_m.max(np_m.abs(np_m.diff(hs["pred_z_te"], 2)))
+            self.assertLess(float(d2_m), 1e-10, msg=f"{mk} pred_m nonlinearly depends on ne: {hs['pred_m']}")
+            self.assertLess(float(d2_z), 1e-10, msg=f"{mk} pred_z nonlinearly depends on ne: {hs['pred_z_te']}")
+            if mk in ("hgb", "mlp"):
+                self.assertIsNotNone(res["beta_ne_m"])
+                self.assertIsNotNone(res["beta_ne_z"])
+                sc_res = fit_predict_nonlinear_option2a_fold(
+                    mk, "sc", X_sym_tr, X_sym_te, None, None, S_tr, S_te,
+                    m_tr, w_tr, m_te, w_te, tr_rows=tr_rows, sp_name="cs", horizon_months=1, fixed_m_df=8.0, sk=sk,
+                )
+                cached_pw = fit_predict_nonlinear_option2a_fold(
+                    mk, "pw_lin_iso", X_sym_tr, X_sym_te, ne_tr, ne_te, S_tr, S_te,
+                    m_tr, w_tr, m_te, w_te, tr_rows=tr_rows, sp_name="cs", horizon_months=1, fixed_m_df=8.0,
+                    precomputed_sym_nl=sc_res["sym_nl_cache"], sk=sk,
+                )
+                self.assertEqual(cached_pw["status"], "ok")
+                np_m.testing.assert_array_equal(cached_pw["hs"]["het_joint_log10"], hs["het_joint_log10"])
+                np_m.testing.assert_array_equal(cached_pw["hs"]["pred_m"], hs["pred_m"])
+                np_m.testing.assert_array_equal(cached_pw["hs"]["pred_z_te"], hs["pred_z_te"])
+
+    def test_suite10_end_to_end_simulated_and_lock_enforcement(self):
+        """Exercises Suite 10 classifiers + lock enforcement blocking Q2_18/Q4_18/Q3_18/Q1_22/Q3_22/all on SIMULATED data."""
+        from core.calibration_diagnostics import assert_no_private_identifiers
+        from core.locks import LockViolationError
+        from core.stage5_nonlinear_mitigation_diagnostics import (
+            _fit_eval_is_tw_probe_split,
+            _require_nonlinear_stack,
+            run_stage5_nonlinear_mitigation_diagnostics,
+        )
+
+        sk = _require_nonlinear_stack()
+        np_m = sk["np"]
+        rng = np_m.random.default_rng(1003)
+        folds = []
+        for _ in range(3):
+            y_tr = rng.integers(0, 2, size=120)
+            y_te = rng.integers(0, 2, size=40)
+            X_tr = rng.standard_normal((120, 3)) + 0.8 * y_tr[:, None]
+            X_te = rng.standard_normal((40, 3)) + 0.8 * y_te[:, None]
+            folds.append((X_tr, y_tr, X_te, y_te))
+        probe = _fit_eval_is_tw_probe_split(folds, sk=sk)
+        for clf in ("logreg", "hgb_cls", "mlp_cls"):
+            self.assertEqual(probe[clf]["status"], "ok")
+            self.assertGreater(probe[clf]["pooled_roc_auc"], 0.65)
+            self.assertLessEqual(probe[clf]["pooled_roc_auc"], 1.0)
+            self.assertTrue(math.isfinite(probe[clf]["pooled_bss"]))
+        assert_no_private_identifiers(probe)
+
+        with tempfile.TemporaryDirectory() as td:
+            data_dir = Path(td) / "data"
+            pipe_dir = Path(td) / "pipe"
+            (data_dir / "processed" / "locks").mkdir(parents=True)
+            pipe_dir.mkdir(parents=True)
+            (data_dir / "processed" / "locks" / "opening_ledger.tsv").write_text(
+                "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+                "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tstage4_closed_q1_2018_12_only\t250\t2019-2022 remains strictly CLOSED\n",
+                encoding="utf-8",
+            )
+            for bad_q in ("Q2_18", "Q4_18", "Q3_18", "Q1_22", "Q3_22", "all"):
+                with self.assertRaises(LockViolationError, msg=f"Should block {bad_q}"):
+                    run_stage5_nonlinear_mitigation_diagnostics(
+                        data_dir=data_dir,
+                        pipeline_dir=pipe_dir,
+                        score_quadrants_arg=bad_q,
+                    )
+
+    def test_suite10b3_handles_zero_neg_ey_regime_cleanly(self):
+        """Verifies run_suite10b3_regime_extrapolation handles neg_ey=0 in 2004-2007 without KeyError, scoring __sc in fwd and both __sc + __pw_lin_iso in rev on SIMULATED data."""
+        from core.stage5_nonlinear_mitigation_diagnostics import PANEL_A_MACRO_6, _eval_suite10b3_panel_view, _require_nonlinear_stack
+        from stages.stage3_evaluate import _month_to_int
+
+        sk = _require_nonlinear_stack()
+        np_m = sk["np"]
+        rng = np_m.random.default_rng(1004)
+
+        def _ym_add(base_ym, offset):
+            y, m = (int(x) for x in base_ym.split("-"))
+            tot = y * 12 + (m - 1) + offset
+            return f"{tot // 12:04d}-{(tot % 12) + 1:02d}"
+
+        macros_all = PANEL_A_MACRO_6
+        months_04_07 = [_ym_add("2004-01", k) for k in range(36)]
+        months_10_18 = [_ym_add("2010-01", k) for k in range(36)]
+        all_ms = months_04_07 + months_10_18
+        macro_series = {"TW": {}, "US": {}}
+        for eco_i, eco in enumerate(("TW", "US")):
+            for j, mc in enumerate(macros_all):
+                macro_series[eco][mc] = [
+                    (_month_to_int(ym), float((eco_i + 1) * (j + 1) + 0.5 * rng.standard_normal() + (0.4 if ym >= "2010-01" else 0.0)))
+                    for ym in all_ms
+                ]
+
+        em_rows = []
+        for idx in range(16):
+            is_tw = idx % 2 == 1
+            em_rows.append({
+                "entity_id": f"SIM_B3_{idx:02d}",
+                "side": "train_company",
+                "jurisdiction_exchange": ("TW" if is_tw else "US"),
+                "home_economy_iso2": ("TW" if is_tw else "US"),
+                "sampling_stratum_id": ("S02_rest|TW|active|2000_2009" if is_tw else "S00_very_complete"),
+            })
+        h1_rows = []
+        for idx in range(16):
+            is_tw = idx % 2 == 1
+            eco = "TW" if is_tw else "US"
+            sid = "S02_rest|TW|active|2000_2009" if is_tw else "S00_very_complete"
+            eid = f"SIM_B3_{idx:02d}"
+            for ym in all_ms:
+                sm = _ym_add(ym, 1)
+                row = {
+                    "entity_id": eid,
+                    "side": "train_company",
+                    "train_cv_fold": str(idx % 5),
+                    "sampling_stratum_id": sid,
+                    "jurisdiction_exchange": eco,
+                    "home_economy_iso2": eco,
+                    "target_status": "observed_full_month",
+                    "buy_month": ym,
+                    "sell_month": sm,
+                    "m_direction": f"{0.004 + 0.05 * rng.standard_normal():.6f}",
+                    "w_gap": f"{max(0.02, 0.16 + 0.04 * rng.standard_normal()):.6f}",
+                    "lag1_w_gap": f"{max(0.02, 0.16 + 0.03 * rng.standard_normal()):.6f}",
+                    "real_2025_usd_mcap_fx": f"{1e9 if is_tw else 3e9:.1f}",
+                    "book_to_market": f"{0.4 + 0.3 * abs(rng.standard_normal()):.6f}",
+                    "trailing_12m_div_yield": f"{0.02 + 0.015 * abs(rng.standard_normal()):.6f}",
+                }
+                for mc in macros_all:
+                    row[mc] = f"{dict(macro_series[eco][mc])[_month_to_int(ym)]:.6f}"
+                if ym < "2008-01":
+                    # Strictly non-negative in 2004-2007 so neg_ey_tr == 0!
+                    if not is_tw or (hash((eid, ym)) % 5 != 0):
+                        row["earnings_yield"] = f"{0.03 + 0.02 * abs(rng.standard_normal()):.6f}"
+                    else:
+                        row["earnings_yield"] = ""
+                else:
+                    # Include negative US earnings_yield in 2010-2018!
+                    if (not is_tw) and (idx % 4 == 0):
+                        row["earnings_yield"] = f"{-0.04 - 0.02 * abs(rng.standard_normal()):.6f}"
+                    elif not is_tw or (hash((eid, ym)) % 5 != 0):
+                        row["earnings_yield"] = f"{0.04 + 0.02 * abs(rng.standard_normal()):.6f}"
+                    else:
+                        row["earnings_yield"] = ""
+                h1_rows.append(row)
+
+        out = _eval_suite10b3_panel_view("Panel_A", "h1", h1_rows, em_rows, None, macro_series, {}, sk=sk)
+        fwd = out["fwd_2004_2007_to_2010_2018"]
+        rev = out["rev_2010_2018_to_2004_2007"]
+        self.assertEqual(fwd["status"], "ok")
+        self.assertEqual(fwd["n_neg_ey_tr"], 0)
+        self.assertIn("insufficient_negative_ey", fwd["pw_lin_iso_statuses"])
+        self.assertEqual(fwd["results"]["ridge_linear__macro_option_ma__robust_softsign__sc"]["status"], "ok")
+        self.assertEqual(fwd["results"]["hgb__macro_option_ma__robust_softsign__sc"]["status"], "ok")
+        self.assertEqual(rev["status"], "ok")
+        self.assertGreaterEqual(rev["n_neg_ey_tr"], 3)
+        self.assertEqual(rev["results"]["ridge_linear__macro_option_ma__robust_softsign__sc"]["status"], "ok")
+        self.assertEqual(rev["results"]["ridge_linear__macro_option_ma__robust_softsign__pw_lin_iso"]["status"], "ok")
+        self.assertEqual(rev["results"]["hgb__macro_option_ma__robust_softsign__pw_lin_iso"]["status"], "ok")
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]])

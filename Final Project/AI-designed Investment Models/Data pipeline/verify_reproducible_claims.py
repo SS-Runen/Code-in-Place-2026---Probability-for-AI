@@ -1,4 +1,4 @@
-"""Reusable offline replication and corroboration verifier recomputing every Stage 0-3 empirical figure, G1-07 diversity cut, G1-21 stability table, non-material break check, Gate 1 frozen split/draw replay, and Stage 3 Checkpoint 2 aggregate fetch count directly from files on disk (zero network calls; zero individual prices emitted).
+"""Reusable offline replication and corroboration verifier recomputing every Stage 0-5 empirical figure, G1-07 diversity cut, G1-21 stability table, non-material break check, Gate 1 frozen split/draw replay, and Stage 3-5 aggregate fetch, alignment, and readiness counts directly from files on disk (zero network calls; zero individual prices emitted).
 
 Written on 2026-12-11 (Gemini 4 Neon in Antigravity) to allow independent observable, testable, and repeatable verification or rejection of all pipeline claims.
 
