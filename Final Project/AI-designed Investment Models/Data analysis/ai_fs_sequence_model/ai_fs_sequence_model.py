@@ -1,0 +1,2108 @@
+"""AI-designed isolated Stage 5 candidate model workspace (`Data analysis/ai_fs_sequence_model/`) implementing fold-internal anti-jurisdiction causal feature selection paired with a compact gap-aware Causal Residual GRU (`fs_causal_residual_gru`) and Causal Masked Self-Attention Transformer (`fs_causal_residual_transformer`), benchmarked against `fs_linear_ridge` and `fs_causal_ewma_ridge` for Tier 1 (h = 0) and Tier 2 (h = 1) across all quadrants and cutoffs (`2018-12`, `2022-12`) under strict `opening_ledger.tsv` seal enforcement.
+
+Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) per student request for an AI-designed ideal candidate model targeting Tier 1 (h = 0) and Tier 2 (h = 1) (excluding h = 12, 36, 60 for now) and testing the student's hypothesis combining feature selection with recurrent/transformer sequence architectures. Strictly complies with ALL locked Stage 5 & Governance §3.5 rules without exceptions: zero `is_TW` or `model_stratum_id` inputs, exclusion of annual country-specific IMF fingerprinting columns in pooled cross-market mode, fold-internal Suite 10C `HGB` `is_TW` AUC purity filter + forward-stepwise/drop-one inner-CV feature selection, locked `W5_2004_tw_us_overlap` within-economy macro z-scoring (purged on `TB`), `Option M-A` selective macro smoothing, `NL-H3` `robust_softsign` on financial ratios, `NL-H2` `pw_lin_iso` additive linear-skip on `earnings_yield`, `D2` `pair1_10y_curve` collinearity guard, exact analytical BPTT/attention gradients for `Option 2A` Student-t(m) + Hurdle-LogNormal(w) MLE optimization via deterministic `L-BFGS-B`, locked `D4c het` primary residual-scale scoring alongside `homo_no_lag`, dual frozen `CS` + purged `TB` CV with `min(CS, TB)` deciding sanity check, `G1-19` 50%-SE tie-band ordered lexicographically `(model_complexity -> feature_count)` excluding data collection cost, mandatory post-selection `Suite 10C` OOF `is_TW` `ROC-AUC/BSS` audit, and exact analytical input-lag gradient attribution per W6 Cell 57. Outputs route strictly to git-ignored `processed/model_preprocessed/ai_fs_sequence_model/`.
+"""
+import argparse
+import datetime
+import json
+import math
+import sys
+import warnings
+from pathlib import Path
+
+PIPELINE_DIR = Path(__file__).resolve().parents[2] / "Data pipeline"
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+from core.calibration_diagnostics import _require_scientific_stack, assert_no_private_identifiers
+from core.locks import LockViolationError
+from core.paths import build_project_paths, find_repo_root
+from core.scoring import select_winner_cheapest_within_50pct_bound
+from core.stage5_cross_hazard_interaction_diagnostics import (
+    _precompute_view_cv_context,
+    load_precutoff_macro_series_by_economy,
+)
+from core.stage5_feature_target_correlation import (
+    CATEGORICAL_CODE_COLS,
+    GLOBAL_MACRO_COLS,
+    H4_SENSITIVITY_ONLY_COLS,
+    LOG10_POSITIVE_SCALE_COLS,
+    NON_FEATURE_ALIGNED_COLS,
+    PRICE_CONTAINING_COLS,
+    PRIOR_PRICE_LAG_COLS,
+    SINGLE_ECONOMY_MACRO_COLS,
+)
+from core.stage5_hazard_mitigation_diagnostics import (
+    HOME_LEAK_RE,
+    _load_authorized_open_views_and_suite5,
+    _parse_float_opt,
+    inspect_authorized_open_quadrants,
+    parse_score_quadrants_arg,
+)
+from core.stage5_locked_mitigation_and_macro_diagnostics import (
+    LOCKED_WINDOW,
+    _build_scale_cov_matrices,
+    _compute_global_w5_z_pair,
+    _load_global_month_series,
+)
+from core.stage5_mitigation_selection_and_window_diagnostics import (
+    _build_h2_with_extended_h3,
+    _prepare_fixed_and_causal_window_stats,
+    apply_extended_hazard3_transform,
+)
+from core.stage5_nonlinear_mitigation_diagnostics import (
+    OPTION_MA_LOCKED_MACRO_SMOOTH_COLS,
+    _compute_binary_roc_auc_and_bss,
+    _require_nonlinear_stack,
+    score_option2a_predictions_both_scales,
+)
+from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import (
+    compute_fast_pit_coverages_50_90_95,
+    compute_paired_comparison_with_confidence,
+)
+from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS, MACRO_PANEL_COLUMNS
+from stages.stage3_evaluate import _month_to_int
+
+MODEL_ID = "ai_fs_sequence_model"
+PRIMARY_SCALE_HEAD = "het_locked_d4c_uses_lag1_w_in_scale_only"
+DEFAULT_VIEWS = ("tier1", "h1")
+ALLOWED_VIEWS = frozenset({"tier1", "h1"})
+SUPPORTED_QUADRANTS = ("Q1_18", "Q3_18", "Q1_22", "Q3_22")
+QUADRANT_CUTOFF_MONTH = {
+    "Q1_18": "2018-12",
+    "Q3_18": "2018-12",
+    "Q1_22": "2022-12",
+    "Q3_22": "2022-12",
+}
+
+MODEL_COMPLEXITY_RANK = {
+    "fs_linear_ridge": 1,
+    "fs_causal_ewma_ridge": 2,
+    "fs_causal_residual_gru": 3,
+    "fs_causal_residual_transformer": 4,
+}
+MODEL_GRADING_COST_RULE = "lexicographic_model_complexity_then_feature_count_excluding_collection_cost"
+
+FORBIDDEN_PREDICTOR_COLS = frozenset({
+    "is_TW",
+    "is_tw",
+    "jurisdiction_exchange",
+    "home_economy_iso2",
+    "sampling_stratum_id",
+    "model_stratum_id_2018_hist",
+    "model_stratum_id_2022_hist",
+    "entity_id",
+    "side",
+    "train_cv_fold",
+    "y_high",
+    "y_low",
+    "m_direction",
+    "w_gap",
+})
+
+SINGLE_MARKET_FIRM_COLS = frozenset({
+    "twse_div_yield_pct",
+    "operating_margin",
+    "roa",
+    "roe",
+    "gross_profitability",
+    "ebitda_margin",
+    "capex_to_assets",
+    "debt_to_assets",
+    "debt_ex_op_lease_to_assets_ex_rou",
+    "net_debt_to_assets",
+    "interest_coverage",
+    "current_ratio",
+    "cash_to_assets",
+    "fcf_to_assets",
+    "accruals_to_assets",
+    "asset_turnover",
+    "rd_to_assets",
+    "asset_growth_12m",
+    "revenue_growth_12m",
+    "fcf_yield",
+    "buyback_yield",
+    "total_shareholder_yield",
+    "real_2025_usd_public_float",
+    "expected_volatility",
+    "trailing_12m_8k_count",
+})
+
+# Suite 10C documented high-leakage country-specific annual/credit series banned from pooled nonlinear sequence inputs
+SUITE10C_HIGH_FINGERPRINT_MACRO_COLS = frozenset({
+    "imf_real_gdp_growth",
+    "imf_gov_revenue_gdp",
+    "imf_gov_balance_gdp",
+    "imf_gov_debt_gdp",
+    "imf_current_account_gdp",
+    "imf_cpi_annual_pct",
+    "imf_unemp_rate",
+    "imf_gdp_per_capita_usd",
+    "imf_gdp_per_capita_ppp",
+    "imf_gdp_per_capita_yoy_pct",
+    "home_credit_spread",
+})
+
+# Primary AI candidate pool: strictly shared TW+US firm/entry + Suite 10C zero-leakage global macros + higher-freq macros gated by fold-internal AUC check
+DEFAULT_ALL_CAUSAL_SHARED_POOL = (
+    "lag1_w_gap",
+    "lag1_m_direction",
+    "real_2025_usd_mcap_fx",
+    "real_2025_usd_dollar_volume",
+    "book_to_market",
+    "earnings_yield",
+    "trailing_12m_div_yield",
+    "share_issuance_12m",
+    "ecb_ciss_monthly",
+    "epu_global_index",
+    "gpr_global_index",
+    "wg_svar",
+    "wg_baa_aaa_spread",
+    "shiller_cape",
+    "imf_pcps_energy_12m_pct",
+    "home_m2_12m_pct",
+    "home_yield_curve",
+)
+
+# Companion strict zero-price / zero-lag shared pool for direct apples-to-apples comparison against Cell 46
+DEFAULT_NON_PRICE_SHARED_POOL = (
+    "share_issuance_12m",
+    "ecb_ciss_monthly",
+    "epu_global_index",
+    "gpr_global_index",
+    "wg_baa_aaa_spread",
+    "imf_pcps_energy_12m_pct",
+    "home_m2_12m_pct",
+    "home_yield_curve",
+    "home_10y_yield",
+    "home_cb_balance_sheet_12m_pct",
+)
+
+DEFAULT_SEQ_LEN = 6
+DEFAULT_GAP_DECAY = 0.5
+DEFAULT_HIDDEN_DIM = 8
+DEFAULT_MAX_SELECTED_FEATURES = 8
+DEFAULT_MAX_SINGLE_COL_IS_TW_AUC = 0.70
+DEFAULT_MIN_STEP_GAIN = 0.0005
+DEFAULT_RIDGE_L2_GRID = (1.0, 10.0, 100.0, 500.0, 2000.0)
+DEFAULT_SEQ_L2_GRID = (1e-2, 1e-1, 1.0)
+LOG_SCALE_L2_PRIOR = 1e-4
+MAX_SEQ_ROWS_GUARD = 60_000
+MAX_SEQ_LEN_GUARD = 24
+MAX_POOL_FEATURES_GUARD = 64
+
+
+def compute_model_grading_cost_rank(topology, feature_count):
+    """Returns student-locked G1-19 model-grading parsimony key ordered lexicographically (model_complexity -> feature_count), explicitly excluding data collection cost. Pure function."""
+    topo = str(topology).strip()
+    if topo not in MODEL_COMPLEXITY_RANK:
+        raise ValueError(f"Unknown topology {topology!r}; expected one of {sorted(MODEL_COMPLEXITY_RANK)}")
+    f_cnt = int(feature_count)
+    if f_cnt < 1:
+        raise ValueError(f"feature_count must be >= 1, got {feature_count}")
+    c_rank = int(MODEL_COMPLEXITY_RANK[topo])
+    return {
+        "topology": topo,
+        "model_complexity_rank": c_rank,
+        "feature_count": f_cnt,
+        "cost_rank": float(c_rank),
+        "n_families_slot": f_cnt,
+        "lexicographic_key": [c_rank, f_cnt],
+        "collection_cost_included": False,
+        "rule": MODEL_GRADING_COST_RULE,
+    }
+
+
+def validate_ai_candidate_pool(
+    feature_columns,
+    *,
+    pooled_cross_market=True,
+    allow_suite10c_annual_imf=False,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+):
+    """Validates candidate pool columns strictly against Governance §3.5 anti-jurisdiction, D2 collinearity, and Suite 10C purity rules. Pure function."""
+    cols = [str(c).strip() for c in feature_columns if str(c).strip()]
+    if not cols:
+        raise ValueError("Refused: candidate feature pool must be non-empty")
+    if len(set(cols)) != len(cols):
+        raise ValueError("Refused: duplicate columns in candidate feature pool")
+    if len(cols) > MAX_POOL_FEATURES_GUARD:
+        raise ValueError(f"Refused: candidate pool size {len(cols)} exceeds MAX_POOL_FEATURES_GUARD={MAX_POOL_FEATURES_GUARD}")
+
+    common_schema = set(ALIGNED_TIER1_COLUMNS) & set(ALIGNED_TIER2_COLUMNS)
+    for col in cols:
+        if col in FORBIDDEN_PREDICTOR_COLS or col in NON_FEATURE_ALIGNED_COLS:
+            raise LockViolationError(
+                f"Refused: column {col!r} is forbidden as a model predictor under Governance §3.5 / anti-leakage locks"
+            )
+        if col in CATEGORICAL_CODE_COLS:
+            raise ValueError(f"Refused: categorical column {col!r} is excluded from continuous sequence inputs")
+        if col not in common_schema:
+            raise ValueError(f"Refused: column {col!r} is not present in both canonical Tier 1 and Tier 2 schemas")
+        if pooled_cross_market and (col in SINGLE_ECONOMY_MACRO_COLS or col in SINGLE_MARKET_FIRM_COLS):
+            raise LockViolationError(
+                f"Refused: single-market column {col!r} leaks jurisdiction in pooled cross-market mode"
+            )
+        if pooled_cross_market and (not allow_suite10c_annual_imf) and col in SUITE10C_HIGH_FINGERPRINT_MACRO_COLS:
+            raise LockViolationError(
+                f"Refused: Suite 10C high-fingerprint column {col!r} (CS HGB is_TW AUC 0.924-0.973) is banned in strict §3.5 pooled nonlinear sequence models"
+            )
+        if enforce_no_prior_prices and col in PRIOR_PRICE_LAG_COLS:
+            raise ValueError(f"Refused: prior-price lag column {col!r} violates enforce_no_prior_prices=True")
+        if enforce_no_price_containing and col in PRICE_CONTAINING_COLS:
+            raise ValueError(f"Refused: price-containing column {col!r} violates enforce_no_price_containing=True")
+
+    col_set = set(cols)
+    if H4_SENSITIVITY_ONLY_COLS.intersection(col_set) and (
+        "home_10y_yield" in col_set and "home_yield_curve" in col_set
+    ):
+        raise ValueError(
+            "Refused: H4/D2 exact collinearity violation — never stack home_short_rate with (home_10y_yield, home_yield_curve)"
+        )
+    return tuple(cols)
+
+
+def _sigmoid_stable(x, np):
+    """Numerically stable logistic sigmoid. Pure function."""
+    return 1.0 / (1.0 + np.exp(-np.clip(x, -40.0, 40.0)))
+
+
+def build_causal_company_sequences(
+    X_rows,
+    entity_ids,
+    month_ints,
+    *,
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    history_X=None,
+    history_entity_ids=None,
+    history_month_ints=None,
+    history_max_allowed_month_int=None,
+    np=None,
+):
+    """Constructs strictly causal, per-company lookback sequences `(N, L, D)` with explicit padding masks and calendar-gap decay factors without ever leaking future months or crossing entities. Pure function.
+
+    When `history_*` is None, each row `i` attends ONLY to rows of the same `entity_id` in `X_rows` with `month_int <= month_ints[i]` (chronologically sorted; current row `i` always occupies step `L - 1`).
+    When `history_*` is provided (e.g., for test rows in `TB` or cross-cutoff `Q3` using prior strictly causal history), each target row `i` may also look back at strictly earlier causal rows of the same `entity_id` from `history_*` satisfying `m_hist < month_ints[i]` (and `<= history_max_allowed_month_int` if given).
+    """
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    L = int(seq_len)
+    if L < 1 or L > MAX_SEQ_LEN_GUARD:
+        raise ValueError(f"seq_len must be in [1, {MAX_SEQ_LEN_GUARD}], got {seq_len}")
+    g_dec = float(gap_decay)
+    if not (0.0 <= g_dec <= 1.0):
+        raise ValueError(f"gap_decay must lie in [0, 1], got {gap_decay}")
+
+    X_a = np.asarray(X_rows, dtype=np.float64)
+    if X_a.ndim != 2:
+        raise ValueError(f"X_rows must be 2D, got shape {X_a.shape}")
+    n, d = X_a.shape
+    if n > MAX_SEQ_ROWS_GUARD:
+        raise ValueError(f"Row count {n} exceeds MAX_SEQ_ROWS_GUARD={MAX_SEQ_ROWS_GUARD}")
+    eids = [str(e) for e in entity_ids]
+    m_ints = [int(m) for m in month_ints]
+    if len(eids) != n or len(m_ints) != n:
+        raise ValueError("entity_ids and month_ints length must match X_rows")
+
+    # Build per-entity chronologically sorted causal lookup pools
+    hist_by_eid = {}
+    if history_X is not None and history_entity_ids is not None and history_month_ints is not None:
+        H_a = np.asarray(history_X, dtype=np.float64)
+        if H_a.ndim != 2 or H_a.shape[1] != d:
+            raise ValueError(f"history_X feature width {H_a.shape} must match X_rows width {d}")
+        for h_i, (he, hm) in enumerate(zip(history_entity_ids, history_month_ints)):
+            hm_i = int(hm)
+            if history_max_allowed_month_int is not None and hm_i > int(history_max_allowed_month_int):
+                continue
+            hist_by_eid.setdefault(str(he), {})[hm_i] = H_a[h_i]
+
+    # Map rows by entity and month (within target block, strictly causal <= month_i)
+    own_by_eid = {}
+    for idx in range(n):
+        own_by_eid.setdefault(eids[idx], []).append((m_ints[idx], idx))
+    for eid in own_by_eid:
+        own_by_eid[eid].sort(key=lambda t: (t[0], t[1]))
+
+    X_seq = np.zeros((n, L, d), dtype=np.float64)
+    M_seq = np.zeros((n, L), dtype=np.float64)
+    G_seq = np.zeros((n, L), dtype=np.float64)
+
+    for eid, pairs in own_by_eid.items():
+        # Merge strictly earlier external history months + current block months into ordered timeline
+        ext_map = hist_by_eid.get(eid, {})
+        ext_items = sorted((m, vec) for m, vec in ext_map.items())
+        timeline_months = []
+        timeline_vecs = []
+        ext_ptr = 0
+        for cur_m, cur_idx in pairs:
+            while ext_ptr < len(ext_items) and ext_items[ext_ptr][0] < cur_m:
+                if not timeline_months or ext_items[ext_ptr][0] > timeline_months[-1]:
+                    timeline_months.append(ext_items[ext_ptr][0])
+                    timeline_vecs.append(ext_items[ext_ptr][1])
+                ext_ptr += 1
+            # Append current observation (strictly causal: current row sits at right edge L - 1)
+            win_months = []
+            win_vecs = []
+            # Collect up to L - 1 strictly earlier causal entries from timeline
+            for k_back in range(len(timeline_months) - 1, -1, -1):
+                if timeline_months[k_back] < cur_m:
+                    win_months.append(timeline_months[k_back])
+                    win_vecs.append(timeline_vecs[k_back])
+                    if len(win_months) >= L - 1:
+                        break
+            win_months.reverse()
+            win_vecs.reverse()
+            win_months.append(cur_m)
+            win_vecs.append(X_a[cur_idx])
+
+            k_len = len(win_months)
+            offset = L - k_len
+            for pos in range(k_len):
+                slot = offset + pos
+                X_seq[cur_idx, slot, :] = win_vecs[pos]
+                M_seq[cur_idx, slot] = 1.0
+                if pos > 0:
+                    dt = max(1, win_months[pos] - win_months[pos - 1])
+                    G_seq[cur_idx, slot] = g_dec ** (dt - 1)
+                else:
+                    G_seq[cur_idx, slot] = 0.0
+
+            if not timeline_months or cur_m > timeline_months[-1]:
+                timeline_months.append(cur_m)
+                timeline_vecs.append(X_a[cur_idx])
+            elif cur_m == timeline_months[-1]:
+                timeline_vecs[-1] = X_a[cur_idx]
+
+    return {
+        "X_seq": X_seq,
+        "M_seq": M_seq,
+        "G_seq": G_seq,
+        "seq_len": L,
+        "gap_decay": g_dec,
+    }
+
+
+def compute_causal_ewma_features(seq_bundle, *, alphas=(0.50, 0.15), np=None):
+    """Computes strictly causal gap-aware multi-scale Exponentially Weighted Moving Average summaries `[X_t, EWMA_fast, EWMA_slow]` from `seq_bundle`. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    X_seq = seq_bundle["X_seq"]
+    M_seq = seq_bundle["M_seq"]
+    G_seq = seq_bundle["G_seq"]
+    n, L, d = X_seq.shape
+    parts = [X_seq[:, -1, :]]
+    for alpha in alphas:
+        a = float(alpha)
+        state = np.zeros((n, d), dtype=np.float64)
+        has_prev = np.zeros((n, 1), dtype=np.float64)
+        for k in range(L):
+            mk = M_seq[:, k : k + 1]
+            gk = G_seq[:, k : k + 1]
+            eff_retain = (1.0 - a) * gk
+            decayed = state * eff_retain
+            updated = np.where(has_prev > 0.5, a * X_seq[:, k, :] + (1.0 - a) * decayed, X_seq[:, k, :])
+            state = mk * updated + (1.0 - mk) * state
+            has_prev = np.maximum(has_prev, mk)
+        parts.append(state)
+    return np.concatenate(parts, axis=1)
+
+
+def _unpack_gru_params(theta, *, d_in, hidden_dim, include_log_scales=True):
+    """Unpacks flat parameter vector for `fs_causal_residual_gru` (`W_lin, b_lin, W_u, U_u, b_u, W_r, U_r, b_r, W_c, U_c, b_c, W_out[, log_s_m, log_s_z]`). Pure function."""
+    idx = 0
+    W_lin = theta[idx : idx + d_in * 2].reshape(d_in, 2); idx += d_in * 2
+    b_lin = theta[idx : idx + 2]; idx += 2
+    W_u = theta[idx : idx + d_in * hidden_dim].reshape(d_in, hidden_dim); idx += d_in * hidden_dim
+    U_u = theta[idx : idx + hidden_dim * hidden_dim].reshape(hidden_dim, hidden_dim); idx += hidden_dim * hidden_dim
+    b_u = theta[idx : idx + hidden_dim]; idx += hidden_dim
+    W_r = theta[idx : idx + d_in * hidden_dim].reshape(d_in, hidden_dim); idx += d_in * hidden_dim
+    U_r = theta[idx : idx + hidden_dim * hidden_dim].reshape(hidden_dim, hidden_dim); idx += hidden_dim * hidden_dim
+    b_r = theta[idx : idx + hidden_dim]; idx += hidden_dim
+    W_c = theta[idx : idx + d_in * hidden_dim].reshape(d_in, hidden_dim); idx += d_in * hidden_dim
+    U_c = theta[idx : idx + hidden_dim * hidden_dim].reshape(hidden_dim, hidden_dim); idx += hidden_dim * hidden_dim
+    b_c = theta[idx : idx + hidden_dim]; idx += hidden_dim
+    W_out = theta[idx : idx + hidden_dim * 2].reshape(hidden_dim, 2); idx += hidden_dim * 2
+    p = {
+        "W_lin": W_lin, "b_lin": b_lin,
+        "W_u": W_u, "U_u": U_u, "b_u": b_u,
+        "W_r": W_r, "U_r": U_r, "b_r": b_r,
+        "W_c": W_c, "U_c": U_c, "b_c": b_c,
+        "W_out": W_out,
+    }
+    if include_log_scales:
+        p["log_s_m"] = float(theta[idx])
+        p["log_s_z"] = float(theta[idx + 1])
+        idx += 2
+    return p, idx
+
+
+def _unpack_transformer_params(theta, *, d_in, d_model, seq_len, include_log_scales=True):
+    """Unpacks flat parameter vector for `fs_causal_residual_transformer` (linear skip + causal single-head scaled dot-product self-attention with learnable lag bias). Pure function."""
+    idx = 0
+    W_lin = theta[idx : idx + d_in * 2].reshape(d_in, 2); idx += d_in * 2
+    b_lin = theta[idx : idx + 2]; idx += 2
+    W_emb = theta[idx : idx + d_in * d_model].reshape(d_in, d_model); idx += d_in * d_model
+    b_emb = theta[idx : idx + d_model]; idx += d_model
+    W_Q = theta[idx : idx + d_model * d_model].reshape(d_model, d_model); idx += d_model * d_model
+    W_K = theta[idx : idx + d_model * d_model].reshape(d_model, d_model); idx += d_model * d_model
+    W_V = theta[idx : idx + d_model * d_model].reshape(d_model, d_model); idx += d_model * d_model
+    lag_bias = theta[idx : idx + seq_len]; idx += seq_len
+    W_O = theta[idx : idx + d_model * d_model].reshape(d_model, d_model); idx += d_model * d_model
+    b_O = theta[idx : idx + d_model]; idx += d_model
+    W_out = theta[idx : idx + d_model * 2].reshape(d_model, 2); idx += d_model * 2
+    p = {
+        "W_lin": W_lin, "b_lin": b_lin,
+        "W_emb": W_emb, "b_emb": b_emb,
+        "W_Q": W_Q, "W_K": W_K, "W_V": W_V,
+        "lag_bias": lag_bias,
+        "W_O": W_O, "b_O": b_O, "W_out": W_out,
+    }
+    if include_log_scales:
+        p["log_s_m"] = float(theta[idx])
+        p["log_s_z"] = float(theta[idx + 1])
+        idx += 2
+    return p, idx
+
+
+def _compute_option2a_loss_and_dY(Y_hat, Y_std, target_weights, *, log_s_m, log_s_z, fixed_m_df, loss_mode, np):
+    """Computes exact data loss and `dL/dY_hat` (+ `dL/d(log_s_m, log_s_z)` for `option2a_mle`). Pure function."""
+    err = Y_hat - Y_std
+    w_t = np.asarray(target_weights, dtype=np.float64)
+    if loss_mode == "option2a_mle":
+        nu = float(fixed_m_df)
+        sm2 = math.exp(2.0 * float(log_s_m))
+        sz2 = math.exp(2.0 * float(log_s_z))
+        rm = err[:, 0]
+        rz = err[:, 1]
+        wm = w_t[:, 0]
+        wz = w_t[:, 1]
+        rm2 = rm * rm
+        rz2 = rz * rz
+        denom_m = nu * sm2 + rm2
+        nll_m = float(np.sum(wm * (log_s_m + 0.5 * (nu + 1.0) * np.log(1.0 + rm2 / (nu * sm2)))))
+        nll_z = float(np.sum(wz * (log_s_z + 0.5 * rz2 / sz2)))
+        prior_ls = float(LOG_SCALE_L2_PRIOR) * (log_s_m * log_s_m + log_s_z * log_s_z)
+        dY = np.column_stack([wm * ((nu + 1.0) * rm / denom_m), wz * (rz / sz2)])
+        d_ls_m = float(np.sum(wm * (1.0 - ((nu + 1.0) * rm2) / denom_m))) + 2.0 * float(LOG_SCALE_L2_PRIOR) * log_s_m
+        d_ls_z = float(np.sum(wz * (1.0 - rz2 / sz2))) + 2.0 * float(LOG_SCALE_L2_PRIOR) * log_s_z
+        return nll_m + nll_z + prior_ls, dY, np.array([d_ls_m, d_ls_z], dtype=np.float64)
+    if loss_mode == "gaussian_mse":
+        return 0.5 * float(np.sum(w_t * err * err)), w_t * err, None
+    raise ValueError(f"Unknown loss_mode {loss_mode!r}")
+
+
+def gru_forward_and_cache(theta, X_seq, M_seq, G_seq, *, hidden_dim, include_log_scales=True, np):
+    """Vectorized forward pass of gap-aware Causal Residual GRU (`Y_hat = X_t @ W_lin + b_lin + h_{L-1} @ W_out`). Pure function."""
+    n, L, d_in = X_seq.shape
+    p, _ = _unpack_gru_params(theta, d_in=d_in, hidden_dim=hidden_dim, include_log_scales=include_log_scales)
+    h = np.zeros((n, hidden_dim), dtype=np.float64)
+    steps = []
+    for k in range(L):
+        xk = X_seq[:, k, :]
+        mk = M_seq[:, k : k + 1]
+        gk = G_seq[:, k : k + 1]
+        h_prev = h
+        h_tilde = h_prev * gk
+        u_k = _sigmoid_stable(xk @ p["W_u"] + h_tilde @ p["U_u"] + p["b_u"][None, :], np)
+        r_k = _sigmoid_stable(xk @ p["W_r"] + h_tilde @ p["U_r"] + p["b_r"][None, :], np)
+        rh = r_k * h_tilde
+        c_k = np.tanh(xk @ p["W_c"] + rh @ p["U_c"] + p["b_c"][None, :])
+        h_cand = (1.0 - u_k) * h_tilde + u_k * c_k
+        h = mk * h_cand + (1.0 - mk) * h_prev
+        steps.append({"xk": xk, "mk": mk, "gk": gk, "h_tilde": h_tilde, "u": u_k, "r": r_k, "rh": rh, "c": c_k})
+    Y_hat = X_seq[:, -1, :] @ p["W_lin"] + p["b_lin"][None, :] + h @ p["W_out"]
+    return Y_hat, {"h_final": h, "steps": steps}, p
+
+
+def gru_loss_and_grad(
+    theta,
+    X_seq,
+    M_seq,
+    G_seq,
+    Y_std,
+    target_weights,
+    *,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    loss_mode="option2a_mle",
+    fixed_m_df=5.0,
+    l2_weight_decay=1e-1,
+    l2_lin_decay=1e-2,
+    np=None,
+):
+    """Exact regularized Option 2A MLE / MSE objective and analytical BPTT gradient for `fs_causal_residual_gru`. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    use_mle = loss_mode == "option2a_mle"
+    n, L, d_in = X_seq.shape
+    Y_hat, cache, p = gru_forward_and_cache(
+        theta, X_seq, M_seq, G_seq, hidden_dim=hidden_dim, include_log_scales=use_mle, np=np
+    )
+    data_loss, dY, scale_tail = _compute_option2a_loss_and_dY(
+        Y_hat,
+        Y_std,
+        target_weights,
+        log_s_m=p.get("log_s_m", 0.0),
+        log_s_z=p.get("log_s_z", 0.0),
+        fixed_m_df=fixed_m_df,
+        loss_mode=loss_mode,
+        np=np,
+    )
+    seq_weight_keys = ("W_u", "U_u", "W_r", "U_r", "W_c", "U_c", "W_out")
+    reg_loss = 0.5 * float(l2_lin_decay) * float(np.sum(p["W_lin"] ** 2)) + 0.5 * float(l2_weight_decay) * sum(
+        float(np.sum(p[k] ** 2)) for k in seq_weight_keys
+    )
+
+    dW_lin = X_seq[:, -1, :].T @ dY + float(l2_lin_decay) * p["W_lin"]
+    db_lin = np.sum(dY, axis=0)
+    dW_out = cache["h_final"].T @ dY + float(l2_weight_decay) * p["W_out"]
+    dh = dY @ p["W_out"].T
+
+    dW_u = np.zeros_like(p["W_u"]); dU_u = np.zeros_like(p["U_u"]); db_u = np.zeros_like(p["b_u"])
+    dW_r = np.zeros_like(p["W_r"]); dU_r = np.zeros_like(p["U_r"]); db_r = np.zeros_like(p["b_r"])
+    dW_c = np.zeros_like(p["W_c"]); dU_c = np.zeros_like(p["U_c"]); db_c = np.zeros_like(p["b_c"])
+
+    for k in range(L - 1, -1, -1):
+        st = cache["steps"][k]
+        dh_act = dh * st["mk"]
+        dh_pass = dh * (1.0 - st["mk"])
+        dc = dh_act * st["u"]
+        dpre_c = dc * (1.0 - st["c"] * st["c"])
+        du = dh_act * (st["c"] - st["h_tilde"])
+        dpre_u = du * st["u"] * (1.0 - st["u"])
+        drh = dpre_c @ p["U_c"].T
+        dr = drh * st["h_tilde"]
+        dpre_r = dr * st["r"] * (1.0 - st["r"])
+
+        dW_c += st["xk"].T @ dpre_c
+        dU_c += st["rh"].T @ dpre_c
+        db_c += np.sum(dpre_c, axis=0)
+        dW_r += st["xk"].T @ dpre_r
+        dU_r += st["h_tilde"].T @ dpre_r
+        db_r += np.sum(dpre_r, axis=0)
+        dW_u += st["xk"].T @ dpre_u
+        dU_u += st["h_tilde"].T @ dpre_u
+        db_u += np.sum(dpre_u, axis=0)
+
+        dh_tilde = dh_act * (1.0 - st["u"]) + dpre_u @ p["U_u"].T + dpre_r @ p["U_r"].T + drh * st["r"]
+        dh = dh_pass + dh_tilde * st["gk"]
+
+    dW_u += float(l2_weight_decay) * p["W_u"]; dU_u += float(l2_weight_decay) * p["U_u"]
+    dW_r += float(l2_weight_decay) * p["W_r"]; dU_r += float(l2_weight_decay) * p["U_r"]
+    dW_c += float(l2_weight_decay) * p["W_c"]; dU_c += float(l2_weight_decay) * p["U_c"]
+
+    parts = [
+        dW_lin.ravel(), db_lin.ravel(),
+        dW_u.ravel(), dU_u.ravel(), db_u.ravel(),
+        dW_r.ravel(), dU_r.ravel(), db_r.ravel(),
+        dW_c.ravel(), dU_c.ravel(), db_c.ravel(),
+        dW_out.ravel(),
+    ]
+    if scale_tail is not None:
+        parts.append(scale_tail)
+    return float(data_loss + reg_loss), np.concatenate(parts).astype(np.float64)
+
+
+def transformer_forward_and_cache(theta, X_seq, M_seq, *, d_model, include_log_scales=True, np):
+    """Vectorized forward pass of compact Causal Masked Single-Head Self-Attention Residual Transformer. Pure function."""
+    n, L, d_in = X_seq.shape
+    p, _ = _unpack_transformer_params(theta, d_in=d_in, d_model=d_model, seq_len=L, include_log_scales=include_log_scales)
+    inv_sqrt_d = 1.0 / math.sqrt(float(d_model))
+
+    E = np.tanh(X_seq @ p["W_emb"] + p["b_emb"][None, None, :])  # (N, L, d)
+    q = E[:, -1, :] @ p["W_Q"]                                   # (N, d)
+    K = E @ p["W_K"]                                             # (N, L, d)
+    V = E @ p["W_V"]                                             # (N, L, d)
+    logits = np.einsum("nd,nld->nl", q, K) * inv_sqrt_d + p["lag_bias"][None, :]
+    valid_m = M_seq > 0.5
+    logits_masked = np.where(valid_m, logits, -1e9)
+    l_max = np.max(logits_masked, axis=1, keepdims=True)
+    exp_l = np.where(valid_m, np.exp(np.clip(logits_masked - l_max, -60.0, 0.0)), 0.0)
+    attn = exp_l / np.maximum(np.sum(exp_l, axis=1, keepdims=True), 1e-12)  # (N, L)
+    ctx = np.einsum("nl,nld->nd", attn, V)                                   # (N, d)
+    z_att = np.tanh(ctx @ p["W_O"] + p["b_O"][None, :])                      # (N, d)
+    Y_hat = X_seq[:, -1, :] @ p["W_lin"] + p["b_lin"][None, :] + z_att @ p["W_out"]
+    return Y_hat, {"E": E, "q": q, "K": K, "V": V, "attn": attn, "ctx": ctx, "z_att": z_att, "inv_sqrt_d": inv_sqrt_d}, p
+
+
+def transformer_loss_and_grad(
+    theta,
+    X_seq,
+    M_seq,
+    Y_std,
+    target_weights,
+    *,
+    d_model=DEFAULT_HIDDEN_DIM,
+    loss_mode="option2a_mle",
+    fixed_m_df=5.0,
+    l2_weight_decay=1e-1,
+    l2_lin_decay=1e-2,
+    np=None,
+):
+    """Exact regularized Option 2A MLE / MSE objective and analytical gradient for `fs_causal_residual_transformer`. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    use_mle = loss_mode == "option2a_mle"
+    n, L, d_in = X_seq.shape
+    Y_hat, cache, p = transformer_forward_and_cache(
+        theta, X_seq, M_seq, d_model=d_model, include_log_scales=use_mle, np=np
+    )
+    data_loss, dY, scale_tail = _compute_option2a_loss_and_dY(
+        Y_hat,
+        Y_std,
+        target_weights,
+        log_s_m=p.get("log_s_m", 0.0),
+        log_s_z=p.get("log_s_z", 0.0),
+        fixed_m_df=fixed_m_df,
+        loss_mode=loss_mode,
+        np=np,
+    )
+    att_weight_keys = ("W_emb", "W_Q", "W_K", "W_V", "W_O", "W_out")
+    reg_loss = 0.5 * float(l2_lin_decay) * float(np.sum(p["W_lin"] ** 2)) + 0.5 * float(l2_weight_decay) * (
+        sum(float(np.sum(p[k] ** 2)) for k in att_weight_keys) + float(np.sum(p["lag_bias"] ** 2))
+    )
+
+    dW_lin = X_seq[:, -1, :].T @ dY + float(l2_lin_decay) * p["W_lin"]
+    db_lin = np.sum(dY, axis=0)
+    dW_out = cache["z_att"].T @ dY + float(l2_weight_decay) * p["W_out"]
+    dz_att = dY @ p["W_out"].T
+    dpre_O = dz_att * (1.0 - cache["z_att"] * cache["z_att"])
+    dW_O = cache["ctx"].T @ dpre_O + float(l2_weight_decay) * p["W_O"]
+    db_O = np.sum(dpre_O, axis=0)
+    dctx = dpre_O @ p["W_O"].T
+
+    dattn = np.einsum("nd,nld->nl", dctx, cache["V"])
+    dV = cache["attn"][:, :, None] * dctx[:, None, :]
+    dot_da = np.sum(cache["attn"] * dattn, axis=1, keepdims=True)
+    dlogits = cache["attn"] * (dattn - dot_da)
+    dlag_bias = np.sum(dlogits, axis=0) + float(l2_weight_decay) * p["lag_bias"]
+
+    scale = cache["inv_sqrt_d"]
+    dq = np.einsum("nl,nld->nd", dlogits, cache["K"]) * scale
+    dK = (dlogits[:, :, None] * cache["q"][:, None, :]) * scale
+
+    E = cache["E"]
+    dW_Q = E[:, -1, :].T @ dq + float(l2_weight_decay) * p["W_Q"]
+    dW_K = np.einsum("nla,nlb->ab", E, dK) + float(l2_weight_decay) * p["W_K"]
+    dW_V = np.einsum("nla,nlb->ab", E, dV) + float(l2_weight_decay) * p["W_V"]
+    dE = dK @ p["W_K"].T + dV @ p["W_V"].T
+    dE[:, -1, :] += dq @ p["W_Q"].T
+
+    dpre_E = dE * (1.0 - E * E)
+    dW_emb = np.einsum("nla,nlb->ab", X_seq, dpre_E) + float(l2_weight_decay) * p["W_emb"]
+    db_emb = np.sum(dpre_E, axis=(0, 1))
+
+    parts = [
+        dW_lin.ravel(), db_lin.ravel(),
+        dW_emb.ravel(), db_emb.ravel(),
+        dW_Q.ravel(), dW_K.ravel(), dW_V.ravel(),
+        dlag_bias.ravel(),
+        dW_O.ravel(), db_O.ravel(),
+        dW_out.ravel(),
+    ]
+    if scale_tail is not None:
+        parts.append(scale_tail)
+    return float(data_loss + reg_loss), np.concatenate(parts).astype(np.float64)
+
+
+def fit_sequence_residual_model(
+    seq_tr,
+    m_tr,
+    w_tr,
+    *,
+    topology="fs_causal_residual_gru",
+    ne_skip_tr=None,
+    loss_mode="option2a_mle",
+    fixed_m_df=5.0,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    l2_weight_decay=1e-1,
+    l2_lin_decay=1e-2,
+    ne_skip_ridge=10.0,
+    maxiter=150,
+    seed=20261219,
+    np=None,
+    sp_opt=None,
+):
+    """Fits `fs_causal_residual_gru` or `fs_causal_residual_transformer` + locked NL-H2 linear-skip via deterministic L-BFGS-B on exact Option 2A MLE NLL. Pure function."""
+    if np is None or sp_opt is None:
+        np, _, sp_opt, _ = _require_scientific_stack()
+    if topology not in ("fs_causal_residual_gru", "fs_causal_residual_transformer"):
+        raise ValueError(f"Unsupported sequence topology {topology!r}")
+    use_mle = loss_mode == "option2a_mle"
+
+    X_seq = seq_tr["X_seq"]
+    M_seq = seq_tr["M_seq"]
+    G_seq = seq_tr["G_seq"]
+    n, L, d_in = X_seq.shape
+    m_a = np.asarray(m_tr, dtype=np.float64).ravel()
+    w_a = np.asarray(w_tr, dtype=np.float64).ravel()
+    pos_mask = np.isfinite(w_a) & (w_a > 0.0)
+    if int(np.sum(pos_mask)) < 5:
+        raise ValueError("Insufficient w > 0 rows to fit Hurdle-LogNormal z = ln(w) head")
+    z_a = np.where(pos_mask, np.log(np.where(pos_mask, w_a, 1.0)), 0.0)
+
+    mu_m = float(np.mean(m_a))
+    sd_m = max(float(np.std(m_a)), 1e-6)
+    mu_z = float(np.mean(z_a[pos_mask]))
+    sd_z = max(float(np.std(z_a[pos_mask])), 1e-6)
+
+    Y_std = np.column_stack([(m_a - mu_m) / sd_m, np.where(pos_mask, (z_a - mu_z) / sd_z, 0.0)])
+    target_weights = np.column_stack([
+        np.full(n, 1.0 / max(n, 1), dtype=np.float64),
+        np.where(pos_mask, 1.0 / max(int(np.sum(pos_mask)), 1), 0.0),
+    ])
+
+    rng = np.random.default_rng(int(seed))
+    H = int(hidden_dim)
+    s_in = math.sqrt(1.0 / max(d_in, 1)) * 0.25
+    s_h = math.sqrt(1.0 / max(H, 1)) * 0.25
+    if topology == "fs_causal_residual_gru":
+        init_parts = [
+            np.zeros(d_in * 2, dtype=np.float64),
+            np.zeros(2, dtype=np.float64),
+            rng.normal(0.0, s_in, size=d_in * H), rng.normal(0.0, s_h, size=H * H), np.full(H, -1.0, dtype=np.float64),
+            rng.normal(0.0, s_in, size=d_in * H), rng.normal(0.0, s_h, size=H * H), np.zeros(H, dtype=np.float64),
+            rng.normal(0.0, s_in, size=d_in * H), rng.normal(0.0, s_h, size=H * H), np.zeros(H, dtype=np.float64),
+            rng.normal(0.0, 0.05, size=H * 2),
+        ]
+    else:
+        init_parts = [
+            np.zeros(d_in * 2, dtype=np.float64),
+            np.zeros(2, dtype=np.float64),
+            rng.normal(0.0, s_in, size=d_in * H), np.zeros(H, dtype=np.float64),
+            rng.normal(0.0, s_h, size=H * H), rng.normal(0.0, s_h, size=H * H), rng.normal(0.0, s_h, size=H * H),
+            np.linspace(-0.2, 0.2, L, dtype=np.float64),
+            rng.normal(0.0, s_h, size=H * H), np.zeros(H, dtype=np.float64),
+            rng.normal(0.0, 0.05, size=H * 2),
+        ]
+    theta_nn0 = np.concatenate(init_parts).astype(np.float64)
+    n_nn_params = int(theta_nn0.size)
+    if use_mle:
+        theta0 = np.concatenate([theta_nn0, np.zeros(2, dtype=np.float64)])
+        bounds = [(None, None)] * n_nn_params + [(-5.0, 5.0), (-5.0, 5.0)]
+    else:
+        theta0 = theta_nn0
+        bounds = None
+
+    def _obj(th):
+        if topology == "fs_causal_residual_gru":
+            return gru_loss_and_grad(
+                th, X_seq, M_seq, G_seq, Y_std, target_weights,
+                hidden_dim=H, loss_mode=loss_mode, fixed_m_df=fixed_m_df,
+                l2_weight_decay=l2_weight_decay, l2_lin_decay=l2_lin_decay, np=np,
+            )
+        return transformer_loss_and_grad(
+            th, X_seq, M_seq, Y_std, target_weights,
+            d_model=H, loss_mode=loss_mode, fixed_m_df=fixed_m_df,
+            l2_weight_decay=l2_weight_decay, l2_lin_decay=l2_lin_decay, np=np,
+        )
+
+    opt_res = sp_opt.minimize(_obj, theta0, method="L-BFGS-B", jac=True, bounds=bounds, options={"maxiter": int(maxiter), "ftol": 1e-9})
+    theta_hat = np.asarray(opt_res.x, dtype=np.float64)
+
+    if topology == "fs_causal_residual_gru":
+        Y_std_tr, _, p_hat = gru_forward_and_cache(theta_hat, X_seq, M_seq, G_seq, hidden_dim=H, include_log_scales=use_mle, np=np)
+    else:
+        Y_std_tr, _, p_hat = transformer_forward_and_cache(theta_hat, X_seq, M_seq, d_model=H, include_log_scales=use_mle, np=np)
+
+    pred_m_tr = mu_m + sd_m * Y_std_tr[:, 0]
+    pred_z_tr = mu_z + sd_z * Y_std_tr[:, 1]
+
+    # Locked NL-H2 additive linear-skip for US-only negative earnings_yield branch `ne`
+    beta_ne_m = 0.0
+    beta_ne_z = 0.0
+    if ne_skip_tr is not None:
+        ne_a = np.where(np.isfinite(ne_skip_tr), np.asarray(ne_skip_tr, dtype=np.float64).ravel(), 0.0)
+        dm = float(np.sum(ne_a * ne_a)) + float(ne_skip_ridge)
+        if dm > 1e-12:
+            beta_ne_m = float(np.sum(ne_a * (m_a - pred_m_tr)) / dm)
+        ne_p = ne_a[pos_mask]
+        dz = float(np.sum(ne_p * ne_p)) + float(ne_skip_ridge)
+        if dz > 1e-12:
+            beta_ne_z = float(np.sum(ne_p * (z_a[pos_mask] - pred_z_tr[pos_mask])) / dz)
+
+    return {
+        "topology": str(topology),
+        "theta": theta_hat,
+        "d_in": int(d_in),
+        "seq_len": int(L),
+        "hidden_dim": H,
+        "loss_mode": str(loss_mode),
+        "fixed_m_df": float(fixed_m_df),
+        "l2_weight_decay": float(l2_weight_decay),
+        "mu_m": mu_m,
+        "sd_m": sd_m,
+        "mu_z": mu_z,
+        "sd_z": sd_z,
+        "beta_ne_m": beta_ne_m,
+        "beta_ne_z": beta_ne_z,
+        "mle_sigma_m": float(sd_m * math.exp(p_hat["log_s_m"])) if use_mle else None,
+        "mle_sigma_z": float(sd_z * math.exp(p_hat["log_s_z"])) if use_mle else None,
+        "n_params": int(theta_hat.size),
+        "optimizer_success": bool(opt_res.success),
+        "optimizer_nit": int(opt_res.nit),
+    }
+
+
+def predict_sequence_residual_model(model, seq_bundle, *, ne_skip=None, pred_z_clip=(-20.0, 20.0), np=None):
+    """Generates `(pred_m, pred_z = pred_ln_w)` predictions from a fitted Causal Residual GRU or Transformer. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    use_mle = model.get("loss_mode") == "option2a_mle"
+    if model["topology"] == "fs_causal_residual_gru":
+        Y_std, cache, p = gru_forward_and_cache(
+            model["theta"], seq_bundle["X_seq"], seq_bundle["M_seq"], seq_bundle["G_seq"],
+            hidden_dim=model["hidden_dim"], include_log_scales=use_mle, np=np,
+        )
+    else:
+        Y_std, cache, p = transformer_forward_and_cache(
+            model["theta"], seq_bundle["X_seq"], seq_bundle["M_seq"],
+            d_model=model["hidden_dim"], include_log_scales=use_mle, np=np,
+        )
+    pred_m = model["mu_m"] + model["sd_m"] * Y_std[:, 0]
+    pred_z = model["mu_z"] + model["sd_z"] * Y_std[:, 1]
+    if ne_skip is not None:
+        ne_a = np.where(np.isfinite(ne_skip), np.asarray(ne_skip, dtype=np.float64).ravel(), 0.0)
+        pred_m = pred_m + model["beta_ne_m"] * ne_a
+        pred_z = pred_z + model["beta_ne_z"] * ne_a
+    if pred_z_clip is not None:
+        pred_z = np.clip(pred_z, float(pred_z_clip[0]), float(pred_z_clip[1]))
+    return {"pred_m": pred_m, "pred_z": pred_z, "cache": cache, "params": p}
+
+
+def compute_sequence_input_gradient_attribution(model, seq_bundle, *, feature_names=None, np=None):
+    """Computes exact analytical input-lag gradients `d(m_hat)/d(X_seq)` and `d(z_hat)/d(X_seq)` per W6 Cell 57 interpretability guidance. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    pred = predict_sequence_residual_model(model, seq_bundle, pred_z_clip=None, np=np)
+    cache = pred["cache"]
+    p = pred["params"]
+    X_seq = seq_bundle["X_seq"]
+    n, L, d_in = X_seq.shape
+    grads = {}
+    for k_out, out_name, scale_k in ((0, "m_direction", model["sd_m"]), (1, "ln_w_gap", model["sd_z"])):
+        dY = np.zeros((n, 2), dtype=np.float64)
+        dY[:, k_out] = scale_k
+        dX = np.zeros((n, L, d_in), dtype=np.float64)
+        dX[:, -1, :] += dY @ p["W_lin"].T
+        if model["topology"] == "fs_causal_residual_gru":
+            dh = dY @ p["W_out"].T
+            for step in range(L - 1, -1, -1):
+                st = cache["steps"][step]
+                dh_act = dh * st["mk"]
+                dh_pass = dh * (1.0 - st["mk"])
+                dpre_c = (dh_act * st["u"]) * (1.0 - st["c"] * st["c"])
+                dpre_u = (dh_act * (st["c"] - st["h_tilde"])) * st["u"] * (1.0 - st["u"])
+                drh = dpre_c @ p["U_c"].T
+                dpre_r = (drh * st["h_tilde"]) * st["r"] * (1.0 - st["r"])
+                dX[:, step, :] += dpre_u @ p["W_u"].T + dpre_r @ p["W_r"].T + dpre_c @ p["W_c"].T
+                dh_tilde = dh_act * (1.0 - st["u"]) + dpre_u @ p["U_u"].T + dpre_r @ p["U_r"].T + drh * st["r"]
+                dh = dh_pass + dh_tilde * st["gk"]
+        else:
+            dz_att = dY @ p["W_out"].T
+            dpre_O = dz_att * (1.0 - cache["z_att"] * cache["z_att"])
+            dctx = dpre_O @ p["W_O"].T
+            dattn = np.einsum("nd,nld->nl", dctx, cache["V"])
+            dV = cache["attn"][:, :, None] * dctx[:, None, :]
+            dlogits = cache["attn"] * (dattn - np.sum(cache["attn"] * dattn, axis=1, keepdims=True))
+            dq = np.einsum("nl,nld->nd", dlogits, cache["K"]) * cache["inv_sqrt_d"]
+            dK = (dlogits[:, :, None] * cache["q"][:, None, :]) * cache["inv_sqrt_d"]
+            dE = dK @ p["W_K"].T + dV @ p["W_V"].T
+            dE[:, -1, :] += dq @ p["W_Q"].T
+            dpre_E = dE * (1.0 - cache["E"] * cache["E"])
+            dX += dpre_E @ p["W_emb"].T
+        grads[out_name] = dX
+
+    names = list(feature_names) if feature_names is not None else [f"f{j}" for j in range(d_in)]
+    feat_summary = []
+    for j, name in enumerate(names):
+        gm = grads["m_direction"][:, :, j]
+        gz = grads["ln_w_gap"][:, :, j]
+        feat_summary.append({
+            "feature": name,
+            "mean_abs_grad_m_current_step": float(np.mean(np.abs(gm[:, -1]))),
+            "mean_abs_grad_m_past_lags": float(np.mean(np.abs(gm[:, :-1]))) if L > 1 else 0.0,
+            "mean_abs_grad_ln_w_current_step": float(np.mean(np.abs(gz[:, -1]))),
+            "mean_abs_grad_ln_w_past_lags": float(np.mean(np.abs(gz[:, :-1]))) if L > 1 else 0.0,
+        })
+    feat_summary.sort(
+        key=lambda r: -(
+            r["mean_abs_grad_m_current_step"]
+            + r["mean_abs_grad_m_past_lags"]
+            + r["mean_abs_grad_ln_w_current_step"]
+            + r["mean_abs_grad_ln_w_past_lags"]
+        )
+    )
+    return {"grad_m_seq": grads["m_direction"], "grad_ln_w_seq": grads["ln_w_gap"], "feature_summary": feat_summary}
+
+
+def _fit_predict_ridge_core(X_tr, m_tr, w_tr, X_te, *, ne_skip_tr=None, ne_skip_te=None, l2_lambda=10.0, ne_skip_ridge=10.0, np=None):
+    """Closed-form regularized ridge on `(m, z = ln w)` plus locked NL-H2 additive linear-skip. Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    X_a = np.asarray(X_tr, dtype=np.float64)
+    X_e = np.asarray(X_te, dtype=np.float64)
+    m_a = np.asarray(m_tr, dtype=np.float64).ravel()
+    w_a = np.asarray(w_tr, dtype=np.float64).ravel()
+    p = X_a.shape[1]
+    pos_m = np.isfinite(w_a) & (w_a > 0.0)
+    z_a = np.where(pos_m, np.log(np.where(pos_m, w_a, 1.0)), 0.0)
+
+    def _solve(Xm, yv):
+        mu_x = np.mean(Xm, axis=0)
+        mu_y = float(np.mean(yv))
+        if p == 0:
+            return mu_y, np.zeros(0, dtype=np.float64), mu_x
+        Xc = Xm - mu_x[None, :]
+        beta = np.linalg.solve(Xc.T @ Xc + float(l2_lambda) * np.eye(p, dtype=np.float64), Xc.T @ (yv - mu_y))
+        return mu_y, beta, mu_x
+
+    mu_m, bm, mux_m = _solve(X_a, m_a)
+    mu_z, bz, mux_z = _solve(X_a[pos_m], z_a[pos_m])
+    pm_tr = mu_m + (X_a - mux_m[None, :]) @ bm
+    pz_tr = mu_z + (X_a - mux_z[None, :]) @ bz
+    pm_te = mu_m + (X_e - mux_m[None, :]) @ bm
+    pz_te = mu_z + (X_e - mux_z[None, :]) @ bz
+
+    if ne_skip_tr is not None:
+        ne_tr = np.where(np.isfinite(ne_skip_tr), np.asarray(ne_skip_tr, dtype=np.float64).ravel(), 0.0)
+        ne_te = np.where(np.isfinite(ne_skip_te), np.asarray(ne_skip_te, dtype=np.float64).ravel(), 0.0) if ne_skip_te is not None else np.zeros(X_e.shape[0], dtype=np.float64)
+        dm = float(np.sum(ne_tr * ne_tr)) + float(ne_skip_ridge)
+        bnm = float(np.sum(ne_tr * (m_a - pm_tr)) / dm) if dm > 1e-12 else 0.0
+        ne_p = ne_tr[pos_m]
+        dz = float(np.sum(ne_p * ne_p)) + float(ne_skip_ridge)
+        bnz = float(np.sum(ne_p * (z_a[pos_m] - pz_tr[pos_m])) / dz) if dz > 1e-12 else 0.0
+        pm_tr = pm_tr + bnm * ne_tr; pz_tr = pz_tr + bnz * ne_tr
+        pm_te = pm_te + bnm * ne_te; pz_te = pz_te + bnz * ne_te
+
+    return {
+        "pred_m_tr": pm_tr,
+        "pred_z_tr": np.clip(pz_tr, -20.0, 20.0),
+        "pred_m_te": pm_te,
+        "pred_z_te": np.clip(pz_te, -20.0, 20.0),
+        "n_params": int(2 * p + 2),
+    }
+
+
+def prepare_locked_pool_matrices(
+    pool_columns,
+    tr_rows,
+    te_rows,
+    *,
+    win_prep,
+    global_series_by_col,
+    cutoff_month="2018-12",
+    exclude_min_int=None,
+    exclude_max_int=None,
+    exclude_month_ints=None,
+    pooled_cross_market=True,
+    allow_suite10c_annual_imf=False,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+    max_miss_is_tw_abs_r=0.30,
+    np=None,
+    sp_stats=None,
+):
+    """Applies ALL locked Stage 5 preprocessing strictly fold-internally (H1 W5_2004 z-score, H2 NL-H2 linear-skip, H3 robust_softsign + Option M-A, anti-jurisdiction missing-flag filter) grouped by candidate feature name for clean fold-internal feature selection. Pure function."""
+    if np is None or sp_stats is None:
+        np, sp_stats, _, _ = _require_scientific_stack()
+    cols = validate_ai_candidate_pool(
+        pool_columns,
+        pooled_cross_market=pooled_cross_market,
+        allow_suite10c_annual_imf=allow_suite10c_annual_imf,
+        enforce_no_prior_prices=enforce_no_prior_prices,
+        enforce_no_price_containing=enforce_no_price_containing,
+    )
+    n_tr, n_te = len(tr_rows), len(te_rows)
+    all_rows = list(tr_rows) + list(te_rows)
+    tr_idxs = np.arange(0, n_tr, dtype=np.int64)
+    te_idxs = np.arange(n_tr, n_tr + n_te, dtype=np.int64)
+    is_tw_all = np.array([1.0 if str(r.get("jurisdiction_exchange") or "") == "TW" else 0.0 for r in all_rows], dtype=np.float64)
+    is_tw_tr = is_tw_all[:n_tr]
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    cutoff_int = _month_to_int(cutoff_month)
+    ex_set = set(exclude_month_ints) if exclude_month_ints is not None else None
+
+    def _safe_miss(obs_tr_bool):
+        mr = float(1.0 - np.mean(obs_tr_bool))
+        if mr <= 0.0 or mr >= 1.0:
+            return False
+        if not pooled_cross_market or float(np.std(is_tw_tr)) < 1e-12:
+            return True
+        mf = (~obs_tr_bool).astype(np.float64)
+        if float(np.std(mf)) < 1e-12:
+            return False
+        return abs(float(np.corrcoef(mf, is_tw_tr)[0, 1])) < float(max_miss_is_tw_abs_r)
+
+    blocks = {}
+    for col in cols:
+        raw_tr = np.array([v if (v := _parse_float_opt(r.get(col))) is not None else math.nan for r in tr_rows], dtype=np.float64)
+        raw_te = np.array([v if (v := _parse_float_opt(r.get(col))) is not None else math.nan for r in te_rows], dtype=np.float64)
+        if col == "earnings_yield":
+            ey_all = np.concatenate([raw_tr, raw_te])
+            h2 = _build_h2_with_extended_h3("piecewise_centered", "robust_softsign", tr_idxs, te_idxs, ey_all, is_tw_all, all_rows, np, sp_stats)
+            if h2.get("status") == "insufficient_negative_ey":
+                h2 = _build_h2_with_extended_h3("symmetric_censored", "robust_softsign", tr_idxs, te_idxs, ey_all, is_tw_all, all_rows, np, sp_stats)
+            if h2.get("status") != "ok":
+                continue
+            ep_tr = h2["X_tr"][:, 0].astype(np.float64)
+            ep_te = h2["X_te"][:, 0].astype(np.float64)
+            obs_ep_tr = np.isfinite(raw_tr) & (raw_tr > 0.0)
+            obs_ep_te = np.isfinite(raw_te) & (raw_te > 0.0)
+            if int(np.sum(obs_ep_tr)) >= 2:
+                mu = float(np.mean(ep_tr[obs_ep_tr]))
+                sd = max(float(np.std(ep_tr[obs_ep_tr])), 1e-12)
+                ep_tr_s = np.where(obs_ep_tr, (ep_tr - mu) / sd, 0.0)
+                ep_te_s = np.where(obs_ep_te, (ep_te - mu) / sd, 0.0)
+            else:
+                ep_tr_s = np.zeros(n_tr, dtype=np.float64)
+                ep_te_s = np.zeros(n_te, dtype=np.float64)
+            X_tr_b = np.column_stack([ep_tr_s, h2["X_tr"][:, 1].astype(np.float64)])
+            X_te_b = np.column_stack([ep_te_s, h2["X_te"][:, 1].astype(np.float64)])
+            ne_tr = h2["X_tr"][:, 2].astype(np.float64) if h2["X_tr"].shape[1] >= 3 else np.zeros(n_tr, dtype=np.float64)
+            ne_te = h2["X_te"][:, 2].astype(np.float64) if h2["X_te"].shape[1] >= 3 else np.zeros(n_te, dtype=np.float64)
+            blocks[col] = {
+                "X_tr": X_tr_b,
+                "X_te": X_te_b,
+                "subnames": ("earnings_yield__h2_ep", "earnings_yield__h2_np"),
+                "ne_skip_tr": ne_tr,
+                "ne_skip_te": ne_te,
+            }
+            continue
+
+        if col in LOG10_POSITIVE_SCALE_COLS:
+            obs_tr = np.isfinite(raw_tr) & (raw_tr > 0.0)
+            obs_te = np.isfinite(raw_te) & (raw_te > 0.0)
+            tr_s = np.zeros(n_tr, dtype=np.float64)
+            te_s = np.zeros(n_te, dtype=np.float64)
+            if int(np.sum(obs_tr)) >= 2:
+                lv = np.log10(raw_tr[obs_tr])
+                mu, sd = float(np.mean(lv)), max(float(np.std(lv)), 1e-12)
+                tr_s[obs_tr] = (lv - mu) / sd
+                if np.any(obs_te):
+                    te_s[obs_te] = (np.log10(raw_te[obs_te]) - mu) / sd
+        elif col in macro_set:
+            if col in GLOBAL_MACRO_COLS:
+                z_tr, z_te = _compute_global_w5_z_pair(
+                    global_series_by_col.get(col, []), raw_tr, raw_te,
+                    cutoff_int=cutoff_int, exclude_min_int=exclude_min_int,
+                    exclude_max_int=exclude_max_int, exclude_set=ex_set, np=np,
+                )
+                if z_tr is None or z_te is None:
+                    continue
+            else:
+                w5_by_eco = win_prep.get("fixed_by_rule", {}).get(LOCKED_WINDOW, {})
+                z_tr = np.full(n_tr, np.nan, dtype=np.float64)
+                z_te = np.full(n_te, np.nan, dtype=np.float64)
+                for i, r in enumerate(tr_rows):
+                    if math.isfinite(raw_tr[i]):
+                        eco = str(r.get("home_economy_iso2") or r.get("jurisdiction_exchange") or "").strip()
+                        sp = w5_by_eco.get(eco, {}).get(col)
+                        if sp is not None:
+                            z_tr[i] = (raw_tr[i] - float(sp[0])) / (float(sp[1]) if float(sp[1]) > 1e-12 else 1.0)
+                for i, r in enumerate(te_rows):
+                    if math.isfinite(raw_te[i]):
+                        eco = str(r.get("home_economy_iso2") or r.get("jurisdiction_exchange") or "").strip()
+                        sp = w5_by_eco.get(eco, {}).get(col)
+                        if sp is not None:
+                            z_te[i] = (raw_te[i] - float(sp[0])) / (float(sp[1]) if float(sp[1]) > 1e-12 else 1.0)
+            obs_tr, obs_te = np.isfinite(z_tr), np.isfinite(z_te)
+            if int(np.sum(obs_tr)) < 5:
+                continue
+            tr_s = np.zeros(n_tr, dtype=np.float64)
+            te_s = np.zeros(n_te, dtype=np.float64)
+            if col in OPTION_MA_LOCKED_MACRO_SMOOTH_COLS:
+                tr_fr = [tr_rows[i] for i in range(n_tr) if obs_tr[i]]
+                te_fr = [te_rows[i] for i in range(n_te) if obs_te[i]]
+                res = apply_extended_hazard3_transform(
+                    "robust_softsign", z_tr[obs_tr], z_te[obs_te] if np.any(obs_te) else z_tr[obs_tr][:1],
+                    tr_fr, te_fr if te_fr else tr_fr[:1], np, sp_stats,
+                )
+                if res.get("status") != "ok":
+                    continue
+                tr_s[obs_tr] = np.asarray(res["X_tr"], dtype=np.float64).ravel()
+                if np.any(obs_te):
+                    te_s[obs_te] = np.asarray(res["X_te"], dtype=np.float64).ravel()
+            else:
+                tr_s[obs_tr] = z_tr[obs_tr]
+                te_s[obs_te] = z_te[obs_te]
+        else:
+            obs_tr, obs_te = np.isfinite(raw_tr), np.isfinite(raw_te)
+            if int(np.sum(obs_tr)) < 5:
+                continue
+            tr_fr = [tr_rows[i] for i in range(n_tr) if obs_tr[i]]
+            te_fr = [te_rows[i] for i in range(n_te) if obs_te[i]]
+            res = apply_extended_hazard3_transform(
+                "robust_softsign", raw_tr[obs_tr], raw_te[obs_te] if np.any(obs_te) else raw_tr[obs_tr][:1],
+                tr_fr, te_fr if te_fr else tr_fr[:1], np, sp_stats,
+            )
+            if res.get("status") != "ok":
+                continue
+            tr_s = np.zeros(n_tr, dtype=np.float64)
+            te_s = np.zeros(n_te, dtype=np.float64)
+            tr_s[obs_tr] = np.asarray(res["X_tr"], dtype=np.float64).ravel()
+            if np.any(obs_te):
+                te_s[obs_te] = np.asarray(res["X_te"], dtype=np.float64).ravel()
+
+        if _safe_miss(obs_tr):
+            blocks[col] = {
+                "X_tr": np.column_stack([tr_s, (~obs_tr).astype(np.float64)]),
+                "X_te": np.column_stack([te_s, (~obs_te).astype(np.float64)]),
+                "subnames": (col, f"miss_{col}"),
+                "ne_skip_tr": None,
+                "ne_skip_te": None,
+            }
+        else:
+            blocks[col] = {
+                "X_tr": tr_s.reshape(-1, 1),
+                "X_te": te_s.reshape(-1, 1),
+                "subnames": (col,),
+                "ne_skip_tr": None,
+                "ne_skip_te": None,
+            }
+    return blocks
+
+
+def _build_inner_cv_splits(tr_rows, w_tr, cv_kind, *, min_train_rows=12, np=None):
+    """Deterministic 3-fold (or 2-fold fallback) inner splits inside `tr_rows` (`cs`: entity-disjoint; `tb`: horizon-purged time blocks). Pure function."""
+    if np is None:
+        np, _, _, _ = _require_scientific_stack()
+    w_a = np.asarray(w_tr, dtype=np.float64).ravel()
+    splits = []
+    if cv_kind == "cs":
+        uniq_eids = sorted({str(r["entity_id"]) for r in tr_rows})
+        if len(uniq_eids) >= 6:
+            fmap = {eid: idx % 3 for idx, eid in enumerate(uniq_eids)}
+            rf = np.array([fmap[str(r["entity_id"])] for r in tr_rows], dtype=np.int64)
+            for k in range(3):
+                te_m = rf == k
+                tr_m = ~te_m
+                if int(np.sum(tr_m)) >= min_train_rows and int(np.sum(te_m)) >= 3 and int(np.sum(w_a[tr_m] > 0.0)) >= 5:
+                    splits.append((np.flatnonzero(tr_m), np.flatnonzero(te_m)))
+        return splits
+    m_key = "buy_month" if "buy_month" in tr_rows[0] and tr_rows[0].get("buy_month") else "month"
+    s_key = "sell_month" if "sell_month" in tr_rows[0] and tr_rows[0].get("sell_month") else "month"
+    b_ints = np.array([_month_to_int(str(r[m_key])) for r in tr_rows], dtype=np.int64)
+    s_ints = np.array([_month_to_int(str(r[s_key])) for r in tr_rows], dtype=np.int64)
+    uniq_s = sorted(set(int(s) for s in s_ints))
+    for nb in (3, 2):
+        if len(uniq_s) < nb * 2:
+            continue
+        cand = []
+        nu = len(uniq_s)
+        for b in range(nb):
+            lo, hi = (b * nu) // nb, ((b + 1) * nu) // nb
+            blk = set(uniq_s[lo:hi])
+            te_m = np.array([int(s) in blk for s in s_ints], dtype=bool)
+            if not np.any(te_m):
+                continue
+            te_bmin, te_smax = int(np.min(b_ints[te_m])), int(np.max(s_ints[te_m]))
+            tr_m = (s_ints < te_bmin) | (b_ints > te_smax)
+            if int(np.sum(tr_m)) >= min_train_rows and int(np.sum(te_m)) >= 3 and int(np.sum(w_a[tr_m] > 0.0)) >= 5:
+                cand.append((np.flatnonzero(tr_m), np.flatnonzero(te_m)))
+        if len(cand) >= 2:
+            return cand
+    return splits
+
+
+def _inner_option2a_score(r_m_cal, r_z_cal_pos, pos_cal, w_tr, pm_va, pz_va, m_va, w_va, *, S_d4c_cal, S_d4c_va, fixed_m_df, use_het=True, np, sp_stats):
+    """Evaluates mean Option 2A log10 density on an inner validation fold (using D4c het when available). Pure function."""
+    if use_het and S_d4c_cal is not None and S_d4c_va is not None:
+        sc = score_option2a_predictions_both_scales(
+            r_m_cal, r_z_cal_pos, S_d4c_cal, pos_cal, w_tr, pm_va, pz_va, S_d4c_va, m_va, w_va,
+            fixed_m_df=fixed_m_df, np=np, sp_stats=sp_stats,
+        )
+        arr = sc["het_joint_log10"]
+    else:
+        n_c, n_v = int(r_m_cal.shape[0]), int(m_va.shape[0])
+        sc = score_option2a_predictions_both_scales(
+            r_m_cal, r_z_cal_pos, np.zeros((n_c, 1)), pos_cal, w_tr, pm_va, pz_va, np.zeros((n_v, 1)), m_va, w_va,
+            fixed_m_df=fixed_m_df, np=np, sp_stats=sp_stats,
+        )
+        arr = sc["homo_joint_log10"]
+    return float(np.mean(arr)) if arr.size else -1e9
+
+
+def select_causal_features_inside_fold(
+    pool_blocks,
+    tr_rows,
+    m_tr,
+    w_tr,
+    is_tw_tr,
+    inner_splits,
+    *,
+    S_d4c_tr,
+    fixed_m_df,
+    pooled_cross_market=True,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    max_single_col_is_tw_auc=DEFAULT_MAX_SINGLE_COL_IS_TW_AUC,
+    min_step_gain=DEFAULT_MIN_STEP_GAIN,
+    ridge_lambda=100.0,
+    seed=20261219,
+):
+    """Two-stage strictly fold-internal feature selection: (A) Suite 10C anti-jurisdiction HGB `is_TW` AUC purity filter; (B) forward-stepwise + drop-one inner-CV Option 2A likelihood selection. Pure function."""
+    sk = _require_nonlinear_stack()
+    np = sk["np"]
+    _, sp_stats, _, _ = _require_scientific_stack()
+
+    m_a = np.asarray(m_tr, dtype=np.float64).ravel()
+    w_a = np.asarray(w_tr, dtype=np.float64).ravel()
+    pos_tr = np.isfinite(w_a) & (w_a > 0.0)
+    z_a = np.where(pos_tr, np.log(np.where(pos_tr, w_a, 1.0)), 0.0)
+    y_tw = np.asarray(is_tw_tr, dtype=np.int64).ravel()
+
+    # Stage A: Anti-jurisdiction Suite 10C purity check inside training fold (entity-disjoint inner CS splits)
+    eligible = []
+    rejected_leaky = []
+    cs_inner = _build_inner_cv_splits(tr_rows, w_a, "cs", min_train_rows=10, np=np) if (pooled_cross_market and np.unique(y_tw).size >= 2) else []
+    for col in sorted(pool_blocks):
+        if cs_inner:
+            X_col = pool_blocks[col]["X_tr"]
+            oof_p = np.full(y_tw.size, np.nan, dtype=np.float64)
+            for itr, iva in cs_inner:
+                if np.unique(y_tw[itr]).size < 2:
+                    continue
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    clf = sk["HistGradientBoostingClassifier"](max_depth=3, max_iter=40, min_samples_leaf=15, random_state=int(seed))
+                    clf.fit(X_col[itr], y_tw[itr])
+                    oof_p[iva] = clf.predict_proba(X_col[iva])[:, 1]
+            fin = np.isfinite(oof_p)
+            auc_val = float(_compute_binary_roc_auc_and_bss(y_tw[fin], oof_p[fin], sk=sk)["roc_auc"]) if np.any(fin) else 0.5
+            if auc_val > float(max_single_col_is_tw_auc):
+                rejected_leaky.append({"column": col, "inner_hgb_is_tw_auc": auc_val})
+                continue
+        eligible.append(col)
+
+    if not eligible:
+        eligible = sorted(pool_blocks)[:1]
+
+    def _eval_subset(sel_cols):
+        if not inner_splits:
+            return -1e9
+        if sel_cols:
+            X_mat = np.concatenate([pool_blocks[c]["X_tr"] for c in sel_cols], axis=1)
+        else:
+            X_mat = np.zeros((m_a.size, 0), dtype=np.float64)
+        ne_vec = None
+        for c in sel_cols:
+            if pool_blocks[c]["ne_skip_tr"] is not None:
+                ne_vec = pool_blocks[c]["ne_skip_tr"]
+                break
+        scores = []
+        for itr, iva in inner_splits:
+            fit_r = _fit_predict_ridge_core(
+                X_mat[itr], m_a[itr], w_a[itr], X_mat[iva],
+                ne_skip_tr=ne_vec[itr] if ne_vec is not None else None,
+                ne_skip_te=ne_vec[iva] if ne_vec is not None else None,
+                l2_lambda=float(ridge_lambda), np=np,
+            )
+            p_itr = pos_tr[itr]
+            scores.append(
+                _inner_option2a_score(
+                    m_a[itr] - fit_r["pred_m_tr"], z_a[itr][p_itr] - fit_r["pred_z_tr"][p_itr],
+                    p_itr, w_a[itr], fit_r["pred_m_te"], fit_r["pred_z_te"], m_a[iva], w_a[iva],
+                    S_d4c_cal=S_d4c_tr[itr] if S_d4c_tr is not None else None,
+                    S_d4c_va=S_d4c_tr[iva] if S_d4c_tr is not None else None,
+                    fixed_m_df=fixed_m_df, use_het=True, np=np, sp_stats=sp_stats,
+                )
+            )
+        return float(np.mean(scores))
+
+    # Stage B: Greedy forward addition + drop-one parsimony pruning
+    selected = []
+    cur_score = _eval_subset([])
+    remaining = list(eligible)
+    while remaining and len(selected) < int(max_selected_features):
+        best_c = None
+        best_sc = cur_score
+        for c in remaining:
+            sc = _eval_subset(selected + [c])
+            if sc > best_sc + (float(min_step_gain) if selected else -1e9):
+                best_sc = sc
+                best_c = c
+        if best_c is None:
+            break
+        selected.append(best_c)
+        remaining.remove(best_c)
+        cur_score = best_sc
+
+    # Drop-one pruning check
+    pruned = True
+    while pruned and len(selected) > 1:
+        pruned = False
+        for c in list(selected):
+            trial = [x for x in selected if x != c]
+            sc_trial = _eval_subset(trial)
+            if sc_trial >= cur_score - 1e-6:
+                selected = trial
+                cur_score = sc_trial
+                pruned = True
+                break
+
+    if not selected:
+        selected = [eligible[0]]
+
+    X_tr_sel = np.concatenate([pool_blocks[c]["X_tr"] for c in selected], axis=1)
+    X_te_sel = np.concatenate([pool_blocks[c]["X_te"] for c in selected], axis=1)
+    subnames = tuple(sn for c in selected for sn in pool_blocks[c]["subnames"])
+    ne_tr = None
+    ne_te = None
+    for c in selected:
+        if pool_blocks[c]["ne_skip_tr"] is not None:
+            ne_tr = pool_blocks[c]["ne_skip_tr"]
+            ne_te = pool_blocks[c]["ne_skip_te"]
+            break
+
+    return {
+        "selected_features": tuple(selected),
+        "subnames": subnames,
+        "rejected_leaky_features": rejected_leaky,
+        "inner_selected_score": float(cur_score),
+        "X_tr": X_tr_sel,
+        "X_te": X_te_sel,
+        "ne_skip_tr": ne_tr,
+        "ne_skip_te": ne_te,
+    }
+
+
+def audit_is_tw_leakage_oof(X_input, pred_pair, is_tw, cs_folds, *, seed=20261219):
+    """Runs mandatory Suite 10C out-of-fold `is_TW` ROC-AUC & BSS audit (`LogReg` + `HGB`) on selected inputs and model outputs. Pure function."""
+    sk = _require_nonlinear_stack()
+    np = sk["np"]
+    y_tw = np.asarray(is_tw, dtype=np.int64).ravel()
+    n = y_tw.size
+    out = {}
+    for label, mat in (("selected_inputs", X_input), ("model_predictions_m_z", pred_pair)):
+        X_a = np.asarray(mat, dtype=np.float64)
+        if X_a.ndim == 1:
+            X_a = X_a[:, None]
+        oof_lr = np.full(n, np.nan, dtype=np.float64)
+        oof_hgb = np.full(n, np.nan, dtype=np.float64)
+        for tr_i, te_i in cs_folds:
+            if np.unique(y_tw[tr_i]).size < 2:
+                continue
+            Xtr, Xte = X_a[tr_i], X_a[te_i]
+            mu = np.mean(Xtr, axis=0)
+            sd = np.where(np.std(Xtr, axis=0) < 1e-12, 1.0, np.std(Xtr, axis=0))
+            Ztr, Zte = (Xtr - mu[None, :]) / sd[None, :], (Xte - mu[None, :]) / sd[None, :]
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                lr = sk["LogisticRegression"](C=1.0, max_iter=300, random_state=int(seed))
+                lr.fit(Ztr, y_tw[tr_i])
+                oof_lr[te_i] = lr.predict_proba(Zte)[:, 1]
+                hgb = sk["HistGradientBoostingClassifier"](max_depth=4, max_iter=80, min_samples_leaf=20, random_state=int(seed))
+                hgb.fit(Ztr, y_tw[tr_i])
+                oof_hgb[te_i] = hgb.predict_proba(Zte)[:, 1]
+        fl, fh = np.isfinite(oof_lr), np.isfinite(oof_hgb)
+        out[label] = {
+            "logreg": _compute_binary_roc_auc_and_bss(y_tw[fl], oof_lr[fl], sk=sk) if np.any(fl) else None,
+            "hgb": _compute_binary_roc_auc_and_bss(y_tw[fh], oof_hgb[fh], sk=sk) if np.any(fh) else None,
+        }
+    return out
+
+
+def evaluate_ai_sequence_ladder_on_view(
+    rows,
+    entity_master_rows,
+    feasible_pool_overrides,
+    macro_series_by_eco,
+    global_series_by_col,
+    pool_columns=DEFAULT_ALL_CAUSAL_SHARED_POOL,
+    *,
+    tier="tier2",
+    horizon_months=1,
+    cutoff_month="2018-12",
+    market_subset="ALL",
+    topologies=("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"),
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    max_single_col_is_tw_auc=DEFAULT_MAX_SINGLE_COL_IS_TW_AUC,
+    min_step_gain=DEFAULT_MIN_STEP_GAIN,
+    ridge_l2_grid=DEFAULT_RIDGE_L2_GRID,
+    seq_l2_grid=DEFAULT_SEQ_L2_GRID,
+    inner_maxiter=60,
+    outer_maxiter=150,
+    pooled_cross_market=None,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+    seed=20261219,
+):
+    """Evaluates the fold-internal feature-selection + sequence architecture ladder (`fs_linear_ridge`, `fs_causal_ewma_ridge`, `fs_causal_residual_gru`, `fs_causal_residual_transformer`) strictly on dual frozen `CS` and purged `TB` CV under locked `D4c het` primary scoring and `G1-19` lexicographic `(model_complexity -> feature_count)` winner selection. Pure function."""
+    np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    if (tier == "tier1" and int(horizon_months) != 0) or (tier == "tier2" and int(horizon_months) != 1):
+        raise ValueError(f"Scope restricted to Tier 1 (h=0) and Tier 2 (h=1); got tier={tier!r}, h={horizon_months}")
+
+    mkt = str(market_subset or "ALL").strip().upper()
+    pooled_eff = (mkt == "ALL") if pooled_cross_market is None else bool(pooled_cross_market)
+    if mkt != "ALL":
+        rows = [r for r in rows if str(r.get("jurisdiction_exchange") or "").strip().upper() == mkt]
+
+    cols = validate_ai_candidate_pool(
+        pool_columns,
+        pooled_cross_market=pooled_eff,
+        allow_suite10c_annual_imf=False,
+        enforce_no_prior_prices=enforce_no_prior_prices,
+        enforce_no_price_containing=enforce_no_price_containing,
+    )
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+
+    ctx = _precompute_view_cv_context(
+        rows, entity_master_rows, feasible_pool_overrides, macro_series_by_eco,
+        tier=tier, horizon_months=int(horizon_months), macro_cols=(), raw_cols=cols, np=np,
+    )
+    if ctx.get("status") != "ok":
+        return {"status": ctx.get("status", "insufficient_rows"), "n_rows": len(rows)}
+
+    dp = ctx["dp"]
+    m_arr, w_arr, is_tw_arr = ctx["m_arr"], ctx["w_arr"], ctx["is_tw_arr"]
+    parsed = ctx["parsed_cols"]
+    m_key = "month" if tier == "tier1" else "buy_month"
+    s_key = "month" if tier == "tier1" else "sell_month"
+    buy_ints = np.array([_month_to_int(str(r[m_key])) for r in rows], dtype=np.int64)
+    sell_ints = np.array([_month_to_int(str(r[s_key])) for r in rows], dtype=np.int64)
+    eids_all = [str(r["entity_id"]) for r in rows]
+    win_prep_full = _prepare_fixed_and_causal_window_stats(macro_series_by_eco, within_macro_cols, cutoff_month=cutoff_month)
+
+    # Precompute fold-internal locked preprocessing, 2-stage feature selection, and strictly causal per-company sequences ONCE per outer fold
+    fold_bundles = {}
+    for sp_name in ("cs", "tb"):
+        sp_prep = ctx["splits"][sp_name]
+        if sp_prep.get("status") != "ok":
+            fold_bundles[sp_name] = None
+            continue
+        fb_list = []
+        for f_i, f_prep in enumerate(sp_prep["folds"]):
+            tr_i, te_i = f_prep["tr_idxs"], f_prep["te_idxs"]
+            tr_r = [rows[int(k)] for k in tr_i]
+            te_r = [rows[int(k)] for k in te_i]
+            if sp_name == "tb":
+                if tier == "tier1":
+                    ex_months = {int(sell_ints[int(k)]) for k in te_i}
+                    ex_lo, ex_hi = None, None
+                else:
+                    ex_months = None
+                    ex_lo, ex_hi = int(np.min(buy_ints[te_i])), int(np.max(sell_ints[te_i]))
+                wp = _prepare_fixed_and_causal_window_stats(
+                    macro_series_by_eco, within_macro_cols, cutoff_month=cutoff_month,
+                    exclude_min_int=ex_lo, exclude_max_int=ex_hi, exclude_month_ints=ex_months,
+                )
+            else:
+                ex_months, ex_lo, ex_hi = None, None, None
+                wp = win_prep_full
+
+            S_d4c_tr, S_d4c_te = _build_scale_cov_matrices(parsed, tr_i, te_i, tr_r, te_r, np, sp_stats)
+            pool_blocks = prepare_locked_pool_matrices(
+                cols, tr_r, te_r, win_prep=wp, global_series_by_col=global_series_by_col,
+                cutoff_month=cutoff_month, exclude_min_int=ex_lo, exclude_max_int=ex_hi,
+                exclude_month_ints=ex_months, pooled_cross_market=pooled_eff,
+                allow_suite10c_annual_imf=False, enforce_no_prior_prices=enforce_no_prior_prices,
+                enforce_no_price_containing=enforce_no_price_containing, np=np, sp_stats=sp_stats,
+            )
+            inner_splits = _build_inner_cv_splits(tr_r, w_arr[tr_i], sp_name, min_train_rows=12, np=np)
+            sel = select_causal_features_inside_fold(
+                pool_blocks, tr_r, m_arr[tr_i], w_arr[tr_i], is_tw_arr[tr_i], inner_splits,
+                S_d4c_tr=S_d4c_tr, fixed_m_df=f_prep["fold_df"],
+                pooled_cross_market=pooled_eff, max_selected_features=max_selected_features,
+                max_single_col_is_tw_auc=max_single_col_is_tw_auc, min_step_gain=min_step_gain,
+                seed=int(seed) + f_i * 13,
+            )
+
+            # Build strictly causal sequences for training fold (never seeing te_i) and test fold
+            tr_eids = [eids_all[int(k)] for k in tr_i]
+            te_eids = [eids_all[int(k)] for k in te_i]
+            tr_months = [int(buy_ints[int(k)]) for k in tr_i]
+            te_months = [int(buy_ints[int(k)]) for k in te_i]
+            seq_tr = build_causal_company_sequences(
+                sel["X_tr"], tr_eids, tr_months, seq_len=seq_len, gap_decay=gap_decay, np=np
+            )
+            if sp_name == "tb":
+                # Test time-block rows may strictly look back at earlier training rows (< te_min_buy) but never future months
+                seq_te = build_causal_company_sequences(
+                    sel["X_te"], te_eids, te_months, seq_len=seq_len, gap_decay=gap_decay,
+                    history_X=sel["X_tr"], history_entity_ids=tr_eids, history_month_ints=tr_months,
+                    history_max_allowed_month_int=int(np.min(te_months)) - 1, np=np,
+                )
+            else:
+                seq_te = build_causal_company_sequences(
+                    sel["X_te"], te_eids, te_months, seq_len=seq_len, gap_decay=gap_decay, np=np
+                )
+
+            fb_list.append({
+                "f_prep": f_prep,
+                "tr_rows": tr_r,
+                "tr_eids": tr_eids,
+                "tr_months": tr_months,
+                "S_d4c_tr": S_d4c_tr,
+                "S_d4c_te": S_d4c_te,
+                "sel": sel,
+                "inner_splits": inner_splits,
+                "seq_tr": seq_tr,
+                "seq_te": seq_te,
+                "ewma_tr": compute_causal_ewma_features(seq_tr, np=np),
+                "ewma_te": compute_causal_ewma_features(seq_te, np=np),
+            })
+        fold_bundles[sp_name] = fb_list
+
+    scale_heads = (PRIMARY_SCALE_HEAD, "homo_no_lag")
+    eval_topos = tuple(dict.fromkeys(("fs_linear_ridge",) + tuple(topologies)))
+    results_by_topo = {}
+
+    for topo in eval_topos:
+        topo_splits = {}
+        for sp_name in ("cs", "tb"):
+            sp_prep = ctx["splits"][sp_name]
+            fb_list = fold_bundles.get(sp_name)
+            if sp_prep.get("status") != "ok" or not fb_list:
+                topo_splits[sp_name] = {"status": sp_prep.get("status", "unavailable")}
+                continue
+            n_cos = sp_prep["n_companies"]
+            cos_sorted = sorted(sp_prep["base_company_means"])
+            cnt, wn = sp_prep["sp_co_counts"], sp_prep["sp_w_norm"]
+
+            head_acc = {
+                sh: {"j_sum": np.zeros(n_cos), "m_sum": np.zeros(n_cos), "w_sum": np.zeros(n_cos), "f_scores": [], "pit_m": [], "pit_w": [], "tw_all": [], "tw_pos": [], "w_se_sum": np.zeros(n_cos)}
+                for sh in scale_heads
+            }
+            m_ae_sum = np.zeros(n_cos); m_se_sum = np.zeros(n_cos); w_ae_sum = np.zeros(n_cos)
+            fold_meta = []
+            fold_attrs = []
+            oof_m_full = np.full(len(rows), np.nan, dtype=np.float64)
+            oof_z_full = np.full(len(rows), np.nan, dtype=np.float64)
+            selected_counts = []
+
+            for f_i, fb in enumerate(fb_list):
+                f_prep = fb["f_prep"]
+                tr_i, te_i = f_prep["tr_idxs"], f_prep["te_idxs"]
+                m_tr, w_tr = m_arr[tr_i], w_arr[tr_i]
+                pos_tr = np.isfinite(w_tr) & (w_tr > 0.0)
+                z_tr = np.where(pos_tr, np.log(np.where(pos_tr, w_tr, 1.0)), 0.0)
+                sel = fb["sel"]
+                ne_tr, ne_te = sel["ne_skip_tr"], sel["ne_skip_te"]
+                inner_splits = fb["inner_splits"]
+                selected_counts.append(len(sel["selected_features"]))
+
+                if topo in ("fs_linear_ridge", "fs_causal_ewma_ridge"):
+                    X_tr_use = sel["X_tr"] if topo == "fs_linear_ridge" else fb["ewma_tr"]
+                    X_te_use = sel["X_te"] if topo == "fs_linear_ridge" else fb["ewma_te"]
+                    best_l2 = float(ridge_l2_grid[0])
+                    best_sc = -1e18
+                    best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    for l2 in ridge_l2_grid:
+                        om = np.full(len(tr_i), np.nan, dtype=np.float64)
+                        oz = np.full(len(tr_i), np.nan, dtype=np.float64)
+                        sc_l = []
+                        for itr, iva in inner_splits:
+                            r_in = _fit_predict_ridge_core(
+                                X_tr_use[itr], m_tr[itr], w_tr[itr], X_tr_use[iva],
+                                ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
+                                ne_skip_te=ne_tr[iva] if ne_tr is not None else None,
+                                l2_lambda=float(l2), np=np,
+                            )
+                            om[iva], oz[iva] = r_in["pred_m_te"], r_in["pred_z_te"]
+                            p_itr = pos_tr[itr]
+                            sc_l.append(
+                                _inner_option2a_score(
+                                    m_tr[itr] - r_in["pred_m_tr"], z_tr[itr][p_itr] - r_in["pred_z_tr"][p_itr],
+                                    p_itr, w_tr[itr], r_in["pred_m_te"], r_in["pred_z_te"], m_tr[iva], w_tr[iva],
+                                    S_d4c_cal=fb["S_d4c_tr"][itr], S_d4c_va=fb["S_d4c_tr"][iva],
+                                    fixed_m_df=f_prep["fold_df"], use_het=True, np=np, sp_stats=sp_stats,
+                                )
+                            )
+                        msc = float(np.mean(sc_l)) if sc_l else -1e9
+                        if msc > best_sc:
+                            best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
+                    r_out = _fit_predict_ridge_core(
+                        X_tr_use, m_tr, w_tr, X_te_use, ne_skip_tr=ne_tr, ne_skip_te=ne_te, l2_lambda=best_l2, np=np
+                    )
+                    pm_te, pz_te = r_out["pred_m_te"], r_out["pred_z_te"]
+                    pm_tr_in, pz_tr_in = r_out["pred_m_tr"], r_out["pred_z_tr"]
+                    n_params = r_out["n_params"]
+                    attr_fold = None
+                else:
+                    best_l2 = float(seq_l2_grid[0])
+                    best_sc = -1e18
+                    best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    for l2 in seq_l2_grid:
+                        om = np.full(len(tr_i), np.nan, dtype=np.float64)
+                        oz = np.full(len(tr_i), np.nan, dtype=np.float64)
+                        sc_l = []
+                        for fk, (itr, iva) in enumerate(inner_splits):
+                            s_itr = build_causal_company_sequences(
+                                sel["X_tr"][itr], [fb["tr_eids"][int(j)] for j in itr], [fb["tr_months"][int(j)] for j in itr],
+                                seq_len=seq_len, gap_decay=gap_decay, np=np,
+                            )
+                            s_iva = build_causal_company_sequences(
+                                sel["X_tr"][iva], [fb["tr_eids"][int(j)] for j in iva], [fb["tr_months"][int(j)] for j in iva],
+                                seq_len=seq_len, gap_decay=gap_decay,
+                                history_X=sel["X_tr"][itr] if sp_name == "tb" else None,
+                                history_entity_ids=[fb["tr_eids"][int(j)] for j in itr] if sp_name == "tb" else None,
+                                history_month_ints=[fb["tr_months"][int(j)] for j in itr] if sp_name == "tb" else None,
+                                history_max_allowed_month_int=(min(fb["tr_months"][int(j)] for j in iva) - 1) if sp_name == "tb" else None,
+                                np=np,
+                            )
+                            mod_in = fit_sequence_residual_model(
+                                s_itr, m_tr[itr], w_tr[itr], topology=topo,
+                                ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
+                                loss_mode="option2a_mle", fixed_m_df=f_prep["fold_df"],
+                                hidden_dim=hidden_dim, l2_weight_decay=float(l2),
+                                maxiter=inner_maxiter, seed=int(seed) + fk, np=np, sp_opt=sp_opt,
+                            )
+                            p_in_tr = predict_sequence_residual_model(mod_in, s_itr, ne_skip=ne_tr[itr] if ne_tr is not None else None, np=np)
+                            p_in_va = predict_sequence_residual_model(mod_in, s_iva, ne_skip=ne_tr[iva] if ne_tr is not None else None, np=np)
+                            om[iva], oz[iva] = p_in_va["pred_m"], p_in_va["pred_z"]
+                            p_itr = pos_tr[itr]
+                            sc_l.append(
+                                _inner_option2a_score(
+                                    m_tr[itr] - p_in_tr["pred_m"], z_tr[itr][p_itr] - p_in_tr["pred_z"][p_itr],
+                                    p_itr, w_tr[itr], p_in_va["pred_m"], p_in_va["pred_z"], m_tr[iva], w_tr[iva],
+                                    S_d4c_cal=fb["S_d4c_tr"][itr], S_d4c_va=fb["S_d4c_tr"][iva],
+                                    fixed_m_df=f_prep["fold_df"], use_het=True, np=np, sp_stats=sp_stats,
+                                )
+                            )
+                        msc = float(np.mean(sc_l)) if sc_l else -1e9
+                        if msc > best_sc:
+                            best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
+                    mod_out = fit_sequence_residual_model(
+                        fb["seq_tr"], m_tr, w_tr, topology=topo, ne_skip_tr=ne_tr,
+                        loss_mode="option2a_mle", fixed_m_df=f_prep["fold_df"],
+                        hidden_dim=hidden_dim, l2_weight_decay=best_l2,
+                        maxiter=outer_maxiter, seed=int(seed) + f_i * 19, np=np, sp_opt=sp_opt,
+                    )
+                    p_tr_o = predict_sequence_residual_model(mod_out, fb["seq_tr"], ne_skip=ne_tr, np=np)
+                    p_te_o = predict_sequence_residual_model(mod_out, fb["seq_te"], ne_skip=ne_te, np=np)
+                    pm_tr_in, pz_tr_in = p_tr_o["pred_m"], p_tr_o["pred_z"]
+                    pm_te, pz_te = p_te_o["pred_m"], p_te_o["pred_z"]
+                    n_params = mod_out["n_params"]
+                    attr_fold = compute_sequence_input_gradient_attribution(mod_out, fb["seq_te"], feature_names=sel["subnames"], np=np)["feature_summary"]
+
+                cal_m = np.isfinite(best_oof_m) & np.isfinite(best_oof_z)
+                if int(np.sum(cal_m & pos_tr)) >= 5:
+                    cal_idx = np.flatnonzero(cal_m)
+                    r_m_cal = m_tr[cal_idx] - best_oof_m[cal_idx]
+                    pos_cal = pos_tr[cal_idx]
+                    r_z_cal_pos = z_tr[cal_idx][pos_cal] - best_oof_z[cal_idx][pos_cal]
+                    used_oof_cal = True
+                else:
+                    cal_idx = np.arange(len(tr_i), dtype=np.int64)
+                    r_m_cal = m_tr - pm_tr_in
+                    pos_cal = pos_tr
+                    r_z_cal_pos = z_tr[pos_tr] - pz_tr_in[pos_tr]
+                    used_oof_cal = False
+
+                scored = score_option2a_predictions_both_scales(
+                    r_m_cal, r_z_cal_pos, fb["S_d4c_tr"][cal_idx], pos_cal, w_tr,
+                    pm_te, pz_te, fb["S_d4c_te"], m_arr[te_i], w_arr[te_i],
+                    fixed_m_df=f_prep["fold_df"], np=np, sp_stats=sp_stats,
+                )
+                s_idx = f_prep["sp_te_co_idx"]
+                fc, fw, f_idx_te = f_prep["f_co_counts"], f_prep["f_w_norm"], f_prep["f_te_co_idx"]
+                pos_te_m = scored["pos_te_mask"]
+                dm = 100.0 * (m_arr[te_i] - pm_te)
+                dw = 100.0 * np.abs(w_arr[te_i] - scored["pred_w_med"])
+                m_ae_sum += np.bincount(s_idx, weights=np.abs(dm), minlength=n_cos)
+                m_se_sum += np.bincount(s_idx, weights=dm * dm, minlength=n_cos)
+                w_ae_sum += np.bincount(s_idx, weights=dw, minlength=n_cos)
+
+                for sh, pfx in ((PRIMARY_SCALE_HEAD, "het"), ("homo_no_lag", "homo")):
+                    ha = head_acc[sh]
+                    jl = scored[f"{pfx}_joint_log10"]
+                    ha["j_sum"] += np.bincount(s_idx, weights=jl, minlength=n_cos)
+                    ha["m_sum"] += np.bincount(s_idx, weights=scored[f"{pfx}_m_log10"], minlength=n_cos)
+                    ha["w_sum"] += np.bincount(s_idx, weights=scored[f"{pfx}_w_log10"], minlength=n_cos)
+                    ha["w_se_sum"] += np.bincount(s_idx, weights=(100.0 * (w_arr[te_i] - scored[f"pred_w_mean_{pfx}"])) ** 2, minlength=n_cos)
+                    ha["f_scores"].append(float(np.sum(fw * (np.bincount(f_idx_te, weights=jl, minlength=len(fc)) / fc))))
+                    ha["pit_m"].append(scored[f"pit_m_{pfx}"])
+                    ha["tw_all"].append(is_tw_arr[te_i])
+                    if np.any(pos_te_m):
+                        ha["pit_w"].append(scored[f"pit_w_{pfx}"])
+                        ha["tw_pos"].append(is_tw_arr[te_i][pos_te_m])
+
+                fold_meta.append({
+                    "fold_id": f_prep["fold_id"],
+                    "l2_weight_decay": best_l2,
+                    "selected_features": list(sel["selected_features"]),
+                    "rejected_leaky_features": sel["rejected_leaky_features"],
+                    "used_oof_cal": used_oof_cal,
+                    "n_params": int(n_params),
+                })
+                if attr_fold is not None:
+                    fold_attrs.append(attr_fold)
+                oof_m_full[te_i] = pm_te
+                oof_z_full[te_i] = pz_te
+
+            scale_summaries = {}
+            for sh in scale_heads:
+                ha = head_acc[sh]
+                co_j = ha["j_sum"] / cnt
+                co_map = {cid: float(co_j[i]) for i, cid in enumerate(cos_sorted)}
+                ipw_score = float(np.sum(wn * co_j))
+                vs_null = compute_paired_comparison_with_confidence(
+                    co_map, sp_prep["base_company_means"], ha["f_scores"], sp_prep["base_fold_ipw"], dp
+                )
+                tw_cat = np.concatenate(ha["tw_all"])
+                pw_cat = np.concatenate(ha["pit_w"]) if ha["pit_w"] else None
+                pw_tw_cat = np.concatenate(ha["tw_pos"]) if ha["tw_pos"] else None
+                cal_d = compute_fast_pit_coverages_50_90_95(np.concatenate(ha["pit_m"]), tw_cat, pw_cat, pw_tw_cat, np)
+                scale_summaries[sh] = {
+                    "ipw_score": ipw_score,
+                    "ipw_m_score": float(np.sum(wn * (ha["m_sum"] / cnt))),
+                    "ipw_w_score": float(np.sum(wn * (ha["w_sum"] / cnt))),
+                    "null_base_ipw_score": float(sp_prep["base_ipw_score"]),
+                    "vs_null_baseline": vs_null,
+                    "calibration_pit": cal_d,
+                    "w_rmse_pp": math.sqrt(max(0.0, float(np.sum(wn * (ha["w_se_sum"] / cnt))))),
+                    "_paired_company_means": co_map,
+                    "_paired_fold_scores": list(ha["f_scores"]),
+                }
+
+            suite10c = None
+            if sp_name == "cs" and np.all(np.isfinite(oof_m_full)) and int(np.unique(is_tw_arr).size) >= 2:
+                cs_pairs = [(f["tr_idxs"], f["te_idxs"]) for f in sp_prep["folds"]]
+                suite10c = audit_is_tw_leakage_oof(
+                    np.column_stack([oof_m_full, oof_z_full]),
+                    np.column_stack([oof_m_full, oof_z_full]),
+                    is_tw_arr.astype(np.int64),
+                    cs_pairs,
+                    seed=int(seed),
+                )["model_predictions_m_z"]
+
+            topo_splits[sp_name] = {
+                "status": "ok",
+                "n_folds": len(fb_list),
+                "n_companies": int(n_cos),
+                "mean_selected_feature_count": float(np.mean(selected_counts)) if selected_counts else 0.0,
+                "max_selected_feature_count": int(max(selected_counts)) if selected_counts else 0,
+                "m_mae_pp": float(np.sum(wn * (m_ae_sum / cnt))),
+                "m_rmse_pp": math.sqrt(max(0.0, float(np.sum(wn * (m_se_sum / cnt))))),
+                "w_mae_pp": float(np.sum(wn * (w_ae_sum / cnt))),
+                "fold_details": fold_meta,
+                "scale_heads": scale_summaries,
+                "input_lag_gradient_attribution": fold_attrs[0] if fold_attrs else None,
+                "suite10c_prediction_is_tw_audit": suite10c,
+            }
+        results_by_topo[topo] = topo_splits
+
+    # G1-19 50%-SE tie-band winner per (split, scale_head) ordered lexicographically (model_complexity -> max_selected_feature_count), excluding data collection cost
+    g1_19_winners = {}
+    for sp_k in ("cs", "tb"):
+        g1_19_winners[sp_k] = {}
+        for sh in scale_heads:
+            recs = []
+            for topo in eval_topos:
+                sp_d = results_by_topo[topo].get(sp_k, {})
+                sh_d = sp_d.get("scale_heads", {}).get(sh) if sp_d.get("status") == "ok" else None
+                if sh_d is None or "_paired_company_means" not in sh_d:
+                    continue
+                c_info = compute_model_grading_cost_rank(topo, max(1, sp_d.get("max_selected_feature_count", 1)))
+                recs.append({
+                    "model_id": topo,
+                    "cost_rank": c_info["cost_rank"],
+                    "n_families": c_info["n_families_slot"],
+                    "company_means": sh_d["_paired_company_means"],
+                    "fold_ipw_scores": sh_d["_paired_fold_scores"],
+                })
+            if len(recs) >= 2:
+                use_tb_floor = bool(sp_k == "tb" and all(len(r["fold_ipw_scores"]) >= 2 for r in recs))
+                g1_19_winners[sp_k][sh] = select_winner_cheapest_within_50pct_bound(recs, dp, use_time_block_se_floor=use_tb_floor)
+            else:
+                g1_19_winners[sp_k][sh] = None
+
+    # Build min(CS, TB) deciding sanity check and strip internal company-ID maps
+    ridge_ref = results_by_topo["fs_linear_ridge"]
+    final_topos = {}
+    for topo in eval_topos:
+        sp_map = results_by_topo[topo]
+        dec_min = {}
+        for sh in scale_heads:
+            cs_sh = sp_map.get("cs", {}).get("scale_heads", {}).get(sh) if sp_map.get("cs", {}).get("status") == "ok" else None
+            tb_sh = sp_map.get("tb", {}).get("scale_heads", {}).get(sh) if sp_map.get("tb", {}).get("status") == "ok" else None
+            if topo != "fs_linear_ridge":
+                for sp_k, sh_d in (("cs", cs_sh), ("tb", tb_sh)):
+                    ref_sh = ridge_ref.get(sp_k, {}).get("scale_heads", {}).get(sh) if ridge_ref.get(sp_k, {}).get("status") == "ok" else None
+                    if sh_d is not None and ref_sh is not None:
+                        sh_d["vs_fs_linear_ridge"] = compute_paired_comparison_with_confidence(
+                            sh_d["_paired_company_means"], ref_sh["_paired_company_means"],
+                            sh_d["_paired_fold_scores"], ref_sh["_paired_fold_scores"], dp,
+                        )
+            if cs_sh is not None and tb_sh is not None:
+                cs_g = float(cs_sh["vs_null_baseline"]["delta_ipw"])
+                tb_g = float(tb_sh["vs_null_baseline"]["delta_ipw"])
+                dec_min[sh] = {
+                    "cs_delta_vs_null": cs_g,
+                    "tb_delta_vs_null": tb_g,
+                    "min_cs_tb_delta_vs_null": min(cs_g, tb_g),
+                    "binding_split_vs_null": "tb" if tb_g <= cs_g else "cs",
+                    "min_cs_tb_ipw_score": min(float(cs_sh["ipw_score"]), float(tb_sh["ipw_score"])),
+                }
+            else:
+                dec_min[sh] = None
+        clean_splits = {}
+        for sp_k in ("cs", "tb"):
+            sp_d = dict(sp_map[sp_k])
+            if sp_d.get("status") == "ok":
+                sp_d["scale_heads"] = {sh: {k: v for k, v in sh_d.items() if not k.startswith("_")} for sh, sh_d in sp_d["scale_heads"].items()}
+            clean_splits[sp_k] = sp_d
+        final_topos[topo] = {"splits": clean_splits, "deciding_min_cs_tb": dec_min}
+
+    return {
+        "status": "ok",
+        "model_id": MODEL_ID,
+        "tier": str(tier),
+        "horizon_months": int(horizon_months),
+        "cutoff_month": str(cutoff_month),
+        "market_subset": mkt,
+        "n_rows": int(len(rows)),
+        "n_companies": int(ctx["n_companies"]),
+        "candidate_pool": list(cols),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
+        "seq_len": int(seq_len),
+        "gap_decay": float(gap_decay),
+        "hidden_dim": int(hidden_dim),
+        "g1_19_winner_by_split_and_scale": g1_19_winners,
+        "topologies": final_topos,
+    }
+
+
+def evaluate_ai_model_across_authorized_quadrants(
+    repo_root,
+    *,
+    pool_columns=DEFAULT_ALL_CAUSAL_SHARED_POOL,
+    views=DEFAULT_VIEWS,
+    score_quadrants_arg="authorized",
+    topologies=("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"),
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    inner_maxiter=60,
+    outer_maxiter=150,
+    output_json=None,
+    seed=20261219,
+):
+    """Evaluates the AI feature-selected sequence model across all LEDGER-AUTHORIZED quadrants and cutoffs strictly for Tier 1 (h = 0) and Tier 2 (h = 1), refusing any sealed quadrant or out-of-scope horizon. Pure I/O wrapper."""
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    for vk in views:
+        if vk not in ALLOWED_VIEWS:
+            raise ValueError(f"Refused: ai_fs_sequence_model is scoped strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r}")
+
+    cols = validate_ai_candidate_pool(pool_columns, pooled_cross_market=True, allow_suite10c_annual_imf=False)
+    locks_dir = paths["processed_dir"] / "locks"
+    aligned_dir = paths["processed_dir"] / "aligned_base"
+    ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
+    selected_q = parse_score_quadrants_arg(score_quadrants_arg, ledger["authorized_open"])
+
+    g_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+    g_doc = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
+    s05_ov = g_doc.get("decisions", {}).get("G1-03_frame_definition", {}).get("s05_feasible_pool_override")
+    fov = s05_ov if isinstance(s05_ov, dict) else None
+
+    loaded = _load_authorized_open_views_and_suite5(
+        entity_master_path=locks_dir / "entity_master_v1.tsv",
+        tier1_path=aligned_dir / "aligned_tier1_train.tsv",
+        tier2_path=aligned_dir / "aligned_tier2_train.tsv",
+        score_quadrants=selected_q,
+        authorized_open=ledger["authorized_open"],
+    )
+    em_rows = loaded["entity_master_rows"]
+    macro_path = aligned_dir / "macro_monthly_panel.tsv"
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+    global_macro_cols = tuple(c for c in cols if c in GLOBAL_MACRO_COLS)
+
+    quadrant_results = {}
+    view_meta = {"tier1": ("tier1", 0), "h1": ("tier2", 1)}
+    for q_key in selected_q:
+        cutoff = QUADRANT_CUTOFF_MONTH[q_key]
+        macro_series = load_precutoff_macro_series_by_economy(macro_path, cutoff_month=cutoff, columns=within_macro_cols) if within_macro_cols else {}
+        global_series = _load_global_month_series(macro_path, global_macro_cols, cutoff_month=cutoff) if global_macro_cols else {}
+        q_views = loaded["stored_views"].get(q_key, {})
+        q_out = {}
+        for vk in views:
+            tier, hm = view_meta[vk]
+            q_out[vk] = evaluate_ai_sequence_ladder_on_view(
+                q_views.get(vk, []), em_rows, fov, macro_series, global_series, cols,
+                tier=tier, horizon_months=hm, cutoff_month=cutoff, topologies=topologies,
+                seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim,
+                max_selected_features=max_selected_features,
+                inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, seed=seed,
+            )
+        quadrant_results[q_key] = q_out
+
+    report = {
+        "schema_version": "ai_fs_sequence_model_v1",
+        "model_id": MODEL_ID,
+        "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "authorized_open_quadrants": ledger["authorized_open"],
+        "closed_open_quadrants": ledger["closed_open"],
+        "sealed_locked_test_quadrants": ledger["sealed_locked_test"],
+        "selected_quadrants": selected_q,
+        "selected_views": list(views),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
+        "locked_test_rows_read": 0,
+        "post_2018_value_rows_read": 0 if selected_q == ["Q1_18"] else None,
+        "quadrants": quadrant_results,
+    }
+    assert_no_private_identifiers(report)
+    serialized = json.dumps(report, indent=2, sort_keys=True)
+    if HOME_LEAK_RE.search(serialized):
+        raise RuntimeError("Privacy violation: detected personal /home/ path in AI model report")
+    out_p = Path(output_json) if output_json is not None else (paths["processed_dir"] / "model_preprocessed" / MODEL_ID / "ai_fs_sequence_report.json")
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(serialized + "\n", encoding="utf-8")
+    return report
+
+
+def run_self_test():
+    """Runs deterministic SIMULATED unit checks verifying exact BPTT/attention analytical gradients (< 1e-6 vs central finite differences), causal gap-aware sequencing, Option 2A MLE fit/predict, and strict §3.5 governance refusals. Pure function."""
+    np, _, sp_opt, _ = _require_scientific_stack()
+    rng = np.random.default_rng(20261219)
+
+    # 1. Exact central finite-difference gradient check for BOTH GRU and Transformer under option2a_mle & gaussian_mse
+    n_g, L_g, d_g, H_g = 18, 4, 3, 4
+    X_seq = rng.normal(0.0, 1.0, size=(n_g, L_g, d_g))
+    M_seq = np.ones((n_g, L_g), dtype=np.float64)
+    M_seq[:4, :2] = 0.0
+    X_seq[:4, :2, :] = 0.0
+    G_seq = np.where(M_seq > 0.5, 0.5, 0.0)
+    G_seq[:, 0] = 0.0
+    G_seq[:4, 2] = 0.0
+    Y_std = rng.normal(0.0, 1.0, size=(n_g, 2))
+    wt = np.full((n_g, 2), 1.0 / n_g, dtype=np.float64)
+    wt[:2, 1] = 0.0
+
+    grad_errs = {}
+    for topo in ("fs_causal_residual_gru", "fs_causal_residual_transformer"):
+        for lm in ("option2a_mle", "gaussian_mse"):
+            extra = 2 if lm == "option2a_mle" else 0
+            if topo == "fs_causal_residual_gru":
+                n_par = d_g * 2 + 2 + 3 * (d_g * H_g + H_g * H_g + H_g) + H_g * 2 + extra
+            else:
+                n_par = d_g * 2 + 2 + d_g * H_g + H_g + 4 * H_g * H_g + L_g + H_g + H_g * 2 + extra
+            th = rng.normal(0.0, 0.25, size=n_par)
+
+            def _eval(v):
+                if topo == "fs_causal_residual_gru":
+                    return gru_loss_and_grad(v, X_seq, M_seq, G_seq, Y_std, wt, hidden_dim=H_g, loss_mode=lm, fixed_m_df=4.5, l2_weight_decay=0.05, l2_lin_decay=0.02, np=np)
+                return transformer_loss_and_grad(v, X_seq, M_seq, Y_std, wt, d_model=H_g, loss_mode=lm, fixed_m_df=4.5, l2_weight_decay=0.05, l2_lin_decay=0.02, np=np)
+
+            _, g_ana = _eval(th)
+            eps = 1e-6
+            g_num = np.zeros_like(th)
+            for k in range(n_par):
+                tp, tm = th.copy(), th.copy()
+                tp[k] += eps; tm[k] -= eps
+                lp, _ = _eval(tp); lm_v, _ = _eval(tm)
+                g_num[k] = (lp - lm_v) / (2.0 * eps)
+            max_rel = float(np.max(np.abs(g_ana - g_num) / np.maximum(1.0, np.abs(g_num))))
+            assert max_rel < 1e-6, f"Gradient mismatch ({topo}, {lm}): max_rel={max_rel}"
+            grad_errs[f"{topo}__{lm}"] = max_rel
+
+    # 2. SIMULATED fit + predict + input-lag gradient attribution for both GRU and Transformer
+    seq_bundle = {"X_seq": X_seq, "M_seq": M_seq, "G_seq": G_seq, "seq_len": L_g, "gap_decay": 0.5}
+    m_sim = rng.normal(0.0, 0.05, size=n_g)
+    w_sim = np.exp(rng.normal(-1.8, 0.25, size=n_g))
+    w_sim[0] = 0.0
+    for topo in ("fs_causal_residual_gru", "fs_causal_residual_transformer"):
+        mod = fit_sequence_residual_model(seq_bundle, m_sim, w_sim, topology=topo, hidden_dim=H_g, maxiter=25, np=np, sp_opt=sp_opt)
+        pr = predict_sequence_residual_model(mod, seq_bundle, np=np)
+        at = compute_sequence_input_gradient_attribution(mod, seq_bundle, feature_names=["s0", "s1", "s2"], np=np)
+        assert np.all(np.isfinite(pr["pred_m"])) and np.all(np.isfinite(pr["pred_z"]))
+        assert at["grad_m_seq"].shape == (n_g, L_g, d_g)
+
+    # 3. Governance §3.5 & Suite 10C strict refusals
+    for bad in (["is_TW", "ecb_ciss_monthly"], ["imf_gov_debt_gdp", "ecb_ciss_monthly"], ["home_credit_spread"], ["us_rdpi_12m_pct"]):
+        try:
+            validate_ai_candidate_pool(bad, pooled_cross_market=True, allow_suite10c_annual_imf=False)
+            raise AssertionError(f"Expected refusal for {bad}")
+        except LockViolationError:
+            pass
+
+    return {"status": "SIMULATED_SELF_TEST_PASSED", "grad_max_rel_err": grad_errs}
+
+
+def main(argv=None):
+    """CLI entry point supporting --self-test (SIMULATED), --dry-run (all-quadrant contract check), and --run-authorized (Tier 1 & h=1 on ledger-authorized quadrants only)."""
+    parser = argparse.ArgumentParser(description="AI-designed feature-selected causal sequence model workspace (Tier 1 & h=1).")
+    parser.add_argument("--repo-root", default=None)
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--run-authorized", action="store_true")
+    parser.add_argument("--pool", default="all_causal_shared", choices=["all_causal_shared", "non_price_shared"])
+    parser.add_argument("--views", default=",".join(DEFAULT_VIEWS))
+    parser.add_argument("--score-quadrants", default="authorized")
+    parser.add_argument("--output-json", default=None)
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        print(json.dumps(run_self_test(), indent=2, sort_keys=True))
+        return 0
+
+    root = find_repo_root(args.repo_root)
+    paths = build_project_paths(root)
+    pool_cols = DEFAULT_ALL_CAUSAL_SHARED_POOL if args.pool == "all_causal_shared" else DEFAULT_NON_PRICE_SHARED_POOL
+    views = tuple(v.strip() for v in args.views.split(",") if v.strip())
+    for vk in views:
+        if vk not in ALLOWED_VIEWS:
+            raise ValueError(f"Refused: ai_fs_sequence_model allows strictly {sorted(ALLOWED_VIEWS)}, got {vk!r}")
+    cols = validate_ai_candidate_pool(pool_cols, pooled_cross_market=True, allow_suite10c_annual_imf=False)
+
+    if args.run_authorized and not args.dry_run:
+        rep = evaluate_ai_model_across_authorized_quadrants(
+            root, pool_columns=cols, views=views, score_quadrants_arg=args.score_quadrants, output_json=args.output_json
+        )
+        print(json.dumps(rep, indent=2, sort_keys=True))
+        return 0
+
+    ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
+    selected_q = parse_score_quadrants_arg(args.score_quadrants, ledger["authorized_open"])
+    summary = {
+        "schema_version": "ai_fs_sequence_model_workspace_v1",
+        "model_id": MODEL_ID,
+        "mode": "dry_run_isolated_ai_sequence_workspace_ready",
+        "model_code_dir_rel": f"Final Project/AI-designed Investment Models/Data analysis/{MODEL_ID}",
+        "model_preprocessed_dir_rel": f"Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/model_preprocessed/{MODEL_ID}",
+        "supported_quadrants_architected": list(SUPPORTED_QUADRANTS),
+        "authorized_open_quadrants": ledger["authorized_open"],
+        "closed_open_quadrants": ledger["closed_open"],
+        "sealed_locked_test_quadrants": ledger["sealed_locked_test"],
+        "selected_quadrants": selected_q,
+        "selected_views": list(views),
+        "excluded_horizons_by_student_order": ["h12", "h36", "h60"],
+        "primary_flagship_architecture": "fs_causal_residual_gru",
+        "comparable_architecture_ladder": list(MODEL_COMPLEXITY_RANK.keys()),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
+        "pool_name": args.pool,
+        "validated_candidate_pool": list(cols),
+        "seq_len": DEFAULT_SEQ_LEN,
+        "gap_decay": DEFAULT_GAP_DECAY,
+        "hidden_dim": DEFAULT_HIDDEN_DIM,
+        "max_selected_features": DEFAULT_MAX_SELECTED_FEATURES,
+        "max_single_col_is_tw_auc": DEFAULT_MAX_SINGLE_COL_IS_TW_AUC,
+        "locked_test_rows_read": 0,
+        "post_2018_value_rows_read": 0,
+        "trained_on_real_data": False,
+    }
+    assert_no_private_identifiers(summary)
+    serialized = json.dumps(summary, indent=2, sort_keys=True)
+    if HOME_LEAK_RE.search(serialized):
+        raise RuntimeError("Privacy violation: detected personal /home/ path in AI model summary")
+    print(serialized)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

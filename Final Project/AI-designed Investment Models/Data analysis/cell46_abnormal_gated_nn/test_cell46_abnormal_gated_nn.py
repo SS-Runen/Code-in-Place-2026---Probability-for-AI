@@ -19,8 +19,11 @@ for _p in (str(MODEL_DIR), str(PIPELINE_DIR)):
 from cell46_abnormal_gated_nn import (
     DEFAULT_JOINT_TW_US_FEATURES,
     DEFAULT_US_ADAPTED_FEATURES,
+    DEFAULT_VIEWS,
+    PRIMARY_SCALE_HEAD,
     audit_candidate_is_tw_leakage,
     compute_abnormal_gate_mask,
+    compute_model_grading_cost_rank,
     detect_feature_governance_and_collinearity_notes,
     evaluate_candidate_across_horizons,
     prepare_locked_fold_feature_matrices,
@@ -30,6 +33,7 @@ from cell46_abnormal_gated_nn import (
 )
 from core.calibration_diagnostics import _require_scientific_stack
 from core.locks import LockViolationError
+from core.scoring import select_winner_cheapest_within_50pct_bound
 from core.stage5_mitigation_selection_and_window_diagnostics import _prepare_fixed_and_causal_window_stats
 from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS, MACRO_PANEL_COLUMNS
 from stages.stage3_evaluate import _month_to_int
@@ -64,6 +68,43 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
         self.assertIn("NEGATIVE_CONTROL_C1_INCLUDED", j_notes)
         self.assertIn("SUITE10C_ANNUAL_IMF_FINGERPRINT_RISK", j_notes)
         self.assertIn("ACCOUNTING_IDENTITY_COLLINEARITY", u_notes)
+        self.assertEqual(DEFAULT_VIEWS, ("tier1", "h1", "h12", "h36", "h60"))
+        self.assertEqual(PRIMARY_SCALE_HEAD, "het_locked_d4c_uses_lag1_w_in_scale_only")
+
+    def test_g119_model_grading_lexicographic_complexity_then_features_excluding_collection_cost(self):
+        # Verify lexicographic (model_complexity -> feature_count) order with collection cost excluded
+        c_ridge_14 = compute_model_grading_cost_rank("plain_ridge", 14)
+        c_gated_8 = compute_model_grading_cost_rank("gated_linear", 8)
+        c_nn_8 = compute_model_grading_cost_rank("cell46_tanh_128", 8)
+        c_nn_14 = compute_model_grading_cost_rank("cell46_tanh_128", 14)
+        self.assertFalse(c_ridge_14["collection_cost_included"])
+        self.assertLess(tuple(c_ridge_14["lexicographic_key"]), tuple(c_gated_8["lexicographic_key"]))
+        self.assertLess(tuple(c_gated_8["lexicographic_key"]), tuple(c_nn_8["lexicographic_key"]))
+        self.assertLess(tuple(c_nn_8["lexicographic_key"]), tuple(c_nn_14["lexicographic_key"]))
+
+        # SIMULATED tied models within 50% SE: lower model complexity wins over fewer features; equal complexity breaks ties by fewer features
+        dp = {f"SIM_C{i}": 0.5 for i in range(6)}
+        base = {f"SIM_C{i}": -0.50 + 0.05 * (i % 3) for i in range(6)}
+        tiny_win = {k: v + (0.0050 if int(k[-1]) % 2 == 0 else -0.0049) for k, v in base.items()}
+        w1 = select_winner_cheapest_within_50pct_bound(
+            [
+                {"model_id": "plain_ridge_14f", "cost_rank": c_ridge_14["cost_rank"], "n_families": c_ridge_14["n_families_slot"], "company_means": base},
+                {"model_id": "gated_linear_8f", "cost_rank": c_gated_8["cost_rank"], "n_families": c_gated_8["n_families_slot"], "company_means": tiny_win},
+            ],
+            dp,
+        )
+        self.assertTrue(all(r["inside_50pct_tie_band"] for r in w1["ladder_table"]))
+        self.assertEqual(w1["winner_model_id"], "plain_ridge_14f")
+
+        w2 = select_winner_cheapest_within_50pct_bound(
+            [
+                {"model_id": "cell46_nn_8f", "cost_rank": c_nn_8["cost_rank"], "n_families": c_nn_8["n_families_slot"], "company_means": base},
+                {"model_id": "cell46_nn_14f", "cost_rank": c_nn_14["cost_rank"], "n_families": c_nn_14["n_families_slot"], "company_means": tiny_win},
+            ],
+            dp,
+        )
+        self.assertTrue(all(r["inside_50pct_tie_band"] for r in w2["ladder_table"]))
+        self.assertEqual(w2["winner_model_id"], "cell46_nn_8f")
 
     def test_abnormal_gate_only_boosts_abnormal_observed_metrics_when_proportion_met(self):
         np, sp_stats, _, _ = _require_scientific_stack()
@@ -304,7 +345,7 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
                 root,
                 joint_features=DEFAULT_JOINT_TW_US_FEATURES,
                 us_adapted_features=DEFAULT_US_ADAPTED_FEATURES,
-                views=("h1",),
+                views=("tier1", "h1"),
                 ablation_views=("h1",),
                 topologies=("plain_ridge", "gated_linear", "cell46_tanh_128"),
                 tau_p_grid=(0.20,),
@@ -316,6 +357,8 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
             )
             self.assertEqual(suite["locked_test_rows_read"], 0)
             self.assertEqual(suite["post_2018_value_rows_read"], 0)
+            self.assertEqual(suite["primary_scale_head"], PRIMARY_SCALE_HEAD)
+            self.assertTrue(suite["collection_cost_excluded_from_model_grading"])
             expected_variants = (
                 "joint_tw_us_primary",
                 "us_adapted_primary",
@@ -328,13 +371,17 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
             )
             for vn in expected_variants:
                 self.assertIn(vn, suite["variants"])
-                hv = suite["variants"][vn]["horizons"]["h1"]
-                self.assertEqual(hv["status"], "ok")
-                td = hv["topologies"]["cell46_tanh_128"]
-                self.assertEqual(td["splits"]["cs"]["status"], "ok")
-                self.assertEqual(td["splits"]["tb"]["status"], "ok")
-                dec = td["deciding_min_cs_tb"]["homo_no_lag"]
-                self.assertIsNotNone(dec["us_subgroup_min_cs_tb_ipw_score"])
+                req_vs = ("tier1", "h1") if vn in ("joint_tw_us_primary", "us_adapted_primary") else ("h1",)
+                for vk in req_vs:
+                    hv = suite["variants"][vn]["horizons"][vk]
+                    self.assertEqual(hv["status"], "ok")
+                    self.assertEqual(hv["primary_scale_head"], PRIMARY_SCALE_HEAD)
+                    self.assertIn(hv["g1_19_winner_by_split_and_scale"]["tb"][PRIMARY_SCALE_HEAD]["winner_model_id"], ("plain_ridge", "gated_linear", "cell46_tanh_128"))
+                    td = hv["topologies"]["cell46_tanh_128"]
+                    self.assertEqual(td["splits"]["cs"]["status"], "ok")
+                    self.assertEqual(td["splits"]["tb"]["status"], "ok")
+                    dec = td["deciding_min_cs_tb"][PRIMARY_SCALE_HEAD]
+                    self.assertIsNotNone(dec["us_subgroup_min_cs_tb_ipw_score"])
 
             # Verify output landed strictly in isolated model_preprocessed/cell46_abnormal_gated_nn/
             out_file = proc / "model_preprocessed" / "cell46_abnormal_gated_nn" / "cell46_comparable_variants_q1_18.json"

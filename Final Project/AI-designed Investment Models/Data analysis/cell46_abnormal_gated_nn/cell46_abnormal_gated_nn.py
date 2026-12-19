@@ -1,6 +1,6 @@
 """Model-specific lock-compliant implementation of the W6 Cell 46 Abnormal-Value Gated Neural Network (128 tanh -> 2 linear predicting (m_hat, z_hat = ln w)) and comparable baselines (`plain_ridge`, `gated_linear`) isolated under `Data analysis/cell46_abnormal_gated_nn/` with outputs under git-ignored `processed/model_preprocessed/cell46_abnormal_gated_nn/`.
 
-Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) implementing the candidate model proposed in W6 Alignment. Beyond PAI.ipynb Cell 46 ("Mapping of Economic and Business Metrics to Prices and Price Changes", updated 2026-12-19 to 128 tanh -> 2 linear predicting (m_hat, z_hat = ln w) with no prior (m, w) inputs) under all locked Stage 5 governance rules (Entries 252-273, 294-295: W5_2004_tw_us_overlap within-economy z-scoring, Option M-A selective macro smoothing, NL-H3 robust_softsign on financial ratios, NL-H2 pw_lin_iso additive linear-skip on earnings_yield, D2 pair1_10y_curve guard, unconditional ban on is_TW and model_stratum_id predictors, Option 2A Student-t(m) + Hurdle-LogNormal(w) scoring with homo_no_lag / het_mcap_only_no_lag / locked D4c het scale heads, dual frozen CS + purged TB evaluation with min(CS, TB) sanity check, apples-to-apples Joint TW+US vs. US-Adapted scoring, comparable normality/C1/objective ablations, Suite 10C OOF is_TW ROC-AUC/BSS audit, and exact analytical input-gradient attribution per W6 Cell 57).
+Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) implementing the candidate model proposed in W6 Alignment. Beyond PAI.ipynb Cell 46 ("Mapping of Economic and Business Metrics to Prices and Price Changes", updated 2026-12-19 to 128 tanh -> 2 linear predicting (m_hat, z_hat = ln w) with no prior (m, w) inputs in the neural network location predictors) under all locked Stage 5 governance rules (Entries 252-273, 294-300: W5_2004_tw_us_overlap within-economy z-scoring, Option M-A selective macro smoothing, NL-H3 robust_softsign on financial ratios, NL-H2 pw_lin_iso additive linear-skip on earnings_yield, D2 pair1_10y_curve guard, unconditional ban on is_TW and model_stratum_id predictors, Option 2A Student-t(m) + Hurdle-LogNormal(w) scoring with locked D4c het as primary scale head alongside homo_no_lag and het_mcap_only_no_lag diagnostics, Tier 1 (h=0) + Tier 2 (h=1,12,36,60) views, G1-19 50%-SE tie-band ordered lexicographically (model_complexity -> feature_count) excluding data collection cost, dual frozen CS + purged TB evaluation with min(CS, TB) sanity check, apples-to-apples Joint TW+US vs. US-Adapted scoring, comparable normality/C1/objective ablations, Suite 10C OOF is_TW ROC-AUC/BSS audit, and exact analytical input-gradient attribution per W6 Cell 57).
 """
 import argparse
 import datetime
@@ -17,7 +17,7 @@ if str(PIPELINE_DIR) not in sys.path:
 from core.calibration_diagnostics import _require_scientific_stack, assert_no_private_identifiers
 from core.locks import LockViolationError
 from core.paths import build_project_paths, find_repo_root
-from core.scoring import compute_ipw_company_mean_score
+from core.scoring import compute_ipw_company_mean_score, select_winner_cheapest_within_50pct_bound
 from core.stage5_cross_hazard_interaction_diagnostics import (
     _precompute_view_cv_context,
     load_precutoff_macro_series_by_economy,
@@ -111,6 +111,17 @@ SINGLE_MARKET_FIRM_COLS = frozenset({
 })
 
 MODEL_ID = "cell46_abnormal_gated_nn"
+PRIMARY_SCALE_HEAD = "het_locked_d4c_uses_lag1_w_in_scale_only"
+DEFAULT_VIEWS = ("tier1", "h1", "h12", "h36", "h60")
+MODEL_COMPLEXITY_RANK = {
+    "plain_ridge": 1,
+    "gated_linear": 2,
+    "cell46_tanh_128": 3,
+    "collapsed_parsimony": 3,
+    "cell46_legacy_3layer": 4,
+    "cell46_literal": 4,
+}
+MODEL_GRADING_COST_RULE = "lexicographic_model_complexity_then_feature_count_excluding_collection_cost"
 NEGATIVE_CONTROL_C1_COL = "imf_real_gdp_growth"
 DEFAULT_JOINT_TW_US_FEATURES = (
     "imf_real_gdp_growth",
@@ -152,6 +163,27 @@ IQR_TO_NORMAL_SIGMA = 1.3489795003920134
 LOG_SCALE_L2_PRIOR = 1e-4
 MAX_NN_ROWS_GUARD = 50_000
 MAX_NN_FEATURES_GUARD = 128
+
+
+def compute_model_grading_cost_rank(topology, feature_count):
+    """Returns student-locked G1-19 model-grading parsimony key ordered lexicographically (model_complexity -> feature_count), explicitly excluding data collection cost. Pure function."""
+    topo = str(topology).strip()
+    if topo not in MODEL_COMPLEXITY_RANK:
+        raise ValueError(f"Unknown topology {topology!r} for model grading complexity rank")
+    f_cnt = int(feature_count)
+    if f_cnt < 1:
+        raise ValueError(f"feature_count must be >= 1, got {feature_count}")
+    c_rank = int(MODEL_COMPLEXITY_RANK[topo])
+    return {
+        "topology": topo,
+        "model_complexity_rank": c_rank,
+        "feature_count": f_cnt,
+        "cost_rank": float(c_rank),
+        "n_families_slot": f_cnt,
+        "lexicographic_key": [c_rank, f_cnt],
+        "collection_cost_included": False,
+        "rule": MODEL_GRADING_COST_RULE,
+    }
 
 
 def detect_feature_governance_and_collinearity_notes(feature_columns, *, pooled_cross_market=True):
@@ -2176,6 +2208,39 @@ def evaluate_candidate_dual_cv_on_view(
             }
         results_by_topo[topo] = topo_splits
 
+    # Compute G1-19 50%-SE tie-band winner per (split, scale_head) using student-locked lexicographic (model_complexity -> feature_count), excluding data collection cost
+    g1_19_winners = {}
+    for sp_k in ("cs", "tb"):
+        g1_19_winners[sp_k] = {}
+        for sh in scale_heads:
+            cand_recs = []
+            for topo in eval_topos:
+                sp_d = results_by_topo[topo].get(sp_k, {})
+                sh_d = sp_d.get("scale_heads", {}).get(sh) if sp_d.get("status") == "ok" else None
+                if sh_d is None or "_paired_company_means" not in sh_d:
+                    continue
+                c_info = compute_model_grading_cost_rank(topo, len(cols))
+                cand_recs.append({
+                    "model_id": topo,
+                    "cost_rank": c_info["cost_rank"],
+                    "n_families": c_info["n_families_slot"],
+                    "company_means": sh_d["_paired_company_means"],
+                    "fold_ipw_scores": sh_d["_paired_fold_scores"],
+                })
+            if len(cand_recs) >= 2:
+                use_tb_floor = bool(
+                    sp_k == "tb"
+                    and has_macro_inputs
+                    and all(len(r["fold_ipw_scores"]) >= 2 for r in cand_recs)
+                )
+                g1_19_winners[sp_k][sh] = select_winner_cheapest_within_50pct_bound(
+                    cand_recs,
+                    dp,
+                    use_time_block_se_floor=use_tb_floor,
+                )
+            else:
+                g1_19_winners[sp_k][sh] = None
+
     # Compute paired comparisons vs plain_ridge AND deciding min(CS, TB) sanity check
     ridge_res = results_by_topo["plain_ridge"]
     final_topos = {}
@@ -2263,6 +2328,9 @@ def evaluate_candidate_dual_cv_on_view(
         "validated_features": list(cols),
         "audit_notes": audit_notes,
         "has_macro_inputs": bool(has_macro_inputs),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
         "loss_mode": str(loss_mode),
         "gate_input_mode": str(gate_input_mode),
         "tail_mode": str(tail_mode),
@@ -2272,6 +2340,7 @@ def evaluate_candidate_dual_cv_on_view(
             "l2_grid": list(l2_grid),
             "plain_ridge_l2_grid": list(plain_ridge_l2_grid),
         },
+        "g1_19_winner_by_split_and_scale": g1_19_winners,
         "topologies": final_topos,
     }
 
@@ -2280,7 +2349,7 @@ def evaluate_candidate_across_horizons(
     repo_root,
     feature_columns,
     *,
-    views=("h1", "h12", "h36", "h60"),
+    views=DEFAULT_VIEWS,
     score_quadrants_arg="authorized",
     market_subset="ALL",
     topologies=("plain_ridge", "gated_linear", "cell46_tanh_128"),
@@ -2419,7 +2488,7 @@ def run_comparable_variant_suite(
     *,
     joint_features=DEFAULT_JOINT_TW_US_FEATURES,
     us_adapted_features=DEFAULT_US_ADAPTED_FEATURES,
-    views=("h1", "h12", "h36", "h60"),
+    views=DEFAULT_VIEWS,
     ablation_views=("h1",),
     topologies=("plain_ridge", "gated_linear", "cell46_tanh_128"),
     include_c1_ablation=True,
@@ -2486,6 +2555,9 @@ def run_comparable_variant_suite(
     suite_report = {
         "schema_version": "cell46_comparable_variant_suite_v1",
         "model_id": MODEL_ID,
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "locked_test_rows_read": 0,
         "post_2018_value_rows_read": 0,
@@ -2717,7 +2789,7 @@ def main(argv=None):
     parser.add_argument("--market-subset", default="ALL", choices=["ALL", "US", "TW"])
     parser.add_argument("--features", default=",".join(DEFAULT_JOINT_TW_US_FEATURES))
     parser.add_argument("--us-features", default=",".join(DEFAULT_US_ADAPTED_FEATURES))
-    parser.add_argument("--views", default="h1,h12,h36,h60")
+    parser.add_argument("--views", default=",".join(DEFAULT_VIEWS))
     parser.add_argument("--topologies", default="plain_ridge,gated_linear,cell46_tanh_128")
     parser.add_argument("--loss-mode", default="option2a_mle", choices=["option2a_mle", "gaussian_mse"])
     parser.add_argument("--gate-input-mode", default="pre_softsign_z", choices=["pre_softsign_z", "locked_post_softsign"])
@@ -2782,6 +2854,9 @@ def main(argv=None):
         "selected_quadrants": selected_q,
         "selected_views": list(views),
         "selected_topologies": list(topos),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
         "loss_mode": args.loss_mode,
         "gate_input_mode": args.gate_input_mode,
         "tail_mode": args.tail_mode,
