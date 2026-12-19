@@ -1,6 +1,6 @@
 """Model-specific lock-compliant implementation of the W6 Cell 46 Abnormal-Value Gated Neural Network (128 tanh -> 2 linear predicting (m_hat, z_hat = ln w)) and comparable baselines (`plain_ridge`, `gated_linear`) isolated under `Data analysis/cell46_abnormal_gated_nn/` with outputs under git-ignored `processed/model_preprocessed/cell46_abnormal_gated_nn/`.
 
-Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) implementing the candidate model proposed in W6 Alignment. Beyond PAI.ipynb Cell 46 ("Mapping of Economic and Business Metrics to Prices and Price Changes", updated 2026-12-19 to 128 tanh -> 2 linear predicting (m_hat, z_hat = ln w) with no prior (m, w) inputs in the neural network location predictors) under all locked Stage 5 governance rules (Entries 252-273, 294-300: W5_2004_tw_us_overlap within-economy z-scoring, Option M-A selective macro smoothing, NL-H3 robust_softsign on financial ratios, NL-H2 pw_lin_iso additive linear-skip on earnings_yield, D2 pair1_10y_curve guard, unconditional ban on is_TW and model_stratum_id predictors, Option 2A Student-t(m) + Hurdle-LogNormal(w) scoring with locked D4c het as primary scale head alongside homo_no_lag and het_mcap_only_no_lag diagnostics, Tier 1 (h=0) + Tier 2 (h=1,12,36,60) views, G1-19 50%-SE tie-band ordered lexicographically (model_complexity -> feature_count) excluding data collection cost, dual frozen CS + purged TB evaluation with min(CS, TB) sanity check, apples-to-apples Joint TW+US vs. US-Adapted scoring, comparable normality/C1/objective ablations, Suite 10C OOF is_TW ROC-AUC/BSS audit, and exact analytical input-gradient attribution per W6 Cell 57).
+Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) implementing the candidate model proposed in W6 Alignment. Beyond PAI.ipynb Cells 46-49 ("Mapping of Economic and Business Metrics to Prices and Price Changes", updated 2026-12-19 to 128 tanh -> 2 linear predicting (m_hat, z_hat = ln w) strictly for the active project-wide horizon scope h = 0 [Tier 1] and h = 1 [Tier 2] across all quadrants and cutoffs [2018-12, 2022-12], with h = 12, 36, 60 retired project-wide per W6 Cell 37 & Entry 305, and no prior (m, w) inputs in the neural network location predictors) under all locked Stage 5 governance rules (Entries 252-273, 294-305: W5_2004_tw_us_overlap within-economy z-scoring, Option M-A selective macro smoothing, NL-H3 robust_softsign on financial ratios, NL-H2 pw_lin_iso additive linear-skip on earnings_yield, D2 pair1_10y_curve guard, unconditional ban on is_TW and model_stratum_id predictors, Option 2A Student-t(m) + Hurdle-LogNormal(w) scoring with locked D4c het as primary scale head alongside homo_no_lag and het_mcap_only_no_lag diagnostics, strict opening_ledger.tsv fail-closed seal enforcement, G1-19 50%-SE tie-band ordered lexicographically (model_complexity -> feature_count) excluding data collection cost, dual frozen CS + purged TB evaluation with min(CS, TB) sanity check, apples-to-apples Joint TW+US vs. US-Adapted scoring, comparable normality/C1/objective ablations, Suite 10C OOF is_TW ROC-AUC/BSS audit, and exact analytical input-gradient attribution per W6 Cell 57).
 """
 import argparse
 import datetime
@@ -112,7 +112,15 @@ SINGLE_MARKET_FIRM_COLS = frozenset({
 
 MODEL_ID = "cell46_abnormal_gated_nn"
 PRIMARY_SCALE_HEAD = "het_locked_d4c_uses_lag1_w_in_scale_only"
-DEFAULT_VIEWS = ("tier1", "h1", "h12", "h36", "h60")
+DEFAULT_VIEWS = ("tier1", "h1")
+ALLOWED_VIEWS = frozenset({"tier1", "h1"})
+SUPPORTED_QUADRANTS = ("Q1_18", "Q3_18", "Q1_22", "Q3_22")
+QUADRANT_CUTOFF_MONTH = {
+    "Q1_18": "2018-12",
+    "Q3_18": "2018-12",
+    "Q1_22": "2022-12",
+    "Q3_22": "2022-12",
+}
 MODEL_COMPLEXITY_RANK = {
     "plain_ridge": 1,
     "gated_linear": 2,
@@ -1861,6 +1869,10 @@ def evaluate_candidate_dual_cv_on_view(
 ):
     """Evaluates candidate topologies for ONE horizon strictly on BOTH frozen stratified `CS` and 5-fold horizon-purged `TB` across `market_subset` (`ALL`, `US`, or `TW`), computing Option 2A IPW Score (overall + apples-to-apples TW/US subgroups) across `homo_no_lag` / `het_mcap_only_no_lag` / `het_locked_d4c`, `min(CS, TB)` deciding sanity check, paired `Delta` vs. null and `plain_ridge`, `PIT-cdf 50%/90%/95%` calibration, `Suite 10C` OOF `is_TW` `ROC-AUC/BSS`, and W6 Cell 57 input-gradient attributions. Pure function."""
     np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    if (str(tier) == "tier1" and int(horizon_months) != 0) or (str(tier) == "tier2" and int(horizon_months) != 1) or str(tier) not in ("tier1", "tier2"):
+        raise ValueError(
+            f"Refused: active project-wide scope (W6 Cell 37, Entry 305) restricts Cell 46 to h = 0 (tier1) and h = 1 (tier2); got tier={tier!r}, horizon_months={horizon_months} (h in {{12, 36, 60}} retired project-wide)"
+        )
     mkt = str(market_subset or "ALL").strip().upper()
     if mkt not in ("ALL", "US", "TW"):
         raise ValueError(f"Unknown market_subset {market_subset!r}; expected 'ALL', 'US', or 'TW'")
@@ -2371,9 +2383,14 @@ def evaluate_candidate_across_horizons(
     output_json=None,
     seed=20261219,
 ):
-    """Runs ONE separately fitted candidate model per requested horizon strictly on ledger-authorized open quadrants (zero locked-test or sealed post-2018 reads). Pure I/O wrapper."""
+    """Runs ONE separately fitted candidate model per requested authorized horizon (`tier1` [h=0] and/or `h1` [h=1] only) across ledger-authorized pre-cutoff quadrants (all cutoffs architected; post-cutoff `Q3_*` requires frozen `Q1_*` transfer evaluation rather than CV retraining; zero locked-test or sealed-window reads). Pure I/O wrapper."""
     root = find_repo_root(repo_root)
     paths = build_project_paths(root)
+    for vk in views:
+        if vk not in ALLOWED_VIEWS:
+            raise ValueError(
+                f"Refused: active project-wide scope (W6 Cell 37, Entry 305) covers strictly {sorted(ALLOWED_VIEWS)} (h=0 and h=1); got {vk!r} (h in {{12, 36, 60}} retired project-wide)"
+            )
     mkt = str(market_subset or "ALL").strip().upper()
     pooled_eff = (mkt == "ALL") if pooled_cross_market is None else bool(pooled_cross_market)
     cols = validate_candidate_feature_list(
@@ -2388,8 +2405,11 @@ def evaluate_candidate_across_horizons(
     aligned_dir = paths["processed_dir"] / "aligned_base"
     ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
     selected_q = parse_score_quadrants_arg(score_quadrants_arg, ledger["authorized_open"])
-    if any(q != "Q1_18" for q in selected_q):
-        raise LockViolationError(f"Refused: Stage 5 candidate evaluation currently authorized strictly for Q1_18, got {selected_q}")
+    for q_key in selected_q:
+        if q_key in ("Q3_18", "Q3_22"):
+            raise LockViolationError(
+                f"Refused: post-cutoff quadrant {q_key!r} must be scored strictly with frozen models fitted on pre-cutoff Q1_* per G1-16, never retrained via internal CV inside Q3"
+            )
 
     g_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
     g_doc = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
@@ -2404,56 +2424,55 @@ def evaluate_candidate_across_horizons(
         authorized_open=ledger["authorized_open"],
     )
     em_rows = loaded["entity_master_rows"]
-    views_q1 = loaded["stored_views"]["Q1_18"]
     macro_path = aligned_dir / "macro_monthly_panel.tsv"
     macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
     within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
     global_macro_cols = tuple(c for c in cols if c in GLOBAL_MACRO_COLS)
-    macro_series = load_precutoff_macro_series_by_economy(macro_path, cutoff_month="2018-12", columns=within_macro_cols) if within_macro_cols else {}
-    global_series = _load_global_month_series(macro_path, global_macro_cols, cutoff_month="2018-12") if global_macro_cols else {}
 
     view_meta = {
         "tier1": ("tier1", 0),
         "h1": ("tier2", 1),
-        "h12": ("tier2", 12),
-        "h36": ("tier2", 36),
-        "h60": ("tier2", 60),
     }
-    horizon_results = {}
-    for vk in views:
-        if vk not in view_meta:
-            raise ValueError(f"Unknown view {vk!r}; expected subset of {tuple(view_meta)}")
-        tier, hm = view_meta[vk]
-        vrows = views_q1.get(vk, [])
-        horizon_results[vk] = evaluate_candidate_dual_cv_on_view(
-            vrows,
-            em_rows,
-            fov,
-            macro_series,
-            global_series,
-            cols,
-            tier=tier,
-            horizon_months=hm,
-            cutoff_month="2018-12",
-            market_subset=mkt,
-            topologies=topologies,
-            loss_mode=loss_mode,
-            gate_input_mode=gate_input_mode,
-            tail_mode=tail_mode,
-            pooled_cross_market=pooled_eff,
-            enforce_no_prior_prices=enforce_no_prior_prices,
-            enforce_no_price_containing=enforce_no_price_containing,
-            enforce_no_multi_period_changes=enforce_no_multi_period_changes,
-            tau_p_grid=tau_p_grid,
-            tau_frac_grid=tau_frac_grid,
-            l2_grid=l2_grid,
-            plain_ridge_l2_grid=plain_ridge_l2_grid,
-            hidden2=hidden2,
-            inner_maxiter=inner_maxiter,
-            outer_maxiter=outer_maxiter,
-            run_suite10c_audit=run_suite10c_audit,
-            seed=seed,
-        )
+    quadrant_results = {}
+    for q_key in selected_q:
+        cutoff = QUADRANT_CUTOFF_MONTH[q_key]
+        macro_series = load_precutoff_macro_series_by_economy(macro_path, cutoff_month=cutoff, columns=within_macro_cols) if within_macro_cols else {}
+        global_series = _load_global_month_series(macro_path, global_macro_cols, cutoff_month=cutoff) if global_macro_cols else {}
+        views_q = loaded["stored_views"].get(q_key, {})
+        h_res = {}
+        for vk in views:
+            tier, hm = view_meta[vk]
+            vrows = views_q.get(vk, [])
+            h_res[vk] = evaluate_candidate_dual_cv_on_view(
+                vrows,
+                em_rows,
+                fov,
+                macro_series,
+                global_series,
+                cols,
+                tier=tier,
+                horizon_months=hm,
+                cutoff_month=cutoff,
+                market_subset=mkt,
+                topologies=topologies,
+                loss_mode=loss_mode,
+                gate_input_mode=gate_input_mode,
+                tail_mode=tail_mode,
+                pooled_cross_market=pooled_eff,
+                enforce_no_prior_prices=enforce_no_prior_prices,
+                enforce_no_price_containing=enforce_no_price_containing,
+                enforce_no_multi_period_changes=enforce_no_multi_period_changes,
+                tau_p_grid=tau_p_grid,
+                tau_frac_grid=tau_frac_grid,
+                l2_grid=l2_grid,
+                plain_ridge_l2_grid=plain_ridge_l2_grid,
+                hidden2=hidden2,
+                inner_maxiter=inner_maxiter,
+                outer_maxiter=outer_maxiter,
+                run_suite10c_audit=run_suite10c_audit,
+                seed=seed,
+            )
+        quadrant_results[q_key] = h_res
 
     report = {
         "schema_version": "cell46_abnormal_gated_nn_dual_cv_v2",
@@ -2461,16 +2480,19 @@ def evaluate_candidate_across_horizons(
         "market_subset": mkt,
         "pooled_cross_market": bool(pooled_eff),
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "supported_quadrants_architected": list(SUPPORTED_QUADRANTS),
         "authorized_open_quadrants": ledger["authorized_open"],
         "closed_open_quadrants": ledger["closed_open"],
         "sealed_locked_test_quadrants": ledger["sealed_locked_test"],
         "selected_quadrants": selected_q,
         "selected_views": list(views),
+        "excluded_horizons_by_student_order": ["h12", "h36", "h60"],
         "validated_features": list(cols),
         "audit_notes": audit_notes,
         "locked_test_rows_read": 0,
-        "post_2018_value_rows_read": 0,
-        "horizons": horizon_results,
+        "post_2018_value_rows_read": 0 if selected_q == ["Q1_18"] else None,
+        "quadrants": quadrant_results,
+        "horizons": quadrant_results[selected_q[0]] if len(selected_q) == 1 else None,
     }
     assert_no_private_identifiers(report)
     serialized = json.dumps(report, indent=2, sort_keys=True)
@@ -2808,6 +2830,11 @@ def main(argv=None):
     joint_cols = validate_candidate_feature_list([c.strip() for c in args.features.split(",") if c.strip()], pooled_cross_market=True)
     us_cols = validate_candidate_feature_list([c.strip() for c in args.us_features.split(",") if c.strip()], pooled_cross_market=False)
     views = tuple(v.strip() for v in args.views.split(",") if v.strip())
+    for vk in views:
+        if vk not in ALLOWED_VIEWS:
+            raise ValueError(
+                f"Refused: Cell 46 initial-guess model covers strictly {sorted(ALLOWED_VIEWS)} (h=0 and h=1); got {vk!r}"
+            )
     topos = tuple(t.strip() for t in args.topologies.split(",") if t.strip())
     model_out_rel = f"Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/model_preprocessed/{MODEL_ID}"
 
@@ -2850,9 +2877,13 @@ def main(argv=None):
         "mode": "dry_run_isolated_model_workspace_ready",
         "model_code_dir_rel": f"Final Project/AI-designed Investment Models/Data analysis/{MODEL_ID}",
         "model_preprocessed_dir_rel": model_out_rel,
+        "supported_quadrants_architected": list(SUPPORTED_QUADRANTS),
         "authorized_open_quadrants": ledger["authorized_open"],
+        "closed_open_quadrants": ledger["closed_open"],
+        "sealed_locked_test_quadrants": ledger["sealed_locked_test"],
         "selected_quadrants": selected_q,
         "selected_views": list(views),
+        "excluded_horizons_by_student_order": ["h12", "h36", "h60"],
         "selected_topologies": list(topos),
         "primary_scale_head": PRIMARY_SCALE_HEAD,
         "model_grading_cost_rule": MODEL_GRADING_COST_RULE,

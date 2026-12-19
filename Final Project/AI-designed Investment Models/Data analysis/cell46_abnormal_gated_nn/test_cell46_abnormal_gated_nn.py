@@ -68,7 +68,7 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
         self.assertIn("NEGATIVE_CONTROL_C1_INCLUDED", j_notes)
         self.assertIn("SUITE10C_ANNUAL_IMF_FINGERPRINT_RISK", j_notes)
         self.assertIn("ACCOUNTING_IDENTITY_COLLINEARITY", u_notes)
-        self.assertEqual(DEFAULT_VIEWS, ("tier1", "h1", "h12", "h36", "h60"))
+        self.assertEqual(DEFAULT_VIEWS, ("tier1", "h1"))
         self.assertEqual(PRIMARY_SCALE_HEAD, "het_locked_d4c_uses_lag1_w_in_scale_only")
 
     def test_g119_model_grading_lexicographic_complexity_then_features_excluding_collection_cost(self):
@@ -387,9 +387,12 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
             out_file = proc / "model_preprocessed" / "cell46_abnormal_gated_nn" / "cell46_comparable_variants_q1_18.json"
             self.assertTrue(out_file.is_file())
 
-            # Verify sealed quadrant strictly refused
+            # Verify sealed quadrant and excluded horizons (h12/h36/h60) strictly refused
             with self.assertRaises(LockViolationError):
                 evaluate_candidate_across_horizons(root, DEFAULT_JOINT_TW_US_FEATURES, views=("h1",), score_quadrants_arg="Q3_18")
+            for bad_v in ("h12", "h36", "h60"):
+                with self.assertRaises(ValueError):
+                    evaluate_candidate_across_horizons(root, DEFAULT_JOINT_TW_US_FEATURES, views=(bad_v,))
 
 
 if __name__ == "__main__":

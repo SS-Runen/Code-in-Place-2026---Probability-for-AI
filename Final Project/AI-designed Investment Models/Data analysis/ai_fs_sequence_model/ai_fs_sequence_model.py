@@ -1,6 +1,6 @@
 """AI-designed isolated Stage 5 candidate model workspace (`Data analysis/ai_fs_sequence_model/`) implementing fold-internal anti-jurisdiction causal feature selection paired with a compact gap-aware Causal Residual GRU (`fs_causal_residual_gru`) and Causal Masked Self-Attention Transformer (`fs_causal_residual_transformer`), benchmarked against `fs_linear_ridge` and `fs_causal_ewma_ridge` for Tier 1 (h = 0) and Tier 2 (h = 1) across all quadrants and cutoffs (`2018-12`, `2022-12`) under strict `opening_ledger.tsv` seal enforcement.
 
-Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) per student request for an AI-designed ideal candidate model targeting Tier 1 (h = 0) and Tier 2 (h = 1) (excluding h = 12, 36, 60 for now) and testing the student's hypothesis combining feature selection with recurrent/transformer sequence architectures. Strictly complies with ALL locked Stage 5 & Governance §3.5 rules without exceptions: zero `is_TW` or `model_stratum_id` inputs, exclusion of annual country-specific IMF fingerprinting columns in pooled cross-market mode, fold-internal Suite 10C `HGB` `is_TW` AUC purity filter + forward-stepwise/drop-one inner-CV feature selection, locked `W5_2004_tw_us_overlap` within-economy macro z-scoring (purged on `TB`), `Option M-A` selective macro smoothing, `NL-H3` `robust_softsign` on financial ratios, `NL-H2` `pw_lin_iso` additive linear-skip on `earnings_yield`, `D2` `pair1_10y_curve` collinearity guard, exact analytical BPTT/attention gradients for `Option 2A` Student-t(m) + Hurdle-LogNormal(w) MLE optimization via deterministic `L-BFGS-B`, locked `D4c het` primary residual-scale scoring alongside `homo_no_lag`, dual frozen `CS` + purged `TB` CV with `min(CS, TB)` deciding sanity check, `G1-19` 50%-SE tie-band ordered lexicographically `(model_complexity -> feature_count)` excluding data collection cost, mandatory post-selection `Suite 10C` OOF `is_TW` `ROC-AUC/BSS` audit, and exact analytical input-lag gradient attribution per W6 Cell 57. Outputs route strictly to git-ignored `processed/model_preprocessed/ai_fs_sequence_model/`.
+Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) per student request for an AI-designed ideal candidate model targeting the active project-wide horizon scope Tier 1 (h = 0) and Tier 2 (h = 1) (with h = 12, 36, 60 retired project-wide per W6 Cell 37 & Entry 305) and testing the student's hypothesis combining feature selection with recurrent/transformer sequence architectures. Strictly complies with ALL locked Stage 5 & Governance §3.5 rules without exceptions: zero `is_TW` or `model_stratum_id` inputs, exclusion of annual country-specific IMF fingerprinting columns in pooled cross-market mode, fold-internal Suite 10C `HGB` `is_TW` AUC purity filter + forward-stepwise/drop-one inner-CV feature selection, locked `W5_2004_tw_us_overlap` within-economy macro z-scoring (purged on `TB`), `Option M-A` selective macro smoothing, `NL-H3` `robust_softsign` on financial ratios, `NL-H2` `pw_lin_iso` additive linear-skip on `earnings_yield`, `D2` `pair1_10y_curve` collinearity guard, exact analytical BPTT/attention gradients for `Option 2A` Student-t(m) + Hurdle-LogNormal(w) MLE optimization via deterministic `L-BFGS-B`, locked `D4c het` primary residual-scale scoring alongside `homo_no_lag`, dual frozen `CS` + purged `TB` CV with `min(CS, TB)` deciding sanity check, `G1-19` 50%-SE tie-band ordered lexicographically `(model_complexity -> feature_count)` excluding data collection cost, mandatory post-selection `Suite 10C` OOF `is_TW` `ROC-AUC/BSS` audit, and exact analytical input-lag gradient attribution per W6 Cell 57. Outputs route strictly to git-ignored `processed/model_preprocessed/ai_fs_sequence_model/`.
 """
 import argparse
 import datetime
@@ -1893,13 +1893,18 @@ def evaluate_ai_model_across_authorized_quadrants(
     paths = build_project_paths(root)
     for vk in views:
         if vk not in ALLOWED_VIEWS:
-            raise ValueError(f"Refused: ai_fs_sequence_model is scoped strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r}")
+            raise ValueError(f"Refused: active project-wide scope (W6 Cell 37, Entry 305) restricts ai_fs_sequence_model strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r} (h in {{12, 36, 60}} retired project-wide)")
 
     cols = validate_ai_candidate_pool(pool_columns, pooled_cross_market=True, allow_suite10c_annual_imf=False)
     locks_dir = paths["processed_dir"] / "locks"
     aligned_dir = paths["processed_dir"] / "aligned_base"
     ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
     selected_q = parse_score_quadrants_arg(score_quadrants_arg, ledger["authorized_open"])
+    for q_key in selected_q:
+        if q_key in ("Q3_18", "Q3_22"):
+            raise LockViolationError(
+                f"Refused: post-cutoff quadrant {q_key!r} must be scored strictly with frozen models fitted on pre-cutoff Q1_* per G1-16, never retrained via internal CV inside Q3"
+            )
 
     g_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
     g_doc = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
@@ -2055,7 +2060,7 @@ def main(argv=None):
     views = tuple(v.strip() for v in args.views.split(",") if v.strip())
     for vk in views:
         if vk not in ALLOWED_VIEWS:
-            raise ValueError(f"Refused: ai_fs_sequence_model allows strictly {sorted(ALLOWED_VIEWS)}, got {vk!r}")
+            raise ValueError(f"Refused: active project-wide scope (W6 Cell 37, Entry 305) restricts ai_fs_sequence_model strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r} (h in {{12, 36, 60}} retired project-wide)")
     cols = validate_ai_candidate_pool(pool_cols, pooled_cross_market=True, allow_suite10c_annual_imf=False)
 
     if args.run_authorized and not args.dry_run:
