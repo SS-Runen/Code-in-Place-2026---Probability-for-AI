@@ -3,9 +3,12 @@
 Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) per student request for an AI-designed ideal candidate model targeting the active project-wide horizon scope Tier 1 (h = 0) and Tier 2 (h = 1) (with h = 12, 36, 60 retired project-wide per W6 Cell 37 & Entry 305) and testing the student's hypothesis combining feature selection with recurrent/transformer sequence architectures. Strictly complies with ALL locked Stage 5 & Governance §3.5 rules without exceptions: zero `is_TW` or `model_stratum_id` inputs, exclusion of annual country-specific IMF fingerprinting columns in pooled cross-market mode, fold-internal Suite 10C `HGB` `is_TW` AUC purity filter + forward-stepwise/drop-one inner-CV feature selection, locked `W5_2004_tw_us_overlap` within-economy macro z-scoring (purged on `TB`), `Option M-A` selective macro smoothing, `NL-H3` `robust_softsign` on financial ratios, `NL-H2` `pw_lin_iso` additive linear-skip on `earnings_yield`, `D2` `pair1_10y_curve` collinearity guard, exact analytical BPTT/attention gradients for `Option 2A` Student-t(m) + Hurdle-LogNormal(w) MLE optimization via deterministic `L-BFGS-B`, locked `D4c het` primary residual-scale scoring alongside `homo_no_lag`, dual frozen `CS` + purged `TB` CV with `min(CS, TB)` deciding sanity check, `G1-19` 50%-SE tie-band ordered lexicographically `(model_complexity -> feature_count)` excluding data collection cost, mandatory post-selection `Suite 10C` OOF `is_TW` `ROC-AUC/BSS` audit, and exact analytical input-lag gradient attribution per W6 Cell 57. Outputs route strictly to git-ignored `processed/model_preprocessed/ai_fs_sequence_model/`.
 """
 import argparse
+import concurrent.futures
 import datetime
+import hashlib
 import json
 import math
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -52,7 +55,9 @@ from core.stage5_mitigation_selection_and_window_diagnostics import (
 )
 from core.stage5_nonlinear_mitigation_diagnostics import (
     OPTION_MA_LOCKED_MACRO_SMOOTH_COLS,
+    _build_spline_feature_pair,
     _compute_binary_roc_auc_and_bss,
+    _fit_nl_sym_predictions_and_oof,
     _require_nonlinear_stack,
     score_option2a_predictions_both_scales,
 )
@@ -78,9 +83,19 @@ QUADRANT_CUTOFF_MONTH = {
 MODEL_COMPLEXITY_RANK = {
     "fs_linear_ridge": 1,
     "fs_causal_ewma_ridge": 2,
-    "fs_causal_residual_gru": 3,
-    "fs_causal_residual_transformer": 4,
+    "fs_spline_ridge": 3,
+    "fs_hgb": 4,
+    "fs_causal_residual_gru": 5,
+    "fs_causal_residual_transformer": 6,
 }
+DEFAULT_ALL_TOPOLOGIES = (
+    "fs_linear_ridge",
+    "fs_causal_ewma_ridge",
+    "fs_spline_ridge",
+    "fs_hgb",
+    "fs_causal_residual_gru",
+    "fs_causal_residual_transformer",
+)
 MODEL_GRADING_COST_RULE = "lexicographic_model_complexity_then_feature_count_excluding_collection_cost"
 
 FORBIDDEN_PREDICTOR_COLS = frozenset({
@@ -176,6 +191,50 @@ DEFAULT_NON_PRICE_SHARED_POOL = (
     "home_yield_curve",
     "home_10y_yield",
     "home_cb_balance_sheet_12m_pct",
+)
+
+# US-only SEC EDGAR sibling pools (allows US-only fundamental & US macro columns without cross-market jurisdiction leakage)
+DEFAULT_US_SEC_ALL_CAUSAL_POOL = (
+    "lag1_w_gap",
+    "lag1_m_direction",
+    "real_2025_usd_mcap_fx",
+    "real_2025_usd_dollar_volume",
+    "book_to_market",
+    "earnings_yield",
+    "trailing_12m_div_yield",
+    "share_issuance_12m",
+    "operating_margin",
+    "roa",
+    "roe",
+    "gross_profitability",
+    "capex_to_assets",
+    "debt_ex_op_lease_to_assets_ex_rou",
+    "cash_to_assets",
+    "asset_growth_12m",
+    "revenue_growth_12m",
+    "ecb_ciss_monthly",
+    "epu_global_index",
+    "wg_baa_aaa_spread",
+    "us_rdpi_12m_pct",
+    "us_yield_curve_10y_3m",
+)
+
+DEFAULT_US_SEC_NON_PRICE_POOL = (
+    "share_issuance_12m",
+    "operating_margin",
+    "roa",
+    "roe",
+    "gross_profitability",
+    "capex_to_assets",
+    "debt_ex_op_lease_to_assets_ex_rou",
+    "cash_to_assets",
+    "asset_growth_12m",
+    "revenue_growth_12m",
+    "ecb_ciss_monthly",
+    "epu_global_index",
+    "wg_baa_aaa_spread",
+    "us_rdpi_12m_pct",
+    "us_yield_curve_10y_3m",
 )
 
 DEFAULT_SEQ_LEN = 6
@@ -1415,7 +1474,7 @@ def evaluate_ai_sequence_ladder_on_view(
     horizon_months=1,
     cutoff_month="2018-12",
     market_subset="ALL",
-    topologies=("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"),
+    topologies=DEFAULT_ALL_TOPOLOGIES,
     seq_len=DEFAULT_SEQ_LEN,
     gap_decay=DEFAULT_GAP_DECAY,
     hidden_dim=DEFAULT_HIDDEN_DIM,
@@ -1562,6 +1621,11 @@ def evaluate_ai_sequence_ladder_on_view(
                 continue
             n_cos = sp_prep["n_companies"]
             cos_sorted = sorted(sp_prep["base_company_means"])
+            co_is_tw_map = {}
+            for _r in rows:
+                _cid = str(_r["entity_id"])
+                if _cid not in co_is_tw_map:
+                    co_is_tw_map[_cid] = 1.0 if str(_r.get("jurisdiction_exchange") or "").strip().upper() == "TW" else 0.0
             cnt, wn = sp_prep["sp_co_counts"], sp_prep["sp_w_norm"]
 
             head_acc = {
@@ -1586,9 +1650,13 @@ def evaluate_ai_sequence_ladder_on_view(
                 inner_splits = fb["inner_splits"]
                 selected_counts.append(len(sel["selected_features"]))
 
-                if topo in ("fs_linear_ridge", "fs_causal_ewma_ridge"):
-                    X_tr_use = sel["X_tr"] if topo == "fs_linear_ridge" else fb["ewma_tr"]
-                    X_te_use = sel["X_te"] if topo == "fs_linear_ridge" else fb["ewma_te"]
+                if topo in ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_spline_ridge"):
+                    if topo == "fs_spline_ridge":
+                        sk_nl = _require_nonlinear_stack()
+                        X_tr_use, X_te_use = _build_spline_feature_pair(sel["X_tr"], sel["X_te"], None, None, "sc", sk=sk_nl)
+                    else:
+                        X_tr_use = sel["X_tr"] if topo == "fs_linear_ridge" else fb["ewma_tr"]
+                        X_te_use = sel["X_te"] if topo == "fs_linear_ridge" else fb["ewma_te"]
                     best_l2 = float(ridge_l2_grid[0])
                     best_sc = -1e18
                     best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
@@ -1623,6 +1691,50 @@ def evaluate_ai_sequence_ladder_on_view(
                     pm_te, pz_te = r_out["pred_m_te"], r_out["pred_z_te"]
                     pm_tr_in, pz_tr_in = r_out["pred_m_tr"], r_out["pred_z_tr"]
                     n_params = r_out["n_params"]
+                    attr_fold = None
+                elif topo == "fs_hgb":
+                    sk_nl = _require_nonlinear_stack()
+                    ch_folds = [{"i_tr": itr, "i_va": iva} for itr, iva in inner_splits]
+                    hgb_res = _fit_nl_sym_predictions_and_oof(
+                        "hgb", sel["X_tr"], sel["X_te"], m_tr, w_tr, chosen_folds=ch_folds, sk=sk_nl
+                    )
+                    if hgb_res.get("status") != "ok":
+                        pm_te = np.full(len(te_i), float(np.mean(m_tr)), dtype=np.float64)
+                        pz_te = np.full(len(te_i), float(np.mean(z_tr[pos_tr])), dtype=np.float64)
+                        pm_tr_in = np.full(len(tr_i), float(np.mean(m_tr)), dtype=np.float64)
+                        pz_tr_in = np.full(len(tr_i), float(np.mean(z_tr[pos_tr])), dtype=np.float64)
+                        best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
+                        best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    else:
+                        pm_tr_in = np.asarray(hgb_res["pred_m_cal_base"], dtype=np.float64).copy()
+                        pz_tr_in = np.asarray(hgb_res["pred_z_cal_base"], dtype=np.float64).copy()
+                        pm_te = np.asarray(hgb_res["pred_m_te_base"], dtype=np.float64).copy()
+                        pz_te = np.asarray(hgb_res["pred_z_te_base"], dtype=np.float64).copy()
+                        if ne_tr is not None:
+                            ne_a = np.where(np.isfinite(ne_tr), np.asarray(ne_tr, dtype=np.float64).ravel(), 0.0)
+                            ne_e = np.where(np.isfinite(ne_te), np.asarray(ne_te, dtype=np.float64).ravel(), 0.0) if ne_te is not None else np.zeros(len(te_i), dtype=np.float64)
+                            cm_b = np.asarray(hgb_res["cal_m_mask"], dtype=bool) & np.isfinite(pm_tr_in)
+                            cz_b = np.asarray(hgb_res["cal_z_mask"], dtype=bool) & pos_tr & np.isfinite(pz_tr_in)
+                            dm = float(np.sum(ne_a[cm_b] * ne_a[cm_b])) + 10.0
+                            bnm = float(np.sum(ne_a[cm_b] * (m_tr[cm_b] - pm_tr_in[cm_b])) / dm) if dm > 1e-12 else 0.0
+                            dz = float(np.sum(ne_a[cz_b] * ne_a[cz_b])) + 10.0
+                            bnz = float(np.sum(ne_a[cz_b] * (z_tr[cz_b] - pz_tr_in[cz_b])) / dz) if dz > 1e-12 else 0.0
+                            pm_tr_in = pm_tr_in + bnm * ne_a
+                            pz_tr_in = pz_tr_in + bnz * ne_a
+                            pm_te = pm_te + bnm * ne_e
+                            pz_te = pz_te + bnz * ne_e
+                        pz_te = np.clip(pz_te, -20.0, 20.0)
+                        pz_tr_in = np.clip(pz_tr_in, -20.0, 20.0)
+                        if hgb_res.get("used_oof"):
+                            best_oof_m = np.where(np.asarray(hgb_res["cal_m_mask"], dtype=bool), pm_tr_in, np.nan)
+                            best_oof_z = np.where(
+                                (~pos_tr) | np.asarray(hgb_res["cal_z_mask"], dtype=bool), pz_tr_in, np.nan
+                            )
+                        else:
+                            best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
+                            best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
+                    best_l2 = 0.0
+                    n_params = int(sel["X_tr"].shape[1])
                     attr_fold = None
                 else:
                     best_l2 = float(seq_l2_grid[0])
@@ -1738,6 +1850,15 @@ def evaluate_ai_sequence_ladder_on_view(
                 oof_z_full[te_i] = pz_te
 
             scale_summaries = {}
+            co_is_tw_vec = np.array([co_is_tw_map.get(cid, 0.0) for cid in cos_sorted], dtype=np.float64)
+            tw_w = wn * co_is_tw_vec
+            us_w = wn * (1.0 - co_is_tw_vec)
+            tw_w_sum = float(np.sum(tw_w))
+            us_w_sum = float(np.sum(us_w))
+            base_co_arr = np.array([float(sp_prep["base_company_means"][cid]) for cid in cos_sorted], dtype=np.float64)
+            ent_sha = hashlib.sha256(",".join(cos_sorted).encode("utf-8")).hexdigest()
+            dp_vec = [float(dp[cid]) for cid in cos_sorted]
+
             for sh in scale_heads:
                 ha = head_acc[sh]
                 co_j = ha["j_sum"] / cnt
@@ -1746,6 +1867,18 @@ def evaluate_ai_sequence_ladder_on_view(
                 vs_null = compute_paired_comparison_with_confidence(
                     co_map, sp_prep["base_company_means"], ha["f_scores"], sp_prep["base_fold_ipw"], dp
                 )
+                sub_scores = {
+                    "tw": float(np.sum(tw_w * co_j) / tw_w_sum) if tw_w_sum > 1e-12 else None,
+                    "us": float(np.sum(us_w * co_j) / us_w_sum) if us_w_sum > 1e-12 else None,
+                }
+                sub_base = {
+                    "tw": float(np.sum(tw_w * base_co_arr) / tw_w_sum) if tw_w_sum > 1e-12 else None,
+                    "us": float(np.sum(us_w * base_co_arr) / us_w_sum) if us_w_sum > 1e-12 else None,
+                }
+                sub_delta_vs_null = {
+                    "tw": (sub_scores["tw"] - sub_base["tw"]) if (sub_scores["tw"] is not None and sub_base["tw"] is not None) else None,
+                    "us": (sub_scores["us"] - sub_base["us"]) if (sub_scores["us"] is not None and sub_base["us"] is not None) else None,
+                }
                 tw_cat = np.concatenate(ha["tw_all"])
                 pw_cat = np.concatenate(ha["pit_w"]) if ha["pit_w"] else None
                 pw_tw_cat = np.concatenate(ha["tw_pos"]) if ha["tw_pos"] else None
@@ -1756,11 +1889,30 @@ def evaluate_ai_sequence_ladder_on_view(
                     "ipw_w_score": float(np.sum(wn * (ha["w_sum"] / cnt))),
                     "null_base_ipw_score": float(sp_prep["base_ipw_score"]),
                     "vs_null_baseline": vs_null,
+                    "subgroup_ipw_scores": sub_scores,
+                    "subgroup_null_base_ipw_scores": sub_base,
+                    "subgroup_delta_vs_null": sub_delta_vs_null,
                     "calibration_pit": cal_d,
                     "w_rmse_pp": math.sqrt(max(0.0, float(np.sum(wn * (ha["w_se_sum"] / cnt))))),
+                    "entity_universe_sha256": ent_sha,
+                    "company_score_vec": [float(x) for x in co_j],
+                    "draw_prob_vec": dp_vec,
+                    "fold_ipw_scores": [float(x) for x in ha["f_scores"]],
                     "_paired_company_means": co_map,
                     "_paired_fold_scores": list(ha["f_scores"]),
                 }
+
+            het_vs_homo = None
+            he_s = scale_summaries.get(PRIMARY_SCALE_HEAD)
+            ho_s = scale_summaries.get("homo_no_lag")
+            if he_s is not None and ho_s is not None:
+                het_vs_homo = compute_paired_comparison_with_confidence(
+                    he_s["_paired_company_means"],
+                    ho_s["_paired_company_means"],
+                    he_s["_paired_fold_scores"],
+                    ho_s["_paired_fold_scores"],
+                    dp,
+                )
 
             suite10c = None
             if sp_name == "cs" and np.all(np.isfinite(oof_m_full)) and int(np.unique(is_tw_arr).size) >= 2:
@@ -1784,6 +1936,7 @@ def evaluate_ai_sequence_ladder_on_view(
                 "w_mae_pp": float(np.sum(wn * (w_ae_sum / cnt))),
                 "fold_details": fold_meta,
                 "scale_heads": scale_summaries,
+                "het_minus_homo": het_vs_homo,
                 "input_lag_gradient_attribution": fold_attrs[0] if fold_attrs else None,
                 "suite10c_prediction_is_tw_audit": suite10c,
             }
@@ -1839,7 +1992,21 @@ def evaluate_ai_sequence_ladder_on_view(
                     "tb_delta_vs_null": tb_g,
                     "min_cs_tb_delta_vs_null": min(cs_g, tb_g),
                     "binding_split_vs_null": "tb" if tb_g <= cs_g else "cs",
+                    "cs_ipw_score": float(cs_sh["ipw_score"]),
+                    "tb_ipw_score": float(tb_sh["ipw_score"]),
                     "min_cs_tb_ipw_score": min(float(cs_sh["ipw_score"]), float(tb_sh["ipw_score"])),
+                    "us_subgroup_cs_ipw_score": cs_sh["subgroup_ipw_scores"]["us"],
+                    "us_subgroup_tb_ipw_score": tb_sh["subgroup_ipw_scores"]["us"],
+                    "us_subgroup_min_cs_tb_ipw_score": (
+                        min(float(cs_sh["subgroup_ipw_scores"]["us"]), float(tb_sh["subgroup_ipw_scores"]["us"]))
+                        if (cs_sh["subgroup_ipw_scores"]["us"] is not None and tb_sh["subgroup_ipw_scores"]["us"] is not None)
+                        else None
+                    ),
+                    "us_subgroup_min_cs_tb_delta_vs_null": (
+                        min(float(cs_sh["subgroup_delta_vs_null"]["us"]), float(tb_sh["subgroup_delta_vs_null"]["us"]))
+                        if (cs_sh["subgroup_delta_vs_null"]["us"] is not None and tb_sh["subgroup_delta_vs_null"]["us"] is not None)
+                        else None
+                    ),
                 }
             else:
                 dec_min[sh] = None
@@ -1872,13 +2039,46 @@ def evaluate_ai_sequence_ladder_on_view(
     }
 
 
+def _select_empirical_tabular_nl_winner(quadrant_results, scale_heads=(PRIMARY_SCALE_HEAD, "homo_no_lag")):
+    """Empirically compares tabular nonlinear baselines `fs_spline_ridge` vs `fs_hgb` across all evaluated (quadrant, view) pairs using mean min(CS, TB) Delta_vs_null under each scale head. Pure function."""
+    winners = {}
+    for sh in scale_heads:
+        scores = {"fs_spline_ridge": [], "fs_hgb": []}
+        for q_key in sorted(quadrant_results):
+            for v_key, v_res in sorted(quadrant_results[q_key].items()):
+                if not isinstance(v_res, dict) or v_res.get("status") != "ok":
+                    continue
+                topos = v_res.get("topologies", {})
+                for cand in ("fs_spline_ridge", "fs_hgb"):
+                    dec = topos.get(cand, {}).get("deciding_min_cs_tb", {}).get(sh)
+                    if dec is not None and dec.get("min_cs_tb_delta_vs_null") is not None:
+                        scores[cand].append(float(dec["min_cs_tb_delta_vs_null"]))
+        means = {k: (sum(vs) / len(vs) if vs else None) for k, vs in scores.items()}
+        avail = [(v, -MODEL_COMPLEXITY_RANK[k], k) for k, v in means.items() if v is not None]
+        if avail:
+            avail.sort(reverse=True)
+            winners[sh] = {
+                "winner_model_id": avail[0][2],
+                "mean_min_cs_tb_delta_vs_null": float(avail[0][0]),
+                "candidates_mean_min_cs_tb_delta_vs_null": means,
+                "n_views_evaluated": {k: len(vs) for k, vs in scores.items()},
+            }
+        else:
+            winners[sh] = None
+    return winners
+
+
 def evaluate_ai_model_across_authorized_quadrants(
     repo_root,
     *,
     pool_columns=DEFAULT_ALL_CAUSAL_SHARED_POOL,
     views=DEFAULT_VIEWS,
     score_quadrants_arg="authorized",
-    topologies=("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"),
+    market_subset="ALL",
+    pooled_cross_market=None,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+    topologies=DEFAULT_ALL_TOPOLOGIES,
     seq_len=DEFAULT_SEQ_LEN,
     gap_decay=DEFAULT_GAP_DECAY,
     hidden_dim=DEFAULT_HIDDEN_DIM,
@@ -1895,7 +2095,15 @@ def evaluate_ai_model_across_authorized_quadrants(
         if vk not in ALLOWED_VIEWS:
             raise ValueError(f"Refused: active project-wide scope (W6 Cell 37, Entry 305) restricts ai_fs_sequence_model strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r} (h in {{12, 36, 60}} retired project-wide)")
 
-    cols = validate_ai_candidate_pool(pool_columns, pooled_cross_market=True, allow_suite10c_annual_imf=False)
+    mkt = str(market_subset or "ALL").strip().upper()
+    pooled_eff = (mkt == "ALL") if pooled_cross_market is None else bool(pooled_cross_market)
+    cols = validate_ai_candidate_pool(
+        pool_columns,
+        pooled_cross_market=pooled_eff,
+        allow_suite10c_annual_imf=False,
+        enforce_no_prior_prices=enforce_no_prior_prices,
+        enforce_no_price_containing=enforce_no_price_containing,
+    )
     locks_dir = paths["processed_dir"] / "locks"
     aligned_dir = paths["processed_dir"] / "aligned_base"
     ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
@@ -1906,7 +2114,8 @@ def evaluate_ai_model_across_authorized_quadrants(
                 f"Refused: post-cutoff quadrant {q_key!r} must be scored strictly with frozen models fitted on pre-cutoff Q1_* per G1-16, never retrained via internal CV inside Q3"
             )
 
-    g_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+    g_v5 = paths["pipeline_dir"] / "gate1_parameters_v5.json"
+    g_path = g_v5 if g_v5.is_file() else (paths["pipeline_dir"] / "gate1_parameters_v4.json")
     g_doc = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
     s05_ov = g_doc.get("decisions", {}).get("G1-03_frame_definition", {}).get("s05_feasible_pool_override")
     fov = s05_ov if isinstance(s05_ov, dict) else None
@@ -1936,16 +2145,21 @@ def evaluate_ai_model_across_authorized_quadrants(
             tier, hm = view_meta[vk]
             q_out[vk] = evaluate_ai_sequence_ladder_on_view(
                 q_views.get(vk, []), em_rows, fov, macro_series, global_series, cols,
-                tier=tier, horizon_months=hm, cutoff_month=cutoff, topologies=topologies,
-                seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim,
+                tier=tier, horizon_months=hm, cutoff_month=cutoff, market_subset=mkt,
+                pooled_cross_market=pooled_eff,
+                enforce_no_prior_prices=enforce_no_prior_prices,
+                enforce_no_price_containing=enforce_no_price_containing,
+                topologies=topologies, seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim,
                 max_selected_features=max_selected_features,
                 inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, seed=seed,
             )
         quadrant_results[q_key] = q_out
 
     report = {
-        "schema_version": "ai_fs_sequence_model_v1",
+        "schema_version": "ai_fs_sequence_model_v2",
         "model_id": MODEL_ID,
+        "market_subset": mkt,
+        "pooled_cross_market": bool(pooled_eff),
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "authorized_open_quadrants": ledger["authorized_open"],
         "closed_open_quadrants": ledger["closed_open"],
@@ -1955,6 +2169,7 @@ def evaluate_ai_model_across_authorized_quadrants(
         "primary_scale_head": PRIMARY_SCALE_HEAD,
         "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
         "collection_cost_excluded_from_model_grading": True,
+        "empirical_tabular_nonlinear_winner": _select_empirical_tabular_nl_winner(quadrant_results),
         "locked_test_rows_read": 0,
         "post_2018_value_rows_read": 0 if selected_q == ["Q1_18"] else None,
         "quadrants": quadrant_results,
@@ -1963,10 +2178,121 @@ def evaluate_ai_model_across_authorized_quadrants(
     serialized = json.dumps(report, indent=2, sort_keys=True)
     if HOME_LEAK_RE.search(serialized):
         raise RuntimeError("Privacy violation: detected personal /home/ path in AI model report")
-    out_p = Path(output_json) if output_json is not None else (paths["processed_dir"] / "model_preprocessed" / MODEL_ID / "ai_fs_sequence_report.json")
+    if output_json is not None:
+        out_p = Path(output_json)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(serialized + "\n", encoding="utf-8")
+    return report
+
+
+def _ai_track_worker(task):
+    """Worker evaluating one AI feature-selection sequence track with single-threaded BLAS pinned cleanly."""
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    t_name = task["track_name"]
+    res = evaluate_ai_model_across_authorized_quadrants(
+        task["repo_root"],
+        pool_columns=task["pool_columns"],
+        views=task["views"],
+        score_quadrants_arg=task["score_quadrants_arg"],
+        market_subset=task["market_subset"],
+        pooled_cross_market=task["pooled_cross_market"],
+        enforce_no_prior_prices=task["enforce_no_prior_prices"],
+        enforce_no_price_containing=task["enforce_no_price_containing"],
+        topologies=task["topologies"],
+        seq_len=task["seq_len"],
+        gap_decay=task["gap_decay"],
+        hidden_dim=task["hidden_dim"],
+        max_selected_features=task["max_selected_features"],
+        inner_maxiter=task["inner_maxiter"],
+        outer_maxiter=task["outer_maxiter"],
+        output_json=None,
+        seed=task["seed"],
+    )
+    return t_name, res
+
+
+def run_all_tracks_suite(
+    repo_root,
+    *,
+    views=DEFAULT_VIEWS,
+    score_quadrants_arg="authorized",
+    topologies=DEFAULT_ALL_TOPOLOGIES,
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    inner_maxiter=60,
+    outer_maxiter=150,
+    max_workers=1,
+    output_json=None,
+    seed=20261219,
+):
+    """Runs pooled shared (`all_causal_shared` + `non_price_shared`) AND US-only SEC EDGAR sibling tracks (`us_sec_all_causal` + `us_sec_non_price`) across authorized open `Q1_18` (`tier1` & `h1`). Pure I/O wrapper."""
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    out_p = Path(output_json) if output_json is not None else (
+        paths["processed_dir"] / "model_preprocessed" / MODEL_ID / "ai_fs_sequence_all_tracks_q1_18.json"
+    )
+    track_specs = [
+        ("pooled_all_causal_shared", DEFAULT_ALL_CAUSAL_SHARED_POOL, "ALL", True, False, False),
+        ("pooled_non_price_shared", DEFAULT_NON_PRICE_SHARED_POOL, "ALL", True, True, True),
+        ("us_sec_all_causal", DEFAULT_US_SEC_ALL_CAUSAL_POOL, "US", False, False, False),
+        ("us_sec_non_price", DEFAULT_US_SEC_NON_PRICE_POOL, "US", False, True, True),
+    ]
+    tasks = [
+        {
+            "repo_root": str(root),
+            "track_name": t_name,
+            "pool_columns": t_cols,
+            "views": views,
+            "score_quadrants_arg": score_quadrants_arg,
+            "market_subset": t_mkt,
+            "pooled_cross_market": t_pooled,
+            "enforce_no_prior_prices": t_npp,
+            "enforce_no_price_containing": t_npc,
+            "topologies": topologies,
+            "seq_len": seq_len,
+            "gap_decay": gap_decay,
+            "hidden_dim": hidden_dim,
+            "max_selected_features": max_selected_features,
+            "inner_maxiter": inner_maxiter,
+            "outer_maxiter": outer_maxiter,
+            "seed": seed,
+        }
+        for t_name, t_cols, t_mkt, t_pooled, t_npp, t_npc in track_specs
+    ]
+    n_workers = max(1, min(4, int(max_workers)))
+    tracks_out = {}
+    if n_workers <= 1 or len(tasks) <= 1:
+        for t in tasks:
+            tn, tr = _ai_track_worker(t)
+            tracks_out[tn] = tr
+    else:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:
+            for tn, tr in pool.map(_ai_track_worker, tasks):
+                tracks_out[tn] = tr
+
+    suite = {
+        "schema_version": "ai_fs_sequence_all_tracks_suite_v1",
+        "model_id": MODEL_ID,
+        "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "primary_scale_head": PRIMARY_SCALE_HEAD,
+        "model_grading_cost_rule": MODEL_GRADING_COST_RULE,
+        "collection_cost_excluded_from_model_grading": True,
+        "selected_views": list(views),
+        "locked_test_rows_read": 0,
+        "post_2018_value_rows_read": 0 if all(t.get("post_2018_value_rows_read") == 0 for t in tracks_out.values()) else None,
+        "tracks": tracks_out,
+    }
+    assert_no_private_identifiers(suite)
+    serialized = json.dumps(suite, indent=2, sort_keys=True)
+    if HOME_LEAK_RE.search(serialized):
+        raise RuntimeError("Privacy violation: detected personal /home/ path in AI all-tracks report")
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(serialized + "\n", encoding="utf-8")
-    return report
+    return suite
 
 
 def run_self_test():
@@ -2044,10 +2370,13 @@ def main(argv=None):
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--run-authorized", action="store_true")
-    parser.add_argument("--pool", default="all_causal_shared", choices=["all_causal_shared", "non_price_shared"])
+    parser.add_argument("--pool", default="all_causal_shared", choices=["all_causal_shared", "non_price_shared", "us_sec_all_causal", "us_sec_non_price", "all_tracks"])
     parser.add_argument("--views", default=",".join(DEFAULT_VIEWS))
     parser.add_argument("--score-quadrants", default="authorized")
     parser.add_argument("--output-json", default=None)
+    parser.add_argument("--max-workers", type=int, default=1)
+    parser.add_argument("--inner-maxiter", type=int, default=60)
+    parser.add_argument("--outer-maxiter", type=int, default=150)
     args = parser.parse_args(argv)
 
     if args.self_test:
@@ -2056,19 +2385,50 @@ def main(argv=None):
 
     root = find_repo_root(args.repo_root)
     paths = build_project_paths(root)
-    pool_cols = DEFAULT_ALL_CAUSAL_SHARED_POOL if args.pool == "all_causal_shared" else DEFAULT_NON_PRICE_SHARED_POOL
     views = tuple(v.strip() for v in args.views.split(",") if v.strip())
     for vk in views:
         if vk not in ALLOWED_VIEWS:
             raise ValueError(f"Refused: active project-wide scope (W6 Cell 37, Entry 305) restricts ai_fs_sequence_model strictly to {sorted(ALLOWED_VIEWS)}, got {vk!r} (h in {{12, 36, 60}} retired project-wide)")
-    cols = validate_ai_candidate_pool(pool_cols, pooled_cross_market=True, allow_suite10c_annual_imf=False)
 
-    if args.run_authorized and not args.dry_run:
-        rep = evaluate_ai_model_across_authorized_quadrants(
-            root, pool_columns=cols, views=views, score_quadrants_arg=args.score_quadrants, output_json=args.output_json
+    if args.pool == "all_tracks":
+        if args.run_authorized and not args.dry_run:
+            rep = run_all_tracks_suite(
+                root,
+                views=views,
+                score_quadrants_arg=args.score_quadrants,
+                inner_maxiter=int(args.inner_maxiter),
+                outer_maxiter=int(args.outer_maxiter),
+                max_workers=max(1, min(4, int(args.max_workers))),
+                output_json=args.output_json,
+            )
+            print(json.dumps(rep, indent=2, sort_keys=True))
+            return 0
+        cols = validate_ai_candidate_pool(DEFAULT_ALL_CAUSAL_SHARED_POOL, pooled_cross_market=True, allow_suite10c_annual_imf=False)
+        validate_ai_candidate_pool(DEFAULT_NON_PRICE_SHARED_POOL, pooled_cross_market=True, allow_suite10c_annual_imf=False, enforce_no_prior_prices=True, enforce_no_price_containing=True)
+        validate_ai_candidate_pool(DEFAULT_US_SEC_ALL_CAUSAL_POOL, pooled_cross_market=False, allow_suite10c_annual_imf=False)
+        validate_ai_candidate_pool(DEFAULT_US_SEC_NON_PRICE_POOL, pooled_cross_market=False, allow_suite10c_annual_imf=False, enforce_no_prior_prices=True, enforce_no_price_containing=True)
+    else:
+        pool_map = {
+            "all_causal_shared": (DEFAULT_ALL_CAUSAL_SHARED_POOL, "ALL", True, False, False),
+            "non_price_shared": (DEFAULT_NON_PRICE_SHARED_POOL, "ALL", True, True, True),
+            "us_sec_all_causal": (DEFAULT_US_SEC_ALL_CAUSAL_POOL, "US", False, False, False),
+            "us_sec_non_price": (DEFAULT_US_SEC_NON_PRICE_POOL, "US", False, True, True),
+        }
+        p_cols, p_mkt, p_pooled, p_npp, p_npc = pool_map[args.pool]
+        cols = validate_ai_candidate_pool(
+            p_cols, pooled_cross_market=p_pooled, allow_suite10c_annual_imf=False,
+            enforce_no_prior_prices=p_npp, enforce_no_price_containing=p_npc,
         )
-        print(json.dumps(rep, indent=2, sort_keys=True))
-        return 0
+        if args.run_authorized and not args.dry_run:
+            rep = evaluate_ai_model_across_authorized_quadrants(
+                root, pool_columns=cols, views=views, score_quadrants_arg=args.score_quadrants,
+                market_subset=p_mkt, pooled_cross_market=p_pooled,
+                enforce_no_prior_prices=p_npp, enforce_no_price_containing=p_npc,
+                inner_maxiter=int(args.inner_maxiter), outer_maxiter=int(args.outer_maxiter),
+                output_json=args.output_json,
+            )
+            print(json.dumps(rep, indent=2, sort_keys=True))
+            return 0
 
     ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
     selected_q = parse_score_quadrants_arg(args.score_quadrants, ledger["authorized_open"])

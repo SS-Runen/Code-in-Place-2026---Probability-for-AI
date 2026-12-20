@@ -17,6 +17,7 @@ for _p in (str(MODEL_DIR), str(PIPELINE_DIR)):
         sys.path.insert(0, _p)
 
 from cell46_abnormal_gated_nn import (
+    DEFAULT_ABNORMAL_PROP_GRID,
     DEFAULT_JOINT_TW_US_FEATURES,
     DEFAULT_US_ADAPTED_FEATURES,
     DEFAULT_VIEWS,
@@ -69,6 +70,7 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
         self.assertIn("SUITE10C_ANNUAL_IMF_FINGERPRINT_RISK", j_notes)
         self.assertIn("ACCOUNTING_IDENTITY_COLLINEARITY", u_notes)
         self.assertEqual(DEFAULT_VIEWS, ("tier1", "h1"))
+        self.assertIn(0.20, DEFAULT_ABNORMAL_PROP_GRID)
         self.assertEqual(PRIMARY_SCALE_HEAD, "het_locked_d4c_uses_lag1_w_in_scale_only")
 
     def test_g119_model_grading_lexicographic_complexity_then_features_excluding_collection_cost(self):
@@ -380,6 +382,8 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
                     td = hv["topologies"]["cell46_tanh_128"]
                     self.assertEqual(td["splits"]["cs"]["status"], "ok")
                     self.assertEqual(td["splits"]["tb"]["status"], "ok")
+                    self.assertIsNotNone(td["splits"]["tb"]["het_minus_homo"])
+                    self.assertTrue(len(td["splits"]["tb"]["scale_heads"][PRIMARY_SCALE_HEAD]["entity_universe_sha256"]) == 64)
                     dec = td["deciding_min_cs_tb"][PRIMARY_SCALE_HEAD]
                     self.assertIsNotNone(dec["us_subgroup_min_cs_tb_ipw_score"])
 

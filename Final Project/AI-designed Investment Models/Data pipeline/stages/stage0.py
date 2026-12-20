@@ -1403,6 +1403,47 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and v4_s05.get("n_frame_total") == 204
         and bool(v4_ledger_ok)
     )
+
+    # Check #33: Gate 1 v5 (h in {0,1} + Entry 299 + confirmed G1-25 14/10) and D-02 v2 Option V2-A locks
+    v5_path = paths["pipeline_dir"] / "gate1_parameters_v5.json"
+    d2v2_path = paths["pipeline_dir"] / "d02_preregistration_v2.json"
+    v5_doc = json.loads(v5_path.read_text(encoding="utf-8")) if v5_path.is_file() else {}
+    d2v2_doc = json.loads(d2v2_path.read_text(encoding="utf-8")) if d2v2_path.is_file() else {}
+    v5_dec = v5_doc.get("decisions", {})
+    v5_g11 = v5_dec.get("G1-11_to_G1-18_evaluation_architecture", {})
+    v5_g19 = v5_dec.get("G1-19_primary_result_and_winning_rule", {})
+    v5_g25 = v5_dec.get("G1-25_confirmed_pretest_prior_24_families", {})
+    d2v2_pr = d2v2_doc.get("d02_preregistration", {})
+    d2v2_merge_ok = False
+    if v5_path.is_file() and d2v2_path.is_file():
+        try:
+            from core.locks import merge_frozen_gate1_with_addon_config
+            merged_v5 = merge_frozen_gate1_with_addon_config(v5_doc, d2v2_doc)
+            d2v2_merge_ok = bool(merged_v5.get("frozen", False))
+        except Exception:
+            d2v2_merge_ok = False
+    ledger_txt = ledger_p.read_text(encoding="utf-8") if ledger_p.is_file() else ""
+    v5_ledger_ok = (not ledger_p.is_file()) or (
+        "LOCK_CREATED_GATE1_V5" in ledger_txt and "PREREGISTRATION_LOCKED_D02_V2" in ledger_txt
+    )
+    checks["gate1_v5_and_d02_v2_locks_ok"] = (
+        bool(v5_doc.get("frozen", False))
+        and bool(d2v2_doc.get("frozen", False))
+        and v4_path.is_file()
+        and v5_path.is_file()
+        and d2v2_path.is_file()
+        and v5_doc.get("gate1_parameters_v4_sha256") == _sha256_v3(v4_path)
+        and d2v2_doc.get("gate1_parameters_v5_sha256") == _sha256_v3(v5_path)
+        and v5_g11.get("G1-11_horizons") == [1]
+        and v5_g11.get("G1-11_active_views") == ["tier1", "h1"]
+        and bool(v5_g19.get("collection_cost_excluded_from_model_grading", False))
+        and v5_g25.get("yes_count") == 14
+        and v5_g25.get("no_count") == 10
+        and d2v2_pr.get("m_primary") == 32
+        and int(d2v2_pr.get("n_total_placebo_target", 0)) >= 2600
+        and d2v2_merge_ok
+        and bool(v5_ledger_ok)
+    )
     return checks
 
 

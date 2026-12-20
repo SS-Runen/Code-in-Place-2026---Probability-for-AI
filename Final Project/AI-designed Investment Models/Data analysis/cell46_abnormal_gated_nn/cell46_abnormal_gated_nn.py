@@ -3,9 +3,12 @@
 Written on 2026-12-19 (Gemini 4 Neon in Google Antigravity) implementing the candidate model proposed in W6 Alignment. Beyond PAI.ipynb Cells 46-49 ("Mapping of Economic and Business Metrics to Prices and Price Changes", updated 2026-12-19 to 128 tanh -> 2 linear predicting (m_hat, z_hat = ln w) strictly for the active project-wide horizon scope h = 0 [Tier 1] and h = 1 [Tier 2] across all quadrants and cutoffs [2018-12, 2022-12], with h = 12, 36, 60 retired project-wide per W6 Cell 37 & Entry 305, and no prior (m, w) inputs in the neural network location predictors) under all locked Stage 5 governance rules (Entries 252-273, 294-305: W5_2004_tw_us_overlap within-economy z-scoring, Option M-A selective macro smoothing, NL-H3 robust_softsign on financial ratios, NL-H2 pw_lin_iso additive linear-skip on earnings_yield, D2 pair1_10y_curve guard, unconditional ban on is_TW and model_stratum_id predictors, Option 2A Student-t(m) + Hurdle-LogNormal(w) scoring with locked D4c het as primary scale head alongside homo_no_lag and het_mcap_only_no_lag diagnostics, strict opening_ledger.tsv fail-closed seal enforcement, G1-19 50%-SE tie-band ordered lexicographically (model_complexity -> feature_count) excluding data collection cost, dual frozen CS + purged TB evaluation with min(CS, TB) sanity check, apples-to-apples Joint TW+US vs. US-Adapted scoring, comparable normality/C1/objective ablations, Suite 10C OOF is_TW ROC-AUC/BSS audit, and exact analytical input-gradient attribution per W6 Cell 57).
 """
 import argparse
+import concurrent.futures
 import datetime
+import hashlib
 import json
 import math
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -164,7 +167,7 @@ ANNUAL_COUNTRY_IMF_FINGERPRINT_COLS = frozenset({
 })
 
 DEFAULT_ABNORMAL_TAIL_P_GRID = (0.05, 0.20, 0.30)
-DEFAULT_ABNORMAL_PROP_GRID = (0.15, 0.30, 0.50)
+DEFAULT_ABNORMAL_PROP_GRID = (0.15, 0.20, 0.30, 0.50)
 DEFAULT_L2_WEIGHT_DECAY_GRID = (1e-2, 1e-1, 1.0)
 DEFAULT_PLAIN_RIDGE_L2_GRID = (1.0, 10.0, 100.0, 500.0, 2000.0)
 IQR_TO_NORMAL_SIGMA = 1.3489795003920134
@@ -1693,80 +1696,96 @@ def fit_predict_candidate_fold_with_inner_cv(
     best_score = -1e18
     best_oof_m = None
     best_oof_z = None
+    total_cart = len(tau_p_grid) * len(tau_frac_grid) * len(l2_grid)
+    use_factored = bool(topology in ("cell46_tanh_128", "collapsed_parsimony", "cell46_legacy_3layer", "cell46_literal") and total_cart > 12 and len(l2_grid) >= 2)
+    inner_cv_search_mode = "factored_gate_then_l2" if use_factored else "full_cartesian_grid"
+
+    def _eval_inner_cfg(tp_v, tf_v, l2_v):
+        oof_m = np.full(n_tr, np.nan, dtype=np.float64)
+        oof_z = np.full(n_tr, np.nan, dtype=np.float64)
+        sc_list = []
+        for fold_k, (itr, iva) in enumerate(inner_splits):
+            mod_in = fit_abnormal_gated_nn(
+                X_m_tr[itr],
+                M_tr[itr],
+                m_a[itr],
+                w_a[itr],
+                X_tail_tr=X_tail_tr[itr],
+                X_flags_tr=X_f_tr[itr],
+                ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
+                tau_p=float(tp_v),
+                tau_frac=float(tf_v),
+                tail_mode=tail_mode,
+                topology=topology,
+                loss_mode=loss_mode,
+                fixed_m_df=fixed_m_df,
+                hidden2=hidden2,
+                l2_weight_decay=float(l2_v),
+                maxiter=inner_maxiter,
+                seed=int(seed) + fold_k,
+                np=np,
+                sp_stats=sp_stats,
+                sp_opt=sp_opt,
+            )
+            p_itr = predict_abnormal_gated_nn(
+                mod_in, X_m_tr[itr], M_tr[itr], X_tail=X_tail_tr[itr], X_flags=X_f_tr[itr],
+                ne_skip=ne_tr[itr] if ne_tr is not None else None, np=np, sp_stats=sp_stats,
+            )
+            p_iva = predict_abnormal_gated_nn(
+                mod_in, X_m_tr[iva], M_tr[iva], X_tail=X_tail_tr[iva], X_flags=X_f_tr[iva],
+                ne_skip=ne_tr[iva] if ne_tr is not None else None, np=np, sp_stats=sp_stats,
+            )
+            oof_m[iva] = p_iva["pred_m"]
+            oof_z[iva] = p_iva["pred_z"]
+            pos_itr = pos_tr[itr]
+            sc_list.append(
+                _inner_oof_option2a_homo_score(
+                    m_a[itr] - p_itr["pred_m"],
+                    z_a[itr][pos_itr] - p_itr["pred_z"][pos_itr],
+                    pos_itr,
+                    w_a[itr],
+                    p_iva["pred_m"],
+                    p_iva["pred_z"],
+                    m_a[iva],
+                    w_a[iva],
+                    fixed_m_df=fixed_m_df,
+                    np=np,
+                    sp_stats=sp_stats,
+                )
+            )
+        return float(np.mean(sc_list)), oof_m, oof_z
+
     if inner_splits:
-        for tp in tau_p_grid:
-            for tf in tau_frac_grid:
-                for l2 in l2_grid:
-                    oof_m = np.full(n_tr, np.nan, dtype=np.float64)
-                    oof_z = np.full(n_tr, np.nan, dtype=np.float64)
-                    sc_list = []
-                    for fold_k, (itr, iva) in enumerate(inner_splits):
-                        mod_in = fit_abnormal_gated_nn(
-                            X_m_tr[itr],
-                            M_tr[itr],
-                            m_a[itr],
-                            w_a[itr],
-                            X_tail_tr=X_tail_tr[itr],
-                            X_flags_tr=X_f_tr[itr],
-                            ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
-                            tau_p=float(tp),
-                            tau_frac=float(tf),
-                            tail_mode=tail_mode,
-                            topology=topology,
-                            loss_mode=loss_mode,
-                            fixed_m_df=fixed_m_df,
-                            hidden2=hidden2,
-                            l2_weight_decay=float(l2),
-                            maxiter=inner_maxiter,
-                            seed=int(seed) + fold_k,
-                            np=np,
-                            sp_stats=sp_stats,
-                            sp_opt=sp_opt,
-                        )
-                        p_itr = predict_abnormal_gated_nn(
-                            mod_in,
-                            X_m_tr[itr],
-                            M_tr[itr],
-                            X_tail=X_tail_tr[itr],
-                            X_flags=X_f_tr[itr],
-                            ne_skip=ne_tr[itr] if ne_tr is not None else None,
-                            np=np,
-                            sp_stats=sp_stats,
-                        )
-                        p_iva = predict_abnormal_gated_nn(
-                            mod_in,
-                            X_m_tr[iva],
-                            M_tr[iva],
-                            X_tail=X_tail_tr[iva],
-                            X_flags=X_f_tr[iva],
-                            ne_skip=ne_tr[iva] if ne_tr is not None else None,
-                            np=np,
-                            sp_stats=sp_stats,
-                        )
-                        oof_m[iva] = p_iva["pred_m"]
-                        oof_z[iva] = p_iva["pred_z"]
-                        pos_itr = pos_tr[itr]
-                        sc_list.append(
-                            _inner_oof_option2a_homo_score(
-                                m_a[itr] - p_itr["pred_m"],
-                                z_a[itr][pos_itr] - p_itr["pred_z"][pos_itr],
-                                pos_itr,
-                                w_a[itr],
-                                p_iva["pred_m"],
-                                p_iva["pred_z"],
-                                m_a[iva],
-                                w_a[iva],
-                                fixed_m_df=fixed_m_df,
-                                np=np,
-                                sp_stats=sp_stats,
-                            )
-                        )
-                    mean_sc = float(np.mean(sc_list))
+        if use_factored:
+            l2_mid = float(l2_grid[len(l2_grid) // 2])
+            for tp in tau_p_grid:
+                for tf in tau_frac_grid:
+                    mean_sc, oof_m, oof_z = _eval_inner_cfg(tp, tf, l2_mid)
                     if mean_sc > best_score:
                         best_score = mean_sc
-                        best_cfg = (float(tp), float(tf), float(l2))
+                        best_cfg = (float(tp), float(tf), l2_mid)
                         best_oof_m = oof_m
                         best_oof_z = oof_z
+            tp_s1, tf_s1, _ = best_cfg
+            for l2 in l2_grid:
+                if float(l2) == l2_mid:
+                    continue
+                mean_sc, oof_m, oof_z = _eval_inner_cfg(tp_s1, tf_s1, l2)
+                if mean_sc > best_score:
+                    best_score = mean_sc
+                    best_cfg = (tp_s1, tf_s1, float(l2))
+                    best_oof_m = oof_m
+                    best_oof_z = oof_z
+        else:
+            for tp in tau_p_grid:
+                for tf in tau_frac_grid:
+                    for l2 in l2_grid:
+                        mean_sc, oof_m, oof_z = _eval_inner_cfg(tp, tf, l2)
+                        if mean_sc > best_score:
+                            best_score = mean_sc
+                            best_cfg = (float(tp), float(tf), float(l2))
+                            best_oof_m = oof_m
+                            best_oof_z = oof_z
 
     tp_star, tf_star, l2_star = best_cfg
     mod_out = fit_abnormal_gated_nn(
@@ -1830,7 +1849,7 @@ def fit_predict_candidate_fold_with_inner_cv(
         "r_z_cal_pos": r_z_cal_pos,
         "pos_cal_mask": pos_cal,
         "used_oof_cal": used_oof_cal,
-        "best_hparams": {"tau_p": tp_star, "tau_frac": tf_star, "l2_weight_decay": l2_star},
+        "best_hparams": {"tau_p": tp_star, "tau_frac": tf_star, "l2_weight_decay": l2_star, "inner_cv_search_mode": inner_cv_search_mode},
         "inner_cv_best_score": float(best_score) if best_score > -1e17 else None,
         "outer_gate_trigger_rate": float(pred_te["gate"]["trigger_rate"]),
         "attr": attr,
@@ -2170,6 +2189,10 @@ def evaluate_candidate_dual_cv_on_view(
                     "subgroup_delta_vs_null": sub_delta_vs_null,
                     "calibration_pit": cal_d,
                     "w_rmse_pp": math.sqrt(max(0.0, float(np.sum(wn * (ha["w_se_sum"] / cnt))))),
+                    "entity_universe_sha256": hashlib.sha256(",".join(cos_sorted).encode("utf-8")).hexdigest(),
+                    "company_score_vec": [float(x) for x in co_j],
+                    "draw_prob_vec": [float(dp[cid]) for cid in cos_sorted],
+                    "fold_ipw_scores": [float(x) for x in ha["f_scores"]],
                     "_paired_company_means": co_map,
                     "_paired_fold_scores": list(ha["f_scores"]),
                 }
@@ -2205,6 +2228,18 @@ def evaluate_candidate_dual_cv_on_view(
                         seed=int(seed),
                     )
 
+            het_vs_homo = None
+            he_s = scale_summaries.get(PRIMARY_SCALE_HEAD)
+            ho_s = scale_summaries.get("homo_no_lag")
+            if he_s is not None and ho_s is not None:
+                het_vs_homo = compute_paired_comparison_with_confidence(
+                    he_s["_paired_company_means"],
+                    ho_s["_paired_company_means"],
+                    he_s["_paired_fold_scores"],
+                    ho_s["_paired_fold_scores"],
+                    dp,
+                )
+
             topo_splits[sp_name] = {
                 "status": "ok",
                 "n_folds": len(fold_preps),
@@ -2215,6 +2250,7 @@ def evaluate_candidate_dual_cv_on_view(
                 "mean_gate_trigger_rate": float(np.mean(fold_trigger_rates)) if fold_trigger_rates else 0.0,
                 "fold_hparams": fold_hparams,
                 "scale_heads": scale_summaries,
+                "het_minus_homo": het_vs_homo,
                 "input_gradient_attribution": attr_agg,
                 "suite10c_is_tw_audit": suite10c,
             }
@@ -2411,7 +2447,8 @@ def evaluate_candidate_across_horizons(
                 f"Refused: post-cutoff quadrant {q_key!r} must be scored strictly with frozen models fitted on pre-cutoff Q1_* per G1-16, never retrained via internal CV inside Q3"
             )
 
-    g_path = paths["pipeline_dir"] / "gate1_parameters_v4.json"
+    g_v5 = paths["pipeline_dir"] / "gate1_parameters_v5.json"
+    g_path = g_v5 if g_v5.is_file() else (paths["pipeline_dir"] / "gate1_parameters_v4.json")
     g_doc = json.loads(g_path.read_text(encoding="utf-8")) if g_path.is_file() else {}
     s05_ov = g_doc.get("decisions", {}).get("G1-03_frame_definition", {}).get("s05_feasible_pool_override")
     fov = s05_ov if isinstance(s05_ov, dict) else None
@@ -2505,6 +2542,33 @@ def evaluate_candidate_across_horizons(
     return report
 
 
+def _cell46_variant_worker(task):
+    """Worker evaluating one Cell 46 variant with single-threaded BLAS pinned cleanly."""
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    v_name = task["v_name"]
+    res = evaluate_candidate_across_horizons(
+        task["repo_root"],
+        task["v_cols"],
+        views=task["v_views"],
+        market_subset=task["v_mkt"],
+        topologies=task["topologies"],
+        loss_mode=task["v_loss"],
+        gate_input_mode=task["v_gate_in"],
+        tail_mode=task["v_tail"],
+        tau_p_grid=task["tau_p_grid"],
+        tau_frac_grid=task["tau_frac_grid"],
+        l2_grid=task["l2_grid"],
+        plain_ridge_l2_grid=task["plain_ridge_l2_grid"],
+        hidden2=task["hidden2"],
+        inner_maxiter=task["inner_maxiter"],
+        outer_maxiter=task["outer_maxiter"],
+        seed=task["seed"],
+    )
+    return v_name, res
+
+
 def run_comparable_variant_suite(
     repo_root,
     *,
@@ -2523,6 +2587,7 @@ def run_comparable_variant_suite(
     hidden2=128,
     inner_maxiter=80,
     outer_maxiter=200,
+    max_workers=1,
     output_json=None,
     seed=20261219,
 ):
@@ -2553,26 +2618,49 @@ def run_comparable_variant_suite(
         variants_spec.append(("joint_tw_us_post_softsign_gaussian_ablation", j_cols, "ALL", ablation_views, "option2a_mle", "locked_post_softsign", "gaussian"))
         variants_spec.append(("joint_tw_us_empirical_rank_ablation", j_cols, "ALL", ablation_views, "option2a_mle", "pre_softsign_z", "empirical_rank"))
 
-    variant_results = {}
+    n_workers = max(1, min(8, int(max_workers)))
+    tasks = []
     for v_name, v_cols, v_mkt, v_views, v_loss, v_gate_in, v_tail in variants_spec:
-        variant_results[v_name] = evaluate_candidate_across_horizons(
-            root,
-            v_cols,
-            views=v_views,
-            market_subset=v_mkt,
-            topologies=topologies,
-            loss_mode=v_loss,
-            gate_input_mode=v_gate_in,
-            tail_mode=v_tail,
-            tau_p_grid=tau_p_grid,
-            tau_frac_grid=tau_frac_grid,
-            l2_grid=l2_grid,
-            plain_ridge_l2_grid=plain_ridge_l2_grid,
-            hidden2=hidden2,
-            inner_maxiter=inner_maxiter,
-            outer_maxiter=outer_maxiter,
-            seed=seed,
-        )
+        for vk in v_views:
+            tasks.append({
+                "repo_root": str(root),
+                "v_name": v_name,
+                "v_cols": v_cols,
+                "v_mkt": v_mkt,
+                "v_views": (vk,),
+                "v_loss": v_loss,
+                "v_gate_in": v_gate_in,
+                "v_tail": v_tail,
+                "topologies": topologies,
+                "tau_p_grid": tau_p_grid,
+                "tau_frac_grid": tau_frac_grid,
+                "l2_grid": l2_grid,
+                "plain_ridge_l2_grid": plain_ridge_l2_grid,
+                "hidden2": hidden2,
+                "inner_maxiter": inner_maxiter,
+                "outer_maxiter": outer_maxiter,
+                "seed": seed,
+            })
+    raw_pairs = []
+    if n_workers <= 1 or len(tasks) <= 1:
+        for t in tasks:
+            raw_pairs.append(_cell46_variant_worker(t))
+    else:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:
+            for pair in pool.map(_cell46_variant_worker, tasks):
+                raw_pairs.append(pair)
+    variant_results = {}
+    for vn, vr in raw_pairs:
+        if vn not in variant_results:
+            variant_results[vn] = vr
+        else:
+            existing = variant_results[vn]
+            for qk, qd in vr.get("quadrants", {}).items():
+                existing.setdefault("quadrants", {}).setdefault(qk, {}).update(qd)
+            existing["selected_views"] = list(dict.fromkeys(list(existing.get("selected_views", [])) + list(vr.get("selected_views", []))))
+            sel_q = existing.get("selected_quadrants", [])
+            if len(sel_q) == 1:
+                existing["horizons"] = existing["quadrants"][sel_q[0]]
 
     suite_report = {
         "schema_version": "cell46_comparable_variant_suite_v1",
@@ -2818,6 +2906,9 @@ def main(argv=None):
     parser.add_argument("--tail-mode", default="gaussian", choices=["gaussian", "empirical_rank"])
     parser.add_argument("--output-json", default=None)
     parser.add_argument("--score-quadrants", default="authorized")
+    parser.add_argument("--max-workers", type=int, default=1)
+    parser.add_argument("--inner-maxiter", type=int, default=80)
+    parser.add_argument("--outer-maxiter", type=int, default=200)
     args = parser.parse_args(argv)
 
     if args.self_test:
@@ -2845,6 +2936,9 @@ def main(argv=None):
             us_adapted_features=us_cols,
             views=views,
             topologies=topos,
+            max_workers=max(1, min(8, int(args.max_workers))),
+            inner_maxiter=int(args.inner_maxiter),
+            outer_maxiter=int(args.outer_maxiter),
             output_json=args.output_json,
         )
         print(json.dumps(rep, indent=2, sort_keys=True))

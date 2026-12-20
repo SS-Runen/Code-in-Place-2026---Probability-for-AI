@@ -18,7 +18,10 @@ for _p in (str(MODEL_DIR), str(PIPELINE_DIR)):
 
 from ai_fs_sequence_model import (
     DEFAULT_ALL_CAUSAL_SHARED_POOL,
+    DEFAULT_ALL_TOPOLOGIES,
     DEFAULT_NON_PRICE_SHARED_POOL,
+    DEFAULT_US_SEC_ALL_CAUSAL_POOL,
+    DEFAULT_US_SEC_NON_PRICE_POOL,
     DEFAULT_VIEWS,
     PRIMARY_SCALE_HEAD,
     build_causal_company_sequences,
@@ -45,23 +48,26 @@ class TestAIFSSequenceModelWorkspace(unittest.TestCase):
     def test_strict_governance_pool_validation_and_cost_ordering(self):
         p_all = validate_ai_candidate_pool(DEFAULT_ALL_CAUSAL_SHARED_POOL, pooled_cross_market=True)
         p_np = validate_ai_candidate_pool(DEFAULT_NON_PRICE_SHARED_POOL, pooled_cross_market=True, enforce_no_prior_prices=True, enforce_no_price_containing=True)
+        p_us_all = validate_ai_candidate_pool(DEFAULT_US_SEC_ALL_CAUSAL_POOL, pooled_cross_market=False)
+        p_us_np = validate_ai_candidate_pool(DEFAULT_US_SEC_NON_PRICE_POOL, pooled_cross_market=False, enforce_no_prior_prices=True, enforce_no_price_containing=True)
         self.assertEqual(len(p_all), 17)
         self.assertEqual(len(p_np), 10)
+        self.assertEqual(len(p_us_all), 22)
+        self.assertEqual(len(p_us_np), 15)
         self.assertEqual(DEFAULT_VIEWS, ("tier1", "h1"))
         self.assertEqual(PRIMARY_SCALE_HEAD, "het_locked_d4c_uses_lag1_w_in_scale_only")
         # Must refuse annual IMF fingerprinting columns, is_TW, and single-market columns
         for bad in (["imf_gov_debt_gdp"], ["home_credit_spread"], ["is_TW"], ["operating_margin"]):
             with self.assertRaises(LockViolationError):
                 validate_ai_candidate_pool(bad, pooled_cross_market=True)
+        # Must refuse is_TW even in US-only mode
+        with self.assertRaises(LockViolationError):
+            validate_ai_candidate_pool(["is_TW"], pooled_cross_market=False)
         # Lexicographic (model_complexity -> feature_count), excluding data collection cost
-        k1 = compute_model_grading_cost_rank("fs_linear_ridge", 8)
-        k2 = compute_model_grading_cost_rank("fs_causal_ewma_ridge", 4)
-        k3 = compute_model_grading_cost_rank("fs_causal_residual_gru", 4)
-        k4 = compute_model_grading_cost_rank("fs_causal_residual_transformer", 4)
-        self.assertFalse(k3["collection_cost_included"])
-        self.assertLess(tuple(k1["lexicographic_key"]), tuple(k2["lexicographic_key"]))
-        self.assertLess(tuple(k2["lexicographic_key"]), tuple(k3["lexicographic_key"]))
-        self.assertLess(tuple(k3["lexicographic_key"]), tuple(k4["lexicographic_key"]))
+        keys = [compute_model_grading_cost_rank(t, 4) for t in DEFAULT_ALL_TOPOLOGIES]
+        self.assertTrue(all(not k["collection_cost_included"] for k in keys))
+        for a, b in zip(keys, keys[1:]):
+            self.assertLess(tuple(a["lexicographic_key"]), tuple(b["lexicographic_key"]))
 
     def test_causal_company_sequences_zero_future_leak_and_gap_decay(self):
         np, _, _, _ = _require_scientific_stack()
@@ -212,14 +218,65 @@ class TestAIFSSequenceModelWorkspace(unittest.TestCase):
             self.assertEqual(rep["post_2018_value_rows_read"], 0)
             self.assertEqual(rep["primary_scale_head"], PRIMARY_SCALE_HEAD)
             self.assertTrue(rep["collection_cost_excluded_from_model_grading"])
+            self.assertIn(rep["empirical_tabular_nonlinear_winner"][PRIMARY_SCALE_HEAD]["winner_model_id"], ("fs_spline_ridge", "fs_hgb"))
             for vk in ("tier1", "h1"):
                 v_out = rep["quadrants"]["Q1_18"][vk]
                 self.assertEqual(v_out["status"], "ok")
-                self.assertIn(v_out["g1_19_winner_by_split_and_scale"]["tb"][PRIMARY_SCALE_HEAD]["winner_model_id"], ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"))
-                for topo in ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer"):
-                    self.assertEqual(v_out["topologies"][topo]["splits"]["cs"]["status"], "ok")
-                    self.assertEqual(v_out["topologies"][topo]["splits"]["tb"]["status"], "ok")
+                self.assertIn(v_out["g1_19_winner_by_split_and_scale"]["tb"][PRIMARY_SCALE_HEAD]["winner_model_id"], DEFAULT_ALL_TOPOLOGIES)
+                for topo in DEFAULT_ALL_TOPOLOGIES:
+                    for sp_k in ("cs", "tb"):
+                        sp_d = v_out["topologies"][topo]["splits"][sp_k]
+                        self.assertEqual(sp_d["status"], "ok")
+                        self.assertIsNotNone(sp_d["het_minus_homo"])
+                        sh_d = sp_d["scale_heads"][PRIMARY_SCALE_HEAD]
+                        self.assertEqual(len(sh_d["entity_universe_sha256"]), 64)
+                        self.assertEqual(len(sh_d["company_score_vec"]), sp_d["n_companies"])
+                        self.assertEqual(len(sh_d["draw_prob_vec"]), sp_d["n_companies"])
                     self.assertIsNotNone(v_out["topologies"][topo]["deciding_min_cs_tb"][PRIMARY_SCALE_HEAD])
+
+            # Verify US-only SEC sibling mode runs cleanly with US-only column (`operating_margin` populated synthetically)
+            us_t1, us_t2 = [], []
+            for r in t1_rows:
+                if r["jurisdiction_exchange"] == "US":
+                    rr = dict(r)
+                    rr["operating_margin"] = f"{float(rng.normal(0.12, 0.05)):.5f}"
+                    us_t1.append(rr)
+            for r in t2_rows:
+                if r["jurisdiction_exchange"] == "US":
+                    rr = dict(r)
+                    rr["operating_margin"] = f"{float(rng.normal(0.12, 0.05)):.5f}"
+                    us_t2.append(rr)
+            with open(aligned / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t")
+                w.writeheader(); w.writerows(t1_rows[:-len(us_t1)] + us_t1)
+            with open(aligned / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t")
+                w.writeheader(); w.writerows(t2_rows[:-len(us_t2)] + us_t2)
+            # Re-write strictly preserving TW rows + updated US rows
+            tw_t1 = [r for r in t1_rows if r["jurisdiction_exchange"] == "TW"]
+            tw_t2 = [r for r in t2_rows if r["jurisdiction_exchange"] == "TW"]
+            with open(aligned / "aligned_tier1_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER1_COLUMNS), delimiter="\t")
+                w.writeheader(); w.writerows(tw_t1 + us_t1)
+            with open(aligned / "aligned_tier2_train.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t")
+                w.writeheader(); w.writerows(tw_t2 + us_t2)
+            rep_us = evaluate_ai_model_across_authorized_quadrants(
+                root,
+                pool_columns=("lag1_w_gap", "book_to_market", "operating_margin", "ecb_ciss_monthly"),
+                views=("h1",),
+                market_subset="US",
+                pooled_cross_market=False,
+                topologies=("fs_linear_ridge", "fs_spline_ridge", "fs_hgb"),
+                seq_len=3,
+                hidden_dim=4,
+                max_selected_features=3,
+                inner_maxiter=10,
+                outer_maxiter=15,
+            )
+            self.assertEqual(rep_us["market_subset"], "US")
+            self.assertEqual(rep_us["quadrants"]["Q1_18"]["h1"]["status"], "ok")
+            self.assertIsNone(rep_us["quadrants"]["Q1_18"]["h1"]["topologies"]["fs_linear_ridge"]["splits"]["cs"]["scale_heads"][PRIMARY_SCALE_HEAD]["subgroup_ipw_scores"]["tw"])
 
             # Must strictly refuse sealed quadrant AND excluded horizons (h12/h36/h60)
             with self.assertRaises(LockViolationError):

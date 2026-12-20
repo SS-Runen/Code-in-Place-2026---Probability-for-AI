@@ -34,6 +34,7 @@ from stages.stage3_evaluate import run_evaluate_value
 from stages.stage3_lock_and_fetch import run_draw_samples, run_fetch_batch_1, run_lock_splits
 from stages.stage4_scale_up import run_draw_samples_stage4, run_scale_up_fetch
 from stages.stage5_analyze_gaps import run_analyze_gaps
+from stages.stage5_evaluate_value import run_stage5_evaluate_value
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -172,7 +173,7 @@ def load_effective_config(args, *, explicit_cli_dests=None):
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
         "d02_preregistration": cfg.get("d02_preregistration"),
-        **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256", "gate1_parameters_v4_sha256") if k in cfg}),
+        **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256", "gate1_parameters_v4_sha256", "gate1_parameters_v5_sha256") if k in cfg}),
         "_config_file": str(Path(args.config).resolve()) if args.config else "",
         "_max_us_companies_explicit": ("max_us_companies" in (explicit_cli_dests or ())) or ("max_us_companies" in cfg),
         "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
@@ -224,6 +225,8 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
     if segment_name == "align-entries":
         return run_align_entries(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "evaluate-value":
+        if str(config.get("stage", "")).strip().lower() == "stage5":
+            return run_stage5_evaluate_value(paths, config, argv, confirm_fn=confirm_fn)
         return run_evaluate_value(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "scale-up-fetch":
         return run_scale_up_fetch(paths, config, argv, confirm_fn=confirm_fn)

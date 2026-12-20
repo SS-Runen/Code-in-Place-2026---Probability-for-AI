@@ -739,7 +739,7 @@ class TestUnitsStreamsAndCatalog(unittest.TestCase):
             fake_paths["source_registry"].write_bytes(real_paths["source_registry"].read_bytes())
             fake_paths["fetch_pages_script"].parent.mkdir(parents=True, exist_ok=True)
             fake_paths["fetch_pages_script"].write_bytes(real_paths["fetch_pages_script"].read_bytes())
-            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json"):
+            for lock_f in ("gate1_parameters_v1.json", "gate1_parameters_v2.json", "gate1_parameters_v3.json", "gate1_parameters_v4.json", "gate1_parameters_v5.json", "d02_preregistration_v2.json"):
                 (fake_paths["pipeline_dir"] / lock_f).write_bytes((real_paths["pipeline_dir"] / lock_f).read_bytes())
             (fake_paths["project_dir"] / "Data Sources.md").write_bytes((real_paths["project_dir"] / "Data Sources.md").read_bytes())
             ref_rel = Path("Data Downloads") / "Reference tools" / "check_reference_list.py"
@@ -2644,9 +2644,10 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 32)
+        self.assertEqual(len(checks), 33)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         self.assertTrue(checks.get("gate1_v4_tightened_thresholds_lock_ok"))
+        self.assertTrue(checks.get("gate1_v5_and_d02_v2_locks_ok"))
         self.assertTrue(checks.get("source_mapping_bijection_ok"))
         self.assertTrue(checks.get("source_registry_terms_bijection_ok"))
         self.assertTrue(checks.get("currency_area_map_imf_euro_ok"))
