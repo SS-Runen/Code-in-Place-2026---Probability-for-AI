@@ -1,6 +1,6 @@
-"""Reconciles open Q1_18 (<= 2018-12, Tier 1 [h = 0] and Tier 2 [h = 1]) evaluations across Stage 5 24-family `evaluate-value`, Student's Cell 46 Abnormal-Value Gated NN variant suite, and AI Feature-Selected Causal Sequence all-tracks suite (including tabular nonlinear `fs_spline_ridge` & `fs_hgb` baselines and US-only SEC sibling tracks).
+"""Reconciles open Q1_18 (<= 2018-12, Tier 1 [h = 0] and Tier 2 [h = 1]) evaluations across Stage 5 24-family `evaluate-value`, literal as-designed Cell 46 NN, finalized Student Cell 46 Abnormal-Value Gated NN (with merged Suite 10C OOF `is_TW` audit), fold-internal feature-selected best-practices Cell 46 NN, and AI Feature-Selected Causal Sequence all-tracks suite (including tabular nonlinear `fs_spline_ridge` & `fs_hgb` baselines and US-only SEC sibling tracks).
 
-Written on 2026-12-20 (Gemini 4 Neon in Google Antigravity) per student authorization (Entry 307). Enforces strict `entity_universe_sha256` exact-match verification before every cross-workspace paired `SE_eff` and `G1-19` 50%-SE tie-band comparison (lexicographic `(model_complexity -> feature_count)`, excluding data collection cost) across Group A (Pooled TW+US) and Group B (US-only) under BOTH locked `D4c het` (primary) AND `homo_no_lag` (companion). Explicitly documents non-comparable boundaries (TW+US vs US-only; varying Stage 5 family complete-case universes; price/lag-containing vs zero-price information sets). Zero locked-test (`Q2`/`Q4`) or post-2018 (`Q3_*`, `2022`) reads; emits strictly aggregate public snapshot with zero private identifiers, zero `company_score_vec` arrays, and zero `/home/` paths.
+Written on 2026-12-20 (Gemini 4 Neon in Google Antigravity) per student authorization (Entry 307; extended for the 4-workspace reconciliation). Enforces strict `entity_universe_sha256` exact-match verification before every cross-workspace paired `SE_eff` and `G1-19` 50%-SE tie-band comparison (lexicographic `(model_complexity -> feature_count)`, excluding data collection cost) across Group A (Pooled TW+US) and Group B (US-only) under BOTH locked `D4c het` (primary) AND `homo_no_lag` (companion). Explicitly documents non-comparable boundaries (TW+US vs US-only; varying Stage 5 family complete-case universes; price/lag-containing vs zero-price information sets). Zero locked-test (`Q2`/`Q4`) or post-2018 (`Q3_*`, `2022`) reads; emits strictly aggregate public snapshot with zero private identifiers, zero `company_score_vec` arrays, and zero `/home/` paths.
 """
 import argparse
 import datetime
@@ -27,12 +27,20 @@ SPLITS = ("cs", "tb")
 
 UNIFIED_COMPLEXITY_RANK = {
     "plain_ridge": 1,
+    "literal_plain_ridge": 1,
+    "bp_fs_plain_ridge": 1,
     "fs_linear_ridge": 1,
     "gated_linear": 2,
+    "literal_gated_linear": 2,
+    "bp_fs_gated_linear": 2,
     "fs_causal_ewma_ridge": 2,
+    "bp_fs_cell46_tanh_16": 3,
     "fs_spline_ridge": 3,
     "fs_hgb": 4,
     "cell46_tanh_128": 4,
+    "literal_tanh_128": 4,
+    "bp_fs_cell46_tanh_128": 4,
+    "literal_legacy_3layer": 5,
     "fs_causal_residual_gru": 5,
     "fs_causal_residual_transformer": 6,
 }
@@ -57,9 +65,49 @@ def _reconstruct_paired_inputs(sh_d, np):
     }
 
 
-def _collect_entries_for_group(cell46_doc, ai_doc, *, group_key, view_key):
-    """Extracts candidate records for Group A (Pooled `TW+US`) or Group B (`US`-only) on `view_key`. Pure function."""
+def _merge_cell46_suite10c_into_cs_split(sp_d, v_name, view_key, topo, suite10c_doc):
+    """Returns shallow-copied CS split dict with targeted Suite 10C OOF `is_TW` audit merged when existing slot is None. Pure function."""
+    if not isinstance(sp_d, dict) or sp_d.get("suite10c_is_tw_audit") is not None:
+        return sp_d
+    if not suite10c_doc or v_name != str(suite10c_doc.get("variant_name") or "joint_tw_us_primary"):
+        return sp_d
+    merged_val = (((suite10c_doc.get("views") or {}).get(view_key) or {}).get(topo) or {}).get("cs_suite10c_is_tw_audit")
+    if merged_val is None:
+        return sp_d
+    out = dict(sp_d)
+    out["suite10c_is_tw_audit"] = merged_val
+    return out
+
+
+def _collect_entries_for_group(cell46_doc, ai_doc, *, group_key, view_key, literal_doc=None, best_practices_doc=None, cell46_suite10c_doc=None):
+    """Extracts candidate records for Group A (Pooled `TW+US`) or Group B (`US`-only) on `view_key` across all 4 isolated workspaces. Pure function."""
     entries = []
+    if literal_doc:
+        for v_name, v_doc in sorted(literal_doc.get("variants", {}).items()):
+            q1 = v_doc.get("quadrants", {}).get("Q1_18", {})
+            v_res = q1.get(view_key)
+            if not isinstance(v_res, dict) or v_res.get("status") != "ok":
+                continue
+            mkt = str(v_res.get("market_subset") or "ALL").upper()
+            if (group_key == "group_a_pooled_tw_us" and mkt != "ALL") or (group_key == "group_b_us_only" and mkt != "US"):
+                continue
+            n_feat = len(v_res.get("feature_columns") or v_res.get("validated_features") or [])
+            info_tag = "cell46_literal_as_designed_unmitigated_no_prior_mw_non_price"
+            for topo, t_res in sorted(v_res.get("topologies", {}).items()):
+                entries.append({
+                    "entry_id": f"cell46_lit::{v_name}::{topo}",
+                    "workspace": "cell46_literal_as_designed",
+                    "variant_or_track": v_name,
+                    "topology": topo,
+                    "info_set_tag": info_tag,
+                    "complexity_rank": int(UNIFIED_COMPLEXITY_RANK.get(topo, 9)),
+                    "feature_count_slot": max(1, n_feat),
+                    "market_subset": mkt,
+                    "n_rows": int(v_res.get("n_rows", 0)),
+                    "n_companies": int(v_res.get("n_companies", 0)),
+                    "splits": t_res.get("splits", {}),
+                    "deciding_min_cs_tb": t_res.get("deciding_min_cs_tb", {}),
+                })
     if cell46_doc:
         for v_name, v_doc in sorted(cell46_doc.get("variants", {}).items()):
             q1 = v_doc.get("quadrants", {}).get("Q1_18", {})
@@ -70,7 +118,7 @@ def _collect_entries_for_group(cell46_doc, ai_doc, *, group_key, view_key):
             if (group_key == "group_a_pooled_tw_us" and mkt != "ALL") or (group_key == "group_b_us_only" and mkt != "US"):
                 continue
             n_feat = len(v_res.get("validated_features") or [])
-            info_tag = "cell46_no_prior_mw_selected_ratios_and_macros"
+            info_tag = "cell46_no_prior_mw_non_price_selected_features"
             if "without_c1" in v_name:
                 info_tag += "_no_c1"
             if "gaussian_mse" in v_name:
@@ -80,6 +128,9 @@ def _collect_entries_for_group(cell46_doc, ai_doc, *, group_key, view_key):
             if "empirical_rank" in v_name:
                 info_tag += "_empirical_rank_tail"
             for topo, t_res in sorted(v_res.get("topologies", {}).items()):
+                sp_map = dict(t_res.get("splits", {}))
+                if "cs" in sp_map:
+                    sp_map["cs"] = _merge_cell46_suite10c_into_cs_split(sp_map["cs"], v_name, view_key, topo, cell46_suite10c_doc)
                 entries.append({
                     "entry_id": f"cell46::{v_name}::{topo}",
                     "workspace": "cell46_abnormal_gated_nn",
@@ -88,6 +139,38 @@ def _collect_entries_for_group(cell46_doc, ai_doc, *, group_key, view_key):
                     "info_set_tag": info_tag,
                     "complexity_rank": int(UNIFIED_COMPLEXITY_RANK.get(topo, 9)),
                     "feature_count_slot": max(1, n_feat),
+                    "market_subset": mkt,
+                    "n_rows": int(v_res.get("n_rows", 0)),
+                    "n_companies": int(v_res.get("n_companies", 0)),
+                    "splits": sp_map,
+                    "deciding_min_cs_tb": t_res.get("deciding_min_cs_tb", {}),
+                })
+    if best_practices_doc:
+        for t_name, t_doc in sorted(best_practices_doc.get("tracks", {}).items()):
+            q1 = t_doc.get("quadrants", {}).get("Q1_18", {})
+            v_res = q1.get(view_key)
+            if not isinstance(v_res, dict) or v_res.get("status") != "ok":
+                continue
+            mkt = str(v_res.get("market_subset") or "ALL").upper()
+            if (group_key == "group_a_pooled_tw_us" and mkt != "ALL") or (group_key == "group_b_us_only" and mkt != "US"):
+                continue
+            info_tag = f"cell46_bp_{t_name}"
+            for topo, t_res in sorted(v_res.get("topologies", {}).items()):
+                tb_sp = t_res.get("splits", {}).get("tb", {})
+                cs_sp = t_res.get("splits", {}).get("cs", {})
+                f_max = max(
+                    int(tb_sp.get("max_selected_feature_count", 0) or 0),
+                    int(cs_sp.get("max_selected_feature_count", 0) or 0),
+                    1,
+                )
+                entries.append({
+                    "entry_id": f"cell46_bp::{t_name}::{topo}",
+                    "workspace": "cell46_best_practices_nn",
+                    "variant_or_track": t_name,
+                    "topology": topo,
+                    "info_set_tag": info_tag,
+                    "complexity_rank": int(UNIFIED_COMPLEXITY_RANK.get(topo, 9)),
+                    "feature_count_slot": f_max,
                     "market_subset": mkt,
                     "n_rows": int(v_res.get("n_rows", 0)),
                     "n_companies": int(v_res.get("n_companies", 0)),
@@ -279,14 +362,22 @@ def _build_group_view_leaderboard(entries, *, group_key, view_key, np):
     }
 
 
-def reconcile_q1_18_reports(cell46_doc, ai_doc, stage5_summary_doc):
-    """Produces unified cross-workspace Q1_18 reconciliation strictly separating Group A (Pooled TW+US), Group B (US-only), and Stage 5 24-family complete-case screening. Pure function."""
+def reconcile_q1_18_reports(cell46_doc, ai_doc, stage5_summary_doc, *, literal_doc=None, best_practices_doc=None, cell46_suite10c_doc=None):
+    """Produces unified cross-workspace Q1_18 reconciliation strictly separating Group A (Pooled TW+US), Group B (US-only), and Stage 5 24-family complete-case screening across all 4 isolated candidate workspaces. Pure function."""
     np, _, _, _ = _require_scientific_stack()
     groups = {}
     for g_key in ("group_a_pooled_tw_us", "group_b_us_only"):
         groups[g_key] = {}
         for v_key in VIEWS:
-            ents = _collect_entries_for_group(cell46_doc, ai_doc, group_key=g_key, view_key=v_key)
+            ents = _collect_entries_for_group(
+                cell46_doc,
+                ai_doc,
+                group_key=g_key,
+                view_key=v_key,
+                literal_doc=literal_doc,
+                best_practices_doc=best_practices_doc,
+                cell46_suite10c_doc=cell46_suite10c_doc,
+            )
             groups[g_key][v_key] = _build_group_view_leaderboard(ents, group_key=g_key, view_key=v_key, np=np)
 
     # Extract AI empirical tabular NL winner (fs_spline_ridge vs fs_hgb) per track
@@ -331,8 +422,8 @@ def reconcile_q1_18_reports(cell46_doc, ai_doc, stage5_summary_doc):
             "Pooled models' US subgroup IPW scores (`subgroup_ipw_scores.us`) are subgroup slices of models trained on TW+US, NOT US-only-trained models.",
             "Stage 5 24-family `evaluate-value` evaluates 1 family at a time on each family's complete-case company universe (varying `n_companies`); it is NOT paired directly against multi-feature candidate models.",
             "Within Group A (or Group B), paired `SE_eff` and `G1-19` winners are computed STRICTLY among entries sharing identical `entity_universe_sha256`.",
-            "Information-set differences remain explicitly tagged: `all_causal` tracks include prior `lag1_w_gap`/`lag1_m_direction` and price-containing ratios; `non_price` tracks forbid ALL prior prices and price-containing ratios; Cell 46 forbids prior `(m, w)` inputs while using student-selected price-containing ratios (`book_to_market`, `earnings_yield`).",
-            "Cell 46 `gaussian_mse` loss ablation, `post_softsign` gate ablation, and `empirical_rank` tail ablation remain scored on the exact same Option 2A likelihood scale (`Student-t(m) + Hurdle-LogNormal(w)`) for apples-to-apples evaluation.",
+            "Information-set differences remain explicitly tagged: `all_causal` tracks include prior `lag1_w_gap`/`lag1_m_direction` and price-containing ratios; `non_price` tracks forbid ALL prior prices and price-containing ratios; both `cell46_abnormal_gated_nn` and `cell46_literal_as_designed` forbid ALL prior `(m, w)` inputs AND use pure non-price feature sets (8 Joint TW+US / 14 US-Adapted; zero `book_to_market` or `earnings_yield`).",
+            "Cell 46 `gaussian_mse` loss ablation, `post_softsign` gate ablation, `empirical_rank` tail ablation, and `cell46_literal_as_designed` remain scored on the exact same Option 2A likelihood scale (`Student-t(m) + Hurdle-LogNormal(w)`) for apples-to-apples evaluation.",
         ],
         "ai_empirical_tabular_nonlinear_winners": tabular_nl_winners,
         "groups": groups,
@@ -423,13 +514,41 @@ def run_self_test():
             }
         }
     }
-    rep = reconcile_q1_18_reports(c46_sim, ai_sim, None)
+    lit_sim = {
+        "variants": {
+            "joint_tw_us_literal": {
+                "quadrants": {"Q1_18": {"h1": {
+                    "status": "ok", "market_subset": "ALL", "n_rows": 200, "n_companies": 10, "feature_columns": ["f1", "f2"],
+                    "topologies": {"literal_tanh_128": {"splits": {"cs": _mk_split(1.05, sha_pool, 10), "tb": _mk_split(1.04, sha_pool, 10, True)}, "deciding_min_cs_tb": {PRIMARY_SCALE_HEAD: {"min_cs_tb_ipw_score": 1.04, "min_cs_tb_delta_vs_null": 0.04}}}},
+                }}}
+            }
+        }
+    }
+    bp_sim = {
+        "tracks": {
+            "pooled_non_price_shared": {
+                "quadrants": {"Q1_18": {"h1": {
+                    "status": "ok", "market_subset": "ALL", "n_rows": 200, "n_companies": 10,
+                    "topologies": {"bp_fs_cell46_tanh_16": {"splits": {"cs": _mk_split(1.22, sha_pool, 10), "tb": _mk_split(1.21, sha_pool, 10, True)}, "deciding_min_cs_tb": {PRIMARY_SCALE_HEAD: {"min_cs_tb_ipw_score": 1.21, "min_cs_tb_delta_vs_null": 0.21}}}},
+                }}}
+            }
+        }
+    }
+    s10_sim = {
+        "variant_name": "joint_tw_us_primary",
+        "views": {"h1": {"plain_ridge": {"cs_suite10c_is_tw_audit": {"status": "ok", "hgb_auc": 0.91}}}},
+    }
+    rep = reconcile_q1_18_reports(c46_sim, ai_sim, None, literal_doc=lit_sim, best_practices_doc=bp_sim, cell46_suite10c_doc=s10_sim)
     ga = rep["groups"]["group_a_pooled_tw_us"]["h1"]
     win = ga["g1_19_verified_universe_winners"]["tb"][PRIMARY_SCALE_HEAD]
     assert win["matched_entity_universe_sha256"] == sha_pool
     assert "ai_seq::pooled_all_causal_shared::fs_spline_ridge" in win["mismatched_universe_entries"][sha_other]
     assert win["g1_19_result"]["winner_model_id"] == "ai_seq::pooled_all_causal_shared::fs_hgb"
-    return {"status": "SIMULATED_SELF_TEST_PASSED", "group_a_tb_winner": win["g1_19_result"]["winner_model_id"]}
+    lb_by_id = {r["entry_id"]: r for r in ga["leaderboard_sorted_by_min_cs_tb_d4c_het"]}
+    assert "cell46_lit::joint_tw_us_literal::literal_tanh_128" in lb_by_id
+    assert "cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_16" in lb_by_id
+    assert lb_by_id["cell46::joint_tw_us_primary::plain_ridge"]["splits"]["cs"]["suite10c_audit"]["hgb_auc"] == 0.91
+    return {"status": "SIMULATED_SELF_TEST_PASSED", "group_a_tb_winner": win["g1_19_result"]["winner_model_id"], "n_group_a_entries": ga["n_entries"]}
 
 
 def main(argv=None):
@@ -438,6 +557,9 @@ def main(argv=None):
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--cell46-json", default=None)
+    parser.add_argument("--cell46-suite10c-json", default=None)
+    parser.add_argument("--literal-json", default=None)
+    parser.add_argument("--best-practices-json", default=None)
     parser.add_argument("--ai-json", default=None)
     parser.add_argument("--stage5-summary-json", default=None)
     parser.add_argument("--output-json", default=None)
@@ -453,18 +575,31 @@ def main(argv=None):
     root = find_repo_root(args.repo_root)
     paths = build_project_paths(root)
     c46_p = Path(args.cell46_json) if args.cell46_json else (paths["processed_dir"] / "model_preprocessed" / "cell46_abnormal_gated_nn" / "cell46_comparable_variants_q1_18.json")
+    c46_s10_p = Path(args.cell46_suite10c_json) if args.cell46_suite10c_json else (paths["processed_dir"] / "model_preprocessed" / "cell46_abnormal_gated_nn" / "cell46_suite10c_is_tw_audit_q1_18.json")
+    lit_p = Path(args.literal_json) if args.literal_json else (paths["processed_dir"] / "model_preprocessed" / "cell46_literal_as_designed" / "cell46_literal_q1_18.json")
+    bp_p = Path(args.best_practices_json) if args.best_practices_json else (paths["processed_dir"] / "model_preprocessed" / "cell46_best_practices_nn" / "cell46_best_practices_all_tracks_q1_18.json")
     ai_p = Path(args.ai_json) if args.ai_json else (paths["processed_dir"] / "model_preprocessed" / "ai_fs_sequence_model" / "ai_fs_sequence_all_tracks_q1_18.json")
     s5_p = Path(args.stage5_summary_json) if args.stage5_summary_json else (paths["pipeline_dir"] / "Replication snapshots" / "stage5_evaluate_value_summary.json")
     out_p = Path(args.output_json) if args.output_json else (paths["processed_dir"] / "model_preprocessed" / "q1_18_reconciled_model_comparison.json")
     pub_p = Path(args.public_summary_json) if args.public_summary_json else (paths["pipeline_dir"] / "Replication snapshots" / "stage5_q1_18_model_comparison_summary.json")
 
     c46_doc = json.loads(c46_p.read_text(encoding="utf-8")) if c46_p.is_file() else None
+    c46_s10_doc = json.loads(c46_s10_p.read_text(encoding="utf-8")) if c46_s10_p.is_file() else None
+    lit_doc = json.loads(lit_p.read_text(encoding="utf-8")) if lit_p.is_file() else None
+    bp_doc = json.loads(bp_p.read_text(encoding="utf-8")) if bp_p.is_file() else None
     ai_doc = json.loads(ai_p.read_text(encoding="utf-8")) if ai_p.is_file() else None
     s5_doc = json.loads(s5_p.read_text(encoding="utf-8")) if s5_p.is_file() else None
-    if not any((c46_doc, ai_doc, s5_doc)):
+    if not any((c46_doc, lit_doc, bp_doc, ai_doc, s5_doc)):
         raise FileNotFoundError("No input Q1_18 report JSONs found to reconcile")
 
-    rep = reconcile_q1_18_reports(c46_doc, ai_doc, s5_doc)
+    rep = reconcile_q1_18_reports(
+        c46_doc,
+        ai_doc,
+        s5_doc,
+        literal_doc=lit_doc,
+        best_practices_doc=bp_doc,
+        cell46_suite10c_doc=c46_s10_doc,
+    )
     txt = json.dumps(rep, indent=2, sort_keys=True) + "\n"
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(txt, encoding="utf-8")

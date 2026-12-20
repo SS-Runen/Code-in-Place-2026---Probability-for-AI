@@ -27,6 +27,8 @@ from cell46_abnormal_gated_nn import (
     compute_model_grading_cost_rank,
     detect_feature_governance_and_collinearity_notes,
     evaluate_candidate_across_horizons,
+    evaluate_frozen_cell46_model_on_authorized_quadrant,
+    fit_frozen_cell46_model,
     prepare_locked_fold_feature_matrices,
     run_comparable_variant_suite,
     run_self_test as run_nn_self_test,
@@ -382,6 +384,10 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
                     td = hv["topologies"]["cell46_tanh_128"]
                     self.assertEqual(td["splits"]["cs"]["status"], "ok")
                     self.assertEqual(td["splits"]["tb"]["status"], "ok")
+                    if hv["market_subset"] == "ALL":
+                        self.assertIsNotNone(td["splits"]["cs"]["suite10c_is_tw_audit"])
+                    else:
+                        self.assertIsNone(td["splits"]["cs"]["suite10c_is_tw_audit"])
                     self.assertIsNotNone(td["splits"]["tb"]["het_minus_homo"])
                     self.assertTrue(len(td["splits"]["tb"]["scale_heads"][PRIMARY_SCALE_HEAD]["entity_universe_sha256"]) == 64)
                     dec = td["deciding_min_cs_tb"][PRIMARY_SCALE_HEAD]
@@ -397,6 +403,14 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
             for bad_v in ("h12", "h36", "h60"):
                 with self.assertRaises(ValueError):
                     evaluate_candidate_across_horizons(root, DEFAULT_JOINT_TW_US_FEATURES, views=(bad_v,))
+
+            # Verify frozen-model locked-test-ready gate refuses sealed quadrants and allows authorized Q1_18
+            stub_frozen = {"topology": "cell46_tanh_128"}
+            for sealed_q in ("Q3_18", "Q1_22", "Q2_18", "Q4_18"):
+                with self.assertRaises(LockViolationError):
+                    evaluate_frozen_cell46_model_on_authorized_quadrant(root, stub_frozen, sealed_q, "h1")
+            self.assertEqual(evaluate_frozen_cell46_model_on_authorized_quadrant(root, stub_frozen, "Q1_18", "h1")["status"], "authorized_ready")
+            self.assertTrue(callable(fit_frozen_cell46_model))
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ from ai_fs_sequence_model import (
     compute_causal_ewma_features,
     compute_model_grading_cost_rank,
     evaluate_ai_model_across_authorized_quadrants,
+    evaluate_frozen_sequence_model_on_authorized_quadrant,
     run_self_test as run_ai_self_test,
     validate_ai_candidate_pool,
 )
@@ -283,6 +284,10 @@ class TestAIFSSequenceModelWorkspace(unittest.TestCase):
                 evaluate_ai_model_across_authorized_quadrants(root, pool_columns=sim_pool, views=("h1",), score_quadrants_arg="Q3_18")
             with self.assertRaises(ValueError):
                 evaluate_ai_model_across_authorized_quadrants(root, pool_columns=sim_pool, views=("h12",))
+            for sealed_q in ("Q3_18", "Q1_22", "Q2_18", "Q4_18"):
+                with self.assertRaises(LockViolationError):
+                    evaluate_frozen_sequence_model_on_authorized_quadrant(root, {"topology": "fs_causal_residual_gru"}, sealed_q, "h1")
+            self.assertEqual(evaluate_frozen_sequence_model_on_authorized_quadrant(root, {"topology": "fs_causal_residual_gru"}, "Q1_18", "h1")["status"], "authorized_ready")
 
 
 if __name__ == "__main__":

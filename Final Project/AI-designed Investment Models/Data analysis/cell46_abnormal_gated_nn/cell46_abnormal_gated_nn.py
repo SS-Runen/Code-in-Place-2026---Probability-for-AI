@@ -66,7 +66,7 @@ from core.stage5_selective_smoothing_and_h2_confidence_diagnostics import (
     compute_paired_comparison_with_confidence,
 )
 from stages.stage3_align import ALIGNED_TIER2_COLUMNS, MACRO_PANEL_COLUMNS
-from stages.stage3_evaluate import _month_to_int
+from stages.stage3_evaluate import _estimate_fold_student_t_df, _month_to_int
 
 FORBIDDEN_PREDICTOR_COLS = frozenset({
     "is_TW",
@@ -2043,7 +2043,7 @@ def evaluate_candidate_dual_cv_on_view(
             fold_attrs = []
             oof_m_full = np.full(len(rows), np.nan, dtype=np.float64)
             oof_z_full = np.full(len(rows), np.nan, dtype=np.float64)
-            oof_x_full = None
+            oof_x_metrics = np.full((len(rows), len(cols)), np.nan, dtype=np.float64)
 
             for f_i, fp in enumerate(fold_preps):
                 f_prep = fp["f_prep"]
@@ -2131,11 +2131,9 @@ def evaluate_candidate_dual_cv_on_view(
                 oof_m_full[te_i] = fit_res["pred_m_te"]
                 oof_z_full[te_i] = fit_res["pred_z_te"]
                 if sp_name == "cs" and run_suite10c_audit:
-                    x_te_cat = np.concatenate([fp["pre"]["X_metrics_te"], fp["pre"]["X_flags_te"]], axis=1) if fp["pre"]["X_flags_te"].shape[1] > 0 else fp["pre"]["X_metrics_te"]
-                    if oof_x_full is None:
-                        oof_x_full = np.full((len(rows), x_te_cat.shape[1]), np.nan, dtype=np.float64)
-                    if x_te_cat.shape[1] == oof_x_full.shape[1]:
-                        oof_x_full[te_i] = x_te_cat
+                    xm_te = fp["pre"]["X_metrics_te"]
+                    if xm_te.shape[1] == oof_x_metrics.shape[1]:
+                        oof_x_metrics[te_i] = xm_te
 
             scale_summaries = {}
             co_is_tw_vec = np.array([co_is_tw_map.get(cid, 0.0) for cid in cos_sorted], dtype=np.float64)
@@ -2217,11 +2215,11 @@ def evaluate_candidate_dual_cv_on_view(
                 attr_agg.sort(key=lambda d: -(d["mean_abs_grad_m"] + d["mean_abs_grad_ln_w"]))
 
             suite10c = None
-            if sp_name == "cs" and run_suite10c_audit and oof_x_full is not None and np.all(np.isfinite(oof_m_full)):
+            if sp_name == "cs" and run_suite10c_audit and np.all(np.isfinite(oof_m_full)) and np.all(np.isfinite(oof_z_full)):
                 cs_pairs = [(f["tr_idxs"], f["te_idxs"]) for f in sp_prep["folds"]]
-                if np.all(np.isfinite(oof_x_full)) and int(np.unique(is_tw_arr).size) >= 2:
+                if np.all(np.isfinite(oof_x_metrics)) and int(np.unique(is_tw_arr).size) >= 2:
                     suite10c = audit_candidate_is_tw_leakage(
-                        oof_x_full,
+                        oof_x_metrics,
                         np.column_stack([oof_m_full, oof_z_full]),
                         is_tw_arr.astype(np.int64),
                         cs_pairs,
@@ -2888,6 +2886,141 @@ def run_self_test():
     }
 
 
+def fit_frozen_cell46_model(
+    train_rows,
+    macro_series_by_eco,
+    global_series_by_col,
+    *,
+    feature_columns=DEFAULT_JOINT_TW_US_FEATURES,
+    cutoff_month="2018-12",
+    pooled_cross_market=True,
+    topology="cell46_tanh_128",
+    loss_mode="option2a_mle",
+    gate_input_mode="pre_softsign_z",
+    tail_mode="gaussian",
+    tau_p=0.20,
+    tau_frac=0.30,
+    l2_weight_decay=0.1,
+    hidden2=128,
+    outer_maxiter=200,
+    seed=20261219,
+):
+    """Fits a single frozen Cell 46 model artifact (locked W5_2004 stats, transforms, model weights, Student-t df, calibration residuals) for future transfer/locked-test evaluation. Pure function."""
+    np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    cols = validate_candidate_feature_list(feature_columns, pooled_cross_market=pooled_cross_market)
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+    win_prep = _prepare_fixed_and_causal_window_stats(macro_series_by_eco, within_macro_cols, cutoff_month=cutoff_month)
+    pre = prepare_locked_fold_feature_matrices(
+        cols, train_rows, train_rows[:1], win_prep=win_prep, global_series_by_col=global_series_by_col,
+        cutoff_month=cutoff_month, pooled_cross_market=pooled_cross_market, np=np, sp_stats=sp_stats,
+    )
+    m_tr = np.array([float(r["m_direction"]) for r in train_rows], dtype=np.float64)
+    w_tr = np.array([float(r["w_gap"]) for r in train_rows], dtype=np.float64)
+    pos_m = np.isfinite(w_tr) & (w_tr > 0.0)
+    z_tr = np.where(pos_m, np.log(np.where(pos_m, w_tr, 1.0)), 0.0)
+    df_m = float(_estimate_fold_student_t_df(m_tr - float(np.mean(m_tr))))
+    X_tail_tr = pre["X_tail_z_tr"] if gate_input_mode == "pre_softsign_z" else pre["X_metrics_tr"]
+    if topology == "plain_ridge":
+        Xa = np.concatenate([pre["X_metrics_tr"], pre["X_flags_tr"]], axis=1) if pre["X_flags_tr"].shape[1] > 0 else pre["X_metrics_tr"]
+        fit_obj = _fit_predict_plain_ridge_core(Xa, m_tr, w_tr, Xa[:1], ne_skip_tr=pre["ne_skip_tr"], ne_skip_te=pre["ne_skip_tr"][:1] if pre["ne_skip_tr"] is not None else None, l2_lambda=l2_weight_decay, np=np)
+        rm = m_tr - fit_obj["pred_m_tr"]; rz = z_tr[pos_m] - fit_obj["pred_z_tr"][pos_m]
+    else:
+        fit_obj = fit_abnormal_gated_nn(
+            pre["X_metrics_tr"], pre["obs_mask_tr"], m_tr, w_tr,
+            X_tail_tr=X_tail_tr, X_flags_tr=pre["X_flags_tr"], ne_skip_tr=pre["ne_skip_tr"],
+            tau_p=tau_p, tau_frac=tau_frac, tail_mode=tail_mode, topology=topology, loss_mode=loss_mode,
+            fixed_m_df=df_m, hidden2=hidden2, l2_weight_decay=l2_weight_decay, maxiter=outer_maxiter,
+            seed=seed, np=np, sp_stats=sp_stats, sp_opt=sp_opt,
+        )
+        pr = predict_abnormal_gated_nn(fit_obj, pre["X_metrics_tr"], pre["obs_mask_tr"], X_tail=X_tail_tr, X_flags=pre["X_flags_tr"], ne_skip=pre["ne_skip_tr"], np=np, sp_stats=sp_stats)
+        rm = m_tr - pr["pred_m"]; rz = z_tr[pos_m] - pr["pred_z"][pos_m]
+    return {
+        "model_id": MODEL_ID, "topology": str(topology), "feature_columns": list(cols),
+        "cutoff_month": str(cutoff_month), "pooled_cross_market": bool(pooled_cross_market),
+        "loss_mode": str(loss_mode), "gate_input_mode": str(gate_input_mode), "tail_mode": str(tail_mode),
+        "win_prep": win_prep, "fit_obj": fit_obj, "fixed_m_df": df_m,
+        "cal_r_m": rm, "cal_r_z_pos": rz, "cal_pos_mask": pos_m, "cal_w_tr": w_tr,
+    }
+
+
+def evaluate_frozen_cell46_model_on_authorized_quadrant(repo_root, frozen_model, quadrant_key, view_key="h1"):
+    """Fail-closed future evaluation gate for a frozen Cell 46 model; refuses ANY quadrant not unlocked in `opening_ledger.tsv`. Pure I/O gate."""
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
+    q_k = str(quadrant_key).strip()
+    if q_k not in ledger["authorized_open"]:
+        raise LockViolationError(f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}; Q2/Q4 and post-2018 windows remain locked)")
+    if view_key not in ALLOWED_VIEWS:
+        raise ValueError(f"Refused: active scope strictly {sorted(ALLOWED_VIEWS)}, got {view_key!r}")
+    return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": frozen_model["topology"]}
+
+
+def _suite10c_joint_worker(task):
+    """Worker running CS-only Suite 10C OOF `is_TW` ROC-AUC/BSS audit for `joint_tw_us_primary` on one view with single-threaded BLAS."""
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    vk = task["view_key"]
+    res = evaluate_candidate_across_horizons(
+        task["repo_root"],
+        DEFAULT_JOINT_TW_US_FEATURES,
+        views=(vk,),
+        market_subset="ALL",
+        topologies=("plain_ridge", "gated_linear", "cell46_tanh_128"),
+        loss_mode="option2a_mle",
+        gate_input_mode="pre_softsign_z",
+        tail_mode="gaussian",
+        inner_maxiter=int(task["inner_maxiter"]),
+        outer_maxiter=int(task["outer_maxiter"]),
+        run_suite10c_audit=True,
+        seed=int(task["seed"]),
+    )
+    hv = res["quadrants"]["Q1_18"][vk]
+    out_v = {}
+    for topo, td in hv["topologies"].items():
+        cs_s = td["splits"]["cs"]
+        out_v[topo] = {
+            "cs_suite10c_is_tw_audit": cs_s.get("suite10c_is_tw_audit"),
+            "cs_ipw_het": (cs_s.get("scale_heads", {}).get(PRIMARY_SCALE_HEAD) or {}).get("ipw_score"),
+            "cs_ipw_homo": (cs_s.get("scale_heads", {}).get("homo_no_lag") or {}).get("ipw_score"),
+        }
+    return vk, out_v
+
+
+def run_targeted_suite10c_joint_audit(repo_root, *, views=DEFAULT_VIEWS, inner_maxiter=35, outer_maxiter=200, max_workers=2, output_json=None, seed=20261219):
+    """Runs targeted fixed-width Suite 10C OOF `is_TW` audit for `joint_tw_us_primary` across open Q1_18 `tier1` & `h1` without re-running the full 44-minute 8-variant suite. Pure I/O wrapper."""
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    out_dir = paths["processed_dir"] / "model_preprocessed" / MODEL_ID
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_p = Path(output_json) if output_json is not None else (out_dir / "cell46_suite10c_is_tw_audit_q1_18.json")
+    tasks = [{"repo_root": str(root), "view_key": vk, "inner_maxiter": inner_maxiter, "outer_maxiter": outer_maxiter, "seed": seed} for vk in views]
+    nw = max(1, min(2, int(max_workers)))
+    if nw <= 1 or len(tasks) <= 1:
+        pairs = [_suite10c_joint_worker(t) for t in tasks]
+    else:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=nw) as pool:
+            pairs = list(pool.map(_suite10c_joint_worker, tasks))
+    rep = {
+        "schema_version": "cell46_suite10c_targeted_audit_v1",
+        "model_id": MODEL_ID,
+        "variant_name": "joint_tw_us_primary",
+        "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "locked_test_rows_read": 0,
+        "post_2018_value_rows_read": 0,
+        "audit_input_note": "Fixed-width X_metrics (8 columns, excluding fold-varying safe missingness flags) and OOF (pred_m, pred_z).",
+        "views": {vk: vd for vk, vd in pairs},
+    }
+    assert_no_private_identifiers(rep)
+    ser = json.dumps(rep, indent=2, sort_keys=True)
+    if HOME_LEAK_RE.search(ser):
+        raise RuntimeError("Privacy violation: /home/ path detected")
+    out_p.write_text(ser + "\n", encoding="utf-8")
+    return rep
+
+
 def main(argv=None):
     """CLI entry point supporting --self-test (SIMULATED), --dry-run (lock/feature validation), --run-open-q1, and --run-variant-suite strictly on authorized Q1_18 inside isolated model_preprocessed/cell46_abnormal_gated_nn/."""
     parser = argparse.ArgumentParser(description="Isolated Cell 46 Abnormal-Value Gated Neural Network model workspace evaluator.")
@@ -2896,6 +3029,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--run-open-q1", action="store_true")
     parser.add_argument("--run-variant-suite", action="store_true")
+    parser.add_argument("--audit-suite10c-joint", action="store_true")
     parser.add_argument("--market-subset", default="ALL", choices=["ALL", "US", "TW"])
     parser.add_argument("--features", default=",".join(DEFAULT_JOINT_TW_US_FEATURES))
     parser.add_argument("--us-features", default=",".join(DEFAULT_US_ADAPTED_FEATURES))
@@ -2928,6 +3062,18 @@ def main(argv=None):
             )
     topos = tuple(t.strip() for t in args.topologies.split(",") if t.strip())
     model_out_rel = f"Final Project/AI-designed Investment Models/Data Downloads/Pipeline data/processed/model_preprocessed/{MODEL_ID}"
+
+    if args.audit_suite10c_joint and not args.dry_run:
+        rep = run_targeted_suite10c_joint_audit(
+            root,
+            views=views,
+            inner_maxiter=int(args.inner_maxiter),
+            outer_maxiter=int(args.outer_maxiter),
+            max_workers=max(1, min(2, int(args.max_workers))),
+            output_json=args.output_json,
+        )
+        print(json.dumps(rep, indent=2, sort_keys=True))
+        return 0
 
     if args.run_variant_suite and not args.dry_run:
         rep = run_comparable_variant_suite(

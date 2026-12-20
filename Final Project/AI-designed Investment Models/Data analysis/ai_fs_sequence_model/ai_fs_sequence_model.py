@@ -2295,6 +2295,19 @@ def run_all_tracks_suite(
     return suite
 
 
+def evaluate_frozen_sequence_model_on_authorized_quadrant(repo_root, frozen_model, quadrant_key, view_key="h1"):
+    """Fail-closed future evaluation gate for a frozen AI sequence model; refuses ANY quadrant not unlocked in `opening_ledger.tsv`. Pure I/O gate."""
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
+    q_k = str(quadrant_key).strip()
+    if q_k not in ledger["authorized_open"]:
+        raise LockViolationError(f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}; Q2/Q4 and post-2018 windows remain locked)")
+    if view_key not in ALLOWED_VIEWS:
+        raise ValueError(f"Refused: active scope strictly {sorted(ALLOWED_VIEWS)}, got {view_key!r}")
+    return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", "fs_causal_residual_gru"))}
+
+
 def run_self_test():
     """Runs deterministic SIMULATED unit checks verifying exact BPTT/attention analytical gradients (< 1e-6 vs central finite differences), causal gap-aware sequencing, Option 2A MLE fit/predict, and strict §3.5 governance refusals. Pure function."""
     np, _, sp_opt, _ = _require_scientific_stack()
