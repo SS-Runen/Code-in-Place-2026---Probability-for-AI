@@ -24,6 +24,8 @@ FROZEN_FILENAME_PATTERNS = (
     "d02_preregistration_v*.json",
     "stage4_nested_draw_order_test_v*.tsv",
     "stage4_test_side_sample_v*.tsv",
+    "stage6_roster_lock_v*.json",
+    "stage6_step_completion_*.json",
 )
 
 OPENING_LEDGER_COLUMNS = (

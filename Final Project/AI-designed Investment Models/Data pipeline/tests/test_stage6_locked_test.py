@@ -24,6 +24,9 @@ from core.stage5_hazard_mitigation_diagnostics import (
 import run_data_pipeline as cli
 from stages.stage3_align import ALIGNED_TIER1_COLUMNS, ALIGNED_TIER2_COLUMNS
 from stages.stage6_locked_test import (
+    _compute_crps_normal_and_student_t,
+    _compute_distance_corr_bounded,
+    _compute_pit_ks_and_ece,
     align_locked_test_entries,
     build_frozen_scale_covariate_matrices,
     compare_frozen_vs_refit_on_quadrant,
@@ -191,6 +194,12 @@ class TestStage6LockedTestInfrastructure(unittest.TestCase):
                     }
             (sealed_av / "USLT5_monthly_adj.json").write_text(json.dumps({"Monthly Adjusted Time Series": ts_av}), encoding="utf-8")
             (sealed_av / "USLT5_splits.json").write_text(json.dumps({"data": []}), encoding="utf-8")
+            det_tauu = paths["raw_dir"] / "stage4_locked_test_prices" / "twse_twtauu_detail"
+            det_49u = paths["raw_dir"] / "stage4_locked_test_prices" / "twse_twt49u_detail"
+            det_tauu.mkdir(parents=True)
+            det_49u.mkdir(parents=True)
+            (det_tauu / "LT0_20230101.json").write_text(json.dumps({"stat": "OK", "data": []}), encoding="utf-8")
+            (det_49u / "LT0_20230102.json").write_text(json.dumps({"stat": "OK", "data": []}), encoding="utf-8")
             (paths["raw_dir"] / "stage2_measures").mkdir(parents=True, exist_ok=True)
             from unittest import mock
             sim_defl = {
@@ -205,6 +214,14 @@ class TestStage6LockedTestInfrastructure(unittest.TestCase):
                 stats = align_locked_test_entries(paths, {"overwrite": True}, ["--segments", "score-locked-test"])
             self.assertEqual(stats["locked_test_companies_aligned"], 2)
             self.assertEqual(stats["train_company_overlap_count"], 0)
+            self.assertTrue(stats["tw_detail_dirs_present"]["twse_twtauu_detail_locked"])
+            self.assertTrue(stats["tw_detail_dirs_present"]["twse_twt49u_detail_locked"])
+            self.assertEqual(stats["tw_detail_dirs_present"]["twse_twtauu_detail_locked_file_count"], 1)
+            self.assertEqual(stats["tw_detail_dirs_present"]["twse_twt49u_detail_locked_file_count"], 1)
+            manifest_tsv = paths["processed_dir"] / "aligned_locked_test" / "align_locked_test_input_manifest.tsv"
+            manifest_txt = manifest_tsv.read_text(encoding="utf-8")
+            self.assertIn("twse_twtauu_detail/LT0_20230101.json", manifest_txt)
+            self.assertIn("twse_twt49u_detail/LT0_20230102.json", manifest_txt)
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "SENTINEL_UNTOUCHED\n")
 
             lt_t2 = paths["processed_dir"] / "aligned_locked_test" / "aligned_tier2_locked_test.tsv"
@@ -336,10 +353,21 @@ class TestStage6LockedTestInfrastructure(unittest.TestCase):
             )
         self.assertEqual(res_f["frame_power_label"], "not established for the frame")
         self.assertIn("het_mcap_only_no_lag", res_f["scale_heads"])
+        for sh_name in ("het_locked_d4c_uses_lag1_w_in_scale_only", "homo_no_lag"):
+            sh = res_f["scale_heads"][sh_name]
+            self.assertIn("intercept_only_null_ipw_score_option3a", sh)
+            self.assertIn("delta_vs_intercept_only_null", sh)
+            self.assertIn("month_series", sh)
+            self.assertIn("months", sh["month_series"])
+            self.assertIn("n_companies", sh["month_series"])
         pai = res_f["pai_secondary_diagnostics"]
         self.assertGreater(pai["w1_conditional_independence"]["abs_r_m_vs_r_z"]["pearson_r"], 0.25)
+        self.assertEqual(pai["w2_w6_full_distribution_calibration"]["pit_m"]["ece_10_definition"], "bin_weighted_ecdf_gap_at_upper_decile_edges")
+        self.assertEqual(pai["w2_w6_full_distribution_calibration"]["pit_w_pos"]["ece_10_definition"], "bin_weighted_ecdf_gap_at_upper_decile_edges")
         self.assertIsNotNone(pai["w2_w6_full_distribution_calibration"]["crps"]["crps_m_mean"])
         self.assertIsNotNone(pai["w2_w6_full_distribution_calibration"]["crps"]["crps_z_mean"])
+        self.assertIsNotNone(pai["w6_subgroup_fairness_and_leakage"]["abs_m95_tw_minus_us"])
+        self.assertIsNotNone(pai["w6_subgroup_fairness_and_leakage"]["abs_w95_tw_minus_us"])
         self.assertIn("abstain_20pct", pai["w6_selective_abstention_curve"])
         self.assertAlmostEqual(pai["w3_w5_parsimony_and_gap"]["df_eff"], 7.5, places=6)
 
@@ -351,6 +379,33 @@ class TestStage6LockedTestInfrastructure(unittest.TestCase):
         self.assertEqual(pj["confusion_matrix"], {"tp": 2, "fp": 1, "fn": 1, "tn": 2})
         self.assertAlmostEqual(pj["mcc"], 1.0 / 3.0, places=6)
         self.assertIsNotNone(pj["brier_score"])
+
+    def test_dcor_scale_invariance_ece_label_and_crps_128_accuracy(self):
+        np, sp_stats, _, _ = _require_scientific_stack()
+        rng = np.random.default_rng(20261224)
+        x = rng.normal(0.0, 1.0, size=120)
+        y = 0.7 * x + rng.normal(0.0, 0.5, size=120)
+        d1 = _compute_distance_corr_bounded(x, y, np=np)
+        d2 = _compute_distance_corr_bounded(100.0 * x, 100.0 * y, np=np)
+        self.assertAlmostEqual(d1, d2, places=12)
+        self.assertAlmostEqual(_compute_distance_corr_bounded(x, 3.0 * x + 5.0, np=np), 1.0, places=10)
+        pit = _compute_pit_ks_and_ece(rng.uniform(0.0, 1.0, size=200), np)
+        self.assertEqual(pit["ece_10_definition"], "bin_weighted_ecdf_gap_at_upper_decile_edges")
+
+        ym = rng.normal(0.0, 0.15, size=80)
+        mm = np.zeros(80, dtype=np.float64)
+        sm = np.full(80, 0.10, dtype=np.float64)
+        empty = np.zeros(0, dtype=np.float64)
+        for df in (2.5, 4.0, 10.0, 30.0):
+            c128 = _compute_crps_normal_and_student_t(ym, mm, sm, df, empty, empty, empty, np=np, sp_stats=sp_stats)["crps_m_mean"]
+            u_ref = (np.arange(2048, dtype=np.float64) + 0.5) / 2048.0
+            q_ref = np.sort(sp_stats.t.ppf(u_ref, df=df))
+            idx_w = 2.0 * np.arange(1, 2049, dtype=np.float64) - 2049.0
+            half_pair = float(np.sum(idx_w * q_ref)) / float(2048 * 2048)
+            std_err = np.abs(ym - mm) / sm
+            term1 = np.mean(np.abs(q_ref[None, :] - std_err[:, None]), axis=1)
+            c_ref = float(np.mean(sm * (term1 - half_pair)))
+            self.assertLess(abs(c128 - c_ref), 1e-4, msg=f"CRPS 128-pt error too large at df={df}")
 
 
 if __name__ == "__main__":

@@ -241,6 +241,19 @@ DEFAULT_US_SEC_NON_PRICE_POOL = (
     "us_yield_curve_10y_3m",
 )
 
+# The ONE table of track specifications: `run_all_tracks_suite` (cross-validation), the pool choices of `main`, and `load_sequence_training_inputs_of_authorized_quadrant` (frozen fit) all read it.
+# Each tuple: (track_name, candidate pool, market_subset, pooled_cross_market, enforce_no_prior_prices, enforce_no_price_containing).
+TRACK_SPECS = (
+    ("pooled_all_causal_shared", DEFAULT_ALL_CAUSAL_SHARED_POOL, "ALL", True, False, False),
+    ("pooled_non_price_shared", DEFAULT_NON_PRICE_SHARED_POOL, "ALL", True, True, True),
+    ("us_sec_all_causal", DEFAULT_US_SEC_ALL_CAUSAL_POOL, "US", False, False, False),
+    ("us_sec_non_price", DEFAULT_US_SEC_NON_PRICE_POOL, "US", False, True, True),
+)
+# Quadrants whose rows a frozen fit may train on (pre-cutoff rows of training companies); every other quadrant is refused before any file is opened.
+FROZEN_FIT_TRAINING_QUADRANTS = ("Q1_18", "Q1_22")
+VIEW_KEY_TO_TIER_AND_HORIZON = {"tier1": ("tier1", 0), "h1": ("tier2", 1)}
+FROZEN_FIT_TOPOLOGIES = ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_causal_residual_gru", "fs_causal_residual_transformer")
+
 DEFAULT_SEQ_LEN = 6
 DEFAULT_GAP_DECAY = 0.5
 DEFAULT_HIDDEN_DIM = 8
@@ -1466,6 +1479,186 @@ def audit_is_tw_leakage_oof(X_input, pred_pair, is_tw, cs_folds, *, seed=2026121
     return out
 
 
+def fit_predict_sequence_fold_with_inner_cv(sel, m_tr, w_tr, inner_splits, S_d4c_tr, *, topology, cv_kind, fixed_m_df, tr_eids, tr_months, seq_tr, seq_te, ewma_tr, ewma_te, seq_len=DEFAULT_SEQ_LEN, gap_decay=DEFAULT_GAP_DECAY, hidden_dim=DEFAULT_HIDDEN_DIM, ridge_l2_grid=DEFAULT_RIDGE_L2_GRID, seq_l2_grid=DEFAULT_SEQ_L2_GRID, inner_maxiter=60, outer_maxiter=150, inner_seed=20261219, outer_seed=20261219, compute_attribution=True, np=None, sp_stats=None, sp_opt=None):
+    """The ONE per-fold fitting procedure of this workspace, called by the cross-validation driver `evaluate_ai_sequence_ladder_on_view` for every outer fold and by `fit_frozen_sequence_model(hparam_selection="inner_cv")` for all training rows as one fold. Chooses the L2 penalty by inner cross-validation over `inner_splits` (picking metric: mean Option 2A D4c-het log10 density on the inner validation rows; a later grid value replaces the best only when strictly better; the ridge-family topologies walk `ridge_l2_grid`, the sequence topologies walk `seq_l2_grid`, `fs_hgb` has no grid), refits once on all rows of the fold with the winning value at `outer_maxiter`, predicts the fold's test rows, and returns the inner out-of-fold calibration residuals of the winning configuration (falling back to in-sample residuals of the refit when fewer than 5 rows with w > 0 have an inner out-of-fold prediction). `cv_kind` is the kind of the inner splits: with `"tb"` the inner validation sequences of the sequence topologies may look back at inner-training rows of earlier months, with `"cs"` they may not. `sel` is the dictionary returned by `select_causal_features_inside_fold` (or an equal-shaped one); `tr_eids` and `tr_months` are the company identifiers and buy-month integers of the fold's training rows; `seq_tr`, `seq_te` are their causal sequences and `ewma_tr`, `ewma_te` the causal EWMA features. Seeds: inner fit k uses `inner_seed + k`, the refit uses `outer_seed` (the driver passes `seed` and `seed + 19 * outer fold index`). Pure function."""
+    if np is None or sp_stats is None or sp_opt is None:
+        np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    topo = topology
+    n_tr = int(len(m_tr))
+    n_te = int(sel["X_te"].shape[0])
+    pos_tr = np.isfinite(w_tr) & (w_tr > 0.0)
+    z_tr = np.where(pos_tr, np.log(np.where(pos_tr, w_tr, 1.0)), 0.0)
+    ne_tr, ne_te = sel["ne_skip_tr"], sel["ne_skip_te"]
+    mod_out = None
+    best_sc = None
+
+    if topo in ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_spline_ridge"):
+        if topo == "fs_spline_ridge":
+            sk_nl = _require_nonlinear_stack()
+            X_tr_use, X_te_use = _build_spline_feature_pair(sel["X_tr"], sel["X_te"], None, None, "sc", sk=sk_nl)
+        else:
+            X_tr_use = sel["X_tr"] if topo == "fs_linear_ridge" else ewma_tr
+            X_te_use = sel["X_te"] if topo == "fs_linear_ridge" else ewma_te
+        best_l2 = float(ridge_l2_grid[0])
+        best_sc = -1e18
+        best_oof_m = np.full(n_tr, np.nan, dtype=np.float64)
+        best_oof_z = np.full(n_tr, np.nan, dtype=np.float64)
+        for l2 in ridge_l2_grid:
+            om = np.full(n_tr, np.nan, dtype=np.float64)
+            oz = np.full(n_tr, np.nan, dtype=np.float64)
+            sc_l = []
+            for itr, iva in inner_splits:
+                r_in = _fit_predict_ridge_core(
+                    X_tr_use[itr], m_tr[itr], w_tr[itr], X_tr_use[iva],
+                    ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
+                    ne_skip_te=ne_tr[iva] if ne_tr is not None else None,
+                    l2_lambda=float(l2), np=np,
+                )
+                om[iva], oz[iva] = r_in["pred_m_te"], r_in["pred_z_te"]
+                p_itr = pos_tr[itr]
+                sc_l.append(
+                    _inner_option2a_score(
+                        m_tr[itr] - r_in["pred_m_tr"], z_tr[itr][p_itr] - r_in["pred_z_tr"][p_itr],
+                        p_itr, w_tr[itr], r_in["pred_m_te"], r_in["pred_z_te"], m_tr[iva], w_tr[iva],
+                        S_d4c_cal=S_d4c_tr[itr], S_d4c_va=S_d4c_tr[iva],
+                        fixed_m_df=fixed_m_df, use_het=True, np=np, sp_stats=sp_stats,
+                    )
+                )
+            msc = float(np.mean(sc_l)) if sc_l else -1e9
+            if msc > best_sc:
+                best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
+        r_out = _fit_predict_ridge_core(
+            X_tr_use, m_tr, w_tr, X_te_use, ne_skip_tr=ne_tr, ne_skip_te=ne_te, l2_lambda=best_l2, np=np
+        )
+        pm_te, pz_te = r_out["pred_m_te"], r_out["pred_z_te"]
+        pm_tr_in, pz_tr_in = r_out["pred_m_tr"], r_out["pred_z_tr"]
+        n_params = r_out["n_params"]
+        attr_fold = None
+    elif topo == "fs_hgb":
+        sk_nl = _require_nonlinear_stack()
+        ch_folds = [{"i_tr": itr, "i_va": iva} for itr, iva in inner_splits]
+        hgb_res = _fit_nl_sym_predictions_and_oof(
+            "hgb", sel["X_tr"], sel["X_te"], m_tr, w_tr, chosen_folds=ch_folds, sk=sk_nl
+        )
+        if hgb_res.get("status") != "ok":
+            pm_te = np.full(n_te, float(np.mean(m_tr)), dtype=np.float64)
+            pz_te = np.full(n_te, float(np.mean(z_tr[pos_tr])), dtype=np.float64)
+            pm_tr_in = np.full(n_tr, float(np.mean(m_tr)), dtype=np.float64)
+            pz_tr_in = np.full(n_tr, float(np.mean(z_tr[pos_tr])), dtype=np.float64)
+            best_oof_m = np.full(n_tr, np.nan, dtype=np.float64)
+            best_oof_z = np.full(n_tr, np.nan, dtype=np.float64)
+        else:
+            pm_tr_in = np.asarray(hgb_res["pred_m_cal_base"], dtype=np.float64).copy()
+            pz_tr_in = np.asarray(hgb_res["pred_z_cal_base"], dtype=np.float64).copy()
+            pm_te = np.asarray(hgb_res["pred_m_te_base"], dtype=np.float64).copy()
+            pz_te = np.asarray(hgb_res["pred_z_te_base"], dtype=np.float64).copy()
+            if ne_tr is not None:
+                ne_a = np.where(np.isfinite(ne_tr), np.asarray(ne_tr, dtype=np.float64).ravel(), 0.0)
+                ne_e = np.where(np.isfinite(ne_te), np.asarray(ne_te, dtype=np.float64).ravel(), 0.0) if ne_te is not None else np.zeros(n_te, dtype=np.float64)
+                cm_b = np.asarray(hgb_res["cal_m_mask"], dtype=bool) & np.isfinite(pm_tr_in)
+                cz_b = np.asarray(hgb_res["cal_z_mask"], dtype=bool) & pos_tr & np.isfinite(pz_tr_in)
+                dm = float(np.sum(ne_a[cm_b] * ne_a[cm_b])) + 10.0
+                bnm = float(np.sum(ne_a[cm_b] * (m_tr[cm_b] - pm_tr_in[cm_b])) / dm) if dm > 1e-12 else 0.0
+                dz = float(np.sum(ne_a[cz_b] * ne_a[cz_b])) + 10.0
+                bnz = float(np.sum(ne_a[cz_b] * (z_tr[cz_b] - pz_tr_in[cz_b])) / dz) if dz > 1e-12 else 0.0
+                pm_tr_in = pm_tr_in + bnm * ne_a
+                pz_tr_in = pz_tr_in + bnz * ne_a
+                pm_te = pm_te + bnm * ne_e
+                pz_te = pz_te + bnz * ne_e
+            pz_te = np.clip(pz_te, -20.0, 20.0)
+            pz_tr_in = np.clip(pz_tr_in, -20.0, 20.0)
+            if hgb_res.get("used_oof"):
+                best_oof_m = np.where(np.asarray(hgb_res["cal_m_mask"], dtype=bool), pm_tr_in, np.nan)
+                best_oof_z = np.where(
+                    (~pos_tr) | np.asarray(hgb_res["cal_z_mask"], dtype=bool), pz_tr_in, np.nan
+                )
+            else:
+                best_oof_m = np.full(n_tr, np.nan, dtype=np.float64)
+                best_oof_z = np.full(n_tr, np.nan, dtype=np.float64)
+        best_l2 = 0.0
+        n_params = int(sel["X_tr"].shape[1])
+        attr_fold = None
+    else:
+        best_l2 = float(seq_l2_grid[0])
+        best_sc = -1e18
+        best_oof_m = np.full(n_tr, np.nan, dtype=np.float64)
+        best_oof_z = np.full(n_tr, np.nan, dtype=np.float64)
+        for l2 in seq_l2_grid:
+            om = np.full(n_tr, np.nan, dtype=np.float64)
+            oz = np.full(n_tr, np.nan, dtype=np.float64)
+            sc_l = []
+            for fk, (itr, iva) in enumerate(inner_splits):
+                s_itr = build_causal_company_sequences(
+                    sel["X_tr"][itr], [tr_eids[int(j)] for j in itr], [tr_months[int(j)] for j in itr],
+                    seq_len=seq_len, gap_decay=gap_decay, np=np,
+                )
+                s_iva = build_causal_company_sequences(
+                    sel["X_tr"][iva], [tr_eids[int(j)] for j in iva], [tr_months[int(j)] for j in iva],
+                    seq_len=seq_len, gap_decay=gap_decay,
+                    history_X=sel["X_tr"][itr] if cv_kind == "tb" else None,
+                    history_entity_ids=[tr_eids[int(j)] for j in itr] if cv_kind == "tb" else None,
+                    history_month_ints=[tr_months[int(j)] for j in itr] if cv_kind == "tb" else None,
+                    history_max_allowed_month_int=(min(tr_months[int(j)] for j in iva) - 1) if cv_kind == "tb" else None,
+                    np=np,
+                )
+                mod_in = fit_sequence_residual_model(
+                    s_itr, m_tr[itr], w_tr[itr], topology=topo,
+                    ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
+                    loss_mode="option2a_mle", fixed_m_df=fixed_m_df,
+                    hidden_dim=hidden_dim, l2_weight_decay=float(l2),
+                    maxiter=inner_maxiter, seed=int(inner_seed) + fk, np=np, sp_opt=sp_opt,
+                )
+                p_in_tr = predict_sequence_residual_model(mod_in, s_itr, ne_skip=ne_tr[itr] if ne_tr is not None else None, np=np)
+                p_in_va = predict_sequence_residual_model(mod_in, s_iva, ne_skip=ne_tr[iva] if ne_tr is not None else None, np=np)
+                om[iva], oz[iva] = p_in_va["pred_m"], p_in_va["pred_z"]
+                p_itr = pos_tr[itr]
+                sc_l.append(
+                    _inner_option2a_score(
+                        m_tr[itr] - p_in_tr["pred_m"], z_tr[itr][p_itr] - p_in_tr["pred_z"][p_itr],
+                        p_itr, w_tr[itr], p_in_va["pred_m"], p_in_va["pred_z"], m_tr[iva], w_tr[iva],
+                        S_d4c_cal=S_d4c_tr[itr], S_d4c_va=S_d4c_tr[iva],
+                        fixed_m_df=fixed_m_df, use_het=True, np=np, sp_stats=sp_stats,
+                    )
+                )
+            msc = float(np.mean(sc_l)) if sc_l else -1e9
+            if msc > best_sc:
+                best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
+        mod_out = fit_sequence_residual_model(
+            seq_tr, m_tr, w_tr, topology=topo, ne_skip_tr=ne_tr,
+            loss_mode="option2a_mle", fixed_m_df=fixed_m_df,
+            hidden_dim=hidden_dim, l2_weight_decay=best_l2,
+            maxiter=outer_maxiter, seed=int(outer_seed), np=np, sp_opt=sp_opt,
+        )
+        p_tr_o = predict_sequence_residual_model(mod_out, seq_tr, ne_skip=ne_tr, np=np)
+        p_te_o = predict_sequence_residual_model(mod_out, seq_te, ne_skip=ne_te, np=np)
+        pm_tr_in, pz_tr_in = p_tr_o["pred_m"], p_tr_o["pred_z"]
+        pm_te, pz_te = p_te_o["pred_m"], p_te_o["pred_z"]
+        n_params = mod_out["n_params"]
+        attr_fold = compute_sequence_input_gradient_attribution(mod_out, seq_te, feature_names=sel["subnames"], np=np)["feature_summary"] if compute_attribution else None
+
+    cal_m = np.isfinite(best_oof_m) & np.isfinite(best_oof_z)
+    if int(np.sum(cal_m & pos_tr)) >= 5:
+        cal_idx = np.flatnonzero(cal_m)
+        r_m_cal = m_tr[cal_idx] - best_oof_m[cal_idx]
+        pos_cal = pos_tr[cal_idx]
+        r_z_cal_pos = z_tr[cal_idx][pos_cal] - best_oof_z[cal_idx][pos_cal]
+        used_oof_cal = True
+    else:
+        cal_idx = np.arange(n_tr, dtype=np.int64)
+        r_m_cal = m_tr - pm_tr_in
+        pos_cal = pos_tr
+        r_z_cal_pos = z_tr[pos_tr] - pz_tr_in[pos_tr]
+        used_oof_cal = False
+
+    return {
+        "model": mod_out, "pred_m_te": pm_te, "pred_z_te": pz_te,
+        "cal_idx": cal_idx, "r_m_cal": r_m_cal, "r_z_cal_pos": r_z_cal_pos, "pos_cal_mask": pos_cal, "used_oof_cal": used_oof_cal,
+        "best_l2": best_l2, "best_hparams": {"l2_weight_decay": float(best_l2)},
+        "inner_cv_best_score": float(best_sc) if (best_sc is not None and len(inner_splits) > 0 and best_sc > -1e8) else None,
+        "n_inner_splits": int(len(inner_splits)), "attr": attr_fold, "n_params": n_params,
+    }
+
+
 def evaluate_ai_sequence_ladder_on_view(
     rows,
     entity_master_rows,
@@ -1647,170 +1840,20 @@ def evaluate_ai_sequence_ladder_on_view(
                 f_prep = fb["f_prep"]
                 tr_i, te_i = f_prep["tr_idxs"], f_prep["te_idxs"]
                 m_tr, w_tr = m_arr[tr_i], w_arr[tr_i]
-                pos_tr = np.isfinite(w_tr) & (w_tr > 0.0)
-                z_tr = np.where(pos_tr, np.log(np.where(pos_tr, w_tr, 1.0)), 0.0)
                 sel = fb["sel"]
-                ne_tr, ne_te = sel["ne_skip_tr"], sel["ne_skip_te"]
                 inner_splits = fb["inner_splits"]
                 selected_counts.append(len(sel["selected_features"]))
 
-                if topo in ("fs_linear_ridge", "fs_causal_ewma_ridge", "fs_spline_ridge"):
-                    if topo == "fs_spline_ridge":
-                        sk_nl = _require_nonlinear_stack()
-                        X_tr_use, X_te_use = _build_spline_feature_pair(sel["X_tr"], sel["X_te"], None, None, "sc", sk=sk_nl)
-                    else:
-                        X_tr_use = sel["X_tr"] if topo == "fs_linear_ridge" else fb["ewma_tr"]
-                        X_te_use = sel["X_te"] if topo == "fs_linear_ridge" else fb["ewma_te"]
-                    best_l2 = float(ridge_l2_grid[0])
-                    best_sc = -1e18
-                    best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    for l2 in ridge_l2_grid:
-                        om = np.full(len(tr_i), np.nan, dtype=np.float64)
-                        oz = np.full(len(tr_i), np.nan, dtype=np.float64)
-                        sc_l = []
-                        for itr, iva in inner_splits:
-                            r_in = _fit_predict_ridge_core(
-                                X_tr_use[itr], m_tr[itr], w_tr[itr], X_tr_use[iva],
-                                ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
-                                ne_skip_te=ne_tr[iva] if ne_tr is not None else None,
-                                l2_lambda=float(l2), np=np,
-                            )
-                            om[iva], oz[iva] = r_in["pred_m_te"], r_in["pred_z_te"]
-                            p_itr = pos_tr[itr]
-                            sc_l.append(
-                                _inner_option2a_score(
-                                    m_tr[itr] - r_in["pred_m_tr"], z_tr[itr][p_itr] - r_in["pred_z_tr"][p_itr],
-                                    p_itr, w_tr[itr], r_in["pred_m_te"], r_in["pred_z_te"], m_tr[iva], w_tr[iva],
-                                    S_d4c_cal=fb["S_d4c_tr"][itr], S_d4c_va=fb["S_d4c_tr"][iva],
-                                    fixed_m_df=f_prep["fold_df"], use_het=True, np=np, sp_stats=sp_stats,
-                                )
-                            )
-                        msc = float(np.mean(sc_l)) if sc_l else -1e9
-                        if msc > best_sc:
-                            best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
-                    r_out = _fit_predict_ridge_core(
-                        X_tr_use, m_tr, w_tr, X_te_use, ne_skip_tr=ne_tr, ne_skip_te=ne_te, l2_lambda=best_l2, np=np
-                    )
-                    pm_te, pz_te = r_out["pred_m_te"], r_out["pred_z_te"]
-                    pm_tr_in, pz_tr_in = r_out["pred_m_tr"], r_out["pred_z_tr"]
-                    n_params = r_out["n_params"]
-                    attr_fold = None
-                elif topo == "fs_hgb":
-                    sk_nl = _require_nonlinear_stack()
-                    ch_folds = [{"i_tr": itr, "i_va": iva} for itr, iva in inner_splits]
-                    hgb_res = _fit_nl_sym_predictions_and_oof(
-                        "hgb", sel["X_tr"], sel["X_te"], m_tr, w_tr, chosen_folds=ch_folds, sk=sk_nl
-                    )
-                    if hgb_res.get("status") != "ok":
-                        pm_te = np.full(len(te_i), float(np.mean(m_tr)), dtype=np.float64)
-                        pz_te = np.full(len(te_i), float(np.mean(z_tr[pos_tr])), dtype=np.float64)
-                        pm_tr_in = np.full(len(tr_i), float(np.mean(m_tr)), dtype=np.float64)
-                        pz_tr_in = np.full(len(tr_i), float(np.mean(z_tr[pos_tr])), dtype=np.float64)
-                        best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
-                        best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    else:
-                        pm_tr_in = np.asarray(hgb_res["pred_m_cal_base"], dtype=np.float64).copy()
-                        pz_tr_in = np.asarray(hgb_res["pred_z_cal_base"], dtype=np.float64).copy()
-                        pm_te = np.asarray(hgb_res["pred_m_te_base"], dtype=np.float64).copy()
-                        pz_te = np.asarray(hgb_res["pred_z_te_base"], dtype=np.float64).copy()
-                        if ne_tr is not None:
-                            ne_a = np.where(np.isfinite(ne_tr), np.asarray(ne_tr, dtype=np.float64).ravel(), 0.0)
-                            ne_e = np.where(np.isfinite(ne_te), np.asarray(ne_te, dtype=np.float64).ravel(), 0.0) if ne_te is not None else np.zeros(len(te_i), dtype=np.float64)
-                            cm_b = np.asarray(hgb_res["cal_m_mask"], dtype=bool) & np.isfinite(pm_tr_in)
-                            cz_b = np.asarray(hgb_res["cal_z_mask"], dtype=bool) & pos_tr & np.isfinite(pz_tr_in)
-                            dm = float(np.sum(ne_a[cm_b] * ne_a[cm_b])) + 10.0
-                            bnm = float(np.sum(ne_a[cm_b] * (m_tr[cm_b] - pm_tr_in[cm_b])) / dm) if dm > 1e-12 else 0.0
-                            dz = float(np.sum(ne_a[cz_b] * ne_a[cz_b])) + 10.0
-                            bnz = float(np.sum(ne_a[cz_b] * (z_tr[cz_b] - pz_tr_in[cz_b])) / dz) if dz > 1e-12 else 0.0
-                            pm_tr_in = pm_tr_in + bnm * ne_a
-                            pz_tr_in = pz_tr_in + bnz * ne_a
-                            pm_te = pm_te + bnm * ne_e
-                            pz_te = pz_te + bnz * ne_e
-                        pz_te = np.clip(pz_te, -20.0, 20.0)
-                        pz_tr_in = np.clip(pz_tr_in, -20.0, 20.0)
-                        if hgb_res.get("used_oof"):
-                            best_oof_m = np.where(np.asarray(hgb_res["cal_m_mask"], dtype=bool), pm_tr_in, np.nan)
-                            best_oof_z = np.where(
-                                (~pos_tr) | np.asarray(hgb_res["cal_z_mask"], dtype=bool), pz_tr_in, np.nan
-                            )
-                        else:
-                            best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
-                            best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    best_l2 = 0.0
-                    n_params = int(sel["X_tr"].shape[1])
-                    attr_fold = None
-                else:
-                    best_l2 = float(seq_l2_grid[0])
-                    best_sc = -1e18
-                    best_oof_m = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    best_oof_z = np.full(len(tr_i), np.nan, dtype=np.float64)
-                    for l2 in seq_l2_grid:
-                        om = np.full(len(tr_i), np.nan, dtype=np.float64)
-                        oz = np.full(len(tr_i), np.nan, dtype=np.float64)
-                        sc_l = []
-                        for fk, (itr, iva) in enumerate(inner_splits):
-                            s_itr = build_causal_company_sequences(
-                                sel["X_tr"][itr], [fb["tr_eids"][int(j)] for j in itr], [fb["tr_months"][int(j)] for j in itr],
-                                seq_len=seq_len, gap_decay=gap_decay, np=np,
-                            )
-                            s_iva = build_causal_company_sequences(
-                                sel["X_tr"][iva], [fb["tr_eids"][int(j)] for j in iva], [fb["tr_months"][int(j)] for j in iva],
-                                seq_len=seq_len, gap_decay=gap_decay,
-                                history_X=sel["X_tr"][itr] if sp_name == "tb" else None,
-                                history_entity_ids=[fb["tr_eids"][int(j)] for j in itr] if sp_name == "tb" else None,
-                                history_month_ints=[fb["tr_months"][int(j)] for j in itr] if sp_name == "tb" else None,
-                                history_max_allowed_month_int=(min(fb["tr_months"][int(j)] for j in iva) - 1) if sp_name == "tb" else None,
-                                np=np,
-                            )
-                            mod_in = fit_sequence_residual_model(
-                                s_itr, m_tr[itr], w_tr[itr], topology=topo,
-                                ne_skip_tr=ne_tr[itr] if ne_tr is not None else None,
-                                loss_mode="option2a_mle", fixed_m_df=f_prep["fold_df"],
-                                hidden_dim=hidden_dim, l2_weight_decay=float(l2),
-                                maxiter=inner_maxiter, seed=int(seed) + fk, np=np, sp_opt=sp_opt,
-                            )
-                            p_in_tr = predict_sequence_residual_model(mod_in, s_itr, ne_skip=ne_tr[itr] if ne_tr is not None else None, np=np)
-                            p_in_va = predict_sequence_residual_model(mod_in, s_iva, ne_skip=ne_tr[iva] if ne_tr is not None else None, np=np)
-                            om[iva], oz[iva] = p_in_va["pred_m"], p_in_va["pred_z"]
-                            p_itr = pos_tr[itr]
-                            sc_l.append(
-                                _inner_option2a_score(
-                                    m_tr[itr] - p_in_tr["pred_m"], z_tr[itr][p_itr] - p_in_tr["pred_z"][p_itr],
-                                    p_itr, w_tr[itr], p_in_va["pred_m"], p_in_va["pred_z"], m_tr[iva], w_tr[iva],
-                                    S_d4c_cal=fb["S_d4c_tr"][itr], S_d4c_va=fb["S_d4c_tr"][iva],
-                                    fixed_m_df=f_prep["fold_df"], use_het=True, np=np, sp_stats=sp_stats,
-                                )
-                            )
-                        msc = float(np.mean(sc_l)) if sc_l else -1e9
-                        if msc > best_sc:
-                            best_sc, best_l2, best_oof_m, best_oof_z = msc, float(l2), om, oz
-                    mod_out = fit_sequence_residual_model(
-                        fb["seq_tr"], m_tr, w_tr, topology=topo, ne_skip_tr=ne_tr,
-                        loss_mode="option2a_mle", fixed_m_df=f_prep["fold_df"],
-                        hidden_dim=hidden_dim, l2_weight_decay=best_l2,
-                        maxiter=outer_maxiter, seed=int(seed) + f_i * 19, np=np, sp_opt=sp_opt,
-                    )
-                    p_tr_o = predict_sequence_residual_model(mod_out, fb["seq_tr"], ne_skip=ne_tr, np=np)
-                    p_te_o = predict_sequence_residual_model(mod_out, fb["seq_te"], ne_skip=ne_te, np=np)
-                    pm_tr_in, pz_tr_in = p_tr_o["pred_m"], p_tr_o["pred_z"]
-                    pm_te, pz_te = p_te_o["pred_m"], p_te_o["pred_z"]
-                    n_params = mod_out["n_params"]
-                    attr_fold = compute_sequence_input_gradient_attribution(mod_out, fb["seq_te"], feature_names=sel["subnames"], np=np)["feature_summary"]
-
-                cal_m = np.isfinite(best_oof_m) & np.isfinite(best_oof_z)
-                if int(np.sum(cal_m & pos_tr)) >= 5:
-                    cal_idx = np.flatnonzero(cal_m)
-                    r_m_cal = m_tr[cal_idx] - best_oof_m[cal_idx]
-                    pos_cal = pos_tr[cal_idx]
-                    r_z_cal_pos = z_tr[cal_idx][pos_cal] - best_oof_z[cal_idx][pos_cal]
-                    used_oof_cal = True
-                else:
-                    cal_idx = np.arange(len(tr_i), dtype=np.int64)
-                    r_m_cal = m_tr - pm_tr_in
-                    pos_cal = pos_tr
-                    r_z_cal_pos = z_tr[pos_tr] - pz_tr_in[pos_tr]
-                    used_oof_cal = False
+                fold_fit = fit_predict_sequence_fold_with_inner_cv(
+                    sel, m_tr, w_tr, inner_splits, fb["S_d4c_tr"], topology=topo, cv_kind=sp_name, fixed_m_df=f_prep["fold_df"],
+                    tr_eids=fb["tr_eids"], tr_months=fb["tr_months"], seq_tr=fb["seq_tr"], seq_te=fb["seq_te"], ewma_tr=fb["ewma_tr"], ewma_te=fb["ewma_te"],
+                    seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim, ridge_l2_grid=ridge_l2_grid, seq_l2_grid=seq_l2_grid,
+                    inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, inner_seed=int(seed), outer_seed=int(seed) + f_i * 19,
+                    np=np, sp_stats=sp_stats, sp_opt=sp_opt,
+                )
+                pm_te, pz_te = fold_fit["pred_m_te"], fold_fit["pred_z_te"]
+                cal_idx, r_m_cal, pos_cal, r_z_cal_pos, used_oof_cal = fold_fit["cal_idx"], fold_fit["r_m_cal"], fold_fit["pos_cal_mask"], fold_fit["r_z_cal_pos"], fold_fit["used_oof_cal"]
+                best_l2, n_params, attr_fold = fold_fit["best_l2"], fold_fit["n_params"], fold_fit["attr"]
 
                 scored = score_option2a_predictions_both_scales(
                     r_m_cal, r_z_cal_pos, fb["S_d4c_tr"][cal_idx], pos_cal, w_tr,
@@ -2239,12 +2282,7 @@ def run_all_tracks_suite(
     out_p = Path(output_json) if output_json is not None else (
         paths["processed_dir"] / "model_preprocessed" / MODEL_ID / "ai_fs_sequence_all_tracks_q1_18.json"
     )
-    track_specs = [
-        ("pooled_all_causal_shared", DEFAULT_ALL_CAUSAL_SHARED_POOL, "ALL", True, False, False),
-        ("pooled_non_price_shared", DEFAULT_NON_PRICE_SHARED_POOL, "ALL", True, True, True),
-        ("us_sec_all_causal", DEFAULT_US_SEC_ALL_CAUSAL_POOL, "US", False, False, False),
-        ("us_sec_non_price", DEFAULT_US_SEC_NON_PRICE_POOL, "US", False, True, True),
-    ]
+    track_specs = list(TRACK_SPECS)
     tasks = [
         {
             "repo_root": str(root),
@@ -2299,6 +2337,31 @@ def run_all_tracks_suite(
     return suite
 
 
+def build_training_scale_covariates_as_cv_driver(train_rows, *, np=None, sp_stats=None):
+    """Returns the D4c scale covariates `[softsign(lag1_w_gap), miss_lw, log10(mcap), miss_mc]` of `train_rows` by the SAME helper and the same parsing that the cross-validation driver uses for the training rows of one outer fold (`_build_scale_cov_matrices` on `lag1_w_gap` and `real_2025_usd_mcap_fx`), or None when that helper returns None (fewer than 10 rows with a finite `lag1_w_gap` or with a positive market capitalisation). Pure function."""
+    if np is None or sp_stats is None:
+        np, sp_stats, _, _ = _require_scientific_stack()
+    n = len(train_rows)
+    parsed = {}
+    for col in ("lag1_w_gap", "real_2025_usd_mcap_fx"):
+        arr = np.empty(n, dtype=np.float64)
+        for i, r in enumerate(train_rows):
+            v = _parse_float_opt(r.get(col))
+            arr[i] = float(v) if v is not None else math.nan
+        parsed[col] = arr
+    S_tr, _ = _build_scale_cov_matrices(parsed, np.arange(n, dtype=np.int64), np.arange(0, min(n, 1), dtype=np.int64), train_rows, train_rows[:1], np, sp_stats)
+    return S_tr
+
+
+def _refuse_training_rows_after_cutoff(train_rows, cutoff_month):
+    """Raises LockViolationError when a training row's month, buy month or sell month lies after `cutoff_month` (months compare as `YYYY-MM` text). Pure function."""
+    cm = str(cutoff_month)
+    for idx, r in enumerate(train_rows):
+        last_m = max(str(r.get("sell_month") or ""), str(r.get("month") or ""), str(r.get("buy_month") or ""))
+        if last_m > cm:
+            raise LockViolationError(f"Refused: training row at position {idx} has month {last_m} after cutoff_month {cm}")
+
+
 def fit_frozen_sequence_model(
     train_rows,
     macro_series_by_eco,
@@ -2324,11 +2387,32 @@ def fit_frozen_sequence_model(
     inner_maxiter=35,
     use_oof_residual_calibration=True,
     seed=20261219,
+    hparam_selection="fixed",
+    inner_cv_kind="tb",
+    is_refit_variant=False,
+    ridge_l2_grid=DEFAULT_RIDGE_L2_GRID,
+    seq_l2_grid=DEFAULT_SEQ_L2_GRID,
 ):
-    """Fits one frozen AI feature-selected causal sequence model (`fs_linear_ridge`, `fs_causal_ewma_ridge`, `fs_causal_residual_gru`, `fs_causal_residual_transformer`) with either automated Stage A+B selection (`selected_features=None`) or fixed features (`G1-16` Option 2 refits) and purged-TB OOF residual calibration. Pure function."""
+    """Fits one frozen AI feature-selected causal sequence model (`fs_linear_ridge`, `fs_causal_ewma_ridge`, `fs_causal_residual_gru`, `fs_causal_residual_transformer`) with either automated Stage A+B selection (`selected_features=None`) or fixed features (`G1-16` Option 2 refits) and purged-TB OOF residual calibration. Pure function.
+
+    `hparam_selection="fixed"`: the L2 penalty is the argument `ridge_l2_lambda` (ridge-family topologies) or `l2_weight_decay` (sequence topologies); no search runs; the Student-t degrees of freedom are estimated on centred `m`; the calibration residuals come from a purged time-block out-of-fold loop at that fixed value.
+    `hparam_selection="inner_cv"`: the fit follows the procedure of the cross-validation driver `evaluate_ai_sequence_ladder_on_view` for outer fold index 0, with all `train_rows` as the training fold: degrees of freedom on raw `m`, scale covariates by `_build_scale_cov_matrices`, inner splits of kind `inner_cv_kind` (`"tb"` purged time blocks, `"cs"` company-disjoint), feature selection with seed `seed` (unless `selected_features` is given), then `fit_predict_sequence_fold_with_inner_cv` (the function the driver calls) with the grids `ridge_l2_grid` and `seq_l2_grid`, inner fits at `inner_maxiter` with seeds `seed + k`, one refit at `outer_maxiter` with seed `seed`. The calibration residuals are the inner out-of-fold residuals of the winning configuration. `l2_weight_decay` and `ridge_l2_lambda` are not used in this mode. Every training row must lie at or before `cutoff_month` (any month of the form YYYY-MM); a later row is refused.
+    """
     from stages.stage3_evaluate import _estimate_fold_student_t_df
     from stages.stage6_locked_test import build_frozen_scale_covariate_matrices
     np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    if hparam_selection not in ("fixed", "inner_cv"):
+        raise ValueError(f"Unknown hparam_selection {hparam_selection!r}; expected 'fixed' or 'inner_cv'")
+    if inner_cv_kind not in ("tb", "cs"):
+        raise ValueError(f"Unknown inner_cv_kind {inner_cv_kind!r}; expected 'tb' or 'cs'")
+    if hparam_selection == "fixed" and inner_cv_kind != "tb":
+        raise ValueError("Refused: hparam_selection='fixed' builds its calibration splits as purged time blocks only; inner_cv_kind must be 'tb'")
+    if hparam_selection == "inner_cv":
+        if not use_oof_residual_calibration:
+            raise ValueError("Refused: hparam_selection='inner_cv' always uses the inner out-of-fold residuals of the winning configuration; use_oof_residual_calibration=False contradicts it")
+        if topology not in FROZEN_FIT_TOPOLOGIES:
+            raise ValueError(f"Unsupported frozen sequence topology: {topology!r}")
+        _refuse_training_rows_after_cutoff(train_rows, cutoff_month)
     use_cols = selected_features if selected_features is not None else pool_columns
     cols = validate_ai_candidate_pool(
         use_cols, pooled_cross_market=pooled_cross_market, allow_suite10c_annual_imf=False,
@@ -2347,6 +2431,74 @@ def fit_frozen_sequence_model(
     w_tr = np.array([float(r["w_gap"]) for r in train_rows], dtype=np.float64)
     pos_m = np.isfinite(w_tr) & (w_tr > 0.0)
     z_tr = np.where(pos_m, np.log(np.where(pos_m, w_tr, 1.0)), 0.0)
+    n_all = len(train_rows)
+
+    if hparam_selection == "inner_cv":
+        df_m = float(_estimate_fold_student_t_df(m_tr))
+        Sd_tr = build_training_scale_covariates_as_cv_driver(train_rows, np=np, sp_stats=sp_stats)
+        if Sd_tr is None:
+            raise ValueError("Refused: the D4c scale covariates of the training rows could not be built (fewer than 10 rows with a finite lag1_w_gap or with a positive real_2025_usd_mcap_fx); the cross-validation driver cannot fit such a fold either")
+        in_sp = _build_inner_cv_splits(train_rows, w_tr, inner_cv_kind, min_train_rows=12, np=np)
+        if selected_features is None:
+            is_tw_tr = np.array([1.0 if r.get("jurisdiction_exchange") == "TW" else 0.0 for r in train_rows], dtype=np.float64)
+            sel_obj = select_causal_features_inside_fold(
+                pool_blocks, train_rows, m_tr, w_tr, is_tw_tr, in_sp, S_d4c_tr=Sd_tr, fixed_m_df=df_m,
+                pooled_cross_market=pooled_cross_market, max_selected_features=max_selected_features,
+                max_single_col_is_tw_auc=max_single_col_is_tw_auc, min_step_gain=min_step_gain, seed=int(seed),
+            )
+        else:
+            given = [c for c in cols if c in pool_blocks]
+            sel_obj = {
+                "selected_features": tuple(given),
+                "subnames": tuple(sn for c in given for sn in pool_blocks[c]["subnames"]),
+                "rejected_leaky_features": [],
+                "X_tr": np.concatenate([pool_blocks[c]["X_tr"] for c in given], axis=1) if given else np.zeros((n_all, 0), dtype=np.float64),
+                "X_te": np.concatenate([pool_blocks[c]["X_te"] for c in given], axis=1) if given else np.zeros((len(train_rows[:1]), 0), dtype=np.float64),
+                "ne_skip_tr": next((pool_blocks[c]["ne_skip_tr"] for c in given if pool_blocks[c]["ne_skip_tr"] is not None), None),
+                "ne_skip_te": next((pool_blocks[c]["ne_skip_te"] for c in given if pool_blocks[c]["ne_skip_tr"] is not None), None),
+            }
+        sel = list(sel_obj["selected_features"])
+        m_key = "month" if tier == "tier1" else "buy_month"
+        tr_eids = [str(r["entity_id"]) for r in train_rows]
+        tr_months = [_month_to_int(str(r.get(m_key) or r["month"])) for r in train_rows]
+        seq_tr = build_causal_company_sequences(sel_obj["X_tr"], tr_eids, tr_months, seq_len=seq_len, gap_decay=gap_decay, np=np)
+        seq_stub = build_causal_company_sequences(sel_obj["X_te"], tr_eids[:1], tr_months[:1], seq_len=seq_len, gap_decay=gap_decay, np=np)
+        fold_fit = fit_predict_sequence_fold_with_inner_cv(
+            sel_obj, m_tr, w_tr, in_sp, Sd_tr, topology=topology, cv_kind=inner_cv_kind, fixed_m_df=df_m,
+            tr_eids=tr_eids, tr_months=tr_months, seq_tr=seq_tr, seq_te=seq_stub,
+            ewma_tr=compute_causal_ewma_features(seq_tr, np=np), ewma_te=compute_causal_ewma_features(seq_stub, np=np),
+            seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim, ridge_l2_grid=ridge_l2_grid, seq_l2_grid=seq_l2_grid,
+            inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, inner_seed=int(seed), outer_seed=int(seed),
+            compute_attribution=False, np=np, sp_stats=sp_stats, sp_opt=sp_opt,
+        )
+        best_hp = dict(fold_fit["best_hparams"])
+        n_par = int(fold_fit["n_params"])
+        if topology == "fs_linear_ridge":
+            fit_obj = {"kind": "ridge", "l2_lambda": float(fold_fit["best_l2"]), "n_params": n_par}
+        elif topology == "fs_causal_ewma_ridge":
+            fit_obj = {"kind": "ewma_ridge", "l2_lambda": float(fold_fit["best_l2"]), "n_params": n_par}
+        else:
+            fit_obj = fold_fit["model"]
+        cal_idx = np.asarray(fold_fit["cal_idx"], dtype=np.int64)
+        return {
+            "model_id": MODEL_ID, "topology": str(topology), "selected_features": sel,
+            "cutoff_month": str(cutoff_month), "tier": str(tier),
+            "pooled_cross_market": bool(pooled_cross_market),
+            "enforce_no_prior_prices": bool(enforce_no_prior_prices),
+            "enforce_no_price_containing": bool(enforce_no_price_containing),
+            "seq_len": int(seq_len), "gap_decay": float(gap_decay), "hidden_dim": int(hidden_dim),
+            "win_prep": {"fixed_by_rule": wp["fixed_by_rule"]}, "global_series_by_col": global_series_by_col,
+            "train_rows_ref": list(train_rows), "cal_rows_ref": [train_rows[int(k)] for k in cal_idx], "fit_obj": fit_obj, "fixed_m_df": df_m,
+            "n_params": n_par, "cal_r_m": fold_fit["r_m_cal"], "cal_r_z_pos": fold_fit["r_z_cal_pos"], "cal_pos_mask": fold_fit["pos_cal_mask"], "cal_w_tr": w_tr[cal_idx], "cal_m_tr": m_tr[cal_idx],
+            "calibration_residual_mode": f"inner_{inner_cv_kind}_oof_of_winning_configuration" if fold_fit["used_oof_cal"] else "in_sample_of_refit_fallback_fewer_than_5_positive_inner_oof_rows",
+            "is_refit_variant": bool(is_refit_variant),
+            "hparam_selection_mode": "inner_cv_same_function_as_cv_driver", "inner_cv_kind": str(inner_cv_kind),
+            "n_inner_splits": int(fold_fit["n_inner_splits"]), "inner_cv_best_score": fold_fit["inner_cv_best_score"],
+            "best_hparams": best_hp, "cal_idx": cal_idx,
+            "calibration_row_coverage": float(cal_idx.size) / float(max(n_all, 1)),
+            "rejected_leaky_features": list(sel_obj["rejected_leaky_features"]),
+        }
+
     df_m = float(_estimate_fold_student_t_df(m_tr - float(np.mean(m_tr))))
     in_sp = None
     if selected_features is None:
@@ -2397,6 +2549,7 @@ def fit_frozen_sequence_model(
         raise ValueError(f"Unsupported frozen sequence topology: {topology!r}")
 
     rm, rz, cal_pos_mask, cal_w_tr, cal_m_tr, cal_rows_ref = rm_in, rz_in, pos_m, w_tr, m_tr, list(train_rows)
+    cal_idx = np.arange(n_all, dtype=np.int64)
     cal_mode = "in_sample_fallback_small_n" if use_oof_residual_calibration else "in_sample_disabled"
     if use_oof_residual_calibration and len(train_rows) >= 40:
         if in_sp is None:
@@ -2443,6 +2596,7 @@ def fit_frozen_sequence_model(
                 cal_w_tr = w_tr[ci]
                 cal_m_tr = m_tr[ci]
                 cal_rows_ref = [train_rows[int(k)] for k in ci]
+                cal_idx = np.asarray(ci, dtype=np.int64)
                 cal_mode = "purged_tb_oof"
 
     return {
@@ -2452,31 +2606,21 @@ def fit_frozen_sequence_model(
         "enforce_no_prior_prices": bool(enforce_no_prior_prices),
         "enforce_no_price_containing": bool(enforce_no_price_containing),
         "seq_len": int(seq_len), "gap_decay": float(gap_decay), "hidden_dim": int(hidden_dim),
-        "win_prep": wp, "global_series_by_col": global_series_by_col,
+        "win_prep": {"fixed_by_rule": wp["fixed_by_rule"]}, "global_series_by_col": global_series_by_col,
         "train_rows_ref": list(train_rows), "cal_rows_ref": cal_rows_ref, "fit_obj": fit_obj, "fixed_m_df": df_m,
         "n_params": n_par, "cal_r_m": rm, "cal_r_z_pos": rz, "cal_pos_mask": cal_pos_mask, "cal_w_tr": cal_w_tr, "cal_m_tr": cal_m_tr,
         "calibration_residual_mode": cal_mode,
-        "is_refit_variant": False,
+        "is_refit_variant": bool(is_refit_variant),
+        "hparam_selection_mode": "fixed_arguments", "inner_cv_kind": "tb",
+        "n_inner_splits": int(len(in_sp)) if in_sp is not None else 0, "inner_cv_best_score": None,
+        "best_hparams": {"l2_weight_decay": float(ridge_l2_lambda) if topology in ("fs_linear_ridge", "fs_causal_ewma_ridge") else float(l2_weight_decay)},
+        "cal_idx": cal_idx,
+        "calibration_row_coverage": float(cal_idx.size) / float(max(n_all, 1)),
     }
 
 
-def score_frozen_sequence_model_on_rows(
-    frozen_model,
-    eval_rows,
-    entity_master_rows,
-    *,
-    causal_context_rows=None,
-    eval_quadrant="Q4_18",
-    view_key="h1",
-    feasible_pool_overrides=None,
-    option3b_overrides=None,
-    tw_test_subset="tw_test_a",
-    is_refit_variant=None,
-    include_pai_diagnostics=True,
-    seed=20261219,
-):
-    """Scores a frozen AI sequence model strictly forward on `eval_rows` (optionally prepending strictly earlier same-side `causal_context_rows` solely for L-month causal history, never scoring context rows). Pure function."""
-    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+def predict_frozen_sequence_model_on_rows(frozen_model, eval_rows, *, causal_context_rows=None, view_key="h1"):
+    """Predicts `(pred_m, pred_z = pred ln w)` for `eval_rows` (one value per row, in row order) from a frozen AI sequence model, optionally prepending strictly earlier same-side `causal_context_rows` solely as causal history (context rows get no prediction). The ONE prediction path: `score_frozen_sequence_model_on_rows` calls it. `gate_trigger_mask` is None: this model family has no abnormal gate. Also returns what the scorer needs next (`n_params`, `df_eff`, `feature_names`, `X_metrics_te`, `obs_mask_te`). Pure function."""
     np, sp_stats, _, _ = _require_scientific_stack()
     sel = list(frozen_model["selected_features"])
     tr_rows = frozen_model["train_rows_ref"]
@@ -2548,17 +2692,73 @@ def score_frozen_sequence_model_on_rows(
         n_par = int(frozen_model["fit_obj"].get("n_params", 0))
         df_eff = float(n_par)
 
-    S_d4c_cal, S_d4c_te, S_mcap_cal, S_mcap_te = build_frozen_scale_covariate_matrices(frozen_model.get("cal_rows_ref", tr_rows), eval_rows, np, sp_stats)
-    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
-    # Extract primary first column of each selected feature block for W5_2004 extrapolation check
+    # Extract primary first column of each selected feature block; for Option M-A smoothed macros, compute raw pre-softsign W5_2004 z-scores so extrapolation audit sees |z| > 3
     X_ev_first = np.column_stack([pool_blocks[c]["X_te"][n_ctx:, 0] for c in sel_ok]) if sel_ok else np.zeros((n_eval, 0), dtype=np.float64)
     M_ev_first = np.isfinite(X_ev_first)
+    X_extrap_te = X_ev_first.copy()
+    M_extrap_te = M_ev_first.copy()
+    if sel_ok and n_eval > 0:
+        macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+        cutoff_int = _month_to_int(frozen_model["cutoff_month"])
+        w5_by_eco = frozen_model["win_prep"].get("fixed_by_rule", {}).get(LOCKED_WINDOW, {})
+        for j, c in enumerate(sel_ok):
+            if c not in macro_set or c not in OPTION_MA_LOCKED_MACRO_SMOOTH_COLS:
+                continue
+            raw_tr_c = np.array([v if (v := _parse_float_opt(r.get(c))) is not None else math.nan for r in tr_rows], dtype=np.float64)
+            raw_ev_c = np.array([v if (v := _parse_float_opt(r.get(c))) is not None else math.nan for r in eval_rows], dtype=np.float64)
+            if c in GLOBAL_MACRO_COLS:
+                _, z_ev_c = _compute_global_w5_z_pair(
+                    frozen_model["global_series_by_col"].get(c, []), raw_tr_c, raw_ev_c,
+                    cutoff_int=cutoff_int, exclude_min_int=None, exclude_max_int=None, exclude_set=None, np=np,
+                )
+            else:
+                z_ev_c = np.full(n_eval, math.nan, dtype=np.float64)
+                for i, r in enumerate(eval_rows):
+                    if math.isfinite(raw_ev_c[i]):
+                        eco = str(r.get("home_economy_iso2") or r.get("jurisdiction_exchange") or "").strip()
+                        sp = w5_by_eco.get(eco, {}).get(c)
+                        if sp is not None:
+                            z_ev_c[i] = (raw_ev_c[i] - float(sp[0])) / (float(sp[1]) if float(sp[1]) > 1e-12 else 1.0)
+            if z_ev_c is not None:
+                obs_z = np.isfinite(z_ev_c)
+                X_extrap_te[:, j] = np.where(obs_z, z_ev_c, 0.0)
+                M_extrap_te[:, j] = obs_z
+    return {"pred_m": pm_te, "pred_z": pz_te, "gate_trigger_mask": None, "n_params": n_par, "df_eff": df_eff, "feature_names": sel_ok, "X_metrics_te": X_ev_first, "obs_mask_te": M_ev_first, "X_extrap_z_te": X_extrap_te, "obs_extrap_te": M_extrap_te}
+
+
+def score_frozen_sequence_model_on_rows(
+    frozen_model,
+    eval_rows,
+    entity_master_rows,
+    *,
+    causal_context_rows=None,
+    eval_quadrant="Q4_18",
+    view_key="h1",
+    feasible_pool_overrides=None,
+    option3b_overrides=None,
+    tw_test_subset="tw_test_a",
+    is_refit_variant=None,
+    include_pai_diagnostics=True,
+    seed=20261219,
+    entry_id=None,
+    complexity_rank=None,
+):
+    """Scores a frozen AI sequence model strictly forward on `eval_rows` (optionally prepending strictly earlier same-side `causal_context_rows` solely for L-month causal history, never scoring context rows). `entry_id=None` keeps the entry id `ai_seq::<eval_quadrant>::<topology>` and `complexity_rank=None` keeps the rank of `MODEL_COMPLEXITY_RANK`; a given value is passed to `score_frozen_predictions_stage6` instead. Pure function."""
+    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+    np, sp_stats, _, _ = _require_scientific_stack()
+    tr_rows = frozen_model["train_rows_ref"]
+    pred = predict_frozen_sequence_model_on_rows(frozen_model, eval_rows, causal_context_rows=causal_context_rows, view_key=view_key)
+    pm_te, pz_te, n_par, df_eff, sel_ok, X_extrap_te, M_extrap_te = pred["pred_m"], pred["pred_z"], pred["n_params"], pred["df_eff"], pred["feature_names"], pred["X_extrap_z_te"], pred["obs_extrap_te"]
+    topo = frozen_model["topology"]
+
+    S_d4c_cal, S_d4c_te, S_mcap_cal, S_mcap_te = build_frozen_scale_covariate_matrices(frozen_model.get("cal_rows_ref", tr_rows), eval_rows, np, sp_stats)
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
     refit_flag = bool(frozen_model.get("is_refit_variant", False)) if is_refit_variant is None else bool(is_refit_variant)
     out = score_frozen_predictions_stage6(
-        entry_id=f"ai_seq::{eval_quadrant}::{topo}",
+        entry_id=f"ai_seq::{eval_quadrant}::{topo}" if entry_id is None else str(entry_id),
         model_id=MODEL_ID,
         topology=topo,
-        complexity_rank=int(MODEL_COMPLEXITY_RANK.get(topo, 5)),
+        complexity_rank=int(MODEL_COMPLEXITY_RANK.get(topo, 5)) if complexity_rank is None else int(complexity_rank),
         n_params=n_par,
         df_eff=df_eff,
         feature_names=sel_ok,
@@ -2579,8 +2779,8 @@ def score_frozen_sequence_model_on_rows(
         S_mcap_cal=S_mcap_cal, S_mcap_te=S_mcap_te,
         feasible_pool_overrides=feasible_pool_overrides,
         option3b_overrides=option3b_overrides,
-        X_metrics_te=X_ev_first,
-        obs_mask_te=M_ev_first,
+        X_metrics_te=X_extrap_te,
+        obs_mask_te=M_extrap_te,
         macro_cols_set=macro_set,
         is_refit_variant=refit_flag,
         include_pai_diagnostics=include_pai_diagnostics,
@@ -2588,6 +2788,127 @@ def score_frozen_sequence_model_on_rows(
         seed=seed,
     )
     out["calibration_residual_mode"] = frozen_model.get("calibration_residual_mode", "in_sample")
+    return out
+
+
+def _sha256_of_training_row_keys(train_rows):
+    """Returns the SHA-256 (hex) of the UTF-8 text that joins, in row order, one line per training row of the form `entity_id|month|sell_month` (the third part is empty when a row has no `sell_month`). Only the hash leaves this function; the keys are neither printed nor returned. Pure function."""
+    h = hashlib.sha256()
+    first = True
+    for r in train_rows:
+        line = f"{r.get('entity_id') or ''}|{r.get('month') or ''}|{r.get('sell_month') or ''}"
+        h.update((line if first else "\n" + line).encode("utf-8"))
+        first = False
+    return h.hexdigest()
+
+
+def _count_training_companies(train_rows):
+    """Returns the numbers of distinct `entity_id` values among `train_rows`: all, those of rows with `jurisdiction_exchange` TW, those of rows with US. Pure function."""
+    all_ids, tw_ids, us_ids = set(), set(), set()
+    for r in train_rows:
+        eid = r.get("entity_id")
+        all_ids.add(eid)
+        mk = str(r.get("jurisdiction_exchange") or "").strip().upper()
+        if mk == "TW":
+            tw_ids.add(eid)
+        elif mk == "US":
+            us_ids.add(eid)
+    return {"n_train_companies": len(all_ids), "n_tw_train_companies": len(tw_ids), "n_us_train_companies": len(us_ids)}
+
+
+def load_sequence_training_inputs_of_authorized_quadrant(repo_root, *, track_name, view_key, train_quadrant="Q1_18"):
+    """Loads what a frozen fit of one track needs and fits nothing. In this order: (1) refuses, before any file is opened, a `train_quadrant` other than `Q1_18` / `Q1_22` (LockViolationError for another quadrant of the design, ValueError for an unknown name), a `view_key` other than `tier1` / `h1`, and a `track_name` that is not in `TRACK_SPECS`; (2) reads `opening_ledger.tsv` and raises LockViolationError, before any data table is opened, unless the ledger lists `train_quadrant` as an authorized open quadrant; (3) loads the training rows of the view, the entity master and the macro series with the calls and arguments of the cross-validation driver `evaluate_ai_model_across_authorized_quadrants`, with the cutoff month of `QUADRANT_CUTOFF_MONTH`; (4) keeps the rows of the track's market as the driver does. `view_key` `tier1` is tier 1 at horizon 0 and `h1` is tier 2 at horizon 1. `fit_keyword_arguments` holds the keyword arguments of `fit_frozen_sequence_model` that the track and the view determine. Reads files; changes nothing; prints nothing."""
+    q_k = str(train_quadrant).strip()
+    if q_k not in FROZEN_FIT_TRAINING_QUADRANTS:
+        if q_k in SUPPORTED_QUADRANTS:
+            raise LockViolationError(f"Refused: a frozen fit trains only on {list(FROZEN_FIT_TRAINING_QUADRANTS)}; {q_k!r} is not a training quadrant")
+        raise ValueError(f"Unknown train_quadrant {q_k!r}; expected one of {list(FROZEN_FIT_TRAINING_QUADRANTS)}")
+    if view_key not in VIEW_KEY_TO_TIER_AND_HORIZON:
+        raise ValueError(f"Refused: active scope strictly {sorted(VIEW_KEY_TO_TIER_AND_HORIZON)}, got {view_key!r}")
+    spec = next((t for t in TRACK_SPECS if t[0] == track_name), None)
+    if spec is None:
+        raise ValueError(f"Unknown track_name {track_name!r}; expected one of {[t[0] for t in TRACK_SPECS]}")
+    _, pool_cols, market, pooled, npp, npc = spec
+    mkt = str(market or "ALL").strip().upper()
+    cols = validate_ai_candidate_pool(pool_cols, pooled_cross_market=bool(pooled), allow_suite10c_annual_imf=False, enforce_no_prior_prices=npp, enforce_no_price_containing=npc)
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    locks_dir = paths["processed_dir"] / "locks"
+    aligned_dir = paths["processed_dir"] / "aligned_base"
+    ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
+    if q_k not in ledger["authorized_open"]:
+        raise LockViolationError(f"Refused: training quadrant {q_k!r} is not authorized in the opening ledger (authorized_open={ledger['authorized_open']})")
+    selected_q = parse_score_quadrants_arg(q_k, ledger["authorized_open"])
+    loaded = _load_authorized_open_views_and_suite5(
+        entity_master_path=locks_dir / "entity_master_v1.tsv",
+        tier1_path=aligned_dir / "aligned_tier1_train.tsv",
+        tier2_path=aligned_dir / "aligned_tier2_train.tsv",
+        score_quadrants=selected_q,
+        authorized_open=ledger["authorized_open"],
+    )
+    macro_path = aligned_dir / "macro_monthly_panel.tsv"
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+    global_macro_cols = tuple(c for c in cols if c in GLOBAL_MACRO_COLS)
+    cutoff = QUADRANT_CUTOFF_MONTH[q_k]
+    macro_series = load_precutoff_macro_series_by_economy(macro_path, cutoff_month=cutoff, columns=within_macro_cols) if within_macro_cols else {}
+    global_series = _load_global_month_series(macro_path, global_macro_cols, cutoff_month=cutoff) if global_macro_cols else {}
+    rows = loaded["stored_views"].get(q_k, {}).get(view_key, [])
+    if mkt != "ALL":
+        rows = [r for r in rows if str(r.get("jurisdiction_exchange") or "").strip().upper() == mkt]
+    tier = VIEW_KEY_TO_TIER_AND_HORIZON[view_key][0]
+    return {
+        "train_rows": list(rows), "entity_master_rows": loaded["entity_master_rows"],
+        "macro_series_by_eco": macro_series, "global_series_by_col": global_series,
+        "cutoff_month": cutoff, "tier": tier, "view_key": str(view_key),
+        "train_quadrant": q_k, "variant_or_track": str(track_name), "market_subset": mkt,
+        "fit_keyword_arguments": {"pool_columns": tuple(cols), "tier": tier, "pooled_cross_market": bool(pooled), "enforce_no_prior_prices": bool(npp), "enforce_no_price_containing": bool(npc)},
+    }
+
+
+def fit_frozen_sequence_on_authorized_training_quadrant(
+    repo_root,
+    *,
+    track_name,
+    topology="fs_causal_residual_gru",
+    view_key,
+    train_quadrant="Q1_18",
+    hparam_selection="inner_cv",
+    inner_cv_kind="tb",
+    inner_maxiter=60,
+    outer_maxiter=150,
+    is_refit_variant=False,
+    seed=20261219,
+    ridge_l2_grid=DEFAULT_RIDGE_L2_GRID,
+    seq_l2_grid=DEFAULT_SEQ_L2_GRID,
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    max_single_col_is_tw_auc=DEFAULT_MAX_SINGLE_COL_IS_TW_AUC,
+    min_step_gain=DEFAULT_MIN_STEP_GAIN,
+):
+    """Fits one frozen AI sequence model on the training rows of an authorized training quadrant: `load_sequence_training_inputs_of_authorized_quadrant` (all refusals and the loading), then `fit_frozen_sequence_model` with the quadrant's cutoff month. Refuses (ValueError) fewer than 20 training rows or fewer than 5 training companies, the minimum below which the cross-validation driver evaluates nothing. Returns the dictionary of the frozen fit plus `train_quadrant`, `view_key`, `variant_or_track`, `market_subset`, `n_train_rows`, `n_train_companies`, `n_tw_train_companies`, `n_us_train_companies`, `train_row_keys_sha256`. Reads files; changes nothing; prints nothing."""
+    loaded = load_sequence_training_inputs_of_authorized_quadrant(repo_root, track_name=track_name, view_key=view_key, train_quadrant=train_quadrant)
+    train_rows = loaded["train_rows"]
+    counts = _count_training_companies(train_rows)
+    if len(train_rows) < 20 or counts["n_train_companies"] < 5:
+        raise ValueError(f"Refused: {len(train_rows)} training rows of {counts['n_train_companies']} companies; the minimum is 20 rows of 5 companies")
+    frozen = fit_frozen_sequence_model(
+        train_rows, loaded["macro_series_by_eco"], loaded["global_series_by_col"],
+        cutoff_month=loaded["cutoff_month"], **loaded["fit_keyword_arguments"],
+        topology=topology, hparam_selection=hparam_selection, inner_cv_kind=inner_cv_kind,
+        inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, is_refit_variant=is_refit_variant, seed=seed,
+        ridge_l2_grid=ridge_l2_grid, seq_l2_grid=seq_l2_grid, seq_len=seq_len, gap_decay=gap_decay, hidden_dim=hidden_dim,
+        max_selected_features=max_selected_features, max_single_col_is_tw_auc=max_single_col_is_tw_auc, min_step_gain=min_step_gain,
+    )
+    out = dict(frozen)
+    out.update({
+        "train_quadrant": loaded["train_quadrant"], "view_key": loaded["view_key"], "variant_or_track": loaded["variant_or_track"],
+        "market_subset": loaded["market_subset"], "n_train_rows": int(len(train_rows)),
+        "train_row_keys_sha256": _sha256_of_training_row_keys(train_rows),
+    })
+    out.update(counts)
     return out
 
 
@@ -2744,17 +3065,11 @@ def main(argv=None):
             )
             print(json.dumps(rep, indent=2, sort_keys=True))
             return 0
-        cols = validate_ai_candidate_pool(DEFAULT_ALL_CAUSAL_SHARED_POOL, pooled_cross_market=True, allow_suite10c_annual_imf=False)
-        validate_ai_candidate_pool(DEFAULT_NON_PRICE_SHARED_POOL, pooled_cross_market=True, allow_suite10c_annual_imf=False, enforce_no_prior_prices=True, enforce_no_price_containing=True)
-        validate_ai_candidate_pool(DEFAULT_US_SEC_ALL_CAUSAL_POOL, pooled_cross_market=False, allow_suite10c_annual_imf=False)
-        validate_ai_candidate_pool(DEFAULT_US_SEC_NON_PRICE_POOL, pooled_cross_market=False, allow_suite10c_annual_imf=False, enforce_no_prior_prices=True, enforce_no_price_containing=True)
+        validated_by_track = {t_name: validate_ai_candidate_pool(t_cols, pooled_cross_market=t_pooled, allow_suite10c_annual_imf=False, enforce_no_prior_prices=t_npp, enforce_no_price_containing=t_npc) for t_name, t_cols, _t_mkt, t_pooled, t_npp, t_npc in TRACK_SPECS}
+        cols = validated_by_track["pooled_all_causal_shared"]
     else:
-        pool_map = {
-            "all_causal_shared": (DEFAULT_ALL_CAUSAL_SHARED_POOL, "ALL", True, False, False),
-            "non_price_shared": (DEFAULT_NON_PRICE_SHARED_POOL, "ALL", True, True, True),
-            "us_sec_all_causal": (DEFAULT_US_SEC_ALL_CAUSAL_POOL, "US", False, False, False),
-            "us_sec_non_price": (DEFAULT_US_SEC_NON_PRICE_POOL, "US", False, True, True),
-        }
+        # The command-line pool name is the track name without the prefix `pooled_`.
+        pool_map = {t_name.removeprefix("pooled_"): (t_cols, t_mkt, t_pooled, t_npp, t_npc) for t_name, t_cols, t_mkt, t_pooled, t_npp, t_npc in TRACK_SPECS}
         p_cols, p_mkt, p_pooled, p_npp, p_npc = pool_map[args.pool]
         cols = validate_ai_candidate_pool(
             p_cols, pooled_cross_market=p_pooled, allow_suite10c_annual_imf=False,

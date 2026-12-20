@@ -1,9 +1,9 @@
 # Stage 5 `Q1_18` Feature Assessment, Frozen Stage 6 Test Roster, & Locked-Test Readiness Specification
 
-> **Document Date:** `2026-12-20` (recorded per Student Decisions `Entries 311–312`, outside `Write-up Text.md`, which remains untouched by this record).  
+> **Document Date:** `2026-12-20` (recorded per Student Decisions `Entries 311–318`, updated after pre-opening `PAI` `Q1_18` baseline and isolated `S1..S8` dress rehearsal in `Entry 321`; outside `Write-up Text.md`, which remains untouched by this record).  
 > **Active Horizon Scope (`gate1_parameters_v5.json`):** Same-month explanation **`Tier 1` (`h = 0`)** and one-month-forward prediction **`Tier 2` (`h = 1`) ONLY** across all quadrants (`Q1–Q4`) and both cutoffs (`2018-12`, `2022-12`). Multi-year horizons `h ∈ {12, 36, 60}` are retired project-wide (`Entry 305`).  
-> **Seals Status (Strictly Enforced):** `locked_test_rows_read = 0`, `post_2018_value_rows_read = 0`, `requests_sent = 0`. Quadrants `Q3_18`, `Q1_22`, `Q3_22` (`2019–2026`) and locked-test quadrants `Q2_18`, `Q4_18`, `Q2_22`, `Q4_22` remain **100% sealed**.  
-> **Primary Machine-Readable Sources Cited:** `Data pipeline/Replication snapshots/stage5_evaluate_value_summary.json`, `Data pipeline/Replication snapshots/stage5_q1_18_model_comparison_summary.json`, `Data pipeline/Replication snapshots/stage5_analyze_gaps_report.json`, and git-ignored `Data Downloads/Pipeline data/processed/diagnostics/stage5_feature_target_correlation_q1_18.tsv` plus per-workspace `Q1_18` evaluation JSONs under `Data Downloads/Pipeline data/processed/model_preprocessed/`.
+> **Seals Status (Strictly Enforced):** `locked_test_rows_read = 0`, `post_2018_value_rows_read = 0`, `requests_sent = 0`, `opening_ledger.tsv = 10 lines (1 header + 9 frozen data rows)`. Quadrants `Q3_18`, `Q1_22`, `Q3_22` (`2019–2026`) and locked-test quadrants `Q2_18`, `Q4_18`, `Q2_22`, `Q4_22` remain **100% sealed** pending explicit post-rehearsal student green light (`Entry 318`).  
+> **Primary Machine-Readable Sources Cited:** `Data pipeline/Replication snapshots/stage5_evaluate_value_summary.json`, `Data pipeline/Replication snapshots/stage5_q1_18_model_comparison_summary.json`, `Data pipeline/Replication snapshots/stage5_analyze_gaps_report.json`, `Data pipeline/Replication snapshots/stage6_preopening_rehearsal_and_pai_q1_18_summary.json`, and git-ignored `Data Downloads/Pipeline data/processed/diagnostics/stage5_feature_target_correlation_q1_18.tsv` plus per-workspace `Q1_18` evaluation JSONs under `Data Downloads/Pipeline data/processed/model_preprocessed/`.
 
 ---
 
@@ -211,33 +211,46 @@ Each row isolates **one specific design decision** on an **identical `entity_uni
 
 ---
 
-## 3. Frozen Stage 6 Locked-Test Model Roster (Student Entries + 4 AI Comparison Entries)
+## 3. Frozen Stage 6 Locked-Test Model Roster (`Entry 318` — 10 Entries: 6 Student Entries + 4 AI Comparison Entries)
 
-### 3.0 Plain-English Model & Workspace Dictionary
+> **Roster Revision (`Entries 314, 316, 318`):** Per the student's final pre-opening ruling, the unmitigated literal design (`cell46_lit::joint_tw_us_literal::literal_tanh_128` and `cell46_lit::us_adapted_literal::literal_tanh_128`) was **excluded from active Stage 6 testing** due to documented numeric instability/unmitigated explosion risk (retained solely as historical `Q1_18` diagnostic contrasts in `§2.4`). In its place, the **`4` best-practices `bp_fs_cell46_tanh_128` tracks** (`cell46_bp`, combining the student's `128`-tanh gated architecture with locked Stage 5 preprocessing and fold-internal feature selection; reported **strictly apart by input rule**: non-price vs. all-causal and Group A vs. Group B) join the **`2` mitigated `cell46` primary entries** (`6` Student entries total) alongside the **`4` locked AI comparison entries** (`10` entries × `2` active views `tier1`/`h1` = **`20` `2018-12` frozen models** + **`20` separate `2022-12` re-fit variants**).
+> **Separate Files & Folders by Training-Data Range (`Entry 316`):** Every `2022-12` re-fit variant lives in its own separate folder, script, test file, `model_id` (`<base>_train_to_2022`), and artifact directory (`processed/model_preprocessed/<base>_train_to_2022/stage6_frozen_train_to_2022/`), never overwriting `2018-12` artifacts:
+> - `Data analysis/cell46_abnormal_gated_nn_train_to_2022/` (`cell46_abnormal_gated_nn_train_to_2022.py` + `test_cell46_abnormal_gated_nn_train_to_2022.py`)
+> - `Data analysis/cell46_best_practices_nn_train_to_2022/` (`cell46_best_practices_nn_train_to_2022.py` + `test_cell46_best_practices_nn_train_to_2022.py`)
+> - `Data analysis/ai_fs_sequence_model_train_to_2022/` (`ai_fs_sequence_model_train_to_2022.py` + `test_ai_fs_sequence_model_train_to_2022.py`)
+> **Sequenced Opening Order & Option `1B` Truthfulness Note (`Entries 314, 316, 318`):** Once authorized, opening proceeds strictly one ledger row per quadrant in order: **`S1_OPEN_Q2_18 -> S2_OPEN_Q4_18 -> S3_OPEN_Q3_18 -> S4_SCORE_2018_MODELS_ON_2023_ONWARD -> S5_OPEN_Q1_22_AND_FIT_2022_VARIANTS -> S6_OPEN_Q2_22 -> S7_OPEN_Q4_22 -> S8_OPEN_Q3_22`** (`S4` appends `0` ledger rows; `2018-12` models run unmodified on `2023+`, while `2022-12` variants re-fit features/smoothing/scalers/gates/inner-CV on `Q1_22`). **Option `1B` (`stage6_tw_locked_detail_fetch.py`)** runs strictly after `S1`'s `LOCKED_TEST_OPENED_Q2_18` row and fetches **`508` remaining TWSE `TWTAVUDetail`/`TWT49UDetail` corporate-action breakdown JSONs** (`82` `TWTAVUDetail` + `426` `TWT49UDetail` across `263` TW locked-test symbols, `>= 1,014.0s` at `2.0s` pacing) for **already-collected `2004–2026` dates** — it does **NOT** fetch newer calendar dates or new stock prices.
 
-| Short Label | Exact Code `entry_id` | Author / Role | Plain-English Architecture | Input Information Set | Complexity Rank (`G1-19`) / Actual Params (`h=1 TB`) |
+### 3.0 Plain-English Model & Workspace Dictionary (Active `Entry 318` Roster + Historical Excluded Contrast)
+
+| Short Label | Exact Code `entry_id` | Author / Role (Stage 6 Status) | Plain-English Architecture | Input Information Set | Complexity Rank (`G1-19`) / Actual Params (`h=1 TB`) |
 |---|---|---|---|---|---|
-| **Student Primary (Pooled)** | `cell46::joint_tw_us_primary::cell46_tanh_128` | Student (mitigated design) | Abnormal-value gate → `128` `tanh` hidden units → `2` linear outputs $(\hat{m}, \hat{z})$ trained via `Option 2A` MLE | `8` pure non-price picks (`TW + US`), Stage 5 `W5_2004` + `robust_softsign` | Rank `4` / `~2,316` weights |
-| **Student Primary (U.S.)** | `cell46::us_adapted_primary::cell46_tanh_128` | Student (U.S.-adapted) | Same `128 tanh` gated network | Same `8` + `6` U.S. SEC/real-income picks (`14` total, zero-price) | Rank `4` / `~3,986` weights |
-| **Student Literal (Pooled)** | `cell46_lit::joint_tw_us_literal::literal_tanh_128` | Student (unmitigated contrast) | Same `128 tanh` network, fixed `(0.20, 0.20)` gate, `gaussian_mse` loss | Same `8` picks, raw pooled mean/SD z-score, unfiltered missing flags | Rank `4` / `~2,442` weights |
-| **Student Literal (U.S.)** | `cell46_lit::us_adapted_literal::literal_tanh_128` | Student (unmitigated U.S.) | Same `128 tanh` literal network | Same `14` picks, raw pooled mean/SD z-score, `gaussian_mse` | Rank `4` / `~3,984` weights |
-| **AI #1 (Strict Comparable)** | `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | AI (apples-to-apples rival) | Non-parametric rank-tail abnormal gate → linear outputs $(\hat{m}, \hat{z})$ via `Option 2A` MLE | Strictly **zero-price** fold-selected clean global macros (`4` survive Stage A, avg `2.0` picked) | Rank `2` / `7–13` weights |
-| **AI #2 (Flagship `h = 1`)** | `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | AI (best `h = 1` model) | Linear skip + compact `8`-unit gap-aware causal GRU (`L = 6` mo, decay $0.5^{\Delta t - 1}$) via `Option 2A` MLE | All-causal fold-selected (`lag1_w_gap`, `wg_svar`, `earnings_yield` linear skip, etc.; zero `is_TW`) | Rank `5` / `288–418` weights |
-| **AI #3 (Transfer `h = 0/1`)** | `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | AI (best `h = 0` & parsimonious transfer) | Closed-form $L_2$ ridge on `[x_t, EWMA(0.50), EWMA(0.15)]` (`L = 6` mo) | Same clean all-causal fold-selected pool as AI #2 | Rank `2` / `14–44` weights |
-| **AI #4 (U.S.-Only Sibling)** | `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | AI (best U.S.-only model) | Closed-form $L_2$ ridge on `[x_t, EWMA(0.50), EWMA(0.15)]` (`L = 6` mo) | Clean U.S. SEC + macro + causal lag pool (avg `5.0` picked, clean leverage) | Rank `2` / `38–68` weights |
+| **Student Primary (Pooled)** | `cell46::joint_tw_us_primary::cell46_tanh_128` | Student mitigated design (**Active — Entry 1/10**) | Abnormal-value gate → `128` `tanh` hidden units → `2` linear outputs $(\hat{m}, \hat{z})$ via `Option 2A` MLE | `8` pure **non-price** picks (`TW + US`), Stage 5 `W5_2004` + `robust_softsign` | Rank `4` / `2,060` avg (`h1 TB`) |
+| **Student Primary (U.S.)** | `cell46::us_adapted_primary::cell46_tanh_128` | Student U.S.-adapted (**Active — Entry 2/10**) | Same `128 tanh` gated network | Same `8` + `6` U.S. SEC/real-income picks (`14` total, **non-price**) | Rank `4` / `3,986` weights |
+| **Student BP (Pooled Non-Price)** | `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | Student architecture + Stage 5 best practices (**Active — Entry 3/10**) | `empirical_rank` ECDF gate → `128 tanh` → `2` linear outputs via `Option 2A` MLE | Fold-selected clean **non-price** global macros (`TW + US`) | Rank `4` / `646` avg (`h1 TB`) |
+| **Student BP (U.S. Non-Price)** | `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | Student architecture + Stage 5 BP (**Active — Entry 4/10**) | Same `bp_fs_cell46_tanh_128` | Fold-selected clean **non-price** U.S. SEC + macro pool | Rank `4` / `1,262` avg (`h1 TB`) |
+| **Student BP (Pooled All-Causal)** | `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | Student architecture + Stage 5 BP (**Active — Entry 5/10**) | Same `bp_fs_cell46_tanh_128` | Fold-selected clean **all-causal** (`lag1_w_gap`, `wg_svar`, `earnings_yield` skip; `TW + US`) | Rank `4` / `1,006` avg (`h1 TB`) |
+| **Student BP (U.S. All-Causal)** | `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | Student architecture + Stage 5 BP (**Active — Entry 6/10**) | Same `bp_fs_cell46_tanh_128` | Fold-selected clean **all-causal** U.S. SEC + macro + lag pool | Rank `4` / `1,596` avg (`h1 TB`) |
+| **AI #1 (Strict Comparable)** | `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | AI apples-to-apples rival (**Active — Entry 7/10**) | `empirical_rank` ECDF abnormal gate → linear outputs $(\hat{m}, \hat{z})$ via `Option 2A` MLE | Strictly **non-price** fold-selected clean global macros (`TW + US`) | Rank `2` / `10` avg (`h1 TB`) |
+| **AI #2 (Flagship `h = 1`)** | `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | AI best `h = 1` model (**Active — Entry 8/10**) | Linear skip + compact `8`-unit gap-aware causal GRU (`L = 6` mo, decay $0.5^{\Delta t - 1}$) via `Option 2A` MLE | **All-causal** fold-selected (`TW + US`; zero `is_TW`) | Rank `5` / `361` avg (`h1 TB`) |
+| **AI #3 (Transfer `h = 0/1`)** | `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | AI best `h = 0` & transfer (**Active — Entry 9/10**) | Closed-form $L_2$ ridge on `[x_t, EWMA(0.50), EWMA(0.15)]` (`L = 6` mo) | Same clean **all-causal** fold-selected pool as AI #2 | Rank `2` / `31` avg (`h1 TB`) |
+| **AI #4 (U.S.-Only Sibling)** | `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | AI best U.S.-only model (**Active — Entry 10/10**) | Closed-form $L_2$ ridge on `[x_t, EWMA(0.50), EWMA(0.15)]` (`L = 6` mo) | Clean **all-causal** U.S. SEC + macro + lag pool | Rank `2` / `58` avg (`h1 TB`) |
+| *Student Literal (Pooled)* | `cell46_lit::joint_tw_us_literal::literal_tanh_128` | *Excluded from Stage 6 (`Entry 318`)* | *Fixed `(0.20, 0.20)` gate, `gaussian_mse` loss* | *Raw pooled mean/SD z-score, unfiltered flags (`8` picks)* | *Rank `4` / `~2,442` weights* |
+| *Student Literal (U.S.)* | `cell46_lit::us_adapted_literal::literal_tanh_128` | *Excluded from Stage 6 (`Entry 318`)* | *Fixed `(0.20, 0.20)` gate, `gaussian_mse` loss* | *Raw pooled mean/SD z-score, unfiltered flags (`14` picks)* | *Rank `4` / `~3,984` weights* |
 
-All entries below are **frozen before unsealing `Q2`/`Q4`**, exclude `is_TW` and `model_stratum_id` unconditionally, and will be scored on identical `entity_universe_sha256` subsets (`Group A` Pooled `TW+US` vs. `Group B` `US`-only, **never** cross-paired) under the exact same `Option 2A` `D4c het` primary and `homo_no_lag` companion IPW $\log_{10}$ likelihood scale.
+All `10` active entries below are **frozen before unsealing `Q2`/`Q4`**, exclude `is_TW` and `model_stratum_id` unconditionally, and will be scored on identical `entity_universe_sha256` subsets (`Group A` Pooled `TW+US` vs. `Group B` `US`-only, and **non-price** vs. **all-causal** reported apart — **never** cross-paired) under the exact same `Option 2A` `D4c het` primary and `homo_no_lag` companion IPW $\log_{10}$ likelihood scale.
 
-### 3.1 Student's Retained Model Entries (Full Original Feature Sets Retained by `Entry 311`)
+### 3.1 Student's 6 Active Stage 6 Entries (`cell46` Original Picks Retained by `Entry 311` + `4` `cell46_bp` Tracks Added by `Entry 318`)
 
-| Roster Role | Entry ID | Group | Architecture & Actual Params (`h=1 TB`) | Exact Features & Preprocessing | `Q1_18` `tier1 TB` `het` (`homo`) | `Q1_18` `h = 1 TB` `het` (`homo`) | `Q1_18` `h = 1 CS` `het` |
+| Roster Role | Entry ID | Group / Input Rule | Architecture & Avg Params (`h=1 TB`) | Exact Features & Preprocessing | `Q1_18` `tier1 TB` `het` (`homo`) | `Q1_18` `h = 1 TB` `het` (`homo`) | `Q1_18` `h = 1 CS` `het` |
 |---|---|---|---|---|---|---|---|
-| **Student Primary (Pooled)** | `cell46::joint_tw_us_primary::cell46_tanh_128` | Group A (`TW+US`) | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`2,316` params fold 0); Rank `4` | All `8` pure non-price shared features (`imf_real_gdp_growth` [`C1`], `home_m2_12m_pct`, `home_cb_balance_sheet_12m_pct`, `imf_gov_revenue_gdp`, `imf_gov_balance_gdp`, `imf_gov_debt_gdp`, `imf_current_account_gdp`, `share_issuance_12m`); locked Stage 5 (`W5_2004`, `Option M-A`, `robust_softsign`, `\|r(miss,is_TW)\|<0.30`), `pre_softsign_z` inner-CV gate, exact `Option 2A` MLE. Accepts `Suite 10C` annual-IMF risk (`HGB` pred `0.8095`). | `0.8461` (`0.8137`) | `0.8420` (`0.8077`) | `0.8754` |
-| **Student Primary (U.S.)** | `cell46::us_adapted_primary::cell46_tanh_128` | Group B (`US`-only) | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`3,986` params); Rank `4` | Those `8` **+ `6`** U.S. non-price features (`us_rdpi_12m_pct`, `operating_margin`, `gross_profitability`, `debt_to_assets`, `net_debt_to_assets`, `cash_to_assets` = `14` total, keeping collinear triple); same locked Stage 5 + `Option 2A` MLE. | `0.8700` (`0.8239`) | `0.8458` (`0.7973`) | `0.8791` |
-| **Student Literal Contrast (Pooled)** | `cell46_lit::joint_tw_us_literal::literal_tanh_128` | Group A (`TW+US`) | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`2,442` params); Rank `4` | Same `8` features; unmitigated raw pooled mean/SD z-score, unfiltered missing flags, fixed `tau_p=0.20, tau_frac=0.20`, `gaussian_mse` loss. *(Scored on `Option 2A` for apples-to-apples contrast; `LogReg` input `is_TW AUC=0.9966`.)* | `0.8637` (`0.8259`) | `0.8550` (`0.8185`) | `0.8633` |
-| **Student Literal Contrast (U.S.)** | `cell46_lit::us_adapted_literal::literal_tanh_128` | Group B (`US`-only) | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`3,984` params); Rank `4` | Same `14` features; unmitigated raw pooled z-score, fixed `(0.20, 0.20)` gate, `gaussian_mse` loss. *(Note `tier1 TB wMAE = 26.06 pp`, vs. `9.82 pp` mitigated.)* | `0.7172` (`0.6681`) | `0.8112` (`0.7570`) | `0.7804` |
+| **Entry 1/10 — Student Primary (Pooled)** | `cell46::joint_tw_us_primary::cell46_tanh_128` | Group A (`TW+US`) / non-price | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`2,060` avg); Rank `4` | All `8` pure non-price shared features (`imf_real_gdp_growth` [`C1`], `home_m2_12m_pct`, `home_cb_balance_sheet_12m_pct`, `imf_gov_revenue_gdp`, `imf_gov_balance_gdp`, `imf_gov_debt_gdp`, `imf_current_account_gdp`, `share_issuance_12m`); locked Stage 5 (`W5_2004`, `Option M-A`, `robust_softsign`, `\|r(miss,is_TW)\|<0.30`), `pre_softsign_z` inner-CV gate, exact `Option 2A` MLE. Accepts `Suite 10C` annual-IMF risk. | `0.8461` (`0.8137`) | `0.8420` (`0.8077`) | `0.8754` |
+| **Entry 2/10 — Student Primary (U.S.)** | `cell46::us_adapted_primary::cell46_tanh_128` | Group B (`US`-only) / non-price | Abnormal gate $\to$ `128 tanh` $\to$ `2` linear (`3,986` avg); Rank `4` | Those `8` **+ `6`** U.S. non-price features (`us_rdpi_12m_pct`, `operating_margin`, `gross_profitability`, `debt_to_assets`, `net_debt_to_assets`, `cash_to_assets` = `14` total, keeping collinear triple); same locked Stage 5 + `Option 2A` MLE. | `0.8700` (`0.8239`) | `0.8458` (`0.7973`) | `0.8791` |
+| **Entry 3/10 — Student BP (Pooled Non-Price)** | `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | Group A (`TW+US`) / non-price | ECDF gate $\to$ `128 tanh` (`646` avg); Rank `4` | `10`-col non-price pool; Stage A `HGB AUC <= 0.70` + Stage B fold-internal selection; locked Stage 5 + `Option 2A` MLE. | `0.8699` (`0.8343`) | `0.8690` (`0.8310`) | *(see snapshot)* |
+| **Entry 4/10 — Student BP (U.S. Non-Price)** | `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | Group B (`US`-only) / non-price | ECDF gate $\to$ `128 tanh` (`1,262` avg); Rank `4` | Clean U.S. SEC + macro non-price pool; fold-internal selection + locked Stage 5 + `Option 2A` MLE. | `0.8278` (`0.7955`) | `0.8710` (`0.8084`) | *(see snapshot)* |
+| **Entry 5/10 — Student BP (Pooled All-Causal)** | `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | Group A (`TW+US`) / all-causal | ECDF gate $\to$ `128 tanh` (`1,006` avg); Rank `4` | Clean `17`-col all-causal pool (`NL-H2` linear skip on `earnings_yield`); fold-internal Stage A+B + locked Stage 5. | **`0.9689`** (`0.9323`) | `0.9175` (`0.8749`) | *(see snapshot)* |
+| **Entry 6/10 — Student BP (U.S. All-Causal)** | `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | Group B (`US`-only) / all-causal | ECDF gate $\to$ `128 tanh` (`1,596` avg); Rank `4` | Clean `22`-col U.S. SEC + macro + causal-lag pool; fold-internal selection + locked Stage 5. | `0.9164` (`0.8632`) | `0.9234` (`0.8398`) | *(see snapshot)* |
 
-*(Each Student workspace also retains its internal `plain_ridge` / `gated_linear` and `without_c1` ablations as diagnostic references — not counted as separate AI entries.)*
+*(Both `cell46_lit` literal contrasts remain excluded from active Stage 6 execution per `Entry 318` due to unmitigated numeric instability; their historical `Q1_18` scores remain documented in `§2.4` only.)*
 
 ### 3.2 AI's Four (`4`) Locked Comparison Entries (All Clean `Suite 10C` `HGB` Pred `is_TW AUC <= 0.497`)
 
@@ -299,14 +312,125 @@ In addition to primary `Option 2A` IPW $\log_{10}$ likelihood Score (never overr
 
 ---
 
-## 6. Verified Pre-Execution Stage 6 Readiness Audit (Code & Ledger Prerequisites Remaining)
+### 5.1 Pre-Opening Open-`Q1_18` Baseline of All `7` `PAI` (`W1–W6`) Diagnostics, `CRPS` Audit, & `inner_cv_kind` (`tb` vs. `cs`) Empirical Evidence
 
-Nothing in `Q3_*` or `Q2`/`Q4` has been opened or aligned. Before the one-shot Stage 6 run can execute, the following verified code and authorization steps must be completed in order:
+Generated programmatically on **open `Q1_18` (`<= 2018-12`, `train_company` only; `locked_test_rows_read = 0`, `post_2018_value_rows_read = 0`, `requests_sent = 0`)** by `Data analysis/run_stage6_preopening_rehearsal_and_pai.py` and saved to `Data pipeline/Replication snapshots/stage6_preopening_rehearsal_and_pai_q1_18_summary.json`. Replayed out-of-fold `TB` scores matched `stage5_q1_18_model_comparison_summary.json` **bit-for-bit (`max_abs_parity_diff_het = 0.0`, `max_homo_diff = 0.0`, `max_abstain0_gap = 3.33e-16` across all `20/20` `(entry_key, view)` pairs)**.
 
-1. **Frozen-model alignment path & `score-locked-test` stage:** `Data pipeline/stages/gated_stages.py` currently holds only a refusal stub for `score-locked-test`. Build a separate fail-closed `aligned_locked_test/` alignment output (never overwriting `aligned_base/`), verifying `100%` `entity_id` disjointness against `entity_master_v1.tsv` (`locked_test_company` only) and `0` modifications to frozen manifests.
-2. **Full frozen-model scoring hooks in the 4 isolated workspaces:** Currently all four `evaluate_frozen_*_on_authorized_quadrant()` functions return `"authorized_ready"` metadata stubs only. Upgrade them to fit **once** on authorized training data (`Q1_18` for `2018-12` models; `Q1_22` for `2022-12` refits under `G1-16`), freeze all weights/scalers/selected-feature lists/$\nu$/$\hat{p}_0$/`D4c het` & `homo` heads, and score locked-test rows strictly forward with zero refitting.
-3. **Locked-test quadrant constants & ledger parser updates:** Add `Q2_18`, `Q4_18`, `Q2_22`, `Q4_22` to `SUPPORTED_QUADRANTS` in `Data analysis/ai_fs_sequence_model/ai_fs_sequence_model.py` and `Data analysis/cell46_abnormal_gated_nn/cell46_abnormal_gated_nn.py` (already listed in `cell46_best_practices_nn.py` and `cell46_literal_as_designed.py`), and extend `inspect_authorized_open_quadrants()` / a dedicated Stage 6 locked-test loader to recognize an explicit student-authorized `LOCKED_TEST_OPENED_STAGE6` row in `opening_ledger.tsv`.
-4. **Student Authorization & Opening Sequence (`opening_ledger.tsv`):**
-   - Confirm whether to unseal post-cutoff open training **`Q1_22`** (`2019–2022`, required under `G1-16` to fit `2022-12` models before scoring `Q2_22`/`Q4_22`) and post-cutoff open evaluation **`Q3_18` / `Q3_22`** before or alongside Stage 6 **`Q2` / `Q4`**.
-   - Optionally record a final pre-test confidence guess (e.g., probability that AI #2 GRU beats Student Cell 46 on `Q4_18 h=1`) in the Decision Log.
-   - Issue an explicit typed opening order appended to `opening_ledger.tsv`.
+#### (a) `W1` Conditional-Independence Residual Audit (`r_m` vs. `r_z` and `|r_m|` vs. `r_z`, `Option 2A` Assumption Check)
+
+| `entry_key` | View | `n_pos` | `het` `r(r_m,r_z)` / `rho` / `dCor` | `het` `r(\|r_m\|,r_z)` / `rho` / `dCor` | `homo` `dCor(r_m,r_z)` | `homo` `dCor(\|r_m\|,r_z)` (`r`) |
+|---|---|---|---|---|---|---|
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `tier1` | `20337` | `-0.0669` / `-0.0619` / `0.3297` | `+0.5405` / `+0.5234` / `0.5468` | `0.4227` | `0.6831` (`+0.6437`) |
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `h1` | `20337` | `-0.0562` / `-0.0407` / `0.3411` | `+0.5684` / `+0.5624` / `0.5727` | `0.4305` | `0.6998` (`+0.6528`) |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `tier1` | `4598` | `-0.1749` / `-0.1087` / `0.3114` | `+0.5356` / `+0.5085` / `0.5044` | `0.3995` | `0.6391` (`+0.6323`) |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `h1` | `4598` | `-0.1744` / `-0.1030` / `0.3170` | `+0.5331` / `+0.5083` / `0.5113` | `0.4123` | `0.6636` (`+0.6482`) |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `tier1` | `20337` | `-0.0355` / `-0.0477` / `0.3350` | `+0.5455` / `+0.5356` / `0.5596` | `0.4317` | `0.7001` (`+0.6384`) |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `h1` | `20337` | `-0.0478` / `-0.0441` / `0.3508` | `+0.5713` / `+0.5561` / `0.5822` | `0.4327` | `0.7003` (`+0.6486`) |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `tier1` | `4598` | `-0.1156` / `-0.0601` / `0.2929` | `+0.5163` / `+0.4979` / `0.4974` | `0.3957` | `0.6482` (`+0.6298`) |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `h1` | `4598` | `-0.1620` / `-0.0896` / `0.3253` | `+0.5488` / `+0.5321` / `0.5339` | `0.4169` | `0.6736` (`+0.6560`) |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `tier1` | `20337` | `-0.0049` / `-0.0237` / `0.3760` | `+0.6101` / `+0.6169` / `0.6454` | `0.3482` | `0.5733` (`+0.5188`) |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `h1` | `20337` | `-0.0497` / `-0.0352` / `0.4145` | `+0.6785` / `+0.6702` / `0.7018` | `0.4112` | `0.6713` (`+0.6311`) |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `tier1` | `4598` | `-0.1464` / `-0.0602` / `0.3688` | `+0.6381` / `+0.6183` / `0.6331` | `0.3569` | `0.5809` (`+0.5874`) |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `h1` | `4598` | `-0.1917` / `-0.0759` / `0.3938` | `+0.6456` / `+0.6210` / `0.6533` | `0.3756` | `0.6021` (`+0.6159`) |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `tier1` | `20337` | `-0.0484` / `-0.0608` / `0.3365` | `+0.5454` / `+0.5344` / `0.5607` | `0.4314` | `0.6990` (`+0.6357`) |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `h1` | `20337` | `-0.0469` / `-0.0452` / `0.3605` | `+0.5811` / `+0.5734` / `0.6005` | `0.4401` | `0.7123` (`+0.6535`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `tier1` | `20337` | `-0.0428` / `-0.0303` / `0.3467` | `+0.5175` / `+0.5762` / `0.5921` | `0.3206` | `0.5250` (`+0.4176`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `h1` | `20337` | `-0.0551` / `-0.0366` / `0.3935` | `+0.6624` / `+0.6436` / `0.6634` | `0.3819` | `0.6216` (`+0.6067`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `tier1` | `20337` | `-0.0489` / `-0.0287` / `0.3537` | `+0.5186` / `+0.5838` / `0.6055` | `0.3289` | `0.5417` (`+0.4170`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `h1` | `20337` | `-0.0607` / `-0.0404` / `0.3902` | `+0.6562` / `+0.6403` / `0.6548` | `0.3751` | `0.6070` (`+0.5933`) |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `tier1` | `4598` | `-0.1420` / `-0.0660` / `0.3392` | `+0.5978` / `+0.5567` / `0.5673` | `0.3083` | `0.4830` (`+0.5427`) |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `h1` | `4598` | `-0.2158` / `-0.0897` / `0.3890` | `+0.6307` / `+0.5935` / `0.6274` | `0.3608` | `0.5587` (`+0.5997`) |
+
+*Key empirical discovery:* While signed linear/rank residual correlation `(r_m, r_z)` stays small on pooled `TW+US` (`-0.0049` to `-0.0669`; slightly negative `-0.1156` to `-0.2158` on `US`-only, reflecting mild leverage/skew effect), **`(|r_m|, r_z)` exhibits strong second-moment dependence** (`Pearson r = +0.5163` to `+0.6785`, `dCor = 0.4974` to `0.7018` under `D4c het`). Contemporaneous intra-month volatility shocks widen realized $|m_t - \hat{m}_t|$ and $\ln w_t - \hat{z}_t$ together beyond prior-month `lag1_w_gap` scaling (`Option 2A` retains conditional independence strictly for preregistered Stage 6 comparability, flagging joint shock-scale coupling for future research). Note that `dCor` uses the corrected fourth-root denominator and subsampling (`MAX_DCOR_SUBSAMPLE`).
+
+#### (b) `W2/W4` Decomposed Skill, Directional `ROC-AUC`/`BSS`, & `W2/W6` Calibration (`ece_10` = `bin_weighted_ecdf_gap_at_upper_decile_edges`)
+
+| `entry_key` | View | `IPW het` (`homo`) | `dm` / `dw` vs. null `het` | Dir `AUC` (`BSS`) | `m` `KS` / `ECE10` | `w+` `KS` / `ECE10` | `CRPS(m)` / `CRPS(z)` |
+|---|---|---|---|---|---|---|---|
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `tier1` | `0.8461` (`0.8137`) | `-0.0042` / `+0.0052` | `0.4783` (`-0.0221`) | `0.0221` / `0.0109` | `0.0557` / `0.0309` | `0.04242` / `0.3729` |
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `h1` | `0.8420` (`0.8077`) | `-0.0006` / `-0.0022` | `0.5003` (`-0.0044`) | `0.0075` / `0.0031` | `0.0642` / `0.0402` | `0.04209` / `0.3804` |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `tier1` | `0.8700` (`0.8239`) | `-0.0003` / `+0.0635` | `0.4915` (`-0.0077`) | `0.0211` / `0.0093` | `0.0277` / `0.0141` | `0.04732` / `0.3453` |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `h1` | `0.8458` (`0.7973`) | `+0.0021` / `+0.0215` | `0.5226` (`-0.0008`) | `0.0306` / `0.0126` | `0.0233` / `0.0112` | `0.04725` / `0.3744` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `tier1` | `0.8699` (`0.8343`) | `-0.0005` / `+0.0255` | `0.4909` (`-0.0112`) | `0.0182` / `0.0076` | `0.0295` / `0.0137` | `0.04209` / `0.3622` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `h1` | `0.8690` (`0.8310`) | `-0.0049` / `+0.0292` | `0.4872` (`-0.0241`) | `0.0418` / `0.0243` | `0.0610` / `0.0373` | `0.04252` / `0.3579` |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `tier1` | `0.8278` (`0.7955`) | `+0.0041` / `+0.0169` | `0.5420` (`+0.0051`) | `0.0206` / `0.0092` | `0.0532` / `0.0303` | `0.04697` / `0.3437` |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `h1` | `0.8710` (`0.8084`) | `+0.0021` / `+0.0467` | `0.5222` (`+0.0000`) | `0.0255` / `0.0102` | `0.0405` / `0.0220` | `0.04726` / `0.3451` |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `tier1` | `0.9689` (`0.9323`) | `+0.0094` / `+0.1145` | `0.5381` (`-0.0001`) | `0.0195` / `0.0070` | `0.0261` / `0.0128` | `0.04147` / `0.2904` |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `h1` | `0.9175` (`0.8749`) | `-0.0017` / `+0.0744` | `0.4924` (`-0.0050`) | `0.0217` / `0.0109` | `0.0354` / `0.0205` | `0.04212` / `0.3136` |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `tier1` | `0.9164` (`0.8632`) | `+0.0020` / `+0.1076` | `0.5296` (`+0.0027`) | `0.0213` / `0.0092` | `0.0343` / `0.0154` | `0.04701` / `0.2854` |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `h1` | `0.9234` (`0.8398`) | `+0.0005` / `+0.1007` | `0.5155` (`-0.0010`) | `0.0248` / `0.0102` | `0.0253` / `0.0123` | `0.04724` / `0.2971` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `tier1` | `0.8617` (`0.8274`) | `-0.0067` / `+0.0234` | `0.4807` (`-0.0260`) | `0.0172` / `0.0064` | `0.0148` / `0.0076` | `0.04242` / `0.3583` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `h1` | `0.8747` (`0.8363`) | `-0.0025` / `+0.0324` | `0.4758` (`-0.0156`) | `0.0317` / `0.0172` | `0.0530` / `0.0311` | `0.04232` / `0.3545` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `tier1` | `0.9623` (`0.9201`) | `+0.0082` / `+0.1091` | `0.5726` (`+0.0053`) | `0.0211` / `0.0094` | `0.0248` / `0.0121` | `0.04186` / `0.2778` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `h1` | `0.9303` (`0.8852`) | `-0.0073` / `+0.0929` | `0.4830` (`-0.0229`) | `0.0346` / `0.0181` | `0.0469` / `0.0274` | `0.04252` / `0.2914` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `tier1` | `0.9677` (`0.9264`) | `+0.0067` / `+0.1160` | `0.5685` (`+0.0073`) | `0.0168` / `0.0079` | `0.0216` / `0.0100` | `0.04183` / `0.2803` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `h1` | `0.9186` (`0.8695`) | `-0.0072` / `+0.0810` | `0.4834` (`-0.0316`) | `0.0418` / `0.0237` | `0.0321` / `0.0174` | `0.04275` / `0.2899` |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `tier1` | `0.9201` (`0.8596`) | `+0.0079` / `+0.1054` | `0.5795` (`+0.0118`) | `0.0395` / `0.0160` | `0.0328` / `0.0144` | `0.04619` / `0.2613` |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `h1` | `0.9247` (`0.8295`) | `-0.0030` / `+0.1056` | `0.5039` (`-0.0207`) | `0.0536` / `0.0221` | `0.0223` / `0.0125` | `0.04757` / `0.2799` |
+
+*Student-$t$ `CRPS` quadrature check (`n_rows_sampled = 4096`, raised from `n_q = 64` to `n_q = 128` in `stage6_locked_test.py`):*
+- `cell46::joint_tw_us_primary::cell46_tanh_128` `tier1` (`df = 3.2839`): `abs_mean_diff_64_vs_2048 = 1.41e-5` → `abs_mean_diff_128_vs_2048 = 4.65e-6` (`max_row_abs_diff` `1.96e-3` → `1.01e-3`).
+- `cell46::joint_tw_us_primary::cell46_tanh_128` `h1` (`df = 3.2891`): `abs_mean_diff_64_vs_2048 = 1.29e-5` → `abs_mean_diff_128_vs_2048 = 4.57e-6` (`max_row_abs_diff` `2.12e-3` → `1.08e-3`).
+- `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` `tier1` (`df = 3.2839`): `1.48e-5` → `4.33e-6` (`1.89e-3` → `9.95e-4`).
+- `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` `h1` (`df = 3.2891`): `1.34e-5` → `4.63e-6` (`2.11e-3` → `1.07e-3`).
+
+#### (c) `W3–W5` Parsimony, `W6` Selective Abstention, & `W6` Subgroup Fairness / `TB`-OOF `is_TW` Audit
+
+| `entry_key` | View | Rank / `n_params` | Abstain `0%` / `10%` / `20%` / `30%` `IPW` (`wMAE pp`) | `\|ΔIPW\|` / `\|m95\|` / `\|w95\|` (`TW−US`) | `TB`-OOF Pred `is_TW` `LogReg` / `HGB` (`BSS`) |
+|---|---|---|---|---|---|
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `tier1` | `4` / `2214` | `0.8461(10.18)` / `0.9690(8.39)` / `1.0152(7.97)` / `1.0540(7.66)` | `0.0044` / `0.0061` / `0.0193` | `0.5132(+0.0032)` / `0.9165(+0.5018)` |
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `h1` | `4` / `2060` | `0.8420(10.32)` / `0.9691(8.56)` / `1.0363(7.81)` / `1.1058(7.23)` | `0.0102` / `0.0038` / `0.0189` | `0.5594(+0.0133)` / `0.9714(+0.7849)` |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `tier1` | `4` / `3986` | `0.8700(9.82)` / `0.9576(8.24)` / `1.0170(7.59)` / `1.0608(7.20)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46::us_adapted_primary::cell46_tanh_128` | `h1` | `4` / `3986` | `0.8458(10.59)` / `0.9480(8.70)` / `1.0125(7.94)` / `1.0631(7.45)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `tier1` | `4` / `594` | `0.8699(9.80)` / `0.9872(8.02)` / `1.0390(7.52)` / `1.0699(7.37)` | `0.0278` / `0.0034` / `0.0161` | `0.4455(-0.0058)` / `0.5547(+0.0986)` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128` | `h1` | `4` / `646` | `0.8690(9.74)` / `0.9919(7.92)` / `1.0559(7.18)` / `1.1184(6.68)` | `0.0142` / `0.0040` / `0.0113` | `0.4694(-0.0051)` / `0.5600(+0.0793)` |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `tier1` | `4` / `1365` | `0.8278(10.13)` / `0.9053(8.76)` / `0.9533(8.25)` / `0.9964(7.83)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128` | `h1` | `4` / `1262` | `0.8710(10.01)` / `0.9688(8.20)` / `1.0360(7.47)` / `1.0864(6.96)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `tier1` | `4` / `1186` | `0.9689(7.96)` / `1.0702(6.91)` / `1.1216(6.42)` / `1.1821(6.01)` | `0.0357` / `0.0046` / `0.0045` | `0.5614(+0.0037)` / `0.6194(+0.0446)` |
+| `cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128` | `h1` | `4` / `1006` | `0.9175(8.51)` / `1.0304(7.15)` / `1.1082(6.52)` / `1.1609(6.08)` | `0.0174` / `0.0041` / `0.0125` | `0.5641(+0.0071)` / `0.6263(+0.0632)` |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `tier1` | `4` / `1391` | `0.9164(8.59)` / `1.0055(7.45)` / `1.0593(6.90)` / `1.1007(6.51)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128` | `h1` | `4` / `1596` | `0.9234(8.86)` / `1.0309(7.24)` / `1.0906(6.67)` / `1.1379(6.24)` | `n/a` | `insufficient_subgroup_companies` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `tier1` | `2` / `9` | `0.8617(9.73)` / `0.9750(8.01)` / `1.0327(7.40)` / `1.0680(7.13)` | `0.0176` / `0.0029` / `0.0161` | `0.4388(-0.0058)` / `0.5564(+0.0995)` |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `h1` | `2` / `10` | `0.8747(9.68)` / `1.0019(7.81)` / `1.0642(7.11)` / `1.1335(6.54)` | `0.0151` / `0.0039` / `0.0120` | `0.4951(-0.0041)` / `0.5605(+0.1021)` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `tier1` | `5` / `397` | `0.9623(8.33)` / `1.0505(7.21)` / `1.0989(6.57)` / `1.1333(6.21)` | `0.0196` / `0.0021` / `0.0045` | `0.5510(+0.0026)` / `0.5812(+0.0409)` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `h1` | `5` / `361` | `0.9303(8.06)` / `1.0363(6.81)` / `1.0861(6.30)` / `1.1692(5.77)` | `0.0051` / `0.0036` / `0.0143` | `0.5379(-0.0013)` / `0.6087(+0.0631)` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `tier1` | `2` / `39` | `0.9677(8.20)` / `1.0517(7.19)` / `1.1075(6.48)` / `1.1411(6.16)` | `0.0227` / `0.0053` / `0.0070` | `0.5547(+0.0048)` / `0.5804(+0.0381)` |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `h1` | `2` / `31` | `0.9186(8.09)` / `1.0171(6.92)` / `1.0630(6.45)` / `1.1556(5.86)` | `0.0091` / `0.0008` / `0.0106` | `0.5461(+0.0037)` / `0.6219(+0.0653)` |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `tier1` | `2` / `49` | `0.9201(8.11)` / `1.0043(6.95)` / `1.0507(6.53)` / `1.0894(6.16)` | `n/a` | `insufficient_subgroup_companies` |
+| `ai_seq::us_sec_all_causal::fs_causal_ewma_ridge` | `h1` | `2` / `58` | `0.9247(8.66)` / `1.0280(7.03)` / `1.0765(6.53)` / `1.1229(6.16)` | `n/a` | `insufficient_subgroup_companies` |
+
+*Why `TB`-OOF `HGB AUC` exceeds `CS`-OOF `HGB AUC` (`§2.3`):* Inside `TB`-OOF, the auxiliary tree is evaluated on **same-calendar-month** rows of held-out blocks across companies, letting macro-only `cell46` annual IMF steps separate `TW` vs. `US` at `0.9165–0.9714` (vs. `0.7651–0.8095` on `CS`-OOF). The 3 AI pooled entries stay sharply lower (`0.5564–0.6219` `TB`-OOF; `0.4102–0.4970` `CS`-OOF).
+
+#### (d) `W1` Diagnostic 7 (`G1-25` `14 Yes / 10 No` Pre-Test Prior; `brier_score = None` per `Entry 314(4b)`)
+
+| Evaluation Mode (`n = 24`) | `TP` / `FP` / `TN` / `FN` | Accuracy | `MCC` | Fisher Exact Two-Sided `p` |
+|---|---|---|---|---|
+| `h1_only_het_bh` | `1` / `13` / `9` / `1` | `0.4167` | `-0.0510` | `1.0000` |
+| `h1_only_homo_bh` | `2` / `12` / `9` / `1` | `0.4583` | `+0.0639` | `1.0000` |
+| `any_active_view_het_bh` | `2` / `12` / `8` / `2` | `0.4167` | `-0.0756` | `1.0000` |
+| `any_active_view_homo_bh` | `3` / `11` / `8` / `2` | `0.4583` | `+0.0173` | `1.0000` |
+
+#### (e) `inner_cv_kind`: `"tb"` (Purged Time-Block) vs. `"cs"` (Company-Split) Forward Holdout (`Q1_18 h = 1`, `<= 2015-12` `n = 15,657` → `2016-01..2018-12` `n = 4,560`, `Entry 320(1)`)
+
+| Entry | `tb` `het` (`homo`) | `cs` `het` (`homo`) | `tb − cs` `het` (`homo`) | `tb` Selected (`n_p`, key hparams) | `cs` Selected (`n_p`, key hparams) |
+|---|---|---|---|---|---|
+| `cell46::joint_tw_us_primary::cell46_tanh_128` | `0.99405` (`0.96113`) | `0.90769` (`0.88292`) | **`+0.08636`** (`+0.07822`) | `8` (`1804`, `l2=0.1, τ_p=0.2, τ_f=0.5`) | `8` (`1804`, `l2=0.01, τ_p=0.3, τ_f=0.2`) |
+| `cell46_bp::pooled_non_price_shared::bp_fs_gated_linear` | `0.99133` (`0.94313`) | `0.99015` (`0.94374`) | **`+0.00119`** (`-0.00062`) | `2` (`10`, `l2=0.01, τ_p=0.1, τ_f=0.15`) | `4` (`16`, `l2=0.01, τ_p=0.2, τ_f=0.3`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge` | `1.06936` (`1.00617`) | `1.02080` (`0.97816`) | **`+0.04856`** (`+0.02801`) | `5` (`44`, `l2=100.0`) | `8` (`62`, `l2=1.0`) |
+| `ai_seq::pooled_all_causal_shared::fs_causal_residual_gru` | `1.06505` (`1.00421`) | `0.77962` (`0.81170`) | **`+0.28543`** (`+0.19252`) | `5` (`418`, `l2=0.01`) | `8` (`496`, `l2=0.01`) |
+
+*Recommendation:* Retain **`inner_cv_kind = "tb"`** (horizon-purged time-block inner CV). Company-split inner CV selected more features and weaker `L2` regularization because held-out companies shared calendar regimes, degrading forward `2016–2018` generalization sharply on both `cell46_tanh_128` (`-0.0864`) and `fs_causal_residual_gru` (`-0.2854`).
+
+---
+
+## 6. Verified Stage 6 Readiness & Completed Isolated `S1..S8` Dress Rehearsal (`HARD STOP` Before `freeze`)
+
+All Stage 6 execution prerequisites from `§1–§5` are now **implemented, unit-tested, and end-to-end rehearsed strictly inside an isolated temporary repository built solely from open `Q1_18` data** (`data_origin = "SIMULATED_TIME_SHIFTED_FROM_OPEN_Q1_18_ONLY"`, `month_shift_applied = +72`, `16` pretend train companies + `14` pretend locked-test companies, compact rehearsal optimization `inner_maxiter=6, outer_maxiter=14`; **production `STAGE6_FIT_PARAMETERS_V1` untouched**):
+
+1. **Completed fail-closed alignment, adapters, `2022-12` workspaces, & `S1..S8` orchestrator:** `stages/stage6_locked_test.py` (separate `aligned_locked_test/`, `n_q=128` CRPS, `ece_10_definition`, Option `1B` detail manifest hashing, corrected `dCor` fourth-root & `m95/w95` keys), `stages/stage6_tw_locked_detail_fetch.py` (`25/25` unit tests; `508` remaining breakdown events, `0` sent), `stages/stage6_model_adapters.py` (`_ensure_import_paths` spawn-stub guard), `3` separate `*_train_to_2022/` folders/files/tests (`Entry 316`), `stages/stage6_sequenced_opening.py` (one-quadrant-per-ledger-row guard, chained completion hashes, `_has_forbidden_dict_key` privacy check), and `run_data_pipeline.py` CLI wiring (`--stage stage6-tw-details` & `--stage stage6-sequenced`).
+2. **Isolated `S1..S8` Dress Rehearsal Results (`stage6_preopening_rehearsal_and_pai_q1_18_summary.json`):**
+   - Actions/steps executed (all exit `0`): `status -> freeze -> record-freeze -> S1_OPEN_Q2_18 -> S2_OPEN_Q4_18 -> S3_OPEN_Q3_18 -> S4_SCORE_2018_MODELS_ON_2023_ONWARD -> S5_OPEN_Q1_22_AND_FIT_2022_VARIANTS -> S6_OPEN_Q2_22 -> S7_OPEN_Q4_22 -> S8_OPEN_Q3_22`.
+   - `all_steps_complete_verified = True`, `next_step_after_s8 = None`, `failed_attempts_count = 0`, `ledger_data_rows_in_temp_repo = 9` (`S4` added `0`).
+   - `models_frozen_2018 = 20`, `models_refit_2022 = 20`, `verify_2018_identical_bytes = "20/20"`, `verify_2022_identical_bytes = "20/20"`, `distinct_artifact_dirs_verified = True`.
+   - `s7_comparisons_count = 32` (`s7_all_ok_and_row_keys_equal = True`), `s8_comparisons_count = 20` (`s8_all_ok_and_row_keys_equal = True`), `privacy_leaks_detected = 0`, `real_opening_ledger_untouched = True`, `requests_sent = 0`.
+3. **Final Pre-Run Gate (Waiting on Student per `Entry 318`):** All real seals remain **`100%` closed** (`opening_ledger.tsv = 10` lines, `aligned_locked_test/` and `stage6_locked_test/` do not exist, `0` HTTP requests). Awaiting explicit student confirmation of **(a)** green light to begin `freeze -> record-freeze -> S1..S8` (including the `~17`-minute `508`-request Option `1B` TWSE breakdown fetch inside `S1`), and **(b)** `inner_cv_kind = "tb"` (recommended by `§5.1(e)`).

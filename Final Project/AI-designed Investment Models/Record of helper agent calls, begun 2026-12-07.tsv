@@ -58,3 +58,8 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-20 13:46:56 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	ac267f815a19725d9	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Inventory model workspaces for Stage 6	description, effort, model, prompt, subagent_type
 2026-12-20 13:52:53 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a113bea0a202f002f	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Write TWSE locked-test detail fetcher	description, effort, model, prompt, subagent_type
 2026-12-20 13:56:00 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a72e10dd2483d776e	long-document-reader						high			
+2026-12-20 14:12:04 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a113bea0a202f002f	program-writer						high			
+2026-12-20 14:20:50 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a837503d0b2ed70e5	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Final fits follow CV procedure	description, effort, model, prompt, subagent_type
+2026-12-20 14:35:27 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a0622edf5f5b8093f	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Sequenced Stage 6 opening machine	description, effort, model, prompt, subagent_type
+2026-12-20 14:48:56 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a7eb8d0e53d2aa432	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Stage 6 dress-rehearsal project builder	description, effort, model, prompt, subagent_type
+2026-12-20 14:49:34 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	ac267f815a19725d9	many-files-reader						max			

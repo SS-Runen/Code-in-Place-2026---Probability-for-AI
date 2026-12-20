@@ -15,7 +15,7 @@ if str(PIPELINE_DIR) not in sys.path:
     sys.path.insert(0, str(PIPELINE_DIR))
 
 from core.fetch_guard import DEFAULT_MAX_BYTES_PER_RESPONSE, DEFAULT_MIN_FREE_DISK_GB
-from core.locks import WINDOW_END_MONTH, WINDOW_START_MONTH, validate_month_range
+from core.locks import WINDOW_END_MONTH, WINDOW_START_MONTH, LockViolationError, validate_month_range
 from core.paths import build_project_paths, find_repo_root
 from core.run_record import write_error_run_record
 from stages.gated_stages import GATED_STAGE_SPECS, run_gated_stage
@@ -36,6 +36,8 @@ from stages.stage4_scale_up import run_draw_samples_stage4, run_scale_up_fetch
 from stages.stage5_analyze_gaps import run_analyze_gaps
 from stages.stage5_evaluate_value import run_stage5_evaluate_value
 from stages.stage6_locked_test import run_score_locked_test
+from stages.stage6_sequenced_opening import run_open_and_score_stage6
+from stages.stage6_tw_locked_detail_fetch import format_counts_as_label_value_lines, run_fetch_locked_test_tw_corporate_action_details
 
 ALL_SEGMENTS = (
     "init-workspace",
@@ -111,6 +113,12 @@ def build_arg_parser(*, suppress_defaults=False):
     parser.add_argument("--locked-test-bookkeeping", action="store_true", default=_d(False), help="Stage 4 scale-up-fetch: run sealed locked_test_company price bookkeeping into raw/stage4_locked_test_prices/ (zero alignment or test evaluation).")
     parser.add_argument("--tw-test-mode", choices=("tw_test_a", "tw_test_b"), default=_d("tw_test_a"), help="TWSE locked-test bookkeeping mode: tw_test_a (all 263 feasible TW locked-test cos, prioritizing 223 TW-Test-B first) or tw_test_b (223 TW-Test-B sample only).")
     parser.add_argument("--us-locked-test-limit", type=int, default=_d(12), help="Max US locked_test_company entities to fetch from free Alpha Vantage daily budget per locked-test-bookkeeping run (0 to skip).")
+    parser.add_argument("--stage6-action", default=_d(""), help="Stage 6 sequenced-opening action (status, freeze, record-freeze, step, amend-freeze).")
+    parser.add_argument("--stage6-step", default=_d(""), help="Stage 6 sequenced-opening step id (e.g., S1_OPEN_Q2_18).")
+    parser.add_argument("--stage6-workers", type=int, default=_d(1), help="Bounded worker processes for Stage 6 sequenced opening (default: 1).")
+    parser.add_argument("--stage6-amend-reason", default=_d(""), help="Reason recorded in Stage 6 amend-freeze lock amendments.")
+    parser.add_argument("--authorized-by-log-entries", default=_d(""), help="Comma-separated decision-log entry numbers authorizing Stage 6 freeze/step/amend-freeze.")
+    parser.add_argument("--allow-tw-detail-fetch-remaining", action="store_true", default=_d(False), help="Stage 6 sequenced opening S1: proceed even if TWSE detail fetch stopped with events remaining.")
     return parser
 
 
@@ -170,6 +178,11 @@ def load_effective_config(args, *, explicit_cli_dests=None):
         "locked_test_bookkeeping": bool(args.locked_test_bookkeeping or cfg.get("locked_test_bookkeeping", False)),
         "tw_test_mode": str(pick("tw_test_mode", args.tw_test_mode, "tw_test_a")),
         "us_locked_test_limit": int(pick("us_locked_test_limit", args.us_locked_test_limit, 12)),
+        "stage6_action": str(pick("stage6_action", args.stage6_action, "")),
+        "stage6_step": str(pick("stage6_step", args.stage6_step, "")),
+        "stage6_workers": int(pick("stage6_workers", args.stage6_workers, 1)),
+        "stage6_amend_reason": str(pick("stage6_amend_reason", args.stage6_amend_reason, "")),
+        "allow_tw_detail_fetch_remaining": bool(args.allow_tw_detail_fetch_remaining or cfg.get("allow_tw_detail_fetch_remaining", False)),
         "pre_stage0_decisions": cfg.get("pre_stage0_decisions", {}),
         "frozen": bool(cfg.get("frozen", False)),
         "decisions": cfg.get("decisions", {}),
@@ -177,7 +190,11 @@ def load_effective_config(args, *, explicit_cli_dests=None):
         **({k: str(cfg[k]) for k in ("gate1_parameters_v1_sha256", "gate1_parameters_v2_sha256", "gate1_parameters_v3_sha256", "gate1_parameters_v4_sha256", "gate1_parameters_v5_sha256") if k in cfg}),
         "_config_file": str(Path(args.config).resolve()) if args.config else "",
         "_max_us_companies_explicit": ("max_us_companies" in (explicit_cli_dests or ())) or ("max_us_companies" in cfg),
-        "authorized_by_log_entries": cfg.get("authorized_by_log_entries", []),
+        "authorized_by_log_entries": (
+            args.authorized_by_log_entries
+            if (explicit_cli_dests is not None and "authorized_by_log_entries" in explicit_cli_dests)
+            else cfg.get("authorized_by_log_entries", args.authorized_by_log_entries if args.authorized_by_log_entries else [])
+        ),
     }
     validate_month_range(effective["start_month"], effective["end_month"])
     for non_neg_key in (
@@ -234,6 +251,20 @@ def dispatch_segment(segment_name, paths, config, argv, confirm_fn=None):
     if segment_name == "analyze-gaps":
         return run_analyze_gaps(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "score-locked-test":
+        st = str(config.get("stage", "")).strip().lower()
+        if st == "stage6-tw-details":
+            try:
+                res = run_fetch_locked_test_tw_corporate_action_details(paths, config, argv)
+            except LockViolationError as exc:
+                print(f"refused\t{exc}")
+                return 2
+            if not config.get("dry_run", False) and isinstance(res, dict):
+                for line in format_counts_as_label_value_lines(res):
+                    print(line)
+                return 1 if int(res.get("remaining", 0)) > 0 else 0
+            return 0
+        if st == "stage6-sequenced" or str(config.get("stage6_action") or "").strip():
+            return run_open_and_score_stage6(paths, config, argv)
         return run_score_locked_test(paths, config, argv, confirm_fn=confirm_fn)
     if segment_name == "verify-pipeline":
         return run_verify_pipeline(paths, config, argv)

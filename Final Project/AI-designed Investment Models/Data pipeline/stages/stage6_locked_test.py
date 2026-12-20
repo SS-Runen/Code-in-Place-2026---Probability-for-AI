@@ -27,6 +27,8 @@ from core.scoring import (
 from core.stage5_hazard_mitigation_diagnostics import (
     HOME_LEAK_RE,
     LOCKED_TEST_QUADRANTS,
+    MAX_TIER1_ROWS,
+    MAX_TIER2_ROWS,
     OPEN_QUADRANTS_ALL,
     _load_tsv_bounded,
     _parse_float_opt,
@@ -98,7 +100,8 @@ COMPANION_SCALE_HEAD = "homo_no_lag"
 DIAGNOSTIC_SCALE_HEADS = (PRIMARY_SCALE_HEAD, COMPANION_SCALE_HEAD, "het_mcap_only_no_lag")
 DEFAULT_STAGE6_ALIGN_SUBDIR = "aligned_locked_test"
 DEFAULT_STAGE6_OUT_SUBDIR = "stage6_locked_test"
-MAX_LOCKED_TIER1_ROWS = 80_000
+# Caps on the data lines of the two locked-test aligned tables (every line of the file is counted, before any filter). 278 companies times at most 325 months is 90,350 lines per table. The training-side tables read by `load_authorized_stage6_quadrant_rows` use the caps of the cross-validation loader (`MAX_TIER1_ROWS`, `MAX_TIER2_ROWS` of `core/stage5_hazard_mitigation_diagnostics.py`) instead: changed on 2026-12-20, because the training-side tier-2 table has more than 120,000 lines and every training-side `h1` load raised.
+MAX_LOCKED_TIER1_ROWS = 120_000
 MAX_LOCKED_TIER2_ROWS = 120_000
 MAX_DCOR_SUBSAMPLE = 2_000
 
@@ -160,7 +163,7 @@ def _load_lock_s05_override(pipeline_dir, side="train_company"):
 
 
 def _compute_distance_corr_bounded(x, y, *, seed=20261220, max_n=MAX_DCOR_SUBSAMPLE, np=None):
-    """Computes empirical distance correlation with a deterministic row cap (`max_n=2000`) keeping RAM bounded (< 32 MiB). Pure function."""
+    """Computes the sample distance correlation `dCor = sqrt(dCov^2 / sqrt(dVar_x * dVar_y))` (Szekely, Rizzo and Bakirov 2007; V-statistic form, value in [0, 1], unchanged when x or y is multiplied by a positive constant) with a deterministic row cap (`max_n=2000`) keeping RAM bounded. Returns 0.0 when `sqrt(dVar_x * dVar_y) <= 1e-15` and None below 5 finite pairs. Corrected on 2026-12-20: the earlier return value `sqrt(dCov^2) / sqrt(dVar_x * dVar_y)` was not scale-free. Pure function."""
     xa = np.asarray(x, dtype=np.float64).ravel()
     ya = np.asarray(y, dtype=np.float64).ravel()
     fin = np.isfinite(xa) & np.isfinite(ya)
@@ -187,7 +190,7 @@ def _compute_distance_corr_bounded(x, y, *, seed=20261220, max_n=MAX_DCOR_SUBSAM
     denom = math.sqrt(dvar_x * dvar_y)
     if denom <= 1e-15:
         return 0.0
-    return float(min(1.0, math.sqrt(dcov2) / denom))
+    return float(min(1.0, math.sqrt(dcov2 / denom)))
 
 
 def _compute_pit_ks_and_ece(pit_vals, np):
@@ -196,7 +199,7 @@ def _compute_pit_ks_and_ece(pit_vals, np):
     pv = np.clip(pv[np.isfinite(pv)], 0.0, 1.0)
     n = int(pv.size)
     if n < 2:
-        return {"ks_stat": None, "ece_10": None, "n": n}
+        return {"ks_stat": None, "ece_10": None, "ece_10_definition": "bin_weighted_ecdf_gap_at_upper_decile_edges", "n": n}
     ps = np.sort(pv)
     grid_hi = np.arange(1, n + 1, dtype=np.float64) / float(n)
     grid_lo = np.arange(0, n, dtype=np.float64) / float(n)
@@ -211,7 +214,7 @@ def _compute_pit_ks_and_ece(pit_vals, np):
             continue
         obs_cdf = float(np.mean(pv <= hi))
         ece += (cnt / float(n)) * abs(obs_cdf - hi)
-    return {"ks_stat": ks, "ece_10": float(ece), "n": n}
+    return {"ks_stat": ks, "ece_10": float(ece), "ece_10_definition": "bin_weighted_ecdf_gap_at_upper_decile_edges", "n": n}
 
 
 def _compute_crps_normal_and_student_t(y_m, mu_m, sig_m, nu_m, y_z_pos, mu_z_pos, sig_z_pos, *, np, sp_stats):
@@ -228,7 +231,7 @@ def _compute_crps_normal_and_student_t(y_m, mu_m, sig_m, nu_m, y_z_pos, mu_z_pos
     sm_a = np.maximum(np.asarray(sig_m, dtype=np.float64).ravel(), 1e-8)
     if ym_a.size > 0:
         # Exact identity CRPS(F, y) = E|X - y| - 0.5 * E|X - X'| for Student-t(df > 1) via quantile midpoint grid (bounded RAM)
-        n_q = 64
+        n_q = 128
         u_grid = (np.arange(n_q, dtype=np.float64) + 0.5) / float(n_q)
         q_std = sp_stats.t.ppf(u_grid, df=float(nu_m))
         q_sorted = np.sort(q_std)
@@ -456,10 +459,11 @@ def compute_pai_secondary_diagnostics(
     # 6. W6 Subgroup fairness & prediction leakage parity
     tw_d = (subgroup_delta_vs_null or {}).get("tw")
     us_d = (subgroup_delta_vs_null or {}).get("us")
-    m95_tw = (cal_pit_het or {}).get("tw_m95")
-    m95_us = (cal_pit_het or {}).get("us_m95")
-    w95_tw = (cal_pit_het or {}).get("tw_w95")
-    w95_us = (cal_pit_het or {}).get("us_w95")
+    # Keys as `compute_fast_pit_coverages_50_90_95` returns them (corrected on 2026-12-20: the earlier lookups `tw_m95`, `us_m95`, `tw_w95`, `us_w95` named keys that do not exist, so the two differences below were always None).
+    m95_tw = (cal_pit_het or {}).get("m95_tw")
+    m95_us = (cal_pit_het or {}).get("m95_us")
+    w95_tw = (cal_pit_het or {}).get("w95_tw")
+    w95_us = (cal_pit_het or {}).get("w95_us")
     fairness = {
         "abs_delta_ipw_tw_minus_us": abs(float(tw_d) - float(us_d)) if (tw_d is not None and us_d is not None) else None,
         "abs_m95_tw_minus_us": abs(float(m95_tw) - float(m95_us)) if (m95_tw is not None and m95_us is not None) else None,
@@ -517,6 +521,32 @@ def _build_month_block_fold_scores(cos_sorted, entity_ids, months_str, score_arr
         b_ms = np.array([sum(by_c[c]) / float(len(by_c[c])) for c in b_cos], dtype=np.float64)
         out_fs.append(float(np.sum(b_ws * b_ms)))
     return out_fs if len(out_fs) >= 2 else []
+
+
+def _build_month_series_index(row_co_idx, months_str, w_vec_3a, n_cos, np):
+    """Builds, once per scoring call, the index that `_month_series_ipw_scores` needs: the sorted calendar months of the evaluation rows, and per (month, company) pair that has at least one row its month position, its Option 3a company weight and its row count. Memory is linear in the number of rows. Pure function."""
+    u_months = sorted({str(m) for m in months_str})
+    m_to_idx = {m: i for i, m in enumerate(u_months)}
+    row_month_idx = np.array([m_to_idx[str(m)] for m in months_str], dtype=np.int64)
+    u_pair, row_pair_idx = np.unique(row_month_idx * int(n_cos) + np.asarray(row_co_idx, dtype=np.int64), return_inverse=True)
+    pair_month_idx = u_pair // int(n_cos)
+    pair_weight = np.asarray(w_vec_3a, dtype=np.float64)[u_pair % int(n_cos)]
+    return {
+        "months": u_months,
+        "row_pair_idx": row_pair_idx,
+        "pair_row_counts": np.bincount(row_pair_idx, minlength=int(u_pair.size)).astype(np.float64),
+        "pair_month_idx": pair_month_idx,
+        "pair_weight": pair_weight,
+        "month_weight_sums": np.bincount(pair_month_idx, weights=pair_weight, minlength=len(u_months)),
+        "month_company_counts": np.bincount(pair_month_idx, minlength=len(u_months)),
+    }
+
+
+def _month_series_ipw_scores(month_index, row_score_vec, np):
+    """Returns, per calendar month of `month_index["months"]`, the weighted mean over the companies that have a row in that month of that row's value in `row_score_vec` (the mean of the rows, should a company have several in one month), with the Option 3a company weights renormalised inside the month. Pure function."""
+    pair_mean = np.bincount(month_index["row_pair_idx"], weights=np.asarray(row_score_vec, dtype=np.float64), minlength=int(month_index["pair_row_counts"].size)) / month_index["pair_row_counts"]
+    month_sum = np.bincount(month_index["pair_month_idx"], weights=month_index["pair_weight"] * pair_mean, minlength=len(month_index["months"]))
+    return [float(x) for x in (month_sum / month_index["month_weight_sums"])]
 
 
 def build_frozen_scale_covariate_matrices(train_rows, eval_rows, np, sp_stats):
@@ -608,7 +638,10 @@ def score_frozen_predictions_stage6(
     tw_test_subset="tw_test_a",
     seed=20261220,
 ):
-    """Shared canonical Stage 6 scoring engine applying Option 2A (D4c het, homo_no_lag, het_mcap_only_no_lag), Option 3a + 3b IPW weights, Kish n_eff Power tag, W5_2004 extrapolation stats, and PAI W1-W6 secondary diagnostics. Pure function."""
+    """Shared canonical Stage 6 scoring engine applying Option 2A (D4c het, homo_no_lag, het_mcap_only_no_lag), Option 3a + 3b IPW weights, Kish n_eff Power tag, W5_2004 extrapolation stats, and PAI W1-W6 secondary diagnostics. Pure function.
+
+    Every head of `scale_heads` carries two null references, both of a constant-mean predictor fitted on the calibration targets: `null_ref_*` uses the head's own scale model (for the two `het` heads: scale from the same covariates as the head), and `intercept_only_null_*` (added on 2026-12-20) uses the constant scale of `homo_no_lag` for every head, which is the null of the cross-validation on training data; for the head `homo_no_lag` the two are the same. `month_series` (added on 2026-12-20) holds, per calendar month of the evaluation rows, the Option 3a weighted mean over the companies with a row in that month (weights renormalised inside the month) of the joint log10 density of the model (`ipw_score`), of the head's own null (`null_ref_ipw_score`) and of the intercept-only null (`intercept_only_null_ipw_score`), and the number of companies of the month (`n_companies`); it holds no company identifier.
+    """
     np, sp_stats, _, _ = _require_scientific_stack()
     if cal_m_tr is None:
         raise ValueError("cal_m_tr is required for exact Stage 6 training-target null baseline")
@@ -725,6 +758,14 @@ def score_frozen_predictions_stage6(
             ("het_mcap_only_no_lag", sc_mcap["het_joint_log10"], sc_mcap["het_m_log10"], sc_mcap["het_w_log10"], sc_mcap["pit_m_het"], sc_mcap["pit_w_het"], sc_mcap["pred_w_mean_het"], sc_null_mcap["het_joint_log10"])
         )
 
+    # Intercept-only null (constant mean, constant scale): the same per-row vector for every head.
+    n0_vec = sc_null["homo_joint_log10"]
+    nb0 = np.bincount(row_co_idx, weights=n0_vec, minlength=n_cos) / co_counts
+    fs_n0 = _build_month_block_fold_scores(cos_sorted, eids, months_s, n0_vec, dp_3a, np)
+    nb0_map = {c: float(nb0[i]) for i, c in enumerate(cos_sorted)}
+    month_index = _build_month_series_index(row_co_idx, months_s, w_vec_3a, n_cos, np)
+    month_series_null0 = _month_series_ipw_scores(month_index, n0_vec, np)
+
     for sh_name, j_vec, m_vec, w_vec, pm_pit, pw_pit, pw_mean, nj_vec in head_specs:
         cj = np.bincount(row_co_idx, weights=j_vec, minlength=n_cos) / co_counts
         cm = np.bincount(row_co_idx, weights=m_vec, minlength=n_cos) / co_counts
@@ -749,6 +790,7 @@ def score_frozen_predictions_stage6(
         co_map = {c: float(cj[i]) for i, c in enumerate(cos_sorted)}
         nb_map = {c: float(nb[i]) for i, c in enumerate(cos_sorted)}
         vs_null = compute_paired_comparison_with_confidence(co_map, nb_map, fs_m, fs_n, dp_3a) if (fs_m and fs_n) else None
+        vs_null0 = compute_paired_comparison_with_confidence(co_map, nb0_map, fs_m, fs_n0, dp_3a) if (fs_m and fs_n0) else None
         scale_summaries[sh_name] = {
             "ipw_score_option3a": float(np.sum(wn_3a * cj)),
             "ipw_score_option3b": float(np.sum(wn_3b * cj)),
@@ -765,6 +807,16 @@ def score_frozen_predictions_stage6(
             "company_score_vec": [float(x) for x in cj],
             "draw_prob_vec_3a": [float(dp_3a[c]) for c in cos_sorted],
             "month_block_ipw_scores": [float(x) for x in fs_m],
+            "intercept_only_null_ipw_score_option3a": float(np.sum(wn_3a * nb0)),
+            "delta_vs_intercept_only_null": float(np.sum(wn_3a * (cj - nb0))),
+            "vs_intercept_only_null_paired": vs_null0,
+            "month_series": {
+                "months": list(month_index["months"]),
+                "ipw_score": _month_series_ipw_scores(month_index, j_vec, np),
+                "null_ref_ipw_score": _month_series_ipw_scores(month_index, nj_vec, np),
+                "intercept_only_null_ipw_score": list(month_series_null0),
+                "n_companies": [int(x) for x in month_index["month_company_counts"]],
+            },
         }
 
     m_ae = np.bincount(row_co_idx, weights=100.0 * np.abs(m_te - pm_a), minlength=n_cos) / co_counts
@@ -1328,6 +1380,10 @@ def align_locked_test_entries(paths, config, argv, *, horizons=ACTIVE_HORIZONS_V
                     manifest_paths.append(p)
         else:
             manifest_paths.extend(p for p in sealed_tw_dir.glob(f"{sym}_*.json") if p.is_file())
+    tw_tauu_det_files = sorted(p for p in tw_tauu_det_dir.glob("*.json") if p.is_file()) if tw_tauu_det_dir.is_dir() else []
+    tw_twt49u_det_files = sorted(p for p in tw_twt49u_det_dir.glob("*.json") if p.is_file()) if tw_twt49u_det_dir.is_dir() else []
+    manifest_paths.extend(tw_tauu_det_files)
+    manifest_paths.extend(tw_twt49u_det_files)
     unique_m = sorted({p.resolve() for p in manifest_paths}, key=lambda p: p.relative_to(paths["repo_root"]).as_posix())
     m_rows = [{"relative_path": p.relative_to(paths["repo_root"]).as_posix(), "bytes": str(p.stat().st_size), "sha256": sha256_file(p)} for p in unique_m]
 
@@ -1341,7 +1397,9 @@ def align_locked_test_entries(paths, config, argv, *, horizons=ACTIVE_HORIZONS_V
         "train_company_overlap_count": 0,
         "tw_detail_dirs_present": {
             "twse_twt49u_detail_locked": tw_twt49u_det_dir.is_dir(),
+            "twse_twt49u_detail_locked_file_count": len(tw_twt49u_det_files),
             "twse_twtauu_detail_locked": tw_tauu_det_dir.is_dir(),
+            "twse_twtauu_detail_locked_file_count": len(tw_tauu_det_files),
         },
         "tw_mi_index_months_loaded": mi_months_loaded,
         "tw_bwibbu_months_loaded": bwibbu_months_loaded,
@@ -1429,7 +1487,10 @@ def load_authorized_stage6_quadrant_rows(paths, quadrant_key, view_key, *, tw_te
     if not src_p.is_file():
         raise FileNotFoundError(f"Aligned source table not found: {src_p.name}")
 
-    max_rows = MAX_LOCKED_TIER1_ROWS if view_key == "tier1" else MAX_LOCKED_TIER2_ROWS
+    if req_side == "train_company":
+        max_rows = MAX_TIER1_ROWS if view_key == "tier1" else MAX_TIER2_ROWS
+    else:
+        max_rows = MAX_LOCKED_TIER1_ROWS if view_key == "tier1" else MAX_LOCKED_TIER2_ROWS
     rows_out = []
     with open(src_p, encoding="utf-8", newline="") as fh:
         for idx, raw in enumerate(csv.DictReader(fh, delimiter="\t"), start=1):

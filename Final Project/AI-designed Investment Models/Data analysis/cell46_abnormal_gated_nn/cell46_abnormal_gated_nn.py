@@ -170,6 +170,23 @@ ANNUAL_COUNTRY_IMF_FINGERPRINT_COLS = frozenset({
     "imf_gdp_per_capita_yoy_pct",
 })
 
+# The ONE table of comparable variants: `run_comparable_variant_suite` (cross-validation) and `load_cell46_training_inputs_of_authorized_quadrant` (frozen fit) both read it through `resolve_comparable_variant_specs`.
+# Each tuple: (variant_name, feature set, market_subset, which views the suite runs, loss_mode, gate_input_mode, tail_mode, name of the suite switch that includes the variant or None for always).
+# Feature sets: "joint", "us_adapted", and the same without the negative-control column NEGATIVE_CONTROL_C1_COL ("joint_without_c1", "us_adapted_without_c1").
+COMPARABLE_VARIANT_SPECS = (
+    ("joint_tw_us_primary", "joint", "ALL", "views", "option2a_mle", "pre_softsign_z", "gaussian", None),
+    ("us_adapted_primary", "us_adapted", "US", "views", "option2a_mle", "pre_softsign_z", "gaussian", None),
+    ("us_only_shared_features_control", "joint", "US", "ablation_views", "option2a_mle", "pre_softsign_z", "gaussian", None),
+    ("joint_tw_us_without_c1", "joint_without_c1", "ALL", "ablation_views", "option2a_mle", "pre_softsign_z", "gaussian", "include_c1_ablation"),
+    ("us_adapted_without_c1", "us_adapted_without_c1", "US", "ablation_views", "option2a_mle", "pre_softsign_z", "gaussian", "include_c1_ablation"),
+    ("joint_tw_us_gaussian_mse_ablation", "joint", "ALL", "ablation_views", "gaussian_mse", "pre_softsign_z", "gaussian", "include_loss_ablation"),
+    ("joint_tw_us_post_softsign_gaussian_ablation", "joint", "ALL", "ablation_views", "option2a_mle", "locked_post_softsign", "gaussian", "include_normality_ablation"),
+    ("joint_tw_us_empirical_rank_ablation", "joint", "ALL", "ablation_views", "option2a_mle", "pre_softsign_z", "empirical_rank", "include_normality_ablation"),
+)
+# Quadrants whose rows a frozen fit may train on (pre-cutoff rows of training companies); every other quadrant is refused before any file is opened.
+FROZEN_FIT_TRAINING_QUADRANTS = ("Q1_18", "Q1_22")
+VIEW_KEY_TO_TIER_AND_HORIZON = {"tier1": ("tier1", 0), "h1": ("tier2", 1)}
+
 DEFAULT_ABNORMAL_TAIL_P_GRID = (0.05, 0.20, 0.30)
 DEFAULT_ABNORMAL_PROP_GRID = (0.15, 0.20, 0.30, 0.50)
 DEFAULT_L2_WEIGHT_DECAY_GRID = (1e-2, 1e-1, 1.0)
@@ -1693,6 +1710,7 @@ def fit_predict_candidate_fold_with_inner_cv(
             "inner_cv_best_score": float(best_score) if best_score > -1e17 else None,
             "outer_gate_trigger_rate": 0.0,
             "attr": None,
+            "n_inner_splits": int(len(inner_splits)),
         }
 
     # Abnormal-value gated neural network / gated linear inner-CV over (tau_p, tau_frac, l2_weight_decay)
@@ -1857,6 +1875,7 @@ def fit_predict_candidate_fold_with_inner_cv(
         "inner_cv_best_score": float(best_score) if best_score > -1e17 else None,
         "outer_gate_trigger_rate": float(pred_te["gate"]["trigger_rate"]),
         "attr": attr,
+        "n_inner_splits": int(len(inner_splits)),
     }
 
 
@@ -2544,6 +2563,39 @@ def evaluate_candidate_across_horizons(
     return report
 
 
+def resolve_comparable_variant_specs(
+    *,
+    joint_features=DEFAULT_JOINT_TW_US_FEATURES,
+    us_adapted_features=DEFAULT_US_ADAPTED_FEATURES,
+    views=DEFAULT_VIEWS,
+    ablation_views=("h1",),
+    include_c1_ablation=True,
+    include_normality_ablation=True,
+    include_loss_ablation=True,
+):
+    """Turns `COMPARABLE_VARIANT_SPECS` into the list of `(variant_name, feature columns, market_subset, views, loss_mode, gate_input_mode, tail_mode)` for the given feature lists, views and switches, in the order of the table. A variant whose switch is off is left out; a variant "without C1" is left out when removing `NEGATIVE_CONTROL_C1_COL` leaves no column or removes none. Pure function."""
+    j_cols = tuple(joint_features)
+    u_cols = tuple(us_adapted_features)
+    feature_sets = {
+        "joint": j_cols,
+        "us_adapted": u_cols,
+        "joint_without_c1": tuple(c for c in j_cols if c != NEGATIVE_CONTROL_C1_COL),
+        "us_adapted_without_c1": tuple(c for c in u_cols if c != NEGATIVE_CONTROL_C1_COL),
+    }
+    full_set_of = {"joint_without_c1": "joint", "us_adapted_without_c1": "us_adapted"}
+    switches = {"include_c1_ablation": bool(include_c1_ablation), "include_normality_ablation": bool(include_normality_ablation), "include_loss_ablation": bool(include_loss_ablation)}
+    view_sets = {"views": views, "ablation_views": ablation_views}
+    out = []
+    for v_name, f_key, v_mkt, v_views_key, v_loss, v_gate_in, v_tail, v_switch in COMPARABLE_VARIANT_SPECS:
+        if v_switch is not None and not switches[v_switch]:
+            continue
+        v_cols = feature_sets[f_key]
+        if f_key in full_set_of and not (v_cols and len(v_cols) < len(feature_sets[full_set_of[f_key]])):
+            continue
+        out.append((v_name, v_cols, v_mkt, view_sets[v_views_key], v_loss, v_gate_in, v_tail))
+    return out
+
+
 def _cell46_variant_worker(task):
     """Worker evaluating one Cell 46 variant with single-threaded BLAS pinned cleanly."""
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -2602,23 +2654,11 @@ def run_comparable_variant_suite(
 
     j_cols = tuple(joint_features)
     u_cols = tuple(us_adapted_features)
-    j_no_c1 = tuple(c for c in j_cols if c != NEGATIVE_CONTROL_C1_COL)
-    u_no_c1 = tuple(c for c in u_cols if c != NEGATIVE_CONTROL_C1_COL)
 
-    variants_spec = [
-        ("joint_tw_us_primary", j_cols, "ALL", views, "option2a_mle", "pre_softsign_z", "gaussian"),
-        ("us_adapted_primary", u_cols, "US", views, "option2a_mle", "pre_softsign_z", "gaussian"),
-        ("us_only_shared_features_control", j_cols, "US", ablation_views, "option2a_mle", "pre_softsign_z", "gaussian"),
-    ]
-    if include_c1_ablation and j_no_c1 and len(j_no_c1) < len(j_cols):
-        variants_spec.append(("joint_tw_us_without_c1", j_no_c1, "ALL", ablation_views, "option2a_mle", "pre_softsign_z", "gaussian"))
-    if include_c1_ablation and u_no_c1 and len(u_no_c1) < len(u_cols):
-        variants_spec.append(("us_adapted_without_c1", u_no_c1, "US", ablation_views, "option2a_mle", "pre_softsign_z", "gaussian"))
-    if include_loss_ablation:
-        variants_spec.append(("joint_tw_us_gaussian_mse_ablation", j_cols, "ALL", ablation_views, "gaussian_mse", "pre_softsign_z", "gaussian"))
-    if include_normality_ablation:
-        variants_spec.append(("joint_tw_us_post_softsign_gaussian_ablation", j_cols, "ALL", ablation_views, "option2a_mle", "locked_post_softsign", "gaussian"))
-        variants_spec.append(("joint_tw_us_empirical_rank_ablation", j_cols, "ALL", ablation_views, "option2a_mle", "pre_softsign_z", "empirical_rank"))
+    variants_spec = resolve_comparable_variant_specs(
+        joint_features=j_cols, us_adapted_features=u_cols, views=views, ablation_views=ablation_views,
+        include_c1_ablation=include_c1_ablation, include_normality_ablation=include_normality_ablation, include_loss_ablation=include_loss_ablation,
+    )
 
     n_workers = max(1, min(8, int(max_workers)))
     tasks = []
@@ -2890,6 +2930,15 @@ def run_self_test():
     }
 
 
+def _refuse_training_rows_after_cutoff(train_rows, cutoff_month):
+    """Raises LockViolationError when a training row's month, buy month or sell month lies after `cutoff_month` (months compare as `YYYY-MM` text). Pure function."""
+    cm = str(cutoff_month)
+    for idx, r in enumerate(train_rows):
+        last_m = max(str(r.get("sell_month") or ""), str(r.get("month") or ""), str(r.get("buy_month") or ""))
+        if last_m > cm:
+            raise LockViolationError(f"Refused: training row at position {idx} has month {last_m} after cutoff_month {cm}")
+
+
 def fit_frozen_cell46_model(
     train_rows,
     macro_series_by_eco,
@@ -2910,9 +2959,30 @@ def fit_frozen_cell46_model(
     inner_maxiter=35,
     use_oof_residual_calibration=True,
     seed=20261219,
+    hparam_selection="fixed",
+    inner_cv_kind="tb",
+    is_refit_variant=False,
+    tau_p_grid=DEFAULT_ABNORMAL_TAIL_P_GRID,
+    tau_frac_grid=DEFAULT_ABNORMAL_PROP_GRID,
+    l2_grid=DEFAULT_L2_WEIGHT_DECAY_GRID,
+    plain_ridge_l2_grid=DEFAULT_PLAIN_RIDGE_L2_GRID,
 ):
-    """Fits a single frozen Cell 46 model artifact (locked W5_2004 stats, transforms, model weights, Student-t df, purged-TB OOF calibration residuals) for future transfer/locked-test evaluation. Pure function."""
+    """Fits a single frozen Cell 46 model artifact (locked W5_2004 stats, transforms, model weights, Student-t df, purged-TB OOF calibration residuals) for future transfer/locked-test evaluation. Pure function.
+
+    `hparam_selection="fixed"`: the hyperparameters are the arguments `tau_p`, `tau_frac`, `l2_weight_decay` (for `plain_ridge` the ridge lambda is `l2_weight_decay`); no search runs; the Student-t degrees of freedom are estimated on centred `m`; the calibration residuals come from a purged time-block out-of-fold loop at those fixed values.
+    `hparam_selection="inner_cv"`: the fit follows the procedure of the cross-validation driver `evaluate_candidate_dual_cv_on_view` for outer fold index 0, with all `train_rows` as the training fold: degrees of freedom on raw `m`, then `fit_predict_candidate_fold_with_inner_cv` (the function the driver calls) with inner splits of kind `inner_cv_kind` (`"tb"` purged time blocks, `"cs"` company-disjoint), the grids `tau_p_grid`, `tau_frac_grid`, `l2_grid`, `plain_ridge_l2_grid`, inner fits at `inner_maxiter` with seeds `seed + k`, one refit at `outer_maxiter` with seed `seed`. The calibration residuals are the inner out-of-fold residuals of the winning configuration. `tau_p`, `tau_frac` and `l2_weight_decay` are not used in this mode. Every training row must lie at or before `cutoff_month` (any month of the form YYYY-MM); a later row is refused.
+    """
     np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    if hparam_selection not in ("fixed", "inner_cv"):
+        raise ValueError(f"Unknown hparam_selection {hparam_selection!r}; expected 'fixed' or 'inner_cv'")
+    if inner_cv_kind not in ("tb", "cs"):
+        raise ValueError(f"Unknown inner_cv_kind {inner_cv_kind!r}; expected 'tb' or 'cs'")
+    if hparam_selection == "fixed" and inner_cv_kind != "tb":
+        raise ValueError("Refused: hparam_selection='fixed' builds its calibration splits as purged time blocks only; inner_cv_kind must be 'tb'")
+    if hparam_selection == "inner_cv":
+        if not use_oof_residual_calibration:
+            raise ValueError("Refused: hparam_selection='inner_cv' always uses the inner out-of-fold residuals of the winning configuration; use_oof_residual_calibration=False contradicts it")
+        _refuse_training_rows_after_cutoff(train_rows, cutoff_month)
     cols = validate_candidate_feature_list(feature_columns, pooled_cross_market=pooled_cross_market)
     macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
     within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
@@ -2925,6 +2995,40 @@ def fit_frozen_cell46_model(
     w_tr = np.array([float(r["w_gap"]) for r in train_rows], dtype=np.float64)
     pos_m = np.isfinite(w_tr) & (w_tr > 0.0)
     z_tr = np.where(pos_m, np.log(np.where(pos_m, w_tr, 1.0)), 0.0)
+    n_all = len(train_rows)
+
+    if hparam_selection == "inner_cv":
+        df_m = float(_estimate_fold_student_t_df(m_tr))
+        fold_fit = fit_predict_candidate_fold_with_inner_cv(
+            pre, list(train_rows), m_tr, w_tr,
+            cv_kind=inner_cv_kind, fixed_m_df=df_m, topology=topology, loss_mode=loss_mode,
+            gate_input_mode=gate_input_mode, tail_mode=tail_mode,
+            tau_p_grid=tau_p_grid, tau_frac_grid=tau_frac_grid, l2_grid=l2_grid, plain_ridge_l2_grid=plain_ridge_l2_grid,
+            hidden2=hidden2, inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, seed=int(seed),
+            np=np, sp_stats=sp_stats, sp_opt=sp_opt,
+        )
+        fit_obj = fold_fit["model"]
+        cal_idx = np.asarray(fold_fit["cal_idx"], dtype=np.int64)
+        return {
+            "model_id": MODEL_ID, "topology": str(topology), "feature_columns": list(cols),
+            "cutoff_month": str(cutoff_month), "pooled_cross_market": bool(pooled_cross_market),
+            "loss_mode": str(loss_mode), "gate_input_mode": str(gate_input_mode), "tail_mode": str(tail_mode),
+            "win_prep": {"fixed_by_rule": win_prep["fixed_by_rule"]}, "global_series_by_col": global_series_by_col,
+            "within_macro_cols": list(within_macro_cols),
+            "train_rows_ref": list(train_rows), "cal_rows_ref": [train_rows[int(k)] for k in cal_idx],
+            "fit_obj": fit_obj, "fixed_m_df": df_m,
+            "n_params": int(fit_obj.get("n_params", 0) if isinstance(fit_obj, dict) else 0),
+            "df_eff": float(fit_obj.get("df_eff", fit_obj.get("n_params", 0)) if isinstance(fit_obj, dict) else 0.0),
+            "cal_r_m": fold_fit["r_m_cal"], "cal_r_z_pos": fold_fit["r_z_cal_pos"], "cal_pos_mask": fold_fit["pos_cal_mask"], "cal_w_tr": w_tr[cal_idx], "cal_m_tr": m_tr[cal_idx],
+            "calibration_residual_mode": f"inner_{inner_cv_kind}_oof_of_winning_configuration" if fold_fit["used_oof_cal"] else "in_sample_of_refit_fallback_fewer_than_5_positive_inner_oof_rows",
+            "is_refit_variant": bool(is_refit_variant),
+            "best_hparams": dict(fold_fit["best_hparams"]),
+            "hparam_selection_mode": "inner_cv_same_function_as_cv_driver", "inner_cv_kind": str(inner_cv_kind),
+            "n_inner_splits": int(fold_fit["n_inner_splits"]), "inner_cv_best_score": fold_fit["inner_cv_best_score"],
+            "cal_idx": cal_idx,
+            "calibration_row_coverage": float(cal_idx.size) / float(max(n_all, 1)),
+        }
+
     df_m = float(_estimate_fold_student_t_df(m_tr - float(np.mean(m_tr))))
     X_tail_tr = pre["X_tail_z_tr"] if gate_input_mode == "pre_softsign_z" else pre["X_metrics_tr"]
     if topology == "plain_ridge":
@@ -2945,9 +3049,12 @@ def fit_frozen_cell46_model(
         rz_in = z_tr[pos_m] - pr["pred_z"][pos_m]
 
     rm, rz, cal_pos_mask, cal_w_tr, cal_m_tr, cal_rows_ref = rm_in, rz_in, pos_m, w_tr, m_tr, list(train_rows)
+    cal_idx = np.arange(n_all, dtype=np.int64)
+    n_fixed_splits = 0
     cal_mode = "in_sample_fallback_small_n" if use_oof_residual_calibration else "in_sample_disabled"
     if use_oof_residual_calibration and len(train_rows) >= 40:
         in_splits = _build_inner_cv_splits(train_rows, w_tr, "tb", min_train_rows=12, np=np)
+        n_fixed_splits = int(len(in_splits))
         if len(in_splits) >= 2:
             oof_m = np.full(len(train_rows), np.nan, dtype=np.float64)
             oof_z = np.full(len(train_rows), np.nan, dtype=np.float64)
@@ -2984,12 +3091,13 @@ def fit_frozen_cell46_model(
                 cal_w_tr = w_tr[ci]
                 cal_m_tr = m_tr[ci]
                 cal_rows_ref = [train_rows[int(k)] for k in ci]
+                cal_idx = np.asarray(ci, dtype=np.int64)
                 cal_mode = "purged_tb_oof"
     return {
         "model_id": MODEL_ID, "topology": str(topology), "feature_columns": list(cols),
         "cutoff_month": str(cutoff_month), "pooled_cross_market": bool(pooled_cross_market),
         "loss_mode": str(loss_mode), "gate_input_mode": str(gate_input_mode), "tail_mode": str(tail_mode),
-        "win_prep": win_prep, "global_series_by_col": global_series_by_col,
+        "win_prep": {"fixed_by_rule": win_prep["fixed_by_rule"]}, "global_series_by_col": global_series_by_col,
         "within_macro_cols": list(within_macro_cols),
         "train_rows_ref": list(train_rows), "cal_rows_ref": cal_rows_ref,
         "fit_obj": fit_obj, "fixed_m_df": df_m,
@@ -2997,27 +3105,17 @@ def fit_frozen_cell46_model(
         "df_eff": float(fit_obj.get("df_eff", fit_obj.get("n_params", 0)) if isinstance(fit_obj, dict) else 0.0),
         "cal_r_m": rm, "cal_r_z_pos": rz, "cal_pos_mask": cal_pos_mask, "cal_w_tr": cal_w_tr, "cal_m_tr": cal_m_tr,
         "calibration_residual_mode": cal_mode,
-        "is_refit_variant": False,
+        "is_refit_variant": bool(is_refit_variant),
         "best_hparams": {"tau_p": float(tau_p), "tau_frac": float(tau_frac), "l2_weight_decay": float(l2_weight_decay)},
+        "hparam_selection_mode": "fixed_arguments", "inner_cv_kind": "tb",
+        "n_inner_splits": n_fixed_splits, "inner_cv_best_score": None,
+        "cal_idx": cal_idx,
+        "calibration_row_coverage": float(cal_idx.size) / float(max(n_all, 1)),
     }
 
 
-def score_frozen_cell46_model_on_rows(
-    frozen_model,
-    eval_rows,
-    entity_master_rows,
-    *,
-    eval_quadrant="Q4_18",
-    view_key="h1",
-    feasible_pool_overrides=None,
-    option3b_overrides=None,
-    tw_test_subset="tw_test_a",
-    is_refit_variant=None,
-    include_pai_diagnostics=True,
-    seed=20261220,
-):
-    """Scores a frozen Cell 46 model strictly forward on `eval_rows` using frozen training-cutoff W5_2004 scalers and Stage 6 canonical Option 2A + PAI W1-W6 diagnostics. Pure function."""
-    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+def predict_frozen_cell46_model_on_rows(frozen_model, eval_rows):
+    """Predicts `(pred_m, pred_z = pred ln w)` for `eval_rows` (one value per row, in row order) from a frozen Cell 46 model, using only the frozen training-cutoff scalers and fitted weights. The ONE prediction path: `score_frozen_cell46_model_on_rows` calls it. `gate_trigger_mask` is a boolean array, one value per evaluation row, True where the abnormal gate fired for the row (the `row_triggered` mask of `compute_abnormal_gate_mask`, whose mean the cross-validation driver reports as the gate trigger rate); it is None for `plain_ridge`, which has no gate. Also returns what the scorer needs next (`n_params`, `df_eff`, `feature_names`, `X_metrics_te`, `obs_mask_te`). Pure function."""
     np, sp_stats, _, _ = _require_scientific_stack()
     cols = tuple(frozen_model["feature_columns"])
     tr_rows = frozen_model["train_rows_ref"]
@@ -3048,6 +3146,7 @@ def score_frozen_cell46_model_on_rows(
             df_eff = 2.0 * (df_one + 1.0)
         else:
             df_eff = 2.0
+        gate_mask = None
     else:
         X_tail_te = pre["X_tail_z_te"] if frozen_model.get("gate_input_mode", "pre_softsign_z") == "pre_softsign_z" else pre["X_metrics_te"]
         pr = predict_abnormal_gated_nn(
@@ -3058,14 +3157,43 @@ def score_frozen_cell46_model_on_rows(
         pm_te, pz_te = pr["pred_m"], pr["pred_z"]
         n_par = int(frozen_model["fit_obj"].get("n_params", 0))
         df_eff = float(n_par)
+        gate_mask = np.asarray(pr["gate"]["row_triggered"], dtype=bool)
+    return {"pred_m": pm_te, "pred_z": pz_te, "gate_trigger_mask": gate_mask, "n_params": n_par, "df_eff": df_eff, "feature_names": cols, "X_metrics_te": pre["X_metrics_te"], "X_extrap_z_te": pre["X_tail_z_te"], "obs_mask_te": pre["obs_mask_te"]}
+
+
+def score_frozen_cell46_model_on_rows(
+    frozen_model,
+    eval_rows,
+    entity_master_rows,
+    *,
+    eval_quadrant="Q4_18",
+    view_key="h1",
+    feasible_pool_overrides=None,
+    option3b_overrides=None,
+    tw_test_subset="tw_test_a",
+    is_refit_variant=None,
+    include_pai_diagnostics=True,
+    seed=20261220,
+    entry_id=None,
+    complexity_rank=None,
+):
+    """Scores a frozen Cell 46 model strictly forward on `eval_rows` using frozen training-cutoff W5_2004 scalers and Stage 6 canonical Option 2A + PAI W1-W6 diagnostics. `entry_id=None` keeps the entry id `cell46::<eval_quadrant>::<topology>` and `complexity_rank=None` keeps the rank of `MODEL_COMPLEXITY_RANK`; a given value is passed to `score_frozen_predictions_stage6` instead. Pure function."""
+    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+    np, sp_stats, _, _ = _require_scientific_stack()
+    tr_rows = frozen_model["train_rows_ref"]
+    pred = predict_frozen_cell46_model_on_rows(frozen_model, eval_rows)
+    pm_te, pz_te, n_par, df_eff, cols = pred["pred_m"], pred["pred_z"], pred["n_params"], pred["df_eff"], pred["feature_names"]
+    topo = frozen_model["topology"]
     S_d4c_cal, S_d4c_te, S_mcap_cal, S_mcap_te = build_frozen_scale_covariate_matrices(frozen_model.get("cal_rows_ref", tr_rows), eval_rows, np, sp_stats)
     macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
     refit_flag = bool(frozen_model.get("is_refit_variant", False)) if is_refit_variant is None else bool(is_refit_variant)
     c_rank = int(MODEL_COMPLEXITY_RANK.get(topo, 4))
     if topo == "cell46_tanh_128":
         c_rank = 4
+    if complexity_rank is not None:
+        c_rank = int(complexity_rank)
     out = score_frozen_predictions_stage6(
-        entry_id=f"cell46::{eval_quadrant}::{topo}",
+        entry_id=f"cell46::{eval_quadrant}::{topo}" if entry_id is None else str(entry_id),
         model_id=MODEL_ID,
         topology=topo,
         complexity_rank=c_rank,
@@ -3089,8 +3217,8 @@ def score_frozen_cell46_model_on_rows(
         S_mcap_cal=S_mcap_cal, S_mcap_te=S_mcap_te,
         feasible_pool_overrides=feasible_pool_overrides,
         option3b_overrides=option3b_overrides,
-        X_metrics_te=pre["X_metrics_te"],
-        obs_mask_te=pre["obs_mask_te"],
+        X_metrics_te=pred["X_extrap_z_te"],
+        obs_mask_te=pred["obs_mask_te"],
         macro_cols_set=macro_set,
         is_refit_variant=refit_flag,
         include_pai_diagnostics=include_pai_diagnostics,
@@ -3098,6 +3226,124 @@ def score_frozen_cell46_model_on_rows(
         seed=seed,
     )
     out["calibration_residual_mode"] = frozen_model.get("calibration_residual_mode", "in_sample")
+    return out
+
+
+def _sha256_of_training_row_keys(train_rows):
+    """Returns the SHA-256 (hex) of the UTF-8 text that joins, in row order, one line per training row of the form `entity_id|month|sell_month` (the third part is empty when a row has no `sell_month`). Only the hash leaves this function; the keys are neither printed nor returned. Pure function."""
+    h = hashlib.sha256()
+    first = True
+    for r in train_rows:
+        line = f"{r.get('entity_id') or ''}|{r.get('month') or ''}|{r.get('sell_month') or ''}"
+        h.update((line if first else "\n" + line).encode("utf-8"))
+        first = False
+    return h.hexdigest()
+
+
+def _count_training_companies(train_rows):
+    """Returns the numbers of distinct `entity_id` values among `train_rows`: all, those of rows with `jurisdiction_exchange` TW, those of rows with US. Pure function."""
+    all_ids, tw_ids, us_ids = set(), set(), set()
+    for r in train_rows:
+        eid = r.get("entity_id")
+        all_ids.add(eid)
+        mk = str(r.get("jurisdiction_exchange") or "").strip().upper()
+        if mk == "TW":
+            tw_ids.add(eid)
+        elif mk == "US":
+            us_ids.add(eid)
+    return {"n_train_companies": len(all_ids), "n_tw_train_companies": len(tw_ids), "n_us_train_companies": len(us_ids)}
+
+
+def load_cell46_training_inputs_of_authorized_quadrant(repo_root, *, variant_name, view_key, train_quadrant="Q1_18"):
+    """Loads what a frozen fit of one comparable variant needs and fits nothing. In this order: (1) refuses, before any file is opened, a `train_quadrant` other than `Q1_18` / `Q1_22` (LockViolationError for another quadrant of the design, ValueError for an unknown name), a `view_key` other than `tier1` / `h1`, and a `variant_name` that `resolve_comparable_variant_specs()` (the table `COMPARABLE_VARIANT_SPECS` with the default feature lists and every switch on) does not hold; (2) reads `opening_ledger.tsv` and raises LockViolationError, before any data table is opened, unless the ledger lists `train_quadrant` as an authorized open quadrant; (3) loads the training rows of the view, the entity master and the macro series with the calls and arguments of the cross-validation driver `evaluate_candidate_across_horizons`, with the cutoff month of `QUADRANT_CUTOFF_MONTH`; (4) keeps the rows of the variant's market as the driver does. `view_key` `tier1` is tier 1 at horizon 0 and `h1` is tier 2 at horizon 1. `fit_keyword_arguments` holds the keyword arguments of `fit_frozen_cell46_model` that the variant determines. Reads files; changes nothing; prints nothing."""
+    q_k = str(train_quadrant).strip()
+    if q_k not in FROZEN_FIT_TRAINING_QUADRANTS:
+        if q_k in SUPPORTED_QUADRANTS:
+            raise LockViolationError(f"Refused: a frozen fit trains only on {list(FROZEN_FIT_TRAINING_QUADRANTS)}; {q_k!r} is not a training quadrant")
+        raise ValueError(f"Unknown train_quadrant {q_k!r}; expected one of {list(FROZEN_FIT_TRAINING_QUADRANTS)}")
+    if view_key not in VIEW_KEY_TO_TIER_AND_HORIZON:
+        raise ValueError(f"Refused: active scope strictly {sorted(VIEW_KEY_TO_TIER_AND_HORIZON)}, got {view_key!r}")
+    resolved = resolve_comparable_variant_specs()
+    spec = next((v for v in resolved if v[0] == variant_name), None)
+    if spec is None:
+        raise ValueError(f"Unknown variant_name {variant_name!r}; expected one of {[v[0] for v in resolved]}")
+    _, v_cols, v_mkt, _v_views, v_loss, v_gate_in, v_tail = spec
+    mkt = str(v_mkt or "ALL").strip().upper()
+    pooled_eff = (mkt == "ALL")
+    cols = validate_candidate_feature_list(v_cols, pooled_cross_market=pooled_eff, enforce_no_prior_prices=True, enforce_no_price_containing=False, enforce_no_multi_period_changes=False)
+    root = find_repo_root(repo_root)
+    paths = build_project_paths(root)
+    locks_dir = paths["processed_dir"] / "locks"
+    aligned_dir = paths["processed_dir"] / "aligned_base"
+    ledger = inspect_authorized_open_quadrants(locks_dir / "opening_ledger.tsv")
+    if q_k not in ledger["authorized_open"]:
+        raise LockViolationError(f"Refused: training quadrant {q_k!r} is not authorized in the opening ledger (authorized_open={ledger['authorized_open']})")
+    selected_q = parse_score_quadrants_arg(q_k, ledger["authorized_open"])
+    loaded = _load_authorized_open_views_and_suite5(
+        entity_master_path=locks_dir / "entity_master_v1.tsv",
+        tier1_path=aligned_dir / "aligned_tier1_train.tsv",
+        tier2_path=aligned_dir / "aligned_tier2_train.tsv",
+        score_quadrants=selected_q,
+        authorized_open=ledger["authorized_open"],
+    )
+    macro_path = aligned_dir / "macro_monthly_panel.tsv"
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    within_macro_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+    global_macro_cols = tuple(c for c in cols if c in GLOBAL_MACRO_COLS)
+    cutoff = QUADRANT_CUTOFF_MONTH[q_k]
+    macro_series = load_precutoff_macro_series_by_economy(macro_path, cutoff_month=cutoff, columns=within_macro_cols) if within_macro_cols else {}
+    global_series = _load_global_month_series(macro_path, global_macro_cols, cutoff_month=cutoff) if global_macro_cols else {}
+    rows = loaded["stored_views"].get(q_k, {}).get(view_key, [])
+    if mkt != "ALL":
+        rows = [r for r in rows if str(r.get("jurisdiction_exchange") or "").strip().upper() == mkt]
+    return {
+        "train_rows": list(rows), "entity_master_rows": loaded["entity_master_rows"],
+        "macro_series_by_eco": macro_series, "global_series_by_col": global_series,
+        "cutoff_month": cutoff, "tier": VIEW_KEY_TO_TIER_AND_HORIZON[view_key][0], "view_key": str(view_key),
+        "train_quadrant": q_k, "variant_or_track": str(variant_name), "market_subset": mkt,
+        "fit_keyword_arguments": {"feature_columns": tuple(cols), "pooled_cross_market": bool(pooled_eff), "loss_mode": str(v_loss), "gate_input_mode": str(v_gate_in), "tail_mode": str(v_tail)},
+    }
+
+
+def fit_frozen_cell46_on_authorized_training_quadrant(
+    repo_root,
+    *,
+    variant_name,
+    topology="cell46_tanh_128",
+    view_key,
+    train_quadrant="Q1_18",
+    hparam_selection="inner_cv",
+    inner_cv_kind="tb",
+    inner_maxiter=35,
+    outer_maxiter=200,
+    is_refit_variant=False,
+    seed=20261219,
+    tau_p_grid=DEFAULT_ABNORMAL_TAIL_P_GRID,
+    tau_frac_grid=DEFAULT_ABNORMAL_PROP_GRID,
+    l2_grid=DEFAULT_L2_WEIGHT_DECAY_GRID,
+    plain_ridge_l2_grid=DEFAULT_PLAIN_RIDGE_L2_GRID,
+    hidden2=128,
+):
+    """Fits one frozen Cell 46 model on the training rows of an authorized training quadrant: `load_cell46_training_inputs_of_authorized_quadrant` (all refusals and the loading), then `fit_frozen_cell46_model` with the quadrant's cutoff month. Refuses (ValueError) fewer than 20 training rows or fewer than 5 training companies, the minimum below which the cross-validation driver evaluates nothing. Returns the dictionary of the frozen fit plus `train_quadrant`, `view_key`, `variant_or_track`, `market_subset`, `n_train_rows`, `n_train_companies`, `n_tw_train_companies`, `n_us_train_companies`, `train_row_keys_sha256`. Reads files; changes nothing; prints nothing."""
+    loaded = load_cell46_training_inputs_of_authorized_quadrant(repo_root, variant_name=variant_name, view_key=view_key, train_quadrant=train_quadrant)
+    train_rows = loaded["train_rows"]
+    counts = _count_training_companies(train_rows)
+    if len(train_rows) < 20 or counts["n_train_companies"] < 5:
+        raise ValueError(f"Refused: {len(train_rows)} training rows of {counts['n_train_companies']} companies; the minimum is 20 rows of 5 companies")
+    frozen = fit_frozen_cell46_model(
+        train_rows, loaded["macro_series_by_eco"], loaded["global_series_by_col"],
+        cutoff_month=loaded["cutoff_month"], **loaded["fit_keyword_arguments"],
+        topology=topology, hparam_selection=hparam_selection, inner_cv_kind=inner_cv_kind,
+        inner_maxiter=inner_maxiter, outer_maxiter=outer_maxiter, is_refit_variant=is_refit_variant, seed=seed,
+        tau_p_grid=tau_p_grid, tau_frac_grid=tau_frac_grid, l2_grid=l2_grid, plain_ridge_l2_grid=plain_ridge_l2_grid, hidden2=hidden2,
+    )
+    out = dict(frozen)
+    out.update({
+        "train_quadrant": loaded["train_quadrant"], "view_key": loaded["view_key"], "variant_or_track": loaded["variant_or_track"],
+        "market_subset": loaded["market_subset"], "n_train_rows": int(len(train_rows)),
+        "train_row_keys_sha256": _sha256_of_training_row_keys(train_rows),
+    })
+    out.update(counts)
     return out
 
 
