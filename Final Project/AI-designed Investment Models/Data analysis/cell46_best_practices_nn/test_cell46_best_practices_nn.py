@@ -111,6 +111,24 @@ class TestCell46BestPracticesNN(unittest.TestCase):
                 with self.assertRaises(LockViolationError):
                     evaluate_frozen_best_practices_model_on_authorized_quadrant(root, fr, sq, "h1")
             self.assertEqual(evaluate_frozen_best_practices_model_on_authorized_quadrant(root, fr, "Q1_18", "h1")["status"], "authorized_ready")
+            em_lt = [{"entity_id": f"SIM_LT_{i:02d}", "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": "S02_TW" if i < 5 else "S00_US", "jurisdiction_exchange": "TW" if i < 5 else "US"} for i in range(10)]
+            lt_rows = []
+            for e in em_lt:
+                eco = e["jurisdiction_exchange"]
+                for m in range(1, 13):
+                    lt_rows.append({**t2_rows[0], "entity_id": e["entity_id"], "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": e["sampling_stratum_id"], "jurisdiction_exchange": eco, "home_economy_iso2": eco, "buy_month": f"2019-{m:02d}", "sell_month": f"2019-{m+1:02d}" if m < 12 else "2020-01", "horizon_months": "1", "cutoff_2018_pair_role": "post_cutoff_future_pair", "target_status": "observed_full_month"})
+            all_em = em_rows + em_lt
+            with open(locks / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(all_em[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(all_em)
+            alt_dir = locks.parent / "aligned_locked_test"; alt_dir.mkdir()
+            with open(alt_dir / "aligned_tier2_locked_test.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(lt_rows[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(lt_rows)
+            with open(locks / "opening_ledger.tsv", "a", encoding="utf-8", newline="") as fh:
+                fh.write("2026-12-20 01:00:00 +0800\tAI\tLOCKED_TEST_OPENED_STAGE6\tv1\tQ4_18\t999\tSIMULATED\n")
+            sc = evaluate_frozen_best_practices_model_on_authorized_quadrant(root, fr, "Q4_18", "h1")
+            self.assertEqual(sc["status"], "ok")
+            self.assertEqual(sc["eval_side"], "locked_test_company")
+            self.assertIsNotNone(sc["pai_secondary_diagnostics"])
 
 
 if __name__ == "__main__":

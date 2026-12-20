@@ -123,13 +123,14 @@ def _load_tsv_bounded(path, max_rows):
 
 
 def inspect_authorized_open_quadrants(ledger_path):
-    """Inspects immutable `opening_ledger.tsv` to classify open and sealed quadrants fail-closed. Pure given file state."""
+    """Inspects immutable `opening_ledger.tsv` to classify open and locked-test quadrants fail-closed. Pure given file state."""
     path = Path(ledger_path)
     if not path.is_file():
         raise LockViolationError(f"Refused: missing immutable opening ledger {path.name}")
     rows = _load_tsv_bounded(path, max_rows=5_000)
 
     authorized = set()
+    authorized_locked = set()
     ledger_events = []
     for row in rows:
         ev = str(row.get("event_type") or "").strip()
@@ -148,15 +149,65 @@ def inspect_authorized_open_quadrants(ledger_path):
                 authorized.add("Q3_18")
             if "Q3_22" in hay or "2023-2026" in hay:
                 authorized.add("Q3_22")
+        elif ev.startswith("LOCKED_TEST_OPENED_"):
+            hay = f"{ev} {scope} {notes}"
+            for q_lt in LOCKED_TEST_QUADRANTS:
+                if re.search(rf"(?<![A-Za-z0-9_]){re.escape(q_lt)}(?![A-Za-z0-9_])", hay):
+                    authorized_locked.add(q_lt)
 
     authorized_open = [q for q in OPEN_QUADRANTS_ALL if q in authorized]
     closed_open = [q for q in OPEN_QUADRANTS_ALL if q not in authorized]
+    auth_locked_list = [q for q in LOCKED_TEST_QUADRANTS if q in authorized_locked]
+    sealed_locked_list = [q for q in LOCKED_TEST_QUADRANTS if q not in authorized_locked]
     return {
         "authorized_open": authorized_open,
         "closed_open": closed_open,
-        "sealed_locked_test": list(LOCKED_TEST_QUADRANTS),
+        "authorized_locked_test": auth_locked_list,
+        "sealed_locked_test": sealed_locked_list,
         "ledger_event_count": len(ledger_events),
     }
+
+
+def parse_stage6_quadrants_arg(quadrants_arg, ledger_info):
+    """Validates Stage 6 quadrant requests strictly against `opening_ledger.tsv` (`authorized_open` + `authorized_locked_test`), refusing `'all'` and any sealed quadrant. Pure function."""
+    raw = str(quadrants_arg or "authorized_locked_test").strip()
+    auth_open = list(ledger_info.get("authorized_open") or ())
+    auth_locked = list(ledger_info.get("authorized_locked_test") or ())
+    if raw.lower() == "all":
+        raise LockViolationError(
+            "Refused: '--score-quadrants all' attempts to score sealed quadrants without explicit authorization"
+        )
+    if raw.lower() == "authorized_locked_test":
+        if not auth_locked:
+            raise LockViolationError(
+                "Refused: no locked-test quadrants are authorized by a LOCKED_TEST_OPENED_* entry in opening_ledger.tsv"
+            )
+        return auth_locked
+    if raw.lower() == "authorized_all":
+        combined = auth_open + auth_locked
+        if not combined:
+            raise LockViolationError("Refused: no quadrants are authorized in opening_ledger.tsv")
+        return combined
+
+    allowed = set(auth_open) | set(auth_locked)
+    known = set(OPEN_QUADRANTS_ALL) | set(LOCKED_TEST_QUADRANTS)
+    out = []
+    seen = set()
+    for tok in (t.strip() for t in raw.split(",") if t.strip()):
+        if tok not in known:
+            raise ValueError(f"Unknown quadrant {tok!r}; expected one of {OPEN_QUADRANTS_ALL + LOCKED_TEST_QUADRANTS}")
+        if tok not in allowed:
+            kind = "locked-test" if tok in LOCKED_TEST_QUADRANTS else "closed post-cutoff"
+            raise LockViolationError(
+                f"Refused: {kind} quadrant {tok!r} is still sealed in opening_ledger.tsv "
+                f"(authorized_open={auth_open}, authorized_locked_test={auth_locked})"
+            )
+        if tok not in seen:
+            seen.add(tok)
+            out.append(tok)
+    if not out:
+        raise ValueError("quadrants_arg must not be empty")
+    return out
 
 
 def parse_score_quadrants_arg(score_quadrants_arg, authorized_open):

@@ -72,12 +72,16 @@ MODEL_ID = "ai_fs_sequence_model"
 PRIMARY_SCALE_HEAD = "het_locked_d4c_uses_lag1_w_in_scale_only"
 DEFAULT_VIEWS = ("tier1", "h1")
 ALLOWED_VIEWS = frozenset({"tier1", "h1"})
-SUPPORTED_QUADRANTS = ("Q1_18", "Q3_18", "Q1_22", "Q3_22")
+SUPPORTED_QUADRANTS = ("Q1_18", "Q3_18", "Q1_22", "Q3_22", "Q2_18", "Q4_18", "Q2_22", "Q4_22")
 QUADRANT_CUTOFF_MONTH = {
     "Q1_18": "2018-12",
     "Q3_18": "2018-12",
+    "Q2_18": "2018-12",
+    "Q4_18": "2018-12",
     "Q1_22": "2022-12",
     "Q3_22": "2022-12",
+    "Q2_22": "2022-12",
+    "Q4_22": "2022-12",
 }
 
 MODEL_COMPLEXITY_RANK = {
@@ -2295,17 +2299,341 @@ def run_all_tracks_suite(
     return suite
 
 
-def evaluate_frozen_sequence_model_on_authorized_quadrant(repo_root, frozen_model, quadrant_key, view_key="h1"):
-    """Fail-closed future evaluation gate for a frozen AI sequence model; refuses ANY quadrant not unlocked in `opening_ledger.tsv`. Pure I/O gate."""
+def fit_frozen_sequence_model(
+    train_rows,
+    macro_series_by_eco,
+    global_series_by_col,
+    *,
+    pool_columns=DEFAULT_ALL_CAUSAL_SHARED_POOL,
+    selected_features=None,
+    cutoff_month="2018-12",
+    tier="tier2",
+    pooled_cross_market=True,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+    topology="fs_causal_residual_gru",
+    seq_len=DEFAULT_SEQ_LEN,
+    gap_decay=DEFAULT_GAP_DECAY,
+    hidden_dim=DEFAULT_HIDDEN_DIM,
+    l2_weight_decay=0.1,
+    ridge_l2_lambda=10.0,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    max_single_col_is_tw_auc=DEFAULT_MAX_SINGLE_COL_IS_TW_AUC,
+    min_step_gain=DEFAULT_MIN_STEP_GAIN,
+    outer_maxiter=150,
+    inner_maxiter=35,
+    use_oof_residual_calibration=True,
+    seed=20261219,
+):
+    """Fits one frozen AI feature-selected causal sequence model (`fs_linear_ridge`, `fs_causal_ewma_ridge`, `fs_causal_residual_gru`, `fs_causal_residual_transformer`) with either automated Stage A+B selection (`selected_features=None`) or fixed features (`G1-16` Option 2 refits) and purged-TB OOF residual calibration. Pure function."""
+    from stages.stage3_evaluate import _estimate_fold_student_t_df
+    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices
+    np, sp_stats, sp_opt, _ = _require_scientific_stack()
+    use_cols = selected_features if selected_features is not None else pool_columns
+    cols = validate_ai_candidate_pool(
+        use_cols, pooled_cross_market=pooled_cross_market, allow_suite10c_annual_imf=False,
+        enforce_no_prior_prices=enforce_no_prior_prices, enforce_no_price_containing=enforce_no_price_containing,
+    )
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    wm_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
+    wp = _prepare_fixed_and_causal_window_stats(macro_series_by_eco, wm_cols, cutoff_month=cutoff_month)
+    pool_blocks = prepare_locked_pool_matrices(
+        cols, train_rows, train_rows[:1], win_prep=wp, global_series_by_col=global_series_by_col,
+        cutoff_month=cutoff_month, pooled_cross_market=pooled_cross_market,
+        allow_suite10c_annual_imf=False, enforce_no_prior_prices=enforce_no_prior_prices,
+        enforce_no_price_containing=enforce_no_price_containing, np=np, sp_stats=sp_stats,
+    )
+    m_tr = np.array([float(r["m_direction"]) for r in train_rows], dtype=np.float64)
+    w_tr = np.array([float(r["w_gap"]) for r in train_rows], dtype=np.float64)
+    pos_m = np.isfinite(w_tr) & (w_tr > 0.0)
+    z_tr = np.where(pos_m, np.log(np.where(pos_m, w_tr, 1.0)), 0.0)
+    df_m = float(_estimate_fold_student_t_df(m_tr - float(np.mean(m_tr))))
+    in_sp = None
+    if selected_features is None:
+        is_tw_tr = np.array([1.0 if str(r.get("jurisdiction_exchange") or "") == "TW" else 0.0 for r in train_rows], dtype=np.float64)
+        Sd_tr, _, _, _ = build_frozen_scale_covariate_matrices(train_rows, train_rows[:1], np, sp_stats)
+        in_sp = _build_inner_cv_splits(train_rows, w_tr, "tb", min_train_rows=12, np=np)
+        sel_obj = select_causal_features_inside_fold(
+            pool_blocks, train_rows, m_tr, w_tr, is_tw_tr, in_sp, S_d4c_tr=Sd_tr, fixed_m_df=df_m,
+            pooled_cross_market=pooled_cross_market, max_selected_features=max_selected_features,
+            max_single_col_is_tw_auc=max_single_col_is_tw_auc, min_step_gain=min_step_gain, seed=int(seed),
+        )
+        sel = list(sel_obj["selected_features"])
+        X_tr_mat = sel_obj["X_tr"]
+        ne_tr = sel_obj["ne_skip_tr"]
+    else:
+        sel = [c for c in cols if c in pool_blocks]
+        parts = [pool_blocks[c]["X_tr"] for c in sel]
+        X_tr_mat = np.concatenate(parts, axis=1) if parts else np.zeros((len(train_rows), 0), dtype=np.float64)
+        ne_tr = next((pool_blocks[c]["ne_skip_tr"] for c in sel if pool_blocks[c]["ne_skip_tr"] is not None), None)
+
+    m_key = "month" if tier == "tier1" else "buy_month"
+    tr_eids = [str(r["entity_id"]) for r in train_rows]
+    tr_months = [_month_to_int(str(r.get(m_key) or r["month"])) for r in train_rows]
+    seq_tr = build_causal_company_sequences(X_tr_mat, tr_eids, tr_months, seq_len=seq_len, gap_decay=gap_decay, np=np)
+
+    fit_obj = None
+    if topology == "fs_linear_ridge":
+        rr = _fit_predict_ridge_core(X_tr_mat, m_tr, w_tr, X_tr_mat[:1], ne_skip_tr=ne_tr, ne_skip_te=ne_tr[:1] if ne_tr is not None else None, l2_lambda=ridge_l2_lambda, np=np)
+        rm_in, rz_in = m_tr - rr["pred_m_tr"], z_tr[pos_m] - rr["pred_z_tr"][pos_m]
+        n_par = int(rr["n_params"])
+        fit_obj = {"kind": "ridge", "l2_lambda": float(ridge_l2_lambda), "n_params": n_par}
+    elif topology == "fs_causal_ewma_ridge":
+        ew_tr = compute_causal_ewma_features(seq_tr, alphas=(0.50, 0.15), np=np)
+        rr = _fit_predict_ridge_core(ew_tr, m_tr, w_tr, ew_tr[:1], ne_skip_tr=ne_tr, ne_skip_te=ne_tr[:1] if ne_tr is not None else None, l2_lambda=ridge_l2_lambda, np=np)
+        rm_in, rz_in = m_tr - rr["pred_m_tr"], z_tr[pos_m] - rr["pred_z_tr"][pos_m]
+        n_par = int(rr["n_params"])
+        fit_obj = {"kind": "ewma_ridge", "l2_lambda": float(ridge_l2_lambda), "n_params": n_par}
+    elif topology in ("fs_causal_residual_gru", "fs_causal_residual_transformer"):
+        fit_obj = fit_sequence_residual_model(
+            seq_tr, m_tr, w_tr, ne_skip_tr=ne_tr, topology=topology, hidden_dim=hidden_dim,
+            loss_mode="option2a_mle", fixed_m_df=df_m, l2_weight_decay=l2_weight_decay,
+            maxiter=outer_maxiter, seed=seed, np=np, sp_opt=sp_opt,
+        )
+        pr = predict_sequence_residual_model(fit_obj, seq_tr, ne_skip=ne_tr, np=np)
+        rm_in, rz_in = m_tr - pr["pred_m"], z_tr[pos_m] - pr["pred_z"][pos_m]
+        n_par = int(fit_obj.get("n_params", 0))
+    else:
+        raise ValueError(f"Unsupported frozen sequence topology: {topology!r}")
+
+    rm, rz, cal_pos_mask, cal_w_tr, cal_m_tr, cal_rows_ref = rm_in, rz_in, pos_m, w_tr, m_tr, list(train_rows)
+    cal_mode = "in_sample_fallback_small_n" if use_oof_residual_calibration else "in_sample_disabled"
+    if use_oof_residual_calibration and len(train_rows) >= 40:
+        if in_sp is None:
+            in_sp = _build_inner_cv_splits(train_rows, w_tr, "tb", min_train_rows=12, np=np)
+        if len(in_sp) >= 2:
+            oof_m = np.full(len(train_rows), np.nan, dtype=np.float64)
+            oof_z = np.full(len(train_rows), np.nan, dtype=np.float64)
+            for fk, (itr, iva) in enumerate(in_sp):
+                itr_eids = [tr_eids[int(k)] for k in itr]
+                iva_eids = [tr_eids[int(k)] for k in iva]
+                itr_months = [tr_months[int(k)] for k in itr]
+                iva_months = [tr_months[int(k)] for k in iva]
+                ne_i = ne_tr[itr] if ne_tr is not None else None
+                ne_v = ne_tr[iva] if ne_tr is not None else None
+                if topology == "fs_linear_ridge":
+                    rr_i = _fit_predict_ridge_core(X_tr_mat[itr], m_tr[itr], w_tr[itr], X_tr_mat[iva], ne_skip_tr=ne_i, ne_skip_te=ne_v, l2_lambda=ridge_l2_lambda, np=np)
+                    oof_m[iva], oof_z[iva] = rr_i["pred_m_te"], rr_i["pred_z_te"]
+                else:
+                    seq_i = build_causal_company_sequences(X_tr_mat[itr], itr_eids, itr_months, seq_len=seq_len, gap_decay=gap_decay, np=np)
+                    seq_v = build_causal_company_sequences(
+                        X_tr_mat[iva], iva_eids, iva_months, seq_len=seq_len, gap_decay=gap_decay,
+                        history_X=X_tr_mat[itr], history_entity_ids=itr_eids, history_month_ints=itr_months,
+                        history_max_allowed_month_int=min(iva_months) - 1, np=np,
+                    )
+                    if topology == "fs_causal_ewma_ridge":
+                        ew_i = compute_causal_ewma_features(seq_i, alphas=(0.50, 0.15), np=np)
+                        ew_v = compute_causal_ewma_features(seq_v, alphas=(0.50, 0.15), np=np)
+                        rr_i = _fit_predict_ridge_core(ew_i, m_tr[itr], w_tr[itr], ew_v, ne_skip_tr=ne_i, ne_skip_te=ne_v, l2_lambda=ridge_l2_lambda, np=np)
+                        oof_m[iva], oof_z[iva] = rr_i["pred_m_te"], rr_i["pred_z_te"]
+                    else:
+                        fi = fit_sequence_residual_model(
+                            seq_i, m_tr[itr], w_tr[itr], ne_skip_tr=ne_i, topology=topology, hidden_dim=hidden_dim,
+                            loss_mode="option2a_mle", fixed_m_df=df_m, l2_weight_decay=l2_weight_decay,
+                            maxiter=inner_maxiter, seed=int(seed) + fk, np=np, sp_opt=sp_opt,
+                        )
+                        pi = predict_sequence_residual_model(fi, seq_v, ne_skip=ne_v, np=np)
+                        oof_m[iva], oof_z[iva] = pi["pred_m"], pi["pred_z"]
+            cal_mask = np.isfinite(oof_m) & np.isfinite(oof_z)
+            if int(np.sum(cal_mask & pos_m)) >= 5:
+                ci = np.flatnonzero(cal_mask)
+                rm = m_tr[ci] - oof_m[ci]
+                cal_pos_mask = pos_m[ci]
+                rz = z_tr[ci][cal_pos_mask] - oof_z[ci][cal_pos_mask]
+                cal_w_tr = w_tr[ci]
+                cal_m_tr = m_tr[ci]
+                cal_rows_ref = [train_rows[int(k)] for k in ci]
+                cal_mode = "purged_tb_oof"
+
+    return {
+        "model_id": MODEL_ID, "topology": str(topology), "selected_features": sel,
+        "cutoff_month": str(cutoff_month), "tier": str(tier),
+        "pooled_cross_market": bool(pooled_cross_market),
+        "enforce_no_prior_prices": bool(enforce_no_prior_prices),
+        "enforce_no_price_containing": bool(enforce_no_price_containing),
+        "seq_len": int(seq_len), "gap_decay": float(gap_decay), "hidden_dim": int(hidden_dim),
+        "win_prep": wp, "global_series_by_col": global_series_by_col,
+        "train_rows_ref": list(train_rows), "cal_rows_ref": cal_rows_ref, "fit_obj": fit_obj, "fixed_m_df": df_m,
+        "n_params": n_par, "cal_r_m": rm, "cal_r_z_pos": rz, "cal_pos_mask": cal_pos_mask, "cal_w_tr": cal_w_tr, "cal_m_tr": cal_m_tr,
+        "calibration_residual_mode": cal_mode,
+        "is_refit_variant": False,
+    }
+
+
+def score_frozen_sequence_model_on_rows(
+    frozen_model,
+    eval_rows,
+    entity_master_rows,
+    *,
+    causal_context_rows=None,
+    eval_quadrant="Q4_18",
+    view_key="h1",
+    feasible_pool_overrides=None,
+    option3b_overrides=None,
+    tw_test_subset="tw_test_a",
+    is_refit_variant=None,
+    include_pai_diagnostics=True,
+    seed=20261219,
+):
+    """Scores a frozen AI sequence model strictly forward on `eval_rows` (optionally prepending strictly earlier same-side `causal_context_rows` solely for L-month causal history, never scoring context rows). Pure function."""
+    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+    np, sp_stats, _, _ = _require_scientific_stack()
+    sel = list(frozen_model["selected_features"])
+    tr_rows = frozen_model["train_rows_ref"]
+    ctx_rows = list(causal_context_rows or ())
+    n_ctx = len(ctx_rows)
+    n_eval = len(eval_rows)
+    seq_input_rows = ctx_rows + list(eval_rows)
+
+    pool_blocks = prepare_locked_pool_matrices(
+        sel, tr_rows, seq_input_rows, win_prep=frozen_model["win_prep"], global_series_by_col=frozen_model["global_series_by_col"],
+        cutoff_month=frozen_model["cutoff_month"], pooled_cross_market=frozen_model["pooled_cross_market"],
+        allow_suite10c_annual_imf=False, enforce_no_prior_prices=frozen_model.get("enforce_no_prior_prices", False),
+        enforce_no_price_containing=frozen_model.get("enforce_no_price_containing", False),
+        np=np, sp_stats=sp_stats,
+    )
+    sel_ok = [c for c in sel if c in pool_blocks]
+    X_tr_mat = np.concatenate([pool_blocks[c]["X_tr"] for c in sel_ok], axis=1) if sel_ok else np.zeros((len(tr_rows), 0), dtype=np.float64)
+    X_all_te = np.concatenate([pool_blocks[c]["X_te"] for c in sel_ok], axis=1) if sel_ok else np.zeros((len(seq_input_rows), 0), dtype=np.float64)
+    ne_tr = next((pool_blocks[c]["ne_skip_tr"] for c in sel_ok if pool_blocks[c]["ne_skip_tr"] is not None), None)
+    ne_all_te = next((pool_blocks[c]["ne_skip_te"] for c in sel_ok if pool_blocks[c]["ne_skip_te"] is not None), None)
+    ne_eval = ne_all_te[n_ctx:] if ne_all_te is not None else None
+
+    m_key = "month" if view_key == "tier1" else "buy_month"
+    tr_eids = [str(r["entity_id"]) for r in tr_rows]
+    tr_months = [_month_to_int(str(r.get(m_key) or r["month"])) for r in tr_rows]
+    te_eids = [str(r["entity_id"]) for r in seq_input_rows]
+    te_months = [_month_to_int(str(r.get(m_key) or r["month"])) for r in seq_input_rows]
+    seq_tr = build_causal_company_sequences(X_tr_mat, tr_eids, tr_months, seq_len=frozen_model["seq_len"], gap_decay=frozen_model["gap_decay"], np=np)
+    seq_all_te = build_causal_company_sequences(X_all_te, te_eids, te_months, seq_len=frozen_model["seq_len"], gap_decay=frozen_model["gap_decay"], np=np)
+    # Slice strictly eval rows (discarding any warmup context rows prior to scoring!)
+    seq_eval = {
+        "X_seq": seq_all_te["X_seq"][n_ctx:],
+        "M_seq": seq_all_te["M_seq"][n_ctx:],
+        "G_seq": seq_all_te["G_seq"][n_ctx:],
+        "seq_len": frozen_model["seq_len"],
+        "gap_decay": frozen_model["gap_decay"],
+    }
+
+    topo = frozen_model["topology"]
+    m_tr = np.array([float(r["m_direction"]) for r in tr_rows], dtype=np.float64)
+    w_tr = np.array([float(r["w_gap"]) for r in tr_rows], dtype=np.float64)
+    if topo == "fs_linear_ridge":
+        l2_v = float(frozen_model["fit_obj"].get("l2_lambda", 10.0))
+        rr = _fit_predict_ridge_core(X_tr_mat, m_tr, w_tr, X_all_te[n_ctx:], ne_skip_tr=ne_tr, ne_skip_te=ne_eval, l2_lambda=l2_v, np=np)
+        pm_te, pz_te = rr["pred_m_te"], rr["pred_z_te"]
+        n_par = int(rr["n_params"])
+        if X_tr_mat.shape[1] > 0:
+            Xc = X_tr_mat - np.mean(X_tr_mat, axis=0, keepdims=True)
+            sv = np.linalg.svd(Xc, compute_uv=False)
+            df_eff = 2.0 * (float(np.sum((sv * sv) / (sv * sv + l2_v))) + 1.0)
+        else:
+            df_eff = 2.0
+    elif topo == "fs_causal_ewma_ridge":
+        l2_v = float(frozen_model["fit_obj"].get("l2_lambda", 10.0))
+        ew_tr = compute_causal_ewma_features(seq_tr, alphas=(0.50, 0.15), np=np)
+        ew_ev = compute_causal_ewma_features(seq_eval, alphas=(0.50, 0.15), np=np)
+        rr = _fit_predict_ridge_core(ew_tr, m_tr, w_tr, ew_ev, ne_skip_tr=ne_tr, ne_skip_te=ne_eval, l2_lambda=l2_v, np=np)
+        pm_te, pz_te = rr["pred_m_te"], rr["pred_z_te"]
+        n_par = int(rr["n_params"])
+        if ew_tr.shape[1] > 0:
+            Xc = ew_tr - np.mean(ew_tr, axis=0, keepdims=True)
+            sv = np.linalg.svd(Xc, compute_uv=False)
+            df_eff = 2.0 * (float(np.sum((sv * sv) / (sv * sv + l2_v))) + 1.0)
+        else:
+            df_eff = 2.0
+    else:
+        pr = predict_sequence_residual_model(frozen_model["fit_obj"], seq_eval, ne_skip=ne_eval, np=np)
+        pm_te, pz_te = pr["pred_m"], pr["pred_z"]
+        n_par = int(frozen_model["fit_obj"].get("n_params", 0))
+        df_eff = float(n_par)
+
+    S_d4c_cal, S_d4c_te, S_mcap_cal, S_mcap_te = build_frozen_scale_covariate_matrices(frozen_model.get("cal_rows_ref", tr_rows), eval_rows, np, sp_stats)
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    # Extract primary first column of each selected feature block for W5_2004 extrapolation check
+    X_ev_first = np.column_stack([pool_blocks[c]["X_te"][n_ctx:, 0] for c in sel_ok]) if sel_ok else np.zeros((n_eval, 0), dtype=np.float64)
+    M_ev_first = np.isfinite(X_ev_first)
+    refit_flag = bool(frozen_model.get("is_refit_variant", False)) if is_refit_variant is None else bool(is_refit_variant)
+    out = score_frozen_predictions_stage6(
+        entry_id=f"ai_seq::{eval_quadrant}::{topo}",
+        model_id=MODEL_ID,
+        topology=topo,
+        complexity_rank=int(MODEL_COMPLEXITY_RANK.get(topo, 5)),
+        n_params=n_par,
+        df_eff=df_eff,
+        feature_names=sel_ok,
+        train_cutoff_month=frozen_model["cutoff_month"],
+        eval_quadrant=eval_quadrant,
+        view_key=view_key,
+        eval_rows=eval_rows,
+        entity_master_rows=entity_master_rows,
+        pred_m=pm_te,
+        pred_z=pz_te,
+        cal_r_m=frozen_model["cal_r_m"],
+        cal_r_z_pos=frozen_model["cal_r_z_pos"],
+        cal_pos_mask=frozen_model["cal_pos_mask"],
+        cal_w_tr=frozen_model["cal_w_tr"],
+        cal_m_tr=frozen_model["cal_m_tr"],
+        fixed_m_df=frozen_model["fixed_m_df"],
+        S_d4c_cal=S_d4c_cal, S_d4c_te=S_d4c_te,
+        S_mcap_cal=S_mcap_cal, S_mcap_te=S_mcap_te,
+        feasible_pool_overrides=feasible_pool_overrides,
+        option3b_overrides=option3b_overrides,
+        X_metrics_te=X_ev_first,
+        obs_mask_te=M_ev_first,
+        macro_cols_set=macro_set,
+        is_refit_variant=refit_flag,
+        include_pai_diagnostics=include_pai_diagnostics,
+        tw_test_subset=tw_test_subset,
+        seed=seed,
+    )
+    out["calibration_residual_mode"] = frozen_model.get("calibration_residual_mode", "in_sample")
+    return out
+
+
+def evaluate_frozen_sequence_model_on_authorized_quadrant(
+    repo_root,
+    frozen_model,
+    quadrant_key,
+    view_key="h1",
+    *,
+    score_rows=True,
+    allow_ready_stub_if_unaligned=True,
+    use_authorized_causal_warmup=True,
+    feasible_pool_overrides=None,
+    tw_test_subset="tw_test_a",
+    include_pai_diagnostics=True,
+):
+    """Fail-closed evaluation gate for a frozen AI sequence model; refuses ANY quadrant not unlocked in `opening_ledger.tsv` (`authorized_open` + `authorized_locked_test`) and scores forward-only using strictly ledger-authorized same-side warmup context."""
+    from stages.stage6_locked_test import load_authorized_causal_context_rows, load_authorized_stage6_quadrant_rows
     root = find_repo_root(repo_root)
     paths = build_project_paths(root)
     ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
     q_k = str(quadrant_key).strip()
-    if q_k not in ledger["authorized_open"]:
-        raise LockViolationError(f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}; Q2/Q4 and post-2018 windows remain locked)")
+    allowed = set(ledger["authorized_open"]) | set(ledger["authorized_locked_test"])
+    if q_k not in allowed:
+        raise LockViolationError(
+            f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}, "
+            f"authorized_locked_test={ledger['authorized_locked_test']})"
+        )
     if view_key not in ALLOWED_VIEWS:
         raise ValueError(f"Refused: active scope strictly {sorted(ALLOWED_VIEWS)}, got {view_key!r}")
-    return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", "fs_causal_residual_gru"))}
+    if not score_rows or not (isinstance(frozen_model, dict) and "fit_obj" in frozen_model and "train_rows_ref" in frozen_model):
+        return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", "fs_causal_residual_gru"))}
+    try:
+        eval_rows, em_rows = load_authorized_stage6_quadrant_rows(paths, q_k, view_key, tw_test_subset=tw_test_subset)
+    except FileNotFoundError:
+        if allow_ready_stub_if_unaligned:
+            return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", "fs_causal_residual_gru"))}
+        raise
+    ctx_rows, ctx_quads = load_authorized_causal_context_rows(paths, q_k, view_key, tw_test_subset=tw_test_subset) if use_authorized_causal_warmup else ([], [])
+    out = score_frozen_sequence_model_on_rows(
+        frozen_model, eval_rows, em_rows, causal_context_rows=ctx_rows,
+        eval_quadrant=q_k, view_key=view_key, feasible_pool_overrides=feasible_pool_overrides,
+        tw_test_subset=tw_test_subset, include_pai_diagnostics=include_pai_diagnostics,
+    )
+    out["causal_warmup_quadrants_used"] = ctx_quads
+    return out
 
 
 def run_self_test():

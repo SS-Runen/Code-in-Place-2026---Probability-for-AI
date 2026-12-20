@@ -1444,6 +1444,57 @@ def _compute_verify_pipeline_checks(paths, seed_text):
         and d2v2_merge_ok
         and bool(v5_ledger_ok)
     )
+
+    # Check #34: Stage 6 locked-test ledger separation, refusal gates, and dry-run zero-HTTP contract (pure temp fixture)
+    from core.stage5_hazard_mitigation_diagnostics import inspect_authorized_open_quadrants, parse_stage6_quadrants_arg
+    from stages.stage6_locked_test import align_locked_test_entries, run_score_locked_test
+    s6_ok = False
+    with tempfile.TemporaryDirectory(prefix="pai_s6_chk_") as td_s6:
+        s6_root = Path(td_s6)
+        (s6_root / ".git").mkdir()
+        s6_paths = build_project_paths(s6_root)
+        s6_locks = s6_paths["processed_dir"] / "locks"
+        s6_locks.mkdir(parents=True, exist_ok=True)
+        s6_ledger = s6_locks / "opening_ledger.tsv"
+        s6_ledger.write_text(
+            "timestamp\tactor\tevent_type\tartifact_version\tcutoff_or_scope\tauthorized_by_log_entry\tnotes\n"
+            "2026-12-16 13:52:07 +0800\tSIMULATED\tSTAGE4_CLOSED_ENTER_STAGE5\tv1\tQ1_18\t250\tSIMULATED\n"
+            "2026-12-17 09:00:00 +0800\tSIMULATED\tWINDOW_OPENED_Q1_22\tv1\tQ1_22_2019_2022\t255\tSIMULATED\n",
+            encoding="utf-8",
+        )
+        info_closed = inspect_authorized_open_quadrants(s6_ledger)
+        refused_align = False
+        try:
+            align_locked_test_entries(s6_paths, {"dry_run": False}, ["--segments", "score-locked-test"])
+        except LockViolationError:
+            refused_align = True
+        sink_s6 = io.StringIO()
+        with contextlib.redirect_stdout(sink_s6):
+            rc_s6_dry = run_score_locked_test(s6_paths, {"dry_run": True}, ["--segments", "score-locked-test", "--dry-run"])
+            rc_s6_ref = run_score_locked_test(s6_paths, {"dry_run": False}, ["--segments", "score-locked-test"])
+        with open(s6_ledger, "a", encoding="utf-8") as fh:
+            fh.write("2026-12-20 12:00:00 +0800\tSIMULATED\tLOCKED_TEST_OPENED_STAGE6\tv1\tQ4_18,Q4_22\t999\tSIMULATED\n")
+        info_open = inspect_authorized_open_quadrants(s6_ledger)
+        parsed_ok = parse_stage6_quadrants_arg("authorized_locked_test", info_open) == ["Q4_18", "Q4_22"]
+        refused_q2 = False
+        try:
+            parse_stage6_quadrants_arg("Q2_18", info_open)
+        except LockViolationError:
+            refused_q2 = True
+        s6_ok = (
+            info_closed["authorized_open"] == ["Q1_18", "Q1_22"]
+            and info_closed["authorized_locked_test"] == []
+            and len(info_closed["sealed_locked_test"]) == 4
+            and refused_align
+            and rc_s6_dry == 0
+            and "requests_sent\t0" in sink_s6.getvalue()
+            and rc_s6_ref == 2
+            and info_open["authorized_locked_test"] == ["Q4_18", "Q4_22"]
+            and info_open["sealed_locked_test"] == ["Q2_18", "Q2_22"]
+            and parsed_ok
+            and refused_q2
+        )
+    checks["stage6_locked_test_contract_ok"] = bool(s6_ok)
     return checks
 
 

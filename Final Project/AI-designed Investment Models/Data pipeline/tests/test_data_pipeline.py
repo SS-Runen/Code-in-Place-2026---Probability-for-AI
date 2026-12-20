@@ -2644,7 +2644,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         from stages.stage0 import _compute_verify_pipeline_checks
 
         checks = _compute_verify_pipeline_checks(build_project_paths(find_repo_root(PIPELINE_DIR)), "20261211")
-        self.assertEqual(len(checks), 33)
+        self.assertEqual(len(checks), 34)
         self.assertTrue(checks.get("option3a_v3_lock_and_s05_161_204_ok"))
         self.assertTrue(checks.get("gate1_v4_tightened_thresholds_lock_ok"))
         self.assertTrue(checks.get("gate1_v5_and_d02_v2_locks_ok"))
@@ -2656,6 +2656,7 @@ class TestAudit098ce9cDefectMitigations(unittest.TestCase):
         self.assertTrue(checks.get("reference_lists_valid_ok"))
         self.assertTrue(checks.get("av_zero_http_quota_window_guard_ok"))
         self.assertTrue(checks.get("stage5_analyze_gaps_contract_ok"))
+        self.assertTrue(checks.get("stage6_locked_test_contract_ok"))
         for k, v in checks.items():
             if isinstance(v, bool):
                 self.assertTrue(v, msg=f"verify-pipeline check failed: {k}")

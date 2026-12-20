@@ -411,6 +411,40 @@ class TestCell46AbnormalGatedNNWorkspace(unittest.TestCase):
                     evaluate_frozen_cell46_model_on_authorized_quadrant(root, stub_frozen, sealed_q, "h1")
             self.assertEqual(evaluate_frozen_cell46_model_on_authorized_quadrant(root, stub_frozen, "Q1_18", "h1")["status"], "authorized_ready")
             self.assertTrue(callable(fit_frozen_cell46_model))
+            # Fit real SIMULATED frozen Cell 46 model & score on authorized Q4_18 locked_test fixture
+            from core.stage5_cross_hazard_interaction_diagnostics import load_precutoff_macro_series_by_economy
+            from core.stage5_locked_mitigation_and_macro_diagnostics import _load_global_month_series
+            from core.stage5_hazard_mitigation_diagnostics import _load_authorized_open_views_and_suite5
+            l_open = _load_authorized_open_views_and_suite5(
+                entity_master_path=proc / "locks" / "entity_master_v1.tsv",
+                tier1_path=proc / "aligned_base" / "aligned_tier1_train.tsv",
+                tier2_path=proc / "aligned_base" / "aligned_tier2_train.tsv",
+                score_quadrants=["Q1_18"], authorized_open=["Q1_18"],
+            )
+            tr_q1 = l_open["stored_views"]["Q1_18"]["h1"]
+            wm_cols = ("imf_real_gdp_growth", "home_m2_12m_pct", "home_cb_balance_sheet_12m_pct", "imf_gov_revenue_gdp", "imf_gov_balance_gdp", "imf_gov_debt_gdp", "imf_current_account_gdp")
+            m_ser = load_precutoff_macro_series_by_economy(proc / "aligned_base" / "macro_monthly_panel.tsv", cutoff_month="2018-12", columns=wm_cols)
+            fr_c46 = fit_frozen_cell46_model(tr_q1[:120], m_ser, {}, topology="plain_ridge", l2_weight_decay=10.0)
+            em_all = list(l_open["entity_master_rows"])
+            lt_em = [{"entity_id": f"SIM_LT_{i:02d}", "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": "S02_TW" if i < 5 else "S00_US", "jurisdiction_exchange": "TW" if i < 5 else "US"} for i in range(10)]
+            em_all.extend(lt_em)
+            lt_t2 = []
+            for e in lt_em:
+                eco = e["jurisdiction_exchange"]
+                base_r = dict(tr_q1[0])
+                for m_i in range(1, 7):
+                    lt_t2.append({**base_r, "entity_id": e["entity_id"], "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": e["sampling_stratum_id"], "jurisdiction_exchange": eco, "home_economy_iso2": eco, "buy_month": f"2019-{m_i:02d}", "sell_month": f"2019-{m_i+1:02d}", "horizon_months": "1", "cutoff_2018_pair_role": "post_cutoff_future_pair", "target_status": "observed_full_month"})
+            with open(proc / "locks" / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_all[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(em_all)
+            alt_d = proc / "aligned_locked_test"; alt_d.mkdir()
+            with open(alt_d / "aligned_tier2_locked_test.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(lt_t2[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(lt_t2)
+            with open(proc / "locks" / "opening_ledger.tsv", "a", encoding="utf-8", newline="") as fh:
+                fh.write("2026-12-20 01:00:00 +0800\tAI\tLOCKED_TEST_OPENED_STAGE6\tv1\tQ4_18\t999\tSIMULATED\n")
+            sc46 = evaluate_frozen_cell46_model_on_authorized_quadrant(root, fr_c46, "Q4_18", "h1")
+            self.assertEqual(sc46["status"], "ok")
+            self.assertEqual(sc46["eval_side"], "locked_test_company")
+            self.assertIsNotNone(sc46["pai_secondary_diagnostics"])
 
 
 if __name__ == "__main__":

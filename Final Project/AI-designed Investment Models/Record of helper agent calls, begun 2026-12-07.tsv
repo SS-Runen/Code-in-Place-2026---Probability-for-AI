@@ -54,3 +54,7 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-14 08:45:23 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	aa7b38b500acb5641	blind-checker						max			
 2026-12-14 13:07:03 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	ad9482ead10c36d4c	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Probes of aligned tables	description, effort, model, prompt, subagent_type
 2026-12-14 13:40:15 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	ad9482ead10c36d4c	program-writer						high			
+2026-12-20 13:46:56 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a72e10dd2483d776e	long-document-reader	opus	high	claude-opus-5-5	yes	max		async_launched	Digest student decisions in log	description, effort, model, prompt, subagent_type
+2026-12-20 13:46:56 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	ac267f815a19725d9	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Inventory model workspaces for Stage 6	description, effort, model, prompt, subagent_type
+2026-12-20 13:52:53 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a113bea0a202f002f	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Write TWSE locked-test detail fetcher	description, effort, model, prompt, subagent_type
+2026-12-20 13:56:00 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a72e10dd2483d776e	long-document-reader						high			

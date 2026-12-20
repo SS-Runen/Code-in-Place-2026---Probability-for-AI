@@ -1015,43 +1015,245 @@ def evaluate_bp_ladder_on_view(rows, entity_master_rows, feasible_pool_overrides
     }
 
 
-def fit_frozen_best_practices_model(train_rows, macro_series_by_eco, global_series_by_col, *, selected_features, cutoff_month="2018-12", pooled_cross_market=True, topology="bp_fs_cell46_tanh_16", tau_p=0.20, tau_frac=0.30, l2_weight_decay=0.1, outer_maxiter=150, seed=20261220):
-    """Fits a single frozen best-practices Cell 46 artifact for future transfer/locked-test evaluation. Pure function."""
+def fit_frozen_best_practices_model(
+    train_rows,
+    macro_series_by_eco,
+    global_series_by_col,
+    *,
+    selected_features=None,
+    pool_columns=None,
+    cutoff_month="2018-12",
+    pooled_cross_market=True,
+    enforce_no_prior_prices=False,
+    enforce_no_price_containing=False,
+    topology="bp_fs_gated_linear",
+    tau_p=0.20,
+    tau_frac=0.30,
+    l2_weight_decay=0.1,
+    outer_maxiter=150,
+    inner_maxiter=35,
+    use_oof_residual_calibration=True,
+    max_selected_features=DEFAULT_MAX_SELECTED_FEATURES,
+    seed=20261220,
+):
+    """Fits a single frozen best-practices Cell 46 artifact (either fixed `selected_features` for G1-16 refits or fold-internal Stage A+B selection from `pool_columns`) with frozen ECDF tail references and purged-TB OOF calibration residuals. Pure function."""
     np, sp_stats, sp_opt, _ = _require_scientific_stack()
-    cols = validate_bp_candidate_pool(selected_features, pooled_cross_market=pooled_cross_market)
+    use_cols = selected_features if selected_features is not None else (pool_columns if pool_columns is not None else DEFAULT_NON_PRICE_SHARED_POOL)
+    cols = validate_bp_candidate_pool(use_cols, pooled_cross_market=pooled_cross_market, enforce_no_prior_prices=enforce_no_prior_prices, enforce_no_price_containing=enforce_no_price_containing)
     macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
     wm_cols = tuple(c for c in cols if c in macro_set and c not in GLOBAL_MACRO_COLS)
     wp = _prepare_fixed_and_causal_window_stats(macro_series_by_eco, wm_cols, cutoff_month=cutoff_month)
-    blocks = prepare_locked_pool_blocks_with_tail_z(cols, train_rows, train_rows[:1], win_prep=wp, global_series_by_col=global_series_by_col, cutoff_month=cutoff_month, pooled_cross_market=pooled_cross_market, np=np, sp_stats=sp_stats)
-    sel = [c for c in cols if c in blocks]
-    Xm = np.column_stack([blocks[c]["m_tr"] for c in sel])
-    Xt = np.column_stack([blocks[c]["tz_tr"] for c in sel])
-    Om = np.column_stack([blocks[c]["obs_tr"] for c in sel])
-    fl = [blocks[c]["f_tr"] for c in sel if blocks[c]["f_tr"].shape[1] > 0]
-    Xf = np.concatenate(fl, axis=1) if fl else np.zeros((len(train_rows), 0))
-    ne_tr = next((blocks[c]["ne_skip_tr"] for c in sel if blocks[c]["ne_skip_tr"] is not None), None)
+    blocks = prepare_locked_pool_blocks_with_tail_z(cols, train_rows, train_rows[:1], win_prep=wp, global_series_by_col=global_series_by_col, cutoff_month=cutoff_month, pooled_cross_market=pooled_cross_market, enforce_no_prior_prices=enforce_no_prior_prices, enforce_no_price_containing=enforce_no_price_containing, np=np, sp_stats=sp_stats)
     m_tr = np.array([float(r["m_direction"]) for r in train_rows], dtype=np.float64)
     w_tr = np.array([float(r["w_gap"]) for r in train_rows], dtype=np.float64)
+    pos_m = np.isfinite(w_tr) & (w_tr > 0.0)
+    z_tr = np.where(pos_m, np.log(np.where(pos_m, w_tr, 1.0)), 0.0)
     df_m = float(_estimate_fold_student_t_df(m_tr - float(np.mean(m_tr))))
+    in_sp = None
+    if selected_features is None:
+        is_tw_tr = np.array([1.0 if str(r.get("jurisdiction_exchange") or "") == "TW" else 0.0 for r in train_rows], dtype=np.float64)
+        from stages.stage6_locked_test import build_frozen_scale_covariate_matrices
+        Sd_tr, _, _, _ = build_frozen_scale_covariate_matrices(train_rows, train_rows[:1], np, sp_stats)
+        in_sp = _build_inner_cv_splits(train_rows, w_tr, "tb", min_train_rows=12, np=np)
+        sel_obj = select_features_inside_fold(blocks, train_rows, m_tr, w_tr, is_tw_tr, in_sp, Sd_tr=Sd_tr, fixed_m_df=df_m, pooled_cross_market=pooled_cross_market, max_selected_features=max_selected_features, seed=int(seed))
+        sel = list(sel_obj["selected_features"])
+        Xm, Xt, Om, Xf, ne_tr = sel_obj["X_metrics_tr"], sel_obj["X_tail_tr"], sel_obj["obs_mask_tr"], sel_obj["X_flags_tr"], sel_obj["ne_skip_tr"]
+    else:
+        sel = [c for c in cols if c in blocks]
+        Xm = np.column_stack([blocks[c]["m_tr"] for c in sel])
+        Xt = np.column_stack([blocks[c]["tz_tr"] for c in sel])
+        Om = np.column_stack([blocks[c]["obs_tr"] for c in sel])
+        fl = [blocks[c]["f_tr"] for c in sel if blocks[c]["f_tr"].shape[1] > 0]
+        Xf = np.concatenate(fl, axis=1) if fl else np.zeros((len(train_rows), 0))
+        ne_tr = next((blocks[c]["ne_skip_tr"] for c in sel if blocks[c]["ne_skip_tr"] is not None), None)
     if topology == "bp_fs_plain_ridge":
         Xa = np.concatenate([Xm, Xf], axis=1) if Xf.shape[1] > 0 else Xm
         fit_obj = _fit_predict_ridge_core(Xa, m_tr, w_tr, Xa[:1], ne_skip_tr=ne_tr, ne_skip_te=ne_tr[:1] if ne_tr is not None else None, l2_lambda=l2_weight_decay, np=np)
+        rm_in, rz_in = m_tr - fit_obj["pred_m_tr"], z_tr[pos_m] - fit_obj["pred_z_tr"][pos_m]
+        n_par = int(fit_obj.get("n_params", 2 * Xa.shape[1] + 2))
     else:
         fit_obj = fit_bp_gated_model(Xm, Om, m_tr, w_tr, X_tail_tr=Xt, X_flags_tr=Xf, ne_skip_tr=ne_tr, topology=topology, tau_p=tau_p, tau_frac=tau_frac, fixed_m_df=df_m, l2_weight_decay=l2_weight_decay, maxiter=outer_maxiter, seed=seed, np=np, sp_opt=sp_opt)
-    return {"model_id": MODEL_ID, "topology": str(topology), "selected_features": sel, "cutoff_month": str(cutoff_month), "pooled_cross_market": bool(pooled_cross_market), "win_prep": wp, "fit_obj": fit_obj, "fixed_m_df": df_m}
+        pr = predict_bp_gated_model(fit_obj, Xm, Om, X_tail=Xt, X_flags=Xf, ne_skip=ne_tr, np=np)
+        rm_in, rz_in = m_tr - pr["pred_m"], z_tr[pos_m] - pr["pred_z"][pos_m]
+        n_par = int(fit_obj.get("n_params", 0))
+
+    rm, rz, cal_pos_mask, cal_w_tr, cal_m_tr, cal_rows_ref = rm_in, rz_in, pos_m, w_tr, m_tr, list(train_rows)
+    cal_mode = "in_sample_fallback_small_n" if use_oof_residual_calibration else "in_sample_disabled"
+    if use_oof_residual_calibration and len(train_rows) >= 40:
+        if in_sp is None:
+            in_sp = _build_inner_cv_splits(train_rows, w_tr, "tb", min_train_rows=12, np=np)
+        if len(in_sp) >= 2:
+            oof_m = np.full(len(train_rows), np.nan, dtype=np.float64)
+            oof_z = np.full(len(train_rows), np.nan, dtype=np.float64)
+            Xa_all = (np.concatenate([Xm, Xf], axis=1) if Xf.shape[1] > 0 else Xm) if topology == "bp_fs_plain_ridge" else None
+            for fk, (itr, iva) in enumerate(in_sp):
+                if topology == "bp_fs_plain_ridge":
+                    rr_i = _fit_predict_ridge_core(Xa_all[itr], m_tr[itr], w_tr[itr], Xa_all[iva], ne_skip_tr=ne_tr[itr] if ne_tr is not None else None, ne_skip_te=ne_tr[iva] if ne_tr is not None else None, l2_lambda=l2_weight_decay, np=np)
+                    oof_m[iva], oof_z[iva] = rr_i["pred_m_te"], rr_i["pred_z_te"]
+                else:
+                    fi = fit_bp_gated_model(Xm[itr], Om[itr], m_tr[itr], w_tr[itr], X_tail_tr=Xt[itr], X_flags_tr=Xf[itr], ne_skip_tr=ne_tr[itr] if ne_tr is not None else None, topology=topology, tau_p=tau_p, tau_frac=tau_frac, fixed_m_df=df_m, l2_weight_decay=l2_weight_decay, maxiter=inner_maxiter, seed=int(seed) + fk, np=np, sp_opt=sp_opt)
+                    pi = predict_bp_gated_model(fi, Xm[iva], Om[iva], X_tail=Xt[iva], X_flags=Xf[iva], ne_skip=ne_tr[iva] if ne_tr is not None else None, np=np)
+                    oof_m[iva], oof_z[iva] = pi["pred_m"], pi["pred_z"]
+            cal_mask = np.isfinite(oof_m) & np.isfinite(oof_z)
+            if int(np.sum(cal_mask & pos_m)) >= 5:
+                ci = np.flatnonzero(cal_mask)
+                rm = m_tr[ci] - oof_m[ci]
+                cal_pos_mask = pos_m[ci]
+                rz = z_tr[ci][cal_pos_mask] - oof_z[ci][cal_pos_mask]
+                cal_w_tr = w_tr[ci]
+                cal_m_tr = m_tr[ci]
+                cal_rows_ref = [train_rows[int(k)] for k in ci]
+                cal_mode = "purged_tb_oof"
+    return {
+        "model_id": MODEL_ID, "topology": str(topology), "selected_features": sel,
+        "cutoff_month": str(cutoff_month), "pooled_cross_market": bool(pooled_cross_market),
+        "enforce_no_prior_prices": bool(enforce_no_prior_prices), "enforce_no_price_containing": bool(enforce_no_price_containing),
+        "win_prep": wp, "global_series_by_col": global_series_by_col,
+        "train_rows_ref": list(train_rows), "cal_rows_ref": cal_rows_ref, "fit_obj": fit_obj, "fixed_m_df": df_m,
+        "l2_weight_decay": float(l2_weight_decay), "n_params": n_par,
+        "cal_r_m": rm, "cal_r_z_pos": rz, "cal_pos_mask": cal_pos_mask, "cal_w_tr": cal_w_tr, "cal_m_tr": cal_m_tr,
+        "calibration_residual_mode": cal_mode,
+        "is_refit_variant": False,
+    }
 
 
-def evaluate_frozen_best_practices_model_on_authorized_quadrant(repo_root, frozen_model, quadrant_key, view_key="h1"):
-    """Fail-closed future evaluation gate refusing ANY quadrant not unlocked in `opening_ledger.tsv`. Pure I/O gate."""
+def score_frozen_best_practices_model_on_rows(
+    frozen_model,
+    eval_rows,
+    entity_master_rows,
+    *,
+    eval_quadrant="Q4_18",
+    view_key="h1",
+    feasible_pool_overrides=None,
+    option3b_overrides=None,
+    tw_test_subset="tw_test_a",
+    is_refit_variant=None,
+    include_pai_diagnostics=True,
+    seed=20261220,
+):
+    """Scores a frozen best-practices Cell 46 model strictly forward on `eval_rows` using frozen training-cutoff W5_2004 scalers and ECDF tail references. Pure function."""
+    from stages.stage6_locked_test import build_frozen_scale_covariate_matrices, score_frozen_predictions_stage6
+    np, sp_stats, _, _ = _require_scientific_stack()
+    sel = list(frozen_model["selected_features"])
+    tr_rows = frozen_model["train_rows_ref"]
+    blocks = prepare_locked_pool_blocks_with_tail_z(
+        sel, tr_rows, eval_rows, win_prep=frozen_model["win_prep"], global_series_by_col=frozen_model["global_series_by_col"],
+        cutoff_month=frozen_model["cutoff_month"], pooled_cross_market=frozen_model["pooled_cross_market"],
+        enforce_no_prior_prices=frozen_model.get("enforce_no_prior_prices", False),
+        enforce_no_price_containing=frozen_model.get("enforce_no_price_containing", False),
+        np=np, sp_stats=sp_stats,
+    )
+    sel_ok = [c for c in sel if c in blocks]
+    Xm_tr = np.column_stack([blocks[c]["m_tr"] for c in sel_ok])
+    Xm_te = np.column_stack([blocks[c]["m_te"] for c in sel_ok])
+    Xt_te = np.column_stack([blocks[c]["tz_te"] for c in sel_ok])
+    Om_te = np.column_stack([blocks[c]["obs_te"] for c in sel_ok])
+    fl_tr = [blocks[c]["f_tr"] for c in sel_ok if blocks[c]["f_tr"].shape[1] > 0]
+    fl_te = [blocks[c]["f_te"] for c in sel_ok if blocks[c]["f_te"].shape[1] > 0]
+    Xf_tr = np.concatenate(fl_tr, axis=1) if fl_tr else np.zeros((len(tr_rows), 0))
+    Xf_te = np.concatenate(fl_te, axis=1) if fl_te else np.zeros((len(eval_rows), 0))
+    ne_tr = next((blocks[c]["ne_skip_tr"] for c in sel_ok if blocks[c]["ne_skip_tr"] is not None), None)
+    ne_te = next((blocks[c]["ne_skip_te"] for c in sel_ok if blocks[c]["ne_skip_te"] is not None), None)
+    topo = frozen_model["topology"]
+    if topo == "bp_fs_plain_ridge":
+        Xa_tr = np.concatenate([Xm_tr, Xf_tr], axis=1) if Xf_tr.shape[1] > 0 else Xm_tr
+        Xa_te = np.concatenate([Xm_te, Xf_te], axis=1) if Xf_te.shape[1] > 0 else Xm_te
+        m_tr = np.array([float(r["m_direction"]) for r in tr_rows], dtype=np.float64)
+        w_tr = np.array([float(r["w_gap"]) for r in tr_rows], dtype=np.float64)
+        l2_v = float(frozen_model.get("l2_weight_decay", 10.0))
+        rr = _fit_predict_ridge_core(Xa_tr, m_tr, w_tr, Xa_te, ne_skip_tr=ne_tr, ne_skip_te=ne_te, l2_lambda=l2_v, np=np)
+        pm_te, pz_te = rr["pred_m_te"], rr["pred_z_te"]
+        n_par = int(rr["n_params"])
+        if Xa_tr.shape[1] > 0:
+            Xc = Xa_tr - np.mean(Xa_tr, axis=0, keepdims=True)
+            sv = np.linalg.svd(Xc, compute_uv=False)
+            df_eff = 2.0 * (float(np.sum((sv * sv) / (sv * sv + l2_v))) + 1.0)
+        else:
+            df_eff = 2.0
+    else:
+        pr = predict_bp_gated_model(frozen_model["fit_obj"], Xm_te, Om_te, X_tail=Xt_te, X_flags=Xf_te, ne_skip=ne_te, np=np)
+        pm_te, pz_te = pr["pred_m"], pr["pred_z"]
+        n_par = int(frozen_model["fit_obj"].get("n_params", 0))
+        df_eff = float(n_par)
+    S_d4c_cal, S_d4c_te, S_mcap_cal, S_mcap_te = build_frozen_scale_covariate_matrices(frozen_model.get("cal_rows_ref", tr_rows), eval_rows, np, sp_stats)
+    macro_set = set(MACRO_PANEL_COLUMNS) - NON_FEATURE_ALIGNED_COLS
+    refit_flag = bool(frozen_model.get("is_refit_variant", False)) if is_refit_variant is None else bool(is_refit_variant)
+    out = score_frozen_predictions_stage6(
+        entry_id=f"cell46_bp::{eval_quadrant}::{topo}",
+        model_id=MODEL_ID,
+        topology=topo,
+        complexity_rank=int(MODEL_COMPLEXITY_RANK.get(topo, 2)),
+        n_params=n_par,
+        df_eff=df_eff,
+        feature_names=sel_ok,
+        train_cutoff_month=frozen_model["cutoff_month"],
+        eval_quadrant=eval_quadrant,
+        view_key=view_key,
+        eval_rows=eval_rows,
+        entity_master_rows=entity_master_rows,
+        pred_m=pm_te,
+        pred_z=pz_te,
+        cal_r_m=frozen_model["cal_r_m"],
+        cal_r_z_pos=frozen_model["cal_r_z_pos"],
+        cal_pos_mask=frozen_model["cal_pos_mask"],
+        cal_w_tr=frozen_model["cal_w_tr"],
+        cal_m_tr=frozen_model["cal_m_tr"],
+        fixed_m_df=frozen_model["fixed_m_df"],
+        S_d4c_cal=S_d4c_cal, S_d4c_te=S_d4c_te,
+        S_mcap_cal=S_mcap_cal, S_mcap_te=S_mcap_te,
+        feasible_pool_overrides=feasible_pool_overrides,
+        option3b_overrides=option3b_overrides,
+        X_metrics_te=Xm_te,
+        obs_mask_te=Om_te,
+        macro_cols_set=macro_set,
+        is_refit_variant=refit_flag,
+        include_pai_diagnostics=include_pai_diagnostics,
+        tw_test_subset=tw_test_subset,
+        seed=seed,
+    )
+    out["calibration_residual_mode"] = frozen_model.get("calibration_residual_mode", "in_sample")
+    return out
+
+
+def evaluate_frozen_best_practices_model_on_authorized_quadrant(
+    repo_root,
+    frozen_model,
+    quadrant_key,
+    view_key="h1",
+    *,
+    score_rows=True,
+    allow_ready_stub_if_unaligned=True,
+    feasible_pool_overrides=None,
+    tw_test_subset="tw_test_a",
+    include_pai_diagnostics=True,
+):
+    """Fail-closed evaluation gate refusing ANY quadrant not unlocked in `opening_ledger.tsv` (`authorized_open` + `authorized_locked_test`) and scoring forward-only when aligned tables exist."""
+    from stages.stage6_locked_test import load_authorized_stage6_quadrant_rows
     root = find_repo_root(repo_root)
     paths = build_project_paths(root)
     ledger = inspect_authorized_open_quadrants(paths["processed_dir"] / "locks" / "opening_ledger.tsv")
     q_k = str(quadrant_key).strip()
-    if q_k not in ledger["authorized_open"]:
-        raise LockViolationError(f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}; Q2/Q4 and post-2018 windows remain locked)")
+    allowed = set(ledger["authorized_open"]) | set(ledger["authorized_locked_test"])
+    if q_k not in allowed:
+        raise LockViolationError(
+            f"Refused: quadrant {q_k!r} is sealed (authorized_open={ledger['authorized_open']}, "
+            f"authorized_locked_test={ledger['authorized_locked_test']})"
+        )
     if view_key not in ALLOWED_VIEWS:
         raise ValueError(f"Refused: active scope strictly {sorted(ALLOWED_VIEWS)}, got {view_key!r}")
-    return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": frozen_model["topology"]}
+    if not score_rows or not (isinstance(frozen_model, dict) and "fit_obj" in frozen_model and "train_rows_ref" in frozen_model):
+        return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", ""))}
+    try:
+        eval_rows, em_rows = load_authorized_stage6_quadrant_rows(paths, q_k, view_key, tw_test_subset=tw_test_subset)
+    except FileNotFoundError:
+        if allow_ready_stub_if_unaligned:
+            return {"status": "authorized_ready", "model_id": MODEL_ID, "quadrant": q_k, "view": view_key, "topology": str(frozen_model.get("topology", ""))}
+        raise
+    return score_frozen_best_practices_model_on_rows(
+        frozen_model, eval_rows, em_rows, eval_quadrant=q_k, view_key=view_key,
+        feasible_pool_overrides=feasible_pool_overrides, tw_test_subset=tw_test_subset,
+        include_pai_diagnostics=include_pai_diagnostics,
+    )
 
 
 def _bp_worker(task):

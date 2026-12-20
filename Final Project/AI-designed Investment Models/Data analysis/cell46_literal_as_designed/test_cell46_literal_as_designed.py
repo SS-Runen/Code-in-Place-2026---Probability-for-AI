@@ -126,6 +126,27 @@ class TestCell46LiteralAsDesigned(unittest.TestCase):
             ok_q = evaluate_frozen_literal_model_on_authorized_quadrant(root, frozen, "Q1_18", "h1")
             self.assertEqual(ok_q["status"], "authorized_ready")
 
+            # Authorize Q4_18 on SIMULATED aligned_locked_test table and verify forward-only Stage 6 scoring
+            em_lt = [{"entity_id": f"SIM_LT_{i:02d}", "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": "S02_TW" if i < 5 else "S00_US", "jurisdiction_exchange": "TW" if i < 5 else "US"} for i in range(10)]
+            lt_rows = []
+            for e in em_lt:
+                eco = e["jurisdiction_exchange"]
+                for m in range(1, 13):
+                    lt_rows.append({**t2_rows[0], "entity_id": e["entity_id"], "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": e["sampling_stratum_id"], "jurisdiction_exchange": eco, "home_economy_iso2": eco, "buy_month": f"2019-{m:02d}", "sell_month": f"2019-{m+1:02d}" if m < 12 else "2020-01", "horizon_months": "1", "cutoff_2018_pair_role": "post_cutoff_future_pair", "target_status": "observed_full_month"})
+            all_em = em_rows + em_lt
+            with open(locks / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(all_em[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(all_em)
+            alt_dir = locks.parent / "aligned_locked_test"; alt_dir.mkdir()
+            with open(alt_dir / "aligned_tier2_locked_test.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(lt_rows[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(lt_rows)
+            with open(locks / "opening_ledger.tsv", "a", encoding="utf-8", newline="") as fh:
+                fh.write("2026-12-20 01:00:00 +0800\tAI\tLOCKED_TEST_OPENED_STAGE6\tv1\tQ4_18\t999\tSIMULATED\n")
+            scored = evaluate_frozen_literal_model_on_authorized_quadrant(root, frozen, "Q4_18", "h1")
+            self.assertEqual(scored["status"], "ok")
+            self.assertEqual(scored["eval_side"], "locked_test_company")
+            self.assertEqual(scored["frame_power_label"], "not established for the frame")
+            self.assertIsNotNone(scored["pai_secondary_diagnostics"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

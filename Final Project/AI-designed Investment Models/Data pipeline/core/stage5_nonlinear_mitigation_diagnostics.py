@@ -285,6 +285,11 @@ def score_option2a_predictions_both_scales(
         "pred_w_mean_homo": pred_w_mean_homo,
         "pred_w_mean_het": pred_w_mean_het,
         "p0_hat": p0,
+        "var_m_homo": float(var_m_homo),
+        "var_z_homo": float(var_z_homo),
+        "var_m_het": var_m_te_i,
+        "var_z_het": var_z_te_i,
+        "nu_m": float(nu_m),
     }
 
 

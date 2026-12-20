@@ -288,6 +288,35 @@ class TestAIFSSequenceModelWorkspace(unittest.TestCase):
                 with self.assertRaises(LockViolationError):
                     evaluate_frozen_sequence_model_on_authorized_quadrant(root, {"topology": "fs_causal_residual_gru"}, sealed_q, "h1")
             self.assertEqual(evaluate_frozen_sequence_model_on_authorized_quadrant(root, {"topology": "fs_causal_residual_gru"}, "Q1_18", "h1")["status"], "authorized_ready")
+            # Fit real SIMULATED frozen AI sequence model (EWMA ridge) and score on authorized Q4_18 with causal warmup isolation
+            from ai_fs_sequence_model import fit_frozen_sequence_model
+            from core.stage5_locked_mitigation_and_macro_diagnostics import _load_global_month_series
+            g_ser = _load_global_month_series(aligned / "macro_monthly_panel.tsv", ("ecb_ciss_monthly",), cutoff_month="2018-12")
+            fr_seq = fit_frozen_sequence_model(
+                (tw_t2 + us_t2)[:120], {}, g_ser,
+                selected_features=("lag1_w_gap", "ecb_ciss_monthly"), cutoff_month="2018-12",
+                topology="fs_causal_ewma_ridge", seq_len=3, ridge_l2_lambda=10.0,
+            )
+            lt_em = [{"entity_id": f"SIM_LT_{i:02d}", "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": "S02_TW" if i < 5 else "S00_US", "jurisdiction_exchange": "TW" if i < 5 else "US"} for i in range(10)]
+            em_all = list(em_rows) + lt_em
+            lt_t2 = []
+            for e in lt_em:
+                eco = e["jurisdiction_exchange"]
+                b_row = dict((tw_t2 if eco == "TW" else us_t2)[0])
+                for m_i in range(1, 6):
+                    lt_t2.append({**b_row, "entity_id": e["entity_id"], "side": "locked_test_company", "train_cv_fold": "", "sampling_stratum_id": e["sampling_stratum_id"], "jurisdiction_exchange": eco, "home_economy_iso2": eco, "buy_month": f"2019-{m_i:02d}", "sell_month": f"2019-{m_i+1:02d}", "horizon_months": "1", "cutoff_2018_pair_role": "post_cutoff_future_pair", "target_status": "observed_full_month"})
+            with open(locks / "entity_master_v1.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(em_all[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(em_all)
+            alt_d = proc / "aligned_locked_test"; alt_d.mkdir()
+            with open(alt_d / "aligned_tier2_locked_test.tsv", "w", encoding="utf-8", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(ALIGNED_TIER2_COLUMNS), delimiter="\t"); w.writeheader(); w.writerows(lt_t2)
+            with open(locks / "opening_ledger.tsv", "a", encoding="utf-8", newline="") as fh:
+                fh.write("2026-12-20 01:00:00 +0800\tAI\tLOCKED_TEST_OPENED_STAGE6\tv1\tQ4_18\t999\tSIMULATED\n")
+            sc_seq = evaluate_frozen_sequence_model_on_authorized_quadrant(root, fr_seq, "Q4_18", "h1")
+            self.assertEqual(sc_seq["status"], "ok")
+            self.assertEqual(sc_seq["eval_side"], "locked_test_company")
+            self.assertEqual(sc_seq["causal_warmup_quadrants_used"], [])
+            self.assertIsNotNone(sc_seq["pai_secondary_diagnostics"])
 
 
 if __name__ == "__main__":
