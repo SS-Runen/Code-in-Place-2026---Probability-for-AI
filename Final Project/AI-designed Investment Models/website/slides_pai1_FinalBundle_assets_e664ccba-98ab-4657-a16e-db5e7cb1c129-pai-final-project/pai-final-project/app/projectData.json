@@ -1,0 +1,2871 @@
+{
+  "meta": {
+    "generatedFrom": "Saved Stage 6 locked-test JSON snapshots (frozen December 20, 2026)",
+    "primaryMonths": 94,
+    "firstMonth": "2019-01",
+    "lastMonth": "2026-10",
+    "p0Threshold": 0.1,
+    "bootstrapDraws": 10000,
+    "bootstrapBlockLen": 6,
+    "frozenFilesChecked": 50,
+    "frozenFilesChanged": 0
+  },
+  "leaderboards": {
+    "lockedPrimary2019": {
+      "title": "Primary Locked Test: New Companies (Jan 2019–Oct 2026, Next-Month)",
+      "setting1": {
+        "nCompanies": 248,
+        "nTaiwan": 233,
+        "nUs": 15,
+        "nPairs": 20078,
+        "kishN": 24.86,
+        "frameLabel": "not established for the frame",
+        "refScore": 0.5607,
+        "entries": [
+          {
+            "name": "AI Recurrent Model (GRU, Past Prices + Macro)",
+            "shortName": "AI Recurrent (GRU)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6698,
+            "refScore": 0.5607,
+            "gain": 0.1091,
+            "ci95Low": 0.0175,
+            "ci95High": 0.2007,
+            "gainM": -0.0075,
+            "gainW": 0.1166,
+            "densityFactor": 1.286,
+            "featureCount": 3,
+            "nParams": 340,
+            "directionAuc": 0.535
+          },
+          {
+            "name": "AI Weighted Ridge (Past Prices + Macro)",
+            "shortName": "AI Weighted Ridge",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6485,
+            "refScore": 0.5607,
+            "gain": 0.0878,
+            "ci95Low": 0.016,
+            "ci95High": 0.1597,
+            "gainM": -0.0143,
+            "gainW": 0.1022,
+            "densityFactor": 1.224,
+            "featureCount": 3,
+            "nParams": 26,
+            "directionAuc": 0.531
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Inputs (incl. Past Range)",
+            "shortName": "NN + 3 Selected (w/ Price)",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6202,
+            "refScore": 0.5607,
+            "gain": 0.0595,
+            "ci95Low": 0.0206,
+            "ci95High": 0.0984,
+            "gainM": -0.0087,
+            "gainW": 0.0682,
+            "densityFactor": 1.147,
+            "featureCount": 3,
+            "nParams": 903,
+            "directionAuc": 0.495
+          },
+          {
+            "name": "Student NN: 8 Fixed Measures (No Past Prices)",
+            "shortName": "Student Fixed-8 NN",
+            "origin": "Student measures + architecture",
+            "isStudentFixed": true,
+            "usesPastPrices": false,
+            "score": 0.5165,
+            "refScore": 0.5607,
+            "gain": -0.0442,
+            "ci95Low": -0.1315,
+            "ci95High": 0.043,
+            "gainM": 0.0011,
+            "gainW": -0.0453,
+            "densityFactor": 0.903,
+            "featureCount": 8,
+            "nParams": 2188,
+            "directionAuc": 0.538
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Non-Price Inputs",
+            "shortName": "NN + 3 Non-Price",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.4426,
+            "refScore": 0.5607,
+            "gain": -0.1181,
+            "ci95Low": -0.2505,
+            "ci95High": 0.0144,
+            "gainM": -0.0038,
+            "gainW": -0.1143,
+            "densityFactor": 0.762,
+            "featureCount": 3,
+            "nParams": 775,
+            "directionAuc": 0.515
+          },
+          {
+            "name": "AI Gated Linear + 3 Non-Price Inputs",
+            "shortName": "AI Gated Linear (Non-Price)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.416,
+            "refScore": 0.5607,
+            "gain": -0.1447,
+            "ci95Low": -0.2729,
+            "ci95High": -0.0165,
+            "gainM": 0.0008,
+            "gainW": -0.1455,
+            "densityFactor": 0.717,
+            "featureCount": 3,
+            "nParams": 13,
+            "directionAuc": 0.538
+          }
+        ]
+      },
+      "setting2": {
+        "nCompanies": 248,
+        "nTaiwan": 233,
+        "nUs": 15,
+        "nPairs": 20078,
+        "kishN": 24.86,
+        "frameLabel": "not established for the frame",
+        "refScore": 0.5127,
+        "entries": [
+          {
+            "name": "AI Recurrent Model (GRU, Past Prices + Macro)",
+            "shortName": "AI Recurrent (GRU)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6392,
+            "refScore": 0.5127,
+            "gain": 0.1266,
+            "ci95Low": 0.0405,
+            "ci95High": 0.2126,
+            "gainM": -0.0075,
+            "gainW": 0.1166,
+            "densityFactor": 1.338,
+            "featureCount": 3,
+            "nParams": 340,
+            "directionAuc": 0.535
+          },
+          {
+            "name": "AI Weighted Ridge (Past Prices + Macro)",
+            "shortName": "AI Weighted Ridge",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6206,
+            "refScore": 0.5127,
+            "gain": 0.108,
+            "ci95Low": 0.0289,
+            "ci95High": 0.1871,
+            "gainM": -0.0143,
+            "gainW": 0.1022,
+            "densityFactor": 1.282,
+            "featureCount": 3,
+            "nParams": 26,
+            "directionAuc": 0.531
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Inputs (incl. Past Range)",
+            "shortName": "NN + 3 Selected (w/ Price)",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.5917,
+            "refScore": 0.5127,
+            "gain": 0.079,
+            "ci95Low": 0.0367,
+            "ci95High": 0.1213,
+            "gainM": -0.0087,
+            "gainW": 0.0682,
+            "densityFactor": 1.2,
+            "featureCount": 3,
+            "nParams": 903,
+            "directionAuc": 0.495
+          },
+          {
+            "name": "Student NN: 8 Fixed Measures (No Past Prices)",
+            "shortName": "Student Fixed-8 NN",
+            "origin": "Student measures + architecture",
+            "isStudentFixed": true,
+            "usesPastPrices": false,
+            "score": 0.5259,
+            "refScore": 0.5127,
+            "gain": 0.0132,
+            "ci95Low": -0.0254,
+            "ci95High": 0.0518,
+            "gainM": 0.0011,
+            "gainW": -0.0453,
+            "densityFactor": 1.031,
+            "featureCount": 8,
+            "nParams": 2188,
+            "directionAuc": 0.538
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Non-Price Inputs",
+            "shortName": "NN + 3 Non-Price",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.4557,
+            "refScore": 0.5127,
+            "gain": -0.057,
+            "ci95Low": -0.1195,
+            "ci95High": 0.0055,
+            "gainM": -0.0038,
+            "gainW": -0.1143,
+            "densityFactor": 0.877,
+            "featureCount": 3,
+            "nParams": 775,
+            "directionAuc": 0.515
+          },
+          {
+            "name": "AI Gated Linear + 3 Non-Price Inputs",
+            "shortName": "AI Gated Linear (Non-Price)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.3906,
+            "refScore": 0.5127,
+            "gain": -0.122,
+            "ci95Low": -0.2376,
+            "ci95High": -0.0064,
+            "gainM": 0.0008,
+            "gainW": -0.1455,
+            "densityFactor": 0.755,
+            "featureCount": 3,
+            "nParams": 13,
+            "directionAuc": 0.538
+          }
+        ]
+      }
+    },
+    "trainCheck2019": {
+      "title": "Powered Check: Training-Side Companies (Jan 2019–Oct 2026, Next-Month)",
+      "setting1": {
+        "nCompanies": 179,
+        "nTaiwan": 145,
+        "nUs": 34,
+        "nPairs": 13852,
+        "kishN": 51.3,
+        "frameLabel": "established",
+        "refScore": 0.5755,
+        "entries": [
+          {
+            "name": "AI Recurrent Model (GRU, Past Prices + Macro)",
+            "shortName": "AI Recurrent (GRU)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.7097,
+            "refScore": 0.5755,
+            "gain": 0.1342,
+            "ci95Low": 0.058,
+            "ci95High": 0.2104,
+            "gainM": -0.0054,
+            "gainW": 0.1397,
+            "densityFactor": 1.362,
+            "featureCount": 3,
+            "nParams": 340,
+            "directionAuc": 0.541
+          },
+          {
+            "name": "AI Weighted Ridge (Past Prices + Macro)",
+            "shortName": "AI Weighted Ridge",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.686,
+            "refScore": 0.5755,
+            "gain": 0.1105,
+            "ci95Low": 0.0509,
+            "ci95High": 0.1701,
+            "gainM": -0.0134,
+            "gainW": 0.1239,
+            "densityFactor": 1.29,
+            "featureCount": 3,
+            "nParams": 26,
+            "directionAuc": 0.538
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Inputs (incl. Past Range)",
+            "shortName": "NN + 3 Selected (w/ Price)",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.654,
+            "refScore": 0.5755,
+            "gain": 0.0785,
+            "ci95Low": 0.0404,
+            "ci95High": 0.1166,
+            "gainM": -0.0078,
+            "gainW": 0.0863,
+            "densityFactor": 1.198,
+            "featureCount": 3,
+            "nParams": 903,
+            "directionAuc": 0.487
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Non-Price Inputs",
+            "shortName": "NN + 3 Non-Price",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.4669,
+            "refScore": 0.5755,
+            "gain": -0.1086,
+            "ci95Low": -0.1822,
+            "ci95High": -0.035,
+            "gainM": -0.0058,
+            "gainW": -0.1028,
+            "densityFactor": 0.779,
+            "featureCount": 3,
+            "nParams": 775,
+            "directionAuc": 0.51
+          },
+          {
+            "name": "AI Gated Linear + 3 Non-Price Inputs",
+            "shortName": "AI Gated Linear (Non-Price)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.4242,
+            "refScore": 0.5755,
+            "gain": -0.1513,
+            "ci95Low": -0.2474,
+            "ci95High": -0.0552,
+            "gainM": 0.0001,
+            "gainW": -0.1514,
+            "densityFactor": 0.706,
+            "featureCount": 3,
+            "nParams": 13,
+            "directionAuc": 0.542
+          },
+          {
+            "name": "Student NN: 8 Fixed Measures (No Past Prices)",
+            "shortName": "Student Fixed-8 NN",
+            "origin": "Student measures + architecture",
+            "isStudentFixed": true,
+            "usesPastPrices": false,
+            "score": 0.4043,
+            "refScore": 0.5755,
+            "gain": -0.1712,
+            "ci95Low": -0.4744,
+            "ci95High": 0.132,
+            "gainM": 0.0003,
+            "gainW": -0.1715,
+            "densityFactor": 0.674,
+            "featureCount": 8,
+            "nParams": 2188,
+            "directionAuc": 0.541
+          }
+        ]
+      },
+      "setting2": {
+        "nCompanies": 179,
+        "nTaiwan": 145,
+        "nUs": 34,
+        "nPairs": 13852,
+        "kishN": 51.3,
+        "frameLabel": "established",
+        "refScore": 0.5147,
+        "entries": [
+          {
+            "name": "AI Recurrent Model (GRU, Past Prices + Macro)",
+            "shortName": "AI Recurrent (GRU)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6488,
+            "refScore": 0.5147,
+            "gain": 0.1341,
+            "ci95Low": 0.0674,
+            "ci95High": 0.2008,
+            "gainM": -0.0054,
+            "gainW": 0.1397,
+            "densityFactor": 1.362,
+            "featureCount": 3,
+            "nParams": 340,
+            "directionAuc": 0.541
+          },
+          {
+            "name": "AI Weighted Ridge (Past Prices + Macro)",
+            "shortName": "AI Weighted Ridge",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.6262,
+            "refScore": 0.5147,
+            "gain": 0.1115,
+            "ci95Low": 0.0571,
+            "ci95High": 0.1659,
+            "gainM": -0.0134,
+            "gainW": 0.1239,
+            "densityFactor": 1.293,
+            "featureCount": 3,
+            "nParams": 26,
+            "directionAuc": 0.538
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Inputs (incl. Past Range)",
+            "shortName": "NN + 3 Selected (w/ Price)",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": true,
+            "score": 0.5971,
+            "refScore": 0.5147,
+            "gain": 0.0824,
+            "ci95Low": 0.0493,
+            "ci95High": 0.1155,
+            "gainM": -0.0078,
+            "gainW": 0.0863,
+            "densityFactor": 1.209,
+            "featureCount": 3,
+            "nParams": 903,
+            "directionAuc": 0.487
+          },
+          {
+            "name": "Student NN + 3 AI-Selected Non-Price Inputs",
+            "shortName": "NN + 3 Non-Price",
+            "origin": "Hybrid (student arch + AI selection)",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.4558,
+            "refScore": 0.5147,
+            "gain": -0.0589,
+            "ci95Low": -0.0969,
+            "ci95High": -0.0209,
+            "gainM": -0.0058,
+            "gainW": -0.1028,
+            "densityFactor": 0.873,
+            "featureCount": 3,
+            "nParams": 775,
+            "directionAuc": 0.51
+          },
+          {
+            "name": "Student NN: 8 Fixed Measures (No Past Prices)",
+            "shortName": "Student Fixed-8 NN",
+            "origin": "Student measures + architecture",
+            "isStudentFixed": true,
+            "usesPastPrices": false,
+            "score": 0.4362,
+            "refScore": 0.5147,
+            "gain": -0.0785,
+            "ci95Low": -0.2494,
+            "ci95High": 0.0924,
+            "gainM": 0.0003,
+            "gainW": -0.1715,
+            "densityFactor": 0.835,
+            "featureCount": 8,
+            "nParams": 2188,
+            "directionAuc": 0.541
+          },
+          {
+            "name": "AI Gated Linear + 3 Non-Price Inputs",
+            "shortName": "AI Gated Linear (Non-Price)",
+            "origin": "AI-designed",
+            "isStudentFixed": false,
+            "usesPastPrices": false,
+            "score": 0.3883,
+            "refScore": 0.5147,
+            "gain": -0.1264,
+            "ci95Low": -0.2068,
+            "ci95High": -0.0459,
+            "gainM": 0.0001,
+            "gainW": -0.1514,
+            "densityFactor": 0.748,
+            "featureCount": 3,
+            "nParams": 13,
+            "directionAuc": 0.542
+          }
+        ]
+      }
+    }
+  },
+  "allAtBaselineCounterfactual": {
+    "setting1": {
+      "actualScore": 0.5165,
+      "baselineScore": 0.5272,
+      "delta": -0.0108,
+      "lnWidthSpreadFixed8": null,
+      "lnWidthSpreadRef": null
+    },
+    "setting2": {
+      "actualScore": 0.5259,
+      "baselineScore": 0.5338,
+      "delta": -0.008,
+      "lnWidthSpreadFixed8": 0.696,
+      "lnWidthSpreadRef": 0.652
+    }
+  },
+  "monthlyFixed8": [
+    {
+      "month": "2019-01",
+      "gainSetting1": 0.0229,
+      "gainSetting2": 0.0044
+    },
+    {
+      "month": "2019-02",
+      "gainSetting1": 0.0409,
+      "gainSetting2": 0.0285
+    },
+    {
+      "month": "2019-03",
+      "gainSetting1": -0.0148,
+      "gainSetting2": 0.0058
+    },
+    {
+      "month": "2019-04",
+      "gainSetting1": -0.069,
+      "gainSetting2": 0.0065
+    },
+    {
+      "month": "2019-05",
+      "gainSetting1": -0.0734,
+      "gainSetting2": 0.0026
+    },
+    {
+      "month": "2019-06",
+      "gainSetting1": -0.0059,
+      "gainSetting2": 0.0108
+    },
+    {
+      "month": "2019-07",
+      "gainSetting1": -0.0325,
+      "gainSetting2": -0.015
+    },
+    {
+      "month": "2019-08",
+      "gainSetting1": -0.0015,
+      "gainSetting2": 0.0153
+    },
+    {
+      "month": "2019-09",
+      "gainSetting1": -0.0269,
+      "gainSetting2": 0.0046
+    },
+    {
+      "month": "2019-10",
+      "gainSetting1": 0.0137,
+      "gainSetting2": 0.0287
+    },
+    {
+      "month": "2019-11",
+      "gainSetting1": 0.0663,
+      "gainSetting2": 0.0292
+    },
+    {
+      "month": "2019-12",
+      "gainSetting1": -0.0337,
+      "gainSetting2": -0.0145
+    },
+    {
+      "month": "2020-01",
+      "gainSetting1": -0.0539,
+      "gainSetting2": -0.0192
+    },
+    {
+      "month": "2020-02",
+      "gainSetting1": -0.0337,
+      "gainSetting2": 0.0345
+    },
+    {
+      "month": "2020-03",
+      "gainSetting1": -0.03,
+      "gainSetting2": 0.0196
+    },
+    {
+      "month": "2020-04",
+      "gainSetting1": -0.048,
+      "gainSetting2": 0.0103
+    },
+    {
+      "month": "2020-05",
+      "gainSetting1": -0.0168,
+      "gainSetting2": -0.0012
+    },
+    {
+      "month": "2020-06",
+      "gainSetting1": -0.0355,
+      "gainSetting2": 0.008
+    },
+    {
+      "month": "2020-07",
+      "gainSetting1": -0.0476,
+      "gainSetting2": 0.0268
+    },
+    {
+      "month": "2020-08",
+      "gainSetting1": -0.037,
+      "gainSetting2": -0.0134
+    },
+    {
+      "month": "2020-09",
+      "gainSetting1": -0.0303,
+      "gainSetting2": -0.0115
+    },
+    {
+      "month": "2020-10",
+      "gainSetting1": -0.0075,
+      "gainSetting2": 0.0093
+    },
+    {
+      "month": "2020-11",
+      "gainSetting1": 0.0116,
+      "gainSetting2": 0.0308
+    },
+    {
+      "month": "2020-12",
+      "gainSetting1": 0.117,
+      "gainSetting2": 0.065
+    },
+    {
+      "month": "2021-01",
+      "gainSetting1": 0.1457,
+      "gainSetting2": 0.1087
+    },
+    {
+      "month": "2021-02",
+      "gainSetting1": 0.097,
+      "gainSetting2": 0.0377
+    },
+    {
+      "month": "2021-03",
+      "gainSetting1": 0.1961,
+      "gainSetting2": 0.0824
+    },
+    {
+      "month": "2021-04",
+      "gainSetting1": 0.1283,
+      "gainSetting2": 0.0337
+    },
+    {
+      "month": "2021-05",
+      "gainSetting1": 0.1544,
+      "gainSetting2": 0.0619
+    },
+    {
+      "month": "2021-06",
+      "gainSetting1": -0.0384,
+      "gainSetting2": -0.0288
+    },
+    {
+      "month": "2021-07",
+      "gainSetting1": 0.0049,
+      "gainSetting2": -0.0085
+    },
+    {
+      "month": "2021-08",
+      "gainSetting1": -0.0641,
+      "gainSetting2": -0.0416
+    },
+    {
+      "month": "2021-09",
+      "gainSetting1": 0.0069,
+      "gainSetting2": 0.0041
+    },
+    {
+      "month": "2021-10",
+      "gainSetting1": -0.0276,
+      "gainSetting2": -0.0156
+    },
+    {
+      "month": "2021-11",
+      "gainSetting1": 0.005,
+      "gainSetting2": 0.0081
+    },
+    {
+      "month": "2021-12",
+      "gainSetting1": 0.0051,
+      "gainSetting2": 0.0228
+    },
+    {
+      "month": "2022-01",
+      "gainSetting1": -0.0292,
+      "gainSetting2": -0.0166
+    },
+    {
+      "month": "2022-02",
+      "gainSetting1": 0.0101,
+      "gainSetting2": 0.0055
+    },
+    {
+      "month": "2022-03",
+      "gainSetting1": 0.0162,
+      "gainSetting2": 0.0336
+    },
+    {
+      "month": "2022-04",
+      "gainSetting1": -0.0268,
+      "gainSetting2": 0.0228
+    },
+    {
+      "month": "2022-05",
+      "gainSetting1": -0.0025,
+      "gainSetting2": 0.0266
+    },
+    {
+      "month": "2022-06",
+      "gainSetting1": -0.0529,
+      "gainSetting2": -0.0306
+    },
+    {
+      "month": "2022-07",
+      "gainSetting1": -0.0492,
+      "gainSetting2": -0.0046
+    },
+    {
+      "month": "2022-08",
+      "gainSetting1": -0.001,
+      "gainSetting2": 0.043
+    },
+    {
+      "month": "2022-09",
+      "gainSetting1": -0.0927,
+      "gainSetting2": -0.0009
+    },
+    {
+      "month": "2022-10",
+      "gainSetting1": -0.0338,
+      "gainSetting2": -0.0262
+    },
+    {
+      "month": "2022-11",
+      "gainSetting1": 0.0109,
+      "gainSetting2": 0.0201
+    },
+    {
+      "month": "2022-12",
+      "gainSetting1": -0.0437,
+      "gainSetting2": -0.0133
+    },
+    {
+      "month": "2023-01",
+      "gainSetting1": -0.0585,
+      "gainSetting2": -0.0086
+    },
+    {
+      "month": "2023-02",
+      "gainSetting1": -0.0714,
+      "gainSetting2": -0.019
+    },
+    {
+      "month": "2023-03",
+      "gainSetting1": -0.0204,
+      "gainSetting2": -0.0078
+    },
+    {
+      "month": "2023-04",
+      "gainSetting1": -0.0441,
+      "gainSetting2": -0.0017
+    },
+    {
+      "month": "2023-05",
+      "gainSetting1": -0.0268,
+      "gainSetting2": -0.0158
+    },
+    {
+      "month": "2023-06",
+      "gainSetting1": -0.0064,
+      "gainSetting2": 0.01
+    },
+    {
+      "month": "2023-07",
+      "gainSetting1": -0.0811,
+      "gainSetting2": 0.0007
+    },
+    {
+      "month": "2023-08",
+      "gainSetting1": -0.0379,
+      "gainSetting2": 0.0012
+    },
+    {
+      "month": "2023-09",
+      "gainSetting1": -0.0718,
+      "gainSetting2": -0.0125
+    },
+    {
+      "month": "2023-10",
+      "gainSetting1": -0.0632,
+      "gainSetting2": 0.0039
+    },
+    {
+      "month": "2023-11",
+      "gainSetting1": -0.1063,
+      "gainSetting2": 0.0082
+    },
+    {
+      "month": "2023-12",
+      "gainSetting1": -0.0085,
+      "gainSetting2": -0.0012
+    },
+    {
+      "month": "2024-01",
+      "gainSetting1": -0.0667,
+      "gainSetting2": -0.0177
+    },
+    {
+      "month": "2024-02",
+      "gainSetting1": 0.0284,
+      "gainSetting2": 0.0207
+    },
+    {
+      "month": "2024-03",
+      "gainSetting1": -0.056,
+      "gainSetting2": -0.0264
+    },
+    {
+      "month": "2024-04",
+      "gainSetting1": -0.0285,
+      "gainSetting2": -0.0092
+    },
+    {
+      "month": "2024-05",
+      "gainSetting1": 0.0208,
+      "gainSetting2": 0.0274
+    },
+    {
+      "month": "2024-06",
+      "gainSetting1": -0.0652,
+      "gainSetting2": -0.0222
+    },
+    {
+      "month": "2024-07",
+      "gainSetting1": -0.0926,
+      "gainSetting2": 0.0106
+    },
+    {
+      "month": "2024-08",
+      "gainSetting1": 0.0126,
+      "gainSetting2": 0.0206
+    },
+    {
+      "month": "2024-09",
+      "gainSetting1": -0.0085,
+      "gainSetting2": 0.0188
+    },
+    {
+      "month": "2024-10",
+      "gainSetting1": -0.0714,
+      "gainSetting2": -0.0302
+    },
+    {
+      "month": "2024-11",
+      "gainSetting1": -0.1468,
+      "gainSetting2": 0.0233
+    },
+    {
+      "month": "2024-12",
+      "gainSetting1": -0.1034,
+      "gainSetting2": -0.012
+    },
+    {
+      "month": "2025-01",
+      "gainSetting1": -0.0941,
+      "gainSetting2": -0.0248
+    },
+    {
+      "month": "2025-02",
+      "gainSetting1": -0.1267,
+      "gainSetting2": 0.0024
+    },
+    {
+      "month": "2025-03",
+      "gainSetting1": -0.2129,
+      "gainSetting2": 0.0815
+    },
+    {
+      "month": "2025-04",
+      "gainSetting1": -0.137,
+      "gainSetting2": -0.0058
+    },
+    {
+      "month": "2025-05",
+      "gainSetting1": -0.018,
+      "gainSetting2": 0.0074
+    },
+    {
+      "month": "2025-06",
+      "gainSetting1": -0.0784,
+      "gainSetting2": -0.0059
+    },
+    {
+      "month": "2025-07",
+      "gainSetting1": -0.0549,
+      "gainSetting2": -0.0123
+    },
+    {
+      "month": "2025-08",
+      "gainSetting1": -0.0597,
+      "gainSetting2": -0.0075
+    },
+    {
+      "month": "2025-09",
+      "gainSetting1": -0.1262,
+      "gainSetting2": -0.0328
+    },
+    {
+      "month": "2025-10",
+      "gainSetting1": -0.0895,
+      "gainSetting2": -0.0107
+    },
+    {
+      "month": "2025-11",
+      "gainSetting1": -0.0259,
+      "gainSetting2": -0.0077
+    },
+    {
+      "month": "2025-12",
+      "gainSetting1": -0.0829,
+      "gainSetting2": -0.0074
+    },
+    {
+      "month": "2026-01",
+      "gainSetting1": -0.0482,
+      "gainSetting2": -0.0168
+    },
+    {
+      "month": "2026-02",
+      "gainSetting1": -0.0428,
+      "gainSetting2": -0.0078
+    },
+    {
+      "month": "2026-03",
+      "gainSetting1": -0.0732,
+      "gainSetting2": 0.0054
+    },
+    {
+      "month": "2026-04",
+      "gainSetting1": -0.1658,
+      "gainSetting2": 0.0455
+    },
+    {
+      "month": "2026-05",
+      "gainSetting1": -0.0905,
+      "gainSetting2": -0.0029
+    },
+    {
+      "month": "2026-06",
+      "gainSetting1": -0.0657,
+      "gainSetting2": 0.0092
+    },
+    {
+      "month": "2026-07",
+      "gainSetting1": -0.0889,
+      "gainSetting2": -0.0196
+    },
+    {
+      "month": "2026-08",
+      "gainSetting1": -0.0693,
+      "gainSetting2": -0.0304
+    },
+    {
+      "month": "2026-09",
+      "gainSetting1": -0.1512,
+      "gainSetting2": -0.0015
+    },
+    {
+      "month": "2026-10",
+      "gainSetting1": -0.0697,
+      "gainSetting2": 0.0551
+    }
+  ],
+  "derivativesFixed8": {
+    "lockedPrimary2019": {
+      "setting1": {
+        "countedMonths": 94,
+        "spearmanDerivVsGain": -0.643,
+        "spearmanPValue": 0.0856,
+        "allAtBaselineDelta": -0.0108,
+        "measures": [
+          {
+            "measure": "Gov. Gross Debt (% GDP)",
+            "meanAbsDeriv": 0.0521,
+            "meanSignedDeriv": -0.016,
+            "monthsRank1": 86,
+            "counterfactualDelta": -0.0198,
+            "monthsPositive": 19,
+            "monthsP05": 0,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Current Account (% GDP)",
+            "meanAbsDeriv": 0.0295,
+            "meanSignedDeriv": -0.0086,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0035,
+            "monthsPositive": 53,
+            "monthsP05": 28,
+            "monthsBh5": 17,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Real GDP Growth",
+            "meanAbsDeriv": 0.0283,
+            "meanSignedDeriv": 0.0035,
+            "monthsRank1": 8,
+            "counterfactualDelta": 0.0003,
+            "monthsPositive": 46,
+            "monthsP05": 21,
+            "monthsBh5": 2,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Revenue (% GDP)",
+            "meanAbsDeriv": 0.028,
+            "meanSignedDeriv": 0.0085,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0099,
+            "monthsPositive": 84,
+            "monthsP05": 28,
+            "monthsBh5": 8,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Central-Bank Balance Sheet (12m %)",
+            "meanAbsDeriv": 0.0189,
+            "meanSignedDeriv": 0.0033,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0008,
+            "monthsPositive": 33,
+            "monthsP05": 6,
+            "monthsBh5": 1,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Fiscal Balance (% GDP)",
+            "meanAbsDeriv": 0.014,
+            "meanSignedDeriv": -0.0043,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0045,
+            "monthsPositive": 90,
+            "monthsP05": 49,
+            "monthsBh5": 23,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Money Supply M2 (12m %)",
+            "meanAbsDeriv": 0.0078,
+            "meanSignedDeriv": 0.0015,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0005,
+            "monthsPositive": 47,
+            "monthsP05": 11,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Share-Count Growth (12m)",
+            "meanAbsDeriv": 0.0036,
+            "meanSignedDeriv": 0.0003,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0041,
+            "monthsPositive": 86,
+            "monthsP05": 29,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          }
+        ]
+      },
+      "setting2": {
+        "countedMonths": 94,
+        "spearmanDerivVsGain": -0.333,
+        "spearmanPValue": 0.4198,
+        "allAtBaselineDelta": -0.008,
+        "measures": [
+          {
+            "measure": "Gov. Gross Debt (% GDP)",
+            "meanAbsDeriv": 0.0433,
+            "meanSignedDeriv": -0.0059,
+            "monthsRank1": 93,
+            "counterfactualDelta": -0.0144,
+            "monthsPositive": 21,
+            "monthsP05": 0,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Current Account (% GDP)",
+            "meanAbsDeriv": 0.0237,
+            "meanSignedDeriv": -0.0033,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0004,
+            "monthsPositive": 65,
+            "monthsP05": 37,
+            "monthsBh5": 30,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Revenue (% GDP)",
+            "meanAbsDeriv": 0.0229,
+            "meanSignedDeriv": 0.0032,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0071,
+            "monthsPositive": 83,
+            "monthsP05": 36,
+            "monthsBh5": 21,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Real GDP Growth",
+            "meanAbsDeriv": 0.0225,
+            "meanSignedDeriv": 0.001,
+            "monthsRank1": 1,
+            "counterfactualDelta": 0.001,
+            "monthsPositive": 48,
+            "monthsP05": 19,
+            "monthsBh5": 1,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Central-Bank Balance Sheet (12m %)",
+            "meanAbsDeriv": 0.0153,
+            "meanSignedDeriv": 0.0003,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0009,
+            "monthsPositive": 38,
+            "monthsP05": 7,
+            "monthsBh5": 1,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Fiscal Balance (% GDP)",
+            "meanAbsDeriv": 0.0116,
+            "meanSignedDeriv": -0.0015,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0027,
+            "monthsPositive": 87,
+            "monthsP05": 58,
+            "monthsBh5": 48,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Money Supply M2 (12m %)",
+            "meanAbsDeriv": 0.0067,
+            "meanSignedDeriv": 0.0001,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0004,
+            "monthsPositive": 47,
+            "monthsP05": 15,
+            "monthsBh5": 3,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Share-Count Growth (12m)",
+            "meanAbsDeriv": 0.0032,
+            "meanSignedDeriv": -0.0004,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0028,
+            "monthsPositive": 86,
+            "monthsP05": 32,
+            "monthsBh5": 1,
+            "countedMonths": 94
+          }
+        ]
+      }
+    },
+    "trainCheck2019": {
+      "setting1": {
+        "countedMonths": 94,
+        "spearmanDerivVsGain": -0.833,
+        "spearmanPValue": 0.0102,
+        "allAtBaselineDelta": -0.1417,
+        "measures": [
+          {
+            "measure": "Gov. Gross Debt (% GDP)",
+            "meanAbsDeriv": 0.0542,
+            "meanSignedDeriv": -0.0264,
+            "monthsRank1": 92,
+            "counterfactualDelta": -0.1511,
+            "monthsPositive": 5,
+            "monthsP05": 0,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Current Account (% GDP)",
+            "meanAbsDeriv": 0.0306,
+            "meanSignedDeriv": -0.0145,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0039,
+            "monthsPositive": 57,
+            "monthsP05": 42,
+            "monthsBh5": 39,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Revenue (% GDP)",
+            "meanAbsDeriv": 0.0291,
+            "meanSignedDeriv": 0.0141,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0009,
+            "monthsPositive": 46,
+            "monthsP05": 23,
+            "monthsBh5": 22,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Real GDP Growth",
+            "meanAbsDeriv": 0.0276,
+            "meanSignedDeriv": 0.0047,
+            "monthsRank1": 2,
+            "counterfactualDelta": 0.0022,
+            "monthsPositive": 49,
+            "monthsP05": 32,
+            "monthsBh5": 25,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Central-Bank Balance Sheet (12m %)",
+            "meanAbsDeriv": 0.0188,
+            "meanSignedDeriv": 0.0067,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0011,
+            "monthsPositive": 25,
+            "monthsP05": 14,
+            "monthsBh5": 12,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Fiscal Balance (% GDP)",
+            "meanAbsDeriv": 0.0146,
+            "meanSignedDeriv": -0.0071,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0133,
+            "monthsPositive": 74,
+            "monthsP05": 53,
+            "monthsBh5": 39,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Money Supply M2 (12m %)",
+            "meanAbsDeriv": 0.0082,
+            "meanSignedDeriv": 0.0019,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0017,
+            "monthsPositive": 34,
+            "monthsP05": 24,
+            "monthsBh5": 18,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Share-Count Growth (12m)",
+            "meanAbsDeriv": 0.0027,
+            "meanSignedDeriv": 0.0002,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0029,
+            "monthsPositive": 80,
+            "monthsP05": 29,
+            "monthsBh5": 8,
+            "countedMonths": 94
+          }
+        ]
+      },
+      "setting2": {
+        "countedMonths": 94,
+        "spearmanDerivVsGain": -0.81,
+        "spearmanPValue": 0.0149,
+        "allAtBaselineDelta": -0.0928,
+        "measures": [
+          {
+            "measure": "Gov. Gross Debt (% GDP)",
+            "meanAbsDeriv": 0.0433,
+            "meanSignedDeriv": -0.013,
+            "monthsRank1": 94,
+            "counterfactualDelta": -0.0996,
+            "monthsPositive": 10,
+            "monthsP05": 0,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Current Account (% GDP)",
+            "meanAbsDeriv": 0.0238,
+            "meanSignedDeriv": -0.0073,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0005,
+            "monthsPositive": 68,
+            "monthsP05": 45,
+            "monthsBh5": 44,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Revenue (% GDP)",
+            "meanAbsDeriv": 0.023,
+            "meanSignedDeriv": 0.007,
+            "monthsRank1": 0,
+            "counterfactualDelta": -0.0007,
+            "monthsPositive": 53,
+            "monthsP05": 26,
+            "monthsBh5": 16,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Real GDP Growth",
+            "meanAbsDeriv": 0.0221,
+            "meanSignedDeriv": 0.002,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0014,
+            "monthsPositive": 47,
+            "monthsP05": 30,
+            "monthsBh5": 23,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Central-Bank Balance Sheet (12m %)",
+            "meanAbsDeriv": 0.015,
+            "meanSignedDeriv": 0.0027,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0009,
+            "monthsPositive": 31,
+            "monthsP05": 15,
+            "monthsBh5": 11,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Gov. Fiscal Balance (% GDP)",
+            "meanAbsDeriv": 0.0117,
+            "meanSignedDeriv": -0.0035,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.009,
+            "monthsPositive": 83,
+            "monthsP05": 55,
+            "monthsBh5": 45,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Money Supply M2 (12m %)",
+            "meanAbsDeriv": 0.0072,
+            "meanSignedDeriv": 0.0001,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0009,
+            "monthsPositive": 39,
+            "monthsP05": 17,
+            "monthsBh5": 12,
+            "countedMonths": 94
+          },
+          {
+            "measure": "Share-Count Growth (12m)",
+            "meanAbsDeriv": 0.0024,
+            "meanSignedDeriv": -0.0003,
+            "monthsRank1": 0,
+            "counterfactualDelta": 0.0018,
+            "monthsPositive": 80,
+            "monthsP05": 28,
+            "monthsBh5": 0,
+            "countedMonths": 94
+          }
+        ]
+      }
+    },
+    "us14OperatingMarginContrast": [
+      {
+        "slotLabel": "2018-12 same-month (2019–2026 locked test)",
+        "countedMonths": 95,
+        "rank1Setting1": 74,
+        "gainSetting1": 0.0208,
+        "spearmanSetting1": 0.543,
+        "rank1Setting2": 77,
+        "gainSetting2": 0.0196,
+        "spearmanSetting2": 0.56
+      },
+      {
+        "slotLabel": "2022-12 next-month (2023–2026 locked test)",
+        "countedMonths": 46,
+        "rank1Setting1": 44,
+        "gainSetting1": 0.0218,
+        "spearmanSetting1": 0.363,
+        "rank1Setting2": 45,
+        "gainSetting2": 0.0118,
+        "spearmanSetting2": 0.433
+      },
+      {
+        "slotLabel": "2022-12 next-month (2023–2026 training-side)",
+        "countedMonths": 46,
+        "rank1Setting1": 46,
+        "gainSetting1": 0.0217,
+        "spearmanSetting1": 0.09,
+        "rank1Setting2": 46,
+        "gainSetting2": 0.0293,
+        "spearmanSetting2": 0.068
+      }
+    ]
+  },
+  "hypothesisPrimary12": [
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "all_at_baseline_p_lt_0_05",
+      "label": "All 8 vs. baseline, not p < 0.05",
+      "shortLabel": "All 8: not p < 0.05",
+      "valid": true,
+      "kFail": 84,
+      "kGood": 10,
+      "nMonths": 94,
+      "shareFail": 0.8936,
+      "r1Raw": 0.1035,
+      "nEffMonths": 76.37,
+      "pBinomAr1": 5.6017e-57,
+      "markov": {
+        "log10Bf10": 13.8297,
+        "log10Bf10Bnd": 12.7936,
+        "log10Lr": 13.3769,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.805,
+        "mleH1P": 0.8939,
+        "mleH1Rho": 0.1027,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 1.0,
+        "postH1P99Bnd": 1.0,
+        "transitions": {
+          "n00": 2,
+          "n01": 8,
+          "n10": 8,
+          "n11": 75,
+          "x1": 1
+        }
+      },
+      "ar1": {
+        "log10Bf10": 58.2018,
+        "log10Lr": 57.3757
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.8085,
+        "ci95High": 0.9681
+      },
+      "compGood": {
+        "postH1Ar1": 0.17,
+        "postH1Markov": 0.2155
+      }
+    },
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "all_at_baseline_bh_5pct",
+      "label": "All 8 vs. baseline, failed BH 5%",
+      "shortLabel": "All 8: failed BH 5%",
+      "valid": true,
+      "kFail": 92,
+      "kGood": 2,
+      "nMonths": 94,
+      "shareFail": 0.9787,
+      "r1Raw": -0.022,
+      "nEffMonths": 94.0,
+      "pBinomAr1": 3.549e-89,
+      "markov": {
+        "log10Bf10": 6.0219,
+        "log10Bf10Bnd": 5.392,
+        "log10Lr": 5.87,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.9522,
+        "mleH1P": 0.9787,
+        "mleH1Rho": 0.0,
+        "postH1BalComp": 0.9999990491,
+        "postH1BalBnd": 0.9999959447,
+        "postH1P99Comp": 0.9999058711,
+        "postH1P99Bnd": 0.9995986823,
+        "transitions": {
+          "n00": 0,
+          "n01": 2,
+          "n10": 2,
+          "n11": 89,
+          "x1": 1
+        }
+      },
+      "ar1": {
+        "log10Bf10": 88.4864,
+        "log10Lr": 87.888
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.9468,
+        "ci95High": 1.0
+      },
+      "compGood": {
+        "postH1Ar1": 0.0003,
+        "postH1Markov": 0.0112
+      }
+    },
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "all_at_baseline_delta_le_0",
+      "label": "All 8 vs. baseline, difference ≤ 0",
+      "shortLabel": "All 8: diff ≤ 0",
+      "valid": true,
+      "kFail": 53,
+      "kGood": 41,
+      "nMonths": 94,
+      "shareFail": 0.5638,
+      "r1Raw": 0.1211,
+      "nEffMonths": 73.69,
+      "pBinomAr1": 1.9041e-22,
+      "markov": {
+        "log10Bf10": 14.5393,
+        "log10Bf10Bnd": 13.2013,
+        "log10Lr": 13.8425,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.4001,
+        "mleH1P": 0.5621,
+        "mleH1Rho": 0.1232,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 1.0,
+        "postH1P99Bnd": 1.0,
+        "transitions": {
+          "n00": 20,
+          "n01": 20,
+          "n10": 20,
+          "n11": 33,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": 21.8934,
+        "log10Lr": 21.0993
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.4362,
+        "ci95High": 0.6915
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    },
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "model_below_reference",
+      "label": "Model below zero-input reference",
+      "shortLabel": "Below reference",
+      "valid": true,
+      "kFail": 73,
+      "kGood": 21,
+      "nMonths": 94,
+      "shareFail": 0.7766,
+      "r1Raw": 0.3361,
+      "nEffMonths": 46.7,
+      "pBinomAr1": 4.333e-26,
+      "markov": {
+        "log10Bf10": 12.1506,
+        "log10Bf10Bnd": 11.0425,
+        "log10Lr": 11.4817,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.7217,
+        "mleH1P": 0.7735,
+        "mleH1Rho": 0.3464,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 0.9999999999,
+        "postH1P99Bnd": 0.9999999991,
+        "transitions": {
+          "n00": 10,
+          "n01": 11,
+          "n10": 10,
+          "n11": 62,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": 26.7554,
+        "log10Lr": 25.9731
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.6383,
+        "ci95High": 0.8936
+      },
+      "compGood": {
+        "postH1Ar1": 0.9648,
+        "postH1Markov": 0.9796
+      }
+    },
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "single_measure_none_bh_5pct",
+      "label": "No single measure passed BH 5%",
+      "shortLabel": "Single: failed BH 5%",
+      "valid": true,
+      "kFail": 73,
+      "kGood": 21,
+      "nMonths": 94,
+      "shareFail": 0.7766,
+      "r1Raw": 0.1998,
+      "nEffMonths": 62.69,
+      "pBinomAr1": 6.8698e-36,
+      "markov": {
+        "log10Bf10": 15.9849,
+        "log10Bf10Bnd": 14.7764,
+        "log10Lr": 15.3187,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.6627,
+        "mleH1P": 0.7778,
+        "mleH1Rho": 0.1989,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 1.0,
+        "postH1P99Bnd": 1.0,
+        "transitions": {
+          "n00": 8,
+          "n01": 13,
+          "n10": 13,
+          "n11": 59,
+          "x1": 1
+        }
+      },
+      "ar1": {
+        "log10Bf10": 35.709,
+        "log10Lr": 34.8645
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.6702,
+        "ci95High": 0.8617
+      },
+      "compGood": {
+        "postH1Ar1": 0.9886,
+        "postH1Markov": 0.9912
+      }
+    },
+    {
+      "setting": "Setting 1",
+      "settingKey": "setting1",
+      "defId": "single_measure_none_p_lt_0_05_unadj",
+      "label": "No single measure p < 0.05 (inflated)",
+      "shortLabel": "Single: unadjusted (inflated)",
+      "valid": false,
+      "kFail": 12,
+      "kGood": 82,
+      "nMonths": 94,
+      "shareFail": 0.1277,
+      "r1Raw": 0.0432,
+      "nEffMonths": 86.22,
+      "pBinomAr1": 0.3571,
+      "markov": {
+        "log10Bf10": -0.1231,
+        "log10Bf10Bnd": -0.8295,
+        "log10Lr": 0.1471,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.0424,
+        "mleH1P": 0.1275,
+        "mleH1Rho": 0.0428,
+        "postH1BalComp": 0.4295810649,
+        "postH1BalBnd": 0.1289869892,
+        "postH1P99Comp": 0.007549615,
+        "postH1P99Bnd": 0.001493609,
+        "transitions": {
+          "n00": 71,
+          "n01": 10,
+          "n10": 10,
+          "n11": 2,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": -0.2315,
+        "log10Lr": 0.1477
+      },
+      "bootstrap6": {
+        "pBootGtP0": 0.7233,
+        "ci95Low": 0.0532,
+        "ci95High": 0.2128
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "all_at_baseline_p_lt_0_05",
+      "label": "All 8 vs. baseline, not p < 0.05",
+      "shortLabel": "All 8: not p < 0.05",
+      "valid": true,
+      "kFail": 83,
+      "kGood": 11,
+      "nMonths": 94,
+      "shareFail": 0.883,
+      "r1Raw": 0.1749,
+      "nEffMonths": 66.01,
+      "pBinomAr1": 2.5102e-49,
+      "markov": {
+        "log10Bf10": 13.2501,
+        "log10Bf10Bnd": 12.2149,
+        "log10Lr": 12.7143,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.8031,
+        "mleH1P": 0.8835,
+        "mleH1Rho": 0.1736,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 1.0,
+        "postH1P99Bnd": 0.9999999999,
+        "transitions": {
+          "n00": 3,
+          "n01": 8,
+          "n10": 8,
+          "n11": 74,
+          "x1": 1
+        }
+      },
+      "ar1": {
+        "log10Bf10": 49.0979,
+        "log10Lr": 48.2908
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.7979,
+        "ci95High": 0.9574
+      },
+      "compGood": {
+        "postH1Ar1": 0.2436,
+        "postH1Markov": 0.2916
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "all_at_baseline_bh_5pct",
+      "label": "All 8 vs. baseline, failed BH 5%",
+      "shortLabel": "All 8: failed BH 5%",
+      "valid": true,
+      "kFail": 92,
+      "kGood": 2,
+      "nMonths": 94,
+      "shareFail": 0.9787,
+      "r1Raw": -0.022,
+      "nEffMonths": 94.0,
+      "pBinomAr1": 3.549e-89,
+      "markov": {
+        "log10Bf10": 6.0219,
+        "log10Bf10Bnd": 5.392,
+        "log10Lr": 5.87,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.9522,
+        "mleH1P": 0.9787,
+        "mleH1Rho": 0.0,
+        "postH1BalComp": 0.9999990491,
+        "postH1BalBnd": 0.9999959447,
+        "postH1P99Comp": 0.9999058711,
+        "postH1P99Bnd": 0.9995986823,
+        "transitions": {
+          "n00": 0,
+          "n01": 2,
+          "n10": 2,
+          "n11": 89,
+          "x1": 1
+        }
+      },
+      "ar1": {
+        "log10Bf10": 88.4864,
+        "log10Lr": 87.888
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.9468,
+        "ci95High": 1.0
+      },
+      "compGood": {
+        "postH1Ar1": 0.0003,
+        "postH1Markov": 0.0112
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "all_at_baseline_delta_le_0",
+      "label": "All 8 vs. baseline, difference ≤ 0",
+      "shortLabel": "All 8: diff ≤ 0",
+      "valid": true,
+      "kFail": 56,
+      "kGood": 38,
+      "nMonths": 94,
+      "shareFail": 0.5957,
+      "r1Raw": 0.2334,
+      "nEffMonths": 58.43,
+      "pBinomAr1": 1.1075e-19,
+      "markov": {
+        "log10Bf10": 12.9308,
+        "log10Bf10Bnd": 11.6599,
+        "log10Lr": 12.2169,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.4913,
+        "mleH1P": 0.5918,
+        "mleH1Rho": 0.2385,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 1.0,
+        "postH1P99Comp": 1.0,
+        "postH1P99Bnd": 0.9999999998,
+        "transitions": {
+          "n00": 20,
+          "n01": 17,
+          "n10": 17,
+          "n11": 39,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": 19.537,
+        "log10Lr": 18.768
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.4574,
+        "ci95High": 0.734
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "model_below_reference",
+      "label": "Model below zero-input reference",
+      "shortLabel": "Below reference",
+      "valid": true,
+      "kFail": 44,
+      "kGood": 50,
+      "nMonths": 94,
+      "shareFail": 0.4681,
+      "r1Raw": 0.1361,
+      "nEffMonths": 71.48,
+      "pBinomAr1": 3.8976e-15,
+      "markov": {
+        "log10Bf10": 11.258,
+        "log10Bf10Bnd": 9.9378,
+        "log10Lr": 10.5843,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.3198,
+        "mleH1P": 0.4665,
+        "mleH1Rho": 0.1373,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 0.9999999999,
+        "postH1P99Comp": 0.9999999995,
+        "postH1P99Bnd": 0.9999999886,
+        "transitions": {
+          "n00": 29,
+          "n01": 20,
+          "n10": 20,
+          "n11": 24,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": 14.438,
+        "log10Lr": 13.744
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.3511,
+        "ci95High": 0.5851
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "single_measure_none_bh_5pct",
+      "label": "No single measure passed BH 5%",
+      "shortLabel": "Single: failed BH 5%",
+      "valid": true,
+      "kFail": 43,
+      "kGood": 51,
+      "nMonths": 94,
+      "shareFail": 0.4574,
+      "r1Raw": 0.1105,
+      "nEffMonths": 75.29,
+      "pBinomAr1": 3.8374e-15,
+      "markov": {
+        "log10Bf10": 11.5218,
+        "log10Bf10Bnd": 10.1827,
+        "log10Lr": 10.8571,
+        "mleH0P": 0.1,
+        "mleH0Rho": 0.2915,
+        "mleH1P": 0.4576,
+        "mleH1Rho": 0.1117,
+        "postH1BalComp": 1.0,
+        "postH1BalBnd": 0.9999999999,
+        "postH1P99Comp": 0.9999999997,
+        "postH1P99Bnd": 0.9999999935,
+        "transitions": {
+          "n00": 30,
+          "n01": 21,
+          "n10": 20,
+          "n11": 22,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": 14.4566,
+        "log10Lr": 13.7648
+      },
+      "bootstrap6": {
+        "pBootGtP0": 1.0,
+        "ci95Low": 0.3298,
+        "ci95High": 0.5745
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    },
+    {
+      "setting": "Setting 2",
+      "settingKey": "setting2",
+      "defId": "single_measure_none_p_lt_0_05_unadj",
+      "label": "No single measure p < 0.05 (inflated)",
+      "shortLabel": "Single: unadjusted (inflated)",
+      "valid": false,
+      "kFail": 6,
+      "kGood": 88,
+      "nMonths": 94,
+      "shareFail": 0.0638,
+      "r1Raw": -0.0689,
+      "nEffMonths": 94.0,
+      "pBinomAr1": 0.91785,
+      "markov": {
+        "log10Bf10": -1.3822,
+        "log10Bf10Bnd": -1.476,
+        "log10Lr": -0.336,
+        "mleH0P": 0.0638,
+        "mleH0Rho": 0.0,
+        "mleH1P": 0.1,
+        "mleH1Rho": 0.0,
+        "postH1BalComp": 0.0398279407,
+        "postH1BalBnd": 0.0323377863,
+        "postH1P99Comp": 0.0004188145,
+        "postH1P99Bnd": 0.0003374463,
+        "transitions": {
+          "n00": 81,
+          "n01": 6,
+          "n10": 6,
+          "n11": 0,
+          "x1": 0
+        }
+      },
+      "ar1": {
+        "log10Bf10": -1.7039,
+        "log10Lr": -0.336
+      },
+      "bootstrap6": {
+        "pBootGtP0": 0.0879,
+        "ci95Low": 0.0213,
+        "ci95High": 0.117
+      },
+      "compGood": {
+        "postH1Ar1": 1.0,
+        "postH1Markov": 1.0
+      }
+    }
+  ],
+  "crossModel52": [
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 3,
+      "nMonths": 95,
+      "shareFail": 0.0316,
+      "ar1Log10Bf10": -2.1,
+      "markovLog10Bf10": -1.6,
+      "markovPostH1Bal": 0.0244,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 2,
+      "nMonths": 95,
+      "shareFail": 0.0211,
+      "ar1Log10Bf10": -3.51,
+      "markovLog10Bf10": -1.96,
+      "markovPostH1Bal": 0.011,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 1,
+      "nMonths": 46,
+      "shareFail": 0.0217,
+      "ar1Log10Bf10": -2.29,
+      "markovLog10Bf10": -1.33,
+      "markovPostH1Bal": 0.0448,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 1,
+      "nMonths": 46,
+      "shareFail": 0.0217,
+      "ar1Log10Bf10": -2.29,
+      "markovLog10Bf10": -1.33,
+      "markovPostH1Bal": 0.0448,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 11,
+      "nMonths": 95,
+      "shareFail": 0.1158,
+      "ar1Log10Bf10": -0.54,
+      "markovLog10Bf10": -0.48,
+      "markovPostH1Bal": 0.2475,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 7,
+      "nMonths": 95,
+      "shareFail": 0.0737,
+      "ar1Log10Bf10": -1.05,
+      "markovLog10Bf10": -1.01,
+      "markovPostH1Bal": 0.0883,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 3,
+      "nMonths": 46,
+      "shareFail": 0.0652,
+      "ar1Log10Bf10": -1.33,
+      "markovLog10Bf10": -0.99,
+      "markovPostH1Bal": 0.092,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "AI Weighted Ridge (U.S., Past Prices + 1 Student Ratio)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 0,
+      "nMonths": 46,
+      "shareFail": 0.0,
+      "ar1Log10Bf10": -3.1,
+      "markovLog10Bf10": -1.12,
+      "markovPostH1Bal": 0.071,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 75,
+      "nMonths": 94,
+      "shareFail": 0.7979,
+      "ar1Log10Bf10": 41.49,
+      "markovLog10Bf10": 15.72,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 65,
+      "nMonths": 94,
+      "shareFail": 0.6915,
+      "ar1Log10Bf10": 27.51,
+      "markovLog10Bf10": 15.15,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 67,
+      "nMonths": 95,
+      "shareFail": 0.7053,
+      "ar1Log10Bf10": 11.78,
+      "markovLog10Bf10": 8.25,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 61,
+      "nMonths": 95,
+      "shareFail": 0.6421,
+      "ar1Log10Bf10": 12.87,
+      "markovLog10Bf10": 9.7,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 39,
+      "nMonths": 47,
+      "shareFail": 0.8298,
+      "ar1Log10Bf10": 30.83,
+      "markovLog10Bf10": 10.64,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 36,
+      "nMonths": 47,
+      "shareFail": 0.766,
+      "ar1Log10Bf10": 19.0,
+      "markovLog10Bf10": 9.02,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 73,
+      "nMonths": 94,
+      "shareFail": 0.7766,
+      "ar1Log10Bf10": 26.76,
+      "markovLog10Bf10": 12.15,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 44,
+      "nMonths": 94,
+      "shareFail": 0.4681,
+      "ar1Log10Bf10": 14.44,
+      "markovLog10Bf10": 11.26,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 62,
+      "nMonths": 95,
+      "shareFail": 0.6526,
+      "ar1Log10Bf10": 22.85,
+      "markovLog10Bf10": 14.69,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 28,
+      "nMonths": 95,
+      "shareFail": 0.2947,
+      "ar1Log10Bf10": 5.37,
+      "markovLog10Bf10": 5.12,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 33,
+      "nMonths": 47,
+      "shareFail": 0.7021,
+      "ar1Log10Bf10": 21.98,
+      "markovLog10Bf10": 12.22,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-8 NN (Pooled, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "Pooled",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 8,
+      "nTotalMeasures": 8,
+      "kFail": 15,
+      "nMonths": 47,
+      "shareFail": 0.3191,
+      "ar1Log10Bf10": 4.06,
+      "markovLog10Bf10": 3.64,
+      "markovPostH1Bal": 0.9998,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 31,
+      "nMonths": 95,
+      "shareFail": 0.3263,
+      "ar1Log10Bf10": 5.05,
+      "markovLog10Bf10": 5.23,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 30,
+      "nMonths": 95,
+      "shareFail": 0.3158,
+      "ar1Log10Bf10": 4.33,
+      "markovLog10Bf10": 4.62,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 15,
+      "nMonths": 46,
+      "shareFail": 0.3261,
+      "ar1Log10Bf10": 2.34,
+      "markovLog10Bf10": 2.3,
+      "markovPostH1Bal": 0.995,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 16,
+      "nMonths": 46,
+      "shareFail": 0.3478,
+      "ar1Log10Bf10": 2.45,
+      "markovLog10Bf10": 2.58,
+      "markovPostH1Bal": 0.9974,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 5,
+      "nMonths": 47,
+      "shareFail": 0.1064,
+      "ar1Log10Bf10": -0.67,
+      "markovLog10Bf10": -0.51,
+      "markovPostH1Bal": 0.2357,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 7,
+      "nMonths": 47,
+      "shareFail": 0.1489,
+      "ar1Log10Bf10": -0.01,
+      "markovLog10Bf10": 0.09,
+      "markovPostH1Bal": 0.5535,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 37,
+      "nMonths": 95,
+      "shareFail": 0.3895,
+      "ar1Log10Bf10": 6.99,
+      "markovLog10Bf10": 6.68,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 30,
+      "nMonths": 95,
+      "shareFail": 0.3158,
+      "ar1Log10Bf10": 4.17,
+      "markovLog10Bf10": 4.17,
+      "markovPostH1Bal": 0.9999,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 8,
+      "nMonths": 46,
+      "shareFail": 0.1739,
+      "ar1Log10Bf10": 0.31,
+      "markovLog10Bf10": 0.4,
+      "markovPostH1Bal": 0.7135,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 9,
+      "nMonths": 46,
+      "shareFail": 0.1957,
+      "ar1Log10Bf10": 0.78,
+      "markovLog10Bf10": 0.79,
+      "markovPostH1Bal": 0.8612,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 5,
+      "nMonths": 47,
+      "shareFail": 0.1064,
+      "ar1Log10Bf10": -0.64,
+      "markovLog10Bf10": -0.55,
+      "markovPostH1Bal": 0.2185,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student Fixed-14 NN (U.S.-Only, No Past Prices)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 14,
+      "nTotalMeasures": 14,
+      "kFail": 6,
+      "nMonths": 47,
+      "shareFail": 0.1277,
+      "ar1Log10Bf10": -0.36,
+      "markovLog10Bf10": -0.23,
+      "markovPostH1Bal": 0.3732,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 7,
+      "nMonths": 95,
+      "shareFail": 0.0737,
+      "ar1Log10Bf10": -1.39,
+      "markovLog10Bf10": -1.16,
+      "markovPostH1Bal": 0.0645,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 6,
+      "nMonths": 95,
+      "shareFail": 0.0632,
+      "ar1Log10Bf10": -1.61,
+      "markovLog10Bf10": -1.34,
+      "markovPostH1Bal": 0.0439,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 2,
+      "nMonths": 46,
+      "shareFail": 0.0435,
+      "ar1Log10Bf10": -1.75,
+      "markovLog10Bf10": -1.22,
+      "markovPostH1Bal": 0.0569,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 1,
+      "nMonths": 46,
+      "shareFail": 0.0217,
+      "ar1Log10Bf10": -2.29,
+      "markovLog10Bf10": -1.33,
+      "markovPostH1Bal": 0.0448,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 13,
+      "nMonths": 95,
+      "shareFail": 0.1368,
+      "ar1Log10Bf10": -0.07,
+      "markovLog10Bf10": 0.04,
+      "markovPostH1Bal": 0.5233,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 1,
+      "nTotalMeasures": 5,
+      "kFail": 9,
+      "nMonths": 95,
+      "shareFail": 0.0947,
+      "ar1Log10Bf10": -0.91,
+      "markovLog10Bf10": -0.78,
+      "markovPostH1Bal": 0.1432,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 3,
+      "nMonths": 46,
+      "shareFail": 0.0652,
+      "ar1Log10Bf10": -1.11,
+      "markovLog10Bf10": -0.94,
+      "markovPostH1Bal": 0.1022,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Past Prices + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": true,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 1,
+      "nMonths": 46,
+      "shareFail": 0.0217,
+      "ar1Log10Bf10": -2.29,
+      "markovLog10Bf10": -1.33,
+      "markovPostH1Bal": 0.0448,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 31,
+      "nMonths": 95,
+      "shareFail": 0.3263,
+      "ar1Log10Bf10": 5.21,
+      "markovLog10Bf10": 5.2,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2019–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 30,
+      "nMonths": 95,
+      "shareFail": 0.3158,
+      "ar1Log10Bf10": 3.63,
+      "markovLog10Bf10": 3.86,
+      "markovPostH1Bal": 0.9999,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 3,
+      "nTotalMeasures": 6,
+      "kFail": 6,
+      "nMonths": 46,
+      "shareFail": 0.1304,
+      "ar1Log10Bf10": -0.37,
+      "markovLog10Bf10": -0.26,
+      "markovPostH1Bal": 0.3527,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 3,
+      "nTotalMeasures": 6,
+      "kFail": 9,
+      "nMonths": 46,
+      "shareFail": 0.1957,
+      "ar1Log10Bf10": 0.21,
+      "markovLog10Bf10": 0.27,
+      "markovPostH1Bal": 0.6483,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 13,
+      "nMonths": 47,
+      "shareFail": 0.2766,
+      "ar1Log10Bf10": 0.98,
+      "markovLog10Bf10": 1.22,
+      "markovPostH1Bal": 0.9427,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Training-Side Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 17,
+      "nMonths": 47,
+      "shareFail": 0.3617,
+      "ar1Log10Bf10": 1.65,
+      "markovLog10Bf10": 1.87,
+      "markovPostH1Bal": 0.9867,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 24,
+      "nMonths": 95,
+      "shareFail": 0.2526,
+      "ar1Log10Bf10": 3.78,
+      "markovLog10Bf10": 3.65,
+      "markovPostH1Bal": 0.9998,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2019–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2018-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 34,
+      "nMonths": 95,
+      "shareFail": 0.3579,
+      "ar1Log10Bf10": 7.3,
+      "markovLog10Bf10": 6.85,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 3,
+      "nTotalMeasures": 6,
+      "kFail": 9,
+      "nMonths": 46,
+      "shareFail": 0.1957,
+      "ar1Log10Bf10": 0.55,
+      "markovLog10Bf10": 0.64,
+      "markovPostH1Bal": 0.8135,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Next-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 3,
+      "nTotalMeasures": 6,
+      "kFail": 17,
+      "nMonths": 46,
+      "shareFail": 0.3696,
+      "ar1Log10Bf10": 5.63,
+      "markovLog10Bf10": 4.6,
+      "markovPostH1Bal": 1.0,
+      "favoredMarkov": "H1: >10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 1",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 6,
+      "nMonths": 47,
+      "shareFail": 0.1277,
+      "ar1Log10Bf10": -0.4,
+      "markovLog10Bf10": -0.3,
+      "markovPostH1Bal": 0.3363,
+      "favoredMarkov": "H0: ≤10%"
+    },
+    {
+      "modelName": "Student NN + AI Selection (U.S., Non-Price + Student Ratios)",
+      "sliceName": "2023–2026 Locked Test Companies (Same-month)",
+      "cutoff": "2022-12",
+      "market": "U.S.-Only",
+      "usesPastPrices": false,
+      "setting": "Setting 2",
+      "nStudentMeasures": 2,
+      "nTotalMeasures": 5,
+      "kFail": 16,
+      "nMonths": 47,
+      "shareFail": 0.3404,
+      "ar1Log10Bf10": 4.12,
+      "markovLog10Bf10": 3.71,
+      "markovPostH1Bal": 0.9998,
+      "favoredMarkov": "H1: >10%"
+    }
+  ]
+}
