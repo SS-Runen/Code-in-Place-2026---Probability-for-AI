@@ -1,14 +1,4 @@
-# Running list of AI use (short)
-
-Final project for the open online course Probability for AI 2026. Folder: `Final Project/AI-designed Investment Models`. Begun on 2026-12-07.
-
-**This file is written by the AI** (Claude Fable 5.2, used through Claude Code in the Claude desktop app) from the conversation with the student. The student can change any line. Numbers in brackets are entries of the detailed log, `Log of analysis and data processing decisions, begun 2026-12-07.md`, in this folder.
-
-The list below the line is kept at 300 words or fewer. The reason: on 2026-11-25 the student said that the submission form allows 300 words for the explanation of AI use (entry 26 of the earlier record `AI use and decision record.md`, which git holds at commit f1b663c). The AI adds to the list after each step. Unlike the log, the list may be reworded so that it stays short; when it comes near 300 words, the AI proposes a shorter wording to the student and drops no line on its own.
-
----
-
-**AI tools.** Claude Fable 5.2 in Claude Code; one Fable 5.2 helper agent (38); set-up tests on Opus, Sonnet, Haiku 5.5 (27).
+# Running list of AI Use
 
 **What the student did or decided**
 
