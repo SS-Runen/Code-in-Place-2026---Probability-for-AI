@@ -2,6 +2,8 @@
 
 Written by the AI (Claude Fable 5.2) on 2026-12-07. It carries out the rule that the student set on 2026-12-07 (recorded in the log `Log of analysis and data processing decisions, begun 2026-12-07.md`, two folders up). The option `--other-evaluations` (an evaluation that comes from a table beside the table of models), the label `cheapest_equal_row_among_those_with_a_cost`, the line `main_row ... not listed by this evaluation` and the column `cheapest_equal_row_among_those_with_a_cost` of the output table were added by the helper agent `program-writer` (Claude Fable 5.2 at effort high) on 2026-12-07 from a brief of the main conversation.
 
+Changed on 2026-12-21: the option `--leave-out-model` of the command `kinds` (the paragraph LEAVING MODELS OUT below, the label `rows_left_out`, and the functions rows_without_models, check_models_to_leave_out, line_of_rows_left_out and names_of_evaluations_of_rows) was added by the helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), 2026-12-21. It carries out the student's rule of 2026-12-21 (log entry 331): Claude Fable 5.2 stays in every table of the delegation and is left out only while its usage allowance is exhausted. Before this option, the rows of that model were left out on 2026-12-21 with an `awk` filter on copies of the three input tables. Without the option, what the program prints and writes is unchanged.
+
 THE ORDER OF THE TWO STEPS (the student's instruction of 2026-12-07). Step 1 looks at scores only: it keeps the rows whose score is treated as equal to the best score (points 1 to 4 below). The cost is not read in step 1, so a low cost can never make a row eligible. Step 2 looks at cost only, and only among the rows that step 1 kept (point 5). A row outside the range of step 1 is never chosen, however cheap it is.
 
 The rule in the program's terms; the parts that the student's words leave open are marked "AI's choice" and can be changed by an argument:
@@ -16,21 +18,23 @@ What the rule cannot see: all rows of the table of models ran the same tasks, so
 
 Usage (tested with Python 3.10 and 3.14; `-I` keeps Python from loading code from the working folder, `-B` writes no cache files):
 
-    python -I -B rows_equal_to_best.py kinds --table "<table of models.tsv>" --elo-intervals "<table of Elo intervals.tsv>" --kinds "<kinds of work.tsv>" [--other-evaluations "<table of other evaluations.tsv>"] [--level 0.5] [--spread tasks|attempts] [--around best|difference] [--main-model "Claude Fable 5.2" --main-effort max] [--output "<new table.tsv>"]
+    python -I -B rows_equal_to_best.py kinds --table "<table of models.tsv>" --elo-intervals "<table of Elo intervals.tsv>" --kinds "<kinds of work.tsv>" [--other-evaluations "<table of other evaluations.tsv>"] [--level 0.5] [--spread tasks|attempts] [--around best|difference] [--main-model "Claude Fable 5.2" --main-effort max] [--leave-out-model "<model>" ...] [--output "<new table.tsv>"]
     python -I -B rows_equal_to_best.py evaluations "<name> [+ <name> ...]" --table "<table of models.tsv>" [--elo-intervals "<table.tsv>"] [--other-evaluations "<table.tsv>"] [the same options except --output]
     python -I -B rows_equal_to_best.py methods "<table of methods.tsv>" [--level 0.5] [--spread tasks|attempts] [--around best|difference]
     python -I -B rows_equal_to_best.py band --best 0.588 --tasks 51 [--attempts 1] [--other 0.510] [--level 0.5]
     python -I -B rows_equal_to_best.py names [--other-evaluations "<table of other evaluations.tsv>"]
 
-`kinds` prints one block per kind of work of the kinds file (columns kind_of_work, evaluations, helper; several evaluations are joined by " + "; other columns are not read). `evaluations` prints one block for the evaluations named. `methods` prints one block per comparison of a table of methods with the columns comparison, method, score, cost_per_task (a number in one unit per comparison; may be empty), optionally cost_unit (a text such as "US dollars per question", the same on every line of a comparison that has a cost), and either spread_of_score (a standard error on the scale of the score) or tasks (the score is then a share between 0 and 1) with attempts (empty means 1); other columns are not read. `band` prints the range for one share that is typed in. `names` prints the names of the evaluations this program knows; with `--other-evaluations` it prints after them one line per evaluation of that table (name, label, the words "from the table of other evaluations", the count of its rows). `--main-model` and `--main-effort` add a line that says whether the main conversation's row is among the equal rows. `--output` also writes the blocks of `kinds` as one table; the program refuses to write when that file exists.
+`kinds` prints one block per kind of work of the kinds file (columns kind_of_work, evaluations, helper; several evaluations are joined by " + "; other columns are not read). `evaluations` prints one block for the evaluations named. `methods` prints one block per comparison of a table of methods with the columns comparison, method, score, cost_per_task (a number in one unit per comparison; may be empty), optionally cost_unit (a text such as "US dollars per question", the same on every line of a comparison that has a cost), and either spread_of_score (a standard error on the scale of the score) or tasks (the score is then a share between 0 and 1) with attempts (empty means 1); other columns are not read. `band` prints the range for one share that is typed in. `names` prints the names of the evaluations this program knows; with `--other-evaluations` it prints after them one line per evaluation of that table (name, label, the words "from the table of other evaluations", the count of its rows). `--main-model` and `--main-effort` add a line that says whether the main conversation's row is among the equal rows. `--output` also writes the blocks of `kinds` as one table; the program refuses to write when that file exists. `--leave-out-model` (for `kinds` only) is described in the paragraph LEAVING MODELS OUT below.
 
 THE TABLE OF OTHER EVALUATIONS (`--other-evaluations`, for `kinds`, `evaluations` and `names`). It brings in evaluations that the table of models does not hold. It is tab-separated with the columns evaluation (the name; not empty, without "+", and none of the names this program has itself), label, unit_of_the_score (label and unit are the same on every line of one evaluation), model, effort, score (a finite number), spread_of_score (a finite number that is not negative, on the scale of the score; never empty), cost_per_task_usd (a number that is not negative, or empty when no cost is given); other columns are not read. One line is one row of the table of models for one evaluation; a (model, effort) stands at most once per evaluation. `livebench_rows.py` (in this folder) writes a table of this form. Such an evaluation is named in the kinds file or in the command `evaluations` like the others. It may list only some rows of the table of models: only the listed rows are compared, in the order of the table of models, and a listed row that the table of models lacks stops the program. It cannot be combined with another evaluation by " + ", because its rows are not all rows of the table of models, so standard scores over the same rows cannot be formed. Its label and unit are printed as the table gives them, and the score of a row is printed and written exactly as its text stands in the table ("84.2" stays "84.2"); the computed numbers (spread, half width, equal_from, margin) keep their formats.
 
-Printed lines are a label, then data, separated by tabs. Labels: kind, evaluations, comparison, settings, best_row, equal_rows (cheapest first, rows without a cost last), cheapest_equal_row (the row, or "not decided: no cost is given for ..." when two or more rows are equal and one of them has no cost), cheapest_equal_row_among_those_with_a_cost (only directly after a cheapest_equal_row that is not decided: the cheapest of the equal rows that have a cost, or "none" when no equal row has a cost), at_the_edge (rows whose distance to the limit is smaller than the rounding of their score as the table writes it, so that a further decimal could decide), cheapest_equal_row_not_at_the_edge (only when the cheapest equal row is at the edge), main_row (for an evaluation of the table of other evaluations that does not list the main row: the row's name and "not listed by this evaluation"), cheapest_under_other_settings.
+LEAVING MODELS OUT (`--leave-out-model NAME`, for `kinds` only; it may be given more than once, once per model). Before step 1, every row whose column model holds NAME, compared as the text stands (no spaces stripped), is dropped from the table of models, from the table of Elo intervals and from the table of other evaluations, as if copies of the tables had been filtered by hand before the program read them; the rows that are kept stay in their order and are read exactly as without the option. All three tables hold the model's name in the column model. It is meant for a model that cannot be used for a while, for example Claude Fable 5.2 while its usage allowance is exhausted. The program stops, prints nothing on the standard output and writes no file when NAME is given twice, when NAME is the model of `--main-model`, when the table of models has no row of NAME (a guard against a typing mistake), when no row of the table of models is kept, and when a kind of work names an evaluation of the table of other evaluations all of whose rows are rows of the models left out. Before the first block it prints one line per model left out, in the order of the call (label rows_left_out): the model, then the number of rows left out of the table of models, of the table of Elo intervals and of the table of other evaluations; "not given" stands in place of the number for a table that the call does not give. The table that `--output` writes has the same columns as without the option and does not name the models left out: the line rows_left_out says it, and the name chosen for the output file should say it too (the program does not check that name).
+
+Printed lines are a label, then data, separated by tabs. Labels: rows_left_out (only with `--leave-out-model`, before the first block), kind, evaluations, comparison, settings, best_row, equal_rows (cheapest first, rows without a cost last), cheapest_equal_row (the row, or "not decided: no cost is given for ..." when two or more rows are equal and one of them has no cost), cheapest_equal_row_among_those_with_a_cost (only directly after a cheapest_equal_row that is not decided: the cheapest of the equal rows that have a cost, or "none" when no equal row has a cost), at_the_edge (rows whose distance to the limit is smaller than the rounding of their score as the table writes it, so that a further decimal could decide), cheapest_equal_row_not_at_the_edge (only when the cheapest equal row is at the edge), main_row (for an evaluation of the table of other evaluations that does not list the main row: the row's name and "not listed by this evaluation"), cheapest_under_other_settings.
 
 The table of `kinds --output`, where it does not hold a row's name or number: the column cheapest_equal_row holds "not decided" when step 2 is not decided (two or more rows are equal to the best and at least one of them has no cost); its_score and its_cost_per_task_usd are then empty. The column cheapest_equal_row_among_those_with_a_cost holds the cheapest of the equal rows that have a cost: for a decided kind that is the cheapest equal row itself, and it is empty when no equal row has a cost. The column main_row_is_equal_to_best holds "yes", "no", or "not listed" when the table of models has the main row but the evaluation of the kind does not list it, so that the evaluation says nothing about that row; main_row_cost_per_task_usd is empty when the main row is not listed or has no cost. Each of the three columns cheapest_equal_row_if_... holds "not decided" when step 2 is not decided under that setting.
 
-Exit codes: 0 done; 2 stopped (a file is missing or has other columns than expected, an unknown name, a line of the table of other evaluations that cannot be used, an output file that exists).
+Exit codes: 0 done; 2 stopped (a file is missing or has other columns than expected, an unknown name, a line of the table of other evaluations that cannot be used, an output file that exists, a model to leave out that cannot be left out as the paragraph LEAVING MODELS OUT says).
 
 Memory: the tables are read whole and are refused above MOST_ROWS_READ rows; nothing else grows with the input.
 """
@@ -398,6 +402,43 @@ def names_of_text(text, other_evaluations=None):
     return names
 
 
+def rows_without_models(rows, models):
+    """Returns (the rows whose column model holds none of the names in `models`, in their order; {name: the number of rows whose column model holds that name}, one key per name of `models`). A name is compared with the column as the text stands, without stripping spaces, as the other functions of this program read the column. The rows are the dictionaries that table_rows returns from the table of models, the table of Elo intervals or the table of other evaluations; all three hold the model's name in the column model. The rows that are kept are the same objects, not copies. Pure function."""
+    names = set(models)
+    kept = [row for row in rows if (row.get("model") or "") not in names]
+    counts = {name: 0 for name in models}
+    for row in rows:
+        name = row.get("model") or ""
+        if name in counts:
+            counts[name] += 1
+    return kept, counts
+
+
+def check_models_to_leave_out(models, counts_in_the_table_of_models, main_row):
+    """Stops when a model of `models` (the names given to --leave-out-model, in the order of the call) is named twice, when the model of `main_row` (a (model, effort) or None) is one of them, or when a model has no row in the table of models (`counts_in_the_table_of_models` is the count that rows_without_models returns for the table of models); the last is a guard against a typing mistake. Returns None otherwise. Pure function."""
+    twice = sorted({name for name in models if models.count(name) > 1})
+    if twice:
+        raise Stopped(f"--leave-out-model names a model twice: {'; '.join(twice)}")
+    if main_row is not None and main_row[0] in models:
+        raise Stopped(f"--main-model names a model that --leave-out-model leaves out: {main_row[0]}")
+    unknown = [name for name in models if counts_in_the_table_of_models.get(name, 0) == 0]
+    if unknown:
+        raise Stopped(f"the table of models has no row of the model to leave out: {'; '.join(unknown)}")
+
+
+def names_of_evaluations_of_rows(rows):
+    """Returns the set of the names in the column evaluation of the rows of a table of other evaluations, stripped of spaces as other_evaluations_of_rows strips them; empty names are left out. Pure function."""
+    return {name for name in ((row.get("evaluation") or "").strip() for row in rows) if name}
+
+
+def line_of_rows_left_out(model, in_the_table_of_models, in_the_elo_intervals, in_the_other_evaluations):
+    """Returns the printed line rows_left_out of one model: the model, then the number of rows left out of each of the three tables. A number that is None stands for a table that the call does not give and is printed as "not given". Pure function."""
+    def shown(count):
+        return "not given" if count is None else str(count)
+
+    return f"rows_left_out\t{model}\ttable_of_models {in_the_table_of_models}\telo_intervals {shown(in_the_elo_intervals)}\tother_evaluations {shown(in_the_other_evaluations)}"
+
+
 def blocks_of_kinds(kinds, rows, level, spread, around, main_row, elo_intervals, other_evaluations=None):
     """Returns the printed lines of all kinds and the lines of the output table. Each kind is (kind of work, text of evaluations, helper). `other_evaluations` is what other_evaluations_of_rows returns, or None. Pure function."""
     printed, table = [], []
@@ -453,6 +494,7 @@ def main(argv=None):
         if command == "kinds":
             sub.add_argument("--kinds", required=True)
             sub.add_argument("--output")
+            sub.add_argument("--leave-out-model", action="append", metavar="NAME")
         if command != "methods":
             sub.add_argument("--table", required=True)
             sub.add_argument("--elo-intervals")
@@ -471,9 +513,15 @@ def main(argv=None):
     commands.add_parser("names").add_argument("--other-evaluations")
     arguments = parser.parse_args(argv)
     try:
-        other_evaluations = None
+        # The models of --leave-out-model (command kinds only); an empty list leaves every step below as it was before the option existed.
+        leave_out = list(getattr(arguments, "leave_out_model", None) or [])
+        other_evaluations, other_counts, other_names_before = None, None, set()
         if getattr(arguments, "other_evaluations", None) is not None:
-            other_evaluations = other_evaluations_of_rows(table_rows(arguments.other_evaluations, COLUMNS_OF_OTHER_EVALUATIONS, "the table of other evaluations"))
+            other_rows = table_rows(arguments.other_evaluations, COLUMNS_OF_OTHER_EVALUATIONS, "the table of other evaluations")
+            if leave_out:
+                other_names_before = names_of_evaluations_of_rows(other_rows)
+                other_rows, other_counts = rows_without_models(other_rows, leave_out)
+            other_evaluations = other_evaluations_of_rows(other_rows)
         if arguments.command == "names":
             for name, (label, kind, _score, _cost, tasks, attempts) in EVALUATIONS.items():
                 print(f"{name}\t{label}\t{kind}\ttasks {tasks}\tattempts per task {attempts}")
@@ -503,13 +551,30 @@ def main(argv=None):
             raise Stopped("--main-model and --main-effort go together")
         main_row = None if arguments.main_model is None else (arguments.main_model, arguments.main_effort)
         rows = table_rows(arguments.table, ("model", "effort"), "the table of models")
-        elo_intervals = {} if arguments.elo_intervals is None else elo_intervals_of_rows(table_rows(arguments.elo_intervals, ("model", "effort", "briefcase_elo", "interval_95_below_elo_points", "interval_95_above_elo_points"), "the table of Elo intervals"))
+        model_counts = None
+        if leave_out:
+            rows, model_counts = rows_without_models(rows, leave_out)
+            check_models_to_leave_out(leave_out, model_counts, main_row)
+            if not rows:
+                raise Stopped("no row of the table of models is kept once the models are left out")
+        elo_rows = None if arguments.elo_intervals is None else table_rows(arguments.elo_intervals, ("model", "effort", "briefcase_elo", "interval_95_below_elo_points", "interval_95_above_elo_points"), "the table of Elo intervals")
+        elo_counts = None
+        if leave_out and elo_rows is not None:
+            elo_rows, elo_counts = rows_without_models(elo_rows, leave_out)
+        elo_intervals = {} if elo_rows is None else elo_intervals_of_rows(elo_rows)
         if arguments.command == "evaluations":
             kinds = [("(evaluations named in the call)", arguments.names, "none")]
         else:
             kinds = [(row["kind_of_work"], row["evaluations"], row["helper"]) for row in table_rows(arguments.kinds, ("kind_of_work", "evaluations", "helper"), "the kinds file")]
             if not kinds:
                 raise Stopped("the kinds file has no rows")
+        if leave_out and other_counts is not None:
+            # An evaluation of the table of other evaluations whose rows were all left out is no longer in other_evaluations; a kind that names it would stop below as "unknown evaluation", which would hide the reason.
+            named = {part.strip() for _kind, evaluations_text, _helper in kinds for part in (evaluations_text or "").split("+")}
+            emptied = sorted((other_names_before - set(other_evaluations)) & named)
+            if emptied:
+                raise Stopped(f"every row of the evaluation {', '.join(emptied)} of the table of other evaluations is a row of a model left out, and the kinds file names that evaluation")
+        left_out_lines = [line_of_rows_left_out(name, model_counts[name], None if elo_counts is None else elo_counts[name], None if other_counts is None else other_counts[name]) for name in leave_out]
         printed, table = blocks_of_kinds(kinds, rows, arguments.level, arguments.spread, arguments.around, main_row, elo_intervals, other_evaluations)
         output = getattr(arguments, "output", None)
         if output is not None:
@@ -520,7 +585,7 @@ def main(argv=None):
                 writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
                 writer.writerow(["kind_of_work", "evaluations", "helper", "best_row", "best_score", "half_width_of_the_range", "count_of_equal_rows", "equal_rows_cheapest_first_with_score_and_cost_per_task_usd", "cheapest_equal_row", "its_score", "its_cost_per_task_usd", "cheapest_equal_row_among_those_with_a_cost", "rows_at_the_edge", "cheapest_equal_row_not_at_the_edge", "main_row", "main_row_is_equal_to_best", "main_row_cost_per_task_usd"] + other_columns)
                 writer.writerows(table)
-        for line in printed:
+        for line in left_out_lines + printed:
             print(line)
         if output is not None:
             print(f"lines_written\t{len(table)}\t{Path(output).name}")

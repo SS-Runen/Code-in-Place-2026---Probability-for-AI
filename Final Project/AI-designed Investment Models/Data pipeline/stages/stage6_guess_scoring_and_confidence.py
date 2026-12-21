@@ -1,6 +1,6 @@
 """Scores the Stage 6 locked-test results in comparable terms and quantifies small-sample confidence in the student's guesses, student-selected measures and model (reads tracked aggregate result files and two dictionary tables of the tracked Stage 5 report; writes one JSON summary, one Markdown report of the AI and two figures).
 
-Written on 2026-12-20 by Claude Fable 5.2 (main conversation in Claude Code) at the student's orders of that day ("Find out how to score the models with metrics that are as comparable as possible given the results. Honestly state when model measures of performance or accuracy cannot be compared." and "score or at least check how correct my guesses and model for how to predict monthly highest and lowest prices was, then to quantify the confidence I may have in the final results"). The student also ordered: assume the model scoring and implementation were correct until evidence shows otherwise. So this program re-scores nothing and opens no price, no company identifier and no model file. It reads only aggregate files that are tracked in git under `Data pipeline/Replication snapshots/`: the seven scored Stage 6 step summaries (S1 to S4, S6 to S8), the S5 summary (the models refitted to 2022-12), the roster lock (the models frozen at 2018-12), the open Q1_18 cross-validation comparison, the Stage 5 summary that holds the pre-test thresholds, and the tracked copy of the opening ledger. From the tracked Stage 5 report in `Data analysis/` it copies, unchanged, the rows of two dictionary tables (the input features; the roster entries), so that its own report can be read alone; it takes no number from that report.
+Written on 2026-12-20 and 2026-12-21 by Claude Fable 5.2 (main conversation in Claude Code) and continued from 2026-12-21 by Claude Opus 5.5 (main conversation in Claude Code, forked from Fable's conversation after Fable's usage credits ran out; see the project's log from entry 329 on), at the student's orders of 2026-12-20 ("Find out how to score the models with metrics that are as comparable as possible given the results. Honestly state when model measures of performance or accuracy cannot be compared." and "score or at least check how correct my guesses and model for how to predict monthly highest and lowest prices was, then to quantify the confidence I may have in the final results"). The student also ordered: assume the model scoring and implementation were correct until evidence shows otherwise. So this program re-scores nothing and opens no price, no company identifier and no model file. It reads only aggregate files that are tracked in git under `Data pipeline/Replication snapshots/`: the seven scored Stage 6 step summaries (S1 to S4, S6 to S8), the S5 summary (the models refitted to 2022-12), the roster lock (the models frozen at 2018-12), the open Q1_18 cross-validation comparison, the Stage 5 summary that holds the pre-test thresholds, and the tracked copy of the opening ledger. From the tracked Stage 5 report in `Data analysis/` it copies, unchanged, the rows of two dictionary tables (the input features; the roster entries), so that its own report can be read alone; it takes no number from that report.
 
 What the program adds to the saved results (every choice below is the AI's unless a line says it was fixed before the test):
 
@@ -21,7 +21,8 @@ What the program adds to the saved results (every choice below is the AI's unles
 Bounds: every input is one JSON or TSV file of at most `MAX_INPUT_BYTES` bytes, read once; no array grows with anything but the number of saved results (a few hundred) and months (at most a few hundred). Functions that compute are pure; the clock, the disk and matplotlib are touched only in `main`, `default_paths`, `read_bounded`, `load_inputs`, `write_text_guarded` and `write_figures`.
 
 Run: `python -I -B "Data pipeline/stages/stage6_guess_scoring_and_confidence.py"` from the project folder or anywhere (paths are found from this file). `--check` recomputes and compares with the saved JSON without writing. An existing output with other content is replaced only with `--overwrite`.
-"""
+
+Change of 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), 2026-12-21: the two sentences on the size of the primary result (section 0 of the report, "It holds N companies (... Taiwan + ... US), R company-months and M months.", and the offered paragraph for "The test", "It holds N companies (... Taiwan, ... US), R company-months and M months; ...") named as M only the counted months (`n_months`, the months with a published monthly value), while N and R are those of the evaluation cell, which also holds the rows of the months without a published monthly value. Both sentences now take M from the new function `_months_of_the_cell_text`: M = `n_months` + `n_months_without_a_published_value`, "1 month" in the singular; when at least one month has no published value, M is followed by "(C with a published monthly value)", C = `n_months`, and the range phrase before it says that its two months are "the first and the last month with a published monthly value". When no month lacks a published value, the two sentences are as before, except that a single month is now written "1 month" (before: "1 months")."""
 import argparse
 import datetime
 import hashlib
@@ -745,8 +746,9 @@ def consistency_checks(records, cells, summaries_by_step, ledger_rows, lock):
     times = {r.get("event_type"): r.get("timestamp") for r in ledger_rows if r.get("event_type") in wanted}
     instants = []
     for event in wanted:
+        stamp = str(times.get(event))
         try:
-            instants.append(datetime.datetime.strptime(str(times.get(event)), "%Y-%m-%d %H:%M:%S %z"))
+            instants.append(datetime.datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S %z") if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [+-]\d{4}", stamp) else None)
         except ValueError:
             instants.append(None)
     stamps_in_order = "not compared (a stamp is missing or not of the form YYYY-MM-DD HH:MM:SS +ZZZZ)" if any(i is None for i in instants) else all(earlier <= later for earlier, later in zip(instants, instants[1:]))
@@ -1141,7 +1143,7 @@ def build_summary(loaded):
     training_out = [{"entry_key": k[0], "view": k[1], **v} for k, v in sorted(training_side.items(), key=str) if k[0] in STUDENT_FIXED_ENTRIES]
     return {
         "schema_version": SCHEMA_VERSION,
-        "authored_by": "Claude Fable 5.2 (main conversation in Claude Code), at the student's order of 2026-12-20",
+        "authored_by": "Program written by Claude Fable 5.2 (main conversation in Claude Code) at the student's orders of 2026-12-20 and 2026-12-21; continued and run by Claude Opus 5.5 (main conversation in Claude Code) from 2026-12-21",
         "what_this_is": "Comparable scores of the Stage 6 locked-test results and small-sample confidence in what they show about the student's guesses, measures and model. Computed from tracked aggregate summaries only; nothing was re-scored.",
         "inputs": {name: {"sha256": loaded[name][1], "bytes": loaded[name][2]} for name in sorted(loaded)},
         "parameters": {"primary_head": PRIMARY_HEAD, "companion_head": COMPANION_HEAD, "constant_prediction_sd_tol": CONSTANT_PREDICTION_SD_TOL, "n_eff_min_for_frame": N_EFF_MIN_FOR_FRAME, "alpha_one_sided": ALPHA_ONE_SIDED, "power_for_detectable_gain": POWER_FOR_DETECTABLE_GAIN, "fdr_level": float(FDR_LEVEL), "guessed_max_failure_share": GUESSED_MAX_FAILURE_SHARE, "failure_month_definition_of_the_student": STUDENT_DEFINITION_OF_A_FAILURE_MONTH, "smallest_gain_worth_collecting_by_view_and_head_fixed_before_the_test": thresholds, "base_steps": list(BASE_STEPS), "slice_step": SLICE_STEP, "primary_subsets": list(PRIMARY_SUBSETS)},
@@ -1182,8 +1184,15 @@ def f_num(x, digits=4):
 
 
 def f_pct(x, digits=1):
-    """Percent text of a share between 0 and 1, or "n/a". Pure."""
-    return "n/a" if x is None else ("%." + str(digits) + "f%%") % (100.0 * x)
+    """Percent text of a share between 0 and 1, or "n/a". A share strictly between 0 and 1 that would be printed as 0 or as 100 percent is written as "<0.1%" or ">99.9%" (with `digits` decimals), so that a printed 0.0% or 100.0% always stands for exactly 0 or exactly 1. Pure."""
+    if x is None:
+        return "n/a"
+    shown = ("%." + str(digits) + "f") % (100.0 * x)
+    if 0.0 < x < 1.0 and float(shown) <= 0.0:
+        return ("<%." + str(digits) + "f%%") % (10.0 ** -digits)
+    if 0.0 < x < 1.0 and float(shown) >= 100.0:
+        return (">%." + str(digits) + "f%%") % (100.0 - 10.0 ** -digits)
+    return shown + "%"
 
 
 def f_factor(x):
@@ -1262,12 +1271,12 @@ def _lower_conf(inf):
 
 
 def _range_text(values, fmt=str):
-    """Text of the range of a list of values: "n/a" when empty, the one value when all are equal, else "smallest to largest"; `fmt` turns a value into text. Pure."""
+    """Text of the range of a list of values: "n/a" when empty, one text when `fmt` writes the smallest and the largest value alike (equal values, or values that differ only in digits that `fmt` does not print), else "smallest to largest"; `fmt` turns a value into text. Pure."""
     present = [v for v in values if v is not None]
     if not present:
         return "n/a"
-    low, high = min(present), max(present)
-    return fmt(low) if low == high else "%s to %s" % (fmt(low), fmt(high))
+    low, high = fmt(min(present)), fmt(max(present))
+    return low if low == high else "%s to %s" % (low, high)
 
 
 def _family_text(n_rows):
@@ -1328,6 +1337,49 @@ def _primary_slot_months(summary, head):
     return min(str(r["first_month"]) for r in rows), max(str(r["last_month"]) for r in rows)
 
 
+def _us_rows_at_most(cell, months_row):
+    """Upper bound of the number of rows of US companies in an evaluation cell: a company holds at most one row per month, so the bound is (number of US companies) x (number of months of the set), the months being the counted months plus the months without a published value of `months_row`; never above the cell's number of rows. Returns (bound, number of months); (None, None) when a number is missing. Pure."""
+    if not cell or not months_row or cell.get("n_us") is None or not cell.get("n_rows"):
+        return None, None
+    months = int(months_row.get("n_months") or 0) + int(months_row.get("n_months_without_a_published_value") or 0)
+    if months <= 0:
+        return None, None
+    return min(int(cell["n_rows"]), int(cell["n_us"]) * months), months
+
+
+def _months_of_the_cell_text(months_row):
+    """Text of the number of months of an evaluation cell, for the two sentences on the size of the primary result (section 0 of the report and the offered paragraph for "The test"), and the note that those sentences put after the first and last month of their range phrase. The cell's companies and company-months include the rows of the months without a published monthly value (as `_us_rows_at_most` assumes), so the number of months is T = `n_months` (the counted months, those with a published monthly value) + `n_months_without_a_published_value` of `months_row`, while the first and last month of the row are those of the counted months only. Returns (count text, range note): with at least one month without a published value, ("12 months (11 with a published monthly value)", " (the first and the last month with a published monthly value)"); otherwise ("11 months", ""), the text that the two sentences held before this function. "1 month" in the singular, every other count in the plural. A missing or None count of months without a value counts as 0; a missing `n_months` raises, as the two sentences did before. Pure."""
+    counted = int(months_row["n_months"])
+    without = int(months_row.get("n_months_without_a_published_value") or 0)
+    total = counted + without
+    text = "%d %s" % (total, "month" if total == 1 else "months")
+    if without > 0:
+        return "%s (%d with a published monthly value)" % (text, counted), " (the first and the last month with a published monthly value)"
+    return text, ""
+
+
+def _mostly_taiwan_rows(cell, us_rows):
+    """True when the bound `us_rows` shows that fewer than half of the cell's rows can be rows of US companies and the cell holds Taiwan companies. Pure."""
+    return us_rows is not None and bool(cell) and (cell.get("n_tw") or 0) > 0 and 2 * us_rows < int(cell["n_rows"])
+
+
+def _confidence_word(coverage):
+    """What the coverage of a 95% interval points to: "overconfidence" when it lies below 95% and is not close to it (`close_to_nominal`), "underconfidence" when it lies above and is not close, None when it is close or missing. Pure."""
+    if coverage is None or close_to_nominal(coverage):
+        return None
+    return "overconfidence" if coverage < 0.95 else "underconfidence"
+
+
+def _confidence_clause(coverage_m, coverage_w, m_name, w_name):
+    """Clause on what two coverages of 95% intervals point to, such as "overconfidence about `w`"; None when both are close to 95% or missing. Pure."""
+    words = [(word, name) for word, name in ((_confidence_word(coverage_m), m_name), (_confidence_word(coverage_w), w_name)) if word]
+    if not words:
+        return None
+    if len(words) == 2 and words[0][0] == words[1][0]:
+        return "%s about %s and %s" % (words[0][0], words[0][1], words[1][1])
+    return " and ".join("%s about %s" % pair for pair in words)
+
+
 def _render_short_answers(summary):
     """Section 0 of the report: the short answers, every number taken from the summary. Returns Markdown lines. Pure."""
     L = ["## 0. Short answers", "", "Each number is repeated with its table in the section named in brackets. A \"gain\" is a difference of two scores on identical rows, in log10 units per company-month; a \"confidence\" is one-sided and comes from the small-sample method of section 4.", ""]
@@ -1339,7 +1391,8 @@ def _render_short_answers(summary):
     net = None
     if cell and f8[PRIMARY_HEAD] and f8[COMPANION_HEAD] and fail[PRIMARY_HEAD] and fail[COMPANION_HEAD]:
         fm = fail[PRIMARY_HEAD]
-        L.append("**The primary result** (the comparison fixed before the test): companies of the locked test side, which no model was fitted on; %s; models frozen on data up to %s; Taiwan and US pooled. It holds %d companies (%d Taiwan + %d US), %d company-months and %d months. Its Kish effective company count is %s, %s (the frame is the population of listed companies that the sample was drawn from). [4]" % (("predictions made in %s to %s, each for the following month" % (fm["first_month"], fm["last_month"])) if fm.get("first_month") and fm.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], cell["n_companies"], cell["n_tw"], cell["n_us"], cell["n_rows"], fm["n_months"], f_num(cell["n_eff_kish"], 2), ("below the pre-test bar of %d, so every statement about it carries the label \"not established for the frame\"" if float(cell["n_eff_kish"]) < float(summary["parameters"]["n_eff_min_for_frame"]) else "which reaches the pre-test bar of %d for statements about the frame") % int(summary["parameters"]["n_eff_min_for_frame"])))
+        months_text, range_note = _months_of_the_cell_text(fm)
+        L.append("**The primary result** (the comparison fixed before the test): companies of the locked test side, which no model was fitted on; %s; models frozen on data up to %s; Taiwan and US pooled. It holds %d companies (%d Taiwan + %d US), %d company-months and %s. Its Kish effective company count is %s, %s (the frame is the population of listed companies that the sample was drawn from). [4]" % (("predictions made in %s to %s%s, each for the following month" % (fm["first_month"], fm["last_month"], range_note)) if fm.get("first_month") and fm.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], cell["n_companies"], cell["n_tw"], cell["n_us"], cell["n_rows"], months_text, f_num(cell["n_eff_kish"], 2), ("below the pre-test bar of %d, so every statement about it carries the label \"not established for the frame\"" if float(cell["n_eff_kish"]) < float(summary["parameters"]["n_eff_min_for_frame"]) else "which reaches the pre-test bar of %d for statements about the frame") % int(summary["parameters"]["n_eff_min_for_frame"])))
         L.append("")
         a, b = f8[PRIMARY_HEAD], f8[COMPANION_HEAD]
         ia, ib = a["inference"], b["inference"]
@@ -1397,21 +1450,26 @@ def _render_short_answers(summary):
     v = (card.get("by_view_and_head") or {}).get("h1|%s" % PRIMARY_HEAD)
     if v and v["n_families_with_a_verdict"]:
         L.append("6. **Guess: the Yes/No prior over %s measure families.** It can be checked on training data only (the locked test scored no single family). One month ahead, primary spread model, strict reading: right for %d of %d families; %d of the %s \"Yes\" reached \"Gain shown\" and %d of the %s \"No\" stayed without one. [5.3]" % (card.get("total_families"), v["right_strict"], v["n_families_with_a_verdict"], v["yes_right_strict"], card.get("student_yes_count"), v["no_right_strict"], card.get("student_no_count")))
-    far = sorted([r for r in summary["inputs_far_outside_their_baseline"] if r["entry_key"] == FIXED8 and r["view"] == "h1" and r["eval_label"] == "Q4_18" and r["share_of_rows_beyond_3_sd"] is not None], key=lambda r: -r["share_of_rows_beyond_3_sd"])[:3]
+    far = sorted([r for r in summary["inputs_far_outside_their_baseline"] if r["entry_key"] == FIXED8 and r["view"] == "h1" and r["eval_label"] == (cell or {}).get("eval_label") and r["share_of_rows_beyond_3_sd"] is not None], key=lambda r: -r["share_of_rows_beyond_3_sd"])[:3]
     gate = [((t.get("splits") or {}).get(s) or {}).get("mean_gate_trigger_rate") for t in summary["training_side_cross_validation_of_the_fixed_measure_models"] if t["entry_key"] == FIXED8 and t["view"] == "h1" for s in ("cs", "tb")]
     gate = [g for g in gate if g is not None]
     const = [r for r in summary["inventory"] if r["predictions_constant_on_training_rows"]]
     a = f8[PRIMARY_HEAD]
     if far and a:
         ratio = far[0]["share_of_rows_beyond_3_sd"] / 0.0027
-        parts7 = ["The model assumes that each measure stays normally distributed around a stable baseline. Share of the rows of the primary result that lie more than 3 baseline standard deviations from the baseline mean: %s (about 0.27%% would be expected under the assumption; the largest share is about %d times that).%s" % ("; ".join("`%s` %s" % (r["feature"], f_pct(r["share_of_rows_beyond_3_sd"])) for r in far), int(round(ratio)), (" For %s the assumption does not hold on these rows (a share of at least 10 times the expected one)." % " and ".join("`%s`" % r["feature"] for r in far if r["share_of_rows_beyond_3_sd"] >= 0.027)) if ratio >= 10.0 else "")]
+        us_rows, _ = _us_rows_at_most(cell, fail[PRIMARY_HEAD])
+        parts7 = ["The model takes each measure as normally distributed around a stable baseline. Share of the company-months of the primary result in which a measure lies more than 3 baseline standard deviations from its baseline mean (counted without weights among the company-months that have a value of the measure): %s. Independent draws from a normal distribution around the baseline would give about 0.27%%; the largest share is %s times that. These measures have one value per home economy and month, which all companies of that economy share, so the company-months are not independent observations%s; the shares show how far a series moved from its baseline in the months of the test and are not a significance test (section 6.1)." % ("; ".join("`%s` %s" % (r["feature"], f_pct(r["share_of_rows_beyond_3_sd"])) for r in far), ("about %d" % int(round(ratio))) if ratio >= 10.0 else f_num(ratio, 1), ", and most of them belong to companies listed in Taiwan" if _mostly_taiwan_rows(cell, us_rows) else "")]
         if gate:
-            parts7.append("In cross-validation on the training data the abnormal-value gate fired in %s of the held-out company-months (8 measures, one month ahead; the gate's two thresholds were chosen by the fit)%s" % (_range_text(gate, f_pct), ", so the fitted model treated \"abnormal\" as a frequent state and not as an exception." if min(gate) >= 0.5 else "."))
+            parts7.append("In cross-validation on the training data the abnormal-value gate fired in %s of the held-out company-months (%d measures, one month ahead; the gate's two thresholds were chosen by the fit)%s" % (_range_text(gate, f_pct), len(FIXED8_FEATURES), ", so the fitted model treated \"abnormal\" as a frequent state and not as an exception." if min(gate) >= 0.5 else "."))
         if net and net["inference"].get("ci95_low") is not None and net["inference"]["ci95_low"] > 0.0:
             parts7.append("The network itself can learn: with other inputs it showed a gain (point 3).")
         if a.get("coverage_m95") is not None and a.get("coverage_w95") is not None:
             close = close_to_nominal(a["coverage_m95"]) and close_to_nominal(a["coverage_w95"])
-            parts7.append("%s %s of the observed `m` and %s of the observed `w` fell inside its 95%% intervals (US companies alone: %s and %s)." % ("Its stated uncertainty is close to calibrated on the primary result:" if close else "Coverage of its stated uncertainty on the primary result:", f_pct(a["coverage_m95"]), f_pct(a["coverage_w95"]), f_pct(a["coverage_m95_us"]), f_pct(a["coverage_w95_us"])))
+            us_part = ""
+            if a.get("coverage_m95_us") is not None and a.get("coverage_w95_us") is not None:
+                us_clause = _confidence_clause(a["coverage_m95_us"], a["coverage_w95_us"], "`m`", "`w`")
+                us_part = " For the US companies alone%s: %s and %s%s." % ((", which carry %s of the weight in the score" % f_pct(cell["us_weight_share"])) if cell and cell.get("us_weight_share") is not None else "", f_pct(a["coverage_m95_us"]), f_pct(a["coverage_w95_us"]), (", which points to %s for them" % us_clause) if us_clause else "")
+            parts7.append("Its stated uncertainty on the primary result, counted over company-months without weights: %s of the observed `m` and %s of the observed `w` fell inside its 95%% intervals, %s.%s" % (f_pct(a["coverage_m95"]), f_pct(a["coverage_w95"]), "which is close to calibrated" if close else "which points to %s" % _confidence_clause(a["coverage_m95"], a["coverage_w95"], "`m`", "`w`"), us_part))
         parts7.append("%d of the %d frozen models predict a constant%s" % (len(const), len(summary["inventory"]), ": there the training procedure itself chose not to use the inputs." if const else "."))
         L.append("7. **The model.** %s [6, 2.2]" % " ".join("(%s) %s" % ("abcdefgh"[i], part) for i, part in enumerate(parts7)))
     checks = summary["consistency_checks"]
@@ -1545,7 +1603,7 @@ def _render_comparability(summary):
         ["The same entry in two evaluation sets (raw score)", "**No**", "The rows differ. The reference that uses no measure scores %s on Q2_18 and %s on Q4_18 (`h1`, Taiwan + US, primary spread model): a raw score mostly shows how calm the months of the set were." % (f_num(cell_q2["null_ref_score"] if cell_q2 else None), f_num(cell_q4["null_ref_score"] if cell_q4 else None))],
         ["The same entry in two evaluation sets (gain over the reference of each set)", "**Partly**: same unit, different question", "A gain is measured against the same kind of reference on each set's own rows. It still depends on the set: Q2 holds new companies in the training years, Q4 new companies in later years, Q3 training companies in later years."],
         ["Taiwan + US group against US-only group", "**No**", "Different companies and weights. The US part of a pooled model's score is a slice of a model trained on both markets, not a US-only model; that both hold the same number of US companies does not make the rows identical (not verified)."],
-        ["Model frozen at 2018-12 against the model fitted again to 2022-12", "**Only on identical rows**", "Steps S7 and S8 score both on the same rows after 2022-12%s; %s. Scores of the 2018 model on its rows after 2018-12%s are not comparable with scores of the 2022 model on the rows after 2022-12." % (_years_note(summary, "2022-12"), "row-key hashes equal: section 9" if hashes_equal else "the check of the row-key hashes in section 9 does not pass", _years_note(summary, "2018-12"))],
+        ["Model frozen at 2018-12 against the model fitted again to 2022-12", "**Only on identical rows**", "Steps S7 and S8 %s both on the same rows after 2022-12%s; %s. Scores of the 2018 model on its rows after 2018-12%s are not comparable with scores of the 2022 model on the rows after 2022-12." % ("score" if hashes_equal else "are meant to score", _years_note(summary, "2022-12"), "row-key hashes equal: section 9" if hashes_equal else "the check of the row-key hashes in section 9 does not pass, so it is not confirmed that the rows are the same", _years_note(summary, "2018-12"))],
         ["`tier1` against `h1`", "**No**", "Different information (same month against one month earlier) and different rows. A difference between them is a difference between explaining and predicting, not between models."],
         ["Primary spread model against constant spread, same entry and rows", "**Numerically yes, as a test of the measures no**", "Both are log10 densities of the same outcomes. Their difference measures what last month's range and the company's size add to the spread, which every entry and the reference get alike."],
         ["Score against point errors, interval coverage or direction skill", "**No**", "They measure different properties (whole distribution, centre only, interval width, sign only) and cannot be converted into each other. Point errors of the references were not saved, so point-error skill over a reference cannot be stated."],
@@ -1718,14 +1776,18 @@ def _render_model_checks(summary):
     L = ["## 6. The student's model, checked", ""]
     L.append("### 6.1 Assumption: each measure is normally distributed around a stable baseline")
     L.append("")
-    L.append("The saved audit covers the economy-level measures, which were standardized with their own mean and standard deviation of the baseline window (2004-01 up to the training cutoff, inside each economy). If the assumption held on the evaluation rows, about 0.27% of them would lie more than 3 standard deviations from the baseline mean. Observed (one month ahead, primary Taiwan subset; only measures with more than 1% are listed):")
+    cell = _first(summary["cells"], head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    us_rows, months = _us_rows_at_most(cell, _first(summary["months_below_reference"], entry_key=FIXED8, step_id=PRIMARY_SLOT["step_id"], view="h1", head=PRIMARY_HEAD))
+    L.append("The saved audit covers the economy-level measures, which were standardized with their own mean and standard deviation of the baseline window (2004-01 up to the training cutoff, inside each home economy). The table gives the share of the rows (company-months) of an evaluation set whose standardized value lies more than 3 baseline standard deviations from the baseline mean, counted without weights among the rows that have a value of the measure (their number is in the last column); one month ahead, primary Taiwan subset; only measures with more than 1% are listed. Independent draws from a normal distribution with exactly that mean and standard deviation would give about 0.27%.")
+    L.append("")
+    L.append("How to read a share (the AI's reading): each of these measures has one value per home economy and month (the annual measures of the IMF one per home economy and year), which all companies of that economy share, so the rows are not independent observations. A share says in how large a part of the company-months a series lay outside its baseline range, and a large share can rest on few distinct values. The audit shows how far a series moved from its baseline after the baseline window; it is not a significance test. The student assumes the normal distribution for periods of economic and business stability, and the model's gate is meant for the values outside it; the audit does not say which months were stable." + ((" The rows of the %d fixed measures mix the companies listed in Taiwan and in the US, and most of them belong to companies listed in Taiwan: on the primary result at most %d of the %d rows can belong to the %d US-listed companies (one row per company and month, %d months). The rows of the %d fixed measures belong to US-listed companies only." % (len(FIXED8_FEATURES), us_rows, cell["n_rows"], cell["n_us"], months, len(FIXED8_FEATURES | FIXED14_EXTRA_FEATURES))) if _mostly_taiwan_rows(cell, us_rows) else ""))
     L.append("")
     rows = []
     for r in summary["inputs_far_outside_their_baseline"]:
         if r["view"] != "h1" or r["share_of_rows_beyond_3_sd"] is None or r["share_of_rows_beyond_3_sd"] <= 0.01:
             continue
         rows.append([_measures_label(r["entry_key"]), r["train_cutoff_month"], r["eval_label"], "`%s`" % r["feature"], f_pct(r["share_of_rows_beyond_3_sd"]), f_num(r["p99_abs_z"], 2), r["n_obs"]])
-    L.append(md_table(["Measures", "Baseline up to", "Evaluation set", "Measure", "Share of rows beyond 3 baseline SD", "99th percentile of the absolute standardized value", "Rows"], rows))
+    L.append(md_table(["Measures", "Baseline up to", "Evaluation set", "Measure", "Share of rows beyond 3 baseline SD", "99th percentile of the absolute standardized value", "Rows (with a value of the measure)"], rows))
     L.append("")
     L.append("### 6.2 The two-layer network with other inputs, and the student's measures against measures chosen by a selector")
     L.append("")
@@ -1762,7 +1824,8 @@ def _render_model_checks(summary):
     L.append("")
     L.append("### 6.3 Are the stated probabilities calibrated?")
     L.append("")
-    L.append("Share of observed values inside each model's own 95% interval (calibrated: 95%; lower means overconfident, higher underconfident), primary result:")
+    cell_63 = _first(summary["cells"], head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    L.append("Calibration, point errors and direction skill on the primary result, under the primary spread model. \"Inside 95%% interval\": the share of company-months, counted without weights, in which the observed value lay inside the central 95%% interval of the model's own predictive distribution (for `w` among the company-months with a positive `w`); calibrated is 95%%, lower means overconfident, higher underconfident.%s Mean absolute errors: the absolute difference between the observed value and the predicted centre (for `w` the predicted median), in log points x 100, averaged inside each company and then over the companies with the weights of the score. Direction skill: the area under the ROC curve of the model's probability that `m` is above zero, over company-months without weights." % ((" The columns by market are given because the US companies carry %s of the weight in the score, while a count without weights is dominated by the more numerous Taiwan companies (%d of %d)." % (f_pct(cell_63["us_weight_share"]), cell_63["n_tw"], cell_63["n_companies"])) if cell_63 and cell_63.get("us_weight_share") is not None and (cell_63.get("n_tw") or 0) > (cell_63.get("n_us") or 0) else ""))
     L.append("")
     if board:
         rows = []
@@ -1820,7 +1883,7 @@ def _render_limits(summary):
     blocks_text = " or ".join(str(b) for b in blocks)
     if new_cells:
         tail = "every result on new companies is \"not established for the frame\"" if len(below) == len(new_cells) else "%d of these cells lie below it, and their results are \"not established for the frame\"" % len(below)
-        lim.append("**Effective number of companies.** In the %d cells of new companies (primary Taiwan subset) the Kish effective company count runs from %s to %s; the bar fixed before the test is %d: %s." % (len(new_cells), f_num(min(c["n_eff_kish"] for c in new_cells), 1), f_num(max(c["n_eff_kish"] for c in new_cells), 1), int(bar), tail))
+        lim.append("**Effective number of companies.** In the %d cells of new companies (primary Taiwan subset) the Kish effective company count %s; the bar fixed before the test is %d: %s." % (len(new_cells), ("runs from %s" if f_num(min(c["n_eff_kish"] for c in new_cells), 1) != f_num(max(c["n_eff_kish"] for c in new_cells), 1) else "is %s") % _range_text([c["n_eff_kish"] for c in new_cells], lambda v: f_num(v, 1)), int(bar), tail))
     pooled = [c for c in new_cells if str(c["group"]).startswith("A") and c["us_weight_share"] is not None]
     if pooled:
         heavier = all(c["n_us"] > 0 and c["n_tw"] > 0 and c["us_weight_share"] / c["n_us"] > (1.0 - c["us_weight_share"]) / c["n_tw"] for c in pooled)
@@ -1910,7 +1973,7 @@ def _render_checks(summary):
     if cal:
         L.append("**2. Few time blocks.** Where the time-block standard error is the larger of the two, the saved interval rests on %s. A normal-reference 95%% interval then holds the true gain with probability %s when the block differences are independent and normal; the Student-t interval used in this report holds it with 95%%. Of the %d comparisons of section 5.1 the time-block standard error is the larger of the two saved standard errors in %d." % ("; ".join("%d blocks" % c["n_time_blocks"] for c in cal), "; ".join(f_pct(c["coverage_of_nominal_95pct_interval_saved_method_normal_reference"]) for c in cal), len(ev_rows), tb_larger))
         L.append("")
-    L.append("Where a probability in this subsection is below 95%, the saved interval is too narrow and the saved confidence too sure; this is evidence about the stated uncertainty, not about the scores. The formulas behind this subsection, the degrees of freedom, the smallest detectable gain, the two-story comparison and the interval of the share of months below the reference were derived a second time from the problem statements alone by a separate AI helper that did not see this program (`blind-checker`, Claude Fable 5.2 at effort max, 2026-12-20); the values it reported are held as reference numbers in this program's unit tests.")
+    L.append("Where a probability in this subsection is below 95%, the saved interval is too narrow and the saved confidence too sure; this is evidence about the stated uncertainty, not about the scores. The formulas behind this subsection, the degrees of freedom, the smallest detectable gain, the two-story comparison and the interval of the share of months below the reference were derived a second time from the problem statements alone by a separate AI helper that did not see this program (`blind-checker`, Claude Fable 5.2 at effort max, 2026-12-20); the values it reported are held as reference numbers in this program's unit tests and are compared there with this program's functions wherever it has a function for the same quantity. For the effective number of months the helper also derived an exact small-sample form, for which this program has no function: it uses the large-sample form `n (1 - r) / (1 + r)`, only for a positive autocorrelation `r`, where that form is the smaller of the two and so gives the wider interval.")
     L.append("")
     return L
 
@@ -1975,7 +2038,8 @@ def build_writeup_text(summary):
             sentences.append("The locked data were opened after that,%s between %s and %s of the same day; the set of the primary result was opened at %s." % (" step by step," if clock(openings[0]) < clock(openings[-1]) else "", clock(openings[0]), clock(openings[-1]), clock(primary_open)))
         else:
             sentences.append("By the stamps of the opening ledger the locked data were opened between %s and %s of the same day, which is not after the lock; the set of the primary result was opened at %s." % (clock(openings[0]), clock(openings[-1]), clock(primary_open)))
-    sentences.append("The comparison fixed before the test as the primary result is: companies of the test side; %s; models frozen on data up to %s; companies listed in Taiwan and in the US together. It holds %s companies (%d Taiwan, %d US), %s company-months and %d months." % (("predictions made from %s to %s, each for the following month" % (fa["first_month"], fa["last_month"])) if fa.get("first_month") and fa.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], _thousands(cell["n_companies"]), cell["n_tw"], cell["n_us"], _thousands(cell["n_rows"]), fa["n_months"]))
+    months_text, range_note = _months_of_the_cell_text(fa)
+    sentences.append("The comparison fixed before the test as the primary result is: companies of the test side; %s; models frozen on data up to %s; companies listed in Taiwan and in the US together. It holds %s companies (%d Taiwan, %d US), %s company-months and %s; a company of the test side is counted when it has at least one scored company-month in these months." % (("predictions made from %s to %s%s, each for the following month" % (fa["first_month"], fa["last_month"], range_note)) if fa.get("first_month") and fa.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], _thousands(cell["n_companies"]), cell["n_tw"], cell["n_us"], _thousands(cell["n_rows"]), months_text))
     if cell.get("us_weight_share") is not None and 0.0 < cell["us_weight_share"] < 1.0:
         sentences.append("Each company is weighted by one over its probability of being drawn; the %d US companies carry %s of the weight, and the sample counts for about %d equally weighted companies (Kish effective number %s)." % (cell["n_us"], f_pct(cell["us_weight_share"]), about_n, f_num(cell["n_eff_kish"], 2)))
     if cell["frame_label"] != "established":
@@ -1983,7 +2047,7 @@ def build_writeup_text(summary):
     out["the_test"].append(" ".join(sentences))
 
     # --- "Results" ---
-    out["results"].append("Claude Fable 5.2 computed the numbers of this section and of the next one and drew the two figures, all from the result files that the scoring run saved; it also drafted the text of both sections and of the last paragraph of \"The test\". It did not repeat the scoring. A score is the mean log10 probability density that a model gave to the observed pair $(m, w)$ of a company-month, averaged first inside each company and then over the companies with their weights; higher is better. A gain is a model's score minus a reference's score on the same rows: a gain of +0.05 means that the model's probability density per company-month is %.2f times the reference's, as a weighted geometric mean over the company-months." % (10.0 ** 0.05))
+    out["results"].append("The AI (Claude Fable 5.2 and Claude Opus 5.5 in Claude Code) wrote and ran a program that computed the numbers of this section and of the next one and drew the two figures, all from the result files that the scoring run saved; the AI also drafted the text of both sections and of the last paragraph of \"The test\". That program did not repeat the scoring. A score is the mean log10 probability density that a model gave to the observed pair $(m, w)$ of a company-month, averaged first inside each company and then over the companies with their weights; higher is better. A gain is a model's score minus a reference's score on the same rows: a gain of +0.05 means that the model's probability density per company-month is %.2f times the reference's, as a weighted geometric mean over the company-months." % (10.0 ** 0.05))
     inv8 = _first(summary["inventory"], entry_key=FIXED8, view="h1", train_cutoff_month=cell["model_cutoff"])
     phrase8 = " (%s)" % FIXED8_PHRASE if inv8 and frozenset(inv8.get("features") or []) == FIXED8_FEATURES else ""
     no_prices = "neither prediction uses any price information, and the spread of the predicted distribution is one constant" if a.get("candidates_include_past_price_inputs") is False else "the spread of the predicted distribution is one constant, for my network and for the reference alike"
@@ -2071,19 +2135,34 @@ def build_writeup_text(summary):
     if v and v["n_families_with_a_verdict"]:
         sentences.append("Of my %s yes-or-no guesses about families of measures, which could be checked on training data only, %d were right for the following month in setting 1, counting a \"yes\" as right when the family showed a gain after the control for multiple comparisons: %d of my %s \"yes\" and %d of my %s \"no\"." % (card.get("total_families"), v["right_strict"], v["yes_right_strict"], card.get("student_yes_count"), v["no_right_strict"], card.get("student_no_count")))
     out["how_sure"].append(" ".join(sentences))
-    far = sorted([r for r in summary["inputs_far_outside_their_baseline"] if r["entry_key"] == FIXED8 and r["view"] == "h1" and r["eval_label"] == cell["eval_label"] and r["share_of_rows_beyond_3_sd"] is not None], key=lambda r: -r["share_of_rows_beyond_3_sd"])[:2]
+    audit_rows = [r for r in summary["inputs_far_outside_their_baseline"] if r["entry_key"] == FIXED8 and r["view"] == "h1" and r["eval_label"] == cell["eval_label"]]
+    audited = [r for r in audit_rows if r["share_of_rows_beyond_3_sd"] is not None]
+    far = sorted([r for r in audited if r["share_of_rows_beyond_3_sd"] >= 0.027], key=lambda r: -r["share_of_rows_beyond_3_sd"])
+    us_rows, _ = _us_rows_at_most(cell, fa)
     gate = [((t.get("splits") or {}).get(s) or {}).get("mean_gate_trigger_rate") for t in summary["training_side_cross_validation_of_the_fixed_measure_models"] if t["entry_key"] == FIXED8 and t["view"] == "h1" for s in ("cs", "tb")]
     gate = [g for g in gate if g is not None]
     sentences = ["What the test says about my model."]
-    if far:
-        sentences.append("%son the rows of the primary result, %s lay more than 3 baseline standard deviations from the baseline mean; a normal distribution around the baseline expects 0.27%% of the rows there." % ("The baseline that my model treats as normal did not describe the later years: " if min(r["share_of_rows_beyond_3_sd"] for r in far) >= 0.027 else "A check of the baseline that my model treats as normal: ", " and ".join("%s in %s of the rows" % (FEATURE_PLAIN.get(r["feature"], r["feature"]).split(",")[0], f_pct(r["share_of_rows_beyond_3_sd"])) for r in far)))
+    if audited:
+        lead = "My model takes each measure as normally distributed, in stable periods, around its mean in a baseline period (2004-01 to %s). Among the company-months of the primary result that have a value of the measure, counted without weights," % cell["model_cutoff"]
+        expected = "Independent draws from a normal distribution around the baseline would give 0.27%."
+        if far:
+            named = [(FEATURE_PLAIN.get(r["feature"], r["feature"]).split(",")[0], f_pct(r["share_of_rows_beyond_3_sd"])) for r in far]
+            listed = ("%s lay more than 3 baseline standard deviations from its baseline mean in %s" % named[0]) + "".join(", %s in %s" % pair for pair in named[1:-1]) + ((" and %s in %s" % named[-1]) if len(named) > 1 else "")
+            others = [r["share_of_rows_beyond_3_sd"] for r in audited if r["share_of_rows_beyond_3_sd"] < 0.027]
+            rest = ""
+            if others and len(audited) == len(audit_rows):
+                rest = ("; for my other economy-level measure that share was %s" % f_pct(others[0])) if len(others) == 1 else ("; for my other %d economy-level measures that share was at most %s" % (len(others), f_pct(max(others))))
+            sentences.append("%s %s%s. %s" % (lead, listed, rest, expected))
+        else:
+            sentences.append("%s none of my %d economy-level measures lay more than 3 baseline standard deviations from its baseline mean in more than %s. %s" % (lead, len(audited), f_pct(max(r["share_of_rows_beyond_3_sd"] for r in audited)), expected))
+        sentences.append("These measures have one value per home economy and month, which all companies of that economy share, so the company-months are not independent observations%s." % (("; at most %s of the %s company-months belong to the %d US-listed companies, so the shares mostly describe the economy-level series of the companies listed in Taiwan" % (_thousands(us_rows), _thousands(cell["n_rows"]), cell["n_us"])) if _mostly_taiwan_rows(cell, us_rows) else ""))
     if gate:
-        sentences.append("In cross-validation on the training data, the part of my model that marks a company-month as abnormal did so for %s of the held-out company-months%s" % (_range_text(gate, f_pct), ", so the fitted model treated \"abnormal\" as a usual state and not as an exception." if min(gate) >= 0.5 else "."))
-    if close_to_nominal(a.get("coverage_m95")) and close_to_nominal(a.get("coverage_w95")):
-        s = "The network's own statement of uncertainty was close to calibrated on the primary result: %s of the observed $m$ and %s of the observed $w$ of all company-months fell inside its 95%% intervals" % (f_pct(a["coverage_m95"]), f_pct(a["coverage_w95"]))
-        if a.get("coverage_w95_us") is not None and a["coverage_w95_us"] < 0.95 and not close_to_nominal(a["coverage_w95_us"]):
-            s += "; for the %d US companies alone %s of the observed $w$ did, which points to overconfidence there" % (cell["n_us"], f_pct(a["coverage_w95_us"]))
-        sentences.append(s + ".")
+        sentences.append("In cross-validation on the training data, the part of my model that marks a company-month as abnormal did so for %s of the held-out company-months, with the two thresholds that the fit chose.%s" % (_range_text(gate, f_pct), " In the fitted model, \"abnormal\" was therefore the usual state and not an exception." if min(gate) >= 0.5 else ""))
+    if a.get("coverage_m95") is not None and a.get("coverage_w95") is not None:
+        sentences.append("The network's own statement of uncertainty: counted over the company-months of the primary result without weights, %s of the observed $m$ and %s of the observed $w$ fell inside its 95%% intervals, %s." % (f_pct(a["coverage_m95"]), f_pct(a["coverage_w95"]), "which is close to calibrated" if close_to_nominal(a["coverage_m95"]) and close_to_nominal(a["coverage_w95"]) else "which points to %s" % _confidence_clause(a["coverage_m95"], a["coverage_w95"], "$m$", "$w$")))
+        if a.get("coverage_m95_us") is not None and a.get("coverage_w95_us") is not None and (cell.get("n_us") or 0) > 0:
+            us_clause = _confidence_clause(a["coverage_m95_us"], a["coverage_w95_us"], "$m$", "$w$")
+            sentences.append("For the %d US companies alone%s, %s of the observed $m$ and %s of the observed $w$ did%s." % (cell["n_us"], (", which carry %s of the weight in the score" % f_pct(cell["us_weight_share"])) if cell.get("us_weight_share") is not None else "", f_pct(a["coverage_m95_us"]), f_pct(a["coverage_w95_us"]), (", which points to %s for them" % us_clause) if us_clause else ""))
     if net and (net["inference"].get("ci95_low") or -1.0) > 0.0:
         sentences.append("The network itself can learn: with past prices among its inputs it scored above the reference, and its 95%% interval lies above zero (%s; not adjusted for the number of models compared)." % _ci(net["inference"]))
     out["how_sure"].append(" ".join(sentences))
@@ -2132,7 +2211,7 @@ def render_report(summary):
     L = []
     L.append("# Scoring of the student's guesses and model on the locked test, and the confidence the results support")
     L.append("")
-    L.append("**This is a report of the AI (Claude Fable 5.2 in Claude Code), written by the program `Data pipeline/stages/stage6_guess_scoring_and_confidence.py` at the student's order of 2026-12-20. It is not the student's write-up.** Every number below is computed by that program from aggregate result files tracked in git (`Data pipeline/Replication snapshots/`); the program scores nothing again and opens no price, no company identifier and no model file. At the student's order the saved scoring is taken as correct unless evidence shows otherwise; section 9 lists the checks that were run and what they can and cannot show. What the results mean for the research question is the student's decision; where this report draws a reading, it says so.")
+    L.append("**This is a report of the AI (Claude Fable 5.2 and, from 2026-12-21, Claude Opus 5.5, both in Claude Code), written by the program `Data pipeline/stages/stage6_guess_scoring_and_confidence.py` at the student's orders of 2026-12-20 and 2026-12-21. It is not the student's write-up.** Every number below is computed by that program from aggregate result files tracked in git (`Data pipeline/Replication snapshots/`); the program scores nothing again and opens no price, no company identifier and no model file. At the student's order the saved scoring is taken as correct unless evidence shows otherwise; section 9 lists the checks that were run and what they can and cannot show. What the results mean for the research question is the student's decision; where this report draws a reading, it says so.")
     L.append("")
     for part in (_render_short_answers, _render_definitions, _render_models, _render_comparability, _render_scores, _render_guesses, _render_model_checks, _render_two_story, _render_limits, _render_checks):
         L.extend(part(summary))
@@ -2140,7 +2219,7 @@ def render_report(summary):
     L.append("")
     L.append("![Figure 1](../Writeup_figures/%s)" % FIGURE_1_NAME)
     L.append("")
-    L.append("Figure 1. The primary result. Each marker is one entry's gain over a reference that uses no measure, on the same company-months; the bar is its 95% interval (small-sample method of section 4). Left: the reference knows last month's price range and the company's size. Right: the reference is a constant. An interval that crosses the zero line shows no gain.")
+    L.append("Figure 1. The primary result. Each marker is one entry's gain over a reference that uses no measure, on the same company-months; the bar is its 95% interval (small-sample method of section 4). Left: the reference knows last month's price range and the company's size. Right: the reference is a constant. An interval that crosses the zero line leaves open whether the true gain is above or below zero.")
     L.append("")
     L.append("![Figure 2](../Writeup_figures/%s)" % FIGURE_2_NAME)
     L.append("")

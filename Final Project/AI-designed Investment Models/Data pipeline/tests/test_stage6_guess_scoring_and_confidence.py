@@ -19,6 +19,10 @@ Two tests of 2026-12-20 that were failing against the program of that day pass a
 Tests that failed against the program version with the sha256 beginning `ec9846e4`, the version of 2026-12-21 that this file was first adapted to, and that pass since the program's correction of 2026-12-21 (sha256 beginning `b697dbb1`): 14 tests, namely the 13 tests of the class `TextsThatDoNotFollowTheirNumbersTests` (in the earlier version a text of the report or of the offered write-up paragraphs stated something that the planted SIMULATED numbers did not carry, or held a number as fixed words) and `CommandLineTests.test_existing_json_that_is_not_json_is_refused_or_replaced_like_any_other_content` (in the earlier version `main` raised on an existing output JSON that is not the program's JSON). Each of their docstrings gives the input, what is expected, and, marked as describing the earlier version, what was obtained then and why. Every other test that this file held at that time passed against the earlier version too.
 
 Two tests fail against the corrected program (sha256 beginning `b697dbb1`) and are left in so that the main conversation decides what to do, both in the class `CorrectionsOfTheProgramTests`: `test_section_8_writes_a_range_once_when_both_of_its_ends_print_alike` (section 8 writes "70.0% to 70.0%" for shares that differ only beyond the printed digits) and `test_ledger_stamp_of_another_form_is_not_compared_also_when_the_date_library_can_read_it` (the ledger check compares a stamp that is not of the stated form when Python's date parsing accepts it). Each of the two docstrings gives the input, the expected and the obtained result and the cause. Every other test of this file passes against the corrected program.
+
+Adapted and extended on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, to the program after its part 6 of that day and six later edits of the main conversation (sha256 beginning `240c1ee0`). Nine tests that pinned the earlier wording now pin the new wording of the same rules: `test_gate_sentences_follow_the_trigger_rates`, `test_sentences_on_the_baseline_follow_the_share_of_rows_far_outside_it`, `test_calibration_sentences_follow_the_coverage_of_the_95_percent_intervals`, `test_section_8_counts_the_cells_of_new_companies_below_the_bar`, `test_numbers_in_the_offered_paragraphs_equal_the_fixture_values_formatted_by_the_test` and `test_large_counts_are_written_with_thousands_separators` (class `TextsThatDependOnNumbersTests`), and `test_section_3_rows_on_the_frame_and_on_the_two_cutoffs_follow_the_summary`, `test_lock_sentences_of_the_test_paragraph_follow_the_record_of_the_lock_and_the_stamps` and `test_model_paragraph_close_to_calibrated_and_the_clause_on_the_us_companies` (class `CorrectionsOfTheProgramTests`). The class `CorrectionsOfPartSixAndOfTheNamesOfTheModelsTests` (14 tests) was added. The two tests named in the paragraph above pass against this version. One new test fails against this version and is left in so that the main conversation decides what to do: `test_months_named_beside_the_company_months_can_hold_them` (section 0 and the offered paragraph for "The test" name only the counted months, while the company-months they name include those of the months without a published monthly value); its docstring gives the input, the expected and the obtained result and the cause. Every other test of this file passes against this version.
+
+Adapted and extended again on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), to the program's correction of that day of the number of months in the two sentences on the size of the primary result (new function `_months_of_the_cell_text`; the program before it has the sha256 beginning `240c1ee0`). `test_months_named_beside_the_company_months_can_hold_them` passes since. Four tests that pinned the earlier count or wording now pin the new ones for the same rules: `test_numbers_in_the_offered_paragraphs_equal_the_fixture_values_formatted_by_the_test` and `test_large_counts_are_written_with_thousands_separators` (class `TextsThatDependOnNumbersTests`), and `test_section_0_primary_result_paragraph_follows_the_kish_count_the_cutoff_and_the_months` and `test_lock_sentences_of_the_test_paragraph_follow_the_record_of_the_lock_and_the_stamps` (class `CorrectionsOfTheProgramTests`). The class `MonthCountOfThePrimaryResultTests` was added; one of its tests holds a verbatim copy of the two old sentence expressions of the program of sha256 `240c1ee0` as the reference for the cases without a month without a published value.
 """
 import contextlib
 import copy
@@ -3802,9 +3806,9 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
         self.assertIn("Those were 0 of 60 months (0.0%; 95% interval 0.0% to 6.0%) in setting 1 and 0 of 60 (0.0%; 95% interval 0.0% to 6.0%) in setting 2.", writeup_text_of(summary)[0])
 
     def test_gate_sentences_follow_the_trigger_rates(self):
-        """SIMULATED shares of held-out company-months in which the abnormal-value gate fired in cross-validation. Answer 7 and the model paragraph of the write-up look at the 8-fixed-measures model one month ahead (two validation splits): they say that the fitted model treated "abnormal" as a frequent (write-up: usual) state exactly when the smaller of the two shares is at least 50% (planted: 50.0% and 62.0%; 80.0% and 90.0%), and not on the fixture (35.0% and 42.0%) or with 49.9% and 90.0%; the range of the two shares stands in the sentence. Section 5.2 looks at every fixed-measure model and view: "So the fitted models did not treat abnormal measure values as rare." stands exactly when every one of those shares is at least 50%; one SIMULATED share of 49% in another model removes it there and leaves the two other sentences."""
+        """SIMULATED shares of held-out company-months in which the abnormal-value gate fired in cross-validation. Answer 7 and the model paragraph of the write-up look at the 8-fixed-measures model one month ahead (two validation splits): answer 7 says that the fitted model treated "abnormal" as a frequent state, and the write-up that in the fitted model "abnormal" was the usual state and not an exception, exactly when the smaller of the two shares is at least 50% (planted: 50.0% and 62.0%; 80.0% and 90.0%), and not on the fixture (35.0% and 42.0%) or with 49.9% and 90.0%; the range of the two shares stands in both sentences, and the write-up's sentence says in every case that the fit chose the gate's two thresholds (wording of the program's part 6 of 2026-12-21). Section 5.2 looks at every fixed-measure model and view: "So the fitted models did not treat abnormal measure values as rare." stands exactly when every one of those shares is at least 50%; one SIMULATED share of 49% in another model removes it there and leaves the two other sentences."""
         frequent = ", so the fitted model treated \"abnormal\" as a frequent state and not as an exception."
-        usual = ", so the fitted model treated \"abnormal\" as a usual state and not as an exception."
+        usual = " In the fitted model, \"abnormal\" was therefore the usual state and not an exception."
         not_rare = "So the fitted models did not treat abnormal measure values as rare. "
 
         def planted(rates_of_fixed8_h1, rate_of_all_others=None, one_other=None):
@@ -3835,28 +3839,32 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
             self.assertIn("the abnormal-value gate fired in %s of the held-out company-months" % shares, answers)
             self.assertEqual(frequent in answers, frequent_state, shares)
             text, _ = writeup_text_of(summary)
-            self.assertIn("did so for %s of the held-out company-months" % shares, text)
+            self.assertIn("did so for %s of the held-out company-months, with the two thresholds that the fit chose." % shares, text)
             self.assertEqual(usual in text, frequent_state, shares)
-            self.assertEqual("as an exception" in text, frequent_state, shares)
+            self.assertEqual("not an exception" in text, frequent_state, shares)
             self.assertEqual(not_rare in lines_text(mod._render_guesses(summary)), all_frequent, shares)
 
     def test_sentences_on_the_baseline_follow_the_share_of_rows_far_outside_it(self):
-        """SIMULATED shares of the rows of the primary result that lie more than 3 baseline standard deviations from the baseline mean, for the two measures of the 8-fixed-measures entry that the fixture audits. A normal distribution expects 0.27%; 10 times that is 2.7%. Answer 7 says "the assumption does not hold on these rows" for exactly the measures with a share of at least 2.7%, and not at all when the largest share is below 2.7% (planted: 2.69%); it states the largest share as a rounded multiple of 0.27% (45% / 0.27% = 167; 2.7% / 0.27% = 10; 2% / 0.27% = 7; 3% / 0.27% = 11). The model paragraph of the write-up says that the baseline "did not describe the later years" exactly when both listed shares are at least 2.7%, and otherwise only reports "A check of the baseline"."""
-        does_not_hold = "the assumption does not hold on these rows (a share of at least 10 times the expected one)."
-        did_not_describe = "The baseline that my model treats as normal did not describe the later years: "
-        a_check = "A check of the baseline that my model treats as normal: "
+        """SIMULATED shares of the rows of the primary result that lie more than 3 baseline standard deviations from the baseline mean, for the two measures of the 8-fixed-measures entry that the fixture audits. A normal distribution expects 0.27%; 10 times that is 2.7%. Since the program's part 6 of 2026-12-21 answer 7 lists the shares, largest first, and draws no conclusion that the assumption "does not hold" (the measures have one value per home economy and month, so the company-months are not independent observations, and the answer says so); it states the largest share as a multiple of 0.27%: "about N times" with N rounded to a whole number when the multiple is at least 10 (45% / 0.27% = 167; 2.7% / 0.27% = 10; 3% / 0.27% = 11; 20% / 0.27% = 74), else with one decimal (2.69% / 0.27% = 9.96, written "10.0"; 2% / 0.27% = 7.4). On the fixture's counts (40 Taiwan and 6 US companies, 552 company-months in 12 months) it adds that most of the company-months belong to companies listed in Taiwan. The model paragraph of the write-up names, largest first, the measures with a share of at least 2.7% (10 times 0.27%) and gives the share of the one other audited measure; with no such measure it says that none of the 2 audited measures lay that far in more than the largest share. Neither the old reading "did not describe the later years" nor "A check of the baseline" stands in the paragraph. The variants with three audited measures and with a measure missing from the audit are tested in `CorrectionsOfPartSixAndOfTheNamesOfTheModelsTests`."""
+        gdp = "real (inflation-adjusted) GDP growth of the home economy"
+        m2 = "12-month growth of the home economy's broad money supply M2"
+        lead = "My model takes each measure as normally distributed, in stable periods, around its mean in a baseline period (2004-01 to 2018-12). Among the company-months of the primary result that have a value of the measure, counted without weights, "
+        expected = " Independent draws from a normal distribution around the baseline would give 0.27%."
+        lay = " lay more than 3 baseline standard deviations from its baseline mean in "
         cases = (
-            ((0.45, 0.004), "For `imf_real_gdp_growth` the assumption", 167, False),
-            ((0.027, 0.004), "For `imf_real_gdp_growth` the assumption", 10, False),
-            ((0.0269, 0.004), None, 10, False),
-            ((0.02, 0.004), None, 7, False),
-            ((0.45, 0.03), "For `imf_real_gdp_growth` and `home_m2_12m_pct` the assumption", 167, True),
-            ((0.004, 0.2), "For `home_m2_12m_pct` the assumption", 74, False),
-            ((0.03, 0.027), "For `imf_real_gdp_growth` and `home_m2_12m_pct` the assumption", 11, True),
-            ((0.03, 0.0269), "For `imf_real_gdp_growth` the assumption", 11, False),
+            ((0.45, 0.004), "`imf_real_gdp_growth` 45.0%; `home_m2_12m_pct` 0.4%", "about 167", gdp + lay + "45.0%; for my other economy-level measure that share was 0.4%."),
+            ((0.027, 0.004), "`imf_real_gdp_growth` 2.7%; `home_m2_12m_pct` 0.4%", "about 10", gdp + lay + "2.7%; for my other economy-level measure that share was 0.4%."),
+            ((0.0269, 0.004), "`imf_real_gdp_growth` 2.7%; `home_m2_12m_pct` 0.4%", "10.0", "none of my 2 economy-level measures lay more than 3 baseline standard deviations from its baseline mean in more than 2.7%."),
+            ((0.02, 0.004), "`imf_real_gdp_growth` 2.0%; `home_m2_12m_pct` 0.4%", "7.4", "none of my 2 economy-level measures lay more than 3 baseline standard deviations from its baseline mean in more than 2.0%."),
+            ((0.45, 0.03), "`imf_real_gdp_growth` 45.0%; `home_m2_12m_pct` 3.0%", "about 167", gdp + lay + "45.0% and " + m2 + " in 3.0%."),
+            ((0.004, 0.2), "`home_m2_12m_pct` 20.0%; `imf_real_gdp_growth` 0.4%", "about 74", m2 + lay + "20.0%; for my other economy-level measure that share was 0.4%."),
+            ((0.03, 0.027), "`imf_real_gdp_growth` 3.0%; `home_m2_12m_pct` 2.7%", "about 11", gdp + lay + "3.0% and " + m2 + " in 2.7%."),
+            ((0.03, 0.0269), "`imf_real_gdp_growth` 3.0%; `home_m2_12m_pct` 2.7%", "about 11", gdp + lay + "3.0%; for my other economy-level measure that share was 2.7%."),
         )
-        self.assertEqual((round(0.45 / 0.0027), round(0.02 / 0.0027), round(0.2 / 0.0027), round(0.0269 / 0.0027), round(0.03 / 0.0027)), (167, 7, 74, 10, 11))
-        for (share_gdp, share_m2), names, multiple, both_far in cases:
+        self.assertEqual((round(0.45 / 0.0027), round(0.2 / 0.0027), round(0.03 / 0.0027), "%.1f" % (0.0269 / 0.0027), "%.1f" % (0.02 / 0.0027)), (167, 74, 11, "10.0", "7.4"))
+        self.assertGreaterEqual(0.027 / 0.0027, 10.0)
+        self.assertLess(0.0269 / 0.0027, 10.0)
+        for (share_gdp, share_m2), listed, multiple, body in cases:
             summary = planted_summary()
             n_planted = 0
             for row in summary["inputs_far_outside_their_baseline"]:
@@ -3866,42 +3874,48 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
             self.assertEqual(n_planted, 2)
             label = str((share_gdp, share_m2))
             answers = lines_text(mod._render_short_answers(summary))
-            self.assertEqual(does_not_hold in answers, names is not None, label)
-            if names is not None:
-                self.assertIn(" %s does not hold on these rows" % names, answers, label)
-            self.assertIn("the largest share is about %d times that)." % multiple, answers, label)
+            self.assertIn("(counted without weights among the company-months that have a value of the measure): %s. Independent draws from a normal distribution around the baseline would give about 0.27%%; the largest share is %s times that. These measures have one value per home economy and month, which all companies of that economy share, so the company-months are not independent observations, and most of them belong to companies listed in Taiwan; the shares show how far a series moved from its baseline in the months of the test and are not a significance test (section 6.1)." % (listed, multiple), answers, label)
+            self.assertNotIn("does not hold", answers, label)
             text, _ = writeup_text_of(summary)
-            self.assertEqual(did_not_describe in text, both_far, label)
-            self.assertEqual(a_check in text, not both_far, label)
+            self.assertIn(lead + body + expected, text, label)
+            for old in ("did not describe the later years", "A check of the baseline", "a normal distribution around the baseline expects"):
+                self.assertNotIn(old, text, label)
 
     def test_calibration_sentences_follow_the_coverage_of_the_95_percent_intervals(self):
-        """SIMULATED shares of the observed `m` and `w` inside the 95% intervals of the network with the 8 fixed measures on the primary result. Answer 7 says "Its stated uncertainty is close to calibrated" exactly when both shares lie within 2 percentage points of 95% (planted inside: 94.0% and 93.5%; 96.9% and 95.0%; 93.1% and 96.9%), and otherwise only reports the coverage (planted outside: 92.9% and 95.0%; 95.0% and 97.1%; 80.0% and 99.0%). The write-up says "close to calibrated" under the same condition and is silent otherwise; it adds that the US companies alone point to overconfidence exactly when their share for `w` is below 93% (planted: 91.0% and 92.9% below; 93.0% and 96.0% not below). The values exactly 2 points away (93.0% and 97.0%) are the subject of a test of the class `TextsThatDoNotFollowTheirNumbersTests`."""
-        close_answer = "Its stated uncertainty is close to calibrated on the primary result:"
-        plain_answer = "Coverage of its stated uncertainty on the primary result:"
-        close_writeup = "The network's own statement of uncertainty was close to calibrated on the primary result:"
-        overconfident = "which points to overconfidence there"
-        for m95, w95, close in ((0.94, 0.935, True), (0.969, 0.95, True), (0.931, 0.969, True), (0.929, 0.95, False), (0.95, 0.971, False), (0.80, 0.99, False)):
+        """SIMULATED shares of the observed `m` and `w` inside the 95% intervals of the network with the 8 fixed measures on the primary result. Since the program's part 6 of 2026-12-21 answer 7 and the write-up say that the two shares are counted over company-months without weights and end the sentence with "which is close to calibrated" exactly when both shares lie within 2 percentage points of 95% (planted inside: 94.0% and 93.5%; 96.9% and 95.0%; 93.1% and 96.9%), and otherwise with "which points to" a clause that names the direction of each share that is not close: overconfidence below 95%, underconfidence above it (planted outside: 92.9% and 95.0%, overconfidence about `m`; 95.0% and 97.1%, underconfidence about `w`; 80.0% and 99.0%, overconfidence about `m` and underconfidence about `w`). A sentence of its own on the US companies alone gives their US share of the weight (70.0% in the fixture), their two shares, and the same kind of clause for them when one of their shares is not close to 95% (the fixture's 92.0% for `m`, with planted shares for `w`: 91.0% and 92.9%, overconfidence about both; 93.0% and 96.0%, about `m` only; 98.0%, overconfidence about `m` and underconfidence about `w`; 95.0% for `m` with 94.0% for `w`, no clause); with no US share for `w` that sentence is absent. The values exactly 2 points away (93.0% and 97.0%) are the subject of a test of the class `TextsThatDoNotFollowTheirNumbersTests`."""
+        close_end = "fell inside its 95% intervals, which is close to calibrated."
+        for m95, w95, clause in ((0.94, 0.935, None), (0.969, 0.95, None), (0.931, 0.969, None), (0.929, 0.95, "overconfidence about {m}"), (0.95, 0.971, "underconfidence about {w}"), (0.80, 0.99, "overconfidence about {m} and underconfidence about {w}")):
             summary = planted_summary()
             entry = board_entry_of(summary, PRIMARY, FIXED8)
             entry["coverage_m95"], entry["coverage_w95"] = m95, w95
             answers = lines_text(mod._render_short_answers(summary))
             label = str((m95, w95))
-            self.assertEqual(close_answer in answers, close, label)
-            self.assertEqual(plain_answer in answers, not close, label)
-            self.assertIn("%.1f%% of the observed `m` and %.1f%% of the observed `w` fell inside its 95%% intervals" % (100 * m95, 100 * w95), answers, label)
+            self.assertIn("Its stated uncertainty on the primary result, counted over company-months without weights: %.1f%% of the observed `m` and %.1f%% of the observed `w` fell inside its 95%% intervals, " % (100 * m95, 100 * w95), answers, label)
+            self.assertEqual(close_end in answers, clause is None, label)
             text, _ = writeup_text_of(summary)
-            self.assertEqual(close_writeup in text, close, label)
-            self.assertEqual("calibrated" in text, close, label)
-        for w95_us, below in ((0.91, True), (0.929, True), (0.93, False), (0.96, False), (None, False)):
+            self.assertIn("The network's own statement of uncertainty: counted over the company-months of the primary result without weights, %.1f%% of the observed $m$ and %.1f%% of the observed $w$ fell inside its 95%% intervals, " % (100 * m95, 100 * w95), text, label)
+            self.assertEqual(close_end in text, clause is None, label)
+            self.assertEqual("calibrated" in text, clause is None, label)
+            if clause is not None:
+                self.assertIn("fell inside its 95%% intervals, which points to %s." % clause.format(m="`m`", w="`w`"), answers, label)
+                self.assertIn("fell inside its 95%% intervals, which points to %s." % clause.format(m="$m$", w="$w$"), text, label)
+        for m95_us, w95_us, clause in ((0.92, 0.91, "overconfidence about {m} and {w}"), (0.92, 0.929, "overconfidence about {m} and {w}"), (0.92, 0.93, "overconfidence about {m}"), (0.92, 0.96, "overconfidence about {m}"), (0.92, 0.98, "overconfidence about {m} and underconfidence about {w}"), (0.95, 0.94, None), (0.92, None, "no sentence")):
             summary = planted_summary()
-            board_entry_of(summary, PRIMARY, FIXED8)["coverage_w95_us"] = w95_us
+            entry = board_entry_of(summary, PRIMARY, FIXED8)
+            entry["coverage_m95_us"], entry["coverage_w95_us"] = m95_us, w95_us
+            label = str((m95_us, w95_us))
             text, _ = writeup_text_of(summary)
-            self.assertEqual(overconfident in text, below, str(w95_us))
-            if below:
-                self.assertIn("for the 6 US companies alone %.1f%% of the observed $w$ did, which points to overconfidence there." % (100 * w95_us), text)
+            answers = lines_text(mod._render_short_answers(summary))
+            if clause == "no sentence":
+                self.assertNotIn("US companies alone", text, label)
+                self.assertNotIn("US companies alone", answers, label)
+                continue
+            tail = (", which points to %s for them" % clause) if clause else ""
+            self.assertIn("For the 6 US companies alone, which carry 70.0%% of the weight in the score, %.1f%% of the observed $m$ and %.1f%% of the observed $w$ did%s." % (100 * m95_us, 100 * w95_us, tail.format(m="$m$", w="$w$")), text, label)
+            self.assertIn(" For the US companies alone, which carry 70.0%% of the weight in the score: %.1f%% and %.1f%%%s." % (100 * m95_us, 100 * w95_us, tail.format(m="`m`", w="`w`")), answers, label)
 
     def test_section_8_counts_the_cells_of_new_companies_below_the_bar(self):
-        """Section 8 of the report on the Kish effective company counts of the 16 SIMULATED cells of new companies under the primary spread model (2 views x 4 base steps of new companies x 2 groups; fixture: 5.2 to 11.5, all below the bar of 30). It says that every result on new companies is "not established for the frame" exactly when every one of those cells is below the bar. With a SIMULATED count of 45 in one cell, and with one of exactly 30 (not below), it says that 15 of these cells lie below the bar; with every cell at 31.5 it says 0. The range of the counts in the sentence is the range planted."""
+        """Section 8 of the report on the Kish effective company counts of the 16 SIMULATED cells of new companies under the primary spread model (2 views x 4 base steps of new companies x 2 groups; fixture: 5.2 to 11.5, all below the bar of 30). It says that every result on new companies is "not established for the frame" exactly when every one of those cells is below the bar. With a SIMULATED count of 45 in one cell, and with one of exactly 30 (not below), it says that 15 of these cells lie below the bar; with every cell at 31.5 it says 0. The range of the counts in the sentence is the range planted, written "runs from X to Y" when its two ends print differently with one decimal and "is X" when they print alike (since the program's part 6 of 2026-12-21): every cell at 31.5 gives "is 31.5"; cells at 31.46 and 31.54, which differ but both print as 31.5, give "is 31.5"; cells at 31.44 and 31.46 give "runs from 31.4 to 31.5"."""
         every = "the bar fixed before the test is 30: every result on new companies is \"not established for the frame\"."
         some = "the bar fixed before the test is 30: %d of these cells lie below it, and their results are \"not established for the frame\"."
 
@@ -3924,8 +3938,16 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
             if is_new(cell):
                 cell["n_eff_kish"] = 31.5
         text = lines_text(mod._render_limits(summary))
-        self.assertIn("runs from 31.5 to 31.5; " + some % 0, text)
+        self.assertIn("the Kish effective company count is 31.5; " + some % 0, text)
         self.assertNotIn("every result on new companies", text)
+        self.assertNotIn("runs from", text)
+        for counts, range_text in (((31.46, 31.54), "is 31.5"), ((31.44, 31.46), "runs from 31.4 to 31.5")):
+            summary = planted_summary()
+            for i, cell in enumerate([c for c in summary["cells"] if is_new(c)]):
+                cell["n_eff_kish"] = counts[i % 2]
+            text = lines_text(mod._render_limits(summary))
+            self.assertIn("In the 16 cells of new companies (primary Taiwan subset) the Kish effective company count %s; " % range_text + some % 0, text, str(counts))
+            self.assertIsNone(re.search(r"runs from (\S+) to \1;", text), str(counts))
         summary = planted_summary()
         for cell in summary["cells"]:
             if is_new(cell):
@@ -4161,15 +4183,15 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
         self.assertEqual(mod.paragraphs_missing_from("SIMULATED text", {}), [])
 
     def test_numbers_in_the_offered_paragraphs_equal_the_fixture_values_formatted_by_the_test(self):
-        """The numbers of the offered paragraphs for the summary of the fixture, each formatted here from the fixture's own constants or from an oracle and searched in the paragraph that must hold it. From the fixture: 46 companies (40 Taiwan, 6 US), 46 x 12 = 552 company-months, a US weight share of 70.0%, a Kish number of 11.50 (about 12 companies), the bar of 30, the scores 0.473 + 0 = 0.4730 against the reference 0.4730 (gain +0.0000, 10^0 = 1.000 times) and 0.383 + 0.002 = 0.3850 against the constant 0.3830 (gain +0.0020, 10^0.002 = 1.005 times), and the smallest gains worth collecting +0.0030 and +0.0040. From the test's own count of the planted month series: 5 of 11 months (45.5%) and 6 of 12 (50.0%), counted months 2019-01 to 2019-11, the longest runs above the reference (4 months from 2019-05 to 2019-08; 1 month), and for the entry with past prices 0 of 10 and 5 of 12. From oracles: the Wilson 95% intervals of the two shares (statsmodels on the effective months, with the lag-1 autocorrelation from `statsmodels.tsa.stattools.acf`), the 95% intervals, one-sided confidences and one-sided upper bounds of the two gains (scipy, "less certain of the two", with the saved company standard error multiplied by the factor from explicit matrices; the company degrees of freedom are read from the summary's cell), the smallest detectable gains (the noncentral-t condition is checked for the number that stands in the text), and the two coverages of the saved method (where the spread between companies decides: a seeded simulation of 200,000 SIMULATED draws, compared within 0.4 percentage points; where the 5 blocks of months decide: 2 T(1.96; 4) - 1 from scipy, compared as printed with one decimal)."""
+        """The numbers of the offered paragraphs for the summary of the fixture, each formatted here from the fixture's own constants or from an oracle and searched in the paragraph that must hold it. From the fixture: 46 companies (40 Taiwan, 6 US), 46 x 12 = 552 company-months, a US weight share of 70.0%, a Kish number of 11.50 (about 12 companies), the bar of 30, the scores 0.473 + 0 = 0.4730 against the reference 0.4730 (gain +0.0000, 10^0 = 1.000 times) and 0.383 + 0.002 = 0.3850 against the constant 0.3830 (gain +0.0020, 10^0.002 = 1.005 times), and the smallest gains worth collecting +0.0030 and +0.0040. From the test's own count of the planted month series: 5 of 11 months (45.5%) and 6 of 12 (50.0%), counted months 2019-01 to 2019-11, the longest runs above the reference (4 months from 2019-05 to 2019-08; 1 month), and for the entry with past prices 0 of 10 and 5 of 12. From oracles: the Wilson 95% intervals of the two shares (statsmodels on the effective months, with the lag-1 autocorrelation from `statsmodels.tsa.stattools.acf`), the 95% intervals, one-sided confidences and one-sided upper bounds of the two gains (scipy, "less certain of the two", with the saved company standard error multiplied by the factor from explicit matrices; the company degrees of freedom are read from the summary's cell), the smallest detectable gains (the noncentral-t condition is checked for the number that stands in the text), and the two coverages of the saved method (where the spread between companies decides: a seeded simulation of 200,000 SIMULATED draws, compared within 0.4 percentage points; where the 5 blocks of months decide: 2 T(1.96; 4) - 1 from scipy, compared as printed with one decimal). Since the program's part 6 of 2026-12-21 the paragraph for "The test" adds that a company of the test side is counted when it has at least one scored company-month in the counted months, and the model paragraph gives the two SIMULATED audit shares of `sim_result` (45.0% and 0.4%), the bound of 6 x 12 = 72 of the 552 company-months for the 6 US companies, the gate rates (35.0% and 42.0%) and the coverages with the US share of the weight (70.0%). Adapted on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, to the program's correction of the number of months (function `_months_of_the_cell_text`): the paragraph for "The test" now names the fixture's 11 counted months plus its 1 month without a published monthly value, "12 months (11 with a published monthly value)", and says that 2019-01 and 2019-11 are "the first and the last month with a published monthly value"."""
         sim, _, summary = baseline()
         text, offered = writeup_text_of(summary)
         the_test, results, how_sure = offered["the_test"][0], offered["results"], offered["how_sure"]
         # Counts and weights of the primary cell, from the fixture's constants.
         cell_numbers = sim_cell_numbers(1, 0, "Q4_18", "h1", "tw_test_a", SIM_GROUP_A)
         self.assertEqual((cell_numbers["n_tw"], cell_numbers["n_us"], cell_numbers["kish"], cell_numbers["share"]), (40, 6, 11.5, 0.7))
-        self.assertIn("It holds %s companies (%d Taiwan, %d US), %s company-months and %d months." % ("{:,}".format(46), 40, 6, "{:,}".format(46 * 12), 11), the_test)
-        self.assertIn("predictions made from 2019-01 to 2019-11, each for the following month; models frozen on data up to 2018-12;", the_test)
+        self.assertIn("It holds %s companies (%d Taiwan, %d US), %s company-months and %d months (%d with a published monthly value); a company of the test side is counted when it has at least one scored company-month in these months." % ("{:,}".format(46), 40, 6, "{:,}".format(46 * 12), 11 + 1, 11), the_test)
+        self.assertIn("predictions made from 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12;", the_test)
         self.assertIn("the %d US companies carry %.1f%% of the weight, and the sample counts for about %d equally weighted companies (Kish effective number %.2f)." % (6, 70.0, round(11.5), 11.5), the_test)
         self.assertIn("The Kish effective number of companies (%.2f) is below the minimum of %d" % (11.5, 30), the_test)
         # The two scores, the two references and the two gains.
@@ -4220,11 +4242,11 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
         self.assertAlmostEqual(min(powers), 0.80, delta=2e-3)
         self.assertGreaterEqual(max(powers), 0.80 - 2e-3)
         self.assertEqual(detectable.group(1), detectable.group(2))
-        # The model paragraph and the last paragraph.
-        self.assertIn("in 45.0% of the rows and", how_sure[2])
-        self.assertIn("in 0.4% of the rows lay more than 3 baseline standard deviations from the baseline mean; a normal distribution around the baseline expects 0.27% of the rows there.", how_sure[2])
-        self.assertIn("did so for 35.0% to 42.0% of the held-out company-months.", how_sure[2])
-        self.assertIn("94.0% of the observed $m$ and 93.0% of the observed $w$ of all company-months fell inside its 95% intervals; for the 6 US companies alone 91.0% of the observed $w$ did", how_sure[2])
+        # The model paragraph (wording of the program's part 6 of 2026-12-21) and the last paragraph. From the fixture: the SIMULATED audit shares of `sim_result` (0.45 for the first measure, 0.004 for the second), the bound on the company-months of the US companies (6 US companies x 12 SIMULATED months, of which 11 counted and 1 without a published value: 72 of 46 x 12 = 552), the training cut-off 2018-12, the gate rates of `sim_q1_training_row` for the first roster entry (0.35 and 0.42), and the coverages of `sim_result` for the first roster entry (m 0.94, w 0.93; US companies: m 0.92, w 0.91) with the US share of the weight 0.7.
+        self.assertIn("around its mean in a baseline period (2004-01 to %s). Among the company-months of the primary result that have a value of the measure, counted without weights, real (inflation-adjusted) GDP growth of the home economy lay more than 3 baseline standard deviations from its baseline mean in %.1f%%; for my other economy-level measure that share was %.1f%%. Independent draws from a normal distribution around the baseline would give 0.27%%." % ("2018-12", 100 * 0.45, 100 * 0.004), how_sure[2])
+        self.assertIn("so the company-months are not independent observations; at most %d of the %d company-months belong to the %d US-listed companies, so the shares mostly describe the economy-level series of the companies listed in Taiwan." % (6 * (11 + 1), 46 * 12, 6), how_sure[2])
+        self.assertIn("did so for %.1f%% to %.1f%% of the held-out company-months, with the two thresholds that the fit chose." % (100 * 0.35, 100 * 0.42), how_sure[2])
+        self.assertIn("counted over the company-months of the primary result without weights, %.1f%% of the observed $m$ and %.1f%% of the observed $w$ fell inside its 95%% intervals, which is close to calibrated. For the 6 US companies alone, which carry %.1f%% of the weight in the score, %.1f%% of the observed $m$ and %.1f%% of the observed $w$ did, which points to overconfidence about $m$ and $w$ for them." % (100 * 0.94, 100 * 0.93, 100 * 0.7, 100 * 0.92, 100 * 0.91), how_sure[2])
         self.assertIn("12 of 12 consistency checks on the saved result files pass.", how_sure[3])
         time_block_coverage = 2.0 * float(st.t.cdf(float(st.norm.ppf(0.975)), 4)) - 1.0
         company_coverage, _, _, _ = simulated_weighted_mean_draws(two_weight_classes(40, 6, 0.7), [float(st.norm.ppf(0.975))], 200000, 20261231)
@@ -4236,14 +4258,20 @@ class TextsThatDependOnNumbersTests(unittest.TestCase):
         self.assertIn("below the smallest gain worth collecting that was fixed before the test (+0.0040 in setting 2) would make me drop them.", how_sure[3])
 
     def test_large_counts_are_written_with_thousands_separators(self):
-        """SIMULATED large counts planted into the primary cell: 1,234 companies (1,000 Taiwan and 234 US) and 123,456 company-months stand in the paragraph for "The test" with commas between groups of three digits (formatted here with Python's own "{:,}"), and the fixture's 552 company-months without one."""
+        """SIMULATED large counts planted into the primary cell: 1,234 companies (1,000 Taiwan and 234 US) and 123,456 company-months stand in the paragraph for "The test" with commas between groups of three digits (formatted here with Python's own "{:,}"), and the fixture's 552 company-months without one. The sentence that the program's part 6 of 2026-12-21 added to the model paragraph writes its two counts the same way: at most 234 x 12 = 2,808 of the 123,456 company-months belong to the 234 US-listed companies (12 SIMULATED months: 11 counted and 1 without a published value), and 72 of the fixture's 552. Adapted on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, to the program's correction of the number of months (function `_months_of_the_cell_text`): the paragraph for "The test" now names the fixture's 12 months, "12 months (11 with a published monthly value)", after the two counts that are formatted with commas."""
         summary = planted_summary()
         cell = primary_cell_of(summary, PRIMARY)
         cell.update({"n_companies": 1234, "n_tw": 1000, "n_us": 234, "n_rows": 123456})
-        text = writeup_text_of(summary)[1]["the_test"][0]
-        self.assertIn("It holds %s companies (1000 Taiwan, 234 US), %s company-months and 11 months." % ("{:,}".format(1234), "{:,}".format(123456)), text)
-        self.assertIn("It holds 1,234 companies (1000 Taiwan, 234 US), 123,456 company-months and 11 months.", text)
-        self.assertIn("It holds 46 companies (40 Taiwan, 6 US), 552 company-months and 11 months.", writeup_text_of(planted_summary())[1]["the_test"][0])
+        offered = writeup_text_of(summary)[1]
+        text = offered["the_test"][0]
+        counted = "; a company of the test side is counted when it has at least one scored company-month in these months."
+        months = " and 12 months (11 with a published monthly value)"
+        self.assertIn("It holds %s companies (1000 Taiwan, 234 US), %s company-months%s%s" % ("{:,}".format(1234), "{:,}".format(123456), months, counted), text)
+        self.assertIn("It holds 1,234 companies (1000 Taiwan, 234 US), 123,456 company-months" + months + counted, text)
+        self.assertIn("It holds 46 companies (40 Taiwan, 6 US), 552 company-months" + months + counted, writeup_text_of(planted_summary())[1]["the_test"][0])
+        self.assertIn("at most %s of the %s company-months belong to the 234 US-listed companies" % ("{:,}".format(234 * 12), "{:,}".format(123456)), offered["how_sure"][2])
+        self.assertIn("at most 2,808 of the 123,456 company-months belong to the 234 US-listed companies", offered["how_sure"][2])
+        self.assertIn("at most 72 of the 552 company-months belong to the 6 US-listed companies", writeup_text_of(planted_summary())[1]["how_sure"][2])
 
 
 class TextsThatDoNotFollowTheirNumbersTests(unittest.TestCase):
@@ -4509,7 +4537,7 @@ def plant_lock_record(summary, lock_clock, opening_clocks, n_models=12, cutoff="
 
 
 class CorrectionsOfTheProgramTests(unittest.TestCase):
-    """Tests added on 2026-12-21 for the behaviour of the program after its correction of that day (sha256 beginning b697dbb1): five small pure functions, the consistency checks that found nothing to check, the order of the ledger's time stamps, a cell without paired gains, an existing output JSON without its time of writing, and the texts of the report and of the offered write-up paragraphs that were made to follow their numbers. Every input is SIMULATED; planted numbers go into deep copies of the fixture's summary. Where the program before the correction (sha256 beginning ec9846e4) behaved otherwise, the docstring names a planted case that it did not meet; the functions of the first five tests did not exist in it. Two tests of this class fail against the corrected program and are left in: `test_section_8_writes_a_range_once_when_both_of_its_ends_print_alike` and `test_ledger_stamp_of_another_form_is_not_compared_also_when_the_date_library_can_read_it`."""
+    """Tests added on 2026-12-21 for the behaviour of the program after its correction of that day (sha256 beginning b697dbb1): five small pure functions, the consistency checks that found nothing to check, the order of the ledger's time stamps, a cell without paired gains, an existing output JSON without its time of writing, and the texts of the report and of the offered write-up paragraphs that were made to follow their numbers. Every input is SIMULATED; planted numbers go into deep copies of the fixture's summary. Where the program before the correction (sha256 beginning ec9846e4) behaved otherwise, the docstring names a planted case that it did not meet; the functions of the first five tests did not exist in it. Two tests of this class fail against the corrected program and are left in: `test_section_8_writes_a_range_once_when_both_of_its_ends_print_alike` and `test_ledger_stamp_of_another_form_is_not_compared_also_when_the_date_library_can_read_it`. Both pass against the program after its part 6 of 2026-12-21 (sha256 beginning 240c1ee0); three tests of this class were then adapted to the wording of part 6 (named in the module docstring)."""
 
     # ---- a to e: the new pure functions -------------------------------------------------------------------------------
 
@@ -4779,7 +4807,9 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
 
         Expected, from the docstring of `consistency_checks` ("where every time stamp has the form "YYYY-MM-DD HH:MM:SS +ZZZZ", that the stamps follow the same order") and from the text that the check itself writes ("not compared (a stamp is missing or not of the form YYYY-MM-DD HH:MM:SS +ZZZZ)"): each of the three is a stamp of another form, so `time_stamps_in_the_same_order` is a text that begins "not compared", and `passes` follows the positions in the file, which are in order: True.
 
-        Obtained on 2026-12-21 with the corrected program (sha256 beginning b697dbb1): the three stamps are read and compared: (a) gives False and the check does not pass (the stamp is read as 08:00, before the earlier openings); (b) and (c) give True. Cause: the form is tested only by `datetime.datetime.strptime(..., "%Y-%m-%d %H:%M:%S %z")`, which also accepts one-digit fields, "+HH:MM" and "Z". The instants of such stamps are compared correctly; what differs from the stated rule is that a stamp of another form is compared at all, while the paragraph for the write-up asks for exactly HH:MM:SS (`build_writeup_text`)."""
+        Obtained on 2026-12-21 with the corrected program (sha256 beginning b697dbb1): the three stamps are read and compared: (a) gives False and the check does not pass (the stamp is read as 08:00, before the earlier openings); (b) and (c) give True. Cause: the form is tested only by `datetime.datetime.strptime(..., "%Y-%m-%d %H:%M:%S %z")`, which also accepts one-digit fields, "+HH:MM" and "Z". The instants of such stamps are compared correctly; what differs from the stated rule is that a stamp of another form is compared at all, while the paragraph for the write-up asks for exactly HH:MM:SS (`build_writeup_text`).
+
+Since the program's part 6 of 2026-12-21 (sha256 beginning 240c1ee0) the form is checked with a regular expression before the date is read, and this test passes."""
         zone = 480
         stamps = {event: sim_stamp(480 + 10 * i, zone) for i, event in enumerate(LEDGER_EVENTS_WANTED)}
         self.assertEqual(stamps["LOCKED_TEST_OPENED_Q4_22"], "2031-05-06 17:00:00 +0800")
@@ -4889,7 +4919,7 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
     # ---- j to s: texts of the report ----------------------------------------------------------------------------------
 
     def test_section_0_primary_result_paragraph_follows_the_kish_count_the_cutoff_and_the_months(self):
-        """The paragraph "The primary result" of section 0 with SIMULATED numbers planted into the cell of the primary slot and into the row of counted months of the network with the 8 fixed measures. Kish count against the bar of the summary: below it (11.50, the fixture; 29.99) the paragraph says "below the pre-test bar of 30" and attaches the label "not established for the frame"; at or above it (30.00, 45.00, 300.00) it says that the count reaches the bar and does not attach the label. With a SIMULATED bar of 10 in the summary's parameters the fixture's 11.50 reaches "the pre-test bar of 10". The training cutoff is the cell's (planted: 2031-07). The months are the row's (the fixture: 2019-01 to 2019-11, 11 months; planted: 2031-02 to 2031-09, 8 months); for a row without counted months the paragraph names no months, says "each prediction made for the following month", and holds no "None". Planted cases that the program before the correction did not meet: 45.00 was called "below the pre-test bar of 30"."""
+        """The paragraph "The primary result" of section 0 with SIMULATED numbers planted into the cell of the primary slot and into the row of counted months of the network with the 8 fixed measures. Kish count against the bar of the summary: below it (11.50, the fixture; 29.99) the paragraph says "below the pre-test bar of 30" and attaches the label "not established for the frame"; at or above it (30.00, 45.00, 300.00) it says that the count reaches the bar and does not attach the label. With a SIMULATED bar of 10 in the summary's parameters the fixture's 11.50 reaches "the pre-test bar of 10". The training cutoff is the cell's (planted: 2031-07). The months are the row's (the fixture: 2019-01 to 2019-11, 11 months; planted: 2031-02 to 2031-09, 8 months); for a row without counted months the paragraph names no months, says "each prediction made for the following month", and holds no "None". Planted cases that the program before the correction did not meet: 45.00 was called "below the pre-test bar of 30". Adapted on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, to the program's correction of the number of months (function `_months_of_the_cell_text`): the fixture's row has 11 counted months and 1 month without a published monthly value, so the paragraph names "12 months (11 with a published monthly value)" and calls 2019-01 and 2019-11 "the first and the last month with a published monthly value"; with the planted 8 counted months it names "9 months (8 with a published monthly value)", and with 0 counted months "1 month (0 with a published monthly value)"; the planted 8 months with the months without a value set to 0 keep the earlier wording, "8 months." and no note after the range."""
         start = "**The primary result** (the comparison fixed before the test)"
         below = "Its Kish effective company count is %s, below the pre-test bar of 30, so every statement about it carries the label \"not established for the frame\""
         reaches = "Its Kish effective company count is %s, which reaches the pre-test bar of 30 for statements about the frame"
@@ -4909,8 +4939,8 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
         self.assertNotIn("not established for the frame", paragraph)
         # The training cutoff comes from the cell.
         paragraph = line_starting(mod._render_short_answers(planted_summary()), start)
-        self.assertIn("predictions made in 2019-01 to 2019-11, each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled.", paragraph)
-        self.assertIn("It holds 46 companies (40 Taiwan + 6 US), 552 company-months and 11 months.", paragraph)
+        self.assertIn("predictions made in 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled.", paragraph)
+        self.assertIn("It holds 46 companies (40 Taiwan + 6 US), 552 company-months and 12 months (11 with a published monthly value).", paragraph)
         summary = planted_summary()
         primary_cell_of(summary, PRIMARY)["model_cutoff"] = "2031-07"
         paragraph = line_starting(mod._render_short_answers(summary), start)
@@ -4920,14 +4950,19 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
         summary = planted_summary()
         months_row_of(summary, PRIMARY).update({"first_month": "2031-02", "last_month": "2031-09", "n_months": 8})
         paragraph = line_starting(mod._render_short_answers(summary), start)
+        self.assertIn("predictions made in 2031-02 to 2031-09 (the first and the last month with a published monthly value), each for the following month;", paragraph)
+        self.assertIn("552 company-months and 9 months (8 with a published monthly value).", paragraph)
+        self.assertNotIn("2019", paragraph)
+        months_row_of(summary, PRIMARY)["n_months_without_a_published_value"] = 0
+        paragraph = line_starting(mod._render_short_answers(summary), start)
         self.assertIn("predictions made in 2031-02 to 2031-09, each for the following month;", paragraph)
         self.assertIn("552 company-months and 8 months.", paragraph)
-        self.assertNotIn("2019", paragraph)
+        self.assertNotIn("published monthly value", paragraph)
         summary = planted_summary()
         months_row_of(summary, PRIMARY).update({"first_month": None, "last_month": None, "n_months": 0, "n_months_below_reference": 0, "share_below_reference": None, "wilson95_low": None, "wilson95_high": None})
         paragraph = line_starting(mod._render_short_answers(summary), start)
         self.assertIn("which no model was fitted on; each prediction made for the following month; models frozen on data up to 2018-12;", paragraph)
-        self.assertIn("552 company-months and 0 months.", paragraph)
+        self.assertIn("552 company-months and 1 month (0 with a published monthly value).", paragraph)
         self.assertNotIn("None", paragraph)
         self.assertNotIn("predictions made in", paragraph)
         self.assertNotIn("2019", paragraph)
@@ -4965,7 +5000,7 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
             self.assertEqual("So for these models" in text, subject == "these models", label)
 
     def test_section_3_rows_on_the_frame_and_on_the_two_cutoffs_follow_the_summary(self):
-        """Section 3 with planted SIMULATED numbers. Last row of the table, from the Kish counts of the 16 cells of new companies against the bar of 30: all 16 below (the fixture) gives "every cell"; 3 cells at 45.0, and 1 cell at exactly 30.0, give "13 of the 16 cells" and "15 of the 16 cells"; all 16 at 45.0 give "no cell of new companies in this test lies below that count"; cells that are not cells of new companies (training companies, companion spread model) at 45.0 change nothing. Row on the two cutoffs: the years of the rows after 2022-12 and after 2018-12 are those of the summary's counted months (the fixture: 2023 and 2019; planted: 2023 to 2026 and 2019 to 2022), and no year is written for a cutoff without counted months; it says "row-key hashes equal: section 9" when the check of the row-key hashes passes and "the check of the row-key hashes in section 9 does not pass" when it does not (planted in the summary, and through `build_summary` with one SIMULATED row-key string changed). Planted case that the program before the correction did not meet: "every cell" with no cell below the bar."""
+        """Section 3 with planted SIMULATED numbers. Last row of the table, from the Kish counts of the 16 cells of new companies against the bar of 30: all 16 below (the fixture) gives "every cell"; 3 cells at 45.0, and 1 cell at exactly 30.0, give "13 of the 16 cells" and "15 of the 16 cells"; all 16 at 45.0 give "no cell of new companies in this test lies below that count"; cells that are not cells of new companies (training companies, companion spread model) at 45.0 change nothing. Row on the two cutoffs: the years of the rows after 2022-12 and after 2018-12 are those of the summary's counted months (the fixture: 2023 and 2019; planted: 2023 to 2026 and 2019 to 2022), and no year is written for a cutoff without counted months; it says "Steps S7 and S8 score both on the same rows" and "row-key hashes equal: section 9" when the check of the row-key hashes passes, and, since the program's part 6 and the main conversation's later edit of 2026-12-21, "Steps S7 and S8 are meant to score both on the same rows" and "the check of the row-key hashes in section 9 does not pass, so it is not confirmed that the rows are the same" when it does not (planted in the summary, and through `build_summary` with one SIMULATED row-key string changed). Planted case that the program before the correction did not meet: "every cell" with no cell below the bar."""
         def new_cells_of(summary):
             return [c for c in summary["cells"] if c["set_kind"] in ("Q2", "Q4") and c["tw_test_subset"] == "tw_test_a" and c["head"] == PRIMARY and c["step_id"] in mod.BASE_STEPS]
 
@@ -4988,32 +5023,34 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
                 cell["n_eff_kish"] = 45.0
         self.assertIn(sentence % every, lines_text(mod._render_comparability(summary)))
         # The row on the two cutoffs.
-        row = "Steps S7 and S8 score both on the same rows after 2022-12%s; %s. Scores of the 2018 model on its rows after 2018-12%s are not comparable with scores of the 2022 model on the rows after 2022-12."
-        equal, not_passing = "row-key hashes equal: section 9", "the check of the row-key hashes in section 9 does not pass"
+        row = "Steps S7 and S8 %s both on the same rows after 2022-12%s; %s. Scores of the 2018 model on its rows after 2018-12%s are not comparable with scores of the 2022 model on the rows after 2022-12."
+        equal, not_passing = "row-key hashes equal: section 9", "the check of the row-key hashes in section 9 does not pass, so it is not confirmed that the rows are the same"
         text = lines_text(mod._render_comparability(planted_summary()))
-        self.assertIn(row % (" (years 2023)", equal, " (years 2019)"), text)
+        self.assertIn(row % ("score", " (years 2023)", equal, " (years 2019)"), text)
         summary = planted_summary()
         self.assertEqual(plant_counted_months(summary, "2022-12", "2023-01", "2026-11"), 48)
         self.assertEqual(plant_counted_months(summary, "2018-12", "2019-01", "2022-12"), 48)
-        self.assertIn(row % (" (years 2023 to 2026)", equal, " (years 2019 to 2022)"), lines_text(mod._render_comparability(summary)))
+        self.assertIn(row % ("score", " (years 2023 to 2026)", equal, " (years 2019 to 2022)"), lines_text(mod._render_comparability(summary)))
         summary = planted_summary()
         plant_counted_months(summary, "2022-12", None, None)
-        self.assertIn(row % ("", equal, " (years 2019)"), lines_text(mod._render_comparability(summary)))
+        self.assertIn(row % ("score", "", equal, " (years 2019)"), lines_text(mod._render_comparability(summary)))
         plant_counted_months(summary, "2018-12", None, None)
         text = lines_text(mod._render_comparability(summary))
-        self.assertIn(row % ("", equal, ""), text)
+        self.assertIn(row % ("score", "", equal, ""), text)
         self.assertNotIn("(years", text)
         summary = planted_summary()
         summary["consistency_checks"]["rows_of_the_2018_model_slices_equal_rows_of_the_2022_variant_sets"]["passes"] = False
         text = lines_text(mod._render_comparability(summary))
-        self.assertIn(row % (" (years 2023)", not_passing, " (years 2019)"), text)
+        self.assertIn(row % ("are meant to score", " (years 2023)", not_passing, " (years 2019)"), text)
         self.assertNotIn("row-key hashes equal", text)
+        self.assertNotIn("Steps S7 and S8 score both", text)
         sim = build_sim_inputs()
         sim["json"][dict(mod.STEP_SUMMARY_FILES)["S7_OPEN_Q4_22"]]["evaluation_sets"][0]["row_keys_sha256"] = "SIMULATED_ROW_KEYS_OTHER"
         _, summary = summary_of(sim)
         text = lines_text(mod._render_comparability(summary))
-        self.assertIn(row % (" (years 2023)", not_passing, " (years 2019)"), text)
+        self.assertIn(row % ("are meant to score", " (years 2023)", not_passing, " (years 2019)"), text)
         self.assertNotIn("row-key hashes equal", text)
+        self.assertNotIn("Steps S7 and S8 score both", text)
 
     def test_section_4_time_blocks_and_the_line_of_the_primary_result_follow_the_summary(self):
         """Section 4 with planted SIMULATED numbers. The paragraph on the method names the numbers of time blocks of the summary and the degrees of freedom derived from them, one less than each (hand calculation: 5 gives 4, 7 gives 6, 12 gives 11, 3 gives 2): one number of blocks; two; three; and none, where the paragraph names no number at all. No other number of blocks stands in the section's prose. Through `build_summary` with SIMULATED inputs in which step S3 rests on 12 blocks and the other steps on 5: "5 or 12 blocks of months" and "5 or 12 blocks, so 4 or 11". The bold line of the primary result under each spread model gives the first and the last counted month of the primary slot under that spread model and the training cutoff of that cell (the fixture: 2019-01 to 2019-12 and 2018-12; planted for the primary spread model only: 2031-02 to 2031-09 and 2030-12, while the line of the constant spread keeps the fixture's); without counted months it names no months and holds no "None". Planted cases that the program before the correction did not meet: it wrote "5 blocks, so 4" and "2019 to 2026" whatever the summary held."""
@@ -5222,7 +5259,9 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
 
         Expected (the brief of 2026-12-21 for the corrected text: "equal ends of a range are written once"): "carry 70.0% of the weight".
 
-        Obtained on 2026-12-21 with the corrected program (sha256 beginning b697dbb1): "carry 70.0% to 70.0% of the weight". Cause: `_range_text` writes one value only when the smallest and the largest value are equal as numbers; it compares the numbers and not the texts that `fmt` makes of them, so two ends that print alike are both written. The same holds wherever `_range_text` is called with a format of few digits. With shares that are exactly equal the range is written once (`test_section_8_paragraph_on_the_us_companies_follows_weights_and_counts`)."""
+        Obtained on 2026-12-21 with the corrected program (sha256 beginning b697dbb1): "carry 70.0% to 70.0% of the weight". Cause: `_range_text` writes one value only when the smallest and the largest value are equal as numbers; it compares the numbers and not the texts that `fmt` makes of them, so two ends that print alike are both written. The same holds wherever `_range_text` is called with a format of few digits. With shares that are exactly equal the range is written once (`test_section_8_paragraph_on_the_us_companies_follows_weights_and_counts`).
+
+Since the program's part 6 of 2026-12-21 (sha256 beginning 240c1ee0) `_range_text` compares the texts of the two ends, and this test passes."""
         _, _, summary = baseline()
         shares = [c["us_weight_share"] for c in mod._cells_of_new_companies(summary)[0] if c["group"] == SIM_GROUP_A]
         self.assertEqual(len(shares), 8)
@@ -5322,7 +5361,7 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
     # ---- t to v: texts offered for the write-up -----------------------------------------------------------------------
 
     def test_lock_sentences_of_the_test_paragraph_follow_the_record_of_the_lock_and_the_stamps(self):
-        """The paragraph offered for "The test" with SIMULATED stamps of one day and one time zone planted into the record of the ledger check and SIMULATED numbers into the record of the roster lock. The sentence on the lock names only the numbers that are there: 12 models with the training cutoff 2018-12 and 37 program files; 12 models without a cutoff ("The 12 models of the roster"), with and without program files; program files only; none of them ("The roster was frozen"); it never holds "None" or a count of 0. The next sentence says "opened after that" only when the lock's clock time is earlier than the first opening's (08:00:00 against 09:00:00), and "step by step" only when the first opening is earlier than the last (09:00:00 to 11:00:00: yes; all seven openings at 09:00:00: no). When the lock's clock time is not earlier than the first opening's (the same clock time; later than the first and earlier than the last; later than all) the sentence begins "By the stamps of the opening ledger" and says that the openings are "not after the lock". When a clock time is not of the form HH:MM:SS (the lock's "8:00:00"; one opening's "09:30") neither sentence is written. The clock time of the opening of the primary set is the planted one. For a row without counted months the paragraph names no months of the primary result and holds no "None". Planted cases that the program before the correction did not meet: "trained on data up to None", "0 program and parameter files", and "opened after that" with a lock stamped after the openings."""
+        """The paragraph offered for "The test" with SIMULATED stamps of one day and one time zone planted into the record of the ledger check and SIMULATED numbers into the record of the roster lock. The sentence on the lock names only the numbers that are there: 12 models with the training cutoff 2018-12 and 37 program files; 12 models without a cutoff ("The 12 models of the roster"), with and without program files; program files only; none of them ("The roster was frozen"); it never holds "None" or a count of 0. The next sentence says "opened after that" only when the lock's clock time is earlier than the first opening's (08:00:00 against 09:00:00), and "step by step" only when the first opening is earlier than the last (09:00:00 to 11:00:00: yes; all seven openings at 09:00:00: no). When the lock's clock time is not earlier than the first opening's (the same clock time; later than the first and earlier than the last; later than all) the sentence begins "By the stamps of the opening ledger" and says that the openings are "not after the lock". When a clock time is not of the form HH:MM:SS (the lock's "8:00:00"; one opening's "09:30") neither sentence is written. The clock time of the opening of the primary set is the planted one. For a row without counted months the paragraph names no months of the primary result and holds no "None"; it gives "0 months" and, since the program's part 6 of 2026-12-21, the clause on when a company of the test side is counted. Planted cases that the program before the correction did not meet: "trained on data up to None", "0 program and parameter files", and "opened after that" with a lock stamped after the openings. Adapted on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, to the program's correction of the number of months (function `_months_of_the_cell_text`): the fixture's row has 1 month without a published monthly value, so the range phrase calls 2019-01 and 2019-11 "the first and the last month with a published monthly value", and the row without counted months gives "1 month (0 with a published monthly value)" instead of "0 months"."""
         openings = ("09:00:00", "09:30:00", "10:00:00", "10:10:00", "10:20:00", "10:30:00", "11:00:00")
         frozen = " frozen on 2031-05-06 by recording their hashes in a lock file (the opening ledger records the lock at 08:00:00, time zone +0800)."
         after = "The locked data were opened after that,%s between %s and %s of the same day; the set of the primary result was opened at %s."
@@ -5373,12 +5412,12 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
             self.assertNotIn("By the stamps of the opening ledger", text, label)
             self.assertIn("so that no model would be fitted on them. The comparison fixed before the test as the primary result is:", text, label)
         # The months of the primary result.
-        self.assertIn("The comparison fixed before the test as the primary result is: companies of the test side; predictions made from 2019-01 to 2019-11, each for the following month; models frozen on data up to 2018-12;", paragraph())
+        self.assertIn("The comparison fixed before the test as the primary result is: companies of the test side; predictions made from 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12;", paragraph())
         summary = planted_summary()
         months_row_of(summary, PRIMARY).update({"first_month": None, "last_month": None, "n_months": 0, "n_months_below_reference": 0, "share_below_reference": None, "wilson95_low": None, "wilson95_high": None})
         text = mod.build_writeup_text(summary)["the_test"][0]
         self.assertIn("The comparison fixed before the test as the primary result is: companies of the test side; each prediction made for the following month; models frozen on data up to 2018-12;", text)
-        self.assertIn("552 company-months and 0 months.", text)
+        self.assertIn("552 company-months and 1 month (0 with a published monthly value); a company of the test side is counted when it has at least one scored company-month in these months.", text)
         self.assertNotIn("None", text)
         self.assertNotIn("predictions made from", text)
 
@@ -5419,34 +5458,667 @@ class CorrectionsOfTheProgramTests(unittest.TestCase):
         self.assertIn(both_above, mod.build_writeup_text(summary)["how_sure"][1])
 
     def test_model_paragraph_close_to_calibrated_and_the_clause_on_the_us_companies(self):
-        """The model paragraph of the offered text and answer 7 of section 0, with SIMULATED shares of the observed `m` and `w` inside the 95% intervals of the network with the 8 fixed measures. "Close to calibrated" is written exactly when both shares lie within 2 percentage points of 95%, both ends included and alike on both sides: 93.0% with 97.0% and 97.0% with 93.0% are close; 92.99% with 95%, 95% with 97.01%, 93% with 92.99% and 97.01% with 97% are not. The clause that the US companies alone point to overconfidence is written, inside the sentence on calibration, exactly when their share for `w` is below 95% and not close to it: 92.99% and 50% yes; 93.0%, 94.0%, 97.0%, 97.01% and a missing share no; and never when the sentence on calibration itself is not written. The expectations are stated by hand from the rule. Planted case that the program before the correction did not meet: 97.0% was not "close" while 93.0% was."""
-        close_writeup = "The network's own statement of uncertainty was close to calibrated on the primary result:"
-        close_answer = "Its stated uncertainty is close to calibrated on the primary result:"
-        plain_answer = "Coverage of its stated uncertainty on the primary result:"
-        overconfident = "; for the 6 US companies alone %s of the observed $w$ did, which points to overconfidence there."
-        for m95, w95, close in ((0.93, 0.97, True), (0.97, 0.93, True), (0.97, 0.97, True), (0.95, 0.95, True), (0.9299, 0.95, False), (0.95, 0.9701, False), (0.93, 0.9299, False), (0.9701, 0.97, False)):
+        """The model paragraph of the offered text and answer 7 of section 0, with SIMULATED shares of the observed `m` and `w` inside the 95% intervals of the network with the 8 fixed measures. "Close to calibrated" is written exactly when both shares lie within 2 percentage points of 95%, both ends included and alike on both sides: 93.0% with 97.0% and 97.0% with 93.0% are close; 92.99% with 95%, 95% with 97.01%, 93% with 92.99% and 97.01% with 97% are not, and for these the sentence says instead which way the share that is not close points: overconfidence below 95%, underconfidence above (wording of the program's part 6 of 2026-12-21). Since part 6 the US companies alone have a sentence of their own after the sentence on calibration, written whenever both of their shares are given, whatever the shares of all companies are; it gives their share of the weight (70.0% in the fixture) and their two shares, and it names a direction for them exactly when one of their shares is not close to 95%: with 95.0% for `m`, a share for `w` of 92.99%, 50% or 0% points to overconfidence about `w`, one of 97.01% or 100% to underconfidence about `w`; 93.0%, 94.0%, 95.0% and 97.0% name no direction; with no share for `w` the sentence is absent. The expectations are stated by hand from the rule. Planted case that the program before the correction did not meet: 97.0% was not "close" while 93.0% was."""
+        close_end = "fell inside its 95% intervals, which is close to calibrated."
+        us_sentence = "For the 6 US companies alone, which carry 70.0%% of the weight in the score, 95.0%% of the observed $m$ and %s of the observed $w$ did%s."
+        for m95, w95, clause in ((0.93, 0.97, None), (0.97, 0.93, None), (0.97, 0.97, None), (0.95, 0.95, None), (0.9299, 0.95, "overconfidence about {m}"), (0.95, 0.9701, "underconfidence about {w}"), (0.93, 0.9299, "overconfidence about {w}"), (0.9701, 0.97, "underconfidence about {m}")):
             summary = planted_summary()
             entry = board_entry_of(summary, PRIMARY, FIXED8)
-            entry["coverage_m95"], entry["coverage_w95"], entry["coverage_w95_us"] = m95, w95, 0.5
+            entry["coverage_m95"], entry["coverage_w95"], entry["coverage_m95_us"], entry["coverage_w95_us"] = m95, w95, 0.95, 0.5
             label = str((m95, w95))
             text = writeup_text_of(summary)[0]
-            self.assertEqual(close_writeup in text, close, label)
+            close = clause is None
+            self.assertEqual(close_end in text, close, label)
             self.assertEqual("calibrated" in text, close, label)
-            self.assertEqual("overconfidence" in text, close, label)
+            if not close:
+                self.assertIn("fell inside its 95%% intervals, which points to %s." % clause.format(m="$m$", w="$w$"), text, label)
+            self.assertIn(us_sentence % ("50.0%", ", which points to overconfidence about $w$ for them"), text, label)
             answers = lines_text(mod._render_short_answers(summary))
-            self.assertEqual(close_answer in answers, close, label)
-            self.assertEqual(plain_answer in answers, not close, label)
-        for w95_us, written in ((0.9299, "93.0%"), (0.5, "50.0%"), (0.0, "0.0%"), (0.93, None), (0.94, None), (0.95, None), (0.97, None), (0.9701, None), (1.0, None), (None, None)):
+            self.assertEqual(close_end in answers, close, label)
+            self.assertEqual("fell inside its 95% intervals, which points to " in answers, not close, label)
+            if not close:
+                self.assertIn("fell inside its 95%% intervals, which points to %s." % clause.format(m="`m`", w="`w`"), answers, label)
+        for w95_us, written, word in ((0.9299, "93.0%", "overconfidence"), (0.5, "50.0%", "overconfidence"), (0.0, "0.0%", "overconfidence"), (0.93, "93.0%", None), (0.94, "94.0%", None), (0.95, "95.0%", None), (0.97, "97.0%", None), (0.9701, "97.0%", "underconfidence"), (1.0, "100.0%", "underconfidence"), (None, None, None)):
             summary = planted_summary()
             entry = board_entry_of(summary, PRIMARY, FIXED8)
-            entry["coverage_m95"], entry["coverage_w95"], entry["coverage_w95_us"] = 0.95, 0.95, w95_us
+            entry["coverage_m95"], entry["coverage_w95"], entry["coverage_m95_us"], entry["coverage_w95_us"] = 0.95, 0.95, 0.95, w95_us
             text = writeup_text_of(summary)[0]
-            self.assertIn(close_writeup + " 95.0% of the observed $m$ and 95.0% of the observed $w$ of all company-months fell inside its 95% intervals", text, str(w95_us))
-            self.assertEqual("overconfidence" in text, written is not None, str(w95_us))
-            if written is not None:
-                self.assertIn("fell inside its 95% intervals" + overconfident % written, text, str(w95_us))
+            label = str(w95_us)
+            self.assertIn("The network's own statement of uncertainty: counted over the company-months of the primary result without weights, 95.0% of the observed $m$ and 95.0% of the observed $w$ " + close_end, text, label)
+            self.assertEqual("overconfidence" in text, word == "overconfidence", label)
+            self.assertEqual("underconfidence" in text, word == "underconfidence", label)
+            if written is None:
+                self.assertNotIn("US companies alone", text, label)
             else:
-                self.assertIn("fell inside its 95% intervals.", text, str(w95_us))
+                self.assertIn(us_sentence % (written, (", which points to %s about $w$ for them" % word) if word else ""), text, label)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# H. The program's part 6 of 2026-12-21 and the later edits of the main conversation (sha256 beginning 240c1ee0)
+# ----------------------------------------------------------------------------------------------------------------------
+
+AUDIT_GDP, AUDIT_M2, AUDIT_CB = "imf_real_gdp_growth", "home_m2_12m_pct", "home_cb_balance_sheet_12m_pct"
+# The plain names of the three measures, as the write-up writes them (the text before the first comma of the program's `FEATURE_PLAIN`), written out here by hand.
+PLAIN_GDP = "real (inflation-adjusted) GDP growth of the home economy"
+PLAIN_M2 = "12-month growth of the home economy's broad money supply M2"
+PLAIN_CB = "12-month growth of the home central bank's balance sheet"
+FAR_FROM_BASELINE = " lay more than 3 baseline standard deviations from its baseline mean in "
+STAMP_FORM = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [+-]\d{4}"
+AUTHORED_BY_TEXT = "Program written by Claude Fable 5.2 (main conversation in Claude Code) at the student's orders of 2026-12-20 and 2026-12-21; continued and run by Claude Opus 5.5 (main conversation in Claude Code) from 2026-12-21"
+REPORT_HEADER_START = "**This is a report of the AI (Claude Fable 5.2 and, from 2026-12-21, Claude Opus 5.5, both in Claude Code), written by the program `Data pipeline/stages/stage6_guess_scoring_and_confidence.py` at the student's orders of 2026-12-20 and 2026-12-21. It is not the student's write-up.**"
+
+
+def plant_audit_shares(summary, shares, label="Q4_18"):
+    """Sets SIMULATED shares of the rows beyond 3 baseline standard deviations in the audit rows of the 8-fixed-measures entry, view h1, evaluation set `label`; `shares` maps a feature to a share or None. A feature of `shares` without such a row gets one: a copy of the row of `imf_real_gdp_growth` under the feature's name. `summary` is changed in place. Returns the number of audit rows of that entry, view and set afterwards."""
+    rows = summary["inputs_far_outside_their_baseline"]
+    mine = [r for r in rows if (r["entry_key"], r["view"], r["eval_label"]) == (FIXED8, "h1", label)]
+    template = [r for r in mine if r["feature"] == AUDIT_GDP][0]
+    for feature, share in shares.items():
+        found = [r for r in mine if r["feature"] == feature]
+        if not found:
+            found = [dict(template, feature=feature)]
+            rows.append(found[0])
+            mine.append(found[0])
+        for row in found:
+            row["share_of_rows_beyond_3_sd"] = share
+    return len(mine)
+
+
+def model_paragraph_of(summary):
+    """The one paragraph of "How sure are you?" in the offered write-up text that begins "What the test says about my model."; an AssertionError when there is none or more than one."""
+    found = [p for p in mod.build_writeup_text(summary)["how_sure"] if p.startswith("What the test says about my model.")]
+    if len(found) != 1:
+        raise AssertionError("expected one model paragraph, found %d" % len(found))
+    return found[0]
+
+
+def answer_7_of(summary):
+    """Answer 7 of section 0 of the report (the line that begins "7. **The model.**")."""
+    return line_starting(mod._render_short_answers(summary), "7. **The model.**")
+
+
+def remove_primary_months_rows(summary):
+    """Removes from `months_below_reference` the rows of the 8-fixed-measures entry on the primary slot (step S2, view h1) under the primary spread model. Returns the number of rows removed."""
+    keep = [r for r in summary["months_below_reference"] if not (r["entry_key"] == FIXED8 and r["step_id"] == "S2_OPEN_Q4_18" and r["view"] == "h1" and r["head"] == PRIMARY)]
+    removed = len(summary["months_below_reference"]) - len(keep)
+    summary["months_below_reference"] = keep
+    return removed
+
+
+def exact_n_eff_of_a_serial_share(n, r):
+    """Effective number of values of a share of a 0/1 series of `n` values whose correlation between values i and j is r^|i-j|: n^2 (1-r)^2 / (n (1-r^2) - 2 r (1-r^n)), the exact small-sample form of the blind second derivation (comment above `BLIND_SERIAL_SHARE_CASES`). Pure."""
+    return n * n * (1.0 - r) ** 2 / (n * (1.0 - r * r) - 2.0 * r * (1.0 - r ** n))
+
+
+class CorrectionsOfPartSixAndOfTheNamesOfTheModelsTests(unittest.TestCase):
+    """Tests added on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, for the program after its part 6 of that day (blocks A to M) and the six later edits of the main conversation (sha256 beginning 240c1ee0): `f_pct` at the ends of the scale, `_range_text` on ends that print alike, the four small functions that part 6 added (`_us_rows_at_most`, `_mostly_taiwan_rows`, `_confidence_word`, `_confidence_clause`), the ledger check that compares a stamp only in its stated form, the row of section 3 on steps S7 and S8, the sentences on the baseline in the write-up and in answer 7, the sentence of section 6.1 on the rows of companies listed in Taiwan, the lead-in of section 6.3, the claims of section 9.1 on the effective number of months, the caption of figure 1, and the names of the two models that wrote and ran the program. Every input is SIMULATED; planted numbers go into deep copies of the fixture's summary. The last test of the class, `test_months_named_beside_the_company_months_can_hold_them`, fails against the program and is left in: it names a defect of a sentence that the program wrote before part 6 and that part 6 extended. On 2026-12-21 each of the other 13 tests of the class, and each of the nine tests adapted to part 6, failed against at least one of 38 copies of the program with one planted defect each (copies made and run in a temporary folder outside the project; the program itself was not changed). On 2026-12-21 the program's defect named by that last test was corrected (function `_months_of_the_cell_text`, by helper `general-purpose`, Claude Opus 5.5, effort xhigh, standing in for `program-writer`), and the test passes since."""
+
+    # ---- small functions -----------------------------------------------------------------------------------------------
+
+    def test_f_pct_prints_0_and_100_percent_only_for_exactly_0_and_1(self):
+        """`f_pct` (block A of part 6). Hand values: exactly 0 gives "0.0%", exactly 1 gives "100.0%"; 0.0004 (0.04%, printed with one decimal as 0.0) gives "<0.1%"; 0.9996 (99.96%, printed as 100.0) gives ">99.9%"; 0.0006 gives "0.1%", 0.9994 "99.9%", 0.123 "12.3%"; the smallest positive float and the largest float below 1 give "<0.1%" and ">99.9%"; None gives "n/a". With 0 decimals: 0.004 gives "<1%", 0.996 ">99%", 0 and 1 "0%" and "100%". With 2 decimals: 0.00004 gives "<0.01%", 0.99996 ">99.99%". Property on a SIMULATED grid of 100,001 shares k / 100,000 (k = 0 to 100,000): a share strictly between 0 and 1 is never printed as "0.0%" or "100.0%"; "<0.1%" stands only for a share below 0.05 percentage points (plus 1e-9), ">99.9%" only for one above 99.95 points (minus 1e-9), and every other printed value lies within 0.05 percentage points (plus 1e-9) of the share; a share below 0.0499% and one above 99.9501% get "<0.1%" and ">99.9%"."""
+        for x, text in ((0.0, "0.0%"), (1.0, "100.0%"), (0.0004, "<0.1%"), (0.9996, ">99.9%"), (0.0006, "0.1%"), (0.9994, "99.9%"), (0.123, "12.3%"), (None, "n/a"), (math.nextafter(0.0, 1.0), "<0.1%"), (math.nextafter(1.0, 0.0), ">99.9%")):
+            self.assertEqual(mod.f_pct(x), text, repr(x))
+        for x, digits, text in ((0.004, 0, "<1%"), (0.996, 0, ">99%"), (0.5, 0, "50%"), (0.0, 0, "0%"), (1.0, 0, "100%"), (0.00004, 2, "<0.01%"), (0.99996, 2, ">99.99%"), (0.0, 2, "0.00%"), (1.0, 2, "100.00%"), (0.1234, 2, "12.34%")):
+            self.assertEqual(mod.f_pct(x, digits), text, repr((x, digits)))
+        n_checked = 0
+        for k in range(100001):
+            x = k / 100000.0
+            text = mod.f_pct(x)
+            n_checked += 1
+            if k in (0, 100000):
+                self.assertEqual(text, "0.0%" if k == 0 else "100.0%")
+                continue
+            self.assertNotIn(text, ("0.0%", "100.0%"), x)
+            if text == "<0.1%":
+                self.assertLess(100.0 * x, 0.05 + 1e-9, x)
+            elif text == ">99.9%":
+                self.assertGreater(100.0 * x, 99.95 - 1e-9, x)
+            else:
+                self.assertLessEqual(abs(float(text[:-1]) - 100.0 * x), 0.05 + 1e-9, x)
+            if x < 0.000499:
+                self.assertEqual(text, "<0.1%", x)
+            if x > 0.999501:
+                self.assertEqual(text, ">99.9%", x)
+        self.assertEqual(n_checked, 100001)
+
+    def test_range_text_writes_one_text_when_both_ends_print_alike(self):
+        """`_range_text` (block K of part 6): the smallest and the largest value are found as numbers and compared as the texts that the format makes of them. Hand values with one decimal: 31.46 and 31.54 (different numbers, both printed 31.5) give "31.5", in either order and with a None among them; 31.44 and 31.46 give "31.4 to 31.5". The same with `f_pct`: 0.3146 and 0.3154 give "31.5%"; 0.3144 and 0.3146 give "31.4% to 31.5%"; 0.0003 and 0.0004 give "<0.1%"; 0 and 0.0004 give "0.0% to <0.1%". With the default format `str`: 3 and 3 give "3"; 5, 3, None, 4 give "3 to 5"; 9 and 10 give "9 to 10" (the ends are found as numbers: as texts "10" would sort before "9"). Without a value: "n/a". On the fixture: the US shares of the weight of the 8 cells of new companies with Taiwan and US companies differ in the 16th digit and give "70.0%"."""
+        one = lambda v: mod.f_num(v, 1)
+        self.assertEqual(mod._range_text([], one), "n/a")
+        self.assertEqual(mod._range_text([None, None], one), "n/a")
+        self.assertEqual(mod._range_text([31.46, None, 31.54], one), "31.5")
+        self.assertEqual(mod._range_text([31.54, 31.46], one), "31.5")
+        self.assertEqual(mod._range_text([31.46, 31.44], one), "31.4 to 31.5")
+        self.assertEqual(mod._range_text([0.3146, 0.3154], mod.f_pct), "31.5%")
+        self.assertEqual(mod._range_text([0.3144, 0.3146], mod.f_pct), "31.4% to 31.5%")
+        self.assertEqual(mod._range_text([0.0003, 0.0004], mod.f_pct), "<0.1%")
+        self.assertEqual(mod._range_text([0.0004, 0.0], mod.f_pct), "0.0% to <0.1%")
+        self.assertEqual(mod._range_text([3, 3]), "3")
+        self.assertEqual(mod._range_text([5, 3, None, 4]), "3 to 5")
+        self.assertEqual(mod._range_text([10, 9]), "9 to 10")
+        _, _, summary = baseline()
+        shares = [c["us_weight_share"] for c in mod._cells_of_new_companies(summary)[0] if c["group"] == SIM_GROUP_A]
+        self.assertEqual(len(shares), 8)
+        self.assertGreater(max(shares) - min(shares), 0.0)
+        self.assertEqual(mod._range_text(shares, mod.f_pct), "70.0%")
+
+    def test_us_rows_at_most_is_the_largest_number_of_rows_that_the_us_companies_can_hold(self):
+        """`_us_rows_at_most(cell, months_row)` (part 6): a company holds at most one row per month, so the rows of the US companies are at most (US companies) x (months), the months being the counted months plus the months without a published value, and never more than the cell's rows. Hand values: 6 US companies, 552 rows, 11 + 1 months: (72, 12); without the key of the months without a value, or with None there: (66, 11); no counted month and 3 without a value: (18, 3); 0 US companies: (0, 12); 50 US companies and 100 rows: (100, 12). (None, None) when the cell or the months row is missing or empty, the number of US companies is missing, the number of rows is 0 or missing, or there is no month. Oracle by construction on SIMULATED panels (one row per company and month): the panel that puts the US companies' rows first attains the bound, and 200 random panels of the same size (seeded) never exceed it. On the fixture: (72, 12) for the primary result. The function does not change its inputs."""
+        def months(counted, without="missing"):
+            row = {"n_months": counted}
+            if without != "missing":
+                row["n_months_without_a_published_value"] = without
+            return row
+
+        cell = {"n_us": 6, "n_tw": 40, "n_rows": 552}
+        before = copy.deepcopy(cell)
+        row = months(11, 1)
+        self.assertEqual(mod._us_rows_at_most(cell, row), (72, 12))
+        self.assertEqual((cell, row), (before, months(11, 1)))
+        self.assertEqual(mod._us_rows_at_most(cell, months(11)), (66, 11))
+        self.assertEqual(mod._us_rows_at_most(cell, months(11, None)), (66, 11))
+        self.assertEqual(mod._us_rows_at_most(cell, months(None, 3)), (18, 3))
+        self.assertEqual(mod._us_rows_at_most(dict(cell, n_us=0), months(11, 1)), (0, 12))
+        self.assertEqual(mod._us_rows_at_most(dict(cell, n_us=50, n_rows=100), months(11, 1)), (100, 12))
+        for bad_cell, bad_row in ((None, months(11, 1)), ({}, months(11, 1)), ({"n_tw": 40, "n_rows": 552}, months(11, 1)), (cell, None), (cell, {}), (dict(cell, n_us=None), months(11, 1)), (dict(cell, n_rows=0), months(11, 1)), (dict(cell, n_rows=None), months(11, 1)), (cell, months(0, 0)), (cell, months(None, None)), (cell, months(0))):
+            self.assertEqual(mod._us_rows_at_most(bad_cell, bad_row), (None, None), repr((bad_cell, bad_row)))
+        rng = np.random.default_rng(20261221)
+        for n_tw, n_us, counted, without, size in ((3, 2, 4, 1, 12), (3, 2, 4, 1, 25), (1, 4, 3, 0, 10), (5, 1, 2, 2, 7), (2, 3, 1, 1, 6)):
+            pairs = [(market, company, month) for market, count in (("US", n_us), ("TW", n_tw)) for company in range(count) for month in range(counted + without)]
+            self.assertLessEqual(size, len(pairs))
+            bound, n_months = mod._us_rows_at_most({"n_us": n_us, "n_tw": n_tw, "n_rows": size}, months(counted, without))
+            self.assertEqual(n_months, counted + without)
+            self.assertEqual(sum(1 for p in pairs[:size] if p[0] == "US"), bound)
+            for _ in range(200):
+                chosen = rng.choice(len(pairs), size=size, replace=False)
+                self.assertLessEqual(sum(1 for i in chosen if pairs[int(i)][0] == "US"), bound)
+        _, _, summary = baseline()
+        self.assertEqual(mod._us_rows_at_most(primary_cell_of(summary, PRIMARY), months_row_of(summary, PRIMARY)), (72, 12))
+
+    def test_mostly_taiwan_rows_needs_fewer_than_half_of_the_rows_for_us_companies(self):
+        """`_mostly_taiwan_rows(cell, us_rows)` (part 6): True exactly when the bound on the rows of US companies is below half of the cell's rows and the cell holds Taiwan companies. With 40 Taiwan companies and 552 rows: bounds 0, 72 and 275 give True; 276 (exactly half), 277 and 552 give False; None gives False. With 7 rows and 1 Taiwan company: 3 gives True, 4 False (oracle: the fraction bound / rows below 1/2, from `fractions.Fraction`). No Taiwan company (0 or None), an empty cell and no cell give False."""
+        cell = {"n_tw": 40, "n_us": 6, "n_rows": 552}
+        for us_rows in (0, 72, 275, 276, 277, 552):
+            self.assertIs(mod._mostly_taiwan_rows(cell, us_rows), Fraction(us_rows, 552) < Fraction(1, 2), us_rows)
+        self.assertEqual([mod._mostly_taiwan_rows(cell, u) for u in (0, 72, 275, 276, 277, 552)], [True, True, True, False, False, False])
+        self.assertIs(mod._mostly_taiwan_rows(cell, None), False)
+        self.assertIs(mod._mostly_taiwan_rows({"n_tw": 1, "n_rows": 7}, 3), True)
+        self.assertIs(mod._mostly_taiwan_rows({"n_tw": 1, "n_rows": 7}, 4), False)
+        for other in (dict(cell, n_tw=0), dict(cell, n_tw=None), {"n_us": 6, "n_rows": 552}, {}, None):
+            self.assertIs(mod._mostly_taiwan_rows(other, 72), False, repr(other))
+
+    def test_confidence_word_and_confidence_clause(self):
+        """`_confidence_word` and `_confidence_clause` (part 6). A coverage of a 95% interval within 2 percentage points of 95%, both ends included (`close_to_nominal`), or missing gives no word; a coverage below that range gives "overconfidence", one above it "underconfidence". Hand values: 0.95, 0.93, 0.97 and None give None; 0.9299 and 0 give "overconfidence"; 0.9701 and 1 give "underconfidence". Oracle for a SIMULATED grid of 1,001 coverages from 0.9000 to 1.0000 in steps of 0.0001: exact decimal arithmetic on the printed digits (`decimal.Decimal`). The clause on two coverages: None when neither has a word; "overconfidence about `m` and `w`" when both have the same word; "overconfidence about `m` and underconfidence about `w`" (and the other way round) when the words differ; one part when only one coverage has a word; the names are those passed (`m`/`w` in backticks, or $m$/$w$)."""
+        for coverage, word in ((0.95, None), (0.93, None), (0.97, None), (None, None), (0.9299, "overconfidence"), (0.0, "overconfidence"), (0.9701, "underconfidence"), (1.0, "underconfidence")):
+            self.assertEqual(mod._confidence_word(coverage), word, repr(coverage))
+        n_checked = 0
+        for step in range(1001):
+            text = "%.4f" % (0.9 + step / 10000.0)
+            d = decimal.Decimal(text)
+            expected = None if abs(d - decimal.Decimal("0.95")) <= decimal.Decimal("0.02") else ("overconfidence" if d < decimal.Decimal("0.95") else "underconfidence")
+            self.assertEqual(mod._confidence_word(float(text)), expected, text)
+            n_checked += 1
+        self.assertEqual(n_checked, 1001)
+        m, w = "`m`", "`w`"
+        for cm, cw, clause in ((0.95, 0.95, None), (None, None, None), (0.93, 0.97, None), (0.9, 0.9, "overconfidence about `m` and `w`"), (0.99, 0.99, "underconfidence about `m` and `w`"), (0.9, 0.99, "overconfidence about `m` and underconfidence about `w`"), (0.99, 0.9, "underconfidence about `m` and overconfidence about `w`"), (0.9, 0.95, "overconfidence about `m`"), (0.95, 0.9, "overconfidence about `w`"), (None, 0.99, "underconfidence about `w`"), (0.99, None, "underconfidence about `m`")):
+            self.assertEqual(mod._confidence_clause(cm, cw, m, w), clause, repr((cm, cw)))
+        self.assertEqual(mod._confidence_clause(0.9, 0.99, "$m$", "$w$"), "overconfidence about $m$ and underconfidence about $w$")
+
+    # ---- consistency check and report sections ---------------------------------------------------------------------
+
+    def test_ledger_stamp_is_compared_only_in_its_stated_form(self):
+        """The ledger check (block L of part 6) compares the instants of the stamps only when every stamp has exactly the form "YYYY-MM-DD HH:MM:SS +ZZZZ" and is a valid date and time. SIMULATED stamps of the roster lock and the seven openings at 16:00 to 17:10 of one day in UTC+8 (`sim_stamp`): in order, True, and the check passes. The last opening replaced by a stamp of exactly that form: 08:00 of the same day in UTC+8, before the lock: compared, False, and the check does not pass; 10:00 in UTC, which is 18:00 in UTC+8: compared, True. The last opening replaced by a stamp that Python's date parsing reads (asserted here) and that is not of the form (asserted with the regular expression), each read as an instant before the lock: one-digit fields, "+08:00", "Z", "+080000": "not compared", and the check passes on the positions in the file. Stamps of the form that are no valid date or time (30 February, hour 24, month 13): "not compared", and the check passes on the positions."""
+        zone = 480
+        stamps = {event: sim_stamp(480 + 10 * i, zone) for i, event in enumerate(LEDGER_EVENTS_WANTED)}
+        self.assertEqual((stamps["STAGE6_ROSTER_LOCKED_V1"], stamps["QUADRANT_OPENED_Q3_22"]), ("2031-05-06 16:00:00 +0800", "2031-05-06 17:10:00 +0800"))
+
+        def check(last_stamp=None):
+            planted = dict(stamps) if last_stamp is None else dict(stamps, QUADRANT_OPENED_Q3_22=last_stamp)
+            result = mod.consistency_checks([], {}, {}, sim_ledger_rows(planted), {})[LEDGER_CHECK]
+            return result["time_stamps_in_the_same_order"], result["passes"]
+
+        self.assertEqual(check(), (True, True))
+        self.assertEqual(check("2031-05-06 08:00:00 +0800"), (False, False))
+        self.assertEqual(check("2031-05-06 10:00:00 +0000"), (True, True))
+        for form in ("2031-5-6 8:0:0 +0800", "2031-05-06 08:00:00 +08:00", "2031-05-06 00:00:00 Z", "2031-05-06 08:00:00 +080000", "2031-05-06 8:00:00 +0800"):
+            read = datetime.datetime.strptime(form, "%Y-%m-%d %H:%M:%S %z")
+            self.assertLess(read, datetime.datetime.strptime(stamps["STAGE6_ROSTER_LOCKED_V1"], "%Y-%m-%d %H:%M:%S %z"), form)
+            self.assertIsNone(re.fullmatch(STAMP_FORM, form), form)
+            text, passes = check(form)
+            self.assertTrue(str(text).startswith("not compared"), form)
+            self.assertIs(passes, True, form)
+        for form in ("2031-02-30 10:00:00 +0800", "2031-05-06 24:00:00 +0800", "2031-13-06 10:00:00 +0800"):
+            self.assertIsNotNone(re.fullmatch(STAMP_FORM, form), form)
+            with self.assertRaises(ValueError):
+                datetime.datetime.strptime(form, "%Y-%m-%d %H:%M:%S %z")
+            text, passes = check(form)
+            self.assertTrue(str(text).startswith("not compared"), form)
+            self.assertIs(passes, True, form)
+
+    def test_section_3_row_on_steps_s7_and_s8_in_both_branches_of_the_hash_check(self):
+        """The row of section 3 on steps S7 and S8 (block M of part 6 and the later edit 2c of the main conversation). When the check of the row-key hashes passes (the fixture): "Steps S7 and S8 score both on the same rows after 2022-12 (years 2023); row-key hashes equal: section 9." When it does not pass (planted `passes` False or None, the key `passes` removed, or the record of the check removed): "Steps S7 and S8 are meant to score both on the same rows after 2022-12 (years 2023); the check of the row-key hashes in section 9 does not pass, so it is not confirmed that the rows are the same." In each case the words of the other branch are absent."""
+        row = "Steps S7 and S8 %s both on the same rows after 2022-12 (years 2023); %s. Scores of the 2018 model on its rows after 2018-12 (years 2019) are not comparable with scores of the 2022 model on the rows after 2022-12."
+        key = "rows_of_the_2018_model_slices_equal_rows_of_the_2022_variant_sets"
+        equal = ("score", "row-key hashes equal: section 9")
+        not_equal = ("are meant to score", "the check of the row-key hashes in section 9 does not pass, so it is not confirmed that the rows are the same")
+        for plant, expected in ((True, equal), (False, not_equal), (None, not_equal), ("no key passes", not_equal), ("no record", not_equal)):
+            summary = planted_summary()
+            if plant == "no record":
+                del summary["consistency_checks"][key]
+            elif plant == "no key passes":
+                del summary["consistency_checks"][key]["passes"]
+            else:
+                summary["consistency_checks"][key]["passes"] = plant
+            text = lines_text(mod._render_comparability(summary))
+            other = not_equal if expected == equal else equal
+            self.assertIn(row % expected, text, repr(plant))
+            self.assertNotIn("Steps S7 and S8 %s both" % other[0], text, repr(plant))
+            self.assertNotIn(other[1], text, repr(plant))
+
+    def test_writeup_sentences_on_the_baseline_in_their_variants(self):
+        """The model paragraph of the offered write-up text (block H2 of part 6) with SIMULATED shares planted into the audit rows of the 8-fixed-measures entry, view h1, on the evaluation set of the primary result. Measures with a share of at least 2.7% (10 times the 0.27% of independent normal draws) are named, largest first; a sentence on the others follows only when every audit row has a share. Variants: (1) two audited, both far (45% and 3%): "... in 45.0% and [M2] in 3.0%."; (2) three, all far (45%, 10%, 3%): "... in 45.0%, [central bank] in 10.0% and [M2] in 3.0%."; (3) one far and two others (0.4% and 2%): "; for my other 2 economy-level measures that share was at most 2.0%."; (4) a third measure in the audit without a share: no sentence on the other measures; (5) none far (2%, 0.4%, 1%): "none of my 3 economy-level measures lay more than 3 baseline standard deviations from its baseline mean in more than 2.0%."; (6) no share at all: neither the sentence on the baseline nor the one on dependent observations. The Taiwan clause stands on the fixture's counts and is absent with 6 Taiwan and 40 US companies. A planted cutoff 2031-07 of the primary cell stands in the baseline period. Answer 7 of section 0 lists the three planted shares of variant (2) largest first."""
+        lead = "My model takes each measure as normally distributed, in stable periods, around its mean in a baseline period (2004-01 to 2018-12). Among the company-months of the primary result that have a value of the measure, counted without weights, "
+        expected = " Independent draws from a normal distribution around the baseline would give 0.27%."
+        taiwan = " These measures have one value per home economy and month, which all companies of that economy share, so the company-months are not independent observations; at most 72 of the 552 company-months belong to the 6 US-listed companies, so the shares mostly describe the economy-level series of the companies listed in Taiwan."
+        cases = (
+            ({AUDIT_GDP: 0.45, AUDIT_M2: 0.03}, 2, PLAIN_GDP + FAR_FROM_BASELINE + "45.0% and " + PLAIN_M2 + " in 3.0%."),
+            ({AUDIT_GDP: 0.45, AUDIT_M2: 0.03, AUDIT_CB: 0.10}, 3, PLAIN_GDP + FAR_FROM_BASELINE + "45.0%, " + PLAIN_CB + " in 10.0% and " + PLAIN_M2 + " in 3.0%."),
+            ({AUDIT_GDP: 0.45, AUDIT_M2: 0.004, AUDIT_CB: 0.02}, 3, PLAIN_GDP + FAR_FROM_BASELINE + "45.0%; for my other 2 economy-level measures that share was at most 2.0%."),
+            ({AUDIT_GDP: 0.45, AUDIT_M2: 0.004, AUDIT_CB: None}, 3, PLAIN_GDP + FAR_FROM_BASELINE + "45.0%."),
+            ({AUDIT_GDP: 0.02, AUDIT_M2: 0.004, AUDIT_CB: 0.01}, 3, "none of my 3 economy-level measures lay more than 3 baseline standard deviations from its baseline mean in more than 2.0%."),
+        )
+        for shares, n_rows, body in cases:
+            summary = planted_summary()
+            self.assertEqual(plant_audit_shares(summary, shares), n_rows)
+            paragraph = model_paragraph_of(summary)
+            self.assertIn("What the test says about my model. " + lead + body + expected + taiwan, paragraph, str(shares))
+            self.assertEqual("for my other" in paragraph, "for my other" in body, str(shares))
+        summary = planted_summary()
+        plant_audit_shares(summary, {AUDIT_GDP: 0.45, AUDIT_M2: 0.03, AUDIT_CB: 0.10})
+        self.assertIn("`imf_real_gdp_growth` 45.0%; `home_cb_balance_sheet_12m_pct` 10.0%; `home_m2_12m_pct` 3.0%. Independent draws", answer_7_of(summary))
+        summary = planted_summary()
+        plant_audit_shares(summary, {AUDIT_GDP: None, AUDIT_M2: None})
+        paragraph = model_paragraph_of(summary)
+        self.assertTrue(paragraph.startswith("What the test says about my model. In cross-validation on the training data,"), paragraph[:200])
+        for absent in ("baseline", "not independent observations", "0.27%"):
+            self.assertNotIn(absent, paragraph)
+        summary = planted_summary()
+        primary_cell_of(summary, PRIMARY).update({"n_tw": 6, "n_us": 40})
+        paragraph = model_paragraph_of(summary)
+        self.assertIn(expected + " These measures have one value per home economy and month, which all companies of that economy share, so the company-months are not independent observations. ", paragraph)
+        self.assertNotIn("mostly describe", paragraph)
+        summary = planted_summary()
+        primary_cell_of(summary, PRIMARY)["model_cutoff"] = "2031-07"
+        self.assertIn("around its mean in a baseline period (2004-01 to 2031-07). Among", model_paragraph_of(summary))
+
+    def test_audit_rows_follow_the_label_of_the_primary_cell_and_the_number_of_fixed_measures(self):
+        """Answer 7 of section 0 (blocks C1 and C3 of part 6) and the model paragraph of the write-up take the audit rows of the evaluation set named in the primary cell, not of the fixed label "Q4_18": with the primary cell's label and the fixture's two audit rows planted as "SIMULATED_Q4_LABEL" (shares 30% and 0.4%) and a decoy audit row left under "Q4_18" at 99%, both texts give 30.0% and 0.4% and neither gives 99.0%. Answer 7 names the number of fixed measures of the gate from the program's set of the 8 fixed measures: "(8 measures, one month ahead;" on the fixture, "(9 measures, one month ahead;" with a SIMULATED ninth name patched into that set. Its clause that most company-months belong to companies listed in Taiwan stands on the fixture's counts (40 Taiwan and 6 US companies) and not with 6 Taiwan and 40 US companies."""
+        summary = planted_summary()
+        primary_cell_of(summary, PRIMARY)["eval_label"] = "SIMULATED_Q4_LABEL"
+        audit = summary["inputs_far_outside_their_baseline"]
+        mine = [r for r in audit if (r["entry_key"], r["view"], r["eval_label"]) == (FIXED8, "h1", "Q4_18")]
+        self.assertEqual(sorted(r["feature"] for r in mine), sorted([AUDIT_GDP, AUDIT_M2]))
+        decoy = dict([r for r in mine if r["feature"] == AUDIT_GDP][0], share_of_rows_beyond_3_sd=0.99)
+        for r in mine:
+            r["eval_label"] = "SIMULATED_Q4_LABEL"
+            r["share_of_rows_beyond_3_sd"] = 0.30 if r["feature"] == AUDIT_GDP else 0.004
+        audit.append(decoy)
+        answer = answer_7_of(summary)
+        self.assertIn("(counted without weights among the company-months that have a value of the measure): `imf_real_gdp_growth` 30.0%; `home_m2_12m_pct` 0.4%. ", answer)
+        self.assertNotIn("99.0%", answer)
+        paragraph = model_paragraph_of(summary)
+        self.assertIn(PLAIN_GDP + FAR_FROM_BASELINE + "30.0%; for my other economy-level measure that share was 0.4%.", paragraph)
+        self.assertNotIn("99.0%", paragraph)
+        gate = "In cross-validation on the training data the abnormal-value gate fired in 35.0%% to 42.0%% of the held-out company-months (%d measures, one month ahead; the gate's two thresholds were chosen by the fit)."
+        self.assertIn(gate % 8, answer_7_of(planted_summary()))
+        with mock.patch.object(mod, "FIXED8_FEATURES", frozenset(mod.FIXED8_FEATURES | {"SIMULATED_ninth_measure"})):
+            self.assertIn(gate % 9, answer_7_of(planted_summary()))
+        clause = "so the company-months are not independent observations, and most of them belong to companies listed in Taiwan; the shares show"
+        self.assertIn(clause, answer_7_of(planted_summary()))
+        summary = planted_summary()
+        primary_cell_of(summary, PRIMARY).update({"n_tw": 6, "n_us": 40})
+        answer = answer_7_of(summary)
+        self.assertIn("so the company-months are not independent observations; the shares show", answer)
+        self.assertNotIn("listed in Taiwan", answer)
+
+    def test_section_6_1_sentence_on_the_rows_of_companies_listed_in_taiwan(self):
+        """Section 6.1 (block D of part 6). The paragraph "How to read a share" ends with the sentence on the rows of the companies listed in Taiwan exactly when the bound on the rows of US companies (US companies x months, months = 11 counted + 1 without a published value) is below half of the primary cell's rows and the cell holds Taiwan companies. Fixture (6 US, 40 Taiwan, 552 rows): "at most 72 of the 552 rows can belong to the 6 US-listed companies (one row per company and month, 12 months)", with 8 and 14 fixed measures. Absent: 40 US and 6 Taiwan companies (480 of 552); 23 and 23 (276, exactly half); no Taiwan company; 144 rows (72 is exactly half); the months row of the primary result removed. Present: 145 rows ("at most 72 of the 145 rows"); 22 US and 24 Taiwan companies ("at most 264 of the 552 rows ... 22 US-listed companies"). With a SIMULATED ninth name patched into the set of the 8 fixed measures and 4 of the 6 extra US measures: "9 fixed measures" and "13 fixed measures" (9 + 4). The lead-in says that the last column holds the number of rows with a value of the measure; the table's header ends with "Rows (with a value of the measure)", and a SIMULATED count of 4321 planted into an audit row stands in that row's last cell; the table has one row per audit row of view h1 with a share above 1%."""
+        reading = "How to read a share (the AI's reading):"
+        stable = "the audit does not say which months were stable."
+        sentence = " The rows of the %d fixed measures mix the companies listed in Taiwan and in the US, and most of them belong to companies listed in Taiwan: on the primary result at most %d of the %d rows can belong to the %d US-listed companies (one row per company and month, 12 months). The rows of the %d fixed measures belong to US-listed companies only."
+
+        def reading_of(summary):
+            return line_starting(mod._render_model_checks(summary), reading)
+
+        self.assertTrue(reading_of(planted_summary()).endswith(stable + sentence % (8, 72, 552, 6, 14)))
+        for change in ({"n_us": 40, "n_tw": 6}, {"n_us": 23, "n_tw": 23}, {"n_tw": 0}, {"n_rows": 144}, "no months row"):
+            summary = planted_summary()
+            if change == "no months row":
+                self.assertEqual(remove_primary_months_rows(summary), 1)
+            else:
+                primary_cell_of(summary, PRIMARY).update(change)
+            self.assertTrue(reading_of(summary).endswith(stable), repr(change))
+            self.assertNotIn("US-listed", reading_of(summary), repr(change))
+        for change, numbers in (({"n_rows": 145}, (8, 72, 145, 6, 14)), ({"n_us": 22, "n_tw": 24}, (8, 264, 552, 22, 14))):
+            summary = planted_summary()
+            primary_cell_of(summary, PRIMARY).update(change)
+            self.assertTrue(reading_of(summary).endswith(stable + sentence % numbers), repr(change))
+        with mock.patch.object(mod, "FIXED8_FEATURES", frozenset(mod.FIXED8_FEATURES | {"SIMULATED_ninth_measure"})), mock.patch.object(mod, "FIXED14_EXTRA_FEATURES", frozenset(sorted(mod.FIXED14_EXTRA_FEATURES)[:4])):
+            self.assertTrue(reading_of(planted_summary()).endswith(stable + sentence % (9, 72, 552, 6, 13)))
+        summary = planted_summary()
+        self.assertIn("counted without weights among the rows that have a value of the measure (their number is in the last column); one month ahead", lines_text(mod._render_model_checks(summary)))
+        target = [r for r in summary["inputs_far_outside_their_baseline"] if (r["entry_key"], r["view"], r["eval_label"], r["feature"]) == (FIXED8, "h1", "Q4_18", AUDIT_GDP)]
+        self.assertEqual(len(target), 1)
+        target[0]["n_obs"] = 4321
+        # A table is one element of the list of Markdown lines; it is split into its lines here.
+        lines = "\n".join(mod._render_model_checks(summary)).split("\n")
+        header = line_starting(lines, "| Measures | Baseline up to |")
+        self.assertTrue(header.endswith("| Rows (with a value of the measure) |"))
+        self.assertIn("| 8 fixed | 2018-12 | Q4_18 | `imf_real_gdp_growth` | 45.0% | 5.10 | 4321 |", lines)
+        start = lines.index(header)
+        table = []
+        for line in lines[start + 2:]:
+            if not line.startswith("|"):
+                break
+            table.append(line)
+        self.assertEqual(len(table), sum(1 for r in summary["inputs_far_outside_their_baseline"] if r["view"] == "h1" and r["share_of_rows_beyond_3_sd"] is not None and r["share_of_rows_beyond_3_sd"] > 0.01))
+
+    def test_section_6_3_lead_in_names_the_weight_of_the_us_companies_when_taiwan_companies_outnumber_them(self):
+        """The lead-in of section 6.3 (block E of part 6): the sentence on why the columns by market are given stands exactly when the primary cell has a US share of the weight and more Taiwan than US companies. Fixture (US share 0.6999999999999998, 40 Taiwan of 46 companies): "... the US companies carry 70.0% of the weight in the score, while a count without weights is dominated by the more numerous Taiwan companies (40 of 46)." A planted share of 0.123 gives "12.3%". Absent: 6 Taiwan and 40 US companies; 23 and 23; no US share. The text holds no doubled percent sign ("95%%")."""
+        start = "Calibration, point errors and direction skill on the primary result"
+
+        def lead_in(summary):
+            return line_starting(mod._render_model_checks(summary), start)
+
+        markets = " The columns by market are given because the US companies carry %s of the weight in the score, while a count without weights is dominated by the more numerous Taiwan companies (%d of %d)."
+        text = lead_in(planted_summary())
+        self.assertIn("calibrated is 95%, lower means overconfident, higher underconfident." + markets % ("70.0%", 40, 46) + " Mean absolute errors:", text)
+        self.assertNotIn("%%", text)
+        summary = planted_summary()
+        primary_cell_of(summary, PRIMARY)["us_weight_share"] = 0.123
+        self.assertIn(markets % ("12.3%", 40, 46), lead_in(summary))
+        for change in ({"n_tw": 6, "n_us": 40}, {"n_tw": 23, "n_us": 23}, {"us_weight_share": None}):
+            summary = planted_summary()
+            primary_cell_of(summary, PRIMARY).update(change)
+            text = lead_in(summary)
+            self.assertIn("calibrated is 95%, lower means overconfident, higher underconfident. Mean absolute errors:", text, repr(change))
+            self.assertNotIn("columns by market", text, repr(change))
+
+    def test_section_9_1_claims_on_the_effective_number_of_months_and_the_caption_of_figure_1(self):
+        """Section 9.1 (block F of part 6) says that the program uses the large-sample form n (1 - r) / (1 + r) for the effective number of months, only for a positive autocorrelation r, and that this form is the smaller of the two forms of the blind derivation and so gives the wider interval. Checked: (1) `months_below_reference_share` on SIMULATED 0/1 series of months below the reference (model -1 or +1 against a reference of 0): the lag-1 autocorrelation equals that of statsmodels' `acf` (not adjusted, no FFT), and the effective number equals max(2, n (1 - r) / (1 + r)) for a positive r and n for a negative one; for each positive r it is below the exact form n^2 (1-r)^2 / (n (1-r^2) - 2 r (1-r^n)), and the program's Wilson interval on it is at least as wide as on the exact form. (2) The two cases of the blind derivation (`BLIND_SERIAL_SHARE_CASES`): the large-sample number is below the exact one and its interval is wider; both forms reproduce the blind numbers to 6 decimals. (3) A SIMULATED grid of 7 lengths (3 to 300) x 8 autocorrelations (0.01 to 0.99): the large-sample form is never above the exact form. (4) The sentence stands in section 9.1. The caption of figure 1 (block G) says that an interval that crosses the zero line leaves open whether the true gain is above or below zero, and no longer that it "shows no gain"."""
+        series_list = (([1, 1, 1, 0, 0, 0] * 4, True), ([1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0], True), ([1, 0] * 6, False), ([0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], True))
+        for series, positive in series_list:
+            n = len(series)
+            result = mod.months_below_reference_share([-1.0 if b else 1.0 for b in series], [0.0] * n)
+            r = float(acf(np.array(series, dtype=float), nlags=1, fft=False, adjusted=False)[1])
+            self.assertEqual(r > 0.0, positive, series)
+            self.assertAlmostEqual(result["lag1_autocorrelation"], r, places=12)
+            if r > 0.0:
+                large = n * (1.0 - r) / (1.0 + r)
+                self.assertGreater(large, 2.0)
+                self.assertAlmostEqual(result["n_eff_months"], large, places=9)
+                exact = exact_n_eff_of_a_serial_share(n, r)
+                self.assertLess(result["n_eff_months"], exact)
+                low_large, high_large = mod.wilson_interval(result["share_below_reference"], result["n_eff_months"])
+                low_exact, high_exact = mod.wilson_interval(result["share_below_reference"], exact)
+                self.assertGreaterEqual(high_large - low_large, high_exact - low_exact)
+            else:
+                self.assertEqual(result["n_eff_months"], float(n))
+        for n, ones, r, exact_n_eff, exact_low, exact_high, large_n_eff, large_low, large_high in BLIND_SERIAL_SHARE_CASES:
+            self.assertLess(large_n_eff, exact_n_eff)
+            self.assertGreater(large_high - large_low, exact_high - exact_low)
+            self.assertAlmostEqual(n * (1.0 - r) / (1.0 + r), large_n_eff, places=6)
+            self.assertAlmostEqual(exact_n_eff_of_a_serial_share(n, r), exact_n_eff, places=6)
+        n_checked = 0
+        for n in (3, 5, 12, 24, 60, 120, 300):
+            for r in (0.01, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.99):
+                self.assertLessEqual(n * (1.0 - r) / (1.0 + r), exact_n_eff_of_a_serial_share(n, r) * (1.0 + 1e-12), (n, r))
+                n_checked += 1
+        self.assertEqual(n_checked, 56)
+        _, _, summary = baseline()
+        text = lines_text(mod._render_checks(summary))
+        self.assertIn("(`blind-checker`, Claude Fable 5.2 at effort max, 2026-12-20); the values it reported are held as reference numbers in this program's unit tests and are compared there with this program's functions wherever it has a function for the same quantity. For the effective number of months the helper also derived an exact small-sample form, for which this program has no function: it uses the large-sample form `n (1 - r) / (1 + r)`, only for a positive autocorrelation `r`, where that form is the smaller of the two and so gives the wider interval.", text)
+        report = mod.render_report(summary)
+        self.assertIn("Right: the reference is a constant. An interval that crosses the zero line leaves open whether the true gain is above or below zero.", report)
+        self.assertNotIn("shows no gain", report)
+
+    def test_report_json_and_writeup_name_both_models(self):
+        """Since the main conversation's edits of 2026-12-21 (2a, 2b, 2e and 2f) the JSON summary's `authored_by`, the header of the report, the first paragraph of "Results" in the offered write-up text and line 3 of the program's docstring name Claude Fable 5.2 and Claude Opus 5.5; each is compared here with the exact text. Through `main` (SIMULATED inputs, SIMULATED clock, no figures, temporary folder): the written JSON holds the same `authored_by`, and the written report the same header line. In the written report, in the written JSON, in the offered write-up text and in the program's docstring, every sentence that names Claude Fable 5.2 also names Claude Opus 5.5 or names the helper `blind-checker` (whose blind derivation Claude Fable 5.2 made), so that no sentence says that Claude Fable 5.2 alone wrote or ran the program; each of the four texts holds at least one sentence that names both models. The first paragraph of "Results" says "That program did not repeat the scoring."."""
+        _, _, summary = baseline()
+        self.assertEqual(summary["authored_by"], AUTHORED_BY_TEXT)
+        report = mod.render_report(summary)
+        self.assertEqual(report.split("\n")[2][:len(REPORT_HEADER_START)], REPORT_HEADER_START)
+        offered = mod.build_writeup_text(summary)
+        self.assertTrue(offered["results"][0].startswith("The AI (Claude Fable 5.2 and Claude Opus 5.5 in Claude Code) wrote and ran a program that computed the numbers of this section and of the next one and drew the two figures, all from the result files that the scoring run saved;"), offered["results"][0][:200])
+        self.assertIn(" That program did not repeat the scoring. ", offered["results"][0])
+        self.assertTrue(mod.__doc__.split("\n")[2].startswith("Written on 2026-12-20 and 2026-12-21 by Claude Fable 5.2 (main conversation in Claude Code) and continued from 2026-12-21 by Claude Opus 5.5 (main conversation in Claude Code"))
+        sim = build_sim_inputs()
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshots, stage5_report = write_sim_inputs(tmp, sim)
+            argv, out = main_arguments(tmp, snapshots, stage5_report)
+            code, _ = run_main(argv + ["--no-figures"], clock_year=2001)
+            self.assertEqual(code, 0)
+            saved_text = out["json"].read_text(encoding="utf-8")
+            written_report = out["report"].read_text(encoding="utf-8")
+        saved = json.loads(saved_text)
+        self.assertEqual(saved["authored_by"], AUTHORED_BY_TEXT)
+        self.assertEqual(written_report.split("\n")[2], report.split("\n")[2])
+        texts = {"written report": written_report, "written JSON": saved_text, "write-up": "\n".join(p for key in ("the_test", "results", "how_sure") for p in offered[key]), "docstring": mod.__doc__}
+        for name, text in texts.items():
+            sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n", text) if "Claude Fable 5.2" in s]
+            self.assertTrue(any("Claude Opus 5.5" in s for s in sentences), name)
+            for s in sentences:
+                self.assertTrue("Claude Opus 5.5" in s or "blind-checker" in s, (name, s[:300]))
+
+    # ---- a defect of the program, left failing -----------------------------------------------------------------------
+
+    def test_months_named_beside_the_company_months_can_hold_them(self):
+        """The sentence on the size of the primary result in section 0 ("It holds N companies (... Taiwan + ... US), R company-months and M months.") and in the offered paragraph for "The test" ("It holds N companies (... Taiwan, ... US), R company-months and M months; a company of the test side is counted when it has at least one scored company-month in these months.", the clause added by part 6). By the program's own premise (`_us_rows_at_most`: "a company holds at most one row per month") N companies hold at most N x M company-months in M months, so R <= N x M must hold for the months named.
+
+        Control (SIMULATED): no month without a published value, 46 companies, 11 months, 506 = 46 x 11 company-months: both sentences name 46, 506 and 11, and 506 <= 506.
+
+        Case (SIMULATED): the fixture's months row of the primary result has 11 counted months and 1 month without a published monthly value (a month with fewer scored companies than the privacy rule needs for a value); 3 companies were scored in that month, so the cell holds 46 x 11 + 3 = 509 company-months.
+
+        Expected: the months named beside the 509 company-months can hold them (at least 12 months for 46 companies), and "these months" hold every scored company-month that the company count rests on.
+
+        Obtained on 2026-12-21 with the program of sha256 beginning 240c1ee0: both sentences say "509 company-months and 11 months" (509 > 46 x 11 = 506), and the write-up says that a company is counted when it has a scored company-month in these 11 months, while its count of company-months includes the month without a published value. Section 6.1 of the same report counts 12 months for the same result ("one row per company and month, 12 months"). Cause: the number of months is `n_months` of the months row, the counted months only, while the companies and company-months are those of the cell, which include the months without a published value (as `_us_rows_at_most` assumes). The sentence of section 0 existed before part 6; part 6 added the clause "in these months" to the write-up's. Whether the run on the real data has a month without a published value on the primary result could not be checked by this helper (the brief forbids opening the real result files); where it has none, the two sentences are right.
+
+Checked on 2026-12-21 in a temporary copy of the program with a planted correction (the months without a published value added to the number of months in both sentences): this test passes there, and three earlier tests that pin the present count of months then fail (`test_large_counts_are_written_with_thousands_separators`, `test_numbers_in_the_offered_paragraphs_equal_the_fixture_values_formatted_by_the_test`, `test_lock_sentences_of_the_test_paragraph_follow_the_record_of_the_lock_and_the_stamps`); a correction of the program needs them adapted too.
+
+Fixed on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5): both sentences now take the number of months from the new function `_months_of_the_cell_text` of the program, the counted months plus the months without a published monthly value ("12 months (11 with a published monthly value)" in the case above, so 509 <= 46 x 12 = 552), and this test passes; the class `MonthCountOfThePrimaryResultTests` tests the corrected sentences further."""
+        def stated(summary):
+            text = mod.build_writeup_text(summary)["the_test"][0]
+            found = [re.search(r"It holds ([\d,]+) companies \(\d+ Taiwan, \d+ US\), ([\d,]+) company-months and (\d+) months", text), re.search(r"It holds (\d+) companies \(\d+ Taiwan \+ \d+ US\), (\d+) company-months and (\d+) months", lines_text(mod._render_short_answers(summary)))]
+            self.assertNotIn(None, found)
+            return [tuple(int(g.replace(",", "")) for g in m.groups()) for m in found]
+
+        summary = planted_summary()
+        months_row_of(summary, PRIMARY)["n_months_without_a_published_value"] = 0
+        primary_cell_of(summary, PRIMARY)["n_rows"] = 46 * 11
+        for companies, rows, months in stated(summary):
+            self.assertEqual((companies, rows, months), (46, 506, 11))
+            self.assertLessEqual(rows, companies * months)
+        summary = planted_summary()
+        self.assertEqual((months_row_of(summary, PRIMARY)["n_months"], months_row_of(summary, PRIMARY)["n_months_without_a_published_value"]), (11, 1))
+        primary_cell_of(summary, PRIMARY)["n_rows"] = 46 * 11 + 3
+        for companies, rows, months in stated(summary):
+            self.assertLessEqual(rows, companies * months, "%d company-months of %d companies cannot lie in %d months" % (rows, companies, months))
+
+
+SECTION_0_START = "**The primary result** (the comparison fixed before the test)"
+RANGE_NOTE = " (the first and the last month with a published monthly value)"
+
+
+def old_sentences_of_the_program_240c1ee0(summary):
+    """The two sentences on the size of the primary result as the program of sha256 beginning `240c1ee0` (the version before the correction of the number of months of 2026-12-21) wrote them: (the whole paragraph "The primary result" of section 0, the sentence "The comparison fixed before the test as the primary result is: ..." of the offered paragraph for "The test"). The two format expressions are verbatim copies of that program's lines 1382 and 2028 (copied on 2026-12-21 from a copy of that program whose sha256 was checked; `git show HEAD:` of that day held an older version, sha256 beginning `b697dbb1`, so the copy was taken from the working tree before the change); the cell and the months row are found as that program found them, with the functions `_first`, `f_num` and `_thousands`, which the correction did not change. Serves as the reference for the cases without a month without a published value, where the two sentences must stay as they were. Pure."""
+    f_num, _thousands = mod.f_num, mod._thousands
+    cell = mod._first(summary["cells"], head=mod.PRIMARY_HEAD, **mod.PRIMARY_SLOT)
+    fm = fa = mod._first(summary["months_below_reference"], entry_key=mod.FIXED8, step_id=mod.PRIMARY_SLOT["step_id"], view="h1", head=mod.PRIMARY_HEAD)
+    section_0 = "**The primary result** (the comparison fixed before the test): companies of the locked test side, which no model was fitted on; %s; models frozen on data up to %s; Taiwan and US pooled. It holds %d companies (%d Taiwan + %d US), %d company-months and %d months. Its Kish effective company count is %s, %s (the frame is the population of listed companies that the sample was drawn from). [4]" % (("predictions made in %s to %s, each for the following month" % (fm["first_month"], fm["last_month"])) if fm.get("first_month") and fm.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], cell["n_companies"], cell["n_tw"], cell["n_us"], cell["n_rows"], fm["n_months"], f_num(cell["n_eff_kish"], 2), ("below the pre-test bar of %d, so every statement about it carries the label \"not established for the frame\"" if float(cell["n_eff_kish"]) < float(summary["parameters"]["n_eff_min_for_frame"]) else "which reaches the pre-test bar of %d for statements about the frame") % int(summary["parameters"]["n_eff_min_for_frame"]))
+    the_test = "The comparison fixed before the test as the primary result is: companies of the test side; %s; models frozen on data up to %s; companies listed in Taiwan and in the US together. It holds %s companies (%d Taiwan, %d US), %s company-months and %d months; a company of the test side is counted when it has at least one scored company-month in these months." % (("predictions made from %s to %s, each for the following month" % (fa["first_month"], fa["last_month"])) if fa.get("first_month") and fa.get("last_month") else "each prediction made for the following month", cell["model_cutoff"], _thousands(cell["n_companies"]), cell["n_tw"], cell["n_us"], _thousands(cell["n_rows"]), fa["n_months"])
+    return section_0, the_test
+
+
+def new_sentences_of(summary):
+    """The paragraph "The primary result" of section 0 and the whole offered paragraph for "The test", as the program under test writes them for `summary`. Returns (section 0 paragraph, paragraph for "The test")."""
+    return line_starting(mod._render_short_answers(summary), SECTION_0_START), mod.build_writeup_text(summary)["the_test"][0]
+
+
+def plant_months_of_the_primary_result(summary, n_months, without, first_month, last_month):
+    """Plants SIMULATED counted months (`n_months`, first and last month) and SIMULATED months without a published value into the row of months below the reference of the network with the 8 fixed measures on the primary result, primary spread model; `without` "missing" removes the key. With no counted month the row's count and share of months below the reference and its Wilson interval are set as a row without counted months has them (0, None, None, None). Returns the row (inside `summary`)."""
+    row = months_row_of(summary, PRIMARY)
+    row.update({"n_months": n_months, "first_month": first_month, "last_month": last_month})
+    if n_months == 0:
+        row.update({"n_months_below_reference": 0, "share_below_reference": None, "wilson95_low": None, "wilson95_high": None})
+    if without == "missing":
+        row.pop("n_months_without_a_published_value", None)
+    else:
+        row["n_months_without_a_published_value"] = without
+    return row
+
+
+class MonthCountOfThePrimaryResultTests(unittest.TestCase):
+    """Tests added on 2026-12-21 by helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), for the program's correction of that day of the number of months in the two sentences on the size of the primary result: section 0 ("It holds N companies (... Taiwan + ... US), R company-months and M months.") and the offered paragraph for "The test" ("It holds N companies (... Taiwan, ... US), R company-months and M months; a company of the test side is counted when ..."). Rule of the correction: M is T = `n_months` + `n_months_without_a_published_value` of the months row (a missing or None count without a value counts as 0), "1 month" in the singular and the plural otherwise; when at least one month has no published value, M is followed by "(C with a published monthly value)", C = `n_months`, and the range phrase "predictions made in/from A to B" by " (the first and the last month with a published monthly value)"; otherwise both sentences are those of the program of sha256 beginning `240c1ee0`, except that a single month is written "1 month" where that program wrote "1 months". Every input is SIMULATED; planted numbers go into deep copies of the fixture's summary."""
+
+    def test_months_of_the_cell_text_hand_values(self):
+        """`_months_of_the_cell_text(months_row)` on hand values (counted months, months without a published value) -> (count text, range note): (11, 1) -> ("12 months (11 with a published monthly value)", note); (11, 0), (11, None) and (11, key missing) -> ("11 months", ""); (1, 0) -> ("1 month", ""); (0, 1) -> ("1 month (0 with a published monthly value)", note); (1, 1) -> ("2 months (1 with a published monthly value)", note); (0, 0) -> ("0 months", ""); (0, 2) -> ("2 months (0 with a published monthly value)", note); (2, missing) -> ("2 months", ""); (8, 3) -> ("11 months (8 with a published monthly value)", note); (1000, 234) -> ("1234 months (1000 with a published monthly value)", note), the note being " (the first and the last month with a published monthly value)". A row without `n_months` raises KeyError, as the two sentences of the program before the correction did. The function does not change its input. On the fixture's row of the primary result (11 counted, 1 without a value) the number of months equals the one of the program's own `_us_rows_at_most` (12)."""
+        def row(counted, without="missing"):
+            r = {"n_months": counted}
+            if without != "missing":
+                r["n_months_without_a_published_value"] = without
+            return r
+
+        cases = (
+            (row(11, 1), ("12 months (11 with a published monthly value)", RANGE_NOTE)),
+            (row(11, 0), ("11 months", "")),
+            (row(11, None), ("11 months", "")),
+            (row(11), ("11 months", "")),
+            (row(1, 0), ("1 month", "")),
+            (row(0, 1), ("1 month (0 with a published monthly value)", RANGE_NOTE)),
+            (row(1, 1), ("2 months (1 with a published monthly value)", RANGE_NOTE)),
+            (row(0, 0), ("0 months", "")),
+            (row(0, 2), ("2 months (0 with a published monthly value)", RANGE_NOTE)),
+            (row(2), ("2 months", "")),
+            (row(8, 3), ("11 months (8 with a published monthly value)", RANGE_NOTE)),
+            (row(1000, 234), ("1234 months (1000 with a published monthly value)", RANGE_NOTE)),
+        )
+        for months_row, expected in cases:
+            before = copy.deepcopy(months_row)
+            self.assertEqual(mod._months_of_the_cell_text(months_row), expected, repr(months_row))
+            self.assertEqual(months_row, before)
+        with self.assertRaises(KeyError):
+            mod._months_of_the_cell_text({"n_months_without_a_published_value": 1})
+        summary = planted_summary()
+        fixture_row = months_row_of(summary, PRIMARY)
+        self.assertEqual((fixture_row["n_months"], fixture_row["n_months_without_a_published_value"]), (11, 1))
+        self.assertEqual(mod._months_of_the_cell_text(fixture_row)[0], "%d months (11 with a published monthly value)" % mod._us_rows_at_most(primary_cell_of(summary, PRIMARY), fixture_row)[1])
+
+    def test_both_sentences_with_months_without_a_published_value(self):
+        """Both sentences when the months row of the primary result has months without a published value. The fixture (11 counted months 2019-01 to 2019-11, 1 month without a value, 46 companies, 552 company-months): section 0 holds "predictions made in 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled. It holds 46 companies (40 Taiwan + 6 US), 552 company-months and 12 months (11 with a published monthly value). Its Kish", the paragraph for "The test" holds "predictions made from 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12; companies listed in Taiwan and in the US together. It holds 46 companies (40 Taiwan, 6 US), 552 company-months and 12 months (11 with a published monthly value); a company of the test side is counted when it has at least one scored company-month in these months." Planted, each with the cell's company-months set to 46 x (counted months) + 3 x (months without a value), as if every company were scored in each counted month and 3 companies (fewer than the floor of 5) in each month without a value: 11 counted months 2019-01 to 2019-11 and 1 without -> 509 company-months and "12 months (11 with a published monthly value)"; 8 counted months 2031-02 to 2031-09 and 3 without -> 377 company-months, "11 months (8 with a published monthly value)" and the range 2031-02 to 2031-09 with the note; 1 counted month 2019-06 to 2019-06 and 1 without -> 49 company-months and "2 months (1 with a published monthly value)". In every planted case the note after the range and the parenthesis after the count are the same text in both sentences, each stands once in each sentence, and R <= N x M holds for the months named, while R > N x (counted months), so that the counted months alone could not hold them."""
+        fixture_texts = new_sentences_of(planted_summary())
+        self.assertIn("predictions made in 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled. It holds 46 companies (40 Taiwan + 6 US), 552 company-months and 12 months (11 with a published monthly value). Its Kish", fixture_texts[0])
+        self.assertIn("The comparison fixed before the test as the primary result is: companies of the test side; predictions made from 2019-01 to 2019-11 (the first and the last month with a published monthly value), each for the following month; models frozen on data up to 2018-12; companies listed in Taiwan and in the US together. It holds 46 companies (40 Taiwan, 6 US), 552 company-months and 12 months (11 with a published monthly value); a company of the test side is counted when it has at least one scored company-month in these months.", fixture_texts[1])
+        for counted, without, first, last in ((11, 1, "2019-01", "2019-11"), (8, 3, "2031-02", "2031-09"), (1, 1, "2019-06", "2019-06")):
+            summary = planted_summary()
+            plant_months_of_the_primary_result(summary, counted, without, first, last)
+            # SIMULATED: every company scored in each counted month, and 3 companies (fewer than the floor of 5 for a published value) in each month without a value.
+            company_months = 46 * counted + 3 * without
+            primary_cell_of(summary, PRIMARY)["n_rows"] = company_months
+            section_0, the_test = new_sentences_of(summary)
+            label = str((counted, without))
+            count = "%d months (%d with a published monthly value)" % (counted + without, counted)
+            self.assertIn("; predictions made in %s to %s%s, each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled." % (first, last, RANGE_NOTE), section_0, label)
+            self.assertIn("It holds 46 companies (40 Taiwan + 6 US), %d company-months and %s. Its Kish" % (company_months, count), section_0, label)
+            self.assertIn("companies of the test side; predictions made from %s to %s%s, each for the following month; models frozen on data up to 2018-12;" % (first, last, RANGE_NOTE), the_test, label)
+            self.assertIn("It holds 46 companies (40 Taiwan, 6 US), %d company-months and %s; a company of the test side is counted when it has at least one scored company-month in these months." % (company_months, count), the_test, label)
+            for text in (section_0, the_test):
+                self.assertEqual(text.count(RANGE_NOTE), 1, label)
+                self.assertEqual(text.count("(%d with a published monthly value)" % counted), 1, label)
+                self.assertEqual(text.count("published monthly value"), 2, label)
+                self.assertNotIn(" 1 months", text, label)
+            found = [re.search(r"\d to \d{4}-\d\d( \([^)]*\))?, each for the following month.*?It holds (\d+) companies.*?(\d+) company-months and (\d+) months? (\([^)]*\))", text) for text in (section_0, the_test)]
+            self.assertNotIn(None, found, label)
+            self.assertEqual(found[0].groups(), found[1].groups(), label)
+            self.assertEqual(found[0].group(1), RANGE_NOTE, label)
+            companies, rows, months = (int(found[0].group(i)) for i in (2, 3, 4))
+            self.assertEqual((companies, rows, months), (46, company_months, counted + without), label)
+            # The months named can hold the company-months named; the counted months alone could not.
+            self.assertLessEqual(rows, companies * months, label)
+            self.assertGreater(rows, companies * counted, label)
+
+    def test_one_month_is_written_in_the_singular(self):
+        """A total of one month is written "1 month" in both sentences, never "1 months". SIMULATED cases: (a) 1 counted month (2019-07 to 2019-07) and no month without a value, the cell planted to 46 companies and 46 company-months: section 0 holds "predictions made in 2019-07 to 2019-07, each for the following month;" and "46 company-months and 1 month.", the paragraph for "The test" "predictions made from 2019-07 to 2019-07, each for the following month;" and "46 company-months and 1 month; a company of the test side is counted"; no note after the range; (b) no counted month and 1 month without a value, the cell planted to 3 companies (2 Taiwan, 1 US) and 3 company-months: both sentences say "each prediction made for the following month" (no range, no note) and "3 company-months and 1 month (0 with a published monthly value)". Two months (2 counted, none without) give "2 months"."""
+        summary = planted_summary()
+        plant_months_of_the_primary_result(summary, 1, 0, "2019-07", "2019-07")
+        primary_cell_of(summary, PRIMARY)["n_rows"] = 46
+        section_0, the_test = new_sentences_of(summary)
+        self.assertIn("; predictions made in 2019-07 to 2019-07, each for the following month; models frozen on data up to 2018-12;", section_0)
+        self.assertIn("It holds 46 companies (40 Taiwan + 6 US), 46 company-months and 1 month. Its Kish", section_0)
+        self.assertIn("; predictions made from 2019-07 to 2019-07, each for the following month; models frozen on data up to 2018-12;", the_test)
+        self.assertIn("It holds 46 companies (40 Taiwan, 6 US), 46 company-months and 1 month; a company of the test side is counted when it has at least one scored company-month in these months.", the_test)
+        for text in (section_0, the_test):
+            self.assertNotIn("1 months", text)
+            self.assertNotIn("published monthly value", text)
+        summary = planted_summary()
+        plant_months_of_the_primary_result(summary, 0, 1, None, None)
+        primary_cell_of(summary, PRIMARY).update({"n_companies": 3, "n_tw": 2, "n_us": 1, "n_rows": 3})
+        section_0, the_test = new_sentences_of(summary)
+        self.assertIn("which no model was fitted on; each prediction made for the following month; models frozen on data up to 2018-12; Taiwan and US pooled. It holds 3 companies (2 Taiwan + 1 US), 3 company-months and 1 month (0 with a published monthly value). Its Kish", section_0)
+        self.assertIn("companies of the test side; each prediction made for the following month; models frozen on data up to 2018-12; companies listed in Taiwan and in the US together. It holds 3 companies (2 Taiwan, 1 US), 3 company-months and 1 month (0 with a published monthly value); a company of the test side is counted when it has at least one scored company-month in these months.", the_test)
+        for text in (section_0, the_test):
+            self.assertNotIn("1 months", text)
+            self.assertNotIn("predictions made", text)
+            self.assertNotIn(RANGE_NOTE, text)
+            self.assertNotIn("None", text)
+        summary = planted_summary()
+        plant_months_of_the_primary_result(summary, 2, 0, "2019-07", "2019-08")
+        section_0, the_test = new_sentences_of(summary)
+        self.assertIn("552 company-months and 2 months. Its Kish", section_0)
+        self.assertIn("552 company-months and 2 months; a company of the test side", the_test)
+
+    def test_without_a_month_without_a_published_value_both_sentences_are_those_of_the_program_240c1ee0(self):
+        """With the count of months without a published value 0, None or its key missing, both sentences are byte for byte those of the program of sha256 beginning `240c1ee0` (reference: `old_sentences_of_the_program_240c1ee0`, a verbatim copy of its two format expressions) for SIMULATED months rows: the fixture's (11 counted months, 2019-01 to 2019-11), none counted (no range), 2 (2019-03 to 2019-04), 8 (2031-02 to 2031-09), 12 (2019-01 to 2019-12) and 1000 (1940-01 to 2023-04). The section 0 paragraph equals the reference's whole paragraph, and the paragraph for "The test" holds the reference's whole sentence. The one exception is a single counted month (2019-05 to 2019-05): the reference wrote "1 months", the corrected program writes "1 month", and that is the only difference. For each months row the two paragraphs are the same for 0, None and the missing key, and neither holds the words "published monthly value"."""
+        rows = ((11, "2019-01", "2019-11"), (0, None, None), (2, "2019-03", "2019-04"), (8, "2031-02", "2031-09"), (12, "2019-01", "2019-12"), (1000, "1940-01", "2023-04"), (1, "2019-05", "2019-05"))
+        n_compared = 0
+        for counted, first, last in rows:
+            outputs = []
+            for without in (0, None, "missing"):
+                summary = planted_summary()
+                row = plant_months_of_the_primary_result(summary, counted, without, first, last)
+                self.assertEqual("n_months_without_a_published_value" in row, without != "missing")
+                old_section_0, old_the_test = old_sentences_of_the_program_240c1ee0(summary)
+                section_0, the_test = new_sentences_of(summary)
+                label = str((counted, without))
+                if counted == 1:
+                    self.assertIn(" and 1 months. ", old_section_0, label)
+                    self.assertIn(" and 1 months; ", old_the_test, label)
+                    old_section_0 = old_section_0.replace(" and 1 months. ", " and 1 month. ")
+                    old_the_test = old_the_test.replace(" and 1 months; ", " and 1 month; ")
+                    self.assertNotIn("1 months", section_0 + the_test, label)
+                self.assertEqual(section_0, old_section_0, label)
+                self.assertIn(old_the_test, the_test, label)
+                self.assertEqual(the_test.count("It holds "), 1, label)
+                self.assertNotIn("published monthly value", section_0 + the_test, label)
+                outputs.append((section_0, the_test))
+                n_compared += 1
+            self.assertEqual(len(set(outputs)), 1, str(counted))
+        self.assertEqual(n_compared, 3 * len(rows))
+
+    def test_one_helper_gives_the_month_count_of_both_sentences(self):
+        """Both sentences take the count text and the note after the range from the one function `_months_of_the_cell_text`, called with the months row of the primary result (network with the 8 fixed measures, primary spread model): with the function replaced by a SIMULATED stand-in that returns ("SIMULATED_COUNT", " SIMULATED_NOTE"), section 0 holds "2019-01 to 2019-11 SIMULATED_NOTE, each for the following month" and "552 company-months and SIMULATED_COUNT. Its Kish", the paragraph for "The test" the same range and "552 company-months and SIMULATED_COUNT; a company of the test side", and every call receives that months row."""
+        summary = planted_summary()
+        row = months_row_of(summary, PRIMARY)
+        stand_in = mock.Mock(return_value=("SIMULATED_COUNT", " SIMULATED_NOTE"))
+        with mock.patch.object(mod, "_months_of_the_cell_text", stand_in):
+            section_0, the_test = new_sentences_of(summary)
+        self.assertIn("predictions made in 2019-01 to 2019-11 SIMULATED_NOTE, each for the following month;", section_0)
+        self.assertIn("552 company-months and SIMULATED_COUNT. Its Kish", section_0)
+        self.assertIn("predictions made from 2019-01 to 2019-11 SIMULATED_NOTE, each for the following month;", the_test)
+        self.assertIn("552 company-months and SIMULATED_COUNT; a company of the test side", the_test)
+        self.assertGreaterEqual(stand_in.call_count, 2)
+        for call in stand_in.call_args_list:
+            self.assertIs(call.args[0], row)
 
 
 if __name__ == "__main__":

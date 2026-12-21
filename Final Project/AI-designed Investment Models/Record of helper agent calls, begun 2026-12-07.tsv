@@ -70,3 +70,20 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-21 05:57:01 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Adapt and extend Stage 6 guess-scoring tests	description, effort, model, prompt, subagent_type
 2026-12-21 06:46:50 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer						high			
 2026-12-21 07:25:30 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer						high			
+2026-12-21 10:36:09 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	a6631fdefb0168aa3	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Adapt and extend guess-scoring tests	description, effort, model, prompt, subagent_type
+2026-12-21 10:47:42 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	a4e1fa85f8d9c741e	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Write measure-attribution-by-month module	description, effort, model, prompt, subagent_type
+2026-12-21 11:10:49 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	a6631fdefb0168aa3	general-purpose						xhigh			
+2026-12-21 11:14:51 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	af92719bf69729945	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Make AA table program read new pages	description, effort, model, prompt, subagent_type
+2026-12-21 11:17:06 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	abfd7f20558fe2ef3	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Fix month count in size sentences	description, effort, model, prompt, subagent_type
+2026-12-21 11:20:18 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	ad4a244b2034fac60	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Add leave-out-model option to choice program	description, effort, model, prompt, subagent_type
+2026-12-21 11:23:00 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	a4e1fa85f8d9c741e	general-purpose						xhigh			
+2026-12-21 11:26:59 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	af92719bf69729945	general-purpose						xhigh			
+2026-12-21 11:31:51 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	ad4a244b2034fac60	general-purpose						xhigh			
+2026-12-21 11:46:34 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	abfd7f20558fe2ef3	general-purpose						xhigh			
+2026-12-21 12:12:19 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	a562022aa397f793d	long-document-reader	sonnet	xhigh	claude-sonnet-5-5	yes	max		async_launched	Audit undefined terms in the write-up	description, effort, model, prompt, subagent_type
+2026-12-21 12:20:33 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	a562022aa397f793d	long-document-reader						xhigh			
+2026-12-21 12:30:54 +0800	stopped	b138e5e3-f191-47f4-b278-5f7a48372f9e	a562022aa397f793d	long-document-reader						xhigh			
+2026-12-21 12:51:23 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	af9e871b740a3fb98	general-purpose	opus	xhigh	claude-opus-5-5	not compared	max		async_launched	Update write-up text generators	description, effort, model, prompt, subagent_type
+2026-12-21 13:27:36 +0800	called	b138e5e3-f191-47f4-b278-5f7a48372f9e	a330bd7bd714da1ec	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Define terms at first use in write-up	description, effort, model, prompt, subagent_type
+2026-12-21 13:43:21 +0800	called	d2d79fb7-a1a8-4946-91dd-170552d180d5	af71de923a533d79d	many-files-reader	sonnet	max	claude-sonnet-5-5	yes	max		async_launched	Explain write-up terms at first use	description, effort, model, prompt, subagent_type
+2026-12-21 14:52:32 +0800	stopped	d2d79fb7-a1a8-4946-91dd-170552d180d5	af71de923a533d79d	many-files-reader						max			

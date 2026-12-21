@@ -1,0 +1,71 @@
+kind	Blind check or second derivation of reasoning (mathematics, probability, statistics), worked again from the statement alone	helper blind-checker
+evaluations	CritPt v2 (hard subset) + HLE-Diamond	unit of the score: mean of standard scores
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 max	score 1.573	spread 0.2121	half_width 0.1430	equal_from 1.4297	cost_per_task $4.043
+equal_rows	1	Fable 5.2 max 1.573 $4.043
+cheapest_equal_row	Fable 5.2 max	score 1.573	cost_per_task $4.043
+at_the_edge	none
+main_row	Fable 5.2 max	score 1.573	equal_to_best yes	cost_per_task $4.043
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 max (1 equal)	around difference, spread tasks: Fable 5.2 xhigh (2 equal)	around difference, spread attempts: Fable 5.2 max (1 equal)
+
+kind	Writing or changing programs in a repository, with tests	helper program-writer
+evaluations	FrontierCode-AA 2.0	unit of the score: share between 0 and 1
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 high	score 0.491	spread 0.0435	half_width 0.0293	equal_from 0.4617	cost_per_task $9.635
+equal_rows	4	Fable 5.2 high 0.491 $9.635; Opus 5.5 max 0.469 $13.489; Fable 5.2 xhigh 0.476 $21.414; Fable 5.2 max 0.488 $43.374
+cheapest_equal_row	Fable 5.2 high	score 0.491	cost_per_task $9.635
+at_the_edge	none
+main_row	Fable 5.2 max	score 0.488	equal_to_best yes	cost_per_task $43.374
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 high (3 equal)	around difference, spread tasks: Fable 5.2 high (4 equal)	around difference, spread attempts: Fable 5.2 high (4 equal)
+
+kind	Data analysis or a research workflow carried out in a terminal	helper data-analyst
+evaluations	Terminal-Bench-Science 0.1	unit of the score: share between 0 and 1
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 max	score 0.733	spread 0.0529	half_width 0.0357	equal_from 0.6973	cost_per_task $45.206
+equal_rows	2	Fable 5.2 high 0.700 $24.281; Fable 5.2 max 0.733 $45.206
+cheapest_equal_row	Fable 5.2 high	score 0.700	cost_per_task $24.281
+at_the_edge	none
+main_row	Fable 5.2 max	score 0.733	equal_to_best yes	cost_per_task $45.206
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 max (1 equal)	around difference, spread tasks: Fable 5.2 high (2 equal)	around difference, spread attempts: Fable 5.2 max (1 equal)
+
+kind	Operating a computer through a terminal: installing, configuring, building, debugging	helper terminal-operator
+evaluations	Terminal-Bench 4.1	unit of the score: share between 0 and 1
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Sonnet 5.5 max	score 0.652	spread 0.0586	half_width 0.0395	equal_from 0.6125	cost_per_task $12.646
+equal_rows	3	Sonnet 5.5 max 0.652 $12.646; Fable 5.2 xhigh 0.616 $20.812; Fable 5.2 max 0.616 $31.590
+cheapest_equal_row	Sonnet 5.5 max	score 0.652	cost_per_task $12.646
+at_the_edge	none
+main_row	Fable 5.2 max	score 0.616	equal_to_best yes	cost_per_task $31.590
+cheapest_under_other_settings	around best, spread attempts: Sonnet 5.5 max (1 equal)	around difference, spread tasks: Opus 5.5 xhigh (5 equal)	around difference, spread attempts: Sonnet 5.5 max (1 equal)
+
+kind	Work over many source files that ends in a written deliverable	helper many-files-reader
+evaluations	AA-Briefcase v1.1 (Elo)	unit of the score: Elo points
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Sonnet 5.5 max	score 1804.3	spread 5.1021	half_width 3.4413	equal_from 1800.8587	cost_per_task $20.474
+equal_rows	1	Sonnet 5.5 max 1804.3 $20.474
+cheapest_equal_row	Sonnet 5.5 max	score 1804.3	cost_per_task $20.474
+at_the_edge	none
+main_row	Fable 5.2 max	score 1776.2	equal_to_best no	cost_per_task $59.352
+cheapest_under_other_settings	around best, spread attempts: Sonnet 5.5 max (1 equal)	around difference, spread tasks: Sonnet 5.5 max (1 equal)	around difference, spread attempts: Sonnet 5.5 max (1 equal)
+
+kind	Answering questions from one long document (a PDF or its text copy) against stated criteria	helper long-document-reader
+evaluations	GDP.pdf (all-pass)	unit of the score: share between 0 and 1
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Sonnet 5.5 max	score 0.440	spread 0.0496	half_width 0.0335	equal_from 0.4065	cost_per_task $1.235
+equal_rows	6	Sonnet 5.5 xhigh 0.416 $0.283; Opus 5.5 xhigh 0.418 $0.704; Fable 5.2 high 0.416 $0.872; Sonnet 5.5 max 0.440 $1.235; Fable 5.2 xhigh 0.428 $1.456; Fable 5.2 max 0.436 $4.286
+cheapest_equal_row	Sonnet 5.5 xhigh	score 0.416	cost_per_task $0.283
+at_the_edge	none
+main_row	Fable 5.2 max	score 0.436	equal_to_best yes	cost_per_task $4.286
+cheapest_under_other_settings	around best, spread attempts: Sonnet 5.5 max (3 equal)	around difference, spread tasks: Opus 5.5 medium (10 equal)	around difference, spread attempts: Sonnet 5.5 max (3 equal)
+
+kind	Long end-to-end work with tools that fits none of the six kinds above or mixes several of them (for example a designed document or slide deck, a researched report with sources, a job in a web application)	helper none
+evaluations	LiveBench 2.0, overall (release 20261216)	unit of the score: points from 0 to 100
+settings	level 0.5	z 0.6745	spread tasks	around best
+best_row	Fable 5.2 xhigh	score 85.12	spread 2.8819	half_width 1.9438	equal_from 83.1762	cost_per_task $8.832
+equal_rows	1	Fable 5.2 xhigh 85.12 $8.832
+cheapest_equal_row	Fable 5.2 xhigh	score 85.12	cost_per_task $8.832
+at_the_edge	none
+main_row	Fable 5.2 max	not listed by this evaluation
+cheapest_under_other_settings	around best, spread attempts: Fable 5.2 xhigh (1 equal)	around difference, spread tasks: Opus 5.5 max (2 equal)	around difference, spread attempts: Opus 5.5 max (2 equal)
+
+lines_written	7	Rows equal to the best and the cheapest of them, per kind of work, pages of 2026-12-21 and LiveBench release 20261216, main conversation Fable 5.2 max, computed 2026-12-21.tsv

@@ -1,15 +1,16 @@
 """Tests of rows_equal_to_best.py.
 
-Written by the AI (Claude Fable 5.2) on 2026-12-07. The class OtherEvaluations (an evaluation that comes from a table beside the table of models, the label cheapest_equal_row_among_those_with_a_cost, a main row that an evaluation does not list) was added by the helper agent `program-writer` (Claude Fable 5.2 at effort high) on 2026-12-07 from a brief of the main conversation; no test that stood before was changed.
+Written by the AI (Claude Fable 5.2) on 2026-12-07. The class OtherEvaluations (an evaluation that comes from a table beside the table of models, the label cheapest_equal_row_among_those_with_a_cost, a main row that an evaluation does not list) was added by the helper agent `program-writer` (Claude Fable 5.2 at effort high) on 2026-12-07 from a brief of the main conversation; no test that stood before was changed. The class LeavingModelsOut (the option --leave-out-model of the command kinds), with the constants SIMULATED_* and UNCHANGED_PROGRAM_* and the function lines_without, was added by the helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), 2026-12-21; no test that stood before was changed.
 
 Run, from any folder:
 
     python -I -B test_rows_equal_to_best.py
 
-Three kinds of numbers are used and kept apart:
+Four kinds of numbers are used and kept apart:
 - made-up numbers (the classes SmallFunctions, OrderOfTheTwoSteps, Combining, the made-up tables of the class CommandLine, and in the class OtherEvaluations the made-up evaluation "made_up_points" with its scores, spreads and costs; the limits that the tests expect there were calculated by hand before the tests were first run, and the calculation stands in the comments);
 - a copy of 14 columns of the table `Claude models on the Artificial Analysis pages fetched 2026-12-07.tsv` and of the Elo intervals of the AA-Briefcase page of that day (TABLE_VALUES, ELO_INTERVALS), used in the class TheTableOf20261207; the limits the tests expect there were calculated by hand, and the calculation stands in the comments. The limits of the single evaluations were calculated before the program was first run; the combined score of CritPt and HLE-Diamond was calculated by hand after the first run, without using the program's numbers, and agrees with it to the decimals the test checks;
-- four numbers of one paper on text search, as the delegation guide of 2026-12-07 gives them (the class Methods).
+- four numbers of one paper on text search, as the delegation guide of 2026-12-07 gives them (the class Methods);
+- SIMULATED tables of three made-up models (the constants SIMULATED_*, used in the class LeavingModelsOut), and two texts that the program printed and wrote for them before the option --leave-out-model was added (UNCHANGED_PROGRAM_PRINTED, UNCHANGED_PROGRAM_TABLE).
 
 The class OrderOfTheTwoSteps tests the student's instruction of 2026-12-07: first the rows are filtered by score inside the 50% range, and only afterwards the cost is compared, among the rows that passed.
 
@@ -949,6 +950,278 @@ class OtherEvaluations(unittest.TestCase):
             self.assertIn("cheapest_equal_row\tnot decided: no cost is given for x; y\ncheapest_equal_row_among_those_with_a_cost\tnone\nat_the_edge\t", output)
             self.assertIn("cheapest_equal_row\ty\tscore 0.780\tcost_per_task 5\nat_the_edge\t", output)
             self.assertEqual(output.count("cheapest_equal_row_among_those_with_a_cost"), 2)
+
+
+# SIMULATED data of the class LeavingModelsOut (added on 2026-12-21). Three made-up models at two effort levels each; every name, score, spread and cost below is made up and stands for no real model. "Simulated Alpha" plays the part of a model whose usage allowance is exhausted: it has the best scores on every evaluation, so leaving it out changes the result of every kind of work.
+SIMULATED_MODEL_COLUMNS = ["model", "effort", "frontiercode_2_0", "cost_per_task_frontiercode_2_0_usd", "critpt_v2_hard", "cost_per_task_critpt_v2_hard_usd", "hle_diamond", "cost_per_task_hle_diamond_usd", "briefcase_elo", "cost_per_task_briefcase_usd"]
+SIMULATED_MODEL_LINES = [
+    ["Simulated Alpha", "high", "0.600", "10.000", "0.700", "4.000", "0.750", "2.000", "1800.0", "30.000"],
+    ["Simulated Alpha", "low", "0.550", "3.000", "0.600", "1.000", "0.650", "0.500", "1750.0", "10.000"],
+    ["Simulated Beta", "high", "0.500", "6.000", "0.550", "2.000", "0.600", "1.000", "1700.0", "20.000"],
+    ["Simulated Beta", "low", "0.480", "2.000", "0.500", "0.800", "0.580", "0.400", "1697.0", "8.000"],
+    ["Simulated Gamma", "high", "0.400", "1.000", "0.450", "0.500", "0.500", "0.300", "1690.0", "5.000"],
+    ["Simulated Gamma", "low", "0.300", "0.500", "0.300", "0.200", "0.400", "0.100", "1600.0", "2.000"],
+]
+SIMULATED_ELO_COLUMNS = ["model", "effort", "briefcase_elo", "interval_95_below_elo_points", "interval_95_above_elo_points"]
+SIMULATED_ELO_LINES = [
+    ["Simulated Alpha", "high", "1800.00", "10", "10"],
+    ["Simulated Alpha", "low", "1750.00", "10", "10"],
+    ["Simulated Beta", "high", "1700.00", "10", "12"],
+    ["Simulated Beta", "low", "1697.00", "9", "9"],
+    ["Simulated Gamma", "high", "1690.00", "8", "8"],
+    ["Simulated Gamma", "low", "1600.00", "10", "10"],
+]
+# The columns are OTHER_COLUMNS; the model stands in the fourth column (position 3). Simulated Alpha has 1 line in made_up_points and 2 in only_alpha_points, 3 in all; only_alpha_points lists no other model.
+SIMULATED_OTHER_LINES = [
+    ["made_up_points", "Made-up evaluation", "made-up points from 0 to 100", "Simulated Alpha", "high", "80.0", "4.0", "10", "x"],
+    ["made_up_points", "Made-up evaluation", "made-up points from 0 to 100", "Simulated Beta", "high", "78.0", "4.0", "5", "x"],
+    ["made_up_points", "Made-up evaluation", "made-up points from 0 to 100", "Simulated Gamma", "high", "70.0", "4.0", "0.01", "x"],
+    ["only_alpha_points", "Made-up evaluation of Alpha alone", "made-up points", "Simulated Alpha", "high", "60.0", "2.0", "1", "x"],
+    ["only_alpha_points", "Made-up evaluation of Alpha alone", "made-up points", "Simulated Alpha", "low", "50.0", "2.0", "", "x"],
+]
+SIMULATED_KINDS = [["simulated writing", "frontiercode_2_0", "program-writer"], ["simulated reasoning", "critpt_v2_hard + hle_diamond", "blind-checker"], ["simulated many files", "briefcase_elo", "many-files-reader"], ["simulated long work", "made_up_points", "none"]]
+# What the program printed and wrote for the SIMULATED tables WITHOUT the option (command: kinds with the four SIMULATED tables, --main-model "Simulated Beta" --main-effort high --output result.tsv). Both texts were produced on 2026-12-21 by the program as it stood before the option was added (sha256 f9c70be917c77152d0f88c9ed9409423b40b054350c1bac12532165a989aa2d8, the version of commit 93ab176), run from a copy in a scratch folder, and pasted here unchanged. They are what "byte-identical without the option" is tested against.
+UNCHANGED_PROGRAM_PRINTED = (
+    'kind\tsimulated writing\thelper program-writer\n'
+    'evaluations\tFrontierCode-AA 2.0\tunit of the score: share between 0 and 1\n'
+    'settings\tlevel 0.5\tz 0.6745\tspread tasks\taround best\n'
+    'best_row\tSimulated Alpha high\tscore 0.600\tspread 0.0426\thalf_width 0.0288\tequal_from 0.5712\tcost_per_task $10.000\n'
+    'equal_rows\t1\tSimulated Alpha high 0.600 $10.000\n'
+    'cheapest_equal_row\tSimulated Alpha high\tscore 0.600\tcost_per_task $10.000\n'
+    'at_the_edge\tnone\n'
+    'main_row\tSimulated Beta high\tscore 0.500\tequal_to_best no\tcost_per_task $6.000\n'
+    'cheapest_under_other_settings\taround best, spread attempts: Simulated Alpha high (1 equal)\taround difference, spread tasks: Simulated Alpha high (1 equal)\taround difference, spread attempts: Simulated Alpha high (1 equal)\n'
+    '\n'
+    'kind\tsimulated reasoning\thelper blind-checker\n'
+    'evaluations\tCritPt v2 (hard subset) + HLE-Diamond\tunit of the score: mean of standard scores\n'
+    'settings\tlevel 0.5\tz 0.6745\tspread tasks\taround best\n'
+    'best_row\tSimulated Alpha high\tscore 1.506\tspread 0.2970\thalf_width 0.2003\tequal_from 1.3052\tcost_per_task $3.000\n'
+    'equal_rows\t1\tSimulated Alpha high 1.506 $3.000\n'
+    'cheapest_equal_row\tSimulated Alpha high\tscore 1.506\tcost_per_task $3.000\n'
+    'at_the_edge\tnone\n'
+    'main_row\tSimulated Beta high\tscore 0.224\tequal_to_best no\tcost_per_task $1.500\n'
+    'cheapest_under_other_settings\taround best, spread attempts: Simulated Alpha high (1 equal)\taround difference, spread tasks: Simulated Alpha high (1 equal)\taround difference, spread attempts: Simulated Alpha high (1 equal)\n'
+    '\n'
+    'kind\tsimulated many files\thelper many-files-reader\n'
+    'evaluations\tAA-Briefcase v1.1 (Elo)\tunit of the score: Elo points\n'
+    'settings\tlevel 0.5\tz 0.6745\tspread tasks\taround best\n'
+    'best_row\tSimulated Alpha high\tscore 1800.0\tspread 5.1021\thalf_width 3.4413\tequal_from 1796.5587\tcost_per_task $30.000\n'
+    'equal_rows\t1\tSimulated Alpha high 1800.0 $30.000\n'
+    'cheapest_equal_row\tSimulated Alpha high\tscore 1800.0\tcost_per_task $30.000\n'
+    'at_the_edge\tnone\n'
+    'main_row\tSimulated Beta high\tscore 1700.0\tequal_to_best no\tcost_per_task $20.000\n'
+    'cheapest_under_other_settings\taround best, spread attempts: Simulated Alpha high (1 equal)\taround difference, spread tasks: Simulated Alpha high (1 equal)\taround difference, spread attempts: Simulated Alpha high (1 equal)\n'
+    '\n'
+    'kind\tsimulated long work\thelper none\n'
+    'evaluations\tMade-up evaluation\tunit of the score: made-up points from 0 to 100\n'
+    'settings\tlevel 0.5\tz 0.6745\tspread tasks\taround best\n'
+    'best_row\tSimulated Alpha high\tscore 80.0\tspread 4.0000\thalf_width 2.6980\tequal_from 77.3020\tcost_per_task $10.000\n'
+    'equal_rows\t2\tSimulated Beta high 78.0 $5.000; Simulated Alpha high 80.0 $10.000\n'
+    'cheapest_equal_row\tSimulated Beta high\tscore 78.0\tcost_per_task $5.000\n'
+    'at_the_edge\tnone\n'
+    'main_row\tSimulated Beta high\tscore 78.0\tequal_to_best yes\tcost_per_task $5.000\n'
+    'cheapest_under_other_settings\taround best, spread attempts: Simulated Beta high (2 equal)\taround difference, spread tasks: Simulated Beta high (2 equal)\taround difference, spread attempts: Simulated Beta high (2 equal)\n'
+    '\n'
+    'lines_written\t4\tresult.tsv\n'
+)
+UNCHANGED_PROGRAM_TABLE = (
+    'kind_of_work\tevaluations\thelper\tbest_row\tbest_score\thalf_width_of_the_range\tcount_of_equal_rows\tequal_rows_cheapest_first_with_score_and_cost_per_task_usd\tcheapest_equal_row\tits_score\tits_cost_per_task_usd\tcheapest_equal_row_among_those_with_a_cost\trows_at_the_edge\tcheapest_equal_row_not_at_the_edge\tmain_row\tmain_row_is_equal_to_best\tmain_row_cost_per_task_usd\tcheapest_equal_row_if_around_best_spread_attempts\tcheapest_equal_row_if_around_difference_spread_tasks\tcheapest_equal_row_if_around_difference_spread_attempts\n'
+    'simulated writing\tFrontierCode-AA 2.0\tprogram-writer\tSimulated Alpha high\t0.600\t0.0288\t1\tSimulated Alpha high 0.600 $10.000\tSimulated Alpha high\t0.600\t10.000\tSimulated Alpha high\tnone\t\tSimulated Beta high\tno\t6.000\tSimulated Alpha high\tSimulated Alpha high\tSimulated Alpha high\n'
+    'simulated reasoning\tCritPt v2 (hard subset) + HLE-Diamond\tblind-checker\tSimulated Alpha high\t1.506\t0.2003\t1\tSimulated Alpha high 1.506 $3.000\tSimulated Alpha high\t1.506\t3.000\tSimulated Alpha high\tnone\t\tSimulated Beta high\tno\t1.500\tSimulated Alpha high\tSimulated Alpha high\tSimulated Alpha high\n'
+    'simulated many files\tAA-Briefcase v1.1 (Elo)\tmany-files-reader\tSimulated Alpha high\t1800.0\t3.4413\t1\tSimulated Alpha high 1800.0 $30.000\tSimulated Alpha high\t1800.0\t30.000\tSimulated Alpha high\tnone\t\tSimulated Beta high\tno\t20.000\tSimulated Alpha high\tSimulated Alpha high\tSimulated Alpha high\n'
+    'simulated long work\tMade-up evaluation\tnone\tSimulated Alpha high\t80.0\t2.6980\t2\tSimulated Beta high 78.0 $5.000; Simulated Alpha high 80.0 $10.000\tSimulated Beta high\t78.0\t5.000\tSimulated Beta high\tnone\t\tSimulated Beta high\tyes\t5.000\tSimulated Beta high\tSimulated Beta high\tSimulated Beta high\n'
+)
+
+
+def lines_without(lines, models, column):
+    """Returns the lines whose cell at the position `column` holds none of the names in `models`: the filter that the main conversation did by hand with awk on 2026-12-21 (README.md of the folder '2026-12-07 10-55 Delegation of work to agents and scripts'), written again here without the program's functions."""
+    return [line for line in lines if line[column] not in models]
+
+
+class LeavingModelsOut(unittest.TestCase):
+    """The option --leave-out-model of the command kinds. Added by the helper `general-purpose` (Claude Opus 5.5, effort xhigh), standing in for `program-writer`, at the order of the main conversation (Claude Opus 5.5), 2026-12-21. Every table here is SIMULATED (the constants SIMULATED_*). The limits that the tests expect were calculated with plain arithmetic, apart from the program, before the tests were first run; the calculation stands in the comments. The texts UNCHANGED_PROGRAM_* come from the program as it stood before the option was added."""
+
+    def files(self, folder, model_lines=SIMULATED_MODEL_LINES, elo_lines=SIMULATED_ELO_LINES, other_lines=SIMULATED_OTHER_LINES, kinds=SIMULATED_KINDS):
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        table, elo, other, kinds_file = folder / "models.tsv", folder / "elo.tsv", folder / "other.tsv", folder / "kinds.tsv"
+        write_table(table, SIMULATED_MODEL_COLUMNS, model_lines)
+        write_table(elo, SIMULATED_ELO_COLUMNS, elo_lines)
+        write_table(other, OTHER_COLUMNS, other_lines)
+        write_table(kinds_file, ["kind_of_work", "evaluations", "helper"], kinds)
+        return table, elo, other, kinds_file
+
+    @staticmethod
+    def arguments(table, elo, other, kinds, *more):
+        return ["kinds", "--table", str(table), "--elo-intervals", str(elo), "--kinds", str(kinds), "--other-evaluations", str(other), *more]
+
+    def test_rows_without_models(self):
+        rows = [{"model": "A", "effort": "x"}, {"model": "B", "effort": "x"}, {"model": "A ", "effort": "y"}, {"model": "A", "effort": "y"}, {"model": "C", "effort": "x"}, {"effort": "z"}]
+        kept, counts = tool.rows_without_models(rows, ["A", "C"])
+        # "A " (with a space) is another name than "A" and is kept; a row without the column model is kept.
+        self.assertEqual(kept, [rows[1], rows[2], rows[5]])
+        self.assertIs(kept[0], rows[1])
+        self.assertEqual(list(counts.items()), [("A", 2), ("C", 1)])
+        kept, counts = tool.rows_without_models(rows, ["C", "A"])
+        self.assertEqual(list(counts.items()), [("C", 1), ("A", 2)])
+        self.assertEqual(tool.rows_without_models(rows, ["D"]), (rows, {"D": 0}))
+        # the case of the letters counts: "a" is another name than "A".
+        self.assertEqual(tool.rows_without_models(rows, ["a"]), (rows, {"a": 0}))
+        self.assertEqual(tool.rows_without_models(rows, []), (rows, {}))
+        self.assertEqual(rows[0], {"model": "A", "effort": "x"})
+        self.assertEqual(len(rows), 6)
+
+    def test_the_checks_and_the_printed_line(self):
+        self.assertIsNone(tool.check_models_to_leave_out(["A"], {"A": 2}, ("C", "max")))
+        self.assertIsNone(tool.check_models_to_leave_out(["A", "B"], {"A": 2, "B": 1}, None))
+        for models, counts, main_row, reason in ((["A", "B", "A"], {"A": 4, "B": 1}, None, "--leave-out-model names a model twice: A"), (["A"], {"A": 2}, ("A", "max"), "--main-model names a model that --leave-out-model leaves out: A"), (["A", "B", "E"], {"A": 2, "B": 0, "E": 0}, ("C", "max"), "the table of models has no row of the model to leave out: B; E")):
+            with self.assertRaises(tool.Stopped) as stopped:
+                tool.check_models_to_leave_out(models, counts, main_row)
+            self.assertEqual(str(stopped.exception), reason)
+        self.assertEqual(tool.line_of_rows_left_out("A", 2, None, 0), "rows_left_out\tA\ttable_of_models 2\telo_intervals not given\tother_evaluations 0")
+        self.assertEqual(tool.line_of_rows_left_out("A", 5, 5, 2), "rows_left_out\tA\ttable_of_models 5\telo_intervals 5\tother_evaluations 2")
+        self.assertEqual(tool.names_of_evaluations_of_rows([{"evaluation": " x "}, {"evaluation": ""}, {"evaluation": "y"}, {}]), {"x", "y"})
+
+    def test_one_model_left_out_of_all_three_tables(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table, elo, other, kinds = self.files(folder)
+            output_file = Path(folder) / "result.tsv"
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Alpha", "--main-model", "Simulated Beta", "--main-effort", "high", "--output", str(output_file)))
+            self.assertEqual((code, errors), (0, ""))
+            lines = output.splitlines()
+            self.assertEqual(lines[0], "rows_left_out\tSimulated Alpha\ttable_of_models 2\telo_intervals 2\tother_evaluations 3")
+            self.assertEqual(lines[1], "kind\tsimulated writing\thelper program-writer")
+            self.assertEqual(output.count("rows_left_out"), 1)
+            self.assertNotIn("Alpha", "\n".join(lines[1:]))
+            written = output_file.read_text(encoding="utf-8")
+            self.assertNotIn("Alpha", written)
+            self.assertEqual(len(written.splitlines()), 5)
+            # FrontierCode-AA 2.0 without Alpha: best Beta high 0.500; spread sqrt(0.5 * 0.5 / 132) = 0.0435194; half width 0.6744898 * 0.0435194 = 0.0293534; equal from 0.4706466. Beta low (0.480) is equal (margin +0.00935), Gamma high (0.400) is not.
+            self.assertIn("best_row\tSimulated Beta high\tscore 0.500\tspread 0.0435\thalf_width 0.0294\tequal_from 0.4706\tcost_per_task $6.000\nequal_rows\t2\tSimulated Beta low 0.480 $2.000; Simulated Beta high 0.500 $6.000\ncheapest_equal_row\tSimulated Beta low\tscore 0.480\tcost_per_task $2.000\nat_the_edge\tnone\nmain_row\tSimulated Beta high\tscore 0.500\tequal_to_best yes\tcost_per_task $6.000\n", output)
+            # AA-Briefcase Elo without Alpha: best Beta high 1700.0; spread 10 / 1.9599640 = 5.1021346; half width 3.4413375; equal from 1696.5586625. Beta low (1697.0) is equal (margin +0.44134, more than the step 0.1, so not at the edge).
+            self.assertIn("best_row\tSimulated Beta high\tscore 1700.0\tspread 5.1021\thalf_width 3.4413\tequal_from 1696.5587\tcost_per_task $20.000\nequal_rows\t2\tSimulated Beta low 1697.0 $8.000; Simulated Beta high 1700.0 $20.000\ncheapest_equal_row\tSimulated Beta low\tscore 1697.0\tcost_per_task $8.000\nat_the_edge\tnone\n", output)
+            # made_up_points without Alpha: best Beta high 78.0, spread 4.0; half width 0.6744898 * 4 = 2.6979590; equal from 75.3020410. Gamma high (70.0) is not equal.
+            self.assertIn("best_row\tSimulated Beta high\tscore 78.0\tspread 4.0000\thalf_width 2.6980\tequal_from 75.3020\tcost_per_task $5.000\nequal_rows\t1\tSimulated Beta high 78.0 $5.000\n", output)
+            # CritPt + HLE-Diamond without Alpha: Beta high has the highest share on both, so it has the highest mean of standard scores.
+            self.assertIn("evaluations\tCritPt v2 (hard subset) + HLE-Diamond\tunit of the score: mean of standard scores\nsettings\tlevel 0.5\tz 0.6745\tspread tasks\taround best\nbest_row\tSimulated Beta high\t", output)
+            # With Alpha, the same command without the option chooses Alpha: FrontierCode best Alpha high 0.600; spread sqrt(0.6 * 0.4 / 132) = 0.0426401; equal from 0.6 - 0.0287603 = 0.5712397, so Alpha low (0.550) is not equal.
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--main-model", "Simulated Beta", "--main-effort", "high"))
+            self.assertEqual((code, errors), (0, ""))
+            self.assertIn("best_row\tSimulated Alpha high\tscore 0.600\tspread 0.0426\thalf_width 0.0288\tequal_from 0.5712\tcost_per_task $10.000\nequal_rows\t1\tSimulated Alpha high 0.600 $10.000\n", output)
+            self.assertNotIn("rows_left_out", output)
+
+    def test_two_models_left_out(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table, elo, other, kinds = self.files(folder)
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Gamma", "--leave-out-model", "Simulated Alpha", "--main-model", "Simulated Beta", "--main-effort", "low"))
+            self.assertEqual((code, errors), (0, ""))
+            lines = output.splitlines()
+            # one line per model, in the order of the call; Gamma has 1 line in the table of other evaluations, Alpha 3.
+            self.assertEqual(lines[:2], ["rows_left_out\tSimulated Gamma\ttable_of_models 2\telo_intervals 2\tother_evaluations 1", "rows_left_out\tSimulated Alpha\ttable_of_models 2\telo_intervals 2\tother_evaluations 3"])
+            self.assertEqual(output.count("rows_left_out"), 2)
+            self.assertNotIn("Gamma", "\n".join(lines[2:]))
+            self.assertNotIn("Alpha", "\n".join(lines[2:]))
+            self.assertEqual(output.count("kind\t"), 4)
+            self.assertIn("equal_rows\t2\tSimulated Beta low 0.480 $2.000; Simulated Beta high 0.500 $6.000\n", output)
+            self.assertIn("equal_rows\t1\tSimulated Beta high 78.0 $5.000\n", output)
+
+    def test_the_counts_when_a_table_is_not_given_or_lacks_the_model(self):
+        with tempfile.TemporaryDirectory() as folder:
+            # the kinds file names FrontierCode alone, which needs neither the table of Elo intervals nor the table of other evaluations.
+            table, elo, other, kinds = self.files(folder, elo_lines=lines_without(SIMULATED_ELO_LINES, ["Simulated Gamma"], 0), kinds=[["simulated writing", "frontiercode_2_0", "program-writer"]])
+            code, output, errors = run(["kinds", "--table", str(table), "--kinds", str(kinds), "--leave-out-model", "Simulated Alpha"])
+            self.assertEqual((code, errors), (0, ""))
+            self.assertEqual(output.splitlines()[0], "rows_left_out\tSimulated Alpha\ttable_of_models 2\telo_intervals not given\tother_evaluations not given")
+            code, output, errors = run(["kinds", "--table", str(table), "--kinds", str(kinds), "--other-evaluations", str(other), "--leave-out-model", "Simulated Alpha"])
+            self.assertEqual((code, errors), (0, ""))
+            self.assertEqual(output.splitlines()[0], "rows_left_out\tSimulated Alpha\ttable_of_models 2\telo_intervals not given\tother_evaluations 3")
+            # the Elo table holds no line of Gamma: 0 rows are left out of it.
+            code, output, errors = run(["kinds", "--table", str(table), "--kinds", str(kinds), "--elo-intervals", str(elo), "--other-evaluations", str(other), "--leave-out-model", "Simulated Gamma"])
+            self.assertEqual((code, errors), (0, ""))
+            self.assertEqual(output.splitlines()[0], "rows_left_out\tSimulated Gamma\ttable_of_models 2\telo_intervals 0\tother_evaluations 1")
+
+    def test_the_result_equals_that_of_tables_filtered_by_hand(self):
+        for models in (["Simulated Alpha"], ["Simulated Gamma", "Simulated Alpha"], ["Simulated Beta"]):
+            main_model = next(name for name in ("Simulated Beta", "Simulated Gamma") if name not in models)
+            for settings in ([], ["--spread", "attempts", "--around", "difference", "--level", "0.8"]):
+                with self.subTest(models=models, settings=settings), tempfile.TemporaryDirectory() as folder:
+                    full = self.files(Path(folder) / "full")
+                    by_hand = self.files(Path(folder) / "by hand", lines_without(SIMULATED_MODEL_LINES, models, 0), lines_without(SIMULATED_ELO_LINES, models, 0), lines_without(SIMULATED_OTHER_LINES, models, 3))
+                    output_full, output_by_hand = Path(folder) / "full" / "result.tsv", Path(folder) / "by hand" / "result.tsv"
+                    left_out = [part for model in models for part in ("--leave-out-model", model)]
+                    main = ["--main-model", main_model, "--main-effort", "high"]
+                    code, output, errors = run(self.arguments(*full, *left_out, *main, *settings, "--output", str(output_full)))
+                    code_by_hand, printed_by_hand, errors_by_hand = run(self.arguments(*by_hand, *main, *settings, "--output", str(output_by_hand)))
+                    self.assertEqual((code, errors, code_by_hand, errors_by_hand), (0, "", 0, ""))
+                    self.assertEqual(output_full.read_bytes(), output_by_hand.read_bytes())
+                    lines = output.splitlines(keepends=True)
+                    self.assertEqual([line.split("\t")[:2] for line in lines[:len(models)]], [["rows_left_out", model] for model in models])
+                    self.assertEqual("".join(lines[len(models):]), printed_by_hand)
+
+    def test_rows_of_a_model_left_out_are_not_read(self):
+        # A line of Alpha that the program cannot use stops the program without the option; with the option it is dropped before it is read, as from a table filtered by hand.
+        broken_elo = [list(line) for line in SIMULATED_ELO_LINES]
+        broken_elo[1][3] = "0"
+        broken_other = [list(line) for line in SIMULATED_OTHER_LINES]
+        broken_other[4][6] = ""
+        for elo_lines, other_lines, reason in ((broken_elo, SIMULATED_OTHER_LINES, "stopped\tthe table of Elo intervals has a distance that is not positive for Simulated Alpha low\n"), (SIMULATED_ELO_LINES, broken_other, "stopped\tthe spread of Simulated Alpha low on the evaluation only_alpha_points is empty\n")):
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as folder:
+                table, elo, other, kinds = self.files(folder, elo_lines=elo_lines, other_lines=other_lines)
+                self.assertEqual(run(self.arguments(table, elo, other, kinds)), (2, "", reason))
+                code, output, errors = run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Alpha"))
+                self.assertEqual((code, errors), (0, ""))
+                by_hand = self.files(Path(folder) / "by hand", lines_without(SIMULATED_MODEL_LINES, ["Simulated Alpha"], 0), lines_without(elo_lines, ["Simulated Alpha"], 0), lines_without(other_lines, ["Simulated Alpha"], 3))
+                self.assertEqual(output.split("\n", 1)[1], run(self.arguments(*by_hand))[1])
+
+    def test_refusals(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table, elo, other, kinds = self.files(folder)
+            output_file = Path(folder) / "result.tsv"
+            unknown = "stopped\tthe table of models has no row of the model to leave out: "
+            for more, error in (
+                (["--leave-out-model", "Simulated Delta"], unknown + "Simulated Delta\n"),
+                (["--leave-out-model", "simulated alpha"], unknown + "simulated alpha\n"),
+                (["--leave-out-model", "Simulated Alpha "], unknown + "Simulated Alpha \n"),
+                (["--leave-out-model", "Simulated Alpha", "--leave-out-model", "Simulated Delta", "--leave-out-model", "Simulated Epsilon"], unknown + "Simulated Delta; Simulated Epsilon\n"),
+                (["--leave-out-model", "Simulated Beta", "--main-model", "Simulated Beta", "--main-effort", "high"], "stopped\t--main-model names a model that --leave-out-model leaves out: Simulated Beta\n"),
+                (["--leave-out-model", "Simulated Alpha", "--leave-out-model", "Simulated Beta", "--main-model", "Simulated Alpha", "--main-effort", "low"], "stopped\t--main-model names a model that --leave-out-model leaves out: Simulated Alpha\n"),
+                (["--leave-out-model", "Simulated Alpha", "--leave-out-model", "Simulated Alpha"], "stopped\t--leave-out-model names a model twice: Simulated Alpha\n"),
+                (["--leave-out-model", "Simulated Alpha", "--leave-out-model", "Simulated Beta", "--leave-out-model", "Simulated Gamma"], "stopped\tno row of the table of models is kept once the models are left out\n"),
+            ):
+                with self.subTest(more=more):
+                    self.assertEqual(run(self.arguments(table, elo, other, kinds, *more, "--output", str(output_file))), (2, "", error))
+                    self.assertFalse(output_file.exists())
+            # a kind that names an evaluation of the table of other evaluations whose rows are all rows of the models left out; the name stands with spaces around it, which names_of_text strips, and so does this check.
+            write_table(kinds, ["kind_of_work", "evaluations", "helper"], SIMULATED_KINDS + [["simulated alpha work", " only_alpha_points ", "none"]])
+            self.assertEqual(run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Alpha", "--output", str(output_file))), (2, "", "stopped\tevery row of the evaluation only_alpha_points of the table of other evaluations is a row of a model left out, and the kinds file names that evaluation\n"))
+            self.assertFalse(output_file.exists())
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Gamma"))
+            self.assertEqual((code, errors), (0, ""))
+            self.assertIn("equal_rows\t1\tSimulated Alpha high 60.0 $1.000\n", output)
+            # an output file that exists: nothing is printed, also not the line rows_left_out, and the file keeps its bytes.
+            write_table(kinds, ["kind_of_work", "evaluations", "helper"], SIMULATED_KINDS)
+            output_file.write_bytes(b"an earlier file\n")
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--leave-out-model", "Simulated Alpha", "--output", str(output_file)))
+            self.assertEqual((code, output), (2, ""))
+            self.assertIn("does not overwrite", errors)
+            self.assertEqual(output_file.read_bytes(), b"an earlier file\n")
+
+    def test_without_the_option_the_output_is_that_of_the_unchanged_program(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table, elo, other, kinds = self.files(folder)
+            output_file = Path(folder) / "result.tsv"
+            code, output, errors = run(self.arguments(table, elo, other, kinds, "--main-model", "Simulated Beta", "--main-effort", "high", "--output", str(output_file)))
+            self.assertEqual((code, errors), (0, ""))
+            self.assertEqual(output, UNCHANGED_PROGRAM_PRINTED)
+            self.assertEqual(output_file.read_bytes(), UNCHANGED_PROGRAM_TABLE.encode("utf-8"))
+
+    def test_the_option_belongs_to_the_command_kinds_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table, _elo, _other, _kinds = self.files(folder)
+            for arguments in (["evaluations", "frontiercode_2_0", "--table", str(table), "--leave-out-model", "Simulated Alpha"], ["names", "--leave-out-model", "Simulated Alpha"]):
+                with self.subTest(arguments=arguments[0]), self.assertRaises(SystemExit) as stopped:
+                    run(arguments)
+                self.assertEqual(stopped.exception.code, 2)
 
 
 if __name__ == "__main__":
