@@ -1,0 +1,1807 @@
+"""Scores the Stage 6 locked-test results in comparable terms and quantifies small-sample confidence in the student's guesses, student-selected measures and model (reads tracked aggregate result files and two dictionary tables of the tracked Stage 5 report; writes one JSON summary, one Markdown report of the AI and two figures).
+
+Written on 2026-12-20 by Claude Fable 5.2 (main conversation in Claude Code) at the student's orders of that day ("Find out how to score the models with metrics that are as comparable as possible given the results. Honestly state when model measures of performance or accuracy cannot be compared." and "score or at least check how correct my guesses and model for how to predict monthly highest and lowest prices was, then to quantify the confidence I may have in the final results"). The student also ordered: assume the model scoring and implementation were correct until evidence shows otherwise. So this program re-scores nothing and opens no price, no company identifier and no model file. It reads only aggregate files that are tracked in git under `Data pipeline/Replication snapshots/`: the seven scored Stage 6 step summaries (S1 to S4, S6 to S8), the S5 summary (the models refitted to 2022-12), the roster lock (the models frozen at 2018-12), the open Q1_18 cross-validation comparison, the Stage 5 summary that holds the pre-test thresholds, and the tracked copy of the opening ledger. From the tracked Stage 5 report in `Data analysis/` it copies, unchanged, the rows of two dictionary tables (the input features; the roster entries), so that its own report can be read alone; it takes no number from that report.
+
+What the program adds to the saved results (every choice below is the AI's unless a line says it was fixed before the test):
+
+1. Model and input inventory. One line per frozen model (entry, view, training cutoff) with its input features, parameter count, chosen hyperparameters and the spread of its predictions on its own training rows. A model whose predictions have a standard deviation below `CONSTANT_PREDICTION_SD_TOL` for both outputs on its training rows is flagged as a constant predictor: such a model does not use its inputs, so its test score says nothing about those inputs.
+
+2. Comparable scores. The course's score is the mean log10 probability density, first per company, then weighted over companies by inverse draw probability. Raw scores of different evaluation sets are not comparable (the rows differ, and so does the score of a reference that uses no measure). The comparable quantity is the paired difference to a reference on identical rows: `gain = score(model) - score(reference)`, in log10 units per company-month; `10**gain` is the factor on the geometric-mean probability density. Two references exist: `null_ref` (constant centre, same spread model as the candidate: under the primary head that spread uses last month's price range and the company's size) and the intercept-only null (constant centre and constant spread: no price information anywhere).
+
+3. Small-sample inference (the saved results use the normal distribution on `max(SE_company, SE_time_block)`). Here each standard error gets Student-t reference with its own degrees of freedom, and the less certain of the two is reported. Company SE: df = effective number of terms in the weighted variance estimate minus 1, where the effective number is `min(Kish n_eff, two-class Satterthwaite)`; the two-class Satterthwaite number `(sum a_i^2)^2 / sum a_i^4` takes every Taiwan company at one common weight and every US company at another, the US share of the weight being solved from the saved pooled, Taiwan and US scores. Time-block SE: it is the standard error of the mean of B block-level differences (B = 5), so df = B - 1 = 4. Reported per comparison: the 95% interval (the wider of the two), the one-sided confidence that the true gain is above zero and above the pre-test smallest gain worth collecting (the value closer to 50% of the two), and the smallest true gain that a one-sided 5% test would have detected with 80% probability (noncentral t; the larger of the two). For a cell with both markets the exact Satterthwaite number `tr(Q)^2 / tr(Q^2)` of the variance estimator under two weight classes with one common variance (`exact_df_of_weighted_variance`) is reported beside the degrees of freedom used, as a cross-check only.
+
+4. Verdicts and multiplicity. "Gain shown" needs a one-sided 95% lower bound above zero and survival of Benjamini-Hochberg at 5% inside the stated family of comparisons (Benjamini-Yekutieli is reported beside it; exact `fractions.Fraction` comparisons); a lower bound above zero that does not survive is "Exploratory signal (unadjusted)". "No gain worth collecting" needs a one-sided 95% upper bound below the pre-test smallest gain worth collecting. Everything else is "Cannot tell". A Kish effective company count below 30 carries the label "not established for the frame".
+
+5. The course's two-story comparison (the method of the student's own notebook, cells 27 to 34, in general form): story "no gain" puts the test gain at Normal(0, SE_test^2); story "gain as in training" puts it at Normal(gain_training, SE_training^2 + SE_test^2); the gap of the two log10 densities at the observed test gain says which story the test favours, and the smallest gap any test result could have given says how much the test could have favoured "no gain" at all.
+
+6. Failure months. For a model and its reference, a month counts as a failure month when the model's company-weighted score of that month is below the reference's. The share of failure months is compared with the student's guess of 10% or less, with a Wilson interval on a sample size reduced for serial dependence of the monthly indicator. This reading of "failure month" is the AI's proposal; the student decides whether it is the right one.
+
+7. The saved winner tables. For every evaluation set: the entry that the rule fixed before the test selected, and the saved paired differences between the candidates of one table (for example the entries that use no past prices, compared with each other), with the inference of item 3.
+
+Bounds: every input is one JSON or TSV file of at most `MAX_INPUT_BYTES` bytes, read once; no array grows with anything but the number of saved results (a few hundred) and months (at most a few hundred). Functions that compute are pure; the clock, the disk and matplotlib are touched only in `main`, `default_paths`, `read_bounded`, `load_inputs`, `write_text_guarded` and `write_figures`.
+
+Run: `python -I -B "Data pipeline/stages/stage6_guess_scoring_and_confidence.py"` from the project folder or anywhere (paths are found from this file). `--check` recomputes and compares with the saved JSON without writing. An existing output with other content is replaced only with `--overwrite`.
+"""
+import argparse
+import datetime
+import hashlib
+import io
+import json
+import math
+import os
+import re
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+PRIMARY_HEAD = "het_locked_d4c_uses_lag1_w_in_scale_only"
+COMPANION_HEAD = "homo_no_lag"
+HEADS = (PRIMARY_HEAD, COMPANION_HEAD)
+HEAD_PLAIN = {
+    PRIMARY_HEAD: "primary spread model (spread uses last month's price range and company size)",
+    COMPANION_HEAD: "constant spread (the spread uses no price information)",
+}
+STEP_SUMMARY_FILES = (
+    ("S1_OPEN_Q2_18", "stage6_sequenced_S1_OPEN_Q2_18_summary.json"),
+    ("S2_OPEN_Q4_18", "stage6_sequenced_S2_OPEN_Q4_18_summary.json"),
+    ("S3_OPEN_Q3_18", "stage6_sequenced_S3_OPEN_Q3_18_summary.json"),
+    ("S4_SCORE_2018_MODELS_ON_2023_ONWARD", "stage6_sequenced_S4_SCORE_2018_MODELS_ON_2023_ONWARD_summary.json"),
+    ("S6_OPEN_Q2_22", "stage6_sequenced_S6_OPEN_Q2_22_summary.json"),
+    ("S7_OPEN_Q4_22", "stage6_sequenced_S7_OPEN_Q4_22_summary.json"),
+    ("S8_OPEN_Q3_22", "stage6_sequenced_S8_OPEN_Q3_22_summary.json"),
+)
+BASE_STEPS = ("S1_OPEN_Q2_18", "S2_OPEN_Q4_18", "S3_OPEN_Q3_18", "S6_OPEN_Q2_22", "S7_OPEN_Q4_22", "S8_OPEN_Q3_22")
+SLICE_STEP = "S4_SCORE_2018_MODELS_ON_2023_ONWARD"
+S5_FILE = "stage6_sequenced_S5_OPEN_Q1_22_AND_FIT_2022_VARIANTS_summary.json"
+LOCK_FILE = "stage6_roster_lock_v1.json"
+Q1_18_FILE = "stage5_q1_18_model_comparison_summary.json"
+STAGE5_FILE = "stage5_evaluate_value_summary.json"
+LEDGER_FILE = "opening_ledger.tsv"
+STAGE5_REPORT_NAME = "Stage5_Q1_18_Feature_Assessment_and_Stage6_Test_Roster.md"
+STAGE5_FEATURE_DICTIONARY_HEADING = "### 2.0 Plain-English Feature Dictionary"
+STAGE5_MODEL_DICTIONARY_HEADING = "### 3.0 Plain-English Model & Workspace Dictionary"
+PRIMARY_SUBSETS = ("tw_test_a", "open_train")
+FIXED8 = "cell46::joint_tw_us_primary::cell46_tanh_128"
+FIXED14 = "cell46::us_adapted_primary::cell46_tanh_128"
+STUDENT_FIXED_ENTRIES = (FIXED8, FIXED14)
+ENTRY_PLAIN = {
+    FIXED8: "Student's network, student's 8 fixed measures (Taiwan + US)",
+    FIXED14: "Student's network, student's 14 fixed measures (US only)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128": "Student's network, auto-selected non-price measures (Taiwan + US)",
+    "cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128": "Student's network, auto-selected non-price measures (US only)",
+    "cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128": "Student's network, auto-selected inputs incl. past prices (Taiwan + US)",
+    "cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128": "Student's network, auto-selected inputs incl. past prices (US only)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_gated_linear": "AI gated linear model, auto-selected non-price measures (Taiwan + US)",
+    "ai_seq::pooled_all_causal_shared::fs_causal_residual_gru": "AI recurrent model (GRU), inputs incl. past prices (Taiwan + US)",
+    "ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge": "AI smoothed linear model (EWMA ridge), inputs incl. past prices (Taiwan + US)",
+    "ai_seq::us_sec_all_causal::fs_causal_ewma_ridge": "AI smoothed linear model (EWMA ridge), inputs incl. past prices (US only)",
+}
+ENTRY_SHORT = {
+    FIXED8: "Student's network + 8 fixed measures",
+    FIXED14: "Student's network + 14 fixed measures (US)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128": "Student's network + auto-selected non-price measures",
+    "cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128": "Student's network + auto-selected non-price (US)",
+    "cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128": "Student's network + auto-selected inputs incl. past prices",
+    "cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128": "Student's network + auto-selected incl. past prices (US)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_gated_linear": "AI gated linear + auto-selected non-price measures",
+    "ai_seq::pooled_all_causal_shared::fs_causal_residual_gru": "AI recurrent model (GRU) incl. past prices",
+    "ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge": "AI smoothed linear model incl. past prices",
+    "ai_seq::us_sec_all_causal::fs_causal_ewma_ridge": "AI smoothed linear model incl. past prices (US)",
+}
+ENTRY_FIGURE_LABEL = {
+    FIXED8: "Student's network,\n8 fixed measures",
+    FIXED14: "Student's network,\n14 fixed measures (US)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128": "Student's network,\nselector's non-price measures",
+    "cell46_bp::us_sec_non_price::bp_fs_cell46_tanh_128": "Student's network,\nselector's non-price measures (US)",
+    "cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128": "Student's network,\nselector's inputs incl. past prices",
+    "cell46_bp::us_sec_all_causal::bp_fs_cell46_tanh_128": "Student's network,\nselector's inputs incl. past prices (US)",
+    "cell46_bp::pooled_non_price_shared::bp_fs_gated_linear": "AI gated linear model,\nselector's non-price measures",
+    "ai_seq::pooled_all_causal_shared::fs_causal_residual_gru": "AI recurrent model (GRU),\nincl. past prices",
+    "ai_seq::pooled_all_causal_shared::fs_causal_ewma_ridge": "AI smoothed linear model,\nincl. past prices",
+    "ai_seq::us_sec_all_causal::fs_causal_ewma_ridge": "AI smoothed linear model,\nincl. past prices (US)",
+}
+FEATURE_PLAIN = {
+    "imf_real_gdp_growth": "real (inflation-adjusted) GDP growth of the home economy, % per year (annual, IMF)",
+    "home_m2_12m_pct": "12-month growth of the home economy's broad money supply M2, %",
+    "home_cb_balance_sheet_12m_pct": "12-month growth of the home central bank's balance sheet, %",
+    "imf_gov_revenue_gdp": "general government revenue, % of GDP (annual, IMF)",
+    "imf_gov_balance_gdp": "general government surplus (+) or deficit (-), % of GDP (annual, IMF)",
+    "imf_gov_debt_gdp": "general government gross debt, % of GDP (annual, IMF)",
+    "imf_current_account_gdp": "current-account balance, % of GDP (annual, IMF)",
+    "share_issuance_12m": "12-month log change of the company's shares outstanding (issuance +, buybacks -)",
+    "us_rdpi_12m_pct": "12-month growth of US real disposable personal income, %",
+    "operating_margin": "operating income / revenue, trailing 12 months",
+    "gross_profitability": "gross profit / total assets, trailing 12 months",
+    "debt_to_assets": "total debt / total assets",
+    "net_debt_to_assets": "(total debt - cash) / total assets",
+    "cash_to_assets": "cash and equivalents / total assets",
+    "lag1_w_gap": "the company's own price range of the previous month, ln(high/low) (a past-price input)",
+    "lag1_m_direction": "the company's own `m` of the previous month: where its price range lay relative to the close before (a past-price input)",
+    "wg_svar": "US stock-market variance of daily returns in the month (computed from market prices)",
+    "wg_baa_aaa_spread": "Baa minus Aaa corporate bond yield spread, percentage points",
+    "epu_global_index": "global economic policy uncertainty index (news based)",
+    "ecb_ciss_monthly": "ECB composite indicator of systemic financial stress, 0 to 1",
+    "home_10y_yield": "10-year government bond yield of the home economy, %",
+    "earnings_yield": "trailing 12-month earnings / price (contains the price)",
+    "trailing_12m_div_yield": "trailing 12-month dividends / price (contains the price)",
+    "book_to_market": "book equity / market value (contains the price)",
+    "real_2025_usd_dollar_volume": "the month's traded value (dollar volume) in constant 2025 US dollars (contains the price)",
+    "roa": "net income / total assets",
+    "roe": "net income / equity",
+    "asset_growth_12m": "12-month growth of total assets",
+    "debt_ex_op_lease_to_assets_ex_rou": "debt without operating leases / assets without lease assets",
+}
+SET_KIND_PLAIN = {
+    "Q2": "new companies, same years as the training data",
+    "Q4": "new companies, later years",
+    "Q3": "training companies, later years",
+}
+MAX_INPUT_BYTES = 64 * 1024 * 1024
+CONSTANT_PREDICTION_SD_TOL = 1e-6
+ARITHMETIC_TOL = 1e-9
+N_EFF_MIN_FOR_FRAME = 30.0
+GUESSED_MAX_FAILURE_SHARE = 0.10
+ALPHA_ONE_SIDED = 0.05
+POWER_FOR_DETECTABLE_GAIN = 0.80
+FDR_LEVEL = Fraction(1, 20)
+SCHEMA_VERSION = "stage6_guess_scoring_and_confidence_v1"
+OUT_JSON_NAME = "stage6_guess_scoring_and_confidence_summary.json"
+OUT_REPORT_NAME = "Stage6_Guess_Scoring_and_Confidence_Report_by_Claude.md"
+FIGURE_1_NAME = "figure_1_gain_over_reference_on_new_companies_after_2018.png"
+FIGURE_2_NAME = "figure_2_monthly_gain_of_the_8_fixed_measures.png"
+
+
+class InputTooLargeError(RuntimeError):
+    """An input file is larger than `MAX_INPUT_BYTES`; the program refuses to load it."""
+
+
+class OutputExistsError(RuntimeError):
+    """An output file exists with other content and `--overwrite` was not given."""
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Pure statistics
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _stats():
+    """Imports scipy.stats and scipy.optimize lazily so that importing this module stays cheap. Returns (stats, optimize)."""
+    from scipy import optimize, stats
+    return stats, optimize
+
+
+def us_weight_share_from_subgroup_scores(pooled_score, tw_score, us_score, min_gap=1e-6):
+    """Solves the share u of the total company weight that lies on US companies from `pooled = u * us + (1 - u) * tw`. Returns None when the Taiwan and US scores are closer than `min_gap` (the equation cannot be solved then) or when any input is missing. Pure."""
+    if pooled_score is None or tw_score is None or us_score is None:
+        return None
+    gap = float(us_score) - float(tw_score)
+    if abs(gap) < min_gap:
+        return None
+    return (float(pooled_score) - float(tw_score)) / gap
+
+
+def satterthwaite_terms_two_class(n_tw, n_us, share_us):
+    """Effective number of terms `(sum a_i^2)^2 / sum a_i^4` of the weighted variance estimate `sum a_i^2 (d_i - d_bar)^2` when every one of `n_tw` Taiwan companies has normalized weight `(1 - share_us) / n_tw` and every one of `n_us` US companies has `share_us / n_us`. With equal weights over n companies it returns n. Pure."""
+    n_tw = int(n_tw)
+    n_us = int(n_us)
+    if n_tw <= 0 and n_us <= 0:
+        raise ValueError("no companies")
+    sum_a2 = 0.0
+    sum_a4 = 0.0
+    if n_us > 0:
+        a = float(share_us) / n_us if n_tw > 0 else 1.0 / n_us
+        sum_a2 += n_us * a ** 2
+        sum_a4 += n_us * a ** 4
+    if n_tw > 0:
+        a = (1.0 - float(share_us)) / n_tw if n_us > 0 else 1.0 / n_tw
+        sum_a2 += n_tw * a ** 2
+        sum_a4 += n_tw * a ** 4
+    return (sum_a2 ** 2) / sum_a4
+
+
+def kish_two_class(n_tw, n_us, share_us):
+    """Kish effective company count `1 / sum a_i^2` under the same two-class weights as `satterthwaite_terms_two_class`. Used only to show how far the two-class picture is from the saved Kish count. Pure."""
+    n_tw = int(n_tw)
+    n_us = int(n_us)
+    sum_a2 = 0.0
+    if n_us > 0:
+        a = float(share_us) / n_us if n_tw > 0 else 1.0 / n_us
+        sum_a2 += n_us * a ** 2
+    if n_tw > 0:
+        a = (1.0 - float(share_us)) / n_tw if n_us > 0 else 1.0 / n_tw
+        sum_a2 += n_tw * a ** 2
+    return 1.0 / sum_a2
+
+
+def company_degrees_of_freedom(n_tw, n_us, n_eff_kish, share_us):
+    """Degrees of freedom for the Student-t reference of the company standard error: `min(Kish n_eff, two-class Satterthwaite terms) - 1` when both markets are present and the US weight share is known and inside (0, 1); otherwise `Kish n_eff - 1`. Never below 1. Returns (df, basis text). Pure."""
+    n_eff_kish = float(n_eff_kish)
+    if int(n_tw) > 0 and int(n_us) > 0 and share_us is not None and 0.0 < float(share_us) < 1.0:
+        terms = min(n_eff_kish, satterthwaite_terms_two_class(n_tw, n_us, share_us))
+        basis = "min(Kish n_eff, two-class Satterthwaite terms) - 1"
+    else:
+        terms = n_eff_kish
+        basis = "Kish n_eff - 1"
+    return max(1.0, terms - 1.0), basis
+
+
+def exact_df_of_weighted_variance(classes):
+    """Exact Satterthwaite degrees of freedom `2 E[V]^2 / Var[V]` of the variance estimator `V = c * sum a_i^2 (d_i - d_bar)^2` with `d_bar = sum a_i d_i`, for independent normal `d_i` that share one variance, when the weights fall into classes: `classes` is a list of (number of observations, weight of each observation) and the weights must sum to 1. `V = c e'Qe` with `Q = B'DB`, `B = I - 1a'`, `D = diag(a_i^2)`, so the number is `tr(Q)^2 / tr(Q^2)` with `tr(Q) = sum_i a_i^2 (1 - 2 a_i + s2)`, `tr(Q^2) = sum_ij a_i^2 a_j^2 (delta_ij - a_i - a_j + s2)^2` and `s2 = sum_i a_i^2`; both traces are summed class by class, so the cost does not grow with the number of observations. With n equal weights it returns n - 1; with one observation it returns 0. It is reported beside `company_degrees_of_freedom` as a cross-check and is not used for the intervals. Pure."""
+    cls = [(int(n), float(a)) for n, a in classes if int(n) > 0]
+    if not cls:
+        raise ValueError("no observations")
+    if abs(sum(n * a for n, a in cls) - 1.0) > 1e-9:
+        raise ValueError("the weights must sum to 1")
+    s2 = sum(n * a * a for n, a in cls)
+    tr_q = sum(n * a * a * (1.0 - 2.0 * a + s2) for n, a in cls)
+    tr_q2 = 0.0
+    for k, (n_k, a_k) in enumerate(cls):
+        tr_q2 += n_k * a_k ** 4 * (1.0 - 2.0 * a_k + s2) ** 2
+        tr_q2 += n_k * (n_k - 1) * a_k ** 4 * (s2 - 2.0 * a_k) ** 2
+        for l, (n_l, a_l) in enumerate(cls):
+            if l != k:
+                tr_q2 += n_k * n_l * a_k ** 2 * a_l ** 2 * (s2 - a_k - a_l) ** 2
+    if not (tr_q2 > 0.0):
+        return 0.0
+    return (tr_q ** 2) / tr_q2
+
+
+def minimal_detectable_gain(se, df, alpha=ALPHA_ONE_SIDED, power=POWER_FOR_DETECTABLE_GAIN):
+    """Smallest true gain that a one-sided level-`alpha` Student-t test with `df` degrees of freedom and standard error `se` detects with probability `power` (noncentral t). Returns None when `se` is not positive. Pure."""
+    if se is None or not (se > 0) or not (df > 0):
+        return None
+    stats, optimize = _stats()
+    t_crit = float(stats.t.ppf(1.0 - alpha, df))
+
+    def gap(nc):
+        return float(stats.nct.sf(t_crit, df, nc)) - power
+
+    nc = optimize.brentq(gap, 0.0, 60.0, xtol=1e-10)
+    return float(nc) * float(se)
+
+
+def _closest_to_half(values):
+    """Returns the value closest to 0.5 among the non-missing values, or None. Pure."""
+    present = [v for v in values if v is not None]
+    if not present:
+        return None
+    return min(present, key=lambda v: abs(v - 0.5))
+
+
+def small_sample_inference(delta, se_company, df_company, se_time_block, n_time_blocks, delta_min):
+    """Student-t inference for one paired gain `delta` that has a company standard error (reference t with `df_company`) and a time-block standard error (reference t with `n_time_blocks - 1`). The less certain of the two is reported for every quantity: confidences closest to 50%, the larger two-sided p, the wider interval, the larger smallest detectable gain. A standard error that is missing or not positive is left out; with none usable, every result is None. Pure.
+
+    Returned keys: `delta`, `factor_on_density` (10**delta), `df_company`, `df_time_block`, `t_company`, `t_time_block`, `conf_gain_above_zero` (one-sided), `conf_gain_above_delta_min`, `p_two_sided`, `p_one_sided_gain` (1 - conf_gain_above_zero), `ci95_low`, `ci95_high`, `lower_one_sided_95`, `upper_one_sided_95`, `binding_for_ci95` ("company" or "time_block"), `smallest_detectable_gain_80pct`, `normal_conf_gain_above_zero_as_saved_method` (normal reference on the larger standard error, the method of the saved results, for comparison)."""
+    stats, _ = _stats()
+    out = {"delta": float(delta), "factor_on_density": 10.0 ** float(delta), "df_company": None, "df_time_block": None, "t_company": None, "t_time_block": None, "conf_gain_above_zero": None, "conf_gain_above_delta_min": None, "p_two_sided": None, "p_one_sided_gain": None, "ci95_low": None, "ci95_high": None, "lower_one_sided_95": None, "upper_one_sided_95": None, "binding_for_ci95": None, "smallest_detectable_gain_80pct": None, "normal_conf_gain_above_zero_as_saved_method": None, "delta_min": None if delta_min is None else float(delta_min)}
+    methods = []
+    if se_company is not None and se_company > 0 and df_company is not None and df_company > 0:
+        methods.append(("company", float(se_company), float(df_company)))
+        out["df_company"] = float(df_company)
+        out["t_company"] = float(delta) / float(se_company)
+    if se_time_block is not None and se_time_block > 0 and n_time_blocks is not None and int(n_time_blocks) >= 2:
+        methods.append(("time_block", float(se_time_block), float(int(n_time_blocks) - 1)))
+        out["df_time_block"] = float(int(n_time_blocks) - 1)
+        out["t_time_block"] = float(delta) / float(se_time_block)
+    if not methods:
+        return out
+    conf0 = [float(stats.t.cdf(float(delta) / se, df)) for _, se, df in methods]
+    out["conf_gain_above_zero"] = _closest_to_half(conf0)
+    out["p_one_sided_gain"] = 1.0 - out["conf_gain_above_zero"]
+    if delta_min is not None:
+        confd = [float(stats.t.cdf((float(delta) - float(delta_min)) / se, df)) for _, se, df in methods]
+        out["conf_gain_above_delta_min"] = _closest_to_half(confd)
+    out["p_two_sided"] = max(float(2.0 * stats.t.sf(abs(float(delta)) / se, df)) for _, se, df in methods)
+    half95 = [(float(stats.t.ppf(0.975, df)) * se, name) for name, se, df in methods]
+    half90 = [float(stats.t.ppf(1.0 - ALPHA_ONE_SIDED, df)) * se for _, se, df in methods]
+    widest, binding = max(half95)
+    out["ci95_low"] = float(delta) - widest
+    out["ci95_high"] = float(delta) + widest
+    out["binding_for_ci95"] = binding
+    out["lower_one_sided_95"] = float(delta) - max(half90)
+    out["upper_one_sided_95"] = float(delta) + max(half90)
+    mdes = [minimal_detectable_gain(se, df) for _, se, df in methods]
+    out["smallest_detectable_gain_80pct"] = max(m for m in mdes if m is not None)
+    se_max = max(se for _, se, _ in methods)
+    out["normal_conf_gain_above_zero_as_saved_method"] = float(stats.norm.cdf(float(delta) / se_max))
+    return out
+
+
+def base_verdict(inference, delta_min):
+    """First step of the verdict, before multiplicity: "gain_candidate" (one-sided 95% lower bound above zero), "no_gain_worth_collecting" (one-sided 95% upper bound below `delta_min`), else "cannot_tell"; None when the bounds are missing. Also returns whether the upper bound is below zero (the model is worse than its reference at one-sided 95%, unadjusted). Pure."""
+    low = inference.get("lower_one_sided_95")
+    high = inference.get("upper_one_sided_95")
+    if low is None or high is None:
+        return None, False
+    if low > 0.0:
+        return "gain_candidate", False
+    if delta_min is not None and high < float(delta_min):
+        return "no_gain_worth_collecting", bool(high < 0.0)
+    return "cannot_tell", False
+
+
+def benjamini_hochberg_yekutieli(p_values, level=FDR_LEVEL):
+    """Step-up false-discovery control over the list `p_values` at `level`: Benjamini-Hochberg (threshold `rank / m * level`) and Benjamini-Yekutieli (the same threshold divided by `1 + 1/2 + ... + 1/m`, valid under any dependence). Every comparison is exact: each float p-value is converted to its exact `Fraction`. Returns (reject_bh list, reject_by list, info dict). Pure."""
+    m = len(p_values)
+    if m == 0:
+        return [], [], {"m": 0, "bh_largest_rank": 0, "by_largest_rank": 0, "bh_threshold_of_rank_1": None, "by_threshold_of_rank_1": None}
+    level = Fraction(level)
+    harmonic = sum(Fraction(1, k) for k in range(1, m + 1))
+    order = sorted(range(m), key=lambda i: (p_values[i], i))
+    bh_rank = 0
+    by_rank = 0
+    for rank, idx in enumerate(order, start=1):
+        p = Fraction(float(p_values[idx]))
+        if p <= Fraction(rank, m) * level:
+            bh_rank = rank
+        if p <= Fraction(rank, m) * level / harmonic:
+            by_rank = rank
+    reject_bh = [False] * m
+    reject_by = [False] * m
+    for rank, idx in enumerate(order, start=1):
+        reject_bh[idx] = rank <= bh_rank
+        reject_by[idx] = rank <= by_rank
+    info = {"m": m, "bh_largest_rank": bh_rank, "by_largest_rank": by_rank, "bh_threshold_of_rank_1": float(Fraction(1, m) * level), "by_threshold_of_rank_1": float(Fraction(1, m) * level / harmonic), "smallest_p": float(p_values[order[0]])}
+    return reject_bh, reject_by, info
+
+
+def two_story_gap(gain_test, se_test, gain_training, se_training):
+    """The course's two-story comparison in general form. Story "no gain": test gain ~ Normal(0, se_test^2). Story "gain as in training": test gain ~ Normal(gain_training, se_training^2 + se_test^2). Returns the two scores (log10 density at the observed test gain), their gap (story "gain as in training" minus story "no gain"; +1 means ten times as likely under "gain as in training"), the smallest gap any test gain could have produced (reached at `gain_at_smallest_gap`), the probability of "gain as in training" when both stories start equally likely, and the probability under "no gain" of a gap at least as large as the observed one. With `se_training == 0` the gap is unbounded below and those two derived values are None. Pure."""
+    stats, _ = _stats()
+    se_test = float(se_test)
+    se_training = float(se_training)
+    if not (se_test > 0):
+        raise ValueError("se_test must be positive")
+    var_no = se_test ** 2
+    var_eff = se_test ** 2 + se_training ** 2
+    ln10 = math.log(10.0)
+
+    def log10_normal(x, mean, var):
+        return (-0.5 * math.log(2.0 * math.pi * var) - (x - mean) ** 2 / (2.0 * var)) / ln10
+
+    score_no = log10_normal(float(gain_test), 0.0, var_no)
+    score_eff = log10_normal(float(gain_test), float(gain_training), var_eff)
+    gap = score_eff - score_no
+    out = {"score_no_gain": score_no, "score_gain_as_in_training": score_eff, "gap": gap, "likelihood_ratio": 10.0 ** gap, "prob_gain_as_in_training_if_equally_likely_before": 1.0 / (1.0 + 10.0 ** (-gap)), "smallest_possible_gap": None, "gain_at_smallest_gap": None, "prob_gap_at_least_observed_if_no_gain": None}
+    if se_training > 0:
+        d_star = -float(gain_training) * var_no / (var_eff - var_no)
+        gap_min = 0.5 * math.log10(var_no / var_eff) - float(gain_training) ** 2 / (2.0 * se_training ** 2 * ln10)
+        curvature = (1.0 / var_no - 1.0 / var_eff) / (2.0 * ln10)
+        h = math.sqrt(max(0.0, (gap - gap_min) / curvature))
+        out["smallest_possible_gap"] = gap_min
+        out["gain_at_smallest_gap"] = d_star
+        out["prob_gap_at_least_observed_if_no_gain"] = float(stats.norm.cdf((d_star - h) / se_test) + stats.norm.sf((d_star + h) / se_test))
+    return out
+
+
+def wilson_interval(share, n_eff, z=1.959963984540054):
+    """Wilson score interval for a share estimated from `n_eff` (possibly fractional) independent observations. Returns (low, high). Pure."""
+    if not (n_eff > 0):
+        return None, None
+    denom = 1.0 + z * z / n_eff
+    centre = (share + z * z / (2.0 * n_eff)) / denom
+    half = z * math.sqrt(share * (1.0 - share) / n_eff + z * z / (4.0 * n_eff * n_eff)) / denom
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def failure_month_share(model_month_scores, reference_month_scores, guessed_max_share=GUESSED_MAX_FAILURE_SHARE):
+    """Share of months in which the model's monthly score is below the reference's. Months where either value is missing are left out. The Wilson 95% interval uses `n_eff = n * (1 - r1) / (1 + r1)` when the lag-1 autocorrelation `r1` of the monthly failure indicator is positive (else n). `prob_at_least_this_many_if_guess_true` is the binomial probability of at least `floor(share * floor(n_eff))` failures in `floor(n_eff)` months when the true share equals `guessed_max_share`. Pure."""
+    stats, _ = _stats()
+    diffs = [float(a) - float(b) for a, b in zip(model_month_scores, reference_month_scores) if a is not None and b is not None]
+    n = len(diffs)
+    if n == 0:
+        return {"n_months": 0, "n_failure_months": 0, "share": None, "lag1_autocorrelation": None, "n_eff_months": None, "wilson95_low": None, "wilson95_high": None, "prob_at_least_this_many_if_guess_true": None, "mean_monthly_gain": None, "median_monthly_gain": None, "guessed_max_share": guessed_max_share}
+    ind = [1.0 if d < 0.0 else 0.0 for d in diffs]
+    k = int(sum(ind))
+    share = k / n
+    r1 = None
+    if n >= 3:
+        mean = share
+        var = sum((x - mean) ** 2 for x in ind)
+        if var > 0:
+            r1 = sum((ind[i] - mean) * (ind[i + 1] - mean) for i in range(n - 1)) / var
+    n_eff = float(n)
+    if r1 is not None and r1 > 0:
+        n_eff = max(2.0, n * (1.0 - r1) / (1.0 + r1))
+    low, high = wilson_interval(share, n_eff)
+    n_int = max(1, int(math.floor(n_eff)))
+    k_int = int(math.floor(share * n_int))
+    tail = float(stats.binom.sf(k_int - 1, n_int, guessed_max_share))
+    ordered = sorted(diffs)
+    median = ordered[n // 2] if n % 2 == 1 else 0.5 * (ordered[n // 2 - 1] + ordered[n // 2])
+    return {"n_months": n, "n_failure_months": k, "share": share, "lag1_autocorrelation": r1, "n_eff_months": n_eff, "wilson95_low": low, "wilson95_high": high, "prob_at_least_this_many_if_guess_true": tail, "mean_monthly_gain": sum(diffs) / n, "median_monthly_gain": median, "guessed_max_share": guessed_max_share}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Pure extraction from the loaded summaries
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _as_list(obj):
+    """Returns the values of a dict or the list itself. Pure."""
+    if isinstance(obj, dict):
+        return list(obj.values())
+    return list(obj or [])
+
+
+def set_kind_of(eval_label):
+    """Maps an evaluation label such as "Q4_18" or "Q4_18_rows_of_Q4_22" to its quadrant kind "Q2", "Q3" or "Q4". Pure."""
+    return str(eval_label)[:2]
+
+
+def extract_inventory(lock, s5_summary):
+    """One row per frozen model of the roster lock (2018-12) and of the S5 summary (2022-12): entry, view, cutoff, features, parameter count, training rows, chosen hyperparameters, spread of the predictions on the training rows and the constant-predictor flag. Pure."""
+    rows = []
+    for source in (lock, s5_summary):
+        for fp in _as_list(source.get("model_fingerprints")):
+            sd_m = fp.get("train_pred_m_sd")
+            sd_z = fp.get("train_pred_z_sd")
+            constant = bool(sd_m is not None and sd_z is not None and float(sd_m) < CONSTANT_PREDICTION_SD_TOL and float(sd_z) < CONSTANT_PREDICTION_SD_TOL)
+            rows.append({"entry_key": fp.get("entry_key"), "view": fp.get("view"), "train_cutoff_month": fp.get("train_cutoff_month"), "result_id": fp.get("result_id"), "features": list(fp.get("features") or []), "n_features": len(fp.get("features") or []), "n_params": fp.get("n_params"), "n_train_rows": fp.get("n_train_rows"), "student_t_df_for_m": fp.get("fixed_m_df"), "best_hparams": fp.get("best_hparams"), "inner_cv_kind": fp.get("inner_cv_kind"), "train_pred_m_sd": sd_m, "train_pred_z_sd": sd_z, "predictions_constant_on_training_rows": constant, "is_refit_variant": fp.get("is_refit_variant")})
+    rows.sort(key=lambda r: (str(r["entry_key"]), str(r["view"]), str(r["train_cutoff_month"])))
+    return rows
+
+
+def feature_changes_between_cutoffs(inventory):
+    """For every (entry, view) with a 2018-12 and a 2022-12 model: the features dropped and added by the refit. Pure."""
+    by_key = {}
+    for row in inventory:
+        by_key.setdefault((row["entry_key"], row["view"]), {})[row["train_cutoff_month"]] = row
+    out = []
+    for (entry, view), cut in sorted(by_key.items()):
+        if "2018-12" in cut and "2022-12" in cut:
+            old = cut["2018-12"]["features"]
+            new = cut["2022-12"]["features"]
+            out.append({"entry_key": entry, "view": view, "n_features_2018": len(old), "n_features_2022": len(new), "dropped": [f for f in old if f not in new], "added": [f for f in new if f not in old], "constant_2018": cut["2018-12"]["predictions_constant_on_training_rows"], "constant_2022": cut["2022-12"]["predictions_constant_on_training_rows"]})
+    return out
+
+
+def extract_result_records(step_id, summary):
+    """Flattens one scored step summary into one record per (result, scale head in `HEADS`). No value is changed. Pure."""
+    records = []
+    for res in summary.get("results") or []:
+        rs = res.get("result_scalars") or {}
+        pai = res.get("pai_secondary_diagnostics") or {}
+        w2w4 = pai.get("w2_w4_decomposed_and_directional") or {}
+        direction = w2w4.get("directional_m_gt_0") or {}
+        w1 = pai.get("w1_conditional_independence") or {}
+        for head in HEADS:
+            h = (res.get("scale_heads") or {}).get(head)
+            if not h:
+                continue
+            records.append({
+                "step_id": step_id, "model_cutoff": summary.get("model_cutoff"), "eval_label": res.get("eval_label"), "set_kind": set_kind_of(res.get("eval_label")), "view": res.get("view"), "tw_test_subset": res.get("tw_test_subset"), "group": res.get("group"), "side": res.get("side"),
+                "entry_key": res.get("entry_key"), "result_id": res.get("result_id"), "origin": res.get("origin"), "input_rule": res.get("input_rule"), "candidates_include_past_price_inputs": res.get("candidates_include_past_price_inputs"), "complexity_rank": res.get("complexity_rank"), "train_cutoff_month": res.get("train_cutoff_month"), "status": res.get("status"),
+                "n_companies": rs.get("n_companies"), "n_tw": rs.get("n_tw_companies"), "n_us": rs.get("n_us_companies"), "n_rows": rs.get("n_rows"), "n_eff_kish": rs.get("n_eff_kish_3a"), "n_params": rs.get("n_params"), "feature_count": rs.get("feature_count_slot"), "m_mae_pp": rs.get("m_mae_pp"), "m_rmse_pp": rs.get("m_rmse_pp"), "w_mae_pp": rs.get("w_mae_pp"),
+                "head": head, "ipw_score": h.get("ipw_score_option3a"), "ipw_m": h.get("ipw_m_score_option3a"), "ipw_w": h.get("ipw_w_score_option3a"), "null_ref": h.get("null_ref_ipw_score_option3a"), "intercept_null": h.get("intercept_only_null_ipw_score_option3a"),
+                "delta_vs_null_ref_head": h.get("delta_vs_null_ref"), "vs_null_ref": h.get("vs_null_ref_paired"), "vs_intercept": h.get("vs_intercept_only_null_paired"),
+                "subgroup_scores": h.get("subgroup_ipw_scores"), "subgroup_delta_vs_null_ref": h.get("subgroup_delta_vs_null_ref"), "coverage": h.get("calibration_pit"), "w_rmse_pp": h.get("w_rmse_pp"), "universe": h.get("entity_universe_sha256") or rs.get("entity_universe_sha256"), "month_series": h.get("month_series"),
+                "delta_m_part_vs_null_primary_head": w2w4.get("delta_ipw_m_vs_null_het"), "delta_w_part_vs_null_primary_head": w2w4.get("delta_ipw_w_vs_null_het"), "direction_auc": direction.get("roc_auc"), "direction_brier_skill": direction.get("brier_skill_score"),
+                "extrapolation": res.get("w5_2004_extrapolation_audit"),
+                "w1_abs_rm_vs_rz_pearson": (w1.get("abs_r_m_vs_r_z") or {}).get("pearson_r"), "w1_rm_vs_rz_pearson": (w1.get("r_m_vs_r_z") or {}).get("pearson_r"), "w1_n_rows_with_positive_w": w1.get("n_pos"),
+            })
+    return records
+
+
+def cell_key(rec):
+    """The evaluation cell of a record: step, evaluation label, view, Taiwan subset, group, head. Scores are directly comparable only inside one cell. Pure."""
+    return (rec["step_id"], rec["eval_label"], rec["view"], rec["tw_test_subset"], rec["group"], rec["head"])
+
+
+def cell_context(records):
+    """Per evaluation cell: company counts, Kish count, the US weight share solved from the saved subgroup scores of every entry (median and spread across entries), the two-class Kish count for comparison, the company degrees of freedom with the exact two-class cross-check (None for a cell with one market, whose weights inside the market are not saved), the number of distinct company universes and the scores of both references. Pure."""
+    grouped = {}
+    for rec in records:
+        grouped.setdefault(cell_key(rec), []).append(rec)
+    out = {}
+    for key, recs in grouped.items():
+        first = recs[0]
+        shares = []
+        for rec in recs:
+            sg = rec.get("subgroup_scores") or {}
+            u = us_weight_share_from_subgroup_scores(rec.get("ipw_score"), sg.get("tw"), sg.get("us"))
+            if u is not None:
+                shares.append(u)
+        shares.sort()
+        share = None
+        spread = None
+        if shares:
+            mid = len(shares) // 2
+            share = shares[mid] if len(shares) % 2 == 1 else 0.5 * (shares[mid - 1] + shares[mid])
+            spread = shares[-1] - shares[0]
+        n_tw = int(first.get("n_tw") or 0)
+        n_us = int(first.get("n_us") or 0)
+        if n_tw == 0 and n_us > 0:
+            share = 1.0
+        df, basis = company_degrees_of_freedom(n_tw, n_us, first["n_eff_kish"], share)
+        kish2 = kish_two_class(n_tw, n_us, share) if (share is not None and (n_tw + n_us) > 0 and 0.0 <= share <= 1.0) else None
+        df_exact = exact_df_of_weighted_variance([(n_tw, (1.0 - share) / n_tw), (n_us, share / n_us)]) if (n_tw > 0 and n_us > 0 and share is not None and 0.0 < share < 1.0) else None
+        out[key] = {"step_id": key[0], "eval_label": key[1], "view": key[2], "tw_test_subset": key[3], "group": key[4], "head": key[5], "set_kind": first["set_kind"], "model_cutoff": first["model_cutoff"], "n_companies": first["n_companies"], "n_tw": n_tw, "n_us": n_us, "n_rows": first["n_rows"], "n_eff_kish": first["n_eff_kish"], "frame_label": "established" if float(first["n_eff_kish"]) >= N_EFF_MIN_FOR_FRAME else "not established for the frame", "us_weight_share": share, "us_weight_share_spread_across_entries": spread, "n_entries_used_for_share": len(shares), "kish_two_class": kish2, "df_company": df, "df_company_basis": basis, "df_company_exact_if_two_equal_variance_weight_classes": df_exact, "n_distinct_universes": len({r["universe"] for r in recs}), "null_ref_spread_across_entries": (max(r["null_ref"] for r in recs) - min(r["null_ref"] for r in recs)) if all(r.get("null_ref") is not None for r in recs) else None, "null_ref_score": first.get("null_ref"), "intercept_only_null_score": first.get("intercept_null"), "n_entries": len(recs)}
+    return out
+
+
+def extract_thresholds(stage5_summary):
+    """The pre-test smallest gain worth collecting per view and head, as written by Stage 5 before the test: `controls_summary.<view>.delta_min_het` (primary head) and `.delta_min_homo` (companion head). Pure."""
+    controls = stage5_summary.get("controls_summary") or {}
+    out = {}
+    for view in ("h1", "tier1"):
+        c = controls.get(view) or {}
+        out[view] = {PRIMARY_HEAD: c.get("delta_min_het"), COMPANION_HEAD: c.get("delta_min_homo")}
+    return out
+
+
+def attach_inference(records, cells, thresholds):
+    """Adds to every record the small-sample inference of its two paired gains (`vs_null_ref` and `vs_intercept`). Returns new records; the inputs are not changed. Pure."""
+    out = []
+    for rec in records:
+        ctx = cells[cell_key(rec)]
+        delta_min = (thresholds.get(rec["view"]) or {}).get(rec["head"])
+        new = dict(rec)
+        for name in ("vs_null_ref", "vs_intercept"):
+            paired = rec.get(name) or {}
+            if paired.get("delta_ipw") is None:
+                new["inference_" + name] = None
+                continue
+            new["inference_" + name] = small_sample_inference(paired.get("delta_ipw"), paired.get("se_company"), ctx["df_company"], paired.get("se_time_block"), paired.get("tb_n_folds"), delta_min)
+            new["inference_" + name]["tb_fold_wins"] = paired.get("tb_fold_wins")
+            new["inference_" + name]["tb_n_folds"] = paired.get("tb_n_folds")
+            new["inference_" + name]["saved_two_sided_p_normal"] = paired.get("two_sided_p")
+            new["inference_" + name]["saved_one_sided_conf_gt0_normal"] = paired.get("one_sided_conf_gt0")
+        out.append(new)
+    return out
+
+
+def consistency_checks(records, cells, summaries_by_step, ledger_rows, lock):
+    """Arithmetic and bookkeeping checks of the saved results against themselves. They can show an inconsistency; they cannot show that the scoring was right. Returns a dict of counts and maxima. Pure."""
+    checks = {}
+    worst = 0.0
+    n = 0
+    for rec in records:
+        p = rec.get("vs_null_ref") or {}
+        if rec.get("ipw_score") is None or rec.get("null_ref") is None or p.get("delta_ipw") is None:
+            continue
+        n += 1
+        worst = max(worst, abs(rec["ipw_score"] - rec["null_ref"] - p["delta_ipw"]))
+    checks["score_minus_null_ref_equals_paired_gain"] = {"n_checked": n, "max_abs_difference": worst, "passes": worst < ARITHMETIC_TOL}
+    worst = 0.0
+    n = 0
+    for rec in records:
+        if rec.get("ipw_m") is None or rec.get("ipw_w") is None or rec.get("ipw_score") is None:
+            continue
+        n += 1
+        worst = max(worst, abs(rec["ipw_m"] + rec["ipw_w"] - rec["ipw_score"]))
+    checks["m_part_plus_w_part_equals_score"] = {"n_checked": n, "max_abs_difference": worst, "passes": worst < ARITHMETIC_TOL}
+    worst_se = 0.0
+    worst_z = 0.0
+    n = 0
+    for rec in records:
+        for name in ("vs_null_ref", "vs_intercept"):
+            p = rec.get(name) or {}
+            if p.get("se_eff") is None or p.get("se_company") is None or p.get("se_time_block") is None:
+                continue
+            n += 1
+            worst_se = max(worst_se, abs(p["se_eff"] - max(p["se_company"], p["se_time_block"])))
+            if p.get("z_stat") is not None and p["se_eff"] > 0:
+                worst_z = max(worst_z, abs(p["z_stat"] - p["delta_ipw"] / p["se_eff"]))
+    checks["se_eff_is_max_of_the_two_and_z_is_gain_over_se_eff"] = {"n_checked": n, "max_abs_difference_se": worst_se, "max_abs_difference_z": worst_z, "passes": worst_se < ARITHMETIC_TOL and worst_z < 1e-6}
+    worst = 0.0
+    n = 0
+    for rec in records:
+        if rec["head"] != COMPANION_HEAD or rec.get("null_ref") is None or rec.get("intercept_null") is None:
+            continue
+        n += 1
+        worst = max(worst, abs(rec["null_ref"] - rec["intercept_null"]))
+    checks["companion_head_two_references_are_the_same"] = {"n_checked": n, "max_abs_difference": worst, "passes": worst < ARITHMETIC_TOL}
+    multi = [k for k, c in cells.items() if c["n_distinct_universes"] != 1]
+    checks["one_company_universe_per_cell"] = {"n_cells": len(cells), "n_cells_with_more_than_one_universe": len(multi), "passes": len(multi) == 0}
+    null_spreads = [c["null_ref_spread_across_entries"] for c in cells.values() if c.get("null_ref_spread_across_entries") is not None]
+    checks["reference_score_same_for_every_entry_of_a_cell"] = {"n_cells_checked": len(null_spreads), "max_spread": max(null_spreads) if null_spreads else None, "passes": bool(null_spreads) and max(null_spreads) < ARITHMETIC_TOL}
+    spreads = [c["us_weight_share_spread_across_entries"] for c in cells.values() if c["us_weight_share_spread_across_entries"] is not None and c["n_tw"] > 0 and c["n_us"] > 0]
+    checks["us_weight_share_same_for_every_entry_of_a_cell"] = {"n_cells_checked": len(spreads), "max_spread": max(spreads) if spreads else None, "passes": bool(spreads) and max(spreads) < 1e-6}
+    pairs = (("S4_SCORE_2018_MODELS_ON_2023_ONWARD", "Q4_18_rows_of_Q4_22", "S7_OPEN_Q4_22", "Q4_22"), ("S4_SCORE_2018_MODELS_ON_2023_ONWARD", "Q3_18_rows_of_Q3_22", "S8_OPEN_Q3_22", "Q3_22"))
+    n = 0
+    equal = 0
+    for step_a, label_a, step_b, label_b in pairs:
+        sets_a = {(e.get("view"), e.get("tw_test_subset")): e.get("row_keys_sha256") for e in _as_list((summaries_by_step.get(step_a) or {}).get("evaluation_sets")) if e.get("eval_label") == label_a}
+        sets_b = {(e.get("view"), e.get("tw_test_subset")): e.get("row_keys_sha256") for e in _as_list((summaries_by_step.get(step_b) or {}).get("evaluation_sets")) if e.get("eval_label") == label_b}
+        for key in sorted(set(sets_a) & set(sets_b), key=str):
+            n += 1
+            if sets_a[key] is not None and sets_a[key] == sets_b[key]:
+                equal += 1
+    checks["rows_of_the_2018_model_slices_equal_rows_of_the_2022_variant_sets"] = {"n_pairs_checked": n, "n_pairs_with_equal_row_key_hash": equal, "passes": n > 0 and equal == n}
+    events = [r.get("event_type") for r in ledger_rows]
+    wanted = ["STAGE6_ROSTER_LOCKED_V1", "LOCKED_TEST_OPENED_Q2_18", "LOCKED_TEST_OPENED_Q4_18", "QUADRANT_OPENED_Q3_18", "QUADRANT_OPENED_Q1_22", "LOCKED_TEST_OPENED_Q2_22", "LOCKED_TEST_OPENED_Q4_22", "QUADRANT_OPENED_Q3_22"]
+    positions = [events.index(w) if w in events else None for w in wanted]
+    in_order = all(p is not None for p in positions) and positions == sorted(positions)
+    times = {r.get("event_type"): r.get("timestamp") for r in ledger_rows if r.get("event_type") in wanted}
+    checks["ledger_roster_lock_precedes_every_opening_and_openings_are_in_order"] = {"events_found": sum(p is not None for p in positions), "events_wanted": len(wanted), "passes": bool(in_order), "times": times}
+    checks["interpreter_of_the_live_run_as_recorded_in_the_roster_lock"] = {"python_version": lock.get("python_version"), "library_versions": lock.get("library_versions"), "project_rule_requires": "Python 3.14.X (log entry 184, governance 4.1)", "passes": str(lock.get("python_version") or "").startswith("3.14")}
+    return checks
+
+
+def extract_training_side(q1_summary):
+    """From the open Q1_18 cross-validation comparison: per (entry, view) the gain over the intercept-only reference with its standard error for both validation splits ("cs" = by company, "tb" = by time block) and both heads, the binding split of the pre-test criterion, and the share of held-out rows (company-months) in which the model's own abnormal-value gate fired, averaged over the folds (`mean_gate_trigger_rate`). Pure."""
+    out = {}
+    for group in _as_list(q1_summary.get("groups")):
+        for view, block in (group or {}).items():
+            if not isinstance(block, dict):
+                continue
+            for row in block.get("leaderboard_sorted_by_min_cs_tb_d4c_het") or []:
+                entry = row.get("entry_id")
+                item = {"n_companies": row.get("n_companies"), "n_rows": row.get("n_rows"), "splits": {}, "binding_split": {}}
+                for split, sp in (row.get("splits") or {}).items():
+                    heads = {}
+                    for head in HEADS:
+                        h = (sp.get("scale_heads") or {}).get(head) or {}
+                        heads[head] = {"gain_vs_intercept_only_null": h.get("delta_vs_null"), "se": h.get("se_vs_null"), "score": h.get("ipw_score"), "intercept_only_null_score": h.get("null_base_ipw_score")}
+                    item["splits"][split] = {"heads": heads, "mean_gate_trigger_rate": sp.get("mean_gate_trigger_rate")}
+                for head in HEADS:
+                    item["binding_split"][head] = ((row.get("deciding_min_cs_tb") or {}).get(head) or {}).get("binding_split_vs_null")
+                out[(entry, view)] = item
+    return out
+
+
+def build_student_measure_evidence(records, inventory):
+    """The family of comparisons that test the student's fixed measures: both fixed-measure entries, both views, the six base evaluation sets (primary Taiwan subset), and two questions each (primary head against `null_ref`; companion head against the intercept-only reference). Adds the constant-predictor flag, the base verdict, Benjamini-Hochberg and Benjamini-Yekutieli over the whole family (one-sided p for a gain) and the final verdict label. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    rows = []
+    for rec in records:
+        if rec["entry_key"] not in STUDENT_FIXED_ENTRIES or rec["step_id"] not in BASE_STEPS or rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+            continue
+        if rec["head"] == PRIMARY_HEAD:
+            name, question = "vs_null_ref", "adds to a reference whose spread already uses last month's price range and company size"
+        else:
+            name, question = "vs_intercept", "beats a constant when no price information is used anywhere"
+        inf = rec.get("inference_" + name)
+        if not inf or inf.get("conf_gain_above_zero") is None:
+            continue
+        verdict0, loss = base_verdict(inf, inf.get("delta_min"))
+        rows.append({"entry_key": rec["entry_key"], "train_cutoff_month": rec["train_cutoff_month"], "view": rec["view"], "step_id": rec["step_id"], "eval_label": rec["eval_label"], "set_kind": rec["set_kind"], "group": rec["group"], "head": rec["head"], "comparison": name, "question": question, "n_companies": rec["n_companies"], "n_tw": rec["n_tw"], "n_us": rec["n_us"], "n_rows": rec["n_rows"], "n_eff_kish": rec["n_eff_kish"], "frame_label": "established" if float(rec["n_eff_kish"]) >= N_EFF_MIN_FOR_FRAME else "not established for the frame", "constant_predictor": bool(constant.get((rec["entry_key"], rec["view"], rec["train_cutoff_month"]), False)), "inference": inf, "base_verdict": verdict0, "upper_bound_below_zero_unadjusted": loss})
+    rows.sort(key=lambda r: (r["entry_key"], r["train_cutoff_month"], r["view"], r["step_id"], r["head"]))
+    reject_bh, reject_by, info = benjamini_hochberg_yekutieli([r["inference"]["p_one_sided_gain"] for r in rows])
+    for row, bh, by in zip(rows, reject_bh, reject_by):
+        row["survives_bh_5pct"] = bool(bh)
+        row["survives_by_5pct"] = bool(by)
+        if row["constant_predictor"]:
+            row["verdict"] = "Not a test of the measures (constant predictor)"
+        elif row["base_verdict"] == "gain_candidate":
+            row["verdict"] = "Gain shown" if bh else "Exploratory signal (unadjusted)"
+        elif row["base_verdict"] == "no_gain_worth_collecting":
+            row["verdict"] = "No gain worth collecting" + (" (worse than the reference, unadjusted)" if row["upper_bound_below_zero_unadjusted"] else "")
+        else:
+            row["verdict"] = "Cannot tell"
+    counts = {}
+    for row in rows:
+        counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
+    return {"rows": rows, "multiplicity": info, "verdict_counts": counts, "n_rows": len(rows)}
+
+
+def build_two_story_rows(records, training_side, inventory):
+    """The two-story comparison for the 2018-12 fixed-measure models on the three base sets of the first cutoff, for both heads, always for the gain over the intercept-only reference (the one quantity saved with a standard error on both the training side and the test side). Training split per set: Q2 uses the split by company, Q3 the split by time block, Q4 the binding split of the pre-test criterion. A row whose frozen model is a constant predictor carries the flag `constant_predictor`. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    rows = []
+    for rec in records:
+        if rec["entry_key"] not in STUDENT_FIXED_ENTRIES or rec["step_id"] not in ("S1_OPEN_Q2_18", "S2_OPEN_Q4_18", "S3_OPEN_Q3_18") or rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+            continue
+        train = training_side.get((rec["entry_key"], rec["view"]))
+        paired = rec.get("vs_intercept") or {}
+        if not train or paired.get("delta_ipw") is None or not paired.get("se_eff"):
+            continue
+        if rec["set_kind"] == "Q2":
+            split = "cs"
+        elif rec["set_kind"] == "Q3":
+            split = "tb"
+        else:
+            split = (train.get("binding_split") or {}).get(rec["head"]) or "tb"
+        th = (((train.get("splits") or {}).get(split) or {}).get("heads") or {}).get(rec["head"]) or {}
+        if th.get("gain_vs_intercept_only_null") is None or th.get("se") is None:
+            continue
+        story = two_story_gap(paired["delta_ipw"], paired["se_eff"], th["gain_vs_intercept_only_null"], th["se"])
+        rows.append({"entry_key": rec["entry_key"], "view": rec["view"], "eval_label": rec["eval_label"], "set_kind": rec["set_kind"], "head": rec["head"], "training_split": split, "constant_predictor": bool(constant.get((rec["entry_key"], rec["view"], rec["train_cutoff_month"]), False)), "gain_training": th["gain_vs_intercept_only_null"], "se_training": th["se"], "gain_test": paired["delta_ipw"], "se_test": paired["se_eff"], **story})
+    rows.sort(key=lambda r: (r["entry_key"], r["view"], r["head"], r["eval_label"]))
+    return rows
+
+
+def build_failure_month_rows(records, inventory, entries=None):
+    """Failure-month shares for the given entries (default: every entry) on the base evaluation sets and the primary Taiwan subset, per head: primary head against `null_ref` month by month, companion head against the intercept-only reference month by month. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    rows = []
+    for rec in records:
+        if rec["step_id"] not in BASE_STEPS or rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+            continue
+        if entries is not None and rec["entry_key"] not in entries:
+            continue
+        ms = rec.get("month_series") or {}
+        model = ms.get("ipw_score")
+        ref = ms.get("null_ref_ipw_score") if rec["head"] == PRIMARY_HEAD else ms.get("intercept_only_null_ipw_score")
+        if not model or not ref:
+            continue
+        stat = failure_month_share(model, ref)
+        per_month = [int(c) for c in (ms.get("n_companies") or []) if c is not None]
+        rows.append({"entry_key": rec["entry_key"], "train_cutoff_month": rec["train_cutoff_month"], "view": rec["view"], "step_id": rec["step_id"], "eval_label": rec["eval_label"], "set_kind": rec["set_kind"], "group": rec["group"], "head": rec["head"], "reference": "null_ref" if rec["head"] == PRIMARY_HEAD else "intercept_only_null", "constant_predictor": bool(constant.get((rec["entry_key"], rec["view"], rec["train_cutoff_month"]), False)), "first_month": (ms.get("months") or [None])[0], "last_month": (ms.get("months") or [None])[-1], "fewest_companies_in_a_month": min(per_month) if per_month else None, "most_companies_in_a_month": max(per_month) if per_month else None, **stat})
+    rows.sort(key=lambda r: (r["entry_key"], r["train_cutoff_month"], r["view"], r["step_id"], r["head"]))
+    return rows
+
+
+def build_variant_rows(summaries_by_step, records, cells, inventory, thresholds):
+    """Paired difference "model refitted to 2022-12 minus the frozen 2018-12 model" on identical rows (saved by steps S7 and S8), with the small-sample inference of this program and the constant-predictor flags of both models. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    by_result = {}
+    for rec in records:
+        by_result[(rec["step_id"], rec["result_id"], rec["view"], rec["head"], rec["universe"])] = rec
+    rows = []
+    for step_id in ("S7_OPEN_Q4_22", "S8_OPEN_Q3_22"):
+        for cmp_item in (summaries_by_step.get(step_id) or {}).get("comparisons_2022_variant_vs_2018_model") or []:
+            for head, item in (cmp_item.get("by_scale_head") or {}).items():
+                if head not in HEADS:
+                    continue
+                paired = item.get("refit_minus_frozen") or {}
+                rec = by_result.get((step_id, item.get("refit_entry_id"), item.get("view"), head, item.get("entity_universe_sha256")))
+                if rec is None or paired.get("delta_ipw") is None or rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+                    continue
+                ctx = cells[cell_key(rec)]
+                inf = small_sample_inference(paired["delta_ipw"], paired.get("se_company"), ctx["df_company"], paired.get("se_time_block"), paired.get("tb_n_folds"), (thresholds.get(rec["view"]) or {}).get(head))
+                entry = rec["entry_key"]
+                rows.append({"entry_key": entry, "view": rec["view"], "step_id": step_id, "eval_label": rec["eval_label"], "eval_quadrant_of_the_comparison": item.get("eval_quadrant"), "group": rec["group"], "head": head, "n_companies": paired.get("n_common_companies"), "n_eff_kish": rec["n_eff_kish"], "constant_2018_model": bool(constant.get((entry, rec["view"], "2018-12"), False)), "constant_2022_variant": bool(constant.get((entry, rec["view"], "2022-12"), False)), "tb_fold_wins": paired.get("tb_fold_wins"), "tb_n_folds": paired.get("tb_n_folds"), "inference": inf})
+    rows.sort(key=lambda r: (r["step_id"], r["group"], r["view"], r["head"], r["entry_key"]))
+    return rows
+
+
+def build_leaderboards(records, inventory):
+    """Per evaluation cell of the base and slice steps (primary Taiwan subset): every entry with its score, its gains over both references with the small-sample inference, the two parts of the gain, the share of the best entry's gain, the point errors and the interval coverage. The share of the best gain is None when the best gain is not positive. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    grouped = {}
+    for rec in records:
+        if rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+            continue
+        grouped.setdefault(cell_key(rec), []).append(rec)
+    out = []
+    for key in sorted(grouped, key=str):
+        recs = sorted(grouped[key], key=lambda r: -float(r["ipw_score"]))
+        name = "vs_null_ref" if key[5] == PRIMARY_HEAD else "vs_intercept"
+        gains = [((r.get(name) or {}).get("delta_ipw")) for r in recs]
+        best_gain = max(g for g in gains if g is not None)
+        entries = []
+        for rank, rec in enumerate(recs, start=1):
+            inf = rec.get("inference_" + name) or {}
+            gain = (rec.get(name) or {}).get("delta_ipw")
+            cov = rec.get("coverage") or {}
+            entries.append({"rank_by_score": rank, "entry_key": rec["entry_key"], "result_id": rec["result_id"], "train_cutoff_month": rec["train_cutoff_month"], "constant_predictor": bool(constant.get((rec["entry_key"], rec["view"], rec["train_cutoff_month"]), False)), "residual_dependence_abs_m_vs_ln_w_pearson": rec.get("w1_abs_rm_vs_rz_pearson"), "residual_dependence_n_rows": rec.get("w1_n_rows_with_positive_w"), "input_rule": rec["input_rule"], "candidates_include_past_price_inputs": rec["candidates_include_past_price_inputs"], "n_params": rec["n_params"], "feature_count": rec["feature_count"], "ipw_score": rec["ipw_score"], "gain_over_reference": gain, "share_of_best_gain_in_cell": (gain / best_gain) if (gain is not None and best_gain > 0) else None, "inference": inf, "gain_m_part_primary_head": rec.get("delta_m_part_vs_null_primary_head"), "gain_w_part_primary_head": rec.get("delta_w_part_vs_null_primary_head"), "subgroup_gain_vs_null_ref": rec.get("subgroup_delta_vs_null_ref"), "m_mae_pp": rec.get("m_mae_pp"), "w_mae_pp": rec.get("w_mae_pp"), "coverage_m95": cov.get("m95_all"), "coverage_w95": cov.get("w95_all"), "coverage_m95_us": cov.get("m95_us"), "coverage_w95_us": cov.get("w95_us"), "coverage_m95_tw": cov.get("m95_tw"), "coverage_w95_tw": cov.get("w95_tw"), "direction_auc": rec.get("direction_auc")})
+        out.append({"step_id": key[0], "eval_label": key[1], "view": key[2], "tw_test_subset": key[3], "group": key[4], "head": key[5], "reference": "null_ref" if key[5] == PRIMARY_HEAD else "intercept_only_null", "entries": entries})
+    return out
+
+
+def build_extrapolation_rows(records):
+    """For the two fixed-measure entries on the base sets after each cutoff (primary Taiwan subset, primary head, so that each result is taken once): per input feature the share of evaluation rows whose standardized value lies more than 3 baseline standard deviations from the baseline mean, and the 99th percentile of the absolute standardized value. Under the student's assumption of a normal distribution around a stable baseline that share would be about 0.27%. Pure."""
+    rows = []
+    for rec in records:
+        if rec["entry_key"] not in STUDENT_FIXED_ENTRIES or rec["head"] != PRIMARY_HEAD or rec["step_id"] not in BASE_STEPS or rec["tw_test_subset"] not in PRIMARY_SUBSETS:
+            continue
+        for feature, a in sorted((rec.get("extrapolation") or {}).items()):
+            if not isinstance(a, dict) or a.get("frac_abs_z_gt_3") is None:
+                continue
+            rows.append({"entry_key": rec["entry_key"], "train_cutoff_month": rec["train_cutoff_month"], "view": rec["view"], "eval_label": rec["eval_label"], "feature": feature, "share_of_rows_beyond_3_sd": a.get("frac_abs_z_gt_3"), "p99_abs_z": a.get("p99_abs_z"), "n_obs": a.get("n_obs")})
+    return rows
+
+
+def build_pretest_family_scorecard(q1_summary):
+    """The student's pre-test Yes/No prior over 24 measure families (gate G1-25) against the Stage 5 verdicts. These verdicts were computed on the open training quadrant Q1_18 only; the locked test never scored single families. A "Yes" counts as right when the family's verdict is positive, a "No" when it is not; "strict" counts only "Gain shown" as positive, "lenient" also "Exploratory signal (unadjusted)". Pure."""
+    card = ((q1_summary.get("stage5_24family_summary") or {}).get("g1_25_pretest_prior_scorecard")) or {}
+    rows = card.get("rows") or []
+    out = {"total_families": card.get("total_families"), "student_yes_count": card.get("student_yes_count"), "student_no_count": card.get("student_no_count"), "aligned_count_primary_head_either_view_as_saved": card.get("aligned_count_het_any_view"), "aligned_count_companion_head_either_view_as_saved": card.get("aligned_count_homo_any_view"), "by_view_and_head": {}}
+    for view in ("h1", "tier1"):
+        for tag, head in (("het", PRIMARY_HEAD), ("homo", COMPANION_HEAD)):
+            field = "%s_verdict_%s_bh" % (view, tag)
+            strict = 0
+            lenient = 0
+            yes_right_strict = 0
+            no_right_strict = 0
+            n = 0
+            for row in rows:
+                prior = row.get("student_prior_g1_25")
+                verdict = row.get(field)
+                if prior not in ("Yes", "No") or verdict is None:
+                    continue
+                n += 1
+                pos_strict = verdict == "Gain shown"
+                pos_lenient = pos_strict or str(verdict).startswith("Exploratory signal")
+                if (prior == "Yes") == pos_strict:
+                    strict += 1
+                    if prior == "Yes":
+                        yes_right_strict += 1
+                    else:
+                        no_right_strict += 1
+                if (prior == "Yes") == pos_lenient:
+                    lenient += 1
+            out["by_view_and_head"]["%s|%s" % (view, head)] = {"n_families_with_a_verdict": n, "right_strict": strict, "right_lenient": lenient, "yes_right_strict": yes_right_strict, "no_right_strict": no_right_strict}
+    return out
+
+
+def attach_roster_fields(inventory, records):
+    """Adds to every inventory row the roster fields that the scored results carry for the same entry: group, origin (who designed it), input rule, whether its candidate inputs include past prices, and the locked ordinal complexity rank. An entry without a scored result gets None in these fields. Returns new rows; the inputs are not changed. Pure."""
+    names = ("group", "origin", "input_rule", "candidates_include_past_price_inputs", "complexity_rank")
+    by_entry = {}
+    for rec in records:
+        by_entry.setdefault(rec["entry_key"], {name: rec.get(name) for name in names})
+    empty = {name: None for name in names}
+    return [dict(row, **by_entry.get(row["entry_key"], empty)) for row in inventory]
+
+
+def entry_key_of_result_id(result_id):
+    """Removes the training-cutoff suffix "::train_to_YYYY-MM" from a result identifier, which leaves the roster entry key. Pure."""
+    return str(result_id).rsplit("::train_to_", 1)[0]
+
+
+def parse_markdown_table_rows(text, heading_startswith):
+    """Returns (header cells, body rows) of the first Markdown pipe table that follows the first line starting with `heading_startswith`, reading no further than the next heading line. A body row is a list of stripped cell texts. Returns ([], []) when the heading or a table is not found. A cell that itself holds a pipe character splits into two cells; callers drop rows whose cell count differs from the header's. Pure."""
+    lines = text.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if line.startswith(heading_startswith):
+            start = i
+            break
+    if start is None:
+        return [], []
+    header, rows, seen_separator = [], [], False
+    for line in lines[start + 1:]:
+        s = line.strip()
+        if s.startswith("#"):
+            break
+        if s.startswith("|"):
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            if not header:
+                header = cells
+            elif not seen_separator and all(c and set(c) <= set("-: ") for c in cells):
+                seen_separator = True
+            else:
+                rows.append(cells)
+        elif rows:
+            break
+    return header, rows
+
+
+def build_dictionaries(stage5_report_text, inventory):
+    """Copies, for the input features and the entries of the frozen roster, the matching rows of two tables of the Stage 5 report: the feature dictionary (its section 2.0: meaning, unit, public source, frequency, coverage, transform) and the model dictionary (its section 3.0: author, architecture, input information set, complexity rank). A feature row is matched by a code name in backticks in its first cell, a model row by the entry identifier in backticks in its second cell. Nothing is retyped: a feature or entry without a row is listed by name so that the report can say that its row was not copied. With no report text every list of copied rows is empty. Pure."""
+    features_needed = sorted({f for row in inventory for f in row["features"]})
+    entries_needed = sorted({row["entry_key"] for row in inventory})
+    out = {"source_file": STAGE5_REPORT_NAME, "source_was_read": stage5_report_text is not None, "feature_header": [], "feature_rows": {}, "features_without_a_row": features_needed, "model_header": [], "model_rows": {}, "entries_without_a_row": entries_needed, "n_rows_dropped_for_their_cell_count": 0}
+    if stage5_report_text is None:
+        return out
+    dropped = 0
+    header_f, rows_f = parse_markdown_table_rows(stage5_report_text, STAGE5_FEATURE_DICTIONARY_HEADING)
+    feature_rows = {}
+    for cells in rows_f:
+        if len(cells) != len(header_f):
+            dropped += 1
+            continue
+        for code in re.findall(r"`([A-Za-z0-9_]+)`", cells[0]):
+            if code in features_needed and code not in feature_rows:
+                feature_rows[code] = dict(zip(header_f, cells))
+    header_m, rows_m = parse_markdown_table_rows(stage5_report_text, STAGE5_MODEL_DICTIONARY_HEADING)
+    model_rows = {}
+    for cells in rows_m:
+        if len(cells) != len(header_m):
+            dropped += 1
+            continue
+        for ident in re.findall(r"`([^`]+)`", cells[1] if len(cells) > 1 else ""):
+            if ident in entries_needed and ident not in model_rows:
+                model_rows[ident] = dict(zip(header_m, cells))
+    out.update({"feature_header": header_f, "feature_rows": feature_rows, "features_without_a_row": [f for f in features_needed if f not in feature_rows], "model_header": header_m, "model_rows": model_rows, "entries_without_a_row": [e for e in entries_needed if e not in model_rows], "n_rows_dropped_for_their_cell_count": dropped})
+    return out
+
+
+def train_cutoff_of_result_id(result_id):
+    """Returns the training cutoff "YYYY-MM" from the suffix "::train_to_YYYY-MM" of a result identifier, or None when the identifier has no such suffix. Pure."""
+    parts = str(result_id).rsplit("::train_to_", 1)
+    return parts[1] if len(parts) == 2 else None
+
+
+def build_winner_tables(summaries_by_step, cells, inventory):
+    """For every saved winner table of the base steps on the primary Taiwan subset and for both spread models: the entry selected by the rule fixed before the test (candidates inside +/-0.6745 paired standard errors of the highest score are tied; a tie goes to the lower complexity rank, then to fewer measure families), the highest-scoring entry, and for every other candidate the saved paired difference "candidate minus highest-scoring entry" on identical rows with this module's small-sample inference. Each named entry carries the constant-predictor flag of its frozen model and whether its candidate inputs include past prices. `cells` is the dict of `cell_context`. Pure."""
+    constant = {(r["entry_key"], r["view"], r["train_cutoff_month"]): r["predictions_constant_on_training_rows"] for r in inventory}
+    past_price = {r["entry_key"]: r.get("candidates_include_past_price_inputs") for r in inventory}
+
+    def is_constant(result_id, view):
+        if not result_id:
+            return None
+        return bool(constant.get((entry_key_of_result_id(result_id), view, train_cutoff_of_result_id(result_id)), False))
+
+    out = []
+    for step_id in BASE_STEPS:
+        for table in (summaries_by_step.get(step_id) or {}).get("tables") or []:
+            head = table.get("scale_head")
+            if head not in HEADS or table.get("tw_test_subset") not in PRIMARY_SUBSETS:
+                continue
+            ctx = cells.get((step_id, table.get("eval_label"), table.get("view"), table.get("tw_test_subset"), table.get("group"), head))
+            if ctx is None:
+                continue
+            g = table.get("g1_19_result") or {}
+            versus = table.get("paired_vs_raw_leader") or {}
+            leader = versus.get("raw_leader_result_id") or g.get("diagnostic_strictly_highest_model_id")
+            comparisons = []
+            for result_id, paired in sorted((versus.get("comparisons_candidate_minus_leader") or {}).items()):
+                if not isinstance(paired, dict) or paired.get("delta_ipw") is None:
+                    continue
+                comparisons.append({"candidate_result_id": result_id, "candidate_entry_key": entry_key_of_result_id(result_id), "candidate_is_constant_predictor": is_constant(result_id, table.get("view")), "tb_fold_wins": paired.get("tb_fold_wins"), "tb_n_folds": paired.get("tb_n_folds"), "inside_50pct_tie_band_as_saved": paired.get("inside_50pct_band"), "inference": small_sample_inference(paired["delta_ipw"], paired.get("se_company"), ctx["df_company"], paired.get("se_time_block"), paired.get("tb_n_folds"), None)})
+            winner = g.get("winner_model_id")
+            winner_key = entry_key_of_result_id(winner) if winner else None
+            out.append({"step_id": step_id, "eval_label": table.get("eval_label"), "set_kind": set_kind_of(table.get("eval_label")), "view": table.get("view"), "tw_test_subset": table.get("tw_test_subset"), "group": table.get("group"), "head": head, "table_role": table.get("table_role"), "candidate_set": table.get("candidate_set"), "n_candidates_compared": table.get("n_candidates_compared"), "frame_label": table.get("frame_power_label"), "all_candidates_share_one_universe": table.get("all_candidates_share_one_universe"), "winner_result_id": winner, "winner_entry_key": winner_key, "winner_is_constant_predictor": is_constant(winner, table.get("view")), "winner_uses_past_price_inputs": past_price.get(winner_key), "winner_selection_rule": g.get("winner_selection_rule"), "winner_differs_from_highest_scoring": g.get("winner_differs_from_strictly_highest"), "highest_scoring_result_id": leader, "highest_scoring_entry_key": entry_key_of_result_id(leader) if leader else None, "highest_scoring_is_constant_predictor": is_constant(leader, table.get("view")), "candidate_minus_highest_scoring": comparisons})
+    out.sort(key=lambda t: (str(t["step_id"]), str(t["group"]), str(t["view"]), str(t["head"]), str(t["candidate_set"])))
+    return out
+
+
+def parse_ledger(text):
+    """Parses the tab-separated opening ledger into dicts keyed by its header. Pure."""
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    return [dict(zip(header, ln.split("\t"))) for ln in lines[1:]]
+
+
+def pick(records, **wanted):
+    """Returns the records whose fields equal all the given values. Pure."""
+    return [r for r in records if all(r.get(k) == v for k, v in wanted.items())]
+
+
+def build_summary(loaded):
+    """Builds the whole result from the loaded input objects (`loaded` maps a file name to (object, sha256, bytes); the Stage 5 report, kept as text under `STAGE5_REPORT_NAME`, is optional). Pure: no clock, no disk."""
+    lock = loaded[LOCK_FILE][0]
+    s5 = loaded[S5_FILE][0]
+    q1 = loaded[Q1_18_FILE][0]
+    stage5 = loaded[STAGE5_FILE][0]
+    ledger_rows = parse_ledger(loaded[LEDGER_FILE][0])
+    stage5_report_text = loaded[STAGE5_REPORT_NAME][0] if STAGE5_REPORT_NAME in loaded else None
+    summaries_by_step = {step: loaded[name][0] for step, name in STEP_SUMMARY_FILES}
+    thresholds = extract_thresholds(stage5)
+    raw = []
+    for step, _ in STEP_SUMMARY_FILES:
+        raw.extend(extract_result_records(step, summaries_by_step[step]))
+    inventory = attach_roster_fields(extract_inventory(lock, s5), raw)
+    cells = cell_context(raw)
+    records = attach_inference(raw, cells, thresholds)
+    training_side = extract_training_side(q1)
+    evidence = build_student_measure_evidence(records, inventory)
+    slices = []
+    for rec in records:
+        if rec["entry_key"] in STUDENT_FIXED_ENTRIES and rec["step_id"] == SLICE_STEP and rec["tw_test_subset"] in PRIMARY_SUBSETS:
+            name = "vs_null_ref" if rec["head"] == PRIMARY_HEAD else "vs_intercept"
+            inf = rec.get("inference_" + name)
+            if inf and inf.get("conf_gain_above_zero") is not None:
+                slices.append({"entry_key": rec["entry_key"], "view": rec["view"], "eval_label": rec["eval_label"], "set_kind": rec["set_kind"], "group": rec["group"], "head": rec["head"], "comparison": name, "n_companies": rec["n_companies"], "n_eff_kish": rec["n_eff_kish"], "inference": inf})
+    slices.sort(key=lambda r: (r["entry_key"], r["view"], r["eval_label"], r["head"]))
+    figure_series = {}
+    for head in HEADS:
+        recs = pick(records, step_id="S2_OPEN_Q4_18", eval_label="Q4_18", view="h1", tw_test_subset="tw_test_a", entry_key=FIXED8, head=head)
+        if recs:
+            ms = recs[0].get("month_series") or {}
+            ref = ms.get("null_ref_ipw_score") if head == PRIMARY_HEAD else ms.get("intercept_only_null_ipw_score")
+            months = ms.get("months") or []
+            model = ms.get("ipw_score") or []
+            figure_series[head] = {"months": [m for m, a, b in zip(months, model, ref or []) if a is not None and b is not None], "monthly_gain": [float(a) - float(b) for a, b in zip(model, ref or []) if a is not None and b is not None]}
+    cells_out = [cells[k] for k in sorted(cells, key=str)]
+    training_out = [{"entry_key": k[0], "view": k[1], **v} for k, v in sorted(training_side.items(), key=str) if k[0] in STUDENT_FIXED_ENTRIES]
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "authored_by": "Claude Fable 5.2 (main conversation in Claude Code), at the student's order of 2026-12-20",
+        "what_this_is": "Comparable scores of the Stage 6 locked-test results and small-sample confidence in what they show about the student's guesses, measures and model. Computed from tracked aggregate summaries only; nothing was re-scored.",
+        "inputs": {name: {"sha256": loaded[name][1], "bytes": loaded[name][2]} for name in sorted(loaded)},
+        "parameters": {"primary_head": PRIMARY_HEAD, "companion_head": COMPANION_HEAD, "constant_prediction_sd_tol": CONSTANT_PREDICTION_SD_TOL, "n_eff_min_for_frame": N_EFF_MIN_FOR_FRAME, "alpha_one_sided": ALPHA_ONE_SIDED, "power_for_detectable_gain": POWER_FOR_DETECTABLE_GAIN, "fdr_level": float(FDR_LEVEL), "guessed_max_failure_share": GUESSED_MAX_FAILURE_SHARE, "smallest_gain_worth_collecting_by_view_and_head_fixed_before_the_test": thresholds, "base_steps": list(BASE_STEPS), "slice_step": SLICE_STEP, "primary_subsets": list(PRIMARY_SUBSETS)},
+        "inventory": inventory,
+        "dictionaries_copied_from_the_stage5_report": build_dictionaries(stage5_report_text, inventory),
+        "feature_changes_between_cutoffs": feature_changes_between_cutoffs(inventory),
+        "cells": cells_out,
+        "leaderboards": build_leaderboards(records, inventory),
+        "winner_tables": build_winner_tables(summaries_by_step, cells, inventory),
+        "student_measure_evidence": evidence,
+        "student_measure_evidence_on_2023_onward_slices_of_the_2018_models": slices,
+        "two_story_comparison": build_two_story_rows(records, training_side, inventory),
+        "failure_months": build_failure_month_rows(records, inventory),
+        "variant_2022_minus_2018_on_identical_rows": build_variant_rows(summaries_by_step, records, cells, inventory, thresholds),
+        "training_side_cross_validation_of_the_fixed_measure_models": training_out,
+        "inputs_far_outside_their_baseline": build_extrapolation_rows(records),
+        "pretest_family_prior_scorecard_training_data_only": build_pretest_family_scorecard(q1),
+        "consistency_checks": consistency_checks(raw, cells, summaries_by_step, ledger_rows, lock),
+        "figure_series_fixed8_primary_slot": figure_series,
+        "counts": {"n_result_head_records": len(records), "n_cells": len(cells), "n_inventory_rows": len(inventory)},
+    }
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Report rendering (pure: summary dict in, Markdown text out)
+# ----------------------------------------------------------------------------------------------------------------------
+
+def f_gain(x, digits=4):
+    """Signed fixed-decimal text of a gain, or "n/a". Pure."""
+    return "n/a" if x is None else ("%+." + str(digits) + "f") % x
+
+
+def f_num(x, digits=4):
+    """Fixed-decimal text of a number, or "n/a". Pure."""
+    return "n/a" if x is None else ("%." + str(digits) + "f") % x
+
+
+def f_pct(x, digits=1):
+    """Percent text of a share between 0 and 1, or "n/a". Pure."""
+    return "n/a" if x is None else ("%." + str(digits) + "f%%") % (100.0 * x)
+
+
+def f_factor(x):
+    """Text of the density factor 10**gain, or "n/a". Pure."""
+    return "n/a" if x is None else "x%.3f" % (10.0 ** x)
+
+
+def md_table(headers, rows):
+    """Renders a Markdown table. Pure."""
+    lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join(":-" for _ in headers) + " |"]
+    for row in rows:
+        lines.append("| " + " | ".join(str(c) for c in row) + " |")
+    return "\n".join(lines)
+
+
+def _set_text(eval_label, set_kind):
+    """Plain description of an evaluation set. Pure."""
+    return "%s (%s)" % (eval_label, SET_KIND_PLAIN.get(set_kind, set_kind))
+
+
+def _find_board(summary, **wanted):
+    """Returns the first leaderboard whose fields equal the given values, or None. Pure."""
+    for board in summary["leaderboards"]:
+        if all(board.get(k) == v for k, v in wanted.items()):
+            return board
+    return None
+
+
+PRIMARY_SLOT = {"step_id": "S2_OPEN_Q4_18", "view": "h1", "tw_test_subset": "tw_test_a", "group": "A_joint_tw_us"}
+NETWORK_WITH_PAST_PRICES = "cell46_bp::pooled_all_causal_shared::bp_fs_cell46_tanh_128"
+
+
+def _ci(inf):
+    """Text "low to high" of the 95% interval of an inference dict. Pure."""
+    return "%s to %s" % (f_gain((inf or {}).get("ci95_low")), f_gain((inf or {}).get("ci95_high")))
+
+
+def _first(rows, **wanted):
+    """Returns the first dict of `rows` whose fields equal all the given values, or None. Pure."""
+    for row in rows or []:
+        if all(row.get(k) == v for k, v in wanted.items()):
+            return row
+    return None
+
+
+def _measures_label(entry_key):
+    """Short name of an entry in tables about the fixed measures. Pure."""
+    if entry_key == FIXED8:
+        return "8 fixed"
+    if entry_key == FIXED14:
+        return "14 fixed (US)"
+    return ENTRY_SHORT.get(entry_key, entry_key)
+
+
+def _question(head):
+    """Short text of the question that a spread model's comparison answers for the fixed measures. Pure."""
+    return "adds to last month's range?" if head == PRIMARY_HEAD else "beats a constant, no prices?"
+
+
+def _group_text(group):
+    """Plain name of a group code ("A_joint_tw_us" or "B_us_only"); "n/a" for a missing code. Pure."""
+    if group is None:
+        return "n/a"
+    return "Taiwan + US" if str(group).startswith("A") else "US only"
+
+
+def _head_text(head):
+    """Plain short name of a spread model. Pure."""
+    return "primary" if head == PRIMARY_HEAD else "constant spread"
+
+
+def _lower_conf(inf):
+    """One-sided confidence that the true difference is below zero, from an inference dict. Pure."""
+    c = (inf or {}).get("conf_gain_above_zero")
+    return None if c is None else 1.0 - c
+
+
+def _render_short_answers(summary):
+    """Section 0 of the report: the short answers, every number taken from the summary. Returns Markdown lines. Pure."""
+    L = ["## 0. Short answers", "", "Each number is repeated with its table in the section named in brackets. A \"gain\" is a difference of two scores on identical rows, in log10 units per company-month; a \"confidence\" is one-sided and comes from the small-sample method of section 4.", ""]
+    ev = summary["student_measure_evidence"]
+    board = {head: _find_board(summary, head=head, **PRIMARY_SLOT) for head in HEADS}
+    cell = _first(summary["cells"], head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    f8 = {head: _first((board[head] or {}).get("entries"), entry_key=FIXED8) for head in HEADS}
+    fail = {head: _first(summary["failure_months"], entry_key=FIXED8, step_id=PRIMARY_SLOT["step_id"], view="h1", head=head) for head in HEADS}
+    if cell and f8[PRIMARY_HEAD] and f8[COMPANION_HEAD] and fail[PRIMARY_HEAD] and fail[COMPANION_HEAD]:
+        fm = fail[PRIMARY_HEAD]
+        L.append("**The primary result** (the comparison fixed before the test): companies of the locked test side, which no model was fitted on; predictions made in %s to %s, each for the following month; models frozen on data up to 2018-12; Taiwan and US pooled. It holds %d companies (%d Taiwan + %d US), %d company-months and %d months. Its Kish effective company count is %s, below the pre-test bar of %d, so every statement about it carries the label \"not established for the frame\" (the frame is the population of listed companies that the sample was drawn from). [4]" % (fm["first_month"], fm["last_month"], cell["n_companies"], cell["n_tw"], cell["n_us"], cell["n_rows"], fm["n_months"], f_num(cell["n_eff_kish"], 2), int(summary["parameters"]["n_eff_min_for_frame"])))
+        L.append("")
+        a, b = f8[PRIMARY_HEAD], f8[COMPANION_HEAD]
+        ia, ib = a["inference"], b["inference"]
+        L.append("1. **Guess: the chosen real-economy and business measures are good predictors of the monthly highest and lowest price.** The test does not show it. On the primary result the student's network with the 8 fixed measures scored %s relative to a reference that knows last month's price range and the company's size (density factor %s; 95%% interval %s; confidence that the true gain is above zero %s; %s of %s time blocks won), and %s relative to a constant that uses no price information (density factor %s; 95%% interval %s; confidence %s; %s of %s time blocks won). The test does not exclude a small gain either: the smallest true gain it would have found with 80%% probability is %s (first comparison) and %s (second), and true gains above %s and %s are unlikely (one-sided 95%% upper bounds). [5.1]" % (f_gain(a["gain_over_reference"]), f_factor(a["gain_over_reference"]), _ci(ia), f_pct(ia.get("conf_gain_above_zero")), ia.get("tb_fold_wins"), ia.get("tb_n_folds"), f_gain(b["gain_over_reference"]), f_factor(b["gain_over_reference"]), _ci(ib), f_pct(ib.get("conf_gain_above_zero")), ib.get("tb_fold_wins"), ib.get("tb_n_folds"), f_gain(ia.get("smallest_detectable_gain_80pct")), f_gain(ib.get("smallest_detectable_gain_80pct")), f_gain(ia.get("upper_one_sided_95")), f_gain(ib.get("upper_one_sided_95"))))
+    kinds = {}
+    for r in ev["rows"]:
+        if r["verdict"].startswith("Exploratory"):
+            kinds[r["set_kind"]] = kinds.get(r["set_kind"], 0) + 1
+    mult = ev["multiplicity"]
+    L.append("2. **All comparisons that test the fixed measures** (2 sets of measures x 2 views x 6 evaluation sets x 2 questions = %d): %s. The unadjusted signals lie on these kinds of evaluation set: %s. None survives the control for multiple comparisons: the smallest one-sided p is %s and the Benjamini-Hochberg bar for the smallest p is %s. [5.1]" % (ev["n_rows"], "; ".join("%s: %d" % (k, v) for k, v in sorted(ev["verdict_counts"].items())), ("; ".join("%s (%s): %d" % (k, SET_KIND_PLAIN.get(k, k), v) for k, v in sorted(kinds.items())) or "none"), f_num(mult.get("smallest_p"), 4), f_num(mult.get("bh_threshold_of_rank_1"), 5)))
+    if board[PRIMARY_HEAD]:
+        top = board[PRIMARY_HEAD]["entries"][0]
+        net = _first(board[PRIMARY_HEAD]["entries"], entry_key=NETWORK_WITH_PAST_PRICES)
+        if top and net:
+            L.append("3. **Past prices did show a gain on the same rows.** %s: %s (95%% interval %s; confidence %s). The student's own network, fed inputs that a selector chose and that include last month's price range: %s (95%% interval %s; confidence %s); its gain comes from the width of the range (`w`: %s) and not from where the range lies (`m`: %s). These confidences are not adjusted for the number of entries compared. [4, 6.2]" % (ENTRY_SHORT.get(top["entry_key"], top["entry_key"]), f_gain(top["gain_over_reference"]), _ci(top["inference"]), f_pct(top["inference"].get("conf_gain_above_zero")), f_gain(net["gain_over_reference"]), _ci(net["inference"]), f_pct(net["inference"].get("conf_gain_above_zero")), f_gain(net["gain_w_part_primary_head"]), f_gain(net["gain_m_part_primary_head"])))
+    wt = _first(summary["winner_tables"], head=PRIMARY_HEAD, candidate_set="no_past_price_candidates", **PRIMARY_SLOT)
+    if wt and wt.get("highest_scoring_entry_key") == FIXED8:
+        parts = []
+        for cmp_row in wt["candidate_minus_highest_scoring"]:
+            inf = cmp_row["inference"]
+            parts.append("%s: %s (95%% interval %s; confidence that it scores lower %s)" % (ENTRY_SHORT.get(cmp_row["candidate_entry_key"], cmp_row["candidate_entry_key"]), f_gain(inf["delta"]), _ci(inf), f_pct(_lower_conf(inf))))
+        L.append("4. **Among the entries that use no past prices, the student's 8 fixed measures scored highest on the primary result.** Paired differences to it on identical rows: %s. [6.2]" % "; ".join(parts))
+    if fail[PRIMARY_HEAD] and fail[COMPANION_HEAD] and board[PRIMARY_HEAD]:
+        fa, fb = fail[PRIMARY_HEAD], fail[COMPANION_HEAD]
+        past = {e["entry_key"] for e in board[PRIMARY_HEAD]["entries"] if e["candidates_include_past_price_inputs"]}
+        shares = [r["share"] for r in summary["failure_months"] if r["step_id"] == PRIMARY_SLOT["step_id"] and r["view"] == "h1" and r["group"] == PRIMARY_SLOT["group"] and r["entry_key"] in past and r["share"] is not None]
+        fixed_rows = [r for r in summary["failure_months"] if r["entry_key"] in STUDENT_FIXED_ENTRIES and not r["constant_predictor"] and r["share"] is not None]
+        near = [r for r in fixed_rows if r["wilson95_low"] is not None and r["wilson95_low"] <= summary["parameters"]["guessed_max_failure_share"]]
+        near_who = ["%s, trained to %s, %s, %s, against %s: %s" % (_measures_label(r["entry_key"]), r["train_cutoff_month"], r["view"], r["eval_label"], "`null_ref`" if r["head"] == PRIMARY_HEAD else "the constant", f_pct(r["share"])) for r in near]
+        L.append("5. **Guess: months in which the measures fail are outliers, 10%% of months or fewer.** Wrong on the primary result under the reading used here (a failure month is a month in which the model's score is below its reference's; the student decides whether this reading is the right one). The 8 fixed measures failed in %d of %d months (%s; 95%% interval %s to %s) against the reference that knows last month's range, and in %d of %d (%s; %s to %s) against the constant; a model that knew nothing more than its reference would fail in about half of the months. On the same rows the entries that use past prices failed in %s to %s of months. Over the %d slots in which a fixed-measure model is not a constant predictor the share runs from %s to %s, and its 95%% interval reaches down to 10%% in %d of them (%s). [5.2]" % (fa["n_failure_months"], fa["n_months"], f_pct(fa["share"]), f_pct(fa["wilson95_low"]), f_pct(fa["wilson95_high"]), fb["n_failure_months"], fb["n_months"], f_pct(fb["share"]), f_pct(fb["wilson95_low"]), f_pct(fb["wilson95_high"]), f_pct(min(shares)) if shares else "n/a", f_pct(max(shares)) if shares else "n/a", len(fixed_rows), f_pct(min(r["share"] for r in fixed_rows)) if fixed_rows else "n/a", f_pct(max(r["share"] for r in fixed_rows)) if fixed_rows else "n/a", len(near), "; ".join(near_who) or "none"))
+    card = summary["pretest_family_prior_scorecard_training_data_only"]
+    v = (card.get("by_view_and_head") or {}).get("h1|%s" % PRIMARY_HEAD)
+    if v and v["n_families_with_a_verdict"]:
+        L.append("6. **Guess: the Yes/No prior over %s measure families.** It can be checked on training data only (the locked test scored no single family). One month ahead, primary spread model, strict reading: right for %d of %d families; %d of the %s \"Yes\" reached \"Gain shown\" and %d of the %s \"No\" stayed without one. [5.3]" % (card.get("total_families"), v["right_strict"], v["n_families_with_a_verdict"], v["yes_right_strict"], card.get("student_yes_count"), v["no_right_strict"], card.get("student_no_count")))
+    far = sorted([r for r in summary["inputs_far_outside_their_baseline"] if r["entry_key"] == FIXED8 and r["view"] == "h1" and r["eval_label"] == "Q4_18" and r["share_of_rows_beyond_3_sd"] is not None], key=lambda r: -r["share_of_rows_beyond_3_sd"])[:3]
+    gate = [((t.get("splits") or {}).get(s) or {}).get("mean_gate_trigger_rate") for t in summary["training_side_cross_validation_of_the_fixed_measure_models"] if t["entry_key"] == FIXED8 and t["view"] == "h1" for s in ("cs", "tb")]
+    gate = [g for g in gate if g is not None]
+    const = [r for r in summary["inventory"] if r["predictions_constant_on_training_rows"]]
+    a = f8[PRIMARY_HEAD]
+    if far and a:
+        L.append("7. **The model.** (a) The assumption that each measure stays normally distributed around a stable baseline does not hold on the primary rows. Share of rows more than 3 baseline standard deviations from the baseline mean: %s (about 0.27%% would be expected under the assumption). (b) In cross-validation on the training data the abnormal-value gate fired in %s of the held-out company-months (8 measures, one month ahead; the gate's two thresholds were chosen by the fit), so the fitted model treated \"abnormal\" as a frequent state and not as an exception. (c) The network itself can learn: with other inputs it showed a gain (point 3). (d) Its stated uncertainty is close to calibrated on the primary result: %s of the observed `m` and %s of the observed `w` fell inside its 95%% intervals (US companies alone: %s and %s). (e) %d of the %d frozen models predict a constant: there the training procedure itself chose not to use the inputs. [6, 2.2]" % ("; ".join("`%s` %s" % (r["feature"], f_pct(r["share_of_rows_beyond_3_sd"])) for r in far), (("%s to %s" % (f_pct(min(gate)), f_pct(max(gate)))) if gate else "n/a"), f_pct(a["coverage_m95"]), f_pct(a["coverage_w95"]), f_pct(a["coverage_m95_us"]), f_pct(a["coverage_w95_us"]), len(const), len(summary["inventory"])))
+    checks = summary["consistency_checks"]
+    failed = [name.replace("_", " ") for name, chk in checks.items() if not chk.get("passes")]
+    gaps = [abs(r["inference"]["normal_conf_gain_above_zero_as_saved_method"] - r["inference"]["conf_gain_above_zero"]) for r in ev["rows"] if r["inference"].get("normal_conf_gain_above_zero_as_saved_method") is not None]
+    L.append("8. **Evidence on the saved scoring and the training regime.** %d of %d checks of the saved results against themselves pass%s. They can expose an inconsistency; they cannot prove the scoring program right. The saved confidences use the normal distribution and no control for multiple comparisons; over the %d comparisons of point 2 they differ from the small-sample confidences of this report by at most %s percentage points. [9]" % (len(checks) - len(failed), len(checks), ("; not passing: " + "; ".join(failed)) if failed else "", len(gaps), f_num(100.0 * max(gaps), 1) if gaps else "n/a"))
+    L.append("")
+    return L
+
+
+def _render_definitions(summary):
+    """Section 1 of the report: targets, views, score, gain, references, thresholds. Returns Markdown lines. Pure."""
+    th = summary["parameters"]["smallest_gain_worth_collecting_by_view_and_head_fixed_before_the_test"]
+    L = ["## 1. What is predicted, and what the score means", ""]
+    L.append("- **Entry**: one company and one month. **Targets**: `m = 0.5 * ln(H * L / A^2)` (where the month's price range lies relative to the previous month's last price `A`; `H` and `L` are the month's highest and lowest price) and `w = ln(H / L)` (how wide the range is). Both are natural-log ratios without a currency. `ln(H / A) = m + w / 2` and `ln(L / A) = m - w / 2`, so a statement about `m` and `w` is a statement about the month's highest and lowest price. Point errors are given in log points x 100 (\"pp\": 1 pp = 0.01 natural-log units, close to 1% of the price).")
+    L.append("- **Views**: `tier1` explains a month from measures of the same month (gap 0); `h1` predicts a month from what was available one month before (gap 1). In the `h1` view a row carries the month in which the prediction is made (`buy_month` in the pipeline) and the predicted month is the next one; in the `tier1` view it carries the predicted month.")
+    L.append("- **Evaluation sets**: companies were split at random, inside strata, into a training side and a locked test side; months are cut at 2018-12 and, for the second round, at 2022-12. `Q1` = training companies up to the cutoff (all fitting and all design choices), `Q2` = test-side companies up to the cutoff, `Q3` = training companies after the cutoff, `Q4` = test-side companies after the cutoff; the suffix `_18` or `_22` names the cutoff.")
+    L.append("- **Score** (the course's score): the mean log10 probability density that a model gave to the observed `(m, w)`, first averaged per company, then averaged over companies with weights 1 / (probability that the company was drawn). Higher is better. The density is a Student-t distribution for `m` times a hurdle log-normal distribution for `w` (a probability for `w = 0` and a log-normal distribution for `w > 0`).")
+    L.append("- **Gain**: score of a model minus score of a reference **on the same rows**, in log10 units per company-month. `10^gain` is the factor on the geometric-mean probability density: +0.05 is x1.122, +0.10 is x1.259, -0.05 is x0.891, -0.10 is x0.794.")
+    L.append("- **Spread models (\"heads\")**: every entry's predicted centre is scored under two models of the spread. `%s` (primary, fixed before the test): the spread of both targets depends on the company's price range of the previous month and on the company's size. `%s` (companion): one constant spread; the spread then uses no price information." % (PRIMARY_HEAD, COMPANION_HEAD))
+    L.append("- **Two references, two questions.** `null_ref`: constant centre, same spread model as the candidate. Under the primary spread model a gain over `null_ref` asks: *do the measures add anything once last month's range and the company's size are known?* The intercept-only reference has a constant centre and a constant spread; under the constant-spread model a gain over it asks: *do the measures beat a constant when the model and the reference use no price information?*")
+    L.append("- **Smallest gain worth collecting** (fixed by Stage 5 before the test): %s (`h1`, primary), %s (`h1`, constant spread), %s (`tier1`, primary), %s (`tier1`, constant spread), all in log10 units per company-month." % (f_num(th["h1"][PRIMARY_HEAD], 5), f_num(th["h1"][COMPANION_HEAD], 5), f_num(th["tier1"][PRIMARY_HEAD], 5), f_num(th["tier1"][COMPANION_HEAD], 5)))
+    L.append("- **Kish effective company count**: `(sum of weights)^2 / sum of squared weights`; the number of equally weighted companies that would give the same precision. Below %d a result is labelled \"not established for the frame\"." % int(summary["parameters"]["n_eff_min_for_frame"]))
+    L.append("")
+    return L
+
+
+def _render_models(summary):
+    """Section 2 of the report: roster, frozen models, feature dictionary, refit changes. Returns Markdown lines. Pure."""
+    inv = summary["inventory"]
+    dic = summary["dictionaries_copied_from_the_stage5_report"]
+    fixed8_features = next((r["features"] for r in inv if r["entry_key"] == FIXED8), [])
+    fixed14_features = next((r["features"] for r in inv if r["entry_key"] == FIXED14), [])
+    roster = {}
+    for r in inv:
+        roster.setdefault(r["entry_key"], r)
+    origins = {}
+    for r in roster.values():
+        origins[str(r.get("origin"))] = origins.get(str(r.get("origin")), 0) + 1
+    L = ["## 2. The models and what was fed into them", ""]
+    L.append("%d roster entries were frozen on data up to 2018-12 and, in separate folders, fitted again on data up to 2022-12; each has one model per view, so %d frozen models in all. Entries by recorded origin: %s." % (len(roster), len(inv), "; ".join("`%s`: %d" % (k, v) for k, v in sorted(origins.items()))))
+    L.append("")
+    L.append("### 2.1 Roster (model dictionary)")
+    L.append("")
+    L.append(md_table(["Entry (code identifier)", "Plain description", "Group", "Recorded origin", "Input rule", "Past prices among candidate inputs", "Complexity rank (locked, ordinal)"], [["`%s`" % k, ENTRY_PLAIN.get(k, "(no description in this module)"), _group_text(r.get("group")), "`%s`" % r.get("origin"), "`%s`" % r.get("input_rule"), "yes" if r.get("candidates_include_past_price_inputs") else "no", r.get("complexity_rank")] for k, r in sorted(roster.items())]))
+    L.append("")
+    L.append("Words in the entry names: \"student's network\" = the student's design, a gate for abnormal values followed by 128 hidden units with the hyperbolic-tangent activation (`tanh`) and 2 outputs; GRU = gated recurrent unit, a small recurrent network that reads the last months in order; EWMA = exponentially weighted moving average, a smoothed history of an input; ridge = linear regression with a penalty on large coefficients; \"selector\" = a program that chose the inputs on training data only. The complexity rank is an ordinal label fixed before the test (lower = simpler); it is not the parameter count, which stands in 2.2.")
+    L.append("")
+    if dic["model_rows"]:
+        L.append("Rows copied by program, unchanged, from the model dictionary of `Data analysis/%s` (its section 3.0; the parameter counts in its last column come from the cross-validation on the training data and can differ from the frozen models' counts in 2.2):" % dic["source_file"])
+        L.append("")
+        L.append(md_table(dic["model_header"], [[dic["model_rows"][k].get(h, "") for h in dic["model_header"]] for k in sorted(dic["model_rows"])]))
+        L.append("")
+    if dic["entries_without_a_row"]:
+        L.append("No row was copied for: %s." % ", ".join("`%s`" % k for k in dic["entries_without_a_row"]))
+        L.append("")
+    L.append("### 2.2 The frozen models")
+    L.append("")
+    L.append("\"Spread of predictions\" is the standard deviation of the model's two outputs over its own training rows, as recorded when the model was frozen. **A model whose two spreads are below %g predicts the same pair of numbers for every row: it does not use its inputs.**" % summary["parameters"]["constant_prediction_sd_tol"])
+    L.append("")
+    rows = []
+    for r in inv:
+        rows.append(["`%s`" % r["entry_key"], r["view"], r["train_cutoff_month"], r["n_features"], ", ".join("`%s`" % f for f in r["features"]), r["n_params"], r["n_train_rows"], "%.2e / %.2e" % (r["train_pred_m_sd"], r["train_pred_z_sd"]) if (r["train_pred_m_sd"] is not None and r["train_pred_z_sd"] is not None) else "n/a", "**constant**" if r["predictions_constant_on_training_rows"] else "varies", "`%s`" % json.dumps(r["best_hparams"], sort_keys=True)])
+    L.append(md_table(["Entry (code identifier)", "View", "Trained to", "Inputs", "Input features", "Parameters", "Training rows", "Spread of predictions (m / ln w)", "Uses its inputs?", "Chosen hyperparameters"], rows))
+    L.append("")
+    const = [r for r in inv if r["predictions_constant_on_training_rows"]]
+    L.append("**%d of the %d frozen models are constant predictors:** %s. Their test scores compare one constant with another and say nothing about the listed inputs." % (len(const), len(inv), "; ".join("`%s` (%s, trained to %s)" % (r["entry_key"], r["view"], r["train_cutoff_month"]) for r in const) if const else "none"))
+    L.append("")
+    network = [r for r in inv if str(r["entry_key"]).endswith("cell46_tanh_128") and (r.get("best_hparams") or {}).get("l2_weight_decay") is not None]
+    if const and network:
+        largest = max(r["best_hparams"]["l2_weight_decay"] for r in network)
+        with_largest = [r for r in network if r["best_hparams"]["l2_weight_decay"] == largest]
+        L.append("How they came about, as far as the saved files show: the search over hyperparameters on the training data chose the weight penalty `l2_weight_decay` = %s for %d of the %d frozen models of the student's network, the largest value chosen for that network, and %d of those %d are constant predictors (of the %d constant predictors, %d are models of the student's network). So for these models the inner validation on the training data preferred shrinking the network to a constant over using the inputs." % (f_num(largest, 2), len(with_largest), len(network), sum(1 for r in with_largest if r["predictions_constant_on_training_rows"]), len(with_largest), len(const), sum(1 for r in const if str(r["entry_key"]).endswith("cell46_tanh_128"))))
+        L.append("")
+    L.append("### 2.3 Feature dictionary")
+    L.append("")
+    needed = sorted({f for r in inv for f in r["features"]}, key=lambda f: (0 if f in fixed8_features else (1 if f in fixed14_features else 2), f))
+    L.append(md_table(["Feature (code identifier)", "Among the student's 8 fixed measures (Taiwan + US)", "Among the student's 14 fixed measures (US)", "Short meaning (this module)"], [["`%s`" % f, "yes" if f in fixed8_features else "no", "yes" if f in fixed14_features else "no", FEATURE_PLAIN.get(f, "(no description in this module)")] for f in needed]))
+    L.append("")
+    if dic["feature_rows"]:
+        L.append("Rows copied by program, unchanged, from the feature dictionary of `Data analysis/%s` (its section 2.0: unit, public source, update frequency, market coverage and the transform applied before modelling). \"Within-eco `W5_2004` z-score\" means: the value minus the mean, divided by the standard deviation, both taken over 2004-01 up to the training cutoff inside the company's home economy." % dic["source_file"])
+        L.append("")
+        copied = []
+        for f in needed:
+            row = dic["feature_rows"].get(f)
+            cells = [row.get(h, "") for h in dic["feature_header"]] if row else None
+            if cells is not None and cells not in copied:
+                copied.append(cells)
+        L.append(md_table(dic["feature_header"], copied))
+        L.append("")
+    if dic["features_without_a_row"]:
+        L.append("The Stage 5 dictionary holds no row for: %s. For these only the short meaning above is given; source, frequency and transform were not copied and are not asserted here." % ", ".join("`%s`" % f for f in dic["features_without_a_row"]))
+        L.append("")
+    if dic["feature_rows"] or dic["model_rows"]:
+        L.append("Abbreviations inside the copied rows (glosses of the AI): PIT = point in time (the value as it was filed at the time); MLE = maximum likelihood estimation; `Option 2A` = the probability density of section 1; `W5_2004` = the baseline window from 2004-01 up to the training cutoff; `robust_softsign(x)` = `u / (1 + |u|)` with `u = (x - training median) / (1.349 x training interquartile range)`, which bounds extreme values; ECDF = empirical cumulative distribution function; `is_TW` = an indicator of the Taiwan market, which no model may use; `Suite 10C` = a Stage 5 check that predictions do not reveal the market; BP = best practices; TB = cross-validation by time blocks; `h = 1` or `h1` = one month ahead; `TW` = Taiwan; AV = Alpha Vantage; TWSE = Taiwan Stock Exchange; CBC = Taiwan's central bank; SEC EDGAR = the filing system of the US Securities and Exchange Commission; BEA = US Bureau of Economic Analysis; FRED = the data service of the Federal Reserve Bank of St. Louis; IMF WEO = the International Monetary Fund's World Economic Outlook; PCPS = the IMF's Primary Commodity Price System; ECB = European Central Bank; MNAR = missing not at random; ASC 842 = the US accounting standard for leases.")
+        L.append("")
+    L.append("### 2.4 Fitting again on data up to 2022-12")
+    L.append("")
+    L.append("Features dropped and added by the entries that select their own features (the fixed-measure entries keep theirs by the student's ruling):")
+    L.append("")
+    rows = []
+    for c in summary["feature_changes_between_cutoffs"]:
+        if c["entry_key"] in STUDENT_FIXED_ENTRIES:
+            continue
+        rows.append(["`%s`" % c["entry_key"], c["view"], "%d -> %d" % (c["n_features_2018"], c["n_features_2022"]), ", ".join("`%s`" % f for f in c["dropped"]) or "none", ", ".join("`%s`" % f for f in c["added"]) or "none"])
+    L.append(md_table(["Entry", "View", "Inputs 2018 -> 2022", "Dropped", "Added"], rows))
+    L.append("")
+    return L
+
+
+def _render_comparability(summary):
+    """Section 3 of the report: which numbers can be compared with which. Returns Markdown lines. Pure."""
+    cell_q2 = _first(summary["cells"], step_id="S1_OPEN_Q2_18", view="h1", tw_test_subset="tw_test_a", group="A_joint_tw_us", head=PRIMARY_HEAD)
+    cell_q4 = _first(summary["cells"], head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    L = ["## 3. Which numbers can be compared with which", ""]
+    L.append("An **evaluation cell** is one opening step, one evaluation set, one view, one Taiwan subset, one group and one spread model; inside a cell every entry is scored on the same rows of the same companies (checked: section 9).")
+    L.append("")
+    rows = [
+        ["Two entries inside one cell", "**Yes**: raw scores, gains and paired differences", "Same rows, same companies, same weights."],
+        ["An entry whose inputs include past prices against an entry with non-price inputs, inside one cell", "**Yes as scores; they answer different questions**", "The scores are of the same outcomes. The entries differ in the information they may use, so a difference between them shows what past prices add; it is not a contest between model designs."],
+        ["The same entry in two evaluation sets (raw score)", "**No**", "The rows differ. The reference that uses no measure scores %s on Q2_18 and %s on Q4_18 (`h1`, Taiwan + US, primary spread model): a raw score mostly shows how calm the months of the set were." % (f_num(cell_q2["null_ref_score"] if cell_q2 else None), f_num(cell_q4["null_ref_score"] if cell_q4 else None))],
+        ["The same entry in two evaluation sets (gain over the reference of each set)", "**Partly**: same unit, different question", "A gain is measured against the same kind of reference on each set's own rows. It still depends on the set: Q2 holds new companies in the training years, Q4 new companies in later years, Q3 training companies in later years."],
+        ["Taiwan + US group against US-only group", "**No**", "Different companies and weights. The US part of a pooled model's score is a slice of a model trained on both markets, not a US-only model; that both hold the same number of US companies does not make the rows identical (not verified)."],
+        ["Model frozen at 2018-12 against the model fitted again to 2022-12", "**Only on identical rows**", "Steps S7 and S8 score both on the same 2023 to 2026 rows (row-key hashes equal: section 9). Scores of the 2018 model on 2019 to 2026 are not comparable with scores of the 2022 model on 2023 to 2026."],
+        ["`tier1` against `h1`", "**No**", "Different information (same month against one month earlier) and different rows. A difference between them is a difference between explaining and predicting, not between models."],
+        ["Primary spread model against constant spread, same entry and rows", "**Numerically yes, as a test of the measures no**", "Both are log10 densities of the same outcomes. Their difference measures what last month's range and the company's size add to the spread, which every entry and the reference get alike."],
+        ["Score against point errors, interval coverage or direction skill", "**No**", "They measure different properties (whole distribution, centre only, interval width, sign only) and cannot be converted into each other. Point errors of the references were not saved, so point-error skill over a reference cannot be stated."],
+        ["Cross-validation on the training data against the locked test", "**Loosely**: sign and size of the gain only", "Cross-validation fits a model per fold on training companies; the test scores one frozen model on other rows. Design choices were made on the training data, so its gains lean optimistic."],
+        ["Cells with a Kish effective company count below %d" % int(summary["parameters"]["n_eff_min_for_frame"]), "**Comparable, but \"not established for the frame\"**", "Too few effective companies to generalize to all listed companies; this holds for every cell of new companies in this test."],
+    ]
+    L.append(md_table(["Comparison", "Comparable?", "Why"], rows))
+    L.append("")
+    L.append("**The most comparable metric the saved results allow** is therefore the paired gain over a reference on identical rows, with its interval; across cells it can be read beside the gain of the best entry of the same cell.")
+    L.append("")
+    return L
+
+
+def _render_scores(summary):
+    """Section 4 of the report: the primary result, the entry selected by the pre-test rule on each set, and all cells. Returns Markdown lines. Pure."""
+    L = ["## 4. Scores in comparable terms", ""]
+    L.append("How the uncertainty is computed (the AI's method; the saved results use the normal distribution on the larger of two standard errors). Two standard errors are saved with every paired difference: one from the spread between companies, one from the spread between 5 blocks of months. Here each gets a Student-t reference with its own degrees of freedom (company standard error: the effective number of weighted terms minus 1; time-block standard error: 5 blocks, so 4), and the less certain of the two is reported. \"Confidence gain > 0\" is the one-sided confidence that the true gain is above zero; \"smallest detectable gain\" is the true gain that a one-sided 5% test would have found with 80% probability.")
+    L.append("")
+    for head in HEADS:
+        board = _find_board(summary, head=head, **PRIMARY_SLOT)
+        cell = _first(summary["cells"], head=head, **PRIMARY_SLOT)
+        if not board or not cell:
+            continue
+        L.append("**The primary result: new companies, predictions made in 2019 to 2026 for the following month, models frozen at 2018-12, Taiwan + US. Spread model: %s. Reference: `%s`, score %s.** Companies: %d (%d Taiwan + %d US); company-months: %d; Kish effective company count: %s (\"%s\"); the US companies carry %s of the weight; degrees of freedom used for the company standard error: %s (exact value if every company of a market had the same weight and the same variance: %s)." % (HEAD_PLAIN[head], board["reference"], f_num(cell["null_ref_score"] if head == PRIMARY_HEAD else cell["intercept_only_null_score"]), cell["n_companies"], cell["n_tw"], cell["n_us"], cell["n_rows"], f_num(cell["n_eff_kish"], 2), cell["frame_label"], f_pct(cell["us_weight_share"]), f_num(cell["df_company"], 1), f_num(cell.get("df_company_exact_if_two_equal_variance_weight_classes"), 1)))
+        L.append("")
+        rows = []
+        for e in board["entries"]:
+            inf = e["inference"]
+            sub = e.get("subgroup_gain_vs_null_ref") or {}
+            rows.append([ENTRY_SHORT.get(e["entry_key"], e["entry_key"]), "yes" if e["candidates_include_past_price_inputs"] else "no", e["n_params"], f_num(e["ipw_score"]), f_gain(e["gain_over_reference"]), f_factor(e["gain_over_reference"]), _ci(inf), f_pct(inf.get("conf_gain_above_zero")), "%s of %s" % (inf.get("tb_fold_wins"), inf.get("tb_n_folds")), f_gain(inf.get("smallest_detectable_gain_80pct")), (f_gain(e["gain_m_part_primary_head"]) + " / " + f_gain(e["gain_w_part_primary_head"])) if head == PRIMARY_HEAD else "n/a", (f_gain(sub.get("tw")) + " / " + f_gain(sub.get("us"))) if head == PRIMARY_HEAD else "n/a"])
+        L.append(md_table(["Entry", "Past prices among inputs", "Parameters", "Score", "Gain over the reference", "Density factor", "95% interval of the gain", "Confidence gain > 0", "Time blocks won", "Smallest detectable gain", "Gain from m / from w", "Gain in Taiwan / in US"], rows))
+        L.append("")
+    L.append("Reading aid: \"Gain from m / from w\" splits the gain into the part from where the range lies (`m`) and the part from how wide it is (`w`); \"Gain in Taiwan / in US\" are the gains inside each market's companies (saved without standard errors, so no confidence can be attached to them).")
+    L.append("")
+    L.append("### 4.1 Which entry the pre-test rule selected on each evaluation set")
+    L.append("")
+    L.append("The rule fixed before the test: among the entries of a group, those within 0.6745 paired standard errors of the highest score are tied; a tie goes to the lower complexity rank, then to fewer measure families. Primary spread model; the pre-registered primary result is the first row.")
+    L.append("")
+    tables = [t for t in summary["winner_tables"] if t["table_role"] == "pre_registered_winner_table" and t["head"] == PRIMARY_HEAD]
+    tables.sort(key=lambda t: (0 if all(t.get(k) == v for k, v in PRIMARY_SLOT.items()) else 1, str(t["step_id"]), str(t["group"]), str(t["view"])))
+    rows = []
+    for t in tables:
+        rows.append([_set_text(t["eval_label"], t["set_kind"]), t["view"], _group_text(t["group"]), t["n_candidates_compared"], ENTRY_SHORT.get(t["winner_entry_key"], t["winner_entry_key"]), ENTRY_SHORT.get(t["highest_scoring_entry_key"], t["highest_scoring_entry_key"]), "yes" if t["winner_differs_from_highest_scoring"] else "no", t["frame_label"], "the selected entry is a constant predictor" if t.get("winner_is_constant_predictor") else ""])
+    L.append(md_table(["Evaluation set", "View", "Group", "Entries compared", "Entry selected by the rule", "Highest-scoring entry", "Rule chose a cheaper tied entry", "Frame label as saved", "Note"], rows))
+    L.append("")
+    n_fixed = sum(1 for t in tables if t["winner_entry_key"] in STUDENT_FIXED_ENTRIES)
+    n_past = sum(1 for t in tables if t.get("winner_uses_past_price_inputs"))
+    L.append("Of these %d tables the rule selected an entry with the student's fixed measures in %d and an entry whose candidate inputs include past prices in %d." % (len(tables), n_fixed, n_past))
+    L.append("")
+    L.append("### 4.2 All cells: the highest-scoring entry and the student's fixed-measure entry")
+    L.append("")
+    rows = []
+    for board in summary["leaderboards"]:
+        if board["head"] != PRIMARY_HEAD:
+            continue
+        fixed = next((e for e in board["entries"] if e["entry_key"] in STUDENT_FIXED_ENTRIES), None)
+        best = board["entries"][0]
+        cell = _first(summary["cells"], step_id=board["step_id"], eval_label=board["eval_label"], view=board["view"], tw_test_subset=board["tw_test_subset"], group=board["group"], head=board["head"])
+        if not fixed or not cell:
+            continue
+        rows.append([_set_text(board["eval_label"], cell["set_kind"]), cell["model_cutoff"], board["view"], _group_text(board["group"]), "%d (%d + %d)" % (cell["n_companies"], cell["n_tw"], cell["n_us"]), f_num(cell["n_eff_kish"], 1), f_num(cell["null_ref_score"]), ENTRY_SHORT.get(best["entry_key"], best["entry_key"]), f_gain(best["gain_over_reference"]), f_gain(fixed["gain_over_reference"]) + (" (constant predictor)" if fixed.get("constant_predictor") else ""), _ci(fixed["inference"]), f_pct(fixed["inference"].get("conf_gain_above_zero"))])
+    L.append(md_table(["Evaluation set", "Models trained to", "View", "Group", "Companies (Taiwan + US)", "Kish n_eff", "Score of `null_ref`", "Highest-scoring entry", "Its gain", "Gain of the student's fixed-measure entry", "95% interval", "Confidence gain > 0"], rows))
+    L.append("")
+    L.append("(Primary spread model; reference `null_ref`. Each row is one cell; rows must not be compared by raw score: section 3. The sets named `..._rows_of_...` are the 2023 to 2026 rows of a set of the first cutoff, scored with the models frozen at 2018-12.)")
+    L.append("")
+    return L
+
+
+def _render_guesses(summary):
+    """Section 5 of the report: the student's three guesses, scored. Returns Markdown lines. Pure."""
+    ev = summary["student_measure_evidence"]
+    L = ["## 5. The student's guesses, scored", ""]
+    L.append("### 5.1 Guess: real economic measures and business profitability measures are good predictors of the monthly highest and lowest price")
+    L.append("")
+    L.append("The family of comparisons that test this guess (the AI's definition, made after the results were known, hence the control for multiple comparisons): the two fixed-measure entries x 2 views x 6 evaluation sets x 2 questions = %d comparisons. Verdicts: %s. Multiplicity: smallest one-sided p for a gain %s; Benjamini-Hochberg at 5%% needs the smallest p at or below %s and Benjamini-Yekutieli at or below %s; comparisons surviving: %d (Benjamini-Hochberg), %d (Benjamini-Yekutieli)." % (ev["n_rows"], "; ".join("%s: %d" % (k, v) for k, v in sorted(ev["verdict_counts"].items())), f_num(ev["multiplicity"].get("smallest_p"), 5), f_num(ev["multiplicity"].get("bh_threshold_of_rank_1"), 5), f_num(ev["multiplicity"].get("by_threshold_of_rank_1"), 6), ev["multiplicity"].get("bh_largest_rank"), ev["multiplicity"].get("by_largest_rank")))
+    L.append("")
+    L.append("Verdict rules: \"Gain shown\" = one-sided 95% lower bound above zero and survival of Benjamini-Hochberg at 5% in this family; \"Exploratory signal (unadjusted)\" = lower bound above zero without that survival; \"No gain worth collecting\" = one-sided 95% upper bound below the smallest gain worth collecting; \"Cannot tell\" = neither; \"Not a test of the measures\" = the model is a constant predictor.")
+    L.append("")
+    rows = []
+    for r in ev["rows"]:
+        inf = r["inference"]
+        rows.append([_measures_label(r["entry_key"]), r["train_cutoff_month"], r["view"], _set_text(r["eval_label"], r["set_kind"]), _question(r["head"]), "%d (%d + %d)" % (r["n_companies"], r["n_tw"], r["n_us"]), f_num(r["n_eff_kish"], 1), f_gain(inf["delta"]), f_factor(inf["delta"]), _ci(inf), f_gain(inf.get("upper_one_sided_95")), f_pct(inf["conf_gain_above_zero"]), f_pct(inf["conf_gain_above_delta_min"]), f_gain(inf["smallest_detectable_gain_80pct"]), "%s of %s" % (inf.get("tb_fold_wins"), inf.get("tb_n_folds")), r["verdict"] + ("" if r["frame_label"] == "established" else "; not established for the frame")])
+    L.append(md_table(["Measures", "Trained to", "View", "Evaluation set", "Question", "Companies (Taiwan + US)", "Kish n_eff", "Gain", "Density factor", "95% interval", "One-sided 95% upper bound", "Confidence gain > 0", "Confidence gain > smallest worth collecting", "Smallest detectable gain", "Time blocks won", "Verdict"], rows))
+    L.append("")
+    L.append("The 2018-12 models on the 2023 to 2026 rows alone (slices of the sets above, so no new evidence; shown because the student asked how the models trained before COVID do in the latest years):")
+    L.append("")
+    rows = []
+    for r in summary["student_measure_evidence_on_2023_onward_slices_of_the_2018_models"]:
+        inf = r["inference"]
+        rows.append([_measures_label(r["entry_key"]), r["view"], _set_text(r["eval_label"], r["set_kind"]), _question(r["head"]), f_gain(inf["delta"]), _ci(inf), f_pct(inf["conf_gain_above_zero"])])
+    L.append(md_table(["Measures", "View", "Rows", "Question", "Gain", "95% interval", "Confidence gain > 0"], rows))
+    L.append("")
+    L.append("### 5.2 Guess: months in which the measures fail to predict are outliers, 10% of months or fewer")
+    L.append("")
+    L.append("Reading used here (the AI's proposal; the student decides whether it is the right one): a month is a failure month for a model when the model's company-weighted score of that month is below the score of its reference. A model that knew nothing more than its reference would fail in about half of the months. Every calendar month with at least one scored row is counted, with the company weights renormalised inside the month; the second table gives the fewest and the most companies in a month. The 95% interval of the share is a Wilson interval on a number of months reduced for serial dependence (\"effective months\").")
+    L.append("")
+    rows = []
+    for r in summary["failure_months"]:
+        if not (r["step_id"] == PRIMARY_SLOT["step_id"] and r["view"] == "h1" and r["group"] == PRIMARY_SLOT["group"]):
+            continue
+        rows.append([ENTRY_SHORT.get(r["entry_key"], r["entry_key"]), "`null_ref` (knows last month's range)" if r["head"] == PRIMARY_HEAD else "intercept-only (no prices)", r["n_months"], r["n_failure_months"], f_pct(r["share"]), "%s to %s" % (f_pct(r["wilson95_low"]), f_pct(r["wilson95_high"]))])
+    L.append("All six entries on the primary result (predictions made in 2019 to 2026 for the following month, new companies, Taiwan + US):")
+    L.append("")
+    L.append(md_table(["Entry", "Reference", "Months counted", "Failure months", "Share", "95% interval of the share"], rows))
+    L.append("")
+    L.append("The fixed-measure entries on every evaluation set:")
+    L.append("")
+    rows = []
+    for r in summary["failure_months"]:
+        if r["entry_key"] not in STUDENT_FIXED_ENTRIES:
+            continue
+        rows.append([_measures_label(r["entry_key"]), r["train_cutoff_month"], r["view"], _set_text(r["eval_label"], r["set_kind"]), "`null_ref` (knows last month's range)" if r["head"] == PRIMARY_HEAD else "intercept-only (no prices)", "%s to %s" % (r["first_month"], r["last_month"]), "%s to %s" % (r.get("fewest_companies_in_a_month"), r.get("most_companies_in_a_month")), r["n_months"], r["n_failure_months"], f_pct(r["share"]), "%s to %s" % (f_pct(r["wilson95_low"]), f_pct(r["wilson95_high"])), f_num(r["n_eff_months"], 1), "%.2e" % r["prob_at_least_this_many_if_guess_true"] if r["prob_at_least_this_many_if_guess_true"] is not None else "n/a", "constant predictor" if r["constant_predictor"] else ""])
+    L.append(md_table(["Measures", "Trained to", "View", "Evaluation set", "Reference", "Months (in the `h1` view: the month the prediction is made in)", "Companies in a month (fewest to most)", "Months counted", "Failure months", "Share", "95% interval of the share", "Effective months", "Probability of so many failure months if the true share were 10%", "Note"], rows))
+    L.append("")
+    L.append("A related number from the training data only (cross-validation on Q1_18, before the test); it is not a second test of the guess. The student's model treats a company-month as abnormal when the share of its measures that lie in the tails reaches a threshold; the tail probability and that share are both chosen by the fit. The share of held-out company-months in which this gate fired, averaged over the folds:")
+    L.append("")
+    rows = []
+    for t in summary["training_side_cross_validation_of_the_fixed_measure_models"]:
+        for split in ("cs", "tb"):
+            sp = (t.get("splits") or {}).get(split) or {}
+            rows.append([_measures_label(t["entry_key"]), t["view"], "by company" if split == "cs" else "by time block", f_pct(sp.get("mean_gate_trigger_rate"))])
+    L.append(md_table(["Measures", "View", "Validation split", "Share of held-out company-months with the gate fired"], rows))
+    L.append("")
+    L.append("So the fitted models did not treat abnormal measure values as rare. Because the thresholds were tuned for the score and not to find outliers, this says how the fit used the gate; it does not say how often the measures failed.")
+    L.append("")
+    L.append("### 5.3 Guess: the Yes/No prior over 24 measure families (training data only)")
+    L.append("")
+    card = summary["pretest_family_prior_scorecard_training_data_only"]
+    L.append("The student marked %s of %s families \"Yes\" (will show a gain) and %s \"No\" before the screening. The family verdicts exist only for the open training quadrant Q1_18; **the locked test scored no single family**, so this guess cannot be checked on test data. \"Right (strict)\" counts a \"Yes\" as right only when the family reached \"Gain shown\" after multiplicity control; \"right (lenient)\" also accepts an unadjusted exploratory signal." % (card.get("student_yes_count"), card.get("total_families"), card.get("student_no_count")))
+    L.append("")
+    rows = []
+    for key, v in sorted((card.get("by_view_and_head") or {}).items()):
+        view, head = key.split("|")
+        n = v["n_families_with_a_verdict"]
+        rows.append([view, _head_text(head), n, "%d (%s)" % (v["right_strict"], f_pct(v["right_strict"] / n if n else None)), "%d of the %s \"Yes\"; %d of the %s \"No\"" % (v["yes_right_strict"], card.get("student_yes_count"), v["no_right_strict"], card.get("student_no_count")), "%d (%s)" % (v["right_lenient"], f_pct(v["right_lenient"] / n if n else None))])
+    L.append(md_table(["View", "Spread model", "Families with a verdict", "Right (strict)", "Of which", "Right (lenient)"], rows))
+    L.append("")
+    return L
+
+
+def _render_model_checks(summary):
+    """Section 6 of the report: the student's model, checked. Returns Markdown lines. Pure."""
+    board = _find_board(summary, head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    L = ["## 6. The student's model, checked", ""]
+    L.append("### 6.1 Assumption: each measure is normally distributed around a stable baseline")
+    L.append("")
+    L.append("The saved audit covers the economy-level measures, which were standardized with their own mean and standard deviation of the baseline window (2004-01 up to the training cutoff, inside each economy). If the assumption held on the evaluation rows, about 0.27% of them would lie more than 3 standard deviations from the baseline mean. Observed (one month ahead, primary Taiwan subset; only measures with more than 1% are listed):")
+    L.append("")
+    rows = []
+    for r in summary["inputs_far_outside_their_baseline"]:
+        if r["view"] != "h1" or r["share_of_rows_beyond_3_sd"] is None or r["share_of_rows_beyond_3_sd"] <= 0.01:
+            continue
+        rows.append([_measures_label(r["entry_key"]), r["train_cutoff_month"], r["eval_label"], "`%s`" % r["feature"], f_pct(r["share_of_rows_beyond_3_sd"]), f_num(r["p99_abs_z"], 2), r["n_obs"]])
+    L.append(md_table(["Measures", "Baseline up to", "Evaluation set", "Measure", "Share of rows beyond 3 baseline SD", "99th percentile of the absolute standardized value", "Rows"], rows))
+    L.append("")
+    L.append("### 6.2 The two-layer network with other inputs, and the student's measures against measures chosen by a selector")
+    L.append("")
+    if board:
+        by_entry = {e["entry_key"]: e for e in board["entries"]}
+        a = by_entry.get(FIXED8)
+        b = by_entry.get(NETWORK_WITH_PAST_PRICES)
+        c = by_entry.get("cell46_bp::pooled_non_price_shared::bp_fs_cell46_tanh_128")
+        if a and b and c:
+            L.append("On the primary result the same two-layer network scores %s with the student's 8 fixed measures (gain %s), %s with automatically selected non-price measures (gain %s) and %s when the selector may also pick past-price inputs (gain %s; confidence gain > 0: %s). The gain of that last entry lies in the width of the range (`w`: %s) and not in where the range lies (`m`: %s). These three share one cell, so the scores are directly comparable." % (f_num(a["ipw_score"]), f_gain(a["gain_over_reference"]), f_num(c["ipw_score"]), f_gain(c["gain_over_reference"]), f_num(b["ipw_score"]), f_gain(b["gain_over_reference"]), f_pct(b["inference"].get("conf_gain_above_zero")), f_gain(b["gain_w_part_primary_head"]), f_gain(b["gain_m_part_primary_head"])))
+            L.append("")
+    L.append("Entries that use no past prices, compared with each other on identical rows (saved secondary tables, primary spread model, sets after the cutoffs; a negative difference means the candidate scores lower than the highest-scoring entry of the table; the companion spread model is in the JSON summary):")
+    L.append("")
+    rows = []
+    for t in summary["winner_tables"]:
+        if t["candidate_set"] != "no_past_price_candidates" or t["set_kind"] == "Q2" or t["head"] != PRIMARY_HEAD:
+            continue
+        for cmp_row in t["candidate_minus_highest_scoring"]:
+            inf = cmp_row["inference"]
+            note = []
+            if t.get("highest_scoring_is_constant_predictor"):
+                note.append("the highest-scoring entry is a constant predictor")
+            if cmp_row.get("candidate_is_constant_predictor"):
+                note.append("the candidate is a constant predictor")
+            rows.append([_set_text(t["eval_label"], t["set_kind"]), t["view"], _group_text(t["group"]), ENTRY_SHORT.get(t["highest_scoring_entry_key"], t["highest_scoring_entry_key"]), ENTRY_SHORT.get(cmp_row["candidate_entry_key"], cmp_row["candidate_entry_key"]), f_gain(inf["delta"]), _ci(inf), f_pct(_lower_conf(inf)), "%s of %s" % (cmp_row.get("tb_fold_wins"), cmp_row.get("tb_n_folds")), "; ".join(note)])
+    L.append(md_table(["Evaluation set", "View", "Group", "Highest-scoring entry without past prices", "Candidate", "Candidate minus highest", "95% interval", "Confidence candidate is lower", "Time blocks won by the candidate", "Note"], rows))
+    L.append("")
+    tabs = [t for t in summary["winner_tables"] if t["candidate_set"] == "no_past_price_candidates" and t["set_kind"] != "Q2" and t["head"] == PRIMARY_HEAD]
+    n_fixed_top = sum(1 for t in tabs if t["highest_scoring_entry_key"] in STUDENT_FIXED_ENTRIES)
+    n_fixed_top_not_constant = sum(1 for t in tabs if t["highest_scoring_entry_key"] in STUDENT_FIXED_ENTRIES and not t.get("highest_scoring_is_constant_predictor"))
+    L.append("In %d of these %d tables an entry with the student's fixed measures is the highest-scoring entry without past prices; in %d of them that entry is not a constant predictor." % (n_fixed_top, len(tabs), n_fixed_top_not_constant))
+    L.append("")
+    L.append("### 6.3 Are the stated probabilities calibrated?")
+    L.append("")
+    L.append("Share of observed values inside each model's own 95% interval (calibrated: 95%; lower means overconfident, higher underconfident), primary result:")
+    L.append("")
+    if board:
+        rows = []
+        for e in board["entries"]:
+            rows.append([ENTRY_SHORT.get(e["entry_key"], e["entry_key"]), f_pct(e["coverage_m95"]), f_pct(e["coverage_w95"]), f_pct(e["coverage_m95_tw"]) + " / " + f_pct(e["coverage_m95_us"]), f_pct(e["coverage_w95_tw"]) + " / " + f_pct(e["coverage_w95_us"]), f_num(e["m_mae_pp"], 2), f_num(e["w_mae_pp"], 2), f_num(e["direction_auc"], 3)])
+        L.append(md_table(["Entry", "m inside 95% interval", "w inside 95% interval", "m: Taiwan / US", "w: Taiwan / US", "Mean absolute error of m (pp)", "Mean absolute error of w (pp)", "Direction skill (AUC; 0.5 = none)"], rows))
+        L.append("")
+    L.append("### 6.4 Fitting again on data up to 2022-12")
+    L.append("")
+    L.append("Paired difference \"model fitted to 2022-12 minus model frozen at 2018-12\" on identical 2023 to 2026 rows, one month ahead, primary Taiwan subset:")
+    L.append("")
+    rows = []
+    for r in summary["variant_2022_minus_2018_on_identical_rows"]:
+        if r["view"] != "h1":
+            continue
+        inf = r["inference"]
+        note = []
+        if r["constant_2022_variant"]:
+            note.append("the 2022 model is a constant predictor")
+        if r["constant_2018_model"]:
+            note.append("the 2018 model is a constant predictor")
+        rows.append([ENTRY_SHORT.get(r["entry_key"], r["entry_key"]), r["eval_label"], _head_text(r["head"]), f_gain(inf["delta"]), _ci(inf), f_pct(inf["conf_gain_above_zero"]), "%s of %s" % (r["tb_fold_wins"], r["tb_n_folds"]), "; ".join(note)])
+    L.append(md_table(["Entry", "Evaluation set", "Spread model", "2022 model minus 2018 model", "95% interval", "Confidence the 2022 model is better", "Time blocks won", "Note"], rows))
+    L.append("")
+    return L
+
+
+def _render_two_story(summary):
+    """Section 7 of the report: the course's two-story comparison. Returns Markdown lines. Pure."""
+    L = ["## 7. The course's two-story comparison for the fixed measures", ""]
+    L.append("Story \"no gain\": the true gain over the intercept-only reference is 0. Story \"gain as in training\": the true gain is what cross-validation on the training data showed. Gap = score of \"gain as in training\" minus score of \"no gain\" at the observed test gain, in log10 units (+1: ten times as likely under \"gain as in training\"). \"Smallest possible gap\" is the most the test could have favoured \"no gain\" whatever it had found: when it is close to 0, the test could not tell the stories apart. The training split is the one that matches the test set: by company for new companies in the training years, by time block for later years.")
+    L.append("")
+    intro = {COMPANION_HEAD: "**Constant spread: these rows isolate the measures** (the model and the reference use no price information).", PRIMARY_HEAD: "**Primary spread model, for completeness: not a test of the measures alone.** Here the gain over the intercept-only reference mixes what the measures add with what last month's price range adds to the spread, in training and on the test set alike; a large gap in this table says that the whole package repeated its training gain, not that the measures did."}
+    for head in (COMPANION_HEAD, PRIMARY_HEAD):
+        L.append(intro[head])
+        L.append("")
+        rows = []
+        for r in summary["two_story_comparison"]:
+            if r["head"] != head:
+                continue
+            rows.append([_measures_label(r["entry_key"]), r["view"], r["eval_label"], "by company" if r["training_split"] == "cs" else "by time block", "%s (SE %s)" % (f_gain(r["gain_training"]), f_num(r["se_training"])), "%s (SE %s)" % (f_gain(r["gain_test"]), f_num(r["se_test"])), f_gain(r["gap"], 3), f_num(r["likelihood_ratio"], 2), f_pct(r["prob_gain_as_in_training_if_equally_likely_before"]), f_gain(r["smallest_possible_gap"], 3), "the frozen model is a constant predictor: not a test of the measures" if r.get("constant_predictor") else ""])
+        L.append(md_table(["Measures", "View", "Test set", "Training split", "Gain in training", "Gain on the test set", "Gap", "Likelihood ratio (10^gap)", "Probability of \"gain as in training\" if both start equal", "Smallest possible gap", "Note"], rows))
+        L.append("")
+    L.append("Caution for both tables: cross-validation fits a fresh model per fold, while the test scores one frozen model, so a gain in training is a gain of the fitting procedure and not of the frozen model. The standard errors are taken as normal here, as in the course's method; with so few effective companies the gaps are rough.")
+    L.append("")
+    return L
+
+
+def _render_limits(summary):
+    """Section 8 of the report: what limits the confidence beyond sampling error. Returns Markdown lines. Pure."""
+    L = ["## 8. What limits the confidence beyond sampling error", ""]
+    lim = []
+    new_cells = [c for c in summary["cells"] if c["set_kind"] in ("Q2", "Q4") and c["tw_test_subset"] == "tw_test_a" and c["head"] == PRIMARY_HEAD and c["step_id"] in BASE_STEPS]
+    if new_cells:
+        lim.append("**Few effective companies.** In the %d cells of new companies (primary Taiwan subset) the Kish effective company count runs from %s to %s, below the pre-test bar of %d: every result on new companies is \"not established for the frame\"." % (len(new_cells), f_num(min(c["n_eff_kish"] for c in new_cells), 1), f_num(max(c["n_eff_kish"] for c in new_cells), 1), int(summary["parameters"]["n_eff_min_for_frame"])))
+    pooled = [c for c in new_cells if str(c["group"]).startswith("A") and c["us_weight_share"] is not None]
+    if pooled:
+        lim.append("**The pooled result is mostly a US result.** In the Taiwan + US cells of new companies the US companies (%d to %d of them) carry %s to %s of the weight, because each stands for many undrawn US companies. A pooled gain is therefore decided by a handful of US companies, although most companies in the data are Taiwanese." % (min(c["n_us"] for c in pooled), max(c["n_us"] for c in pooled), f_pct(min(c["us_weight_share"] for c in pooled)), f_pct(max(c["us_weight_share"] for c in pooled))))
+    lim.append("**One stretch of history.** The later-years sets cover one sequence of months (2019 or 2023 to 2026), cut into 5 time blocks; shocks common to all companies of a month are only partly covered by 5 blocks.")
+    lim.append("**The reference under the primary spread model already knows last month's price range.** A gain over `null_ref` is a gain on top of that knowledge; the constant-spread rows answer the question without any price information.")
+    lim.append("**New companies in the training years (Q2) share their months with the training data.** A measure that has one value per economy and month can then act as a label of the month; a gain on Q2 is weaker evidence for prediction than a gain on later years.")
+    board = _find_board(summary, head=PRIMARY_HEAD, **PRIMARY_SLOT)
+    f8 = _first((board or {}).get("entries"), entry_key=FIXED8)
+    if f8 and f8.get("residual_dependence_abs_m_vs_ln_w_pearson") is not None:
+        lim.append("**The joint density treats `m` and `w` as independent given the inputs.** On the primary result the saved diagnostic of the network with the 8 fixed measures gives a Pearson correlation of %s between the size of the standardized error in `m` and the standardized error in ln `w` (%s rows with a positive `w`, unweighted); under independence it would be near zero. Every entry and both references are scored under the same assumption; how much it moves a paired gain was not measured." % (f_num(f8["residual_dependence_abs_m_vs_ln_w_pearson"], 2), f8.get("residual_dependence_n_rows")))
+    else:
+        lim.append("**The joint density treats `m` and `w` as independent given the inputs.** Every entry and both references are scored under the same assumption; how much it moves a paired gain was not measured.")
+    lim.append("**The confidences assume that the paired differences of companies are roughly normal and independent.** The Student-t references and their degrees of freedom are approximations for a weighted mean; the exact small-sample distribution is not known.")
+    lim.append("**This analysis was designed after the results were known.** Its family of comparisons, its Student-t references and its reading of \"failure month\" are the AI's choices of 2026-12-20; the pre-registered primary result is the winner table of step S2 alone.")
+    for item in lim:
+        L.append("- " + item)
+    L.append("")
+    return L
+
+
+def _render_checks(summary):
+    """Section 9 of the report: checks of the saved results against themselves. Returns Markdown lines. Pure."""
+    L = ["## 9. Checks of the saved results against themselves", ""]
+    L.append("At the student's order the saved scoring is taken as correct unless evidence shows otherwise. These checks can expose an inconsistency in the saved files. They cannot show that the scoring program was right, and they score nothing again.")
+    L.append("")
+    rows = []
+    for name, c in summary["consistency_checks"].items():
+        detail = "; ".join("%s: %s" % (k, ("%.3g" % v) if isinstance(v, float) else v) for k, v in c.items() if k not in ("passes", "times", "library_versions"))
+        rows.append([name.replace("_", " "), "passes" if c.get("passes") else "**does not pass**", detail])
+    L.append(md_table(["Check", "Result", "Detail"], rows))
+    L.append("")
+    interp = summary["consistency_checks"]["interpreter_of_the_live_run_as_recorded_in_the_roster_lock"]
+    L.append("The roster lock records that the live run used Python %s with %s. The project's rule asks for Python 3.14.X. Nothing in the saved files shows a wrong number because of this; whether the scores reproduce under Python 3.14 was not tested." % (interp.get("python_version"), ", ".join("%s %s" % (k, v) for k, v in sorted((interp.get("library_versions") or {}).items())) or "library versions not recorded"))
+    L.append("")
+    both_constant = [abs(c["inference"]["delta"]) for t in summary["winner_tables"] if t.get("highest_scoring_is_constant_predictor") for c in t["candidate_minus_highest_scoring"] if c.get("candidate_is_constant_predictor")]
+    if both_constant:
+        L.append("Constant predictors on the evaluation rows: the lock records the spread of the predictions on the training rows only. Indirect evidence from the saved results: where two constant predictors were scored on identical rows (%d saved comparisons), their scores differ by at most %.1e log10 units per company-month, as expected when both predict a constant there too. The model files were not opened." % (len(both_constant), max(both_constant)))
+        L.append("")
+    L.append("Not verified by this program: the scoring code itself, the fitting of the models, and the alignment of prices and measures.")
+    L.append("")
+    return L
+
+
+def render_report(summary):
+    """Renders the AI's report as Markdown from the summary dict. Every number in it is formatted from the summary; the prose around the numbers is fixed text of the AI. Pure."""
+    L = []
+    L.append("# Scoring of the student's guesses and model on the locked test, and the confidence the results support")
+    L.append("")
+    L.append("**This is a report of the AI (Claude Fable 5.2 in Claude Code), written by the program `Data pipeline/stages/stage6_guess_scoring_and_confidence.py` at the student's order of 2026-12-20. It is not the student's write-up.** Every number below is computed by that program from aggregate result files tracked in git (`Data pipeline/Replication snapshots/`); the program scores nothing again and opens no price, no company identifier and no model file. At the student's order the saved scoring is taken as correct unless evidence shows otherwise; section 9 lists the checks that were run and what they can and cannot show. What the results mean for the research question is the student's decision; where this report draws a reading, it says so.")
+    L.append("")
+    for part in (_render_short_answers, _render_definitions, _render_models, _render_comparability, _render_scores, _render_guesses, _render_model_checks, _render_two_story, _render_limits, _render_checks):
+        L.extend(part(summary))
+    L.append("## 10. Figures")
+    L.append("")
+    L.append("![Figure 1](../Writeup_figures/%s)" % FIGURE_1_NAME)
+    L.append("")
+    L.append("Figure 1. The primary result. Each marker is one entry's gain over a reference that uses no measure, on the same company-months; the bar is its 95% interval (small-sample method of section 4). Left: the reference knows last month's price range and the company's size. Right: the reference is a constant. An interval that crosses the zero line shows no gain.")
+    L.append("")
+    L.append("![Figure 2](../Writeup_figures/%s)" % FIGURE_2_NAME)
+    L.append("")
+    L.append("Figure 2. The primary result month by month for the student's network with the 8 fixed measures: its company-weighted score of the month minus the reference's. A bar below zero is a failure month in the reading of section 5.2.")
+    L.append("")
+    L.append("## 11. Inputs")
+    L.append("")
+    L.append("All files are in `Data pipeline/Replication snapshots/`, except the Stage 5 report, which is in `Data analysis/`.")
+    L.append("")
+    L.append(md_table(["Input file", "SHA-256", "Bytes"], [["`%s`" % name, "`%s`" % v["sha256"], v["bytes"]] for name, v in sorted(summary["inputs"].items())]))
+    L.append("")
+    return "\n".join(L)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Disk, clock and figures
+# ----------------------------------------------------------------------------------------------------------------------
+
+def read_bounded(path, max_bytes=MAX_INPUT_BYTES):
+    """Reads one file of at most `max_bytes` bytes. Returns (bytes, sha256 hex, size). Raises `InputTooLargeError` for a larger file."""
+    size = os.path.getsize(path)
+    if size > max_bytes:
+        raise InputTooLargeError("%s has %d bytes; the cap is %d" % (path, size, max_bytes))
+    with open(path, "rb") as handle:
+        data = handle.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise InputTooLargeError("%s grew beyond the cap of %d bytes while it was read" % (path, max_bytes))
+    return data, hashlib.sha256(data).hexdigest(), len(data)
+
+
+def load_inputs(snapshots_dir, stage5_report_path=None, max_bytes=MAX_INPUT_BYTES):
+    """Loads every input file. Returns a dict name -> (object, sha256, bytes). The JSON files and the ledger come from `snapshots_dir`; the ledger is kept as text. When `stage5_report_path` names an existing file, its text is loaded under `STAGE5_REPORT_NAME` (only two dictionary tables are copied from it); without it the report of this program says that no dictionary row was copied."""
+    loaded = {}
+    names = [name for _, name in STEP_SUMMARY_FILES] + [S5_FILE, LOCK_FILE, Q1_18_FILE, STAGE5_FILE]
+    for name in names:
+        data, digest, size = read_bounded(os.path.join(snapshots_dir, name), max_bytes)
+        loaded[name] = (json.loads(data.decode("utf-8")), digest, size)
+    data, digest, size = read_bounded(os.path.join(snapshots_dir, LEDGER_FILE), max_bytes)
+    loaded[LEDGER_FILE] = (data.decode("utf-8"), digest, size)
+    if stage5_report_path is not None and os.path.isfile(stage5_report_path):
+        data, digest, size = read_bounded(stage5_report_path, max_bytes)
+        loaded[STAGE5_REPORT_NAME] = (data.decode("utf-8"), digest, size)
+    return loaded
+
+
+def canonical_json(obj):
+    """Deterministic JSON text (sorted keys, two-space indent, trailing newline). Pure."""
+    return json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+
+
+def write_text_guarded(path, text, overwrite):
+    """Writes `text` to `path`. An existing file with the same content is left alone; one with other content is replaced only when `overwrite` is true, else `OutputExistsError` is raised. Returns "unchanged", "written" or "replaced"."""
+    path = Path(path)
+    if path.exists():
+        if path.read_text(encoding="utf-8") == text:
+            return "unchanged"
+        if not overwrite:
+            raise OutputExistsError("%s exists with other content; pass --overwrite to replace it" % path)
+        path.write_text(text, encoding="utf-8")
+        return "replaced"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return "written"
+
+
+def write_figures(summary, figures_dir, overwrite):
+    """Writes the two figures as PNG files, sized for a text column 7.6 inches wide. Colours are three slots of the chart palette in use (blue, orange, aqua) on a white surface; identity is also carried by marker shape and by the row labels. Each figure is rendered in memory first: an existing file with the same bytes is left alone, one with other bytes is replaced only when `overwrite` is true (else `OutputExistsError`). Returns a list of (state, path) with state "unchanged", "written" or "replaced"."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    blue, orange, aqua, ink, ink2, grid = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#dddddd"
+    kinds = (("fixed", blue, "o", "student's fixed measures"), ("no_price", orange, "s", "no price inputs, chosen by a selector"), ("past_price", aqua, "^", "past prices allowed, chosen by a selector"))
+    style = {name: (colour, marker) for name, colour, marker, _ in kinds}
+    figures_dir = Path(figures_dir)
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+
+    def kind_of(entry):
+        if entry["entry_key"] in STUDENT_FIXED_ENTRIES:
+            return "fixed"
+        return "past_price" if entry["candidates_include_past_price_inputs"] else "no_price"
+
+    def save(fig, path):
+        buffer = io.BytesIO()
+        fig.savefig(buffer, format="png", dpi=200, facecolor="white", metadata={"Software": None})
+        plt.close(fig)
+        data = buffer.getvalue()
+        if path.exists():
+            if path.read_bytes() == data:
+                return "unchanged"
+            if not overwrite:
+                raise OutputExistsError("%s exists with other content; pass --overwrite to replace it" % path)
+            path.write_bytes(data)
+            return "replaced"
+        path.write_bytes(data)
+        return "written"
+
+    cell = _first(summary["cells"], head=PRIMARY_HEAD, **PRIMARY_SLOT) or {}
+    months_row = _first(summary["failure_months"], entry_key=FIXED8, step_id=PRIMARY_SLOT["step_id"], view="h1", head=PRIMARY_HEAD) or {}
+
+    path1 = figures_dir / FIGURE_1_NAME
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.9), sharey=True)
+    panel_titles = {PRIMARY_HEAD: "Reference knows last month's price range\nand the company's size", COMPANION_HEAD: "Reference: a constant\n(uses no price information)"}
+    order = None
+    for ax, head in zip(axes, HEADS):
+        board = _find_board(summary, head=head, **PRIMARY_SLOT)
+        entries = [e for e in (board["entries"] if board else []) if e.get("gain_over_reference") is not None and (e.get("inference") or {}).get("ci95_low") is not None]
+        if order is None:
+            order = [e["entry_key"] for e in sorted(entries, key=lambda e: e["gain_over_reference"])]
+        pos = {k: i for i, k in enumerate(order)}
+        for e in entries:
+            if e["entry_key"] not in pos:
+                continue
+            colour, marker = style[kind_of(e)]
+            y = pos[e["entry_key"]]
+            inf = e["inference"]
+            ax.plot([inf["ci95_low"], inf["ci95_high"]], [y, y], color=colour, linewidth=2, solid_capstyle="round", zorder=2)
+            ax.plot([e["gain_over_reference"]], [y], marker=marker, color=colour, markersize=8, markeredgecolor="white", markeredgewidth=1.2, linestyle="none", zorder=3)
+            ax.text(0.995, y, "%+.3f" % e["gain_over_reference"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8, color=ink)
+        low, high = ax.get_xlim()
+        ax.set_xlim(low, high + 0.24 * (high - low))
+        ax.axvline(0.0, color=ink2, linewidth=1, zorder=1)
+        ax.set_title(panel_titles[head], fontsize=9, color=ink)
+        ax.grid(axis="x", color=grid, linewidth=0.6)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="both", colors=ink2, labelsize=8)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(range(len(order or [])))
+    axes[0].set_yticklabels([ENTRY_FIGURE_LABEL.get(k, k) for k in (order or [])], fontsize=8, color=ink)
+    axes[0].set_ylim(-0.6, len(order or []) - 0.4)
+    handles = [Line2D([0], [0], marker=marker, color=colour, linestyle="none", markersize=8, markeredgecolor="white", markeredgewidth=1.2, label=label) for _, colour, marker, label in kinds]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8, handletextpad=0.3, columnspacing=1.4)
+    fig.supxlabel("Gain over the reference, in log10 probability density per company-month\n(marker and number: the gain; bar: its 95% interval)", fontsize=8.5, color=ink, y=0.085)
+    if cell.get("n_companies") is not None and months_row.get("first_month"):
+        fig.suptitle("New companies (%d), predictions made %s to %s for the following month,\nmodels frozen on data up to %s: gain over a reference that uses no measure" % (cell["n_companies"], months_row["first_month"], months_row["last_month"], cell.get("model_cutoff")), fontsize=9, color=ink, y=0.985)
+    fig.subplots_adjust(left=0.285, right=0.99, top=0.775, bottom=0.265, wspace=0.07)
+    written.append((save(fig, path1), str(path1)))
+
+    path2 = figures_dir / FIGURE_2_NAME
+    fig, axes = plt.subplots(2, 1, figsize=(7.6, 5.2), sharex=True)
+    stats_by_head = {r["head"]: r for r in summary["failure_months"] if r["entry_key"] == FIXED8 and r["step_id"] == PRIMARY_SLOT["step_id"] and r["view"] == "h1"}
+    ref_text = {PRIMARY_HEAD: "Reference knows last month's price range and the company's size", COMPANION_HEAD: "Reference: a constant (uses no price information)"}
+    months = []
+    for ax, head in zip(axes, HEADS):
+        series = (summary.get("figure_series_fixed8_primary_slot") or {}).get(head) or {"months": [], "monthly_gain": []}
+        months = series["months"] or months
+        xs = list(range(len(series["months"])))
+        ax.bar(xs, series["monthly_gain"], width=0.8, color=blue, linewidth=0, zorder=2)
+        ax.axhline(0.0, color=ink2, linewidth=0.8, zorder=3)
+        st = stats_by_head.get(head) or {}
+        title = ref_text[head]
+        if st.get("share") is not None:
+            title += ":\nbelow the reference in %d of %d months (%.0f%%)" % (st["n_failure_months"], st["n_months"], 100.0 * st["share"])
+        ax.set_title(title, fontsize=9, color=ink, loc="left")
+        ax.set_ylabel("Monthly gain\n(log10 density)", fontsize=8, color=ink)
+        ax.grid(axis="y", color=grid, linewidth=0.6)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="both", colors=ink2, labelsize=8)
+        ticks = [i for i, m in enumerate(series["months"]) if str(m).endswith("-01")]
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([str(series["months"][i])[:4] for i in ticks])
+    axes[1].set_xlabel("Month the prediction is made in (the predicted month is the next one); a tick marks January", fontsize=8.5, color=ink)
+    fig.suptitle("Student's network with the 8 fixed measures, new companies, one month ahead:\nits score minus the reference's, month by month\n(a bar below zero is a failure month; the guess was 10% of months or fewer)", fontsize=9, color=ink, y=0.985)
+    fig.subplots_adjust(left=0.105, right=0.99, top=0.775, bottom=0.095, hspace=0.50)
+    written.append((save(fig, path2), str(path2)))
+    return written
+
+
+def default_paths():
+    """Finds the default input and output locations from this file's own location."""
+    stages_dir = Path(__file__).resolve().parent
+    pipeline_dir = stages_dir.parent
+    project_dir = pipeline_dir.parent
+    return {"snapshots_dir": pipeline_dir / "Replication snapshots", "stage5_report": project_dir / "Data analysis" / STAGE5_REPORT_NAME, "out_json": pipeline_dir / "Replication snapshots" / OUT_JSON_NAME, "out_report": project_dir / "Data analysis" / OUT_REPORT_NAME, "figures_dir": project_dir / "Writeup_figures"}
+
+
+def main(argv=None):
+    """Command line: compute the summary from the tracked inputs; write the JSON, the report and the figures, or with `--check` only compare the recomputed summary with the saved JSON. Prints counts and file names only. Returns the process exit code."""
+    paths = default_paths()
+    parser = argparse.ArgumentParser(description="Scores the Stage 6 locked-test results in comparable terms and quantifies small-sample confidence (reads tracked aggregate result files and two dictionary tables of the tracked Stage 5 report).")
+    parser.add_argument("--snapshots-dir", default=str(paths["snapshots_dir"]))
+    parser.add_argument("--stage5-report", default=str(paths["stage5_report"]), help="the Stage 5 report whose feature and model dictionary rows are copied; a missing file is allowed")
+    parser.add_argument("--out-json", default=str(paths["out_json"]))
+    parser.add_argument("--out-report", default=str(paths["out_report"]))
+    parser.add_argument("--figures-dir", default=str(paths["figures_dir"]))
+    parser.add_argument("--no-figures", action="store_true", help="do not write the two PNG figures")
+    parser.add_argument("--overwrite", action="store_true", help="replace an existing output that has other content")
+    parser.add_argument("--check", action="store_true", help="recompute and compare with the saved JSON; write nothing")
+    args = parser.parse_args(argv)
+    loaded = load_inputs(args.snapshots_dir, args.stage5_report)
+    summary = build_summary(loaded)
+    if args.check:
+        if not os.path.exists(args.out_json):
+            print("CHECK no_saved_summary")
+            return 1
+        saved = json.loads(Path(args.out_json).read_text(encoding="utf-8"))
+        saved.pop("generated_at_utc", None)
+        same = canonical_json(saved) == canonical_json(json.loads(canonical_json(summary)))
+        print("CHECK recomputed_equals_saved %s" % same)
+        return 0 if same else 1
+    report = render_report(summary)
+    to_write = dict(summary)
+    to_write["generated_at_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    json_path = Path(args.out_json)
+    if json_path.exists():
+        saved = json.loads(json_path.read_text(encoding="utf-8"))
+        saved_time = saved.pop("generated_at_utc", None)
+        if canonical_json(saved) == canonical_json(json.loads(canonical_json(summary))):
+            to_write["generated_at_utc"] = saved_time
+    print("WROTE_JSON %s %s" % (write_text_guarded(json_path, canonical_json(to_write), args.overwrite), json_path.name))
+    print("WROTE_REPORT %s %s" % (write_text_guarded(args.out_report, report + "\n", args.overwrite), Path(args.out_report).name))
+    if not args.no_figures:
+        for state, p in write_figures(summary, args.figures_dir, args.overwrite):
+            print("WROTE_FIGURE %s %s" % (state, Path(p).name))
+    c = summary["counts"]
+    print("COUNTS result_head_records=%d cells=%d inventory_rows=%d evidence_rows=%d winner_tables=%d" % (c["n_result_head_records"], c["n_cells"], c["n_inventory_rows"], summary["student_measure_evidence"]["n_rows"], len(summary["winner_tables"])))
+    dic = summary["dictionaries_copied_from_the_stage5_report"]
+    print("DICTIONARY_ROWS source_was_read=%s features_copied=%d features_without_a_row=%d entries_copied=%d entries_without_a_row=%d rows_dropped=%d" % (dic["source_was_read"], len(dic["feature_rows"]), len(dic["features_without_a_row"]), len(dic["model_rows"]), len(dic["entries_without_a_row"]), dic["n_rows_dropped_for_their_cell_count"]))
+    failed = [name for name, chk in summary["consistency_checks"].items() if not chk.get("passes")]
+    print("CONSISTENCY_CHECKS total=%d not_passing=%d %s" % (len(summary["consistency_checks"]), len(failed), ",".join(failed)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

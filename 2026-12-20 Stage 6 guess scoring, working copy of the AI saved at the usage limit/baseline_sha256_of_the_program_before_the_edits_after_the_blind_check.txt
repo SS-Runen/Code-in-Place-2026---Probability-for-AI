@@ -1,0 +1,2 @@
+4bd177b718e27383e84ab71dde911d4348a97bec9db0de91c4b2310c2d1632fc  stages/stage6_guess_scoring_and_confidence.py
+4bd177b718e27383e84ab71dde911d4348a97bec9db0de91c4b2310c2d1632fc  /tmp/claude-1000/s/201488495666/scratchpad/s6conf/work/stage6_guess_scoring_and_confidence.py

@@ -63,3 +63,10 @@ time_on_this_computer	event	session_id	helper_run_id	helper_type	model_named_in_
 2026-12-20 14:35:27 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a0622edf5f5b8093f	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Sequenced Stage 6 opening machine	description, effort, model, prompt, subagent_type
 2026-12-20 14:48:56 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a7eb8d0e53d2aa432	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Stage 6 dress-rehearsal project builder	description, effort, model, prompt, subagent_type
 2026-12-20 14:49:34 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	ac267f815a19725d9	many-files-reader						max			
+2026-12-20 20:13:14 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a50c50d5471a7580c	blind-checker	fable	max	claude-fable-5-2	yes	max		async_launched	Blind check of confidence derivations	description, effort, model, prompt, subagent_type
+2026-12-20 20:36:33 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a50c50d5471a7580c	blind-checker						max			
+2026-12-20 20:38:25 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a79bc1766b9d1d28c	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Write SIMULATED tests for scoring program	description, effort, model, prompt, subagent_type
+2026-12-20 21:16:45 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a79bc1766b9d1d28c	program-writer						high			
+2026-12-21 05:57:01 +0800	called	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer	fable	high	claude-fable-5-2	yes	max		async_launched	Adapt and extend Stage 6 guess-scoring tests	description, effort, model, prompt, subagent_type
+2026-12-21 06:46:50 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer						high			
+2026-12-21 07:25:30 +0800	stopped	e0618629-f50d-4709-b8b2-74050ff8b30a	a6c6013d729702423	program-writer						high			
