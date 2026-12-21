@@ -1,1 +1,0 @@
-Copies made by the AI (Claude Opus 5.5, main conversation) at 2026-12-21 12:51:53 +0800, before the two Stage 6 programs that offer write-up paragraphs were changed and their saved outputs replaced at the student's word ("Update them", 2026-12-21). Untracked; the student's to keep or delete.
