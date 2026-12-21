@@ -1,6 +1,6 @@
 """Finds passages in text files by fixed steps, without a language model: either every place where an exact phrase stands ("exact"), or the passages that rank highest for a query under BM25 ("ranked").
 
-Written by the AI (Claude Fable 5.2) on 2026-12-07. Finding where a text says something is a search step that a program can do; reading the passages found and judging them stays with the reader. The program writes no file.
+Written by the AI (Claude Fable 5.2) on 2026-12-07. Finding where a text says something is a search step that a program can do; reading the passages found and judging them stays with the reader. The program writes no file. Changed by the AI (Claude Opus 5.5) on 2026-12-21 at the student's order: nothing in a folder named Secrets is read (section "Folders named Secrets" below).
 
 BM25 is a lexical ranking: it scores a passage by the query words it holds, counts a rare word for more than a common one, and corrects for passage length. It knows no synonyms: a passage that says the same in other words is not found, so try the words the source itself is likely to use. The score of a passage P for a query with the distinct words w is the sum over w of
 
@@ -18,17 +18,24 @@ Usage:
     python -I -B find_passages.py ranked <query> <file or folder> [...] [--top K] [--passage-chars CHARS] [--show CHARS] [--k1 X] [--b X] [--suffixes .txt,.md]
         prints the K passages with the highest BM25 score (default 8): rank, score, file, first and last line, the nearest heading above, and the first CHARS characters of the passage (default 700). A passage that holds no word of the query is never listed.
 
-    From a folder, the files below it whose names end with one of the suffixes are read (default .txt and .md), in the order of their paths.
+    From a folder, the files below it whose names end with one of the suffixes are read (default .txt and .md), in the order of their paths, except what lies in a folder named Secrets.
+
+Folders named Secrets (added on 2026-12-21, after a helper agent had searched the whole project folder with this program; log entry 343): the program leaves out every path that lies in a folder named Secrets, in any letter case ("Secrets", "secrets", "SECRETS"; a name that only contains the word, such as "MySecrets", does not count), and asks the file system nothing about any name inside such a folder.
+    - Below a folder that it searches, it never enters such a folder (os.walk with the folder pruned), so it neither lists nor counts what is inside; it counts the folders it left out (folders_left_out_named_secrets). Links to folders are not followed there.
+    - A path in which any name, the last one included, is Secrets is left out (paths_left_out_inside_secrets). The path is first checked as written, without asking the file system anything; then its links are resolved one name at a time, and the resolution stops as soon as it reaches a folder named Secrets, so no name below such a folder is looked up (where_the_path_leads). This is done for each path given on the command line before anything else is asked about it, and for each file found below a folder before it is opened.
+    - A path whose links go on beyond MOST_LINKS_FOLLOWED links (a loop of links) is not read and is counted in paths_that_are_no_file.
+    - What it cannot see: a file of a Secrets folder that also has a name outside every such folder (a hard link, or the folder mounted a second time elsewhere) is read like any other file.
 
 Exit code 0: done. 2: stopped, because a limit below was reached; nothing after the limit was searched.
 
 Printed output: data lines and, last, lines with counts.
 
-Memory: a file larger than MOST_BYTES_OF_A_FILE is skipped and counted, so no line is longer than that. At most MOST_FILES_READ files are read. "ranked" keeps one small record for each passage that holds a query word, at most MOST_CANDIDATE_PASSAGES_KEPT, and reads the text of the K best passages a second time; it keeps no other text.
+Memory: a file larger than MOST_BYTES_OF_A_FILE is skipped and counted, so no line is longer than that. At most MOST_FILES_READ files are read; a folder below which more than MOST_FILES_READ files with a suffix are found stops the program before any file of that folder is read, so the list of files stays bounded. "ranked" keeps one small record for each passage that holds a query word, at most MOST_CANDIDATE_PASSAGES_KEPT, and reads the text of the K best passages a second time; it keeps no other text.
 """
 import argparse
 import heapq
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -37,6 +44,8 @@ MOST_BYTES_OF_A_FILE = 20_000_000
 MOST_FILES_READ = 5_000
 MOST_CANDIDATE_PASSAGES_KEPT = 200_000
 WORD_PATTERN = re.compile(r"[a-z0-9]+")
+SECRETS_FOLDER_NAME = "secrets"
+MOST_LINKS_FOLLOWED = 40
 
 
 def words_of(text):
@@ -60,13 +69,89 @@ def bm25_score(term_frequencies, passage_length, average_length, passages_with_e
     return score
 
 
+def new_counts():
+    """Returns the counters that both commands print, all at 0. Pure function."""
+    return {"files_read": 0, "files_skipped_as_too_large": 0, "paths_that_are_no_file": 0, "folders_left_out_named_secrets": 0, "paths_left_out_inside_secrets": 0}
+
+
+def names_a_secrets_folder(names):
+    """Returns True when one of the names is "Secrets" in any letter case; a name that only contains the word, such as "MySecrets", does not count. Pure function."""
+    return any(name.lower() == SECRETS_FOLDER_NAME for name in names)
+
+
+def where_the_path_leads(path, most_links=None):
+    """Returns "secrets" when a name of the path, the last one included, is Secrets in any letter case (names_a_secrets_folder), as written or with its links resolved; "endless" when its links go on beyond most_links links (default MOST_LINKS_FOLLOWED; a loop of links); "clear" otherwise. The path is first checked as written, without asking the file system anything. Then its links are resolved one name at a time, from the root for an absolute path and from the working folder otherwise: os.path.islink (one os.lstat) says whether a name is a link, os.readlink reads the target of a link, and ".." goes up from the part resolved so far. The resolution stops with "secrets" as soon as the part resolved so far holds a folder named Secrets, so no name below such a folder is ever looked up. A name that cannot be looked up (missing, or no permission) is kept as written. Never lists a folder and never reads the content of a file."""
+    most_links = MOST_LINKS_FOLLOWED if most_links is None else most_links
+    if names_a_secrets_folder(Path(path).parts):
+        return "secrets"
+    text = os.fspath(path)
+    resolved = Path("/") if os.path.isabs(text) else Path(os.getcwd())
+    pending = [part for part in reversed(text.split("/")) if part not in ("", ".")]
+    links = 0
+    while not names_a_secrets_folder(resolved.parts):
+        if not pending:
+            return "clear"
+        name = pending.pop()
+        if name == "..":
+            resolved = resolved.parent
+            continue
+        candidate = resolved / name
+        try:
+            target = os.readlink(candidate) if os.path.islink(candidate) else None
+        except OSError:
+            target = None
+        if target is None:
+            resolved = candidate
+            continue
+        links += 1
+        if links > most_links:
+            return "endless"
+        if os.path.isabs(target):
+            resolved = Path("/")
+        pending.extend(part for part in reversed(target.split("/")) if part not in ("", "."))
+    return "secrets"
+
+
+def path_is_clear(path, counts):
+    """Returns True when where_the_path_leads gives "clear". Otherwise adds 1 to counts["paths_left_out_inside_secrets"] ("secrets") or to counts["paths_that_are_no_file"] ("endless") and returns False."""
+    verdict = where_the_path_leads(path)
+    if verdict == "secrets":
+        counts["paths_left_out_inside_secrets"] += 1
+    elif verdict == "endless":
+        counts["paths_that_are_no_file"] += 1
+    return verdict == "clear"
+
+
+def files_below(folder, suffixes, counts):
+    """Returns, sorted by path, the entries below the folder that are no folders and whose names end with one of the suffixes. Never enters a folder named Secrets (in any letter case) and adds 1 to counts["folders_left_out_named_secrets"] for each such folder it meets; does not follow links to folders. Raises RuntimeError when more than MOST_FILES_READ such entries are found, so the list stays bounded."""
+    found = []
+    for top, folder_names, file_names in os.walk(folder, followlinks=False):
+        kept = []
+        for name in folder_names:
+            if names_a_secrets_folder((name,)):
+                counts["folders_left_out_named_secrets"] += 1
+            else:
+                kept.append(name)
+        folder_names[:] = kept
+        for name in file_names:
+            if name.endswith(suffixes):
+                found.append(Path(top) / name)
+                if len(found) > MOST_FILES_READ:
+                    raise RuntimeError("more files than this program reads")
+    return sorted(found)
+
+
 def files_to_read(paths, suffixes, counts):
-    """Yields the files named by the paths, and from a folder the files below it with one of the suffixes, in the order of their paths. Skips a file larger than MOST_BYTES_OF_A_FILE and adds to counts["files_skipped_as_too_large"]. Raises RuntimeError when more than MOST_FILES_READ files would be read."""
+    """Yields the files named by the paths, and from a folder the files below it with one of the suffixes (files_below), in the order of their paths. Asks path_is_clear about each path given here before anything else is asked about it, and about each file found below a folder before it is opened; a path that is not clear is left out and counted there. Skips a file larger than MOST_BYTES_OF_A_FILE and adds to counts["files_skipped_as_too_large"]. Raises RuntimeError when more than MOST_FILES_READ files would be read."""
     seen = 0
     for path_text in paths:
         path = Path(path_text)
-        candidates = sorted(item for item in path.rglob("*") if item.is_file() and item.name.endswith(suffixes)) if path.is_dir() else [path]
+        if not path_is_clear(path, counts):
+            continue
+        candidates = files_below(path, suffixes, counts) if path.is_dir() else [path]
         for candidate in candidates:
+            if candidate is not path and not path_is_clear(candidate, counts):
+                continue
             if not candidate.is_file():
                 counts["paths_that_are_no_file"] += 1
                 continue
@@ -112,7 +197,7 @@ def open_text(path):
 
 
 def run_exact(arguments):
-    counts = {"files_read": 0, "files_skipped_as_too_large": 0, "paths_that_are_no_file": 0}
+    counts = new_counts()
     phrase = arguments.phrase.lower() if arguments.ignore_case else arguments.phrase
     if not phrase:
         print("stopped\tthe phrase is empty")
@@ -146,7 +231,7 @@ def run_exact(arguments):
 
 
 def run_ranked(arguments):
-    counts = {"files_read": 0, "files_skipped_as_too_large": 0, "paths_that_are_no_file": 0}
+    counts = new_counts()
     query_words = list(dict.fromkeys(words_of(arguments.query)))
     if not query_words:
         print("stopped\tthe query holds no word")

@@ -6,16 +6,18 @@ Run, from any folder:
 
     python -I -B test_find_passages.py
 
-The tests write only inside temporary folders that Python creates and removes again.
+The tests write only inside temporary folders that Python creates and removes again. The tests of folders named Secrets (added by the AI, Claude Opus 5.5, on 2026-12-21) make temporary folders of that name that hold only made-up text; no real Secrets folder is touched.
 """
 import contextlib
 import importlib.util
 import io
 import math
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 specification = importlib.util.spec_from_file_location("find_passages", Path(__file__).resolve().with_name("find_passages.py"))
 tool = importlib.util.module_from_spec(specification)
@@ -175,6 +177,7 @@ class RankedCommand(unittest.TestCase):
             finally:
                 tool.MOST_FILES_READ = kept
             self.assertEqual(code, 2)
+            self.assertNotIn("=== place", output)  # the folder holds more files than the limit, so none of them is read
             kept = tool.MOST_BYTES_OF_A_FILE
             tool.MOST_BYTES_OF_A_FILE = 60
             try:
@@ -184,6 +187,148 @@ class RankedCommand(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("files_skipped_as_too_large\t2\n", output)
             self.assertIn("places_found\t0\n", output)
+
+
+SPIED_FUNCTIONS_OF_OS = ("lstat", "stat", "readlink", "scandir", "listdir")
+
+
+def names_secrets_anywhere(path_text):
+    """True when a name of the path, the last one included, is Secrets in any letter case."""
+    return any(name.lower() == "secrets" for name in Path(path_text).parts)
+
+
+def below_a_secrets_folder(path_text):
+    """True when a name before the last name of the path is Secrets in any letter case, that is, when the path names something inside such a folder."""
+    return any(name.lower() == "secrets" for name in Path(path_text).parts[:-1])
+
+
+@contextlib.contextmanager
+def paths_asked_about():
+    """Records every path that the code run inside the block hands to os.lstat, os.stat, os.readlink, os.scandir or os.listdir, or to open in find_passages.py. The list is filled when the block ends."""
+    asked = []
+    with contextlib.ExitStack() as stack:
+        spies = [stack.enter_context(mock.patch.object(tool.os, name, wraps=getattr(os, name))) for name in SPIED_FUNCTIONS_OF_OS]
+        spies.append(stack.enter_context(mock.patch.object(tool, "open", create=True, wraps=open)))
+        yield asked
+        for spy in spies:
+            asked.extend(os.fspath(call.args[0]) for call in spy.call_args_list if call.args and isinstance(call.args[0], (str, os.PathLike)))
+
+
+class SecretsFolders(unittest.TestCase):
+    def test_names_a_secrets_folder(self):
+        self.assertTrue(tool.names_a_secrets_folder(("a", "Secrets", "b.md")))
+        self.assertTrue(tool.names_a_secrets_folder(("SECRETS",)))
+        self.assertTrue(tool.names_a_secrets_folder(("secrets",)))
+        self.assertFalse(tool.names_a_secrets_folder(("MySecrets", "secrets.md", "Secrets-old")))
+        self.assertFalse(tool.names_a_secrets_folder(()))
+
+    def test_a_folder_named_secrets_below_a_searched_folder_is_never_entered_nor_asked_about(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write_files(folder)
+            for inner in ("Secrets", "nested/secrets"):
+                (Path(folder) / inner).mkdir(parents=True)
+                (Path(folder) / inner / "inside.md").write_text("A hook quokka.\n", encoding="utf-8")
+            with paths_asked_about() as asked:
+                code, output = run(["exact", "hook", folder])
+                code_ranked, output_ranked = run(["ranked", "hook", folder])
+        self.assertEqual((code, code_ranked), (0, 0))
+        for text in (output, output_ranked):
+            self.assertNotIn("quokka", text)
+            self.assertIn("files_read\t2\n", text)
+            self.assertIn("folders_left_out_named_secrets\t2\n", text)
+            self.assertIn("paths_left_out_inside_secrets\t0\n", text)
+        self.assertIn("places_found\t2\n", output)
+        self.assertTrue(any(path.endswith("alpha.txt") for path in asked))
+        self.assertEqual([path for path in asked if names_secrets_anywhere(path)], [])
+
+    def test_a_path_written_with_a_secrets_folder_is_left_out_before_anything_is_asked_about_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            secrets = Path(folder) / "SECRETS"
+            secrets.mkdir()
+            (secrets / "inside.md").write_text("A hook quokka.\n", encoding="utf-8")
+            with paths_asked_about() as asked:
+                code, output = run(["exact", "hook", str(secrets / "inside.md"), str(secrets), str(secrets / "no such file.md")])
+        self.assertEqual(code, 0)
+        self.assertNotIn("=== place", output)
+        self.assertIn("files_read\t0\n", output)
+        self.assertIn("paths_left_out_inside_secrets\t3\n", output)
+        self.assertIn("paths_that_are_no_file\t0\n", output)
+        self.assertTrue(asked)  # argparse's search for translation files of its messages is recorded too
+        self.assertEqual([path for path in asked if names_secrets_anywhere(path)], [])
+
+    def test_links_into_a_secrets_folder_are_resolved_only_up_to_that_folder(self):
+        with tempfile.TemporaryDirectory() as folder:
+            searched = Path(folder) / "searched"
+            searched.mkdir()
+            secrets = Path(folder) / "Secrets"
+            secrets.mkdir()
+            (secrets / "inside.md").write_text("A hook quokka.\n", encoding="utf-8")
+            (searched / "plain.md").write_text("A hook outside.\n", encoding="utf-8")
+            try:
+                (searched / "link.md").symlink_to(secrets / "inside.md")
+                (searched / "relative link.md").symlink_to(Path("..") / "Secrets" / "inside.md")
+                (searched / "folder link").symlink_to(secrets, target_is_directory=True)
+                # Two links whose targets do not name Secrets: they reach it only through "folder link".
+                (searched / "deep.md").symlink_to(Path("..") / "searched" / "folder link" / "inside.md")
+                (searched / "absolute deep.md").symlink_to(searched / "folder link" / "inside.md")
+            except (OSError, NotImplementedError):
+                self.skipTest("this file system makes no links")
+            with paths_asked_about() as asked:
+                code, output = run(["exact", "hook", str(searched)])
+                code_named, output_named = run(["exact", "hook", str(searched / "link.md"), str(searched / "folder link"), str(searched / "folder link" / "inside.md")])
+        self.assertEqual((code, code_named), (0, 0))
+        self.assertNotIn("quokka", output)
+        self.assertIn("=== place 1 | plain.md |", output)
+        self.assertIn("files_read\t1\n", output)
+        self.assertIn("paths_left_out_inside_secrets\t4\n", output)
+        self.assertIn("folders_left_out_named_secrets\t0\n", output)
+        self.assertNotIn("quokka", output_named)
+        self.assertIn("files_read\t0\n", output_named)
+        self.assertIn("paths_left_out_inside_secrets\t3\n", output_named)
+        self.assertTrue(any(path.endswith("plain.md") for path in asked))
+        self.assertTrue(any(path.endswith("Secrets") for path in asked))
+        self.assertEqual([path for path in asked if below_a_secrets_folder(path)], [])
+
+    def test_a_relative_path_is_resolved_from_the_working_folder(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "Secrets").mkdir()
+            (Path(folder) / "Secrets" / "inside.md").write_text("A hook quokka.\n", encoding="utf-8")
+            try:
+                (Path(folder) / "link.md").symlink_to(Path(folder) / "Secrets" / "inside.md")
+            except (OSError, NotImplementedError):
+                self.skipTest("this file system makes no links")
+            before = os.getcwd()
+            os.chdir(folder)
+            try:
+                verdict = tool.where_the_path_leads(Path("link.md"))
+                code, output = run(["exact", "hook", "link.md", "."])
+            finally:
+                os.chdir(before)
+        self.assertEqual(verdict, "secrets")
+        self.assertEqual(code, 0)
+        self.assertNotIn("quokka", output)
+        self.assertIn("files_read\t0\n", output)
+        self.assertIn("folders_left_out_named_secrets\t1\n", output)
+        self.assertIn("paths_left_out_inside_secrets\t2\n", output)
+
+    def test_a_loop_of_links_is_no_file_and_the_three_verdicts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            searched = Path(folder) / "searched"
+            searched.mkdir()
+            (searched / "plain.md").write_text("A hook outside.\n", encoding="utf-8")
+            try:
+                (searched / "a.md").symlink_to("b.md")
+                (searched / "b.md").symlink_to("a.md")
+            except (OSError, NotImplementedError):
+                self.skipTest("this file system makes no links")
+            code, output = run(["exact", "hook", str(searched)])
+            verdicts = [tool.where_the_path_leads(searched / "plain.md"), tool.where_the_path_leads(searched / "a.md"), tool.where_the_path_leads(Path(folder) / "secrets" / "no such file.md"), tool.where_the_path_leads(searched / "a.md", most_links=1000)]
+        self.assertEqual(code, 0)
+        self.assertIn("=== place 1 | plain.md |", output)
+        self.assertIn("files_read\t1\n", output)
+        self.assertIn("paths_that_are_no_file\t2\n", output)
+        self.assertIn("paths_left_out_inside_secrets\t0\n", output)
+        self.assertEqual(verdicts, ["clear", "endless", "secrets", "endless"])
 
 
 if __name__ == "__main__":
