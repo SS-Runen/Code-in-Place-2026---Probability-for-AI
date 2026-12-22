@@ -169,7 +169,7 @@ a:hover {
   padding: 10px 24px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 6px 10px;
   align-items: center;
 }
 
@@ -545,6 +545,30 @@ table.data-table tbody tr.warn-row {
   padding: 2px 4px 0;
 }
 
+.math-vec {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.22em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.math-vec-arrow {
+  position: absolute;
+  top: 0.04em;
+  left: 50%;
+  transform: translateX(-46%);
+  color: inherit;
+  pointer-events: none;
+}
+
+.math-mat {
+  display: inline;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 800;
+}
+
 .posterior-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -613,10 +637,16 @@ table.data-table tbody tr.warn-row {
   box-shadow: 0 0 0 3px rgba(140, 21, 21, 0.22);
 }
 
-.glossary-item strong {
+.glossary-item > strong {
   color: var(--navy-strong);
   display: block;
   margin-bottom: 4px;
+}
+
+.glossary-item .math-mat {
+  display: inline;
+  margin-bottom: 0;
+  color: inherit;
 }
 
 .glossary-item p {
