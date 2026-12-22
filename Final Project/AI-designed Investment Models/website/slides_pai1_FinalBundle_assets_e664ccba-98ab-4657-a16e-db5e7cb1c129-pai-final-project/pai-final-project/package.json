@@ -1,5 +1,6 @@
 {
   "name": "pai-final-project",
+  "description": "Month-to-month Changes in Prices of Publicly Traded Stocks — Stanford Probability for AI Final Project",
   "private": true,
   "type": "module",
   "scripts": {

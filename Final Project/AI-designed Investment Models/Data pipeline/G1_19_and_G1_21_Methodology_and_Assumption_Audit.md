@@ -22,13 +22,13 @@ $$y_{\text{high}} = \log\!\left(\frac{\text{adj\_high}}{\text{adj\_anchor}}\righ
 $$m = \frac{1}{2}(y_{\text{high}} + y_{\text{low}}) = \frac{1}{2}\log\!\left(\frac{\text{adj\_high} \cdot \text{adj\_low}}{\text{adj\_anchor}^2}\right), \qquad w = y_{\text{high}} - y_{\text{low}} = \log\!\left(\frac{\text{adj\_high}}{\text{adj\_low}}\right) \ge 0$$
 
 - **Invariance:** Both $m$ (directional return magnitude) and $w$ (high–low amplitude/gap) are 100% invariant to share-price level, listing currency, and stock splits.
-- **Exact Joint Score Equivalence (`|det J| = 1`):** Because the linear transformation $\begin{pmatrix} m \\ w \end{pmatrix} = \begin{pmatrix} 1/2 & 1/2 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} y_{\text{high}} \\ y_{\text{low}} \end{pmatrix}$ has constant Jacobian determinant $\det J = -1$ ($|\det J| = 1$), any continuous joint probability model $p(y_{\text{high}}, y_{\text{low}})$ has the **mathematically identical joint $\log_{10}$ likelihood Score** as $p(m, w)$:
-  $$\log_{10} p_{M,W}(m, w) = \log_{10} p_{Y_H, Y_L}(y_{\text{high}}, y_{\text{low}}) - \log_{10}|\det J| = \log_{10} p_{Y_H, Y_L}(y_{\text{high}}, y_{\text{low}}).$$
+- **Exact Joint Score Equivalence ($|\det \mathbf{J}| = 1$):** Because the linear transformation $\begin{pmatrix} m \\ w \end{pmatrix} = \begin{pmatrix} 1/2 & 1/2 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} y_{\text{high}} \\ y_{\text{low}} \end{pmatrix}$ uses the $2 \times 2$ Jacobian matrix $\mathbf{J}$ (bold upper-case to distinguish 2D matrices/arrays from scalar random variables $M, W, Y_H, Y_L$ and arrow-marked 1D vectors such as $\vec{y} = (y_{\text{high}}, y_{\text{low}})^T$) with constant determinant $\det \mathbf{J} = -1$ ($|\det \mathbf{J}| = 1$), any continuous joint probability model $p(y_{\text{high}}, y_{\text{low}})$ has the **mathematically identical joint $\log_{10}$ likelihood Score** as $p(m, w)$:
+  $$\log_{10} p_{M,W}(m, w) = \log_{10} p_{Y_H, Y_L}(y_{\text{high}}, y_{\text{low}}) - \log_{10}|\det \mathbf{J}| = \log_{10} p_{Y_H, Y_L}(y_{\text{high}}, y_{\text{low}}).$$
 - **Diagnostic Marginal Decomposition:** Alongside the primary joint Score, every evaluation table separately reports the marginal directional Score on $m$ and the marginal scale-free gap Score on $w$.
 
 ### 1.3 IPW Per-Company Mean $\log_{10}$ Likelihood Score
-1. Average entry $\log_{10}$ likelihoods over all valid scored months **within each company $i$ first**: $s_i = \frac{1}{T_i}\sum_{t=1}^{T_i} \log_{10} p(m_{i,t}, w_{i,t} \mid x_{i,t})$.
-2. Weight company means across the scored company set $C$ by inverse sampling probability $w_i = 1 / \text{draw\_probability}_i$:
+1. Average entry $\log_{10}$ likelihoods over all valid scored months **within each company $i$ first**: $s_i = \frac{1}{T_i}\sum_{t=1}^{T_i} \log_{10} p(m_{i,t}, w_{i,t} \mid \vec{x}_{i,t})$ (here $\vec{x}_{i,t}$ is the 1D predictor vector for company $i$, month $t$, and $T_i$ is the scalar count of scored months).
+2. Weight company means across the scored company index set $C$ (plain upper-case set, not a matrix) by inverse sampling probability $w_i = 1 / \text{draw\_probability}_i$:
    $$\text{Score}_{\text{IPW}} = \frac{\sum_{i \in C} w_i s_i}{\sum_{i \in C} w_i}, \qquad n_{\text{eff}} = \frac{\left(\sum_{i \in C} w_i\right)^2}{\sum_{i \in C} w_i^2}.$$
    Averaging within company first prevents long-lived companies from drowning out recent listings; IPW prevents oversampled strata from drowning out undersampled strata.
 

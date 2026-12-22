@@ -9,7 +9,7 @@
 ## 1. Evaluated Open-Training Scope & Realized Partial-Batch IPW Weights
 
 - **Target cell:** `View 1` pre-COVID cutoff `2018-12` (`Q1(2018-12)`), **`Tier 2, h = 1` month** (`buy_month` in `1999-12..2018-11`, `sell_month <= 2018-12`; `228` non-overlapping back-to-back periods `>= 3` -> formal verdicts enabled per `G1-24`).
-- **Probability model story (`G1-10` + locked `D-05` Option A):** Joint density over invertible natural-log `(m, w)` (`|det J| = 1`): $m \mid X \sim \mathcal{N}(\hat{\mu}_m(X), \hat{\sigma}_m^2)$ and $w \mid X \sim \text{Hurdle-LogNormal}(\hat{p}_0, \hat{\mu}_{\ln w}(X), \hat{\sigma}_{\ln w}^2)$ with Jeffreys-smoothed $\hat{p}_0$.
+- **Probability model story (`G1-10` + locked `D-05` Option A):** Joint density over invertible natural-log `(m, w)` ($|\det \mathbf{J}| = 1$, where bold $\mathbf{J}$ is the $2 \times 2$ Jacobian matrix, distinct from arrow-marked 1D predictor vector $\vec{x}$ and scalar variables): $m \mid \vec{x} \sim \mathcal{N}(\hat{\mu}_m(\vec{x}), \hat{\sigma}_m^2)$ and $w \mid \vec{x} \sim \text{Hurdle-LogNormal}(\hat{p}_0, \hat{\mu}_{\ln w}(\vec{x}), \hat{\sigma}_{\ln w}^2)$ with Jeffreys-smoothed $\hat{p}_0$.
 - **Multiple-testing rule (locked `D-03`):** Exact rational `Fraction` **`BH` at `10%` FDR (primary)** + **`BY` at `10%` FDR (diagnostic)** across `m_primary = 12`, two-step placebo schedule (`n1 = 200`, `k_max = 10`, `N_total = 2,200`).
 - **Row accounting & G1-12 delisting share (`15,612` in-cutoff `Tier 2, h = 1` pairs across `122` active pre-2019 training companies):**
   - `observed_full_month`: **`15,350` (`98.32%`)** — scored.
