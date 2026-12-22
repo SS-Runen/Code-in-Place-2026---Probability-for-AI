@@ -100,17 +100,42 @@ export function computeScaleFreeTargets(
   priorCloseA: number,
   highH: number,
   lowL: number,
-): { m: number; w: number; geomMeanRatio: number; highLowRatio: number } {
+): {
+  yHigh: number;
+  yLow: number;
+  m: number;
+  w: number;
+  geomMeanRatio: number;
+  highLowRatio: number;
+  rawHighRatio: number;
+  rawLowRatio: number;
+  rawSpreadRatio: number;
+  recoveredH: number;
+  recoveredL: number;
+} {
   const safeA = Math.max(0.01, priorCloseA);
   const safeLow = Math.max(0.01, Math.min(lowL, highH));
   const safeHigh = Math.max(safeLow, highH);
+  const rawHighRatio = safeHigh / safeA;
+  const rawLowRatio = safeLow / safeA;
+  const yHigh = Math.log(rawHighRatio);
+  const yLow = Math.log(rawLowRatio);
+  const m = 0.5 * (yHigh + yLow);
+  const w = yHigh - yLow;
   const geomMeanRatio = Math.sqrt(safeHigh * safeLow) / safeA;
   const highLowRatio = safeHigh / safeLow;
   return {
-    m: 0.5 * Math.log((safeHigh * safeLow) / (safeA * safeA)),
-    w: Math.log(highLowRatio),
+    yHigh,
+    yLow,
+    m,
+    w,
     geomMeanRatio,
     highLowRatio,
+    rawHighRatio,
+    rawLowRatio,
+    rawSpreadRatio: rawHighRatio - rawLowRatio,
+    recoveredH: safeA * Math.exp(m + w / 2),
+    recoveredL: safeA * Math.exp(m - w / 2),
   };
 }
 

@@ -2,7 +2,7 @@
 
 Datasets and legal terms actually used in BOTH the aligned training set and the aligned locked test set (17 active data providers + 1 mandatory Taiwan open-data license = 18 entries). Unused, blocked, or non-extracted candidate sources (OpenFIGI, GLEIF LEI, BEA Data API, Eurostat, World Bank, and duplicate SEC documentation) are excluded from this website and recorded separately in the main repository.
 
-The example `app/flips.json` file was deleted and replaced by `app/projectData.json` (extracted strictly from saved Stage 6 JSON snapshots in the main repository) plus two saved Stage 6 figures (`app/fig1_gain_over_reference.png`, `app/fig2_monthly_gain.png`).
+The example `app/flips.json` file was deleted and replaced by `app/projectData.json` (extracted strictly from saved Stage 4 and Stage 6 JSON snapshots — `stage4_anchor_story_and_s05_diagnostics.json`, `stage6_guess_scoring_and_confidence_summary.json`, `stage6_sequenced_S2_OPEN_Q4_18_summary.json`, `stage6_sequenced_S3_OPEN_Q3_18_summary.json`, plus open pre-2019 next-month training target summary counts computed from `aligned_tier2_train.tsv`, `n = 20,349`, zero locked-test rows read — in the main repository) plus two saved Stage 6 figures (`app/fig1_gain_over_reference.png`, `app/fig2_monthly_gain.png`).
 
 | Data / Provider | Where it came from | License / Terms |
 | --- | --- | --- |
